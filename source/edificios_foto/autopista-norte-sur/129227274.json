@@ -1,0 +1,59 @@
+{
+"ancho": 12.1,
+"fondo": 21.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-881.43,
+-370.4
+],
+"derecha": [
+-0.29875,
+-0.95433
+],
+"fondo": [
+-0.95433,
+0.29875
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 3.65,
+"y0": 3.5,
+"y1": 3.98,
+"p": -0.08,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 48\"><rect width=\"210\" height=\"48\" fill=\"#9b7d5e\"/><path d=\"M0 12H210M0 24H210M0 36H210\" stroke=\"#86694c\" stroke-width=\"0.8\"/><path d=\"M0 6H80M60 18H210M0 30H120M90 42H210\" stroke=\"#ab8e6e\" stroke-width=\"0.7\"/><text x=\"9\" y=\"34\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#ffffff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">MARKET</text><path d=\"M114 14L184 9L182 5L204 20L188 37L187 32L114 38L119 26Z\" fill=\"#1d3f86\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"123\" y=\"29\" transform=\"rotate(-3 155 25)\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"14\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Colombina</text><path d=\"M189 16L197 20L190 27Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 11.65,
+"y0": 3.74,
+"y1": 4.6,
+"p": -0.02,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 86\"><circle cx=\"46\" cy=\"42\" r=\"39\" fill=\"#1f67ab\"/><path d=\"M20 27C27 14 44 9 58 14C69 18 74 28 70 38C67 47 58 49 55 57C52 65 47 72 41 70C35 67 38 58 33 52C27 46 16 40 20 27Z\" fill=\"#4fae38\"/><path d=\"M36 26C42 20 53 22 55 29C56 36 49 37 46 42C42 40 34 34 36 26Z\" fill=\"#1f67ab\"/><path d=\"M9 52C18 58 24 68 28 77C18 72 11 63 9 52Z\" fill=\"#4fae38\"/><path d=\"M66 60C71 56 77 54 82 54C79 63 73 70 65 75C62 70 62 64 66 60Z\" fill=\"#4fae38\"/><text x=\"108\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"78\" fill=\"#1f67ab\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">Cedesnıd</text><circle cx=\"391\" cy=\"18\" r=\"9\" fill=\"#4fae38\"/><text x=\"453\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"78\" fill=\"#4fae38\" textLength=\"123\" lengthAdjust=\"spacingAndGlyphs\">IPS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 11.75,
+"y0": 3.47,
+"y1": 3.7,
+"p": -0.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 23\"><text x=\"4\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#6d6a62\" textLength=\"592\" lengthAdjust=\"spacingAndGlyphs\">Fisioterapia · Fonoaudiología · Psicología · Medicina · T. Ocupacional</text></svg>"
+}
+]
+}

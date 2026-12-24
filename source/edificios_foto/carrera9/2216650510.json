@@ -1,0 +1,33 @@
+{
+"ancho": 5.0,
+"fondo": 14.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-1161.5,
+-7243.2
+],
+"derecha": [
+-0.28217,
+-0.95937
+],
+"fondo": [
+-0.95937,
+0.28217
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.68,
+"a1": 1.22,
+"y0": 3.12,
+"y1": 3.42,
+"p": -0.7,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 30\"><rect width=\"54\" height=\"30\" fill=\"#23614a\"/><rect x=\"1.2\" y=\"1.2\" width=\"51.6\" height=\"27.6\" rx=\"1.5\" fill=\"none\" stroke=\"#e8efe9\" stroke-width=\"0.7\"/><text x=\"4\" y=\"14\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#ffffff\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">Av Carrera 5</text><path d=\"M4 17.5H50\" stroke=\"#e8efe9\" stroke-width=\"0.5\"/><text x=\"4\" y=\"25.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#ffffff\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text></svg>"
+}
+]
+}

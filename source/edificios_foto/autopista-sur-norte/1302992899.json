@@ -1,0 +1,68 @@
+{
+"ancho": 16.0,
+"fondo": 28.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1144.9,
+-1556.0
+],
+"derecha": [
+0.29358,
+0.95593
+],
+"fondo": [
+0.95593,
+-0.29358
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 6.75,
+"y0": 2.95,
+"y1": 4.3,
+"p": -0.26,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 135\"><rect width=\"530\" height=\"135\" fill=\"#d3d8dc\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#5f82ad\"><text x=\"62\" y=\"67\" font-size=\"32\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Atención</text><text x=\"40\" y=\"99\" font-size=\"32\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">al Afiliado</text></g><path d=\"M232 76C222 58 212 42 203 38C200 56 208 76 230 80Z\" fill=\"#2f74bd\"/><path d=\"M233 76C230 52 240 34 256 30C264 48 254 70 235 79Z\" fill=\"#4a9ad8\"/><path d=\"M230 82C216 80 208 88 210 100C222 106 232 98 233 84Z\" fill=\"#4a9ad8\"/><path d=\"M235 82C248 76 260 84 260 98C250 108 238 100 235 85Z\" fill=\"#2f74bd\"/><text x=\"270\" y=\"101\" font-family=\"Arial\" font-size=\"50\" fill=\"#6f8fb5\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">EPS</text><text x=\"354\" y=\"101\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#4f76a8\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Sanitas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 16.0,
+"y0": 2.95,
+"y1": 4.3,
+"p": -0.26,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 135\"><rect width=\"920\" height=\"135\" fill=\"#12573a\"/><path d=\"M0 112H761L745 135H0Z\" fill=\"#d9a02c\"/><path d=\"M745 135L835 0H920V135Z\" fill=\"#e6ebe7\"/><path d=\"M868 0H920V135H868Z\" fill=\"#1c6b48\"/><path d=\"M835 12H877V46H911V88H877V122H835V88H801V46H835Z\" fill=\"#0f7a4a\"/><path d=\"M868 46V12H877V46H911V88H877V122H868\" fill=\"none\" stroke=\"#e6ebe7\" stroke-width=\"3\"/><text x=\"28\" y=\"94\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#f2f4f0\" stroke=\"#f2f4f0\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"432\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><text x=\"385\" y=\"91\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" fill=\"#ffffff\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Cruz</text><text x=\"544\" y=\"91\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Verde</text><circle cx=\"741\" cy=\"88\" r=\"4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 10.75,
+"y0": 4.45,
+"y1": 6.35,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 190\"><g fill=\"#b9bcbe\" stroke=\"#16181a\" stroke-width=\"5\" stroke-linejoin=\"round\"><circle cx=\"195\" cy=\"45\" r=\"36\"/><path d=\"M160 40H230M195 9V80M178 14Q166 45 178 76M212 14Q224 45 212 76\" fill=\"none\" stroke-width=\"3\"/><path d=\"M66 40C30 18 0 42 6 72C10 104 38 112 66 98Z\"/><path d=\"M62 42C84 38 100 26 110 6C126 34 150 48 146 82C142 116 108 132 80 116C56 102 50 64 62 42Z\"/><path d=\"M98 54C112 62 112 84 98 94C88 82 88 66 98 54Z\" fill=\"#33383b\"/><path d=\"M174 56C206 52 220 78 210 106C200 132 164 134 150 110C140 88 150 60 174 56Z\"/><path d=\"M180 78C190 84 188 100 178 106C168 98 170 84 180 78Z\" fill=\"#33383b\"/><path d=\"M214 66H242V136C234 148 218 146 212 134Z\"/><path d=\"M244 72C258 62 270 70 272 84C284 66 306 74 304 94L300 142C288 152 276 146 276 132L272 112L266 146C254 154 240 148 242 134Z\"/><path d=\"M282 4L296 22H326L322 36H300L304 48H330L326 62H290Z\"/><path d=\"M306 74C326 64 346 72 344 90L326 98C350 104 354 134 334 150C316 160 296 150 298 134L318 126C300 118 294 90 306 74Z\"/><path d=\"M350 78C364 70 376 80 374 96C376 118 392 118 392 96C386 60 392 34 410 14C412 42 434 72 430 112C426 154 398 176 368 164C340 152 336 106 350 78Z\"/></g><path d=\"M20 56Q34 46 48 60M22 78Q36 70 48 84M76 60Q70 78 78 94M160 84Q156 100 166 112M412 80Q416 112 398 138\" fill=\"none\" stroke=\"#f0f1f1\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.1,
+"a1": 14.7,
+"y0": 4.45,
+"y1": 6.55,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\"><g fill=\"#c3c5c4\" stroke=\"#141618\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M34 52L82 44L74 72L62 118L88 78L112 76L108 124L136 58L122 42L150 6L166 40L178 58L128 168L88 162L86 132L58 164L22 150L4 122L30 116L46 78Z\"/><path d=\"M184 34L232 24L246 54L216 62L200 76L238 96L246 132L222 168L172 174L150 150L186 142L206 126L168 106L158 74Z\"/><path d=\"M248 30L286 22L284 72L312 18L342 8L354 48L318 88L354 126L346 186L318 160L286 122L284 172L250 178L240 148L256 122Z\"/></g><path d=\"M52 62L40 104M150 28L140 52M182 52L174 80M224 112L216 144M264 44L268 104M328 34L306 72M322 128L336 152\" stroke=\"#f3f4f3\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"6\" y=\"28\" font-family=\"Brush Script MT\" font-size=\"28\" fill=\"#17191b\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">WS EVSK</text><text x=\"212\" y=\"200\" font-family=\"Brush Script MT\" font-size=\"26\" fill=\"#17191b\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">2025</text></svg>"
+}
+]
+}

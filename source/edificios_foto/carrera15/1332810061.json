@@ -1,0 +1,43 @@
+{
+"ancho": 13.3,
+"fondo": 32.0,
+"pisos": 3,
+"marco": {
+"origen": [
+115.3,
+-546.7
+],
+"derecha": [
+-0.01095,
+0.99994
+],
+"fondo": [
+0.99994,
+0.01095
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.12,
+"a1": 0.98,
+"y0": 2.5,
+"y1": 2.88,
+"p": -1.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 86 38\"><rect width=\"86\" height=\"38\" fill=\"#a92f2b\"/><path d=\"M5 9 L9 13 H16 L20 9 L19 22 L15 29 H10 L6 22 Z\" fill=\"#1d1718\"/><path d=\"M8 17 L12 19 L8 21 Z M17 17 L13 19 L17 21 Z\" fill=\"#a92f2b\"/><text x=\"24\" y=\"28\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#1d1718\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">DUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 1.02,
+"y0": 0.55,
+"y1": 2.35,
+"p": -1.21,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 180\"><path d=\"M10 62 C4 32 22 8 48 7 C76 5 94 26 91 54 C90 76 78 84 72 98 C66 118 48 132 30 126 C12 121 8 104 18 93 C8 86 7 74 10 62 Z\" fill=\"#3f9285\" stroke=\"#17302f\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M20 34 C30 18 50 14 66 20\" fill=\"none\" stroke=\"#79bdae\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M14 55 C20 40 38 40 43 54 C38 67 21 68 14 55 Z\" fill=\"#8fc4b5\" stroke=\"#17302f\" stroke-width=\"3\"/><path d=\"M49 50 C56 34 77 35 82 49 C77 64 57 65 49 50 Z\" fill=\"#8fc4b5\" stroke=\"#17302f\" stroke-width=\"3\"/><path d=\"M14 53 H43 M49 48 H82\" stroke=\"#17302f\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"58\" r=\"4\" fill=\"#17302f\"/><circle cx=\"65\" cy=\"54\" r=\"4\" fill=\"#17302f\"/><path d=\"M18 93 C28 76 52 74 72 98\" fill=\"none\" stroke=\"#17302f\" stroke-width=\"3\"/><path d=\"M34 84 l4 5 M50 83 l-3 5\" stroke=\"#17302f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M20 106 C34 114 50 112 64 101\" fill=\"none\" stroke=\"#17302f\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M76 28 C84 36 85 48 82 60\" fill=\"none\" stroke=\"#286b62\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"34\" y=\"164\" font-family=\"Brush Script MT, Arial\" font-style=\"italic\" font-weight=\"700\" font-size=\"22\" fill=\"#dfe5e0\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PAC</text><path d=\"M32 170 L74 167\" stroke=\"#dfe5e0\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

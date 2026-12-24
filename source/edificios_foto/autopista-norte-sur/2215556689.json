@@ -1,0 +1,84 @@
+{
+"ancho": 10.1,
+"fondo": 30.5,
+"pisos": 5,
+"marco": {
+"origen": [
+-2034.85,
+-3986.76
+],
+"derecha": [
+-0.37313,
+-0.92778
+],
+"fondo": [
+-0.92778,
+0.37313
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 5.0,
+"y0": 3.3,
+"y1": 4.8,
+"p": -0.2,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 485 150\"><rect width=\"485\" height=\"150\" fill=\"#e3c51f\"/><rect x=\"22\" y=\"15\" width=\"120\" height=\"120\" fill=\"#1c1c1e\"/><path d=\"M32 124V28H46L76 82V28H88V124H76L44 66V124Z\" fill=\"#e3c51f\"/><path d=\"M94 28H132L125 42H106V67H126L119 81H106V110H132V124H94Z\" fill=\"#e3c51f\"/><text x=\"160\" y=\"69\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#1c1c1e\" textLength=\"305\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL DE</text><text x=\"160\" y=\"132\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#1c1c1e\" textLength=\"305\" lengthAdjust=\"spacingAndGlyphs\">ELÉCTRICOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 8.2,
+"y0": 3.3,
+"y1": 4.8,
+"p": -0.2,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\"><rect width=\"320\" height=\"150\" fill=\"#45b648\"/><text x=\"20\" y=\"77\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"64\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Schneider</text><path d=\"M100 91C84 85 64 89 62 101C60 113 88 111 85 120C83 127 69 126 58 121L55 130C70 137 94 134 97 121C100 108 74 109 76 101C78 95 89 96 97 99Z\" fill=\"#ffffff\"/><path d=\"M55 97C46 104 44 114 50 123L54 115C52 109 53 103 55 97ZM104 101C108 109 106 119 99 127C113 121 116 109 104 101Z\" fill=\"#ffffff\"/><text x=\"124\" y=\"125\" font-family=\"Arial, sans-serif\" font-size=\"40\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"172\" lengthAdjust=\"spacing\">Electric</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.52,
+"a1": 3.98,
+"y0": 2.2,
+"y1": 2.6,
+"p": -0.01,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 46 40\"><rect width=\"46\" height=\"40\" fill=\"#1c1c1e\"/><path d=\"M6 35V5H11L21 22V5H25V35H21L10 17V35Z\" fill=\"#e3c51f\"/><path d=\"M27 5H40L38 9.5H31V17.5H38L36 22H31V30.5H40V35H27Z\" fill=\"#e3c51f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.2,
+"y0": 2.6,
+"y1": 3.1,
+"p": 0.44,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 50\"><rect width=\"260\" height=\"50\" fill=\"#1c1c1e\"/><text x=\"22\" y=\"39\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#f0f0f0\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">ENERLIT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 6.7,
+"y0": 2.6,
+"y1": 3.05,
+"p": 2.96,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 45\"><rect width=\"220\" height=\"45\" fill=\"#b3282d\"/><text x=\"10\" y=\"30\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#ffffff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL DE ELÉCTRICOS</text></svg>"
+}
+]
+}

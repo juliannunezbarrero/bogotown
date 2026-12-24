@@ -1,0 +1,46 @@
+{
+"ancho": 17.4,
+"fondo": 22.1,
+"pisos": 5,
+"marco": {
+"origen": [
+-115.2,
+-2619.8
+],
+"derecha": [
+0.40274,
+0.91532
+],
+"fondo": [
+0.91532,
+-0.40274
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 8.7,
+"y0": 3.65,
+"y1": 4.15,
+"p": 0.58,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 50\"><rect width=\"670\" height=\"50\" fill=\"#b3262e\"/><text x=\"120\" y=\"36\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#f2e9e6\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO</text><text x=\"415\" y=\"36\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#f2e9e6\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 16.4,
+"y0": 3.62,
+"y1": 4.18,
+"p": 0.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 56\"><rect width=\"740\" height=\"56\" fill=\"#1f3380\"/><g transform=\"translate(38 28) skewX(-12)\"><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M0 -23C15 -23 25 -13 25 0C25 13 15 23 0 23C-15 23 -25 13 -25 0C-25 -13 -15 -23 0 -23ZM2 -14C-7 -14 -14 -8 -14 0C-14 8 -7 14 2 14C10 14 15 8 15 0C15 -8 10 -14 2 -14Z\"/><path d=\"M-25 5C-12 -3 4 -5 25 -3\" fill=\"none\" stroke=\"#1f3380\" stroke-width=\"4\"/></g><text x=\"78\" y=\"45\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"47\" fill=\"#ffffff\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text></svg>"
+}
+]
+}

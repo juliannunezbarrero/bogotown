@@ -1,0 +1,76 @@
+{
+"ancho": 8.0,
+"fondo": 15.2,
+"pisos": 2,
+"marco": {
+"origen": [
+93.7,
+-6721.3
+],
+"derecha": [
+-0.19169,
+-0.98146
+],
+"fondo": [
+-0.98146,
+0.19169
+]
+},
+"logos": [
+{
+"y0": 2.2,
+"y1": 4.05,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 185'><rect width='110' height='185' fill='#e8cd35'/><rect x='4' y='34' width='102' height='42' fill='#cfdcae'/><path d='M10 34v42M20 34v42M30 34v42M82 34v42M92 34v42M101 34v42' stroke='#b0c791' stroke-width='4'/><rect x='38' y='38' width='36' height='32' fill='#e6ecd6'/><path d='M50 74l4-24 5 24z' fill='#5f9a58'/><path d='M48 58l7 6 8-9' fill='none' stroke='#5f9a58' stroke-width='3'/><text x='55' y='28' font-family='Arial' font-weight='bold' font-size='30' fill='#d2412a' text-anchor='middle' textLength='102' lengthAdjust='spacingAndGlyphs'>CORTINAS</text><g fill='#dcb92f' font-family='Arial' font-weight='bold' text-anchor='middle'><text x='55' y='112' font-size='24' textLength='96' lengthAdjust='spacingAndGlyphs'>321 2083436</text><text x='55' y='148' font-size='22' textLength='98' lengthAdjust='spacingAndGlyphs'>MANTENIMIENTO</text></g></svg>",
+"perfil": [
+[
+6.2044,
+3.0807
+],
+[
+7.2956,
+3.357
+]
+]
+},
+{
+"cara": "der",
+"a0": 3.84,
+"a1": 5.4,
+"y0": 2.7,
+"y1": 3.7,
+"p": 7.88,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 100'><rect width='156' height='100' fill='#e4e6e2'/><path d='M0 0h156v14Q110 24 78 15T0 20z' fill='#bccbb0'/><path d='M8 0v17M20 0v18M32 0v17M124 0v18M136 0v17M148 0v16' stroke='#93aa83' stroke-width='3'/><text x='78' y='51' font-family='Arial Black, Arial' font-weight='900' font-size='32' fill='#34452c' stroke='#cbd45b' stroke-width='0.8' text-anchor='middle' textLength='144' lengthAdjust='spacingAndGlyphs'>CORTINAS</text><path d='M8 56h140' stroke='#8fa65a' stroke-width='2'/><text x='78' y='72' font-family='Arial' font-weight='bold' font-size='13' fill='#59645a' text-anchor='middle' textLength='132' lengthAdjust='spacingAndGlyphs'>MANTENIMIENTO</text><text x='78' y='92' font-family='Arial' font-weight='bold' font-size='18' fill='#4e6a4a' text-anchor='middle' textLength='132' lengthAdjust='spacingAndGlyphs'>Tel. 321 2083436</text></svg>"
+},
+{
+"cara": "der",
+"a0": 7.5,
+"a1": 9.95,
+"y0": 5.5,
+"y1": 6.7,
+"p": 7.84,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 245 120'><rect width='245' height='120' fill='#e8cb2c'/><g fill='#c3271f' font-family='Arial Black, Arial' font-weight='900' text-anchor='middle'><text x='122.5' y='41' font-size='42' textLength='222' lengthAdjust='spacingAndGlyphs'>CORTINAS</text><text x='122.5' y='75' font-size='31' textLength='192' lengthAdjust='spacingAndGlyphs'>321 2083436</text><text x='122.5' y='110' font-family='Arial' font-weight='bold' font-size='36' textLength='228' lengthAdjust='spacingAndGlyphs'>MANTENIMIENTO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 10.1,
+"a1": 12.2,
+"y0": 5.5,
+"y1": 6.6,
+"p": 7.86,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 110'><rect width='210' height='110' fill='#3f62ad'/><g fill='#d8453a' font-family='Arial' font-weight='bold' text-anchor='middle'><text x='105' y='29' font-size='26' textLength='150' lengthAdjust='spacingAndGlyphs'>LAVADO DE</text><text x='105' y='56' font-size='27' textLength='176' lengthAdjust='spacingAndGlyphs'>CORTINAS</text></g><rect y='66' width='210' height='44' fill='#b9c6df'/><g fill='#f4f5f3' stroke='#4c5c80' stroke-width='1.5'><path d='M14 74h20v26H14z'/><path d='M48 74h20l-3 26H51z'/><circle cx='94' cy='87' r='12'/><path d='M120 74h20v26h-20z'/><path d='M154 100l3-26h12l3 26z'/><circle cx='192' cy='87' r='11'/></g><path d='M19 74v26M24 74v26M29 74v26M120 80h20M120 86h20M120 92h20' stroke='#4c5c80' stroke-width='1'/><circle cx='94' cy='87' r='5' fill='#4c5c80'/><circle cx='192' cy='87' r='4' fill='#4c5c80'/></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 21.7,
+"fondo": 18.0,
+"pisos": 6,
+"marco": {
+"origen": [
+1164.2,
+-2397.7
+],
+"derecha": [
+0.16665,
+0.98602
+],
+"fondo": [
+0.98602,
+-0.16665
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.98,
+"a1": 13.62,
+"y0": 3.38,
+"y1": 5.4,
+"p": -0.47,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 164 202\"><rect width=\"164\" height=\"202\" fill=\"#f7f5f3\"/><rect x=\"11\" y=\"11\" width=\"142\" height=\"153\" fill=\"#d3202f\"/><text x=\"82\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Tiendas</text><g transform=\"rotate(-10 78 104)\"><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M24 56 H76 C112 56 130 76 130 104 C130 134 110 154 76 154 H24 Z M51 80 V130 H74 C92 130 101 121 101 105 C101 89 92 80 74 80 Z\"/></g><circle cx=\"111\" cy=\"82\" r=\"26\" fill=\"#ffffff\"/><circle cx=\"111\" cy=\"82\" r=\"22\" fill=\"#f6c51f\"/><path d=\"M101 74 L112 64 H119 V99 H109 V77 L104 81 Z\" fill=\"#d3202f\"/><text x=\"82\" y=\"189\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#24489a\" text-anchor=\"middle\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">de todos!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.0,
+"a1": 20.7,
+"y0": 5.75,
+"y1": 7.0,
+"p": 0.52,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 125\"><rect width=\"170\" height=\"125\" fill=\"#d9c22e\"/><rect width=\"170\" height=\"42\" fill=\"#b39a5c\"/><text x=\"85\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#b3261e\" text-anchor=\"middle\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">SE RENTA</text><text x=\"8\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#2b2a1c\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">AREA 302</text><text x=\"144\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2b2a1c\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">m2</text><path d=\"M24 88 H146 M24 110 H146\" stroke=\"#3a3820\" stroke-width=\"13\" stroke-dasharray=\"9 3.5\" fill=\"none\"/></svg>"
+}
+]
+}

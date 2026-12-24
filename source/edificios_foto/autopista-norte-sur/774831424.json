@@ -1,0 +1,90 @@
+{
+"ancho": 13.2,
+"fondo": 25.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1524.64,
+-2384.22
+],
+"derecha": [
+-0.2969,
+-0.95491
+],
+"fondo": [
+-0.95491,
+0.2969
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 4.4,
+"y0": 8.35,
+"y1": 10.05,
+"p": -0.17,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 170\"><rect width=\"420\" height=\"170\" fill=\"#cbd0d6\"/><path transform=\"translate(10 60) scale(.76)\" d=\"M50 0L0 34L62 74L50 82L24 64L0 64L50 100L100 66L38 26L50 18L76 36L100 36Z\" fill=\"#d8232f\"/><text x=\"94\" y=\"127\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"80\" fill=\"#1d2f74\" stroke=\"#1d2f74\" stroke-width=\"2\" textLength=\"316\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 8.95,
+"y0": 8.35,
+"y1": 10.1,
+"p": -0.24,
+"reemplaza": [
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 175\"><rect width=\"450\" height=\"175\" fill=\"#2c63bd\"/><rect x=\"2\" y=\"2\" width=\"446\" height=\"171\" fill=\"none\" stroke=\"#9fbce6\" stroke-width=\"3\"/><text x=\"168\" y=\"45\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#d8323a\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">UMA</text><text x=\"175\" y=\"64\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#f0f2f4\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">MOTO BLITZ</text><g transform=\"translate(28 55) scale(.88 .8)\" fill=\"#f0f2f4\"><path d=\"M62 0L62 22L88 22L60 48L38 48L50 37L0 37L30 22L40 22Z\"/><path d=\"M38 100L38 78L12 78L40 52L62 52L50 63L100 63L70 78L60 78Z\"/></g><text x=\"135\" y=\"126\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"72\" fill=\"#f0f2f4\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">BAJAJ</text><g font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"17\" fill=\"#f0f2f4\"><text x=\"27\" y=\"156\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Boxer</text><text x=\"110\" y=\"156\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Pulsar</text><text x=\"193\" y=\"156\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Discover</text><text x=\"276\" y=\"156\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Platino</text><text x=\"359\" y=\"156\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Dominar</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 8.75,
+"y0": 5.2,
+"y1": 7.1,
+"p": -0.13,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 190\"><rect width=\"425\" height=\"190\" fill=\"#15191b\"/><path d=\"M78 20H366L376 32L362 86L346 96H326L310 168H66L82 96H62L50 84L62 32Z\" fill=\"#74dc3a\"/><path d=\"M82 26H360L368 35L356 82L344 90H66L58 82L69 35Z\" fill=\"#10160f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\"><text x=\"70\" y=\"82\" font-size=\"66\" fill=\"#74dc3a\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">CASCOS</text><g fill=\"#10160f\"><text x=\"96\" y=\"126\" font-size=\"32\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">PROTECCIÓN</text><text x=\"80\" y=\"159\" font-size=\"32\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">MOTOCICLISTAS</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 3.95,
+"y0": 2.05,
+"y1": 2.4,
+"p": 0.5,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 35\"><rect width=\"155\" height=\"35\" fill=\"#24365f\"/><path transform=\"translate(5 5) scale(.25)\" d=\"M50 0L0 34L62 74L50 82L24 64L0 64L50 100L100 66L38 26L50 18L76 36L100 36Z\" fill=\"#d8232f\"/><text x=\"35\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"26\" fill=\"#f0f2f4\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 7.4,
+"y0": 2.05,
+"y1": 2.4,
+"p": 0.5,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 35\"><rect width=\"170\" height=\"35\" fill=\"#24365f\"/><g transform=\"translate(8 5) scale(.28 .25)\" fill=\"#f0f2f4\"><path d=\"M62 0L62 22L88 22L60 48L38 48L50 37L0 37L30 22L40 22Z\"/><path d=\"M38 100L38 78L12 78L40 52L62 52L50 63L100 63L70 78L60 78Z\"/></g><text x=\"44\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"26\" fill=\"#f0f2f4\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">BAJAJ</text></svg>"
+}
+]
+}

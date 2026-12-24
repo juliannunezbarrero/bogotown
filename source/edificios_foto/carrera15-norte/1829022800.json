@@ -1,0 +1,49 @@
+{
+"ancho": 15.7,
+"fondo": 30.8,
+"pisos": 1,
+"marco": {
+"origen": [
+0.09,
+-1347.84
+],
+"derecha": [
+0.04728,
+0.99888
+],
+"fondo": [
+0.99888,
+-0.04728
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 6.85,
+"y0": 2.65,
+"y1": 3.35,
+"p": -0.53,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 70\"><rect width=\"445\" height=\"70\" fill=\"#123f58\"/><g fill=\"#f2f5f6\"><path d=\"M8 41L25 10H31L46 41H39L27 17L17 36H34L37 41Z\"/><text x=\"47\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">NALIZAR</text><text x=\"9\" y=\"58\" font-family=\"Arial\" font-size=\"14\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">MIEMBRO DEL GRUPO</text><text x=\"163\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" textLength=\"113\" lengthAdjust=\"spacingAndGlyphs\">SYN</text><text x=\"279\" y=\"57\" font-family=\"Arial\" font-size=\"54\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">LAB</text><path d=\"M388 9C403 16 412 30 410 48C397 39 388 26 388 9Z\"/><path d=\"M436 5C440 25 430 37 421 46C416 52 415 58 415 65H409C409 53 412 45 418 37C425 28 433 20 436 5Z\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.2,
+"a1": 4.2,
+"y0": 2.65,
+"y1": 3.35,
+"p": 14.78,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 70\"><rect width=\"400\" height=\"70\" fill=\"#123f58\"/><g fill=\"#f2f5f6\" transform=\"translate(0 3.5) scale(0.9)\"><path d=\"M8 41L25 10H31L46 41H39L27 17L17 36H34L37 41Z\"/><text x=\"47\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">NALIZAR</text><text x=\"9\" y=\"58\" font-family=\"Arial\" font-size=\"14\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">MIEMBRO DEL GRUPO</text><text x=\"163\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" textLength=\"113\" lengthAdjust=\"spacingAndGlyphs\">SYN</text><text x=\"279\" y=\"57\" font-family=\"Arial\" font-size=\"54\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">LAB</text><path d=\"M388 9C403 16 412 30 410 48C397 39 388 26 388 9Z\"/><path d=\"M436 5C440 25 430 37 421 46C416 52 415 58 415 65H409C409 53 412 45 418 37C425 28 433 20 436 5Z\"/></g></svg>"
+}
+]
+}

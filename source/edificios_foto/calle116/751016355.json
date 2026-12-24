@@ -1,0 +1,97 @@
+{
+"ancho": 9.0,
+"fondo": 23.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3804.1,
+-948.59
+],
+"derecha": [
+0.99978,
+0.02118
+],
+"fondo": [
+0.02118,
+-0.99978
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 6.1,
+"y0": 5.65,
+"y1": 7.7,
+"p": -0.38,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 205\"><rect width=\"325\" height=\"205\" fill=\"#17181a\"/><text x=\"78\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#a5d63f\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">PILATES &amp; WORKOUT</text><rect x=\"78\" y=\"33\" width=\"140\" height=\"2\" fill=\"#f2f2f2\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5\"><path d=\"M232 15H246A9 9 0 0 1 246 34H237\"/><path d=\"M253 12V26\" stroke=\"#a5d63f\"/></g><text x=\"14\" y=\"108\" font-family=\"Impact, Arial Black\" font-size=\"68\" fill=\"#9bdc35\" textLength=\"297\" lengthAdjust=\"spacingAndGlyphs\">AMPLIAMOS</text><text x=\"14\" y=\"146\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#f2f2f2\" textLength=\"297\" lengthAdjust=\"spacingAndGlyphs\">Porque tu meta es mejor y es el</text><text x=\"14\" y=\"182\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#f2f2f2\" textLength=\"297\" lengthAdjust=\"spacingAndGlyphs\">efectivo método de entrenamiento</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.22,
+"a1": 1.28,
+"y0": 2.75,
+"y1": 4.45,
+"p": 0.71,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 170\"><rect width=\"106\" height=\"170\" fill=\"#86c232\"/><path d=\"M0 118L106 98V170H0Z\" fill=\"#6da526\"/><text x=\"8\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#1d3010\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">PILATES</text><g stroke=\"#c98f6c\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M43 76L27 59L31 39\"/><path d=\"M63 76L79 59L75 39\"/></g><circle cx=\"53\" cy=\"59\" r=\"9\" fill=\"#c98f6c\"/><path d=\"M44 58Q44 47 53 47Q62 47 62 58Q53 51 44 58Z\" fill=\"#3a2a20\"/><path d=\"M40 72H66L63 109H43Z\" fill=\"#2f6fa8\"/><path d=\"M43 107H63L69 154H58L53 121L48 154H37Z\" fill=\"#20262c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 1.17,
+"y0": 0.5,
+"y1": 2.5,
+"p": 0.69,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 200\"><rect width=\"82\" height=\"200\" fill=\"#86c232\"/><circle cx=\"27\" cy=\"27\" r=\"19\" fill=\"#17181a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"><path d=\"M16 21H31A6 6 0 0 1 31 33H22\"/><path d=\"M26 15L32 21L26 27\" stroke-width=\"3\"/></g><g transform=\"translate(0 50) rotate(90)\" font-family=\"Impact, Arial Black\" fill=\"#ffffff\"><text x=\"0\" y=\"-43\" font-size=\"33\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PILATES</text><text x=\"0\" y=\"-11\" font-size=\"33\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">STUDIO</text></g><circle cx=\"55\" cy=\"174\" r=\"19\" fill=\"#17181a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"><path d=\"M44 168H59A6 6 0 0 1 59 180H50\"/><path d=\"M54 162L60 168L54 174\" stroke-width=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.62,
+"a1": 2.56,
+"y0": 2.75,
+"y1": 4.45,
+"p": 0.71,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 94 170\"><rect width=\"94\" height=\"170\" fill=\"#e8e5e0\"/><rect width=\"94\" height=\"88\" fill=\"#e2683f\"/><path d=\"M10 35Q47 14 84 35Q76 73 47 73Q18 73 10 35Z\" fill=\"#f3c3ab\"/><path d=\"M19 39Q47 28 75 39Q68 62 47 62Q26 62 19 39Z\" fill=\"#ffffff\"/><path d=\"M33 36V58M47 34V62M61 36V58\" stroke=\"#d8d2cc\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#555a60\"><text x=\"9\" y=\"119\" font-size=\"15\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">DISEÑO DE</text><text x=\"9\" y=\"145\" font-size=\"19\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">SONRISA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 4.3,
+"y0": 2.75,
+"y1": 4.45,
+"p": 0.71,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 170\"><rect width=\"160\" height=\"170\" fill=\"#dcdad6\"/><path d=\"M0 0H160V38Q110 62 70 38Q35 20 0 46Z\" fill=\"#e2683f\"/><path d=\"M122 66Q92 48 66 68Q45 88 74 101Q112 109 101 130Q84 151 44 131\" fill=\"none\" stroke=\"#dc5138\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M130 88Q143 108 128 130\" fill=\"none\" stroke=\"#ee936c\" stroke-width=\"9\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 7.15,
+"y0": 2.8,
+"y1": 3.7,
+"p": 0.56,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 90\"><rect width=\"220\" height=\"90\" fill=\"#111214\"/><text x=\"25\" y=\"55\" font-family=\"Georgia, serif\" font-size=\"46\" fill=\"#f1efe9\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">ASALÍA</text><text x=\"78\" y=\"77\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#d8d5cd\" textLength=\"64\" lengthAdjust=\"spacing\">nail spa</text></svg>"
+}
+]
+}

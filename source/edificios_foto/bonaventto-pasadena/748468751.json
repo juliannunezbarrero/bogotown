@@ -1,0 +1,78 @@
+{
+"ancho": 28.0,
+"fondo": 12.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1739.8,
+-1294.6
+],
+"derecha": [
+0.95117,
+-0.30868
+],
+"fondo": [
+-0.30868,
+-0.95117
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.9,
+"a1": 6.3,
+"y0": 2.55,
+"y1": 3.01,
+"p": 0.41,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 46\"><text x=\"8\" y=\"31\" font-family=\"Arial\" font-weight=\"700\" font-size=\"39\" fill=\"#1c1c1c\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">TOSTAO</text><path d=\"M224 3 L233 3 L229 15 L224 15 Z\" fill=\"#1c1c1c\"/><text x=\"120\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" fill=\"#1c1c1c\" textLength=\"84\" lengthAdjust=\"spacing\">CAFÉ Y PAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.5,
+"a1": 20.1,
+"y0": 2.9,
+"y1": 3.42,
+"p": 0.77,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 52\"><rect width=\"360\" height=\"52\" fill=\"#1b1717\"/><path d=\"M0 0 H26 Q10 12 8 30 Q6 42 0 46 Z\" fill=\"#3f8a35\"/><path d=\"M0 8 Q12 10 16 0 H0 Z\" fill=\"#7db843\"/><path d=\"M210 52 Q230 36 262 35 H360 V52 Z\" fill=\"#2f7d3a\"/><circle cx=\"318\" cy=\"44\" r=\"6\" fill=\"#d8322a\"/><circle cx=\"331\" cy=\"43\" r=\"6\" fill=\"#e9a227\"/><circle cx=\"344\" cy=\"44\" r=\"6\" fill=\"#8cc04a\"/><text x=\"22\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#e0342c\" stroke=\"#f3e9df\" stroke-width=\"0.7\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">MAXIFRUVER</text><text x=\"254\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#e0342c\" stroke=\"#f3e9df\" stroke-width=\"0.6\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">DE LA</text><text x=\"30\" y=\"46\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"16\" fill=\"#ffffff\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Lo Mejor Para Su Familia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.4,
+"a1": 20.72,
+"y0": 0.57,
+"y1": 2.72,
+"p": 0.83,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 215\"><rect width=\"32\" height=\"215\" fill=\"#e3b52c\"/><rect x=\"1\" y=\"1\" width=\"30\" height=\"213\" fill=\"none\" stroke=\"#2a2018\" stroke-width=\"1\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#2a2018\" text-anchor=\"middle\"><text x=\"16\" y=\"20\">F</text><text x=\"16\" y=\"41\">E</text><text x=\"16\" y=\"62\">R</text><text x=\"16\" y=\"83\">R</text><text x=\"16\" y=\"104\">E</text><text x=\"16\" y=\"125\">T</text><text x=\"16\" y=\"146\">E</text><text x=\"16\" y=\"167\">R</text><text x=\"16\" y=\"188\">I</text><text x=\"16\" y=\"209\">A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.28,
+"a1": 23.57,
+"y0": 2.48,
+"y1": 3.02,
+"p": 0.94,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 229 54\"><rect width=\"229\" height=\"54\" fill=\"#e3b52c\"/><rect width=\"229\" height=\"5\" fill=\"#9c2a1c\"/><rect y=\"49\" width=\"229\" height=\"5\" fill=\"#9c2a1c\"/><text x=\"12\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" fill=\"#9c2a1c\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text></svg>"
+}
+]
+}

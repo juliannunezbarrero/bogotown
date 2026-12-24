@@ -1,0 +1,187 @@
+{
+ "predio": "Grandes almacenes del occidente",
+ "fuente": "Fotos de calle: Alkosto 68 (mar-2025), Éxito Calle 80 (sep-2025), Jumbo Calle 80 (oct-2025). Trazado sobre la aérea. Homecenter de Castilla (oct-2025) y Easy de la Boyacá (mar-2025 y mar-2026).",
+ "dentro": [
+  -3400,
+  1420
+ ],
+ "tramos": [
+  {
+   "nombre": "Alkosto, Avenida 68",
+   "puntos": [
+    [
+     -3299.5,
+     1367.4
+    ],
+    [
+     -3341.2,
+     1491.5
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.5,
+   "color": "#2b2f31",
+   "zocalo": "#b1a99c",
+   "altoZocalo": 0.35,
+   "columnas": {
+    "cada": 6,
+    "color": "#8a5d4c",
+    "ancho": 0.55,
+    "material": "brick"
+   },
+   "dentro": [
+    -3400,
+    1420
+   ]
+  },
+  {
+   "nombre": "Éxito, Calle 80",
+   "puntos": [
+    [
+     -3095.9,
+     653.3
+    ],
+    [
+     -3040.3,
+     675.7
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#9aa1a3",
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4,
+   "columnas": {
+    "cada": 14,
+    "color": "#8a5d4c",
+    "ancho": 0.7,
+    "material": "brick"
+   },
+   "dentro": [
+    -3090,
+    760
+   ]
+  },
+  {
+   "nombre": "Éxito, Carrera 68",
+   "puntos": [
+    [
+     -3057.9,
+     841.9
+    ],
+    [
+     -3012.2,
+     737.5
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#9aa1a3",
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4,
+   "columnas": {
+    "cada": 14,
+    "color": "#8a5d4c",
+    "ancho": 0.7,
+    "material": "brick"
+   },
+   "dentro": [
+    -3090,
+    760
+   ]
+  },
+  {
+   "nombre": "Jumbo, plaza de la Calle 80",
+   "puntos": [
+    [
+     -3838,
+     202.6
+    ],
+    [
+     -3799.5,
+     218.6
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#46291f",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.15,
+   "dentro": [
+    -3780,
+    170
+   ]
+  },
+  {
+   "nombre": "Jumbo, plaza de la Calle 80, al oriente del paso",
+   "puntos": [
+    [
+     -3786,
+     223.9
+    ],
+    [
+     -3764,
+     232.6
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#46291f",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.15,
+   "dentro": [
+    -3780,
+    170
+   ]
+  },
+  {
+   "nombre": "Homecenter de Castilla, Avenida Boyacá",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#b4b9ba",
+   "zocalo": "#96948c",
+   "altoZocalo": 0.6,
+   "dentro": [
+    -7930,
+    7290
+   ],
+   "puntos": [
+    [
+     -7852.1,
+     7348.9
+    ],
+    [
+     -7811.3,
+     7211.9
+    ]
+   ]
+  },
+  {
+   "nombre": "Easy de la Boyacá, parqueadero",
+   "tipo": "malla-eslabonada",
+   "alto": 2.3,
+   "color": "#59625c",
+   "colorPoste": "#39463f",
+   "altoZocalo": 0.4,
+   "dentro": [
+    -5725,
+    6220
+   ],
+   "puntos": [
+    [
+     -5681.9,
+     6200.2
+    ],
+    [
+     -5752.7,
+     6187.2
+    ],
+    [
+     -5761.1,
+     6232.5
+    ]
+   ]
+  }
+ ],
+ "porterias": []
+}

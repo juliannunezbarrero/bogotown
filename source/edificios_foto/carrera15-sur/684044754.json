@@ -1,0 +1,59 @@
+{
+"ancho": 10.0,
+"fondo": 17.4,
+"pisos": 2,
+"marco": {
+"origen": [
+123.8,
+950.6
+],
+"derecha": [
+0.02312,
+0.99973
+],
+"fondo": [
+0.99973,
+-0.02312
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 9.8,
+"y0": 2.72,
+"y1": 3.42,
+"p": -0.31,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 70\"><rect width=\"285\" height=\"70\" fill=\"#17181b\"/><text x=\"142.5\" y=\"23\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"18\" fill=\"#6fa3d8\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">HATSU</text><text x=\"142.5\" y=\"56\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#f2f2ee\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">WHEELS &amp; COFFEE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.38,
+"a1": 8.62,
+"y0": 4.75,
+"y1": 5.47,
+"p": 0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 72\"><rect width=\"124\" height=\"72\" fill=\"#e6e4de\"/><text x=\"62\" y=\"38\" text-anchor=\"middle\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"35\" fill=\"#b8322a\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"62\" y=\"64\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#3a3030\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">310 550 9437</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.57,
+"a1": 6.28,
+"y0": 2.14,
+"y1": 2.4,
+"p": 0.29,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 26\"><rect width=\"71\" height=\"26\" fill=\"#10301a\"/><rect x=\"1.5\" y=\"1.5\" width=\"68\" height=\"23\" rx=\"2\" fill=\"none\" stroke=\"#1f8a3c\" stroke-width=\"1\"/><text x=\"35.5\" y=\"18\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#4cff6a\" stroke=\"#4cff6a\" stroke-width=\"0.4\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Wheels Cafe</text></svg>"
+}
+]
+}

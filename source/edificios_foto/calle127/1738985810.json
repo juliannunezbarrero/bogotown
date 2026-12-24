@@ -1,0 +1,104 @@
+{
+"ancho": 13.0,
+"fondo": 25.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-2033.31,
+-2674.73
+],
+"derecha": [
+-0.95329,
+0.30207
+],
+"fondo": [
+0.30207,
+0.95329
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 5.6,
+"y0": 4.52,
+"y1": 5.47,
+"p": -0.37,
+"reemplaza": [
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 555 95\"><rect width=\"555\" height=\"95\" fill=\"#1f5c9e\"/><path d=\"M340 95L430 0H555V95Z\" fill=\"#2a69ad\"/><rect width=\"122\" height=\"95\" fill=\"#dba584\"/><text x=\"26\" y=\"73\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"68\" fill=\"#f4e08a\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">Oil</text><text x=\"125\" y=\"73\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"68\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">Filter's</text><text x=\"347\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#e8eef6\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">Más Kilómetros</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 10.7,
+"y0": 4.55,
+"y1": 5.45,
+"p": -0.37,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 90\"><rect width=\"460\" height=\"90\" fill=\"#1f5c9e\"/><text x=\"10\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#eee07a\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">EXPERTOS</text><text x=\"10\" y=\"78\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#ffffff\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">EN SERVICIO</text><g fill=\"none\" stroke=\"#dce9f7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"246\" cy=\"66\" r=\"8\"/><circle cx=\"281\" cy=\"66\" r=\"8\"/><path d=\"M246 66L256 53H271L281 66M256 53L262 66H270L274 48M269 46H277M246 50H258\"/><path d=\"M302 68H298V56L309 52L318 42H341L352 53L366 57V68H360M316 68H346M318 53H350M331 42V53\"/><circle cx=\"309\" cy=\"68\" r=\"6\"/><circle cx=\"353\" cy=\"68\" r=\"6\"/><path d=\"M382 68H378V28H427V68H398M427 38H441L452 53V68H448M432 68H427M432 43H439L446 53H432Z\"/><circle cx=\"390\" cy=\"69\" r=\"7\"/><circle cx=\"440\" cy=\"69\" r=\"7\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 12.85,
+"y0": 4.55,
+"y1": 5.45,
+"p": -0.37,
+"reemplaza": [
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 90\"><rect width=\"210\" height=\"90\" fill=\"#1f5c9e\"/><text x=\"6\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#c6dcf3\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Mobil</text><path d=\"M122 20V72\" stroke=\"#c6dcf3\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#c6dcf3\" stroke-width=\"5\"><ellipse cx=\"165\" cy=\"36\" rx=\"20\" ry=\"15\"/><path d=\"M147 41C158 27 171 47 183 31\"/></g><text x=\"133\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#c6dcf3\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">NEXEN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 12.45,
+"y0": 3.62,
+"y1": 4.02,
+"p": -0.06,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 40\"><rect width=\"460\" height=\"40\" fill=\"#24407c\"/><rect width=\"72\" height=\"40\" fill=\"#d9502f\"/><text x=\"18\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#f0d773\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Oil</text><text x=\"75\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#ffffff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Filter's</text><text x=\"218\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Motos</text><g fill=\"none\" stroke=\"#c8d8ee\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"364\" y=\"4\" width=\"76\" height=\"32\" rx=\"16\"/><circle cx=\"385\" cy=\"25\" r=\"6\"/><circle cx=\"419\" cy=\"25\" r=\"6\"/><path d=\"M385 25L394 16H409L419 25M394 16L400 25H407L412 11H406M384 14H396\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 12.45,
+"y0": 0.04,
+"y1": 3.58,
+"p": -0.06,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 354\"><rect width=\"460\" height=\"354\" fill=\"#d6d7da\"/><path d=\"M315 0H460V70L380 48L290 62Z\" fill=\"#b9c9d3\"/><path d=\"M285 66Q370 20 460 34V90H275Z\" fill=\"#76905b\"/><path d=\"M280 85H460V310H215Z\" fill=\"#a9abb0\"/><path d=\"M0 117H262L207 354H0Z\" fill=\"#65356f\"/><path d=\"M0 260L120 354H0Z\" fill=\"#7b4685\"/><path d=\"M290 205H400L385 300H270Z\" fill=\"#77777c\"/><path d=\"M335 205H350L370 300H350L342 240L330 300H312Z\" fill=\"#c9b98c\"/><path d=\"M300 72Q275 75 275 138Q275 202 300 205L430 198Q455 192 455 134Q455 72 430 68Z\" fill=\"#4b4c51\"/><g fill=\"none\" stroke=\"#8b8c91\" stroke-width=\"4\"><path d=\"M312 74Q290 138 312 203M338 73Q317 138 338 202M365 72Q344 138 365 201M392 71Q371 136 392 199\"/></g><ellipse cx=\"430\" cy=\"133\" rx=\"24\" ry=\"62\" fill=\"#35363b\"/><ellipse cx=\"432\" cy=\"133\" rx=\"14\" ry=\"42\" fill=\"#a5a7ac\"/><g font-family=\"Arial\" font-weight=\"bold\" lengthAdjust=\"spacingAndGlyphs\"><text x=\"35\" y=\"76\" font-size=\"32\" fill=\"#4b3b55\" textLength=\"225\">NEXEN TIRE</text><text x=\"35\" y=\"99\" font-size=\"17\" fill=\"#55505c\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">POR LA COMPRA DE 4 LLANTAS</text></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#ffffff\"><text x=\"35\" y=\"153\" font-size=\"44\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">GRATIS</text><text x=\"35\" y=\"184\" font-size=\"34\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">MONTAJE</text><text x=\"35\" y=\"211\" font-size=\"27\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">Y BALANCEO</text></g><path d=\"M225 310H460V354H207Z\" fill=\"#24407c\"/><rect x=\"232\" y=\"317\" width=\"27\" height=\"22\" fill=\"#d9502f\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"234\" y=\"335\" font-size=\"18\" fill=\"#f0d773\" textLength=\"24\">Oil</text><text x=\"261\" y=\"335\" font-size=\"18\" fill=\"#fff\" textLength=\"56\">Filter's</text><text x=\"328\" y=\"347\" font-size=\"12\" fill=\"#f0e6c0\" textLength=\"122\">www.oilfilters.com.co</text></g><g fill=\"#fff\"><circle cx=\"350\" cy=\"325\" r=\"5\"/><circle cx=\"370\" cy=\"325\" r=\"5\"/><circle cx=\"390\" cy=\"325\" r=\"5\"/><circle cx=\"410\" cy=\"325\" r=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 7.1,
+"y0": 2.8,
+"y1": 3.9,
+"p": 5.94,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 110\"><rect width=\"370\" height=\"110\" fill=\"#2b1c30\"/><path d=\"M250 0H370V110H190Z\" fill=\"#3b2342\"/><text x=\"60\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#e2dfe4\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">NEXEN TIRE</text></svg>"
+}
+]
+}

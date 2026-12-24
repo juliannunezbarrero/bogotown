@@ -1,0 +1,278 @@
+{
+ "predio": "Instituto Clara Fey",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 59 Sur: fotos de calle de ene-2025.",
+ "dentro": [
+  -9887.3,
+  12542.7
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -10087.2,
+     12514.4
+    ],
+    [
+     -10042.8,
+     12586.0
+    ]
+   ],
+   "nombre": "Calle 59 Sur, norte",
+   "grafiti": true,
+   "color": "#c2a477",
+   "alto": 2.9,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -10042.8,
+     12586.0
+    ],
+    [
+     -10032.6,
+     12602.5
+    ],
+    [
+     -10023.7,
+     12618.1
+    ]
+   ],
+   "nombre": "Calle 59 Sur",
+   "color": "#c2a477",
+   "alto": 2.9,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -10023.7,
+     12618.1
+    ],
+    [
+     -10003.8,
+     12654.0
+    ]
+   ],
+   "nombre": "Calle 59 Sur, sur",
+   "grafiti": true,
+   "color": "#c2a477",
+   "alto": 2.9,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -10003.8,
+     12654.0
+    ],
+    [
+     -9928.6,
+     12686.3
+    ],
+    [
+     -9906.4,
+     12688.6
+    ]
+   ],
+   "nombre": "Avenida Calle 59 Sur",
+   "grafiti": true,
+   "color": "#c2a477",
+   "alto": 2.9,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -9929.9,
+     12382.9
+    ],
+    [
+     -9932.7,
+     12377.1
+    ],
+    [
+     -9943.5,
+     12381.4
+    ],
+    [
+     -10004.9,
+     12455.0
+    ]
+   ],
+   "nombre": "Carrera 84B Bis",
+   "color": "#a9674c",
+   "alto": 2.6,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -10004.9,
+     12455.0
+    ],
+    [
+     -9972.9,
+     12500.1
+    ],
+    [
+     -10014.7,
+     12511.9
+    ],
+    [
+     -10030.2,
+     12486.1
+    ],
+    [
+     -10087.2,
+     12514.4
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -9906.4,
+     12688.6
+    ],
+    [
+     -9875.2,
+     12670.0
+    ],
+    [
+     -9842.6,
+     12659.3
+    ],
+    [
+     -9816.1,
+     12653.4
+    ],
+    [
+     -9792.8,
+     12635.6
+    ],
+    [
+     -9788.0,
+     12618.1
+    ],
+    [
+     -9753.2,
+     12588.5
+    ],
+    [
+     -9726.2,
+     12547.7
+    ]
+   ],
+   "nombre": "costado del río",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -9726.2,
+     12547.7
+    ],
+    [
+     -9737.6,
+     12523.1
+    ],
+    [
+     -9749.0,
+     12507.7
+    ],
+    [
+     -9769.4,
+     12493.9
+    ],
+    [
+     -9790.7,
+     12504.1
+    ],
+    [
+     -9798.2,
+     12493.5
+    ]
+   ],
+   "nombre": "Carrera 82",
+   "color": "#a9674c",
+   "alto": 2.6,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -9798.2,
+     12493.5
+    ],
+    [
+     -9817.0,
+     12499.7
+    ],
+    [
+     -9839.7,
+     12501.3
+    ],
+    [
+     -9856.6,
+     12561.8
+    ],
+    [
+     -9897.8,
+     12553.6
+    ],
+    [
+     -9945.4,
+     12543.3
+    ],
+    [
+     -9936.1,
+     12481.7
+    ],
+    [
+     -9917.2,
+     12485.9
+    ],
+    [
+     -9914.2,
+     12449.9
+    ],
+    [
+     -9929.9,
+     12382.9
+    ]
+   ],
+   "nombre": "costado del colegio vecino",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -10033.3,
+   "z": 12601.3,
+   "ancho": 5.5,
+   "color": "#4d2328",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#c2a477",
+   "alto": 2.7
+  }
+ ]
+}

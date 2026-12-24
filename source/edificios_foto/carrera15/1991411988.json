@@ -1,0 +1,58 @@
+{
+"ancho": 12.0,
+"fondo": 24.4,
+"pisos": 4,
+"marco": {
+"origen": [
+88.5,
+726.0
+],
+"derecha": [
+-0.02552,
+-0.99967
+],
+"fondo": [
+-0.99967,
+0.02552
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 3.55,
+"y0": 2.65,
+"y1": 3.5,
+"p": -0.15,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 85\"><rect width=\"350\" height=\"85\" fill=\"#1c2a47\"/><text x=\"175\" y=\"42\" font-family=\"Georgia, serif\" font-size=\"34\" fill=\"#d9d3c8\" text-anchor=\"middle\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">BROWS &amp; LASHES</text><text x=\"175\" y=\"63\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#b9b5ae\" text-anchor=\"middle\" textLength=\"104\" lengthAdjust=\"spacing\">BEAUTY BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 7.85,
+"y0": 2.75,
+"y1": 3.5,
+"p": -0.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 75\"><rect width=\"425\" height=\"75\" fill=\"#15161a\"/><text x=\"46\" y=\"52\" font-family=\"Brush Script MT, cursive\" font-size=\"52\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f4f4f2\" stroke=\"#f4f4f2\" stroke-width=\"1.6\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">TuPatineta</text><text x=\"246\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"29\" font-weight=\"bold\" fill=\"#f4f4f2\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">.com</text><rect x=\"346\" y=\"0\" width=\"2\" height=\"75\" fill=\"#3a3b40\"/><path d=\"M356 29H394V20L416 34L394 48V39H356Z\" fill=\"#f4f4f2\"/><path d=\"M362 34H398\" stroke=\"#15161a\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 11.95,
+"y0": 2.75,
+"y1": 3.45,
+"p": -0.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 70\"><rect width=\"345\" height=\"70\" fill=\"#eeedea\"/><g fill=\"none\" stroke=\"#c92a2c\" stroke-width=\"8\" stroke-linejoin=\"round\"><path d=\"M80 53V21L102 42L124 21V53\"/><path d=\"M143 17V53\"/><path d=\"M162 53V21L200 49V17\"/><path d=\"M258 21H229Q219 21 219 31V39Q219 49 229 49H258\"/><path d=\"M277 53V31Q277 21 287 21H307Q317 21 317 31V53\"/><path d=\"M277 45H289M305 45H317\"/></g></svg>"
+}
+]
+}

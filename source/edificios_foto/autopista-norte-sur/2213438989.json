@@ -1,0 +1,56 @@
+{
+"ancho": 7.6,
+"fondo": 14.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-3441.1,
+-8294.6
+],
+"derecha": [
+-0.16665,
+-0.98602
+],
+"fondo": [
+-0.98602,
+0.16665
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 7.15,
+"y0": 5.25,
+"y1": 7.0,
+"p": 0.3,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 565 175\"><rect width=\"565\" height=\"175\" fill=\"#234f93\"/><rect y=\"0\" width=\"565\" height=\"5\" fill=\"#2f7fe0\"/><rect y=\"170\" width=\"565\" height=\"5\" fill=\"#2f7fe0\"/><text x=\"20\" y=\"105\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"92\" fill=\"#f4f6f8\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">Servifitness</text><text x=\"215\" y=\"150\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"32\" fill=\"#f4f6f8\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\">www.servifitness.online</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.5,
+"y0": 2.72,
+"y1": 3.28,
+"p": 0.18,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 56\"><rect width=\"160\" height=\"56\" fill=\"#173a70\"/><text x=\"80\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"48\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">GYM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 6.6,
+"y0": 2.75,
+"y1": 3.4,
+"p": 0.18,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 65\"><rect width=\"160\" height=\"65\" fill=\"#a9d23c\"/><rect x=\"14\" y=\"13\" width=\"132\" height=\"13\" fill=\"#3f6b2a\" opacity=\"0.75\"/><rect x=\"26\" y=\"34\" width=\"108\" height=\"7\" fill=\"#3f6b2a\" opacity=\"0.6\"/><rect x=\"38\" y=\"48\" width=\"84\" height=\"6\" fill=\"#3f6b2a\" opacity=\"0.6\"/></svg>"
+}
+]
+}

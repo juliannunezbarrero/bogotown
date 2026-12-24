@@ -1,0 +1,45 @@
+{
+"ancho": 16.7,
+"fondo": 33.4,
+"pisos": 8,
+"marco": {
+"origen": [
+622.22,
+234.75
+],
+"derecha": [
+-0.00346,
+-0.99999
+],
+"fondo": [
+-0.99999,
+0.00346
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 14.3,
+"y0": 3.3,
+"y1": 4.1,
+"p": 0.92,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1030 80\"><rect width=\"1030\" height=\"80\" fill=\"#14294d\"/><path d=\"M710 80L775 0H1030V80Z\" fill=\"#2f78d0\"/><g><path d=\"M238 8L274 40L238 72L202 40Z\" fill=\"#2f86e6\"/><path d=\"M238 26L254 40L238 54L222 40Z\" fill=\"#14294d\"/><path d=\"M218 26L238 43M258 54L238 37\" stroke=\"#14294d\" stroke-width=\"4\" fill=\"none\"/><path d=\"M238 32L247 40L238 48L229 40Z\" fill=\"#5aa6f5\"/></g><text x=\"288\" y=\"55\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\">Banco de Occidente</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.4,
+"a1": 7.2,
+"y0": 3.38,
+"y1": 4.02,
+"p": 15.86,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 64\"><rect width=\"380\" height=\"64\" fill=\"#2f78d0\"/></svg>"
+}
+]
+}

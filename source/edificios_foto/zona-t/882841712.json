@@ -1,0 +1,57 @@
+{
+"ancho": 9.2,
+"fondo": 15.6,
+"pisos": 2,
+"marco": {
+"origen": [
+335.49,
+1328.14
+],
+"derecha": [
+0.09885,
+-0.9951
+],
+"fondo": [
+-0.9951,
+-0.09885
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.88,
+"a1": 5.14,
+"y0": 2.18,
+"y1": 2.46,
+"p": 0.55,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26 28\"><path d=\"M7.5 0.5H18.5L25.5 7.5V20.5L18.5 27.5H7.5L0.5 20.5V7.5Z\" fill=\"#111111\"/><path d=\"M8 1.9H18L24.2 8.1V19.9L18 26.1H8L1.8 19.9V8.1Z\" fill=\"none\" stroke=\"#e9dfc0\" stroke-width=\"0.6\"/><circle cx=\"8.6\" cy=\"14\" r=\"3.6\" fill=\"none\" stroke=\"#e9dfc0\" stroke-width=\"2\"/><path d=\"M14.6 5.5L12 18.2\" stroke=\"#e9dfc0\" stroke-width=\"2\" fill=\"none\"/><path d=\"M21.6 10.6H17.8C15.4 10.6 15.4 13.8 17.8 13.8H19.2C21.8 13.8 21.8 17.4 19.2 17.4H15\" fill=\"none\" stroke=\"#e9dfc0\" stroke-width=\"2\"/><rect x=\"7\" y=\"21.2\" width=\"12\" height=\"1.2\" fill=\"#e9dfc0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.72,
+"a1": 5.36,
+"y0": 2.71,
+"y1": 3.03,
+"p": 0.36,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 32\"><rect width=\"64\" height=\"32\" fill=\"#dcc25c\"/><text x=\"3\" y=\"11.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"9\" fill=\"#2a2212\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CERCA ELECTRICA</text><path d=\"M4 24L12 18L11 21.5L20 16.5L14 23L18 22.5L8 29L11 24.5Z\" fill=\"#b8923a\"/><text x=\"27\" y=\"21\" font-family=\"Arial\" font-weight=\"700\" font-size=\"4.5\" fill=\"#2a2212\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">Instalación y Mantenimiento</text><rect x=\"30\" y=\"24.5\" width=\"28\" height=\"2.4\" fill=\"#2a2212\" opacity=\"0.8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.52,
+"a1": 5.8,
+"y0": 2.68,
+"y1": 2.83,
+"p": 0.39,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 15\"><rect width=\"28\" height=\"15\" fill=\"#e8ebec\"/><rect x=\"0.8\" y=\"0.8\" width=\"26.4\" height=\"13.4\" fill=\"none\" stroke=\"#1c2a48\" stroke-width=\"0.5\"/><text x=\"3\" y=\"11.3\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"10.5\" fill=\"#1c2a48\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">79-63</text></svg>"
+}
+]
+}

@@ -1,0 +1,37 @@
+{
+"ancho": 19.1,
+"fondo": 34.4,
+"pisos": 4,
+"marco": {
+"origen": [
+111.4,
+206.9
+],
+"derecha": [
+0.00526,
+0.99999
+],
+"fondo": [
+0.99999,
+-0.00526
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 18.2,
+"y0": 3.3,
+"y1": 4.4,
+"p": -0.27,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 110\"><rect width=\"850\" height=\"110\" fill=\"#e8642a\"/><path fill-rule=\"evenodd\" fill=\"#f7c81e\" stroke=\"#5a2a18\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M358 11C378 9 393 24 392 46C392 57 388 67 381 74C388 80 397 83 408 81C402 93 384 97 367 84C341 88 322 72 322 49C322 28 337 12 358 11ZM357 29C347 30 341 38 341 49C341 60 348 68 357 67C367 66 373 57 373 46C373 36 367 28 357 29Z\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"396\" y=\"62\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3b2a2a\" stroke=\"#3b2a2a\">B</text><text x=\"430\" y=\"62\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c4215c\" stroke=\"#c4215c\">A</text><text x=\"467\" y=\"62\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5b2d7a\" stroke=\"#5b2d7a\">N</text><text x=\"502\" y=\"62\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5f9e35\" stroke=\"#5f9e35\">O</text></g><text x=\"438\" y=\"84\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-style=\"italic\" font-size=\"18\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Sándwich</text></svg>"
+}
+]
+}

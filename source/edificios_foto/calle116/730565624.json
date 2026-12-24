@@ -1,0 +1,45 @@
+{
+"ancho": 21.3,
+"fondo": 18.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-470.08,
+-2287.57
+],
+"derecha": [
+-0.95423,
+0.29909
+],
+"fondo": [
+0.29909,
+0.95423
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.3,
+"a1": 8.2,
+"y0": 2.98,
+"y1": 3.78,
+"p": 0.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 80\"><rect width=\"490\" height=\"80\" fill=\"#1c3f9c\"/><text x=\"15\" y=\"67\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"76\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">CHALLENGER</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.7,
+"a1": 12.0,
+"y0": 3.12,
+"y1": 3.5,
+"p": 0.2,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 38\"><rect width=\"330\" height=\"38\" fill=\"#1c3f9c\"/><text x=\"8\" y=\"26\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#ffffff\" textLength=\"314\" lengthAdjust=\"spacingAndGlyphs\">Electrodomésticos para el Hogar</text></svg>"
+}
+]
+}

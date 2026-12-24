@@ -1,0 +1,33 @@
+{
+"ancho": 19.2,
+"fondo": 13.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-1393.62,
+-1381.56
+],
+"derecha": [
+0.30516,
+0.9523
+],
+"fondo": [
+0.9523,
+-0.30516
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 10.5,
+"a1": 12.3,
+"y0": 2.78,
+"y1": 3.6,
+"p": 0.36,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 82\"><rect width=\"180\" height=\"82\" fill=\"#4b3f8c\"/><text x=\"12\" y=\"34\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"27\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">BiomediZIN</text><path d=\"M146 11 A15 15 0 1 1 139 34 A11.5 11.5 0 1 0 146 11 Z\" fill=\"#ffffff\"/><circle cx=\"148\" cy=\"25\" r=\"5\" fill=\"#ffffff\"/><text x=\"30\" y=\"46\" font-family=\"Arial, sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"82\" lengthAdjust=\"spacing\">PHARMA</text><g fill=\"#e4e0f4\"><rect x=\"34\" y=\"57\" width=\"36\" height=\"4\"/><rect x=\"73\" y=\"57\" width=\"9\" height=\"4\"/><rect x=\"85\" y=\"57\" width=\"30\" height=\"4\"/><rect x=\"118\" y=\"57\" width=\"28\" height=\"4\"/><rect x=\"62\" y=\"67\" width=\"13\" height=\"4\"/><rect x=\"79\" y=\"67\" width=\"38\" height=\"4\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 19.0,
+"fondo": 24.0,
+"pisos": 11,
+"marco": {
+"origen": [
+-739.0,
+-283.6
+],
+"derecha": [
+0.30372,
+0.95276
+],
+"fondo": [
+0.95276,
+-0.30372
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.22,
+"a1": 2.22,
+"y0": 0.9,
+"y1": 3.75,
+"p": 0.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 285\"><rect width=\"200\" height=\"285\" fill=\"#e4e4e1\"/><circle cx=\"104\" cy=\"92\" r=\"46\" fill=\"#e0692c\"/><path d=\"M58 92 A46 46 0 0 1 104 46 C84 58 78 76 84 94 C74 88 66 88 58 92 Z\" fill=\"#f08a3c\"/><path d=\"M56 100 C76 88 92 96 100 112 C106 124 104 134 98 142 C94 122 80 108 56 100 Z\" fill=\"#e4e4e1\"/><path d=\"M100 112 C104 94 120 84 151 86 C132 94 116 106 106 128 Z\" fill=\"#e4e4e1\"/><circle cx=\"103\" cy=\"76\" r=\"12\" fill=\"#e4e4e1\"/><text x=\"100\" y=\"203\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"35\" fill=\"#d9632a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"42\">P</tspan>OSITIVA</text><text x=\"100\" y=\"221\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"10\" fill=\"#77736e\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">COMPAÑÍA DE SEGUROS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.72,
+"a1": 5.08,
+"y0": 3.64,
+"y1": 3.96,
+"p": 0.98,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 236 32\"><rect width=\"236\" height=\"32\" fill=\"#1c1a18\"/><rect x=\"1\" y=\"1\" width=\"50\" height=\"30\" fill=\"#d9532c\"/><path d=\"M14 6 V20 M8 15 L14 22 L20 15\" fill=\"none\" stroke=\"#f3ece4\" stroke-width=\"3.5\"/><path d=\"M7 26 H21\" stroke=\"#f3ece4\" stroke-width=\"2.5\"/><circle cx=\"38\" cy=\"9\" r=\"3.5\" fill=\"#f3ece4\"/><path d=\"M32 14 H44 V21 H41 V28 H35 V21 H32 Z\" fill=\"#f3ece4\"/><text x=\"57\" y=\"19\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#f0a030\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Visitantes</text><text x=\"165\" y=\"29\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"9\" fill=\"#e9d9b8\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Entrada</text><rect x=\"171\" y=\"1\" width=\"64\" height=\"30\" fill=\"#d9532c\"/><g fill=\"#f3ece4\" stroke=\"#b8281e\" stroke-width=\"2.5\"><circle cx=\"187\" cy=\"16\" r=\"11\"/><circle cx=\"218\" cy=\"16\" r=\"11\"/></g><path d=\"M180 17 H194 M213 21 V13 H222 V21\" fill=\"none\" stroke=\"#2a2220\" stroke-width=\"3\"/><path d=\"M179.500 8.500 L194.500 23.500 M210.500 8.500 L225.500 23.500\" stroke=\"#b8281e\" stroke-width=\"2.5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,38 @@
+{
+"ancho": 12.1,
+"fondo": 26.6,
+"pisos": 5,
+"marco": {
+"origen": [
+523.36,
+1273.09
+],
+"derecha": [
+0.09392,
+-0.99558
+],
+"fondo": [
+-0.99558,
+-0.09392
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 5.85,
+"y0": 3.75,
+"y1": 6.25,
+"p": 0.38,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 250\"><rect width=\"560\" height=\"250\" fill=\"#1c2f78\"/><path d=\"M48 46V142\" stroke=\"#e8ecff\" stroke-width=\"7\" stroke-dasharray=\"5 3\" fill=\"none\"/><text x=\"62\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"136\" fill=\"#ffffff\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">ESEIT</text><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"23\" fill=\"#e8ecff\"><text x=\"386\" y=\"63\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Escuela Superior</text><text x=\"386\" y=\"89\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">de Empresa,</text><text x=\"386\" y=\"115\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Ingeniería y</text><text x=\"386\" y=\"141\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Tecnología</text></g><text x=\"150\" y=\"221\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">www.eseit.edu.co</text></svg>"
+}
+]
+}

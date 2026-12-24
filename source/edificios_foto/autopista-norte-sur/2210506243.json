@@ -1,0 +1,57 @@
+{
+"ancho": 3.6,
+"fondo": 12.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-4877.0,
+-12749.7
+],
+"derecha": [
+-0.3089,
+-0.95109
+],
+"fondo": [
+-0.95109,
+0.3089
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.7,
+"a1": 4.2,
+"y0": 3.1,
+"y1": 3.8,
+"p": 3.56,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#c3262e\"/><text x=\"175\" y=\"52\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"48\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Star Mart</text></svg>"
+},
+{
+"cara": "der",
+"a0": 4.75,
+"a1": 5.55,
+"y0": 3.05,
+"y1": 3.85,
+"p": 3.56,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#c3262e\"/><circle cx=\"40\" cy=\"40\" r=\"38\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"40\" r=\"35.5\" fill=\"#d5202c\"/><path d=\"M40 6L47.6 29.5L72.3 29.5L52.4 44L60 67.5L40 53L20 67.5L27.6 44L7.7 29.5L32.4 29.5Z\" fill=\"#ffffff\"/><path d=\"M29 32H51V37H42.7V50H37.3V37H29Z\" fill=\"#d5202c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 3.45,
+"y0": 3.2,
+"y1": 3.65,
+"p": -0.2,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 45\"><rect width=\"105\" height=\"45\" fill=\"#c3262e\"/><text x=\"52.5\" y=\"29\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"18\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Star Mart</text></svg>"
+}
+]
+}

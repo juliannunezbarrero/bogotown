@@ -1,0 +1,45 @@
+{
+"ancho": 24.9,
+"fondo": 24.4,
+"pisos": 11,
+"marco": {
+"origen": [
+297.83,
+85.96
+],
+"derecha": [
+0.99955,
+0.02999
+],
+"fondo": [
+0.02999,
+-0.99955
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.0,
+"y0": 1.85,
+"y1": 2.45,
+"p": 1.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 60\"><g fill=\"#18110f\"><path d=\"M22 50 C8 44 3 31 9 19 C12 26 16 29 20 31 C17 21 20 11 28 5 C29 14 32 20 31 29 C35 24 39 21 45 20 C46 33 38 45 26 50 Z\"/><path d=\"M22 48 L26 48 L28 57 L23 57 Z\"/><text x=\"52\" y=\"43\" font-family=\"'Brush Script MT', cursive\" font-size=\"40\" font-style=\"italic\" font-weight=\"bold\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">El Cangual</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.8,
+"a1": 15.2,
+"y0": 2.95,
+"y1": 3.3,
+"p": 0.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 35\"><text x=\"70\" y=\"29\" text-anchor=\"middle\" font-family=\"'Arial Black', Arial, sans-serif\" font-size=\"32\" font-weight=\"900\" fill=\"#1d1512\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">42-39</text></svg>"
+}
+]
+}

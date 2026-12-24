@@ -1,0 +1,46 @@
+{
+"ancho": 9.1,
+"fondo": 15.1,
+"pisos": 2,
+"marco": {
+"origen": [
+285.16,
+1322.21
+],
+"derecha": [
+0.09293,
+-0.99567
+],
+"fondo": [
+-0.99567,
+-0.09293
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.03,
+"a1": 4.47,
+"y0": 2.34,
+"y1": 2.6,
+"p": -0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 144 26\"><rect width=\"144\" height=\"26\" fill=\"#6b3524\"/><rect x=\"1\" y=\"1\" width=\"142\" height=\"24\" fill=\"none\" stroke=\"#3f1e15\" stroke-width=\"1.5\"/><path d=\"M4 4L13 13L4 22ZM22 4L13 13L22 22Z\" fill=\"#e9d9b8\"/><path d=\"M7 4H19L13 10ZM7 22H19L13 16Z\" fill=\"#b5562f\"/><path d=\"M122 4L131 13L122 22ZM140 4L131 13L140 22Z\" fill=\"#e9d9b8\"/><path d=\"M125 4H137L131 10ZM125 22H137L131 16Z\" fill=\"#b5562f\"/><text x=\"72\" y=\"17.7\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#e9d9b8\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 0.33,
+"y0": 1.62,
+"y1": 2.33,
+"p": -1.49,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 71\"><rect width=\"28\" height=\"71\" fill=\"#1d1e20\"/><text x=\"14\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"38\" fill=\"#f2f2ee\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">5</text><text x=\"14\" y=\"66\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"38\" fill=\"#f2f2ee\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">9</text></svg>"
+}
+]
+}

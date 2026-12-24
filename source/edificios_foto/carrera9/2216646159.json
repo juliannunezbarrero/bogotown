@@ -1,0 +1,45 @@
+{
+"ancho": 6.0,
+"fondo": 12.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-1290.0,
+-7486.3
+],
+"derecha": [
+-0.27052,
+-0.96272
+],
+"fondo": [
+-0.96272,
+0.27052
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.18,
+"a1": 5.67,
+"y0": 2.39,
+"y1": 2.71,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 249 32\"><rect width=\"249\" height=\"32\" fill=\"#151515\"/><text x=\"10\" y=\"24.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#e6b63c\" textLength=\"229\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES PARA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 3.5,
+"y0": 3.02,
+"y1": 3.48,
+"p": -0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 46\"><rect width=\"230\" height=\"46\" fill=\"#e0a42c\"/><text x=\"8\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"39\" fill=\"#2a2118\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES</text></svg>"
+}
+]
+}

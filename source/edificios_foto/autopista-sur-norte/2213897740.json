@@ -1,0 +1,44 @@
+{
+"ancho": 9.9,
+"fondo": 23.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3003.0,
+-7354.6
+],
+"derecha": [
+0.27125,
+0.96251
+],
+"fondo": [
+0.96251,
+-0.27125
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.2,
+"y0": 3.18,
+"y1": 4.25,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 510 107'><rect width='510' height='107' fill='#e6e8e2'/><circle cx='53' cy='53' r='44' fill='none' stroke='#5fa79a' stroke-width='6'/><path d='M53 9A44 44 0 0 1 97 53' fill='none' stroke='#8dbb8a' stroke-width='6'/><path d='M53 35C43 25 27 30 28 46C29 57 34 62 36 74C38 86 45 85 46 74C47 64 59 64 60 74C61 85 68 86 70 74C72 62 77 57 78 46C79 30 63 25 53 35Z' fill='#f4f6f2' stroke='#4b9a9c' stroke-width='5' stroke-linejoin='round'/><path d='M40 48Q53 60 67 47' fill='none' stroke='#7fb588' stroke-width='4' stroke-linecap='round'/><text x='115' y='57' font-family='Verdana,Arial' font-weight='bold' font-size='45' fill='#4b8f76' textLength='385' lengthAdjust='spacingAndGlyphs'>Dra. Sofía Alegría</text><text x='117' y='90' font-family='Arial' font-weight='bold' font-size='23' fill='#3f8a92' textLength='381' lengthAdjust='spacingAndGlyphs'>Clínica Odontológica Especializada</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 9.6,
+"y0": 0.1,
+"y1": 2.9,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 280'><rect width='360' height='280' fill='#87929a'/><path d='M0 280V120C5 50 55 5 115 12C160 18 172 55 205 78C250 108 268 170 248 280Z' fill='#bd7f86' stroke='#33272d' stroke-width='6'/><path d='M25 95C45 40 105 25 130 58C150 90 110 112 78 104C52 98 45 125 65 145C105 178 175 130 210 172C230 198 215 245 195 280' fill='none' stroke='#33272d' stroke-width='7' stroke-linecap='round'/><path d='M12 190C50 160 110 185 130 215C145 238 135 262 125 280M35 280C35 245 65 222 100 232' fill='none' stroke='#33272d' stroke-width='6' stroke-linecap='round'/><path d='M50 75C70 50 105 48 116 68C105 88 75 86 50 75Z' fill='#d9a3a5'/><path d='M150 160C185 158 202 185 195 220' fill='none' stroke='#dba9aa' stroke-width='9' stroke-linecap='round'/><g fill='none' stroke='#46677f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M265 60L285 35L300 65L320 32L342 62M270 95C290 75 305 115 330 88M275 135L300 115V155L335 125M280 180C300 160 315 205 342 172M280 220L305 200L315 235L342 210M275 255H340'/></g><path d='M0 20H360M0 40H360M0 60H360M0 80H360M0 100H360M0 120H360M0 140H360M0 160H360M0 180H360M0 200H360M0 220H360M0 240H360M0 260H360' stroke='#4b4f55' stroke-width='1.5' opacity='.4'/></svg>"
+}
+]
+}

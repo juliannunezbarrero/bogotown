@@ -1,0 +1,141 @@
+{
+ "predio": "Instituto Técnico Industrial Centro Don Bosco",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Calle 26 y Diagonal 44: fotos de calle de mar-2019 y mar-2025.",
+ "dentro": [
+  -4559.4,
+  4151.0
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4822.5,
+     4231.2
+    ],
+    [
+     -4806.8,
+     4252.1
+    ],
+    [
+     -4659.4,
+     4335.5
+    ]
+   ],
+   "nombre": "Avenida Calle 26",
+   "color": "#26282a",
+   "colorPoste": "#26282a",
+   "alto": 2.9,
+   "zocalo": "#a5583f",
+   "altoZocalo": 0.8,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4659.4,
+     4335.5
+    ],
+    [
+     -4417.7,
+     4374.6
+    ]
+   ],
+   "nombre": "Calle Diagonal 44",
+   "color": "#26282a",
+   "colorPoste": "#26282a",
+   "alto": 2.9,
+   "zocalo": "#a5583f",
+   "altoZocalo": 0.8,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4822.5,
+     4231.2
+    ],
+    [
+     -4752.2,
+     4044.9
+    ],
+    [
+     -4707.8,
+     4059.2
+    ],
+    [
+     -4654.2,
+     4076.8
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "polisombra",
+   "puntos": [
+    [
+     -4654.2,
+     4076.8
+    ],
+    [
+     -4620.6,
+     4018.2
+    ],
+    [
+     -4608.7,
+     4015.1
+    ],
+    [
+     -4513.9,
+     4045.2
+    ],
+    [
+     -4452.5,
+     4059.2
+    ],
+    [
+     -4403.0,
+     4065.4
+    ],
+    [
+     -4358.0,
+     4100.2
+    ],
+    [
+     -4371.3,
+     4141.8
+    ],
+    [
+     -4394.5,
+     4262.0
+    ],
+    [
+     -4407.4,
+     4334.5
+    ],
+    [
+     -4417.7,
+     4374.6
+    ]
+   ],
+   "nombre": "costado de la obra",
+   "color": "#2f7f86",
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4640.4,
+   "z": 4338.5,
+   "ancho": 7,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#b9b6ad"
+  }
+ ]
+}

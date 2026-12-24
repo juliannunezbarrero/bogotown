@@ -1,0 +1,44 @@
+{
+"ancho": 15.1,
+"fondo": 31.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-26.0,
+-1228.0
+],
+"derecha": [
+-0.31623,
+-0.94868
+],
+"fondo": [
+-0.94868,
+0.31623
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 14.6,
+"y0": 2.6,
+"y1": 3.45,
+"p": 0.41,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 85\"><rect width=\"410\" height=\"85\" fill=\"#151414\"/><rect x=\"0\" y=\"0\" width=\"86\" height=\"85\" fill=\"#dedbd4\"/><rect x=\"12\" y=\"6\" width=\"62\" height=\"50\" fill=\"#b9b4a8\"/><path d=\"M12 56V6H74V15C50 15 35 29 32 56Z\" fill=\"#f6f4ee\"/><path d=\"M32 56C35 29 50 15 74 15V22C55 23 44 35 42 56Z\" fill=\"#8f897c\"/><path d=\"M42 56C44 35 55 23 74 22V56Z\" fill=\"#cbc5b7\"/><text x=\"6\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f2ec\" stroke=\"#55514c\" stroke-width=\"1\">JOSEPP</text><text x=\"106\" y=\"62\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"58\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f5f3ec\" stroke=\"#f5f3ec\" stroke-width=\"2\">PELUQUERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.22,
+"a1": 10.44,
+"y0": 2.55,
+"y1": 3.35,
+"p": 0.41,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 22 80\"><circle cx=\"11\" cy=\"9\" r=\"8\" fill=\"#eceae4\"/><rect x=\"2\" y=\"16\" width=\"18\" height=\"6\" fill=\"#77736d\"/><rect x=\"4\" y=\"22\" width=\"14\" height=\"50\" fill=\"#f3f1ec\"/><path d=\"M4 32L18 22V29L4 39ZM4 54L18 44V51L4 61Z\" fill=\"#c8372d\"/><path d=\"M4 43L18 33V40L4 50ZM4 65L18 55V62L4 72Z\" fill=\"#2f5597\"/><rect x=\"2\" y=\"72\" width=\"18\" height=\"7\" fill=\"#77736d\"/></svg>"
+}
+]
+}

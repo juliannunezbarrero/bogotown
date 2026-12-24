@@ -1,0 +1,33 @@
+{
+"ancho": 13.0,
+"fondo": 15.9,
+"pisos": 5,
+"marco": {
+"origen": [
+190.1,
+1259.61
+],
+"derecha": [
+0.04483,
+-0.99899
+],
+"fondo": [
+-0.99899,
+-0.04483
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.4,
+"a1": 12.5,
+"y0": 3.08,
+"y1": 3.72,
+"p": 0.52,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 64\"><rect width=\"410\" height=\"64\" fill=\"#463833\"/><g fill=\"#e9e0cc\"><path d=\"M32 3L34.2 15H29.8ZM61 32L49 34.2V29.8ZM32 61L29.8 49H34.2ZM3 32L15 29.8V34.2Z\"/><path transform=\"rotate(22.5 32 32)\" d=\"M32 3L34.2 15H29.8ZM61 32L49 34.2V29.8ZM32 61L29.8 49H34.2ZM3 32L15 29.8V34.2Z\"/><path transform=\"rotate(45 32 32)\" d=\"M32 3L34.2 15H29.8ZM61 32L49 34.2V29.8ZM32 61L29.8 49H34.2ZM3 32L15 29.8V34.2Z\"/><path transform=\"rotate(67.5 32 32)\" d=\"M32 3L34.2 15H29.8ZM61 32L49 34.2V29.8ZM32 61L29.8 49H34.2ZM3 32L15 29.8V34.2Z\"/><circle cx=\"32\" cy=\"32\" r=\"14\"/></g><path d=\"M32 21A11 11 0 1 1 21 32A8 8 0 0 1 36 28A5 5 0 0 1 31 35\" fill=\"none\" stroke=\"#463833\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"72\" y=\"47\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#e9e0cc\"><tspan font-size=\"45\">A</tspan><tspan>TLANTIS </tspan><tspan font-size=\"45\">H</tspan><tspan>OME</tspan></text></svg>"
+}
+]
+}

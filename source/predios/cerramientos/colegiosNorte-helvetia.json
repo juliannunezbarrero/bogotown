@@ -1,0 +1,196 @@
+{
+ "predio": "Colegio Helvetia",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Boyacá: fotos de calle de mar-2025 y oct-2022. Calle 128: jun-2023 y mar-2025.",
+ "dentro": [
+  -4231.9,
+  -2459.7
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4196.7,
+     -2466.2
+    ],
+    [
+     -4147.6,
+     -2478.0
+    ],
+    [
+     -4153.4,
+     -2500.2
+    ],
+    [
+     -4132.5,
+     -2505.1
+    ],
+    [
+     -4136.5,
+     -2519.7
+    ],
+    [
+     -4074.2,
+     -2534.2
+    ]
+   ],
+   "nombre": "costado interno",
+   "color": "#e6e2d6",
+   "alto": 2.1,
+   "amplio": 2
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4274.0,
+     -2513.7
+    ],
+    [
+     -4280.6,
+     -2498.1
+    ],
+    [
+     -4274.1,
+     -2479.0
+    ],
+    [
+     -4275.8,
+     -2471.4
+    ],
+    [
+     -4281.4,
+     -2432.0
+    ],
+    [
+     -4279.0,
+     -2422.0
+    ],
+    [
+     -4273.3,
+     -2396.6
+    ]
+   ],
+   "nombre": "Avenida Boyacá",
+   "color": "#8d8d83",
+   "alto": 2.2,
+   "grafiti": true,
+   "amplio": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4273.3,
+     -2396.6
+    ],
+    [
+     -4266.9,
+     -2375.6
+    ],
+    [
+     -4261.7,
+     -2368.8
+    ],
+    [
+     -4253.3,
+     -2368.7
+    ]
+   ],
+   "nombre": "Avenida Boyacá, sur",
+   "color": "#8d8d83",
+   "alto": 2.2,
+   "grafiti": true,
+   "seto": {
+    "alto": 3.6,
+    "fondo": 1.4
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4200.1,
+     -2534.4
+    ],
+    [
+     -4187.5,
+     -2537.1
+    ],
+    [
+     -4066.0,
+     -2563.2
+    ]
+   ],
+   "nombre": "Calle 128",
+   "color": "#9a8f78",
+   "alto": 0.9,
+   "seto": {
+    "alto": 2.5,
+    "fondo": 1.2
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4274.0,
+     -2513.7
+    ],
+    [
+     -4271.0,
+     -2518.4
+    ],
+    [
+     -4200.1,
+     -2534.4
+    ]
+   ],
+   "nombre": "Calle 128, portería",
+   "color": "#dcc796",
+   "alto": 2.1,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4253.3,
+     -2368.7
+    ],
+    [
+     -4033.9,
+     -2415.8
+    ],
+    [
+     -4066.0,
+     -2563.2
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4212.8,
+   "z": -2531.6,
+   "ancho": 7.5,
+   "color": "#93452c",
+   "hojas": "batientes",
+   "colorPilar": "#d9b565"
+  },
+  {
+   "x": -4151.6,
+   "z": -2544.8,
+   "ancho": 6,
+   "color": "#93452c",
+   "hojas": "batientes",
+   "colorPilar": "#d9b565"
+  }
+ ]
+}

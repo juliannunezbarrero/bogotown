@@ -1,0 +1,48 @@
+{
+"ancho": 18.0,
+"fondo": 20.8,
+"pisos": 2,
+"marco": {
+"origen": [
+879.6,
+-349.4
+],
+"derecha": [
+1.0,
+-0.0
+],
+"fondo": [
+-0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 6.1,
+"y0": 2.62,
+"y1": 3.88,
+"p": -0.08,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 126\"><rect width=\"300\" height=\"126\" fill=\"#f6f6f6\"/><rect x=\"8\" y=\"9\" width=\"84\" height=\"20\" fill=\"#17192b\"/><path d=\"M13 20L20 13L27 20V25H13Z\" fill=\"#f6f6f6\"/><rect x=\"32\" y=\"16\" width=\"54\" height=\"6\" fill=\"#f6f6f6\"/><text x=\"100\" y=\"34\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#20264a\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><text x=\"10\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#c22a30\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Lote</text><text x=\"60\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#20264a\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">648m²</text><text x=\"10\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#c22a30\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Uso:</text><text x=\"60\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#20264a\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">Comercial, Vivienda</text><text x=\"42\" y=\"118\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#c8232b\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">317 573 7861</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 8.5,
+"y0": 0.5,
+"y1": 2.2,
+"p": 0.7,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 170\"><g fill=\"none\" stroke=\"#8f9096\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 24Q48 12 84 18L82 46Q62 44 44 50L45 70L76 66L75 92L46 95L48 120Q68 122 90 114L92 142Q54 158 18 148Q8 88 14 24Z\"/><path d=\"M184 28L178 60Q142 42 134 82Q134 122 184 106L188 138Q108 164 100 88Q104 10 184 28Z\"/><path d=\"M200 18L232 14L234 116L276 112L278 144L204 150Q196 84 200 18Z\"/><path d=\"M306 16L340 14Q362 76 374 144L342 148L336 118L312 120L304 150L272 104Q284 58 306 16Z\"/><path d=\"M322 56L314 92L332 90Z\"/><path d=\"M374 18Q458 2 460 58Q458 104 412 106L416 150L384 152Q376 86 374 18Z\"/><path d=\"M406 44Q430 38 430 58Q428 76 408 78Z\"/></g></svg>"
+}
+]
+}

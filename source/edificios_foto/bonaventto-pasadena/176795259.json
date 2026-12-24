@@ -1,0 +1,33 @@
+{
+"ancho": 6.0,
+"fondo": 16.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1703.17,
+-1107.67
+],
+"derecha": [
+-0.30871,
+-0.95116
+],
+"fondo": [
+-0.95116,
+0.30871
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.32,
+"a1": 1.93,
+"y0": 1.52,
+"y1": 2.18,
+"p": 0.95,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 161 66\"><rect width=\"161\" height=\"66\" fill=\"#b8202e\"/><path d=\"M112 0H161V54H96Q124 34 112 0Z\" fill=\"#a31826\"/><path d=\"M128 0H161V30Q138 24 128 0Z\" fill=\"#c93540\"/><g fill=\"#f3d9c0\"><rect x=\"8\" y=\"8\" width=\"20\" height=\"2.6\"/><rect x=\"31\" y=\"8\" width=\"9\" height=\"2.6\"/><rect x=\"43\" y=\"8\" width=\"24\" height=\"2.6\"/></g><text x=\"7\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#f6dc62\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Pasadena</text><rect x=\"8\" y=\"43\" width=\"50\" height=\"2\" fill=\"#e8b9a8\"/><rect y=\"54\" width=\"161\" height=\"12\" fill=\"#f1eeea\"/><g fill=\"#b8202e\"><rect x=\"8\" y=\"58\" width=\"5\" height=\"4.5\"/><rect x=\"112\" y=\"58\" width=\"5\" height=\"4.5\"/></g><g fill=\"#77747a\"><rect x=\"15\" y=\"59\" width=\"22\" height=\"2.5\"/><rect x=\"119\" y=\"59\" width=\"30\" height=\"2.5\"/></g></svg>"
+}
+]
+}

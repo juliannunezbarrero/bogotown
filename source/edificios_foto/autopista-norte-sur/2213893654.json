@@ -1,0 +1,147 @@
+{
+"ancho": 10.0,
+"fondo": 12.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-3161.58,
+-7453.19
+],
+"derecha": [
+-0.25997,
+-0.96562
+],
+"fondo": [
+-0.96562,
+0.25997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.42,
+"a1": 3.84,
+"y0": 3.4,
+"y1": 4.66,
+"p": -0.16,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 342 126'><rect width='342' height='126' fill='#38368c'/><g fill='#fff' font-family='Arial' font-weight='bold'><text x='8' y='43' font-size='44' textLength='322' lengthAdjust='spacingAndGlyphs'>LABORATORIO</text><text x='74' y='84' font-size='43' textLength='194' lengthAdjust='spacingAndGlyphs'>CLÍNICO</text><text x='48' y='115' font-size='27' textLength='242' lengthAdjust='spacingAndGlyphs'>Cel.: 315 813 5590</text></g><path d='M4 68L18 57V64H38V72H18V79Z' fill='#fff'/><path d='M296 117L299 108A11 11 0 1 1 304 114Z' fill='#35b34a' stroke='#fff' stroke-width='1.5'/><path d='M304 100Q305 109 314 110L315 106L311 104L309 106Q307 104 307 102L309 100L307 97Z' fill='#fff'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.88,
+"a1": 6.04,
+"y0": 3.4,
+"y1": 4.66,
+"p": -0.16,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 216 126'><rect width='216' height='126' fill='#2f3032'/><g stroke='#fff' stroke-width='4' fill='none'><path d='M22 16H82M16 27H76M22 38H74M34 49H72'/></g><g fill='none' stroke='#fff' stroke-width='10'><path d='M88 58V16H106Q124 16 124 28Q124 40 106 40H88M103 40L138 70'/><path d='M145 30L108 70' stroke-width='8'/><path d='M120 12Q152 14 152 38Q152 54 142 66' stroke-width='5'/></g><text x='52' y='94' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='#fff' textLength='122' lengthAdjust='spacingAndGlyphs'>170</text><path d='M14 78H46V83H14ZM14 96H198V100H14Z' fill='#fff'/><text x='40' y='119' font-family='Arial' font-weight='bold' font-size='20' fill='#fff' textLength='136' lengthAdjust='spacingAndGlyphs'>PANORAMICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.08,
+"a1": 9.92,
+"y0": 3.4,
+"y1": 4.66,
+"p": -0.17,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 126'><rect width='384' height='126' fill='#2a628f'/><rect y='102' width='384' height='24' fill='#e8ebec'/><path d='M54 18Q74 42 71 55Q67 68 54 68Q41 67 38 55Q36 42 54 18Z' fill='#fff'/><path d='M55 33Q46 45 48 53Q51 61 61 59Q52 49 55 33Z' fill='#2a628f'/><path d='M28 53Q34 74 54 73Q73 73 80 53Q82 80 54 82Q27 80 28 53Z' fill='#fff'/><g fill='#fff' font-family='Arial' font-weight='bold'><text x='88' y='68' font-size='46' textLength='120' lengthAdjust='spacingAndGlyphs'>SAUNA</text><text x='211' y='80' font-size='28' textLength='19' lengthAdjust='spacingAndGlyphs'>&amp;</text><text x='233' y='68' font-size='46' textLength='70' lengthAdjust='spacingAndGlyphs'>SPA</text></g><g fill='#e6eef2' font-family='Arial' font-size='14'><text x='314' y='30' textLength='50' lengthAdjust='spacingAndGlyphs'>Jacuzzis</text><text x='314' y='46' textLength='32' lengthAdjust='spacingAndGlyphs'>Tinas</text><text x='314' y='62' textLength='44' lengthAdjust='spacingAndGlyphs'>Saunas</text><text x='314' y='78' textLength='42' lengthAdjust='spacingAndGlyphs'>Turcos</text></g><g fill='#2b3d4d'><path d='M66 109H78V119H66Z'/><path d='M66 109L72 115L78 109' fill='none' stroke='#e8ebec'/><text x='82' y='119' font-family='Arial' font-size='13' textLength='130' lengthAdjust='spacingAndGlyphs'>saunayspa01@gmail.com</text><path d='M235 108L239 110L238 113L242 117L245 116L247 120Q235 122 235 108Z'/><text x='251' y='119' font-family='Arial' font-size='13' textLength='84' lengthAdjust='spacingAndGlyphs'>302 514 2185</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 4.7,
+"y0": 3.75,
+"y1": 4.45,
+"p": 9.98,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 70'><rect width='410' height='70' fill='#2a628f'/><path d='M54 6Q71 27 69 38Q66 49 54 49Q42 48 39 38Q38 27 54 6Z' fill='#fff'/><path d='M55 20Q47 30 49 37Q52 44 60 42Q53 33 55 20Z' fill='#2a628f'/><path d='M30 37Q36 55 54 54Q71 54 78 37Q80 61 54 63Q29 61 30 37Z' fill='#fff'/><g fill='#fff' font-family='Arial' font-weight='bold'><text x='94' y='52' font-size='48' textLength='160' lengthAdjust='spacingAndGlyphs'>SAUNA</text><text x='260' y='60' font-size='30' textLength='24' lengthAdjust='spacingAndGlyphs'>&amp;</text><text x='290' y='52' font-size='48' textLength='94' lengthAdjust='spacingAndGlyphs'>SPA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.91,
+"a1": 6.22,
+"y0": 0.95,
+"y1": 2.65,
+"p": 0.44,
+"reemplaza": [
+41,
+42,
+43,
+44,
+45
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 170'><rect width='31' height='170' fill='#1d4791'/><g fill='#fff' font-family='Arial' font-weight='bold' font-size='32' text-anchor='middle'><text x='15.5' y='29'>S</text><text x='15.5' y='62'>A</text><text x='15.5' y='95'>U</text><text x='15.5' y='128'>N</text><text x='15.5' y='161'>A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.45,
+"a1": 9.73,
+"y0": 0.7,
+"y1": 3.1,
+"p": 0.41,
+"reemplaza": [
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 240'><rect width='28' height='240' fill='#1d4791'/><g fill='#fff' font-family='Arial' font-weight='bold' font-size='29' text-anchor='middle'><text x='14' y='27'>J</text><text x='14' y='56'>A</text><text x='14' y='85'>C</text><text x='14' y='114'>U</text><text x='14' y='143'>Z</text><text x='14' y='172'>Z</text><text x='14' y='201'>I</text><text x='14' y='230'>S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.13,
+"a1": 3.02,
+"y0": 1.62,
+"y1": 1.84,
+"p": 0.55,
+"reemplaza": [
+29
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 89 22'><rect width='89' height='22' fill='#255680'/><path d='M10 2Q15 9 14 12Q13 15 10 15Q7 15 6 12Q5 9 10 2Z' fill='#fff'/><path d='M3 12Q5 17 10 17Q15 17 17 12Q18 20 10 20Q2 20 3 12Z' fill='#fff'/><text x='20' y='16' font-family='Arial' font-weight='bold' font-size='14' fill='#fff' textLength='66' lengthAdjust='spacingAndGlyphs'>SAUNA &amp; SPA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.48,
+"a1": 5.32,
+"y0": 1.62,
+"y1": 1.84,
+"p": 0.55,
+"reemplaza": [
+40
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'><rect width='84' height='22' fill='#255680'/><path d='M10 2Q15 9 14 12Q13 15 10 15Q7 15 6 12Q5 9 10 2Z' fill='#fff'/><path d='M3 12Q5 17 10 17Q15 17 17 12Q18 20 10 20Q2 20 3 12Z' fill='#fff'/><text x='20' y='16' font-family='Arial' font-weight='bold' font-size='14' fill='#fff' textLength='61' lengthAdjust='spacingAndGlyphs'>SAUNA &amp; SPA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.15,
+"y0": 4.9,
+"y1": 6.0,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95 110'><rect width='95' height='110' fill='#cdb584'/><path d='M0 70Q30 90 50 110H0Z' fill='#b99a68'/><path d='M50 0H95V38Q74 20 50 14Z' fill='#dcc99c'/><path d='M14 44Q48 18 90 72Q88 92 74 92Q38 88 14 44Z' fill='#7b6248'/><path d='M24 50Q52 36 84 74Q80 86 70 84Q42 78 24 50Z' fill='#ece5d5'/><circle cx='58' cy='64' r='15' fill='#4f7486'/><circle cx='58' cy='64' r='7' fill='#17191c'/><circle cx='62' cy='59' r='3' fill='#fff'/><path d='M14 44Q48 18 90 72' fill='none' stroke='#2c2520' stroke-width='5'/><path d='M38 33L34 20M50 34L50 20M62 40L67 27M74 50L82 39' stroke='#2c2520' stroke-width='2'/><path d='M26 28Q8 4 6 20Q6 34 26 32Q10 40 18 48Q26 48 28 33Q36 46 42 38Q44 30 29 29Q46 22 42 10Q34 6 26 28Z' fill='#8c91b5' stroke='#4b4a66' stroke-width='1.5'/><path d='M26 20L29 42' stroke='#2c2520' stroke-width='2.5'/></svg>"
+}
+]
+}

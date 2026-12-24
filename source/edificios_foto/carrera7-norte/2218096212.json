@@ -1,0 +1,46 @@
+{
+"ancho": 23.4,
+"fondo": 13.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-249.3,
+-7235.7
+],
+"derecha": [
+-0.22737,
+-0.97381
+],
+"fondo": [
+-0.97381,
+0.22737
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 12.2,
+"y0": 4.7,
+"y1": 6.0,
+"p": -0.7,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 910 130\"><rect width=\"910\" height=\"130\" fill=\"#1d2f66\"/><g fill=\"#f4c526\"><text x=\"40\" y=\"100\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"92\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">GOOD</text><text x=\"525\" y=\"100\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"92\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">YEAR</text><path d=\"M438 24 C446 18 458 18 464 24 L460 52 C462 64 468 72 464 82 C458 88 450 84 444 88 C432 97 420 111 402 113 C394 113 393 107 400 102 C414 92 424 80 430 66 C435 52 435 38 438 24 Z\"/><path d=\"M466 50 C474 30 496 18 548 14 C536 24 522 28 508 31 C520 32 528 31 536 30 C526 40 512 43 498 44 C507 46 514 46 520 45 C510 55 498 57 487 57 C493 60 498 60 503 60 C492 70 474 70 467 63 Z\"/></g><path d=\"M472 51 C484 38 500 32 516 27 M474 57 C486 49 498 45 510 41\" fill=\"none\" stroke=\"#1d2f66\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 21.1,
+"y0": 4.7,
+"y1": 6.0,
+"p": -0.7,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 130\"><rect width=\"670\" height=\"130\" fill=\"#1d2f66\"/><text x=\"335\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"84\" fill=\"#f4c526\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">GUERREROS</text></svg>"
+}
+]
+}

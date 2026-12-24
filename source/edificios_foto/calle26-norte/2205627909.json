@@ -1,0 +1,45 @@
+{
+"ancho": 25.1,
+"fondo": 33.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-7786.1,
+2778.1
+],
+"derecha": [
+0.98287,
+0.18429
+],
+"fondo": [
+0.18429,
+-0.98287
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.2,
+"a1": 18.6,
+"y0": 3.12,
+"y1": 3.92,
+"p": -0.43,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 80\"><rect width=\"340\" height=\"80\" fill=\"#2c3d96\"/><text x=\"170\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"50\" fill=\"#f2c94a\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">El Dorado</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.6,
+"a1": 22.4,
+"y0": 3.12,
+"y1": 3.92,
+"p": -0.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 80\"><rect width=\"180\" height=\"80\" fill=\"#2c3d96\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"><circle cx=\"31\" cy=\"40\" r=\"21\"/><ellipse cx=\"31\" cy=\"40\" rx=\"9\" ry=\"21\" transform=\"rotate(30 31 40)\"/><ellipse cx=\"31\" cy=\"40\" rx=\"9\" ry=\"21\" transform=\"rotate(-60 31 40)\"/><path d=\"M16 25L46 55M46 25L16 55\"/></g><circle cx=\"31\" cy=\"40\" r=\"5\" fill=\"#ffffff\"/><text x=\"58\" y=\"56\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"44\" fill=\"#ffffff\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">ReDH</text></svg>"
+}
+]
+}

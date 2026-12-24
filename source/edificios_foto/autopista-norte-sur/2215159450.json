@@ -1,0 +1,104 @@
+{
+"ancho": 10.8,
+"fondo": 13.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-2200.37,
+-4513.72
+],
+"derecha": [
+-0.14142,
+-0.98995
+],
+"fondo": [
+-0.98995,
+0.14142
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 10.75,
+"y0": 3.0,
+"y1": 4.15,
+"p": -0.23,
+"reemplaza": [
+18,
+19,
+20,
+21,
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 115\"><rect width=\"285\" height=\"115\" fill=\"#f3f4f5\"/><path d=\"M285 0H248C268 18 274 38 270 60C267 82 256 100 244 115H285Z\" fill=\"#dfe6ee\"/><path d=\"M285 8C268 22 258 44 257 72C257 90 260 104 265 115H285Z\" fill=\"#24508f\"/><path d=\"M262 0H285V22C279 12 272 5 262 0Z\" fill=\"#8dbb6a\"/><text x=\"9\" y=\"31\" font-family=\"Arial\" font-size=\"14\" fill=\"#33477d\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA Y CERRAJERIA</text><text x=\"9\" y=\"53\" font-family=\"Arial\" font-size=\"14\" fill=\"#33477d\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">BARRIOS Y BARRIOS S.A.S</text><rect x=\"9\" y=\"69\" width=\"120\" height=\"1.5\" fill=\"#b9c3d3\"/><rect x=\"0\" y=\"93\" width=\"140\" height=\"17\" fill=\"#2c4c94\"/><text x=\"8\" y=\"105\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Cel. 312 604 4536</text><text x=\"174\" y=\"44\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#24408c\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PAVCO</text><rect x=\"185\" y=\"54\" width=\"54\" height=\"18\" rx=\"2\" fill=\"#f8fafc\" stroke=\"#b4c1d3\" stroke-width=\"1\"/><text x=\"193\" y=\"67\" font-family=\"Arial\" font-size=\"13\" fill=\"#7d8fb0\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">wavin</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 7.85,
+"y0": 2.88,
+"y1": 3.85,
+"p": -0.03,
+"reemplaza": [
+1,
+2,
+3,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 97\"><rect width=\"255\" height=\"97\" fill=\"#e9dfae\"/><g stroke=\"#c9a540\" stroke-width=\"3\" fill=\"none\"><path d=\"M8 10L20 17M28 6L36 18M44 21L56 11M10 28L22 24\"/></g><g font-family=\"Impact, Arial Narrow\" font-style=\"italic\" fill=\"#33291f\"><text x=\"68\" y=\"30\" font-size=\"28\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">SOLDADURA</text><text x=\"6\" y=\"61\" font-size=\"28\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICA Y GAS</text><text x=\"52\" y=\"92\" font-size=\"28\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICIDAD</text></g><text x=\"28\" y=\"95\" font-family=\"Impact, Arial Narrow\" font-size=\"24\" fill=\"#33291f\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">P</text><g fill=\"#33291f\"><path d=\"M230 12H246V16H230ZM235 7H241V12H235ZM228 27H248V31H228Z\"/><circle cx=\"238\" cy=\"21\" r=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.54,
+"a1": 5.78,
+"y0": 1.13,
+"y1": 2.86,
+"p": -0.03,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 173\"><rect width=\"24\" height=\"173\" fill=\"#e9dfae\"/><rect y=\"99\" width=\"24\" height=\"74\" fill=\"#2b4a86\"/><g font-family=\"Impact, Arial Narrow\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33291f\"><text x=\"12\" y=\"22\">L</text><text x=\"12\" y=\"47\">O</text><text x=\"12\" y=\"72\">M</text><text x=\"12\" y=\"96\">E</text><g fill=\"#d9cfa8\"><text x=\"12\" y=\"121\">R</text><text x=\"12\" y=\"146\">I</text><text x=\"12\" y=\"170\">A</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 8.8,
+"y0": 2.54,
+"y1": 2.86,
+"p": -0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 32\"><rect width=\"295\" height=\"32\" fill=\"#e8e4d6\"/><text x=\"5\" y=\"26\" font-family=\"Arial Narrow, Arial\" font-size=\"28\" fill=\"#e8e4d6\" stroke=\"#5b4a5e\" stroke-width=\"1.7\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">DESTAPAMOS SIN ROMPER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 7.75,
+"y0": 0.48,
+"y1": 0.95,
+"p": -0.03,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 47\"><rect width=\"75\" height=\"47\" fill=\"#1d3fa0\"/><path d=\"M22 11C36 3 53 4 66 13C52 8 38 8 22 11Z\" fill=\"#e63b36\"/><path d=\"M29 13C42 8 55 9 66 16C53 12 42 12 29 13Z\" fill=\"#f4c52e\"/><text x=\"8\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">Pintuco</text><rect x=\"15\" y=\"38\" width=\"45\" height=\"1.8\" fill=\"#c8d4f2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 6.5,
+"y0": 0.3,
+"y1": 0.95,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 65\"><rect width=\"65\" height=\"65\" fill=\"#ecd3a0\"/><path d=\"M32 9L51 43H13Z\" fill=\"#d9582f\"/><path d=\"M32 19L42 38H22Z\" fill=\"#f3dfb6\"/><path d=\"M30 25H34V35H30Z\" fill=\"#d9582f\"/><rect x=\"10\" y=\"49\" width=\"45\" height=\"4\" fill=\"#d9582f\"/><rect x=\"17\" y=\"56\" width=\"31\" height=\"2.5\" fill=\"#d98a50\"/></svg>"
+}
+]
+}

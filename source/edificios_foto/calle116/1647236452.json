@@ -1,0 +1,33 @@
+{
+"ancho": 13.5,
+"fondo": 24.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3164.8,
+-1125.0
+],
+"derecha": [
+0.75007,
+-0.66135
+],
+"fondo": [
+-0.66135,
+-0.75007
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 12.3,
+"y0": 2.25,
+"y1": 2.65,
+"p": 0.01,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 40\"><rect width=\"315\" height=\"40\" fill=\"#b9c5c7\"/><rect x=\"1\" y=\"1\" width=\"313\" height=\"38\" fill=\"none\" stroke=\"#9dabae\" stroke-width=\"1\"/><g fill=\"none\" stroke=\"#4a6480\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M56 21C48 13 42 27 34 21C29 17 24 20 27 24C29 26 32 24 31 22\"/><path d=\"M52 25C46 28 42 25 38 27\"/><path d=\"M250 21C256 13 261 27 268 21C272 17 277 20 274 24C272 26 269 24 270 22\"/><path d=\"M253 25C258 28 261 25 265 27\"/></g><g fill=\"#33475a\" stroke=\"#33475a\" stroke-width=\"0.5\" font-family=\"'Old English Text MT','UnifrakturCook',Georgia,serif\" font-weight=\"bold\" font-size=\"23\"><text x=\"61\" y=\"28\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Restaurante</text><text x=\"181\" y=\"28\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Alemán</text></g><path d=\"M64 9L69 14M184 9L189 14\" stroke=\"#33475a\" stroke-width=\"1.4\"/><circle cx=\"295\" cy=\"20\" r=\"14\" fill=\"#4f7396\"/><circle cx=\"295\" cy=\"20\" r=\"12\" fill=\"none\" stroke=\"#dfe8ea\" stroke-width=\"1\"/><circle cx=\"295\" cy=\"20\" r=\"8.5\" fill=\"#dfe8ea\"/><path d=\"M291 16H297V25H291ZM297 18H300V23H297\" fill=\"none\" stroke=\"#33475a\" stroke-width=\"1.5\"/><path d=\"M290 16C290 13 293 13 294 14C296 12 299 14 298 16Z\" fill=\"#33475a\"/></svg>"
+}
+]
+}

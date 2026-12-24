@@ -1,0 +1,128 @@
+{
+"ancho": 9.5,
+"fondo": 28.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-2483.1,
+-5737.89
+],
+"derecha": [
+0.26223,
+0.96501
+],
+"fondo": [
+0.96501,
+-0.26223
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 4.2,
+"y0": 4.98,
+"y1": 6.12,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 114\"><rect width=\"240\" height=\"114\" fill=\"#2450a0\"/><path d=\"M0 0H70Q25 40 0 100Z\" fill=\"#3463b5\"/><path d=\"M196 34Q200 16 224 14Q222 32 196 34Z\" fill=\"#6fb544\"/><path d=\"M190 34Q188 22 199 14Q204 25 190 34Z\" fill=\"#3fa7d6\"/><text x=\"18\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Ramguiflex</text><text x=\"50\" y=\"91\" font-family=\"Arial\" font-size=\"11\" fill=\"#8fc3ea\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">COLCHONES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.35,
+"a1": 7.3,
+"y0": 4.9,
+"y1": 6.2,
+"p": -0.18,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 130\"><rect width=\"295\" height=\"130\" fill=\"#e9eaea\"/><text x=\"6\" y=\"23\" font-family=\"Arial\" font-size=\"18\" fill=\"#9a7f78\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">COLCHONES</text><path d=\"M10 48Q60 26 125 35Q200 47 286 33Q220 58 140 47Q70 37 10 48Z\" fill=\"#2a9cc0\"/><path d=\"M75 47Q140 44 190 53Q235 58 280 45Q235 68 180 60Q130 51 75 47Z\" fill=\"#1f86a8\"/><text x=\"10\" y=\"97\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#1f86a8\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"40\" y=\"97\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"41\" fill=\"#1f86a8\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">RUE COLORS</text><text x=\"62\" y=\"121\" font-family=\"Arial\" font-size=\"18\" fill=\"#b0705c\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">DESCANSA DIFERENTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.45,
+"a1": 9.4,
+"y0": 4.96,
+"y1": 6.12,
+"p": -0.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 116\"><rect width=\"195\" height=\"116\" fill=\"#1f6b4a\"/><path d=\"M36 22A32 32 0 1 0 54 78A29 29 0 0 1 36 22Z\" fill=\"#e6d84a\"/><path d=\"M46 32l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0Z\" fill=\"#f3efc0\"/><text x=\"44\" y=\"70\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"29\" fill=\"#f3efc0\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">DORMILUNA</text><text x=\"92\" y=\"86\" font-family=\"Arial\" font-size=\"11\" fill=\"#f3efc0\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">COLCHONES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.13,
+"a1": 2.57,
+"y0": 1.57,
+"y1": 3.83,
+"p": -0.58,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44 226\"><rect width=\"44\" height=\"226\" fill=\"#d9b92e\"/><text x=\"10\" y=\"48\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">$</text><path d=\"M10 72H34M10 144H34\" stroke=\"#f4e6a4\" stroke-width=\"2\"/><text x=\"6\" y=\"196\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">%</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 3.68,
+"y0": 3.12,
+"y1": 3.83,
+"p": -0.58,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 71\"><rect width=\"106\" height=\"71\" fill=\"#24523f\"/><path d=\"M20 15A18 18 0 1 0 31 47A17 17 0 0 1 20 15Z\" fill=\"#e6d84a\"/><text x=\"25\" y=\"42\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"16\" fill=\"#f0e08a\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">DORMILUNA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 3.68,
+"y0": 2.4,
+"y1": 3.1,
+"p": -0.58,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 70\"><rect width=\"106\" height=\"70\" fill=\"#e9eaea\"/><path d=\"M6 26Q28 15 52 21Q76 27 101 19Q78 34 50 28Q26 22 6 26Z\" fill=\"#2a9cc0\"/><text x=\"6\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#1f86a8\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">TRUE COLORS</text><text x=\"26\" y=\"61\" font-family=\"Arial\" font-size=\"7\" fill=\"#b0705c\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">DESCANSA DIFERENTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 3.68,
+"y0": 1.57,
+"y1": 2.36,
+"p": -0.58,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 79\"><rect width=\"106\" height=\"79\" fill=\"#2450a0\"/><path d=\"M86 28Q88 18 100 17Q98 27 86 28Z\" fill=\"#6fb544\"/><path d=\"M83 28Q81 21 88 16Q91 23 83 28Z\" fill=\"#3fa7d6\"/><text x=\"6\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Ramguiflex</text></svg>"
+},
+{
+"y0": 0.3,
+"y1": 3.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 290\"><rect width=\"700\" height=\"290\" fill=\"#4f86cf\"/><path d=\"M150 40Q210 15 270 45T400 40T540 45T700 30V70Q600 85 520 65T340 75T150 65Z\" fill=\"#78a8e0\"/><path d=\"M130 200Q200 120 270 150Q330 90 400 135Q470 100 530 150Q610 120 700 170V290H130Z\" fill=\"#2f6b3c\"/><path d=\"M170 220Q240 145 300 180Q350 125 410 175Q480 140 560 205Q480 200 430 235Q350 205 290 245Q230 210 170 220Z\" fill=\"#26352f\"/><path d=\"M0 235Q100 205 200 240Q300 270 400 235Q520 195 700 215V290H0Z\" fill=\"#45a84a\"/><path d=\"M250 250Q330 215 400 245Q350 275 270 275Z\" fill=\"#2c4a33\"/><path d=\"M0 0H120Q150 50 125 110Q135 170 100 215Q50 200 0 235Z\" fill=\"#e4e6ea\"/><path d=\"M15 50Q55 15 95 40Q150 45 140 95Q155 130 110 145Q85 185 50 160Q5 155 20 110Q0 80 15 50Z\" fill=\"#c93a3c\"/><path d=\"M50 75Q80 55 105 85Q95 115 65 110Z\" fill=\"#e58a80\"/><path d=\"M55 155Q85 180 75 225L45 230Q55 190 40 160Z\" fill=\"#a82e34\"/></svg>",
+"perfil": [
+[
+1.6,
+13.972
+],
+[
+1.545,
+13.104
+],
+[
+1.58,
+7.028
+]
+]
+}
+]
+}

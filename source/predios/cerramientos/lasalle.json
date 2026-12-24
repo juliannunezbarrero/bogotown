@@ -1,0 +1,21 @@
+{
+"predio":"Colegio de La Salle (Calle 170 con Carrera 9)",
+"fuente":"Lote de Catastro 008529003003 (CC BY 4.0). Calle 170: foto de nov-2025. Carrera 9: fotos de calle de ago-2018, anterior a la obra de la avenida. Muro norte y costado occidental: imagen aérea.",
+"dentro":[-1740,-8200],
+"tramos":[
+ {"tipo":"reja-zocalo","alto":1.9,"color":"#202428","zocalo":"#8f8d85","altoZocalo":0.12,"puntos":[[-1821,-7982.4],[-1720.2,-8015],[-1683.4,-8026.9],[-1606.8,-8051.8],[-1568,-8064.4]],"nombre":"Calle 170"},
+ {"tipo":"malla-eslabonada","alto":2.3,"color":"#e6e8e8","columnas":{"cada":9,"color":"#27479b"},"retiro":0.4,"puntos":[[-1568,-8066],[-1569,-8081.9],[-1576.9,-8104.1],[-1588.6,-8130.3],[-1597,-8147.6]],"nombre":"Carrera 9, sur del auditorio"},
+ {"tipo":"malla-eslabonada","alto":2.3,"color":"#e6e8e8","columnas":{"cada":9,"color":"#27479b"},"retiro":0.4,"puntos":[[-1626.2,-8208.2],[-1635.6,-8227.9],[-1663.3,-8285.5],[-1700,-8361.7],[-1710.7,-8367.7],[-1747.1,-8428.6]],"nombre":"Carrera 9, norte del auditorio"},
+ {"tipo":"reja-zocalo","alto":2,"color":"#27479b","zocalo":"#8f8d85","altoZocalo":0.1,"retiro":7,"puntos":[[-1635.6,-8227.9],[-1663.3,-8285.5],[-1697,-8355.5]],"nombre":"Carrera 9, segunda línea"},
+ {"tipo":"muro-concreto","alto":2.4,"color":"#d8d7d0","puntos":[[-1747.1,-8428.6],[-1812.3,-8395.6]],"nombre":"muro con la obra, oriente"},
+ {"tipo":"muro-concreto","alto":2.4,"color":"#d8d7d0","puntos":[[-1827.5,-8387.6],[-1867.5,-8368.3],[-1898.9,-8352.1],[-1927.8,-8342.2]],"nombre":"muro con la obra"},
+ {"tipo":"malla-eslabonada","alto":2.4,"puntos":[[-1927.8,-8342.2],[-1926,-8326],[-1924.2,-8312],[-1924.8,-8298.2],[-1928.4,-8284.5],[-1934.5,-8271.8],[-1943,-8260.5],[-1953.5,-8251],[-1893.3,-8130],[-1834.6,-8010.3],[-1821,-7982.4]],"retiro":0.6,"nombre":"costado occidental"},
+ {"tipo":"lamina-obra","alto":2.6,"dentro":[-1830,-8520],"puntos":[[-1746.5,-8441],[-1755,-8459.7],[-1759.3,-8485],[-1784.4,-8537],[-1806,-8581.9],[-1826,-8623.5]],"retiro":1,"nombre":"obra Ciudad La Salle, Carrera 9"},
+ {"tipo":"malla-eslabonada","alto":3,"color":"#5f7f6c","puntos":[[-1875,-8349.3],[-1841.1,-8365.9],[-1823.6,-8330],[-1859.8,-8312.4],[-1877.3,-8348.2]],"dentro":[-1850.5,-8339.1],"nombre":"canchas"},
+ {"tipo":"malla-eslabonada","alto":3,"color":"#5f7f6c","puntos":[[-1832.3,-8362.5],[-1805.8,-8376.2],[-1792.6,-8350.5],[-1821.2,-8335.7],[-1834.5,-8361.4]],"dentro":[-1813.5,-8355.9],"nombre":"canchas"}
+],
+"porterias":[
+ {"x":-1682.8,"z":-8025.4,"rumbo":0,"ancho":7.5,"tipo":"porton","color":"#202428","caseta":true,"nombre":"Calle 170"},
+ {"x":-1653.5,"z":-8266.3,"rumbo":-1.571,"ancho":6,"tipo":"porton","color":"#e6e8e8","relleno":"malla","abierta":false,"colorPilar":"#27479b","nombre":"Carrera 9"}
+]
+}

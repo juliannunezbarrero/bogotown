@@ -1,0 +1,34 @@
+{
+"ancho": 12.0,
+"fondo": 21.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-796.88,
+-102.54
+],
+"derecha": [
+-0.30909,
+-0.95103
+],
+"fondo": [
+-0.95103,
+0.30909
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 5.75,
+"y0": 3.2,
+"y1": 4.3,
+"p": -0.32,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 110\"><rect width=\"395\" height=\"110\" fill=\"#a9acaf\"/><text x=\"6\" y=\"66\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"51\" fill=\"#1c3a86\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">VIRREY SOLIS</text><rect x=\"6\" y=\"74\" width=\"202\" height=\"8\" fill=\"#1c3a86\"/><rect x=\"6\" y=\"86\" width=\"202\" height=\"3\" fill=\"#1c3a86\"/><text x=\"215\" y=\"93\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#1c3a86\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">I.P.S.</text><path d=\"M284 54L306 38Q311 66 337 68Q363 66 368 38L390 54L337 106Z\" fill=\"#1c3a86\"/><path d=\"M299 57Q316 82 337 84Q358 82 375 57Q361 74 337 75Q313 74 299 57Z\" fill=\"#a9acaf\"/><circle cx=\"337\" cy=\"32\" r=\"27\" fill=\"#1c3a86\"/><path d=\"M317 34A21 21 0 0 1 343 12A26 26 0 0 0 317 34Z\" fill=\"#7f95c4\"/></svg>"
+}
+]
+}

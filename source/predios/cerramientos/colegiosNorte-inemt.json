@@ -1,0 +1,199 @@
+{
+ "predio": "INEM Santiago Pérez",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 24: fotos de calle de sep-2012 y ago-2025.",
+ "dentro": [
+  -2659.6,
+  13985.2
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2689.2,
+     13958.1
+    ],
+    [
+     -2681.1,
+     13949.1
+    ]
+   ],
+   "nombre": "Avenida 24, jardín",
+   "seto": {
+    "alto": 2.6,
+    "fondo": 1
+   },
+   "color": "#4a5652",
+   "colorPoste": "#4a5652",
+   "alto": 2.5,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2681.1,
+     13949.1
+    ],
+    [
+     -2673.1,
+     13940.7
+    ],
+    [
+     -2616.0,
+     13874.3
+    ],
+    [
+     -2608.6,
+     13865.9
+    ],
+    [
+     -2602.2,
+     13862.6
+    ],
+    [
+     -2597.6,
+     13863.5
+    ],
+    [
+     -2593.7,
+     13866.0
+    ]
+   ],
+   "nombre": "Avenida 24, parqueadero",
+   "color": "#4a5652",
+   "colorPoste": "#4a5652",
+   "alto": 2.5,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -2701.2,
+     13972.4
+    ],
+    [
+     -2689.2,
+     13958.1
+    ]
+   ],
+   "nombre": "Avenida 24, portería",
+   "color": "#26282a",
+   "alto": 2.3,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2701.2,
+     13972.4
+    ],
+    [
+     -2698.5,
+     13977.8
+    ],
+    [
+     -2710.4,
+     13983.6
+    ],
+    [
+     -2768.3,
+     14052.8
+    ],
+    [
+     -2765.7,
+     14058.6
+    ],
+    [
+     -2773.7,
+     14062.0
+    ],
+    [
+     -2872.5,
+     14175.3
+    ]
+   ],
+   "nombre": "Avenida 24",
+   "color": "#4a5652",
+   "colorPoste": "#4a5652",
+   "alto": 2.5,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2593.7,
+     13866.0
+    ],
+    [
+     -2521.6,
+     13943.5
+    ]
+   ],
+   "nombre": "Calle 48C Sur",
+   "color": "#4a5652",
+   "colorPoste": "#4a5652",
+   "alto": 2.5,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2872.5,
+     14175.3
+    ],
+    [
+     -2784.9,
+     14251.3
+    ],
+    [
+     -2562.7,
+     13993.0
+    ],
+    [
+     -2566.5,
+     13988.1
+    ],
+    [
+     -2521.6,
+     13943.5
+    ]
+   ],
+   "nombre": "costado del parque",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2696.4,
+   "z": 13966.7,
+   "ancho": 7,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "pilares": false
+  },
+  {
+   "x": -2679.5,
+   "z": 13947.2,
+   "ancho": 6,
+   "color": "#4a5652",
+   "hojas": "batientes",
+   "colorPilar": "#c9852f"
+  },
+  {
+   "x": -2769.7,
+   "z": 14060.3,
+   "ancho": 6,
+   "color": "#4a5652",
+   "hojas": "batientes",
+   "colorPilar": "#8d877b"
+  }
+ ]
+}

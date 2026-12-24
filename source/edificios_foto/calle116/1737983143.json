@@ -1,0 +1,57 @@
+{
+"ancho": 14.7,
+"fondo": 22.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-3372.0,
+-964.2
+],
+"derecha": [
+0.91707,
+-0.39873
+],
+"fondo": [
+-0.39873,
+-0.91707
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 2.5,
+"y0": 1.85,
+"y1": 2.2,
+"p": 0.62,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 35\"><rect width=\"75\" height=\"35\" fill=\"#59625f\"/><g font-family=\"Arial Black\" font-weight=\"900\" fill=\"#11130f\" stroke=\"#11130f\" stroke-width=\"0.5\" text-anchor=\"middle\" transform=\"rotate(-4 37 17)\"><text x=\"36\" y=\"17\" font-size=\"16\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">SÚPER</text><text x=\"38\" y=\"31\" font-size=\"17\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">NUEVO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 9.2,
+"y0": 1.75,
+"y1": 2.1,
+"p": 0.62,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 35\"><rect width=\"60\" height=\"35\" fill=\"#59625f\"/><g font-family=\"Arial Black\" font-weight=\"900\" fill=\"#11130f\" stroke=\"#11130f\" stroke-width=\"0.5\" text-anchor=\"middle\" transform=\"rotate(-4 30 17)\"><text x=\"29\" y=\"17\" font-size=\"15\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">SÚPER</text><text x=\"31\" y=\"31\" font-size=\"16\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">NUEVO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.88,
+"a1": 5.52,
+"y0": 1.5,
+"y1": 2.33,
+"p": 0.68,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 83\"><rect width=\"64\" height=\"83\" fill=\"#e6d52c\"/><g font-family=\"Arial Black\" font-weight=\"900\" fill=\"#2b2a14\" text-anchor=\"middle\"><text x=\"32\" y=\"15\" font-size=\"11\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">SÚPER</text><text x=\"32\" y=\"25\" font-size=\"11\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">NUEVO</text></g><path stroke=\"#6b6524\" stroke-width=\"2\" stroke-dasharray=\"7 1.5 4 1.5\" d=\"M10 33h44M14 39h36M8 45h48M12 51h40M9 57h46M15 63h34M10 69h44M18 75h28\"/></svg>"
+}
+]
+}

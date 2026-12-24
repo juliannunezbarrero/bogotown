@@ -1,0 +1,45 @@
+{
+"ancho": 9.4,
+"fondo": 18.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2716.3,
+-6476.1
+],
+"derecha": [
+0.24254,
+0.97014
+],
+"fondo": [
+0.97014,
+-0.24254
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.0,
+"y0": 1.72,
+"y1": 2.42,
+"p": 0.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 70\"><rect width=\"140\" height=\"70\" fill=\"#e3ded6\"/><rect x=\"0.75\" y=\"0.75\" width=\"138.5\" height=\"68.5\" fill=\"none\" stroke=\"#c9c2b8\" stroke-width=\"1.5\"/><path d=\"M12 13H50M12 18H46\" stroke=\"#b9b1ab\" stroke-width=\"2\" stroke-dasharray=\"5 2\" fill=\"none\"/><text x=\"72\" y=\"23\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8322f\">SE</text><text x=\"70\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"25\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8322f\">ARRIENDA</text><text x=\"7\" y=\"64\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8322f\">TEL:</text><path d=\"M43 58H130\" stroke=\"#c4b9b4\" stroke-width=\"7\" stroke-dasharray=\"6 3\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 7.3,
+"y0": 4.52,
+"y1": 5.12,
+"p": 2.9,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 60\"><rect width=\"125\" height=\"60\" fill=\"#d9cfca\"/><rect x=\"0.75\" y=\"0.75\" width=\"123.5\" height=\"58.5\" fill=\"none\" stroke=\"#bfb4ae\" stroke-width=\"1.5\"/><path d=\"M10 11H44M10 16H40\" stroke=\"#b5aaa5\" stroke-width=\"2\" stroke-dasharray=\"5 2\" fill=\"none\"/><text x=\"64\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8433f\">SE</text><text x=\"62.5\" y=\"40\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8433f\">ARRIENDA</text><text x=\"6\" y=\"55\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8433f\">TEL:</text><path d=\"M38 50H116\" stroke=\"#bcaea9\" stroke-width=\"6\" stroke-dasharray=\"6 3\" fill=\"none\"/></svg>"
+}
+]
+}

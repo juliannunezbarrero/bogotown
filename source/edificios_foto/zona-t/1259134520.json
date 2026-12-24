@@ -1,0 +1,98 @@
+{
+"ancho": 15.0,
+"fondo": 13.0,
+"pisos": 5,
+"marco": {
+"origen": [
+175.66,
+1000.2
+],
+"derecha": [
+0.9998,
+-0.02
+],
+"fondo": [
+-0.02,
+-0.9998
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 7.4,
+"a1": 8.65,
+"y0": 7.35,
+"y1": 12.9,
+"p": 3.08,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 555\"><rect width=\"125\" height=\"555\" fill=\"#4b5452\"/><rect x=\"3\" y=\"3\" width=\"119\" height=\"549\" fill=\"none\" stroke=\"#d9dcd8\" stroke-width=\"1.5\"/><path d=\"M14 60V495M111 60V495\" stroke=\"#d9dcd8\" stroke-width=\"2\"/><g fill=\"#eeeeea\"><g font-family=\"Georgia\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"62.5\" y=\"39\" font-size=\"40\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">LUX</text><text x=\"62.5\" y=\"53\" font-size=\"11\" font-weight=\"normal\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">TATTOO CLUB</text><g font-size=\"80\" stroke=\"#eeeeea\" stroke-width=\"2\"><text x=\"62.5\" y=\"120\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"62.5\" y=\"187\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"62.5\" y=\"254\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"62.5\" y=\"321\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">T</text></g><text x=\"62.5\" y=\"523\" font-size=\"44\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">LUX</text><text x=\"62.5\" y=\"539\" font-size=\"12\" font-weight=\"normal\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">TATTOO CLUB</text></g><path d=\"M18 362L30 350Q38 330 62 330Q87 330 95 350L107 362L95 374Q87 394 62 394Q38 394 30 374ZM18 440L30 428Q38 406 62 406Q87 406 95 428L107 440L95 452Q87 474 62 474Q38 474 30 452Z\"/><circle cx=\"11\" cy=\"270\" r=\"2\"/><circle cx=\"11\" cy=\"280\" r=\"2\"/><circle cx=\"114\" cy=\"270\" r=\"2\"/><circle cx=\"114\" cy=\"280\" r=\"2\"/></g><g fill=\"#4b5452\"><circle cx=\"62.5\" cy=\"354\" r=\"13\"/><circle cx=\"62.5\" cy=\"370\" r=\"13\"/><circle cx=\"62.5\" cy=\"431\" r=\"14\"/><circle cx=\"62.5\" cy=\"449\" r=\"14\"/></g><g fill=\"#eeeeea\"><circle cx=\"62.5\" cy=\"355\" r=\"4\"/><circle cx=\"62.5\" cy=\"369\" r=\"4\"/><circle cx=\"62.5\" cy=\"432\" r=\"4\"/><circle cx=\"62.5\" cy=\"448\" r=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.1,
+"a1": 12.3,
+"y0": 3.22,
+"y1": 4.04,
+"p": 0.09,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 82\"><rect width=\"820\" height=\"82\" fill=\"#e6e8ea\"/><g fill=\"none\" stroke=\"#737981\" stroke-width=\"1.6\"><path d=\"M0 70L28 52L45 48L92 12L112 0M120 82L155 60L178 54L225 18L250 0M270 82L302 57L330 48L380 8L392 0M405 82L438 58L460 52L505 15L530 0M550 82L585 55L608 49L650 14L670 0M690 82L720 60L745 52L790 16L820 0\"/><path d=\"M60 82L85 65L110 58M215 70L250 47L272 40M350 72L390 45M490 75L530 47L552 40M640 70L680 42M770 78L820 46\" stroke=\"#b3b8bf\"/></g><g id=\"g\" fill=\"#c1924a\"><path d=\"M126 12C119 23 101 22 84 21C52 20 34 29 34 45C34 61 52 68 86 61C70 76 13 78 13 47C13 21 42 11 78 13C98 14 113 17 117 11C119 7 114 6 110 8C113 1 126 3 126 12Z\"/><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"72\"><text x=\"94\" y=\"67\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">orazón</text><text x=\"446\" y=\"67\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">Herid</text></g><path d=\"M740 11C710 8 688 18 665 17C655 16 650 10 654 5C660 12 675 9 690 7C710 4 728 5 740 7Z\"/><path d=\"M780 71C766 58 749 48 749 36C749 22 770 19 780 33C790 19 811 22 811 36C811 48 794 58 780 71Z\"/></g><path d=\"M776 35L786 44L776 50L780 57\" fill=\"none\" stroke=\"#3d2c17\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.35,
+"a1": 11.7,
+"y0": 3.22,
+"y1": 4.04,
+"p": 0.04,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 735 82\"><rect width=\"735\" height=\"82\" fill=\"#e6e8ea\"/><g transform=\"scale(.8963 1)\"><g fill=\"none\" stroke=\"#737981\" stroke-width=\"1.6\"><path d=\"M0 62L30 46L50 41L88 10L104 0M105 82L145 57L170 50L215 15L235 0M260 82L296 55L320 49L365 12L382 0M420 82L450 60L475 51L520 13L540 0M565 82L596 57L620 50L665 12L684 0M700 82L735 57L758 50L800 14L820 4\"/><path d=\"M50 82L80 62L104 55M205 72L245 45M340 74L385 44L405 38M500 74L540 46M650 74L690 44M775 80L820 50\" stroke=\"#b3b8bf\"/></g><g fill=\"#c1924a\"><path d=\"M126 12C119 23 101 22 84 21C52 20 34 29 34 45C34 61 52 68 86 61C70 76 13 78 13 47C13 21 42 11 78 13C98 14 113 17 117 11C119 7 114 6 110 8C113 1 126 3 126 12Z\"/><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"72\"><text x=\"94\" y=\"67\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">orazón</text><text x=\"446\" y=\"67\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">Herid</text></g><path d=\"M740 11C710 8 688 18 665 17C655 16 650 10 654 5C660 12 675 9 690 7C710 4 728 5 740 7Z\"/><path d=\"M780 71C766 58 749 48 749 36C749 22 770 19 780 33C790 19 811 22 811 36C811 48 794 58 780 71Z\"/></g><path d=\"M776 35L786 44L776 50L780 57\" fill=\"none\" stroke=\"#3d2c17\" stroke-width=\"2.5\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 12.24,
+"a1": 12.84,
+"y0": 0.05,
+"y1": 2.4,
+"p": 0.34,
+"reemplaza": [
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 235\"><rect width=\"60\" height=\"235\" fill=\"#1d1e21\"/><rect x=\"2\" y=\"2\" width=\"56\" height=\"231\" fill=\"none\" stroke=\"#6b6a66\" stroke-width=\"1\"/><g fill=\"#f0eee6\" font-family=\"Georgia\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"30\" y=\"19\" font-size=\"17\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">GOOD</text><g font-size=\"33\" stroke=\"#f0eee6\" stroke-width=\".8\"><text x=\"30\" y=\"47\">P</text><text x=\"30\" y=\"73\">I</text><text x=\"30\" y=\"99\">E</text><text x=\"30\" y=\"125\">R</text><text x=\"30\" y=\"151\">C</text><text x=\"30\" y=\"177\">I</text><text x=\"30\" y=\"203\">N</text><text x=\"30\" y=\"229\">G</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 9.8,
+"y0": 5.2,
+"y1": 5.75,
+"p": 4.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 55\"><rect width=\"65\" height=\"55\" fill=\"#33373b\"/><circle cx=\"32.5\" cy=\"27.5\" r=\"26\" fill=\"#3d4246\" stroke=\"#aeb1b3\" stroke-width=\"1.2\"/><g fill=\"#d8d8d8\" font-family=\"Georgia\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"32.5\" y=\"32\" font-size=\"21\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">LUX</text><text x=\"32.5\" y=\"41\" font-size=\"7\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">TATTOO CLUB</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 10.0,
+"fondo": 13.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3201.73,
+-1036.25
+],
+"derecha": [
+-0.74329,
+0.66896
+],
+"fondo": [
+0.66896,
+0.74329
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.66,
+"a1": 4.94,
+"y0": 5.98,
+"y1": 6.86,
+"p": 0.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 428 88\"><rect width=\"428\" height=\"88\" fill=\"#8fa3a3\"/><rect y=\"58\" width=\"428\" height=\"30\" fill=\"#7d8f86\"/><path d=\"M0 60 L22 50 L48 57 L78 47 L112 56 L150 49 L190 58 L190 88 L0 88 Z\" fill=\"#3f6b3c\"/><path d=\"M14 88 V58 H28 V50 H42 V64 H56 V54 H70 V88 Z M88 88 V60 H102 V52 H116 V66 H132 V56 H146 V88 Z\" fill=\"#2c4a38\"/><path d=\"M20 62h4v4h-4z M33 56h4v4h-4z M61 60h4v4h-4z M94 65h4v4h-4z M107 58h4v4h-4z M137 62h4v4h-4z\" fill=\"#e8d65a\"/><text x=\"10\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#f0d02c\" stroke=\"#3a4a1c\" stroke-width=\"2.5\" paint-order=\"stroke\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">LAVAUTOS</text><path d=\"M10 51 Q100 43 196 50 Q100 49 10 55 Z\" fill=\"#f0d02c\"/><rect x=\"208\" y=\"10\" width=\"210\" height=\"52\" fill=\"#a9bcc4\"/><path d=\"M222 46 q2 -9 14 -10 l10 -11 q3 -3 8 -3 h50 q6 0 10 4 l12 10 h52 q14 1 18 10 v6 h-174 z\" fill=\"#d9e2e4\" opacity=\"0.55\"/><path d=\"M250 35 l7 -8 h20 v8 z M282 27 h20 l9 8 h-29 z\" fill=\"#5f7f93\" opacity=\"0.5\"/><rect x=\"208\" y=\"66\" width=\"210\" height=\"12\" fill=\"#d8cf6a\" opacity=\"0.6\"/><rect x=\"1.5\" y=\"1.5\" width=\"425\" height=\"85\" fill=\"none\" stroke=\"#5e6a66\" stroke-width=\"3\"/></svg>"
+}
+]
+}

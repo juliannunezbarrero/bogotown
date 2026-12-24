@@ -1,0 +1,144 @@
+{
+"ancho": 33.1,
+"fondo": 21.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-4444.1,
+7282.5
+],
+"derecha": [
+0.08789,
+0.99613
+],
+"fondo": [
+0.99613,
+-0.08789
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 9.0,
+"y0": 3.14,
+"y1": 3.86,
+"p": -0.33,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 72'><g fill='#1d1d20'><path d='M24 3H54L32 48H2Z'/><path d='M104 3C78 4 56 13 44 26L64 48H98L74 25C80 15 90 8 104 3Z'/><text x='92' y='48' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='50' textLength='242' lengthAdjust='spacingAndGlyphs'>enzo</text><text x='192' y='67' font-family='Arial' font-weight='bold' font-style='italic' font-size='21' textLength='138'>jeans</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 7.8,
+"y0": 0.55,
+"y1": 2.2,
+"p": 0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 530 165'><rect width='530' height='165' fill='#3b3539'/><g stroke='#2c282c' stroke-width='2'><path d='M0 15H530M0 30H530M0 45H530M0 60H530M0 75H530M0 90H530M0 105H530M0 120H530M0 135H530M0 150H530'/></g><path d='M10 40L90 18L200 26L300 12L420 30L520 22L524 130L440 150L300 142L180 158L20 152L36 100Z' fill='#5e3f74'/><path d='M140 20Q165 0 195 18L180 32H145ZM370 14Q410 -2 450 20L500 22L480 40L390 34Z' fill='#4b86ad'/><g fill='#c9c9d2' stroke='#211c28' stroke-width='5' stroke-linejoin='round'><path d='M22 48L78 38L102 82L122 34L172 32L166 138L128 142L130 96L108 128L84 104L72 146L26 144L50 108Z'/><path d='M180 34L216 32L212 100Q226 118 238 98L242 30L278 30L272 122Q230 154 186 128Z'/><path d='M288 28L350 26Q382 46 354 74Q396 100 354 134L284 138Z'/><path d='M494 40L486 66L432 62L500 88Q520 124 468 140L388 138L396 112L456 112L396 88Q378 48 428 36Z'/></g><g fill='#54426a'><path d='M316 48L340 48L336 64L314 66ZM314 90L346 92L340 114L312 116Z'/></g><path d='M34 54L74 46M186 42L210 40M294 36L344 34M410 46L484 46' stroke='#f2f2f6' stroke-width='4'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.2,
+"a1": 17.0,
+"y0": 0.3,
+"y1": 2.75,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 245'><rect width='380' height='245' fill='#d5d5d2'/><path d='M8 90L50 40L130 8L190 40L260 14L330 28L368 90L360 170L320 210L250 232L170 205L120 235L20 225Z' fill='#69aed6'/><g stroke='#2a211d' stroke-width='5' stroke-linejoin='round'><path d='M20 118L62 78L72 34L104 70L164 18L160 92L178 122L128 150L94 164L54 146Z' fill='#e8893a'/><path d='M22 160L84 170L156 154L140 206L92 238L34 228Z' fill='#e8893a'/><path d='M50 112L88 122L78 138L54 130ZM106 122L148 106L142 128L112 138Z' fill='#f2d14c'/><path d='M84 140H108L96 154Z' fill='#2a211d'/><path d='M76 80L98 98L148 46' fill='none'/></g><path d='M42 212L56 178L64 208L78 180L82 212L98 182L108 206L124 176L132 196' fill='none' stroke='#2a211d' stroke-width='5'/><circle cx='276' cy='112' r='74' fill='#c9d7dd' stroke='#23292e' stroke-width='9'/><circle cx='276' cy='112' r='58' fill='none' stroke='#fff' stroke-width='6'/><g fill='none' stroke='#23292e' stroke-width='7' stroke-linecap='round'><path d='M232 82Q262 58 286 88T328 84M230 108Q250 126 274 108M284 110Q306 124 324 106M238 140Q276 174 318 136M276 92L264 130L286 132'/></g><path d='M210 214L228 194L240 216L258 192L268 214L290 194L302 212' fill='none' stroke='#285e91' stroke-width='6'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.6,
+"a1": 28.2,
+"y0": 6.35,
+"y1": 9.25,
+"p": -0.21,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1060 290'><rect width='1060' height='290' fill='#77787e'/><path d='M480 0H1060V290H620Z' fill='#8f9197'/><g fill='#35353b'><path d='M20 290Q30 185 120 165L200 170Q270 190 280 290Z'/><path d='M200 290Q210 140 290 125Q350 140 360 290Z' fill='#a5a3a5'/><path d='M310 290Q320 160 400 150Q470 165 480 290Z' fill='#55555c'/><path d='M640 290Q640 170 715 155Q780 170 790 290Z'/><path d='M830 290Q830 160 920 140Q1020 160 1030 290Z' fill='#b4b5ba'/><ellipse cx='155' cy='105' rx='58' ry='70'/><ellipse cx='285' cy='68' rx='38' ry='48'/><ellipse cx='388' cy='98' rx='46' ry='54'/><path d='M670 180Q665 60 715 55Q765 60 765 180Z'/><ellipse cx='915' cy='88' rx='42' ry='56'/></g><g fill='#c3a99c'><ellipse cx='160' cy='110' rx='34' ry='46'/><ellipse cx='285' cy='76' rx='28' ry='38'/><ellipse cx='388' cy='108' rx='31' ry='40'/><ellipse cx='716' cy='105' rx='25' ry='37'/><ellipse cx='915' cy='92' rx='27' ry='38'/></g><path d='M128 125Q160 145 192 125Q188 168 160 168Q132 168 128 125Z' fill='#35353b'/><g fill='#fff'><path d='M350 138H394L360 204H316Z'/><path d='M468 138C430 140 398 152 380 172L410 204H460L424 170C434 155 448 146 468 138Z'/><text x='452' y='204' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='76' textLength='300' lengthAdjust='spacingAndGlyphs'>enzo</text><text x='570' y='234' font-family='Arial' font-style='italic' font-size='34' textLength='170'>jeans</text><rect x='280' y='242' width='490' height='30'/></g><g fill='#2a2a2d' font-family='Arial' font-weight='bold' font-size='19'><text x='290' y='264' textLength='180' lengthAdjust='spacingAndGlyphs'>@KENZOJEANSCOL</text><text x='500' y='264' textLength='260' lengthAdjust='spacingAndGlyphs'>WWW.KENZOJEANS.COM.CO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.3,
+"a1": 27.7,
+"y0": 4.8,
+"y1": 6.0,
+"p": -0.33,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 120'><rect width='940' height='120' fill='#4d6a63'/><path d='M0 0H150L90 120H0Z' fill='#36524d'/><path d='M60 120L120 30L190 10L170 120ZM560 0L640 120H760L700 0Z' fill='#6f8d83'/><path d='M640 0H940V120H740Z' fill='#2f3d3b'/><path d='M20 20Q80 60 60 120M590 10Q650 50 640 120' fill='none' stroke='#90a69b' stroke-width='7'/><g fill='#e9ebe9'><path d='M190 12H232L202 76H160Z'/><path d='M304 12C268 14 238 26 220 44L248 76H296L262 43C272 28 284 20 304 12Z'/><text x='288' y='76' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='72' textLength='288' lengthAdjust='spacingAndGlyphs'>enzo</text><text x='410' y='108' font-family='Arial' font-style='italic' font-weight='bold' font-size='34' textLength='160'>jeans</text></g><text x='675' y='102' fill='#fff' font-family='Arial' font-weight='bold' font-size='58' textLength='240' lengthAdjust='spacingAndGlyphs'>OUTLET</text><rect x='2' y='2' width='936' height='116' fill='none' stroke='#232a29' stroke-width='4'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 12.9,
+"y0": 3.95,
+"y1": 6.3,
+"p": -0.07,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 235'><rect width='430' height='235' fill='#37503a'/><path d='M0 0H430V60H0Z' fill='#26352b'/><path d='M0 120L100 145L210 125L430 150V235H0Z' fill='#4f8a45'/><path d='M30 60V125M60 60V132M90 60V140M120 60V140M150 60V135M180 60V130M360 60V140M395 60V145' stroke='#2b4030' stroke-width='5'/><g fill='#17191a'><path d='M222 82L250 66H282L304 84L306 150L290 150L286 225H262L256 160L246 225H224L232 150L216 146Z'/><path d='M318 84L336 70L358 84L360 140L370 225H312L318 140Z'/></g><path d='M322 76Q318 28 340 28Q362 30 358 84Z' fill='#8d7148'/><g fill='#b99478'><ellipse cx='266' cy='48' rx='13' ry='18'/><ellipse cx='339' cy='50' rx='10' ry='15'/></g><path d='M252 44Q252 24 268 24Q284 26 280 44Z' fill='#201c19'/><path d='M232 148H290' stroke='#b59a4b' stroke-width='5'/><g fill='#e6e8e6'><path d='M24 10H43L29 39H10Z'/><path d='M76 10C60 11 46 17 37 25L50 39H72L57 24C61 17 67 13 76 10Z'/><text x='69' y='39' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='33' textLength='125' lengthAdjust='spacingAndGlyphs'>enzo</text><text x='118' y='56' font-family='Arial' font-style='italic' font-size='17' textLength='74'>jeans</text><text x='65' y='222' font-family='Arial' font-size='21' textLength='270'>www.kenzojeans.com.co</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.2,
+"a1": 16.6,
+"y0": 7.6,
+"y1": 13.1,
+"p": 0.4,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1040 550'><rect width='1040' height='550' fill='#d9d5c8'/><path d='M390 0H800L690 180H470Z' fill='#8d5b3c'/><path d='M800 0H1040V250L730 190Z' fill='#ece9e1'/><path d='M730 260L1040 290V330L730 290Z' fill='#8a4a38'/><path d='M0 460L380 340H720L1040 460Z' fill='#c6b18f'/><path d='M0 390Q20 230 70 250Q130 200 160 280Q190 330 150 400Z' fill='#7d9a6c'/><g><path d='M225 145H300L320 270L345 450H205L225 270Z' fill='#a39a78'/><path d='M380 120H480L500 270L475 450H395L385 280L360 260Z' fill='#33363d'/><path d='M545 125H635L655 280H525Z' fill='#b98a50'/><path d='M545 280H640L635 440H555Z' fill='#4c74a3'/><path d='M680 110H765L790 260L755 440H705L700 260L665 240Z' fill='#292a2e'/></g><g fill='#3a2a22'><ellipse cx='262' cy='105' rx='32' ry='46'/><ellipse cx='432' cy='75' rx='30' ry='36'/><ellipse cx='588' cy='85' rx='32' ry='42'/><ellipse cx='722' cy='68' rx='30' ry='42'/></g><g fill='#c89f85'><ellipse cx='262' cy='106' rx='19' ry='27'/><ellipse cx='432' cy='84' rx='19' ry='26'/><ellipse cx='588' cy='88' rx='19' ry='27'/><ellipse cx='722' cy='72' rx='18' ry='25'/></g><g fill='#fff'><path d='M252 160H310L268 242H210Z'/><path d='M405 160C355 163 318 180 294 202L332 242H398L350 200C362 182 380 170 405 160Z'/><text x='386' y='242' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='92' textLength='415' lengthAdjust='spacingAndGlyphs'>enzo</text><text x='545' y='290' font-family='Arial' font-style='italic' font-weight='bold' font-size='46' textLength='235'>jeans</text></g><rect y='455' width='1040' height='95' fill='#4b413c'/><g fill='#fff' font-family='Arial'><text x='60' y='488' font-size='26' textLength='265'>Síguenos en nuestras redes</text><text x='60' y='530' font-size='38' font-weight='bold' textLength='270'>@kenzojeansco</text><circle cx='385' cy='503' r='23'/><circle cx='450' cy='503' r='23'/><text x='520' y='518' font-size='42' font-weight='bold' textLength='450'>www.kenzojeans.com</text></g><g fill='none' stroke='#4b413c' stroke-width='3'><rect x='373' y='491' width='24' height='24' rx='6'/><circle cx='385' cy='503' r='6'/><path d='M452 489V510A7 7 0 1 1 445 503M452 490Q454 498 462 498' stroke-width='5'/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 17.8,
+"a1": 20.9,
+"y0": 0.6,
+"y1": 2.2,
+"p": 1.28,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 160'><rect width='310' height='160' fill='#65696c'/><path d='M0 16H310M0 32H310M0 48H310M0 64H310M0 80H310M0 96H310M0 112H310M0 128H310M0 144H310' stroke='#565a5d' stroke-width='2'/><g fill='#e8ecef' stroke='#33383c' stroke-width='5' stroke-linejoin='round'><path d='M20 48L104 32L98 58L84 62L92 116L58 146L8 140L18 110L48 114L56 68L22 76Z'/><path d='M194 38L184 66L142 66L190 92L180 138L96 146L104 116L146 114L104 88L116 46Z'/><path d='M206 40L240 34L258 82L264 30L298 24L296 144L262 142L238 98L232 144L196 146Z'/></g><path d='M28 56L92 42M124 54L182 46M214 48L234 44M270 40L290 36' stroke='#9fb4c2' stroke-width='5'/></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.75,
+"a1": 2.2,
+"y0": 0.8,
+"y1": 2.75,
+"p": 1.78,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 195'><rect width='145' height='195' fill='#c22a35'/><g fill='#fff' font-family='Arial'><text x='10' y='45' font-size='28' textLength='125' lengthAdjust='spacingAndGlyphs'>REBAJAS</text><text x='53' y='77' font-size='23' textLength='76' lengthAdjust='spacingAndGlyphs'>HASTA</text><text x='12' y='146' font-family='Arial Narrow, Arial' font-weight='bold' font-size='76' textLength='121' lengthAdjust='spacingAndGlyphs'>50%</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.0,
+"a1": 8.8,
+"y0": 2.0,
+"y1": 2.6,
+"p": 1.78,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 60'><rect width='180' height='60' fill='#b9c0b4'/><g fill='#f4f5f2' stroke='#2a2b2e' stroke-width='1'><path d='M20 10H36L23 39H7Z'/><path d='M62 10C49 11 38 17 30 25L41 39H59L46 24C50 17 55 13 62 10Z'/><text x='56' y='39' font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='31' textLength='114' lengthAdjust='spacingAndGlyphs'>enzo</text></g><text x='100' y='54' fill='#2a2b2e' font-family='Arial' font-style='italic' font-size='14' textLength='66'>jeans</text></svg>"
+}
+]
+}

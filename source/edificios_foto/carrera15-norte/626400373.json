@@ -1,0 +1,140 @@
+{
+"ancho": 17.1,
+"fondo": 26.5,
+"pisos": 6,
+"marco": {
+"origen": [
+-167.43,
+-2734.39
+],
+"derecha": [
+0.40614,
+0.91381
+],
+"fondo": [
+0.91381,
+-0.40614
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 17.0,
+"y0": 4.2,
+"y1": 5.65,
+"p": -0.27,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 145\"><rect width=\"670\" height=\"145\" fill=\"#14308f\"/><circle cx=\"76\" cy=\"72\" r=\"56\" fill=\"#ffffff\"/><path d=\"M44 53 C48 38 58 37 70 39 C84 42 94 42 108 36 L109 41 L65 97 C78 94 91 103 108 92 L112 95 C104 113 92 112 78 108 C64 104 53 106 40 111 L38 106 L84 50 C70 53 57 47 47 55 Z\" fill=\"#14308f\"/><text x=\"172\" y=\"100\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#ffffff\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\">ZURICH</text><circle cx=\"480\" cy=\"37\" r=\"7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"480\" y=\"41\" font-family=\"Arial\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ffffff\">R</text><text x=\"588\" y=\"68\" font-family=\"Arial\" font-size=\"25\" text-anchor=\"middle\" fill=\"#ffffff\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Compañía de</text><text x=\"588\" y=\"95\" font-family=\"Arial\" font-size=\"25\" text-anchor=\"middle\" fill=\"#ffffff\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Seguros</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 7.6,
+"y0": 4.35,
+"y1": 5.3,
+"p": -0.2,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 95\"><rect width=\"750\" height=\"95\" fill=\"#f2b92c\"/><path d=\"M610 95 L685 0 L750 0 L750 95 Z\" fill=\"#eda92b\"/><path d=\"M685 0 L750 60 L750 0 Z\" fill=\"#e59a2c\"/><rect x=\"32\" y=\"22\" width=\"50\" height=\"50\" fill=\"#2d2a26\"/><path d=\"M42 32 L66 32 L57 41 L51 41 L51 47 L42 56 Z\" fill=\"#f2b92c\"/><text x=\"102\" y=\"64\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#2d2a26\" textLength=\"488\" lengthAdjust=\"spacingAndGlyphs\">BANCO PICHINCHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 10.5,
+"y0": 15.68,
+"y1": 16.38,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 70\"><g fill=\"#30383a\" stroke=\"#30383a\" stroke-width=\"3\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"78\"><text x=\"5\" y=\"62\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"174\" y=\"62\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">T</text></g><g fill=\"#30383a\"><rect x=\"124\" y=\"50\" width=\"14\" height=\"14\"/><rect x=\"287\" y=\"50\" width=\"14\" height=\"14\"/><path d=\"M338 5 H434 V17 H424 V52 H434 V64 H338 V52 H348 V17 H338 Z M369 17 V52 H403 V17 Z\" fill-rule=\"evenodd\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.69,
+"a1": 15.42,
+"y0": 6.15,
+"y1": 7.05,
+"p": 0.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 173 90\"><rect width=\"173\" height=\"90\" fill=\"#35506a\"/><circle cx=\"86\" cy=\"29\" r=\"24\" fill=\"#c4ced8\"/><path d=\"M73 21 C76 13 82 16 87 16 C92 17 96 16 100 14 L81 40 C87 38 93 43 101 37 C98 47 91 46 86 44 C81 43 76 44 70 46 L89 21 C83 22 78 19 73 21 Z\" fill=\"#35506a\"/><text x=\"16\" y=\"81\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#c4ced8\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">ZURICH</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 6.05,
+"y0": 8.9,
+"y1": 9.75,
+"p": 0.17,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 85\"><rect width=\"155\" height=\"85\" fill=\"#3d4c60\"/><g transform=\"translate(-8.5 -1)\"><circle cx=\"86\" cy=\"29\" r=\"24\" fill=\"#c4ced8\"/><path d=\"M73 21 C76 13 82 16 87 16 C92 17 96 16 100 14 L81 40 C87 38 93 43 101 37 C98 47 91 46 86 44 C81 43 76 44 70 46 L89 21 C83 22 78 19 73 21 Z\" fill=\"#3d4c60\"/></g><text x=\"12\" y=\"78\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#c4ced8\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">ZURICH</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.86,
+"a1": 12.51,
+"y0": 8.9,
+"y1": 9.75,
+"p": 0.17,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 85\"><rect width=\"165\" height=\"85\" fill=\"#3d4c60\"/><g transform=\"translate(-3.5 -1)\"><circle cx=\"86\" cy=\"29\" r=\"24\" fill=\"#c4ced8\"/><path d=\"M73 21 C76 13 82 16 87 16 C92 17 96 16 100 14 L81 40 C87 38 93 43 101 37 C98 47 91 46 86 44 C81 43 76 44 70 46 L89 21 C83 22 78 19 73 21 Z\" fill=\"#3d4c60\"/></g><text x=\"15\" y=\"78\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#c4ced8\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">ZURICH</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 3.47,
+"y0": 6.25,
+"y1": 7.0,
+"p": 0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 232 75\"><rect width=\"232\" height=\"75\" fill=\"#48606b\"/><g fill=\"none\" stroke=\"#c9d2d5\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M10 25 Q12 45 28 58\"/><path d=\"M23 19 Q24 43 42 59\"/><path d=\"M37 14 Q37 42 56 60\"/></g><g fill=\"#c9d2d5\" font-family=\"Arial, sans-serif\" font-size=\"27\"><text x=\"68\" y=\"34\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Central de</text><text x=\"68\" y=\"60\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Arrendamientos</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.44,
+"a1": 9.19,
+"y0": 9.0,
+"y1": 9.7,
+"p": 0.17,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 70\"><rect width=\"175\" height=\"70\" fill=\"#565f66\"/><g fill=\"none\" stroke=\"#b9c1c5\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M7 25 Q8 42 20 53\"/><path d=\"M17 19 Q18 40 31 54\"/><path d=\"M28 14 Q28 39 42 55\"/></g><g fill=\"#b9c1c5\" font-family=\"Arial, sans-serif\" font-size=\"21\"><text x=\"51\" y=\"33\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Central de</text><text x=\"51\" y=\"54\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Arrendamientos</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.44,
+"a1": 15.58,
+"y0": 9.0,
+"y1": 9.7,
+"p": 0.17,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 214 70\"><rect width=\"214\" height=\"70\" fill=\"#565f66\"/><g fill=\"none\" stroke=\"#b9c1c5\" stroke-width=\"5.5\" stroke-linecap=\"round\"><path d=\"M9 24 Q10 42 25 55\"/><path d=\"M21 18 Q22 40 38 56\"/><path d=\"M34 12 Q34 39 51 57\"/></g><g fill=\"#b9c1c5\" font-family=\"Arial, sans-serif\" font-size=\"25\"><text x=\"62\" y=\"32\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Central de</text><text x=\"62\" y=\"57\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">Arrendamientos</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.53,
+"a1": 12.73,
+"y0": 11.85,
+"y1": 12.3,
+"p": 0.17,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 45\"><rect width=\"220\" height=\"45\" fill=\"#5b4c50\"/><g fill=\"#f0eeee\"><circle cx=\"15\" cy=\"14\" r=\"7\"/><circle cx=\"23\" cy=\"18\" r=\"6\"/><circle cx=\"11\" cy=\"21\" r=\"5\"/></g><path d=\"M17 18 Q12 29 19 39 M16 31 Q23 31 25 26\" fill=\"none\" stroke=\"#f0eeee\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"36\" y=\"32\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#f0eeee\" textLength=\"177\" lengthAdjust=\"spacingAndGlyphs\">Casa Magaly</text></svg>"
+}
+]
+}

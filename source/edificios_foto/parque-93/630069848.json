@@ -1,0 +1,33 @@
+{
+"ancho": 40.0,
+"fondo": 28.0,
+"pisos": 8,
+"marco": {
+"origen": [
+875.1,
+-214.08
+],
+"derecha": [
+-0.99999,
+-0.00442
+],
+"fondo": [
+-0.00442,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 23.25,
+"a1": 24.75,
+"y0": 0.63,
+"y1": 1.12,
+"p": 1.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 49\"><rect x=\"0\" y=\"0\" width=\"150\" height=\"49\" fill=\"#9ea19f\"/><path d=\"M0 0H150V1.5H0Z\" fill=\"#b9bcba\"/><path d=\"M0 47.5H150V49H0Z\" fill=\"#7f8280\"/><text x=\"25\" y=\"34\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#26292b\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">2</text><text x=\"54\" y=\"34\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#26292b\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PARK</text></svg>"
+}
+]
+}

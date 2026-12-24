@@ -1,0 +1,33 @@
+{
+"ancho": 24.8,
+"fondo": 44.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-5218.34,
+4008.02
+],
+"derecha": [
+0.96913,
+0.24656
+],
+"fondo": [
+0.24656,
+-0.96913
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 7.65,
+"y0": 6.75,
+"y1": 8.75,
+"p": 7.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 200\"><rect width=\"600\" height=\"200\" fill=\"#1f2a55\"/><g transform=\"translate(168 62)\"><polygon points=\"0,-48 7.8,-29 24,-41.6 21.2,-21.2 41.6,-24 29,-7.8 48,0 29,7.8 41.6,24 21.2,21.2 24,41.6 7.8,29 0,48 -7.8,29 -24,41.6 -21.2,21.2 -41.6,24 -29,7.8 -48,0 -29,-7.8 -41.6,-24 -21.2,-21.2 -24,-41.6 -7.8,-29\" fill=\"#e8604c\"/><circle r=\"18\" fill=\"#1f2a55\"/></g><text x=\"78\" y=\"172\" font-family=\"Arial, sans-serif\" font-size=\"108\" font-weight=\"400\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Price</text><text x=\"270\" y=\"172\" font-family=\"Arial, sans-serif\" font-size=\"108\" font-weight=\"700\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">Smart</text><circle cx=\"539\" cy=\"103\" r=\"4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

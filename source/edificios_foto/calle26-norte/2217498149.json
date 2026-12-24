@@ -1,0 +1,44 @@
+{
+"ancho": 11.0,
+"fondo": 12.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-759.18,
+6014.07
+],
+"derecha": [
+0.98837,
+-0.15206
+],
+"fondo": [
+-0.15206,
+-0.98837
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 10.45,
+"y0": 2.65,
+"y1": 4.05,
+"p": -0.17,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 140\"><rect width=\"350\" height=\"140\" fill=\"#c9b52b\"/><rect x=\"2\" y=\"2\" width=\"346\" height=\"136\" fill=\"none\" stroke=\"#a8961f\" stroke-width=\"3\"/><circle cx=\"175\" cy=\"57\" r=\"43\" fill=\"#8f8a2c\"/><circle cx=\"175\" cy=\"57\" r=\"36\" fill=\"#e0cd45\"/><g fill=\"#4d5a24\"><path id=\"a\" d=\"M175 72Q164 48 175 24Q186 48 175 72Z\"/><path d=\"M175 72Q155 57 153 36Q173 48 175 72Z\"/><path d=\"M175 72Q195 57 197 36Q177 48 175 72Z\"/><path d=\"M175 72Q156 71 145 58Q164 56 175 72Z\"/><path d=\"M175 72Q194 71 205 58Q186 56 175 72Z\"/><path d=\"M175 72Q166 82 154 79Q162 70 175 72Z\"/><path d=\"M175 72Q184 82 196 79Q188 70 175 72Z\"/><rect x=\"173.500\" y=\"70\" width=\"3\" height=\"19\"/></g><g fill=\"#3b4423\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\"><text x=\"14\" y=\"65\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Cannabis</text><text x=\"226\" y=\"65\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Medicinal</text></g><path d=\"M112 116H238\" stroke=\"#5b6129\" stroke-width=\"7\" stroke-dasharray=\"24 5 14 5 32 5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 6.0,
+"y0": 2.75,
+"y1": 3.9,
+"p": -0.17,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 115\"><rect width=\"170\" height=\"115\" fill=\"#d8cc8a\"/><rect x=\"2\" y=\"2\" width=\"166\" height=\"111\" fill=\"none\" stroke=\"#a99a55\" stroke-width=\"3\"/><path d=\"M14 22H156\" stroke=\"#4a4228\" stroke-width=\"13\" stroke-dasharray=\"30 5 18 5 38 5\"/><rect x=\"58\" y=\"40\" width=\"54\" height=\"38\" rx=\"5\" fill=\"#c4a93a\"/><circle cx=\"85\" cy=\"59\" r=\"13\" fill=\"#5a4d2a\"/><g stroke=\"#6b6038\" stroke-width=\"6\"><path d=\"M14 49H48M14 64H42M122 49H156M128 64H156\"/><path d=\"M18 92H152\" stroke-width=\"9\" stroke-dasharray=\"22 5 34 5 16 5\"/></g></svg>"
+}
+]
+}

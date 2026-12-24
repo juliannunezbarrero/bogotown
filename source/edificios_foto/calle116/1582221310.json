@@ -1,0 +1,45 @@
+{
+"ancho": 35.3,
+"fondo": 34.9,
+"pisos": 5,
+"marco": {
+"origen": [
+-1550.46,
+-2061.14
+],
+"derecha": [
+0.97513,
+-0.22162
+],
+"fondo": [
+-0.22162,
+-0.97513
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 15.45,
+"y0": 3.03,
+"y1": 3.28,
+"p": 0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 25\"><rect width=\"145\" height=\"25\" fill=\"#202b52\"/><text x=\"72.5\" y=\"19.5\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"20\" fill=\"#f0f0f0\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">BAR BQ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.7,
+"a1": 21.8,
+"y0": 3.1,
+"y1": 3.7,
+"p": 2.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 60\"><rect width=\"210\" height=\"60\" fill=\"#1c2a18\"/><path d=\"M8 34 Q8 14 27 12 Q46 14 46 34 Z\" fill=\"#d8e03a\"/><path d=\"M5 36 H49 V41 H5 Z\" fill=\"#6fae2e\"/><path d=\"M9 44 H45 Q44 52 36 52 H18 Q10 52 9 44 Z\" fill=\"#d8e03a\"/><text x=\"56\" y=\"39\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\" fill=\"#d8e03a\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">D' BETO</text><rect x=\"58\" y=\"46\" width=\"142\" height=\"5\" fill=\"#6fae2e\"/></svg>"
+}
+]
+}

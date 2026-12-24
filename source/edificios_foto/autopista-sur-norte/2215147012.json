@@ -1,0 +1,45 @@
+{
+"ancho": 35.1,
+"fondo": 20.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-2313.5,
+-5276.3
+],
+"derecha": [
+0.39392,
+0.91915
+],
+"fondo": [
+0.91915,
+-0.39392
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 18.7,
+"a1": 29.2,
+"y0": 4.72,
+"y1": 5.58,
+"p": -0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1050 86\"><rect width=\"1050\" height=\"86\" fill=\"#c4202f\"/><text x=\"525\" y=\"67\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"68\" fill=\"#ffffff\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TÉCNICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.15,
+"a1": 30.55,
+"y0": 3.35,
+"y1": 4.1,
+"p": -0.12,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 75\"><rect width=\"240\" height=\"75\" fill=\"#f5f5f5\"/><text x=\"120\" y=\"55\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#c4202f\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">TALLER</text></svg>"
+}
+]
+}

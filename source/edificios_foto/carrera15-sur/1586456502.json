@@ -1,0 +1,120 @@
+{
+"ancho": 19.1,
+"fondo": 17.9,
+"pisos": 5,
+"marco": {
+"origen": [
+80.7,
+1653.4
+],
+"derecha": [
+0.02673,
+-0.99964
+],
+"fondo": [
+-0.99964,
+-0.02673
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 12.05,
+"y0": 5.29,
+"y1": 6.59,
+"p": -0.64,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 130\"><path d=\"M10 14 H50 Q62 2 100 2 Q150 2 164 22 Q174 36 172 72 H180 Q193 74 193 98 Q193 126 176 127 H52 Q42 126 42 112 V50 H10 Q3 48 3 32 Q3 16 10 14Z\" fill=\"#17181b\"/><g fill=\"#d5dccb\"><path d=\"M12 20 H54 L50 36 H8Z\"/><path d=\"M60 12 H92 L88 28 H56Z\"/><path d=\"M97 12 H128 L124 28 H93Z\"/><path d=\"M52 33 H79 L74 104 Q73 120 58 120 H47Z\"/><path d=\"M88 37 H121 L119 47 L101 82 H89 L106 48 H86Z\"/><path d=\"M130 37 H164 L162 47 L144 82 H132 L149 48 H128Z\"/></g><text x=\"80\" y=\"117\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#c9d3a8\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">ECNO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 12.2,
+"y0": 4.97,
+"y1": 5.27,
+"p": -0.66,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 30\"><rect width=\"230\" height=\"30\" rx=\"10\" fill=\"#17181b\"/><text x=\"9\" y=\"21\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"17\" font-weight=\"bold\" fill=\"#f0f0f0\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">CENTROEMPRESARIAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 12.5,
+"y0": 3.5,
+"y1": 3.8,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 30\"><rect width=\"280\" height=\"30\" fill=\"#17181b\"/><text x=\"40\" y=\"23\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"26\" font-style=\"italic\" fill=\"#e8e6e0\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Carrera 15 № 76-85</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.05,
+"a1": 18.95,
+"y0": 3.62,
+"y1": 4.33,
+"p": -0.17,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 71\"><rect width=\"490\" height=\"71\" fill=\"#25211f\"/><g fill=\"none\" stroke=\"#d9b34a\" stroke-width=\"1.5\"><rect x=\"4\" y=\"12\" width=\"17\" height=\"11\" rx=\"2\"/><rect x=\"4\" y=\"28\" width=\"17\" height=\"11\" rx=\"2\"/><path d=\"M7 17H18M7 33H18\"/></g><text x=\"26\" y=\"45\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"44\" fill=\"#e4e2dc\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">APPLE EXPERTS CO</text><text x=\"26\" y=\"63\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#d8d6d0\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">COMPRA - VENTA - REPARACIÓN DE DISPOSITIVOS APPLE</text><g fill=\"none\" stroke=\"#d8d6d0\" stroke-width=\"2\"><path d=\"M411 5L429 15V36L411 46L393 36V15Z\"/><path d=\"M393 19H380L374 12H366M393 26H364M393 33H380L374 40H366M429 19H442L448 12H456M429 26H458M429 33H442L448 40H456\"/><circle cx=\"363\" cy=\"12\" r=\"2.5\"/><circle cx=\"361\" cy=\"26\" r=\"2.5\"/><circle cx=\"363\" cy=\"40\" r=\"2.5\"/><circle cx=\"459\" cy=\"12\" r=\"2.5\"/><circle cx=\"461\" cy=\"26\" r=\"2.5\"/><circle cx=\"459\" cy=\"40\" r=\"2.5\"/></g><path d=\"M411 19C405 15 399 19 400 26C401 33 406 39 411 36C416 39 420 35 422 30C417 28 417 22 421 20C418 16 414 17 411 19ZM411 16C411 12 414 10 417 10C417 14 414 16 411 16Z\" fill=\"#e4e2dc\"/><g fill=\"none\" stroke=\"#d9b34a\" stroke-width=\"1.5\"><rect x=\"468\" y=\"12\" width=\"17\" height=\"11\" rx=\"2\"/><rect x=\"468\" y=\"28\" width=\"17\" height=\"11\" rx=\"2\"/><path d=\"M471 17H482M471 33H482\"/></g><text x=\"374\" y=\"63\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#d9b34a\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">@AppleExpertsCo</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 5.2,
+"y0": 3.67,
+"y1": 4.33,
+"p": 19.1,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 66\"><rect width=\"490\" height=\"66\" fill=\"#25211f\"/><text x=\"14\" y=\"51\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"48\" fill=\"#e4e2dc\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">APPLE EXPERTS CO</text><g fill=\"none\" stroke=\"#d8d6d0\" stroke-width=\"2\"><path d=\"M430 9L451 21V45L430 57L409 45V21Z\"/><path d=\"M409 25H396L390 17H382M409 33H380M409 41H396L390 49H382M451 25H464L470 17H476M451 33H478M451 41H464L470 49H476\"/></g><path d=\"M430 26C423 21 416 26 417 34C418 42 424 49 430 45C436 49 441 44 443 38C437 36 437 29 442 27C438 22 434 24 430 26ZM430 22C430 17 434 15 437 15C437 20 434 22 430 22Z\" fill=\"#e4e2dc\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.6,
+"a1": 18.2,
+"y0": 4.55,
+"y1": 4.85,
+"p": -0.07,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 30\"><rect width=\"160\" height=\"30\" fill=\"#15161a\"/><text x=\"6\" y=\"22\" font-family=\"Arial, sans-serif\" font-size=\"19\" font-weight=\"bold\" fill=\"#ff5a4a\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#ff5a4a\">NUE</tspan><tspan fill=\"#ffb04a\">V</tspan><tspan fill=\"#6fe07a\">OS</tspan><tspan fill=\"#5fd8f0\"> Y </tspan><tspan fill=\"#6a8cff\">US</tspan><tspan fill=\"#e070e8\">A</tspan><tspan fill=\"#ff5a4a\">DOS</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.12,
+"a1": 18.0,
+"y0": 2.2,
+"y1": 2.55,
+"p": 0.6,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 88 35\"><rect width=\"88\" height=\"35\" fill=\"#3a3f46\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" fill=\"#f2f2f2\"><text x=\"12\" y=\"15\" font-size=\"13\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"12\" y=\"30\" font-size=\"13\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">TÉCNICO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.1,
+"a1": 18.02,
+"y0": 0.45,
+"y1": 0.75,
+"p": 0.6,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 30\"><rect width=\"92\" height=\"30\" fill=\"#3d2c78\"/><text x=\"4\" y=\"20\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Vamos con toda...!</text></svg>"
+}
+]
+}

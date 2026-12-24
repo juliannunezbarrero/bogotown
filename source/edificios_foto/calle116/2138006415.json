@@ -1,0 +1,45 @@
+{
+"ancho": 17.8,
+"fondo": 33.6,
+"pisos": 5,
+"marco": {
+"origen": [
+-1527.83,
+-2067.75
+],
+"derecha": [
+0.99083,
+0.13511
+],
+"fondo": [
+0.13511,
+-0.99083
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 12.35,
+"y0": 3.87,
+"y1": 4.23,
+"p": 0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 36\"><rect width=\"240\" height=\"36\" fill=\"#1b1b1d\"/><text x=\"120\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" fill=\"#e2432c\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">BURGER MUSIC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 9.7,
+"y0": 4.38,
+"y1": 4.66,
+"p": 0.28,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 28\"><text x=\"85\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#2e2824\" textLength=\"162\" lengthAdjust=\"spacing\">INTERIOR 4</text></svg>"
+}
+]
+}

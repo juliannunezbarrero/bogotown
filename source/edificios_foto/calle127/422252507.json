@@ -1,0 +1,69 @@
+{
+"ancho": 21.3,
+"fondo": 30.5,
+"pisos": 7,
+"marco": {
+"origen": [
+-187.07,
+-3277.71
+],
+"derecha": [
+0.92504,
+-0.37987
+],
+"fondo": [
+-0.37987,
+-0.92504
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.9,
+"y0": 3.35,
+"y1": 4.15,
+"p": 3.0,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 80\"><rect width=\"330\" height=\"80\" fill=\"#1b1b1d\"/><text x=\"22\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#f4f4f4\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">GARMIN</text><circle cx=\"303\" cy=\"54\" r=\"4\" fill=\"#f4f4f4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 10.4,
+"y0": 3.2,
+"y1": 4.35,
+"p": 2.88,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 115\"><rect width=\"530\" height=\"115\" fill=\"#1b1b1d\"/><g fill=\"#ffffff\"><path d=\"M50 72 L40 48 Q39 42 45 43 L55 60 L52 31 Q54 25 60 30 L64 56 L66 24 Q70 18 75 24 L74 56 L81 29 Q86 25 89 31 L84 66 Q80 82 66 84 Q55 83 50 72 Z\"/><path d=\"M44 88 Q68 96 96 80 Q76 101 44 88 Z\"/><text x=\"94\" y=\"78\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"64\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">bike</text><text x=\"254\" y=\"78\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"64\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">house</text><circle cx=\"492\" cy=\"74\" r=\"5\"/><path d=\"M270 90 L474 87 L472 91 L268 94 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.25,
+"a1": 14.15,
+"y0": 3.05,
+"y1": 4.0,
+"p": 2.93,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 95\"><rect width=\"190\" height=\"95\" fill=\"#2f7f69\"/><g fill=\"none\" stroke=\"#bfe3cf\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M52 28 A24 24 0 1 0 57 52\"/><path d=\"M24 58 Q22 34 56 28 Q58 56 32 60 Q38 46 50 36\"/></g><g fill=\"#e9f3ea\" font-family=\"Arial\"><text x=\"70\" y=\"36\" font-size=\"25\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">tienda</text><text x=\"70\" y=\"63\" font-size=\"31\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">dietetica</text></g><rect x=\"70\" y=\"76\" width=\"108\" height=\"3\" fill=\"#bfe3cf\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.7,
+"a1": 17.3,
+"y0": 3.15,
+"y1": 3.75,
+"p": 8.97,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 60\"><g fill=\"#3a2a22\" font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"8\" y=\"30\" font-size=\"32\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">FUTURO</text><text x=\"8\" y=\"54\" font-size=\"20\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">CALLE 127</text></g></svg>"
+}
+]
+}

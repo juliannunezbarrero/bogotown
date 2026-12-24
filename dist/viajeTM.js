@@ -1,0 +1,105 @@
+// El jugador como pasajero: entra a pie por una puerta abierta, camina dentro
+// del articulado en marcha y baja en otra estación. Las posiciones se guardan
+// en el sistema del cuerpo del bus (x derecha, z hacia atrás), así la vista y
+// los pasos siguen el giro de la articulación. Manejar el bus es otra acción.
+import {puertasBus} from './articulado.js'
+import {cuerposBus,libreBus,PISO_BUS,TECHO_BUS} from './interiorArticulado.js'
+const {abs,atan2,cos,hypot,max,sin}=Math
+const MEDIO=1.29,VANO=.40
+export function viajeTM(){
+ const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
+ let bordo=null
+ // Lo que el bus movió al jugador desde la última consulta: no son pasos suyos.
+ const arrastre=[0,0,0]
+ const rumbo=(q,cuerpo)=>cuerpo?q.b:q.a
+ function local(q,cuerpo,x,z){
+  const a=rumbo(q,cuerpo),u=x-q.x,v=z-q.z
+  return [u*cos(a)+v*sin(a),v*cos(a)-u*sin(a)]
+ }
+ function mundo(q,cuerpo,x,z){
+  const a=rumbo(q,cuerpo)
+  return [q.x+x*cos(a)-z*sin(a),q.z+x*sin(a)+z*cos(a)]
+ }
+ const abiertas=q=>q.p>0&&(q.apertura??0)>.75
+ // Cuerpo cuya puerta queda frente al punto, o -1.
+ function vano(q,x,z,desde=-2.05){
+  if(!abiertas(q)||!accesible(q)||abs(x-q.x)>13||abs(z-q.z)>13)return -1
+  for(let cuerpo=0;cuerpo<2;cuerpo++){
+   const [u,v]=local(q,cuerpo,x,z)
+   if(u<desde||u>-.7)continue
+   for(const d of puertasBus)if((d>0)===(cuerpo===1)&&abs(v-d)<VANO)return cuerpo
+  }
+  return -1
+ }
+ const cuerpoDe=(q,x,z)=>{
+  const f=local(q,0,x,z)[1]+local(q,1,x,z)[1]
+  return f>0?1:0
+ }
+ // 0 libre, 1 ocupado, null si este módulo no decide.
+ function libre(x,z,r,buses,nivel){
+  if(!bordo){
+   if(nivel<.7)return null
+   for(const q of buses)if(vano(q,x,z)>=0)return 0
+   return null
+  }
+  const {q}=bordo,cuerpo=cuerpoDe(q,x,z),[u,v]=local(q,cuerpo,x,z)
+  return libreBus(cuerpo,u,v,r)||vano(q,x,z)>=0?0:1
+ }
+ // Después de cada paso del jugador. `anden(x,z)` dice si hay piso de estación.
+ // En la rendija entre el andén y el bus manda el bus: nadie cae a la calle.
+ // Devuelve true si acaba de bajar.
+ function revisar(p,buses,nivel,anden){
+  if(!bordo){
+   if(nivel<.7)return false
+   for(const q of buses){
+    const cuerpo=vano(q,p.x,p.z)
+    if(cuerpo<0)continue
+    const [u,v]=local(q,cuerpo,p.x,p.z)
+    if(!anden(p.x,p.z)){bordo={q,cuerpo,u,v,a:rumbo(q,cuerpo)};break}
+   }
+   return false
+  }
+  const {q}=bordo,cuerpo=cuerpoDe(q,p.x,p.z),[u,v]=local(q,cuerpo,p.x,p.z)
+  if(u<-MEDIO&&anden(p.x,p.z)){bordo=null;return true}
+  Object.assign(bordo,{cuerpo,u,v,a:rumbo(q,cuerpo)})
+  return false
+ }
+ // Después de mover la flota: lleva al jugador con el bus.
+ function llevar(p){
+  if(!bordo)return
+  const {q,cuerpo,u,v,a}=bordo,b=rumbo(q,cuerpo)
+  if(!accesible(q)||p.seat){bordo=null;return}
+  const [x,z]=mundo(q,cuerpo,u,v)
+  const giro=atan2(sin(b-a),cos(b-a))
+  arrastre[0]+=x-p.x;arrastre[1]+=z-p.z;arrastre[2]+=giro
+  p.x=x;p.z=z;p.a+=giro;bordo.a=b
+ }
+ // La cámara cabe en todo el salón: pasa sobre las sillas y las barandas,
+ // pero no atraviesa la carrocería. 0 libre, 1 ocupado.
+ function camara(x,z,r){
+  const {q}=bordo,cuerpo=cuerpoDe(q,x,z),[u,v]=local(q,cuerpo,x,z),c=cuerposBus[cuerpo]
+  return u-r>=c.x0&&u+r<=c.x1&&(cuerpo?v+r<=c.z1:v-r>=c.z0)?0:1
+ }
+ // Desnivel del piso del bus sobre el MDT en el punto del jugador.
+ function nivel(altura,x,z){
+  const {q,cuerpo}=bordo,g=q.modelo.grupo,[,v]=local(q,cuerpo,x,z)
+  return g.position.y+PISO_BUS-v*sin(g.rotation.x)-altura(x,z)
+ }
+ function letrero(){
+  const {q}=bordo,s=q.r.paradas[q.indice-(q.p>0?1:0)]
+  return (q.r.ruta?q.r.ruta+' · ':'')+q.r.destino+(s?(q.p>0?' · ':' · Próxima: ')+s.nombre:' · Última parada')
+ }
+ // Lo que muestra el tablero: la parada actual o la próxima, y las que siguen.
+ let hoja=null
+ function itinerario(){
+  if(!bordo)return hoja=null
+  const {q}=bordo,en=q.p>0,i=q.indice-(en?1:0)
+  if(hoja?.r!==q.r||hoja.i!==i||hoja.en!==en)hoja={r:q.r,i,en,ruta:q.r.ruta,destino:q.r.destino,paradas:q.r.paradas.slice(i,i+4).map(s=>s.nombre),faltan:max(0,q.r.paradas.length-i-(en?1:0))}
+  return hoja
+ }
+ return {camara,altoSalon:TECHO_BUS-PISO_BUS-.2,
+  arrastrar(v){const [x,z,a]=arrastre;arrastre.fill(0);v[0]=x;v[1]=z;v[2]=a;return v},
+  libre,revisar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
+  get bus(){return bordo?.q??null},
+  enCabina:()=>!!bordo&&bordo.cuerpo===0&&hypot(bordo.u,bordo.v+8.75)<.85}
+}

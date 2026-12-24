@@ -1,0 +1,33 @@
+{
+"ancho": 48.5,
+"fondo": 40.6,
+"pisos": 7,
+"marco": {
+"origen": [
+-26.6,
+924.6
+],
+"derecha": [
+0.99941,
+-0.03446
+],
+"fondo": [
+-0.03446,
+-0.99941
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 38.6,
+"a1": 43.0,
+"y0": 3.0,
+"y1": 4.5,
+"p": 0.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 150\"><rect width=\"440\" height=\"150\" fill=\"#2f6670\"/><rect y=\"108\" width=\"440\" height=\"42\" fill=\"#d9d3c0\"/><rect y=\"105\" width=\"440\" height=\"4\" fill=\"#24505a\"/><text x=\"220\" y=\"48\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#f1f1e8\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"220\" y=\"94\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#f1f1e8\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">PUBLICO</text></svg>"
+}
+]
+}

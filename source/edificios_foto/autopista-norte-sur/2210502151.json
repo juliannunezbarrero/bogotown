@@ -1,0 +1,57 @@
+{
+"ancho": 5.2,
+"fondo": 70.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-4895.7,
+-12865.8
+],
+"derecha": [
+-0.3252,
+-0.94565
+],
+"fondo": [
+-0.94565,
+0.3252
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 5.08,
+"y0": 4.4,
+"y1": 5.12,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 333 72\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"84\"><text x=\"5\" y=\"67\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#173a86\">AUTONIZA</text><text x=\"3\" y=\"65\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f4fb4\">AUTONIZA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 2.44,
+"y0": 1.08,
+"y1": 2.0,
+"p": -0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 182 92\"><rect width=\"182\" height=\"92\" fill=\"#17181a\"/><text x=\"12\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"14\" textLength=\"158\" lengthAdjust=\"spacing\" fill=\"#d8d8d8\">CHEVROLET</text><path d=\"M54 68 L53 54 Q54 47 60 43 L70 34 Q74 31 82 30 L104 30 Q114 31 122 37 L132 45 L146 49 Q154 52 155 59 L155 68 Q155 70 151 70 L58 70 Q54 70 54 68 Z\" fill=\"#f2f2f2\"/><path d=\"M66 44 L75 36 Q78 34 84 34 L91 34 L91 45 Z M95 34 L104 34 Q111 35 117 39 L125 46 L95 45 Z\" fill=\"#17181a\"/><path d=\"M144 53 L152 56 L147 57 Z\" fill=\"#17181a\"/><g fill=\"#f2f2f2\" stroke=\"#17181a\" stroke-width=\"3\"><circle cx=\"73\" cy=\"69\" r=\"9\"/><circle cx=\"136\" cy=\"69\" r=\"9\"/></g><g fill=\"#17181a\"><circle cx=\"73\" cy=\"69\" r=\"3\"/><circle cx=\"136\" cy=\"69\" r=\"3\"/></g><path d=\"M109 38 L95 55 L103 55 L98 68 L114 50 L105 50 Z\" fill=\"#2459c9\"/><path d=\"M24 52 H40 V56 H45 V59 H40 V64 H45 V67 H40 V71 H24 Z\" fill=\"#f2f2f2\"/><path d=\"M24 62 Q15 62 15 70 Q15 79 26 79 L50 79 Q53 79 53 72 L53 62\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 29.9,
+"a1": 34.1,
+"y0": 3.42,
+"y1": 3.98,
+"p": 0.13,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 56\"><rect width=\"420\" height=\"56\" fill=\"#25282b\"/><text x=\"20\" y=\"41\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"36\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e2d9c4\">TALLER DE SERVICIO</text></svg>"
+}
+]
+}

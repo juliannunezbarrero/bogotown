@@ -1,0 +1,45 @@
+{
+"ancho": 11.5,
+"fondo": 14.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-3292.3,
+2044.6
+],
+"derecha": [
+-0.04822,
+0.99884
+],
+"fondo": [
+0.99884,
+0.04822
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.35,
+"a1": 5.45,
+"y0": 8.45,
+"y1": 9.2,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 75\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fc3d8\"/><stop offset=\"0.5\" stop-color=\"#4a9cc4\"/><stop offset=\"1\" stop-color=\"#2f7199\"/></linearGradient></defs><rect width=\"210\" height=\"75\" fill=\"#d9d2bd\"/><path d=\"M50 11 C36 0 10 5 6 28 C3 50 24 64 45 56 C52 53 56 48 58 42 C48 49 34 48 28 39 C21 28 30 13 50 11 Z\" fill=\"url(#g)\"/><path d=\"M50 11 C36 6 19 13 16 28 C15 36 18 43 23 48 C12 42 9 32 12 23 C17 9 35 3 50 11 Z\" fill=\"#b5d9e4\"/><text x=\"52\" y=\"40\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"24\" font-weight=\"bold\" font-style=\"italic\" fill=\"#54717c\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">ar's</text><text x=\"75\" y=\"66\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"23\" font-weight=\"bold\" fill=\"#54717c\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Turismo</text><text x=\"166\" y=\"66\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#54717c\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Ltda.</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.8,
+"a1": 4.1,
+"y0": 8.35,
+"y1": 9.1,
+"p": 8.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 75\"><defs><linearGradient id=\"h\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fc3d8\"/><stop offset=\"0.5\" stop-color=\"#4a9cc4\"/><stop offset=\"1\" stop-color=\"#2f7199\"/></linearGradient></defs><path d=\"M50 11 C36 0 10 5 6 28 C3 50 24 64 45 56 C52 53 56 48 58 42 C48 49 34 48 28 39 C21 28 30 13 50 11 Z\" fill=\"url(#h)\"/><path d=\"M50 11 C36 6 19 13 16 28 C15 36 18 43 23 48 C12 42 9 32 12 23 C17 9 35 3 50 11 Z\" fill=\"#b5d9e4\"/><text x=\"52\" y=\"39\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" font-weight=\"bold\" font-style=\"italic\" fill=\"#4b626c\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">ar's</text><text x=\"76\" y=\"67\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" font-weight=\"bold\" fill=\"#4b626c\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Turismo</text><text x=\"182\" y=\"67\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\" fill=\"#4b626c\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Ltda.</text></svg>"
+}
+]
+}

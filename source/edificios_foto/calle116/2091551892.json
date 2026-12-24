@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 23.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3589.0,
+-943.1
+],
+"derecha": [
+0.99943,
+0.03388
+],
+"fondo": [
+0.03388,
+-0.99943
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 8.6,
+"y0": 5.8,
+"y1": 7.1,
+"p": 5.61,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 130\"><rect width=\"430\" height=\"130\" fill=\"#24292b\"/><ellipse cx=\"82\" cy=\"67\" rx=\"78\" ry=\"59\" fill=\"#62cbb4\"/><circle cx=\"82\" cy=\"14\" r=\"12\" fill=\"#62cbb4\"/><ellipse cx=\"82\" cy=\"67\" rx=\"70\" ry=\"51\" fill=\"none\" stroke=\"#24292b\" stroke-width=\"3\"/><path d=\"M30 60 Q34 46 50 46 L92 45 Q100 34 108 38 L112 31 L117 39 L130 47 L128 55 L114 57 Q110 68 106 73 L108 99 L99 99 L95 77 L62 77 L57 99 L48 99 L48 77 Q40 71 41 59 Q35 63 34 80 L29 80 Z\" fill=\"#24292b\"/><path d=\"M66 99 Q64 84 74 80 L74 71 L80 75 L86 71 L87 82 Q93 89 91 99 Z\" fill=\"#24292b\" stroke=\"#62cbb4\" stroke-width=\"2.5\"/><circle cx=\"115\" cy=\"45\" r=\"2\" fill=\"#62cbb4\"/><text x=\"169\" y=\"22\" font-family=\"Arial\" font-size=\"22\" fill=\"#f2f2f2\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">Tu Hospital Veterinario</text><rect x=\"165\" y=\"30\" width=\"261\" height=\"32\" fill=\"#2f8f7f\"/><text x=\"171\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f2f2f2\" textLength=\"249\" lengthAdjust=\"spacingAndGlyphs\">CLINICA VETERINARIA</text><text x=\"167\" y=\"121\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"70\" fill=\"#62cbb4\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">BOGOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 1.75,
+"y0": 4.05,
+"y1": 5.4,
+"p": 0.68,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 135\"><rect width=\"140\" height=\"135\" fill=\"#eeeaec\"/><rect x=\"4\" y=\"4\" width=\"132\" height=\"127\" fill=\"none\" stroke=\"#8a4468\" stroke-width=\"7\"/><path d=\"M18 48 Q14 30 27 33 L34 39 Q42 36 49 40 L58 34 Q64 45 58 56 Q58 72 43 75 Q25 74 22 58 Z\" fill=\"none\" stroke=\"#a8326e\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M24 80 Q40 94 62 80 Q70 72 66 60\" fill=\"none\" stroke=\"#8a4468\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"53\" r=\"3\" fill=\"#8a4468\"/><circle cx=\"49\" cy=\"53\" r=\"3\" fill=\"#8a4468\"/><path d=\"M37 62 L46 62 L41 67 Z\" fill=\"#8a4468\"/><text x=\"70\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#8a4468\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">Veterinaria</text></svg>"
+}
+]
+}

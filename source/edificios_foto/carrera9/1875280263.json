@@ -1,0 +1,61 @@
+{
+"ancho": 9.5,
+"fondo": 8.5,
+"pisos": 3,
+"marco": {
+"origen": [
+913.52,
+-3030.04
+],
+"derecha": [
+0.11219,
+0.99369
+],
+"fondo": [
+0.99369,
+-0.11219
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 4.54,
+"y0": 2.58,
+"y1": 4.62,
+"p": 0.12,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 194 204\"><rect width=\"194\" height=\"204\" fill=\"#a3614d\"/><path d=\"M0 17H194M0 34H194M0 51H194M0 68H194M0 85H194M0 102H194M0 119H194M0 136H194M0 153H194M0 170H194M0 187H194\" stroke=\"#8f5341\" stroke-width=\"1\" fill=\"none\"/><path d=\"M83 26Q95 8 111 15Q126 23 139 39L112 68L76 58Q78 38 83 26Z\" fill=\"#3b93bd\"/><path d=\"M76 56Q72 80 73 101Q75 116 91 116Q108 116 124 112L112 68Z\" fill=\"#c8463f\"/><path d=\"M137 37Q150 54 157 72Q163 88 150 99Q139 108 122 112L112 68Z\" fill=\"#e9a534\"/><circle cx=\"112\" cy=\"68\" r=\"29\" fill=\"#6b352c\"/><path d=\"M130 53A23 23 0 1 0 130 83\" fill=\"none\" stroke=\"#f4f1ee\" stroke-width=\"7\"/><path d=\"M94 45H104L114 76L126 45H136L118 90H110Z\" fill=\"#c8463f\" stroke=\"#f4f1ee\" stroke-width=\"1.5\"/><text x=\"13\" y=\"147\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24566f\">VOCOLOGY</text><text x=\"12\" y=\"146\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3b9ac6\">VOCOLOGY</text><text x=\"116\" y=\"146\" font-family=\"Arial\" font-size=\"22\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#35343a\">CENTER</text><text x=\"56\" y=\"166\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"22\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f6eeee\" stroke=\"#b8404a\" stroke-width=\"0.5\">todo comunica</text><rect x=\"62\" y=\"175\" width=\"82\" height=\"4\" rx=\"2\" fill=\"#f6eeee\" stroke=\"#b8404a\" stroke-width=\"0.7\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.35,
+"a1": 1.85,
+"y0": 1.0,
+"y1": 4.6,
+"p": 4.75,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 360\"><rect width=\"150\" height=\"360\" fill=\"#1d1c20\"/><path d=\"M22 24Q28 14 37 24L29 33L20 30Z\" fill=\"#3b93bd\"/><path d=\"M20 29L18 43Q20 47 34 44L29 33Z\" fill=\"#c8463f\"/><path d=\"M36 23Q48 36 41 41L33 44L29 33Z\" fill=\"#e9a534\"/><circle cx=\"30\" cy=\"33\" r=\"6\" fill=\"#f4f1ee\"/><path d=\"M27 30L30 37L33 30\" fill=\"none\" stroke=\"#c8463f\" stroke-width=\"2\"/><text x=\"49\" y=\"39\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e0a04a\">VOCOLOGY</text><text x=\"75\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">CENTRO</text><text x=\"75\" y=\"94\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"22\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">ESPECIALIZADO</text><rect x=\"10\" y=\"112\" width=\"100\" height=\"40\" rx=\"20\" fill=\"#e3b13c\"/><rect x=\"40\" y=\"162\" width=\"100\" height=\"40\" rx=\"20\" fill=\"#3fa79c\"/><rect x=\"10\" y=\"212\" width=\"100\" height=\"40\" rx=\"20\" fill=\"#c8463f\"/><rect x=\"40\" y=\"262\" width=\"100\" height=\"40\" rx=\"20\" fill=\"#3fa79c\"/><g fill=\"#a9a5a3\" stroke=\"#f4f1ee\" stroke-width=\"3\"><circle cx=\"116\" cy=\"132\" r=\"23\"/><circle cx=\"34\" cy=\"182\" r=\"23\"/><circle cx=\"116\" cy=\"232\" r=\"23\"/><circle cx=\"34\" cy=\"282\" r=\"23\"/></g><rect y=\"320\" width=\"150\" height=\"40\" fill=\"#3fa79c\"/><path d=\"M16 335H134M30 346H120\" stroke=\"#e8f4f2\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.46,
+"a1": 8.94,
+"y0": 1.86,
+"y1": 2.38,
+"p": 2.09,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 52\"><rect width=\"48\" height=\"52\" fill=\"#6e2a26\"/><rect x=\"4\" y=\"4\" width=\"40\" height=\"44\" fill=\"#20292a\" stroke=\"#d8d8cf\" stroke-width=\"1\"/><text x=\"24\" y=\"32\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"19\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5e5dc\">Café</text><path d=\"M10 39Q24 35 38 39\" fill=\"none\" stroke=\"#e5e5dc\" stroke-width=\"1.2\"/></svg>"
+}
+]
+}

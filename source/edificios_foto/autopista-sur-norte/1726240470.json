@@ -1,0 +1,60 @@
+{
+"ancho": 11.6,
+"fondo": 24.1,
+"pisos": 11,
+"marco": {
+"origen": [
+-742.53,
+-294.69
+],
+"derecha": [
+0.30372,
+0.95276
+],
+"fondo": [
+0.95276,
+-0.30372
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 5.6,
+"y0": 37.85,
+"y1": 39.25,
+"p": -1.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 140\"><rect width=\"440\" height=\"140\" fill=\"#1b1d21\"/><circle cx=\"62\" cy=\"68\" r=\"54\" fill=\"#e0503a\"/><path d=\"M18 50C30 72 48 78 66 70C84 62 82 42 66 40C56 39 50 46 53 54C40 48 44 26 66 25C94 24 106 52 92 74C78 96 42 98 18 78C12 70 13 58 18 50Z\" fill=\"#1b1d21\"/><path d=\"M36 104C62 110 90 98 102 74C102 98 84 116 60 116C50 115 42 111 36 104Z\" fill=\"#1b1d21\"/><circle cx=\"68\" cy=\"54\" r=\"8\" fill=\"#e0503a\"/><g fill=\"#e0503a\" font-family=\"Georgia, serif\"><text x=\"124\" y=\"88\" font-size=\"86\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">P</text><text x=\"176\" y=\"88\" font-size=\"68\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">OSITIVA</text><text x=\"178\" y=\"122\" font-size=\"25\" font-weight=\"bold\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">COMPAÑÍA DE SEGUROS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.6,
+"y0": 2.4,
+"y1": 3.3,
+"p": -0.01,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 90\"><rect width=\"110\" height=\"90\" fill=\"#1b1d21\"/><g fill=\"#e9e8e4\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"8\" y=\"32\" font-size=\"22\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Av. Cra 45</text><text x=\"6\" y=\"74\" font-size=\"38\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">94-72</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 8.3,
+"y0": 0.6,
+"y1": 3.1,
+"p": 0.88,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 250\"><rect width=\"180\" height=\"250\" fill=\"#e9e8e4\"/><path d=\"M180 40H122Q104 40 104 58V82Q104 100 122 100H180Z\" fill=\"#25272b\"/><circle cx=\"82\" cy=\"76\" r=\"40\" fill=\"#e2674a\"/><path d=\"M49 63C58 79 72 84 85 78C98 72 97 57 85 55C78 54 73 60 75 66C66 61 69 45 85 44C106 43 115 64 104 80C94 97 67 98 49 83C45 77 45 69 49 63Z\" fill=\"#e9e8e4\"/><path d=\"M63 103C82 107 103 98 112 80C112 98 98 112 80 112C73 111 67 108 63 103Z\" fill=\"#e9e8e4\"/><circle cx=\"86\" cy=\"66\" r=\"6\" fill=\"#e2674a\"/><g font-family=\"Georgia, serif\"><text x=\"20\" y=\"162\" font-size=\"48\" fill=\"#d9482f\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">P</text><text x=\"48\" y=\"162\" font-size=\"38\" fill=\"#d9482f\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">OSITIVA</text><text x=\"32\" y=\"180\" font-size=\"12\" font-weight=\"bold\" fill=\"#77716c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">COMPAÑÍA DE SEGUROS</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,61 @@
+{
+"ancho": 17.3,
+"fondo": 22.3,
+"pisos": 6,
+"marco": {
+"origen": [
+790.66,
+-3175.31
+],
+"derecha": [
+-0.03166,
+-0.9995
+],
+"fondo": [
+-0.9995,
+0.03166
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 11.6,
+"a1": 13.2,
+"y0": 1.75,
+"y1": 2.3,
+"p": 16.43,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 55\"><text x=\"4\" y=\"31\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#2a211d\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">EPOCA</text></svg>"
+},
+{
+"y0": 1.75,
+"y1": 2.55,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#f4f4f2\"/><text x=\"22\" y=\"17\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"15\" fill=\"#c8202f\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><rect x=\"26\" y=\"22\" width=\"54\" height=\"40\" fill=\"#1f4f8f\"/><text x=\"29\" y=\"46\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">RE/MAX</text><rect y=\"62\" width=\"80\" height=\"18\" fill=\"#17345f\"/><rect y=\"60\" width=\"80\" height=\"3\" fill=\"#c8202f\"/><path d=\"M3 31C3 21 23 21 23 31C23 39 17 43 15 48H11C9 43 3 39 3 31Z\" fill=\"#ffffff\"/><path d=\"M3 30C3 20 23 20 23 30Z\" fill=\"#d9232e\"/><path d=\"M4.5 36H21.5C20 41 16.500 44 15 48H11C9.500 44 6 41 4.500 36Z\" fill=\"#1b4c94\"/><path d=\"M3 31C3 21 23 21 23 31C23 39 17 43 15 48H11C9 43 3 39 3 31Z\" fill=\"none\" stroke=\"#1b3560\" stroke-width=\"0.6\"/><path d=\"M11 48L11.500 51M15 48L14.500 51\" stroke=\"#333333\" stroke-width=\"0.5\"/><rect x=\"11\" y=\"51\" width=\"4\" height=\"3\" fill=\"#6b4a2b\"/></svg>",
+"perfil": [
+[
+5.8032,
+2.0176
+],
+[
+5.9355,
+2.0733
+],
+[
+6.0677,
+2.2537
+],
+[
+6.4645,
+2.4206
+],
+[
+6.5968,
+2.3928
+]
+]
+}
+]
+}

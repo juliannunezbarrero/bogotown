@@ -1,0 +1,90 @@
+{
+"ancho": 17.3,
+"fondo": 27.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-297.89,
+-2899.4
+],
+"derecha": [
+-0.41052,
+-0.91185
+],
+"fondo": [
+-0.91185,
+0.41052
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 11.05,
+"y0": 6.82,
+"y1": 8.15,
+"p": -0.32,
+"reemplaza": [
+28
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 133\"><rect width=\"520\" height=\"133\" fill=\"#1d3f8f\"/><rect x=\"3\" y=\"3\" width=\"514\" height=\"127\" rx=\"9\" fill=\"none\" stroke=\"#17337a\" stroke-width=\"5\"/><path d=\"M36 33H55V60L77 33H100L73 64L101 101H78L55 70V101H36Z\" fill=\"#ffffff\"/><circle cx=\"107\" cy=\"66\" r=\"8.5\" fill=\"#e1262d\"/><text x=\"121\" y=\"98\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"88\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"364\" lengthAdjust=\"spacingAndGlyphs\">TRONIX</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 9.7,
+"y0": 3.18,
+"y1": 3.82,
+"p": 0.26,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 64\"><rect width=\"170\" height=\"64\" fill=\"#2a5cab\"/><rect y=\"49\" width=\"170\" height=\"15\" fill=\"#c93a3c\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"9\" y=\"22\" font-size=\"22\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Computadores</text><text x=\"9\" y=\"43\" font-size=\"22\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">y Celulares</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 1.08,
+"y0": 0.3,
+"y1": 3.65,
+"p": -0.07,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 102 335\"><rect width=\"102\" height=\"335\" fill=\"#1d3f8f\"/><rect width=\"102\" height=\"60\" fill=\"#c93a3c\"/><rect y=\"275\" width=\"102\" height=\"60\" fill=\"#c93a3c\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" font-size=\"14\"><text x=\"51\" y=\"19\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"51\" y=\"35\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"51\" y=\"51\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text><text x=\"51\" y=\"84\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Encuéntralo</text><text x=\"51\" y=\"102\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">al respaldo</text><text x=\"51\" y=\"120\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">por la</text><text x=\"51\" y=\"139\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 15A</text><text x=\"51\" y=\"260\" font-size=\"13\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">ponle Smart</text><text x=\"51\" y=\"292\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"51\" y=\"309\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"51\" y=\"326\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text></g><path d=\"M12 160H36V192H12ZM39 160H63V192H39ZM66 160H90V192H66Z\" fill=\"#f1f3f3\"/><path d=\"M17 172H22V192H17ZM26 167H31V192H26ZM44 167H49V192H44ZM53 172H58V192H53ZM71 172H76V192H71ZM80 167H85V192H80Z\" fill=\"#26314f\"/><rect y=\"213\" width=\"102\" height=\"32\" fill=\"#f1f3f3\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#1d3f8f\"><text x=\"8\" y=\"236\">K</text><text x=\"28\" y=\"236\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">TRONIX</text></g><circle cx=\"25\" cy=\"229\" r=\"2.2\" fill=\"#e1262d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.24,
+"a1": 17.24,
+"y0": 0.3,
+"y1": 3.65,
+"p": -0.07,
+"reemplaza": [
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 335\"><rect width=\"100\" height=\"335\" fill=\"#1d3f8f\"/><rect width=\"100\" height=\"60\" fill=\"#c93a3c\"/><rect y=\"275\" width=\"100\" height=\"60\" fill=\"#c93a3c\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" font-size=\"14\"><text x=\"50\" y=\"19\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"50\" y=\"35\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"50\" y=\"51\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text><text x=\"50\" y=\"84\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">Encuéntralo</text><text x=\"50\" y=\"102\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">al respaldo</text><text x=\"50\" y=\"120\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">por la</text><text x=\"50\" y=\"139\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 15A</text><text x=\"50\" y=\"260\" font-size=\"13\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">ponle Smart</text><text x=\"50\" y=\"292\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"50\" y=\"309\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"50\" y=\"326\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text></g><path d=\"M11 160H35V192H11ZM38 160H62V192H38ZM65 160H89V192H65Z\" fill=\"#f1f3f3\"/><path d=\"M16 172H21V192H16ZM25 167H30V192H25ZM43 167H48V192H43ZM52 172H57V192H52ZM70 172H75V192H70ZM79 167H84V192H79Z\" fill=\"#26314f\"/><rect y=\"213\" width=\"100\" height=\"32\" fill=\"#f1f3f3\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#1d3f8f\"><text x=\"7\" y=\"236\">K</text><text x=\"27\" y=\"236\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">TRONIX</text></g><circle cx=\"24\" cy=\"229\" r=\"2.2\" fill=\"#e1262d\"/></svg>"
+}
+]
+}

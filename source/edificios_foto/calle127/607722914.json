@@ -1,0 +1,69 @@
+{
+"ancho": 17.5,
+"fondo": 22.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-839.84,
+-2984.22
+],
+"derecha": [
+-0.98409,
+0.17768
+],
+"fondo": [
+0.17768,
+0.98409
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.13,
+"a1": 1.75,
+"y0": 3.26,
+"y1": 4.46,
+"p": -0.23,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 162 120\"><rect x=\"0\" y=\"16\" width=\"162\" height=\"88\" fill=\"#9a5b4e\"/><circle cx=\"95\" cy=\"60\" r=\"59\" fill=\"#f3e9e2\"/><circle cx=\"95\" cy=\"60\" r=\"48\" fill=\"none\" stroke=\"#9a5b4e\" stroke-width=\"7\" stroke-dasharray=\"4 3 6 3 3 4\"/><circle cx=\"95\" cy=\"60\" r=\"38\" fill=\"none\" stroke=\"#9a5b4e\" stroke-width=\"2.5\"/><g fill=\"none\" stroke=\"#9a5b4e\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M73 47C79 38 94 41 92 51C91 57 85 59 80 59C91 58 98 65 95 74C91 85 74 84 70 72\"/><path d=\"M93 62C101 65 103 54 111 54C121 54 122 73 112 75C107 76 104 73 103 70\"/><path d=\"M97 40C101 48 113 48 118 39\" stroke-width=\"4\"/></g><path d=\"M108 30l5 5l-5 5l-5-5z\" fill=\"#9a5b4e\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 5.47,
+"y0": 3.42,
+"y1": 4.3,
+"p": -0.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 372 88\"><rect width=\"372\" height=\"88\" fill=\"#9a5b4e\"/><text x=\"10\" y=\"60\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#f5e6dc\" textLength=\"342\" lengthAdjust=\"spacingAndGlyphs\">romper el hielo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 9.12,
+"y0": 3.42,
+"y1": 4.3,
+"p": -0.18,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 362 88\"><rect width=\"362\" height=\"88\" fill=\"#f0eeea\"/><path d=\"M0 0H38C20 22 34 52 12 88H0Z\" fill=\"#e9b83f\"/><path d=\"M0 0H26C10 24 22 54 4 88H0Z\" fill=\"#c9473f\"/><path d=\"M362 0H336C350 26 326 56 338 88H362Z\" fill=\"#e9b83f\"/><path d=\"M362 0H347C360 28 338 58 349 88H362Z\" fill=\"#c9473f\"/><path d=\"M66 36C86 30 98 60 120 52C138 46 146 26 174 34C150 34 142 58 120 62C94 66 88 38 66 36Z\" fill=\"#79506f\"/><path d=\"M112 44C126 26 142 24 154 36C162 44 168 46 178 44C166 54 154 52 146 42C136 32 126 34 112 44Z\" fill=\"#d9a441\"/><path d=\"M118 54C134 52 142 42 152 48C160 54 168 54 176 50C166 62 154 60 148 54C140 48 132 56 118 54Z\" fill=\"#c65a62\"/><text x=\"186\" y=\"54\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"29\" fill=\"#85808a\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">serteinsa</text><rect x=\"187\" y=\"63\" width=\"122\" height=\"3\" fill=\"#aaa5ac\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 12.8,
+"y0": 3.42,
+"y1": 4.26,
+"p": -0.18,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 84\"><rect width=\"350\" height=\"84\" fill=\"#2f2b68\"/><text x=\"32\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#ffffff\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">ACADEMIA DE ESGRIMA</text><rect x=\"146\" y=\"63\" width=\"60\" height=\"3\" fill=\"#b9b6d6\"/></svg>"
+}
+]
+}

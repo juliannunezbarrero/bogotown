@@ -1,0 +1,45 @@
+{
+"ancho": 29.4,
+"fondo": 25.9,
+"pisos": 11,
+"marco": {
+"origen": [
+-5620.96,
+3923.2
+],
+"derecha": [
+-0.8636,
+-0.50418
+],
+"fondo": [
+-0.50418,
+0.8636
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.2,
+"a1": 18.6,
+"y0": 3.16,
+"y1": 3.92,
+"p": 1.3,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 76\"><rect width=\"340\" height=\"76\" fill=\"#d3202e\"/><rect width=\"340\" height=\"9\" fill=\"#f6b21b\"/><rect y=\"67\" width=\"340\" height=\"9\" fill=\"#f6b21b\"/><rect x=\"82\" y=\"11\" width=\"176\" height=\"54\" fill=\"#ffffff\"/><rect x=\"86\" y=\"15\" width=\"168\" height=\"46\" fill=\"#d3202e\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"9\"><ellipse cx=\"110\" cy=\"38\" rx=\"15\" ry=\"14\"/><path d=\"M133 22L163 54M163 22L133 54\"/><path d=\"M174 22L204 54M204 22L174 54\"/><ellipse cx=\"229\" cy=\"38\" rx=\"15\" ry=\"14\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 6.7,
+"y0": 41.6,
+"y1": 43.6,
+"p": 0.05,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 200\"><text x=\"20\" y=\"112\" font-family=\"Brush Script MT, cursive\" font-size=\"142\" font-style=\"italic\" font-weight=\"bold\" fill=\"#b3262e\" textLength=\"530\" lengthAdjust=\"spacingAndGlyphs\">Hampton</text><path d=\"M190 146Q370 128 560 134Q380 138 190 154Z\" fill=\"#b3262e\"/><text x=\"330\" y=\"188\" font-family=\"Georgia, serif\" font-size=\"40\" fill=\"#f4f2ee\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">by HILTON</text></svg>"
+}
+]
+}

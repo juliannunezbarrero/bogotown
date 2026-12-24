@@ -1,0 +1,53 @@
+{
+"ancho": 10.9,
+"fondo": 8.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-2350.3,
+-9694.9
+],
+"derecha": [
+-0.47353,
+-0.88078
+],
+"fondo": [
+-0.88078,
+0.47353
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 3.95,
+"y0": 2.75,
+"y1": 3.85,
+"p": -0.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><circle cx=\"55\" cy=\"55\" r=\"54\" fill=\"#15151a\"/><path d=\"M10 44C13 20 32 7 55 7S97 20 100 44Q78 36 55 38T10 44Z\" fill=\"#f0a52a\"/><path d=\"M20 32C27 19 39 13 52 12\" fill=\"none\" stroke=\"#f8c765\" stroke-width=\"3\" stroke-linecap=\"round\"/><g fill=\"#fff0c8\"><ellipse cx=\"45\" cy=\"21\" rx=\"3\" ry=\"1.6\" transform=\"rotate(-20 45 21)\"/><ellipse cx=\"60\" cy=\"17\" rx=\"3\" ry=\"1.6\"/><ellipse cx=\"74\" cy=\"23\" rx=\"3\" ry=\"1.6\" transform=\"rotate(25 74 23)\"/><ellipse cx=\"60\" cy=\"28\" rx=\"3\" ry=\"1.6\"/><ellipse cx=\"34\" cy=\"30\" rx=\"3\" ry=\"1.6\" transform=\"rotate(-25 34 30)\"/><ellipse cx=\"85\" cy=\"33\" rx=\"3\" ry=\"1.6\" transform=\"rotate(30 85 33)\"/></g><text x=\"54\" y=\"69\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-size=\"46\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" stroke=\"#15151a\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Rich's</text><text x=\"57\" y=\"85\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-size=\"14\" font-weight=\"900\" fill=\"#f0a52a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">BURGERS</text><path d=\"M37 94H73\" stroke=\"#f0a52a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"y0": 2.75,
+"y1": 3.85,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><circle cx=\"55\" cy=\"55\" r=\"54\" fill=\"#15151a\"/><path d=\"M10 44C13 20 32 7 55 7S97 20 100 44Q78 36 55 38T10 44Z\" fill=\"#f0a52a\"/><path d=\"M20 32C27 19 39 13 52 12\" fill=\"none\" stroke=\"#f8c765\" stroke-width=\"3\" stroke-linecap=\"round\"/><g fill=\"#fff0c8\"><ellipse cx=\"45\" cy=\"21\" rx=\"3\" ry=\"1.6\" transform=\"rotate(-20 45 21)\"/><ellipse cx=\"60\" cy=\"17\" rx=\"3\" ry=\"1.6\"/><ellipse cx=\"74\" cy=\"23\" rx=\"3\" ry=\"1.6\" transform=\"rotate(25 74 23)\"/><ellipse cx=\"60\" cy=\"28\" rx=\"3\" ry=\"1.6\"/><ellipse cx=\"34\" cy=\"30\" rx=\"3\" ry=\"1.6\" transform=\"rotate(-25 34 30)\"/><ellipse cx=\"85\" cy=\"33\" rx=\"3\" ry=\"1.6\" transform=\"rotate(30 85 33)\"/></g><text x=\"54\" y=\"69\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-size=\"46\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" stroke=\"#15151a\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Rich's</text><text x=\"57\" y=\"85\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-size=\"14\" font-weight=\"900\" fill=\"#f0a52a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">BURGERS</text><path d=\"M37 94H73\" stroke=\"#f0a52a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+"perfil": [
+[
+0.05,
+2.4456
+],
+[
+0.05,
+1.3544
+]
+]
+}
+]
+}

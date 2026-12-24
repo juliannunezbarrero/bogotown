@@ -1,0 +1,55 @@
+{
+"ancho": 9.8,
+"fondo": 16.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-2348.4,
+-4979.1
+],
+"derecha": [
+-0.17079,
+-0.98531
+],
+"fondo": [
+-0.98531,
+0.17079
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.88,
+"a1": 6.39,
+"y0": 2.98,
+"y1": 3.82,
+"p": -0.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 351 84\"><rect width=\"351\" height=\"84\" fill=\"#cfdbe3\"/><path d=\"M0 0H351V7Q260 14 175 7T0 9Z\" fill=\"#e3ebef\"/><path d=\"M0 84V74Q90 66 175 76T351 72V84Z\" fill=\"#a9c3d6\"/><text x=\"10\" y=\"49\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#3f6fa8\" textLength=\"331\" lengthAdjust=\"spacingAndGlyphs\">CAFETERÍA LOS ANGELES 142</text><text x=\"175\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"13\" fill=\"#5b82b0\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.63,
+"a1": 9.35,
+"y0": 3.17,
+"y1": 3.77,
+"p": -0.22,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 272 60\"><rect width=\"272\" height=\"60\" fill=\"#e0d53c\"/><path d=\"M232 0H272V60H214Q240 34 232 0Z\" fill=\"#8fae3a\"/><path d=\"M250 0H272V60H238Q258 32 250 0Z\" fill=\"#3f7a3a\"/><rect y=\"44\" width=\"226\" height=\"16\" fill=\"#5d7a2c\"/><text x=\"8\" y=\"36\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#1d2a20\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text><text x=\"10\" y=\"56\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#f4f1c4\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 2.3,
+"y0": 0.2,
+"y1": 2.45,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 225\"><rect width=\"225\" height=\"225\" fill=\"#24252a\"/><path d=\"M0 15H225M0 30H225M0 45H225M0 60H225M0 75H225M0 90H225M0 105H225M0 120H225M0 135H225M0 150H225M0 165H225M0 180H225M0 195H225M0 210H225\" stroke=\"#15161a\" stroke-width=\"2\"/><g fill=\"#a9abb0\" stroke=\"#e6e6ea\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M0 40Q22 18 34 48Q50 78 32 108Q48 150 22 172Q8 180 0 172Z\"/><path d=\"M38 62Q50 8 78 26Q98 42 84 82Q104 120 84 158Q58 184 40 156Q28 128 44 104Q32 84 38 62Z\"/><path d=\"M88 100Q112 78 140 98Q168 84 158 118L152 152Q118 150 96 172Q78 150 88 100Z\"/></g><g fill=\"none\" stroke=\"#c99a9e\" stroke-width=\"3\"><path d=\"M8 62Q24 82 10 110M54 54Q72 62 58 88M54 122Q74 128 60 150M104 116Q124 108 140 122\"/></g><g fill=\"none\" stroke=\"#e4e5e8\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M92 62V16Q116 14 104 36Q122 44 92 62M118 58L126 14L140 56M122 40H136M144 58V16L162 54V14M186 16Q164 18 172 34Q190 40 170 56M212 14L194 20L208 34L192 54M206 36Q222 64 200 96L190 80M120 72Q136 98 154 70M160 72L176 104L182 68\"/></g><rect x=\"82\" width=\"5\" height=\"225\" fill=\"#3a2a28\"/></svg>"
+}
+]
+}

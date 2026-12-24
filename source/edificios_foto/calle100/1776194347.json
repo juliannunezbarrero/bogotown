@@ -1,0 +1,57 @@
+{
+"ancho": 26.8,
+"fondo": 97.8,
+"pisos": 12,
+"marco": {
+"origen": [
+-2716.32,
+42.14
+],
+"derecha": [
+0.44721,
+-0.89443
+],
+"fondo": [
+-0.89443,
+-0.44721
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.6,
+"a1": 20.8,
+"y0": 4.35,
+"y1": 5.65,
+"p": 0.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 130\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2f62ae\"/><stop offset=\"0.5\" stop-color=\"#173a7a\"/><stop offset=\"1\" stop-color=\"#0d2554\"/></linearGradient></defs><ellipse cx=\"160\" cy=\"65\" rx=\"159\" ry=\"64\" fill=\"#c9ced6\"/><ellipse cx=\"160\" cy=\"65\" rx=\"154\" ry=\"59\" fill=\"#173a7a\"/><ellipse cx=\"160\" cy=\"65\" rx=\"147\" ry=\"53\" fill=\"#e8ebef\"/><ellipse cx=\"160\" cy=\"65\" rx=\"142\" ry=\"48.500\" fill=\"url(#g)\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 57C46 57 44 38 62 33C84 27 110 41 139 32\" stroke-width=\"8\"/><path d=\"M105 38C98 60 91 88 72 91C60 93 53 85 59 78\" stroke-width=\"9\"/><path d=\"M76 63C90 66 105 63 119 57\" stroke-width=\"6\"/><path d=\"M143 59C127 57 118 73 122 83C127 94 147 86 150 71C151 63 148 59 143 59C148 67 159 66 168 60\" stroke-width=\"7\"/><path d=\"M168 60C176 57 178 62 174 70L166 89M173 73C181 61 191 56 197 63\" stroke-width=\"7\"/><path d=\"M230 65C218 54 201 68 201 80C202 95 221 88 231 67L247 31M231 67C224 84 226 91 235 88C243 86 250 80 256 73\" stroke-width=\"7\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.5,
+"a1": 15.5,
+"y0": 4.45,
+"y1": 5.55,
+"p": 26.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 110\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"112\"><text x=\"14\" y=\"98\" textLength=\"776\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24406f\">COLOMAGRO</text><text x=\"10\" y=\"94\" textLength=\"776\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f5596\" stroke=\"#b9c6dc\" stroke-width=\"2\">COLOMAGRO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 20.0,
+"a1": 22.0,
+"y0": 4.5,
+"y1": 5.5,
+"p": 26.34,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><ellipse cx=\"100\" cy=\"50\" rx=\"99\" ry=\"40\" fill=\"#c9ced6\"/><ellipse cx=\"100\" cy=\"50\" rx=\"96\" ry=\"37\" fill=\"#173a7a\"/><ellipse cx=\"100\" cy=\"50\" rx=\"91\" ry=\"33\" fill=\"#e8ebef\"/><ellipse cx=\"100\" cy=\"50\" rx=\"88\" ry=\"30\" fill=\"#1d478f\"/><g transform=\"translate(0 9.400) scale(0.625)\" fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 57C46 57 44 38 62 33C84 27 110 41 139 32\" stroke-width=\"8\"/><path d=\"M105 38C98 60 91 88 72 91C60 93 53 85 59 78\" stroke-width=\"9\"/><path d=\"M76 63C90 66 105 63 119 57\" stroke-width=\"6\"/><path d=\"M143 59C127 57 118 73 122 83C127 94 147 86 150 71C151 63 148 59 143 59C148 67 159 66 168 60\" stroke-width=\"7\"/><path d=\"M168 60C176 57 178 62 174 70L166 89M173 73C181 61 191 56 197 63\" stroke-width=\"7\"/><path d=\"M230 65C218 54 201 68 201 80C202 95 221 88 231 67L247 31M231 67C224 84 226 91 235 88C243 86 250 80 256 73\" stroke-width=\"7\"/></g></svg>"
+}
+]
+}

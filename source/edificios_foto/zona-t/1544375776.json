@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 13.3,
+"pisos": 2,
+"marco": {
+"origen": [
+272.87,
+1436.51
+],
+"derecha": [
+0.08305,
+-0.99655
+],
+"fondo": [
+-0.99655,
+-0.08305
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.65,
+"a1": 6.35,
+"y0": 3.85,
+"y1": 5.32,
+"p": 1.56,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 147\"><rect width=\"270\" height=\"147\" fill=\"#2b3a46\"/><rect x=\"1.5\" y=\"1.5\" width=\"267\" height=\"144\" fill=\"none\" stroke=\"#3b4c59\" stroke-width=\"3\"/><path d=\"M28 30 L40 28 L54 92 Q46 92 42 82 Z\" fill=\"#f1f3f2\"/><g fill=\"none\" stroke=\"#f1f3f2\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 48 V74 Q52 92 66 92 Q80 92 80 74 V32\"/><path d=\"M99 28 V74\"/><ellipse cx=\"116\" cy=\"73\" rx=\"17\" ry=\"19\"/><path d=\"M149 54 V92\"/><path d=\"M167 28 V74\"/><ellipse cx=\"184\" cy=\"73\" rx=\"17\" ry=\"19\"/><ellipse cx=\"228\" cy=\"73\" rx=\"18\" ry=\"19\"/></g><circle cx=\"149\" cy=\"38\" r=\"5\" fill=\"#f1f3f2\"/><path d=\"M88 106 H246\" stroke=\"#b9c4c8\" stroke-width=\"1.5\"/><text x=\"88\" y=\"127\" font-family=\"Arial\" font-size=\"17\" fill=\"#b9c4c8\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">ODONTOLOGÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 2.75,
+"y0": 5.25,
+"y1": 6.25,
+"p": 2.33,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 100\"><rect width=\"180\" height=\"100\" fill=\"#9aa6a9\"/><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M84 8 C52 14 46 62 76 86\" stroke=\"#6fa3ad\" stroke-width=\"7\"/><path d=\"M96 10 C126 20 130 68 98 90\" stroke=\"#b4c3c4\" stroke-width=\"6\"/><path d=\"M76 86 Q86 93 98 90\" stroke=\"#83b0b5\" stroke-width=\"4\"/></g><text x=\"16\" y=\"49\" font-family=\"Verdana\" font-size=\"13\" fill=\"#4d6367\" textLength=\"148\" lengthAdjust=\"spacing\">Dr. Miguel Serrano</text><text x=\"6\" y=\"68\" font-family=\"Verdana\" font-size=\"12\" fill=\"#4d6367\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Odontología Especializada</text></svg>"
+}
+]
+}

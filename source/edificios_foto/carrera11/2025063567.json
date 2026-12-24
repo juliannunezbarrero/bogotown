@@ -1,0 +1,79 @@
+{
+"ancho": 16.0,
+"fondo": 28.9,
+"pisos": 5,
+"marco": {
+"origen": [
+624.5,
+-599.6
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.95,
+"a1": 3.1,
+"y0": 2.0,
+"y1": 2.75,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 75\"><rect width=\"115\" height=\"75\" fill=\"#3b4042\"/><text x=\"57.5\" y=\"56\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"52\" fill=\"#c9b483\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">EVA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.3,
+"a1": 4.75,
+"y0": 1.5,
+"y1": 2.9,
+"p": -0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 140\"><rect width=\"145\" height=\"140\" fill=\"#a83f68\"/><path d=\"M62 140C58 112 72 100 84 92C72 70 80 38 108 34C130 31 145 46 145 62V140Z\" fill=\"#3a2529\"/><path d=\"M88 58C92 44 116 42 122 58C126 74 120 92 107 97C95 94 86 78 88 58Z\" fill=\"#d9a994\"/><path d=\"M99 92H115V106C128 110 138 120 140 140H74C76 120 86 110 99 106Z\" fill=\"#d9a994\"/><path d=\"M92 66q5-4 10 0M109 66q5-4 10 0\" fill=\"none\" stroke=\"#3a2529\" stroke-width=\"2\"/><path d=\"M100 84q6-4 13 0q-6 6-13 0Z\" fill=\"#b22f50\"/><text x=\"12\" y=\"42\" font-family=\"Georgia, serif\" font-size=\"27\" fill=\"#ffffff\" textLength=\"51\" lengthAdjust=\"spacingAndGlyphs\">EVA</text><path d=\"M12 54H60M12 62H52M12 70H56\" stroke=\"#f0c9d6\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 6.2,
+"y0": 3.2,
+"y1": 3.58,
+"p": -0.05,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 38\"><rect width=\"125\" height=\"38\" fill=\"#7b7a73\"/><text x=\"62.5\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#25241f\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">96 - 05</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 9.35,
+"y0": 3.2,
+"y1": 3.6,
+"p": -0.06,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 40\"><rect width=\"310\" height=\"40\" fill=\"#51473a\"/><text x=\"155\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" fill=\"#2b241b\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">CORTINAS DEL CHICO</text><text x=\"153.5\" y=\"29.5\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" fill=\"#d9b765\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">CORTINAS DEL CHICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.95,
+"a1": 15.45,
+"y0": 1.6,
+"y1": 3.0,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 140\"><rect width=\"150\" height=\"140\" fill=\"#211c1d\"/><circle cx=\"75\" cy=\"70\" r=\"52\" fill=\"none\" stroke=\"#d5392f\" stroke-width=\"20\" stroke-dasharray=\"20 7.23\"/><circle cx=\"75\" cy=\"70\" r=\"37\" fill=\"none\" stroke=\"#d5392f\" stroke-width=\"4\"/><circle cx=\"75\" cy=\"70\" r=\"30\" fill=\"#d5392f\"/><g stroke=\"#211c1d\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M75 48V92M53 70H97M59.500 54.500L90.500 85.500M90.500 54.500L59.500 85.500\"/></g><circle cx=\"75\" cy=\"70\" r=\"9\" fill=\"#d5392f\" stroke=\"#211c1d\" stroke-width=\"3\"/></svg>"
+}
+]
+}

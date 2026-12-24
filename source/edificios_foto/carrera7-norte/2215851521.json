@@ -1,0 +1,33 @@
+{
+"ancho": 15.4,
+"fondo": 16.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1905.2,
+-9715.9
+],
+"derecha": [
+-0.42837,
+-0.9036
+],
+"fondo": [
+-0.9036,
+0.42837
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.35,
+"a1": 5.3,
+"y0": 3.85,
+"y1": 4.55,
+"p": 4.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 70\"><rect width=\"195\" height=\"70\" fill=\"#c8202a\"/><path d=\"M120 70 L195 28 L195 70 Z\" fill=\"#a81620\"/><path d=\"M0 62 L112 62 L195 16 L195 22 L114 67 L0 67 Z\" fill=\"#e2474d\"/><text x=\"14\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text><text x=\"14\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#ffffff\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">V-Power</text><g transform=\"translate(166 22)\"><path d=\"M-7 14 L-8 9 L-16 4 C-18 -6 -10 -15 0 -15 C10 -15 18 -6 16 4 L8 9 L7 14 Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M-4 10 L-12 1 M-2 10 L-7 -8 M0 10 L0 -11 M2 10 L7 -8 M4 10 L12 1\" stroke=\"#dd1d21\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/></g></svg>"
+}
+]
+}

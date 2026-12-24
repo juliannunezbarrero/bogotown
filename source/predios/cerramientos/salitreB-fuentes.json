@@ -1,0 +1,60 @@
+{
+ "predio": "Fuentes del Salitre (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 674149292 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4896.96,
+  4677.09
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#a85a40",
+   "altoZocalo": 0.4,
+   "alto": 2,
+   "puntos": [
+    [
+     -4923.34,
+     4615.51
+    ],
+    [
+     -4832.45,
+     4666.62
+    ],
+    [
+     -4828.23,
+     4673.46
+    ],
+    [
+     -4866.28,
+     4741.06
+    ],
+    [
+     -4965.57,
+     4684.85
+    ],
+    [
+     -4965.87,
+     4681.03
+    ],
+    [
+     -4923.34,
+     4615.51
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4860.29,
+   "z": 4650.96,
+   "ancho": 7,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

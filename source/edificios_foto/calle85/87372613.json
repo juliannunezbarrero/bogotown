@@ -1,0 +1,45 @@
+{
+"ancho": 16.3,
+"fondo": 22.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-41.87,
+862.8
+],
+"derecha": [
+-0.99975,
+0.02232
+],
+"fondo": [
+0.02232,
+0.99975
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 4.3,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 55\"><rect width=\"360\" height=\"55\" fill=\"#1d1d1f\"/><g fill=\"#ffffff\"><path d=\"M56 16 Q71 14 84 8 L86 14 Q73 20 58 22 Z\"/><path d=\"M50 31 Q72 28 90 19 L92 26 Q74 35 52 38 Z\"/><path d=\"M59 43 Q74 41 87 35 L89 41 Q76 47 61 49 Z\"/></g><text x=\"102\" y=\"39\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"35\" font-weight=\"700\" fill=\"#ffffff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.0,
+"a1": 4.6,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.23,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 55\"><rect width=\"360\" height=\"55\" fill=\"#1d1d1f\"/><g fill=\"#ffffff\"><path d=\"M56 16 Q71 14 84 8 L86 14 Q73 20 58 22 Z\"/><path d=\"M50 31 Q72 28 90 19 L92 26 Q74 35 52 38 Z\"/><path d=\"M59 43 Q74 41 87 35 L89 41 Q76 47 61 49 Z\"/></g><text x=\"102\" y=\"39\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"35\" font-weight=\"700\" fill=\"#ffffff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+}
+]
+}

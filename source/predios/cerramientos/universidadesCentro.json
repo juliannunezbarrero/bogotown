@@ -1,0 +1,240 @@
+{
+ "predio": "Universidades del centro",
+ "fuente": "OpenStreetMap (barreras del predio 240212801; ODbL) y fotos de calle: Carrera 4 y Calle 22 (abr-2025), Calle 23 (abr-2025 y sep-2024); Carrera 17 (jul-2024), Circunvalar (ene y feb-2026) y linderos de OSM 131281427 y 136124928",
+ "tramos": [
+  {
+   "nombre": "Tadeo, Calle 22 frente a la zona verde",
+   "tipo": "reja-zocalo",
+   "alto": 3.2,
+   "color": "#1b1e20",
+   "zocalo": "#8f9186",
+   "altoZocalo": 1.1,
+   "columnas": {
+    "cada": 6,
+    "color": "#8f9186",
+    "ancho": 0.4,
+    "material": "cement"
+   },
+   "dentro": [
+    2060,
+    7720
+   ],
+   "puntos": [
+    [
+     2026.2,
+     7732.4
+    ],
+    [
+     2060,
+     7735.9
+    ],
+    [
+     2089.6,
+     7738.9
+    ]
+   ]
+  },
+  {
+   "nombre": "Tadeo, Carrera 4 junto al módulo 13",
+   "tipo": "reja-zocalo",
+   "alto": 3.2,
+   "color": "#1b1e20",
+   "zocalo": "#8f9186",
+   "altoZocalo": 0.6,
+   "columnas": {
+    "cada": 5,
+    "color": "#8f9186",
+    "ancho": 0.4,
+    "material": "cement"
+   },
+   "dentro": [
+    2060,
+    7720
+   ],
+   "puntos": [
+    [
+     2089.6,
+     7738.9
+    ],
+    [
+     2090.6,
+     7708.4
+    ]
+   ]
+  },
+  {
+   "nombre": "Tadeo, entre la portería y el módulo 13",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#1b1e20",
+   "zocalo": "#a9604c",
+   "altoZocalo": 0.6,
+   "seto": true,
+   "dentro": [
+    2060,
+    7690
+   ],
+   "puntos": [
+    [
+     2084,
+     7691.8
+    ],
+    [
+     2081.5,
+     7685.3
+    ]
+   ]
+  },
+  {
+   "nombre": "Tadeo, entre la portería y el módulo 1",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#1b1e20",
+   "zocalo": "#a9604c",
+   "altoZocalo": 0.6,
+   "seto": true,
+   "dentro": [
+    2060,
+    7690
+   ],
+   "puntos": [
+    [
+     2081.5,
+     7672.6
+    ],
+    [
+     2084,
+     7665
+    ]
+   ]
+  },
+  {
+   "nombre": "Tadeo, jardín de la Calle 23",
+   "tipo": "reja-zocalo",
+   "alto": 3.6,
+   "color": "#1b1e20",
+   "zocalo": "#b3afa4",
+   "altoZocalo": 1.3,
+   "seto": true,
+   "dentro": [
+    2050,
+    7634
+   ],
+   "puntos": [
+    [
+     2080.8,
+     7630.2
+    ],
+    [
+     2050,
+     7628.7
+    ],
+    [
+     2024.4,
+     7627.2
+    ]
+   ]
+  },
+  {
+   "nombre": "Técnico Central, muro de la Carrera 17",
+   "tipo": "muro-concreto",
+   "alto": 3.1,
+   "color": "#36413a",
+   "concertina": true,
+   "grafiti": true,
+   "dentro": [
+    740,
+    8400
+   ],
+   "puntos": [
+    [
+     691.6,
+     8431
+    ],
+    [
+     699.6,
+     8389
+    ],
+    [
+     707.8,
+     8345
+    ]
+   ]
+  },
+  {
+   "nombre": "Macarena A, Circunvalar",
+   "tipo": "malla-eslabonada",
+   "alto": 3,
+   "color": "#8c9290",
+   "colorPoste": "#3a3f41",
+   "zocalo": "#8a3350",
+   "altoZocalo": 0.95,
+   "dentro": [
+    2150,
+    6760
+   ],
+   "puntos": [
+    [
+     2204.2,
+     6722
+    ],
+    [
+     2202.6,
+     6743
+    ],
+    [
+     2201.8,
+     6763
+    ],
+    [
+     2203.6,
+     6772
+    ]
+   ]
+  },
+  {
+   "nombre": "Macarena A, Carrera 1",
+   "tipo": "malla-eslabonada",
+   "alto": 2.6,
+   "color": "#8c9290",
+   "colorPoste": "#3a3f41",
+   "zocalo": "#b3a07c",
+   "altoZocalo": 0.7,
+   "dentro": [
+    2150,
+    6760
+   ],
+   "puntos": [
+    [
+     2104,
+     6700
+    ],
+    [
+     2100.8,
+     6731
+    ],
+    [
+     2084,
+     6758.6
+    ],
+    [
+     2073.6,
+     6775.4
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Tadeo, gradas de la Calle 23",
+   "x": 2030.5,
+   "z": 7627.6,
+   "ancho": 4.6,
+   "tipo": "porton",
+   "color": "#1b1e20",
+   "hojas": "batientes",
+   "abierta": true,
+   "pilares": false
+  }
+ ]
+}

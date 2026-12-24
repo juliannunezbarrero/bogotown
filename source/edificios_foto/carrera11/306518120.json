@@ -1,0 +1,122 @@
+{
+"ancho": 11.9,
+"fondo": 17.2,
+"pisos": 3,
+"marco": {
+"origen": [
+361.1,
+2546.4
+],
+"derecha": [
+0.2054,
+-0.97868
+],
+"fondo": [
+-0.97868,
+-0.2054
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 2.7,
+"a1": 5.9,
+"y0": 5.42,
+"y1": 6.65,
+"p": 0.67,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 123\"><g fill=\"none\" stroke=\"#f2f2f0\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 78V56Q12 42 26 42Q40 42 40 56V78\"/><circle cx=\"74\" cy=\"60\" r=\"17\"/><path d=\"M108 78V54Q108 42 119 42Q130 42 130 54V66M130 54Q130 42 141 42Q152 42 152 54V78\"/><circle cx=\"186\" cy=\"60\" r=\"17\"/><path d=\"M204 43V78\"/><circle cx=\"236\" cy=\"60\" r=\"17\"/><path d=\"M254 16V78\"/><path d=\"M272 43V78\"/><circle cx=\"297\" cy=\"62\" r=\"14\"/><path d=\"M312 45V78\"/></g><circle cx=\"272\" cy=\"22\" r=\"7.5\" fill=\"#f2f2f0\"/><circle cx=\"130\" cy=\"24\" r=\"7\" fill=\"#f2f2f0\"/><text x=\"42\" y=\"115\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#e4e4e0\" textLength=\"236\" lengthAdjust=\"spacing\">HOTEL BOUTIQUE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 4.75,
+"y0": 1.89,
+"y1": 2.31,
+"p": 0.42,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 42\"><rect width=\"320\" height=\"42\" fill=\"#1d1a16\"/><rect x=\"2\" y=\"2\" width=\"316\" height=\"38\" fill=\"none\" stroke=\"#8d7a48\" stroke-width=\"2\"/><text x=\"10\" y=\"31\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"31\" fill=\"#e6dfb8\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">cafe verona</text><text x=\"244\" y=\"31\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"31\" fill=\"#e6dfb8\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">pub</text><g fill=\"#3f5a2a\"><ellipse cx=\"20\" cy=\"3\" rx=\"17\" ry=\"4\"/><ellipse cx=\"84\" cy=\"2\" rx=\"22\" ry=\"4\"/><ellipse cx=\"166\" cy=\"2\" rx=\"24\" ry=\"4\"/><ellipse cx=\"234\" cy=\"3\" rx=\"16\" ry=\"6\"/><ellipse cx=\"296\" cy=\"2\" rx=\"20\" ry=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.55,
+"a1": 9.85,
+"y0": 2.09,
+"y1": 2.46,
+"p": 0.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 37\"><rect width=\"230\" height=\"37\" fill=\"#1d1a16\"/><rect x=\"1.5\" y=\"1.5\" width=\"227\" height=\"34\" fill=\"none\" stroke=\"#8d7a48\" stroke-width=\"1.5\"/><text x=\"10\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"27\" fill=\"#e6dfb8\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">verona</text><text x=\"158\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"27\" fill=\"#e6dfb8\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">pub</text><g fill=\"#3f5a2a\"><ellipse cx=\"40\" cy=\"2\" rx=\"24\" ry=\"3\"/><ellipse cx=\"146\" cy=\"2\" rx=\"20\" ry=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 11.75,
+"y0": 2.09,
+"y1": 2.46,
+"p": 0.56,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 37\"><rect width=\"125\" height=\"37\" fill=\"#151617\"/><rect x=\"2\" y=\"2\" width=\"121\" height=\"33\" fill=\"none\" stroke=\"#b9b8b0\" stroke-width=\"1.2\"/><text x=\"11\" y=\"26\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0efe8\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">the pub</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.65,
+"a1": 5.35,
+"y0": 2.01,
+"y1": 2.37,
+"p": 0.66,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 36\"><rect width=\"370\" height=\"36\" fill=\"#1d1a16\"/><rect x=\"1.5\" y=\"1.5\" width=\"367\" height=\"33\" fill=\"none\" stroke=\"#8d7a48\" stroke-width=\"1.5\"/><text x=\"16\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"28\" fill=\"#e6dfb8\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">cafe verona</text><text x=\"278\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"28\" fill=\"#e6dfb8\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">pub</text><g fill=\"#3f5a2a\"><ellipse cx=\"50\" cy=\"2\" rx=\"30\" ry=\"3\"/><ellipse cx=\"170\" cy=\"2\" rx=\"34\" ry=\"3\"/><ellipse cx=\"264\" cy=\"3\" rx=\"16\" ry=\"5\"/><ellipse cx=\"335\" cy=\"2\" rx=\"24\" ry=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 4.8,
+"y0": 2.53,
+"y1": 2.83,
+"p": -0.92,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 30\"><rect width=\"290\" height=\"30\" fill=\"#3a322e\"/><text x=\"8\" y=\"22\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#eeeae0\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">cafe verona</text><path d=\"M207 8V22M203 8H211V13Q207 17 203 13Z\" fill=\"#eeeae0\" stroke=\"#eeeae0\" stroke-width=\"1.5\"/><text x=\"222\" y=\"22\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#eeeae0\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">pub</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.6,
+"a1": 4.6,
+"y0": 2.53,
+"y1": 2.83,
+"p": 0.13,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 30\"><rect width=\"300\" height=\"30\" fill=\"#3a322e\"/><text x=\"8\" y=\"22\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#eeeae0\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">cafe verona</text><path d=\"M214 8V22M210 8H218V13Q214 17 210 13Z\" fill=\"#eeeae0\" stroke=\"#eeeae0\" stroke-width=\"1.5\"/><text x=\"230\" y=\"22\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#eeeae0\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">pub</text></svg>"
+},
+{
+"y0": 0.65,
+"y1": 1.7,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 105\"><rect width=\"195\" height=\"105\" fill=\"#26433a\"/><rect x=\"1.5\" y=\"1.5\" width=\"192\" height=\"102\" fill=\"none\" stroke=\"#1a2c26\" stroke-width=\"3\"/><text x=\"53\" y=\"48\" font-family=\"Georgia\" font-size=\"25\" fill=\"#e9e4c4\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Starway</text><text x=\"46\" y=\"80\" font-family=\"Georgia\" font-size=\"25\" fill=\"#e9e4c4\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">to heaven</text></svg>",
+"perfil": [
+[
+2.4,
+0.54
+],
+[
+4.35,
+0.54
+]
+]
+}
+]
+}

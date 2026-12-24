@@ -1,0 +1,142 @@
+{
+"ancho": 20.4,
+"fondo": 32.9,
+"pisos": 8,
+"marco": {
+"origen": [
+2.76,
+-1572.24
+],
+"derecha": [
+-0.01219,
+0.99993
+],
+"fondo": [
+0.99993,
+0.01219
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 4.4,
+"y0": 2.38,
+"y1": 3.08,
+"p": 3.66,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 70\"><rect width=\"405\" height=\"70\" fill=\"#2f5a5c\"/><rect x=\"2\" y=\"2\" width=\"401\" height=\"66\" fill=\"none\" stroke=\"#23484a\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"34\" r=\"27\" fill=\"#3f7f86\" stroke=\"#a9cfc9\" stroke-width=\"2\"/><path d=\"M34 44C32 24 46 14 66 16C68 34 56 48 38 46Z\" fill=\"#7fb46a\"/><path d=\"M32 52C40 38 48 28 62 20\" fill=\"none\" stroke=\"#e6ece6\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"44\" r=\"7\" fill=\"#d9c65a\"/><g fill=\"#e6ece6\" font-family=\"Georgia\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"250\" y=\"25\" font-size=\"27\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Supermercado</text><text x=\"250\" y=\"49\" font-size=\"26\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Naturista</text></g><text x=\"250\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#e6ece6\" text-anchor=\"middle\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">vegetarianos y dietéticos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 8.35,
+"y0": 2.38,
+"y1": 3.08,
+"p": 3.66,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 70\"><rect width=\"295\" height=\"70\" fill=\"#b8354a\"/><g fill=\"#e8c84a\"><path d=\"M0 0H22L0 32Z\"/><path d=\"M44 0H68L20 70H0V64Z\"/><path d=\"M90 0H114L66 70H42Z\"/><path d=\"M229 0H253L205 70H181Z\"/><path d=\"M275 0H295V6L251 70H227Z\"/><path d=\"M295 38V70H273Z\"/></g><rect x=\"74\" y=\"8\" width=\"147\" height=\"54\" rx=\"8\" fill=\"#b8283f\"/><text x=\"147\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#fff3b0\" text-anchor=\"middle\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"147\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#f4e36a\" text-anchor=\"middle\" textLength=\"76\">DROGUERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.4,
+"a1": 10.1,
+"y0": 2.38,
+"y1": 3.08,
+"p": 3.66,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 70\"><rect width=\"170\" height=\"70\" fill=\"#6fa9bd\"/><path d=\"M36 20H134C133 7 151 5 153 17C166 19 166 32 156 35C166 38 166 51 153 53C151 65 133 63 134 50H36C37 63 19 65 17 53C4 51 4 38 14 35C4 32 4 19 17 17C19 5 37 7 36 20Z\" fill=\"#c99a68\" stroke=\"#9a6c40\" stroke-width=\"2\"/><text x=\"85\" y=\"42\" font-family=\"Brush Script MT\" font-size=\"25\" fill=\"#5a3d26\" text-anchor=\"middle\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Pet Gourmet</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.2,
+"y0": 2.38,
+"y1": 3.08,
+"p": 3.66,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 70\"><rect width=\"150\" height=\"70\" fill=\"#c23038\"/><rect y=\"38\" width=\"150\" height=\"32\" fill=\"#dfe6ea\"/><path d=\"M35 12C27 4 11 8 10 20C9 32 25 36 35 28L31 25C25 29 17 27 17 21H36C37 17 37 14 35 12ZM18 17C20 12 28 11 30 17Z\" fill=\"#fff\"/><text x=\"44\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"29\" fill=\"#fff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">envía</text><g fill=\"#5a86a3\"><rect x=\"12\" y=\"44\" width=\"126\" height=\"5\"/><rect x=\"24\" y=\"53\" width=\"102\" height=\"4\"/><rect x=\"38\" y=\"61\" width=\"74\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 15.8,
+"y0": 2.3,
+"y1": 3.1,
+"p": 3.66,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 80\"><rect width=\"245\" height=\"80\" fill=\"#17181b\"/><text x=\"122\" y=\"50\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"48\" fill=\"#e9e7e2\" text-anchor=\"middle\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Catalan</text><path d=\"M76 60H168\" stroke=\"#e9e7e2\" stroke-width=\"2\" stroke-dasharray=\"5 2\" opacity=\".7\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.95,
+"a1": 17.65,
+"y0": 2.35,
+"y1": 3.15,
+"p": 3.38,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 80\"><rect width=\"170\" height=\"80\" fill=\"#17181b\"/><rect x=\"2\" y=\"2\" width=\"166\" height=\"76\" fill=\"none\" stroke=\"#d5d3cd\" stroke-width=\"1.5\"/><path d=\"M2 39H168\" stroke=\"#d5d3cd\" stroke-width=\"1.5\"/><g fill=\"#e9e7e2\" font-family=\"Georgia\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"85\" y=\"26\" font-size=\"13\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">ELECTRODOMÉSTICOS HIGH END</text><text x=\"85\" y=\"65\" font-size=\"18\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">COCINAS ESPAÑOLAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.72,
+"a1": 18.68,
+"y0": 2.3,
+"y1": 3.1,
+"p": 3.66,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 80\"><rect width=\"96\" height=\"80\" fill=\"#17181b\"/><g fill=\"#fff\"><text x=\"8\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">SWEET</text><text x=\"14\" y=\"52\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"27\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">HOME</text><text x=\"40\" y=\"66\" font-family=\"Arial\" font-size=\"10\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">APPLIANCES</text></g><path d=\"M5 33L22 31L14 35L24 35L8 41L14 37L5 37Z\" fill=\"#c9303a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.7,
+"a1": 17.2,
+"y0": 0.2,
+"y1": 2.2,
+"p": 3.57,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 200\"><rect width=\"50\" height=\"200\" fill=\"#e3bd22\"/><text transform=\"translate(34 166) rotate(-90)\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#2a2a2a\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Whirlpool</text><path d=\"M10 126C2 104 10 84 25 82C40 84 46 104 39 124\" fill=\"none\" stroke=\"#b98d16\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 4.0,
+"a1": 7.6,
+"y0": 2.35,
+"y1": 3.02,
+"p": 18.77,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 67\"><rect width=\"360\" height=\"67\" fill=\"#17181b\"/><g fill=\"#fff\"><text x=\"92\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">SWEET</text><text x=\"116\" y=\"48\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"33\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">HOME</text><text x=\"178\" y=\"61\" font-family=\"Arial\" font-size=\"12\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">APPLIANCES</text></g><path d=\"M78 28L112 25L98 31L114 32L84 42L97 35L78 35Z\" fill=\"#c9303a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 7.8,
+"y0": 4.3,
+"y1": 5.1,
+"p": 5.5,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\"><rect width=\"200\" height=\"80\" fill=\"#2a2421\"/><text x=\"100\" y=\"25\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#c9a77c\" text-anchor=\"middle\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">BIKUTA</text><path d=\"M78 36L88 32H112L122 36L119 60L108 75H92L81 60Z\" fill=\"#f0e3d8\" stroke=\"#e0483a\" stroke-width=\"3\"/><path d=\"M79 42H121V34L100 29L79 34Z\" fill=\"#e0483a\"/><path d=\"M86 48L97 51L88 54ZM114 48L103 51L112 54ZM90 62H110L105 69H95Z\" fill=\"#2a2421\"/><path d=\"M100 50L96 59H104Z\" fill=\"#e0483a\"/></svg>"
+}
+]
+}

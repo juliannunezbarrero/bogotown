@@ -1,0 +1,84 @@
+{
+"ancho": 46.2,
+"fondo": 23.8,
+"pisos": 7,
+"marco": {
+"origen": [
+898.61,
+1997.85
+],
+"derecha": [
+-0.0607,
+0.99816
+],
+"fondo": [
+0.99816,
+0.0607
+]
+},
+"logos": [
+{
+"y0": 3.15,
+"y1": 4.15,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 100\"><rect width=\"270\" height=\"100\" fill=\"#4a2db2\"/><text x=\"10\" y=\"60\" font-family=\"Arial, sans-serif\" font-weight=\"400\" font-size=\"66\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">OMNI</text><text x=\"158\" y=\"60\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"66\" fill=\"#f2a65a\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">LIFE</text><text x=\"20\" y=\"87\" font-family=\"Arial, sans-serif\" font-weight=\"400\" font-size=\"18\" fill=\"#ffffff\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">GENTE QUE CUIDA A LA GENTE</text></svg>",
+"perfil": [
+[
+8.1547,
+3.6566
+],
+[
+10.8547,
+3.4111
+]
+]
+},
+{
+"y0": 3.2,
+"y1": 4.08,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 88\"><rect width=\"395\" height=\"88\" fill=\"#3f8c2f\"/><text x=\"32\" y=\"71\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"74\" fill=\"#f3b43a\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">SUB</text><text x=\"178\" y=\"71\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"74\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">WAY</text><path d=\"M8 65 L28 49 V59 H50 V71 H28 V81 Z\" fill=\"#f3b43a\"/><path d=\"M387 24 L367 8 V18 H345 V30 H367 V40 Z\" fill=\"#ffffff\"/></svg>",
+"perfil": [
+[
+37.1547,
+1.0202
+],
+[
+41.1047,
+0.6611
+]
+]
+},
+{
+"cara": "frente",
+"a0": 35.17,
+"a1": 35.92,
+"y0": 1.64,
+"y1": 2.8,
+"p": 2.28,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 116\"><rect width=\"75\" height=\"116\" fill=\"#2f7a35\"/><path d=\"M52 27 H34 C12 27 12 53 30 57 L45 61 C63 66 62 89 42 89 H23\" fill=\"none\" stroke=\"#9fd64a\" stroke-width=\"14\"/><path d=\"M69 27 L51 11 V43 Z\" fill=\"#9fd64a\"/><path d=\"M6 89 L24 73 V105 Z\" fill=\"#9fd64a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.2,
+"a1": 25.85,
+"y0": 4.3,
+"y1": 6.3,
+"p": 1.61,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 200\"><text transform=\"translate(54 194) rotate(-90)\" x=\"0\" y=\"0\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"60\" fill=\"#3a4048\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">74-36</text></svg>"
+}
+]
+}

@@ -1,0 +1,81 @@
+{
+"ancho": 13.2,
+"fondo": 27.5,
+"pisos": 2,
+"marco": {
+"origen": [
+310.2,
+939.2
+],
+"derecha": [
+-0.04541,
+0.99897
+],
+"fondo": [
+0.99897,
+0.04541
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 8.35,
+"y0": 6.3,
+"y1": 6.95,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 65\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"50\" text-anchor=\"middle\"><g fill=\"#a9543f\" transform=\"translate(3,5)\"><text x=\"24\" y=\"50\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">K</text><text x=\"71\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">U</text><text x=\"117\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"162\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"230\" y=\"50\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"275\" y=\"50\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Y</text><text x=\"315\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">A</text></g><g fill=\"#f5ead8\"><text x=\"24\" y=\"50\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">K</text><text x=\"71\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">U</text><text x=\"117\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"162\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"230\" y=\"50\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"275\" y=\"50\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Y</text><text x=\"315\" y=\"50\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">A</text><circle cx=\"71\" cy=\"19\" r=\"4\"/><circle cx=\"275\" cy=\"12\" r=\"4\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.48,
+"a1": 6.67,
+"y0": 4.84,
+"y1": 5.21,
+"p": 0.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 219 37\"><rect width=\"219\" height=\"37\" fill=\"#b99468\"/><path d=\"M0 9H219M0 28H219\" stroke=\"#a98559\" stroke-width=\"1\"/><rect x=\"1\" y=\"1\" width=\"217\" height=\"35\" fill=\"none\" stroke=\"#94713f\" stroke-width=\"2\"/><text x=\"109.5\" y=\"26\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#f5ead8\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.13,
+"a1": 9.62,
+"y0": 4.84,
+"y1": 5.21,
+"p": 0.4,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 149 37\"><rect width=\"149\" height=\"37\" fill=\"#b99468\"/><path d=\"M0 9H149M0 28H149\" stroke=\"#a98559\" stroke-width=\"1\"/><rect x=\"1\" y=\"1\" width=\"147\" height=\"35\" fill=\"none\" stroke=\"#94713f\" stroke-width=\"2\"/><text x=\"74.5\" y=\"26\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#f5ead8\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">MERCADO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.34,
+"a1": 2.68,
+"y0": 5.65,
+"y1": 5.97,
+"p": 0.43,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 32\"><rect width=\"134\" height=\"32\" fill=\"#b99468\"/><path d=\"M0 8H134M0 25H134\" stroke=\"#a98559\" stroke-width=\"1\"/><rect x=\"1\" y=\"1\" width=\"132\" height=\"30\" fill=\"none\" stroke=\"#8a673a\" stroke-width=\"2\"/><text x=\"67\" y=\"22.5\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#f5ead8\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">ARTESANIAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.54,
+"a1": 11.78,
+"y0": 5.65,
+"y1": 5.97,
+"p": 0.43,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 32\"><rect width=\"124\" height=\"32\" fill=\"#b99468\"/><path d=\"M0 8H124M0 25H124\" stroke=\"#a98559\" stroke-width=\"1\"/><rect x=\"1\" y=\"1\" width=\"122\" height=\"30\" fill=\"none\" stroke=\"#8a673a\" stroke-width=\"2\"/><text x=\"62\" y=\"22.5\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#f5ead8\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PANADERIA</text></svg>"
+}
+]
+}

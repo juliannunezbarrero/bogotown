@@ -1,0 +1,33 @@
+{
+"ancho": 43.4,
+"fondo": 12.8,
+"pisos": 2,
+"marco": {
+"origen": [
+316.52,
+-6161.31
+],
+"derecha": [
+0.09417,
+0.99556
+],
+"fondo": [
+0.99556,
+-0.09417
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 40.5,
+"a1": 42.5,
+"y0": 2.5,
+"y1": 3.05,
+"p": -1.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 55\"><g fill=\"#3a3a3c\" font-family=\"Georgia, serif\" font-size=\"36\"><text x=\"1\" y=\"40\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"118\" y=\"40\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Pinos</text></g><path d=\"M88 27 Q96 29 100 23 Q103 14 113 11 Q116 22 113 31 Q109 40 100 40 Q92 37 88 27 Z\" fill=\"#34353d\"/><path d=\"M94 31 Q104 31 111 16\" fill=\"none\" stroke=\"#8d8778\" stroke-width=\"1.2\"/><g fill=\"#4f6135\"><ellipse cx=\"40\" cy=\"12\" rx=\"12\" ry=\"9\"/><ellipse cx=\"58\" cy=\"16\" rx=\"15\" ry=\"13\"/><ellipse cx=\"74\" cy=\"13\" rx=\"12\" ry=\"9\"/><ellipse cx=\"51\" cy=\"31\" rx=\"13\" ry=\"11\"/><ellipse cx=\"70\" cy=\"33\" rx=\"12\" ry=\"13\"/><ellipse cx=\"65\" cy=\"45\" rx=\"11\" ry=\"9\"/></g><g fill=\"#6f8248\"><ellipse cx=\"46\" cy=\"20\" rx=\"5\" ry=\"3\"/><ellipse cx=\"66\" cy=\"24\" rx=\"5\" ry=\"3\"/><ellipse cx=\"58\" cy=\"39\" rx=\"5\" ry=\"3\"/><ellipse cx=\"76\" cy=\"20\" rx=\"4\" ry=\"3\"/></g><g fill=\"#e8842c\"><circle cx=\"36\" cy=\"10\" r=\"3\"/><circle cx=\"45\" cy=\"13\" r=\"3.5\"/><circle cx=\"55\" cy=\"8\" r=\"3.5\"/><circle cx=\"64\" cy=\"14\" r=\"4\"/><circle cx=\"76\" cy=\"10\" r=\"3\"/><circle cx=\"50\" cy=\"26\" r=\"3.5\"/><circle cx=\"60\" cy=\"30\" r=\"4\"/><circle cx=\"73\" cy=\"29\" r=\"3.5\"/><circle cx=\"67\" cy=\"39\" r=\"3.5\"/><circle cx=\"74\" cy=\"43\" r=\"3\"/><circle cx=\"63\" cy=\"49\" r=\"3\"/></g></svg>"
+}
+]
+}

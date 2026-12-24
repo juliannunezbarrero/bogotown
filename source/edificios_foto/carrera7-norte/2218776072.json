@@ -1,0 +1,84 @@
+{
+"ancho": 22.8,
+"fondo": 20.5,
+"pisos": 1,
+"marco": {
+"origen": [
+183.87,
+-6428.84
+],
+"derecha": [
+-0.0995,
+-0.99504
+],
+"fondo": [
+-0.99504,
+0.0995
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 16.7,
+"y0": 6.8,
+"y1": 8.5,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 170\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"160\" stroke-linejoin=\"round\"><text x=\"8\" y=\"133\" textLength=\"978\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a88a2c\" stroke=\"#a88a2c\" stroke-width=\"6\">Dollarcity</text><text x=\"12\" y=\"127\" textLength=\"978\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0d676\" stroke=\"#f0d676\" stroke-width=\"6\">Dollarcity</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.56,
+"a1": 21.55,
+"y0": 2.5,
+"y1": 2.62,
+"p": -0.04,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1399 12\"><rect width=\"1399\" height=\"12\" fill=\"#2f9a45\"/><rect width=\"1399\" height=\"1\" fill=\"#7ccb4a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#f0e36a\"><text x=\"4\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"83\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"161\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"240\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"319\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"398\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"477\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"556\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"635\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"713\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"792\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"871\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"950\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"1029\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"1108\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"1186\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"1265\" y=\"9\" textLength=\"52\">Dollarcity</text><text x=\"1343\" y=\"9\" textLength=\"52\">Dollarcity</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.7,
+"a1": 2.6,
+"y0": 1.25,
+"y1": 2.1,
+"p": 1.18,
+"reemplaza": [
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 85\"><rect width=\"90\" height=\"85\" fill=\"#1d3f8a\"/><text x=\"6\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"25\" cy=\"58\" r=\"10\"/><circle cx=\"66\" cy=\"58\" r=\"10\"/><path d=\"M66 58L56 31H49M25 58L38 47H60\"/></g><path d=\"M20 39H39L45 43L55 38L60 48L51 60H37L33 48L20 44Z\" fill=\"#ffffff\"/><text x=\"26\" y=\"80\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">MOTOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.8,
+"a1": 4.5,
+"y0": 1.35,
+"y1": 2.0,
+"p": 1.18,
+"reemplaza": [
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 65\"><rect width=\"70\" height=\"65\" fill=\"#14503a\"/><text x=\"6\" y=\"12\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">BICICLETAS</text><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"21\" cy=\"45\" r=\"10\"/><circle cx=\"49\" cy=\"45\" r=\"10\"/><path d=\"M21 45L29 31H44L34 45H21M34 45L27 26M23 26H31M49 45L43 25H49\"/></g></svg>"
+}
+]
+}

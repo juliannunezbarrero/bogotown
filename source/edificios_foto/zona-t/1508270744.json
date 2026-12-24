@@ -1,0 +1,57 @@
+{
+"ancho": 24.3,
+"fondo": 27.1,
+"pisos": 6,
+"marco": {
+"origen": [
+193.2,
+1186.7
+],
+"derecha": [
+0.0444,
+-0.99901
+],
+"fondo": [
+-0.99901,
+-0.0444
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 5.6,
+"y0": 2.55,
+"y1": 3.65,
+"p": 0.58,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 110\"><rect width=\"490\" height=\"110\" fill=\"#1b1c1e\"/><path d=\"M0 4 C75 2 150 18 150 78 L150 110 L92 110 C98 72 62 46 0 42 Z\" fill=\"#e9e8e4\"/><g fill=\"#ffffff\"><circle cx=\"281\" cy=\"32\" r=\"6\"/><path d=\"M246 41 L283 41 Q291 41 288 49 L283 62 Q281 67 275 67 L264 67 L267 59 L273 59 Q275 59 276 56 L278 50 L243 50 Z\"/><path d=\"M263 54 L272 54 L261 80 Q259 84 254 84 L247 84 L250 76 L254 76 Z\"/></g><text x=\"299\" y=\"69\" font-family=\"Verdana, Arial Black, sans-serif\" font-size=\"32\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">SEGWAY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.68,
+"a1": 2.5,
+"y0": 0.38,
+"y1": 0.8,
+"p": 0.7,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 182 42\"><rect width=\"182\" height=\"42\" fill=\"#151617\"/><circle cx=\"22\" cy=\"21\" r=\"15\" fill=\"#ffffff\"/><g fill=\"#151617\"><circle cx=\"27\" cy=\"12.5\" r=\"2.3\"/><path d=\"M13 16 L28 16 Q31 16 30 19 L28 24 Q27 26 25 26 L20 26 L21 23 L24 23 L26 19.5 L12 19.5 Z\"/><path d=\"M19.5 21 L23 21 L19 31 Q18 33 16 33 L13.500 33 L14.500 30 L16 30 Z\"/></g><text x=\"43\" y=\"28\" font-family=\"Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Segway.Center</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 4.42,
+"y0": 0.38,
+"y1": 0.8,
+"p": 0.7,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 42\"><rect width=\"180\" height=\"42\" fill=\"#151617\"/><text x=\"6\" y=\"17\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">ESCÁPATE DEL TRANCÓN</text><text x=\"6\" y=\"31\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">DISFRUTA TUS CAMINOS EN</text><text x=\"119\" y=\"29\" font-family=\"Brush Script MT, cursive\" font-size=\"23\" font-style=\"italic\" fill=\"#d98a3a\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">Segway</text></svg>"
+}
+]
+}

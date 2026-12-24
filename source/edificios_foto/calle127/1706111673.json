@@ -1,0 +1,122 @@
+{
+"ancho": 13.0,
+"fondo": 30.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-2088.36,
+-2662.21
+],
+"derecha": [
+-0.95433,
+0.29875
+],
+"fondo": [
+0.29875,
+0.95433
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.45,
+"y0": 3.48,
+"y1": 4.45,
+"p": 0.08,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 97\"><rect width=\"310\" height=\"97\" fill=\"#b3c4b8\"/><path d=\"M0 60Q60 40 130 62T310 54V97H0Z\" fill=\"#a5bba6\"/><g fill=\"none\" stroke-width=\"4\"><path d=\"M10 36Q42 -10 88 34\" stroke=\"#d8434f\"/><path d=\"M14 38Q43 -4 84 36\" stroke=\"#eda23c\"/><path d=\"M18 40Q44 3 80 38\" stroke=\"#ecd95a\"/><path d=\"M22 42Q45 10 76 40\" stroke=\"#5fa865\"/><path d=\"M26 44Q46 17 72 42\" stroke=\"#8054a4\"/></g><g fill=\"#eef3f0\"><ellipse cx=\"18\" cy=\"43\" rx=\"14\" ry=\"6\"/><ellipse cx=\"80\" cy=\"42\" rx=\"13\" ry=\"5\"/></g><text x=\"190\" y=\"12\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#7b4a68\" text-anchor=\"middle\" textLength=\"110\">LAVANDERIA</text><text x=\"98\" y=\"37\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"29\" fill=\"#c42a55\" stroke=\"#f3e6e6\" stroke-width=\"0.6\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Lucymax</text><text x=\"60\" y=\"55\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#3f8a48\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Tecnología Ecológica</text><g font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#b03a4a\" text-anchor=\"middle\"><text x=\"158\" y=\"70\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">Lavado de Ropa Blanca</text><text x=\"158\" y=\"81\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">de Cuero y Gamuza</text><text x=\"158\" y=\"92\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Tapetes - Cortinas</text></g><g fill=\"#e06a86\"><circle cx=\"15\" cy=\"72\" r=\"4\"/><circle cx=\"21\" cy=\"77\" r=\"4\"/><circle cx=\"14\" cy=\"81\" r=\"4\"/></g><circle cx=\"17\" cy=\"77\" r=\"2.5\" fill=\"#f2d65a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.45,
+"a1": 3.45,
+"y0": 2.05,
+"y1": 3.2,
+"p": -0.1,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 115\"><rect width=\"100\" height=\"115\" fill=\"#f4f0f2\"/><text x=\"5\" y=\"19\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#c82840\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">LAVANDERIA</text><text x=\"5\" y=\"39\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#2458a8\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">SASTRERIA</text><rect x=\"5\" y=\"47\" width=\"44\" height=\"35\" fill=\"#efc3cf\"/><path d=\"M15 53L22 49H32L39 53L36 61L33 59V78H21V59L18 61Z\" fill=\"#c82840\"/><g fill=\"#8aa6d2\"><rect x=\"55\" y=\"50\" width=\"39\" height=\"5\"/><rect x=\"55\" y=\"60\" width=\"34\" height=\"5\"/><rect x=\"55\" y=\"70\" width=\"38\" height=\"5\"/></g><rect y=\"88\" width=\"100\" height=\"27\" fill=\"#1f56a8\"/><circle cx=\"13\" cy=\"101.500\" r=\"8\" fill=\"#35b558\"/><path d=\"M9 97Q9 105 17 106L18 103L15 101L13 102Q12 101 11 99L12 97L10 95Z\" fill=\"#fff\"/><text x=\"25\" y=\"108\" font-family=\"Arial\" font-weight=\"700\" font-size=\"18\" fill=\"#fff\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">313 858 72</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.08,
+"a1": 0.58,
+"y0": 1.38,
+"y1": 2.5,
+"p": -0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 112\"><rect width=\"50\" height=\"112\" fill=\"#f0b9a0\"/><rect width=\"50\" height=\"24\" fill=\"#f2e6e6\"/><text x=\"3\" y=\"10\" font-family=\"Arial\" font-weight=\"700\" font-size=\"8\" fill=\"#2458a8\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">LAVANDERIA</text><text x=\"3\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" fill=\"#c02f45\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">SASTRERIA</text><rect x=\"17\" y=\"26\" width=\"17\" height=\"77\" fill=\"#f7efec\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" text-anchor=\"middle\"><g font-size=\"11\" fill=\"#2458a8\"><text x=\"25.500\" y=\"35\">B</text><text x=\"25.500\" y=\"44.300\">A</text><text x=\"25.500\" y=\"53.600\">B</text><text x=\"25.500\" y=\"62.900\">U</text><text x=\"25.500\" y=\"72.200\">C</text><text x=\"25.500\" y=\"81.500\">H</text><text x=\"25.500\" y=\"90.800\">A</text><text x=\"25.500\" y=\"100\">S</text></g><g font-size=\"9\" fill=\"#d9693f\"><text x=\"9\" y=\"38\">P</text><text x=\"9\" y=\"48\">I</text><text x=\"9\" y=\"58\">J</text><text x=\"9\" y=\"68\">A</text><text x=\"9\" y=\"78\">M</text><text x=\"9\" y=\"88\">A</text><text x=\"9\" y=\"98\">S</text></g><g font-size=\"9\" fill=\"#c02f45\"><text x=\"42\" y=\"42\">Y</text><text x=\"42\" y=\"56\">M</text><text x=\"42\" y=\"67\">A</text><text x=\"42\" y=\"78\">S</text></g></g><rect y=\"104\" width=\"50\" height=\"8\" fill=\"#2458a8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 6.45,
+"y0": 2.67,
+"y1": 3.15,
+"p": -0.08,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 48\"><rect width=\"200\" height=\"48\" fill=\"#94704e\"/><g stroke=\"#7f5d3e\" stroke-width=\"1\" fill=\"none\"><path d=\"M0 9Q60 6 110 10T200 8\"/><path d=\"M0 21Q70 25 120 20T200 23\"/><path d=\"M0 35Q50 31 100 36T200 34\"/><path d=\"M0 43Q80 46 200 42\"/></g><circle cx=\"30\" cy=\"24\" r=\"15\" fill=\"none\" stroke=\"#e9dfc9\" stroke-width=\"3\"/><path d=\"M37 18A9 9 0 1 0 37 30M30 24H40\" fill=\"none\" stroke=\"#e9dfc9\" stroke-width=\"3\"/><text x=\"55\" y=\"31\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#e9dfc9\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">CORTE</text><rect x=\"56\" y=\"37\" width=\"125\" height=\"2\" fill=\"#e9dfc9\"/><path d=\"M156 30Q156 13 178 12Q179 30 160 30Q164 22 172 18Q161 21 156 30Z\" fill=\"#5f8a48\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.65,
+"y0": 4.03,
+"y1": 4.7,
+"p": 0.95,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 67\"><path d=\"M2 65V40Q6 2 36 2Q66 4 72 38V65Z\" fill=\"#174a96\"/><path d=\"M5 65V41Q9 5 37 5Q65 7 69 39V65Z\" fill=\"#1c57b8\"/><path d=\"M57 65Q54 12 90 11Q126 13 125 65Z\" fill=\"#77787c\"/><path d=\"M60 65Q58 15 91 14Q123 16 122 65Z\" fill=\"#929397\"/><path d=\"M101 65Q102 43 122 43Q143 44 144 65Z\" fill=\"#b3202c\"/><path d=\"M104 65Q105 46 123 46Q140 47 141 65Z\" fill=\"#d92f3a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.85,
+"a1": 11.4,
+"y0": 4.2,
+"y1": 5.05,
+"p": 0.95,
+"reemplaza": [
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 85\"><g font-family=\"Verdana,Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"66\"><text x=\"4\" y=\"68\" fill=\"#123c80\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">praxıs</text><text x=\"2\" y=\"66\" fill=\"#1c57b8\" stroke=\"#1c57b8\" stroke-width=\"2\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">praxıs</text></g><circle cx=\"124\" cy=\"14\" r=\"9\" fill=\"#1c57b8\"/><circle cx=\"137\" cy=\"12\" r=\"10\" fill=\"#8b8c90\"/><circle cx=\"149\" cy=\"18\" r=\"6.500\" fill=\"#d92f3a\"/><text x=\"196\" y=\"66\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#77787c\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">IPS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.5,
+"a1": 12.75,
+"y0": 3.72,
+"y1": 3.98,
+"p": 0.97,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 525 26\"><text x=\"2\" y=\"19\" font-family=\"Arial\" font-weight=\"700\" font-size=\"19\" fill=\"#55565a\" textLength=\"521\" lengthAdjust=\"spacingAndGlyphs\">Medicina - Fisioterapia - Terapia Ocupacional - Fonoaudiología - Psicología</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 11.05,
+"y0": 2.82,
+"y1": 3.46,
+"p": 0.91,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 64\"><rect width=\"205\" height=\"64\" fill=\"#d5dbe4\"/><path d=\"M0 64V44Q3 34 12 34Q21 35 22 64Z\" fill=\"#1c57b8\"/><path d=\"M14 64Q15 47 25 47Q35 48 35 64Z\" fill=\"#929397\"/><path d=\"M29 64Q30 56 36 56Q42 57 42 64Z\" fill=\"#d92f3a\"/><text x=\"26\" y=\"30\" font-family=\"Arial\" font-weight=\"700\" font-size=\"25\" fill=\"#27398a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Club De Día Senıor</text><circle cx=\"168\" cy=\"8\" r=\"3\" fill=\"#1c57b8\"/><circle cx=\"173\" cy=\"7\" r=\"3\" fill=\"#929397\"/><circle cx=\"177\" cy=\"10\" r=\"2.200\" fill=\"#d92f3a\"/><text x=\"46\" y=\"45\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#3a3f66\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">6016208190 - 3204131373</text><text x=\"62\" y=\"57\" font-family=\"Arial\" font-size=\"9\" fill=\"#3a3f66\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Horario: 7:00 AM - 5:00 PM</text></svg>"
+}
+]
+}

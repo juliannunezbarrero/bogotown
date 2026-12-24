@@ -1,0 +1,45 @@
+{
+"ancho": 15.2,
+"fondo": 32.8,
+"pisos": 7,
+"marco": {
+"origen": [
+569.9,
+-307.4
+],
+"derecha": [
+-1.0,
+0.0
+],
+"fondo": [
+0.0,
+1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.15,
+"a1": 14.0,
+"y0": 14.5,
+"y1": 17.0,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 250\"><g fill=\"#62647f\" transform=\"translate(4,5)\"><path d=\"M4 8H40Q48 8 50 18Q64 6 88 6Q136 6 136 58V166H104V62Q104 34 80 34Q54 34 54 64V166H22V46Q22 34 12 32Q4 30 4 8Z\"/><path d=\"M160 8H192V70H244V8H276V166H244V98H192V166H160Z\"/><text x=\"8\" y=\"239\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">HOTELS</text></g><g fill=\"#d9dcee\"><path d=\"M4 8H40Q48 8 50 18Q64 6 88 6Q136 6 136 58V166H104V62Q104 34 80 34Q54 34 54 64V166H22V46Q22 34 12 32Q4 30 4 8Z\"/><path d=\"M160 8H192V70H244V8H276V166H244V98H192V166H160Z\"/><text x=\"8\" y=\"239\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">HOTELS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.35,
+"y0": 4.75,
+"y1": 5.3,
+"p": 0.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 55\"><g fill=\"#4a4034\" transform=\"translate(1.5,1.5)\"><path d=\"M2 16H8Q9.500 16 10 18Q12 15.500 15 15.500Q21 15.500 21 23V39H16.500V24Q16.500 20 13.500 20Q10 20 10 24.500V39H5.500V22Q5.500 20 3.500 19.500Q2 19 2 16Z\"/><path d=\"M24 16H28.500V25H34.500V16H39V39H34.500V29H28.500V39H24Z\"/><text x=\"47\" y=\"39\" font-family=\"Arial, sans-serif\" font-size=\"32\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">ROYAL PAVILLON</text></g><g fill=\"#f4f4f2\"><path d=\"M2 16H8Q9.500 16 10 18Q12 15.500 15 15.500Q21 15.500 21 23V39H16.500V24Q16.500 20 13.500 20Q10 20 10 24.500V39H5.500V22Q5.500 20 3.500 19.500Q2 19 2 16Z\"/><path d=\"M24 16H28.500V25H34.500V16H39V39H34.500V29H28.500V39H24Z\"/><text x=\"47\" y=\"39\" font-family=\"Arial, sans-serif\" font-size=\"32\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">ROYAL PAVILLON</text></g></svg>"
+}
+]
+}

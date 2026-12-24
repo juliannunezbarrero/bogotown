@@ -1,0 +1,72 @@
+{
+"ancho": 14.6,
+"fondo": 32.0,
+"pisos": 2,
+"marco": {
+"origen": [
+78.99,
+-534.2
+],
+"derecha": [
+0.01258,
+-0.99992
+],
+"fondo": [
+-0.99992,
+-0.01258
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 4.05,
+"y0": 2.98,
+"y1": 4.2,
+"p": -0.17,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 122\"><rect width=\"340\" height=\"122\" fill=\"#e2e2df\"/><rect x=\"1.5\" y=\"1.5\" width=\"337\" height=\"119\" fill=\"none\" stroke=\"#b9bab8\" stroke-width=\"3\"/><path d=\"M24 14H98V38H72L58 52V84H12V50Z\" fill=\"#d3352c\"/><path d=\"M98 38V84H58V52L72 38Z\" fill=\"#b8322b\"/><path d=\"M66 58L76 47H90V76H66Z\" fill=\"#e2e2df\"/><g font-family=\"Arial\" text-anchor=\"middle\"><text x=\"219\" y=\"37\" font-size=\"29\" font-weight=\"bold\" fill=\"#b8322b\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">FERRELÉCTRICOS</text><text x=\"219\" y=\"56\" font-size=\"14\" font-weight=\"bold\" fill=\"#55585c\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">EL PROVEEDOR DEL NORTE S.A.S</text><text x=\"219\" y=\"79\" font-size=\"18\" font-weight=\"bold\" fill=\"#55585c\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO A DOMICILIO</text><text x=\"170\" y=\"104\" font-size=\"13\" fill=\"#6a6c6e\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERÍA - ELECTRICIDAD - PLOMERÍA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.63,
+"a1": 8.97,
+"y0": 3.33,
+"y1": 4.37,
+"p": -0.14,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 334 104\"><rect width=\"334\" height=\"104\" fill=\"#a9bd35\"/><text x=\"167\" y=\"70\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"70\" fill=\"#26301a\" stroke=\"#26301a\" stroke-width=\"1\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">Restaurantes</text><path d=\"M20 34C24 18 44 14 62 18\" fill=\"none\" stroke=\"#26301a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 12.1,
+"y0": 2.98,
+"y1": 3.47,
+"p": 0.03,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 49\"><rect width=\"160\" height=\"49\" fill=\"#274a9a\"/><path d=\"M0 0H98C88 14 88 34 98 49H0Z\" fill=\"#c22c33\"/><text x=\"35\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PEPSI</text><circle cx=\"84\" cy=\"24.5\" r=\"18\" fill=\"#ffffff\"/><path d=\"M67.500 20A17 17 0 0 1 100 18C92 25 80 14 67.500 20Z\" fill=\"#d5202f\"/><path d=\"M68 30A17 17 0 0 0 100.500 28C91 34 80 24 68 30Z\" fill=\"#1d4fa3\"/><text x=\"130\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">TIENDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.7,
+"a1": 11.7,
+"y0": 0.25,
+"y1": 0.8,
+"p": 1.08,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 55\"><rect width=\"100\" height=\"55\" fill=\"#234a96\"/><rect x=\"5\" y=\"4\" width=\"90\" height=\"47\" rx=\"3\" fill=\"#c22c33\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#ffffff\"><text x=\"50\" y=\"27\" font-size=\"24\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"50\" y=\"46\" font-size=\"20\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">RICO</text></g></svg>"
+}
+]
+}

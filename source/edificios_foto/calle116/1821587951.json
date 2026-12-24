@@ -1,0 +1,43 @@
+{
+"ancho": 7.3,
+"fondo": 27.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3159.9,
+-1079.21
+],
+"derecha": [
+-0.7528,
+0.65825
+],
+"fondo": [
+0.65825,
+0.7528
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 6.75,
+"y0": 5.45,
+"y1": 6.4,
+"p": -0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 95\"><rect width=\"650\" height=\"95\" fill=\"#1d1d20\"/><g fill=\"#f4f4f2\"><path d=\"M42 22H82L70 38H30Z\"/><path d=\"M38 43H70L58 59H26Z\"/><path d=\"M34 64H52L42 78H24Z\"/></g><text x=\"128\" y=\"66\" font-family=\"Arial, sans-serif\" font-size=\"74\" fill=\"#f4f4f2\" stroke=\"#f4f4f2\" stroke-width=\"1\" textLength=\"495\" lengthAdjust=\"spacingAndGlyphs\">AUTO ELEGANCE</text><rect x=\"128\" y=\"80\" width=\"300\" height=\"3\" fill=\"#c8322d\"/><rect x=\"440\" y=\"76\" width=\"183\" height=\"9\" fill=\"#c8322d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.0,
+"y0": 3.0,
+"y1": 3.45,
+"p": -0.32,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 45\"><rect width=\"560\" height=\"45\" fill=\"#1d1d20\"/><g fill=\"none\" stroke=\"#e6e6e4\" stroke-width=\"2.5\"><g transform=\"translate(35 22.5)\"><circle r=\"17\"/><circle r=\"10\" fill=\"#fff\" stroke-width=\"1\"/><path d=\"M0 0V-10A10 10 0 0 0 -10 0ZM0 0V10A10 10 0 0 0 10 0Z\" fill=\"#2a7fc4\" stroke=\"none\"/></g><g transform=\"translate(105 22.5)\"><ellipse rx=\"21\" ry=\"16\"/><path d=\"M-19 -5Q-6 -8 0 3Q6 -8 19 -5M-13 11Q-4 10 0 3Q4 10 13 11\"/></g><g transform=\"translate(175 22.5)\"><ellipse rx=\"23\" ry=\"16\"/><ellipse rx=\"7\" ry=\"15\"/><ellipse cy=\"-7\" rx=\"15\" ry=\"7\"/></g><g transform=\"translate(245 22.5)\"><ellipse rx=\"25\" ry=\"15\"/></g><g transform=\"translate(315 22.5)\"><ellipse rx=\"23\" ry=\"15\"/><path d=\"M4 -10L-9 8H13\"/></g><g transform=\"translate(385 22.5)\"><path d=\"M0 -17L12 0L0 17L-12 0Z\" stroke-width=\"5\"/></g><g transform=\"translate(455 22.5)\"><circle r=\"17\"/><path d=\"M-7 -15L0 1L7 -15M-14 -9L-6 13L0 2L6 13L14 -9\"/></g><g transform=\"translate(525 22.5)\"><circle r=\"17\"/><path d=\"M0 -17L2.5 -1.5L14.7 8.5L0 3L-14.7 8.5L-2.5 -1.5Z\" fill=\"#e6e6e4\" stroke=\"none\"/></g></g><text x=\"228\" y=\"29\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#e6e6e4\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">KIA</text></svg>"
+}
+]
+}

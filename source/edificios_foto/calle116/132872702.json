@@ -1,0 +1,35 @@
+{
+"ancho": 10.0,
+"fondo": 18.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3628.8,
+-944.12
+],
+"derecha": [
+0.99977,
+0.02162
+],
+"fondo": [
+0.02162,
+-0.99977
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 8.5,
+"y0": 5.92,
+"y1": 6.68,
+"p": -0.03,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 805 76\"><rect width=\"805\" height=\"76\" fill=\"#2b2c30\"/><g font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"bold\" font-style=\"italic\"><g fill=\"#77787b\"><text x=\"11\" y=\"60\" font-size=\"62\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">CAMPEROS</text><text x=\"421\" y=\"60\" font-size=\"62\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">CAMIONETAS</text></g><g fill=\"#f2f2f0\"><text x=\"8\" y=\"58\" font-size=\"62\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">CAMPEROS</text><text x=\"418\" y=\"58\" font-size=\"62\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">CAMIONETAS</text></g><text x=\"358\" y=\"58\" font-size=\"60\" fill=\"#c8232c\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">&amp;</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,35 @@
+{
+"ancho": 25.0,
+"fondo": 12.4,
+"pisos": 7,
+"marco": {
+"origen": [
+-1001.42,
+6065.36
+],
+"derecha": [
+-0.89281,
+0.45043
+],
+"fondo": [
+0.45043,
+0.89281
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 2.93,
+"a1": 5.43,
+"y0": 3.36,
+"y1": 3.92,
+"p": 4.77,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 56\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#f0f0f2\"><text x=\"60\" y=\"12\" font-size=\"14\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"16\" y=\"36\" font-size=\"26\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f6f6f6\">PORTAL 26</text><text x=\"4\" y=\"54\" font-size=\"17\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">CALLE 25B Nº 37-59</text></g></svg>"
+}
+]
+}

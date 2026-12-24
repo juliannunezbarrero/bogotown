@@ -1,0 +1,15 @@
+{
+ "name": "bogotown",
+ "private": true,
+ "license": "MIT",
+ "description": "Bogotá en 3D desde el navegador",
+ "homepage": "https://bogo.town",
+ "type": "module",
+ "dependencies": {
+  "three": "0.178.0"
+ },
+ "devDependencies": {
+  "acorn": "8.15.0",
+  "terser": "5.44.1"
+ }
+}

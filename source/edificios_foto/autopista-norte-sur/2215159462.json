@@ -1,0 +1,57 @@
+{
+"ancho": 12.1,
+"fondo": 19.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-2181.0,
+-4456.0
+],
+"derecha": [
+-0.13855,
+-0.99036
+],
+"fondo": [
+-0.99036,
+0.13855
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 10.3,
+"y0": 3.09,
+"y1": 3.83,
+"p": -0.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 74\"><rect width=\"410\" height=\"74\" fill=\"#25262a\"/><rect y=\"70\" width=\"410\" height=\"4\" fill=\"#e8743b\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"72\" stroke-linejoin=\"round\" stroke-width=\"5\"><text x=\"22\" y=\"64\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b8432a\" stroke=\"#b8432a\">DUNKIN</text><text x=\"20\" y=\"62\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ff6b45\" stroke=\"#ff6b45\">DUNKIN</text></g><path d=\"M372 9 Q381 5 389 9 Q392 11 391 16 Q389 27 381 33 Q376 35 375 30 L370 15 Q369 11 372 9 Z\" fill=\"#e5278a\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 2.6,
+"a1": 6.2,
+"y0": 3.09,
+"y1": 3.83,
+"p": 12.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 74\"><rect width=\"360\" height=\"74\" fill=\"#25262a\"/><rect y=\"70\" width=\"360\" height=\"4\" fill=\"#e8743b\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"66\" stroke-linejoin=\"round\" stroke-width=\"5\"><text x=\"16\" y=\"62\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b8432a\" stroke=\"#b8432a\">DUNKIN</text><text x=\"14\" y=\"60\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ff6b45\" stroke=\"#ff6b45\">DUNKIN</text></g><path d=\"M327 11 Q335 7 343 11 Q346 13 345 18 Q343 28 336 33 Q331 35 330 30 L325 17 Q324 13 327 11 Z\" fill=\"#e5278a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 5.65,
+"y0": 1.3,
+"y1": 1.58,
+"p": 0.12,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 28\"><rect width=\"45\" height=\"28\" fill=\"#33393b\"/><text x=\"4\" y=\"23\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5488f\" stroke=\"#e5488f\" stroke-width=\"1.5\" stroke-linejoin=\"round\">DD</text></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 15.3,
+"fondo": 27.0,
+"pisos": 6,
+"marco": {
+"origen": [
+244.0,
+-6209.48
+],
+"derecha": [
+-0.05256,
+-0.99862
+],
+"fondo": [
+-0.99862,
+0.05256
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 11.3,
+"y0": 3.85,
+"y1": 4.3,
+"p": 0.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 45\"><text x=\"3\" y=\"20\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#3a3634\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">MUIRFIELD GOLF</text><g fill=\"none\" stroke=\"#3a3634\" stroke-width=\"2.4\"><path d=\"M36 30H45V35H37V40H46\"/><path d=\"M50 30H59L54 40\"/><path d=\"M63 30H72V40H63ZM63 35H72\"/><path d=\"M76 30H85V35H77V40H86\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.92,
+"a1": 5.84,
+"y0": 1.95,
+"y1": 2.3,
+"p": 2.38,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 35\"><g fill=\"none\" stroke=\"#77777a\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9L9 4V31\"/><path d=\"M29 4H18V15Q20 13 23 13Q30 13 30 22Q30 31 23 31Q18 31 17 27\"/><rect x=\"36\" y=\"4\" width=\"13\" height=\"27\" rx=\"6.5\"/><path d=\"M54 18H60\"/><path d=\"M75 4Q66 10 66 23Q66 31 72 31Q78 31 78 23Q78 16 72 16Q67 16 66 22\"/><path d=\"M81 4H90L84 31\"/></g></svg>"
+}
+]
+}

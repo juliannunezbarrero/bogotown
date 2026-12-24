@@ -1,0 +1,45 @@
+{
+"ancho": 49.9,
+"fondo": 17.1,
+"pisos": 6,
+"marco": {
+"origen": [
+-1440.8,
+-9315.4
+],
+"derecha": [
+-0.78632,
+-0.61782
+],
+"fondo": [
+-0.61782,
+0.78632
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 36.8,
+"a1": 40.4,
+"y0": 2.25,
+"y1": 2.63,
+"p": 3.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 38\"><rect width=\"360\" height=\"38\" fill=\"#1c1a16\"/><text x=\"180\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#e8c23a\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 27.55,
+"a1": 28.32,
+"y0": 5.62,
+"y1": 6.2,
+"p": 0.8,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 77 58\"><rect width=\"77\" height=\"58\" fill=\"#e4e6ea\"/><rect width=\"77\" height=\"29\" fill=\"#2f5fa8\"/><text x=\"3\" y=\"22\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><path d=\"M60 17L67 9L74 17V25H60Z\" fill=\"#9db8dc\"/><path d=\"M6 36H50\" stroke=\"#8a909c\" stroke-width=\"3\"/><path d=\"M6 48H71\" stroke=\"#a9a3b0\" stroke-width=\"7\" stroke-dasharray=\"5 2\"/></svg>"
+}
+]
+}

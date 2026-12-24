@@ -1,0 +1,57 @@
+{
+"ancho": 26.0,
+"fondo": 59.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-1887.07,
+-3529.12
+],
+"derecha": [
+-0.36114,
+-0.93251
+],
+"fondo": [
+-0.93251,
+0.36114
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.98,
+"a1": 5.34,
+"y0": 4.93,
+"y1": 6.29,
+"p": -0.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 136 136\"><rect width=\"136\" height=\"136\" fill=\"#eef0f2\"/><g transform=\"translate(68 49)\"><circle r=\"44\" fill=\"#26386b\"/><g fill=\"none\" stroke=\"#ffffff\"><circle r=\"39\" stroke-width=\"4\"/><path d=\"M-15 -36L0 -10L15 -36\" stroke-width=\"6.5\" stroke-miterlimit=\"6\"/><path d=\"M-33 -20L-14 28L0 8L14 28L33 -20\" stroke-width=\"6.5\" stroke-miterlimit=\"6\"/></g></g><rect x=\"0\" y=\"101\" width=\"136\" height=\"1.6\" fill=\"#7d858e\"/><text x=\"68\" y=\"125\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#2d3440\" text-anchor=\"middle\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Servicio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.03,
+"a1": 7.39,
+"y0": 4.93,
+"y1": 6.29,
+"p": -0.31,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 136 136\"><rect width=\"136\" height=\"136\" fill=\"#eef0f2\"/><g transform=\"translate(68 49)\"><circle r=\"44\" fill=\"#26386b\"/><g fill=\"none\" stroke=\"#ffffff\"><circle r=\"39\" stroke-width=\"4\"/><path d=\"M-15 -36L0 -10L15 -36\" stroke-width=\"6.5\" stroke-miterlimit=\"6\"/><path d=\"M-33 -20L-14 28L0 8L14 28L33 -20\" stroke-width=\"6.5\" stroke-miterlimit=\"6\"/></g></g><rect x=\"0\" y=\"101\" width=\"136\" height=\"1.6\" fill=\"#7d858e\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2d3440\"><text x=\"30\" y=\"116\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Vehículos</text><text x=\"30\" y=\"130\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Comerciales</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.6,
+"a1": 21.6,
+"y0": 4.86,
+"y1": 5.87,
+"p": -0.33,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 101\"><rect width=\"400\" height=\"101\" fill=\"#f5f6f7\"/><text x=\"108\" y=\"71\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#2f3742\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">Autonal</text></svg>"
+}
+]
+}

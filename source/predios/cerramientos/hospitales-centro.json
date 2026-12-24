@@ -1,0 +1,33 @@
+{
+ "predio":"Hospitales del centro: San Juan de Dios, Materno Infantil y Dermatológico",
+ "fuente":"Lindero: OpenStreetMap, vía 734298685 (ODbL), cotejado con la ortoimagen 2025 de IDECA. Reja negra sobre zócalo de ladrillo con machones: Calle 1 (fotos de calle, nov-2024 y ene-2025), Carrera 10 (oct-2024 y nov-2025), Dermatológico (sep-2024). Muro azul con malla: Calle 2 Sur (abr-2025). Supuesto: el muro interior de la cuadra de Siquiatría y la malla del prado, sólo vistos en la aérea.",
+ "dentro":[1000,10380],
+ "tramos":[
+  {"nombre":"Calle 1","tipo":"reja-zocalo","alto":2.7,"color":"#1c1f20","zocalo":"#a9583f","altoZocalo":0.6,"columnas":{"cada":9,"ancho":0.55,"material":"brick","color":"#a9583f"},
+   "puntos":[[793,10249],[894,10256.4],[966,10262.8],[1060,10271],[1152,10279],[1213,10284.6],[1244.5,10289.6],[1243.9,10297.6]]},
+  {"nombre":"Carrera 10: de la entrada a los talleres","tipo":"reja-zocalo","alto":2.7,"color":"#1c1f20","zocalo":"#8a463a","altoZocalo":0.7,"columnas":{"cada":8,"ancho":0.7,"material":"brick","color":"#8a463a"},
+   "puntos":[[1241.2,10361.5],[1238.4,10390],[1236.6,10405],[1231.8,10464.6]]},
+  {"nombre":"Calle 2 Sur: parque y patio","tipo":"muro-ladrillo","alto":1.5,"color":"#2f4a86","grafiti":true,
+   "puntos":[[727,10463],[798,10482.4],[835,10492]],"dentro":[790,10440]},
+  {"nombre":"Calle 2 Sur: entrada de la bodega","tipo":"reja-zocalo","alto":2.4,"color":"#232627","zocalo":"#a9583f","altoZocalo":0.4,"columnas":{"cada":6,"ancho":0.5,"material":"brick","color":"#a9583f"},
+   "puntos":[[835,10492],[868.5,10499.6]],"dentro":[850,10450]},
+  {"nombre":"Muro entre Siquiatría y el prado","tipo":"muro-ladrillo","alto":2.3,"color":"#a9765f",
+   "puntos":[[791,10330],[850.4,10335.4],[847.6,10378.6]],"dentro":[820,10380]},
+  {"nombre":"Malla de la cancha","tipo":"malla-eslabonada","alto":2.2,
+   "puntos":[[951.6,10272],[948,10318],[945.6,10350]],"dentro":[900,10310]},
+  {"nombre":"Centro Dermatológico: curva de la Caracas y la Calle 1","tipo":"reja-zocalo","alto":2.6,"color":"#8c7a45","zocalo":"#a9583f","altoZocalo":0.6,"columnas":{"cada":6,"ancho":0.6,"material":"brick","color":"#b5643f"},
+   "puntos":[[707.6,10309.2],[709.4,10301.4],[714.6,10290.6],[722.2,10279.8],[729.8,10271.8],[744.2,10260.4],[757,10254],[769,10250.6],[781,10248.6],[793,10249]],"dentro":[760,10290]},
+  {"nombre":"Lindero del Dermatológico con el prado","tipo":"muro-ladrillo","alto":2.4,"color":"#c9c4b5",
+   "puntos":[[793,10249],[786.6,10300],[796,10331]],"dentro":[760,10290]}
+ ],
+ "porterias":[
+  {"nombre":"Calle 1, entrada de los pabellones","x":1200,"z":10283.4,"ancho":7,"tipo":"porton","color":"#1c1f20","colorPilar":"#a9583f"},
+  {"nombre":"Calle 1, entrada del bosque","x":1128.4,"z":10277,"ancho":5,"tipo":"porton","color":"#1c1f20","colorPilar":"#a9583f"},
+  {"nombre":"Calle 1, entrada del Inmunológico","x":1008,"z":10266.5,"ancho":4,"tipo":"porton","color":"#1c1f20","colorPilar":"#a9583f"},
+  {"nombre":"Entrada principal, Carrera 10","x":1239.7,"z":10377,"ancho":8,"tipo":"porton","color":"#1c1f20","colorPilar":"#8a463a"},
+  {"nombre":"Calle 2 Sur","x":842,"z":10493.6,"ancho":6,"tipo":"porton","color":"#232627","colorPilar":"#a9583f"},
+  {"nombre":"Siquiatría, hacia el prado","x":848.6,"z":10360,"ancho":4,"tipo":"porton","color":"#232627"},
+  {"nombre":"Paso de la malla de la cancha","x":947,"z":10332,"ancho":4,"tipo":"porton","color":"#8f9694"},
+  {"nombre":"Centro Dermatológico","x":718.4,"z":10285.2,"ancho":5,"tipo":"porton","color":"#8c7a45","colorPilar":"#b5643f"}
+ ]
+}

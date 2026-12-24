@@ -1,0 +1,74 @@
+{
+"ancho": 15.3,
+"fondo": 17.8,
+"pisos": 2,
+"marco": {
+"origen": [
+83.8,
+45.6
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 15.0,
+"y0": 2.6,
+"y1": 3.5,
+"p": -0.17,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 90\"><rect width=\"600\" height=\"90\" fill=\"#2c2b2d\"/><g fill=\"#f4f2ec\"><text x=\"16\" y=\"60\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"62\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Antonelly</text><path d=\"M52 73C95 64 145 63 190 68C146 66 96 69 52 73Z\"/></g><g fill=\"#e6e2da\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"17\"><text x=\"226\" y=\"55\" textLength=\"142\">RESTAURANTE</text><path d=\"M400 49Q408 47 411 41Q414 47 422 49Q414 51 411 57Q408 51 400 49Z\"/><text x=\"454\" y=\"55\" textLength=\"122\">PASTELERÍA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 7.75,
+"y0": 2.16,
+"y1": 2.86,
+"p": 0.08,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 70\"><rect width=\"355\" height=\"70\" fill=\"#eef0f3\"/><rect x=\"3\" y=\"4\" width=\"58\" height=\"62\" fill=\"#f8f8f8\"/><ellipse cx=\"32\" cy=\"35\" rx=\"27\" ry=\"24\" fill=\"#c22a30\"/><ellipse cx=\"32\" cy=\"35\" rx=\"23\" ry=\"20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">LS</text><circle cx=\"84\" cy=\"26\" r=\"17\" fill=\"#1d3478\"/><path d=\"M88 11L74 28H83L79 42L95 23H86Z\" fill=\"#ffffff\"/><text x=\"105\" y=\"44\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#1d3478\" textLength=\"169\" lengthAdjust=\"spacingAndGlyphs\">Electro</text><text x=\"82\" y=\"63\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#2a3a70\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">VENTAS &amp; SERVICIOS</text><rect x=\"284\" y=\"5\" width=\"67\" height=\"35\" rx=\"3\" fill=\"#22356e\"/><text x=\"317\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-style=\"italic\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Oster</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 8.68,
+"y0": 0.35,
+"y1": 2.25,
+"p": 0.32,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 190\"><rect width=\"38\" height=\"190\" fill=\"#c92a22\"/><path d=\"M0 0H38V12Q19 24 0 14Z\" fill=\"#e2452f\"/><text transform=\"translate(30 150) rotate(-90)\" font-family=\"Impact, Arial Black\" font-size=\"32\" fill=\"#f6d34a\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">SALE</text><path d=\"M0 162L38 154V176L0 184Z\" fill=\"#f6d34a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 9.5,
+"y0": 1.6,
+"y1": 1.95,
+"p": 0.22,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35 35\"><rect width=\"35\" height=\"35\" fill=\"#d89a35\"/><text x=\"17\" y=\"27\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"28\" fill=\"#2b2523\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">A</text></svg>"
+}
+]
+}

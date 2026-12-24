@@ -1,0 +1,81 @@
+{
+"ancho": 12.0,
+"fondo": 21.0,
+"pisos": 6,
+"marco": {
+"origen": [
+164.5,
+1434.2
+],
+"derecha": [
+-0.99907,
+-0.04302
+],
+"fondo": [
+-0.04302,
+0.99907
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 6.45,
+"y0": 8.96,
+"y1": 9.36,
+"p": -0.7,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 40\"><path d=\"M13 27V6L23 19L33 6V27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.6\" stroke-linejoin=\"miter\"/><circle cx=\"45\" cy=\"16.5\" r=\"10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.6\"/><rect x=\"11\" y=\"33\" width=\"48\" height=\"1.8\" fill=\"#ffffff\" opacity=\"0.8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 6.7,
+"y0": 3.62,
+"y1": 4.02,
+"p": -0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 40\"><rect width=\"400\" height=\"40\" fill=\"#a9784f\"/><path d=\"M0 9H400M0 32H400\" stroke=\"#8f623e\" stroke-width=\"1\"/><text x=\"12\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"24\" fill=\"#1c1512\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">BOULEVARD BUREAU 79</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.02,
+"a1": 7.34,
+"y0": 2.5,
+"y1": 3.5,
+"p": -0.12,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 100\"><rect width=\"32\" height=\"100\" fill=\"#e2e0da\"/><path d=\"M7 6L15 27L24 5\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"3.4\"/><path d=\"M22 11C13 9 12 21 22 20\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"2.4\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#1a1a1a\" text-anchor=\"middle\"><text x=\"16\" y=\"46\">1</text><text x=\"16\" y=\"62\">4</text><text x=\"16\" y=\"78\">3</text><text x=\"16\" y=\"94\">3</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 11.3,
+"y0": 0.05,
+"y1": 0.82,
+"p": 0.0,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 77\"><rect width=\"235\" height=\"77\" fill=\"#24427f\"/><rect width=\"235\" height=\"42\" fill=\"#b52c2c\"/><rect y=\"41\" width=\"235\" height=\"2\" fill=\"#ffffff\"/><text x=\"7\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"29\" fill=\"#ffffff\" textLength=\"221\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO</text><text x=\"10\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">VENTAS Y REPUESTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 11.5,
+"y0": 1.95,
+"y1": 3.35,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 140\"><rect width=\"230\" height=\"140\" fill=\"#8d8178\"/><path d=\"M0 95Q110 78 230 98V140H0Z\" fill=\"#b3a598\"/><path d=\"M230 22C180 30 150 48 112 58C84 66 60 78 45 92C38 101 52 107 66 101C98 91 130 94 160 86C190 78 212 70 230 68Z\" fill=\"#c9a58c\"/><path d=\"M22 34C44 20 72 28 88 44L112 66C118 74 108 80 100 74L80 62L92 82C94 90 84 92 79 85L58 64C42 60 28 50 22 34Z\" fill=\"#2f2826\"/><path d=\"M88 44L128 72C134 79 126 85 118 79L98 67Z\" fill=\"#d3b09a\"/><g fill=\"#ecd3d5\"><g id=\"f\"><circle cx=\"98\" cy=\"108\" r=\"8\"/><circle cx=\"111\" cy=\"106\" r=\"8\"/><circle cx=\"115\" cy=\"117\" r=\"8\"/><circle cx=\"104\" cy=\"123\" r=\"8\"/><circle cx=\"94\" cy=\"117\" r=\"8\"/></g><circle cx=\"145\" cy=\"104\" r=\"7\"/><circle cx=\"156\" cy=\"105\" r=\"7\"/><circle cx=\"157\" cy=\"115\" r=\"7\"/><circle cx=\"147\" cy=\"118\" r=\"7\"/><circle cx=\"140\" cy=\"111\" r=\"7\"/><circle cx=\"62\" cy=\"118\" r=\"6\"/><circle cx=\"71\" cy=\"116\" r=\"6\"/><circle cx=\"68\" cy=\"125\" r=\"6\"/></g><g fill=\"#b9687a\"><circle cx=\"105\" cy=\"114\" r=\"4\"/><circle cx=\"149\" cy=\"111\" r=\"3.5\"/><circle cx=\"67\" cy=\"120\" r=\"3\"/></g><rect x=\"1.5\" y=\"1.5\" width=\"227\" height=\"137\" fill=\"none\" stroke=\"#4a4340\" stroke-width=\"3\"/></svg>"
+}
+]
+}

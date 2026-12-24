@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Rayos en el vidrio · WebGL 2</title>
+<pre id="resultado">Midiendo intersecciones en la GPU…</pre>
+<script type="module">
+// Servir la raíz de Chicó como en prueba_angulo.html. Aquí las paredes
+// sólo existen en la textura de triángulos. No hay cámaras de espejo.
+import * as T from '../dist/three.module.min.js'
+import {construirBVH} from '../dist/bvh.js'
+import {conectar,vidrioGLSL} from '../dist/optica.js'
+
+const salida=document.querySelector('#resultado')
+const renderer=new T.WebGLRenderer({antialias:false})
+if(!(renderer.getContext() instanceof WebGL2RenderingContext))throw Error('Falta WebGL 2')
+const vertices=[]
+const rojo=[1,0,0],verde=[0,1,0],azul=[0,0,1],blanco=[1,1,1]
+function pared(x,z,X,Z,color,tipo=4){
+ const a=[x,-2,z],b=[X,-2,Z],c=[X,8,Z],d=[x,8,z]
+ // En el cuarto componente de los tres vértices van tipo y color lineal.
+ for(const [A,B,C] of [[a,b,c],[a,c,d]])
+  vertices.push(...A,4*tipo+color[0],...B,color[1],...C,color[2])
+}
+pared(-12,0,-12,9,rojo)
+pared(-12,9,12,9,verde)
+pared(12,9,12,0,azul)
+// El propio vidrio a 18 cm no debe tapar la calle. Las superficies blancas
+// detrás de las paredes pueden intersectar los mismos rayos más lejos.
+pared(-12,.18,12,.18,blanco,8)
+pared(-30,10,30,10,blanco)
+for(const signo of [-1,1])pared(13*signo,0,13*signo,18,blanco)
+// Forzar ramas, saltos de caja y más de una fila de texeles RGBA32F.
+for(let i=0;i<250;i++){
+ const x=i%25-12,z=1+Math.floor(i/25)*.65
+ vertices.push(x,4,z,1,x+.71,4,z,1,x,5,z,1)
+ vertices.push(x,-1,z,1,x+.71,-1,z,1,x,0,z,1)
+}
+const bvh=construirBVH(new Float32Array(vertices))
+const filas=Math.ceil(bvh.length/4096)
+if(filas<2||bvh[7]!==0)throw Error('La prueba necesita ramas y varias filas')
+const datos=new Float32Array(filas*4096)
+datos.set(bvh)
+const malla=new T.DataTexture(datos,1024,filas,T.RGBAFormat,T.FloatType)
+malla.needsUpdate=true
+// Un cubo magenta opaco delata una sustitución de la geometría por la sonda.
+const cubo=new T.WebGLCubeRenderTarget(8)
+const testigo=new T.Scene()
+testigo.background=new T.Color(1,0,1)
+new T.CubeCamera(.1,100,cubo).update(renderer,testigo)
+const uniforms={}
+conectar({uniforms},{
+ value:cubo.texture,triangulos:{value:malla},trazado:{value:new T.Vector4(bvh.length/4,1,0,1)},
+ imagen:{value:null},peso:{value:0},suelo:{value:0},
+ plano:{value:new T.Vector4()},vista:{value:new T.Matrix4()}
+})
+const vidrio=new T.ShaderMaterial({
+ uniforms,
+ vertexShader:`varying vec3 punto,frente;
+  void main(){
+   punto=(modelMatrix*vec4(position,1.)).xyz;
+   frente=mat3(modelMatrix)*normal;
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }`,
+ fragmentShader:vidrioGLSL+`
+  varying vec3 punto,frente;
+  float canales(vec3 c){
+   return dot(step(vec3(.15),c),vec3(1.,2.,4.));
+  }
+  void main(){
+   vec3 n=normalize(frente);
+   vec3 r=reflect(normalize(punto-cameraPosition),n);
+   vec3 color,N;
+   float tipo;
+   float t=primerImpacto(punto,r,n,225.,color,N,tipo);
+   vec3 integrado=reflejarCalle(punto,n,r);
+   // R comprueba el albedo exacto, G y B codifican milímetros, A la
+   // respuesta iluminada. Magenta y blanco tienen códigos distintos.
+   float mm=clamp(floor(t*1000.+.5),0.,65535.);
+   bool valido=tipo==4.&&all(equal(color,step(vec3(.5),color)))&&dot(N,r)<0.;
+   gl_FragColor=vec4(valido?canales(color):0.,floor(mm/256.),mod(mm,256.),canales(integrado))/255.;
+  }`
+})
+const cristal=new T.Mesh(new T.PlaneGeometry(13,7),vidrio)
+const punto=new T.Vector3(0,2,0),escena=new T.Scene()
+cristal.position.copy(punto)
+escena.add(cristal)
+const w=321,h=181,centro=(w-1)/2,fila=(h-1)/2
+const cam=new T.PerspectiveCamera(57,w/h,.085,17000)
+const giros=[0,-80,80,-151,151],casos=[]
+for(let grados=-82;grados<=82;grados++){
+ const a=grados*Math.PI/180,x=Math.sin(a),z=Math.cos(a)
+ // El reflejo en z=0 conserva x y cambia el signo de z. El primer
+ // choque es el menor de los dos tiempos analíticos, sin usar Three.
+ const lateral=12/Math.abs(x),fondo=9/z
+ if(Math.abs(lateral-fondo)<.001)continue
+ const canal=fondo<lateral?2:x<0?1:4
+ for(const giro of giros)casos.push({grados,x,z,giro,canal,mm:1000*Math.min(lateral,fondo)})
+}
+// Una fila por pose. Limitar el dibujo al píxel de interés permite
+// obtener todos los resultados con una única lectura de la GPU.
+const pantalla=new T.WebGLRenderTarget(w,h+casos.length)
+pantalla.scissorTest=true
+for(const [i,{x,z,giro}] of casos.entries()){
+ cam.position.set(-4*x,2,4*z)
+ cam.lookAt(punto)
+ cam.rotateY(Math.atan(2*giro/(w*cam.projectionMatrix.elements[0])))
+ cam.updateMatrixWorld()
+ const ndc=punto.clone().project(cam)
+ if(Math.abs(ndc.x*w/2-giro)>1e-6||Math.abs(ndc.y)>1e-6)throw Error('Píxel de control descentrado')
+ pantalla.viewport.set(0,i,w,h)
+ pantalla.scissor.set(centro+giro,fila+i,1,1)
+ renderer.setRenderTarget(pantalla)
+ renderer.render(escena,cam)
+}
+const pixels=new Uint8Array(4*w*casos.length)
+renderer.readRenderTargetPixels(pantalla,0,fila,w,casos.length,pixels)
+let errorMaximoMM=0,cambioMaximoMM=0,base=0,fallos=0,aciertosColor=0,aciertosIntegracion=0
+const errores=[],muros={izquierda:0,fondo:0,derecha:0}
+for(const [i,{grados,giro,canal,mm}] of casos.entries()){
+ const k=4*(w*i+centro+giro),color=pixels[k],impacto=256*pixels[k+1]+pixels[k+2],integrado=pixels[k+3]
+ if(giro===0)base=impacto
+ const error=Math.abs(impacto-mm),cambio=Math.abs(impacto-base)
+ errorMaximoMM=Math.max(errorMaximoMM,error)
+ cambioMaximoMM=Math.max(cambioMaximoMM,cambio)
+ if(color===canal)aciertosColor++
+ if(integrado===canal)aciertosIntegracion++
+ if(color===canal&&integrado===canal&&error<=3&&cambio<=2){
+  muros[canal===1?'izquierda':canal===2?'fondo':'derecha']++
+ }else{
+  fallos++
+  if(errores.length<6)errores.push({grados,giro,canal,color,integrado,mm,impacto})
+ }
+}
+salida.textContent=(fallos?'Error en '+fallos+' muestras':'Prueba correcta')+'\n'+
+ JSON.stringify({angulos:casos.length/giros.length,giros:giros.length,triangulos:vertices.length/12,
+  filas,aciertos:casos.length-fallos,pruebas:casos.length,fallos,aciertosColor,aciertosIntegracion,
+  errorMaximoMM,cambioMaximoMM,muros,errores},null,2)
+for(const t of [cristal.geometry,vidrio,pantalla,malla,cubo,renderer])t.dispose()
+if(fallos)throw Error(salida.textContent)
+</script>
+</html>

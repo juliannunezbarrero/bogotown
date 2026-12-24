@@ -1,0 +1,412 @@
+{
+ "calles": {
+  "*": {
+   "casas": {
+    "H": 3,
+    "M": 2,
+    "B": 4,
+    "F": 1,
+    "C": 2,
+    "L": 1,
+    "Q": 1
+   },
+   "jardin": {
+    "s": 4,
+    "r": 4,
+    "d": 2,
+    "m": 1
+   }
+  },
+  "Calle 70A": {
+   "casas": {
+    "H": 7,
+    "T": 2,
+    "M": 1,
+    "B": 2,
+    "C": 1
+   },
+   "jardin": {
+    "r": 4,
+    "d": 3,
+    "s": 2
+   }
+  },
+  "Calle 70": {
+   "casas": {
+    "B": 6,
+    "H": 2,
+    "M": 1,
+    "F": 2,
+    "C": 1,
+    "Q": 3
+   },
+   "jardin": {
+    "s": 7,
+    "m": 2,
+    "d": 1
+   }
+  },
+  "Calle 69A": {
+   "casas": {
+    "M": 4,
+    "B": 4,
+    "C": 3,
+    "H": 2,
+    "F": 1
+   },
+   "jardin": {
+    "s": 5,
+    "r": 4,
+    "d": 2
+   }
+  },
+  "Calle 69": {
+   "casas": {
+    "C": 3,
+    "B": 3,
+    "H": 3,
+    "F": 2,
+    "M": 1,
+    "Q": 2
+   },
+   "jardin": {
+    "r": 5,
+    "s": 3,
+    "d": 1
+   }
+  },
+  "Carrera 10": {
+   "casas": {
+    "F": 4,
+    "B": 3,
+    "H": 2,
+    "M": 2
+   },
+   "jardin": {
+    "r": 6,
+    "s": 3
+   }
+  },
+  "Carrera 9": {
+   "casas": {
+    "B": 5,
+    "C": 4,
+    "H": 2
+   },
+   "jardin": {
+    "s": 5,
+    "m": 3,
+    "d": 2
+   }
+  },
+  "Carrera 8": {
+   "casas": {
+    "H": 6,
+    "L": 3,
+    "C": 2,
+    "B": 2
+   },
+   "jardin": {
+    "d": 4,
+    "r": 3,
+    "s": 3,
+    "m": 1
+   }
+  },
+  "Carrera 7A": {
+   "casas": {
+    "C": 5,
+    "H": 3,
+    "B": 3
+   },
+   "jardin": {
+    "r": 6,
+    "m": 2,
+    "s": 2
+   }
+  },
+  "Calle 71": {
+   "casas": {
+    "B": 7,
+    "T": 1,
+    "H": 2,
+    "L": 1
+   },
+   "jardin": {
+    "d": 5,
+    "r": 3,
+    "s": 1
+   }
+  },
+  "Calle 68": {
+   "casas": {
+    "H": 4,
+    "C": 3,
+    "B": 3,
+    "L": 1
+   },
+   "jardin": {
+    "r": 6,
+    "s": 2,
+    "d": 1
+   }
+  }
+ },
+ "predios": {
+  "450705471": {
+   "casa": "H",
+   "jardin": "r"
+  },
+  "1247176283": {
+   "casa": "H",
+   "jardin": "r"
+  },
+  "1565938710": {
+   "casa": "T",
+   "jardin": "d"
+  },
+  "2080942843": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1706083836": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1221589166": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1642042350": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "456238696": {
+   "casa": "H",
+   "jardin": "s"
+  },
+  "479599086": {
+   "casa": "H",
+   "jardin": "s"
+  },
+  "2115995656": {
+   "casa": "L",
+   "jardin": "r"
+  },
+  "58224971": {
+   "casa": "L",
+   "jardin": "r"
+  },
+  "1594056236": {
+   "casa": "B",
+   "jardin": "s"
+  },
+  "929663203": {
+   "casa": "B",
+   "jardin": "s"
+  },
+  "1751955128": {
+   "casa": "B",
+   "jardin": "s"
+  },
+  "1218044314": {
+   "casa": "Q",
+   "jardin": "m"
+  },
+  "1445202227": {
+   "casa": "Q",
+   "jardin": "m"
+  },
+  "639415858": {
+   "casa": "Q",
+   "jardin": "d"
+  },
+  "1196253188": {
+   "casa": "Q",
+   "jardin": "d"
+  },
+  "244277507": {
+   "jardin": "m"
+  },
+  "81875998": {
+   "casa": "B",
+   "jardin": "r"
+  },
+  "1350571436": {
+   "casa": "C",
+   "jardin": "d"
+  },
+  "29732334": {
+   "casa": "C",
+   "jardin": "s"
+  },
+  "42078221": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "179425749": {
+   "casa": "M",
+   "jardin": "d"
+  },
+  "871582474": {
+   "casa": "M",
+   "jardin": "d"
+  },
+  "731431713": {
+   "casa": "M",
+   "jardin": "d"
+  },
+  "1270566052": {
+   "casa": "L",
+   "jardin": "d"
+  },
+  "283419445": {
+   "casa": "L",
+   "jardin": "r"
+  },
+  "80811960": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "1032569600": {
+   "casa": "Q",
+   "jardin": "r"
+  },
+  "1382210088": {
+   "casa": "F",
+   "jardin": "r"
+  },
+  "794377343": {
+   "casa": "C",
+   "jardin": "m"
+  },
+  "1343282883": {
+   "casa": "B",
+   "jardin": "s"
+  },
+  "1233523060": {
+   "casa": "L",
+   "jardin": "s"
+  },
+  "441064703": {
+   "casa": "C",
+   "jardin": "s"
+  },
+  "1264429354": {
+   "casa": "L",
+   "jardin": "r"
+  },
+  "525312915": {
+   "casa": "L",
+   "jardin": "m"
+  },
+  "1522480421": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "730594435": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1341335947": {
+   "casa": "L",
+   "jardin": "d"
+  },
+  "1027566895": {
+   "casa": "L",
+   "jardin": "d"
+  },
+  "1978048551": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1372350192": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "92160627": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "1299016076": {
+   "casa": "H",
+   "jardin": "m"
+  },
+  "762219912": {
+   "casa": "B",
+   "jardin": "r"
+  },
+  "2111563837": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "1362625936": {
+   "casa": "L",
+   "jardin": "d"
+  },
+  "1984725430": {
+   "casa": "T",
+   "jardin": "r"
+  },
+  "30915728": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "1471027554": {
+   "casa": "L",
+   "jardin": "r"
+  },
+  "1469477409": {
+   "fuera": true
+  },
+  "940650349": {
+   "fuera": true
+  },
+  "107872249": {
+   "fuera": true
+  },
+  "248932402": {
+   "fuera": true
+  },
+  "1001196728": {
+   "fuera": true
+  },
+  "1356906200": {
+   "casa": "H",
+   "jardin": "d"
+  },
+  "1168747412": {
+   "casa": "C",
+   "jardin": "d"
+  },
+  "173365564": {
+   "casa": "T",
+   "jardin": "s"
+  },
+  "1411053962": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "1747814347": {
+   "casa": "C",
+   "jardin": "r"
+  },
+  "17510684": {
+   "casa": "H",
+   "jardin": "r"
+  },
+  "1991474772": {
+   "casa": "H",
+   "jardin": "r"
+  },
+  "613227694": {
+   "casa": "H",
+   "jardin": "r"
+  },
+  "1876790078": {
+   "casa": "H",
+   "jardin": "r"
+  }
+ },
+ "nota": "Reparto de familias y jardines por calle, y lo que se vio predio por predio en fotos de calle (feb 2025, jun 2023 y jun 2024). H hastial de ladrillo, T entramado, M mirador blanco, B bandas blancas, Q cuatro aguas, F frontón, C blanca, L moderna, A apartamentos. s seto, r reja, m muro, d duro, t terraza."
+}

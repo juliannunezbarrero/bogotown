@@ -1,0 +1,65 @@
+{
+"ancho": 13.1,
+"fondo": 22.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3796.8,
+-2187.8
+],
+"derecha": [
+-0.89443,
+0.44721
+],
+"fondo": [
+0.44721,
+0.89443
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 11.2,
+"y0": 5.7,
+"y1": 7.15,
+"p": -0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 145\"><rect width=\"460\" height=\"145\" fill=\"#4f9a4a\"/><path d=\"M0 0H215Q165 70 195 145H0Z\" fill=\"#a9c9b4\"/><path d=\"M215 0Q165 70 195 145H212Q184 70 236 0Z\" fill=\"#dfead2\"/><path d=\"M236 0H460V28Q330 22 219 40Z\" fill=\"#69b052\"/><path d=\"M22 48Q60 14 118 24Q78 30 52 56Z\" fill=\"#2f7d46\"/><text x=\"22\" y=\"98\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#f3f6ee\" stroke=\"#2c6e40\" stroke-width=\"2\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\">Consao</text><path d=\"M22 112H262V118H22Z\" fill=\"#f3f6ee\"/><path d=\"M300 62H435V68H300ZM300 82H418V88H300ZM300 102H428V108H300Z\" fill=\"#d5e8c4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.15,
+"a1": 11.85,
+"y0": 3.02,
+"y1": 3.43,
+"p": -0.78,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 41\"><rect width=\"570\" height=\"41\" fill=\"#222325\"/><text x=\"25\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#e8e8e4\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS Y ACCESORIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 7.5,
+"y0": 4.0,
+"y1": 5.2,
+"p": -0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 120\"><rect width=\"110\" height=\"120\" fill=\"#2f6fae\"/><rect x=\"5\" y=\"5\" width=\"100\" height=\"28\" fill=\"#dce8ef\"/><path d=\"M14 15H96V23H14Z\" fill=\"#245a94\"/><path d=\"M14 100L48 45H66L32 100Z\" fill=\"#e9f1f5\"/><path d=\"M48 100L82 45H98L64 100Z\" fill=\"#8fc3e2\"/><path d=\"M12 107H98V112H12Z\" fill=\"#e9f1f5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.1,
+"a1": 12.1,
+"y0": 3.55,
+"y1": 4.45,
+"p": -0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 90\"><rect width=\"100\" height=\"90\" fill=\"#c5392b\"/><rect x=\"5\" y=\"5\" width=\"90\" height=\"80\" fill=\"none\" stroke=\"#f0e6dc\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"40\" rx=\"36\" ry=\"20\" fill=\"#f0e6dc\"/><path d=\"M26 42Q50 22 74 42Q50 34 26 42Z\" fill=\"#c5392b\"/><path d=\"M18 68H82V75H18Z\" fill=\"#f0e6dc\"/></svg>"
+}
+]
+}

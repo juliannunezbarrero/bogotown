@@ -1,0 +1,47 @@
+{
+"ancho": 26.3,
+"fondo": 25.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-2824.6,
+-6812.3
+],
+"derecha": [
+0.25357,
+0.96732
+],
+"fondo": [
+0.96732,
+-0.25357
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 3.6,
+"y0": 3.9,
+"y1": 4.66,
+"p": -0.31,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 76\"><rect width=\"355\" height=\"76\" fill=\"#bcc0c9\"/><text x=\"3\" y=\"45\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#1f3f94\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">VIRREY SOLIS</text><rect x=\"3\" y=\"53\" width=\"180\" height=\"8\" fill=\"#1f3f94\"/><text x=\"189\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#1f3f94\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">I. P. S.</text><path d=\"M341 29 L351 31 L307 73 L300 67 Z\" fill=\"#3f8a4c\"/><path d=\"M255 30 L274 27 Q281 44 299 50 Q317 45 325 29 L342 29 L302 69 Z\" fill=\"#1f3f94\"/><ellipse cx=\"299\" cy=\"22\" rx=\"21\" ry=\"17\" fill=\"#1f3f94\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 9.0,
+"y0": 3.8,
+"y1": 4.68,
+"p": -0.31,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 88\"><rect width=\"365\" height=\"88\" fill=\"#bcc0c9\"/><path d=\"M4 70 Q90 62 200 65 L350 67 L330 71 L362 75 Q240 73 150 77 L70 82 L95 74 Q45 72 4 70 Z\" fill=\"#e3b93c\"/><path d=\"M75 82 Q200 74 345 79 Q210 79 75 82 Z\" fill=\"#e3b93c\"/><text x=\"6\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"64\" fill=\"#1d46a0\" stroke=\"#1d46a0\" stroke-width=\"1\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Salud</text><text x=\"172\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"64\" fill=\"#1d46a0\" stroke=\"#1d46a0\" stroke-width=\"1\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">Total</text><text x=\"313\" y=\"60\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"17\" fill=\"#1d46a0\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">EPS-S</text></svg>"
+}
+]
+}

@@ -1,0 +1,54 @@
+{
+ "predio": "Plaza de Mercado de Las Cruces",
+ "fuente": "Reja negra entre machones claros del patio oriental: fotos de calle, Carrera 4, oct-2024. Trazado sobre la aérea.",
+ "dentro": [
+  2050,
+  10105
+ ],
+ "tramos": [
+  {
+   "nombre": "Patio oriental",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#2a2b2c",
+   "zocalo": "#cfc7b2",
+   "altoZocalo": 0.45,
+   "columnas": {
+    "cada": 5,
+    "color": "#cfc7b2",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "puntos": [
+    [
+     2046.6,
+     10083.2
+    ],
+    [
+     2056.5,
+     10081
+    ],
+    [
+     2065.8,
+     10124.2
+    ],
+    [
+     2054.3,
+     10126.6
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": 2060.5,
+   "z": 10099.6,
+   "ancho": 4.5,
+   "tipo": "porton",
+   "color": "#2a2b2c",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Patio oriental"
+  }
+ ]
+}

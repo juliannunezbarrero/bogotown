@@ -1,0 +1,53 @@
+{
+"ancho": 22.0,
+"fondo": 15.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-51.4,
+-5054.3
+],
+"derecha": [
+0.09531,
+0.99545
+],
+"fondo": [
+0.99545,
+-0.09531
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 8.7,
+"y0": 7.75,
+"y1": 8.55,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 80\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"94\"><text x=\"3\" y=\"77\" textLength=\"462\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#77787a\">McDonald's</text><text x=\"6\" y=\"73\" textLength=\"462\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e4e5e6\">McDonald's</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.2,
+"a1": 7.95,
+"y0": 3.25,
+"y1": 7.85,
+"p": 20.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 460\"><g transform=\"translate(0 460) rotate(-90)\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"90\"><text x=\"3\" y=\"72\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6f7072\">McDonald's</text><text x=\"6\" y=\"69\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e2e3e5\">McDonald's</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.55,
+"a1": 19.92,
+"y0": 7.15,
+"y1": 7.85,
+"p": 6.9,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 137 70\"><rect width=\"137\" height=\"70\" fill=\"#373538\"/><rect x=\"1\" y=\"1\" width=\"135\" height=\"68\" fill=\"none\" stroke=\"#29282a\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"35\" r=\"11.5\" fill=\"#e5a823\"/><circle cx=\"24\" cy=\"35\" r=\"8\" fill=\"none\" stroke=\"#373538\" stroke-width=\"1.5\"/><path d=\"M20 40V33C20 29 23.4 29 24 34C24.6 29 28 29 28 33V40\" fill=\"none\" stroke=\"#373538\" stroke-width=\"1.8\"/><text x=\"43\" y=\"42\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"20\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9c9c9\">24 Horas</text></svg>"
+}
+]
+}

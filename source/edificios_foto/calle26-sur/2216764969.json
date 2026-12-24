@@ -1,0 +1,153 @@
+{
+"ancho": 27.6,
+"fondo": 15.4,
+"pisos": 13,
+"marco": {
+"origen": [
+-1257.78,
+6106.32
+],
+"derecha": [
+-0.9916,
+0.12934
+],
+"fondo": [
+0.12934,
+0.9916
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 3.9,
+"y0": 0.5,
+"y1": 2.6,
+"p": 1.67,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 210\"><defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0.3\"><stop offset=\"0.6\" stop-color=\"#d3d7d8\"/><stop offset=\"1\" stop-color=\"#9cc27c\"/></linearGradient></defs><rect width=\"245\" height=\"210\" fill=\"url(#a)\"/><rect x=\"1.5\" y=\"1.5\" width=\"242\" height=\"207\" fill=\"none\" stroke=\"#3a332c\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"26\" r=\"7\" fill=\"#2f9e4f\"/><path d=\"M21 23q2 6 7 7l2-3-3-1-1 1-2-3 1-1-1-2z\" fill=\"#fff\"/><rect x=\"18\" y=\"40\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#2d5fa8\"/><text x=\"22\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\">f</text><rect x=\"19\" y=\"62\" width=\"12\" height=\"12\" rx=\"3\" fill=\"none\" stroke=\"#b04a86\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"68\" r=\"3\" fill=\"none\" stroke=\"#b04a86\" stroke-width=\"1.5\"/><g font-family=\"Arial\" fill=\"#26313a\"><text x=\"39\" y=\"32\" font-size=\"15\" font-weight=\"bold\" textLength=\"72\">324 4963044</text><text x=\"39\" y=\"51\" font-size=\"9\" textLength=\"112\">odontología Pernett Hernández</text><text x=\"39\" y=\"71\" font-size=\"9\" textLength=\"112\">@odontologiapernetthernandez</text><text x=\"18\" y=\"188\" font-size=\"9\" textLength=\"150\">www.odontologiapernetthernandez.net</text></g><path d=\"M70 84h18v18h-18zM73 87v4h4v-4zM81 87v4h4v-4zM73 95v4h4v-4zM81 95h2v5h-2z\" fill=\"#3a4248\" fill-rule=\"evenodd\"/><g transform=\"rotate(28 200 115)\"><path d=\"M148 112Q168 82 190 82Q200 82 205 88Q214 80 226 86Q242 96 250 112Q225 105 203 110Q180 105 148 112z\" fill=\"#5b6b74\"/><path d=\"M148 114Q178 110 203 115Q226 110 250 114Q232 146 202 147Q170 146 148 114z\" fill=\"#465762\"/><path d=\"M150 113Q180 107 203 113Q226 107 249 113\" fill=\"none\" stroke=\"#1d262c\" stroke-width=\"4\"/><path d=\"M172 131Q200 142 226 130M174 97Q188 88 198 93\" fill=\"none\" stroke=\"#a9b8bf\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 6.05,
+"y0": 0.75,
+"y1": 2.55,
+"p": 1.68,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 180\"><rect width=\"175\" height=\"180\" fill=\"#c5ced3\"/><rect x=\"1\" y=\"1\" width=\"173\" height=\"178\" fill=\"none\" stroke=\"#4a4035\" stroke-width=\"2\"/><path d=\"M78 35Q75 24 82 25Q87 28 92 25Q100 24 96 35Q94 44 91 43Q89 35 87 35Q85 35 83 43Q79 44 78 35z\" fill=\"none\" stroke=\"#a18a5c\" stroke-width=\"2\"/><g font-family=\"Georgia\" fill=\"#4a5259\" text-anchor=\"middle\"><text x=\"87.5\" y=\"66\" font-size=\"20\" textLength=\"92\">PERNETT</text><text x=\"87.5\" y=\"88\" font-size=\"20\" textLength=\"116\">HERNÁNDEZ</text></g><path d=\"M35 96H140\" stroke=\"#a18a5c\"/><g font-family=\"Arial\" fill=\"#59646c\" text-anchor=\"middle\"><text x=\"87.5\" y=\"113\" font-size=\"9\" textLength=\"90\">ODONTOLOGÍA</text><text x=\"87.5\" y=\"160\" font-size=\"9\" textLength=\"146\">www.odontologiapernetthernandez.net</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.33,
+"a1": 7.15,
+"y0": 0.35,
+"y1": 2.5,
+"p": 1.67,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 215\"><rect width=\"82\" height=\"215\" fill=\"#aebfca\"/><path d=\"M37 17q-2-7 2-6 2 1 4 0 5-1 3 6l-2 5-2-5-2 5z\" fill=\"none\" stroke=\"#6d6a5a\"/><g font-family=\"Georgia\" fill=\"#3c4c5a\" text-anchor=\"middle\"><text x=\"41\" y=\"38\" font-size=\"12\" textLength=\"52\">PERNETT</text><text x=\"41\" y=\"52\" font-size=\"12\" textLength=\"66\">HERNÁNDEZ</text></g><path d=\"M12 58H70\" stroke=\"#3c4c5a\"/><g fill=\"#2e6b9b\"><circle cx=\"12\" cy=\"79\" r=\"3\"/><circle cx=\"12\" cy=\"96\" r=\"3\"/><circle cx=\"12\" cy=\"113\" r=\"3\"/></g><g font-family=\"Arial\" font-size=\"8\" fill=\"#2f4a60\"><text x=\"19\" y=\"82\" textLength=\"54\">Odontología</text><text x=\"19\" y=\"99\" textLength=\"54\">Estética</text><text x=\"19\" y=\"116\" textLength=\"54\">Ortodoncia</text></g><path d=\"M0 145Q40 122 82 142V215H0z\" fill=\"#dba39b\"/><path d=\"M12 175Q28 154 41 162Q57 153 72 173Q58 199 41 199Q24 199 12 175z\" fill=\"#b84f58\"/><path d=\"M20 174Q41 164 64 173Q54 188 41 188Q28 188 20 174z\" fill=\"#fff\"/><path d=\"M31 170v15M41 169v19M51 170v15\" stroke=\"#c5c9ca\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.35,
+"y0": 0.7,
+"y1": 2.55,
+"p": 1.67,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 185\"><rect width=\"125\" height=\"185\" fill=\"#82c3cf\"/><path d=\"M0 0H125V44Q92 62 60 50Q28 40 0 56z\" fill=\"#e6ecea\"/><path d=\"M0 145Q35 125 65 150Q95 172 125 148V185H0z\" fill=\"#2f9fb5\"/><path d=\"M23 13v-6h4v4h4v-4h4v4h4v-4h4v6l-3 5v14h-14v-14z\" fill=\"#26282c\"/><path d=\"M29 32v-7q4-6 8 0v7z\" fill=\"#e0a62f\"/><path d=\"M22 34Q33 42 45 32\" fill=\"none\" stroke=\"#26282c\" stroke-width=\"3\"/><text x=\"49\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#26282c\" textLength=\"64\">Pet<tspan fill=\"#2a8fa5\">Castle</tspan></text><path d=\"M38 154Q31 118 50 104L78 105Q99 122 91 160Q65 174 38 154z\" fill=\"#ead8bd\"/><path d=\"M42 78L44 60L56 70H73L86 60L88 80Q91 107 65 112Q40 108 42 78z\" fill=\"#d9b588\"/><path d=\"M65 82Q48 91 57 103Q65 109 75 102Q82 90 65 82z\" fill=\"#fff4e2\"/><g fill=\"#2b2420\"><circle cx=\"55\" cy=\"84\" r=\"3\"/><circle cx=\"76\" cy=\"84\" r=\"3\"/><path d=\"M61 91h9l-4 5z\"/></g><path d=\"M50 125L42 148M80 125L87 148\" stroke=\"#c69c6c\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 10.7,
+"y0": 2.15,
+"y1": 2.52,
+"p": 1.66,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 37\"><rect width=\"75\" height=\"37\" fill=\"#2a2420\"/><rect x=\"2\" y=\"2\" width=\"71\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#e0b44a\" stroke-width=\"2\"/><path d=\"M31 6h3v3h2v-3h3v3h2v-3h3v8h-13z\" fill=\"#e0b44a\"/><text x=\"37.5\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#e0b44a\" textLength=\"58\">PetCastle</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 12.5,
+"y0": 0.35,
+"y1": 2.55,
+"p": 1.67,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 220\"><rect width=\"130\" height=\"220\" fill=\"#7fc0cd\"/><rect width=\"130\" height=\"55\" fill=\"#e6ecea\"/><path d=\"M0 56H130\" stroke=\"#4a4035\" stroke-width=\"4\"/><path d=\"M18 18v-7h4v4h4v-4h4v4h4v-4h4v7l-3 5v15h-14v-15z\" fill=\"#26282c\"/><path d=\"M24 38v-7q4-6 8 0v7z\" fill=\"#e0a62f\"/><path d=\"M16 40Q28 49 41 38\" fill=\"none\" stroke=\"#26282c\" stroke-width=\"3\"/><text x=\"46\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#26282c\" textLength=\"72\">Pet<tspan fill=\"#2a8fa5\">Castle</tspan></text><path d=\"M27 188Q25 143 48 130H84Q107 145 105 188z\" fill=\"#93592f\"/><path d=\"M39 98Q43 74 66 74Q90 74 94 98Q99 145 66 151Q34 145 39 98z\" fill=\"#a9693a\"/><path d=\"M43 84Q23 86 23 119Q26 143 38 132Q46 112 43 84zM90 84Q110 86 110 119Q107 143 95 132Q87 112 90 84z\" fill=\"#61351e\"/><path d=\"M66 104Q46 121 52 137Q66 149 81 137Q87 121 66 104z\" fill=\"#d5a371\"/><g fill=\"#211915\"><circle cx=\"54\" cy=\"104\" r=\"4\"/><circle cx=\"79\" cy=\"104\" r=\"4\"/><ellipse cx=\"66\" cy=\"120\" rx=\"8\" ry=\"6\"/></g><path d=\"M66 126v7M56 134q10 6 20 0\" fill=\"none\" stroke=\"#211915\" stroke-width=\"2\"/><path d=\"M0 183Q35 170 65 187Q100 202 130 182V220H0z\" fill=\"#2f9fb5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.75,
+"a1": 14.1,
+"y0": 0.65,
+"y1": 2.5,
+"p": 1.67,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 185\"><rect width=\"135\" height=\"185\" fill=\"#e0b02f\"/><rect x=\"14\" y=\"34\" width=\"107\" height=\"96\" fill=\"#dfe4e2\"/><rect width=\"135\" height=\"25\" fill=\"#2a2420\"/><path d=\"M43 17v-9h3v3h3v-3h3v3h3v-3h3v9z\" fill=\"#e0b44a\"/><text x=\"62\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#e0b44a\" textLength=\"48\">PetCastle</text><path d=\"M49 73Q41 42 62 41Q82 42 77 75z\" fill=\"#49301f\"/><ellipse cx=\"63\" cy=\"62\" rx=\"11\" ry=\"14\" fill=\"#d6a585\"/><path d=\"M35 143Q34 88 57 82L73 82Q93 91 94 143z\" fill=\"#f3f2ec\"/><path d=\"M43 96Q55 125 84 117\" fill=\"none\" stroke=\"#d6a585\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M76 143Q69 114 82 101L80 84L90 91H99L108 83L107 103Q117 121 108 146z\" fill=\"#5b4b3e\"/><g fill=\"#e9d36b\"><circle cx=\"89\" cy=\"99\" r=\"2.5\"/><circle cx=\"100\" cy=\"99\" r=\"2.5\"/></g><path d=\"M0 145Q40 125 75 145Q105 162 135 140V185H0z\" fill=\"#3f9fb0\"/><g fill=\"#fff\"><ellipse cx=\"26\" cy=\"166\" rx=\"7\" ry=\"5\"/><circle cx=\"18\" cy=\"159\" r=\"2.5\"/><circle cx=\"24\" cy=\"155\" r=\"2.5\"/><circle cx=\"31\" cy=\"156\" r=\"2.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.65,
+"a1": 21.7,
+"y0": 0.65,
+"y1": 2.58,
+"p": 0.76,
+"reemplaza": [
+12,
+13,
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 193\"><rect width=\"305\" height=\"193\" fill=\"#e9edf0\"/><path d=\"M18 15H83V100Q48 91 18 112z\" fill=\"#2b62ad\"/><path d=\"M12 105Q48 78 91 101V119Q45 101 12 124z\" fill=\"#5da646\"/><circle cx=\"70\" cy=\"27\" r=\"7\" fill=\"#f2cb35\"/><g stroke-linecap=\"round\" stroke-width=\"5\"><path d=\"M31 86v18M41 86v18M61 85v17M71 85v17\" stroke=\"#273653\"/><path d=\"M27 68L17 57M44 68L53 61M58 68L53 61M75 67L86 54\" stroke=\"#e8b58c\"/></g><path d=\"M28 62h17l3 27H24z\" fill=\"#d9483b\"/><path d=\"M58 62h16l2 26H57z\" fill=\"#efc42f\"/><g fill=\"#e8b58c\"><circle cx=\"36\" cy=\"50\" r=\"11\"/><circle cx=\"66\" cy=\"50\" r=\"11\"/></g><path d=\"M25 49Q25 36 37 37Q48 38 47 49Q36 40 25 49zM55 48Q55 36 67 37Q78 38 77 49Q66 41 55 48z\" fill=\"#59351f\"/><path d=\"M31 54q5 5 10 0M61 54q5 5 10 0\" fill=\"none\" stroke=\"#8b2f2b\" stroke-width=\"2\"/><g font-family=\"Arial\" text-anchor=\"middle\"><g font-weight=\"bold\" fill=\"#26304a\" font-size=\"26\"><text x=\"199\" y=\"32\" textLength=\"120\">Asociación</text><text x=\"199\" y=\"58\" textLength=\"156\">Creemos en Ti</text></g><text x=\"199\" y=\"77\" font-size=\"13\" font-weight=\"bold\" fill=\"#4a80b8\" textLength=\"180\">Atención Psicológica Especializada</text><text x=\"195\" y=\"94\" font-size=\"9\" font-weight=\"bold\" fill=\"#333a48\" textLength=\"196\">Intervención y apoyo psicológico especializado integral en:</text></g><path d=\"M101 104h78M101 111h65M101 118h73M101 125h60M101 132h68M202 104h76M202 111h62M202 118h70M202 125h57\" stroke=\"#737c89\" stroke-width=\"2.5\"/><rect y=\"153\" width=\"305\" height=\"20\" fill=\"#2b62ad\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"18\" y=\"167\" font-size=\"12\" fill=\"#fff\" textLength=\"205\">www.asociacioncreemosenti.gov.co</text><text x=\"18\" y=\"186\" font-size=\"10\" fill=\"#333a48\" textLength=\"230\">LÍNEAS DE ATENCIÓN  601 244 6502</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.35,
+"a1": 26.05,
+"y0": 0.65,
+"y1": 2.58,
+"p": 0.76,
+"reemplaza": [
+17,
+18,
+19,
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 193\"><rect width=\"270\" height=\"193\" fill=\"#e9edf0\"/><rect x=\"9\" y=\"5\" width=\"57\" height=\"30\" fill=\"#347b3c\"/><path d=\"M15 13h44M15 20h38M15 27h42\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M12 45h50\" stroke=\"#525c65\" stroke-width=\"4\"/><path d=\"M2 61H66Q79 80 66 104H2z\" fill=\"#66705f\"/><g fill=\"#30372f\"><circle cx=\"17\" cy=\"76\" r=\"6\"/><circle cx=\"35\" cy=\"74\" r=\"6\"/><circle cx=\"53\" cy=\"77\" r=\"6\"/><path d=\"M8 104V88q9-8 18 0 9-8 18 0 9-8 18 0v16z\"/></g><path d=\"M118 16H156V70Q136 66 118 77z\" fill=\"#2b62ad\"/><path d=\"M113 75Q137 59 161 72V83Q136 72 113 84z\" fill=\"#5da646\"/><circle cx=\"149\" cy=\"23\" r=\"4\" fill=\"#f2cb35\"/><path d=\"M124 48h10l2 18h-14z\" fill=\"#d9483b\"/><path d=\"M142 48h9l2 18h-13z\" fill=\"#efc42f\"/><path d=\"M126 66v9M132 66v9M143 66v8M149 66v8\" stroke=\"#273653\" stroke-width=\"3\"/><g fill=\"#e8b58c\"><circle cx=\"129\" cy=\"41\" r=\"7\"/><circle cx=\"147\" cy=\"41\" r=\"7\"/></g><path d=\"M122 40q1-9 8-8 7 1 6 8-7-5-14 0zM140 40q1-9 8-8 7 1 6 8-7-5-14 0z\" fill=\"#59351f\"/><g font-family=\"Arial\" text-anchor=\"middle\" font-weight=\"bold\"><g fill=\"#26304a\" font-size=\"23\"><text x=\"140\" y=\"107\" textLength=\"117\">Asociación</text><text x=\"140\" y=\"129\" textLength=\"126\">Creemos en Ti</text></g><text x=\"140\" y=\"144\" font-size=\"11\" fill=\"#4a80b8\" textLength=\"174\">Atención Psicológica Especializada</text></g><rect y=\"156\" width=\"270\" height=\"17\" fill=\"#2b62ad\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"135\" y=\"169\" font-size=\"12\" fill=\"#fff\" textLength=\"200\">www.asociacioncreemosenti.gov.co</text><text x=\"135\" y=\"186\" font-size=\"10\" fill=\"#333a48\" textLength=\"210\">LÍNEAS DE ATENCIÓN  601 244 6502</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.35,
+"a1": 20.45,
+"y0": 4.42,
+"y1": 5.3,
+"p": -0.03,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 88\"><rect width=\"110\" height=\"88\" fill=\"#f0efea\"/><g text-anchor=\"middle\"><text x=\"55\" y=\"28\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#c23a32\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><text x=\"55\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#242424\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">APARTAMENTO</text><text x=\"55\" y=\"80\" font-family=\"Impact\" font-size=\"31\" fill=\"#242424\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">310 249 7742</text></g></svg>"
+}
+]
+}

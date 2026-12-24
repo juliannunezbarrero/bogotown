@@ -1,0 +1,95 @@
+{
+"ancho": 19.6,
+"fondo": 14.9,
+"pisos": 2,
+"marco": {
+"origen": [
+325.4,
+-5439.34
+],
+"derecha": [
+-0.06652,
+-0.99779
+],
+"fondo": [
+-0.99779,
+0.06652
+]
+},
+"logos": [
+{
+"y0": 0.2,
+"y1": 2.2,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 200'><g stroke='#4f9aa8' stroke-width='6' fill='none' stroke-linecap='round'><path d='M4 72H60M0 88H55M8 104H60M12 118H60M340 72H412M350 88H418M345 104H408M340 120H400'/><path d='M80 160L90 196L102 160M145 165L152 192L162 165M192 165L200 190L210 165'/></g><path d='M48 45Q60 18 100 22Q125 8 150 18Q180 6 210 16Q245 8 262 30Q275 45 262 72Q300 58 330 74Q354 95 344 130Q330 162 285 158Q240 172 205 164Q170 176 135 164Q95 178 72 152Q38 135 42 95Q34 65 48 45Z' fill='#c9ced0' stroke='#3f8c9f' stroke-width='6'/><path d='M235 14Q262 0 270 28Q276 48 262 70' fill='none' stroke='#3f8c9f' stroke-width='6'/><g fill='none' stroke='#6f93ad' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'><path d='M112 52Q72 42 68 88Q66 132 112 124V104Q90 108 90 88Q90 68 112 72Z'/><path d='M126 40H146V122H126Z'/><path d='M160 44H206V62H180V74H204V92H180V106H208V124H160Z'/><path d='M218 40H254L238 82V122H218Z'/><path d='M264 90Q290 74 316 88Q334 108 318 134Q292 150 266 134Q252 110 264 90Z'/><path d='M130 134Q160 148 190 136M210 140Q230 150 250 138'/></g><path d='M282 120L290 104L298 118L308 106L314 126M280 130H318M286 138H310' fill='none' stroke='#3b9cc0' stroke-width='4'/></svg>",
+"perfil": [
+[
+1.0168,
+9.72
+],
+[
+1.752,
+9.76
+],
+[
+2.7324,
+9.605
+],
+[
+3.2225,
+9.65
+],
+[
+5.1832,
+9.65
+]
+]
+},
+{
+"y0": 0.2,
+"y1": 2.2,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200'><g fill='#303235' stroke='#a2a4a4' stroke-width='4' stroke-linejoin='round'><path d='M72 10Q24 4 14 34Q10 56 42 60L22 72L16 94H66Q92 82 82 58Q74 46 50 42L76 34Z'/><path d='M94 14H124V92H94Z'/><path d='M136 92V12H160L178 48V10H208V92H184L164 58V92Z'/><path d='M38 106Q4 112 6 154Q10 194 42 192Q74 186 72 146Q68 106 38 106Z'/><path d='M80 184V108H102L118 142V106H142V180H122L104 148V184Z'/><path d='M150 108H208V126H176V136H202V152H176V162H210V180H150Z'/></g><g fill='none' stroke='#a2a4a4' stroke-width='4'><path d='M38 128Q26 138 30 160Q38 174 48 160Q52 136 38 128'/><path d='M104 26H114M36 28H58'/></g></svg>",
+"perfil": [
+[
+9.2088,
+4.532
+],
+[
+11.3912,
+4.54
+]
+]
+},
+{
+"y0": 0.2,
+"y1": 2.3,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210'><path d='M10 60L45 38L70 52L100 34L160 46L164 180L120 196L90 180L50 198L12 170Z' fill='#8b8987' opacity='.8'/><path d='M30 12L44 4L56 14L70 4L82 14L78 34H34Z' fill='#36373a'/><g fill='#a5a6a5' stroke='#303236' stroke-width='6' stroke-linejoin='round'><path d='M16 164L20 70L40 54L58 92L74 52L88 68L84 164L64 176L62 118L50 134L38 116L36 178Z'/><path d='M96 70L148 56L154 78L122 88V106L148 100V122L122 128V150L156 142L152 168L98 182Z'/></g><path d='M8 90L26 100M10 126L30 130M82 40L94 60M72 176L92 194M142 178L158 192' stroke='#303236' stroke-width='5'/><path d='M8 180Q30 202 48 184M130 38Q150 24 164 42' fill='none' stroke='#8fb0b8' stroke-width='5'/></svg>",
+"perfil": [
+[
+11.6068,
+4.51
+],
+[
+11.8477,
+4.55
+],
+[
+13.2932,
+4.532
+]
+]
+},
+{
+"cara": "frente",
+"a0": 15.2,
+"a1": 19.4,
+"y0": 0.2,
+"y1": 2.4,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220'><path d='M10 14L100 8L118 22L220 6L304 10L392 34L370 88L412 120L390 208L286 180L210 200L126 176L10 166Z' fill='#8e969a' stroke='#78b9cf' stroke-width='7' stroke-linejoin='round'/><g fill='#a4a7a8' stroke='#36383c' stroke-width='6' stroke-linejoin='round'><path d='M20 24H76Q110 32 104 68Q98 98 64 100L66 154L22 150Z'/><path d='M116 28L154 24V104Q168 122 180 104V22L220 18V132Q206 174 166 172Q122 166 116 126Z'/><path d='M232 20L294 18L306 166L272 168L268 130H256L254 176L222 172Z'/><path d='M306 22L340 26L342 74L374 36L386 48L360 92L398 124L382 190L346 128L344 182L314 172Z'/></g><path d='M54 46Q76 48 70 64Q66 74 54 74ZM256 58L268 56L270 98H254Z' fill='#36383c'/><g font-family='Brush Script MT' font-style='italic' fill='#2b2c30'><text x='32' y='128' font-size='24' textLength='66' lengthAdjust='spacingAndGlyphs'>pekx</text><text x='144' y='154' font-size='24' textLength='66' lengthAdjust='spacingAndGlyphs'>Bumz</text></g></svg>"
+}
+]
+}

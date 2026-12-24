@@ -1,0 +1,45 @@
+{
+"ancho": 26.0,
+"fondo": 28.9,
+"pisos": 11,
+"marco": {
+"origen": [
+-116.0,
+134.3
+],
+"derecha": [
+-1.0,
+0.0
+],
+"fondo": [
+0.0,
+1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 22.42,
+"a1": 23.6,
+"y0": 1.75,
+"y1": 2.6,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 118 85\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fa5a0\"/><stop offset=\"0.5\" stop-color=\"#b4b9b4\"/><stop offset=\"1\" stop-color=\"#a3a9a4\"/></linearGradient></defs><rect width=\"118\" height=\"85\" fill=\"url(#g)\"/><path d=\"M14 50 Q12 36 16 27 Q20 36 18.500 50Z\" fill=\"#3f8f3a\"/><path d=\"M20.500 50 Q18.500 32 22.500 22 Q26.500 32 25 50Z\" fill=\"#4da23f\"/><path d=\"M27 50 Q25.500 34 29 25 Q33 34 31.500 50Z\" fill=\"#3f8f3a\"/><path d=\"M12 53 C30 50 42 56 54 60 C68 64.500 80 64 92 58 C80 68 66 69 52 64 C38 59 28 54 12 53Z\" fill=\"#55a844\"/><text x=\"36\" y=\"34\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#20242a\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">LA</text><text x=\"35\" y=\"51\" font-family=\"Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#20242a\" textLength=\"12\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"47\" y=\"51\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#20242a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">OSCANA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.2,
+"a1": 23.65,
+"y0": 1.2,
+"y1": 1.45,
+"p": -0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 25\"><rect width=\"145\" height=\"25\" fill=\"#b8bcb9\"/><text x=\"7\" y=\"18.5\" font-family=\"Arial\" font-size=\"17\" fill=\"#24272b\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">CALLE 92 # 17-31</text></svg>"
+}
+]
+}

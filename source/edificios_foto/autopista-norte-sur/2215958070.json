@@ -1,0 +1,45 @@
+{
+"ancho": 12.9,
+"fondo": 25.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-1768.07,
+-3148.21
+],
+"derecha": [
+-0.30419,
+-0.95261
+],
+"fondo": [
+-0.95261,
+0.30419
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 9.45,
+"y0": 3.93,
+"y1": 5.25,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 132\"><rect width=\"620\" height=\"132\" fill=\"#1c7d43\"/><rect x=\"108\" y=\"9\" width=\"484\" height=\"110\" rx=\"24\" fill=\"#1c7d43\" stroke=\"#ffffff\" stroke-width=\"6\"/><g fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"15\" stroke-linejoin=\"round\"><path d=\"M60 60C38 52 26 34 36 20C44 10 56 14 60 22C66 10 80 10 86 20C92 34 78 50 60 60Z\"/><path d=\"M60 60C44 74 24 78 14 66C8 56 14 48 22 46C12 38 16 26 28 26C42 28 54 44 60 60Z\"/><path d=\"M60 60C68 42 82 26 98 30C110 34 110 46 102 52C112 58 108 72 96 76C82 78 68 70 60 60Z\"/><path d=\"M60 60C62 78 54 98 40 100C28 100 26 90 30 84C20 82 20 72 28 68C40 62 52 60 60 60Z\"/><path d=\"M60 60C76 66 92 80 88 92C82 102 72 98 70 92C66 86 60 72 60 60Z\"/><path d=\"M60 60Q74 92 66 121L74 121Q80 90 60 60Z\"/></g><g stroke=\"#1c7d43\" stroke-width=\"2\"><path d=\"M60 60C38 52 26 34 36 20C44 10 56 14 60 22C66 10 80 10 86 20C92 34 78 50 60 60Z\" fill=\"#5fb878\"/><path d=\"M60 60C44 74 24 78 14 66C8 56 14 48 22 46C12 38 16 26 28 26C42 28 54 44 60 60Z\" fill=\"#3fa35f\"/><path d=\"M60 60C68 42 82 26 98 30C110 34 110 46 102 52C112 58 108 72 96 76C82 78 68 70 60 60Z\" fill=\"#8d7bb0\"/><path d=\"M60 60C62 78 54 98 40 100C28 100 26 90 30 84C20 82 20 72 28 68C40 62 52 60 60 60Z\" fill=\"#3fa35f\"/><path d=\"M60 60C76 66 92 80 88 92C82 102 72 98 70 92C66 86 60 72 60 60Z\" fill=\"#5fb878\"/><path d=\"M60 60Q74 92 66 121L74 121Q80 90 60 60Z\" fill=\"#2f9450\"/></g><g fill=\"#5d4a8a\"><circle cx=\"60\" cy=\"34\" r=\"8\"/><circle cx=\"49\" cy=\"27\" r=\"4\"/><circle cx=\"71\" cy=\"27\" r=\"4\"/><path d=\"M82 58L86 42L92 48L99 43L98 62L88 67Z\"/></g><g fill=\"#14552f\"><path d=\"M22 58L26 38L34 46L42 54L34 64Z\"/><path d=\"M34 78L46 70L48 82L40 92Z\"/></g><text x=\"131\" y=\"107\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"112\" fill=\"#ffffff\" textLength=\"434\" lengthAdjust=\"spacingAndGlyphs\">animal's</text><text x=\"600\" y=\"22\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#ffffff\">®</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.45,
+"a1": 6.65,
+"y0": 3.93,
+"y1": 5.25,
+"p": 12.84,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 132\"><rect width=\"620\" height=\"132\" fill=\"#1c7d43\"/><rect x=\"108\" y=\"9\" width=\"484\" height=\"110\" rx=\"24\" fill=\"#1c7d43\" stroke=\"#ffffff\" stroke-width=\"6\"/><g fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"15\" stroke-linejoin=\"round\"><path d=\"M60 60C38 52 26 34 36 20C44 10 56 14 60 22C66 10 80 10 86 20C92 34 78 50 60 60Z\"/><path d=\"M60 60C44 74 24 78 14 66C8 56 14 48 22 46C12 38 16 26 28 26C42 28 54 44 60 60Z\"/><path d=\"M60 60C68 42 82 26 98 30C110 34 110 46 102 52C112 58 108 72 96 76C82 78 68 70 60 60Z\"/><path d=\"M60 60C62 78 54 98 40 100C28 100 26 90 30 84C20 82 20 72 28 68C40 62 52 60 60 60Z\"/><path d=\"M60 60C76 66 92 80 88 92C82 102 72 98 70 92C66 86 60 72 60 60Z\"/><path d=\"M60 60Q74 92 66 121L74 121Q80 90 60 60Z\"/></g><g stroke=\"#1c7d43\" stroke-width=\"2\"><path d=\"M60 60C38 52 26 34 36 20C44 10 56 14 60 22C66 10 80 10 86 20C92 34 78 50 60 60Z\" fill=\"#5fb878\"/><path d=\"M60 60C44 74 24 78 14 66C8 56 14 48 22 46C12 38 16 26 28 26C42 28 54 44 60 60Z\" fill=\"#3fa35f\"/><path d=\"M60 60C68 42 82 26 98 30C110 34 110 46 102 52C112 58 108 72 96 76C82 78 68 70 60 60Z\" fill=\"#8d7bb0\"/><path d=\"M60 60C62 78 54 98 40 100C28 100 26 90 30 84C20 82 20 72 28 68C40 62 52 60 60 60Z\" fill=\"#3fa35f\"/><path d=\"M60 60C76 66 92 80 88 92C82 102 72 98 70 92C66 86 60 72 60 60Z\" fill=\"#5fb878\"/><path d=\"M60 60Q74 92 66 121L74 121Q80 90 60 60Z\" fill=\"#2f9450\"/></g><g fill=\"#5d4a8a\"><circle cx=\"60\" cy=\"34\" r=\"8\"/><circle cx=\"49\" cy=\"27\" r=\"4\"/><circle cx=\"71\" cy=\"27\" r=\"4\"/><path d=\"M82 58L86 42L92 48L99 43L98 62L88 67Z\"/></g><g fill=\"#14552f\"><path d=\"M22 58L26 38L34 46L42 54L34 64Z\"/><path d=\"M34 78L46 70L48 82L40 92Z\"/></g><text x=\"131\" y=\"107\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"112\" fill=\"#ffffff\" textLength=\"434\" lengthAdjust=\"spacingAndGlyphs\">animal's</text><text x=\"600\" y=\"22\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#ffffff\">®</text></svg>"
+}
+]
+}

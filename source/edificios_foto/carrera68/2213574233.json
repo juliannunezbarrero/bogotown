@@ -1,0 +1,35 @@
+{
+"ancho": 9.0,
+"fondo": 18.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-3289.5,
+1990.7
+],
+"derecha": [
+-0.04939,
+0.99878
+],
+"fondo": [
+0.99878,
+0.04939
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 7.0,
+"y0": 3.14,
+"y1": 4.22,
+"p": -0.01,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 108\"><rect width=\"205\" height=\"108\" fill=\"#e9e7e0\"/><path d=\"M0 0H205V2H0ZM0 106H205V108H0Z\" fill=\"#d2d0c9\"/><path d=\"M52 2L49 106M150 2L153 106\" stroke=\"#dbd9d2\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"#8d8c87\"><circle cx=\"4\" cy=\"5\" r=\"1.5\"/><circle cx=\"201\" cy=\"5\" r=\"1.5\"/><circle cx=\"4\" cy=\"103\" r=\"1.5\"/><circle cx=\"201\" cy=\"103\" r=\"1.5\"/></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"102.5\" y=\"33\" font-size=\"23\" fill=\"#25272b\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">TODO TIPO DE PUERTAS</text><text x=\"102.5\" y=\"63\" font-size=\"22\" fill=\"#d39a2c\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">CORTINAS METALICAS</text><text x=\"102.5\" y=\"94\" font-size=\"24\" fill=\"#25272b\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">INSTALAMOS</text></g></svg>"
+}
+]
+}

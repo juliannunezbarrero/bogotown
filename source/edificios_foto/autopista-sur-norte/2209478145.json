@@ -1,0 +1,45 @@
+{
+"ancho": 47.5,
+"fondo": 48.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-5355.77,
+-14779.43
+],
+"derecha": [
+0.43117,
+0.90227
+],
+"fondo": [
+0.90227,
+-0.43117
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 14.6,
+"y0": 3.4,
+"y1": 5.75,
+"p": 3.56,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 235\"><rect width=\"750\" height=\"235\" fill=\"#bfd8cc\"/><g transform=\"translate(235 108)\"><circle r=\"54\" fill=\"none\" stroke=\"#33584c\" stroke-width=\"9\"/><g fill=\"#33584c\"><path id=\"a\" d=\"M-50 -8C-34 -36 -8 -46 22 -42C2 -36 -9 -25 -12 -10C2 -23 20 -27 38 -23C15 -15 5 0 -4 22C-10 35 -22 41 -34 38C-22 26 -21 10 -26 -3C-32 -11 -41 -12 -50 -8Z\"/><path d=\"M50 8C34 36 8 46 -22 42C-2 36 9 25 12 10C-2 23 -8 26 -14 27C-4 16 0 2 8 -14C14 -28 24 -36 36 -34C24 -24 21 -10 26 3C32 11 41 12 50 8Z\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.7,
+"a1": 21.0,
+"y0": 3.4,
+"y1": 5.75,
+"p": 3.56,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 235\"><rect width=\"530\" height=\"235\" fill=\"#d2cf32\"/><text x=\"265\" y=\"145\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#25282a\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">LOVOL</text></svg>"
+}
+]
+}

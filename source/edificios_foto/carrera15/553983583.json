@@ -1,0 +1,86 @@
+{
+"ancho": 13.3,
+"fondo": 32.0,
+"pisos": 3,
+"marco": {
+"origen": [
+115.43,
+-560.0
+],
+"derecha": [
+-0.0094,
+0.99996
+],
+"fondo": [
+0.99996,
+0.0094
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.05,
+"a1": 3.82,
+"y0": 5.68,
+"y1": 6.92,
+"p": -0.08,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 177 124\"><rect width=\"177\" height=\"124\" fill=\"#e6eceb\"/><text x=\"88.5\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"58\" fill=\"#6d8c94\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">YAGO</text><text x=\"88.5\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" fill=\"#6d8c94\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">SALON DE BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.16,
+"a1": 10.95,
+"y0": 8.08,
+"y1": 8.95,
+"p": -0.08,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 79 87\"><rect width=\"79\" height=\"87\" fill=\"#64267a\"/><text x=\"39.5\" y=\"42\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"21\" fill=\"#ffffff\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">ASTRO</text><text x=\"39.5\" y=\"65\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"21\" fill=\"#ffffff\" textLength=\"61\" lengthAdjust=\"spacingAndGlyphs\">NAILS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 1.65,
+"y0": 4.31,
+"y1": 5.8,
+"p": -0.03,
+"reemplaza": [
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 149\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#3b3835\" text-anchor=\"middle\"><text x=\"70\" y=\"28\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text><text x=\"70\" y=\"66\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">COMERCIAL</text><text x=\"70\" y=\"104\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CHICO</text><text x=\"70\" y=\"142\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 3.15,
+"y0": 2.57,
+"y1": 2.98,
+"p": 0.16,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 41\"><rect width=\"245\" height=\"41\" fill=\"#e8e4da\"/><rect width=\"245\" height=\"21\" fill=\"#a8322b\"/><circle cx=\"15\" cy=\"10.5\" r=\"8.5\" fill=\"#ffffff\"/><text x=\"15\" y=\"15\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#222222\">E</text><circle cx=\"15\" cy=\"10.5\" r=\"7.5\" fill=\"none\" stroke=\"#c8202a\" stroke-width=\"2\"/><path d=\"M9.7 5.2L20.3 15.8\" stroke=\"#c8202a\" stroke-width=\"2\"/><text x=\"30\" y=\"16.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO ESTACIONAR</text><text x=\"122.5\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#3a3532\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">CENTRO COMERCIAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 11.7,
+"y0": 2.45,
+"y1": 2.97,
+"p": 0.0,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 52\"><rect width=\"160\" height=\"52\" fill=\"#d52b1e\"/><text x=\"25\" y=\"43\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Claro</text><g stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M115 15L117 7\"/><path d=\"M123 19L131 11\"/><path d=\"M127 27L136 25\"/></g></svg>"
+}
+]
+}

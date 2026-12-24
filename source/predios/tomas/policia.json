@@ -1,0 +1,183 @@
+{
+ "inicio": [
+  -3640,
+  12256,
+  2.4,
+  0
+ ],
+ "tomas": [
+  {
+   "nombre": "autosur-pie",
+   "ruta": [
+    [
+     -3640,
+     12256
+    ]
+   ],
+   "vel": 8,
+   "a": 2.4,
+   "pitch": 0,
+   "espera": 9000
+  },
+  {
+   "nombre": "porteria-autosur",
+   "ruta": [
+    [
+     -3491,
+     12214
+    ]
+   ],
+   "vel": 60,
+   "a": 2.86,
+   "pitch": 0,
+   "espera": 5000
+  },
+  {
+   "nombre": "avenida-heroes",
+   "ruta": [
+    [
+     -3462,
+     12298
+    ]
+   ],
+   "vel": 60,
+   "a": 2.71,
+   "pitch": 0,
+   "espera": 5000
+  },
+  {
+   "nombre": "tribuna",
+   "ruta": [
+    [
+     -3480,
+     12490
+    ]
+   ],
+   "vel": 60,
+   "a": 1.6,
+   "pitch": 0,
+   "espera": 4000
+  },
+  {
+   "nombre": "pista-media",
+   "ruta": [
+    [
+     -3690,
+     12285
+    ]
+   ],
+   "vel": 60,
+   "a": 2.9,
+   "pitch": -0.45,
+   "altura": 45,
+   "espera": 5000
+  },
+  {
+   "nombre": "tenis-obstaculos",
+   "ruta": [
+    [
+     -3560,
+     12600
+    ]
+   ],
+   "vel": 60,
+   "a": -0.5,
+   "pitch": -0.45,
+   "altura": 35,
+   "espera": 5000
+  },
+  {
+   "nombre": "tv42-pie",
+   "ruta": [
+    [
+     -3018,
+     12470
+    ]
+   ],
+   "vel": 60,
+   "a": -1.9,
+   "pitch": 0,
+   "espera": 6000
+  },
+  {
+   "nombre": "reja-cerca",
+   "ruta": [
+    [
+     -3655,
+     12273
+    ]
+   ],
+   "vel": 60,
+   "a": 2.3,
+   "pitch": 0,
+   "espera": 6000
+  },
+  {
+   "nombre": "porteria-heroes",
+   "ruta": [
+    [
+     -3489,
+     12226
+    ]
+   ],
+   "vel": 60,
+   "a": 3.1,
+   "pitch": 0,
+   "espera": 5000
+  },
+  {
+   "nombre": "tv42-porteria",
+   "ruta": [
+    [
+     -3036,
+     12462
+    ]
+   ],
+   "vel": 60,
+   "a": -1.2,
+   "pitch": 0,
+   "espera": 6000
+  },
+  {
+   "nombre": "cra33-porteria",
+   "ruta": [
+    [
+     -3130,
+     12949
+    ]
+   ],
+   "vel": 60,
+   "a": -1.2,
+   "pitch": 0,
+   "espera": 6000
+  },
+  {
+   "nombre": "vista-alta",
+   "ruta": [
+    [
+     -3520,
+     12210
+    ]
+   ],
+   "vel": 60,
+   "a": 2.85,
+   "pitch": -0.5,
+   "altura": 95,
+   "espera": 9000
+  },
+  {
+   "nombre": "vista-alta-sur",
+   "ruta": [
+    [
+     -3270,
+     12880
+    ]
+   ],
+   "vel": 60,
+   "a": -0.45,
+   "pitch": -0.5,
+   "altura": 95,
+   "espera": 9000
+  }
+ ]
+}

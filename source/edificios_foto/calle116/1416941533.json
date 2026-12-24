@@ -1,0 +1,73 @@
+{
+"ancho": 7.0,
+"fondo": 13.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-3670.45,
+-907.0
+],
+"derecha": [
+-0.99958,
+-0.02897
+],
+"fondo": [
+-0.02897,
+0.99958
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 3.4,
+"y0": 3.85,
+"y1": 5.3,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 145\"><rect width=\"100\" height=\"145\" fill=\"#24292e\"/><g fill=\"none\" stroke=\"#d8dadb\"><ellipse cx=\"50\" cy=\"44\" rx=\"23\" ry=\"16\" stroke-width=\"3.5\"/><path d=\"M55 31L39 49Q37 52 41 52H68\" stroke-width=\"4\"/></g><text x=\"19\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#d8dadb\" textLength=\"62\">LEXUS</text><path d=\"M32 91Q41 93 50 89Q59 93 68 91V112Q67 128 50 137Q33 128 32 112Z\" fill=\"#d9b65a\" stroke=\"#e8dcb0\" stroke-width=\"1.5\"/><text x=\"36\" y=\"98\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#1b1b1b\" textLength=\"28\">PORSCHE</text><path d=\"M50 101H67V112H50ZM33 113H50V135Q36 127 33 113Z\" fill=\"#d9b65a\"/><path d=\"M51 103H66V105H51ZM51 108H66V110H51ZM34 116H49V119H35ZM37 123H49V126H40Z\" fill=\"#b3212b\"/><path d=\"M34 103H49V105H34ZM34 108H49V110H34ZM51 116H66L65 119H51ZM51 123H63L60 126H51Z\" fill=\"#1b1b1b\"/><path d=\"M43 105H57V117Q56 122 50 125Q44 122 43 117Z\" fill=\"#e6c766\" stroke=\"#1b1b1b\" stroke-width=\".8\"/><path d=\"M48 121L49 115L46 112L49 107L53 109L51 112L54 115L52 121Z\" fill=\"#1b1b1b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.22,
+"a1": 5.22,
+"y0": 3.85,
+"y1": 5.3,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 145\"><rect width=\"100\" height=\"145\" fill=\"#24292e\"/><circle cx=\"60\" cy=\"26\" r=\"20\" fill=\"none\" stroke=\"#d8dadb\" stroke-width=\"3\"/><path d=\"M60 6L63 24L77.500 36L60 29.500L42.500 36L57 24Z\" fill=\"#d8dadb\"/><path d=\"M12 68Q22 60 34 64Q48 67 60 62Q67 54 78 55L88 63L85 67L76 65Q72 70 71 75L82 80L78 88L76 82L64 79Q52 80 42 77L31 83L20 91L22 85L32 76L30 70Q21 66 12 68Z\" fill=\"#c9cccd\"/><path d=\"M62 79L55 88L45 91L53 84L55 78Z\" fill=\"#c9cccd\"/><g fill=\"none\" stroke=\"#e2e4e5\" stroke-width=\"3.5\"><ellipse cx=\"50\" cy=\"115\" rx=\"27\" ry=\"18\"/><ellipse cx=\"50\" cy=\"107\" rx=\"17\" ry=\"7.500\"/><ellipse cx=\"50\" cy=\"115\" rx=\"7.500\" ry=\"17\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.0,
+"a1": 2.1,
+"y0": 3.95,
+"y1": 5.3,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 135\"><rect width=\"210\" height=\"135\" fill=\"#59636a\"/><path d=\"M0 0H210V38L150 28L90 40L40 30L0 44Z\" fill=\"#3b444b\"/><path d=\"M0 98H210V135H0Z\" fill=\"#8b9092\"/><ellipse cx=\"112\" cy=\"114\" rx=\"88\" ry=\"8\" fill=\"#4a4f52\"/><path d=\"M24 68L32 58L74 52L96 28Q102 23 112 23H172Q182 24 187 38L195 58V94L186 103H40L25 96Z\" fill=\"#e9ebec\"/><path d=\"M82 52L101 32H122V51ZM127 32H150V50L127 51ZM155 32H173L181 49L155 50Z\" fill=\"#22292e\"/><path d=\"M26 69H62V86H28Z\" fill=\"#30373b\"/><path d=\"M28 73H61M28 78H61M28 83H61\" stroke=\"#c5cacc\" stroke-width=\"2\"/><path d=\"M63 66L82 63L78 74L63 76Z\" fill=\"#fff\" stroke=\"#7d868b\"/><path d=\"M28 91H72V100H38Z\" fill=\"#656d71\"/><path d=\"M124 53V96M153 52V92M84 62L192 57\" stroke=\"#a9b0b4\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"#1b1f22\"><circle cx=\"92\" cy=\"97\" r=\"17\"/><circle cx=\"173\" cy=\"93\" r=\"16\"/></g><g fill=\"#aeb4b7\"><circle cx=\"92\" cy=\"97\" r=\"10\"/><circle cx=\"173\" cy=\"93\" r=\"9\"/></g><path d=\"M92 87V107M82 97H102M173 84V102M164 93H182\" stroke=\"#3c4347\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 7.0,
+"y0": 3.95,
+"y1": 5.3,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 135\"><rect width=\"150\" height=\"135\" fill=\"#343b40\"/><path d=\"M0 0H150V30L100 44L50 26L0 42Z\" fill=\"#59636a\"/><path d=\"M0 102H150V135H0Z\" fill=\"#6d7376\"/><path d=\"M12 72L30 60L52 36Q56 32 66 32H112Q120 33 125 44L138 64V100L128 108H22L12 100Z\" fill=\"#171b1e\" stroke=\"#7d868b\" stroke-width=\"1.5\"/><path d=\"M42 58L58 39H108L119 58Z\" fill=\"#7f8b92\"/><path d=\"M40 74H104V91H46Z\" fill=\"#2c3337\" stroke=\"#a9b0b4\" stroke-width=\"2\"/><path d=\"M43 80H104M45 86H104\" stroke=\"#a9b0b4\" stroke-width=\"1.5\"/><path d=\"M16 74L36 76L39 84L17 82ZM108 76L134 73V82L107 85Z\" fill=\"#e4e9eb\"/><path d=\"M18 104H40V118H22ZM108 104H132V118H112Z\" fill=\"#0c0e10\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.35,
+"y0": 1.1,
+"y1": 2.6,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 150\"><rect width=\"295\" height=\"150\" fill=\"#77838a\"/><path d=\"M0 40L45 18L90 38L150 14L205 40L250 22L295 42V100H0Z\" fill=\"#465057\"/><path d=\"M0 98L60 92L150 100L230 90L295 96V150H0Z\" fill=\"#8e8c86\"/><path d=\"M5 128L28 116L52 130L40 142H12ZM140 124L160 114L182 128L170 140H146ZM240 126L262 118L285 132L270 144Z\" fill=\"#b0aea7\"/><path d=\"M12 62L26 54L42 28Q45 24 54 24H108Q116 25 120 34L132 54L150 60V104L138 112H20L12 104Z\" fill=\"#15191c\" stroke=\"#606a70\" stroke-width=\"1.5\"/><path d=\"M38 52L52 30H104L115 52Z\" fill=\"#66747c\"/><path d=\"M36 64H108V88H36Z\" fill=\"#2b3236\" stroke=\"#a2abb0\" stroke-width=\"2\"/><path d=\"M36 72H108M36 80H108\" stroke=\"#a2abb0\" stroke-width=\"2\"/><path d=\"M16 66H33V80H16ZM111 66H130V80H111Z\" fill=\"#e6eaec\"/><path d=\"M28 96H120V104H28Z\" fill=\"#70797e\"/><path d=\"M14 104H38V126H18ZM112 104H140V126H116Z\" fill=\"#0b0d0f\"/><path d=\"M168 72L198 66L214 48Q217 45 224 45H254Q260 46 264 64L286 67V98L276 104H178L168 98Z\" fill=\"#1d2327\" stroke=\"#79848a\" stroke-width=\"1.5\"/><path d=\"M205 65L219 50H234V65ZM238 50H252L257 65H238Z\" fill=\"#7b8990\"/><path d=\"M170 75H188V90H170Z\" fill=\"#495257\"/><path d=\"M190 73L203 72L199 81H190Z\" fill=\"#e6eaec\"/><g fill=\"#0b0d0f\"><circle cx=\"209\" cy=\"101\" r=\"14\"/><circle cx=\"268\" cy=\"98\" r=\"13\"/></g><g fill=\"#8d969b\"><circle cx=\"209\" cy=\"101\" r=\"7\"/><circle cx=\"268\" cy=\"98\" r=\"6\"/></g></svg>"
+}
+]
+}

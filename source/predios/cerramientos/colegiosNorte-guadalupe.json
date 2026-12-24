@@ -1,0 +1,110 @@
+{
+ "predio": "Colegio Eucarístico Villa Guadalupe",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 170: foto esférica de nov-2025.",
+ "dentro": [
+  -2564.5,
+  -7945.7
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -2694.8,
+     -7743.5
+    ],
+    [
+     -2650.9,
+     -7753.2
+    ],
+    [
+     -2549.2,
+     -7779.7
+    ],
+    [
+     -2508.7,
+     -7788.5
+    ],
+    [
+     -2432.5,
+     -7804.4
+    ],
+    [
+     -2400.0,
+     -7814.4
+    ]
+   ],
+   "nombre": "Calle 170",
+   "color": "#8c4a35",
+   "alto": 2.3,
+   "zocalo": "#8f5a48",
+   "altoZocalo": 0.3,
+   "columnas": {
+    "cada": 16,
+    "ancho": 0.5,
+    "color": "#a35a40",
+    "material": "brick"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2694.8,
+     -7743.5
+    ],
+    [
+     -2757.2,
+     -7897.5
+    ],
+    [
+     -2699.8,
+     -7933.3
+    ],
+    [
+     -2648.8,
+     -7969.7
+    ],
+    [
+     -2691.3,
+     -8067.6
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -2691.3,
+     -8067.6
+    ],
+    [
+     -2616.4,
+     -8102.3
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#a9583f"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2552.1,
+   "z": -7778.8,
+   "ancho": 6,
+   "color": "#8c4a35",
+   "hojas": "batientes"
+  },
+  {
+   "x": -2429.7,
+   "z": -7805.3,
+   "ancho": 6.5,
+   "color": "#8c4a35",
+   "hojas": "batientes",
+   "caseta": "derecha",
+   "colorCaseta": "#a35a40"
+  }
+ ]
+}

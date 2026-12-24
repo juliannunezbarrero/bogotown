@@ -1,0 +1,65 @@
+{
+"ancho": 9.8,
+"fondo": 11.5,
+"pisos": 3,
+"marco": {
+"origen": [
+69.7,
+1792.8
+],
+"derecha": [
+0.11429,
+-0.99345
+],
+"fondo": [
+-0.99345,
+-0.11429
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 2.15,
+"y0": 3.03,
+"y1": 3.27,
+"p": -0.64,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 24\"><rect width=\"85\" height=\"24\" fill=\"#2b292b\"/><text x=\"5\" y=\"18.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#d8d5d0\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">LC</text><text x=\"43\" y=\"18.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#d8d5d0\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">201</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 6.4,
+"y0": 3.03,
+"y1": 3.27,
+"p": -0.64,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 24\"><rect width=\"90\" height=\"24\" fill=\"#2b292b\"/><text x=\"8\" y=\"19\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"20\" fill=\"#e4e1dc\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">75-53</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.25,
+"a1": 7.85,
+"y0": 1.65,
+"y1": 2.5,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 85\"><circle cx=\"30\" cy=\"30\" r=\"28\" fill=\"#b5332f\"/><circle cx=\"30\" cy=\"30\" r=\"21\" fill=\"#c9c5c0\"/><text x=\"19\" y=\"43\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#222022\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">P</text><path d=\"M14 14L46 46\" stroke=\"#b5332f\" stroke-width=\"6\"/><rect x=\"6\" y=\"62\" width=\"48\" height=\"21\" fill=\"#b5332f\"/><text x=\"10\" y=\"71\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#e2dcd6\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"10\" y=\"80\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#e2dcd6\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 9.7,
+"y0": 1.0,
+"y1": 2.4,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 140\"><g fill=\"none\" stroke=\"#a9a7a8\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 12L24 34L12 48M30 6L16 30L38 22L22 52L42 40\"/><path d=\"M10 58C24 46 40 56 28 66S10 76 24 80S44 70 38 62\"/><path d=\"M14 88L30 78L22 104L42 86L32 116\"/><path d=\"M18 108L36 98M26 118L40 134\"/></g></svg>"
+}
+]
+}

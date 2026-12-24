@@ -1,0 +1,43 @@
+{
+"ancho": 73.0,
+"fondo": 98.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-6216.3,
+3409.03
+],
+"derecha": [
+0.86288,
+0.5054
+],
+"fondo": [
+0.5054,
+-0.86288
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 38.0,
+"a1": 41.2,
+"y0": 2.25,
+"y1": 2.95,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 70\"><g transform=\"translate(12 0) skewX(-8)\"><text x=\"10\" y=\"60\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"70\" fill=\"#2c2624\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">74-34</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 37.9,
+"a1": 41.9,
+"y0": 0.2,
+"y1": 1.95,
+"p": 0.87,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 175\"><path d=\"M8 168 L4 70 Q10 36 45 42 L58 22 L74 38 Q105 18 128 34 L142 6 L158 32 Q190 14 218 34 L236 14 L248 40 Q285 28 310 50 L334 34 L340 60 Q388 64 394 110 L390 168 Z\" fill=\"#a99bc4\"/><path d=\"M18 162 L15 78 Q22 48 55 54 Q82 34 118 48 Q150 30 185 46 Q218 34 245 54 Q285 44 312 66 Q372 66 382 112 L378 162 Z\" fill=\"#5c9a4c\" stroke=\"#2d3a34\" stroke-width=\"5\" stroke-linejoin=\"round\"/><g fill=\"#78b562\" stroke=\"#2d3a34\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M28 150 L26 84 Q34 60 66 66 Q92 72 86 98 Q104 118 88 140 Q64 158 28 150 Z\"/><path d=\"M104 152 Q94 104 108 68 Q138 46 164 66 Q178 90 160 106 Q172 130 180 150 L152 154 L138 122 L132 154 Z\"/><path d=\"M192 150 Q180 96 198 66 Q228 50 252 70 L246 92 L220 88 L222 106 L246 108 L244 126 L222 128 L250 136 L252 154 Z\"/><path d=\"M268 152 Q256 108 270 78 Q318 66 358 90 Q382 122 362 150 Q318 162 268 152 Z\"/></g><g fill=\"#a99bc4\" stroke=\"#2d3a34\" stroke-width=\"3\"><ellipse cx=\"58\" cy=\"88\" rx=\"10\" ry=\"6\"/><ellipse cx=\"58\" cy=\"124\" rx=\"12\" ry=\"7\"/><ellipse cx=\"136\" cy=\"86\" rx=\"10\" ry=\"8\"/><path d=\"M296 134 Q290 108 302 98 Q332 96 338 116 Q336 136 296 134 Z\"/></g><g fill=\"none\" stroke=\"#d5e6c6\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M36 82 Q44 72 60 73\"/><path d=\"M114 76 Q126 64 140 65\"/><path d=\"M204 74 Q214 65 228 66\"/><path d=\"M280 86 Q300 80 322 84\"/></g></svg>"
+}
+]
+}

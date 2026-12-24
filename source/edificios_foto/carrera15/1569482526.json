@@ -1,0 +1,57 @@
+{
+"ancho": 15.9,
+"fondo": 34.1,
+"pisos": 7,
+"marco": {
+"origen": [
+83.71,
+-751.93
+],
+"derecha": [
+0.00587,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00587
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 4.5,
+"y0": 2.5,
+"y1": 3.2,
+"p": 0.63,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 70\"><rect width=\"345\" height=\"70\" fill=\"#1f7a3c\"/><rect y=\"66\" width=\"345\" height=\"4\" fill=\"#185f2f\"/><g fill=\"none\" stroke=\"#eef6ec\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M66 17 H92 Q97 17 96 22 L92 45 Q91 52 84 52 H60 Q54 52 55 46 L59 24 Q60 17 66 17 Z\" stroke-width=\"3.2\"/><path d=\"M87 26 H72 Q66 26 66 30.500 Q66 34.500 72 34.500 H79 Q85 34.500 84 39 Q83 43 77 43 H64\" stroke-width=\"4\"/></g><text x=\"108\" y=\"44\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"30\" fill=\"#eef6ec\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">servientrega</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 15.3,
+"y0": 2.55,
+"y1": 3.2,
+"p": 0.63,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1015 65\"><rect width=\"1015\" height=\"65\" fill=\"#d9482b\"/><rect y=\"61\" width=\"1015\" height=\"4\" fill=\"#b23820\"/><path d=\"M352 0 H398 Q414 30 408 65 H372 Q352 38 352 0 Z\" fill=\"#4f7a2c\"/><path d=\"M364 4 Q392 8 402 32 Q408 48 402 61 Q382 54 372 36 Q364 20 364 4 Z\" fill=\"#f0b92e\"/><g fill=\"none\" stroke=\"#c98618\" stroke-width=\"1.5\"><path d=\"M368 8 Q388 28 401 58\"/><path d=\"M378 9 Q396 26 404 48\"/><path d=\"M367 20 Q376 42 394 56\"/><path d=\"M368 20 L382 11 M371 31 L392 18 M377 41 L399 27 M385 49 L404 37 M393 56 L405 47\"/></g><path d=\"M352 0 Q354 42 392 65 H370 Q350 40 352 0 Z\" fill=\"#2f5a22\"/><text x=\"424\" y=\"49\" font-family=\"'Arial Black', Arial, sans-serif\" font-weight=\"700\" font-style=\"italic\" font-size=\"45\" fill=\"#fbe6d4\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">El Chócolo</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.0,
+"a1": 3.9,
+"y0": 2.62,
+"y1": 3.14,
+"p": 15.35,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 52\"><rect width=\"290\" height=\"52\" fill=\"#4b3029\"/><path d=\"M14 5 Q38 9 46 28 Q49 39 45 47 Q28 43 20 29 Q14 17 14 5 Z\" fill=\"#e9b233\"/><path d=\"M18 9 Q34 25 44 45 M17 18 Q25 34 38 44 M20 19 L31 11 M25 29 L40 19 M33 38 L46 29\" fill=\"none\" stroke=\"#b87a1a\" stroke-width=\"1.300\"/><path d=\"M10 5 Q10 36 38 48 H22 Q6 32 10 5 Z\" fill=\"#5d7f32\"/><text x=\"62\" y=\"39\" font-family=\"'Arial Black', Arial, sans-serif\" font-weight=\"700\" font-style=\"italic\" font-size=\"35\" fill=\"#f0d9b8\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">El Chócolo</text></svg>"
+}
+]
+}

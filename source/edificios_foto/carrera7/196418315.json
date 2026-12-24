@@ -1,0 +1,47 @@
+{
+"ancho": 16.3,
+"fondo": 27.2,
+"pisos": 5,
+"marco": {
+"origen": [
+884.54,
+2432.73
+],
+"derecha": [
+-0.06627,
+0.9978
+],
+"fondo": [
+0.9978,
+0.06627
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 9.4,
+"y0": 3.15,
+"y1": 4.15,
+"p": -0.32,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 100\"><rect width=\"830\" height=\"100\" fill=\"#d3d7e2\"/><circle cx=\"98\" cy=\"50\" r=\"30\" fill=\"#d5283c\"/><path d=\"M67 42C80 58 98 54 129 34L129 41C102 61 82 65 67 50Z\" fill=\"#d3d7e2\"/><path d=\"M68 57C84 72 104 67 129 48L128 54C106 73 86 78 71 65Z\" fill=\"#d3d7e2\"/><text x=\"142\" y=\"67\" font-family=\"Arial\" font-size=\"49\" fill=\"#2c3b78\" stroke=\"#2c3b78\" stroke-width=\"0.8\" textLength=\"348\" lengthAdjust=\"spacingAndGlyphs\">Banco Finandina</text><path d=\"M515 0C522 30 552 42 584 34C616 26 634 46 672 44C708 42 716 18 740 0Z\" fill=\"#d5283c\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"><circle cx=\"570\" cy=\"17\" r=\"8\"/><rect x=\"604\" y=\"10\" width=\"20\" height=\"13\" rx=\"2\"/><path d=\"M604 15H624M650 26V16L660 9L670 16V26Z\"/></g><text x=\"640\" y=\"85\" font-family=\"Arial\" font-size=\"14\" fill=\"#2c3b78\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">www.bancofinandina.com</text><rect x=\"799\" y=\"70\" width=\"19\" height=\"19\" rx=\"2\" fill=\"#d5283c\"/><path d=\"M803 76H814M803 80H814M803 84H810\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 16.1,
+"y0": 3.15,
+"y1": 4.15,
+"p": -0.32,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 100\"><rect width=\"650\" height=\"100\" fill=\"#d3d7e2\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"#d5283c\"/><path d=\"M19 42C32 58 50 54 81 34L81 41C54 61 34 65 19 50Z\" fill=\"#d3d7e2\"/><path d=\"M20 57C36 72 56 67 81 48L80 54C58 73 38 78 23 65Z\" fill=\"#d3d7e2\"/><text x=\"94\" y=\"67\" font-family=\"Arial\" font-size=\"49\" fill=\"#2c3b78\" stroke=\"#2c3b78\" stroke-width=\"0.8\" textLength=\"348\" lengthAdjust=\"spacingAndGlyphs\">Banco Finandina</text><path d=\"M438 0C446 28 474 40 508 33C542 26 558 46 596 45C622 44 634 34 650 36V0Z\" fill=\"#d5283c\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"><circle cx=\"496\" cy=\"17\" r=\"8\"/><rect x=\"530\" y=\"10\" width=\"20\" height=\"13\" rx=\"2\"/><path d=\"M530 15H550M576 26V16L586 9L596 16V26Z\"/><circle cx=\"625\" cy=\"18\" r=\"8\"/></g><text x=\"460\" y=\"85\" font-family=\"Arial\" font-size=\"14\" fill=\"#2c3b78\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">www.bancofinandina.com</text></svg>"
+}
+]
+}

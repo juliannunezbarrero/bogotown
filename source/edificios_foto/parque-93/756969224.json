@@ -1,0 +1,58 @@
+{
+"ancho": 20.0,
+"fondo": 35.6,
+"pisos": 1,
+"marco": {
+"origen": [
+273.18,
+-148.0
+],
+"derecha": [
+0.99998,
+0.00625
+],
+"fondo": [
+0.00625,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 15.05,
+"y0": 3.6,
+"y1": 4.82,
+"p": 3.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 122\"><g font-family=\"Helvetica Neue, Helvetica, Arial, sans-serif\" font-size=\"132\"><g fill=\"#5f5f5e\"><text x=\"9\" y=\"111\" font-weight=\"300\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">Casa</text><text x=\"277\" y=\"111\" font-weight=\"700\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">ideas</text><circle cx=\"615\" cy=\"105\" r=\"7\"/></g><g fill=\"#e3e5e8\"><text x=\"5\" y=\"107\" font-weight=\"300\" stroke=\"#e3e5e8\" stroke-width=\"1\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">Casa</text><text x=\"273\" y=\"107\" font-weight=\"700\" stroke=\"#e3e5e8\" stroke-width=\"2\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">ideas</text><circle cx=\"611\" cy=\"101\" r=\"7\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 8.8,
+"y0": 1.75,
+"y1": 3.0,
+"p": 4.32,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 125\"><rect width=\"100\" height=\"125\" fill=\"#a9bd5c\"/><text x=\"16\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#35502c\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">REUTILIZA</text><path d=\"M12 98V56Q12 26 36 26Q58 28 58 56L70 98Z\" fill=\"#d9a58c\"/><path d=\"M20 60Q18 34 36 32Q52 34 50 60L46 74H24Z\" fill=\"#a9bd5c\"/><path d=\"M10 84Q50 70 92 86L84 114Q50 124 18 114Z\" fill=\"#e9e3cf\"/><circle cx=\"30\" cy=\"92\" r=\"10\" fill=\"#d8483a\"/><circle cx=\"50\" cy=\"88\" r=\"10\" fill=\"#e88b35\"/><circle cx=\"69\" cy=\"93\" r=\"10\" fill=\"#c93a32\"/><circle cx=\"41\" cy=\"104\" r=\"9\" fill=\"#5c8f3a\"/><circle cx=\"60\" cy=\"105\" r=\"9\" fill=\"#e9b943\"/><path d=\"M74 84Q80 66 92 68Q92 82 80 90Z\" fill=\"#4d7d35\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.8,
+"a1": 10.6,
+"y0": 1.76,
+"y1": 2.4,
+"p": 4.32,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 64\"><rect width=\"80\" height=\"64\" fill=\"#e9efe6\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#2f9148\"><text x=\"6\" y=\"22\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">IDEAS</text><text x=\"6\" y=\"42\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">VERDES</text></g><g fill=\"#2f9148\"><rect x=\"6\" y=\"48\" width=\"64\" height=\"3\"/><rect x=\"6\" y=\"54\" width=\"52\" height=\"3\"/></g></svg>"
+}
+]
+}

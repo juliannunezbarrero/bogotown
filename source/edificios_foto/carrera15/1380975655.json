@@ -1,0 +1,72 @@
+{
+"ancho": 19.0,
+"fondo": 15.5,
+"pisos": 2,
+"marco": {
+"origen": [
+111.2,
+187.9
+],
+"derecha": [
+-0.0,
+1.0
+],
+"fondo": [
+1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 4.15,
+"y0": 2.58,
+"y1": 3.28,
+"p": -0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 70\"><rect width=\"410\" height=\"70\" fill=\"#d8382f\"/><circle cx=\"35\" cy=\"35\" r=\"29\" fill=\"#1f4fa3\"/><path d=\"M7 27 Q22 28 30 43 Q40 20 63 14 Q44 29 33 58 Q24 38 7 27 Z\" fill=\"#ffffff\"/><path d=\"M20 20 Q30 23 33 32 Q38 23 48 15 Q38 17 33 23 Q28 19 20 20 Z\" fill=\"#ffffff\"/><text x=\"74\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"43\" fill=\"#ffffff\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">Banco AV Villas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 14.55,
+"y0": 2.6,
+"y1": 3.24,
+"p": -0.27,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 64\"><rect width=\"155\" height=\"64\" fill=\"#d8382f\"/><text x=\"15\" y=\"19\" font-family=\"Arial\" font-size=\"16\" fill=\"#ffffff\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Grupo</text><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"><path d=\"M9 56 L28 32 L47 52 L66 28\"/><path d=\"M62 56 L84 32 L103 56\"/><path d=\"M113 28 V52 H146\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.75,
+"a1": 18.95,
+"y0": 2.46,
+"y1": 3.54,
+"p": -0.38,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 108\"><rect width=\"420\" height=\"108\" fill=\"#d3e0e3\"/><text x=\"12\" y=\"73\" font-family=\"Arial\" font-size=\"82\" fill=\"#3b78ad\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">NOTaRia</text><text x=\"98\" y=\"99\" font-family=\"Arial\" font-size=\"22\" fill=\"#4d87b0\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">PBX: 601616 0030</text><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M312 28 Q334 14 350 24 Q360 38 334 48 Q364 48 358 68 Q348 88 314 78\" stroke=\"#48a3cc\" stroke-width=\"9\"/><path d=\"M358 68 Q360 34 384 30 Q408 30 406 54 Q402 80 380 80 Q360 78 364 54\" stroke=\"#48a3cc\" stroke-width=\"9\"/><path d=\"M316 27 Q334 18 347 26 M372 44 Q384 32 398 42\" stroke=\"#8fcbe2\" stroke-width=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 7.75,
+"y0": 1.85,
+"y1": 2.25,
+"p": 1.2,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 40\"><rect width=\"100\" height=\"40\" fill=\"#c93a35\"/><circle cx=\"15\" cy=\"20\" r=\"10\" fill=\"#1f4fa3\"/><path d=\"M5 17 Q11 18 14 23 Q17 15 25 13 Q18 18 15 28 Q11 21 5 17 Z\" fill=\"#ffffff\"/><text x=\"29\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">AV Villas</text></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 22.1,
+"fondo": 24.2,
+"pisos": 7,
+"marco": {
+"origen": [
+724.8,
+-3576.5
+],
+"derecha": [
+-0.98515,
+0.17172
+],
+"fondo": [
+0.17172,
+0.98515
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.12,
+"a1": 2.3,
+"y0": 4.05,
+"y1": 5.6,
+"p": -0.04,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 155\"><g transform=\"rotate(-6 109 70)\" fill=\"#f0e8dc\" stroke=\"#f0e8dc\" stroke-linejoin=\"round\"><g fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M16 22L30 72L52 32L62 72L92 14\"/><path d=\"M102 28L93 72\"/><path d=\"M112 72L122 28L142 72L153 26\"/><path d=\"M198 23L168 28L159 72L191 68M164 49L189 46\"/></g><text x=\"48\" y=\"107\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"36\" stroke-width=\"1\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">LOVERS</text></g><text x=\"52\" y=\"145\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#2a1d18\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">WINE BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 2.35,
+"y0": 2.45,
+"y1": 2.93,
+"p": 0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 48\"><rect width=\"170\" height=\"48\" fill=\"#1f1d1a\"/><text x=\"14\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#e0b52e\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">WINGS</text></svg>"
+}
+]
+}

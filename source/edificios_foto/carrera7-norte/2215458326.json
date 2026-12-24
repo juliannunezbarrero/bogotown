@@ -1,0 +1,31 @@
+{
+"ancho": 13.0,
+"fondo": 6.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-2105.58,
+-10089.25
+],
+"derecha": [
+-0.42542,
+-0.90499
+],
+"fondo": [
+-0.90499,
+0.42542
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.9,
+"y0": 4.3,
+"y1": 4.75,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 45\"><rect width=\"360\" height=\"45\" fill=\"#a9cbe0\"/><rect y=\"0\" width=\"360\" height=\"7\" fill=\"#5f9fce\"/><rect y=\"37\" width=\"360\" height=\"8\" fill=\"#4f8fc4\"/><rect x=\"0\" y=\"7\" width=\"62\" height=\"30\" fill=\"#d9e8ee\"/><path d=\"M10 32 L26 13 L38 25 L46 17 L56 32 Z\" fill=\"#6fae8f\"/><rect x=\"74\" y=\"14\" width=\"196\" height=\"8\" fill=\"#eef5f8\"/><rect x=\"74\" y=\"26\" width=\"150\" height=\"6\" fill=\"#e2eef4\"/><rect x=\"284\" y=\"7\" width=\"76\" height=\"30\" fill=\"#7fb7d6\"/><rect x=\"294\" y=\"15\" width=\"54\" height=\"13\" fill=\"#e6f1f5\"/></svg>"
+}
+]
+}

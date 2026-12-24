@@ -1,0 +1,57 @@
+{
+"ancho": 13.8,
+"fondo": 19.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-1413.96,
+-1374.59
+],
+"derecha": [
+-0.95635,
+0.29222
+],
+"fondo": [
+0.29222,
+0.95635
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.75,
+"y0": 3.38,
+"y1": 3.72,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 34\"><text x=\"6\" y=\"26\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" fill=\"#17120f\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">MAGUNCIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 6.15,
+"y0": 2.65,
+"y1": 2.93,
+"p": -0.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 28\"><rect width=\"270\" height=\"28\" fill=\"#b0a48e\"/><rect width=\"270\" height=\"2\" fill=\"#c4b9a3\"/><rect y=\"26\" width=\"270\" height=\"2\" fill=\"#8d826e\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#1c1a18\"><text x=\"8\" y=\"21\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"94\" y=\"21\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">106</text><text x=\"152\" y=\"21\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">Nº</text><text x=\"186\" y=\"21\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">47-07</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.2,
+"a1": 10.85,
+"y0": 3.0,
+"y1": 3.4,
+"p": 0.14,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 40\"><rect width=\"65\" height=\"40\" fill=\"#e8bd1c\"/><path d=\"M6 5L2.5 12H9.5ZM59 5L55.5 12H62.5Z\" fill=\"#1a1a1a\"/><text x=\"11\" y=\"13\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"11\" fill=\"#1a1a1a\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><rect x=\"4\" y=\"17\" width=\"57\" height=\"7\" fill=\"#1a1a1a\"/><path d=\"M8 20.5H20M23 20.5H38M41 20.5H57\" stroke=\"#e8bd1c\" stroke-width=\"2\" stroke-dasharray=\"2.5 1\"/></svg>"
+}
+]
+}

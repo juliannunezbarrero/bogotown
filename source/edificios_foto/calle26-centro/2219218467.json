@@ -1,0 +1,66 @@
+{
+"ancho": 32.7,
+"fondo": 25.0,
+"pisos": 1,
+"marco": {
+"origen": [
+620.64,
+6748.05
+],
+"derecha": [
+0.84065,
+0.54157
+],
+"fondo": [
+0.54157,
+-0.84065
+]
+},
+"logos": [
+{
+"y0": 1.9,
+"y1": 2.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 75\"><rect width=\"320\" height=\"75\" fill=\"#d9cf3a\"/><rect x=\"2\" y=\"2\" width=\"316\" height=\"71\" fill=\"none\" stroke=\"#2a2a1c\" stroke-width=\"3\"/><text x=\"12\" y=\"58\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"56\" fill=\"#17170f\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text></svg>",
+"perfil": [
+[
+0.1128,
+18.2522
+],
+[
+3.2872,
+17.0598
+]
+]
+},
+{
+"y0": 3.2,
+"y1": 3.68,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 48\"><rect width=\"480\" height=\"48\" fill=\"#d6d83c\"/><path d=\"M190 34 L194 24 L212 20 L224 10 L250 10 L264 21 L280 25 L282 34 Z\" fill=\"#e8ecec\" stroke=\"#30343a\" stroke-width=\"2\"/><path d=\"M218 20 L227 13 H248 L256 20 Z\" fill=\"#4a6478\"/><circle cx=\"210\" cy=\"35\" r=\"6\" fill=\"#1c1c1c\"/><circle cx=\"263\" cy=\"35\" r=\"6\" fill=\"#1c1c1c\"/><text x=\"296\" y=\"40\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"40\" fill=\"#14140e\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">AUTOLAVADO</text></svg>",
+"perfil": [
+[
+12.5192,
+13.841
+],
+[
+17.2808,
+12.1481
+]
+]
+},
+{
+"cara": "frente",
+"a0": 30.98,
+"a1": 32.22,
+"y0": 4.72,
+"y1": 5.57,
+"p": 6.88,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 85\"><rect width=\"124\" height=\"85\" fill=\"#f6f6f4\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#1d3f94\"><text x=\"9\" y=\"44\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"73\" y=\"44\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">bil</text></g><circle cx=\"59\" cy=\"32\" r=\"9.5\" fill=\"none\" stroke=\"#e0202c\" stroke-width=\"6\"/><rect y=\"58\" width=\"124\" height=\"27\" fill=\"#a82a2c\"/><text x=\"6\" y=\"77\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#ffffff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">CAMBIO DE ACEITE</text></svg>"
+}
+]
+}

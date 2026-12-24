@@ -1,0 +1,31 @@
+{
+ "nombre":"Bajaj Pulsar 135 LS (en lugar de la Pulsar NS200)",
+ "archivo":"pulsar/36d04d99171e4d59b540c25d8650dbd5.glb",
+ "autor":"EmanuelRestrepoVelez",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/36d04d99171e4d59b540c25d8650dbd5",
+ "frente":"+Y",
+ "largo":1.995,
+ "ruedas":2,
+ "familia":0,
+ "estilo":"moto",
+ "placas":[[0.81,1]],
+ "conductor":[0,0,0],
+ "montura":{"asiento":[0.9,0.2],"manillar":[1.02,-0.3,0.34],"pies":[0.31,0.11,0.19],"parrilla":[1.07,0.82]},
+ "piezas":[
+  ["^lejos_chapa","chapa",{"reducir":0,"trisLejos":130}],
+  ["^lejos_oscuro","moldura",{"color":"1c1c20","reducir":0,"trisLejos":115}],
+  ["^lejos_motor","moldura",{"color":"6e7072","reducir":0,"trisLejos":70}],
+  ["^rin_.*\\|caucho","rin",{"color":"1a1a1c","tris":520,"lejos":0}],
+  ["^rin_","rin",{"tris":1000,"lejos":0}],
+  ["^faro0_","faro",{"luz":0,"color":"f4f1e6","lejos":1}],
+  ["^faro1_","faro",{"luz":1,"color":"c81e1e","lejos":0}],
+  ["^faro2_","faro",{"luz":2,"color":"ff9a1a","lejos":0}],
+  ["^visor_","luna",{"color":"2b2733","lejos":0.15}],
+  ["\\|plastico_0","chapa",{"reducir":1,"lejos":0}],
+  ["\\|caucho","moldura",{"tris":800,"lejos":0}],
+  ["\\|plastico$","moldura",{"color":"1c1c1e","tris":700,"lejos":0}],
+  ["\\|aluminio_0","moldura",{"tris":1200,"lejos":0}],
+  ["\\|aluminio","moldura",{"tris":1200,"lejos":0}]
+ ]
+}

@@ -1,0 +1,71 @@
+{
+"ancho": 12.3,
+"fondo": 6.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-456.89,
+-5748.15
+],
+"derecha": [
+-0.04129,
+-0.99915
+],
+"fondo": [
+-0.99915,
+0.04129
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.1,
+"a1": 12.1,
+"y0": 3.08,
+"y1": 3.9,
+"p": -0.42,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 82\"><rect width=\"800\" height=\"82\" fill=\"#35191b\"/><rect x=\"0\" y=\"0\" width=\"800\" height=\"4\" fill=\"#5a2427\"/><rect x=\"0\" y=\"78\" width=\"800\" height=\"4\" fill=\"#1f0e10\"/><rect x=\"4\" y=\"5\" width=\"108\" height=\"72\" fill=\"#b3202a\"/><path d=\"M40 14H58V50Q58 69 37 69Q18 69 16 52L30 49Q31 56 36 56Q41 56 41 49V27H30V14Z\" fill=\"#ffffff\"/><path d=\"M64 14H102V26H79V35H98V46H79V57H103V69H64Z\" fill=\"#ffffff\"/><text x=\"124\" y=\"62\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#35a052\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">Super</text><text x=\"404\" y=\"62\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#e0393d\" textLength=\"384\" lengthAdjust=\"spacingAndGlyphs\">mercado</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 3.6,
+"y0": 2.05,
+"y1": 2.5,
+"p": -0.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 45\"><rect width=\"110\" height=\"45\" fill=\"#c6252c\"/><text x=\"7\" y=\"28\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"29\" fill=\"#ffffff\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text><path d=\"M8 36C28 28 45 32 60 36S88 40 103 32C90 44 72 43 57 39S28 32 8 36Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 3.45,
+"y0": 4.75,
+"y1": 5.2,
+"p": -0.08,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 45\"><rect width=\"180\" height=\"45\" fill=\"#30332f\"/><rect x=\"2\" y=\"2\" width=\"176\" height=\"41\" fill=\"none\" stroke=\"#6d6a5e\" stroke-width=\"1\"/><text x=\"10\" y=\"30\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#d8d4c4\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 8.65,
+"y0": 4.5,
+"y1": 5.28,
+"p": -0.08,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 78\"><rect width=\"240\" height=\"78\" fill=\"#2d5c2c\"/><path d=\"M0 78V60Q60 44 120 60T240 56V78Z\" fill=\"#1d3f1f\"/><text x=\"18\" y=\"48\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#d6df4a\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">COMIDAS</text><path d=\"M22 62Q120 52 218 62\" fill=\"none\" stroke=\"#d6df4a\" stroke-width=\"4\"/></svg>"
+}
+]
+}

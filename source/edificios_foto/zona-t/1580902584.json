@@ -1,0 +1,58 @@
+{
+"ancho": 12.0,
+"fondo": 31.4,
+"pisos": 2,
+"marco": {
+"origen": [
+191.0,
+1222.6
+],
+"derecha": [
+0.04454,
+-0.99901
+],
+"fondo": [
+-0.99901,
+-0.04454
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 2.5,
+"y0": 3.0,
+"y1": 3.9,
+"p": -0.53,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\"><rect width=\"240\" height=\"90\" fill=\"#77756f\"/><path d=\"M0 0H240V12L0 30Z\" fill=\"#8a8881\"/><g fill=\"none\" stroke=\"#3c3b38\" stroke-width=\"7\"><circle cx=\"110\" cy=\"24\" r=\"12\"/><circle cx=\"132\" cy=\"24\" r=\"12\"/></g><g fill=\"none\" stroke=\"#f4f4f0\" stroke-width=\"5\"><circle cx=\"109\" cy=\"23\" r=\"12\"/><circle cx=\"131\" cy=\"23\" r=\"12\"/></g><text x=\"14\" y=\"78\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#3c3b38\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">DIVINO PLACE</text><text x=\"12\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#f4f4f0\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">DIVINO PLACE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 5.0,
+"y0": 2.85,
+"y1": 3.5,
+"p": -0.97,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 65\"><rect width=\"225\" height=\"65\" fill=\"#2b2b2f\"/><text x=\"16\" y=\"41\" font-family=\"Arial Narrow, Arial\" font-style=\"italic\" font-size=\"38\" fill=\"#d8d8d8\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">NAZARENA</text><text x=\"132\" y=\"57\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"14\" fill=\"#bdbdbd\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Boutique</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.7,
+"a1": 11.7,
+"y0": 2.75,
+"y1": 4.15,
+"p": -0.27,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 140\"><rect width=\"400\" height=\"140\" fill=\"#1b1b1e\"/><path d=\"M0 14H400M0 28H400M0 42H400M0 56H400M0 70H400M0 84H400M0 98H400M0 112H400M0 126H400\" stroke=\"#2a2a2e\" stroke-width=\"2\"/><text x=\"10\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#e5a03a\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Bendit</text><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M243 29A28 28 0 1 0 247 65\" stroke=\"#e5a03a\" stroke-width=\"10\"/><path d=\"M222 48H247V65\" stroke=\"#e5a03a\" stroke-width=\"8\"/><path d=\"M236 22L254 8M242 8H255V21\" stroke=\"#e5a03a\" stroke-width=\"6\"/><circle cx=\"233\" cy=\"99\" r=\"19\" stroke=\"#f5f5f5\" stroke-width=\"8\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#f5f5f5\"><text x=\"72\" y=\"117\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">sexst</text><text x=\"260\" y=\"117\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">re</text></g></svg>"
+}
+]
+}

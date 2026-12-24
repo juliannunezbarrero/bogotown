@@ -1,0 +1,45 @@
+{
+"ancho": 7.0,
+"fondo": 24.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-2940.51,
+-7215.5
+],
+"derecha": [
+0.28772,
+0.95771
+],
+"fondo": [
+0.95771,
+-0.28772
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 6.5,
+"y0": 3.45,
+"y1": 4.25,
+"p": 9.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 80\"><rect width=\"400\" height=\"80\" fill=\"#25272c\"/><text x=\"58\" y=\"54\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#f0f0f0\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">LOGISMO</text><path d=\"M298 27 L344 27 L322 54 L310 54 L325 36 L298 36 Z\" fill=\"#f0f0f0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 2.2,
+"y0": 3.45,
+"y1": 4.25,
+"p": 9.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 80\"><rect width=\"185\" height=\"80\" fill=\"#c9dccb\"/><rect x=\"2\" y=\"2\" width=\"181\" height=\"76\" fill=\"none\" stroke=\"#8fb79d\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#3f8c62\"><path d=\"M14 21 H171\" stroke-width=\"13\" stroke-dasharray=\"9 3 12 3 7 3 10 8\"/><path d=\"M14 43 H171\" stroke-width=\"13\" stroke-dasharray=\"11 3 8 3 10 3 6 7\"/><path d=\"M28 63 H157\" stroke-width=\"8\" stroke-dasharray=\"6 2 8 2 5 2 7 5\"/></g></svg>"
+}
+]
+}

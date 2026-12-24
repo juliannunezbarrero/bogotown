@@ -1,0 +1,39 @@
+{
+"ancho": 10.0,
+"fondo": 34.2,
+"pisos": 4,
+"marco": {
+"origen": [
+366.99,
+1116.4
+],
+"derecha": [
+0.99557,
+0.09398
+],
+"fondo": [
+0.09398,
+-0.99557
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.7,
+"a1": 8.6,
+"y0": 0.2,
+"y1": 2.95,
+"p": 0.59,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 275\"><rect x=\"0\" y=\"0\" width=\"90\" height=\"275\" fill=\"#f0f0ed\"/><rect x=\"0.75\" y=\"0.75\" width=\"88.5\" height=\"273.5\" fill=\"none\" stroke=\"#d2d2ce\" stroke-width=\"1.5\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"31\" font-weight=\"400\" fill=\"#4b4b4b\" text-anchor=\"middle\"><text x=\"52\" y=\"47\">R</text><text x=\"52\" y=\"82\">E</text><text x=\"52\" y=\"117\">B</text><text x=\"52\" y=\"152\">A</text><text x=\"52\" y=\"187\">J</text><text x=\"52\" y=\"222\">A</text><text x=\"52\" y=\"257\">S</text></g></svg>"
+}
+]
+}

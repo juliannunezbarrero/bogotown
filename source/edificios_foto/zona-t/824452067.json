@@ -1,0 +1,69 @@
+{
+"ancho": 16.8,
+"fondo": 9.0,
+"pisos": 4,
+"marco": {
+"origen": [
+322.5,
+1484.6
+],
+"derecha": [
+0.08946,
+-0.99599
+],
+"fondo": [
+-0.99599,
+-0.08946
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.85,
+"a1": 15.95,
+"y0": 2.54,
+"y1": 3.11,
+"p": -0.21,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 57\"><rect width=\"310\" height=\"57\" fill=\"#292a30\"/><text x=\"84\" y=\"44\" font-family=\"Georgia, serif\" font-size=\"48\" fill=\"#c2a468\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">W</text><text x=\"158\" y=\"24\" font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#c2a468\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Video Wilson</text><g stroke=\"#8f7a50\" stroke-width=\"1.6\" stroke-dasharray=\"7 2 4 2\"><path d=\"M158 33H202\"/><path d=\"M158 40H196\"/><path d=\"M158 47H204\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.98,
+"a1": 16.52,
+"y0": 2.5,
+"y1": 3.04,
+"p": -0.24,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 54\"><circle cx=\"27\" cy=\"27\" r=\"27\" fill=\"#17181b\"/><circle cx=\"27\" cy=\"27\" r=\"25\" fill=\"none\" stroke=\"#d8d8d8\" stroke-width=\"1\"/><path d=\"M19 11L26 14.5V17.5L19 21ZM35 11L28 14.5V17.5L35 21Z\" fill=\"#f2f2f2\"/><rect x=\"25.2\" y=\"14\" width=\"3.6\" height=\"4\" rx=\"1\" fill=\"#f2f2f2\"/><text x=\"27\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#f2f2f2\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">ALQUILER DE</text><text x=\"27\" y=\"39\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#f2f2f2\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">SMOKING</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.2,
+"y0": 2.12,
+"y1": 2.42,
+"p": 0.5,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 30\"><rect width=\"280\" height=\"30\" fill=\"#202126\"/><text x=\"140\" y=\"22\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"20\" fill=\"#b99a5c\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">SASTRERIA - 3.42519645</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.2,
+"y0": 0.1,
+"y1": 0.38,
+"p": 0.39,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 28\"><rect width=\"280\" height=\"28\" fill=\"#202126\"/><text x=\"140\" y=\"20\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"#b99a5c\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">RENOVADORA DE CALZADO</text></svg>"
+}
+]
+}

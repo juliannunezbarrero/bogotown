@@ -1,0 +1,30 @@
+{
+ "nombre":"Renault Logan II (2016-2020)",
+ "archivo":"logan2/aedc2d2f43fb40639d17b77f3f5c8d47.glb",
+ "autor":"solid3ddd",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/aedc2d2f43fb40639d17b77f3f5c8d47",
+ "frente":"+X",
+ "largo":4.346,
+ "placas":[[0.48,-1],[0.75,1]],
+ "conductor":[0,0,0],
+ "familia":0,
+ "estilo":"sedan",
+ "piezas":[
+  ["^Icosphere","omitir",{}],
+  ["^Object_(32|34|36|38)","rin",{"tris":2800,"lejos":0}],
+  ["\\|exterior_pintura","chapa",{"tris":4200,"trisLejos":360,"angulo":45}],
+  ["\\|exterior_stop","faro",{"luz":1,"lejos":0}],
+  ["\\|exterior_faro","faro",{"luz":0,"tris":350,"trisLejos":40}],
+  ["\\|exterior_espejo","luna",{"color":"637786","uv":3.5,"lejos":0}],
+  ["^Object_11\\|exterior_transparent","faro",{"luz":1,"color":"b3121c","lejos":0.5}],
+  ["^Object_10\\|exterior_transparent","omitir",{}],
+  ["\\|exterior_transparent","luna",{"color":"273946","trisLejos":90}],
+  ["^rombo_del","moldura",{"color":"c9cbcc","reducir":1,"lejos":0,"angulo":20}],
+  ["^rombo_tras","moldura",{"color":"eceef0","reducir":1,"lejos":0,"angulo":20}],
+  ["\\|exterior_escudo","moldura",{"color":"18191a","lejos":0}],
+  ["\\|exterior_lejos","moldura",{"reducir":0,"trisLejos":300,"color":"1e1f21"}],
+  ["\\|exterior$","moldura",{"tris":2600,"lejos":0}],
+  ["\\|interior","moldura",{"tris":1800,"lejos":0}]
+ ]
+}

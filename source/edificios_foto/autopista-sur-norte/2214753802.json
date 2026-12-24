@@ -1,0 +1,86 @@
+{
+"ancho": 8.1,
+"fondo": 22.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2450.7,
+-5645.8
+],
+"derecha": [
+0.26273,
+0.96487
+],
+"fondo": [
+0.96487,
+-0.26273
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 7.9,
+"y0": 2.85,
+"y1": 5.35,
+"p": -0.4,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 250\"><rect width=\"770\" height=\"250\" fill=\"#1d2148\"/><rect x=\"2\" y=\"2\" width=\"766\" height=\"246\" fill=\"none\" stroke=\"#e6e8ec\" stroke-width=\"4\"/><path d=\"M122 116C210 168 330 192 440 190C520 189 580 184 628 176C570 200 500 212 420 211C300 209 190 176 122 116Z\" fill=\"#2f6fc4\"/><ellipse cx=\"178\" cy=\"82\" rx=\"27\" ry=\"29\" fill=\"#f2f3f5\"/><g fill=\"#f2f3f5\"><text x=\"250\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" textLength=\"326\" lengthAdjust=\"spacing\">COLCHONES</text><text x=\"232\" y=\"109\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">Confort</text><text x=\"280\" y=\"174\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\">Center</text><text x=\"240\" y=\"239\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" textLength=\"355\" lengthAdjust=\"spacingAndGlyphs\">CUIDA TUS SUEÑOS</text><text x=\"30\" y=\"208\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"40\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Beautyrest</text></g><circle cx=\"592\" cy=\"62\" r=\"5\" fill=\"none\" stroke=\"#f2f3f5\" stroke-width=\"2\"/><rect x=\"625\" y=\"180\" width=\"132\" height=\"38\" fill=\"#2b4a86\" stroke=\"#c9d6e6\" stroke-width=\"1.5\"/><path d=\"M630 213L642 185H650L659 213H651L646 196L638 213Z\" fill=\"#f2f3f5\"/><g fill=\"#f2f3f5\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"663\" y=\"198\" font-size=\"16\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">AMERICANA</text><text x=\"663\" y=\"212\" font-size=\"12\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">DE COLCHONES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.73,
+"a1": 1.92,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.42,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 119 45\"><rect width=\"119\" height=\"45\" fill=\"#2c4a78\"/><path d=\"M8 23Q45 42 108 38Q45 48 8 23Z\" fill=\"#5f8fc9\"/><circle cx=\"16\" cy=\"14\" r=\"5\" fill=\"#c9d6e6\"/><g fill=\"#c9d6e6\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\"><text x=\"26\" y=\"20\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Confort</text><text x=\"38\" y=\"36\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Center</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.17,
+"a1": 3.51,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.42,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 45\"><rect width=\"134\" height=\"45\" fill=\"#2c4a78\"/><path d=\"M5 38L17 8H25L34 38H26L21 20L13 38Z\" fill=\"#c9d6e6\"/><g fill=\"#c9d6e6\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"39\" y=\"22\" font-size=\"17\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">AMERICANA</text><text x=\"39\" y=\"37\" font-size=\"13\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">DE COLCHONES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.31,
+"a1": 5.63,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.42,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 45\"><rect width=\"132\" height=\"45\" fill=\"#2c4a78\"/><path d=\"M9 23Q50 42 120 38Q50 48 9 23Z\" fill=\"#5f8fc9\"/><circle cx=\"18\" cy=\"14\" r=\"5\" fill=\"#c9d6e6\"/><g fill=\"#c9d6e6\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\"><text x=\"29\" y=\"20\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Confort</text><text x=\"43\" y=\"36\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Center</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.88,
+"a1": 7.35,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.42,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 147 45\"><rect width=\"147\" height=\"45\" fill=\"#2c4a78\"/><path d=\"M6 38L18 8H27L37 38H28L23 20L15 38Z\" fill=\"#c9d6e6\"/><g fill=\"#c9d6e6\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"43\" y=\"22\" font-size=\"17\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">AMERICANA</text><text x=\"43\" y=\"37\" font-size=\"13\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">DE COLCHONES</text></g></svg>"
+}
+]
+}

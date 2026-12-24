@@ -1,0 +1,46 @@
+{
+"ancho": 3.1,
+"fondo": 23.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-891.51,
+-2976.85
+],
+"derecha": [
+-0.98427,
+0.17666
+],
+"fondo": [
+0.17666,
+0.98427
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 1.59,
+"y0": 2.86,
+"y1": 3.88,
+"p": -0.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 139 102\"><rect width=\"139\" height=\"102\" fill=\"#f2d21f\"/><path fill=\"#1d1e20\" d=\"M0 11l6-11h7l-6 11zM14 11l6-11h7l-6 11zM28 11l6-11h7l-6 11zM42 11l6-11h7l-6 11zM56 11l6-11h7l-6 11zM70 11l6-11h7l-6 11zM84 11l6-11h7l-6 11zM98 11l6-11h7l-6 11zM112 11l6-11h7l-6 11zM126 11l6-11h7l-6 11z\"/><path fill=\"#1d1e20\" d=\"M0 102l6-11h7l-6 11zM14 102l6-11h7l-6 11zM28 102l6-11h7l-6 11zM42 102l6-11h7l-6 11zM56 102l6-11h7l-6 11zM70 102l6-11h7l-6 11zM84 102l6-11h7l-6 11zM98 102l6-11h7l-6 11zM112 102l6-11h7l-6 11zM126 102l6-11h7l-6 11z\"/><g fill=\"#1d1e20\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"69.5\" y=\"45\" font-size=\"32\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"69.5\" y=\"82\" font-size=\"36\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PUBLICO</text></g></svg>"
+},
+{
+"cara": "fondo",
+"a0": 0.2,
+"a1": 1.59,
+"y0": 2.9,
+"y1": 3.84,
+"p": 0.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 139 94\"><rect width=\"139\" height=\"94\" fill=\"#f2d21f\"/><path fill=\"#1d1e20\" d=\"M0 10l6-10h7l-6 10zM14 10l6-10h7l-6 10zM28 10l6-10h7l-6 10zM42 10l6-10h7l-6 10zM56 10l6-10h7l-6 10zM70 10l6-10h7l-6 10zM84 10l6-10h7l-6 10zM98 10l6-10h7l-6 10zM112 10l6-10h7l-6 10zM126 10l6-10h7l-6 10z\"/><path fill=\"#1d1e20\" d=\"M0 94l6-10h7l-6 10zM14 94l6-10h7l-6 10zM28 94l6-10h7l-6 10zM42 94l6-10h7l-6 10zM56 94l6-10h7l-6 10zM70 94l6-10h7l-6 10zM84 94l6-10h7l-6 10zM98 94l6-10h7l-6 10zM112 94l6-10h7l-6 10zM126 94l6-10h7l-6 10z\"/><g fill=\"#1d1e20\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"69.5\" y=\"41\" font-size=\"30\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"69.5\" y=\"75\" font-size=\"33\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PUBLICO</text></g></svg>"
+}
+]
+}

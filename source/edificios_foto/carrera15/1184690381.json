@@ -1,0 +1,85 @@
+{
+"ancho": 14.2,
+"fondo": 31.2,
+"pisos": 3,
+"marco": {
+"origen": [
+116.51,
+-627.43
+],
+"derecha": [
+-0.01286,
+0.99992
+],
+"fondo": [
+0.99992,
+0.01286
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.1,
+"a1": 10.5,
+"y0": 3.2,
+"y1": 4.2,
+"p": -0.17,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 100\"><rect width=\"640\" height=\"100\" fill=\"#1c1c20\"/><path d=\"M48 5 C20 20 6 34 9 52 C10 60 14 65 19 69 C20 52 32 43 43 34 C51 27 52 16 48 5Z\" fill=\"#1f6b41\"/><path d=\"M55 33 C54 46 42 51 33 59 C24 67 20 78 22 95 C46 86 61 72 62 54 C62 45 59 38 55 33Z\" fill=\"#17502f\"/><text x=\"74\" y=\"76\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"70\" fill=\"#f4f4f4\" stroke=\"#f4f4f4\" stroke-width=\"2\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">Evobike</text><text x=\"450\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"35\" fill=\"#f4f4f4\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">Pipe Bueno</text><text x=\"462\" y=\"84\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"35\" fill=\"#f4f4f4\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">&amp; Luisa W</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.1,
+"a1": 7.8,
+"y0": 3.25,
+"y1": 4.15,
+"p": 1.03,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 90\"><rect width=\"470\" height=\"90\" fill=\"#1c1c20\"/><path d=\"M40 6 C17 19 6 31 8 47 C9 54 12 58 17 62 C18 47 27 39 36 31 C43 25 44 15 40 6Z\" fill=\"#1f6b41\"/><path d=\"M46 30 C45 42 35 46 28 53 C20 60 17 70 19 85 C39 77 51 65 52 49 C52 41 49 34 46 30Z\" fill=\"#17502f\"/><text x=\"62\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#f4f4f4\" stroke=\"#f4f4f4\" stroke-width=\"1.5\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">Evobike</text><text x=\"322\" y=\"41\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#f4f4f4\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Pipe Bueno</text><text x=\"332\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#f4f4f4\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">&amp; Luisa W</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.5,
+"a1": 2.6,
+"y0": 3.4,
+"y1": 3.65,
+"p": 1.03,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 25\"><rect width=\"210\" height=\"25\" fill=\"#1c1c20\"/><text x=\"5\" y=\"19\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#f4f4f4\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">VEHÍCULOS ELÉCTRICOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.27,
+"a1": 12.98,
+"y0": 2.38,
+"y1": 3.07,
+"p": -0.07,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 69\"><rect width=\"71\" height=\"69\" fill=\"#141414\"/><circle cx=\"35.5\" cy=\"24\" r=\"17\" fill=\"#d9c56f\"/><circle cx=\"35.5\" cy=\"24\" r=\"14.5\" fill=\"none\" stroke=\"#141414\" stroke-width=\"1.5\"/><path d=\"M25 15 L32 17 H39 L46 15 L44 23 C46 31 41 35 35.5 35 C30 35 25 31 27 23Z\" fill=\"#141414\"/><ellipse cx=\"35.5\" cy=\"28\" rx=\"5\" ry=\"3.5\" fill=\"#d9c56f\"/><circle cx=\"33.7\" cy=\"28\" r=\"1\" fill=\"#141414\"/><circle cx=\"37.3\" cy=\"28\" r=\"1\" fill=\"#141414\"/><circle cx=\"31\" cy=\"21.5\" r=\"1.2\" fill=\"#d9c56f\"/><circle cx=\"40\" cy=\"21.5\" r=\"1.2\" fill=\"#d9c56f\"/><text x=\"8\" y=\"60\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#f2ecd6\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">PORKS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 14.6,
+"a1": 16.0,
+"y0": 5.0,
+"y1": 6.4,
+"p": 0.1,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\"><path d=\"M62 12 C26 16 8 46 14 78 C18 102 34 120 56 126 C36 112 25 94 25 70 C25 44 38 22 62 12Z\" fill=\"#4b5a55\"/><text x=\"40\" y=\"108\" font-family=\"Georgia, serif\" font-size=\"118\" fill=\"#4b5a55\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">R</text></svg>"
+}
+]
+}

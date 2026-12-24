@@ -1,0 +1,74 @@
+{
+"ancho": 15.7,
+"fondo": 26.9,
+"pisos": 5,
+"marco": {
+"origen": [
+1095.1,
+1279.9
+],
+"derecha": [
+-0.24254,
+0.97014
+],
+"fondo": [
+0.97014,
+0.24254
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 9.9,
+"y0": 4.05,
+"y1": 5.07,
+"p": -0.34,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 102\"><path d=\"M4 97 L10 50 Q60 21 115 20 Q170 21 220 50 L226 97 Q115 91 4 97 Z\" fill=\"#8f9490\"/><path d=\"M7 94 L13 52 Q62 24 115 23 Q168 24 217 52 L223 94 Q115 88 7 94 Z\" fill=\"#f4f1ea\"/><path d=\"M72 7 L84 10 L88 29 L78 31 L81 21 Z M158 7 L146 10 L142 29 L152 31 L149 21 Z\" fill=\"#0f2c20\"/><path d=\"M78 5 Q115 -2 152 5 L145 28 Q115 22 85 28 Z\" fill=\"#173c2c\" stroke=\"#f4f1ea\" stroke-width=\"1.5\"/><text x=\"115\" y=\"20\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"17\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">PIZZA</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\"><g fill=\"#6d1218\" stroke=\"#6d1218\" stroke-width=\"3\"><text x=\"14\" y=\"90\" font-size=\"50\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PAPA</text><text x=\"112\" y=\"90\" font-size=\"50\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">JOHNS</text></g><g fill=\"#d3222b\" stroke=\"#d3222b\" stroke-width=\"1.5\"><text x=\"12\" y=\"87\" font-size=\"50\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PAPA</text><text x=\"110\" y=\"87\" font-size=\"50\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">JOHNS</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.35,
+"a1": 6.35,
+"y0": 2.4,
+"y1": 3.25,
+"p": 0.04,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 85\"><path d=\"M4 82 L9 42 Q52 18 100 17 Q148 18 191 42 L196 82 Z\" fill=\"#f4f1ea\"/><path d=\"M62 6 L73 9 L77 24 L68 26 L71 18 Z M138 6 L127 9 L123 24 L132 26 L129 18 Z\" fill=\"#0f2c20\"/><path d=\"M68 4 Q100 -2 132 4 L126 23 Q100 18 74 23 Z\" fill=\"#1c4a35\" stroke=\"#f4f1ea\" stroke-width=\"1.2\"/><text x=\"100\" y=\"17\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">PIZZA</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\"><g fill=\"#6d1218\" stroke=\"#6d1218\" stroke-width=\"2\"><text x=\"12\" y=\"76\" font-size=\"43\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">PAPA</text><text x=\"97\" y=\"76\" font-size=\"43\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">JOHNS</text></g><g fill=\"#c4262c\" stroke=\"#c4262c\" stroke-width=\"1\"><text x=\"10\" y=\"74\" font-size=\"43\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">PAPA</text><text x=\"95\" y=\"74\" font-size=\"43\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">JOHNS</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.7,
+"a1": 14.1,
+"y0": 4.2,
+"y1": 4.9,
+"p": -0.15,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 70\"><rect width=\"340\" height=\"70\" fill=\"#1c4a35\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#f2f2ee\" stroke=\"#f2f2ee\" stroke-width=\"0.8\"><text x=\"5\" y=\"30\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">MEJORES INGREDIENTES.</text><text x=\"5\" y=\"63\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">MEJOR PIZZA.</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.6,
+"a1": 2.4,
+"y0": 1.5,
+"y1": 3.5,
+"p": 14.86,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 200\"><rect width=\"180\" height=\"200\" fill=\"#d3cdc0\"/><path d=\"M7 80 L12 42 Q50 20 90 19 Q130 20 168 42 L173 80 Z\" fill=\"#f4f1ea\"/><path d=\"M61 6 Q90 0 119 6 L113 25 Q90 20 67 25 Z\" fill=\"#1c4a35\"/><text x=\"90\" y=\"19\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PIZZA</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"41\" fill=\"#c4262c\" stroke=\"#c4262c\" stroke-width=\"1\"><text x=\"12\" y=\"74\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">PAPA</text><text x=\"86\" y=\"74\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">JOHNS</text></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#33332f\"><text x=\"10\" y=\"109\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">MEJORES</text><text x=\"10\" y=\"137\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">INGREDIENTES.</text><text x=\"10\" y=\"165\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">MEJOR</text><text x=\"10\" y=\"193\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PIZZA.</text></g></svg>"
+}
+]
+}

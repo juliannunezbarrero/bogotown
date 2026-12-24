@@ -1,0 +1,49 @@
+{
+"ancho": 9.0,
+"fondo": 13.3,
+"pisos": 2,
+"marco": {
+"origen": [
+285.6,
+1093.25
+],
+"derecha": [
+0.01562,
+-0.99988
+],
+"fondo": [
+-0.99988,
+-0.01562
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.89,
+"y0": 4.8,
+"y1": 6.14,
+"p": -0.11,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 134\"><rect x=\"0\" y=\"0\" width=\"134\" height=\"134\" rx=\"67\" ry=\"67\" fill=\"#b9b6b2\"/><circle cx=\"67\" cy=\"67\" r=\"63.5\" fill=\"#f4f1ed\"/><path d=\"M58 10 A58 58 0 1 0 110 106 A56 56 0 1 1 58 10 Z\" fill=\"#1f4583\"/><path d=\"M34 43 C38 18 94 8 105 32 Q106 37 101 38 L39 48 Q33 49 34 43 Z\" fill=\"#efa92c\"/><path d=\"M46 32 Q58 22 76 21 Q60 26 50 34 Z\" fill=\"#fbe3ae\"/><path d=\"M41 98 L104 88 Q109 88 106 93 C97 113 54 118 40 104 Q36 99 41 98 Z\" fill=\"#efa92c\"/><g transform=\"rotate(-9 69 68)\" fill=\"#cf2b2b\" font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"69\" y=\"66\" font-size=\"24\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">BURGER</text><text x=\"69\" y=\"90\" font-size=\"30\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">KING</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 7.9,
+"y0": 4.68,
+"y1": 5.12,
+"p": 0.11,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 44\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\"><g fill=\"#8d7760\"><text x=\"4\" y=\"39\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">A LA</text><text x=\"94\" y=\"39\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">PARRILLA</text><text x=\"274\" y=\"39\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">DESDE</text><text x=\"396\" y=\"39\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">1954</text></g><g fill=\"#f4f1ee\"><text x=\"2\" y=\"37\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">A LA</text><text x=\"92\" y=\"37\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">PARRILLA</text><text x=\"272\" y=\"37\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">DESDE</text><text x=\"394\" y=\"37\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">1954</text></g></g></svg>"
+}
+]
+}

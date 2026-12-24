@@ -1,0 +1,150 @@
+{
+ "predio": "Colegio Reyes Católicos",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 11B Bis: fotos de calle de feb-2025.",
+ "dentro": [
+  221.6,
+  -3740.2
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     64.6,
+     -3812.0
+    ],
+    [
+     132.1,
+     -3722.7
+    ],
+    [
+     161.7,
+     -3683.4
+    ],
+    [
+     168.3,
+     -3675.1
+    ],
+    [
+     171.6,
+     -3671.1
+    ]
+   ],
+   "nombre": "Carrera 11B Bis",
+   "color": "#4c5450",
+   "zocalo": "#b5ada0",
+   "altoZocalo": 0.45,
+   "seto": {
+    "alto": 2.9,
+    "fondo": 1.2
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     64.6,
+     -3812.0
+    ],
+    [
+     119.9,
+     -3829.0
+    ]
+   ],
+   "nombre": "Calle 127C",
+   "color": "#4c5450",
+   "zocalo": "#b5ada0",
+   "altoZocalo": 0.45,
+   "seto": {
+    "alto": 2.9,
+    "fondo": 1.2
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     119.9,
+     -3829.0
+    ],
+    [
+     244.4,
+     -3862.5
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     244.4,
+     -3862.5
+    ],
+    [
+     255.7,
+     -3828.4
+    ],
+    [
+     264.4,
+     -3831.2
+    ],
+    [
+     293.8,
+     -3740.2
+    ],
+    [
+     308.8,
+     -3687.0
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     308.8,
+     -3687.0
+    ],
+    [
+     303.0,
+     -3684.3
+    ],
+    [
+     284.4,
+     -3683.3
+    ],
+    [
+     278.1,
+     -3688.4
+    ],
+    [
+     273.6,
+     -3703.8
+    ],
+    [
+     171.6,
+     -3671.1
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": 165.6,
+   "z": -3678.5,
+   "ancho": 8,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#b5ada0"
+  }
+ ]
+}

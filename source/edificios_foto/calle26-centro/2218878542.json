@@ -1,0 +1,55 @@
+{
+"ancho": 26.1,
+"fondo": 40.0,
+"pisos": 1,
+"marco": {
+"origen": [
+331.64,
+6653.16
+],
+"derecha": [
+0.88072,
+0.47363
+],
+"fondo": [
+0.47363,
+-0.88072
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.55,
+"a1": 5.2,
+"y0": 6.4,
+"y1": 9.3,
+"p": 26.25,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 290\"><rect width=\"465\" height=\"290\" fill=\"#4a2a6b\"/><path d=\"M318 0H465V132Z\" fill=\"#e3b32c\"/><path d=\"M173 101L226 45H289L243 101L289 158H226Z\" fill=\"#f0bf2e\"/><g stroke=\"#4a2a6b\" stroke-width=\"5\" fill=\"none\"><path d=\"M201 66V136\"/><path d=\"M230 42V161\"/><path d=\"M170 101H230\"/><path d=\"M201 101L230 72\"/><path d=\"M201 101L230 130\"/><path d=\"M230 88L262 45\"/></g><text x=\"108\" y=\"208\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" font-size=\"46\" textLength=\"253\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"37\">D</tspan>roguería</text><text x=\"167\" y=\"243\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" font-size=\"23\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 8.95,
+"y0": 0.95,
+"y1": 2.4,
+"p": 0.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 145\"><rect width=\"95\" height=\"145\" fill=\"#4b3a86\"/><text x=\"10\" y=\"22\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><text x=\"36\" y=\"32\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"7\" fill=\"#ffffff\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text><g fill=\"#e3b32c\"><rect x=\"22\" y=\"48\" width=\"48\" height=\"4\"/><rect x=\"16\" y=\"58\" width=\"60\" height=\"4\"/><rect x=\"26\" y=\"98\" width=\"42\" height=\"4\"/></g><g fill=\"#ffffff\"><rect x=\"24\" y=\"68\" width=\"46\" height=\"3\"/><rect x=\"14\" y=\"77\" width=\"66\" height=\"6\"/><rect x=\"22\" y=\"89\" width=\"50\" height=\"3\"/><rect x=\"30\" y=\"108\" width=\"34\" height=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.45,
+"a1": 19.05,
+"y0": 0.6,
+"y1": 2.2,
+"p": 0.25,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 160\"><rect width=\"60\" height=\"160\" fill=\"#e3b32c\"/><rect x=\"5\" y=\"6\" width=\"50\" height=\"15\" rx=\"7\" fill=\"#4a2a6b\"/><text x=\"10\" y=\"17\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><rect x=\"10\" y=\"34\" width=\"40\" height=\"5\" fill=\"#2c1c44\"/><rect x=\"14\" y=\"44\" width=\"32\" height=\"5\" fill=\"#2c1c44\"/><rect x=\"4\" y=\"58\" width=\"52\" height=\"50\" fill=\"#2c1c44\"/><text x=\"8\" y=\"97\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">30</text><rect x=\"8\" y=\"118\" width=\"44\" height=\"5\" fill=\"#2c1c44\"/><rect x=\"14\" y=\"128\" width=\"32\" height=\"4\" fill=\"#2c1c44\"/><rect y=\"144\" width=\"60\" height=\"16\" fill=\"#4a2a6b\"/></svg>"
+}
+]
+}

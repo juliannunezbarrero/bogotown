@@ -1,0 +1,59 @@
+{
+"ancho": 17.9,
+"fondo": 35.1,
+"pisos": 1,
+"marco": {
+"origen": [
+518.9,
+-128.7
+],
+"derecha": [
+-0.99996,
+-0.00857
+],
+"fondo": [
+-0.00857,
+0.99996
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 11.1,
+"y0": 5.4,
+"y1": 6.76,
+"p": 1.43,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 136\"><rect width=\"500\" height=\"136\" fill=\"#2c62ae\"/><rect x=\"2\" y=\"2\" width=\"496\" height=\"132\" fill=\"none\" stroke=\"#244f90\" stroke-width=\"3\"/><path d=\"M12 24 Q20 12 32 20 Q46 10 62 24 Q92 44 122 98 L122 112 Q88 104 64 88 Q36 78 14 54 L26 44 Z\" fill=\"#e4e5e2\"/><path d=\"M12 62 Q34 88 64 98 Q92 110 122 118 L122 124 L66 124 Q40 104 12 98 Z\" fill=\"#cfd3d6\"/><circle cx=\"36\" cy=\"33\" r=\"6\" fill=\"#2c62ae\"/><circle cx=\"36\" cy=\"33\" r=\"2.5\" fill=\"#f0f0ea\"/><path d=\"M14 54 Q28 54 38 48 M58 26 Q64 48 48 70 M64 54 Q76 74 98 86 M74 50 Q88 74 112 92\" fill=\"none\" stroke=\"#2c62ae\" stroke-width=\"3\"/><g fill=\"#e4e5e2\"><path d=\"M84 14h9v7h-9zM98 14h9v7h-9zM112 14h9v7h-9zM90 26h9v7h-9zM104 26h9v7h-9zM98 38h9v7h-9zM112 38h9v7h-9zM106 50h8v7h-8zM114 62h8v7h-8z\"/></g><path d=\"M10 122 Q14 106 24 110 Q30 114 24 119 Q32 122 34 112 Q42 104 48 112 Q50 118 44 119 Q54 122 58 112 Q66 106 71 113 Q72 119 66 120 L122 126 L10 126 Z\" fill=\"#f0f0ea\" stroke=\"#2c62ae\" stroke-width=\"2\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\"><g fill=\"#173a70\"><text x=\"137\" y=\"65\" textLength=\"338\" lengthAdjust=\"spacingAndGlyphs\">PESQUERA</text><text x=\"133\" y=\"121\" textLength=\"357\" lengthAdjust=\"spacingAndGlyphs\">JARAMILLO</text></g><g fill=\"#f0f0ea\"><text x=\"134\" y=\"62\" textLength=\"338\" lengthAdjust=\"spacingAndGlyphs\">PESQUERA</text><text x=\"130\" y=\"118\" textLength=\"357\" lengthAdjust=\"spacingAndGlyphs\">JARAMILLO</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 6.15,
+"y0": 2.65,
+"y1": 3.25,
+"p": -0.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 60\"><rect width=\"170\" height=\"60\" fill=\"#0d1220\"/><g fill=\"none\" stroke=\"#3b6cff\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"40\" height=\"52\"/><path d=\"M6 14 Q14 6 24 14 Q34 24 41 44 Q22 40 7 24 L12 20 Z\"/><path d=\"M6 31 Q20 45 41 50\"/><path d=\"M6 52 q4 -8 8 0 q4 -8 8 0 q4 -8 8 0\"/><path d=\"M30 9h3M36 9h3M33 15h3M37 21h3\"/></g><circle cx=\"16\" cy=\"16\" r=\"2\" fill=\"#3b6cff\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#0d1220\" stroke=\"#3b6cff\" stroke-width=\"1.5\"><text x=\"48\" y=\"27\" textLength=\"113\" lengthAdjust=\"spacingAndGlyphs\">PESQUERA</text><text x=\"47\" y=\"53\" textLength=\"119\" lengthAdjust=\"spacingAndGlyphs\">JARAMILLO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 1.4,
+"y0": 2.8,
+"y1": 3.15,
+"p": -0.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 35\"><rect width=\"95\" height=\"35\" fill=\"#0d1220\"/><g fill=\"none\" stroke=\"#3b6cff\" stroke-width=\"1.2\"><rect x=\"2\" y=\"3\" width=\"22\" height=\"29\"/><path d=\"M4 9 Q8 4 13 9 Q19 15 23 25 Q12 23 4 14 L7 12 Z\"/><path d=\"M4 18 Q11 26 23 28\"/><path d=\"M4 30 q2 -4 4 0 q2 -4 4 0 q2 -4 4 0\"/></g><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#0d1220\" stroke=\"#3b6cff\" stroke-width=\"1\"><text x=\"27\" y=\"16\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">PESQUERA</text><text x=\"26\" y=\"31\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">JARAMILLO</text></g></svg>"
+}
+]
+}

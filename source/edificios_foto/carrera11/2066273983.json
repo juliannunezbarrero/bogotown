@@ -1,0 +1,77 @@
+{
+"ancho": 30.0,
+"fondo": 13.2,
+"pisos": 2,
+"marco": {
+"origen": [
+672.36,
+-871.4
+],
+"derecha": [
+-0.00667,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00667
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 6.5,
+"y0": 3.23,
+"y1": 3.57,
+"p": -1.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 34\"><rect width=\"620\" height=\"34\" fill=\"#17201b\"/><rect width=\"620\" height=\"2\" fill=\"#2f4a3a\"/><g fill=\"#f0f0e8\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\"><text x=\"18\" y=\"26\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">FRUTAS</text><text x=\"235\" y=\"26\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">CARNES</text><text x=\"462\" y=\"26\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">LICORES</text></g><g fill=\"#2c6b45\"><path d=\"M160 24Q168 6 190 10Q184 27 160 24Z\"/><path d=\"M388 24Q396 6 418 10Q412 27 388 24Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 2.85,
+"y0": 2.65,
+"y1": 3.1,
+"p": -1.19,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 45\"><rect width=\"245\" height=\"45\" fill=\"#e9e8e1\"/><text x=\"78\" y=\"19\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"22\" fill=\"#c0392b\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Natural</text><path d=\"M166 8Q172 0 181 3Q178 11 166 8Z\" fill=\"#4d8b3a\"/><g fill=\"#d9822b\"><circle cx=\"28\" cy=\"30\" r=\"7\"/><circle cx=\"122\" cy=\"31\" r=\"7\"/></g><g fill=\"#b8402f\"><circle cx=\"75\" cy=\"31\" r=\"7\"/><circle cx=\"169\" cy=\"31\" r=\"7\"/></g><circle cx=\"215\" cy=\"30\" r=\"7\" fill=\"#6a9a3c\"/><g fill=\"#77736b\"><rect x=\"16\" y=\"40\" width=\"24\" height=\"2\"/><rect x=\"63\" y=\"40\" width=\"24\" height=\"2\"/><rect x=\"110\" y=\"40\" width=\"24\" height=\"2\"/><rect x=\"157\" y=\"40\" width=\"24\" height=\"2\"/><rect x=\"203\" y=\"40\" width=\"24\" height=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 6.4,
+"y0": 2.4,
+"y1": 3.1,
+"p": -1.19,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 70\"><rect width=\"320\" height=\"70\" fill=\"#e9e8e1\"/><path d=\"M12 12Q20 2 34 7Q28 19 12 12Z\" fill=\"#4d8b3a\"/><text x=\"18\" y=\"36\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"38\" fill=\"#c8322b\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Natural</text><g fill=\"#c8322b\"><rect x=\"196\" y=\"9\" width=\"98\" height=\"5\"/><rect x=\"208\" y=\"18\" width=\"74\" height=\"4\"/></g><path d=\"M38 53Q40 41 58 41Q76 41 78 53Z\" fill=\"#d08a3a\"/><rect x=\"36\" y=\"53\" width=\"44\" height=\"4\" fill=\"#5d9a3c\"/><rect x=\"38\" y=\"57\" width=\"40\" height=\"6\" rx=\"3\" fill=\"#a85f2a\"/><ellipse cx=\"130\" cy=\"55\" rx=\"32\" ry=\"9\" fill=\"#fff\" stroke=\"#bbb\"/><path d=\"M106 53Q118 40 130 47Q144 39 154 53Z\" fill=\"#6a9a3c\"/><circle cx=\"124\" cy=\"50\" r=\"5\" fill=\"#c8322b\"/><circle cx=\"138\" cy=\"50\" r=\"4\" fill=\"#e2a33a\"/><ellipse cx=\"224\" cy=\"49\" rx=\"34\" ry=\"12\" fill=\"#d9822b\"/><path d=\"M196 46Q212 32 226 41Q242 33 252 47Z\" fill=\"#5d9a3c\"/><circle cx=\"218\" cy=\"47\" r=\"6\" fill=\"#b8402f\"/><path d=\"M276 34H298L294 63H280Z\" fill=\"#d8503a\"/><path d=\"M288 34L293 24\" stroke=\"#4d8b3a\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 2.7,
+"y0": 3.8,
+"y1": 4.9,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 110\"><rect width=\"240\" height=\"110\" fill=\"#15191a\"/><g fill=\"#3f6b35\"><path d=\"M16 34Q24 10 48 18Q42 40 16 34Z\"/><path d=\"M190 24Q208 6 226 22Q212 38 190 24Z\"/><path d=\"M14 66Q28 54 42 68Q28 80 14 66Z\"/><path d=\"M200 66Q216 54 230 70Q214 82 200 66Z\"/></g><text x=\"24\" y=\"62\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"58\" fill=\"#f4f4ee\" stroke=\"#f4f4ee\" stroke-width=\"2\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Natural</text><text x=\"22\" y=\"97\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#e6e6de\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">FRUTAS Y VERDURAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 5.0,
+"y0": 3.75,
+"y1": 4.55,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 80\"><path d=\"M35 27C24 17 6 24 6 44C6 62 19 77 28 75Q35 72 42 75C51 77 64 62 64 44C64 24 46 17 35 27Z\" fill=\"#1f7a45\"/><path d=\"M35 27Q34 15 40 6\" fill=\"none\" stroke=\"#1f7a45\" stroke-width=\"4\"/><path d=\"M39 17Q46 3 62 7Q56 21 39 17Z\" fill=\"#2f9a58\"/><path d=\"M15 46Q15 34 25 31\" fill=\"none\" stroke=\"#7cc79a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

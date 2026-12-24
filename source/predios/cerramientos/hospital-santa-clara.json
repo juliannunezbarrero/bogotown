@@ -1,0 +1,15 @@
+{
+ "predio":"Hospital Santa Clara",
+ "fuente":"Lindero: OpenStreetMap, vía 707118331 (ODbL), cotejado con la ortoimagen 2025 de IDECA. Reja negra sobre zócalo de ladrillo con machones de remate azul: Carrera 14B y esquina de la Calle 3 Sur (fotos de calle, sep-2024). Muro de bloque: Calle 3 Sur (sep-2024). Sobre la Calle 1 Sur el frente es el propio edificio.",
+ "dentro":[430,10440],
+ "tramos":[
+  {"nombre":"Carrera 14B y Calle 3 Sur","tipo":"reja-zocalo","alto":2.6,"color":"#17191b","zocalo":"#a5583f","altoZocalo":0.8,"columnas":{"cada":7,"ancho":0.6,"material":"brick","color":"#a5583f"},
+   "puntos":[[494,10440.4],[494.4,10446],[489.6,10474],[483.2,10509],[477.6,10540.4],[450,10534.6],[426.4,10529.8]]},
+  {"nombre":"Entrada, costado de admisiones","tipo":"muro-ladrillo","alto":3.2,"color":"#a5583f","puntos":[[490,10422.4],[487.6,10426],[487,10433]],"dentro":[470,10432]},
+  {"nombre":"Calle 3 Sur, entre los edificios","tipo":"muro-concreto","alto":2.8,"color":"#b0a48c","grafiti":true,"puntos":[[408.4,10527.4],[398.9,10525.4]],"dentro":[405,10510]}
+ ],
+ "porterias":[
+  {"nombre":"Entrada de la Carrera 14B","x":487.4,"z":10429.4,"ancho":5.6,"tipo":"porton","relleno":"lamina","color":"#d9dcda","hojas":"corrediza","pilares":false},
+  {"nombre":"Calle 3 Sur, patio","x":437,"z":10532,"ancho":5,"tipo":"porton","color":"#17191b","colorPilar":"#a5583f"}
+ ]
+}

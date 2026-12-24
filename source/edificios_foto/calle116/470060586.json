@@ -1,0 +1,46 @@
+{
+"ancho": 26.0,
+"fondo": 36.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-1828.03,
+-1951.19
+],
+"derecha": [
+0.94868,
+-0.31623
+],
+"fondo": [
+-0.31623,
+-0.94868
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 17.3,
+"y0": 3.85,
+"y1": 4.57,
+"p": -1.32,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 72\"><g fill=\"#1c1512\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"4\" y=\"30\" font-size=\"24\" font-family=\"Arial, sans-serif\" font-weight=\"700\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"190\" y=\"31\" font-size=\"32\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">MARANDUA</text><g font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"27\"><text x=\"100\" y=\"66\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">AV</text><text x=\"182\" y=\"66\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">116</text><text x=\"260\" y=\"66\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">45-66</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.55,
+"a1": 15.95,
+"y0": 2.35,
+"y1": 2.6,
+"p": 0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 25\"><rect width=\"40\" height=\"25\" fill=\"#2f5a45\"/><rect x=\"1.2\" y=\"1.2\" width=\"37.6\" height=\"22.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\"/><text x=\"20\" y=\"16.5\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"11.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">45-66</text></svg>"
+}
+]
+}

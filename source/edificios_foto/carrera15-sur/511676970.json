@@ -1,0 +1,44 @@
+{
+"ancho": 24.0,
+"fondo": 24.0,
+"pisos": 7,
+"marco": {
+"origen": [
+91.0,
+1329.6
+],
+"derecha": [
+0.03331,
+-0.99944
+],
+"fondo": [
+-0.99944,
+-0.03331
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 17.3,
+"y0": 7.5,
+"y1": 8.6,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 110\"><text x=\"5\" y=\"107\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"143\" fill=\"#0d0f10\" textLength=\"930\" lengthAdjust=\"spacingAndGlyphs\">LAGOCENTRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 3.05,
+"y0": 0.65,
+"y1": 2.6,
+"p": 0.8,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 243 195\"><rect width=\"243\" height=\"195\" fill=\"#15171a\"/><rect x=\"173\" width=\"70\" height=\"157\" fill=\"#3a4044\"/><rect x=\"171\" width=\"4\" height=\"157\" fill=\"#a9adb0\"/><rect width=\"171\" height=\"60\" fill=\"#d5d8da\"/><path d=\"M6 8h9l-6 9H0zM20 8h9l-6 9h-9zM34 8h9l-6 9h-9zM48 8h9l-6 9h-9z\" fill=\"#15171a\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"38\" y=\"35\" font-size=\"20\" fill=\"#15171a\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">TECNOLOGY</text><text x=\"38\" y=\"54\" font-size=\"20\" fill=\"#15171a\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">SOLUTION</text><path d=\"M23 78c-5-4-13-1-13 7 0 7 5 14 9 14 2 0 2-1 4-1s3 1 5 1c3 0 6-4 7-8-5-2-6-9-1-12-3-4-8-3-11-1zM23 76c0-5 3-8 7-9 0 5-3 9-7 9z\" fill=\"#f0f0f0\"/><ellipse cx=\"76\" cy=\"83\" rx=\"31\" ry=\"10\" fill=\"#1c3fa0\" transform=\"rotate(-6 76 83)\"/><text x=\"51\" y=\"87\" font-size=\"10\" fill=\"#fff\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">SAMSUNG</text><text x=\"119\" y=\"90\" font-size=\"22\" font-style=\"italic\" fill=\"#fff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">msi</text><circle cx=\"22\" cy=\"117\" r=\"11\" fill=\"#0096d6\"/><text x=\"15\" y=\"121\" font-size=\"13\" font-style=\"italic\" fill=\"#fff\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">hp</text><rect x=\"88\" y=\"107\" width=\"70\" height=\"17\" fill=\"#d8202a\"/><text x=\"93\" y=\"120\" font-size=\"14\" fill=\"#fff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Lenovo</text><text x=\"10\" y=\"149\" font-family=\"Georgia, serif\" font-size=\"14\" fill=\"#fff\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">SONY</text><text x=\"84\" y=\"149\" font-size=\"14\" font-style=\"italic\" fill=\"#fff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">ASUS</text><rect y=\"157\" width=\"243\" height=\"38\" fill=\"#e6e8ea\"/><text x=\"7\" y=\"181\" font-size=\"13\" fill=\"#1c2a44\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">REPARACION Y MANTENIMIENTO</text></g><ellipse cx=\"200\" cy=\"172\" rx=\"32\" ry=\"19\" fill=\"#1c2a44\"/><ellipse cx=\"200\" cy=\"172\" rx=\"27\" ry=\"14\" fill=\"none\" stroke=\"#8fb4dc\" stroke-width=\"2\"/><path d=\"M184 176h32M188 170h24\" stroke=\"#fff\" stroke-width=\"3\"/></svg>"
+}
+]
+}

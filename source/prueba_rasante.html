@@ -1,0 +1,136 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<title>Reflejos en esquinas</title><pre id="salida">Probando la GPU…</pre>
+<script type="module">
+// Servir la raíz del repositorio. Dos paredes laterales en x=±25 m,
+// cámara auxiliar anclada a z=0 y tres paños a profundidades distintas.
+import * as T from '../dist/three.module.min.js'
+import {camaraEspejo} from '../dist/camaraEspejo.js'
+import {conectar,vidrioGLSL} from '../dist/optica.js'
+import {construirBVH} from '../dist/bvh.js'
+const renderer=new T.WebGLRenderer({antialias:false})
+const cam=new T.PerspectiveCamera(67,1,.085,17000)
+const fondo=new T.Scene(),escena=new T.Scene()
+const imagen=new T.WebGLRenderTarget(448,448)
+const pintar=camaraEspejo(T,cam,renderer,fondo),vertices=[]
+for(const lado of [-1,1]){
+ const x=lado*25,a=[x,-3,0],b=[x,-3,12],c=[x,7,12],d=[x,7,0]
+ // El albedo negro del BVH permite detectar una sustitución de la textura.
+ for(const [A,B,C] of [[a,b,c],[a,c,d]])vertices.push(...A,16,...B,0,...C,0)
+ const g=new T.PlaneGeometry(12,10).rotateY(-lado*Math.PI/2).translate(x,2,6)
+ const m=new T.ShaderMaterial({
+  side:T.DoubleSide,
+  vertexShader:`varying vec3 p;
+  void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 p;
+  void main(){
+   float d=length(p-cameraPosition);
+   gl_FragColor=vec4(.5+p.x*.012,p.z/12.,p.y/8.,d/(d+16.));
+  }`
+ })
+ fondo.add(new T.Mesh(g,m))
+}
+const bvh=construirBVH(new Float32Array(vertices)),datos=new Float32Array(4096)
+datos.set(bvh)
+const malla=new T.DataTexture(datos,1024,1,T.RGBAFormat,T.FloatType)
+malla.needsUpdate=true
+const cubo=new T.WebGLCubeRenderTarget(4),testigo=new T.Scene()
+testigo.background=new T.Color(1,0,1)
+new T.CubeCamera(.1,100,cubo).update(renderer,testigo)
+const matriz=new T.Matrix4(),trazado=new T.Vector4(bvh.length/4,1,0,2)
+const punto=new T.Vector3(),normal=new T.Vector3(0,0,1)
+const uniforms={punto:{value:punto}}
+conectar({uniforms},{
+ value:cubo.texture,triangulos:{value:malla},trazado:{value:trazado},
+ imagen:{value:imagen.texture},peso:{value:1},suelo:{value:0},
+ plano:{value:new T.Vector4(0,0,1,0)},vista:{value:matriz}
+})
+const m=new T.ShaderMaterial({
+ uniforms,
+ vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:vidrioGLSL+`
+  uniform vec3 punto;
+  void main(){
+   vec3 n=vec3(0.,0.,1.);
+   vec3 r=reflect(normalize(punto-cameraPosition),n);
+   gl_FragColor=vec4(reflejarCalle(punto,n,r),1.);
+  }`
+})
+const pantalla=new T.Mesh(new T.PlaneGeometry(2,2),m)
+pantalla.frustumCulled=false
+escena.add(pantalla)
+const casos=[]
+for(const grados of [75,80,84,86,88,89,89.3,89.5])for(const lado of [-1,1]){
+ for(const h of [-1.3,-.18,0,.18]){
+  // Un rayo que sale de (0,2,h) llega al lateral z=h+25/tan(θ).
+  // Esa es también la cota z del observador por simetría.
+  const z=h+25/Math.tan(grados*Math.PI/180)
+  if(z<.16)continue
+  for(const modo of [0,1,2]){
+   if(!modo&&h!==0&&(Math.abs(h)>.3||grados>86))continue
+   casos.push({grados,lado,h,z,modo})
+  }
+ }
+}
+const salida=new T.WebGLRenderTarget(1,casos.length)
+salida.scissorTest=true
+for(const [i,{grados,lado,h,z,modo}] of casos.entries()){
+ cam.position.set(-lado*25,2,z)
+ punto.set(0,2,h)
+ cam.lookAt(punto)
+ cam.updateMatrixWorld()
+ pintar(normal,0,imagen,matriz,true,1,1,{l:-9,r:9,b:-3,h:7})
+ trazado.y=modo===0?0:1
+ trazado.w=modo
+ m.uniformsNeedUpdate=true
+ salida.scissor.set(0,i,1,1)
+ renderer.setRenderTarget(salida)
+ renderer.render(escena,cam)
+}
+const pixeles=new Uint8Array(4*casos.length)
+renderer.readRenderTargetPixels(salida,0,0,1,casos.length,pixeles)
+const errores=[]
+let fallos=0,maximo=0
+for(const [i,{grados,lado,h,z,modo}] of casos.entries()){
+ const real=Array.from(pixeles.slice(i*4,i*4+3))
+ const esperado=[.5+lado*.3,z/12,.25].map(v=>Math.round(255*v))
+ const error=Math.max(...real.map((v,k)=>Math.abs(v-esperado[k])))
+ maximo=Math.max(maximo,error)
+ if(error>2){fallos++;if(errores.length<8)errores.push({grados,lado,h,z,modo,real,esperado})}
+}
+// Un paño oblicuo va ganando prioridad. La muestra cercana discrepa
+// unos metros del índice simplificado. El fondo sin geometría (alfa 1)
+// debe seguir dejando ver el impacto negro en modo completo.
+cam.position.set(-25,2,2)
+punto.set(0,2,0)
+cam.lookAt(punto)
+cam.updateMatrixWorld()
+pintar(normal,0,imagen,matriz,true,1,1,{l:-9,r:9,b:-3,h:7})
+const datosPlano=new Uint8Array([204,128,64,198])
+const plano=new T.DataTexture(datosPlano,1,1)
+uniforms.cristalPlano.value=plano
+const pasos=65,transiciones=[]
+for(const [modo,alfa] of [[1,198],[2,198],[2,255]]){
+ datosPlano[3]=alfa
+ plano.needsUpdate=true
+ trazado.w=modo
+ for(let i=0;i<pasos;i++){
+  uniforms.aportePlano.value=.5+.5*i/(pasos-1)
+  m.uniformsNeedUpdate=true
+  salida.scissor.set(0,i,1,1)
+  renderer.setRenderTarget(salida)
+  renderer.render(escena,cam)
+ }
+ renderer.readRenderTargetPixels(salida,0,0,1,pasos,pixeles)
+ let salto=0
+ for(let i=4;i<pasos*4;i+=4)salto=Math.max(salto,Math.abs(pixeles[i]-pixeles[i-4]))
+ const final=pixeles[4*(pasos-1)]
+ transiciones.push({modo,alfa,salto,final})
+ if(salto>8||Math.abs(final-(alfa===255?0:204))>1)fallos++
+}
+plano.dispose()
+const res=(fallos?'Error':'Prueba correcta')+' '+JSON.stringify({casos:casos.length,fallos,maximo,errores,transiciones})
+document.querySelector('#salida').textContent=res
+for(const o of [pantalla,...fondo.children]){o.geometry.dispose();o.material.dispose()}
+for(const t of [malla,cubo,imagen,salida,renderer])t.dispose()
+if(fallos)throw Error(res)
+</script></html>

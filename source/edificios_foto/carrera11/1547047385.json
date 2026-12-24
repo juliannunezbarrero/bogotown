@@ -1,0 +1,61 @@
+{
+"ancho": 35.2,
+"fondo": 14.2,
+"pisos": 8,
+"marco": {
+"origen": [
+632.22,
+683.38
+],
+"derecha": [
+-0.05754,
+0.99834
+],
+"fondo": [
+0.99834,
+0.05754
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 30.35,
+"a1": 35.1,
+"y0": 3.82,
+"y1": 4.95,
+"p": -0.03,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 113\"><text x=\"2\" y=\"50\" font-family=\"Verdana, Arial\" font-size=\"62\" fill=\"#34405f\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">BANCO</text><text x=\"200\" y=\"50\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#1b4fc4\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">GNB</text><text x=\"50\" y=\"107\" font-family=\"Verdana, Arial\" font-size=\"62\" fill=\"#7fc41c\" stroke=\"#7fc41c\" stroke-width=\"1.5\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">SUDAMERIS</text><rect x=\"338\" y=\"2\" width=\"137\" height=\"109\" fill=\"#76c81e\"/><g fill=\"#f4f8ee\"><path d=\"M352 72C346 62 354 54 362 53C360 42 370 35 379 36C383 23 397 19 406 23C417 14 432 20 436 30C448 29 456 38 454 48C464 51 469 62 462 71C456 79 445 77 440 73C433 80 423 78 418 74L416 74C415 84 419 92 431 97L388 97C399 92 403 84 400 74C393 79 384 78 379 73C371 80 357 80 352 72Z\"/></g><g fill=\"none\" stroke=\"#76c81e\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M402 74L388 62M414 74L428 60M408 72L408 54M372 60Q380 55 387 59M432 53Q440 49 446 55M392 42Q400 36 407 41\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 4.6,
+"a1": 8.5,
+"y0": 3.82,
+"y1": 4.95,
+"p": 35.13,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 113\"><text x=\"2\" y=\"50\" font-family=\"Verdana, Arial\" font-size=\"60\" fill=\"#34405f\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">BANCO</text><text x=\"156\" y=\"50\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#1b4fc4\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">GNB</text><text x=\"38\" y=\"107\" font-family=\"Verdana, Arial\" font-size=\"60\" fill=\"#7fc41c\" stroke=\"#7fc41c\" stroke-width=\"1.5\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">SUDAMERIS</text><rect x=\"270\" y=\"2\" width=\"120\" height=\"109\" fill=\"#76c81e\"/><g transform=\"translate(-26.5 0) scale(0.877 1)\"><path fill=\"#f4f8ee\" d=\"M352 72C346 62 354 54 362 53C360 42 370 35 379 36C383 23 397 19 406 23C417 14 432 20 436 30C448 29 456 38 454 48C464 51 469 62 462 71C456 79 445 77 440 73C433 80 423 78 418 74L416 74C415 84 419 92 431 97L388 97C399 92 403 84 400 74C393 79 384 78 379 73C371 80 357 80 352 72Z\"/><path fill=\"none\" stroke=\"#76c81e\" stroke-width=\"2\" stroke-linecap=\"round\" d=\"M402 74L388 62M414 74L428 60M408 72L408 54M372 60Q380 55 387 59M432 53Q440 49 446 55M392 42Q400 36 407 41\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.2,
+"a1": 23.2,
+"y0": 2.55,
+"y1": 2.9,
+"p": 0.62,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 35\"><rect width=\"200\" height=\"35\" fill=\"#8fbd2c\"/><g fill=\"#15200c\"><path d=\"M36 4L22 16L32 23L36 19L31 16L36 12Z\"/><path d=\"M38 31L52 19L42 12L38 16L43 19L38 23Z\"/></g><text x=\"59\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#15200c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">servibanca</text></svg>"
+}
+]
+}

@@ -1,0 +1,27 @@
+{
+ "nombre":"Bicicleta urbana de paseo (marco de caballero, guardabarros y parrilla)",
+ "archivo":"biciurbana/577376dfd2f142359dbac143a49a2489.glb",
+ "autor":"patrakeevasveta",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/577376dfd2f142359dbac143a49a2489",
+ "frente":"+X",
+ "largo":1.8,
+ "ruedas":2,
+ "familia":0,
+ "estilo":"bici",
+ "placas":[],
+ "conductor":[0,0,0],
+ "montura":{"asiento":[0.898,0.3],"manillar":[1.002,-0.302,0.234],"pies":[0.295,0.102,0.12],"parrilla":[0.75,0.54]},
+ "piezas":[
+  ["^bu_llanta","rin",{"color":"1e1e20","lejos":0,"angulo":50}],
+  ["^bu_aro","rin",{"color":"b9bcbe","tris":300,"lejos":0}],
+  ["^bu_radios","rin",{"color":"c4c6c8","lejos":0}],
+  ["^bu_lejos_chapa","chapa",{"reducir":0,"lejos":1}],
+  ["^bu_lejos_moldura","moldura",{"color":"3a3b3d","reducir":0,"lejos":1}],
+  ["^bu_chapa","chapa",{"tris":1250,"lejos":0}],
+  ["^bu_reflector","moldura",{"color":"b3121a","lejos":0}],
+  ["^bu_sillin","moldura",{"tris":200,"lejos":0}],
+  ["^bu_buje","moldura",{"color":"a7a9ab","tris":150,"lejos":0}],
+  ["^bu_metal","moldura",{"tris":650,"lejos":0}]
+ ]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 28.6,
+"fondo": 29.1,
+"pisos": 7,
+"marco": {
+"origen": [
+1196.4,
+583.28
+],
+"derecha": [
+0.03957,
+0.99922
+],
+"fondo": [
+0.99922,
+-0.03957
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.7,
+"a1": 3.5,
+"y0": 1.95,
+"y1": 2.85,
+"p": 20.54,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 90\"><g fill=\"#2a1d18\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"150\" y=\"25\" font-size=\"24\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">DE LA 87</text><text x=\"70\" y=\"84\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">87-04</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.4,
+"a1": 19.4,
+"y0": 3.45,
+"y1": 3.83,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 38\"><rect width=\"100\" height=\"38\" fill=\"#24433f\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"50\" y=\"14\" font-size=\"9\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Av. Alberto Lleras Camargo</text><text x=\"50\" y=\"30\" font-size=\"14\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Carrera 7</text></g></svg>"
+}
+]
+}

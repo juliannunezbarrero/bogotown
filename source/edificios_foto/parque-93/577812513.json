@@ -1,0 +1,33 @@
+{
+"ancho": 18.0,
+"fondo": 30.0,
+"pisos": 5,
+"marco": {
+"origen": [
+805.1,
+-236.61
+],
+"derecha": [
+0.99999,
+0.00342
+],
+"fondo": [
+0.00342,
+-0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 10.4,
+"y0": 2.55,
+"y1": 3.3,
+"p": 0.9,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 75\"><g fill=\"#2a211d\"><path d=\"M24 5 L38 28 H28 V41 H20 V28 H10 Z\"/><text x=\"82\" y=\"38\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"37\" textLength=\"626\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO TORRE DEL PARQUE</text><text x=\"395\" y=\"69\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"190\" lengthAdjust=\"spacing\">CALLE 93</text></g></svg>"
+}
+]
+}

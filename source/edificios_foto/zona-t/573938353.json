@@ -1,0 +1,57 @@
+{
+"ancho": 10.6,
+"fondo": 21.5,
+"pisos": 2,
+"marco": {
+"origen": [
+420.65,
+994.8
+],
+"derecha": [
+0.32599,
+-0.94537
+],
+"fondo": [
+-0.94537,
+-0.32599
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 6.5,
+"y0": 6.6,
+"y1": 7.35,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 75\"><text x=\"5\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"64\" fill=\"#77736b\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">BBC</text><text x=\"2\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"64\" fill=\"#e9e7df\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">BBC</text><rect x=\"42\" y=\"55\" width=\"101\" height=\"18\" fill=\"#e6e4dc\"/><text x=\"72\" y=\"69\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#2a2623\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">PUB</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 2.7,
+"y0": 2.69,
+"y1": 2.94,
+"p": -1.45,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 25\"><rect width=\"220\" height=\"25\" fill=\"#3b2a27\"/><text x=\"5\" y=\"20\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#f0ece2\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">BBC</text><text x=\"89\" y=\"20\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#f0ece2\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">CERVECERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 9.8,
+"y0": 2.69,
+"y1": 2.94,
+"p": -1.45,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 25\"><rect width=\"220\" height=\"25\" fill=\"#3b2a27\"/><text x=\"5\" y=\"20\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#f0ece2\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">BBC</text><text x=\"89\" y=\"20\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#f0ece2\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">CERVECERÍA</text></svg>"
+}
+]
+}

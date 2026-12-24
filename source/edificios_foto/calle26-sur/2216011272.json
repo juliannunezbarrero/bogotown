@@ -1,0 +1,45 @@
+{
+"ancho": 54.3,
+"fondo": 33.7,
+"pisos": 12,
+"marco": {
+"origen": [
+-1796.4,
+6113.71
+],
+"derecha": [
+-0.88658,
+-0.46257
+],
+"fondo": [
+-0.46257,
+0.88658
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 22.5,
+"a1": 25.7,
+"y0": 3.95,
+"y1": 4.65,
+"p": 3.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 70\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"70\"><text x=\"9\" y=\"62\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4f4638\">GALILEO</text><text x=\"5\" y=\"59\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dcdad3\">GALILEO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.3,
+"a1": 25.0,
+"y0": 1.9,
+"y1": 2.6,
+"p": 2.37,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 70\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"30\"><g fill=\"#574d3e\"><text x=\"7\" y=\"30\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Av. Calle 24</text><text x=\"7\" y=\"64\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">No. 44A-39</text></g><g fill=\"#dedbd0\"><text x=\"5\" y=\"28\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Av. Calle 24</text><text x=\"5\" y=\"62\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">No. 44A-39</text></g></g></svg>"
+}
+]
+}

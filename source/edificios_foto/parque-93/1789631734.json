@@ -1,0 +1,57 @@
+{
+"ancho": 17.0,
+"fondo": 30.6,
+"pisos": 4,
+"marco": {
+"origen": [
+316.6,
+3.78
+],
+"derecha": [
+0.99999,
+0.00333
+],
+"fondo": [
+0.00333,
+-0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 9.7,
+"y0": 12.3,
+"y1": 14.3,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\"><g fill=\"none\" stroke=\"#b3263a\" stroke-width=\"7\" stroke-linejoin=\"round\"><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\" rx=\"9\" transform=\"translate(153 33) rotate(20)\"/><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\" rx=\"9\" transform=\"translate(188 30) rotate(20)\"/><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\" rx=\"9\" transform=\"translate(156 66) rotate(20)\"/><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\" rx=\"9\" transform=\"translate(190 63) rotate(20)\"/></g><text x=\"9\" y=\"183\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"92\" fill=\"#8f8a86\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">Andesco</text><text x=\"6\" y=\"180\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"92\" fill=\"#f4f2ee\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">Andesco</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.98,
+"a1": 4.82,
+"y0": 3.03,
+"y1": 3.62,
+"p": 0.77,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 59\"><rect width=\"84\" height=\"59\" fill=\"#f0ede6\"/><rect x=\"2.5\" y=\"2.5\" width=\"79\" height=\"54\" rx=\"8\" fill=\"none\" stroke=\"#26262a\" stroke-width=\"2\"/><text x=\"42\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#26262a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">CAPITAL</text><text x=\"42\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#26262a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">MARKET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.75,
+"a1": 10.85,
+"y0": 1.95,
+"y1": 2.65,
+"p": 0.28,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 70\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#2a211d\" text-anchor=\"middle\"><text x=\"55\" y=\"30\" font-size=\"32\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">ROYAL</text><text x=\"55\" y=\"64\" font-size=\"32\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">93</text></g></svg>"
+}
+]
+}

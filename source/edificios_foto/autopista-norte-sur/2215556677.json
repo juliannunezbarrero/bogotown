@@ -1,0 +1,121 @@
+{
+"ancho": 8.1,
+"fondo": 20.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-2024.66,
+-3949.85
+],
+"derecha": [
+-0.37397,
+-0.92744
+],
+"fondo": [
+-0.92744,
+0.37397
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.04,
+"a1": 4.16,
+"y0": 3.02,
+"y1": 4.08,
+"p": 0.03,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 412 106\"><rect width=\"412\" height=\"106\" fill=\"#e3e03c\"/><text x=\"38\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"56\" fill=\"#2c8f55\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M40 62C80 46 110 50 150 60S230 72 290 54C250 80 200 80 150 70S80 60 40 62Z\" fill=\"#2c8f55\"/><path d=\"M60 74C95 62 125 66 160 74S225 82 262 74C225 92 185 90 150 83S95 74 60 74Z\" fill=\"#3aa39a\"/><text x=\"8\" y=\"100\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#204a3a\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Griferías y Repuestos</text><text x=\"150\" y=\"101\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#1b3560\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Cel.319 270 02 22</text><rect x=\"326\" width=\"86\" height=\"106\" fill=\"#8fc06a\"/><path d=\"M326 0H412V34C384 22 358 52 326 40Z\" fill=\"#e3e03c\"/><path d=\"M326 78C356 60 382 92 412 70V106H326Z\" fill=\"#3a9fb0\"/><text x=\"334\" y=\"26\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#1f6f8c\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M350 74V58Q350 46 364 46H384Q394 46 394 58V64H386V56H362V74Z\" fill=\"#e8eef0\" stroke=\"#6b8790\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 2.9,
+"y0": 3.02,
+"y1": 4.08,
+"p": 0.01,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 106\"><rect width=\"260\" height=\"106\" fill=\"#e3e03c\"/><text x=\"12\" y=\"52\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#2c8f55\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M12 65C50 48 82 52 122 62S200 74 248 56C212 82 165 82 122 72S50 62 12 65Z\" fill=\"#2c8f55\"/><path d=\"M32 77C65 65 95 69 130 77S192 85 226 77C190 94 155 92 120 86S65 77 32 77Z\" fill=\"#3aa39a\"/><text x=\"14\" y=\"102\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#204a3a\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Griferías y Repuestos  Cel.319 270 02 22</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.92,
+"a1": 5.98,
+"y0": 3.02,
+"y1": 3.98,
+"p": 0.01,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 306 96\"><rect width=\"306\" height=\"96\" fill=\"#e8eae6\"/><rect x=\"1.5\" y=\"1.5\" width=\"303\" height=\"93\" fill=\"none\" stroke=\"#b9bdb8\" stroke-width=\"3\"/><text x=\"40\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#23282c\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">GRICOL</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.33,
+"a1": 11.07,
+"y0": 3.0,
+"y1": 4.1,
+"p": 0.01,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 474 110\"><rect width=\"474\" height=\"110\" fill=\"#2a3230\"/><path d=\"M0 84H340L362 110H0Z\" fill=\"#151a1a\"/><path d=\"M384 110L420 72H474V110Z\" fill=\"#5f9a48\"/><text x=\"16\" y=\"68\" font-family=\"Impact, Arial Black\" font-size=\"58\" fill=\"#f4f5f2\" stroke=\"#0c1010\" stroke-width=\"1.5\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\">LUJOS Y ALARMAS</text><path d=\"M16 77H376L366 82H16Z\" fill=\"#d8dcd6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.23,
+"a1": 8.05,
+"y0": 3.02,
+"y1": 4.08,
+"p": -0.22,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 382 106\"><rect width=\"382\" height=\"106\" fill=\"#e4ebe7\"/><path d=\"M0 78C60 66 120 98 200 88S330 84 382 94V106H0Z\" fill=\"#c8dcd4\"/><g fill=\"none\" stroke=\"#4d9a5c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M56 62V48Q56 38 66 38H84L110 18Q120 12 124 24L128 36\"/><path d=\"M84 38L96 58H122\"/><path d=\"M66 38V24M54 22H78\"/></g><path d=\"M46 62H132V68H46Z\" fill=\"#4d9a5c\"/><text x=\"34\" y=\"95\" font-family=\"Arial\" font-weight=\"700\" font-size=\"23\" fill=\"#2f7d5c\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Fabricantes</text><path d=\"M304 22A22 22 0 1 0 308 42H288\" fill=\"none\" stroke=\"#1f4f86\" stroke-width=\"8\"/><text x=\"206\" y=\"88\" font-family=\"Arial\" font-size=\"25\" fill=\"#1f4f86\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Grifos Center</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.72,
+"a1": 7.83,
+"y0": 2.4,
+"y1": 2.93,
+"p": -0.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 311 53\"><rect width=\"311\" height=\"53\" fill=\"#2a6da6\"/><circle cx=\"36\" cy=\"26\" r=\"18\" fill=\"#f0e6c0\"/><text x=\"36\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"26\" fill=\"#2a6da6\">B</text><text x=\"66\" y=\"32\" font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#f0e6c0\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">BOCCHERINI</text><path d=\"M66 41H292\" stroke=\"#cfdbe0\" stroke-width=\"3\" stroke-dasharray=\"9 3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 0.9,
+"y0": 4.12,
+"y1": 5.85,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 173\"><rect width=\"75\" height=\"173\" fill=\"#dcdc48\"/><path d=\"M0 40C25 24 48 58 75 38V132C48 150 25 112 0 134Z\" fill=\"#3a94ad\"/><text x=\"6\" y=\"24\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#1f7f9c\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M22 112V74Q22 58 38 58T54 74V82H45V75Q45 67 38 67T31 75V112Z\" fill=\"#e6eef0\" stroke=\"#55717c\" stroke-width=\"1.5\"/><path d=\"M14 112H40V119H14ZM31 86H48V92H31Z\" fill=\"#e6eef0\"/><path d=\"M6 150C24 140 48 160 69 148M6 160C24 150 48 170 69 158\" fill=\"none\" stroke=\"#2c8f55\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 4.15,
+"y0": 4.12,
+"y1": 5.85,
+"p": 0.27,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 173\"><rect width=\"55\" height=\"173\" fill=\"#dcdc48\"/><path d=\"M0 0H30C8 34 60 56 34 92S20 140 44 173H0Z\" fill=\"#2f8f9c\"/><path d=\"M38 0C18 34 68 58 42 94S28 142 52 173\" fill=\"none\" stroke=\"#5fae6a\" stroke-width=\"5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,35 @@
+{
+"ancho": 33.5,
+"fondo": 30.4,
+"pisos": 8,
+"marco": {
+"origen": [
+112.13,
+-500.21
+],
+"derecha": [
+-0.00694,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00694
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 23.7,
+"a1": 29.3,
+"y0": 1.0,
+"y1": 2.8,
+"p": 1.47,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 180\"><rect width=\"560\" height=\"180\" fill=\"#dfe2e1\"/><g fill=\"none\" stroke=\"#55585a\" stroke-width=\"18\" stroke-linejoin=\"round\"><path d=\"M96 34A44 30 0 1 0 96 66L134 34A44 30 0 1 1 134 66\"/><path d=\"M96 146A44 30 0 1 1 96 114L134 146A44 30 0 1 0 134 114\"/></g><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#55585a\"><text x=\"232\" y=\"52\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Cámara</text><text x=\"232\" y=\"107\" textLength=\"316\" lengthAdjust=\"spacingAndGlyphs\">de Comercio</text><text x=\"232\" y=\"162\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">de Bogotá</text></g></svg>"
+}
+]
+}

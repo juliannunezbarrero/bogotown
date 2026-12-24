@@ -1,0 +1,31 @@
+{
+ "nombre":"Renault Duster (2012-2020)",
+ "archivo":"duster1/duster1.glb",
+ "autor":"razor24",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/30bc2e09de66426bb67be72c95fa2476",
+ "frente":"-Y",
+ "largo":4.315,
+ "placas":[[0.57,-1],[0.88,1]],
+ "conductor":[0.05,-0.15,0.03],
+ "familia":1,
+ "estilo":"suv",
+ "piezas":[
+  ["_(FL|FR|BL|BR)_wheel_.*rubber","rin",{"color":"1a1a1c","reducir":0.3,"lejos":0}],
+  ["_(FL|FR|BL|BR)_wheel_.*metal_0","rin",{"color":"b9bcbe","reducir":0.12,"lejos":0}],
+  ["_(FL|FR|BL|BR)_wheel_","rin",{"reducir":0.4,"lejos":0}],
+  ["exterior_varnish","chapa",{"reducir":0.85,"lejos":0.09}],
+  ["exterior_black_plastic","moldura",{"color":"18191a","reducir":0.3,"lejos":0.035}],
+  ["exterior_chrome","moldura",{"color":"c9cbcc","reducir":0.5,"lejos":0}],
+  ["exterior_metal","moldura",{"color":"a9acae","reducir":0.7,"lejos":0.12}],
+  ["exterior_glass","luna",{"color":"273946","reducir":0.7,"lejos":0.1}],
+  ["mirror_(left|right)","luna",{"color":"637786","uv":3.5,"lejos":0}],
+  ["(back|front)lights_glass","omitir",{}],
+  ["lights_(black_plastic|chrome)","moldura",{"reducir":0.5,"lejos":0}],
+  ["front_lamps","faro",{"luz":0,"lejos":0.4}],
+  ["brakelights","faro",{"luz":1,"lejos":0.15,"reducir":0.6}],
+  ["blinker","faro",{"luz":2,"lejos":0}],
+  ["rearlights_white","faro",{"luz":3,"lejos":0}],
+  ["interior_|driving_wheel","moldura",{"reducir":0.2,"lejos":0}]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 3.6,
+"fondo": 13.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-962.2,
+-8798.1
+],
+"derecha": [
+0.21015,
+0.97767
+],
+"fondo": [
+0.97767,
+-0.21015
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.18,
+"a1": 1.72,
+"y0": 2.91,
+"y1": 3.14,
+"p": 0.44,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 23\"><rect width=\"54\" height=\"23\" fill=\"#2f6350\"/><rect x=\"0.8\" y=\"0.8\" width=\"52.4\" height=\"21.4\" fill=\"none\" stroke=\"#e8eee8\" stroke-width=\"0.6\"/><text x=\"3\" y=\"4.6\" font-family=\"Arial\" font-size=\"3\" fill=\"#e8eee8\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">BOGOTA</text><line x1=\"1\" y1=\"5.6\" x2=\"53\" y2=\"5.6\" stroke=\"#e8eee8\" stroke-width=\"0.4\"/><text x=\"3\" y=\"13\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#e8eee8\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">AV CARRERA</text><text x=\"43\" y=\"13.2\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#e8eee8\" textLength=\"4.5\" lengthAdjust=\"spacingAndGlyphs\">7</text><text x=\"3\" y=\"20.7\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#e8eee8\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"37\" y=\"20.9\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#e8eee8\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">173</text></svg>"
+}
+]
+}

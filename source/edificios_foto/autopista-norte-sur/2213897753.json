@@ -1,0 +1,51 @@
+{
+"ancho": 7.4,
+"fondo": 18.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-3140.6,
+-7403.8
+],
+"derecha": [
+-0.27395,
+-0.96174
+],
+"fondo": [
+-0.96174,
+0.27395
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 7.3,
+"y0": 2.5,
+"y1": 3.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 70\"><rect width=\"90\" height=\"70\" fill=\"#5a1a16\"/><rect x=\"2\" y=\"2\" width=\"86\" height=\"66\" fill=\"#7a211b\"/><circle cx=\"16\" cy=\"22\" r=\"12\" fill=\"#b5302a\"/><circle cx=\"74\" cy=\"24\" r=\"11\" fill=\"#b5302a\"/><circle cx=\"24\" cy=\"40\" r=\"10\" fill=\"#c9443a\"/><circle cx=\"66\" cy=\"42\" r=\"10\" fill=\"#c23a31\"/><path d=\"M34 14L58 12L60 24L36 26Z\" fill=\"#3a1512\"/><path d=\"M38 18H56M39 22H54\" stroke=\"#f1e3cf\" stroke-width=\"2\"/><path d=\"M36 34Q46 28 56 34L52 46H40Z\" fill=\"#d9a066\"/><rect x=\"8\" y=\"52\" width=\"74\" height=\"11\" fill=\"#c8372c\"/><path d=\"M14 57.500H76\" stroke=\"#f3dfb8\" stroke-width=\"4\" stroke-dasharray=\"7 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 0.85,
+"y0": 0.4,
+"y1": 2.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 180\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M42 14C12 10 8 48 28 52C50 56 46 88 24 84C8 82 10 64 24 66M40 92C12 96 8 128 28 130C48 134 42 166 14 164\" stroke=\"#6d5a94\" stroke-width=\"13\"/><path d=\"M42 14C12 10 8 48 28 52C50 56 46 88 24 84C8 82 10 64 24 66M40 92C12 96 8 128 28 130C48 134 42 166 14 164\" stroke=\"#d9d5df\" stroke-width=\"6\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 5.8,
+"y0": 0.35,
+"y1": 1.95,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 160\"><rect width=\"70\" height=\"160\" fill=\"#3b7a35\"/><path d=\"M12 40C16 8 58 4 60 30C62 50 38 52 34 70C32 84 56 82 54 104C52 130 26 126 22 152L10 152C8 120 28 112 26 94C24 78 8 70 12 40Z\" fill=\"#d5d8d2\" stroke=\"#263a26\" stroke-width=\"3\"/><path d=\"M24 40C26 22 46 18 48 30C48 42 28 44 24 58Z\" fill=\"#3b7a35\" stroke=\"#263a26\" stroke-width=\"2\"/><path d=\"M36 92C46 92 44 108 32 112\" fill=\"none\" stroke=\"#263a26\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"62\" r=\"5\" fill=\"#d5d8d2\"/><path d=\"M44 136L60 126M46 146L62 138\" stroke=\"#d5d8d2\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

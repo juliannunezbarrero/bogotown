@@ -1,0 +1,56 @@
+{
+"ancho": 18.0,
+"fondo": 24.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-509.3,
+-3071.65
+],
+"derecha": [
+-0.92904,
+0.36997
+],
+"fondo": [
+0.36997,
+0.92904
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.2,
+"a1": 16.2,
+"y0": 4.48,
+"y1": 4.93,
+"p": 1.27,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 45\"><path d=\"M3 5 L22 3 Q20 12 13 17 Q9 11 3 5 Z\" fill=\"#f26a21\"/><path d=\"M13 17 Q20 12 22 3 Q27 20 17 36 Q18 25 13 17 Z\" fill=\"#d9301f\"/><text x=\"27\" y=\"28\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"24\" fill=\"#242426\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">compensar</text><rect x=\"156\" y=\"4\" width=\"1.5\" height=\"37\" fill=\"#55585c\"/><text x=\"163\" y=\"18\" font-family=\"Arial, sans-serif\" font-size=\"19\" fill=\"#45484c\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">salud</text><text x=\"163\" y=\"38\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#45484c\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Plan Complementario</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.2,
+"a1": 17.8,
+"y0": 4.4,
+"y1": 5.0,
+"p": 1.27,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><path d=\"M3 7 L56 4 Q50 22 33 29 Q21 16 3 7 Z\" fill=\"#f26a21\"/><path d=\"M33 29 Q50 22 56 4 Q63 34 42 57 Q43 41 33 29 Z\" fill=\"#d9301f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 11.6,
+"y0": 3.0,
+"y1": 3.5,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 50\"><text x=\"4\" y=\"41\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#33363a\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">15</text><text x=\"55\" y=\"41\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"29\" fill=\"#33363a\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"80\" y=\"41\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#33363a\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">55</text></svg>"
+}
+]
+}

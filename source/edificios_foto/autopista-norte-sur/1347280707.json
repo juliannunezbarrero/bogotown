@@ -1,0 +1,48 @@
+{
+"ancho": 10.5,
+"fondo": 23.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-1081.8,
+-987.6
+],
+"derecha": [
+-0.30725,
+-0.95163
+],
+"fondo": [
+-0.95163,
+0.30725
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 8.3,
+"y0": 5.85,
+"y1": 7.35,
+"p": -0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 150\"><rect width=\"590\" height=\"150\" fill=\"#b5342f\"/><path d=\"M12 22 C40 30 72 36 88 62 L88 122 C62 108 24 84 12 22 Z\" fill=\"#f4f1ee\"/><path d=\"M20 32 C44 38 68 46 78 68 C62 66 44 72 38 80 C28 68 22 50 20 32 Z\" fill=\"#25407f\"/><path d=\"M46 88 C56 78 70 76 82 80 L84 112 C70 106 56 98 46 88 Z\" fill=\"#25407f\"/><path d=\"M84 122 C80 88 86 58 104 44 C118 34 136 36 150 24 C151 34 148 41 142 46 L152 45 C151 55 147 61 140 65 L149 65 C147 75 141 81 133 84 L141 85 C130 102 104 102 84 122 Z\" fill=\"#f4f1ee\"/><path d=\"M91 104 C88 80 92 62 108 51 C120 43 134 43 143 34 C139 48 122 50 111 58 C98 68 94 82 91 104 Z M96 98 C97 80 104 68 116 62 C127 57 137 57 145 51 C141 64 126 65 116 71 C105 78 100 86 96 98 Z M102 96 C106 84 113 78 122 75 C130 72 136 73 142 70 C137 81 127 80 119 84 C112 87 107 90 102 96 Z\" fill=\"#cf3a36\"/><text x=\"178\" y=\"87\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"72\" fill=\"#5e1a18\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Tell me the Way</text><text x=\"175\" y=\"84\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"72\" fill=\"#f4f1ee\" stroke=\"#f4f1ee\" stroke-width=\"1.5\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Tell me the Way</text><rect x=\"255\" y=\"111\" width=\"245\" height=\"30\" fill=\"#25407f\"/><text x=\"265\" y=\"134\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">ENGLISH INSTITUTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 8.4,
+"y0": 3.05,
+"y1": 3.85,
+"p": -0.16,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 80\"><rect width=\"560\" height=\"80\" fill=\"#24262b\"/><g fill=\"none\" stroke=\"#d4d6d8\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M10 12 H17 V34 Q17 42 25 42 H31\"/><path d=\"M49 14 H38 Q31 14 31 22 V34 Q31 42 38 42 H49 V31 H41\"/><path d=\"M17 51 V58 Q17 68 27 68 H39 Q49 68 49 58 V51\"/><path d=\"M49 56 H55 L63 20 L71 66 L79 30 L85 52 H97\" stroke-width=\"4\"/></g><text x=\"103\" y=\"55\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" fill=\"#d4d6d8\" textLength=\"209\" lengthAdjust=\"spacingAndGlyphs\">BIOSMEDIC</text><rect x=\"325\" y=\"12\" width=\"2\" height=\"58\" fill=\"#d4d6d8\"/><text x=\"340\" y=\"34\" font-family=\"Arial, sans-serif\" font-size=\"25\" fill=\"#d4d6d8\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Ortopédicos</text><text x=\"340\" y=\"65\" font-family=\"Arial, sans-serif\" font-size=\"25\" fill=\"#d4d6d8\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">y Equipos Médicos</text></svg>"
+}
+]
+}

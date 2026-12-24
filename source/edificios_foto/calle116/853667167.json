@@ -1,0 +1,45 @@
+{
+"ancho": 21.9,
+"fondo": 22.4,
+"pisos": 6,
+"marco": {
+"origen": [
+801.2,
+-2609.0
+],
+"derecha": [
+0.99958,
+-0.02911
+],
+"fondo": [
+-0.02911,
+-0.99958
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.7,
+"y0": 4.12,
+"y1": 4.78,
+"p": 2.7,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 66\"><g font-family=\"Arial\" font-weight=\"400\" fill=\"#3a2a24\"><text x=\"14\" y=\"27\" font-size=\"27\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"14\" y=\"59\" font-size=\"30\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">SOLACUBA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.9,
+"y0": 3.18,
+"y1": 3.75,
+"p": 5.92,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 57\"><rect width=\"270\" height=\"57\" fill=\"#2b1d18\"/><text x=\"135\" y=\"41\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"40\" fill=\"#d9a035\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">Pan La Casona</text></svg>"
+}
+]
+}

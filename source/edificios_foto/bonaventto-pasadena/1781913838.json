@@ -1,0 +1,31 @@
+{
+"ancho": 9.8,
+"fondo": 22.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1214.21,
+-1180.58
+],
+"derecha": [
+-0.30543,
+-0.95222
+],
+"fondo": [
+-0.95222,
+0.30543
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 6.3,
+"y0": 0.3,
+"y1": 1.7,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 140\"><rect width=\"80\" height=\"140\" fill=\"#e6ebea\"/><path d=\"M0 0H80V26Q60 36 42 27T0 32Z\" fill=\"#6fb4d6\"/><circle cx=\"63\" cy=\"15\" r=\"8\" fill=\"#f0c23a\"/><path d=\"M0 112Q22 98 44 109T80 104V140H0Z\" fill=\"#4f9a58\"/><path d=\"M8 62L25 45L42 62V104H8Z\" fill=\"#f4f1e6\" stroke=\"#2f6fae\" stroke-width=\"3\"/><path d=\"M5 63L25 42L45 63Z\" fill=\"#c8413a\"/><rect x=\"19\" y=\"78\" width=\"12\" height=\"26\" fill=\"#2f6fae\"/><circle cx=\"60\" cy=\"66\" r=\"9\" fill=\"#e2a878\"/><path d=\"M51 64Q52 53 61 54T69 65Q60 58 51 64Z\" fill=\"#4a3024\"/><path d=\"M52 77H68L73 104H47Z\" fill=\"#3a78bd\"/><path d=\"M55 104V121M65 104V121\" stroke=\"#c8413a\" stroke-width=\"5\"/><circle cx=\"15\" cy=\"122\" r=\"5\" fill=\"#d9483f\"/><circle cx=\"33\" cy=\"127\" r=\"5\" fill=\"#f0c23a\"/></svg>"
+}
+]
+}

@@ -1,0 +1,63 @@
+{
+"ancho": 13.5,
+"fondo": 26.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-1581.17,
+-2565.81
+],
+"derecha": [
+-0.30304,
+-0.95298
+],
+"fondo": [
+-0.95298,
+0.30304
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.38,
+"a1": 12.62,
+"y0": 7.95,
+"y1": 8.95,
+"p": -0.22,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 424 100\"><rect width=\"424\" height=\"100\" fill=\"#d9dbe0\"/><g fill=\"none\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#243a9c\"><circle cx=\"30\" cy=\"42\" r=\"19\"/><path d=\"M50 23V61\"/><circle cx=\"91\" cy=\"42\" r=\"19\"/><path d=\"M71 42V84\"/><circle cx=\"149\" cy=\"42\" r=\"19\"/></g><g stroke=\"#ec6335\"><path d=\"M180 23V36Q180 53 195 53Q210 53 210 36M210 23V62Q210 82 184 82\"/><circle cx=\"231\" cy=\"42\" r=\"19\"/></g></g><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"20\" fill=\"#35427f\" stroke=\"#35427f\" stroke-width=\"0.5\"><text x=\"274\" y=\"33\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Rastreo</text><text x=\"274\" y=\"55\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">&amp; Asistencia</text><text x=\"274\" y=\"77\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Vehicular</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 4.6,
+"y0": 7.42,
+"y1": 8.42,
+"p": -0.22,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 100\"><rect width=\"355\" height=\"100\" fill=\"#1c2d86\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"3\" y=\"36\" font-size=\"40\" textLength=\"348\" lengthAdjust=\"spacingAndGlyphs\">apoyo24horas.co</text><text x=\"46\" y=\"87\" font-size=\"38\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">304 200 1040</text></g><path d=\"M3 91L7 78A17 17 0 1 1 14 87Z\" fill=\"#ffffff\"/><path d=\"M7 87L10 78A14 14 0 1 1 15 84Z\" fill=\"#2fb84c\"/><path d=\"M16 64Q18 62 20 65L21 68Q21 70 19 71Q21 75 26 77L28 75Q29 74 31 75L33 77Q34 78 32 80Q28 83 21 78Q12 71 16 64Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 12.1,
+"y0": 3.67,
+"y1": 3.91,
+"p": 1.6,
+"reemplaza": [
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 24\"><rect width=\"430\" height=\"24\" fill=\"#e6e6e6\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"17\" font-size=\"15\" fill=\"#c8452c\" textLength=\"157\" lengthAdjust=\"spacingAndGlyphs\">Quédate tranquilo,</text><text x=\"167\" y=\"17\" font-size=\"15\" fill=\"#2a3a86\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">cuenta con nuestro</text></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"20\"><text x=\"363\" y=\"17\" fill=\"#2a3a96\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">apo</text><text x=\"401\" y=\"17\" fill=\"#ec6335\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">yo</text></g></svg>"
+}
+]
+}

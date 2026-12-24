@@ -1,0 +1,47 @@
+{
+"ancho": 16.5,
+"fondo": 23.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-2145.3,
+-4692.8
+],
+"derecha": [
+0.3085,
+0.95122
+],
+"fondo": [
+0.95122,
+-0.3085
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 7.9,
+"y0": 5.95,
+"y1": 6.4,
+"p": 0.98,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 45\"><rect width=\"320\" height=\"45\" fill=\"#c9302c\"/><text x=\"8\" y=\"33\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">Punto de Fábrica</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.1,
+"a1": 9.4,
+"y0": 4.25,
+"y1": 5.85,
+"p": 1.11,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 160\"><rect width=\"530\" height=\"160\" fill=\"#ededeb\"/><path d=\"M78 14 Q86 7 94 14 L163 72 Q171 79 163 86 L94 144 Q86 151 78 144 L9 86 Q1 79 9 72 Z\" fill=\"#c9302c\"/><path d=\"M86 24 L151 79 L86 134 L21 79 Z\" fill=\"none\" stroke=\"#ededeb\" stroke-width=\"3\"/><path d=\"M86 42 L108 60 L86 78 L64 60 Z M86 78 V116 M52 79 L86 107 L120 79\" fill=\"none\" stroke=\"#ededeb\" stroke-width=\"4\" stroke-linejoin=\"round\"/><text x=\"184\" y=\"39\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#c9302c\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">cerámica</text><text x=\"180\" y=\"127\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"112\" fill=\"#35373b\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">italia</text><text x=\"182\" y=\"150\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#c9302c\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">Un paso adelante en decoración</text></svg>"
+}
+]
+}

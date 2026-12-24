@@ -1,0 +1,55 @@
+{
+"ancho": 25.9,
+"fondo": 14.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-30.11,
+-1792.83
+],
+"derecha": [
+0.01186,
+-0.99993
+],
+"fondo": [
+-0.99993,
+-0.01186
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 19.8,
+"y0": 4.1,
+"y1": 5.25,
+"p": 0.4,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1460 115\"><g font-family=\"Georgia, serif\" font-weight=\"bold\"><text x=\"14\" y=\"101\" font-size=\"122\" textLength=\"1436\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#7d848a\">AUTOS BOUTIQUE</text><text x=\"10\" y=\"97\" font-size=\"122\" textLength=\"1436\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e3e7ea\">AUTOS BOUTIQUE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 21.5,
+"y0": 6.3,
+"y1": 8.0,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 170\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6e9eb\"/><stop offset=\"1\" stop-color=\"#8b9197\"/></linearGradient></defs><path d=\"M10 112 C130 78 270 74 405 84 C520 28 640 8 770 12 C930 18 1060 70 1190 152 C1050 84 920 38 770 32 C650 28 550 48 440 98 C290 86 140 90 10 112 Z\" fill=\"url(#g)\"/><path d=\"M60 126 C200 104 350 106 480 118 C590 128 690 118 790 98 C680 134 580 144 470 134 C340 120 200 114 60 126 Z\" fill=\"url(#g)\"/><path d=\"M500 102 C590 58 680 44 770 46 C860 50 940 72 1000 100 C930 78 850 62 770 60 C680 58 600 72 500 102 Z\" fill=\"#a9afb4\"/><path d=\"M1000 100 C1080 112 1140 130 1190 152 C1120 138 1060 122 1000 100 Z\" fill=\"#c9ced2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.35,
+"a1": 25.75,
+"y0": 8.38,
+"y1": 8.85,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 47\"><rect width=\"140\" height=\"47\" fill=\"#25252a\"/><text x=\"12\" y=\"36\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">Autos</text></svg>"
+}
+]
+}

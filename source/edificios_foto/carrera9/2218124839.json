@@ -1,0 +1,33 @@
+{
+"ancho": 46.4,
+"fondo": 23.2,
+"pisos": 11,
+"marco": {
+"origen": [
+-270.29,
+-5381.91
+],
+"derecha": [
+-0.13775,
+-0.99047
+],
+"fondo": [
+-0.99047,
+0.13775
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 13.8,
+"a1": 15.8,
+"y0": 0.9,
+"y1": 1.5,
+"p": 1.76,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 60\"><rect x=\"0\" y=\"0\" width=\"200\" height=\"60\" fill=\"#252525\"/><text x=\"16\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"40\" fill=\"#f0ede4\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Scala 21</text></svg>"
+}
+]
+}

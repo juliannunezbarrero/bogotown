@@ -1,0 +1,58 @@
+{
+"ancho": 41.7,
+"fondo": 15.2,
+"pisos": 8,
+"marco": {
+"origen": [
+-1297.28,
+-9278.31
+],
+"derecha": [
+0.76065,
+0.64916
+],
+"fondo": [
+0.64916,
+-0.76065
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 24.7,
+"a1": 31.5,
+"y0": 1.75,
+"y1": 3.45,
+"p": 0.48,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 170\"><rect width=\"680\" height=\"170\" fill=\"#24222a\"/><text x=\"270\" y=\"119\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"84\" fill=\"#d8414c\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">CM10</text><text x=\"420\" y=\"119\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"84\" fill=\"#f4f4f4\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">FITNESS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.5,
+"a1": 40.6,
+"y0": 1.8,
+"y1": 3.45,
+"p": 0.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 165\"><rect width=\"610\" height=\"165\" fill=\"#1f4c9c\"/><g transform=\"translate(95 82) rotate(45)\"><rect x=\"-46\" y=\"-46\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\"/><path d=\"M-33 -40H33Q40 -40 40 -33V-3H-40V-33Q-40 -40 -33 -40Z\" fill=\"#e31837\"/><path d=\"M-40 3H40V33Q40 40 33 40H-33Q-40 40 -40 33Z\" fill=\"#006491\"/><circle cx=\"0\" cy=\"-21\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"-21\" cy=\"21\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"21\" cy=\"21\" r=\"10\" fill=\"#ffffff\"/></g><text x=\"180\" y=\"115\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"88\" fill=\"#ffffff\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.2,
+"a1": 10.4,
+"y0": 1.8,
+"y1": 3.45,
+"p": 40.77,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 165\"><rect width=\"920\" height=\"165\" fill=\"#1f4c9c\"/><g transform=\"translate(290 82) rotate(45)\"><rect x=\"-46\" y=\"-46\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\"/><path d=\"M-33 -40H33Q40 -40 40 -33V-3H-40V-33Q-40 -40 -33 -40Z\" fill=\"#e31837\"/><path d=\"M-40 3H40V33Q40 40 33 40H-33Q-40 40 -40 33Z\" fill=\"#006491\"/><circle cx=\"0\" cy=\"-21\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"-21\" cy=\"21\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"21\" cy=\"21\" r=\"10\" fill=\"#ffffff\"/></g><text x=\"375\" y=\"115\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"88\" fill=\"#ffffff\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text></svg>"
+}
+]
+}

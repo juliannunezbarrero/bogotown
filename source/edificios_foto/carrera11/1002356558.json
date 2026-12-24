@@ -1,0 +1,46 @@
+{
+"ancho": 14.7,
+"fondo": 29.4,
+"pisos": 5,
+"marco": {
+"origen": [
+625.1,
+-752.68
+],
+"derecha": [
+-0.0068,
+-0.99998
+],
+"fondo": [
+-0.99998,
+0.0068
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 5.55,
+"y0": 1.98,
+"y1": 2.55,
+"p": -0.16,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 57\"><rect width=\"175\" height=\"57\" fill=\"#1f62b5\"/><text x=\"10\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"36\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">V&amp;C 97</text><path d=\"M143 13h10v10h10v10h-10v10h-10v-10h-10v-10h10z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 12.63,
+"y0": 2.12,
+"y1": 2.51,
+"p": -0.14,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 163 39\"><rect width=\"163\" height=\"39\" fill=\"#292724\"/><text x=\"26\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#e8dfc8\" textLength=\"76\" lengthAdjust=\"spacing\">LA PE</text></svg>"
+}
+]
+}

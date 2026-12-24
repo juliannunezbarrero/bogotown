@@ -1,0 +1,86 @@
+{
+"ancho": 11.9,
+"fondo": 18.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-962.1,
+-2226.0
+],
+"derecha": [
+0.95281,
+-0.30355
+],
+"fondo": [
+-0.30355,
+-0.95281
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 4.4,
+"y0": 4.5,
+"y1": 5.4,
+"p": -0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 90\"><rect width=\"425\" height=\"90\" fill=\"#1d4597\"/><g fill=\"none\" stroke=\"#ffffff\"><circle cx=\"84\" cy=\"34\" r=\"15\" stroke-width=\"5\"/><circle cx=\"62\" cy=\"27\" r=\"7\" stroke-width=\"3.5\" stroke=\"#9cc8ee\"/><circle cx=\"70\" cy=\"54\" r=\"8\" stroke-width=\"3.5\" stroke=\"#9cc8ee\"/><circle cx=\"92\" cy=\"62\" r=\"10\" stroke-width=\"4\"/><circle cx=\"111\" cy=\"67\" r=\"5\" stroke-width=\"3\" stroke=\"#9cc8ee\"/></g><text x=\"104\" y=\"50\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#ffffff\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">LavaSport</text><text x=\"212\" y=\"76\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#d5e4f5\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">LAVANDERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.27,
+"a1": 1.45,
+"y0": 3.07,
+"y1": 4.45,
+"p": 0.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 118 138\"><circle cx=\"59\" cy=\"57\" r=\"55\" fill=\"#e8f1f6\"/><circle cx=\"59\" cy=\"57\" r=\"47\" fill=\"#2468b0\"/><path d=\"M22 55 Q30 38 45 43 Q57 25 72 40 Q90 35 96 55 Z\" fill=\"#ffffff\"/><path d=\"M20 60 H98 L90 82 Q59 92 28 82 Z\" fill=\"#8cc4ea\"/><path d=\"M25 69 Q34 62 43 69 T61 69 T79 69 T94 69\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"42\" cy=\"29\" r=\"5\" fill=\"#8cc4ea\"/><circle cx=\"76\" cy=\"26\" r=\"4\" fill=\"#8cc4ea\"/><rect y=\"119\" width=\"118\" height=\"19\" fill=\"#2f86c5\"/><text x=\"6\" y=\"134\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Autoservicio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.52,
+"a1": 2.72,
+"y0": 3.07,
+"y1": 4.45,
+"p": 0.09,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 138\"><circle cx=\"60\" cy=\"57\" r=\"55\" fill=\"#d9ecc9\"/><circle cx=\"60\" cy=\"57\" r=\"47\" fill=\"#5fae3f\"/><path d=\"M47 28 L28 39 L34 56 L43 52 V87 H77 V52 L86 56 L92 39 L73 28 Q60 40 47 28 Z\" fill=\"#ffffff\"/><path d=\"M52 77 Q60 68 68 77\" fill=\"none\" stroke=\"#5fae3f\" stroke-width=\"3\"/><rect y=\"119\" width=\"120\" height=\"19\" fill=\"#69ad45\"/><text x=\"9\" y=\"134\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Lavandería</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 4.04,
+"y0": 3.07,
+"y1": 4.45,
+"p": 0.09,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 138\"><circle cx=\"62\" cy=\"57\" r=\"55\" fill=\"#d9ecc9\"/><circle cx=\"62\" cy=\"57\" r=\"47\" fill=\"#4fa83d\"/><path d=\"M58 34 Q55 22 64 22 Q72 24 65 32 V37 L82 82 Q62 94 43 82 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M62 46 V82 M56 60 L52 80 M68 60 L73 80\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><rect y=\"119\" width=\"124\" height=\"19\" fill=\"#69ad45\"/><text x=\"7\" y=\"134\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Wet Cleaning</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 9.5,
+"y0": 1.6,
+"y1": 3.1,
+"p": -0.12,
+"reemplaza": [
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 150\"><rect width=\"280\" height=\"150\" fill=\"#4b2454\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"100\" y=\"30\" font-size=\"32\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#ffffff\" stroke-width=\"1\"><tspan fill=\"#e8447a\">M</tspan><tspan fill=\"#f0b72d\">r</tspan><tspan fill=\"#49b6d6\">.</tspan></text><text x=\"8\" y=\"61\" font-size=\"27\" fill=\"#ffffff\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><text x=\"45\" y=\"90\" font-size=\"27\" fill=\"#f05a43\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Calle 116</text></g><rect x=\"25\" y=\"95\" width=\"230\" height=\"25\" rx=\"12\" fill=\"#b52f45\"/><circle cx=\"82\" cy=\"107.500\" r=\"9\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M78 103 Q78 111 86 112\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><text x=\"102\" y=\"116\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">320 8</text><text x=\"10\" y=\"144\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" fill=\"#ffffff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">LOS ESPERAMOS</text></svg>"
+}
+]
+}

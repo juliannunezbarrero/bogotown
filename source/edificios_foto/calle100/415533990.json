@@ -1,0 +1,34 @@
+{
+"ancho": 15.2,
+"fondo": 32.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-1435.75,
+-645.8
+],
+"derecha": [
+0.949,
+-0.31529
+],
+"fondo": [
+-0.31529,
+-0.949
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 9.9,
+"y0": 2.85,
+"y1": 4.2,
+"p": 0.18,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 135\"><path d=\"M8 106 Q150 94 300 97 Q450 99 562 112 Q430 106 300 106 Q150 105 8 106 Z\" fill=\"#f3b63a\"/><path d=\"M70 115 Q220 103 360 107 Q470 110 548 121 Q430 115 320 115 Q190 114 70 115 Z\" fill=\"#ee9a2e\"/><path d=\"M150 124 Q280 114 390 117 Q460 119 510 128 Q420 123 330 123 Q240 123 150 124 Z\" fill=\"#f6c65a\"/><g fill=\"#1f4096\" stroke=\"#1f4096\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-style=\"italic\"><text x=\"8\" y=\"90\" font-size=\"102\" stroke-width=\"1\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">Salud</text><text x=\"268\" y=\"90\" font-size=\"102\" stroke-width=\"1\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">Total</text><text x=\"502\" y=\"90\" font-size=\"31\" stroke-width=\"0\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">EPS</text></g></svg>"
+}
+]
+}

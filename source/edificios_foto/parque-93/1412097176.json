@@ -1,0 +1,61 @@
+{
+"ancho": 18.9,
+"fondo": 28.7,
+"pisos": 6,
+"marco": {
+"origen": [
+274.27,
+23.91
+],
+"derecha": [
+-0.99943,
+-0.03388
+],
+"fondo": [
+-0.03388,
+0.99943
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.65,
+"a1": 18.85,
+"y0": 5.55,
+"y1": 7.45,
+"p": 4.95,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b5434c\"/><stop offset=\"0.5\" stop-color=\"#8c1d2c\"/><stop offset=\"1\" stop-color=\"#6d1421\"/></linearGradient></defs><g transform=\"translate(59 64)\"><rect x=\"-40\" y=\"-40\" width=\"80\" height=\"80\" rx=\"15\" transform=\"rotate(45)\" fill=\"#3a1218\"/><rect x=\"-38\" y=\"-38\" width=\"76\" height=\"76\" rx=\"13\" transform=\"rotate(45)\" fill=\"#e9dcda\"/><rect x=\"-35.5\" y=\"-35.5\" width=\"71\" height=\"71\" rx=\"11\" transform=\"rotate(45)\" fill=\"url(#g)\"/><text x=\"-38\" y=\"14\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"40\" fill=\"#ffffff\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">BW</text></g><g font-family=\"Verdana, Arial\" font-weight=\"bold\" fill=\"#25262b\" stroke=\"#25262b\" stroke-width=\"1\"><text x=\"174\" y=\"44\" font-size=\"46\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Best</text><text x=\"122\" y=\"86\" font-size=\"46\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">Western</text></g><text x=\"160\" y=\"129\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#8c1d2c\" stroke=\"#5e101c\" stroke-width=\"1\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">PLUS</text><circle cx=\"285\" cy=\"125\" r=\"4\" fill=\"#8c1d2c\"/><rect x=\"160\" y=\"135\" width=\"128\" height=\"5\" fill=\"#8c1d2c\"/><text x=\"112\" y=\"179\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#25262b\" textLength=\"203\" lengthAdjust=\"spacingAndGlyphs\">93 Park Hotel</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 2.35,
+"y0": 3.86,
+"y1": 4.2,
+"p": 1.26,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 34\"><text x=\"4\" y=\"27\" font-family=\"Arial\" font-size=\"29\" fill=\"#e4e6e6\" stroke=\"#e4e6e6\" stroke-width=\"0.5\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">13-71/85</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.4,
+"a1": 17.4,
+"y0": 4.05,
+"y1": 4.4,
+"p": 4.97,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 35\"><rect width=\"200\" height=\"35\" fill=\"#3b8fc4\"/><path d=\"M108 0H200V35H94Z\" fill=\"#2f7fb8\"/><text x=\"7\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Bienvenidos</text><text x=\"112\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">CITY PARKING</text></svg>"
+}
+]
+}

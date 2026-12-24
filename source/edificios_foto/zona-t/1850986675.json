@@ -1,0 +1,76 @@
+{
+"ancho": 13.5,
+"fondo": 30.4,
+"pisos": 2,
+"marco": {
+"origen": [
+293.84,
+942.0
+],
+"derecha": [
+-0.00329,
+-0.99999
+],
+"fondo": [
+-0.99999,
+0.00329
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.02,
+"a1": 2.88,
+"y0": 3.76,
+"y1": 5.62,
+"p": -0.52,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 186\"><circle cx=\"93\" cy=\"93\" r=\"92\" fill=\"#151515\"/><circle cx=\"93\" cy=\"93\" r=\"86\" fill=\"#eeeeec\"/><circle cx=\"93\" cy=\"93\" r=\"82\" fill=\"none\" stroke=\"#151515\" stroke-width=\"1.6\" stroke-dasharray=\"70 5 38 9 95 4\"/><g fill=\"#151515\"><path d=\"M79 27Q93 15 107 27L111 38L106 51L100 64Q94 70 88 64L81 51L75 38Z\"/><path d=\"M76 40L63 45L77 48ZM110 40L123 45L109 48Z\"/><path d=\"M84 62L88 71L94 67L100 71L103 60Z\"/></g><g fill=\"none\" stroke=\"#151515\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M87 24C70 12 55 25 60 39C63 49 75 47 73 38\"/><path d=\"M99 24C116 12 131 25 126 39C123 49 111 47 113 38\"/></g><g fill=\"none\" stroke=\"#eeeeec\" stroke-width=\"1.4\"><path d=\"M80 22C68 18 60 27 63 38M106 22C118 18 126 27 123 38\"/><path d=\"M83 40L90 43M103 40L96 43M90 58L93 61L97 58M88 31L91 38M98 31L95 38\"/></g><text x=\"46\" y=\"105\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#151515\">BLACK</text><path d=\"M43 109.5H143\" stroke=\"#151515\" stroke-width=\"1.6\"/><text x=\"44\" y=\"140\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8202c\">SHEEP</text><g fill=\"#151515\"><path id=\"s\" d=\"M31 103L32.8 107.5L37.5 107.8L33.9 110.8L35 115.5L31 113L27 115.5L28.1 110.8L24.5 107.8L29.2 107.5Z\"/><path d=\"M155 103L156.8 107.5L161.5 107.8L157.9 110.8L159 115.5L155 113L151 115.5L152.1 110.8L148.5 107.8L153.2 107.5Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 7.75,
+"y0": 3.12,
+"y1": 6.22,
+"p": -0.58,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 310\"><rect width=\"265\" height=\"310\" fill=\"#2e2523\"/><path d=\"M0 45H265M0 95H265M0 245H265M0 285H265\" stroke=\"#211a19\" stroke-width=\"2\"/><path d=\"M0 142L60 130L205 128L265 144V188L200 202L55 200L0 186Z\" fill=\"#8f2529\"/><ellipse cx=\"132\" cy=\"8\" rx=\"10\" ry=\"5\" fill=\"#d8d4cc\"/><g text-anchor=\"middle\"><text x=\"132\" y=\"29\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"18\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8d4cc\">BIER MARKET</text><circle cx=\"132\" cy=\"96\" r=\"60\" fill=\"#1a1514\" stroke=\"#d8d4cc\" stroke-width=\"4\"/><g fill=\"#6e2c1c\" stroke=\"#a85a35\" stroke-width=\"3\"><ellipse cx=\"105\" cy=\"72\" rx=\"22\" ry=\"11\" transform=\"rotate(-25 105 72)\"/><ellipse cx=\"146\" cy=\"62\" rx=\"23\" ry=\"11\" transform=\"rotate(18 146 62)\"/><ellipse cx=\"162\" cy=\"86\" rx=\"21\" ry=\"10\" transform=\"rotate(-20 162 86)\"/><ellipse cx=\"124\" cy=\"88\" rx=\"22\" ry=\"10\"/></g><path d=\"M122 72L132 66L139 75L129 80Z\" fill=\"#668044\"/><g fill=\"#c99a55\"><circle cx=\"78\" cy=\"116\" r=\"9\"/><circle cx=\"187\" cy=\"114\" r=\"9\"/></g><rect x=\"88\" y=\"101\" width=\"90\" height=\"22\" fill=\"#b8383c\"/><g font-family=\"Impact, Arial Narrow\"><text x=\"133\" y=\"120\" font-size=\"22\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">NUEVAS</text><text x=\"133\" y=\"151\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"35\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e2cf87\" stroke=\"#3a2a20\">ALITAS</text><text x=\"133\" y=\"202\" font-size=\"61\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2efea\">2x1</text><text x=\"132\" y=\"228\" font-size=\"25\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6e2da\">CON CRIOLLITAS</text></g><path d=\"M82 232H182V246H82ZM32 249H232V264H32ZM86 267H178V281H86Z\" fill=\"#b8383c\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#fff\"><text x=\"132\" y=\"243.5\" textLength=\"88\">NUEVAS SALSAS</text><text x=\"132\" y=\"261\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">TODOS LOS MIÉRCOLES Y SÁBADOS</text><text x=\"132\" y=\"278.5\" textLength=\"80\">ABRIMOS 4PM</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.65,
+"a1": 6.95,
+"y0": 2.62,
+"y1": 3.08,
+"p": -0.11,
+"reemplaza": [
+38
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 46\"><rect width=\"130\" height=\"46\" fill=\"#2c211c\"/><path d=\"M0 15H130M0 31H130\" stroke=\"#1d1512\" stroke-width=\"1.2\"/><rect x=\"1\" y=\"1\" width=\"128\" height=\"44\" fill=\"none\" stroke=\"#45342b\" stroke-width=\"2\"/><ellipse cx=\"65\" cy=\"13\" rx=\"14\" ry=\"9\" fill=\"#d9c49a\"/><ellipse cx=\"65\" cy=\"13\" rx=\"12\" ry=\"7.5\" fill=\"#b9473f\"/><path d=\"M59 10L68 10L71 8L74 11L70 13L69 18H67.5V14H62V18H60.5Z\" fill=\"#1d1512\"/><g font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"18\"><text x=\"9\" y=\"39\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#42583b\">BIER</text><text x=\"55\" y=\"39\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d9c49a\">MARKET</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 9.65,
+"y0": 0.9,
+"y1": 1.74,
+"p": -0.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 84\"><g fill=\"none\" stroke=\"#242526\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6C2 30 8 52 28 62C48 74 78 78 108 74\"/><path d=\"M30 12C48 24 72 20 92 13C108 5 128 8 130 17C131 26 112 27 100 28\"/><path d=\"M102 28C126 23 140 29 137 38C134 45 116 44 104 43\"/><path d=\"M106 44C129 41 140 48 135 56C130 62 116 60 106 58\"/><path d=\"M108 59C128 58 136 64 130 71C124 77 114 76 108 74\"/><path d=\"M164 18C151 20 149 31 160 34C146 38 148 50 161 51C150 56 154 67 168 67C164 76 184 80 204 76C234 74 254 62 276 46\"/><path d=\"M164 18C184 10 204 18 222 25C242 31 262 25 280 17\"/><path d=\"M160 34H184M161 51H186M168 67H190\"/><path d=\"M262 10L290 35L258 54\"/><path d=\"M300 5C318 14 320 34 302 43C293 47 286 42 284 36\"/></g></svg>"
+}
+]
+}

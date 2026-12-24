@@ -1,0 +1,45 @@
+{
+"ancho": 15.7,
+"fondo": 29.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-1230.8,
+-1458.1
+],
+"derecha": [
+-0.308,
+-0.95139
+],
+"fondo": [
+-0.95139,
+0.308
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.56,
+"a1": 4.89,
+"y0": 3.54,
+"y1": 4.56,
+"p": -0.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 433 102\"><defs><pattern id=\"h\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\" patternTransform=\"skewX(-40)\"><rect width=\"16\" height=\"16\" fill=\"#f2e04a\"/><rect width=\"8\" height=\"16\" fill=\"#1c1c1c\"/></pattern></defs><rect width=\"433\" height=\"102\" fill=\"#f2e04a\"/><rect width=\"433\" height=\"6\" fill=\"url(#h)\"/><rect y=\"96\" width=\"433\" height=\"6\" fill=\"url(#h)\"/><rect width=\"6\" height=\"102\" fill=\"url(#h)\"/><rect x=\"427\" width=\"6\" height=\"102\" fill=\"url(#h)\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#1c1c1c\" text-anchor=\"middle\"><text x=\"216\" y=\"46\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">EXAMEN MÉDICO</text><text x=\"216\" y=\"85\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">PARA EL PASE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.18,
+"a1": 10.92,
+"y0": 1.15,
+"y1": 2.65,
+"p": 0.93,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 150\"><defs><clipPath id=\"c\"><path d=\"M35 24L43 18L52 14L49 21L46 29L50 37L62 40L64 51L62 60L65 70L55 71L56 83L53 96L47 88L38 82L30 76L20 72L13 67L19 59L21 49L19 40L25 33L29 27Z\"/></clipPath></defs><rect width=\"74\" height=\"150\" fill=\"#2b3163\"/><g clip-path=\"url(#c)\"><rect y=\"10\" width=\"74\" height=\"42\" fill=\"#f0c63a\"/><rect y=\"52\" width=\"74\" height=\"19\" fill=\"#2f62b5\"/><rect y=\"71\" width=\"74\" height=\"30\" fill=\"#c9343c\"/></g><path d=\"M35 24L43 18L52 14L49 21L46 29L50 37L62 40L64 51L62 60L65 70L55 71L56 83L53 96L47 88L38 82L30 76L20 72L13 67L19 59L21 49L19 40L25 33L29 27Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"37\" y=\"122\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIA</text></svg>"
+}
+]
+}

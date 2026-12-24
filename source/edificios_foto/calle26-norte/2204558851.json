@@ -1,0 +1,81 @@
+{
+"ancho": 77.8,
+"fondo": 53.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-8597.9,
+2647.8
+],
+"derecha": [
+0.98367,
+0.17997
+],
+"fondo": [
+0.17997,
+-0.98367
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.05,
+"a1": 3.65,
+"y0": 14.75,
+"y1": 16.35,
+"p": 77.6,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 160\"><rect width=\"260\" height=\"160\" fill=\"#f4f4f2\"/><rect x=\"2\" y=\"2\" width=\"256\" height=\"156\" fill=\"none\" stroke=\"#c9cccd\" stroke-width=\"3\"/><path d=\"M22 24H82L70 48H34Z\" fill=\"#e9a23b\"/><path d=\"M82 24L92 40L58 84L40 76L66 46Z\" fill=\"#26323a\"/><path d=\"M46 70L88 82L92 98L50 88Z\" fill=\"#3f7f8c\"/><path d=\"M92 86L88 108L42 138L34 122L70 98Z\" fill=\"#26323a\"/><text x=\"108\" y=\"46\" font-family=\"Arial\" font-size=\"18\" fill=\"#26323a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Grupo</text><text x=\"104\" y=\"108\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"68\" fill=\"#26323a\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">ZFB</text><text x=\"108\" y=\"132\" font-family=\"Arial\" font-size=\"16\" fill=\"#26323a\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Zona Franca Bogotá</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.75,
+"a1": 4.85,
+"y0": 12.15,
+"y1": 13.75,
+"p": 77.6,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 160\"><rect width=\"410\" height=\"160\" fill=\"#b9bdc0\"/><rect x=\"2\" y=\"2\" width=\"406\" height=\"156\" fill=\"none\" stroke=\"#969ca0\" stroke-width=\"3\"/><text x=\"32\" y=\"88\" font-family=\"Arial\" font-weight=\"700\" font-size=\"40\" fill=\"#34414f\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">DINAMART</text><path d=\"M34 104H282\" stroke=\"#34414f\" stroke-width=\"4\"/><path d=\"M334 26L296 82L332 78L306 132L384 66L342 70Z\" fill=\"#f1f3f4\" stroke=\"#34414f\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 21.0,
+"a1": 28.6,
+"y0": 14.75,
+"y1": 16.7,
+"p": 77.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 195\"><g fill=\"none\" stroke-linejoin=\"round\"><g stroke=\"#59626b\" stroke-width=\"30\"><path d=\"M214 28H92Q70 28 64 50L52 92Q46 116 72 116H190\"/><path d=\"M250 18L222 126\"/><path d=\"M278 126L308 48Q316 28 338 28H440L414 126M296 84H424\"/><path d=\"M632 28H520Q498 28 492 50L480 92Q474 116 500 116H608\"/></g><g stroke=\"#a9b0b6\" stroke-width=\"18\"><path d=\"M214 28H92Q70 28 64 50L52 92Q46 116 72 116H190\"/><path d=\"M250 18L222 126\"/><path d=\"M278 126L308 48Q316 28 338 28H440L414 126M296 84H424\"/><path d=\"M632 28H520Q498 28 492 50L480 92Q474 116 500 116H608\"/></g></g><path d=\"M150 138Q340 212 560 158Q660 132 706 78Q650 120 548 138Q350 172 150 138Z\" fill=\"#7c858e\"/><path d=\"M646 92L736 70L712 112L696 94Z\" fill=\"#7c858e\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 11.0,
+"a1": 41.5,
+"y0": 13.3,
+"y1": 14.4,
+"p": 77.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 3050 110\"><text x=\"15\" y=\"85\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"84\" fill=\"#2b3f78\" textLength=\"3020\" lengthAdjust=\"spacingAndGlyphs\">CORPORACION DE LA INDUSTRIA AERONAUTICA COLOMBIANA SA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 76.08,
+"a1": 77.42,
+"y0": 11.7,
+"y1": 12.5,
+"p": 0.2,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 80\"><rect width=\"134\" height=\"80\" fill=\"#f2f2f0\"/><rect x=\"1\" y=\"1\" width=\"132\" height=\"78\" fill=\"none\" stroke=\"#c5c8c9\" stroke-width=\"2\"/><path d=\"M12 18H36L62 34L88 18H122V26H92L72 40L92 54H122V62H88L62 46L36 62H12L50 40Z\" fill=\"#3a3f45\"/><path d=\"M12 40H42\" stroke=\"#c79a3a\" stroke-width=\"5\"/></svg>"
+}
+]
+}

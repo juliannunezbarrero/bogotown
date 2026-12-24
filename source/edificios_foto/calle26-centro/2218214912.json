@@ -1,0 +1,44 @@
+{
+"ancho": 99.4,
+"fondo": 126.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-146.78,
+6508.2
+],
+"derecha": [
+-0.97678,
+-0.21424
+],
+"fondo": [
+-0.21424,
+0.97678
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 53.0,
+"a1": 62.2,
+"y0": 10.7,
+"y1": 12.9,
+"p": -0.17,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 220\"><rect width=\"920\" height=\"220\" fill=\"#f0f0ee\"/><rect x=\"260\" width=\"660\" height=\"220\" fill=\"#c63a35\"/><path d=\"M105 38H155V72Q155 94 130 104Q105 94 105 72Z\" fill=\"#c0262c\"/><path d=\"M112 45H148V71Q148 88 130 96Q112 88 112 71Z\" fill=\"#f2c230\"/><path d=\"M130 52L135 62L146 58L138 71L142 82L130 77L118 82L122 71L114 58L125 62Z\" fill=\"#2b2b2b\"/><text x=\"130\" y=\"160\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#c0262c\" text-anchor=\"middle\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text><text x=\"590\" y=\"143\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"92\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"590\" lengthAdjust=\"spacingAndGlyphs\">SUPERCADE CAD</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.4,
+"a1": 35.7,
+"y0": 7.0,
+"y1": 9.0,
+"p": -0.17,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 200\"><rect width=\"330\" height=\"200\" fill=\"#efe02a\"/><rect x=\"4\" y=\"4\" width=\"322\" height=\"192\" fill=\"none\" stroke=\"#b9ac1e\" stroke-width=\"3\"/><text x=\"165\" y=\"66\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"60\" fill=\"#17170f\" text-anchor=\"middle\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><circle cx=\"52\" cy=\"112\" r=\"15\" fill=\"#a9b52c\"/><path d=\"M78 104H290M78 122H250\" stroke=\"#b3a93a\" stroke-width=\"8\"/><path d=\"M22 168H148M182 168H308\" stroke=\"#17170f\" stroke-width=\"24\" stroke-dasharray=\"13 5\"/><path d=\"M158 168H172\" stroke=\"#17170f\" stroke-width=\"6\"/></svg>"
+}
+]
+}

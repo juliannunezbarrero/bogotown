@@ -1,0 +1,105 @@
+{
+"ancho": 49.0,
+"fondo": 119.9,
+"pisos": 3,
+"marco": {
+"origen": [
+618.25,
+752.09
+],
+"derecha": [
+-0.01376,
+0.99991
+],
+"fondo": [
+0.99991,
+0.01376
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 10.9,
+"y0": 2.88,
+"y1": 3.68,
+"p": 3.57,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 80\"><g fill=\"#94714c\"><rect x=\"4\" y=\"5\" width=\"35\" height=\"35\"/><rect x=\"43\" y=\"5\" width=\"35\" height=\"35\"/><rect x=\"4\" y=\"44\" width=\"35\" height=\"35\"/><rect x=\"43\" y=\"44\" width=\"35\" height=\"35\"/></g><g fill=\"#d3b189\"><rect x=\"2\" y=\"2\" width=\"35\" height=\"35\"/><rect x=\"41\" y=\"2\" width=\"35\" height=\"35\"/><rect x=\"2\" y=\"41\" width=\"35\" height=\"35\"/><rect x=\"41\" y=\"41\" width=\"35\" height=\"35\"/></g><g font-family=\"Georgia, serif\" font-size=\"74\"><text x=\"94\" y=\"70\" textLength=\"296\" lengthAdjust=\"spacing\" fill=\"#8f6a45\" stroke=\"#8f6a45\" stroke-width=\"1.5\">fratessi</text><text x=\"92\" y=\"68\" textLength=\"296\" lengthAdjust=\"spacing\" fill=\"#c99c6c\" stroke=\"#c99c6c\" stroke-width=\"1.5\">fratessi</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.7,
+"a1": 17.9,
+"y0": 2.85,
+"y1": 3.7,
+"p": 1.72,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 85\"><text x=\"8\" y=\"68\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" textLength=\"404\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#17583a\">thermomix</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.4,
+"a1": 23.0,
+"y0": 2.63,
+"y1": 3.12,
+"p": 1.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 49\"><rect width=\"360\" height=\"49\" fill=\"#1d1c20\"/><text x=\"8\" y=\"33\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"23\" textLength=\"118\" lengthAdjust=\"spacing\" fill=\"#e8e8e8\">VIAJES</text><text x=\"140\" y=\"33\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"37\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\" stroke=\"#f2f2f2\" stroke-width=\"0.8\">El Corte Inglés</text><text x=\"282\" y=\"46\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"8\" textLength=\"62\" lengthAdjust=\"spacing\" fill=\"#c8c8c8\">COLOMBIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.6,
+"a1": 30.6,
+"y0": 2.95,
+"y1": 3.7,
+"p": 0.67,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 75\"><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"72\"><text x=\"13\" y=\"53\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#46474c\" stroke=\"#46474c\" stroke-width=\"5\" stroke-linejoin=\"round\">primia</text><text x=\"10\" y=\"50\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d9dade\" stroke=\"#d9dade\" stroke-width=\"1\">primia</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.3,
+"a1": 37.0,
+"y0": 3.1,
+"y1": 3.8,
+"p": -0.03,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 70\"><rect width=\"470\" height=\"70\" fill=\"#cdbf8f\"/><circle cx=\"14\" cy=\"35\" r=\"8\" fill=\"#6b5836\"/><circle cx=\"14\" cy=\"35\" r=\"4\" fill=\"#8f7a4e\"/><circle cx=\"456\" cy=\"35\" r=\"8\" fill=\"#6b5836\"/><circle cx=\"456\" cy=\"35\" r=\"4\" fill=\"#8f7a4e\"/><text x=\"42\" y=\"53\" font-family=\"Georgia, Times New Roman, serif\" font-size=\"52\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#55472d\">BORREGO &amp; CO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.85,
+"a1": 33.9,
+"y0": 1.95,
+"y1": 2.6,
+"p": 0.31,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 65\"><rect width=\"205\" height=\"65\" fill=\"#b8302e\"/><text x=\"8\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"30\" textLength=\"189\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">DESCUENTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.0,
+"a1": 36.2,
+"y0": 2.35,
+"y1": 2.6,
+"p": 0.31,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 25\"><rect width=\"120\" height=\"25\" fill=\"#3a2526\"/><path d=\"M14 21C8 16 4 13 4 8.500C4 3 11 2 14 7C17 2 24 3 24 8.500C24 13 20 16 14 21Z\" fill=\"#d8525a\"/><text x=\"31\" y=\"18\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"16\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8525a\">REGALOS</text></svg>"
+}
+]
+}

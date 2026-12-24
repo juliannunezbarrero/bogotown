@@ -1,0 +1,100 @@
+{
+"ancho": 14.5,
+"fondo": 25.1,
+"pisos": 2,
+"marco": {
+"origen": [
+24.79,
+-1867.9
+],
+"derecha": [
+-0.02,
+0.9998
+],
+"fondo": [
+0.9998,
+0.02
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 14.0,
+"y0": 3.75,
+"y1": 4.35,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 60\"><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"58\"><text x=\"7\" y=\"57\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6f7378\">CAFÉ DEL EJE</text><text x=\"4\" y=\"55\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f5f6\">CAFÉ DEL EJE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 14.3,
+"y0": 2.25,
+"y1": 2.95,
+"p": -1.48,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><circle cx=\"35\" cy=\"35\" r=\"35\" fill=\"#18191b\"/><circle cx=\"35\" cy=\"35\" r=\"31\" fill=\"#f4f4f2\"/><g fill=\"#18191b\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"35\" y=\"27\" font-size=\"15\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ</text><text x=\"35\" y=\"42\" font-size=\"16\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">DEL EJE</text></g><ellipse cx=\"35\" cy=\"53\" rx=\"9\" ry=\"6\" fill=\"#18191b\"/><path d=\"M27 54Q32 49 35 53T43 52\" fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"1.6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 5.15,
+"y0": 2.14,
+"y1": 2.38,
+"p": -1.24,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 485 24\"><rect width=\"485\" height=\"24\" fill=\"#22427f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.6\"><circle cx=\"19\" cy=\"8\" r=\"4\"/><circle cx=\"15\" cy=\"15\" r=\"4\"/><circle cx=\"23\" cy=\"15\" r=\"4\"/></g><text x=\"125\" y=\"17\" font-family=\"Verdana, Arial\" font-size=\"15\" fill=\"#ffffff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">Frutas, Smoothies, Sandwiches, Café</text></svg>"
+},
+{
+"cara": "der",
+"a0": 8.0,
+"a1": 9.3,
+"y0": 0.45,
+"y1": 2.2,
+"p": 14.14,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 175\"><rect width=\"130\" height=\"175\" fill=\"#2a201d\"/><rect x=\"2\" y=\"2\" width=\"126\" height=\"171\" fill=\"none\" stroke=\"#15100e\" stroke-width=\"4\"/><text x=\"65\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#f3e6cf\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ DEL EJE</text><g fill=\"#d8c6a8\"><rect x=\"14\" y=\"42\" width=\"42\" height=\"3\"/><rect x=\"14\" y=\"50\" width=\"36\" height=\"3\"/><rect x=\"14\" y=\"58\" width=\"40\" height=\"3\"/><rect x=\"14\" y=\"66\" width=\"32\" height=\"3\"/></g><ellipse cx=\"91\" cy=\"66\" rx=\"27\" ry=\"23\" fill=\"#efe6d6\"/><ellipse cx=\"91\" cy=\"65\" rx=\"20\" ry=\"16\" fill=\"#b9793f\"/><path d=\"M80 66Q86 54 91 64Q97 54 102 65Q97 75 91 77Q84 74 80 66Z\" fill=\"#f1dcb8\"/><circle cx=\"30\" cy=\"102\" r=\"17\" fill=\"#8d2f28\"/><circle cx=\"30\" cy=\"102\" r=\"10\" fill=\"#d9a25a\"/><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\"><text x=\"84\" y=\"109\" font-size=\"21\">El</text><text x=\"74\" y=\"131\" font-size=\"25\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">mejor Café</text></g><rect x=\"6\" y=\"145\" width=\"118\" height=\"20\" fill=\"#8d2f28\"/><text x=\"65\" y=\"159\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">EL MEJOR CAFÉ</text></svg>"
+},
+{
+"y0": 1.18,
+"y1": 1.43,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 30\"><path d=\"M1 7V1H79V7M1 23V29H79V23\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"1.5\"/><text x=\"40\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f2f2f2\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">massé</text></svg>",
+"perfil": [
+[
+3.17,
+0.68
+],
+[
+3.83,
+0.68
+]
+]
+},
+{
+"y0": 1.2,
+"y1": 1.46,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 40\"><text x=\"37\" y=\"28\" text-anchor=\"middle\" transform=\"rotate(-5 37 20)\" font-family=\"Brush Script MT, Georgia\" font-weight=\"bold\" font-style=\"italic\" font-size=\"30\" fill=\"#f5f5f5\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Popsy</text></svg>",
+"perfil": [
+[
+5.98,
+0.765
+],
+[
+6.45,
+0.765
+]
+]
+}
+]
+}

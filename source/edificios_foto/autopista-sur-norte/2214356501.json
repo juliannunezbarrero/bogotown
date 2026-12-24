@@ -1,0 +1,48 @@
+{
+"ancho": 13.4,
+"fondo": 32.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-2724.2,
+-6496.6
+],
+"derecha": [
+0.24988,
+0.96828
+],
+"fondo": [
+0.96828,
+-0.24988
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 11.65,
+"y0": 3.6,
+"y1": 5.1,
+"p": -0.14,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 945 150\"><rect width=\"945\" height=\"150\" fill=\"#e4e4e8\"/><path d=\"M131 40L170 70L156 81L131 81Z\" fill=\"#263f8f\"/><path d=\"M209 40L209 81L186 81L170 70Z\" fill=\"#f3bf4b\"/><path d=\"M209 40L170 70L131 98L131 81L156 66L188 42Z\" fill=\"#f3bf4b\"/><path d=\"M131 40L170 70L150 84L131 72Z\" fill=\"#263f8f\"/><path d=\"M131 84L150 84L170 70L182 79L131 117Z\" fill=\"#e98250\"/><path d=\"M170 88L188 75L209 84L209 117Z\" fill=\"#5b9bd8\"/><path d=\"M170 88L209 98L209 117Z\" fill=\"#263f8f\"/><text x=\"219\" y=\"105\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"75\" fill=\"#263f8f\" stroke=\"#263f8f\" stroke-width=\"2\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">MASSY</text><rect x=\"476\" y=\"42\" width=\"1.5\" height=\"70\" fill=\"#d9b9a8\"/><text x=\"499\" y=\"105\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"75\" fill=\"#e98250\" stroke=\"#e98250\" stroke-width=\"2\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">MOTORS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.1,
+"a1": 13.38,
+"y0": 3.6,
+"y1": 5.1,
+"p": -0.04,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 150\"><rect width=\"128\" height=\"150\" fill=\"#24429a\"/><rect y=\"68\" width=\"128\" height=\"82\" fill=\"#e98250\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"64\" y=\"31\" font-size=\"20\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">VEHÍCULOS</text><text x=\"64\" y=\"56\" font-size=\"20\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text><text x=\"64\" y=\"103\" font-size=\"16\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Pruébalo antes</text><text x=\"64\" y=\"127\" font-size=\"16\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">de comprarlo</text></g></svg>"
+}
+]
+}

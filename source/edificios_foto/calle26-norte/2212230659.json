@@ -1,0 +1,45 @@
+{
+"ancho": 153.7,
+"fondo": 121.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-4206.32,
+4572.75
+],
+"derecha": [
+0.86193,
+0.50702
+],
+"fondo": [
+0.50702,
+-0.86193
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 15.0,
+"y0": 7.3,
+"y1": 8.9,
+"p": 26.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 160\"><text x=\"15\" y=\"134\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"150\" fill=\"#33353a\" textLength=\"770\" lengthAdjust=\"spacingAndGlyphs\">EL TIEMPO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 38.0,
+"a1": 50.0,
+"y0": 7.0,
+"y1": 8.9,
+"p": 20.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 190\"><text x=\"20\" y=\"160\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"180\" fill=\"#33353a\" textLength=\"1160\" lengthAdjust=\"spacingAndGlyphs\">EL TIEMPO</text></svg>"
+}
+]
+}

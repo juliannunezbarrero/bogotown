@@ -1,0 +1,116 @@
+{
+"ancho": 70.8,
+"fondo": 29.0,
+"pisos": 6,
+"marco": {
+"origen": [
+1049.4,
+-3737.1
+],
+"derecha": [
+-0.47926,
+-0.87767
+],
+"fondo": [
+-0.87767,
+0.47926
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 8.8,
+"y0": 3.85,
+"y1": 4.8,
+"p": 1.66,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 95\"><rect width=\"620\" height=\"95\" fill=\"#25211f\"/><path d=\"M75 12L88 34.500 75 57 62 34.500zM62 34.500M75 57L62 79.500H36L49 57zM75 57H101L114 79.500H88z\" fill=\"#d8232a\"/><g fill=\"#f2f2f2\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\"><text x=\"132\" y=\"44\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">MITSUBISHI</text><text x=\"132\" y=\"79\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">MOTORS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 17.4,
+"y0": 3.85,
+"y1": 4.8,
+"p": 1.66,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 95\"><rect width=\"820\" height=\"95\" fill=\"#241d1b\"/><rect y=\"86\" width=\"820\" height=\"9\" fill=\"#e9b92c\"/><g fill=\"#ffffff\"><path d=\"M247 27L286 17V27L247 37zM240 45L290 32V42L240 55zM244 63L283 53V63L244 73z\"/><text x=\"302\" y=\"64\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"52\" textLength=\"338\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18,
+"a1": 25.2,
+"y0": 3.85,
+"y1": 4.8,
+"p": 1.66,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 95\"><rect width=\"720\" height=\"95\" fill=\"#2f2a28\"/><g fill=\"none\" stroke=\"#e4e6e8\"><ellipse cx=\"92\" cy=\"47\" rx=\"55\" ry=\"30\" stroke-width=\"5\"/><path d=\"M81 24Q77 48 60 67M124 27Q107 46 103 70\" stroke-width=\"10\"/><path d=\"M72 52Q92 51 113 42\" stroke-width=\"8\"/></g><g fill=\"#e4e6e8\"><text x=\"172\" y=\"63\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"44\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text><text x=\"455\" y=\"61\" font-family=\"Arial\" font-weight=\"700\" font-size=\"38\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">Automotor.co</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 28,
+"a1": 49.6,
+"y0": 3.65,
+"y1": 4.85,
+"p": 1.66,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2160 120\"><rect width=\"2160\" height=\"120\" fill=\"#14244f\"/><circle cx=\"688\" cy=\"60\" r=\"46\" fill=\"#cbd3e2\"/><path d=\"M679 30H699V50H721V70H699V91H679V70H657V50H679z\" fill=\"#14244f\"/><path d=\"M704 14Q738 26 736 62 732 92 704 106 724 88 724 60 724 32 704 14z\" fill=\"#7f91b8\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-size=\"46\"><text x=\"755\" y=\"53\" font-weight=\"700\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\">Imágenes Diagnósticas</text><text x=\"755\" y=\"101\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">del</text><text x=\"825\" y=\"101\" font-weight=\"700\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Country</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 52.8,
+"a1": 65.9,
+"y0": 3.75,
+"y1": 4.72,
+"p": 1.54,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1310 97\"><rect width=\"1310\" height=\"97\" fill=\"#14286f\"/><rect x=\"710\" width=\"62\" height=\"97\" fill=\"#e03a35\"/><rect x=\"1268\" width=\"42\" height=\"97\" fill=\"#2456b8\"/><g fill=\"#ffffff\"><text x=\"62\" y=\"66\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"54\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">Centro de Diagnóstico</text><text x=\"862\" y=\"71\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"62\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">COLMÉDICA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 49.8,
+"a1": 57,
+"y0": 0.4,
+"y1": 3.6,
+"p": 1.6,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 320\"><rect width=\"720\" height=\"320\" fill=\"#f1f3f7\"/><path d=\"M60 0H540L570 32 540 64 570 96 540 128 600 192 630 160 600 128 630 96 600 64 630 32 600 0H720V320H0V256L120 128 90 96 60 128 30 96 60 64 30 32z\" fill=\"#1b3a9c\"/><path d=\"M120 0l30 32-30 32-30-32zM300 0l30 32-30 32-30-32zM480 64l30 32-30 32-30-32zM210 96l30 32-30 32-30-32zM660 0l30 32-30 32-30-32zM390 160l30 32-30 32-30-32zM120 192l30 32-30 32-30-32zM540 192l30 32-30 32-30-32zM270 224l30 32-30 32-30-32zM660 192l30 32-30 32-30-32z\" fill=\"#7d90cf\"/><path d=\"M180 64l30 32-30 32-30-32zM240 64l30 32-30 32-30-32zM150 96l30 32-30 32-30-32zM360 64l30 32-30 32-30-32zM330 96l30 32-30 32-30-32zM450 160l30 32-30 32-30-32zM210 224l30 32-30 32-30-32zM480 192l30 32-30 32-30-32zM630 224l30 32-30 32-30-32z\" fill=\"#aab9dc\"/><path d=\"M420 0l30 32-30 32-30-32zM300 128l30 32-30 32-30-32zM60 192l30 32-30 32-30-32zM180 256l30 32-30 32-30-32zM420 256l30 32-30 32-30-32zM660 64l30 32-30 32-30-32z\" fill=\"#2d5fc4\"/><path d=\"M360 0l30 32-30 32-30-32z\" fill=\"#f1f3f7\"/><path d=\"M-240 0l300 320M-180 0l300 320M-120 0l300 320M-60 0l300 320M0 0l300 320M60 0l300 320M120 0l300 320M180 0l300 320M240 0l300 320M300 0l300 320M360 0l300 320M420 0l300 320M480 0l300 320M540 0l300 320M600 0l300 320M660 0l300 320M60 0l-300 320M120 0l-300 320M180 0l-300 320M240 0l-300 320M300 0l-300 320M360 0l-300 320M420 0l-300 320M480 0l-300 320M540 0l-300 320M600 0l-300 320M660 0l-300 320M720 0l-300 320M780 0l-300 320M840 0l-300 320M900 0l-300 320M960 0l-300 320\" fill=\"none\" stroke=\"#f1f3f7\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 3.1,
+"a1": 6.7,
+"y0": 3.7,
+"y1": 4.75,
+"p": 67.02,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 105\"><rect width=\"360\" height=\"105\" fill=\"#14286f\"/><rect x=\"322\" width=\"38\" height=\"105\" fill=\"#e03a35\"/><g fill=\"#ffffff\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"40\"><text x=\"72\" y=\"46\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Centro de</text><text x=\"72\" y=\"88\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">Diagnóstico</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.95,
+"a1": 11.15,
+"y0": 3.65,
+"y1": 4.85,
+"p": 67.35,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 120\"><g fill=\"#1c43b8\"><path d=\"M112 24Q132 34 146 30 142 12 158 4 172 0 180 12L192 18 180 22Q180 38 170 46 188 44 204 34 198 58 172 64 146 68 130 54 142 54 148 50 124 46 112 24z\"/><text x=\"6\" y=\"113\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"52\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">COLMÉDICA</text></g></svg>"
+}
+]
+}

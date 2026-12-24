@@ -1,0 +1,53 @@
+{
+ "predio": "Conjunto Residencial Navarra",
+ "fuente": "Lindero de OpenStreetMap (ODbL) 428996740; cierre visto en fotos de calle de la Carrera 64 y la Carrera 66 (mar-2025): murete de concreto con reja y seto alto",
+ "dentro": [
+  -3530,
+  5530
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#23282a",
+   "zocalo": "#a9a498",
+   "altoZocalo": 0.65,
+   "seto": {
+    "alto": 2.0,
+    "fondo": 0.6
+   },
+   "puntos": [
+    [
+     -3458.7,
+     5516.6
+    ],
+    [
+     -3501.4,
+     5591.7
+    ],
+    [
+     -3615.4,
+     5544.4
+    ],
+    [
+     -3547.6,
+     5464.3
+    ],
+    [
+     -3458.7,
+     5516.6
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Carrera 64",
+   "x": -3477.5,
+   "z": 5549.7,
+   "ancho": 7,
+   "tipo": "talanquera",
+   "caseta": true
+  }
+ ]
+}

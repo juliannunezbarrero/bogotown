@@ -1,0 +1,51 @@
+{
+"ancho": 14.1,
+"fondo": 25.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-921.89,
+5996.24
+],
+"derecha": [
+0.98373,
+-0.17964
+],
+"fondo": [
+-0.17964,
+-0.98373
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0,
+"a1": 14.1,
+"y0": 0.05,
+"y1": 2.35,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1410 230\"><rect width=\"1410\" height=\"230\" fill=\"#3f8a4c\"/><path d=\"M0 0H200L150 90L60 60L0 120Z\" fill=\"#2f6b3a\"/><path d=\"M170 0H460L420 80L260 110Z\" fill=\"#5fb3b0\"/><path d=\"M440 0H760L700 90L560 60Z\" fill=\"#e58a4a\"/><path d=\"M740 0L620 110L800 90L960 0Z\" fill=\"#d8483f\"/><path d=\"M860 0L720 120L900 100L1080 0Z\" fill=\"#3f6fc4\"/><path d=\"M1000 0L840 130L1060 110L1200 0Z\" fill=\"#e9a9b0\"/><path d=\"M1120 0H1410V150L1020 140Z\" fill=\"#e8a03a\"/><path d=\"M1040 230L1100 120L1240 150L1410 90V230Z\" fill=\"#6a9a3c\"/><path d=\"M200 230Q300 90 440 150T700 140T1040 230Z\" fill=\"#3d86b0\"/><path d=\"M0 230Q80 150 190 200T420 205T760 210T1100 230Z\" fill=\"#79b84a\"/><path d=\"M30 215Q0 120 50 60Q95 25 130 70Q155 130 130 215Z\" fill=\"#6b2340\"/><ellipse cx=\"92\" cy=\"92\" rx=\"25\" ry=\"33\" fill=\"#e2a884\"/><path d=\"M55 230Q60 145 95 140Q150 150 155 230Z\" fill=\"#8a4fa0\"/><path d=\"M80 90h8M100 90h8M86 108q8 6 15 0\" stroke=\"#3a1a2a\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#f2c93c\"><circle cx=\"560\" cy=\"42\" r=\"24\"/><circle cx=\"225\" cy=\"38\" r=\"14\"/><circle cx=\"1240\" cy=\"60\" r=\"22\"/></g><g stroke=\"#f2c93c\" stroke-width=\"6\"><path d=\"M560 4V80M522 42H598M533 15L587 69M587 15L533 69\"/></g><g fill=\"#8fd0d8\" stroke=\"#27566f\" stroke-width=\"4\"><circle cx=\"345\" cy=\"165\" r=\"32\"/><circle cx=\"550\" cy=\"165\" r=\"26\"/><path d=\"M750 205L775 150H800L825 205Z\"/></g><rect x=\"850\" y=\"178\" width=\"110\" height=\"44\" fill=\"#e9d36a\" stroke=\"#4b4a7a\" stroke-width=\"7\"/><g fill=\"#2c6a35\"><path d=\"M170 220Q160 150 200 130Q215 180 170 220ZM460 225Q440 160 485 145Q500 195 460 225ZM1130 225Q1110 140 1160 120Q1180 180 1130 225ZM1300 225Q1280 150 1330 130Q1350 190 1300 225Z\"/></g><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"182\" fill=\"#232055\" stroke=\"#8d83c9\" stroke-width=\"4\"><text x=\"190\" y=\"186\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">U</text><text x=\"375\" y=\"186\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"600\" y=\"186\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"810\" y=\"186\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">L</text></g></svg>"
+},
+{
+"y0": 0.05,
+"y1": 2.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2480 230\"><rect width=\"2480\" height=\"230\" fill=\"#b9cfd2\"/><path d=\"M0 0H330L240 120L300 230H0Z\" fill=\"#5b9a55\"/><path d=\"M250 0H560L470 110L540 230H290L230 120Z\" fill=\"#5b8fc8\"/><path d=\"M560 0H860L760 130L820 230H540L480 110Z\" fill=\"#e3b7a5\"/><path d=\"M880 0H1180L1100 100L1200 230H820L770 130Z\" fill=\"#88c4c9\"/><path d=\"M1220 0H1500L1420 120L1480 230H1200L1120 100Z\" fill=\"#d9d4c4\"/><path d=\"M1540 0H1850L1760 110L1840 230H1490L1430 120Z\" fill=\"#6fb0d6\"/><path d=\"M1880 0H2200L2100 120L2180 230H1850L1780 110Z\" fill=\"#e2a49b\"/><path d=\"M2220 0H2480V230H2190L2120 120Z\" fill=\"#79b8a8\"/><g fill=\"none\" stroke-width=\"22\" stroke-linecap=\"round\"><path d=\"M40 190Q180 20 330 130T620 80\" stroke=\"#e6b93a\"/><path d=\"M520 200Q680 60 820 150T1120 90\" stroke=\"#cf5148\"/><path d=\"M1050 190Q1200 40 1360 150T1660 70\" stroke=\"#4461ae\"/><path d=\"M1600 200Q1780 60 1930 150T2300 70\" stroke=\"#e08a3c\"/></g><g fill=\"#7a4a9a\"><circle cx=\"420\" cy=\"70\" r=\"34\"/><circle cx=\"980\" cy=\"170\" r=\"36\"/><circle cx=\"2060\" cy=\"60\" r=\"30\"/></g><g fill=\"#f0c63e\"><ellipse cx=\"1450\" cy=\"110\" rx=\"32\" ry=\"70\"/><circle cx=\"700\" cy=\"55\" r=\"26\"/><circle cx=\"2350\" cy=\"150\" r=\"32\"/></g><g fill=\"#2f7043\"><path d=\"M130 225Q100 120 170 80Q200 160 130 225ZM860 225Q830 130 900 100Q930 170 860 225ZM1720 225Q1690 130 1760 100Q1790 170 1720 225ZM2230 225Q2200 130 2270 100Q2300 170 2230 225Z\"/></g></svg>",
+"perfil": [
+[
+11.7,
+0.2992
+],
+[
+11.792,
+1.3243
+],
+[
+11.792,
+24.9008
+]
+]
+}
+]
+}

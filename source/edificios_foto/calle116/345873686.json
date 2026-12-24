@@ -1,0 +1,59 @@
+{
+"ancho": 15.0,
+"fondo": 27.9,
+"pisos": 6,
+"marco": {
+"origen": [
+-3170.8,
+-1069.8
+],
+"derecha": [
+-0.75394,
+0.65694
+],
+"fondo": [
+0.65694,
+0.75394
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 14.9,
+"y0": 3.72,
+"y1": 4.42,
+"p": -0.44,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 575 70\"><rect width=\"575\" height=\"70\" fill=\"#d5dbe0\"/><path d=\"M0 0H292L270 48H0Z\" fill=\"#3fa648\"/><path d=\"M0 48H270L260 70H0Z\" fill=\"#e4ebe4\"/><path d=\"M270 48H575V70H260Z\" fill=\"#2f86c9\"/><path d=\"M292 0H299L267 70H260Z\" fill=\"#ffffff\"/><text x=\"82\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"44\" fill=\"#ffffff\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">ORTHO</text><text x=\"308\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"44\" fill=\"#20262e\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">MEDIC</text></svg>"
+},
+{
+"cara": "der",
+"a0": -0.38,
+"a1": 5.15,
+"y0": 3.72,
+"y1": 4.42,
+"p": 14.95,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 553 70\"><rect width=\"553\" height=\"70\" fill=\"#d5dbe0\"/><path d=\"M0 0H282L260 48H0Z\" fill=\"#3fa648\"/><path d=\"M0 48H260L250 70H0Z\" fill=\"#e4ebe4\"/><path d=\"M260 48H553V70H250Z\" fill=\"#2f86c9\"/><path d=\"M282 0H289L257 70H250Z\" fill=\"#ffffff\"/><text x=\"76\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"44\" fill=\"#ffffff\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">ORTHO</text><text x=\"298\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"44\" fill=\"#20262e\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">MEDIC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.1,
+"y0": 2.85,
+"y1": 3.3,
+"p": 0.5,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 45\"><rect width=\"310\" height=\"45\" fill=\"#d8d9dc\"/><rect x=\"10\" y=\"9\" width=\"40\" height=\"27\" fill=\"#333a55\"/><text x=\"180\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#333a55\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Servicios</text><text x=\"180\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#333a55\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Ortopédicos</text></svg>"
+}
+]
+}

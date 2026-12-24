@@ -1,0 +1,81 @@
+{
+"ancho": 16.2,
+"fondo": 21.7,
+"pisos": 6,
+"marco": {
+"origen": [
+-115.4,
+-2499.1
+],
+"derecha": [
+-0.40398,
+-0.91477
+],
+"fondo": [
+-0.91477,
+0.40398
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 10.9,
+"y0": 5.55,
+"y1": 5.98,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 43\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\"><text x=\"7\" y=\"37\" textLength=\"578\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3d47\">UNIDAD MEDICA GUADALIMAR</text><text x=\"4\" y=\"35\" textLength=\"578\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#666d7c\">UNIDAD MEDICA GUADALIMAR</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 2.05,
+"y0": 2.7,
+"y1": 3.2,
+"p": 3.42,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 50\"><rect width=\"190\" height=\"50\" fill=\"#d98a35\"/><rect y=\"45\" width=\"190\" height=\"5\" fill=\"#b9651f\"/><text x=\"12\" y=\"15\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#ffffff\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">LAS</text><text x=\"10\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#ffffff\" stroke=\"#7a3512\" stroke-width=\"1\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">COMIDAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 5.95,
+"y0": 2.6,
+"y1": 3.3,
+"p": 3.42,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 70\"><rect width=\"155\" height=\"70\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#d8b04a\"><circle cx=\"25\" cy=\"27\" r=\"13\" stroke-width=\"4\"/><circle cx=\"25\" cy=\"46\" r=\"12\" stroke-width=\"3\"/><path d=\"M25 19V27L31 31\" stroke-width=\"2\"/></g><path d=\"M19 9H31L34 13L25 21L16 13Z\" fill=\"#f0d68a\"/><g font-family=\"Georgia, serif\" font-weight=\"700\" fill=\"#e2be5c\"><text x=\"46\" y=\"32\" font-size=\"25\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">TIEMPO</text><text x=\"126\" y=\"40\" font-size=\"31\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">&amp;</text><text x=\"50\" y=\"58\" font-size=\"25\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">JOYAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.5,
+"a1": 11.5,
+"y0": 2.67,
+"y1": 3.27,
+"p": 3.28,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 60\"><rect width=\"400\" height=\"60\" fill=\"#1e59ab\"/><path d=\"M22 7H38V22H53V38H38V53H22V38H7V22H22Z\" fill=\"#ffffff\"/><path d=\"M38 22H53V38H38V53H22V44Q36 40 38 22Z\" fill=\"#55b947\"/><text x=\"64\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#ffffff\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"232\" y=\"56\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#63c558\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">GUADALIMAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 8.5,
+"y0": 2.2,
+"y1": 2.52,
+"p": 3.4,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 32\"><rect width=\"150\" height=\"32\" fill=\"#1c1c1e\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.4\" stroke-linecap=\"butt\"><path d=\"M13 10Q21 10 28 7\"/><path d=\"M10 17.5Q21 17 31 12.5\"/><path d=\"M14 24.5Q22 24 29 20.5\"/></g><text x=\"38\" y=\"22\" font-family=\"Arial\" font-weight=\"700\" font-size=\"18\" fill=\"#ffffff\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+}
+]
+}

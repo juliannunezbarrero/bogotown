@@ -1,0 +1,65 @@
+{
+"ancho": 17.2,
+"fondo": 12.9,
+"pisos": 8,
+"marco": {
+"origen": [
+95.82,
+1826.34
+],
+"derecha": [
+-0.10606,
+0.99436
+],
+"fondo": [
+0.99436,
+0.10606
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.7,
+"y0": 0.05,
+"y1": 2.95,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 290'><rect width='330' height='290' fill='#1d479c'/><path d='M0 0H330V8H0ZM108 8V290M220 8V290' fill='#173a80' stroke='#173a80' stroke-width='2'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M185 50l18-28 8 30 14-32 8 30 16-30 6 32 18-34 8 34 18-26 12 32M190 62q50-14 120 2' stroke='#a9c3e6' stroke-width='4'/><path d='M190 92l10 38 12-30 10 30 14-34 6 32 16-30 8 32M186 140q40-10 84-4' stroke='#c9d43f' stroke-width='5'/><path d='M205 215l30-22-8 30 34-26-6 30 36-24-10 32M200 240q50-22 112-6l-18 14' stroke='#e6ecf4' stroke-width='6'/><path d='M130 200l14-24 8 28 16-30 6 30 18-26M40 236q60-16 130-4' stroke='#d3d94a' stroke-width='5'/><path d='M190 262l12-16 10 20 14-20 8 20 16-20' stroke='#3f9fb0' stroke-width='5'/></g><g font-family='Brush Script MT, Arial' font-weight='bold'><text x='30' y='62' font-size='50' fill='#1d479c' stroke='#f2f5f8' stroke-width='4' textLength='108' lengthAdjust='spacingAndGlyphs'>CAVE</text><text x='48' y='98' font-size='36' fill='#f2f5f8' textLength='76' lengthAdjust='spacingAndGlyphs'>MTC</text><text x='36' y='152' font-size='38' fill='#c3d5ee' textLength='130' lengthAdjust='spacingAndGlyphs'>SR SR</text><text x='42' y='222' font-size='48' fill='#d3d94a' textLength='92' lengthAdjust='spacingAndGlyphs'>DISK</text><text x='72' y='274' font-size='32' fill='#3fa06a' textLength='100' lengthAdjust='spacingAndGlyphs'>mken</text></g><path d='M218 246l48-8 6 52h-60z' fill='#b9b7ae'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.5,
+"y0": 0.1,
+"y1": 2.75,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 265'><rect width='130' height='265' fill='#1d479c'/><path d='M65 0V265' stroke='#173a80' stroke-width='2'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M20 28l12-12 8 18 14-18 6 18' stroke='#5f8fd0' stroke-width='4'/><path d='M16 100l6 46 18-40 4 42 20-38M14 158q26-10 54-4' stroke='#d3d94a' stroke-width='5'/><path d='M12 200l28-26-6 32 30-34-4 34 32-36-6 34 32-26M10 218q56-22 110-8' stroke='#e6ecf4' stroke-width='6'/></g><text x='46' y='250' font-family='Brush Script MT, Arial' font-weight='bold' font-size='36' fill='#d3d94a' textLength='74' lengthAdjust='spacingAndGlyphs'>mken</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 7.5,
+"y0": 3.12,
+"y1": 3.7,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 58'><rect width='150' height='58' fill='#cbbfa8'/><path d='M8 20L20 7l12 13h-5v12H13V20z' fill='#246a9b'/><g font-family='Arial Black, Arial' font-weight='bold' fill='#246a9b'><text x='76' y='17' font-size='17' textLength='32' lengthAdjust='spacingAndGlyphs'>SE</text><text x='42' y='36' font-size='19' textLength='100' lengthAdjust='spacingAndGlyphs'>VENDE</text><text x='6' y='54' font-size='17' textLength='138' lengthAdjust='spacingAndGlyphs'>315 624 7775</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.7,
+"a1": 2.6,
+"y0": 3.1,
+"y1": 3.72,
+"p": 16.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 62'><rect width='190' height='62' fill='#cbbfa8'/><rect x='3' y='5' width='44' height='52' fill='#e4e6dc'/><path d='M3 5H47V20H3ZM3 44H47V57H3Z' fill='#4b8064'/><path d='M10 32H40' stroke='#4b8064' stroke-width='6'/><path d='M56 21L67 8l11 13h-5v11H61V21z' fill='#246a9b'/><g font-family='Arial Black, Arial' font-weight='bold' fill='#246a9b'><text x='118' y='19' font-size='18' textLength='34' lengthAdjust='spacingAndGlyphs'>SE</text><text x='84' y='39' font-size='20' textLength='100' lengthAdjust='spacingAndGlyphs'>VENDE</text><text x='54' y='58' font-size='18' textLength='131' lengthAdjust='spacingAndGlyphs'>315 624 7775</text></g></svg>"
+}
+]
+}

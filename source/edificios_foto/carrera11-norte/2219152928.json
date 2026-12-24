@@ -1,0 +1,45 @@
+{
+"ancho": 40.2,
+"fondo": 22.1,
+"pisos": 12,
+"marco": {
+"origen": [
+594.74,
+-3215.74
+],
+"derecha": [
+-0.01923,
+-0.99982
+],
+"fondo": [
+-0.99982,
+0.01923
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 1.4,
+"y0": 2.95,
+"y1": 3.25,
+"p": 2.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 30\"><rect width=\"65\" height=\"30\" fill=\"#1f5b4c\"/><rect x=\"1.5\" y=\"1.5\" width=\"62\" height=\"27\" rx=\"1.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"32.5\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Calle</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.9,
+"a1": 3.55,
+"y0": 2.95,
+"y1": 3.25,
+"p": 0.53,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 30\"><rect width=\"65\" height=\"30\" fill=\"#1f5b4c\"/><rect x=\"1.5\" y=\"1.5\" width=\"62\" height=\"27\" rx=\"1.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"32.5\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Carrera</text></svg>"
+}
+]
+}

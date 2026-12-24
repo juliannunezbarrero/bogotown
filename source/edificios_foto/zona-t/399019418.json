@@ -1,0 +1,59 @@
+{
+"ancho": 33.2,
+"fondo": 34.7,
+"pisos": 3,
+"marco": {
+"origen": [
+589.0,
+1426.4
+],
+"derecha": [
+0.98639,
+0.1644
+],
+"fondo": [
+0.1644,
+-0.98639
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 20.05,
+"a1": 21.15,
+"y0": 2.78,
+"y1": 3.32,
+"p": 7.96,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 54\"><g fill=\"none\" stroke=\"#2b2620\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13C10 13 14 9 16 4V43C16 48 12 50 8 48\"/><path d=\"M37 5C28 5 25 15 25 27S28 50 37 50S48 39 48 27S45 5 37 5Z\"/><path d=\"M32 9V46\" stroke-width=\"2\"/><path d=\"M65 13C70 13 74 9 76 4V43C76 48 72 50 68 48\"/><path d=\"M95 26C87 22 86 5 95 5S103 22 95 26C84 30 84 50 95 50S106 30 95 26Z\"/><path d=\"M91 31V46\" stroke-width=\"2\"/></g><circle cx=\"57\" cy=\"28\" r=\"2.8\" fill=\"#2b2620\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.05,
+"a1": 15.65,
+"y0": 2.6,
+"y1": 3.4,
+"p": 7.96,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 80\"><path d=\"M14 8Q22 8 30 2Q38 8 46 8L57 18Q53 28 56 42Q58 62 49 72Q39 74 30 78Q21 74 11 72Q2 62 4 42Q7 28 3 18Z\" fill=\"#c9c1b0\" stroke=\"#8f8674\" stroke-width=\"2\"/><path d=\"M16 36H44V54Q43 65 30 70Q17 65 16 54Z\" fill=\"#d8d1c2\" stroke=\"#968d7b\" stroke-width=\"2\"/><path d=\"M22 31V22Q23 13 30 12Q37 13 38 22V31Z\" fill=\"#b8af9d\" stroke=\"#968d7b\" stroke-width=\"1.5\"/><path d=\"M25 21H35M25 25H35M30 37V68M17 51H43\" fill=\"none\" stroke=\"#968d7b\" stroke-width=\"1.5\"/><path d=\"M20 27Q9 25 10 37Q15 39 11 48Q9 58 16 64M40 27Q51 25 50 37Q45 39 49 48Q51 58 44 64\" fill=\"none\" stroke=\"#a69d8a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"y0": 2.1,
+"y1": 2.34,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M7.5 1H16.5L23 7.5V16.5L16.5 23H7.5L1 16.5V7.5Z\" fill=\"#4a2020\"/><path d=\"M8 2.4H16L21.6 8V16L16 21.6H8L2.4 16V8Z\" fill=\"none\" stroke=\"#d9cfc4\" stroke-width=\"0.6\"/><text x=\"12\" y=\"14.6\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">G4S</text><path d=\"M7 18H17\" stroke=\"#d9cfc4\" stroke-width=\"0.8\"/></svg>",
+"perfil": [
+[
+1.781,
+3.45
+],
+[
+2.019,
+3.45
+]
+]
+}
+]
+}

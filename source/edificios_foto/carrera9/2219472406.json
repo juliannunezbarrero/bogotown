@@ -1,0 +1,33 @@
+{
+"ancho": 6.3,
+"fondo": 17.3,
+"pisos": 2,
+"marco": {
+"origen": [
+865.5,
+-3179.0
+],
+"derecha": [
+0.42162,
+0.90677
+],
+"fondo": [
+0.90677,
+-0.42162
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.18,
+"a1": 5.03,
+"y0": 2.45,
+"y1": 2.94,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 49\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#4f8fc6\"/><stop offset=\"0.3\" stop-color=\"#a9cde6\"/><stop offset=\"1\" stop-color=\"#c3dcec\"/></linearGradient></defs><rect width=\"185\" height=\"49\" fill=\"url(#g)\"/><path d=\"M0 49V37C14 45 30 40 44 44L52 49Z\" fill=\"#2f6fb0\"/><g stroke=\"#2a5f9e\" stroke-width=\"1.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M13 20L7 27L11 31L14 28V43H29V28L33 31L36 26L29 20L24 18H18Z\" fill=\"#f4f8fb\"/><circle cx=\"21\" cy=\"12\" r=\"6.5\" fill=\"#f4f8fb\"/><path d=\"M14 9C15 3 27 3 28 9Z\" fill=\"#3b78b8\"/><path d=\"M18 18L21.500 23L24 18M21.500 23V42M17 30H19\" fill=\"none\"/><path d=\"M18.500 14Q21 16.500 23.500 14\" fill=\"none\"/></g><circle cx=\"19\" cy=\"11.500\" r=\"0.9\" fill=\"#234f86\"/><circle cx=\"23\" cy=\"11.500\" r=\"0.9\" fill=\"#234f86\"/><text x=\"42\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"33\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\">LAVASECO</text><text x=\"42\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"33\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c4202b\">LAVASECO</text></svg>"
+}
+]
+}

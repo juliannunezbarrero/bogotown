@@ -1,0 +1,34 @@
+{
+"ancho": 13.1,
+"fondo": 25.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-4024.4,
+-2023.4
+],
+"derecha": [
+-0.89443,
+0.44721
+],
+"fondo": [
+0.44721,
+0.89443
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 10.6,
+"y0": 6.85,
+"y1": 8.45,
+"p": -1.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 860 160\"><rect width=\"860\" height=\"160\" fill=\"#c4252d\"/><polygon points=\"51,10 109,10 150,51 150,109 109,150 51,150 10,109 10,51\" fill=\"#f0eeee\"/><polygon points=\"54,18 106,18 142,54 142,106 106,142 54,142 18,106 18,54\" fill=\"#c4252d\"/><polygon points=\"56,23 104,23 137,56 137,104 104,137 56,137 23,104 23,56\" fill=\"none\" stroke=\"#f0eeee\" stroke-width=\"4\"/><path d=\"M35 108V54L56 82L77 54V108\" fill=\"none\" stroke=\"#f0eeee\" stroke-width=\"10\" stroke-linejoin=\"miter\"/><path d=\"M125 66V62L117 54H98L89 63V99L98 108H116L125 99V83H107\" fill=\"none\" stroke=\"#f0eeee\" stroke-width=\"10\" stroke-linejoin=\"miter\"/><text x=\"200\" y=\"122\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"118\" font-weight=\"400\" fill=\"#f0eeee\" stroke=\"#f0eeee\" stroke-width=\"2\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">MG MOTOR</text></svg>"
+}
+]
+}

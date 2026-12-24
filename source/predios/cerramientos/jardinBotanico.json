@@ -1,0 +1,31 @@
+{
+ "predio": "Jardín Botánico de Bogotá José Celestino Mutis",
+ "fuente": "Trazado: OpenStreetMap, vías 24587421, 1030234309 y 1030234310 (ODbL), cotejado con la ortofoto distrital de 2025. Calle 63 y plazoleta: reja oscura de barrotes sobre bordillo (fotos de calle, mar-2025 y feb-2013). Supuestos: Carrera 70, vía de servicio del sur y lindero oriental, sin foto de la reja.",
+ "dentro": [-4263,3236],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Calle 63 y plazoleta de la portería",
+   "puntos": [[-4430.8,3130.8],[-4419.7,3124.4],[-4404.9,3113.2],[-4054,3126.8],[-3977.4,3130.4],[-3954.7,3171.2],[-3938,3203.9]],
+   "alto": 2.5,
+   "color": "#23282a",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.3
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Lindero oriental, vía de servicio y Carrera 70",
+   "puntos": [[-3938,3203.9],[-3978.2,3510.6],[-4537.6,3443],[-4477.3,3261.6],[-4446.7,3171.2],[-4430.8,3130.8]],
+   "alto": 2.5,
+   "color": "#59655f",
+   "colorPoste": "#39433e",
+   "altoZocalo": 0.25
+  }
+ ],
+ "porterias": [
+  {"nombre": "Principal", "x": -3954.7, "z": 3171.2, "ancho": 7, "hojas": "batientes", "color": "#23282a", "colorPilar": "#9c6249"},
+  {"nombre": "Vehicular de la Calle 63", "x": -3984, "z": 3130.1, "ancho": 5, "hojas": "batientes", "color": "#23282a", "colorPilar": "#9c6249", "abierta": false},
+  {"nombre": "Parqueadero", "x": -3941.2, "z": 3228.3, "ancho": 6, "color": "#39433e", "abierta": false},
+  {"nombre": "Servicio del vivero", "x": -4236, "z": 3479.4, "ancho": 6, "color": "#39433e", "abierta": false}
+ ]
+}

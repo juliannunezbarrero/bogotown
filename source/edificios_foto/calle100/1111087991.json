@@ -1,0 +1,61 @@
+{
+"ancho": 19.8,
+"fondo": 36.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-152.42,
+-995.63
+],
+"derecha": [
+0.95312,
+-0.30258
+],
+"fondo": [
+-0.30258,
+-0.95312
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 5.8,
+"y0": 10.75,
+"y1": 13.35,
+"p": -0.02,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 260\"><g transform=\"translate(66 4)\"><path d=\"M112 23C85 2 40 5 18 38C-4 75 12 120 55 133C75 138 92 133 104 124C75 130 45 122 30 98C12 65 35 15 112 23Z\" fill=\"#fff\"/><path d=\"M24 30L17 12Q16 7 21 5L43 1Q48 0 50 5L54 15M100 122L108 132Q111 135 114 131L123 113Q125 109 120 107L112 104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M22 88L38 95C52 88 62 72 88 72C102 71 114 74 125 75C122 99 96 121 64 116C52 113 45 107 38 101L24 108L30 97Z\" fill=\"#fff\"/><path d=\"M62 78L70 66L88 71Z\" fill=\"#fff\"/><path d=\"M99 74Q92 87 99 104\" fill=\"none\" stroke=\"#a66c3f\" stroke-width=\"2.5\"/><circle cx=\"110\" cy=\"81\" r=\"2.5\" fill=\"#a66c3f\"/></g><g fill=\"#fff\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"3\" y=\"201\" font-size=\"60\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"49\" y=\"201\" font-size=\"49\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">OCTEL</text><text x=\"8\" y=\"256\" font-size=\"29\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">DEL</text><text x=\"94\" y=\"256\" font-size=\"62\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"158\" y=\"256\" font-size=\"50\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">AR</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 6.1,
+"y0": 5.2,
+"y1": 7.7,
+"p": -0.02,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 250\"><g transform=\"translate(103 2)\"><path d=\"M112 23C85 2 40 5 18 38C-4 75 12 120 55 133C75 138 92 133 104 124C75 130 45 122 30 98C12 65 35 15 112 23Z\" fill=\"#fff\"/><path d=\"M24 30L17 12Q16 7 21 5L43 1Q48 0 50 5L54 15M100 122L108 132Q111 135 114 131L123 113Q125 109 120 107L112 104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M22 88L38 95C52 88 62 72 88 72C102 71 114 74 125 75C122 99 96 121 64 116C52 113 45 107 38 101L24 108L30 97Z\" fill=\"#fff\"/><path d=\"M62 78L70 66L88 71Z\" fill=\"#fff\"/><path d=\"M99 74Q92 87 99 104\" fill=\"none\" stroke=\"#a66c3f\" stroke-width=\"2.5\"/><circle cx=\"110\" cy=\"81\" r=\"2.5\" fill=\"#a66c3f\"/></g><g fill=\"#fff\"><text x=\"3\" y=\"213\" font-family=\"Arial, sans-serif\" font-size=\"52\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">HIPERMAR</text><text x=\"245\" y=\"213\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"47\" stroke=\"#fff\" stroke-width=\"1\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">fish</text><text x=\"93\" y=\"243\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"30\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">seafood</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 13.9,
+"y0": 6.02,
+"y1": 7.02,
+"p": 0.12,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 100\"><rect width=\"290\" height=\"100\" fill=\"#33363b\"/><text x=\"12\" y=\"45\" font-family=\"Georgia, serif\" font-size=\"32\" fill=\"#fff\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">¡REGRESAMOS!</text><g transform=\"translate(80 62) scale(.17)\" fill=\"#fff\"><path d=\"M112 23C85 2 40 5 18 38C-4 75 12 120 55 133C75 138 92 133 104 124C75 130 45 122 30 98C12 65 35 15 112 23Z\"/><path d=\"M22 88L38 95C52 88 62 72 88 72L125 75C122 99 96 121 64 116C52 113 45 107 38 101L24 108L30 97Z\"/></g><g fill=\"#fff\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"103\" y=\"73\" font-size=\"11\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">COCTEL</text><text x=\"104\" y=\"85\" font-size=\"6\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">DEL</text><text x=\"117\" y=\"85\" font-size=\"11\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">MAR</text></g><rect x=\"175\" y=\"56\" width=\"42\" height=\"34\" rx=\"5\" fill=\"#cfe3d2\"/><g transform=\"translate(188 58) scale(.13)\" fill=\"#3c5a48\"><path d=\"M112 23C85 2 40 5 18 38C-4 75 12 120 55 133C75 138 92 133 104 124C75 130 45 122 30 98C12 65 35 15 112 23Z\"/><path d=\"M22 88L38 95C52 88 62 72 88 72L125 75C122 99 96 121 64 116C52 113 45 107 38 101L24 108L30 97Z\"/></g><g fill=\"#3c5a48\" font-family=\"Arial, sans-serif\"><text x=\"178\" y=\"83\" font-size=\"6\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">HIPERMARfish</text><text x=\"189\" y=\"88\" font-size=\"4\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">seafood</text></g></svg>"
+}
+]
+}

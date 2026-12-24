@@ -1,0 +1,97 @@
+{
+"ancho": 15.4,
+"fondo": 21.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-3528.3,
+-902.12
+],
+"derecha": [
+-0.9993,
+-0.03753
+],
+"fondo": [
+-0.03753,
+0.9993
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 4.9,
+"y0": 4.15,
+"y1": 5.65,
+"p": -0.16,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 150\"><rect width=\"400\" height=\"150\" fill=\"#1b2442\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"55\" text-anchor=\"middle\" stroke-linejoin=\"round\"><text x=\"200\" y=\"65\" textLength=\"368\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"8\">SANTA ROSA</text><text x=\"200\" y=\"65\" textLength=\"368\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d92f45\">SANTA ROSA</text><text x=\"200\" y=\"131\" textLength=\"372\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f7f7f7\">DROGUERIAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 9.8,
+"y0": 4.2,
+"y1": 5.6,
+"p": -0.16,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 140\"><rect width=\"345\" height=\"140\" fill=\"#1b2442\"/><path d=\"M78 128C40 104 14 78 14 46C14 12 58 4 78 34C98 4 142 12 142 46C142 78 116 104 78 128Z\" fill=\"#1b2442\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linejoin=\"round\"/><path d=\"M78 128C40 104 14 78 14 46C14 12 58 4 78 34C98 4 142 12 142 46C142 78 116 104 78 128Z\" fill=\"none\" stroke=\"#d92f45\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g fill=\"#ffffff\"><circle cx=\"63\" cy=\"43\" r=\"11\"/><circle cx=\"92\" cy=\"47\" r=\"10\"/><path d=\"M78 116C48 98 39 80 44 66C49 54 67 53 78 65C88 55 106 57 111 69C115 84 103 101 78 116Z\"/></g><circle cx=\"78\" cy=\"76\" r=\"8\" fill=\"#d92f45\"/><path d=\"M78 108C64 98 63 87 78 87C93 87 92 98 78 108Z\" fill=\"#1b2442\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"34\" fill=\"#f7f7f7\"><text x=\"166\" y=\"62\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">\"Amamos</text><text x=\"180\" y=\"106\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">la Vida\"</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 8.6,
+"y0": 11.45,
+"y1": 12.85,
+"p": -1.0,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 140\"><path d=\"M70 4H140V60H206V132H4V60H70Z\" fill=\"#345b8c\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#f5f5f5\" stroke=\"#c5cbd2\" stroke-width=\"1.5\"><text x=\"9\" y=\"124\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"137\" y=\"124\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">B</text></g><g fill=\"none\" stroke=\"#f5f5f5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M84 20C82 42 94 50 108 50C122 50 130 38 126 18\" stroke-width=\"9\"/><path d=\"M110 52C118 72 100 78 92 92\" stroke-width=\"15\"/><path d=\"M94 90L84 122M98 88L122 98L120 122\" stroke-width=\"11\"/></g><circle cx=\"106\" cy=\"28\" r=\"10\" fill=\"#f5f5f5\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 12.9,
+"a1": 17.8,
+"y0": 4.15,
+"y1": 5.65,
+"p": 0.64,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 150\"><rect width=\"490\" height=\"150\" fill=\"#1b2442\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"56\" text-anchor=\"middle\" stroke-linejoin=\"round\"><text x=\"245\" y=\"65\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"8\">SANTA ROSA</text><text x=\"245\" y=\"65\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d92f45\">SANTA ROSA</text><text x=\"245\" y=\"131\" textLength=\"446\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f7f7f7\">DROGUERIAS</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.05,
+"a1": 10.75,
+"y0": 4.2,
+"y1": 5.6,
+"p": 0.64,
+"reemplaza": [
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 140\"><rect width=\"370\" height=\"140\" fill=\"#1b2442\"/><path d=\"M82 128C44 104 18 78 18 46C18 12 62 4 82 34C102 4 146 12 146 46C146 78 120 104 82 128Z\" fill=\"#1b2442\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linejoin=\"round\"/><path d=\"M82 128C44 104 18 78 18 46C18 12 62 4 82 34C102 4 146 12 146 46C146 78 120 104 82 128Z\" fill=\"none\" stroke=\"#d92f45\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g fill=\"#ffffff\"><circle cx=\"67\" cy=\"43\" r=\"11\"/><circle cx=\"96\" cy=\"47\" r=\"10\"/><path d=\"M82 116C52 98 43 80 48 66C53 54 71 53 82 65C92 55 110 57 115 69C119 84 107 101 82 116Z\"/></g><circle cx=\"82\" cy=\"76\" r=\"8\" fill=\"#d92f45\"/><path d=\"M82 108C68 98 67 87 82 87C97 87 96 98 82 108Z\" fill=\"#1b2442\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"35\" fill=\"#f7f7f7\"><text x=\"174\" y=\"62\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">\"Amamos</text><text x=\"190\" y=\"106\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">la Vida\"</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.9,
+"a1": 5.3,
+"y0": 11.42,
+"y1": 12.28,
+"p": 0.18,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 86\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"94\"><text x=\"10\" y=\"79\" textLength=\"424\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6d7276\">GIMNASIO</text><text x=\"6\" y=\"76\" textLength=\"424\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">GIMNASIO</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,113 @@
+{
+"ancho": 19.6,
+"fondo": 9.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-1123.4,
+-7290.9
+],
+"derecha": [
+0.38581,
+0.92258
+],
+"fondo": [
+0.92258,
+-0.38581
+]
+},
+"logos": [
+{
+"y0": 0.2,
+"y1": 2.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 190\"><g fill=\"#d9dcda\" stroke=\"#30475c\" stroke-width=\"7\" stroke-linejoin=\"round\"><path fill-rule=\"evenodd\" d=\"M10 176L22 132L74 128L74 112L18 104L28 28L122 18L128 172ZM60 56L58 78L84 80L84 54Z\"/><path d=\"M126 20L174 14L200 66L226 12L276 16L282 174L234 178L230 100L202 136L176 102L176 174L130 176Z\"/><path d=\"M408 12L394 62L340 58Q326 62 326 92Q328 122 346 124L404 118L400 172Q290 190 280 100Q284 14 350 12Z\"/></g><g fill=\"none\" stroke=\"#4b7898\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M20 184L132 180M134 184L284 182M290 176Q320 188 408 180M112 34L114 160M264 32L268 160M390 26L350 28\"/></g><g stroke=\"#b3b5af\" stroke-width=\"2\"><path d=\"M36 42H108M140 42H172M236 42H260M320 42H386M140 90H168M298 90H316M34 150H112M142 150H168M242 150H266M330 150H392\"/></g></svg>",
+"perfil": [
+[
+12.2168,
+2.23
+],
+[
+15.4029,
+2.255
+],
+[
+16.3832,
+2.215
+]
+]
+},
+{
+"y0": 0.85,
+"y1": 2.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 145\"><g fill=\"#a9a493\" stroke=\"#292a2a\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M8 104L42 58L28 40L92 22L78 54L112 42L88 86L110 118L62 104L40 126Z\"/><path d=\"M122 34L212 18L202 44L178 48L170 116L136 130L146 54L118 60Z\"/><path d=\"M222 24L296 18L282 42L250 46L248 60L278 58L268 80L244 82L242 100L284 96L270 122L212 126Z\"/><path d=\"M306 20L336 18L324 92L376 86L362 116L290 126Z\"/><path d=\"M390 22L466 16L452 40L416 46L414 60L444 58L432 80L408 82L406 98L458 92L444 118L376 126Z\"/><path d=\"M476 24L510 18L504 52L558 14L620 22L548 64L618 112L562 108L508 82L500 118L464 126Z\"/></g><path d=\"M176 10L196 2L194 72L180 98Z\" fill=\"#60758c\"/><g fill=\"none\" stroke=\"#292a2a\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M4 134L64 122M108 136L200 122M280 136L380 126M456 136L520 118M580 90L624 74\"/></g></svg>",
+"perfil": [
+[
+1.6252,
+0.135
+],
+[
+2.6668,
+0.135
+],
+[
+2.9272,
+0.075
+],
+[
+3.448,
+0.135
+],
+[
+4.2292,
+0.075
+],
+[
+5.0104,
+0.135
+],
+[
+7.8748,
+0.127
+]
+]
+},
+{
+"cara": "izq",
+"a0": 1.5,
+"a1": 3.1,
+"y0": 2.4,
+"y1": 2.78,
+"p": 0.57,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 38\"><rect width=\"160\" height=\"38\" fill=\"#e6e2da\"/><rect x=\"1\" y=\"1\" width=\"158\" height=\"36\" fill=\"none\" stroke=\"#aaa49b\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#7a2f2a\" stroke-width=\"2\"><path d=\"M10 16H26V22Q25 29 18 29Q11 29 10 22ZM26 18Q32 18 30 23Q29 25 25 25M8 32H29M15 13Q12 10 15 7M21 13Q18 10 21 7\"/></g><text x=\"38\" y=\"26\" font-family=\"Georgia\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#7a2f2a\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">Cafetería</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.3,
+"a1": 5.9,
+"y0": 2.15,
+"y1": 2.95,
+"p": 1.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 80\"><rect width=\"160\" height=\"80\" fill=\"#a9cbd8\"/><rect x=\"2\" y=\"2\" width=\"156\" height=\"76\" fill=\"none\" stroke=\"#e2edf0\" stroke-width=\"3\"/><text x=\"80\" y=\"47\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"24\" font-weight=\"bold\" fill=\"#23466e\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">MISCELANEA</text><path d=\"M12 58H148\" stroke=\"#23466e\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.5,
+"a1": 8.1,
+"y0": 2.1,
+"y1": 2.8,
+"p": 1.47,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 70\"><rect width=\"160\" height=\"70\" fill=\"#dcd8c8\"/><rect x=\"2\" y=\"2\" width=\"156\" height=\"66\" fill=\"none\" stroke=\"#2d5c86\" stroke-width=\"2\"/><text x=\"80\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"24\" font-weight=\"bold\" fill=\"#2d5c86\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text><path d=\"M12 53H148\" stroke=\"#2d5c86\" stroke-width=\"3\"/></svg>"
+}
+]
+}

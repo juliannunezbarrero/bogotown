@@ -1,0 +1,69 @@
+{
+"ancho": 36.8,
+"fondo": 128.1,
+"pisos": 10,
+"marco": {
+"origen": [
+922.87,
+-964.09
+],
+"derecha": [
+-0.97387,
+-0.22709
+],
+"fondo": [
+-0.22709,
+0.97387
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.2,
+"a1": 18.2,
+"y0": 3.15,
+"y1": 3.9,
+"p": 7.72,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 75\"><rect width=\"300\" height=\"75\" fill=\"#17307e\"/><rect y=\"70\" width=\"300\" height=\"5\" fill=\"#10235f\"/><text x=\"85\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">BBVA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.2,
+"a1": 11.0,
+"y0": 3.15,
+"y1": 3.9,
+"p": 13.57,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 75\"><rect width=\"280\" height=\"75\" fill=\"#17307e\"/><rect y=\"70\" width=\"280\" height=\"5\" fill=\"#10235f\"/><text x=\"75\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">BBVA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.0,
+"a1": 28.4,
+"y0": 34.7,
+"y1": 36.7,
+"p": 5.16,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\"><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"27\"><path d=\"M122 101 A47 47 0 1 0 122 164\"/><path d=\"M165 84 V182\"/><path d=\"M219 50 V145 Q219 169 241 169 Q252 169 262 162\"/><path d=\"M193 96 H260\" stroke-width=\"24\"/><path d=\"M291 84 V182\"/><path d=\"M154 58 C185 8 271 8 302 58\" stroke-width=\"20\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.4,
+"a1": 34.6,
+"y0": 3.55,
+"y1": 4.35,
+"p": 9.67,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 80\"><rect width=\"320\" height=\"80\" fill=\"#17307e\"/><rect y=\"75\" width=\"320\" height=\"5\" fill=\"#10235f\"/><text x=\"90\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#ffffff\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">BBVA</text></svg>"
+}
+]
+}

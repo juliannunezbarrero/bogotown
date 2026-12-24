@@ -1,0 +1,143 @@
+{
+"ancho": 65.1,
+"fondo": 45.0,
+"pisos": 8,
+"marco": {
+"origen": [
+-7883.47,
+2783.98
+],
+"derecha": [
+0.98394,
+0.17848
+],
+"fondo": [
+0.17848,
+-0.98394
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 55.45,
+"a1": 60.55,
+"y0": 28.07,
+"y1": 29.28,
+"p": -0.43,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 121\"><rect x=\"0\" y=\"0\" width=\"510\" height=\"121\" rx=\"58\" fill=\"#626a67\"/><rect x=\"5\" y=\"5\" width=\"500\" height=\"111\" rx=\"54\" fill=\"#8d9692\"/><text x=\"43\" y=\"94\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"94\" fill=\"#59615e\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">OPTIMUS</text><text x=\"40\" y=\"91\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"94\" fill=\"#f6f8f6\" stroke=\"#f6f8f6\" stroke-width=\"1.5\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">OPTIMUS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.0,
+"a1": 42.45,
+"y0": 4.55,
+"y1": 5.3,
+"p": -1.45,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 745 75\"><rect width=\"745\" height=\"75\" fill=\"#111315\"/><text x=\"14\" y=\"63\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"71\" fill=\"#ffffff\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">OPTIMUS</text><text x=\"320\" y=\"61\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">Av. Calle 26 Nº 96J 66</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 48.9,
+"a1": 61.2,
+"y0": 3.0,
+"y1": 3.65,
+"p": 0.46,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1230 65\"><rect width=\"1230\" height=\"65\" fill=\"#59674a\"/><rect y=\"61\" width=\"1230\" height=\"4\" fill=\"#d9793a\"/><text x=\"45\" y=\"43\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"47\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.2\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">porvenir</text><text x=\"810\" y=\"42\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"32\" fill=\"#e6e9df\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Pensiones y Cesantías</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.97,
+"a1": 37.6,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 363 55\"><rect width=\"363\" height=\"55\" fill=\"#111315\"/><text x=\"64\" y=\"30\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"31\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Executive</text><text x=\"64\" y=\"46\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Rent a Car</text><rect y=\"52\" width=\"363\" height=\"3\" fill=\"#8fbf4a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.04,
+"a1": 30.59,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 55\"><rect width=\"155\" height=\"55\" fill=\"#d3d9ce\"/><path d=\"M6 0V55M18 0V55M30 0V55M42 0V55M54 0V55M66 0V55M78 0V55M90 0V55M102 0V55M114 0V55M126 0V55M138 0V55M150 0V55\" stroke=\"#aebaae\" stroke-width=\"4\"/><rect x=\"7\" y=\"8\" width=\"141\" height=\"28\" fill=\"#d3d9ce\"/><text x=\"10\" y=\"34\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"31\" font-weight=\"900\" fill=\"#1c1c1c\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">TOSTAO’</text><rect x=\"42\" y=\"38\" width=\"71\" height=\"14\" fill=\"#d3d9ce\"/><text x=\"46\" y=\"49\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1c1c1c\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ &amp; PAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.49,
+"a1": 28.2,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 171 55\"><rect width=\"171\" height=\"55\" fill=\"#e3eaf0\"/><text x=\"37\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"19\" font-weight=\"bold\" fill=\"#1f4f9c\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">Alliance Trade</text><circle cx=\"19\" cy=\"17\" r=\"12\" fill=\"#2f6fb5\"/><path d=\"M8 20Q18 7 30 13Q20 14 12 26Z\" fill=\"#e2c23c\"/><text x=\"37\" y=\"31\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#3c8a4e\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">Compra y Venta de Divisas</text><rect y=\"36\" width=\"171\" height=\"19\" fill=\"#2458a6\"/><path d=\"M10 42H161M18 49H153\" stroke=\"#dce6f2\" stroke-width=\"2.5\" stroke-dasharray=\"14 3 8 3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.55,
+"a1": 24.54,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 299 55\"><rect width=\"299\" height=\"55\" fill=\"#1d3f94\"/><path d=\"M65 43L94 11H108L91 43Z\" fill=\"#f58220\"/><path d=\"M77 43L99 11H102L83 43Z\" fill=\"#1d3f94\"/><text x=\"116\" y=\"41\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"41\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Budget</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.23,
+"a1": 17.21,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 298 55\"><rect width=\"298\" height=\"55\" fill=\"#4a3a86\"/><text x=\"76\" y=\"40\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"43\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">cabify</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.35,
+"a1": 8.61,
+"y0": 3.05,
+"y1": 3.6,
+"p": 0.46,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 426 55\"><rect width=\"426\" height=\"55\" fill=\"#2f8a57\"/><text x=\"170\" y=\"36\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">fox</text><text x=\"173\" y=\"50\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"13\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">rent a car</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.35,
+"a1": 37.22,
+"y0": 1.15,
+"y1": 1.45,
+"p": 0.52,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 287 30\"><rect width=\"287\" height=\"30\" fill=\"#c9d0cf\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"17\" font-weight=\"bold\" font-style=\"italic\" fill=\"#2a2d30\"><text x=\"10\" y=\"20\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Executive</text><text x=\"106\" y=\"20\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Executive</text><text x=\"202\" y=\"20\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Executive</text></g><rect y=\"27\" width=\"287\" height=\"3\" fill=\"#8fbf4a\"/></svg>"
+}
+]
+}

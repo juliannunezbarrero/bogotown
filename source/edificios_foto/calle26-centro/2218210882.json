@@ -1,0 +1,43 @@
+{
+"ancho": 10.0,
+"fondo": 11.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-204.4,
+6326.8
+],
+"derecha": [
+0.39284,
+0.91961
+],
+"fondo": [
+0.91961,
+-0.39284
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 1.38,
+"y0": 4.72,
+"y1": 5.42,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 70\"><rect width=\"76\" height=\"70\" fill=\"#f0eeea\"/><rect x=\"1.5\" y=\"1.5\" width=\"73\" height=\"67\" fill=\"none\" stroke=\"#d8d4ce\" stroke-width=\"1\"/><text x=\"38\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#c22a26\" text-anchor=\"middle\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">SE</text><text x=\"38\" y=\"48\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#c22a26\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><rect x=\"8\" y=\"56\" width=\"60\" height=\"5\" fill=\"#c22a26\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 6.6,
+"y0": 0.4,
+"y1": 1.05,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 65\"><rect width=\"160\" height=\"65\" fill=\"#23272f\"/><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#5f7fa8\" stroke-width=\"9\"><path d=\"M30 14 L13 20 L12 36 L28 34\"/><path d=\"M40 34 L42 14 L56 13 L57 32 L40 34\"/><path d=\"M68 34 L70 13 L79 25 L89 12 L91 33\"/><path d=\"M102 34 L103 13 L118 16 L104 25\"/><path d=\"M128 13 L130 33 L147 31\"/></g><g stroke=\"#e4e9ee\" stroke-width=\"4\"><path d=\"M30 14 L13 20 L12 36 L28 34\"/><path d=\"M40 34 L42 14 L56 13 L57 32 L40 34\"/><path d=\"M68 34 L70 13 L79 25 L89 12 L91 33\"/><path d=\"M102 34 L103 13 L118 16 L104 25\"/><path d=\"M128 13 L130 33 L147 31\"/><path d=\"M22 54 L34 45 L42 55 L54 45 L62 55 L76 46 L84 55 L98 45 L108 54 L122 45 L138 52\" stroke-width=\"3\"/></g></g></svg>"
+}
+]
+}

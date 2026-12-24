@@ -1,0 +1,62 @@
+{
+"ancho": 9.6,
+"fondo": 24.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-4004.1,
+-861.0
+],
+"derecha": [
+0.21693,
+0.97619
+],
+"fondo": [
+0.97619,
+-0.21693
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.96,
+"a1": 9.24,
+"y0": 6.61,
+"y1": 7.64,
+"p": -0.07,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 828 103\"><rect width=\"828\" height=\"103\" fill=\"#e9cf72\"/><rect x=\"2\" y=\"2\" width=\"824\" height=\"99\" fill=\"none\" stroke=\"#d98a4a\" stroke-width=\"3\"/><text x=\"14\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#c8322b\" stroke=\"#c8322b\" stroke-width=\"1\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA ESTE LOCAL</text><text x=\"24\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#2a2a2a\" textLength=\"375\" lengthAdjust=\"spacingAndGlyphs\">TU NEGOCIO ¡AQUÍ!</text><text x=\"438\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#2a2a2a\" textLength=\"374\" lengthAdjust=\"spacingAndGlyphs\">Tel.: 315 858 5966</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.87,
+"a1": 3.8,
+"y0": 4.65,
+"y1": 5.6,
+"p": 0.18,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 193 95\"><rect width=\"193\" height=\"95\" fill=\"#f0d83a\"/><rect x=\"91\" y=\"0\" width=\"12\" height=\"95\" fill=\"#33383b\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"4\" y=\"24\" font-size=\"25\" fill=\"#c8322b\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">DIRECTA</text><text x=\"107\" y=\"24\" font-size=\"25\" fill=\"#c8322b\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">VENTA</text><text x=\"5\" y=\"44\" font-size=\"16\" fill=\"#222222\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">220 mts</text><text x=\"108\" y=\"44\" font-size=\"16\" fill=\"#222222\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Área</text><text x=\"4\" y=\"67\" font-size=\"22\" fill=\"#222222\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">Excelente</text><text x=\"107\" y=\"67\" font-size=\"22\" fill=\"#222222\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Ubicación</text></g><g fill=\"#4a4420\"><rect x=\"5\" y=\"77\" width=\"80\" height=\"8\"/><rect x=\"108\" y=\"77\" width=\"78\" height=\"8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 7.96,
+"y0": 4.55,
+"y1": 5.55,
+"p": 0.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 191 100\"><rect width=\"191\" height=\"100\" fill=\"#e4e9ec\"/><rect x=\"0\" y=\"0\" width=\"191\" height=\"12\" fill=\"#2b5fa5\"/><text x=\"8\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#2b5fa5\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><rect x=\"8\" y=\"66\" width=\"175\" height=\"22\" fill=\"#2b5fa5\"/><rect x=\"20\" y=\"74\" width=\"151\" height=\"6\" fill=\"#e4e9ec\"/></svg>"
+}
+]
+}

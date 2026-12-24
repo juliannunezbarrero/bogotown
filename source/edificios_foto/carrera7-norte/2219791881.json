@@ -1,0 +1,56 @@
+{
+"ancho": 22.0,
+"fondo": 19.1,
+"pisos": 3,
+"marco": {
+"origen": [
+1096.16,
+-3084.12
+],
+"derecha": [
+-0.11179,
+-0.99373
+],
+"fondo": [
+-0.99373,
+0.11179
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 14.7,
+"a1": 16.7,
+"y0": 3.6,
+"y1": 6.2,
+"p": 0.24,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 260\"><rect width=\"200\" height=\"260\" fill=\"#ecd078\"/><path d=\"M62 186C48 158 64 148 68 126C78 140 82 136 88 122C96 138 104 136 112 122C118 138 126 138 134 126C138 150 152 158 138 186Q120 174 100 192Q80 174 62 186Z\" fill=\"#e58a2c\"/><path d=\"M70 84C54 118 74 138 100 138S146 118 130 84Z\" fill=\"#2a1c14\"/><ellipse cx=\"100\" cy=\"83\" rx=\"37\" ry=\"9\" fill=\"#2a1c14\"/><path d=\"M92 80Q88 54 74 44Q82 62 83 80ZM103 80Q106 48 97 30Q93 56 95 80Z\" fill=\"#2a1c14\"/><path d=\"M114 80L132 44\" stroke=\"#8c3b1d\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M78 176Q80 154 88 140Q94 156 100 142Q108 158 114 140Q122 156 122 176Q100 166 78 176Z\" fill=\"#f6bd45\"/><text x=\"10\" y=\"226\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"27\" fill=\"#5a2f17\" stroke=\"#5a2f17\" stroke-width=\"1\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Sopas o Sopitas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.94,
+"a1": 12.94,
+"y0": 2.3,
+"y1": 3.8,
+"p": 2.83,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 150\"><rect width=\"100\" height=\"150\" fill=\"#f0f0ee\"/><rect x=\"4\" y=\"4\" width=\"92\" height=\"142\" fill=\"#d71f2b\"/><path fill-rule=\"evenodd\" d=\"M12 38L42 30C72 26 86 52 82 82C79 110 62 124 26 130ZM35 53L44 106C58 102 62 90 60 74C58 57 50 49 35 53Z\" fill=\"#fff\"/><circle cx=\"72\" cy=\"46\" r=\"20\" fill=\"#ffd21f\" stroke=\"#d71f2b\" stroke-width=\"4\"/><path d=\"M64 41L73 33H78V59H70V43L66 46Z\" fill=\"#d71f2b\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 10.95,
+"a1": 12.05,
+"y0": 2.03,
+"y1": 3.75,
+"p": 0.24,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 172\"><rect width=\"110\" height=\"172\" fill=\"#f0f0ee\"/><rect x=\"5\" y=\"5\" width=\"100\" height=\"137\" fill=\"#d71f2b\"/><text x=\"32\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#fff\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Tiendas</text><path fill-rule=\"evenodd\" d=\"M14 46L44 38C74 34 88 58 84 86C81 113 64 127 28 133ZM37 61L46 111C60 107 64 95 62 80C60 64 52 57 37 61Z\" fill=\"#fff\"/><circle cx=\"78\" cy=\"57\" r=\"20\" fill=\"#ffd21f\" stroke=\"#d71f2b\" stroke-width=\"4\"/><path d=\"M70 52L79 44H84V70H76V54L72 57Z\" fill=\"#d71f2b\"/><text x=\"10\" y=\"162\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#b01c26\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">de todos!</text></svg>"
+}
+]
+}

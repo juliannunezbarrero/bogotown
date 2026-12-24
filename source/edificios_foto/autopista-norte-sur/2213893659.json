@@ -1,0 +1,59 @@
+{
+"ancho": 7.4,
+"fondo": 16.8,
+"pisos": 3,
+"marco": {
+"origen": [
+-3144.6,
+-7410.4
+],
+"derecha": [
+-0.27716,
+-0.96082
+],
+"fondo": [
+-0.96082,
+0.27716
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 7.3,
+"y0": 3.12,
+"y1": 4.29,
+"p": -0.22,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 117\"><rect width=\"640\" height=\"117\" fill=\"#15181a\"/><g fill=\"none\" stroke=\"#e9df4a\"><circle cx=\"55\" cy=\"56\" r=\"42\" stroke-width=\"9\" stroke-dasharray=\"9 7.5\"/><circle cx=\"55\" cy=\"56\" r=\"36\" stroke-width=\"5\"/></g><path d=\"M27 50L36 32Q38 28 43 28H67Q72 28 74 32L83 50Z\" fill=\"#f0f0ee\"/><path d=\"M35 47L41 34H69L75 47Z\" fill=\"#15181a\"/><rect x=\"4\" y=\"49\" width=\"102\" height=\"25\" rx=\"4\" fill=\"#15181a\" stroke=\"#e9df4a\" stroke-width=\"2\"/><text x=\"55\" y=\"68\" font-family=\"Impact\" font-size=\"20\" fill=\"#e9df4a\" text-anchor=\"middle\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">SINCRONIZACIÓN</text><path d=\"M33 78H77L70 88H40Z\" fill=\"#e9df4a\"/><text x=\"116\" y=\"37\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"35\" fill=\"#e9df4a\" textLength=\"514\" lengthAdjust=\"spacingAndGlyphs\">SINCRONIZACIÓN - SCANNER</text><text x=\"116\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#f0f0ee\" textLength=\"514\" lengthAdjust=\"spacingAndGlyphs\">FRENOS - MECÁNICA - ELECTRÓNICA</text><g fill=\"none\" stroke=\"#e4e6e8\" stroke-width=\"2.5\"><ellipse cx=\"135\" cy=\"96\" rx=\"16\" ry=\"11\"/><ellipse cx=\"135\" cy=\"92\" rx=\"9\" ry=\"5\"/><ellipse cx=\"135\" cy=\"96\" rx=\"4\" ry=\"10\"/><circle cx=\"178\" cy=\"96\" r=\"12\"/><path d=\"M166 96H190\" stroke-width=\"5\"/><circle cx=\"218\" cy=\"96\" r=\"12\"/><path d=\"M218 84V96L208 103M218 96L228 103\"/><ellipse cx=\"259\" cy=\"96\" rx=\"16\" ry=\"11\"/><path d=\"M246 90Q256 92 259 98Q262 92 272 90\"/><circle cx=\"291\" cy=\"96\" r=\"7\"/><circle cx=\"300\" cy=\"96\" r=\"7\"/><circle cx=\"309\" cy=\"96\" r=\"7\"/><circle cx=\"318\" cy=\"96\" r=\"7\"/></g><ellipse cx=\"356\" cy=\"96\" rx=\"22\" ry=\"11\" fill=\"#1f5fae\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"356\" y=\"101\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"17\" fill=\"#fff\" text-anchor=\"middle\">Ford</text><text x=\"440\" y=\"109\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"32\" fill=\"#86c93e\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">HIBRIDOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 3.6,
+"y0": 1.75,
+"y1": 2.65,
+"p": 3.94,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 90\"><rect width=\"100\" height=\"90\" fill=\"#1d2c52\"/><rect x=\"4\" y=\"4\" width=\"92\" height=\"82\" fill=\"none\" stroke=\"#e8e8ec\" stroke-width=\"1.5\"/><text x=\"11\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#e8e8ec\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">LIQUI</text><text x=\"11\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#e8e8ec\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">MOLY</text><rect x=\"11\" y=\"76\" width=\"78\" height=\"5\" fill=\"#d5202c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 7.25,
+"y0": 8.3,
+"y1": 9.3,
+"p": -0.15,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 705 100\"><rect width=\"705\" height=\"100\" fill=\"#d2d0cd\"/><path d=\"M0 0H480L440 16H0Z\" fill=\"#b98f8c\" opacity=\".55\"/><circle cx=\"55\" cy=\"52\" r=\"40\" fill=\"#eeecea\" stroke=\"#a83a38\" stroke-width=\"6\"/><circle cx=\"60\" cy=\"30\" r=\"7\" fill=\"#35302f\"/><path d=\"M57 39L46 57L30 62M57 39L74 48L82 40M48 56L62 66L58 82M47 57L36 78\" fill=\"none\" stroke=\"#35302f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"545\" cy=\"50\" r=\"38\" fill=\"#dedcd9\" stroke=\"#aaa6a3\" stroke-width=\"3\"/><circle cx=\"545\" cy=\"50\" r=\"27\" fill=\"none\" stroke=\"#b5b1ae\" stroke-width=\"2\"/><path d=\"M525 50H565M532 41H558M532 59H558\" stroke=\"#b0aba8\" stroke-width=\"4\"/><text x=\"610\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#35383b\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">300</text></svg>"
+}
+]
+}

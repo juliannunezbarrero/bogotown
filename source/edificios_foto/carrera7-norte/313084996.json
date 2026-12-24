@@ -1,0 +1,72 @@
+{
+"ancho": 11.6,
+"fondo": 11.2,
+"pisos": 1,
+"marco": {
+"origen": [
+1181.91,
+-3418.44
+],
+"derecha": [
+-0.15464,
+-0.98797
+],
+"fondo": [
+-0.98797,
+0.15464
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 3.85,
+"y0": 2.98,
+"y1": 3.62,
+"p": 1.62,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 64\"><rect width=\"360\" height=\"64\" fill=\"#f2dc22\"/><rect x=\"1.5\" y=\"1.5\" width=\"357\" height=\"61\" fill=\"none\" stroke=\"#4a4520\" stroke-width=\"3\"/><text x=\"14\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#d3262b\" stroke=\"#d3262b\" stroke-width=\"1\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CH</text><rect x=\"76\" y=\"12\" width=\"8\" height=\"42\" fill=\"#d3262b\"/><text x=\"88\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#d3262b\" stroke=\"#d3262b\" stroke-width=\"1\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">CAGO</text><text x=\"232\" y=\"40\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"32\" fill=\"#2a2a20\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Deportes</text><path d=\"M230 45L346 41\" stroke=\"#2a2a20\" stroke-width=\"1.2\"/><text x=\"232\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#2a2a20\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">TODO EN ARTÍCULOS DEPORTIVOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.9,
+"a1": 3.15,
+"y0": 3.0,
+"y1": 5.3,
+"p": 4.4,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 230\"><rect width=\"125\" height=\"230\" fill=\"#f2dc22\"/><rect x=\"1\" y=\"1\" width=\"123\" height=\"228\" fill=\"none\" stroke=\"#8a7c18\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#5a5120\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 50Q32 56 42 46L68 62Q82 70 102 70Q108 78 102 84H24Q16 68 20 50Z\"/><path d=\"M22 77H104M48 58l7-7M56 63l7-7M64 68l7-7M28 72Q48 74 62 68\"/></g><text x=\"12\" y=\"124\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#d3262b\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">CHICAGO</text><text x=\"30\" y=\"147\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"23\" fill=\"#2a2a20\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Deportes</text><g fill=\"#d3262b\"><rect x=\"18\" y=\"163\" width=\"89\" height=\"4\"/><rect x=\"24\" y=\"173\" width=\"77\" height=\"4\"/><rect x=\"18\" y=\"183\" width=\"89\" height=\"4\"/><rect x=\"32\" y=\"193\" width=\"61\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 7.1,
+"y0": 2.65,
+"y1": 3.45,
+"p": 3.84,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 80\"><rect width=\"180\" height=\"80\" fill=\"#d3262b\"/><g fill=\"#f6c927\"><path d=\"M0 0H14L0 34Z\"/><path d=\"M28 0H44L11 80H0V68Z\"/><path d=\"M58 0H74L68 15H52Z\"/><path d=\"M88 0H104L98 15H82Z\"/><path d=\"M118 0H134L128 15H112Z\"/><path d=\"M148 0H164L158 15H142Z\"/><path d=\"M34 66H50L44 80H28Z\"/><path d=\"M64 66H80L74 80H58Z\"/><path d=\"M94 66H110L104 80H88Z\"/><path d=\"M124 66H140L134 80H118Z\"/><path d=\"M180 0V28L158 80H142L175 0Z\"/></g><rect x=\"14\" y=\"15\" width=\"152\" height=\"51\" rx=\"5\" fill=\"#d3262b\"/><text x=\"20\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"119\" y=\"47\" font-family=\"Arial\" font-size=\"27\" fill=\"#fff\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">plus</text><text x=\"32\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#fff\" textLength=\"64\">DROGUERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 11.4,
+"y0": 2.65,
+"y1": 3.45,
+"p": 3.76,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 80\"><rect width=\"420\" height=\"80\" fill=\"#d3262b\"/><g fill=\"#f6c927\"><path d=\"M0 0H12L0 29Z\"/><path d=\"M32 0H52L19 80H0V77Z\"/><path d=\"M72 0H92L59 80H39Z\"/><path d=\"M342 0H362L329 80H309Z\"/><path d=\"M382 0H402L369 80H349Z\"/><path d=\"M420 0V53L409 80H389Z\"/></g><circle cx=\"58\" cy=\"40\" r=\"32\" fill=\"#fff\"/><circle cx=\"58\" cy=\"40\" r=\"28\" fill=\"#d3262b\"/><text x=\"37\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#fff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"42\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#fff\" textLength=\"32\">HORAS</text><path d=\"M112 6H332L306 74H104Z\" fill=\"#d3262b\"/><text x=\"113\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"252\" y=\"49\" font-family=\"Arial\" font-size=\"39\" fill=\"#fff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">plus</text><text x=\"120\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#fff\" textLength=\"92\">DROGUERÍA</text></svg>"
+}
+]
+}

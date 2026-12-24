@@ -1,0 +1,59 @@
+{
+"ancho": 17.0,
+"fondo": 23.0,
+"pisos": 2,
+"marco": {
+"origen": [
+47.3,
+-1116.17
+],
+"derecha": [
+0.26528,
+0.96417
+],
+"fondo": [
+0.96417,
+-0.26528
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 5.0,
+"y0": 2.86,
+"y1": 3.8,
+"p": -0.23,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 94\"><rect width=\"340\" height=\"94\" fill=\"#50565b\"/><path d=\"M190 94 Q238 62 340 56 V94 Z\" fill=\"#454b50\"/><rect width=\"340\" height=\"3\" fill=\"#666c71\"/><text x=\"10\" y=\"74\" font-family=\"Arial\" font-size=\"20\" font-style=\"italic\" fill=\"#e6e8e8\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Logística y Servicios</text><ellipse cx=\"262\" cy=\"38\" rx=\"47\" ry=\"28\" fill=\"#f3b51b\"/><text x=\"262\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" fill=\"#c4161c\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">TCC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 9.65,
+"y0": 2.57,
+"y1": 3.17,
+"p": -1.46,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 60\"><rect width=\"280\" height=\"60\" fill=\"#3b332e\"/><path d=\"M18 2 H262 Q263 13 274 15 Q279 30 274 45 Q263 47 262 58 H18 Q17 47 6 45 Q1 30 6 15 Q17 13 18 2 Z\" fill=\"#f0eeea\" stroke=\"#1c1c1c\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"30\" r=\"3.2\" fill=\"#1c1c1c\"/><circle cx=\"267\" cy=\"30\" r=\"3.2\" fill=\"#1c1c1c\"/><text x=\"24\" y=\"37\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#1c1c1c\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">DISTRITO 77</text><path d=\"M40 48 H78 M202 48 H240\" stroke=\"#1c1c1c\" stroke-width=\"1.5\"/><text x=\"84\" y=\"53\" font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#1c1c1c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Food &amp; Drinks</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 10.2,
+"y0": 2.18,
+"y1": 2.56,
+"p": 0.45,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 38\"><rect width=\"320\" height=\"38\" fill=\"#3b332e\"/><text x=\"60\" y=\"28\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"32\" fill=\"#e8dfcf\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Foods &amp; Drinks</text></svg>"
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"ancho": 21.0,
+"fondo": 26.1,
+"pisos": 9,
+"marco": {
+"origen": [
+-1407.05,
+-2379.38
+],
+"derecha": [
+0.307,
+0.95171
+],
+"fondo": [
+0.95171,
+-0.307
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.4,
+"a1": 14.65,
+"y0": 3.42,
+"y1": 4.17,
+"p": -0.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 75\"><rect width=\"225\" height=\"75\" fill=\"#2f8d35\"/><path d=\"M0 0H9L17 48L32 0H46L20 75H8L0 38Z\" fill=\"#f3d32f\"/><path d=\"M0 0H9L17 48L12 64Z\" fill=\"#fbe88a\"/><text x=\"141\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Servi</text><g fill=\"#f3d32f\"><circle cx=\"164\" cy=\"25\" r=\"3\"/><circle cx=\"173\" cy=\"25\" r=\"3\"/><circle cx=\"182\" cy=\"25\" r=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 11.25,
+"y0": 0.2,
+"y1": 2.3,
+"p": 1.18,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 210\"><rect width=\"255\" height=\"210\" fill=\"#ecebea\"/><circle cx=\"205\" cy=\"130\" r=\"63\" fill=\"none\" stroke=\"#f8f8f7\" stroke-width=\"42\"/><g fill=\"none\" stroke=\"#dc4a38\" stroke-width=\"42\"><path d=\"M143 119A63 63 0 0 1 169 78\"/><path d=\"M169 182A63 63 0 0 1 144 146\"/><path d=\"M210 67A63 63 0 0 1 250 85\"/></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"><circle cx=\"152\" cy=\"96\" r=\"6\"/><circle cx=\"153\" cy=\"166\" r=\"6\"/><circle cx=\"232\" cy=\"73\" r=\"6\"/></g><path d=\"M12 74L31 57L23 56L44 48L53 53L64 51L55 60L48 69L38 65L26 72Z\" fill=\"#d2342b\"/><path d=\"M31 57L48 61L38 65Z\" fill=\"#97211d\"/><text x=\"32\" y=\"83\" font-family=\"Arial\" font-size=\"18\" fill=\"#b52a25\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">almagrano</text><rect x=\"76\" y=\"87\" width=\"33\" height=\"4\" fill=\"#d2342b\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#2b2b2b\"><text x=\"12\" y=\"122\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">Llevamos su</text><text x=\"12\" y=\"138\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">negocio al</text><text x=\"12\" y=\"154\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">siguiente nivel</text></g><g font-family=\"Arial\" fill=\"#333333\" text-anchor=\"middle\"><text x=\"205\" y=\"125\" font-size=\"9\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Operador</text><text x=\"205\" y=\"135\" font-size=\"9\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">logístico</text><text x=\"205\" y=\"160\" font-size=\"25\" font-weight=\"bold\" font-style=\"italic\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">4PL</text></g><text x=\"14\" y=\"200\" font-family=\"Arial\" font-size=\"8\" fill=\"#444444\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">www.almagrano.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.65,
+"a1": 12.2,
+"y0": 2.1,
+"y1": 2.4,
+"p": 1.24,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect width=\"55\" height=\"30\" fill=\"#2b8a3a\"/><text x=\"7\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#ffffff\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">Servi</text><g fill=\"#f3d32f\"><circle cx=\"22\" cy=\"6\" r=\"1.7\"/><circle cx=\"27\" cy=\"6\" r=\"1.7\"/><circle cx=\"32\" cy=\"6\" r=\"1.7\"/></g></svg>"
+}
+]
+}

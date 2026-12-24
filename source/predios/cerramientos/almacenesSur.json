@@ -1,0 +1,505 @@
+{
+ "predio": "Grandes almacenes del centro y el sur",
+ "fuente": "Fotos de calle: Alkosto 30 (mar-2026 y abr-2025), Jumbo 30 (sep-2026), Alkosto Venecia (ene-2025), Jumbo Autopista Sur (feb-2025), Makro (dic-2023 y mar-2022), Easy (may-2025), Éxito Kennedy (oct-2026), Éxito Bosa (mar-2026 y feb-2025), Metro y Easy (may-2025). Trazado sobre la aérea.",
+ "dentro": [
+  -835,
+  8640
+ ],
+ "tramos": [
+  {
+   "nombre": "Alkosto, Carrera 30 y Calle 11",
+   "puntos": [
+    [
+     -796.2,
+     8612.5
+    ],
+    [
+     -794.8,
+     8588.6
+    ],
+    [
+     -870.4,
+     8572.4
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.6,
+   "columnas": {
+    "cada": 6,
+    "color": "#a5634a",
+    "ancho": 0.6,
+    "material": "brick"
+   }
+  },
+  {
+   "nombre": "Alkosto, Carrera 31",
+   "puntos": [
+    [
+     -870.4,
+     8572.4
+    ],
+    [
+     -880.9,
+     8597.5
+    ],
+    [
+     -892.3,
+     8653.5
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.7,
+   "columnas": {
+    "cada": 6,
+    "color": "#a5634a",
+    "ancho": 0.6,
+    "material": "brick"
+   }
+  },
+  {
+   "nombre": "Jumbo, Carrera 30",
+   "puntos": [
+    [
+     -611.4,
+     7737.5
+    ],
+    [
+     -612.0,
+     7707.5
+    ],
+    [
+     -602.7,
+     7664.5
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 1.5,
+   "color": "#24282a",
+   "zocalo": "#9b978c",
+   "altoZocalo": 0.15,
+   "dentro": [
+    -680,
+    7690
+   ]
+  },
+  {
+   "nombre": "Alkosto sur, Calle 40 Sur",
+   "puntos": [
+    [
+     -4546,
+     12273.5
+    ],
+    [
+     -4515.5,
+     12290
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.8,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.2,
+   "dentro": [
+    -4540,
+    12300
+   ]
+  },
+  {
+   "nombre": "Alkosto sur, parqueadero",
+   "puntos": [
+    [
+     -4540.2,
+     12434.5
+    ],
+    [
+     -4516.7,
+     12447.9
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -4519.2,
+    12424.0
+   ]
+  },
+  {
+   "nombre": "Jumbo, Autopista Sur",
+   "puntos": [
+    [
+     -7206.4,
+     13763.1
+    ],
+    [
+     -7121.4,
+     13723.1
+    ],
+    [
+     -7017.3,
+     13674.1
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#1f6a45",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -7136.2,
+    13701.3
+   ]
+  },
+  {
+   "nombre": "Makro",
+   "puntos": [
+    [
+     -5832,
+     13047.5
+    ],
+    [
+     -5847,
+     13045.5
+    ],
+    [
+     -5870,
+     13036.5
+    ],
+    [
+     -5890.3,
+     13016
+    ],
+    [
+     -5892.3,
+     12991
+    ],
+    [
+     -5876.5,
+     12983.4
+    ],
+    [
+     -5846,
+     12983.4
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#b8252b",
+   "zocalo": "#85796b",
+   "altoZocalo": 0.8,
+   "dentro": [
+    -5850,
+    13010
+   ]
+  },
+  {
+   "nombre": "Easy, Avenida Carrera 51",
+   "puntos": [
+    [
+     -5127.0,
+     14523.2
+    ],
+    [
+     -5112.8,
+     14541.3
+    ],
+    [
+     -5239.4,
+     14640.8
+    ],
+    [
+     -5253.6,
+     14622.7
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#40594a",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -5184.0,
+    14579.4
+   ]
+  },
+  {
+   "nombre": "Éxito Kennedy, Carrera 78K",
+   "puntos": [
+    [
+     -7271.6,
+     10415.5
+    ],
+    [
+     -7294.6,
+     10493
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#e6e7e4",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -7310,
+    10450
+   ]
+  },
+  {
+   "nombre": "Éxito Kennedy, parqueadero",
+   "puntos": [
+    [
+     -7263.0,
+     10362.0
+    ],
+    [
+     -7271.8,
+     10395.9
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#e6e7e4",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -7292.5,
+    10372.0
+   ]
+  },
+  {
+   "nombre": "Éxito Bosa",
+   "puntos": [
+    [
+     -9200.7,
+     13650.1
+    ],
+    [
+     -9225.1,
+     13630.9
+    ],
+    [
+     -9272.4,
+     13691.1
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 1.9,
+   "color": "#8b9191",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -9233.3,
+    13667.2
+   ]
+  },
+  {
+   "nombre": "Éxito Bosa, cancha",
+   "puntos": [
+    [
+     -9281.6,
+     13687.8
+    ],
+    [
+     -9295.6,
+     13703.9
+    ],
+    [
+     -9257.9,
+     13736.5
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#8b9191",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -9268,
+    13712
+   ]
+  },
+  {
+   "nombre": "Metro y Easy, Avenida Carrera 89B",
+   "puntos": [
+    [
+     -11489.9,
+     11809.7
+    ],
+    [
+     -11466.7,
+     11830.0
+    ],
+    [
+     -11517.0,
+     11887.7
+    ],
+    [
+     -11547.8,
+     11860.8
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#e4e6e3",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.35,
+   "dentro": [
+    -11506.1,
+    11843.4
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Alkosto, carros",
+   "x": -831.4,
+   "z": 8580.8,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "color": "#c8323a",
+   "caseta": true
+  },
+  {
+   "nombre": "Alkosto, peatones",
+   "x": -795.0,
+   "z": 8606.9,
+   "ancho": 3.5,
+   "tipo": "porton",
+   "color": "#1d1f21",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Jumbo, peatones",
+   "x": -608.4,
+   "z": 7704,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#24282a",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Alkosto sur, Calle 40 Sur",
+   "x": -4532,
+   "z": 12281.1,
+   "ancho": 9,
+   "tipo": "talanquera",
+   "color": "#c8323a",
+   "caseta": true
+  },
+  {
+   "nombre": "Alkosto sur, parqueadero",
+   "x": -4531.5,
+   "z": 12439.4,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "color": "#c8323a",
+   "caseta": true
+  },
+  {
+   "nombre": "Jumbo Autopista Sur, peatones",
+   "x": -7115.9,
+   "z": 13720.5,
+   "ancho": 4,
+   "tipo": "porton",
+   "color": "#1f6a45",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Makro, carros",
+   "x": -5866,
+   "z": 12983.4,
+   "ancho": 9,
+   "tipo": "talanquera",
+   "color": "#b8252b",
+   "caseta": true
+  },
+  {
+   "nombre": "Easy, carros",
+   "x": -5247.4,
+   "z": 14630.6,
+   "ancho": 9,
+   "tipo": "talanquera",
+   "color": "#40594a",
+   "caseta": true
+  },
+  {
+   "nombre": "Easy, peatones",
+   "x": -5159.6,
+   "z": 14578.1,
+   "ancho": 3.5,
+   "tipo": "porton",
+   "color": "#40594a",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Éxito Kennedy, norte",
+   "x": -7275.2,
+   "z": 10427.6,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#e6e7e4",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Éxito Kennedy, sur",
+   "x": -7289.8,
+   "z": 10476.8,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#e6e7e4",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Éxito Bosa, carros",
+   "x": -9256.4,
+   "z": 13670.7,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "color": "#d8a90f",
+   "caseta": true
+  },
+  {
+   "nombre": "Éxito Bosa, peatones",
+   "x": -9204.6,
+   "z": 13647.0,
+   "ancho": 3.5,
+   "tipo": "porton",
+   "color": "#8b9191",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Metro y Easy, peatones",
+   "x": -11492.3,
+   "z": 11859.4,
+   "ancho": 4,
+   "tipo": "porton",
+   "color": "#e4e6e3",
+   "caseta": false,
+   "pilares": false
+  },
+  {
+   "nombre": "Metro y Easy, carros",
+   "x": -11528.9,
+   "z": 11877.2,
+   "ancho": 9,
+   "tipo": "talanquera",
+   "color": "#c8323a",
+   "caseta": true
+  }
+ ]
+}

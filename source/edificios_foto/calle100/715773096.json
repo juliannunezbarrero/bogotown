@@ -1,0 +1,46 @@
+{
+"ancho": 8.8,
+"fondo": 19.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-2025.8,
+-517.86
+],
+"derecha": [
+0.99978,
+0.02094
+],
+"fondo": [
+0.02094,
+-0.99978
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 3.25,
+"y0": 5.5,
+"y1": 6.18,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 68\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#2f6fc4\"><text x=\"4\" y=\"28\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE EXCELENCIA EN</text><text x=\"4\" y=\"61\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">EL MANEJO DE LA DIABETES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 7.3,
+"y0": 5.35,
+"y1": 6.2,
+"p": 1.79,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 85\"><text x=\"6\" y=\"74\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#2f62b5\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">CEMD</text><path d=\"M243 8H280V74H243Z\" fill=\"none\" stroke=\"#2f62b5\" stroke-width=\"6\"/><path d=\"M255 8V20H268V8\" fill=\"none\" stroke=\"#2f62b5\" stroke-width=\"5\"/></svg>"
+}
+]
+}

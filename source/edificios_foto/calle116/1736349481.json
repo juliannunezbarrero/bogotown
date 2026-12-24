@@ -1,0 +1,43 @@
+{
+"ancho": 10.7,
+"fondo": 22.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-2730.12,
+-1570.22
+],
+"derecha": [
+-0.39055,
+0.92058
+],
+"fondo": [
+0.92058,
+0.39055
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 8.6,
+"y0": 8.0,
+"y1": 9.65,
+"p": 3.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 165\"><rect width=\"610\" height=\"165\" fill=\"#59534f\"/><path d=\"M12 14Q77 -2 142 14Q148 70 134 108Q118 139 77 158Q36 139 20 108Q6 70 12 14Z\" fill=\"#e4e5e4\"/><path d=\"M20 21Q77 7 134 21Q139 70 126 104Q112 131 77 149Q42 131 28 104Q15 70 20 21Z\" fill=\"#4a4542\"/><g fill=\"none\" stroke=\"#e4e5e4\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M70 34C42 26 27 46 30 70C32 91 45 105 54 98C63 90 57 76 47 74\"/><path d=\"M84 34C112 26 127 46 124 70C122 91 109 105 100 98C91 90 97 76 107 74\"/></g><path d=\"M65 32L77 28L89 32L95 58L88 82L91 112L84 132L77 137L70 132L63 112L66 82L59 58Z\" fill=\"#e4e5e4\"/><path d=\"M64 62L74 68L73 75L66 71ZM90 62L80 68L81 75L88 71ZM68 114L75 119L74 126L69 122ZM86 114L79 119L80 126L85 122ZM75 78H79L80 108H74Z\" fill=\"#4a4542\"/><g fill=\"#e4e5e4\" fill-rule=\"evenodd\"><path d=\"M185 38H285Q313 38 313 63Q313 84 293 89L319 128H278L256 93H222V128H185ZM222 58V75H266Q275 75 275 66Q275 58 266 58Z\"/><path d=\"M322 128L368 38H410L456 128H416L408 111H368L360 128ZM377 92H400L388 66Z\"/><path d=\"M464 128V38H508L533 84L558 38H602V128H567V76L541 128H525L499 76V128Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 6.4,
+"y0": 3.8,
+"y1": 7.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 340\"><g fill=\"#8d9190\" transform=\"translate(6 4)\"><path d=\"M4 4H126V56H60V140H116V190H60V332H4Z\"/><path d=\"M148 4H204V332H148Z\"/><path fill-rule=\"evenodd\" d=\"M270 4H342L394 332H338L329 266H283L274 332H218ZM290 216H322L306 92Z\"/><path d=\"M390 4H550V56H498V332H442V56H390Z\"/></g><g fill=\"#dfe3e2\"><path d=\"M4 4H126V56H60V140H116V190H60V332H4Z\"/><path d=\"M148 4H204V332H148Z\"/><path fill-rule=\"evenodd\" d=\"M270 4H342L394 332H338L329 266H283L274 332H218ZM290 216H322L306 92Z\"/><path d=\"M390 4H550V56H498V332H442V56H390Z\"/></g></svg>"
+}
+]
+}

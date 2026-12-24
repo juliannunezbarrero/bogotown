@@ -1,0 +1,82 @@
+{
+"ancho": 6.0,
+"fondo": 17.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-3429.7,
+-8259.0
+],
+"derecha": [
+-0.16711,
+-0.98594
+],
+"fondo": [
+-0.98594,
+0.16711
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.45,
+"y0": 2.95,
+"y1": 3.85,
+"p": -0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 90\"><rect width=\"315\" height=\"90\" fill=\"#4fa6cf\"/><path d=\"M0 0H120L70 28L0 40Z\" fill=\"#7cc4e2\"/><path d=\"M0 90V72Q50 58 100 74T210 78T315 70V90Z\" fill=\"#2f86b5\"/><g fill=\"#d8eff8\" opacity=\".7\"><circle cx=\"14\" cy=\"16\" r=\"4\"/><circle cx=\"30\" cy=\"9\" r=\"2.5\"/><circle cx=\"84\" cy=\"76\" r=\"4\"/><circle cx=\"300\" cy=\"76\" r=\"4\"/><circle cx=\"112\" cy=\"80\" r=\"3\"/></g><g fill=\"none\" stroke=\"#17301c\" stroke-width=\"4\"><circle cx=\"20\" cy=\"58\" r=\"10\"/><circle cx=\"57\" cy=\"58\" r=\"10\"/></g><path d=\"M8 36L27 39L35 34L47 33L45 26L52 25L55 36L63 45L52 43L47 55L30 58L25 48L15 46Z\" fill=\"#58b947\" stroke=\"#17301c\" stroke-width=\"2\"/><path d=\"M49 40L57 58M28 50L20 58\" stroke=\"#17301c\" stroke-width=\"3\"/><g stroke=\"#17181b\" stroke-width=\"2.5\"><path d=\"M78 28L108 66M124 28L94 66\"/></g><path d=\"M76 27L94 21L105 38L87 46Z\" fill=\"#17181b\"/><path d=\"M126 27L108 21L99 38L117 46Z\" fill=\"#17181b\"/><g fill=\"#fff\"><path d=\"M82 25L88 23L92 29L86 31ZM92 29L98 27L101 33L96 35ZM86 31L92 29L96 35L90 38Z\"/><path d=\"M120 25L114 23L110 29L116 31ZM116 31L110 29L106 35L112 38Z\"/></g><text x=\"133\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#f2e24a\" stroke=\"#17303f\" stroke-width=\"3\" paint-order=\"stroke\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">MOTO RACING</text><text x=\"133\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#fff\" stroke=\"#17303f\" stroke-width=\"4\" paint-order=\"stroke\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">WASH</text><path d=\"M258 61H302L299 72H255Z\" fill=\"#17303f\"/><path d=\"M264 64H272L270 69H262ZM278 64H286L284 69H276ZM291 64H298L296 69H289Z\" fill=\"#f2e24a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 5.9,
+"y0": 2.95,
+"y1": 3.85,
+"p": -0.11,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 90\"><rect width=\"245\" height=\"90\" fill=\"#459fce\"/><path d=\"M0 0H95Q70 40 105 90H0Z\" fill=\"#79c5e5\"/><path d=\"M0 90V70Q30 56 60 72T125 74T245 68V90Z\" fill=\"#2c83b6\"/><g fill=\"#e4f5fb\"><circle cx=\"18\" cy=\"54\" r=\"10\"/><circle cx=\"32\" cy=\"61\" r=\"12\"/><circle cx=\"50\" cy=\"63\" r=\"12\"/><circle cx=\"68\" cy=\"60\" r=\"11\"/><circle cx=\"82\" cy=\"53\" r=\"8\"/><circle cx=\"12\" cy=\"20\" r=\"4\"/><circle cx=\"88\" cy=\"18\" r=\"4\"/></g><path d=\"M16 40L29 23L46 17L69 21L84 37L72 43L60 38L44 49L28 47Z\" fill=\"#fff\" stroke=\"#2476a8\" stroke-width=\"2\"/><path d=\"M30 34L45 25L62 28L54 34L40 40Z\" fill=\"#2476a8\"/><g fill=\"none\" stroke=\"#2476a8\" stroke-width=\"3\"><circle cx=\"28\" cy=\"53\" r=\"8\"/><circle cx=\"72\" cy=\"52\" r=\"8\"/></g><g fill=\"#fff\"><rect x=\"150\" y=\"10\" width=\"68\" height=\"7\" rx=\"2\"/><rect x=\"118\" y=\"25\" width=\"112\" height=\"4\"/><rect x=\"124\" y=\"35\" width=\"104\" height=\"4\"/><rect x=\"118\" y=\"45\" width=\"110\" height=\"4\"/><rect x=\"142\" y=\"55\" width=\"74\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 2.29,
+"y0": 4.08,
+"y1": 5.22,
+"p": 0.14,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 114\"><rect width=\"114\" height=\"114\" fill=\"#17181b\"/><path d=\"M28 6H86L108 30L57 86L6 30Z\" fill=\"#fff\"/><path d=\"M31 11H83L93 22H21Z\" fill=\"#17181b\"/><path d=\"M31 11L41 22L57 11L73 22L83 11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M10 26H104V48H10Z\" fill=\"#17181b\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M31 53H83L57 80Z\" fill=\"#17181b\"/><path d=\"M43 53L57 76L71 53\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"57\" y=\"43\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"17\" fill=\"#fff\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">LA JOYITA</text><text x=\"57\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"16\" fill=\"#fff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">BAR BOLIRANA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.63,
+"a1": 4.77,
+"y0": 4.08,
+"y1": 5.22,
+"p": 0.14,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 114\"><rect width=\"114\" height=\"114\" fill=\"#17181b\"/><path d=\"M28 6H86L108 30L57 86L6 30Z\" fill=\"#fff\"/><path d=\"M31 11H83L93 22H21Z\" fill=\"#17181b\"/><path d=\"M31 11L41 22L57 11L73 22L83 11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M10 26H104V48H10Z\" fill=\"#17181b\" stroke=\"#fff\" stroke-width=\"2.5\"/><path d=\"M31 53H83L57 80Z\" fill=\"#17181b\"/><path d=\"M43 53L57 76L71 53\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"57\" y=\"43\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"17\" fill=\"#fff\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">LA JOYITA</text><text x=\"57\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"16\" fill=\"#fff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">BAR BOLIRANA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 4.35,
+"y0": 5.4,
+"y1": 6.25,
+"p": -0.13,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 85\"><rect width=\"280\" height=\"85\" fill=\"#17181b\"/><path d=\"M22 14H60L76 32L41 71L6 32Z\" fill=\"#fff\"/><path d=\"M24 18H58L65 26H17Z\" fill=\"#17181b\"/><path d=\"M24 18L31 26L41 18L51 26L58 18\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M8 29H74V44H8Z\" fill=\"#17181b\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M24 48H58L41 66Z\" fill=\"#17181b\"/><path d=\"M32 48L41 63L50 48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"41\" y=\"41\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"12\" fill=\"#fff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">LA JOYITA</text><text x=\"80\" y=\"56\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"37\" fill=\"#fff\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">LA JOYITA</text></svg>"
+}
+]
+}

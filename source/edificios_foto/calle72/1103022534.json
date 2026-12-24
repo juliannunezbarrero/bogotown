@@ -1,0 +1,81 @@
+{
+"ancho": 32.0,
+"fondo": 30.5,
+"pisos": 12,
+"marco": {
+"origen": [
+612.84,
+2324.6
+],
+"derecha": [
+-0.99141,
+-0.13081
+],
+"fondo": [
+-0.13081,
+0.99141
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 6.5,
+"y0": 3.45,
+"y1": 4.55,
+"p": -0.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 110\"><rect width=\"560\" height=\"110\" fill=\"#43295f\"/><path d=\"M560 0V110H508L478 55L520 0Z\" fill=\"#e8b52f\"/><path d=\"M520 0H536L496 55L526 110H508L478 55Z\" fill=\"#6b4a8c\"/><path d=\"M82 24H108L88 46L108 68H82L62 46Z\" fill=\"#f6c22d\"/><path d=\"M62 46L72 35V57Z\" fill=\"#ffffff\"/><text x=\"114\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#ffffff\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"250\" y=\"98\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#ffffff\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 12.2,
+"y0": 3.9,
+"y1": 4.6,
+"p": -0.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#3a3218\"/><rect y=\"48\" width=\"350\" height=\"22\" fill=\"#e3bd3c\"/><text x=\"32\" y=\"31\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#f0ce45\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">COMBO72</text><text x=\"32\" y=\"44\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ - BAR - PARRILLA</text><path d=\"M232 6V42\" stroke=\"#f0ce45\" stroke-width=\"2\"/><text x=\"242\" y=\"22\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0ce45\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">ALMUERZOS</text><text x=\"242\" y=\"41\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0ce45\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">CORRIENTES</text><text x=\"12\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#2a2412\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">DELIVERY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.75,
+"a1": 19.85,
+"y0": 3.1,
+"y1": 3.75,
+"p": -0.08,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 65\"><text x=\"6\" y=\"52\" font-family=\"Arial\" font-size=\"56\" fill=\"#353b3c\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">FOMA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.1,
+"a1": 26.9,
+"y0": 3.7,
+"y1": 4.5,
+"p": 2.44,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 80\"><rect width=\"180\" height=\"80\" fill=\"#1c2125\"/><path d=\"M68 46V22L84 10V46ZM88 46V6L104 16V46ZM108 46V28L118 34V46Z\" fill=\"#d8f0fb\"/><path d=\"M54 50Q90 40 128 50L122 56Q90 47 60 56Z\" fill=\"#8fcbe6\"/><text x=\"38\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#d8f0fb\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.2,
+"a1": 30.9,
+"y0": 3.0,
+"y1": 3.6,
+"p": -0.03,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 60\"><g fill=\"none\" stroke=\"#1c1f20\" stroke-width=\"9\" stroke-linejoin=\"round\"><path d=\"M46 30H12V12H46V48H12\"/><path d=\"M56 30H72\"/><path d=\"M118 12H84V29H118V48H82\"/><path d=\"M163 12H129V29H163V48H127\"/></g></svg>"
+}
+]
+}

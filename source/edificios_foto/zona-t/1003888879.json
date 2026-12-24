@@ -1,0 +1,47 @@
+{
+"ancho": 10.5,
+"fondo": 30.4,
+"pisos": 7,
+"marco": {
+"origen": [
+625.19,
+1228.23
+],
+"derecha": [
+0.99736,
+0.07266
+],
+"fondo": [
+0.07266,
+-0.99736
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 8.05,
+"y0": 3.22,
+"y1": 3.98,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 76\"><g fill=\"#2a1d18\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"65\" y=\"21\" font-size=\"21\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"65\" y=\"48\" font-size=\"21\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">PARQUE 81</text><text x=\"65\" y=\"71\" font-size=\"13\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">CALLE 81 No 8 - 99</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 4.65,
+"y0": 3.0,
+"y1": 3.24,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 24\"><rect width=\"45\" height=\"24\" fill=\"#1f7a4a\"/><rect x=\"1\" y=\"1\" width=\"43\" height=\"22\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.6\"/><rect x=\"35\" y=\"1.3\" width=\"8.7\" height=\"21.4\" fill=\"#17603a\"/><circle cx=\"39.3\" cy=\"8\" r=\"2.4\" fill=\"#c8403a\"/><rect x=\"37\" y=\"13\" width=\"4.6\" height=\"1.2\" fill=\"#ffffff\"/><rect x=\"37\" y=\"16\" width=\"4.6\" height=\"1.2\" fill=\"#ffffff\"/><text x=\"18\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">81</text></svg>"
+}
+]
+}

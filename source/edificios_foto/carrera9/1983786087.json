@@ -1,0 +1,55 @@
+{
+"ancho": 34.2,
+"fondo": 163.8,
+"pisos": 14,
+"marco": {
+"origen": [
+931.5826,
+-2323.3043
+],
+"derecha": [
+0.156067,
+0.952464
+],
+"fondo": [
+0.98684,
+-0.1617
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 19.5,
+"a1": 35.6,
+"y0": 45.4,
+"y1": 47.1,
+"p": 2.26,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1610 170\"><circle cx=\"85\" cy=\"85\" r=\"80\" fill=\"#b5342b\"/><g fill=\"none\" stroke=\"#d8cfc0\" stroke-width=\"7\"><path d=\"M85 8V162M50 22V62H16M120 22V62H154M50 148V108H16M120 148V108H154M8 85H162\"/><path d=\"M67 14V48L85 66L103 48V14M67 156V122L85 104L103 122V156\"/><path d=\"M34 40V46H28M136 40V46H142M34 130V124H28M136 130V124H142\"/></g><g fill=\"none\" stroke=\"#3b3b3e\" stroke-width=\"19\"><path d=\"M240 40H262V140M262 62Q275 40 302 40Q340 40 340 80V140\"/><path d=\"M382 31V140M460 31V140M382 85H460\"/></g><text x=\"525\" y=\"140\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"150\" fill=\"#3b3b3e\" textLength=\"1070\" lengthAdjust=\"spacingAndGlyphs\">COLLECTION</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 27.9,
+"a1": 33.7,
+"y0": 3.75,
+"y1": 4.5,
+"p": 1.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 75\"><rect width=\"580\" height=\"75\" fill=\"#55585a\"/><circle cx=\"42\" cy=\"37.5\" r=\"30\" fill=\"#b5342b\"/><g fill=\"none\" stroke=\"#e6ddd0\" stroke-width=\"2.6\"><path d=\"M42 9V66M29 14V29H16M55 14V29H68M29 61V46H16M55 61V46H68M13 37.5H71\"/><path d=\"M35.5 11V24L42 31L48.5 24V11M35.5 64V51L42 44L48.5 51V64\"/></g><g fill=\"none\" stroke=\"#f0eeea\" stroke-width=\"6\"><path d=\"M96 15H104V46M104 22Q108 15 117 15Q130 15 130 28V46\"/><path d=\"M145 12V46M171 12V46M145 29H171\"/></g><text x=\"194\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"47\" fill=\"#f0eeea\" textLength=\"366\" lengthAdjust=\"spacingAndGlyphs\">COLLECTION</text><text x=\"330\" y=\"67\" font-family=\"Arial\" font-size=\"17\" fill=\"#f0eeea\" textLength=\"230\" lengthAdjust=\"spacing\">BOGOTÁ TELEPORT</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 27.6,
+"a1": 29.3,
+"y0": 0.1,
+"y1": 1.8,
+"p": 2.26,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\"><circle cx=\"85\" cy=\"85\" r=\"78\" fill=\"#2a1717\" stroke=\"#a32a26\" stroke-width=\"9\"/><g fill=\"none\" stroke=\"#a32a26\" stroke-width=\"8\"><path d=\"M85 8V162M50 22V62H16M120 22V62H154M50 148V108H16M120 148V108H154M8 85H162\"/><path d=\"M67 14V48L85 66L103 48V14M67 156V122L85 104L103 122V156\"/><path d=\"M34 40V46H28M136 40V46H142M34 130V124H28M136 130V124H142\"/></g></svg>"
+}
+]
+}

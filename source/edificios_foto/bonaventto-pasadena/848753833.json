@@ -1,0 +1,83 @@
+{
+"ancho": 12.1,
+"fondo": 19.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1369.2,
+-1349.2
+],
+"derecha": [
+0.95578,
+-0.29409
+],
+"fondo": [
+-0.29409,
+-0.95578
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.5,
+"y0": 1.28,
+"y1": 1.98,
+"p": 0.23,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 70\"><rect width=\"165\" height=\"70\" fill=\"#747d81\"/><g stroke=\"#8b9497\" stroke-width=\"0.6\" fill=\"none\" opacity=\"0.6\"><path d=\"M0 18H165M0 36H165M0 54H165\"/></g><g fill=\"#202426\"><circle cx=\"24\" cy=\"18\" r=\"4.5\"/><circle cx=\"36\" cy=\"12\" r=\"3.5\"/><circle cx=\"47\" cy=\"18\" r=\"4\"/><circle cx=\"59\" cy=\"11\" r=\"3\"/><circle cx=\"70\" cy=\"17\" r=\"3.5\"/><circle cx=\"82\" cy=\"12\" r=\"2.6\"/><circle cx=\"14\" cy=\"26\" r=\"3\"/></g><circle cx=\"32\" cy=\"43\" r=\"15\" fill=\"none\" stroke=\"#202426\" stroke-width=\"7\"/><text x=\"53\" y=\"60\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#202426\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">xiso</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 2.72,
+"y0": 2.68,
+"y1": 2.87,
+"p": 0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 57 19\"><rect width=\"57\" height=\"19\" fill=\"#f0f0ec\"/><g fill=\"#3c4a42\"><circle cx=\"15\" cy=\"4\" r=\"1.1\"/><circle cx=\"19\" cy=\"2.8\" r=\"0.9\"/><circle cx=\"23\" cy=\"4\" r=\"1\"/><circle cx=\"27\" cy=\"2.8\" r=\"0.8\"/></g><circle cx=\"16\" cy=\"11\" r=\"4\" fill=\"none\" stroke=\"#3c4a42\" stroke-width=\"1.9\"/><text x=\"21.5\" y=\"15.7\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#3c4a42\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">xiso</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.26,
+"a1": 8.68,
+"y0": 1.48,
+"y1": 2.1,
+"p": 0.29,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 62\"><rect width=\"42\" height=\"62\" fill=\"#25231f\"/><rect x=\"1.2\" y=\"12.5\" width=\"39.6\" height=\"37.5\" fill=\"#e5d8ba\"/><text x=\"3\" y=\"9\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7\" fill=\"#e8dcc0\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">NO PARKING</text><text x=\"13.5\" y=\"40.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#222222\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"21\" cy=\"31.2\" r=\"15.5\" fill=\"none\" stroke=\"#a93a2c\" stroke-width=\"3\"/><path d=\"M10 20.2L32 42.2\" stroke=\"#a93a2c\" stroke-width=\"3\"/><text x=\"6\" y=\"58.7\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#e8dcc0\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.64,
+"a1": 11.06,
+"y0": 1.48,
+"y1": 2.1,
+"p": 0.29,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 62\"><rect width=\"42\" height=\"62\" fill=\"#25231f\"/><rect x=\"1.2\" y=\"12.5\" width=\"39.6\" height=\"37.5\" fill=\"#e5d8ba\"/><text x=\"3\" y=\"9\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7\" fill=\"#e8dcc0\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">NO PARKING</text><text x=\"13.5\" y=\"40.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#222222\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"21\" cy=\"31.2\" r=\"15.5\" fill=\"none\" stroke=\"#a93a2c\" stroke-width=\"3\"/><path d=\"M10 20.2L32 42.2\" stroke=\"#a93a2c\" stroke-width=\"3\"/><text x=\"6\" y=\"58.7\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#e8dcc0\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.97,
+"a1": 5.52,
+"y0": 1.0,
+"y1": 2.0,
+"p": 0.27,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 100\"><rect width=\"55\" height=\"100\" fill=\"#cf2430\"/><rect y=\"37\" width=\"55\" height=\"22\" fill=\"#a23a42\"/><path d=\"M0 37H55M0 48H55M0 59H55\" stroke=\"#7d2a32\" stroke-width=\"1\"/><rect x=\"0.5\" y=\"0.5\" width=\"54\" height=\"99\" fill=\"none\" stroke=\"#a81c27\" stroke-width=\"1\"/></svg>"
+}
+]
+}

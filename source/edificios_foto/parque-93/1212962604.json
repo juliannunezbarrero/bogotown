@@ -1,0 +1,98 @@
+{
+"ancho": 18.9,
+"fondo": 38.6,
+"pisos": 7,
+"marco": {
+"origen": [
+195.2,
+-223.16
+],
+"derecha": [
+-0.00943,
+0.99996
+],
+"fondo": [
+0.99996,
+0.00943
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 29.7,
+"a1": 32.1,
+"y0": 1.35,
+"y1": 3.1,
+"p": 0.54,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 175'><rect width='240' height='175' fill='#2c312f'/><text x='14' y='15' font-family='Georgia' font-weight='bold' font-size='12' fill='#c9a553' textLength='136'>TORTILLAS Y TIANGUIS</text><g transform='rotate(-4 120 45)' fill='#e2452f'><path d='M76 22H228V24H76ZM11 61H141V63H11Z'/><text x='11' y='56' font-family='Georgia' font-weight='bold' font-size='34' textLength='218' lengthAdjust='spacingAndGlyphs'>INSURGENTES</text></g><text x='154' y='75' font-family='Georgia' font-weight='bold' font-size='11' fill='#c9a553' textLength='76'>DEL PARQUE</text><path d='M38 99a10 10 0 1 0 20 0a10 10 0 1 0-20 0M41 96Q48 106 55 96M43 104Q48 92 53 104M48 109V127M48 121Q36 121 35 112Q46 112 48 121M204 99a10 10 0 1 0 20 0a10 10 0 1 0-20 0M207 96Q214 106 221 96M209 104Q214 92 219 104M214 109V127M214 121Q226 121 227 112Q216 112 214 121' fill='none' stroke='#c9a553' stroke-width='1.6'/><path d='M124 116L138 134M138 116L124 134' stroke='#c9a553' stroke-width='2.5'/><g fill='#e2452f' font-family='Georgia' font-weight='bold' font-size='15' text-anchor='middle'><text transform='translate(63 165) rotate(-90)'>T</text><text transform='translate(64 153) rotate(-80)'>O</text><text transform='translate(67 142) rotate(-70)'>R</text><text transform='translate(72 131) rotate(-60)'>T</text><text transform='translate(79 121) rotate(-50)'>I</text><text transform='translate(87 113) rotate(-40)'>L</text><text transform='translate(97 106) rotate(-30)'>L</text><text transform='translate(108 101) rotate(-20)'>A</text><text transform='translate(119 98) rotate(-10)'>S</text><text transform='translate(143 98) rotate(10)'>Y</text><text transform='translate(165 106) rotate(30)'>T</text><text transform='translate(175 113) rotate(40)'>O</text><text transform='translate(183 121) rotate(50)'>T</text><text transform='translate(190 131) rotate(60)'>O</text><text transform='translate(195 142) rotate(70)'>P</text><text transform='translate(198 153) rotate(80)'>O</text><text transform='translate(199 165) rotate(90)'>S</text><text x='131' y='165' font-size='27' textLength='84' lengthAdjust='spacingAndGlyphs'>LIBRE</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 27.8,
+"a1": 28.9,
+"y0": 1.7,
+"y1": 2.45,
+"p": 0.54,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 75'><rect width='110' height='75' fill='#2c312f'/><path d='M12 36Q4 22 17 10Q17 17 23 14Q29 16 24 23Q33 24 29 36ZM98 36Q106 22 93 10Q93 17 87 14Q81 16 86 23Q77 24 81 36Z' fill='#e8793f'/><g font-family='Georgia' font-weight='bold' text-anchor='middle'><g fill='#d9b48a' font-size='8'><text x='55' y='13' textLength='50' lengthAdjust='spacingAndGlyphs'>TORTILLAS</text><text x='55' y='23' font-size='6'>Y</text><text x='55' y='33' textLength='44' lengthAdjust='spacingAndGlyphs'>TIANGUIS</text><text x='55' y='61' font-size='7'>DEL</text><text x='55' y='71' textLength='38' lengthAdjust='spacingAndGlyphs'>PARQUE</text></g><text x='55' y='52' font-size='18' fill='#e8623a' textLength='104' lengthAdjust='spacingAndGlyphs'>INSURGENTES</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 33.6,
+"a1": 34.4,
+"y0": 2.0,
+"y1": 2.8,
+"p": 0.54,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='#4a4335'/><path d='M10 27A33 33 0 0 1 70 27M10 55A33 33 0 0 0 70 55' fill='none' stroke='#ffffff' stroke-width='5' stroke-dasharray='3 2'/><g fill='#ffffff' font-family='Brush Script MT' font-style='italic' font-weight='bold' font-size='30' text-anchor='middle'><text x='40' y='38' textLength='54' lengthAdjust='spacingAndGlyphs'>Pura</text><text x='43' y='60' textLength='46' lengthAdjust='spacingAndGlyphs'>Vida</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 36.2,
+"a1": 38.5,
+"y0": 0.6,
+"y1": 3.3,
+"p": 0.54,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 270'><rect width='230' height='270' fill='#2c312f'/><g fill='#ffffff'><path d='M115 38L123 41Q104 120 60 185Q35 225 9 264L2 262Q35 210 56 175Q99 105 115 38Z'/><path d='M119 40Q111 12 84 8Q94 14 98 21Q82 17 69 31Q83 27 94 32Q75 38 70 62Q82 47 98 44Q91 56 95 72Q101 53 119 40ZM119 40Q123 14 150 6Q143 14 142 19Q163 8 180 21Q164 20 154 26Q171 31 176 51Q160 37 147 38Q160 49 160 67Q145 47 119 40Z'/><g font-family='Arial' font-weight='bold' font-style='italic' font-size='23' transform='rotate(-2 150 130)'><text x='134' y='98' textLength='52' lengthAdjust='spacingAndGlyphs'>WILD</text><text x='115' y='119' textLength='110' lengthAdjust='spacingAndGlyphs'>AND FREE</text><text x='84' y='141' textLength='130' lengthAdjust='spacingAndGlyphs'>JUST LIKE</text><text x='107' y='163' textLength='92' lengthAdjust='spacingAndGlyphs'>THE SEA</text></g></g><path d='M151 170q6 6 12 0q6 6 12 0q6 6 12 0q6 6 12 0M151 177q6 6 12 0q6 6 12 0q6 6 12 0q6 6 12 0' fill='none' stroke='#5fb4e0' stroke-width='2.5'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 7.8,
+"y0": 2.9,
+"y1": 3.2,
+"p": 0.86,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30'><rect width='150' height='30' fill='#35302c'/><g fill='#e0533f' font-family='Arial' font-size='20'><text x='5' y='22' textLength='92' lengthAdjust='spacing'>AZAHAR</text><text x='106' y='22' font-weight='bold' textLength='39' lengthAdjust='spacingAndGlyphs'>Café</text><rect x='106' y='25' width='39' height='2'/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 16.2,
+"a1": 19.5,
+"y0": 1.8,
+"y1": 2.8,
+"p": 5.28,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 100'><text x='42' y='54' font-family='Arial' font-weight='bold' font-size='46' fill='#4d2f29' textLength='246' lengthAdjust='spacingAndGlyphs'>MERIDIANO</text><path d='M4 61H326V71H4Z' fill='#5b372e'/><path d='M70 71H260V94H70Z' fill='#6a4a40'/><text x='79' y='88' font-family='Arial' font-weight='bold' font-size='13' fill='#d8cfc4' textLength='172'>CENTRO DE NEGOCIOS</text></svg>"
+}
+]
+}

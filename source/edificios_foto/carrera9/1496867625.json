@@ -1,0 +1,83 @@
+{
+"ancho": 30.1,
+"fondo": 19.1,
+"pisos": 7,
+"marco": {
+"origen": [
+536.78,
+-3820.74
+],
+"derecha": [
+0.43251,
+0.90163
+],
+"fondo": [
+0.90163,
+-0.43251
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.85,
+"a1": 22.85,
+"y0": 2.62,
+"y1": 3.22,
+"p": 0.48,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 60\"><rect width=\"500\" height=\"60\" fill=\"#0c6b40\"/><rect y=\"55\" width=\"500\" height=\"5\" fill=\"#4fa646\"/><text x=\"15\" y=\"43\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#e8efe6\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"246\" y=\"13\" font-family=\"Arial\" font-weight=\"700\" font-size=\"8\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"222\" y=\"42\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"35\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde.</text><path d=\"M376 55L434 0H450L392 55Z\" fill=\"#ffffff\"/><path d=\"M446 55L500 3V55Z\" fill=\"#ffffff\"/><path d=\"M428 4H448V19H465V37H448V52H428V37H411V19H428Z\" fill=\"#ffffff\" stroke=\"#0c6b40\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.3,
+"a1": 28.7,
+"y0": 2.65,
+"y1": 3.25,
+"p": 0.53,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 60\"><rect width=\"440\" height=\"60\" fill=\"#18181b\"/><path d=\"M160 16A17 17 0 1 0 160 44\" fill=\"none\" stroke=\"#c9ccd0\" stroke-width=\"4\"/><path d=\"M157 22A10 10 0 1 0 157 38\" fill=\"none\" stroke=\"#85888d\" stroke-width=\"2.5\"/><text x=\"168\" y=\"45\" font-family=\"Arial\" font-size=\"42\" fill=\"#c9ccd0\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">SD</text><g font-family=\"Arial\" font-size=\"11\" fill=\"#a9acb0\"><text x=\"240\" y=\"22\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE</text><text x=\"240\" y=\"34\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">IMÁGENES</text><text x=\"240\" y=\"46\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">DIAGNÓSTICAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 11.8,
+"y0": 22.15,
+"y1": 22.85,
+"p": -0.27,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1010 70\"><text x=\"8\" y=\"58\" font-family=\"Arial\" font-size=\"64\" fill=\"#3b3d41\" stroke=\"#3b3d41\" stroke-width=\"1\" textLength=\"994\" lengthAdjust=\"spacingAndGlyphs\">MEDICAL CENTER SIGLO XXI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.1,
+"y0": 3.42,
+"y1": 3.84,
+"p": -0.27,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 42\"><text x=\"20\" y=\"35\" font-family=\"Arial\" font-size=\"38\" fill=\"#26282b\" stroke=\"#26282b\" stroke-width=\"0.6\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">ra 9 # 127b-16</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.3,
+"a1": 21.3,
+"y0": 3.9,
+"y1": 4.35,
+"p": -0.27,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 45\"><text x=\"4\" y=\"37\" font-family=\"Arial\" font-size=\"40\" fill=\"#a3a6aa\" textLength=\"392\" lengthAdjust=\"spacingAndGlyphs\">SALA DE NEGOCIOS</text></svg>"
+}
+]
+}

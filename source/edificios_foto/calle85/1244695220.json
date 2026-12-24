@@ -1,0 +1,57 @@
+{
+"ancho": 15.1,
+"fondo": 26.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-123.21,
+860.18
+],
+"derecha": [
+-0.99916,
+0.04095
+],
+"fondo": [
+0.04095,
+0.99916
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.45,
+"a1": 13.95,
+"y0": 7.5,
+"y1": 8.75,
+"p": 0.18,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 125\"><rect width=\"150\" height=\"125\" fill=\"#eeeef4\"/><rect x=\"5\" y=\"6\" width=\"140\" height=\"24\" fill=\"#443a94\"/><text x=\"10\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"6\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#443a94\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><rect x=\"8\" y=\"86\" width=\"134\" height=\"11\" fill=\"#443a94\"/><rect x=\"8\" y=\"104\" width=\"134\" height=\"11\" fill=\"#443a94\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 9.95,
+"y0": 8.0,
+"y1": 8.6,
+"p": 0.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 60\"><rect width=\"80\" height=\"60\" fill=\"#f0e6e6\"/><text x=\"5\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#b8404a\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><rect x=\"8\" y=\"34\" width=\"64\" height=\"6\" fill=\"#b8404a\"/><rect x=\"14\" y=\"46\" width=\"52\" height=\"5\" fill=\"#b8404a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 2.75,
+"y0": 10.45,
+"y1": 11.45,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#dfe8ee\"/><path d=\"M50 8L80 32H72V50H28V32H20Z\" fill=\"#2e62a8\"/><rect x=\"44\" y=\"34\" width=\"12\" height=\"16\" fill=\"#dfe8ee\"/><text x=\"6\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#2e62a8\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><rect x=\"12\" y=\"81\" width=\"76\" height=\"8\" fill=\"#2e62a8\"/></svg>"
+}
+]
+}

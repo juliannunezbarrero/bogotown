@@ -1,0 +1,45 @@
+{
+"ancho": 14.1,
+"fondo": 17.1,
+"pisos": 3,
+"marco": {
+"origen": [
+524.7,
+-3846.0
+],
+"derecha": [
+0.43311,
+0.90134
+],
+"fondo": [
+0.90134,
+-0.43311
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 13.1,
+"y0": 4.48,
+"y1": 5.12,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 64\"><g font-family=\"Brush Script MT, Brush Script Std, cursive\" font-size=\"50\" font-weight=\"bold\" font-style=\"italic\"><g fill=\"#dfe4ea\" stroke=\"#dfe4ea\" stroke-width=\"3\" stroke-linejoin=\"round\"><text x=\"10\" y=\"45\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Doug's</text><text x=\"134\" y=\"45\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Garage</text></g><g fill=\"#15171a\" stroke=\"#15171a\" stroke-width=\"1\"><text x=\"8\" y=\"43\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Doug's</text><text x=\"132\" y=\"43\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Garage</text></g></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.25,
+"a1": -0.15,
+"y0": 1.75,
+"y1": 2.25,
+"p": 9.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 50\"><rect width=\"110\" height=\"50\" fill=\"#263139\"/><g font-family=\"Brush Script MT, Brush Script Std, cursive\" font-weight=\"normal\" font-style=\"italic\" fill=\"#cfd6da\"><text x=\"5\" y=\"32\" font-size=\"26\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Doug's</text><text x=\"52\" y=\"32\" font-size=\"28\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Garage</text></g></svg>"
+}
+]
+}

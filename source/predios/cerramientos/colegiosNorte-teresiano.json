@@ -1,0 +1,119 @@
+{
+ "predio": "Colegio Teresiano",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 152: fotos de calle de ene-2025.",
+ "dentro": [
+  -2308.4,
+  -5944.6
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -2553.1,
+     -5957.8
+    ],
+    [
+     -2520.4,
+     -5858.7
+    ]
+   ],
+   "nombre": "Autopista Norte",
+   "color": "#e2d6ba",
+   "alto": 2.3,
+   "columnas": {
+    "cada": 14,
+    "ancho": 0.5,
+    "color": "#e2d6ba"
+   }
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -2520.4,
+     -5858.7
+    ],
+    [
+     -2419.0,
+     -5887.0
+    ],
+    [
+     -2408.8,
+     -5889.8
+    ],
+    [
+     -2338.0,
+     -5909.4
+    ],
+    [
+     -2271.3,
+     -5927.2
+    ],
+    [
+     -2136.7,
+     -5964.2
+    ]
+   ],
+   "nombre": "Calle 152",
+   "color": "#e2d6ba",
+   "alto": 2.3,
+   "columnas": {
+    "cada": 14,
+    "ancho": 0.5,
+    "color": "#e2d6ba"
+   }
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -2081.8,
+     -6019.9
+    ],
+    [
+     -2099.5,
+     -6087.8
+    ]
+   ],
+   "nombre": "Avenida Carrera 19",
+   "color": "#e2d6ba",
+   "alto": 2.3,
+   "columnas": {
+    "cada": 14,
+    "ancho": 0.5,
+    "color": "#e2d6ba"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2136.7,
+     -5964.2
+    ],
+    [
+     -2147.9,
+     -5999.6
+    ],
+    [
+     -2081.8,
+     -6019.9
+    ]
+   ],
+   "nombre": "costado del vecino",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2342.1,
+   "z": -5908.4,
+   "ancho": 7,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#e2d6ba"
+  }
+ ]
+}

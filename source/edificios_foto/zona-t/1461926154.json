@@ -1,0 +1,45 @@
+{
+"ancho": 14.9,
+"fondo": 25.3,
+"pisos": 5,
+"marco": {
+"origen": [
+663.2,
+1230.8
+],
+"derecha": [
+0.99687,
+0.07905
+],
+"fondo": [
+0.07905,
+-0.99687
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 3.3,
+"y0": 2.13,
+"y1": 2.6,
+"p": 1.44,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 47\"><rect width=\"280\" height=\"47\" fill=\"#171615\"/><text x=\"52\" y=\"34\" font-family=\"Brush Script MT, cursive\" font-size=\"40\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f2efe6\" stroke=\"#f2efe6\" stroke-width=\"0.6\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">Hakimi</text><path d=\"M54 40 C100 36 170 37 226 40 C170 39.500 100 39.500 54 42 Z\" fill=\"#f2efe6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 8.15,
+"y0": 1.85,
+"y1": 2.3,
+"p": 1.55,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 45\"><text x=\"6\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"41\" font-weight=\"900\" fill=\"#241c18\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">8-84</text></svg>"
+}
+]
+}

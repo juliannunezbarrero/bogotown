@@ -1,0 +1,83 @@
+{
+"ancho": 26.7,
+"fondo": 51.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-3949.5,
+-10314.3
+],
+"derecha": [
+0.31061,
+0.95054
+],
+"fondo": [
+0.95054,
+-0.31061
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 17.6,
+"y0": 7.0,
+"y1": 8.25,
+"p": -0.36,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1130 125\"><rect width=\"1130\" height=\"125\" fill=\"#dcdcd8\"/><rect y=\"108\" width=\"1130\" height=\"7\" fill=\"#2a2d30\"/><rect y=\"115\" width=\"1130\" height=\"10\" fill=\"#c6c7c4\"/><g transform=\"translate(58 54)\"><circle r=\"40\" fill=\"#f4f4f4\"/><circle r=\"38.5\" fill=\"#15181b\"/><circle r=\"24\" fill=\"#ffffff\"/><path d=\"M0 0V-22.5A22.5 22.5 0 0 0 -22.5 0ZM0 0V22.5A22.5 22.5 0 0 0 22.5 0Z\" fill=\"#1c69b4\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\"><text transform=\"rotate(-42)\" y=\"-26\">B</text><text y=\"-26\">M</text><text transform=\"rotate(42)\" y=\"-26\">W</text></g></g><g fill=\"#44484a\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\"><text x=\"120\" y=\"48\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">BMW</text><text x=\"120\" y=\"74\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Motorrad</text><text x=\"268\" y=\"36\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">BMW</text><text x=\"268\" y=\"61\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Premium</text><text x=\"268\" y=\"86\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Selection</text></g><path d=\"M252 0V108M382 0V108\" stroke=\"#55595b\" stroke-width=\"4\"/><text x=\"475\" y=\"82\" font-family=\"Arial\" font-weight=\"700\" font-size=\"94\" fill=\"#74787a\" textLength=\"580\" lengthAdjust=\"spacingAndGlyphs\">Autogermana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.7,
+"a1": 19.95,
+"y0": 7.05,
+"y1": 8.25,
+"p": -0.39,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 120\"><rect width=\"125\" height=\"120\" fill=\"#dcdcd8\"/><rect y=\"104\" width=\"125\" height=\"6\" fill=\"#2a2d30\"/><rect y=\"110\" width=\"125\" height=\"10\" fill=\"#c6c7c4\"/><g fill=\"none\" stroke=\"#1b1d1f\" stroke-width=\"3.5\"><circle cx=\"62.5\" cy=\"52\" r=\"20\"/><path d=\"M45 39H8L17 63H45M43 47H12M42 55H15M80 39H117L108 63H80M82 47H113M83 55H110\"/></g><text x=\"62.5\" y=\"56.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#1b1d1f\" text-anchor=\"middle\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">MINI</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 38.1,
+"a1": 41.5,
+"y0": 8.7,
+"y1": 10.1,
+"p": 0.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 140\"><text x=\"12\" y=\"119\" font-family=\"Arial\" font-weight=\"700\" font-size=\"136\" fill=\"#f4f4f4\" textLength=\"316\" lengthAdjust=\"spacingAndGlyphs\">MINI</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 32.4,
+"a1": 34.0,
+"y0": 3.8,
+"y1": 4.65,
+"p": 0.02,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 85\"><rect width=\"160\" height=\"85\" fill=\"#e2e2de\"/><g fill=\"none\" stroke=\"#222426\" stroke-width=\"4\"><circle cx=\"80\" cy=\"42\" r=\"25\"/><path d=\"M58 26H12L24 57H58M55 36H17M55 47H21M102 26H148L136 57H102M105 36H143M105 47H139\"/></g><text x=\"80\" y=\"47.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#222426\" text-anchor=\"middle\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">MINI</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 32.9,
+"a1": 33.9,
+"y0": 2.0,
+"y1": 2.7,
+"p": 0.05,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\"><rect width=\"100\" height=\"70\" fill=\"#e2e4e3\"/><g transform=\"translate(50 35)\"><circle r=\"29\" fill=\"#ffffff\"/><circle r=\"28\" fill=\"#15181b\"/><circle r=\"17.5\" fill=\"#ffffff\"/><path d=\"M0 0V-16.5A16.5 16.5 0 0 0 -16.5 0ZM0 0V16.5A16.5 16.5 0 0 0 16.5 0Z\" fill=\"#1c69b4\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" text-anchor=\"middle\"><text transform=\"rotate(-42)\" y=\"-19\">B</text><text y=\"-19\">M</text><text transform=\"rotate(42)\" y=\"-19\">W</text></g></g></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 8.4,
+"fondo": 6.3,
+"pisos": 2,
+"marco": {
+"origen": [
+794.6,
+2319.6
+],
+"derecha": [
+-0.98796,
+-0.15474
+],
+"fondo": [
+-0.15474,
+0.98796
+]
+},
+"logos": [
+{
+"cara": "fondo",
+"a0": 4.35,
+"a1": 6.15,
+"y0": 2.2,
+"y1": 2.54,
+"p": 5.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 34\"><rect width=\"180\" height=\"34\" fill=\"#2b3032\"/><text x=\"10\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0f0ea\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">CAI</text><text x=\"80\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0f0ea\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">CHILE</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 3.5,
+"a1": 7.0,
+"y0": 0.2,
+"y1": 0.9,
+"p": 5.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#e8502f\"/><path d=\"M0 0H62L40 14L18 10L0 20Z\" fill=\"#f39a2d\"/><path d=\"M118 70L140 52L172 58L190 70Z\" fill=\"#d92f6b\"/><path d=\"M350 0V70H262L282 56L300 60L322 34L334 30Z\" fill=\"#f39a2d\"/><text x=\"10\" y=\"33\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#fff3d0\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">ALIMENTARTE</text><text x=\"32\" y=\"61\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#fff3d0\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">FEST</text><g transform=\"translate(192 42)\"><path d=\"M-16 4Q-14 -14 2 -13Q17 -12 17 4Z\" fill=\"#f7c52f\"/><path d=\"M-18 4H19V9H-18Z\" fill=\"#3f9b47\"/><path d=\"M-16 9H17Q15 18 0 18Q-14 18 -16 9Z\" fill=\"#7a2f7d\"/><circle cx=\"-5\" cy=\"-4\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"6\" cy=\"-4\" r=\"2.5\" fill=\"#fff\"/></g><text x=\"218\" y=\"16\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#fff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">PARQUE EL COUNTRY</text><text x=\"218\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffe36a\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text><g transform=\"translate(292 48) rotate(-18)\"><path d=\"M-26 -7H14L26 0L14 9H-26Z\" fill=\"#8cc63f\"/><path d=\"M-20 -3H10V4H-20Z\" fill=\"#2f7fb8\"/><circle cx=\"17\" cy=\"0\" r=\"3\" fill=\"#fff\"/></g></svg>"
+}
+]
+}

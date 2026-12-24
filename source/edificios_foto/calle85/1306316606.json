@@ -1,0 +1,95 @@
+{
+"ancho": 26.0,
+"fondo": 9.8,
+"pisos": 3,
+"marco": {
+"origen": [
+313.89,
+827.78
+],
+"derecha": [
+0.99862,
+0.05256
+],
+"fondo": [
+0.05256,
+-0.99862
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 20.9,
+"a1": 24.1,
+"y0": 6.8,
+"y1": 7.4,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 60\"><g fill=\"none\" stroke=\"#e6e0d4\" stroke-width=\"5\" stroke-linejoin=\"miter\"><path d=\"M8 55V7H20A12 12 0 0 1 20 32H8M19 32L35 55\"/><circle cx=\"82\" cy=\"20\" r=\"12.5\"/><path d=\"M119 55L127 8L146 42L165 8L173 55\"/><path d=\"M234 7H208V53H234M208 30H230\"/><circle cx=\"292\" cy=\"30\" r=\"23\"/></g><text x=\"52\" y=\"54\" font-family=\"Arial\" font-size=\"13\" font-weight=\"bold\" fill=\"#e6e0d4\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">OSTERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.9,
+"a1": 23.8,
+"y0": 5.55,
+"y1": 6.2,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 65\"><text x=\"5\" y=\"52\" font-family=\"Georgia\" font-size=\"58\" font-weight=\"bold\" fill=\"#f4f0e8\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Oficial</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 10.3,
+"y0": 3.09,
+"y1": 3.55,
+"p": -1.48,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 46\"><g font-family=\"Impact\" font-size=\"43\"><g transform=\"translate(2.5 1.5)\"><text x=\"3\" y=\"42\" fill=\"#8f3a18\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">CENTRAL</text><text x=\"198\" y=\"42\" fill=\"#173f75\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">CEVICHERÍA</text></g><text x=\"3\" y=\"42\" fill=\"#e8662c\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">CENTRAL</text><text x=\"198\" y=\"42\" fill=\"#2f77c8\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">CEVICHERÍA</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 1.8,
+"y0": 5.1,
+"y1": 5.6,
+"p": 24.84,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 50\"><text x=\"4\" y=\"38\" font-family=\"Georgia\" font-size=\"37\" font-weight=\"bold\" fill=\"#f4f2ec\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Oficial</text></svg>"
+},
+{
+"cara": "der",
+"a0": 5.2,
+"a1": 6.9,
+"y0": 2.08,
+"y1": 2.8,
+"p": 24.29,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 72\"><rect width=\"170\" height=\"72\" fill=\"#2a2f2d\"/><g font-family=\"Impact\" font-size=\"33\" fill=\"#e08a30\"><text x=\"7\" y=\"32\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">CENTRAL</text><text x=\"7\" y=\"67\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">CEVICHERÍA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.2,
+"a1": 23.7,
+"y0": 15.65,
+"y1": 16.3,
+"p": 1.57,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 65\"><g transform=\"translate(3 1) scale(1.07 1.05)\"><g fill=\"none\" stroke=\"#d5d8d2\" stroke-width=\"5\" stroke-linejoin=\"miter\"><path d=\"M8 55V7H20A12 12 0 0 1 20 32H8M19 32L35 55\"/><circle cx=\"82\" cy=\"20\" r=\"12.5\"/><path d=\"M119 55L127 8L146 42L165 8L173 55\"/><path d=\"M234 7H208V53H234M208 30H230\"/><circle cx=\"292\" cy=\"30\" r=\"23\"/></g><text x=\"52\" y=\"54\" font-family=\"Arial\" font-size=\"13\" font-weight=\"bold\" fill=\"#d5d8d2\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">OSTERIA</text></g></svg>"
+}
+]
+}

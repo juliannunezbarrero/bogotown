@@ -1,0 +1,101 @@
+{
+"ancho": 10.7,
+"fondo": 19.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3741.87,
+4710.59
+],
+"derecha": [
+-0.13376,
+0.99101
+],
+"fondo": [
+0.99101,
+0.13376
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 9.15,
+"y0": 3.25,
+"y1": 6.25,
+"p": 0.82,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 300\"><rect width=\"320\" height=\"300\" fill=\"#c9281f\"/><g fill=\"#f6c928\"><path d=\"M102 88Q124 46 158 39Q174 37 184 50L208 91Q212 100 202 99L191 97L107 94Q99 94 102 88Z\"/><path d=\"M99 98L205 103Q211 104 208 109Q205 113 198 112L104 108Q96 106 99 98Z\"/></g><g fill=\"#c9281f\"><circle cx=\"151\" cy=\"59\" r=\"8\"/><circle cx=\"133\" cy=\"79\" r=\"8\"/><circle cx=\"165\" cy=\"81\" r=\"9\"/><circle cx=\"177\" cy=\"61\" r=\"5\"/><circle cx=\"189\" cy=\"85\" r=\"5\"/></g><g fill=\"#f6c928\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"53\" y=\"178\" font-size=\"66\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">PIZZ</text><text x=\"168\" y=\"178\" font-size=\"66\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"209\" y=\"178\" font-size=\"66\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Y</text><path fill-rule=\"evenodd\" d=\"M139 178V140Q139 131 148 131H156Q165 131 165 140V178H157V163H147V178ZM147 140H157V154H147Z\"/><path fill-rule=\"evenodd\" d=\"M241 178V140Q241 131 250 131H258Q267 131 267 140V178H259V163H249V178ZM249 140H259V154H249Z\"/><text x=\"177\" y=\"243\" font-size=\"18\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text><text x=\"150\" y=\"271\" font-size=\"29\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">321 333 33 33</text></g><circle cx=\"124\" cy=\"254\" r=\"17\" fill=\"none\" stroke=\"#f6c928\" stroke-width=\"4\"/><path d=\"M105 274L110 260L119 270Z\" fill=\"#f6c928\"/><path d=\"M117 246Q117 260 132 262\" fill=\"none\" stroke=\"#f6c928\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.85,
+"a1": 3.75,
+"y0": 3.25,
+"y1": 6.25,
+"p": 9.18,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 300\"><rect width=\"290\" height=\"300\" fill=\"#c9281f\"/><g transform=\"translate(-15 0)\"><g fill=\"#f6c928\"><path d=\"M102 88Q124 46 158 39Q174 37 184 50L208 91Q212 100 202 99L191 97L107 94Q99 94 102 88Z\"/><path d=\"M99 98L205 103Q211 104 208 109Q205 113 198 112L104 108Q96 106 99 98Z\"/></g><g fill=\"#c9281f\"><circle cx=\"151\" cy=\"59\" r=\"8\"/><circle cx=\"133\" cy=\"79\" r=\"8\"/><circle cx=\"165\" cy=\"81\" r=\"9\"/><circle cx=\"177\" cy=\"61\" r=\"5\"/><circle cx=\"189\" cy=\"85\" r=\"5\"/></g><g fill=\"#f6c928\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"53\" y=\"178\" font-size=\"66\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">PIZZ</text><text x=\"168\" y=\"178\" font-size=\"66\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"209\" y=\"178\" font-size=\"66\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Y</text><path fill-rule=\"evenodd\" d=\"M139 178V140Q139 131 148 131H156Q165 131 165 140V178H157V163H147V178ZM147 140H157V154H147Z\"/><path fill-rule=\"evenodd\" d=\"M241 178V140Q241 131 250 131H258Q267 131 267 140V178H259V163H249V178ZM249 140H259V154H249Z\"/><text x=\"167\" y=\"243\" font-size=\"18\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text><text x=\"138\" y=\"271\" font-size=\"29\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">321 333 33 33</text></g><circle cx=\"112\" cy=\"254\" r=\"17\" fill=\"none\" stroke=\"#f6c928\" stroke-width=\"4\"/><path d=\"M93 274L98 260L107 270Z\" fill=\"#f6c928\"/><path d=\"M105 246Q105 260 120 262\" fill=\"none\" stroke=\"#f6c928\" stroke-width=\"5\" stroke-linecap=\"round\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.6,
+"y0": 2.37,
+"y1": 2.61,
+"p": -0.36,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 24\"><rect width=\"130\" height=\"24\" fill=\"#b3211a\"/><text x=\"5\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#f6c928\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">PIZZAS YA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 5.2,
+"a1": 6.7,
+"y0": 2.37,
+"y1": 2.61,
+"p": 10.66,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 24\"><rect width=\"150\" height=\"24\" fill=\"#b3211a\"/><text x=\"10\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#f6c928\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">PIZZAS YA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 12.6,
+"a1": 14.1,
+"y0": 2.37,
+"y1": 2.61,
+"p": 10.66,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 24\"><rect width=\"150\" height=\"24\" fill=\"#b3211a\"/><text x=\"10\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#f6c928\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">PIZZAS YA</text></svg>"
+},
+{
+"y0": 4.6,
+"y1": 5.5,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 90\"><path d=\"M35 4Q49 13 65 12V46Q63 72 35 87Q7 72 5 46V12Q21 13 35 4Z\" fill=\"#3f7d3a\"/><path d=\"M35 14Q46 21 57 21V46Q55 65 35 77Q15 65 13 46V21Q24 21 35 14Z\" fill=\"#e9ecdf\"/><path d=\"M35 24Q50 36 47 50Q44 61 35 66Q26 61 23 50Q20 36 35 24Z\" fill=\"#5c9a48\"/></svg>",
+"perfil": [
+[
+9.0,
+13.0028
+],
+[
+9.015,
+13.6972
+]
+]
+}
+]
+}

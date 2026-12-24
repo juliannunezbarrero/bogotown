@@ -1,0 +1,46 @@
+{
+"ancho": 20.5,
+"fondo": 19.0,
+"pisos": 5,
+"marco": {
+"origen": [
+217.06,
+1128.76
+],
+"derecha": [
+-0.07181,
+0.99742
+],
+"fondo": [
+0.99742,
+0.07181
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.0,
+"a1": 18.7,
+"y0": 1.85,
+"y1": 2.75,
+"p": 1.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 90\"><ellipse cx=\"85\" cy=\"45\" rx=\"84\" ry=\"44\" fill=\"#8f8b82\"/><ellipse cx=\"85\" cy=\"44.5\" rx=\"82.5\" ry=\"42.5\" fill=\"#bdb9ae\"/><ellipse cx=\"85\" cy=\"46\" rx=\"58\" ry=\"22\" fill=\"#8f8b82\"/><ellipse cx=\"85\" cy=\"45\" rx=\"57\" ry=\"21\" fill=\"#c6c2b7\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#35332f\"><text font-size=\"10\" x=\"34 41.2 49 55.1 61.8\" y=\"26.6 23.3 20.7 19.2 17.9\" rotate=\"-25 -18 -14 -11 -8\">HOTEL</text><text font-size=\"10\" x=\"70.7 77.4 84.6 87.4 94.6\" y=\"16.7 16.2 16 16 16.3\" rotate=\"-4 -2 0 2 5\">SAINT</text><text font-size=\"10\" x=\"103.5 110.2 113 121.3 129.1\" y=\"17.2 18.2 18.7 20.8 23.4\" rotate=\"8 10 14 18 25\">SIMON</text><text font-size=\"9\" x=\"49 55.5 62 68.5\" y=\"76.7 78.6 79.9 81\" rotate=\"16 12 9 6\">CRA.</text><text font-size=\"9\" x=\"73.5 78.5\" y=\"81.5 81.8\" rotate=\"4 2\">14</text><text font-size=\"9\" x=\"86 92.5\" y=\"82 81.8\" rotate=\"0 -3\">Nº</text><text font-size=\"9\" x=\"98.3 103.3 108.3 111.3 116.3\" y=\"81.3 80.7 79.9 79.3 78.1\" rotate=\"-6 -8 -10 -13 -15\">81-34</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 11.6,
+"a1": 17.2,
+"y0": 4.95,
+"y1": 5.75,
+"p": 0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 80\"><rect width=\"560\" height=\"80\" fill=\"#d9dcda\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"72\"><text x=\"110\" y=\"66\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#20262b\">KICKS</text><text x=\"321\" y=\"66\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d9dcda\" stroke=\"#20262b\" stroke-width=\"4\">LAB</text></g></svg>"
+}
+]
+}

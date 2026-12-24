@@ -1,0 +1,33 @@
+{
+"ancho": 10.1,
+"fondo": 31.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2937.0,
+-1283.5
+],
+"derecha": [
+-0.74298,
+0.66932
+],
+"fondo": [
+0.66932,
+0.74298
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.05,
+"a1": 7.95,
+"y0": 4.08,
+"y1": 5.12,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 104\"><rect width=\"590\" height=\"104\" fill=\"#2b2c2f\"/><circle cx=\"54\" cy=\"54\" r=\"44\" fill=\"none\" stroke=\"#111214\" stroke-width=\"7\"/><circle cx=\"52\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#d6d6d2\" stroke-width=\"6\"/><g fill=\"#d6d6d2\"><circle cx=\"47\" cy=\"25\" r=\"7\"/><circle cx=\"59\" cy=\"29\" r=\"6\"/><path d=\"M43 33 C33 40 29 52 30 64 C31 76 39 84 50 85 L50 60 C50 50 48 40 43 33 Z\"/><path d=\"M60 37 C70 44 75 54 74 65 C73 77 65 84 54 85 L54 60 C54 51 56 43 60 37 Z\"/><path d=\"M46 33 L57 37 L52 52 Z\"/></g><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"74\"><text x=\"118\" y=\"81\" textLength=\"466\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#111214\">GLOBAL FAMILY</text><text x=\"115\" y=\"78\" textLength=\"466\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d6d6d2\">GLOBAL FAMILY</text></g></svg>"
+}
+]
+}

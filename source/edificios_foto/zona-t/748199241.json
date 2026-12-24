@@ -1,0 +1,43 @@
+{
+"ancho": 12.1,
+"fondo": 22.3,
+"pisos": 5,
+"marco": {
+"origen": [
+139.0,
+1412.4
+],
+"derecha": [
+0.99913,
+0.04182
+],
+"fondo": [
+0.04182,
+-0.99913
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.78,
+"a1": 5.04,
+"y0": 3.66,
+"y1": 4.36,
+"p": 0.53,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 70\"><g font-family=\"Arial\" font-weight=\"400\" font-size=\"23\" text-anchor=\"middle\"><g fill=\"#b9a985\"><text x=\"64.2\" y=\"30.2\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"64.2\" y=\"60.2\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ROMERO REY</text></g><g fill=\"#6d5a45\" stroke=\"#6d5a45\" stroke-width=\"0.5\"><text x=\"63\" y=\"29\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"63\" y=\"59\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ROMERO REY</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 8.8,
+"y0": 1.1,
+"y1": 1.6,
+"p": 0.58,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\"><g fill=\"none\" stroke=\"#7b3a8c\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"25\" cy=\"22\" r=\"8.5\"/><path d=\"M31 16L43 5M35 5H43V13\"/><path d=\"M19 16L7 5M15 5H7V13M10 16L17 9\"/><path d=\"M25 30.5V46M18.5 39H31.5\"/></g></svg>"
+}
+]
+}

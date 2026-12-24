@@ -1,0 +1,96 @@
+{
+"ancho": 14.4,
+"fondo": 14.3,
+"pisos": 3,
+"marco": {
+"origen": [
+238.87,
+1312.21
+],
+"derecha": [
+0.0854,
+-0.99635
+],
+"fondo": [
+-0.99635,
+-0.0854
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.9,
+"y0": 6.85,
+"y1": 7.65,
+"p": -0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 80\"><rect width=\"580\" height=\"80\" fill=\"#24252d\"/><g fill=\"none\" stroke=\"#d23a36\" stroke-width=\"9\" stroke-linejoin=\"miter\"><path d=\"M186 52L194 21L213 42L238 21L232 52\"/><path d=\"M250 21H284L278 47H244Z\"/><path d=\"M276 13H336\" stroke-width=\"7\"/><path d=\"M306 13L297 52\"/><path d=\"M358 21H324L317 47H352M321 34H350\" stroke-width=\"8\"/><path d=\"M372 21H408L402 47H366Z\"/></g><text x=\"290\" y=\"73\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#d23a36\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">BIKERS JEANS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 5.1,
+"y0": 4.45,
+"y1": 5.2,
+"p": -0.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 75\"><rect width=\"210\" height=\"75\" fill=\"#b9bf55\"/><text x=\"7\" y=\"42\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"32\" fill=\"#23261c\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Lago</text><text x=\"74\" y=\"43\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#d9d45a\" stroke=\"#e6e08a\" stroke-width=\"1\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">WINGS</text><path d=\"M68 52H198\" stroke=\"#4a4d2a\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"104\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#4a4d2a\" textLength=\"84\">DE POLLO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.27,
+"a1": 6.13,
+"y0": 2.85,
+"y1": 3.21,
+"p": -1.47,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 86 36\"><rect width=\"86\" height=\"36\" fill=\"#d8d0bd\"/><rect x=\"1\" y=\"1\" width=\"84\" height=\"34\" fill=\"none\" stroke=\"#b5aa92\"/><text x=\"9\" y=\"22\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#7c6440\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">MOTEO</text><path d=\"M38 5H62\" stroke=\"#7c6440\" stroke-width=\"2\"/><text x=\"42\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#a8823f\" textLength=\"34\">BIKERS JEANS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.8,
+"a1": 5.5,
+"y0": 4.6,
+"y1": 9.0,
+"p": 13.66,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 440\"><rect width=\"470\" height=\"440\" fill=\"#17332f\"/><g fill=\"#2f5f55\"><path d=\"M0 40Q90 30 190 130Q80 130 0 40M20 150Q110 130 200 220Q90 240 20 150M70 0Q150 10 200 90Q110 80 70 0M0 220Q80 210 170 290Q60 310 0 220M470 20Q410 60 390 170Q460 120 470 20M470 170Q400 190 380 290Q460 260 470 170\"/></g><path d=\"M0 40L190 130M20 150L200 220M70 0L200 90M0 220L170 290M470 20L390 170M470 170L380 290\" stroke=\"#6f9a89\" stroke-width=\"3\"/><path d=\"M240 440Q262 395 292 350L350 290Q440 315 455 440Z\" fill=\"#4b4043\"/><path d=\"M330 340Q410 330 435 440H350Z\" fill=\"#67575a\"/><path d=\"M250 0H385L370 28H262Z\" fill=\"#8a5140\"/><path d=\"M196 35Q306 5 416 35Q412 95 370 112H240Q202 95 196 35\" fill=\"#30363b\"/><ellipse cx=\"306\" cy=\"36\" rx=\"108\" ry=\"14\" fill=\"#59636a\"/><path d=\"M196 190Q190 290 224 325Q248 352 272 332Q335 300 348 200Z\" fill=\"#6d5a5b\"/><path d=\"M285 190Q310 270 255 340Q325 315 350 200Z\" fill=\"#45393d\"/><path d=\"M181 218Q175 115 270 90Q385 75 394 165Q396 220 350 245Q325 180 270 178Q215 180 181 218\" fill=\"#8c3f63\"/><g fill=\"none\" stroke-width=\"13\"><path d=\"M190 185Q250 120 372 165\" stroke=\"#d3b44a\"/><path d=\"M205 145Q280 90 385 145\" stroke=\"#4f8a5b\"/><path d=\"M188 206Q265 140 360 215\" stroke=\"#5a3f86\" stroke-dasharray=\"16 12\"/></g><path d=\"M200 226Q216 214 234 226M256 224Q280 208 304 220\" stroke=\"#1c1518\" stroke-width=\"5\" fill=\"none\"/><path d=\"M204 241Q218 230 234 242Q218 249 204 241M260 240Q278 226 298 238Q280 248 260 240\" fill=\"#ece4da\"/><circle cx=\"220\" cy=\"240\" r=\"5\"/><circle cx=\"279\" cy=\"237\" r=\"6\"/><path d=\"M242 236L234 280Q246 290 260 280\" stroke=\"#35292d\" stroke-width=\"4\" fill=\"none\"/><path d=\"M224 307Q243 292 270 304Q248 325 224 307\" fill=\"#8d4a50\"/><path d=\"M300 262L345 250\" stroke=\"#cfd98a\" stroke-width=\"17\"/><path d=\"M345 320L410 275L375 345L440 310M225 420L285 385\" stroke=\"#c9b93c\" stroke-width=\"12\" fill=\"none\"/><path d=\"M350 400L435 345L400 410\" stroke=\"#94709a\" stroke-width=\"9\" fill=\"none\"/><rect x=\"2\" y=\"310\" width=\"216\" height=\"66\" rx=\"20\" fill=\"#9fc56a\" opacity=\".55\"/><text x=\"8\" y=\"367\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#0b0f0c\" stroke=\"#f2f5e6\" stroke-width=\"5\" paint-order=\"stroke\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">LA CIMA</text><path d=\"M8 379H212\" stroke=\"#f2f5e6\" stroke-width=\"3\"/><text x=\"38\" y=\"402\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#e8ecdc\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE-BAR</text></svg>"
+},
+{
+"cara": "der",
+"a0": 4.2,
+"a1": 10.2,
+"y0": 3.5,
+"y1": 3.98,
+"p": 14.35,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 48\"><rect width=\"600\" height=\"48\" fill=\"#9a5277\"/><path d=\"M0 2H600\" stroke=\"#b46d91\" stroke-width=\"4\"/><path d=\"M0 46H600\" stroke=\"#7c3d5e\" stroke-width=\"4\"/><path d=\"M128 12Q126 25 138 25Q148 24 150 12M150 12Q148 32 136 39M138 25L154 35\" fill=\"none\" stroke=\"#e6cfdb\" stroke-width=\"3\"/><text x=\"164\" y=\"35\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"36\" fill=\"#e6cfdb\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Trenddy</text><text x=\"314\" y=\"34\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#e6cfdb\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Boutique's</text></svg>"
+},
+{
+"cara": "der",
+"a0": 12.0,
+"a1": 14.3,
+"y0": 3.6,
+"y1": 4.35,
+"p": 14.02,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 75\"><rect width=\"230\" height=\"75\" fill=\"#232427\"/><text x=\"22\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"50\" fill=\"#f0f0ee\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Alfas</text><text x=\"40\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#d8d8d6\" textLength=\"150\">PERFUMES</text></svg>"
+}
+]
+}

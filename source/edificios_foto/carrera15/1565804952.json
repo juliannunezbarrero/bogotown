@@ -1,0 +1,59 @@
+{
+"ancho": 20.0,
+"fondo": 32.4,
+"pisos": 6,
+"marco": {
+"origen": [
+112.22,
+-821.95
+],
+"derecha": [
+0.05406,
+0.99854
+],
+"fondo": [
+0.99854,
+-0.05406
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 10.4,
+"y0": 3.23,
+"y1": 3.92,
+"p": 2.88,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 69\"><rect width=\"280\" height=\"69\" fill=\"#12308f\"/><g fill=\"#ffffff\"><text x=\"66\" y=\"52\" font-family=\"Arial\" font-weight=\"700\" font-size=\"47\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">BB</text><path d=\"M136 18h10l12 24 12-24h10l-17 34h-10z\"/><path d=\"M171 52h10l12-24 12 24h10l-17-34h-10z\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 2.6,
+"a1": 12.6,
+"y0": 5.2,
+"y1": 10.0,
+"p": 19.94,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 480\"><rect width=\"1000\" height=\"480\" fill=\"#1f86d6\"/><path d=\"M560 0H1000V400H530Q600 200 560 0z\" fill=\"#5fb4e6\"/><path d=\"M560 90q110-50 210 0t230-20v50q-120 50-220 10t-215 10z\" fill=\"#a9dcf3\"/><path d=\"M690 60q60-50 110 10l30 130-70 60-90-70z\" fill=\"#c9775c\"/><path d=\"M850 70l50-20 40 110 40 120-40 10-70-110z\" fill=\"#6b3f3a\"/><circle cx=\"775\" cy=\"265\" r=\"118\" fill=\"#a77fc4\"/><path d=\"M665 225a118 118 0 0 1 190-45q-110-20-190 45z\" fill=\"#e58fa6\"/><path d=\"M640 180l130 50 70-20 10 28-85 34-135-55z\" fill=\"#b9644b\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#fff\"><text x=\"45\" y=\"75\" font-size=\"44\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\">NUEVO LANZAMIENTO</text><text x=\"45\" y=\"165\" font-family=\"Arial Black\" font-size=\"88\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\">EN VILLETA</text><text x=\"45\" y=\"197\" font-size=\"22\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\">A TAN SOLO 90 MINUTOS DE BOGOTÁ</text><rect x=\"45\" y=\"210\" width=\"455\" height=\"72\" rx=\"10\" fill=\"#e4573a\"/><text x=\"62\" y=\"266\" font-size=\"56\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">135 SALARIOS</text><path d=\"M95 368v-50l18-14v64zM120 368v-64l18 14v50z\"/><text x=\"65\" y=\"390\" font-size=\"18\" textLength=\"105\">BELLAVILLA</text></g><rect x=\"300\" y=\"295\" width=\"95\" height=\"95\" fill=\"#fff\"/><path d=\"M308 303h26v26h-26zM361 303h26v26h-26zM308 356h26v26h-26zM342 306h10v18h-10zM342 334h18v12h-18zM368 338h18v10h-18zM344 356h12v24h-12zM364 358h20v8h-20zM366 374h16v8h-16z\" fill=\"#17191c\"/><rect y=\"400\" width=\"1000\" height=\"80\" fill=\"#17191c\"/><circle cx=\"60\" cy=\"440\" r=\"28\" fill=\"#fff\"/><circle cx=\"60\" cy=\"440\" r=\"24\" fill=\"#25b04b\"/><path d=\"M49 429l7-3 5 10-4 4q4 7 10 9l4-4 9 6-4 7q-24 2-27-29z\" fill=\"#fff\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#fff\"><text x=\"105\" y=\"456\" font-size=\"46\" textLength=\"585\" lengthAdjust=\"spacingAndGlyphs\">314 762 4496 - 311 441 9759</text><text x=\"715\" y=\"458\" font-size=\"42\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">CON SUBSIDIO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 2.6,
+"a1": 8.2,
+"y0": 3.7,
+"y1": 4.8,
+"p": 19.93,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 110\"><rect width=\"560\" height=\"110\" fill=\"#2b95dc\"/><path d=\"M500 0h32l-42 110h-32z\" fill=\"#f3d36b\"/><path d=\"M540 0h20v32l-30 78h-32z\" fill=\"#ffffff\"/><rect x=\"26\" y=\"20\" width=\"70\" height=\"70\" rx=\"10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\"/><text x=\"61\" y=\"75\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"56\" fill=\"#ffffff\">P</text><text x=\"150\" y=\"75\" font-family=\"Arial\" font-size=\"56\" fill=\"#ffffff\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">CITY PARKING</text></svg>"
+}
+]
+}

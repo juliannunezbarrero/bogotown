@@ -1,0 +1,33 @@
+{
+"ancho": 12.3,
+"fondo": 19.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1310.52,
+-1407.85
+],
+"derecha": [
+-0.95126,
+0.30838
+],
+"fondo": [
+0.30838,
+0.95126
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.12,
+"a1": 8.95,
+"y0": 4.5,
+"y1": 5.1,
+"p": 0.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 83 60\"><rect width=\"83\" height=\"60\" fill=\"#d8c65a\"/><rect x=\"1\" y=\"1\" width=\"81\" height=\"58\" fill=\"none\" stroke=\"#c4b14c\" stroke-width=\"1\"/><text x=\"41.5\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#f4edc0\" stroke=\"#a8923a\" stroke-width=\"0.4\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><g fill=\"none\" stroke=\"#f4edc0\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 38h4v12h-4M17 38v12M23 38h4v6h-4v6h4M33 38h4v12M43 38h4v12h-4zM53 38h4l-3 12M63 38h4v6h-4M67 44v6h-4M73 38h3v12\"/></g></svg>"
+}
+]
+}

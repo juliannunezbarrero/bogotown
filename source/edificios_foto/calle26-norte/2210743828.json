@@ -1,0 +1,82 @@
+{
+"ancho": 22.9,
+"fondo": 13.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-4909.7,
+4166.6
+],
+"derecha": [
+0.87313,
+0.4875
+],
+"fondo": [
+0.4875,
+-0.87313
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 13.6,
+"y0": 4.7,
+"y1": 5.9,
+"p": 3.53,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 120\"><rect width=\"460\" height=\"120\" fill=\"#25272b\"/><path d=\"M18 22H98V72Q98 88 58 102Q18 88 18 72Z\" fill=\"#e9edf0\"/><path d=\"M23 27H93V50L58 64L23 50Z\" fill=\"#1f5fa8\"/><path d=\"M23 56L58 70L93 56V71Q92 83 58 96Q24 83 23 71Z\" fill=\"#2f7fc4\"/><path d=\"M23 50L58 64L93 50V57L58 71L23 57Z\" fill=\"#f0cf28\"/><text x=\"114\" y=\"85\" font-family=\"Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"74\" fill=\"#f0cf28\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\">Havoline</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 14.0,
+"y0": 3.1,
+"y1": 4.2,
+"p": 3.69,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 110\"><rect width=\"500\" height=\"110\" fill=\"#34373b\"/><text x=\"250\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#d7d9d8\" textLength=\"470\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text><text x=\"250\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#d7d9d8\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">ALINEACIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.0,
+"a1": 22.0,
+"y0": 4.95,
+"y1": 5.75,
+"p": 5.59,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 80\"><rect width=\"700\" height=\"80\" fill=\"#b5afb1\"/><text x=\"350\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"49\" fill=\"#3b3a40\" textLength=\"650\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE LUBRICACIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.0,
+"a1": 20.1,
+"y0": 3.65,
+"y1": 4.18,
+"p": 5.72,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 53\"><rect width=\"510\" height=\"53\" fill=\"#25272b\"/><rect x=\"2\" y=\"2\" width=\"506\" height=\"49\" fill=\"none\" stroke=\"#e5e5df\" stroke-width=\"2\"/><text x=\"255\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"43\" fill=\"#e5e5df\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 3.7,
+"y0": 1.55,
+"y1": 2.2,
+"p": 3.72,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 65\"><rect width=\"100\" height=\"65\" fill=\"#2c8a57\"/><rect x=\"3\" y=\"3\" width=\"94\" height=\"59\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M22 17H60V9L80 22L60 35V27H22Z\" fill=\"#ffffff\"/><text x=\"50\" y=\"56\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text></svg>"
+}
+]
+}

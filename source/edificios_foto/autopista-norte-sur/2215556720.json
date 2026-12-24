@@ -1,0 +1,35 @@
+{
+"ancho": 8.6,
+"fondo": 15.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-1985.97,
+-3830.79
+],
+"derecha": [
+-0.35405,
+-0.93523
+],
+"fondo": [
+-0.93523,
+0.35405
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 4.55,
+"y0": 2.6,
+"y1": 3.54,
+"p": -0.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 94\"><rect width=\"420\" height=\"94\" fill=\"#e8e9e8\"/><path d=\"M118 0H322L306 94H82Z\" fill=\"#e6d93a\"/><path d=\"M118 0H150L114 94H82Z\" fill=\"#efe56a\"/><text x=\"44\" y=\"55\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#26282a\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">TODO PISOS</text><text x=\"104\" y=\"70\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"9\" fill=\"#3a3a30\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">PISOS LAMINADOS - SPC</text><text x=\"322\" y=\"79\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#b98a3c\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">CALYPSO</text><path d=\"M322 83H384\" stroke=\"#b98a3c\" stroke-width=\"1.5\"/><rect x=\"0.75\" y=\"0.75\" width=\"418.5\" height=\"92.5\" fill=\"none\" stroke=\"#b9bbb9\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

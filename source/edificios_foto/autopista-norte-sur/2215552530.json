@@ -1,0 +1,69 @@
+{
+"ancho": 30.8,
+"fondo": 49.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-2098.71,
+-4165.72
+],
+"derecha": [
+-0.34819,
+-0.93743
+],
+"fondo": [
+-0.93743,
+0.34819
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 9.7,
+"y0": 9.7,
+"y1": 11.3,
+"p": 0.26,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 160\"><rect width=\"450\" height=\"160\" fill=\"#34373c\"/><ellipse cx=\"74\" cy=\"80\" rx=\"57\" ry=\"46\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"8\"/><path d=\"M19 65C46 62 62 68 74 91C86 68 102 62 129 65L130 73C108 73 98 80 91 92C86 101 81 106 74 106C67 106 62 101 57 92C50 80 40 73 18 73Z\" fill=\"#f0f0f0\"/><text x=\"149\" y=\"103\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"84\" fill=\"#f0f0f0\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">mazda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.7,
+"a1": 29.4,
+"y0": 9.85,
+"y1": 10.95,
+"p": 0.26,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 110\"><rect width=\"370\" height=\"110\" fill=\"#34373c\"/><text x=\"185\" y=\"83\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"78\" fill=\"#f0f0f0\" textLength=\"346\" lengthAdjust=\"spacingAndGlyphs\">Alciautos</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 42.0,
+"a1": 46.5,
+"y0": 9.8,
+"y1": 11.3,
+"p": 3.64,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 150\"><rect width=\"450\" height=\"150\" fill=\"#34373c\"/><text x=\"225\" y=\"109\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"95\" fill=\"#f0f0f0\" textLength=\"418\" lengthAdjust=\"spacingAndGlyphs\">Alciautos</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 15.5,
+"a1": 20.5,
+"y0": 3.05,
+"y1": 3.65,
+"p": 1.66,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 60\"><rect width=\"500\" height=\"60\" fill=\"#24262a\"/><text x=\"250\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"56\" fill=\"#f0f0f0\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Alciautos</text></svg>"
+}
+]
+}

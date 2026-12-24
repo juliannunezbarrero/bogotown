@@ -1,0 +1,148 @@
+{
+"ancho": 15.4,
+"fondo": 11.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3082.84,
+-7267.14
+],
+"derecha": [
+-0.33006,
+-0.94396
+],
+"fondo": [
+-0.94396,
+0.33006
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 3.85,
+"y0": 4.58,
+"y1": 5.6,
+"p": -0.98,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 205 102'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a9c0c8'/><stop offset='.5' stop-color='#7fb2cc'/><stop offset='1' stop-color='#3f93c8'/></linearGradient></defs><rect width='205' height='102' fill='url(#g)'/><g fill='none' stroke='#1d3f48'><ellipse cx='102' cy='37' rx='76' ry='13' stroke-width='2.5'/><ellipse cx='102' cy='37' rx='62' ry='9' stroke-width='1.5'/><ellipse cx='102' cy='38' rx='48' ry='6' stroke-width='1'/></g><path d='M88 29 Q86 4 106 3 Q124 4 121 29 Z' fill='#17343a'/><circle cx='107' cy='15' r='10' fill='#6f8f5a'/><circle cx='107' cy='15' r='6' fill='#c9d3b4'/><circle cx='107' cy='15' r='2.5' fill='#17343a'/><text x='102' y='43' text-anchor='middle' font-family='Arial Black' font-weight='900' font-style='italic' font-size='25' textLength='92' lengthAdjust='spacingAndGlyphs' fill='#15303a' stroke='#a9c8d2' stroke-width='.7'>SELTA</text><text x='102' y='58' text-anchor='middle' font-family='Arial' font-weight='bold' font-style='italic' font-size='10' textLength='90' lengthAdjust='spacingAndGlyphs' fill='#15303a'>Ingeniería Hidráulica</text><text x='102' y='79' text-anchor='middle' font-family='Arial' font-size='19' textLength='124' lengthAdjust='spacingAndGlyphs' fill='#15242e'>INGENIERÍA</text><text x='102' y='97' text-anchor='middle' font-family='Arial' font-size='19' textLength='130' lengthAdjust='spacingAndGlyphs' fill='#15242e'>HIDRÁULICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.12,
+"a1": 4.53,
+"y0": 3.78,
+"y1": 4.24,
+"p": -1.02,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 341 46'><rect width='341' height='46' fill='#dedfd6'/><path d='M0 40 Q90 34 175 42 L175 46 L0 46 Z' fill='#4b8fa8'/><rect x='178' width='163' height='46' fill='#d2d0c4'/><g fill='none' stroke='#2d5a58'><ellipse cx='88' cy='19' rx='64' ry='10' stroke-width='2'/><ellipse cx='88' cy='19' rx='52' ry='7' stroke-width='1'/></g><path d='M76 14 Q76 1 90 1 Q104 1 103 14 Z' fill='#1d3a35'/><circle cx='91' cy='7' r='5' fill='#7f9d60'/><circle cx='91' cy='7' r='2' fill='#1d3a35'/><text x='88' y='26' text-anchor='middle' font-family='Arial Black' font-weight='900' font-style='italic' font-size='19' textLength='78' lengthAdjust='spacingAndGlyphs' fill='#1d3a35' stroke='#dedfd6' stroke-width='.5'>SELTA</text><text x='88' y='36' text-anchor='middle' font-family='Arial' font-weight='bold' font-style='italic' font-size='8.5' textLength='88' lengthAdjust='spacingAndGlyphs' fill='#1d3a35'>Ingeniería Hidráulica</text><path d='M181 3 L190 3 L192 14 L187 26 L183 14 Z' fill='#4a3a30'/><g font-family='Arial' font-weight='bold' font-size='9' fill='#2a2523'><text x='198' y='11' textLength='112' lengthAdjust='spacingAndGlyphs'>• Mantenimiento de bombas</text><text x='198' y='21' textLength='92' lengthAdjust='spacingAndGlyphs'>• Limpieza de tanques</text><text x='198' y='31' textLength='136' lengthAdjust='spacingAndGlyphs'>• Impermeabilización de tanques</text></g><g><rect x='198' y='37' width='24' height='4' fill='#5b7f6a'/><rect x='232' y='37' width='24' height='4' fill='#47759a'/><rect x='268' y='37' width='20' height='4' fill='#6a6a72'/><rect x='300' y='37' width='26' height='4' fill='#47608a'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 7.7,
+"y0": 2.38,
+"y1": 2.82,
+"p": 0.48,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 175 44'><rect width='175' height='44' fill='#c92a25'/><rect width='50' height='44' fill='#f0f0f0'/><path d='M15 5 L22 5 L22 13 L28 13 L28 18 L15 18 Z' fill='#1a1a1a'/><path d='M35 26 L28 26 L28 18 L22 18 L22 13 L35 13 Z' fill='#d8232a'/><path d='M15 20 L22 20 L22 26 L15 26 Z' fill='#1a1a1a'/><path d='M28 5 L35 5 L35 11 L28 11 Z' fill='#d8232a'/><text x='25' y='39' text-anchor='middle' font-family='Arial Black' font-weight='900' font-size='12' textLength='36' lengthAdjust='spacingAndGlyphs' fill='#d8232a'>Hero</text><text x='58' y='21' font-family='Arial' font-weight='bold' font-size='14' textLength='84' lengthAdjust='spacingAndGlyphs' fill='#fff'>MOTO NORTE</text><text x='58' y='35' font-family='Arial' font-weight='bold' font-size='12' textLength='22' lengthAdjust='spacingAndGlyphs' fill='#fff'>G.C</text><rect x='149' y='12' width='19' height='20' fill='none' stroke='#fff' stroke-width='1.5'/><path d='M153 16 V28 M164 16 V28 M153 22 H164' stroke='#fff' stroke-width='2.5'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 8.95,
+"y0": 3.0,
+"y1": 3.9,
+"p": -0.64,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 90'><defs><linearGradient id='r' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#7d1213'/><stop offset='.5' stop-color='#c42421'/><stop offset='1' stop-color='#8e1516'/></linearGradient></defs><rect width='250' height='90' fill='url(#r)'/><rect y='73' width='250' height='17' fill='#e8c229'/><g fill='none' stroke='#f3d9c8' stroke-width='2.5' stroke-linecap='round'><circle cx='112' cy='29' r='8'/><circle cx='158' cy='29' r='8'/><path d='M112 29 L124 17 L143 17 L158 29 M124 17 L133 29 L143 17 M143 17 L140 8 L148 7 M114 14 L128 15'/></g><g stroke='#e8c229' stroke-width='2'><path d='M70 14 H104 M60 21 H100 M74 28 H98'/></g><text x='12' y='64' font-family='Arial Black' font-weight='900' font-size='32' textLength='180' lengthAdjust='spacingAndGlyphs' fill='#fff' stroke='#3a0808' stroke-width='1'>moto norte</text><g fill='none' stroke='#fff' stroke-width='5'><path d='M226 39 A14 14 0 1 0 231 57 L219 57'/></g><circle cx='217' cy='50' r='4' fill='#fff'/><path d='M225 35 L239 29 L234 42 Z' fill='#fff'/><text x='125' y='86' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' textLength='226' lengthAdjust='spacingAndGlyphs' fill='#9b1a18'>REPUESTOS Y ACCESORIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 8.52,
+"y0": 4.28,
+"y1": 6.35,
+"p": -0.87,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 202 207'><rect width='202' height='207' fill='#17191b'/><path d='M100 152 Q150 118 202 130 V178 Q150 150 104 192 Z' fill='#6f9a1e'/><path d='M112 160 Q155 132 202 145 V160 Q150 142 112 178 Z' fill='#b6e03a'/><g fill='none' stroke='#26300f' stroke-width='5'><path d='M125 140 L140 172 M147 130 L162 162 M170 126 L184 164'/></g><g font-family='Impact' font-style='italic' text-anchor='middle'><text x='49' y='32' font-size='20' textLength='84' lengthAdjust='spacingAndGlyphs' fill='#dfe8cc'>SPORT N’ LINE</text><text x='151' y='78' font-size='19' textLength='82' lengthAdjust='spacingAndGlyphs' fill='#9ed02c'>SPORT N’ LINE</text><text x='151' y='24' font-size='13' textLength='62' lengthAdjust='spacingAndGlyphs' fill='#dfe8cc'>TRAICOING</text></g><g font-family='Arial' font-weight='bold' text-anchor='middle' font-size='8'><text x='49' y='44' textLength='74' lengthAdjust='spacingAndGlyphs' fill='#9ed02c'>100% PARA CICLISMO</text><text x='151' y='90' textLength='72' lengthAdjust='spacingAndGlyphs' fill='#dfe8cc'>100% PARA CICLISMO</text></g><g fill='none' stroke='#9ed02c' stroke-width='4'><circle cx='139' cy='46' r='8'/><circle cx='162' cy='46' r='8'/><path d='M139 46 L151 35 L162 46'/></g><path d='M46 56 H51 V188 H46 Z' fill='#89917a'/><g fill='#d6e6b0'><path d='M22 66 L32 58 H72 V74 H32 Z'/><path d='M78 90 L68 82 H28 V98 H68 Z'/><path d='M20 114 L30 106 H70 V122 H30 Z'/><path d='M78 138 L68 130 H28 V146 H68 Z'/><path d='M22 162 L32 154 H70 V170 H32 Z'/></g><text x='48' y='201' text-anchor='middle' font-family='Arial' font-weight='bold' font-style='italic' font-size='12' textLength='76' lengthAdjust='spacingAndGlyphs' fill='#d6e6b0'>ACCESORIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 8.95,
+"y0": 7.05,
+"y1": 7.42,
+"p": -0.98,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 37'><g font-family='Arial Black' font-weight='900' font-style='italic'><g fill='#4a1013'><text x='5' y='31' font-size='31' textLength='98' lengthAdjust='spacingAndGlyphs'>SPORT</text><text x='109' y='31' font-size='23' textLength='22' lengthAdjust='spacingAndGlyphs'>N’</text><text x='135' y='31' font-size='28' textLength='55' lengthAdjust='spacingAndGlyphs'>LINE</text></g><g fill='#c3202a'><text x='3' y='29' font-size='31' textLength='98' lengthAdjust='spacingAndGlyphs'>SPORT</text><text x='107' y='29' font-size='23' textLength='22' lengthAdjust='spacingAndGlyphs'>N’</text><text x='133' y='29' font-size='28' textLength='55' lengthAdjust='spacingAndGlyphs'>LINE</text></g></g><g fill='none' stroke='#c3202a' stroke-width='4.5' stroke-linecap='round'><path d='M216 13 A9 9 0 1 0 217 26 L208 21'/><path d='M242 13 A9 9 0 1 0 243 26 L234 21'/><path d='M207 11 L219 6 M233 11 L245 6'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 12.4,
+"y0": 2.78,
+"y1": 3.42,
+"p": -0.03,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 64'><rect width='210' height='64' fill='#2a2020'/><rect x='1.5' y='1.5' width='207' height='61' fill='none' stroke='#5a4a42' stroke-width='2'/><circle cx='31' cy='26' r='18' fill='#120d0e' stroke='#a8242c' stroke-width='2'/><path d='M18 30 Q18 13 33 14 Q45 16 44 27 L33 26 L29 35 Q19 36 18 30 Z' fill='#d22c36'/><path d='M32 24 L44 25 L41 32 L31 32 Z' fill='#e8e2dc'/><text x='31' y='56' text-anchor='middle' font-family='Arial' font-weight='bold' font-style='italic' font-size='11' textLength='44' lengthAdjust='spacingAndGlyphs' fill='#e2404a'>intercc</text><text x='132' y='26' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='17' textLength='142' lengthAdjust='spacingAndGlyphs' fill='#d9cfc4'>LUJOS Y ACCESORIOS</text><path d='M62 34 H202' stroke='#a8242c' stroke-width='2'/><text x='132' y='51' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' textLength='134' lengthAdjust='spacingAndGlyphs' fill='#b9aca0'>PARA MOTOCICLETAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.08,
+"a1": 12.62,
+"y0": 3.44,
+"y1": 3.98,
+"p": -0.5,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'><circle cx='27' cy='27' r='26.5' fill='#e9e4e2'/><circle cx='27' cy='27' r='24' fill='#241a1c'/><path d='M12 27 Q11 8 28 8 Q43 9 43 24 L29 23 L25 33 Q13 34 12 27 Z' fill='#c9242f'/><path d='M28 21 L43 22 L40 31 L27 31 Z' fill='#f0ecea'/><path d='M16 17 Q24 10 35 13' fill='none' stroke='#f0a0a4' stroke-width='1.5'/><text x='27' y='43' text-anchor='middle' font-family='Arial' font-weight='bold' font-style='italic' font-size='11' textLength='36' lengthAdjust='spacingAndGlyphs' fill='#fff'>intercc</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.3,
+"a1": 14.9,
+"y0": 3.2,
+"y1": 4.15,
+"p": -0.57,
+"reemplaza": [
+16,
+17
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 95'><rect width='160' height='95' fill='#d8d06a'/><text x='80' y='37' text-anchor='middle' font-family='Arial Black' font-weight='900' font-size='35' textLength='148' lengthAdjust='spacingAndGlyphs' fill='#23251c'>PINTUTEC</text><path d='M6 43 H154' stroke='#3a3a26' stroke-width='1.5'/><g font-family='Arial' font-weight='bold' text-anchor='middle' fill='#3a3a26'><text x='80' y='58' font-size='14' textLength='146' lengthAdjust='spacingAndGlyphs'>PINTURAS - FERRETERÍA</text><text x='80' y='73' font-size='14' textLength='126' lengthAdjust='spacingAndGlyphs'>PLÁSTICOS Y TUBOS</text><text x='80' y='88' font-size='13' textLength='104' lengthAdjust='spacingAndGlyphs'>ELÉCTRICOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.98,
+"a1": 2.46,
+"y0": 1.92,
+"y1": 2.52,
+"p": 0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 60'><rect width='48' height='60' fill='#f2f2f2'/><rect x='1' y='1' width='46' height='58' fill='none' stroke='#1a1a1a' stroke-width='.8'/><text x='24' y='29' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='23' fill='#1a1a1a'>P</text><circle cx='24' cy='21' r='15.5' fill='none' stroke='#c9202a' stroke-width='4'/><path d='M13 10 L35 32' stroke='#c9202a' stroke-width='3.5'/><g font-family='Arial' font-weight='bold' text-anchor='middle' font-size='9' fill='#1a1a1a'><text x='24' y='48' textLength='42' lengthAdjust='spacingAndGlyphs'>PROHIBIDO</text><text x='24' y='57' textLength='42' lengthAdjust='spacingAndGlyphs'>PARQUEAR</text></g></svg>"
+}
+]
+}

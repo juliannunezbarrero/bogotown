@@ -1,0 +1,57 @@
+{
+"ancho": 10.6,
+"fondo": 13.5,
+"pisos": 2,
+"marco": {
+"origen": [
+712.2,
+-3464.2
+],
+"derecha": [
+0.43225,
+0.90176
+],
+"fondo": [
+0.90176,
+-0.43225
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 3.35,
+"y0": 5.5,
+"y1": 6.2,
+"p": 0.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 70\"><rect width=\"270\" height=\"70\" fill=\"#1f414b\"/><g fill=\"#0f252c\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"56\"><text x=\"14\" y=\"57\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">well</text><circle cx=\"123\" cy=\"32\" r=\"5\"/><circle cx=\"123\" cy=\"52\" r=\"5\"/><text x=\"135\" y=\"57\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">done</text></g><g fill=\"#f4f6f5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"56\"><text x=\"12\" y=\"55\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">well</text><circle cx=\"121\" cy=\"30\" r=\"5\"/><circle cx=\"121\" cy=\"50\" r=\"5\"/><text x=\"133\" y=\"55\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">done</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 5.6,
+"a1": 7.9,
+"y0": 2.74,
+"y1": 3.3,
+"p": 10.51,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 56\"><rect width=\"230\" height=\"56\" fill=\"#4b302a\"/><path d=\"M0 8H230M0 16H230M0 24H230M0 32H230M0 40H230M0 48H230\" stroke=\"#3c2520\" stroke-width=\"1.2\"/><g fill=\"#24140f\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"47\"><text x=\"14\" y=\"47\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">well</text><circle cx=\"105.500\" cy=\"26\" r=\"4.200\"/><circle cx=\"105.500\" cy=\"43\" r=\"4.200\"/><text x=\"115\" y=\"47\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">done</text></g><g fill=\"#f4f6f5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"47\"><text x=\"12\" y=\"45\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">well</text><circle cx=\"103.500\" cy=\"24\" r=\"4.200\"/><circle cx=\"103.500\" cy=\"41\" r=\"4.200\"/><text x=\"113\" y=\"45\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">done</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.35,
+"a1": 2.05,
+"y0": 3.2,
+"y1": 3.45,
+"p": 9.73,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 25\"><rect width=\"70\" height=\"25\" fill=\"#17191a\"/><path d=\"M6 12.500L21 4V9H64V16H21V21Z\" fill=\"#ffffff\"/></svg>"
+}
+]
+}

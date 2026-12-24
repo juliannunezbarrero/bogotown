@@ -1,0 +1,49 @@
+{
+"ancho": 20.0,
+"fondo": 34.6,
+"pisos": 5,
+"marco": {
+"origen": [
+198.92,
+-184.18
+],
+"derecha": [
+-0.00813,
+0.99997
+],
+"fondo": [
+0.99997,
+0.00813
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.84,
+"a1": 8.88,
+"y0": 1.46,
+"y1": 2.16,
+"p": 0.96,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 70\"><path d=\"M3 3L29 19L55 3V69L29 52L3 69Z\" fill=\"#5f544a\"/><path d=\"M2 1L28 17L54 1V67L28 50L2 67Z\" fill=\"#e2e0dc\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"53\"><g fill=\"#5f544a\"><text x=\"79\" y=\"54\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">Excel</text><text x=\"181\" y=\"54\" font-weight=\"bold\" textLength=\"121\" lengthAdjust=\"spacingAndGlyphs\">Credit</text></g><g fill=\"#e2e0dc\"><text x=\"78\" y=\"52\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">Excel</text><text x=\"180\" y=\"52\" font-weight=\"bold\" textLength=\"121\" lengthAdjust=\"spacingAndGlyphs\">Credit</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.47,
+"a1": 15.23,
+"y0": 1.4,
+"y1": 2.68,
+"p": 0.95,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 128\"><rect width=\"76\" height=\"128\" fill=\"#33261f\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"38\" y=\"29\" text-anchor=\"middle\" font-size=\"15\" fill=\"#8f7a68\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">95 - 30</text><path d=\"M10 38H66\" stroke=\"#8f7a68\" stroke-width=\"0.8\"/><g fill=\"#f0ece6\" font-size=\"9\"><path d=\"M7 48L11.500 51L16 48V59L11.500 56L7 59Z\"/><text x=\"20\" y=\"57\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"normal\">Excel</tspan>Credit</text><circle cx=\"11.500\" cy=\"72\" r=\"4.500\"/><text x=\"20\" y=\"75\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">WorkCafe</text><rect x=\"7\" y=\"86\" width=\"9\" height=\"8\"/><text x=\"20\" y=\"93\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">Work</text><path d=\"M7 114L12 103L17 106L12 114Z\"/><text x=\"20\" y=\"112\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">Asopagos</text></g></g></svg>"
+}
+]
+}

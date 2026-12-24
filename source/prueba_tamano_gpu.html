@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Resolución dinámica · WebGL 2</title>
+<pre id="salida">Comparando historiales de imagen…</pre>
+<script type="module">
+// Servir la raíz de Chicó. Una imagen de control del tamaño exacto debe
+// coincidir con el rectángulo activo de una reserva mayor incluso en los
+// bordes con texeles magenta que pertenecen al cuadro anterior.
+import * as T from '../dist/three.module.min.js'
+import {film} from '../dist/film.js'
+const salida=document.querySelector('#salida')
+const r=new T.WebGLRenderer({antialias:false,depth:false})
+const gl=r.getContext()
+const sol=new T.DirectionalLight(),escena=new T.Scene()
+const material=new T.ShaderMaterial({
+ vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`varying vec2 st;
+ uniform float prueba;
+ void main(){
+  vec2 q=floor(st*vec2(21.,13.));
+  float p=mod(q.x+q.y+prueba,2.);
+  vec3 c=mix(vec3(.04,.21,.46),vec3(.70,.49,.045),p);
+  gl_FragDepth=.955+st.x*.03+p*.007;
+  gl_FragColor=vec4(prueba<0.?vec3(1.,0.,1.):c,1.);
+ }`,
+ uniforms:{prueba:{value:-1}}
+})
+const cara=new T.Mesh(new T.PlaneGeometry(2,2),material)
+cara.frustumCulled=false
+escena.add(cara)
+function ejecutar(movil,temporal,w,h,mayor){
+ const cam=new T.PerspectiveCamera(79,w/h,.085,17000)
+ const vista=film(r,cam,movil,sol)
+ vista.activar(temporal)
+ // El primer enlace de los shaders puede tardar más que los 300 ms
+ // de validez temporal. Calentar las dos rutas antes de compararlas.
+ material.uniforms.prueba.value=-1
+ r.setSize(mayor?Math.ceil(w*1.56):w,mayor?Math.ceil(h*1.58):h,false)
+ vista(escena,0);vista(escena,0)
+ const muestra=new Uint8Array(4)
+ gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,muestra)
+ vista.invalidar()
+ const cuadros=[]
+ r.setSize(w,h,false)
+ for(let i=0;i<4;i++){
+  cam.position.x=i*.021
+  cam.rotation.y=.006*i
+  cam.updateMatrixWorld()
+  material.uniforms.prueba.value=i===2?1:0
+  vista(escena,0)
+  if(vista.activo!==temporal)throw Error('El modo de suavizado cambió')
+  const pixels=new Uint8Array(4*w*h)
+  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+  cuadros.push(pixels)
+ }
+ vista.activar(false)
+ return cuadros
+}
+const casos=[]
+let fallos=0
+for(const movil of [true,false])for(const aa of [true,false]){
+ const w=movil?177:307,h=movil?295:173
+ const a=ejecutar(movil,aa,w,h,false),b=ejecutar(movil,aa,w,h,true)
+ let max=0,total=0,n=0,brillo=0,distintos=0,borde=0,porCuadro=[0,0,0,0]
+ for(let i=0;i<a.length;i++)for(let j=0;j<w*h;j++){
+  let e=0
+  for(let c=0;c<3;c++){
+   const d=Math.abs(a[i][4*j+c]-b[i][4*j+c])
+   e=Math.max(e,d);total+=d;n++;brillo+=b[i][4*j+c]
+  }
+  max=Math.max(max,e)
+  if(j%w>=w-2||j>=w*(h-2))borde=Math.max(borde,e)
+  if(e>2){distintos++;porCuadro[i]++}
+ }
+ const errorGL=gl.getError()
+ const media=total/n
+ if(distintos>0||media>.05||brillo/n<20||errorGL)fallos++
+ casos.push({movil,aa,max,borde,distintos,porCuadro,errorGL,media:+media.toFixed(5)})
+}
+r.dispose()
+salida.textContent=(fallos?'Fallos en '+fallos+' casos':'Prueba correcta')+' '+JSON.stringify(casos)
+if(fallos)throw Error(salida.textContent)
+</script>
+</html>

@@ -1,0 +1,85 @@
+{
+"ancho": 10.1,
+"fondo": 36.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1114.9,
+-2129.6
+],
+"derecha": [
+-0.95448,
+0.29827
+],
+"fondo": [
+0.29827,
+0.95448
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.25,
+"a1": 3.9,
+"y0": 3.58,
+"y1": 4.84,
+"p": -0.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 126\"><rect width=\"265\" height=\"126\" fill=\"#eadcc3\"/><path d=\"M0 0H62Q54 20 34 24Q26 44 0 48Z\" fill=\"#d9b48a\"/><circle cx=\"16\" cy=\"15\" r=\"13\" fill=\"#c4622d\"/><circle cx=\"16\" cy=\"15\" r=\"8\" fill=\"#e8a04c\"/><circle cx=\"41\" cy=\"10\" r=\"8\" fill=\"#a63a26\"/><path d=\"M4 42Q16 24 32 30Q22 46 4 42Z\" fill=\"#6f7f3a\"/><path d=\"M0 126V88Q18 86 26 102Q42 106 46 126Z\" fill=\"#c98345\"/><circle cx=\"13\" cy=\"110\" r=\"10\" fill=\"#a63a26\"/><path d=\"M24 122Q32 104 48 110Q42 126 24 122Z\" fill=\"#6f7f3a\"/><path d=\"M265 20Q236 28 238 58Q224 84 242 104Q248 120 265 126Z\" fill=\"#d08a4e\"/><circle cx=\"254\" cy=\"52\" r=\"13\" fill=\"#b5482a\"/><circle cx=\"254\" cy=\"52\" r=\"7\" fill=\"#e9b060\"/><circle cx=\"253\" cy=\"90\" r=\"11\" fill=\"#8f3528\"/><path d=\"M232 78Q236 64 250 68Q248 82 232 78Z\" fill=\"#6f7f3a\"/><text x=\"135\" y=\"77\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"64\" font-weight=\"bold\" font-style=\"italic\" fill=\"#3f241b\" text-anchor=\"middle\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Canaan</text><text x=\"137\" y=\"100\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#8b5638\" text-anchor=\"middle\" textLength=\"142\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.76,
+"a1": 7.3,
+"y0": 4.29,
+"y1": 5.12,
+"p": -0.14,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 83\"><rect width=\"254\" height=\"83\" fill=\"#25305f\"/><text x=\"127\" y=\"31\" font-family=\"Arial\" font-size=\"29\" fill=\"#f4f4f6\" text-anchor=\"middle\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">URIBE SÁNCHEZ</text><path d=\"M16 43H70M184 43H238\" stroke=\"#d7dce8\" stroke-width=\"1.5\"/><text x=\"127\" y=\"48\" font-family=\"Arial\" font-size=\"13\" fill=\"#d7dce8\" text-anchor=\"middle\" textLength=\"100\">ABOGADOS</text><g fill=\"#b9c1d8\"><rect x=\"16\" y=\"57\" width=\"62\" height=\"3\"/><rect x=\"16\" y=\"64\" width=\"74\" height=\"3\"/><rect x=\"16\" y=\"71\" width=\"54\" height=\"3\"/><rect x=\"104\" y=\"57\" width=\"52\" height=\"3\"/><rect x=\"104\" y=\"64\" width=\"60\" height=\"3\"/></g><text x=\"238\" y=\"65\" font-family=\"Arial\" font-size=\"11\" font-style=\"italic\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"end\" textLength=\"50\">Consulta</text><text x=\"238\" y=\"77\" font-family=\"Arial\" font-size=\"11\" font-style=\"italic\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"end\" textLength=\"34\">Gratis</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 6.95,
+"y0": 2.53,
+"y1": 2.95,
+"p": -0.17,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 42\"><rect width=\"185\" height=\"42\" fill=\"#d52b1e\"/><text x=\"86\" y=\"33\" font-family=\"Arial\" font-size=\"35\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Claro</text><g stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M121 11V4\"/><path d=\"M127 14L134 7\"/><path d=\"M130 20H138\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.47,
+"a1": 9.85,
+"y0": 4.31,
+"y1": 5.12,
+"p": -0.14,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 238 81\"><rect width=\"238\" height=\"81\" fill=\"#2f7fc1\"/><g font-family=\"Arial\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"7\" y=\"20\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Cigarrería</text><text x=\"7\" y=\"37\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Víveres</text><text x=\"7\" y=\"54\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Rancho</text><text x=\"7\" y=\"71\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Licores</text></g><g fill=\"#f4dc45\"><path id=\"s\" d=\"M138 5L141 13L149 13L143 18L145 26L138 21L131 26L133 18L127 13L135 13Z\"/><path d=\"M116 13L118 18L124 18L119 22L121 27L116 24L111 27L113 22L108 18L114 18Z\"/><path d=\"M160 13L162 18L168 18L163 22L165 27L160 24L155 27L157 22L152 18L158 18Z\"/></g><text x=\"138\" y=\"56\" font-family=\"Arial Black, Arial\" font-size=\"31\" font-weight=\"900\" fill=\"#f4dc45\" stroke=\"#1d4f86\" stroke-width=\"1\" text-anchor=\"middle\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">ORION</text><rect x=\"98\" y=\"64\" width=\"80\" height=\"5\" fill=\"#ffffff\"/><g fill=\"#ffffff\"><rect x=\"198\" y=\"16\" width=\"32\" height=\"5\"/><rect x=\"198\" y=\"29\" width=\"26\" height=\"4\"/><rect x=\"198\" y=\"41\" width=\"30\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.55,
+"a1": 9.8,
+"y0": 2.55,
+"y1": 2.95,
+"p": -0.1,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 40\"><rect width=\"225\" height=\"40\" fill=\"#33284a\"/><g font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#c9c6d8\"><text x=\"8\" y=\"17\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Cigarrería</text><text x=\"8\" y=\"31\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Licores</text></g><text x=\"148\" y=\"31\" font-family=\"Arial Black, Arial\" font-size=\"29\" font-weight=\"900\" fill=\"#d84c3d\" text-anchor=\"middle\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ORION</text></svg>"
+}
+]
+}

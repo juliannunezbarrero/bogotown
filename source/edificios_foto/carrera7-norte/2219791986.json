@@ -1,0 +1,55 @@
+{
+"ancho": 21.7,
+"fondo": 29.0,
+"pisos": 1,
+"marco": {
+"origen": [
+1108.11,
+-3177.88
+],
+"derecha": [
+0.3887,
+-0.92136
+],
+"fondo": [
+-0.92136,
+-0.3887
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 9.5,
+"y0": 6.85,
+"y1": 7.95,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 110\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f6f7\"/><stop offset=\"1\" stop-color=\"#c3c8cc\"/></linearGradient></defs><path fill=\"url(#g)\" stroke=\"#6f767c\" stroke-width=\"2.5\" stroke-linejoin=\"round\" fill-rule=\"evenodd\" d=\"M28 5 Q65 2 102 5 Q124 7 125 28 Q125 55 119 84 Q115 103 97 104 Q65 107 33 104 Q15 103 11 84 Q5 55 5 28 Q6 7 28 5 Z M30 12 Q14 13 13 30 Q13 55 19 82 Q22 96 35 97 Q65 99 95 97 Q108 96 111 82 Q117 55 117 30 Q116 13 100 12 Q65 9 30 12 Z\"/><path fill=\"url(#g)\" stroke=\"#6f767c\" stroke-width=\"2.5\" stroke-linejoin=\"round\" d=\"M25 13 L42 12 Q45 34 49 49 Q51 55 57 55 L73 55 Q79 55 81 49 Q85 34 88 12 L105 13 Q102 38 96 60 Q91 79 89 97 L74 98 Q73 85 71 76 Q70 70 65 70 Q60 70 59 76 Q57 85 56 98 L41 97 Q39 79 34 60 Q28 38 25 13 Z\"/><text x=\"154\" y=\"95\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"108\" fill=\"#8c1f24\" stroke=\"#8c1f24\" stroke-width=\"4\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text><text x=\"152\" y=\"92\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"108\" fill=\"#c8282e\" stroke=\"#c8282e\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 10.28,
+"y0": 1.42,
+"y1": 1.58,
+"p": 1.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 118 16\"><rect width=\"118\" height=\"16\" fill=\"#b9c0c1\"/><rect x=\"23\" y=\"3\" width=\"12\" height=\"10\" rx=\"2.2\" fill=\"none\" stroke=\"#3b4144\" stroke-width=\"1\"/><path d=\"M25.5 3.5 L27.5 12.5 M32.5 3.5 L30.5 12.5 M26.8 8.5 H31.2\" fill=\"none\" stroke=\"#3b4144\" stroke-width=\"1.6\"/><text x=\"39\" y=\"12\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"11.5\" fill=\"#3b4144\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.56,
+"a1": 11.75,
+"y0": 1.42,
+"y1": 1.58,
+"p": 1.08,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 119 16\"><rect width=\"119\" height=\"16\" fill=\"#b9c0c1\"/><rect x=\"23\" y=\"3\" width=\"12\" height=\"10\" rx=\"2.2\" fill=\"none\" stroke=\"#3b4144\" stroke-width=\"1\"/><path d=\"M25.5 3.5 L27.5 12.5 M32.5 3.5 L30.5 12.5 M26.8 8.5 H31.2\" fill=\"none\" stroke=\"#3b4144\" stroke-width=\"1.6\"/><text x=\"39\" y=\"12\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"11.5\" fill=\"#3b4144\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+}
+]
+}

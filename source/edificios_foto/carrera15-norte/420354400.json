@@ -1,0 +1,46 @@
+{
+"ancho": 23.9,
+"fondo": 20.0,
+"pisos": 7,
+"marco": {
+"origen": [
+27.05,
+-2088.02
+],
+"derecha": [
+-0.01266,
+0.99992
+],
+"fondo": [
+0.99992,
+0.01266
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.15,
+"a1": 12.7,
+"y0": 1.85,
+"y1": 2.48,
+"p": 0.58,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 63\"><g fill=\"#1a1412\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\"><text x=\"5\" y=\"24\" font-size=\"25\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">Av.</text><text x=\"32\" y=\"24\" font-size=\"25\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">15</text><text x=\"3\" y=\"58\" font-size=\"25\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">110-18</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.0,
+"a1": 17.8,
+"y0": 10.6,
+"y1": 11.3,
+"p": 0.0,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 70\"><rect width=\"80\" height=\"70\" fill=\"#e8e8ea\"/><g fill=\"none\" stroke=\"#6b7080\" stroke-width=\"2\" stroke-linejoin=\"miter\"><path d=\"M22 14 L40 4 L58 14\"/><path d=\"M28 13 V22 H52 V13\"/></g><path d=\"M37 22 V15 H43 V22 Z\" fill=\"#6b7080\"/><text x=\"4\" y=\"36\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"12\" fill=\"#b23a3a\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">ARRENDAMOS</text><g fill=\"#2b2f3c\"><rect x=\"6\" y=\"41\" width=\"17\" height=\"6\"/><rect x=\"27\" y=\"41\" width=\"47\" height=\"6\"/></g><g fill=\"#b23a3a\"><rect x=\"6\" y=\"51\" width=\"17\" height=\"6\"/><rect x=\"27\" y=\"51\" width=\"47\" height=\"6\"/></g><rect y=\"61\" width=\"80\" height=\"9\" fill=\"#3f62a8\"/><rect x=\"14\" y=\"64.5\" width=\"52\" height=\"2\" fill=\"#dfe5f2\"/></svg>"
+}
+]
+}

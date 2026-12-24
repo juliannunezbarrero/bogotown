@@ -1,0 +1,93 @@
+{
+"ancho": 46.4,
+"fondo": 19.2,
+"pisos": 9,
+"marco": {
+"origen": [
+1081.08,
+-3014.57
+],
+"derecha": [
+0.07573,
+-0.99713
+],
+"fondo": [
+-0.99713,
+-0.07573
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.8,
+"a1": 14.3,
+"y0": 2.95,
+"y1": 3.6,
+"p": -0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 65\"><rect width=\"250\" height=\"65\" fill=\"#eceeed\"/><text x=\"8\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#26282c\" textLength=\"234\" lengthAdjust=\"spacingAndGlyphs\">Autoland</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 38.45,
+"a1": 39.55,
+"y0": 3.1,
+"y1": 4.2,
+"p": -0.32,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#eceeed\"/><g transform=\"translate(5 5)\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#14284b\"/><g fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"6\"><circle cx=\"50\" cy=\"50\" r=\"42\"/><path d=\"M35 12L50 44L65 12\"/><path d=\"M17 26L36 80L50 53L64 80L83 26\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 41.2,
+"a1": 45.0,
+"y0": 2.7,
+"y1": 4.8,
+"p": 0.8,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 210\"><rect width=\"380\" height=\"210\" fill=\"#14203f\"/><rect width=\"215\" height=\"210\" fill=\"#38485f\"/><path d=\"M0 80L50 50L110 72L165 45L215 70V135H0Z\" fill=\"#647389\"/><rect y=\"150\" width=\"215\" height=\"60\" fill=\"#252d3b\"/><path d=\"M10 160V130L32 122L48 100H88L106 124L112 160Z\" fill=\"#dfe4e8\"/><path d=\"M40 122L52 105H84L97 122Z\" fill=\"#26323f\"/><path d=\"M112 164V130L132 120L146 96H188L204 122L208 164Z\" fill=\"#aeb8c3\"/><path d=\"M139 120L150 101H184L196 120Z\" fill=\"#222d3a\"/><g fill=\"#12151b\"><circle cx=\"30\" cy=\"161\" r=\"11\"/><circle cx=\"93\" cy=\"161\" r=\"11\"/><circle cx=\"132\" cy=\"165\" r=\"11\"/><circle cx=\"190\" cy=\"165\" r=\"11\"/></g><text x=\"230\" y=\"65\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f4f6\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">Volkswagen</text><rect x=\"230\" y=\"82\" width=\"120\" height=\"5\" fill=\"#aebbd0\"/><rect x=\"230\" y=\"95\" width=\"95\" height=\"5\" fill=\"#aebbd0\"/><g transform=\"translate(316 146) scale(.48)\" fill=\"none\" stroke=\"#f2f4f6\" stroke-width=\"7\"><circle cx=\"50\" cy=\"50\" r=\"44\"/><path d=\"M35 10L50 44L65 10\"/><path d=\"M16 25L36 82L50 54L64 82L84 25\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.2,
+"a1": 2.7,
+"y0": 2.95,
+"y1": 4.45,
+"p": 46.7,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\"><rect width=\"150\" height=\"150\" fill=\"#d5d8da\"/><rect x=\"2\" y=\"2\" width=\"146\" height=\"146\" fill=\"none\" stroke=\"#8d9296\" stroke-width=\"4\"/><g transform=\"translate(15 15) scale(1.2)\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#1d2c46\"/><g fill=\"none\" stroke=\"#f4f6f8\" stroke-width=\"6\"><circle cx=\"50\" cy=\"50\" r=\"42\"/><path d=\"M35 12L50 44L65 12\"/><path d=\"M17 26L36 80L50 53L64 80L83 26\"/></g></g></svg>"
+},
+{
+"y0": 26.4,
+"y1": 30.6,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 420\"><rect width=\"400\" height=\"420\" fill=\"#e9ebed\"/><rect x=\"28\" y=\"28\" width=\"344\" height=\"300\" fill=\"#2c323d\"/><g fill=\"none\" stroke=\"#f3f5f6\" stroke-width=\"20\"><path d=\"M82 68V282\"/><circle cx=\"138\" cy=\"226\" r=\"56\"/><path d=\"M228 68V292\"/><path d=\"M228 222C228 184 250 170 276 170C304 170 324 186 324 222V292\"/></g><text x=\"40\" y=\"391\" font-family=\"Arial, sans-serif\" font-size=\"54\" fill=\"#3b414b\" textLength=\"320\" lengthAdjust=\"spacing\">HOTELES</text></svg>",
+"perfil": [
+[
+40.316,
+-0.215
+],
+[
+43.292,
+-0.2
+],
+[
+43.54,
+-0.1
+],
+[
+43.788,
+0.1
+],
+[
+44.284,
+0.1
+]
+]
+}
+]
+}

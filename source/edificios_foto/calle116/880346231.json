@@ -1,0 +1,105 @@
+{
+"ancho": 10.5,
+"fondo": 13.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-2764.98,
+-1488.77
+],
+"derecha": [
+-0.34469,
+0.93872
+],
+"fondo": [
+0.93872,
+0.34469
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 2.75,
+"y0": 6.05,
+"y1": 6.8,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 75\"><rect width=\"255\" height=\"75\" fill=\"#2b2d33\"/><text x=\"8\" y=\"54\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#e9e4df\" textLength=\"239\" lengthAdjust=\"spacingAndGlyphs\">DEMCAUTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 7.2,
+"y0": 5.95,
+"y1": 6.95,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 100\"><rect width=\"440\" height=\"100\" fill=\"#2b2d33\"/><polygon points=\"6,100 24,100 72,0 54,0\" fill=\"#e6dc1e\"/><text x=\"95\" y=\"67\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#e4e6e7\" textLength=\"215\" lengthAdjust=\"spacing\">OPEL</text><g transform=\"translate(383 50)\"><circle r=\"36\" fill=\"none\" stroke=\"#e4e6e7\" stroke-width=\"6\"/><polygon points=\"-49,-8 20,-8 -3,3 49,3 49,8 -20,8 3,-3 -49,-3\" fill=\"#e4e6e7\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.65,
+"a1": 9.1,
+"y0": 6.2,
+"y1": 6.6,
+"p": -0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 40\"><rect width=\"145\" height=\"40\" fill=\"#2b2d33\"/><text x=\"5\" y=\"28\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"24\" fill=\"#b9bcc0\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">Demcautos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 8.2,
+"y0": 3.3,
+"y1": 4.15,
+"p": 0.28,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 85\"><rect width=\"200\" height=\"85\" fill=\"#dfe8ee\"/><polygon points=\"125,0 200,0 200,85 160,85\" fill=\"#5f86b5\"/><rect y=\"70\" width=\"200\" height=\"15\" fill=\"#b9c4cc\"/><text x=\"7\" y=\"22\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#2a3440\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Nuevo</text><text x=\"7\" y=\"41\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#2a3440\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">OPEL MOKKA</text><path d=\"M88 66 L90 48 Q100 41 114 39 L128 26 Q148 21 166 27 L178 40 L181 64 Z\" fill=\"#62c22e\"/><path d=\"M117 39 L130 28 Q148 24 163 29 L171 39 Z\" fill=\"#1d2526\"/><path d=\"M91 49 L122 48 L118 55 L91 56 Z\" fill=\"#1d2526\"/><circle cx=\"122\" cy=\"65\" r=\"10\" fill=\"#1b1d1f\"/><circle cx=\"122\" cy=\"65\" r=\"5\" fill=\"#a9b0b4\"/><circle cx=\"169\" cy=\"62\" r=\"9\" fill=\"#1b1d1f\"/><circle cx=\"169\" cy=\"62\" r=\"4.5\" fill=\"#a9b0b4\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 5.0,
+"y0": 5.95,
+"y1": 6.95,
+"p": 10.45,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 100\"><rect width=\"490\" height=\"100\" fill=\"#2b2d33\"/><polygon points=\"4,100 22,100 70,0 52,0\" fill=\"#e6dc1e\"/><text x=\"90\" y=\"68\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#e4e6e7\" textLength=\"255\" lengthAdjust=\"spacing\">OPEL</text><g transform=\"translate(430 50)\"><circle r=\"37\" fill=\"none\" stroke=\"#e4e6e7\" stroke-width=\"6\"/><polygon points=\"-50,-8 20,-8 -3,3 50,3 50,8 -20,8 3,-3 -50,-3\" fill=\"#e4e6e7\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 5.9,
+"a1": 7.6,
+"y0": 6.2,
+"y1": 6.6,
+"p": 10.45,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 40\"><rect width=\"170\" height=\"40\" fill=\"#2b2d33\"/><text x=\"6\" y=\"29\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"27\" fill=\"#b9bcc0\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Demcautos</text></svg>"
+},
+{
+"cara": "der",
+"a0": 8.45,
+"a1": 11.75,
+"y0": 5.95,
+"y1": 6.85,
+"p": 10.48,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\"><rect width=\"330\" height=\"90\" fill=\"#2b2d33\"/><text x=\"10\" y=\"66\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#f2f2f0\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">DEMCAUTOS</text></svg>"
+}
+]
+}

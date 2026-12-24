@@ -1,0 +1,93 @@
+{
+"ancho": 7.7,
+"fondo": 35.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-479.1,
+6278.0
+],
+"derecha": [
+-0.87008,
+-0.4929
+],
+"fondo": [
+-0.4929,
+0.87008
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.62,
+"a1": 6.0,
+"y0": 2.98,
+"y1": 3.4,
+"p": -0.36,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 138 42\"><rect width=\"138\" height=\"42\" fill=\"#17181b\"/><g fill=\"#ffffff\"><path d=\"M7 13.5 L18 9.5 Q19.5 9 19.7 10.5 L20 13 L8.5 17 Q7.2 17.4 7 16 Z\"/><path d=\"M4 21.5 L20.5 15.8 Q22 15.4 22.2 16.8 L22.5 19.3 L5.5 25.2 Q4.2 25.6 4 24.2 Z\"/><path d=\"M4.5 29.3 L20.5 23.7 Q22 23.3 22.2 24.7 L22.5 27.2 L6 33 Q4.7 33.4 4.5 32 Z\"/></g><text x=\"26\" y=\"28.5\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" fill=\"#ffffff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.08,
+"a1": 0.38,
+"y0": 3.04,
+"y1": 3.34,
+"p": -0.36,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><rect width=\"30\" height=\"30\" fill=\"#17181b\"/><g fill=\"#ffffff\"><path d=\"M9 7.5 L20 3.5 Q21.5 3 21.7 4.5 L22 7 L10.5 11 Q9.2 11.4 9 10 Z\"/><path d=\"M6 15.5 L22.5 9.8 Q24 9.4 24.2 10.8 L24.5 13.3 L7.5 19.2 Q6.2 19.6 6 18.2 Z\"/><path d=\"M6.5 23.3 L22.5 17.7 Q24 17.3 24.2 18.7 L24.5 21.2 L8 27 Q6.7 27.4 6.5 26 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.35,
+"a1": 6.6,
+"y0": 4.13,
+"y1": 4.37,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 24\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"700\" font-size=\"24\"><text x=\"4\" y=\"21.5\" fill=\"#6f6a62\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">CLL. 26 N° 32-61</text><text x=\"2.5\" y=\"20.5\" fill=\"#c3c1bc\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">CLL. 26 N° 32-61</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 2.45,
+"y0": 1.0,
+"y1": 2.1,
+"p": 0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 110\"><path d=\"M10 32 Q60 6 122 9\" fill=\"none\" stroke=\"#d9c62f\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M10 76 Q50 54 104 60 Q114 62 113 72 L111 84 Q62 80 18 104 Q6 108 5 94 Z\" fill=\"#7d55c7\"/><path d=\"M42 38 Q110 20 188 32 Q200 34 199 46 L197 66 Q120 50 52 60 Q38 62 38 50 Z\" fill=\"#f26a35\"/><path d=\"M152 64 L220 64 Q229 65 229 76 L229 106 Q190 98 158 86 Q146 80 152 64 Z\" fill=\"#79c6ee\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 4.28,
+"y0": 1.05,
+"y1": 2.05,
+"p": 0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 100\"><path d=\"M2 4 Q8 0 18 4 L70 25 Q77 28 77 36 L77 45 L2 22 Z\" fill=\"#f26a35\"/><path d=\"M2 22 L77 45 L77 50 L12 44 Q2 42 2 34 Z\" fill=\"#45b872\"/><path d=\"M2 58 Q13 60 12 74 Q11 88 2 91 Z\" fill=\"#d9c62f\"/><path d=\"M20 74 Q24 69 34 71 L70 80 Q77 83 77 96 L24 90 Q17 86 20 74 Z\" fill=\"#eba3cf\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 6.78,
+"y0": 1.0,
+"y1": 2.1,
+"p": 0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 110\"><path d=\"M2 18 Q3 12 10 10 L40 1 Q46 0 46 7 Q46 13 40 15 L8 28 Q1 30 2 18 Z\" fill=\"#d9c62f\"/><path d=\"M10 67 L38 57 Q46 55 46 65 L46 94 Q46 101 38 102 L20 107 Q10 109 7 98 L3 80 Q2 70 10 67 Z\" fill=\"#7d55c7\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.25,
+"a1": 2.05,
+"y0": 1.05,
+"y1": 2.05,
+"p": 7.74,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 100\"><path d=\"M4 14 Q18 8 34 18 Q42 26 40 48 L8 56 Q2 36 4 14 Z\" fill=\"#f26a35\"/><path d=\"M52 24 Q60 18 72 30 L96 46 L62 58 Q50 44 52 24 Z\" fill=\"#d9c62f\"/><path d=\"M30 66 L82 48 Q98 48 98 66 Q96 78 86 84 Q90 96 74 94 L36 82 Q26 76 30 66 Z\" fill=\"#79c6ee\"/><path d=\"M88 8 Q94 0 106 8 L164 20 Q174 24 172 36 L122 34 Z\" fill=\"#f26a35\"/><path d=\"M84 14 L122 34 L172 36 L168 42 L106 46 Q86 34 84 14 Z\" fill=\"#45b872\"/><path d=\"M112 56 L138 52 L146 86 Q126 88 114 74 Z\" fill=\"#eba3cf\"/><path d=\"M142 54 L172 46 Q178 60 172 72 L148 80 Z\" fill=\"#d9c62f\"/><path d=\"M130 84 L174 74 Q180 92 164 98 Q146 100 130 84 Z\" fill=\"#45b872\"/></svg>"
+}
+]
+}

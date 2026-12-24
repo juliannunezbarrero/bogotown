@@ -1,0 +1,33 @@
+{
+"ancho": 25.1,
+"fondo": 10.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-6377.71,
+3334.4
+],
+"derecha": [
+0.86652,
+0.49915
+],
+"fondo": [
+0.49915,
+-0.86652
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 14.5,
+"y0": 4.92,
+"y1": 5.78,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 86\"><rect width=\"200\" height=\"86\" fill=\"#2f4660\"/><text x=\"10\" y=\"64\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#ffffff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">vanti</text><path d=\"M145 34 L158 31 L166 50 L160 65 Z\" fill=\"#f39a1e\"/><path d=\"M160 65 L176 21 Q178 16 183 16 L193 16 L174 60 Q172 65 167 65 Z\" fill=\"#fdb92e\"/></svg>"
+}
+]
+}

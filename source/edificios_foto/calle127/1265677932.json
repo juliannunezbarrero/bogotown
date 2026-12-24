@@ -1,0 +1,81 @@
+{
+"ancho": 13.0,
+"fondo": 24.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-3945.42,
+-2080.04
+],
+"derecha": [
+-0.89443,
+0.44721
+],
+"fondo": [
+0.44721,
+0.89443
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 3.3,
+"y0": 6.85,
+"y1": 8.0,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 115'><g fill='#f0f1f2'><path fill-rule='evenodd' d='M4 88 L50 12 Q54 6 62 6 H112 L98 88 H74 L77 70 H40 L29 88 Z M51 52 H80 L85 24 H68 Z'/><path d='M136 6 H226 L223 25 H143 Q138 25 137 30 L131 63 Q130 69 136 69 H191 L193 56 H160 L163 39 H219 L213 76 Q211 88 199 88 H119 Q104 88 107 73 L115 24 Q118 6 136 6 Z'/><text x='70' y='108' font-family='Arial' font-weight='700' font-size='18' textLength='150' lengthAdjust='spacingAndGlyphs'>Automotor Group</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 12.2,
+"y0": 5.98,
+"y1": 6.68,
+"p": -0.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 70'><text x='4' y='59' font-family='Verdana, Arial Black, Arial' font-weight='700' font-size='68' fill='#f0f1f2' stroke='#f0f1f2' stroke-width='1.5' textLength='262' lengthAdjust='spacingAndGlyphs'>Usados</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.9,
+"a1": 4.2,
+"y0": 7.0,
+"y1": 8.15,
+"p": 12.98,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 115'><g fill='#f0f1f2'><path fill-rule='evenodd' d='M4 88 L50 12 Q54 6 62 6 H112 L98 88 H74 L77 70 H40 L29 88 Z M51 52 H80 L85 24 H68 Z'/><path d='M136 6 H226 L223 25 H143 Q138 25 137 30 L131 63 Q130 69 136 69 H191 L193 56 H160 L163 39 H219 L213 76 Q211 88 199 88 H119 Q104 88 107 73 L115 24 Q118 6 136 6 Z'/><text x='30' y='108' font-family='Arial' font-weight='700' font-size='18' textLength='170' lengthAdjust='spacingAndGlyphs'>Automotor Group</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 4.7,
+"y0": 6.02,
+"y1": 6.88,
+"p": 12.98,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 86'><text x='5' y='73' font-family='Verdana, Arial Black, Arial' font-weight='700' font-size='84' fill='#f0f1f2' stroke='#f0f1f2' stroke-width='2' textLength='370' lengthAdjust='spacingAndGlyphs'>Usados</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 4.1,
+"y0": 4.3,
+"y1": 4.8,
+"p": 0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 335 50'><text x='4' y='42' font-family='Arial' font-weight='700' font-size='48' fill='#9aa3a8' textLength='327' lengthAdjust='spacingAndGlyphs'>AUTOMOTRIZ</text></svg>"
+}
+]
+}

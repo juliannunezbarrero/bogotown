@@ -1,0 +1,33 @@
+{
+"ancho": 25.0,
+"fondo": 22.6,
+"pisos": 11,
+"marco": {
+"origen": [
+898.37,
+140.69
+],
+"derecha": [
+-0.99993,
+-0.012
+],
+"fondo": [
+-0.012,
+0.99993
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.77,
+"a1": 17.33,
+"y0": 2.28,
+"y1": 3.02,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 74\"><g fill=\"#c9c8c3\" stroke=\"#8f8d87\" stroke-width=\"0.8\"><rect x=\"29\" y=\"2\" width=\"22\" height=\"28\"/><rect x=\"54\" y=\"2\" width=\"22\" height=\"28\"/><rect x=\"79\" y=\"2\" width=\"22\" height=\"28\"/><rect x=\"104\" y=\"2\" width=\"22\" height=\"28\"/></g><g fill=\"none\" stroke=\"#e6e4de\" stroke-width=\"1.5\"><path d=\"M32 27V5H48\"/><path d=\"M57 27V5H73\"/><path d=\"M82 27V5H98\"/><path d=\"M107 27V5H123\"/></g><text x=\"3\" y=\"50\" font-family=\"Arial\" font-size=\"18\" fill=\"#d2cfc7\" textLength=\"150\" lengthAdjust=\"spacing\">Edificio</text><text x=\"13\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#e6e2d8\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">Calle 92 No. 9-25</text></svg>"
+}
+]
+}

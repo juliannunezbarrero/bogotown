@@ -1,0 +1,45 @@
+{
+"ancho": 22.4,
+"fondo": 18.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-5581.38,
+3777.16
+],
+"derecha": [
+0.95351,
+0.30135
+],
+"fondo": [
+0.30135,
+-0.95351
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.85,
+"a1": 11.05,
+"y0": 3.74,
+"y1": 4.26,
+"p": 0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 52\"><rect width=\"220\" height=\"52\" fill=\"#d94f2a\"/><text x=\"110\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">Lubricantes</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.5,
+"a1": 21.4,
+"y0": 3.82,
+"y1": 4.93,
+"p": 0.13,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 111\"><rect width=\"590\" height=\"111\" fill=\"#e2572b\"/><rect y=\"104\" width=\"590\" height=\"7\" fill=\"#b9431f\"/><text x=\"295\" y=\"80\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"80\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"450\" lengthAdjust=\"spacingAndGlyphs\">Lubricantes</text></svg>"
+}
+]
+}

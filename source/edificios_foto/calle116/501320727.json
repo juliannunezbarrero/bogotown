@@ -1,0 +1,47 @@
+{
+"ancho": 32.5,
+"fondo": 41.3,
+"pisos": 9,
+"marco": {
+"origen": [
+-1278.88,
+-2076.58
+],
+"derecha": [
+-0.9528,
+0.30359
+],
+"fondo": [
+0.30359,
+0.9528
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 30.2,
+"y0": 35.22,
+"y1": 36.38,
+"p": 0.12,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2760 116\"><rect width=\"2760\" height=\"116\" fill=\"#2f62b5\"/><text x=\"30\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"98\" fill=\"#ffffff\" textLength=\"1390\" lengthAdjust=\"spacingAndGlyphs\">OFICINAS EN ARRIENDO</text><text x=\"1470\" y=\"88\" font-family=\"Arial\" font-size=\"84\" fill=\"#dfe9f7\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Desde</text><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\"><rect x=\"1755\" y=\"18\" width=\"125\" height=\"80\"/><path d=\"M1777 33L1858 83M1777 53V33H1802M1833 83H1858V63\"/></g><rect x=\"1908\" y=\"8\" width=\"6\" height=\"100\" fill=\"#ffffff\"/><text x=\"1940\" y=\"101\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"120\" fill=\"#ffffff\" textLength=\"780\" lengthAdjust=\"spacingAndGlyphs\">1.422m²</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.4,
+"a1": 28.2,
+"y0": 32.95,
+"y1": 35.15,
+"p": 0.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1180 220\"><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M35 112C15 45 110 5 225 12C340 20 430 60 465 112\" stroke=\"#d9d9d4\" stroke-width=\"15\"/><path d=\"M95 112C75 65 145 38 230 42C315 48 375 75 400 112\" stroke=\"#b39a62\" stroke-width=\"14\"/><path d=\"M155 112C140 82 185 66 235 69C290 73 325 90 340 112\" stroke=\"#d9d9d4\" stroke-width=\"12\"/></g><ellipse cx=\"245\" cy=\"104\" rx=\"38\" ry=\"14\" fill=\"#b39a62\"/><text x=\"14\" y=\"213\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"116\" fill=\"#8b8d8e\" textLength=\"1152\" lengthAdjust=\"spacingAndGlyphs\">CONCENTRIX</text><text x=\"10\" y=\"208\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"116\" fill=\"#f4f4f1\" textLength=\"1152\" lengthAdjust=\"spacingAndGlyphs\">CONCENTRIX</text></svg>"
+}
+]
+}

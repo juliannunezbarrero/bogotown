@@ -1,0 +1,91 @@
+{
+"boyaca":[
+ {"cruce": "Calle 26", "x": -5269, "z": 4048, "sobre": [24061679, 532641913, 532646524, 532646525], "bajo": []},
+ {"cruce": "La Esperanza", "x": -5442, "z": 4744, "sobre": [24061710, 412773043], "bajo": []},
+ {"cruce": "Calle 13", "x": -5880, "z": 6540, "sobre": [24061730, 24061731], "bajo": [884245462], "retoques": {"884245462": {"pie": [284, null]}}},
+ {"cruce": "Calle 12", "x": -6180, "z": 7180, "sobre": [838459594, 838459607, 1550448757], "bajo": []},
+ {"cruce": "Las Américas", "x": -6029, "z": 8912, "sobre": [24062675, 24062678], "bajo": []},
+ {"cruce": "Primero de Mayo", "x": -5575, "z": 10150, "sobre": [24062720, 24062722, 638423343, 1167196603], "bajo": []},
+ {"cruce": "Autopista Sur", "x": -4988, "z": 12766, "sobre": [24062729, 80396710], "bajo": []},
+ {"cruce": "Calle 63", "x": -4924, "z": 2851, "sobre": [608523730, 608523734], "bajo": []},
+ {"cruce": "Calle 72", "x": -4685, "z": 1160, "sobre": [24061654, 24177058], "bajo": []},
+ {"cruce": "Calle 80", "x": -4532, "z": 46, "sobre": [24061643, 24061645], "bajo": [], "solo_relieve": true, "por_que": "Tableros a mano de Titán; aquí sólo cambia el suelo. La rampa oriental se prolongó en titanVial.js."},
+ {"cruce": "Calle 116", "x": -4050, "z": -901, "sobre": [30127859], "bajo": []},
+ {"cruce": "Avenida Suba", "x": -4378, "z": -3160, "sobre": [23592575, 189245844, 189245850, 189245851, 189245854, 645869359], "bajo": [], "retoques": {"645869359": {"carriles": 1}, "189245850": {"semi": 3.2}, "189245851": {"semi": 3.2}}, "bus": true, "plataformas": [{"estacion": 3005, "a": 189245850, "b": 189245851}], "salidas_elevadas": [{"estacion": 3005, "tm": 189245851, "mixta": 189245844, "lado": 1, "boca": [-4461.0, -3310.94], "cebra": [[-4461.82, -3312.32], [-4443.47, -3323.32]], "tramos": [4.75, 8.0, 10.25, 20.25]}]}
+],
+"cali":[
+ {"cruce": "Calle 26", "x": -6733, "z": 3262, "sobre": [24156037, 24156038], "bajo": [502513237, 502513238, 502513244, 502513245, 1154503124, 1155258541]},
+ {"cruce": "Calle 63", "x": -6448, "z": 2474, "sobre": [103176851, 103176855], "bajo": []},
+ {"cruce": "Calle 80", "x": -6100, "z": -45, "sobre": [24156053, 24156054, 1009714215, 1178590737], "bajo": []},
+ {"cruce": "Avenida Suba", "x": -5809, "z": -4301, "sobre": [62250062, 62250066, 62250069, 404662913], "bajo": [], "bus": true},
+ {"cruce": "Carrera 80", "x": -5429, "z": -4277, "sobre": [35566593], "bajo": []},
+ {"cruce": "Calle 17", "x": -7310, "z": 5990, "sobre": [24152225, 24152227], "bajo": []},
+ {"cruce": "Calle 12", "x": -7620, "z": 6941, "sobre": [749075968, 749075969, 1550239177], "bajo": []},
+ {"cruce": "Diagonal 2", "x": -7227, "z": 9367, "sobre": [24152249, 24152253, 24152254], "bajo": []},
+ {"cruce": "Las Américas", "x": -8378, "z": 8856, "sobre": [1153629517, 1155101915, 1155114170, 1158826727, 1170673280], "bajo": []}
+],
+"c80":[
+ {"cruce": "Avenida 68", "x": -2946, "z": 679, "sobre": [24018410, 24020504], "bajo": [], "reemplaza": true},
+ {"cruce": "TransMilenio con la 30", "x": -1457, "z": 1104, "sobre": [], "bajo": [67828438, 67828440, 67827542, 78275540], "hundidas": [500282186, 1422743844, 1421172431, 1421172432, 1421172433, 1421172434, 1421172435, 1421172436, 1017913987, 1017913988, 67828438, 67828440, 525013309, 525013311, 67827542, 78275540], "sobre_ideca": true, "retoques": {"67827542": {"pie": [262, null]}, "500282186": {"pie": [452, 790]}, "67828440": {"pie": [null, 692]}}},
+ {"cruce": "Carrera 50", "x": -1290, "z": 1070, "sobre": [24018409, 89974785, 24234026], "bajo": [], "reemplaza": true, "sin_ramales": true},
+ {"cruce": "Escuela Militar", "x": -1690, "z": 1050, "sobre": [72941548, 525053781], "bajo": [], "bus": true, "reemplaza": true, "sin_ramales": true, "sobre_ideca": true}
+],
+"c13":[
+ {"cruce": "Avenida 68", "x": -4449, "z": 7249, "sobre": [24152266, 24152269], "bajo": []}
+],
+"autosur":[
+ {"cruce": "Avenida 68", "x": -4251, "z": 12406, "sobre": [1009410759, 1071444209, 1071444214, 1553437984], "bajo": [1189740464, 1489199994, 1489199996], "hundidas": [1189740464, 1489199994, 1489199996], "retoques": {"1189740464": {"pie": [445, 735]}, "1553437984": {"pie": [270, 720]}}},
+ {"cruce": "Calle 57R Sur", "x": -6639, "z": 13532, "sobre": [74458375, 246737650, 246737651, 246737652], "bajo": []},
+ {"cruce": "TransMilenio, Carrera 72", "x": -7154, "z": 13799, "sobre": [], "bajo": [74458383, 74458409]},
+ {"cruce": "TransMilenio, Portal Sur", "x": -7611, "z": 13994, "sobre": [], "bajo": [553901261, 553901265]},
+ {"cruce": "Patio Sur", "x": -8142, "z": 14026, "sobre": [], "bajo": [553975479], "retoques": {"553975479": {"pide": [[-8151.3, 14035.3, 5.2], [-8132.5, 14016.1, 5.2]]}}}
+],
+"autonorte":[
+ {"cruce": "Calle 153", "x": -2672, "z": -6144, "sobre": [907608656, 1132923235, 1509383868, 1509383869, 1547607166, 1547607167, 1547607168, 1547607169], "bajo": [], "retoques": {"1509383868": {"alto": 6.25}, "1547607169": {"alto": 6.25}}},
+ {"cruce": "Calle 134", "x": -2032, "z": -4152, "sobre": [24445846, 181376559], "bajo": []},
+ {"cruce": "Calle 116", "x": -1310, "z": -2091, "sobre": [24234035, 29979599], "bajo": [], "omitir": "Tableros de siempre, con una pasarela tejida entre sus pilas; el muro de la rampa oriental roza el conector paralelo en -1203,-2115"},
+ {"cruce": "Calle 92", "x": -646, "z": 180, "sobre": [600867645, 601895457], "bajo": [], "omitir": "Nudo de tres niveles y ocho tableros de siempre: a un ramal le quedan 3,6 m libres en -656,192; subirlo obliga a rehacer el nudo"}
+],
+"septima":[
+ {"cruce": "Novena con 127", "x": 638, "z": -3582, "sobre": [23579230, 24690458, 190376036, 1157067599, 1289682878], "bajo": [], "sobre_ideca": true},
+ {"cruce": "Calle 60", "x": 1450, "z": 3574, "sobre": [24166996, 24166997, 87982209, 87982224, 531714123, 597188851], "bajo": [], "sobre_ideca": true, "retoques": {"24166996": {"fino": true, "pie": [268, 416]}, "24166997": {"fino": true, "pie": [272, 415]}, "87982209": {"fino": true}, "87982224": {"fino": true, "pie": [284, 398], "alto": 5.4, "vano": [338, 378]}, "531714123": {"fino": true}, "597188851": {"fino": true}, "306448779": {"fino": true, "pie": [300, 450], "alto": 5.4}}},
+ {"cruce": "Carrera 3 con 53", "x": 1265, "z": 4156, "sobre": [24428616, 24428632], "bajo": [], "sobre_ideca": true, "retoques": {"24428616": {"fino": true, "alto": 5.4, "pie": [268, 352]}, "24428632": {"fino": true, "alto": 5.4, "pie": [292, 382]}}},
+ {"cruce": "Carrera 5 con 39", "x": 1598, "z": 5737, "sobre": [70484349], "bajo": [], "sobre_ideca": true, "retoques": {"70484349": {"fino": true, "alto": 5.4, "pie": [252, 378]}}},
+ {"cruce": "Circunvalar con 36", "x": 2126, "z": 6142, "sobre": [614556638], "bajo": [], "sobre_ideca": true, "retoques": {"614556638": {"fino": true}}},
+ {"cruce": "Circunvalar sur", "x": 3065, "z": 7739, "sobre": [24165787], "bajo": [], "sobre_ideca": true, "retoques": {"24165787": {"fino": true}}, "omitir": "El relieve 2025 no trae dato al oriente del cruce: no se sabe a qué cota pasa la calle de abajo"},
+ {"cruce": "Circunvalar con 5A Este", "x": 2693, "z": 9013, "sobre": [116758776], "bajo": [], "sobre_ideca": true, "retoques": {"116758776": {"fino": true, "alto": 5.4, "pie": [284, 388]}}}
+],
+"resto":[
+ {"cruce": "Carrera 21A Este", "x": -8042, "z": 15554, "sobre": [], "bajo": [86446511], "omitir": "Fuera de las baldosas del relieve 2025: no hay cota"},
+ {"cruce": "Carrera 57", "x": -2857, "z": 5646, "sobre": [], "bajo": [606821204], "retoques": {"606821204": {"techo": [242, 264]}}},
+ {"cruce": "tertiary_link", "x": -2505, "z": 11057, "sobre": [661082887, 661082892], "bajo": [], "omitir": "Puente sobre canal, sin calle debajo"},
+ {"cruce": "secondary_link", "x": -2470, "z": 6155, "sobre": [24798429], "bajo": [], "omitir": "Puente sobre canal, sin calle debajo"},
+ {"cruce": "TransMilenio, NQS con 19", "x": -508, "z": 7435, "sobre": [], "bajo": [553430780, 712426691, 712426692, 712426694, 712426699, 712426702, 712426703, 712426704, 1003825056, 1003825057], "omitir": "La zona de la Carrera 30 ya tiene ahí el deprimido de TransMilenio de la 19; los seis enlaces cortos entre carriles quedan a ras"},
+ {"cruce": "Carrera 13A", "x": 1318, "z": 7022, "sobre": [231048650, 1288172687, 1288172689], "bajo": [75491291], "omitir": "Zona de la Calle 26 (punto 1)"},
+ {"cruce": "TransMilenio, Bicentenario", "x": 1324, "z": 9528, "sobre": [], "bajo": [181211065, 252232867, 371605349, 395223892, 762680928, 762680929, 1162643362, 1421928543], "omitir": "Estación subterránea con seis bocas de 90 a 120 m: es una estación por construir, no un paso; bajar 5 m en ese largo da 44 %"},
+ {"cruce": "TransMilenio, 20 de Julio", "x": 1336, "z": 13098, "sobre": [], "bajo": [1427224065], "omitir": "Túnel interno del Portal 20 de Julio: pasa bajo el propio edificio del portal y ninguna calle del juego lo cruza"},
+ {"cruce": "Avenida Calle 3", "x": -4249, "z": 8873, "sobre": [1009487158, 1009487160], "bajo": []},
+ {"cruce": "Carrera 27", "x": -2078, "z": 12582, "sobre": [524671662], "bajo": [], "omitir": "Puente sobre canal, sin calle debajo"},
+ {"cruce": "Avenida Carrera 70", "x": -4889, "z": 4267, "sobre": [26673689, 1016652924], "bajo": []},
+ {"cruce": "Las Américas", "x": -4636, "z": 8349, "sobre": [24157096, 24157097, 524435301, 524435304], "bajo": [1009768385, 1009768386], "retoques": {"1009768385": {"pie": [311, 838], "pide": [[-4645.6, 8352.5, 5.5], [-4625.1, 8334.5, 5.5]]}}},
+ {"cruce": "Avenida Calle 59A Sur", "x": -2874, "z": 15150, "sobre": [119788083, 591106097], "bajo": []},
+ {"cruce": "Carrera 7A", "x": 1016, "z": 13234, "sobre": [], "bajo": [118811186, 763002159]},
+ {"cruce": "Avenida Carrera 1", "x": 3666, "z": 19968, "sobre": [], "bajo": [], "omitir": "Usme: un carril de TransMilenio pasa bajo la Avenida Carrera 1; sus vías no están en el extracto de OSM con que se generó (hay que rehacerlo desde bogota.osm.pbf)"},
+ {"cruce": "Avenida Calle 26 Sur", "x": -4161, "z": 10538, "sobre": [24152180, 1145160976], "bajo": []},
+ {"cruce": "Calle 63", "x": -3455, "z": 3147, "sobre": [], "bajo": [1167382635, 1127383960], "hundidas": [1167382635, 1127383960], "sobre_ideca": true, "retoques": {"1127383960": {"pie": [415, 765]}, "1167382635": {"pie": [395, 725]}}},
+ {"cruce": "Avenida 68", "x": -3301, "z": 1651, "sobre": [24084325, 24177062], "bajo": []},
+ {"cruce": "Avenida Carrera 13", "x": 1405, "z": 7251, "sobre": [834758697], "bajo": [], "omitir": "Zona de la Calle 26 (punto 1)"},
+ {"cruce": "Avenida Calle 72", "x": -1621, "z": 1970, "sobre": [23592317, 24671258], "bajo": [], "omitir": "Tableros de siempre: se corrige aparte"}
+],
+"salidas":[
+ {"cruce": "Calle 80, río Bogotá", "x": -9928, "z": -1285, "sobre": [114771738, 114771739, 606482436], "bajo": [], "rio": true, "retoques": {"114771738": {"pie": [272, 434], "estribo": [0, 1], "claro": true}, "114771739": {"pie": [249, 398], "estribo": [0, 1]}, "606482436": {"pie": [241, 399], "estribo": [0, 1]}}, "franja": [[[-9847, -1224], [-9737, -1177], [-9625, -1133], [-9514, -1088], [-9403, -1042], [-9292, -997], [-9181, -952]], [[-9888, -1291], [-9792, -1261], [-9706, -1262], [-9663, -1240], [-9627, -1190], [-9591, -1160]]]},
+ {"cruce": "Vía rural, río Bogotá", "x": -10097, "z": 6496, "sobre": [174576204], "bajo": [], "rio": true}
+],
+"_hondonadas":[[-4750, -3262], [-5688, 7316], [-4802, -3351], [-5885, -4613], [-5209, -4172], [-2647, 794], [1486, 5760], [-2510, 5522]],
+"_ladeadas":{"puntos": [[-5415, -4268], [-5728, -4267], [1480, 3608], [1490, 3640]], "por_que": "Avenida Suba bajo la Carrera 80: corte de 12 m entre muros, con calles a 9 m y 7 m de diferencia. La rejilla del relieve es de 8 m. Calle 60A bajo el puente de la 60 Bis: la ladera real cae 15 m en 28 m de ancho; la calle queda ladeada hasta 27 %."},
+"_nota":"Los tableros llevan una estación cada 5 m: así ninguna celda sube más de 10 % de triángulos de cerca, salvo Suba con Boyacá (29 %).",
+"_misma_cota":[[-5425, -4275, 90]],
+"_sin_losa":{"vias": [707847039, 707847043, 78286043, 78286051, 78286046, 443458498, 1102627473], "por_que": "Carrera 71D sobre el Fucha: queda en el filo de la franja, donde el 92 % del suelo sigue siendo el de siempre, con un hoyo falso de 8 m. La losa no llega a librar el agua; hay que corregir antes ese relieve. Calle 61 Sur sobre el Tunjuelito: igual, a 290 m del cruce de la 59A Sur; las orillas del puente caen fuera de lo que se corrige. Carrera 60 sobre el Canal Comuneros: a 330 m de la Calle 3 con 68, y es un canal de muros verticales de 7 m y 10 m de ancho que la rejilla de 8 m no talla."},
+"_empinadas":{"Séptima y cerros · Carrera 3 con 53": [0.15, "la calle real sube 12,6 % al norte del puente (relieve 2025: 13,5 m en 107 m)"], "Séptima y cerros · Circunvalar con 5A Este": [0.14, "la calle real baja 8 % al sur; el resto es la losa, que en la rejilla de 8 m queda medio metro más alta"]},
+"_losas":{"1015911404": {"carriles": 2, "semi": 3.6}}
+}

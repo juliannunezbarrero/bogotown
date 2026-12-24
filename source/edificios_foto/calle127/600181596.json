@@ -1,0 +1,45 @@
+{
+"ancho": 15.2,
+"fondo": 39.4,
+"pisos": 6,
+"marco": {
+"origen": [
+-3075.17,
+-2559.53
+],
+"derecha": [
+0.92848,
+-0.37139
+],
+"fondo": [
+-0.37139,
+-0.92848
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 12.9,
+"y0": 0.95,
+"y1": 1.75,
+"p": 6.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 80\"><rect width=\"215\" height=\"80\" fill=\"#1d3b2c\"/><text x=\"10\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8efe6\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">KATTIS ABRIL</text><text x=\"10\" y=\"69\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8efe6\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERIA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 14.2,
+"a1": 18.6,
+"y0": 3.0,
+"y1": 3.5,
+"p": 15.15,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 50\"><rect width=\"440\" height=\"50\" fill=\"#24569b\"/><text x=\"30\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">LOCAL COMERCIAL</text></svg>"
+}
+]
+}

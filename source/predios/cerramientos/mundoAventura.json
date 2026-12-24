@@ -1,0 +1,186 @@
+{
+ "predio": "Parque Mundo Aventura",
+ "fuente": "Trazado: OpenStreetMap, vías 60316754 y 638316750 (ODbL), sobre la aérea de Esri. Malla verde: fotos de la entrada (Wikimedia Commons, mayo de 2026). Supuesto: el mismo tipo en todo el contorno.",
+ "dentro": [
+  -5316.4,
+  9606.7
+ ],
+ "tramos": [
+  {
+   "nombre": "Parqueadero de la Carrera 71D",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#2f7a55",
+   "colorPoste": "#2b6b4b",
+   "altoZocalo": 0.25,
+   "puntos": [
+    [
+     -5278.7,
+     9752.6
+    ],
+    [
+     -5288.9,
+     9756.7
+    ],
+    [
+     -5278.8,
+     9782.2
+    ],
+    [
+     -5447.3,
+     9848.3
+    ],
+    [
+     -5532.7,
+     9635.3
+    ],
+    [
+     -5516.8,
+     9627.8
+    ]
+   ],
+   "dentro": [
+    -5461.4,
+    9729.0
+   ]
+  },
+  {
+   "nombre": "Entre el parqueadero y el parque",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#2f7a55",
+   "colorPoste": "#2b6b4b",
+   "altoZocalo": 0.25,
+   "puntos": [
+    [
+     -5390.1,
+     9824.4
+    ],
+    [
+     -5474.4,
+     9612.6
+    ]
+   ],
+   "dentro": [
+    -5316.4,
+    9606.7
+   ]
+  },
+  {
+   "nombre": "Costado oriental y norte",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#2f7a55",
+   "colorPoste": "#2b6b4b",
+   "altoZocalo": 0.25,
+   "puntos": [
+    [
+     -5241.6,
+     9740.5
+    ],
+    [
+     -5230.5,
+     9737.2
+    ],
+    [
+     -5221.8,
+     9759.0
+    ],
+    [
+     -5148.4,
+     9729.8
+    ],
+    [
+     -5196.5,
+     9606.3
+    ],
+    [
+     -5246.9,
+     9475.7
+    ],
+    [
+     -5286.6,
+     9382.8
+    ],
+    [
+     -5314.8,
+     9371.4
+    ],
+    [
+     -5321.4,
+     9369.7
+    ],
+    [
+     -5317.1,
+     9350.8
+    ],
+    [
+     -5313.8,
+     9332.2
+    ],
+    [
+     -5318.4,
+     9312.6
+    ],
+    [
+     -5353.9,
+     9223.4
+    ],
+    [
+     -5497.1,
+     9271.8
+    ],
+    [
+     -5481.2,
+     9311.8
+    ],
+    [
+     -5502.0,
+     9319.0
+    ],
+    [
+     -5473.0,
+     9410.7
+    ],
+    [
+     -5384.0,
+     9399.0
+    ],
+    [
+     -5364.4,
+     9415.9
+    ],
+    [
+     -5347.1,
+     9532.3
+    ],
+    [
+     -5362.3,
+     9542.7
+    ]
+   ],
+   "dentro": [
+    -5297.6,
+    9491.6
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -5491.2,
+   "z": 9738.8,
+   "ancho": 9,
+   "tipo": "talanquera",
+   "caseta": true,
+   "nombre": "Entrada del parqueadero"
+  },
+  {
+   "x": -5415.8,
+   "z": 9244.4,
+   "ancho": 7,
+   "tipo": "porton",
+   "abierta": false,
+   "nombre": "Portón de servicio de la Calle 3"
+  }
+ ]
+}

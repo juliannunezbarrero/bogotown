@@ -1,0 +1,35 @@
+{
+"ancho": 10.5,
+"fondo": 19.1,
+"pisos": 7,
+"marco": {
+"origen": [
+-1084.4,
+-997.8
+],
+"derecha": [
+-0.30364,
+-0.95279
+],
+"fondo": [
+-0.95279,
+0.30364
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 9.75,
+"y0": 18.8,
+"y1": 20.2,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 140\"><g fill=\"#4b4d52\"><path fill-rule=\"evenodd\" d=\"M36 8C14 8 3 32 3 60C3 90 15 112 36 112C57 112 69 90 69 60C69 32 58 8 36 8ZM38 15C52 17 57 38 57 60C57 84 51 104 37 105C22 104 15 84 15 60C15 37 23 16 38 15Z\"/><circle cx=\"35\" cy=\"34\" r=\"8\"/><path d=\"M30 44C23 58 24 76 31 98L38 98C37 88 39 82 45 76C51 68 47 59 40 55C39 50 38 46 36 43Z\"/><text x=\"70\" y=\"110\" font-family=\"Georgia, serif\" font-size=\"104\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">G</text><text x=\"142\" y=\"97\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Fetal</text><text x=\"304\" y=\"97\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Clinic</text><path d=\"M424 20C452 22 467 45 465 72C463 106 435 131 402 130C384 129 371 121 364 110C382 119 403 119 420 109C440 97 451 80 449 60C448 43 439 29 424 20Z\"/><circle cx=\"431\" cy=\"48\" r=\"10\"/><path d=\"M434 60C446 74 440 94 422 102C416 105 408 105 402 103C414 98 421 91 422 82C423 73 426 65 434 60Z\"/></g></svg>"
+}
+]
+}

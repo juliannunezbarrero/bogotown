@@ -1,0 +1,81 @@
+{
+"ancho": 27.5,
+"fondo": 21.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-766.9,
+-2245.7
+],
+"derecha": [
+-0.94868,
+0.31623
+],
+"fondo": [
+0.31623,
+0.94868
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.9,
+"a1": 11.9,
+"y0": 7.5,
+"y1": 9.45,
+"p": 6.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 195\"><path d=\"M20 22Q34 6 52 18Q66 26 82 16Q150 -8 218 16Q234 26 248 18Q266 6 280 22Q292 38 280 54Q274 64 288 74Q298 84 296 100Q298 118 286 126Q274 134 282 146Q292 164 276 176Q260 188 246 178Q232 170 216 180Q150 200 84 180Q68 170 54 178Q40 188 24 176Q8 164 18 146Q26 134 14 126Q2 118 4 100Q2 84 12 74Q26 64 20 54Q8 38 20 22Z\" fill=\"#33221a\"/><path d=\"M58 70C60 32 102 14 150 14S240 32 242 70Z\" fill=\"#f4b532\"/><path d=\"M82 48C94 31 118 24 142 23C120 31 102 39 92 52Z\" fill=\"#fbd777\"/><path d=\"M56 138H244C242 162 222 176 188 178H112C78 176 58 162 56 138Z\" fill=\"#f4b532\"/><path d=\"M62 131H238\" stroke=\"#e2532b\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ee5a2a\">EL CORRAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.3,
+"a1": 20.9,
+"y0": 7.75,
+"y1": 9.25,
+"p": 6.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 860 150\"><text x=\"12\" y=\"141\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"184\" textLength=\"810\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a3026\">EL CORRAL</text><circle cx=\"840\" cy=\"22\" r=\"11\" fill=\"none\" stroke=\"#4a3026\" stroke-width=\"3\"/><text x=\"840\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#4a3026\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 6.8,
+"a1": 9.5,
+"y0": 7.55,
+"y1": 9.3,
+"p": 27.05,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 195\"><path d=\"M20 22Q34 6 52 18Q66 26 82 16Q150 -8 218 16Q234 26 248 18Q266 6 280 22Q292 38 280 54Q274 64 288 74Q298 84 296 100Q298 118 286 126Q274 134 282 146Q292 164 276 176Q260 188 246 178Q232 170 216 180Q150 200 84 180Q68 170 54 178Q40 188 24 176Q8 164 18 146Q26 134 14 126Q2 118 4 100Q2 84 12 74Q26 64 20 54Q8 38 20 22Z\" fill=\"#33221a\"/><path d=\"M58 70C60 32 102 14 150 14S240 32 242 70Z\" fill=\"#f4b532\"/><path d=\"M82 48C94 31 118 24 142 23C120 31 102 39 92 52Z\" fill=\"#fbd777\"/><path d=\"M56 138H244C242 162 222 176 188 178H112C78 176 58 162 56 138Z\" fill=\"#f4b532\"/><path d=\"M62 131H238\" stroke=\"#e2532b\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ee5a2a\">EL CORRAL</text></svg>"
+},
+{
+"cara": "der",
+"a0": 9.7,
+"a1": 15.6,
+"y0": 7.85,
+"y1": 9.15,
+"p": 27.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 130\"><text x=\"8\" y=\"118\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"148\" textLength=\"550\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a3026\">EL CORRAL</text><circle cx=\"574\" cy=\"21\" r=\"9\" fill=\"none\" stroke=\"#4a3026\" stroke-width=\"2.5\"/><text x=\"574\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#4a3026\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 7.8,
+"y0": 3.8,
+"y1": 5.62,
+"p": 6.37,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 195\"><path d=\"M20 22Q34 6 52 18Q66 26 82 16Q150 -8 218 16Q234 26 248 18Q266 6 280 22Q292 38 280 54Q274 64 288 74Q298 84 296 100Q298 118 286 126Q274 134 282 146Q292 164 276 176Q260 188 246 178Q232 170 216 180Q150 200 84 180Q68 170 54 178Q40 188 24 176Q8 164 18 146Q26 134 14 126Q2 118 4 100Q2 84 12 74Q26 64 20 54Q8 38 20 22Z\" fill=\"#33221a\"/><path d=\"M58 70C60 32 102 14 150 14S240 32 242 70Z\" fill=\"#f4b532\"/><path d=\"M82 48C94 31 118 24 142 23C120 31 102 39 92 52Z\" fill=\"#fbd777\"/><path d=\"M56 138H244C242 162 222 176 188 178H112C78 176 58 162 56 138Z\" fill=\"#f4b532\"/><path d=\"M62 131H238\" stroke=\"#e2532b\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ee5a2a\">EL CORRAL</text></svg>"
+}
+]
+}

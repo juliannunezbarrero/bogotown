@@ -1,0 +1,52 @@
+{
+"ancho": 17.1,
+"fondo": 23.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-655.0,
+-3021.7
+],
+"derecha": [
+-0.97508,
+0.22187
+],
+"fondo": [
+0.22187,
+0.97508
+]
+},
+"logos": [
+{
+"y0": 4.2,
+"y1": 5.0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 80\"><rect width=\"190\" height=\"80\" fill=\"#e3c04f\"/><ellipse cx=\"95\" cy=\"40\" rx=\"92\" ry=\"38\" fill=\"#27357f\"/><ellipse cx=\"95\" cy=\"40\" rx=\"87\" ry=\"33.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><text x=\"19\" y=\"50\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"31\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">DrScholl's</text><path d=\"M52 61 Q100 53 146 56 Q100 58 52 61 Z\" fill=\"#e3c04f\"/></svg>",
+"perfil": [
+[
+2.6576,
+-0.29
+],
+[
+4.5424,
+-0.29
+]
+]
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 6.8,
+"y0": 3.0,
+"y1": 4.18,
+"p": -0.28,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 118\"><rect width=\"670\" height=\"118\" fill=\"#e3c04f\"/><text x=\"20\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#27357f\" textLength=\"630\" lengthAdjust=\"spacingAndGlyphs\">CENTRO COLOMBIANO DE PODOLOGÍA</text><g fill=\"none\" stroke=\"#27357f\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 74 C24 84 36 90 33 99 C31 109 45 111 48 101 C50 92 58 87 55 77\"/><path d=\"M39 87 C43 81 49 82 50 87\"/></g><g fill=\"#27357f\"><circle cx=\"33\" cy=\"67\" r=\"3.6\"/><circle cx=\"40\" cy=\"66\" r=\"2.8\"/><circle cx=\"46\" cy=\"67\" r=\"2.5\"/><circle cx=\"51\" cy=\"69\" r=\"2.2\"/><circle cx=\"56\" cy=\"72\" r=\"2\"/></g><text x=\"72\" y=\"99\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#27357f\" textLength=\"560\" lengthAdjust=\"spacingAndGlyphs\">Tel: 601 02 94 - 601 02 41 Cel: 310 7354223 - 316 3384190</text></svg>"
+}
+]
+}

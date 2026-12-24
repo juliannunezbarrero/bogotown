@@ -1,0 +1,57 @@
+{
+"ancho": 22.0,
+"fondo": 32.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-1390.5,
+-2887.1
+],
+"derecha": [
+-0.95387,
+0.30023
+],
+"fondo": [
+0.30023,
+0.95387
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 9.65,
+"y0": 5.8,
+"y1": 7.2,
+"p": -0.33,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 745 140\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6e8ea\"/><stop offset=\"1\" stop-color=\"#cdd0d4\"/></linearGradient></defs><rect width=\"745\" height=\"140\" fill=\"url(#b)\"/><rect y=\"134\" width=\"745\" height=\"6\" fill=\"#a9adb2\"/><g transform=\"translate(130 70)\" fill=\"none\"><g stroke=\"#5d6268\" stroke-width=\"14\"><ellipse rx=\"77\" ry=\"50\"/><ellipse cy=\"-23\" rx=\"51\" ry=\"21\"/><ellipse rx=\"20\" ry=\"46\"/></g><g stroke=\"#b4b9be\" stroke-width=\"9\"><ellipse rx=\"77\" ry=\"50\"/><ellipse cy=\"-23\" rx=\"51\" ry=\"21\"/><ellipse rx=\"20\" ry=\"46\"/></g></g><text x=\"260\" y=\"109\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"108\" fill=\"#c3222b\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\">TOYOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 7.65,
+"y0": 2.95,
+"y1": 5.0,
+"p": -0.58,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 545 205\"><rect width=\"545\" height=\"205\" fill=\"#eeeff0\"/><g transform=\"translate(272 73)\" fill=\"none\"><g stroke=\"#5d6268\" stroke-width=\"14\"><ellipse rx=\"82\" ry=\"53\"/><ellipse cy=\"-25\" rx=\"54\" ry=\"22\"/><ellipse rx=\"21\" ry=\"49\"/></g><g stroke=\"#b9bdc2\" stroke-width=\"9\"><ellipse rx=\"82\" ry=\"53\"/><ellipse cy=\"-25\" rx=\"54\" ry=\"22\"/><ellipse rx=\"21\" ry=\"49\"/></g></g><text x=\"145\" y=\"190\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"66\" fill=\"#c3222b\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">TOYOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.6,
+"a1": 21.95,
+"y0": 5.8,
+"y1": 7.15,
+"p": -0.33,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 635 135\"><defs><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#dcdee1\"/><stop offset=\"0.6\" stop-color=\"#cfd1d4\"/><stop offset=\"1\" stop-color=\"#bbbec3\"/></linearGradient></defs><rect width=\"635\" height=\"135\" fill=\"url(#c)\"/><rect y=\"129\" width=\"635\" height=\"6\" fill=\"#989ca2\"/><text x=\"215\" y=\"89\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"76\" fill=\"#4d5156\" stroke=\"#4d5156\" stroke-width=\"1.5\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">Toyonorte</text></svg>"
+}
+]
+}

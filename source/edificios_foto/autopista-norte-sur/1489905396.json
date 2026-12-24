@@ -1,0 +1,106 @@
+{
+"ancho": 13.0,
+"fondo": 19.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-781.14537,
+155.43201
+],
+"derecha": [
+-0.3085,
+-0.95122
+],
+"fondo": [
+-0.8769666,
+0.2844181
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.6,
+"a1": 1.4,
+"y0": 3.2,
+"y1": 5.6,
+"p": 8.02,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 240\"><rect x=\"0\" y=\"0\" width=\"80\" height=\"240\" rx=\"36\" fill=\"#69b52d\"/><rect x=\"0\" y=\"0\" width=\"80\" height=\"60\" fill=\"#69b52d\"/><g transform=\"translate(40 198) rotate(-90)\"><circle cx=\"0\" cy=\"0\" r=\"25\" fill=\"#ffffff\"/><path d=\"M-11 -6 C-10 -19 11 -18 11 -6 C11 3 -6 6 -9 14 L13 14\" fill=\"none\" stroke=\"#69b52d\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text transform=\"translate(57 162) rotate(-90)\" font-family=\"Arial, sans-serif\" font-size=\"47\" font-weight=\"400\" fill=\"#ffffff\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">GRUPO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.42,
+"a1": 1.1,
+"y0": 3.85,
+"y1": 5.2,
+"p": 5.95,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 135\"><rect width=\"68\" height=\"135\" fill=\"#182c55\"/><text transform=\"translate(43 126) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"29\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">ROLL UP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.49,
+"a1": 2.17,
+"y0": 3.85,
+"y1": 5.2,
+"p": 5.95,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 135\"><rect width=\"68\" height=\"135\" fill=\"#182c55\"/><text transform=\"translate(32 128) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"27\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">SKYLINE</text><text transform=\"translate(58 128) rotate(-90)\" font-family=\"Arial, sans-serif\" font-size=\"23\" fill=\"#a9cf86\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">BACKING</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.55,
+"a1": 3.23,
+"y0": 3.85,
+"y1": 5.2,
+"p": 5.95,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 135\"><rect width=\"68\" height=\"135\" fill=\"#182c55\"/><text transform=\"translate(43 128) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"28\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">COUNTER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 5.25,
+"y0": 3.25,
+"y1": 5.15,
+"p": 3.75,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 190\"><rect width=\"85\" height=\"190\" fill=\"#182c55\"/><text transform=\"translate(42 150) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"34\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">ARAÑAS</text><text transform=\"translate(70 150) rotate(-90)\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#a9cf86\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">PUBLICITARIAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.52,
+"a1": 6.4,
+"y0": 3.25,
+"y1": 5.15,
+"p": 3.75,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 88 190\"><rect width=\"88\" height=\"190\" fill=\"#182c55\"/><text transform=\"translate(42 150) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"33\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">BANDERAS</text><text transform=\"translate(71 150) rotate(-90)\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#a9cf86\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">PUBLICITARIAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 7.6,
+"y0": 3.25,
+"y1": 5.15,
+"p": 3.75,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 190\"><rect width=\"70\" height=\"190\" fill=\"#2450a8\"/><text transform=\"translate(36 150) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"31\" font-weight=\"900\" fill=\"#9be03a\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">STANDS</text></svg>"
+}
+]
+}

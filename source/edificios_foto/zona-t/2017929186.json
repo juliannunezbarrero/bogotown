@@ -1,0 +1,100 @@
+{
+"ancho": 10.0,
+"fondo": 21.2,
+"pisos": 12,
+"marco": {
+"origen": [
+341.2,
+1464.9
+],
+"derecha": [
+-0.10518,
+0.99445
+],
+"fondo": [
+0.99445,
+0.10518
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 4.3,
+"y0": 3.09,
+"y1": 3.98,
+"p": 0.43,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 89\"><rect width=\"290\" height=\"89\" fill=\"#43347a\"/><text x=\"7\" y=\"60\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#8f88b0\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">siesua</text><text x=\"5\" y=\"58\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#ffffff\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">siesua</text><circle cx=\"277\" cy=\"10\" r=\"5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"277\" y=\"12.8\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#ffffff\">R</text><text x=\"9\" y=\"84\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">DEPILACIÓN LÁSER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.1,
+"a1": 3.8,
+"y0": 0.96,
+"y1": 2.3,
+"p": 0.56,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 134\"><rect width=\"170\" height=\"134\" fill=\"#a9b5b9\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#55636b\"><text x=\"4\" y=\"29\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Aquí</text><text x=\"42\" y=\"56\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">está</text><text x=\"3\" y=\"82\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">pasando</text><text x=\"24\" y=\"109\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">algo...</text></g><text x=\"80\" y=\"129\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#55636b\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">@siesua</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 2.1,
+"y0": 0.05,
+"y1": 0.95,
+"p": 0.55,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 90\"><rect width=\"175\" height=\"90\" fill=\"#a9b5b9\"/><path d=\"M2 90 C2 38 38 3 87.500 3 C137 3 173 38 173 90 Z\" fill=\"#5a35a0\"/><text x=\"18\" y=\"57\" font-family=\"Georgia, serif\" font-size=\"29\" fill=\"#ffffff\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">hydrafacial</text><text x=\"53\" y=\"73\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacing\">EXPERIENCE</text><path d=\"M36 70H48M127 70H139\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.12,
+"a1": 3.92,
+"y0": 0.05,
+"y1": 0.95,
+"p": 0.55,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 90\"><rect width=\"180\" height=\"90\" fill=\"#a9b5b9\"/><path d=\"M2 90 C2 38 39 3 90 3 C141 3 178 38 178 90 Z\" fill=\"#5a35a0\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\"><path d=\"M74 29 Q86 38 78 52\" stroke-width=\"3\"/><path d=\"M84 23 Q100 38 88 55\" stroke-width=\"3.500\"/><path d=\"M95 18 Q116 38 99 58\" stroke-width=\"4\"/></g><text x=\"17\" y=\"77\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">NANOPORE</text><text x=\"104\" y=\"77\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"16\" fill=\"#ffffff\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">stylus 02</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.94,
+"a1": 5.9,
+"y0": 0.05,
+"y1": 1.05,
+"p": 0.54,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 100\"><rect width=\"196\" height=\"100\" fill=\"#a9b5b9\"/><path d=\"M4 100 C4 62 24 32 62 20 H128 C168 32 192 62 192 100 Z\" fill=\"#5a35a0\"/><circle cx=\"94\" cy=\"30\" r=\"29\" fill=\"#5a35a0\"/><g fill=\"#e9e4f3\"><circle cx=\"94\" cy=\"30\" r=\"25\"/><circle cx=\"52\" cy=\"68\" r=\"26\"/><circle cx=\"142\" cy=\"68\" r=\"26\"/></g><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#5a35a0\" text-anchor=\"middle\"><text x=\"94\" y=\"38\" font-size=\"21\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">GEL</text><text x=\"52\" y=\"76\" font-size=\"21\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">GAS</text><text x=\"142\" y=\"69\" font-size=\"15\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">ANES</text><text x=\"142\" y=\"82\" font-size=\"15\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">TESIA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 7.6,
+"y0": 0.6,
+"y1": 0.92,
+"p": 0.49,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 32\"><rect width=\"140\" height=\"32\" fill=\"#43347a\"/><text x=\"26\" y=\"22\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#ffffff\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">siesua</text><circle cx=\"115\" cy=\"7\" r=\"1.800\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.800\"/><rect x=\"28\" y=\"26\" width=\"84\" height=\"1.500\" fill=\"#ffffff\" opacity=\"0.700\"/></svg>"
+}
+]
+}

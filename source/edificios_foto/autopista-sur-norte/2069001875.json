@@ -1,0 +1,92 @@
+{
+"ancho": 60.3,
+"fondo": 28.3,
+"pisos": 9,
+"marco": {
+"origen": [
+-1021.92,
+-1166.1
+],
+"derecha": [
+0.30767,
+0.95149
+],
+"fondo": [
+0.95149,
+-0.30767
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 38.8,
+"a1": 48.6,
+"y0": 31.9,
+"y1": 33.4,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 150\"><g fill=\"#7f858c\" transform=\"translate(5 5)\"><path d=\"M32 12H92Q150 12 138 70Q126 136 58 136H4L12 108H60Q98 108 104 72Q108 40 80 40H24Z\"/><path d=\"M20 60H76L66 88H12Z\"/><text x=\"160\" y=\"136\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"168\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">IRECTV</text></g><g fill=\"#e9ebee\"><path d=\"M32 12H92Q150 12 138 70Q126 136 58 136H4L12 108H60Q98 108 104 72Q108 40 80 40H24Z\"/><path d=\"M20 60H76L66 88H12Z\"/><text x=\"160\" y=\"136\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"168\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">IRECTV</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.75,
+"a1": 23.75,
+"y0": 5.0,
+"y1": 7.15,
+"p": 2.15,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 215\"><rect width=\"300\" height=\"215\" fill=\"#29485e\"/><g fill=\"#e3cf3a\"><path d=\"M4 8H54V34H46V62L70 34H62V8H108V34H98L74 70L102 128H110V154H64V128H70L52 94L46 102V128H54V154H4V128H12V34H4Z\"/><path d=\"M138 8H180L212 84L244 8H292V34H284V128H292V154H240V128H248V62L220 128H202L174 62V128H184V154H138V128H146V34H138Z\"/></g><path d=\"M114 8H132V154H114Z\" fill=\"#3f6fd8\"/><g stroke=\"#29485e\" stroke-width=\"3\" opacity=\"0.7\"><path d=\"M0 46L110 38M0 68L110 60M0 90L110 82M0 112L110 104M136 46L296 38M136 68L296 60M136 90L296 82M136 112L296 104\"/></g><rect y=\"163\" width=\"300\" height=\"52\" fill=\"#20323f\"/><text x=\"10\" y=\"201\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"41\" fill=\"#ffffff\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">KM² Solutions</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 13.7,
+"y0": 3.88,
+"y1": 4.25,
+"p": 2.27,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 37\"><text x=\"5\" y=\"31\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"32\" fill=\"#77736e\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">SALA DE VENTAS</text><text x=\"3\" y=\"29\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">SALA DE VENTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.45,
+"a1": 12.37,
+"y0": 1.1,
+"y1": 3.3,
+"p": 2.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 220\"><rect width=\"92\" height=\"220\" fill=\"#1d74c4\"/><g fill=\"#ffffff\"><path d=\"M10 28H17Q25 28 25 36Q25 45 16 45H8V41H15Q20 41 20 36Q20 32 16 32H10Z\"/><path d=\"M9 35H16V38H8Z\"/><text x=\"27\" y=\"45\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"22\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">IRECTV</text><rect x=\"26\" y=\"74\" width=\"40\" height=\"5\" opacity=\"0.8\"/></g><rect x=\"20\" y=\"108\" width=\"62\" height=\"11\" fill=\"#123a78\"/><rect x=\"24\" y=\"112\" width=\"54\" height=\"3\" fill=\"#f3c64a\"/><rect x=\"20\" y=\"121\" width=\"62\" height=\"32\" rx=\"4\" fill=\"#2f9be6\"/><path d=\"M26 129H50M26 137H50M26 145H50M55 129H76M55 137H76M55 145H76\" stroke=\"#ffffff\" stroke-width=\"4\"/><rect y=\"174\" width=\"92\" height=\"5\" fill=\"#e6e8ea\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.58,
+"a1": 13.5,
+"y0": 1.1,
+"y1": 3.3,
+"p": 2.2,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 92 220\"><rect width=\"92\" height=\"220\" fill=\"#1d74c4\"/><g fill=\"#ffffff\" font-family=\"Verdana\" font-weight=\"bold\"><text x=\"15\" y=\"34\" font-size=\"14\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">INTERNET</text><text x=\"9\" y=\"51\" font-size=\"14\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">DE DIRECTV</text><rect x=\"26\" y=\"74\" width=\"40\" height=\"5\" opacity=\"0.8\"/></g><rect x=\"8\" y=\"108\" width=\"76\" height=\"48\" rx=\"5\" fill=\"#1557a6\"/><path d=\"M32 113H46Q66 113 66 132Q66 151 45 151H28V142H43Q56 142 56 132Q56 122 45 122H32Z\" fill=\"#ffffff\"/><path d=\"M28 128H46V136H28Z\" fill=\"#5cc3f5\"/><rect y=\"174\" width=\"92\" height=\"5\" fill=\"#e6e8ea\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 27.7,
+"a1": 29.2,
+"y0": 3.5,
+"y1": 4.0,
+"p": 3.88,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 50\"><rect width=\"150\" height=\"50\" fill=\"#1f2c33\"/><text x=\"5\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">103-60</text></svg>"
+}
+]
+}

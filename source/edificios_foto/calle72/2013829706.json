@@ -1,0 +1,84 @@
+{
+"ancho": 25.8,
+"fondo": 67.1,
+"pisos": 9,
+"marco": {
+"origen": [
+557.53,
+2323.08
+],
+"derecha": [
+-0.98884,
+-0.149
+],
+"fondo": [
+-0.149,
+0.98884
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 16.35,
+"y0": 4.55,
+"y1": 6.05,
+"p": -1.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1130 150\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#c9694f\"/><stop offset=\"0.2\" stop-color=\"#d98253\"/><stop offset=\"0.42\" stop-color=\"#b4504c\"/><stop offset=\"0.65\" stop-color=\"#85304f\"/><stop offset=\"1\" stop-color=\"#5f2148\"/></linearGradient></defs><rect width=\"1130\" height=\"150\" fill=\"url(#g)\"/><path d=\"M0 95C150 45 270 130 520 0H400C260 70 120 20 0 60Z\" fill=\"#8f3048\" opacity=\"0.25\"/><path d=\"M0 150V110C160 70 300 140 560 60C450 130 330 150 240 150Z\" fill=\"#f0a45c\" opacity=\"0.4\"/><path d=\"M250 150C400 130 520 80 620 0H660C580 90 470 140 380 150Z\" fill=\"#d9694f\" opacity=\"0.25\"/><rect x=\"2\" y=\"2\" width=\"1126\" height=\"146\" fill=\"none\" stroke=\"#b9a3a8\" stroke-width=\"4\"/><text x=\"540\" y=\"98\" font-family=\"Georgia, serif\" font-size=\"78\" fill=\"#f7ecea\" textLength=\"545\" lengthAdjust=\"spacingAndGlyphs\">{fiduprevisora)</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 15.9,
+"y0": 2.1,
+"y1": 3.3,
+"p": -0.27,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 120\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1d3a33\"/><stop offset=\"0.6\" stop-color=\"#b8452f\"/><stop offset=\"1\" stop-color=\"#e2703a\"/></linearGradient></defs><rect width=\"920\" height=\"120\" fill=\"#1d3a33\"/><path d=\"M705 120C710 55 760 18 825 18C870 18 903 36 920 60V120Z\" fill=\"#b9b3a2\"/><path d=\"M750 120L770 109L756 91L778 89L772 67L794 73L796 51L814 65L825 45L836 65L854 51L856 73L878 67L872 89L894 91L880 109L900 120Z\" fill=\"#e8792f\"/><path d=\"M781 120A44 44 0 0 1 869 120Z\" fill=\"#d9502b\"/><rect y=\"113\" width=\"920\" height=\"7\" fill=\"url(#b)\"/><text x=\"43\" y=\"76\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"84\" fill=\"#eef0ea\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">porvenir</text><text x=\"414\" y=\"60\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"26\" fill=\"#d3dbd4\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">Pensiones y Cesantías</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 5.15,
+"y0": 2.15,
+"y1": 3.05,
+"p": -0.27,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 90\"><rect width=\"470\" height=\"90\" fill=\"#1d2f86\"/><text x=\"105\" y=\"46\" font-family=\"Georgia, serif\" font-size=\"46\" fill=\"#c99a6c\" stroke=\"#c99a6c\" stroke-width=\"0.8\" textLength=\"270\" lengthAdjust=\"spacing\">O·CULTO</text><text x=\"190\" y=\"78\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#c99a6c\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">COFFEE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 2.8,
+"y0": 1.1,
+"y1": 1.9,
+"p": 0.2,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 80\"><path d=\"M24 32A46 38 0 0 1 106 32\" fill=\"none\" stroke=\"#e4e4e0\" stroke-width=\"2\"/><text x=\"10\" y=\"54\" font-family=\"Georgia, serif\" font-size=\"22\" fill=\"#e4e4e0\" textLength=\"110\" lengthAdjust=\"spacing\">O·CULTO</text><text x=\"42\" y=\"69\" font-family=\"Arial, sans-serif\" font-size=\"10\" fill=\"#e4e4e0\" textLength=\"46\" lengthAdjust=\"spacing\">COFFEE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.75,
+"a1": 19.95,
+"y0": 2.25,
+"y1": 3.2,
+"p": -0.14,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 95\"><rect width=\"320\" height=\"95\" fill=\"#a7a49a\"/><rect x=\"1.5\" y=\"1.5\" width=\"317\" height=\"92\" fill=\"none\" stroke=\"#8b887f\" stroke-width=\"3\"/><text x=\"128\" y=\"41\" font-family=\"Verdana, Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#222222\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">10-03</text><text x=\"65\" y=\"73\" font-family=\"Verdana, Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#222222\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Pasaje Comercial</text></svg>"
+}
+]
+}

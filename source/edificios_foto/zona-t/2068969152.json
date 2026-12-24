@@ -1,0 +1,43 @@
+{
+"ancho": 10.0,
+"fondo": 15.3,
+"pisos": 2,
+"marco": {
+"origen": [
+328.8,
+1397.9
+],
+"derecha": [
+0.09885,
+-0.9951
+],
+"fondo": [
+-0.9951,
+-0.09885
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.75,
+"y0": 3.2,
+"y1": 3.92,
+"p": 0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 72\"><path d=\"M2 3 Q32 13 62 3 L59 17 Q53 19 52 24 Q49 36 52 48 Q53 54 60 56 L63 69 Q32 60 1 69 L4 56 Q11 54 12 48 Q15 36 12 24 Q11 19 5 17 Z\" fill=\"#1d1c1f\"/><path d=\"M14 27 Q32 33 50 26 M14 36 Q32 42 50 35 M14 45 Q32 51 50 44\" fill=\"none\" stroke=\"#cdbd9c\" stroke-width=\"1.2\"/><text x=\"68\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"52\" fill=\"#1d1c1f\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Carretel</text><path d=\"M266 62 Q276 66 279 50 Q282 34 298 33 L338 31\" fill=\"none\" stroke=\"#1d1c1f\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.6,
+"y0": 1.75,
+"y1": 2.3,
+"p": -0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 55\"><rect width=\"150\" height=\"55\" fill=\"#d9d5d6\"/><text x=\"75\" y=\"44\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#b3262f\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">SALE</text></svg>"
+}
+]
+}

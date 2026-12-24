@@ -1,0 +1,33 @@
+{
+"ancho": 41.0,
+"fondo": 22.7,
+"pisos": 12,
+"marco": {
+"origen": [
+1135.75,
+894.09
+],
+"derecha": [
+-0.98639,
+-0.1644
+],
+"fondo": [
+-0.1644,
+0.98639
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 38.58,
+"a1": 39.42,
+"y0": 0.8,
+"y1": 2.4,
+"p": 0.9,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 160\"><rect width=\"84\" height=\"160\" fill=\"#1c1d1d\"/><text x=\"42\" y=\"41\" font-family=\"Arial\" font-size=\"9\" fill=\"#e0b32a\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><g fill=\"none\" stroke=\"#e0b32a\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"><rect x=\"13\" y=\"55\" width=\"11\" height=\"24\" rx=\"3\"/><path d=\"M41 63V58Q41 55 38 55H33Q30 55 30 58V76Q30 79 33 79H38Q41 79 41 76V71\"/><path d=\"M47 52V82M57 52V82M47 67H57\"/><rect x=\"63\" y=\"55\" width=\"9\" height=\"24\" rx=\"3\"/></g><g fill=\"none\" stroke=\"#e0b32a\" stroke-width=\"8\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"94\" width=\"21\" height=\"17\" rx=\"3\"/><rect x=\"15\" y=\"111\" width=\"21\" height=\"19\" rx=\"3\"/><path d=\"M72 94H50V109H66Q70 109 70 113V126Q70 130 66 130H46\"/></g></svg>"
+}
+]
+}

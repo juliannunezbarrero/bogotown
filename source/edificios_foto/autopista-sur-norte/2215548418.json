@@ -1,0 +1,54 @@
+{
+"ancho": 16.5,
+"fondo": 23.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-2100.3,
+-4551.27
+],
+"derecha": [
+0.30977,
+0.95081
+],
+"fondo": [
+0.95081,
+-0.30977
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 14.3,
+"y0": 5.95,
+"y1": 7.45,
+"p": -1.36,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1290 150\"><rect width=\"1290\" height=\"150\" fill=\"#27305a\"/><path d=\"M0 26H160C192 26 204 38 214 60L228 90C236 106 244 110 262 110H1030C1050 110 1058 104 1068 88L1084 58C1096 34 1108 26 1134 26H1290V58H1142C1126 58 1120 62 1112 76L1096 108C1084 134 1070 144 1044 144H250C222 144 208 134 198 112L182 78C174 62 168 58 150 58H0Z\" fill=\"#c8403f\"/><path d=\"M36 84C56 62 104 60 132 82C104 69 66 70 36 84Z\" fill=\"#c8403f\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"8\" stroke-linejoin=\"round\"><path d=\"M66 88H40Q27 88 27 101V110Q27 122 40 122H64\"/><path d=\"M74 126V88H94Q104 88 104 98Q104 108 94 108H80L101 125\"/><path d=\"M106 126L125 88L144 126M115 115H137\"/></g><path d=\"M556 38C580 32 590 14 626 11C668 8 690 18 706 30C724 32 738 36 744 44C728 38 712 37 700 36C680 22 660 17 630 19C602 21 592 36 556 38Z\" fill=\"#c8403f\"/><g font-family=\"Verdana,Arial,sans-serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#f2f2f2\"><text x=\"450\" y=\"76\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">CARL</text><text x=\"714\" y=\"76\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">PERO</text></g><g fill=\"none\" stroke-width=\"8\"><rect x=\"584\" y=\"46\" width=\"32\" height=\"27\" rx=\"11\" stroke=\"#c8403f\"/><rect x=\"674\" y=\"46\" width=\"33\" height=\"27\" rx=\"11\" stroke=\"#c8403f\"/><path d=\"M612 80H626Q638 80 638 70Q638 62 630 58Q622 46 638 46H656Q666 46 666 54Q666 62 656 62H648L667 76\" stroke=\"#f2f2f2\" stroke-linejoin=\"round\"/></g><text x=\"565\" y=\"103\" font-family=\"Arial,sans-serif\" font-size=\"23\" fill=\"#d9dbe2\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">AUTOMÓVILES</text><text x=\"1130\" y=\"110\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#f2f2f2\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.3,
+"a1": 12.5,
+"y0": 17.6,
+"y1": 20.6,
+"p": 2.49,
+"reemplaza": [
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 300\"><rect width=\"1020\" height=\"300\" fill=\"#d9d6d4\"/><g font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#6d6a70\"><text x=\"35\" y=\"72\" textLength=\"165\">SI PARA TI</text><text x=\"35\" y=\"114\" textLength=\"195\">ES MÁS QUE</text><text x=\"35\" y=\"156\" textLength=\"185\" fill=\"#b8433f\">UN MOTOR</text><text x=\"35\" y=\"198\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">ENTONCES DALE</text><text x=\"35\" y=\"240\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b8433f\">MÁS QUE ACEITE</text></g><path d=\"M350 300C356 235 372 180 420 164L470 158L510 124H570L606 150L650 168C700 185 716 240 726 300Z\" fill=\"#756460\"/><path d=\"M352 300C360 262 400 246 450 252L540 240L650 256C700 262 720 280 726 300Z\" fill=\"#9b4a45\"/><circle cx=\"540\" cy=\"70\" r=\"50\" fill=\"#4a3b39\"/><circle cx=\"540\" cy=\"70\" r=\"50\" fill=\"none\" stroke=\"#f0eeec\" stroke-width=\"7\"/><ellipse cx=\"540\" cy=\"80\" rx=\"24\" ry=\"31\" fill=\"#a47a68\"/><ellipse cx=\"440\" cy=\"128\" rx=\"27\" ry=\"35\" fill=\"#a88372\"/><path d=\"M411 126C408 78 472 78 469 126C458 106 424 106 411 126Z\" fill=\"#41363a\"/><ellipse cx=\"628\" cy=\"130\" rx=\"26\" ry=\"34\" fill=\"#a88372\"/><path d=\"M600 128C598 80 660 80 656 128C646 108 612 108 600 128Z\" fill=\"#41363a\"/><path d=\"M500 140L540 230L580 140L566 128H514Z\" fill=\"#4b4148\"/><path d=\"M400 180L440 250L478 178M596 180L630 250L664 184\" fill=\"none\" stroke=\"#4b4148\" stroke-width=\"12\"/><rect x=\"690\" y=\"96\" width=\"305\" height=\"88\" fill=\"#c8403c\"/><text x=\"706\" y=\"164\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"68\" fill=\"#fff\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">MOTUL</text><text x=\"742\" y=\"252\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#c23a3c\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">ES MÁS</text><rect x=\"770\" y=\"270\" width=\"220\" height=\"8\" fill=\"#8d898c\"/></svg>"
+}
+]
+}

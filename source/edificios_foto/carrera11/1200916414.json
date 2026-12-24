@@ -1,0 +1,33 @@
+{
+"ancho": 13.5,
+"fondo": 25.1,
+"pisos": 2,
+"marco": {
+"origen": [
+417.2,
+2086.01
+],
+"derecha": [
+0.11219,
+-0.99369
+],
+"fondo": [
+-0.99369,
+-0.11219
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 12.4,
+"y0": 7.62,
+"y1": 8.44,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1140 82\"><defs><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3a23a\"/><stop offset=\"0.45\" stop-color=\"#e0402f\"/><stop offset=\"1\" stop-color=\"#c81f2d\"/></linearGradient><linearGradient id=\"y\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3cf\"/><stop offset=\"1\" stop-color=\"#f6b53c\"/></linearGradient></defs><rect width=\"1140\" height=\"82\" fill=\"#1c3479\"/><text x=\"335\" y=\"57\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"45\" fill=\"#ffffff\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\">Banco de Bogotá</text><path d=\"M806 5C780 4 764 20 764 42C764 64 781 78 805 77C817 76 827 72 833 65C818 70 801 68 791 58C778 45 781 20 806 5Z\" fill=\"url(#r)\"/><path d=\"M790 16C804 3 832 4 836 19C839 30 829 37 815 40C823 33 825 25 819 19C812 13 800 13 790 16Z\" fill=\"url(#y)\"/><path d=\"M806 41C824 36 841 42 840 54C839 66 822 73 805 69C818 66 826 60 825 52C824 45 816 42 806 41Z\" fill=\"#ffffff\"/></svg>"
+}
+]
+}

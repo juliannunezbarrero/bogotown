@@ -1,0 +1,56 @@
+{
+"ancho": 7.3,
+"fondo": 36.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-2181.35,
+-9361.74
+],
+"derecha": [
+-0.44392,
+-0.89607
+],
+"fondo": [
+-0.89607,
+0.44392
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.59,
+"a1": 1.76,
+"y0": 4.11,
+"y1": 4.85,
+"p": 7.37,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 74\"><rect width=\"117\" height=\"74\" fill=\"#e6e1d6\"/><rect x=\"2.5\" y=\"2.5\" width=\"112\" height=\"69\" fill=\"none\" stroke=\"#b9a697\" stroke-width=\"1\"/><g fill=\"#b0563c\" stroke=\"#b0563c\" stroke-width=\"0.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"15\" text-anchor=\"middle\"><text x=\"58.5\" y=\"18\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">NO SE VENDE</text><text x=\"58.5\" y=\"34\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">NO SE ARRIENDA</text><text x=\"58.5\" y=\"50\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">NO SE HIPOTECA</text><text x=\"58.5\" y=\"66\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">NO SE PERMUTA</text></g></svg>"
+},
+{
+"y0": 0.95,
+"y1": 2.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 120\"><g fill=\"none\" stroke=\"#3b2a28\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\"0.9\"><path d=\"M22 18 L26 58 L31 97\"/><path d=\"M5 9 L30 14 Q53 21 51 36 Q48 53 27 59\"/><path d=\"M91 34 L83 10 Q67 34 59 62 Q53 88 66 95 Q82 99 98 86 L101 64 L79 66\"/><path d=\"M101 64 L104 94\"/><path d=\"M151 36 L141 8 Q127 27 122 47 Q121 56 137 57 Q166 59 172 72 Q172 91 149 98 Q129 102 119 91 Q117 82 132 78\"/><path d=\"M47 110 Q85 106 128 112\"/></g></svg>",
+"perfil": [
+[
+0.4072,
+7.11
+],
+[
+0.6623,
+7.16
+],
+[
+2.1928,
+7.16
+]
+]
+}
+]
+}

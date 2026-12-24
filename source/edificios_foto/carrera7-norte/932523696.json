@@ -1,0 +1,79 @@
+{
+"ancho": 25.7,
+"fondo": 11,
+"pisos": 1,
+"marco": {
+"origen": [
+1107.00006,
+-2851.13882
+],
+"derecha": [
+0.050321,
+0.994786
+],
+"fondo": [
+0.99872,
+-0.05052
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.28,
+"a1": 8.98,
+"y0": 6.62,
+"y1": 7.42,
+"p": 1.7,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 80\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"88\"><text x=\"9\" y=\"75\" textLength=\"555\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3b3533\" stroke=\"#3b3533\" stroke-width=\"3\">McDonald’s</text><text x=\"5\" y=\"71\" textLength=\"555\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d9dadb\" stroke=\"#f1f1f1\" stroke-width=\"1.5\">McDonald’s</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 2,
+"a1": 3.25,
+"y0": 8.9,
+"y1": 10,
+"p": 14.93,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 110\"><g transform=\"scale(1.25)\"><path d=\"M0,88 C0,40 10,0 28,0 C38,0 46,14 50,36 C54,14 62,0 72,0 C90,0 100,40 100,88 L87,88 C87,44 81,7 72,7 C63,7 56.5,38 56.5,80 L43.5,80 C43.5,38 37,7 28,7 C19,7 13,44 13,88 Z\" fill=\"#8f6f16\"/><path d=\"M1,86 C1,40 11,1 28,1 C38,1 46,15 50,39 C54,15 62,1 72,1 C89,1 99,40 99,86 L89,86 C89,44 82,5 72,5 C62,5 55,38 55,78 L45,78 C45,38 38,5 28,5 C18,5 11,44 11,86 Z\" fill=\"#f2b91d\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 6.1,
+"y0": 2.2,
+"y1": 4.1,
+"p": 2.2,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 190\"><rect width=\"150\" height=\"190\" fill=\"#c6d9d5\"/><rect x=\"45\" y=\"5\" width=\"60\" height=\"60\" rx=\"5\" fill=\"#d3222a\"/><path transform=\"translate(54 17) scale(.42)\" d=\"M0,88 C0,40 10,0 28,0 C38,0 46,14 50,36 C54,14 62,0 72,0 C90,0 100,40 100,88 L87,88 C87,44 81,7 72,7 C63,7 56.5,38 56.5,80 L43.5,80 C43.5,38 37,7 28,7 C19,7 13,44 13,88 Z\" fill=\"#ffc72c\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#222222\"><text x=\"10\" y=\"115\" font-size=\"39\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#222222\" stroke-width=\"1\">McCOMBO</text><text x=\"133\" y=\"94\" font-size=\"7\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">TM</text><text x=\"37\" y=\"133\" font-size=\"17\" textLength=\"76\" lengthAdjust=\"spacing\">DEL DÍA</text><g fill=\"#c4262e\"><text x=\"8\" y=\"172\" font-size=\"20\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">$</text><text x=\"19\" y=\"172\" font-size=\"44\" textLength=\"123\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#c4262e\" stroke-width=\"1.5\">19.900</text></g><text x=\"7\" y=\"184\" font-size=\"7.5\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Cada día un McCombo™ Mediano diferente.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.15,
+"a1": 14.85,
+"y0": 0.28,
+"y1": 1.17,
+"p": 1.7,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 89\"><rect width=\"170\" height=\"89\" fill=\"#8fc3d6\"/><rect y=\"44\" width=\"170\" height=\"16\" fill=\"#5fb0c0\"/><path d=\"M0,62 Q80,52 170,60 V89 H0 Z\" fill=\"#e6d2a8\"/><g fill=\"none\" stroke=\"#4f7f3a\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M4,82 Q8,58 24,54 M4,82 Q12,68 30,69 M4,82 Q2,62 8,46\"/><path d=\"M158,40 Q150,24 138,28 M158,40 Q156,20 148,12 M158,40 Q164,24 170,22\"/></g><path d=\"M158,40 Q162,58 157,72\" fill=\"none\" stroke=\"#8a6238\" stroke-width=\"4\"/><rect x=\"3\" y=\"4\" width=\"17\" height=\"17\" rx=\"2\" fill=\"#d3222a\"/><path id=\"m\" transform=\"translate(5.5 7.5) scale(.12)\" d=\"M0,88 C0,40 10,0 28,0 C38,0 46,14 50,36 C54,14 62,0 72,0 C90,0 100,40 100,88 L87,88 C87,44 81,7 72,7 C63,7 56.5,38 56.5,80 L43.5,80 C43.5,38 37,7 28,7 C19,7 13,44 13,88 Z\" fill=\"#ffc72c\"/><g fill=\"#f5ead8\"><circle cx=\"62\" cy=\"24\" r=\"12\"/><circle cx=\"79\" cy=\"17\" r=\"14\"/><circle cx=\"97\" cy=\"23\" r=\"12\"/></g><g fill=\"#8a4f2a\"><circle cx=\"66\" cy=\"18\" r=\"3\"/><circle cx=\"81\" cy=\"12\" r=\"4\"/><circle cx=\"94\" cy=\"20\" r=\"3\"/><circle cx=\"73\" cy=\"25\" r=\"3\"/></g><path d=\"M46,29 H114 L104,84 Q80,90 56,84 Z\" fill=\"#fbf8f2\"/><path d=\"M50,53 Q80,61 110,51 L104,84 Q80,90 56,84 Z\" fill=\"#4a2618\"/><text x=\"52\" y=\"47\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"15\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a2618\">McFlurry</text><path transform=\"translate(70 65) scale(.2)\" d=\"M0,88 C0,40 10,0 28,0 C38,0 46,14 50,36 C54,14 62,0 72,0 C90,0 100,40 100,88 L87,88 C87,44 81,7 72,7 C63,7 56.5,38 56.5,80 L43.5,80 C43.5,38 37,7 28,7 C19,7 13,44 13,88 Z\" fill=\"#ffc72c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.2,
+"a1": 14.8,
+"y0": 3.2,
+"y1": 3.42,
+"p": 1.93,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 22\"><rect width=\"160\" height=\"22\" fill=\"#4a2024\"/><text x=\"6\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"23\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6e6e6\">POSTRES</text></svg>"
+}
+]
+}

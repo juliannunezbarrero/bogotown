@@ -1,0 +1,33 @@
+{
+"ancho": 11.0,
+"fondo": 30.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-4351.04,
+6790.14
+],
+"derecha": [
+0.1879,
+-0.98219
+],
+"fondo": [
+-0.98219,
+-0.1879
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 10.4,
+"a1": 11.8,
+"y0": 3.08,
+"y1": 3.62,
+"p": 7.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 54\"><defs><radialGradient id=\"g\" cx=\"0.62\" cy=\"0.4\" r=\"0.65\"><stop offset=\"0\" stop-color=\"#ffe45c\"/><stop offset=\"0.55\" stop-color=\"#fdb913\"/><stop offset=\"1\" stop-color=\"#f07d1a\"/></radialGradient></defs><rect width=\"140\" height=\"54\" fill=\"#d3222a\"/><path d=\"M0 0H140V7C100 2 45 2 0 9Z\" fill=\"#b81c24\"/><circle cx=\"24\" cy=\"27\" r=\"14\" fill=\"#ffffff\"/><circle cx=\"24\" cy=\"27\" r=\"12.6\" fill=\"#e8431f\"/><circle cx=\"27\" cy=\"26\" r=\"9.4\" fill=\"url(#g)\"/><path d=\"M13 21C17 13 27 11 33 17C26 15 19 18 16 26C15 31 17 36 21 39C14 37 10 29 13 21Z\" fill=\"#ffffff\"/><text x=\"44\" y=\"36\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"#ffffff\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">terpel</text></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 10.1,
+"fondo": 27.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-2326.9,
+-9661.9
+],
+"derecha": [
+-0.42491,
+-0.90524
+],
+"fondo": [
+-0.90524,
+0.42491
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 6.7,
+"y0": 4.7,
+"y1": 6.15,
+"p": -0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 145\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"#f5f5f2\" stroke-width=\"28\" d=\"M78 28C70 12 42 20 40 42C38 62 66 66 60 90C55 114 22 120 16 98M104 18L82 106M88 84C98 62 118 56 114 72L108 100M138 60L129 96M143 40L142 42M162 54L152 94M157 76C166 54 186 46 183 62L177 90M198 74C214 70 224 58 216 50C206 44 194 62 195 76C196 92 214 88 226 76\"/><path stroke=\"#15161a\" stroke-width=\"21\" d=\"M78 28C70 12 42 20 40 42C38 62 66 66 60 90C55 114 22 120 16 98M104 18L82 106M88 84C98 62 118 56 114 72L108 100M138 60L129 96M143 40L142 42M162 54L152 94M157 76C166 54 186 46 183 62L177 90M198 74C214 70 224 58 216 50C206 44 194 62 195 76C196 92 214 88 226 76\"/><path stroke=\"#f5f5f2\" stroke-width=\"11\" d=\"M78 28C70 12 42 20 40 42C38 62 66 66 60 90C55 114 22 120 16 98M104 18L82 106M88 84C98 62 118 56 114 72L108 100M138 60L129 96M143 40L142 42M162 54L152 94M157 76C166 54 186 46 183 62L177 90M198 74C214 70 224 58 216 50C206 44 194 62 195 76C196 92 214 88 226 76\"/></g><path d=\"M252 6Q254 26 272 30Q254 34 250 56Q247 35 230 31Q248 27 252 6Z\" fill=\"#f5f5f2\" stroke=\"#15161a\" stroke-width=\"2\"/><path d=\"M126 118H252L247 142H121Z\" fill=\"#15161a\" stroke=\"#f5f5f2\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"129\" y=\"137\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"18\" fill=\"#f5f5f2\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">CAR WASH</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.25,
+"a1": 9.45,
+"y0": 3.45,
+"y1": 4.4,
+"p": 10.08,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 95\"><rect width=\"820\" height=\"95\" fill=\"#dedbd2\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"98\"><text x=\"32\" y=\"83\" fill=\"#c23a34\" textLength=\"300\" lengthAdjust=\"spacing\">AUTO</text><text x=\"356\" y=\"83\" fill=\"#25262a\" textLength=\"434\" lengthAdjust=\"spacing\">LAVADO</text></g></svg>"
+}
+]
+}

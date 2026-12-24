@@ -1,0 +1,89 @@
+{
+"ancho": 31.8,
+"fondo": 13.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-3981.22,
+-10382.92
+],
+"derecha": [
+0.31177,
+0.95016
+],
+"fondo": [
+0.95016,
+-0.31177
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 19.9,
+"a1": 24.85,
+"y0": 3.65,
+"y1": 5.5,
+"p": -0.21,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 185\"><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#1d1c1e\" stroke=\"#1d1c1e\" stroke-width=\"22\" stroke-linejoin=\"round\"><text x=\"32\" y=\"62\" font-size=\"66\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"14\" y=\"152\" font-size=\"118\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"100\" y=\"152\" font-size=\"112\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">u</text><text x=\"158\" y=\"152\" font-size=\"112\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">nich</text><path d=\"M112 62L150 52L182 72L170 100L120 100Z\"/></g><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#e0a63a\"><text x=\"32\" y=\"62\" font-size=\"66\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"14\" y=\"152\" font-size=\"118\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"100\" y=\"152\" font-size=\"112\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">u</text><text x=\"158\" y=\"152\" font-size=\"112\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">nich</text></g><path d=\"M20 150Q8 160 14 170M296 150Q304 168 318 166\" fill=\"none\" stroke=\"#e0a63a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M116 70Q150 46 182 74Q172 98 142 96Q122 92 116 70Z\" fill=\"#1d1c1e\" stroke=\"#eeeeee\" stroke-width=\"3\"/><path d=\"M128 62L150 95M142 58L166 91M157 58L176 82M122 82L144 57M132 92L160 59M148 96L174 65\" stroke=\"#eeeeee\" stroke-width=\"3\"/><path d=\"M104 92Q108 78 118 82Q130 88 122 106Q110 128 118 142Q124 152 138 148\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M108 86L95 100L110 96Z\" fill=\"#d9822b\"/><circle cx=\"113\" cy=\"87\" r=\"2\" fill=\"#1d1c1e\"/><rect x=\"394\" y=\"117\" width=\"98\" height=\"42\" fill=\"#1d1c1e\"/><text x=\"400\" y=\"151\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"38\" fill=\"#f2f2f2\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">1974</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.75,
+"a1": 4.3,
+"y0": 7.45,
+"y1": 9.9,
+"p": 11.13,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 245\"><rect width=\"255\" height=\"245\" fill=\"#34373b\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#e0a63a\"><text x=\"24\" y=\"54\" font-size=\"48\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"10\" y=\"126\" font-size=\"86\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"67\" y=\"126\" font-size=\"80\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">u</text><text x=\"105\" y=\"126\" font-size=\"80\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">nich</text></g><path d=\"M78 62Q100 44 122 64Q116 82 96 80Q82 78 78 62Z\" fill=\"#34373b\" stroke=\"#eeeeee\" stroke-width=\"2\"/><path d=\"M86 56L102 80M98 53L114 76M82 72L98 53M92 79L112 56\" stroke=\"#eeeeee\" stroke-width=\"2\"/><path d=\"M70 80Q73 69 80 72Q88 77 82 90Q74 106 80 116Q84 123 93 120\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M72 75L63 86L74 82Z\" fill=\"#d9822b\"/><rect y=\"154\" width=\"255\" height=\"91\" fill=\"#26282b\"/><rect y=\"151\" width=\"255\" height=\"4\" fill=\"#8a8c8f\"/><text x=\"53\" y=\"222\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"68\" fill=\"#f0f0f0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">1974</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.75,
+"a1": 4.3,
+"y0": 7.45,
+"y1": 9.9,
+"p": 11.47,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 245\"><rect width=\"255\" height=\"245\" fill=\"#34373b\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#e0a63a\"><text x=\"24\" y=\"54\" font-size=\"48\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"10\" y=\"126\" font-size=\"86\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"67\" y=\"126\" font-size=\"80\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">u</text><text x=\"105\" y=\"126\" font-size=\"80\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">nich</text></g><path d=\"M78 62Q100 44 122 64Q116 82 96 80Q82 78 78 62Z\" fill=\"#34373b\" stroke=\"#eeeeee\" stroke-width=\"2\"/><path d=\"M86 56L102 80M98 53L114 76M82 72L98 53M92 79L112 56\" stroke=\"#eeeeee\" stroke-width=\"2\"/><path d=\"M70 80Q73 69 80 72Q88 77 82 90Q74 106 80 116Q84 123 93 120\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M72 75L63 86L74 82Z\" fill=\"#d9822b\"/><rect y=\"154\" width=\"255\" height=\"91\" fill=\"#26282b\"/><rect y=\"151\" width=\"255\" height=\"4\" fill=\"#8a8c8f\"/><text x=\"53\" y=\"222\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"68\" fill=\"#f0f0f0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">1974</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.5,
+"a1": 7.3,
+"y0": 5.95,
+"y1": 7.05,
+"p": 11.65,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 110\"><rect width=\"380\" height=\"110\" fill=\"#ded9cc\"/><path d=\"M0 0H92Q128 48 104 110H0Z\" fill=\"#b9a283\"/><path d=\"M0 22Q48 2 86 34Q104 54 80 66L0 70Z\" fill=\"#9a6238\"/><path d=\"M0 30Q44 14 74 38\" fill=\"none\" stroke=\"#c99561\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M0 66Q50 58 92 64Q96 78 78 80L0 84Z\" fill=\"#8c3f34\"/><path d=\"M0 82L82 78Q84 98 54 102L0 104Z\" fill=\"#c08a55\"/><g font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#5c6650\"><text x=\"136\" y=\"48\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">“Sabor que se nota,</text><text x=\"136\" y=\"79\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">calidad que se disfruta”</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.65,
+"a1": 10.7,
+"y0": 6.28,
+"y1": 7.3,
+"p": 1.41,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 102\"><rect width=\"305\" height=\"102\" fill=\"#e9e6df\"/><rect width=\"305\" height=\"11\" fill=\"#e3c93a\"/><rect y=\"91\" width=\"305\" height=\"11\" fill=\"#e3c93a\"/><g stroke=\"#222222\" stroke-width=\"11\" stroke-dasharray=\"9 9\"><path d=\"M-10 5.5H330\" transform=\"skewX(-40)\"/><path d=\"M0 96.5H420\" transform=\"skewX(-40)\"/></g><rect y=\"11\" width=\"305\" height=\"19\" fill=\"#c23b3e\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"152\" y=\"26\" font-size=\"15\" fill=\"#ffffff\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">POR SU SEGURIDAD</text><g font-size=\"11\" fill=\"#55555a\"><text x=\"152\" y=\"47\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">NO NOS HACEMOS RESPONSABLES</text><text x=\"152\" y=\"61\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">POR PÉRDIDAS EN AUTOMÓVILES U OBJETOS</text></g><text x=\"152\" y=\"83\" font-size=\"16\" fill=\"#c2343a\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">TOME MEDIDAS PREVENTIVAS</text></g></svg>"
+}
+]
+}

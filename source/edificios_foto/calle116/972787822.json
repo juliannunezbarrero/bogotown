@@ -1,0 +1,33 @@
+{
+"ancho": 17.0,
+"fondo": 26.7,
+"pisos": 7,
+"marco": {
+"origen": [
+-195.73,
+-2315.45
+],
+"derecha": [
+-0.99216,
+0.12497
+],
+"fondo": [
+0.12497,
+0.99216
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.5,
+"y0": 2.55,
+"y1": 3.25,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 70\"><rect width=\"610\" height=\"70\" fill=\"#3f9c8f\"/><rect width=\"165\" height=\"70\" fill=\"#4b2f86\"/><text x=\"180\" y=\"48\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#f0f0ea\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">WONDERLAND</text><circle cx=\"568\" cy=\"35\" r=\"20\" fill=\"#d9c46a\"/><circle cx=\"568\" cy=\"35\" r=\"13\" fill=\"none\" stroke=\"#4b2f86\" stroke-width=\"4\"/></svg>"
+}
+]
+}

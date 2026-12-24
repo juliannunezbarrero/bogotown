@@ -1,0 +1,80 @@
+{
+"ancho": 14.3,
+"fondo": 17.9,
+"pisos": 3,
+"marco": {
+"origen": [
+398.31,
+2442.16
+],
+"derecha": [
+-0.05665,
+0.99839
+],
+"fondo": [
+0.99839,
+0.05665
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 12.4,
+"y0": 4.15,
+"y1": 7.0,
+"p": 1.75,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 285\"><rect width=\"610\" height=\"285\" fill=\"#d99b6c\"/><rect width=\"610\" height=\"108\" fill=\"#a8483f\"/><rect width=\"610\" height=\"24\" fill=\"#3f9c94\"/><g fill=\"#e0b35a\" stroke=\"#6e2a2c\" stroke-width=\"6\"><rect x=\"14\" y=\"36\" width=\"34\" height=\"56\"/><rect x=\"112\" y=\"36\" width=\"34\" height=\"56\"/><rect x=\"166\" y=\"36\" width=\"34\" height=\"56\"/><rect x=\"418\" y=\"36\" width=\"34\" height=\"56\"/><rect x=\"472\" y=\"36\" width=\"34\" height=\"56\"/><rect x=\"566\" y=\"36\" width=\"34\" height=\"56\"/></g><path d=\"M62 24h36v84h-36zM520 24h34v84h-34z\" fill=\"#3f9c94\"/><path d=\"M80 40l12 26-12 26-12-26zM537 40l12 26-12 26-12-26z\" fill=\"#e6c23e\"/><path d=\"M0 108Q60 92 104 128Q132 190 112 240L0 250z\" fill=\"#e3c9b4\"/><path d=\"M8 140Q50 104 94 138Q112 180 74 212Q30 226 8 190z\" fill=\"#8a3a2c\"/><path d=\"M22 150q30-22 58 0M20 174q34-20 70 0M28 198q26-14 50 0\" fill=\"none\" stroke=\"#c9744e\" stroke-width=\"9\"/><circle cx=\"312\" cy=\"80\" r=\"76\" fill=\"#e2c267\"/><circle cx=\"312\" cy=\"80\" r=\"64\" fill=\"#24382a\"/><path d=\"M250 64A64 64 0 0 1 374 64Q312 78 250 64z\" fill=\"#e2c267\"/><path d=\"M280 54v-16h12l8-16h32l6 16h14v16z\" fill=\"#b83a35\"/><path d=\"M303 36l5-9h9v9zM321 27h7l4 9h-11z\" fill=\"#f3e6bd\"/><circle cx=\"294\" cy=\"55\" r=\"7\" fill=\"#222\"/><circle cx=\"338\" cy=\"55\" r=\"7\" fill=\"#222\"/><text x=\"312\" y=\"94\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"27\" fill=\"#f0dc8a\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">VIEJO</text><text x=\"312\" y=\"121\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"32\" fill=\"#a9c74a\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Cafetal</text><text x=\"126\" y=\"200\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"37\" fill=\"#c23a4a\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">PRÓXIMAMENTE REAPERTURA</text><text x=\"126\" y=\"239\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#2a201c\" textLength=\"472\" lengthAdjust=\"spacingAndGlyphs\">FRIJOLADA - TÍPICOS - ASADOS</text><rect y=\"246\" width=\"610\" height=\"39\" fill=\"#c4493f\"/><text x=\"350\" y=\"264\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#f5ead8\" textLength=\"250\">Domicilios: 310 765 1846</text><text x=\"350\" y=\"281\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#f5ead8\" textLength=\"460\">Carrera 11 # 70a - 20, Antes del Carrulla de la 11</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.3,
+"y0": 0.6,
+"y1": 1.65,
+"p": 1.28,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 105\"><ellipse cx=\"70\" cy=\"52.5\" rx=\"69\" ry=\"51\" fill=\"#2f56a8\"/><ellipse cx=\"70\" cy=\"52.5\" rx=\"62\" ry=\"44\" fill=\"#14204a\" stroke=\"#8fa6cf\" stroke-width=\"2\"/><path d=\"M48 25Q70 13 92 25\" fill=\"none\" stroke=\"#e2a13b\" stroke-width=\"4\"/><text x=\"70\" y=\"50\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#e2a13b\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Viejo</text><text x=\"70\" y=\"75\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#e2a13b\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Cafetal</text><path d=\"M40 84Q70 91 100 84\" fill=\"none\" stroke=\"#d8dfee\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.02,
+"a1": 13.88,
+"y0": 2.9,
+"y1": 3.3,
+"p": 0.6,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 386 40\"><rect width=\"386\" height=\"40\" fill=\"#17181a\"/><rect x=\"1.5\" y=\"1.5\" width=\"383\" height=\"37\" fill=\"none\" stroke=\"#d8d8d2\" stroke-width=\"2\"/><text x=\"193\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#f4f4f0\" textLength=\"362\" lengthAdjust=\"spacingAndGlyphs\">MERCADO MEXICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 3.8,
+"y0": 0.1,
+"y1": 2.75,
+"p": 0.58,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 265\"><rect width=\"70\" height=\"265\" fill=\"#4fa99b\"/><rect width=\"70\" height=\"100\" fill=\"#e3bd3c\"/><rect x=\"14\" y=\"10\" width=\"42\" height=\"78\" fill=\"#a8342f\"/><path d=\"M22 18h26v26H22zM22 53h26v26H22z\" fill=\"#e3bd3c\"/><rect y=\"100\" width=\"70\" height=\"12\" fill=\"#a8342f\"/><rect y=\"112\" width=\"70\" height=\"14\" fill=\"#22382c\"/><path d=\"M35 142L54 188L35 234L16 188z\" fill=\"#ecc93f\"/><rect y=\"249\" width=\"70\" height=\"16\" fill=\"#2c6b4c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 5.75,
+"y0": 0.1,
+"y1": 2.75,
+"p": 0.58,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 265\"><rect width=\"75\" height=\"265\" fill=\"#4fa99b\"/><rect width=\"75\" height=\"100\" fill=\"#e3bd3c\"/><rect x=\"15\" y=\"10\" width=\"45\" height=\"78\" fill=\"#a8342f\"/><path d=\"M23 18h29v26H23zM23 53h29v26H23z\" fill=\"#e3bd3c\"/><rect y=\"100\" width=\"75\" height=\"12\" fill=\"#a8342f\"/><rect y=\"112\" width=\"75\" height=\"14\" fill=\"#22382c\"/><path d=\"M37.5 142L58 188L37.5 234L17 188z\" fill=\"#ecc93f\"/><rect y=\"249\" width=\"75\" height=\"16\" fill=\"#2c6b4c\"/></svg>"
+}
+]
+}

@@ -1,0 +1,55 @@
+{
+"ancho": 17.9,
+"fondo": 4.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-7986.18,
+2880.37
+],
+"derecha": [
+-0.9809,
+-0.19449
+],
+"fondo": [
+-0.19449,
+0.9809
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.02,
+"a1": 0.77,
+"y0": 1.58,
+"y1": 2.12,
+"p": 17.48,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 54\"><rect width=\"75\" height=\"54\" fill=\"#f1f1ee\"/><rect x=\"1.2\" y=\"1.2\" width=\"72.6\" height=\"51.6\" fill=\"none\" stroke=\"#c5303a\" stroke-width=\"0.8\"/><rect x=\"2.5\" y=\"2.5\" width=\"70\" height=\"13.5\" fill=\"#c5303a\"/><text x=\"37.5\" y=\"12.8\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">PRECAUCIÓN</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#25272b\" text-anchor=\"middle\"><text x=\"37.5\" y=\"26.5\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><text x=\"37.5\" y=\"37.5\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Y SALIDA</text><text x=\"37.5\" y=\"48.5\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">DE VEHÍCULOS</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.85,
+"a1": 1.35,
+"y0": 2.3,
+"y1": 2.58,
+"p": 17.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 28\"><rect width=\"50\" height=\"28\" fill=\"#f0f0ec\"/><circle cx=\"10\" cy=\"10.5\" r=\"7\" fill=\"#c23a35\"/><rect x=\"5.5\" y=\"8.8\" width=\"9\" height=\"3.4\" fill=\"#ffffff\"/><text x=\"33.5\" y=\"13.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">AVISO</text><g fill=\"#55585c\"><rect x=\"4\" y=\"19.5\" width=\"42\" height=\"1.6\"/><rect x=\"8\" y=\"23\" width=\"34\" height=\"1.6\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.5,
+"a1": 1.92,
+"y0": 2.36,
+"y1": 2.62,
+"p": 17.48,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 26\"><rect width=\"42\" height=\"26\" fill=\"#c23a35\"/><rect x=\"1\" y=\"1\" width=\"40\" height=\"24\" fill=\"none\" stroke=\"#e9c9c5\" stroke-width=\"0.6\"/><text x=\"21\" y=\"14\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">PARE</text><g fill=\"#f3dedb\"><rect x=\"5\" y=\"17.5\" width=\"32\" height=\"1.4\"/><rect x=\"8\" y=\"20.8\" width=\"26\" height=\"1.4\"/></g></svg>"
+}
+]
+}

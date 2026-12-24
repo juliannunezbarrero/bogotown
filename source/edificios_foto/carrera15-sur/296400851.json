@@ -1,0 +1,104 @@
+{
+"ancho": 12.0,
+"fondo": 23.5,
+"pisos": 5,
+"marco": {
+"origen": [
+90.0,
+1341.51
+],
+"derecha": [
+0.03331,
+-0.99944
+],
+"fondo": [
+-0.99944,
+-0.03331
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 7.35,
+"y0": 11.5,
+"y1": 12.36,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 86'><path d='M24 2H246Q268 14 268 43T246 84H24Q2 72 2 43T24 2Z' fill='#25262a' stroke='#3a3b40' stroke-width='2'/><g fill='none' stroke='#f4f4f2' stroke-width='10' stroke-linejoin='miter'><path d='M90 26H36V60H90'/><path d='M104 21V60H142'/><path d='M120 26H174V65'/><path d='M234 44H190V26H234V60H186'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 9.95,
+"y0": 5.38,
+"y1": 6.26,
+"p": -0.2,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 88'><g font-family='Arial Black, Arial' font-weight='900' font-style='italic' font-size='74'><text x='12' y='68' textLength='696' lengthAdjust='spacingAndGlyphs' fill='#13246f' stroke='#13246f' stroke-width='3'>Centro Lago 79</text><text x='8' y='65' textLength='696' lengthAdjust='spacingAndGlyphs' fill='#2348d2' stroke='#2348d2' stroke-width='2'>Centro Lago 79</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.95,
+"y0": 6.02,
+"y1": 8.2,
+"p": -0.07,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 218'><rect width='145' height='218' fill='#10180f'/><g font-family='Arial Black, Arial' font-weight='900' text-anchor='middle' fill='#8fd03a'><text x='72' y='20' font-size='13' textLength='135' lengthAdjust='spacingAndGlyphs'>REACONDICIONADOS</text><text x='72' y='36' font-size='13' textLength='98' lengthAdjust='spacingAndGlyphs'>REFURBISHED</text><text x='72' y='190' font-size='15' textLength='92' lengthAdjust='spacingAndGlyphs'>ECONOMÍA</text><text x='62' y='208' font-size='15' textLength='82' lengthAdjust='spacingAndGlyphs'>CIRCULAR</text></g><rect y='88' width='145' height='32' fill='#a9cbe0'/><g font-family='Arial' font-weight='bold' font-size='17'><text x='12' y='110' textLength='74' lengthAdjust='spacingAndGlyphs' fill='#1d3c52'>CIRCULAR</text><text x='88' y='110' textLength='45' lengthAdjust='spacingAndGlyphs' fill='#4f9a35'>TECH</text></g><g font-family='Arial' font-weight='bold' font-size='9' fill='#e4e6e6'><text x='10' y='139' textLength='54' lengthAdjust='spacingAndGlyphs'>PORTÁTILES</text><text x='76' y='139' textLength='60' lengthAdjust='spacingAndGlyphs'>IMPRESORAS</text></g><path d='M10 150H64M76 150H136M10 160H64M76 160H136' stroke='#9da3a3' stroke-width='3' stroke-dasharray='14 2'/><circle cx='122' cy='203' r='8' fill='none' stroke='#8fd03a' stroke-width='4' stroke-dasharray='13 4'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.95,
+"y0": 3.1,
+"y1": 5.48,
+"p": -0.08,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 238'><rect width='145' height='238' fill='#0f2142'/><rect width='145' height='44' fill='#1b4a86'/><g font-family='Arial' font-weight='bold' font-size='16' fill='#9fd0f2' text-anchor='middle'><text x='72' y='19' textLength='132' lengthAdjust='spacingAndGlyphs'>ESPECIALISTAS</text><text x='72' y='37' textLength='104' lengthAdjust='spacingAndGlyphs'>PORTÁTILES</text></g><path d='M0 188Q38 158 72 184T145 166V238H0Z' fill='#164fae'/><path d='M0 208Q45 176 78 204T145 190V238H0Z' fill='#2379dc'/><g stroke='#67b9f7' stroke-width='2' fill='none'><path d='M72 212L12 176M72 212L38 162M72 212L70 158M72 212L104 162M72 212L136 178M72 212L4 204M72 212L142 206'/></g><circle cx='72' cy='212' r='9' fill='#a55ad0'/><path transform='translate(43 64) scale(2.5)' fill='#a9d8fa' d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.08,
+"a1": 0.95,
+"y0": 0.1,
+"y1": 2.65,
+"p": 0.95,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 87 255'><rect width='87' height='255' fill='#121214'/><g font-family='Arial' font-weight='bold' fill='#f0f0f0' text-anchor='middle'><text x='43' y='60' font-size='30' textLength='66' lengthAdjust='spacingAndGlyphs'>MAC</text><text x='43' y='172' font-size='14' textLength='77' lengthAdjust='spacingAndGlyphs'>TECHNOLOGY</text></g><path transform='translate(10 78) scale(2.8)' fill='#f0f0f0' d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 3.15,
+"y0": 2.4,
+"y1": 2.72,
+"p": 0.95,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 32'><rect width='215' height='32' fill='#23252a'/><text x='107' y='24' font-family='Arial' font-weight='bold' font-size='22' fill='#e0473c' text-anchor='middle' textLength='170' lengthAdjust='spacingAndGlyphs'>TECHNOLOGY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 8.5,
+"y0": 2.38,
+"y1": 2.72,
+"p": 0.94,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 205 34'><rect width='205' height='34' fill='#1d2024'/><text x='102' y='24' font-family='Arial' font-weight='bold' font-size='19' fill='#f4f4f0' text-anchor='middle' textLength='191' lengthAdjust='spacingAndGlyphs'>AÑOS DE CREDIBILIDAD</text></svg>"
+}
+]
+}

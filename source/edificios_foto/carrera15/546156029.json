@@ -1,0 +1,70 @@
+{
+"ancho": 15.1,
+"fondo": 25.2,
+"pisos": 5,
+"marco": {
+"origen": [
+86.4,
+637.3
+],
+"derecha": [
+-0.012,
+-0.99993
+],
+"fondo": [
+-0.99993,
+0.012
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.4,
+"y0": 3.0,
+"y1": 3.85,
+"p": -0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 85\"><rect width=\"530\" height=\"85\" fill=\"#b4b8be\"/><rect width=\"530\" height=\"3\" fill=\"#cdd0d4\"/><rect y=\"81\" width=\"530\" height=\"4\" fill=\"#8f9297\"/><g fill=\"#85786a\" opacity=\"0.6\"><path d=\"M155 14H180V21H172V72H177V77H160V72H165V21H155Z\"/><path d=\"M188 14H213V21H205V72H210V77H193V72H198V21H188Z\"/></g><g fill=\"#a8713f\"><path d=\"M152 11H177V18H169V69H174V74H157V69H162V18H152Z\"/><path d=\"M185 11H210V18H202V69H207V74H190V69H195V18H185Z\"/></g><rect x=\"282\" y=\"14\" width=\"76\" height=\"2\" fill=\"#77736f\"/><text x=\"366\" y=\"19\" font-family=\"Arial\" font-size=\"13\" fill=\"#77736f\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Casa comercial</text><text x=\"279\" y=\"70\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"58\" fill=\"#e2e4e6\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">El Retiro</text><text x=\"277\" y=\"68\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"58\" fill=\"#67625e\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">El Retiro</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 10.55,
+"y0": 3.0,
+"y1": 3.84,
+"p": -0.23,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 505 84\"><rect width=\"505\" height=\"84\" fill=\"#1c1c1f\"/><text x=\"104\" y=\"74\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"88\" fill=\"#ffffff\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">HEBRANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.65,
+"a1": 15.05,
+"y0": 3.0,
+"y1": 3.84,
+"p": -0.2,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 84\"><rect width=\"440\" height=\"84\" fill=\"#35363a\"/><circle cx=\"152\" cy=\"42\" r=\"28\" fill=\"none\" stroke=\"#e8664a\" stroke-width=\"3.5\"/><path d=\"M152 23Q156 35 174 42Q156 49 152 61Q148 49 130 42Q148 35 152 23Z\" fill=\"#e8664a\"/><circle cx=\"152\" cy=\"42\" r=\"4\" fill=\"#35363a\"/><text x=\"190\" y=\"46\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#e8664a\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">mobulaa</text><text x=\"193\" y=\"71\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"18\" fill=\"#d0705a\" textLength=\"172\" lengthAdjust=\"spacing\">Motos eléctricas</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.1,
+"a1": 4.1,
+"y0": 3.05,
+"y1": 3.81,
+"p": 0.03,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 76\"><rect width=\"400\" height=\"76\" fill=\"#d9d3c8\"/><path d=\"M0 0H400V76H0V70H393V6H0Z\" fill=\"#a8713f\"/><text x=\"182\" y=\"59\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"58\" fill=\"#b9a988\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">El Retiro</text><text x=\"180\" y=\"57\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"58\" fill=\"#7d6236\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">El Retiro</text></svg>"
+}
+]
+}

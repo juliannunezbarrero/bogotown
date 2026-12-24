@@ -1,0 +1,45 @@
+{
+"ancho": 61.6,
+"fondo": 16.2,
+"pisos": 6,
+"marco": {
+"origen": [
+-3786.98,
+-909.92
+],
+"derecha": [
+-0.99948,
+-0.03224
+],
+"fondo": [
+-0.03224,
+0.99948
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 2.9,
+"y0": 2.4,
+"y1": 2.92,
+"p": -1.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 52\"><rect width=\"180\" height=\"52\" fill=\"#2a211b\"/><rect x=\"3\" y=\"3\" width=\"174\" height=\"46\" fill=\"none\" stroke=\"#6b4a22\" stroke-width=\"1.5\"/><ellipse cx=\"90\" cy=\"27\" rx=\"62\" ry=\"19\" fill=\"#4a2f1a\"/><text x=\"14\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"38\" fill=\"#e0b03a\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"39\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"29\" fill=\"#e0b03a\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">ERRAZA</text><path d=\"M40 43H164\" stroke=\"#e0b03a\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.95,
+"a1": 5.9,
+"y0": 2.4,
+"y1": 2.92,
+"p": -1.23,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 52\"><rect width=\"295\" height=\"52\" fill=\"#d9d4c4\"/><text x=\"14\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#2a2a2a\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA &amp;</text><text x=\"14\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#2a2a2a\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><rect x=\"240\" y=\"0\" width=\"55\" height=\"52\" fill=\"#2a211b\"/><circle cx=\"267\" cy=\"26\" r=\"14\" fill=\"#e0a52c\"/><circle cx=\"267\" cy=\"26\" r=\"9\" fill=\"#f0cf6a\"/><path d=\"M247 9V20M250 9V20M253 9V20M247 20H253M250 20V43\" fill=\"none\" stroke=\"#e0b03a\" stroke-width=\"1.8\"/><path d=\"M284 43V9Q290 16 288 28H284\" fill=\"#e0b03a\" stroke=\"#e0b03a\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

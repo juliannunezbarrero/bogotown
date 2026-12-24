@@ -1,0 +1,67 @@
+{
+"ancho": 4.6,
+"fondo": 15.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-2993.6,
+-1226.6
+],
+"derecha": [
+-0.74231,
+0.67005
+],
+"fondo": [
+0.67005,
+0.74231
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 4.2,
+"a1": 8.2,
+"y0": 3.02,
+"y1": 3.68,
+"p": 4.55,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 66\"><rect width=\"400\" height=\"66\" fill=\"#8f5f3c\"/><g stroke=\"#754a2c\" stroke-width=\"1.5\"><path d=\"M0 13H400M0 27H400M0 40H400M0 53H400\"/></g><path d=\"M0 1H400\" stroke=\"#b98254\" stroke-width=\"2\"/><text x=\"202\" y=\"48\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#3a2416\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">SU BATERÍA</text><text x=\"200\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#ffffff\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">SU BATERÍA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.05,
+"a1": 3.8,
+"y0": 0.5,
+"y1": 2.7,
+"p": 3.98,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 220\"><rect width=\"75\" height=\"220\" fill=\"#20243a\"/><rect x=\"2\" y=\"2\" width=\"71\" height=\"216\" fill=\"none\" stroke=\"#3a4266\" stroke-width=\"2\"/><text transform=\"translate(56 208) rotate(-90)\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#ffffff\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 8.5,
+"a1": 9.3,
+"y0": 0.55,
+"y1": 2.75,
+"p": 3.98,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 220\"><rect width=\"80\" height=\"220\" fill=\"#d98b3f\"/><path d=\"M0 188L80 168V220H0Z\" fill=\"#1b1a1c\"/><path d=\"M0 184L80 164\" stroke=\"#f2e3cc\" stroke-width=\"3\"/><text transform=\"translate(58 164) rotate(-90)\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"48\" fill=\"#1b1a1c\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 2.7,
+"y0": 0.6,
+"y1": 2.1,
+"p": 4.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 150\"><rect width=\"240\" height=\"150\" fill=\"#171719\"/><rect x=\"4\" y=\"4\" width=\"232\" height=\"142\" fill=\"none\" stroke=\"#d9d9d6\" stroke-width=\"4\"/><text x=\"120\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#ffffff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS</text><ellipse cx=\"66\" cy=\"85\" rx=\"38\" ry=\"25\" fill=\"#c9a052\"/><ellipse cx=\"66\" cy=\"85\" rx=\"32\" ry=\"19\" fill=\"#2a211a\"/><path d=\"M42 85H90\" stroke=\"#e6c57c\" stroke-width=\"8\"/><rect x=\"134\" y=\"58\" width=\"68\" height=\"54\" fill=\"#f3f1ee\"/><path d=\"M140 63H196L168 107Z\" fill=\"#c8232c\"/><path d=\"M157 71H179L168 89Z\" fill=\"#f3f1ee\"/><path d=\"M24 129H216\" stroke=\"#d8ae52\" stroke-width=\"8\"/></svg>"
+}
+]
+}

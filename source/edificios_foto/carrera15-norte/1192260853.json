@@ -1,0 +1,64 @@
+{
+"ancho": 22.7,
+"fondo": 13.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-18.5,
+-1878.42
+],
+"derecha": [
+0.01339,
+-0.99991
+],
+"fondo": [
+-0.99991,
+-0.01339
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.62,
+"a1": 8.6,
+"y0": 7.02,
+"y1": 7.84,
+"p": -0.56,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 398 82\"><rect width=\"398\" height=\"82\" fill=\"#33363b\"/><text x=\"23\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#ffffff\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">roche</text><text x=\"171\" y=\"50\" font-family=\"Arial\" font-size=\"52\" fill=\"#ffffff\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">bobois</text><text x=\"229\" y=\"69\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"89\" lengthAdjust=\"spacing\">PARIS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.0,
+"a1": 0.55,
+"y0": 4.1,
+"y1": 7.0,
+"p": -0.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 290\"><rect width=\"55\" height=\"290\" fill=\"#292b2f\"/><g transform=\"translate(37 279) rotate(-90)\" fill=\"#ffffff\"><text x=\"0\" y=\"0\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">roche</text><text x=\"108\" y=\"0\" font-family=\"Arial\" font-size=\"38\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">bobois</text><text x=\"150\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" textLength=\"65\" lengthAdjust=\"spacing\">PARIS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.38,
+"a1": 5.82,
+"y0": 0.3,
+"y1": 2.2,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44 190\"><g transform=\"translate(27 186) rotate(-90)\" fill=\"#ffffff\"><text x=\"0\" y=\"0\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">roche</text><text x=\"91\" y=\"0\" font-family=\"Arial\" font-size=\"32\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">bobois</text><text x=\"126\" y=\"12\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" textLength=\"55\" lengthAdjust=\"spacing\">PARIS</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 12.9,
+"a1": 13.45,
+"y0": 4.1,
+"y1": 7.0,
+"p": 22.8,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 290\"><rect width=\"55\" height=\"290\" fill=\"#292b2f\"/><g transform=\"translate(37 279) rotate(-90)\" fill=\"#ffffff\"><text x=\"0\" y=\"0\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">roche</text><text x=\"108\" y=\"0\" font-family=\"Arial\" font-size=\"38\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">bobois</text><text x=\"150\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" textLength=\"65\" lengthAdjust=\"spacing\">PARIS</text></g></svg>"
+}
+]
+}

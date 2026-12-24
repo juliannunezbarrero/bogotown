@@ -1,0 +1,45 @@
+{
+"ancho": 18.5,
+"fondo": 11.0,
+"pisos": 2,
+"marco": {
+"origen": [
+685.22,
+-3562.44
+],
+"derecha": [
+-0.90337,
+0.42887
+],
+"fondo": [
+0.42887,
+0.90337
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 5.75,
+"y0": 4.2,
+"y1": 5.3,
+"p": 0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 110\"><rect width=\"215\" height=\"110\" fill=\"#eeecec\"/><path d=\"M10 66 C0 50 14 36 34 38 C42 20 66 16 82 22 C100 4 136 4 150 14 C172 6 196 16 194 34 C212 40 212 62 196 68 C192 84 168 90 152 84 C136 98 108 98 96 90 C78 100 50 98 44 84 C26 88 10 80 10 66 Z\" fill=\"#d63a93\"/><path d=\"M17 65 C10 52 22 43 39 45 C46 27 68 24 84 30 C102 13 133 12 148 22 C168 14 188 22 186 39 C202 45 202 58 189 62 C184 76 166 81 150 76 C134 89 110 89 97 82 C80 91 56 89 50 76 C32 80 19 75 17 65 Z\" fill=\"#3b1430\"/><text x=\"25\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#b9cf3a\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Frutería</text><text x=\"80\" y=\"66\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"54\" fill=\"#f04fa8\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Vilú</text><path d=\"M66 76 C95 70 130 76 168 69 C135 82 98 78 66 76 Z\" fill=\"#b9cf3a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.75,
+"a1": 18.1,
+"y0": 2.95,
+"y1": 3.55,
+"p": 0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 60\"><rect width=\"235\" height=\"60\" fill=\"#1f5fa8\"/><text x=\"117.5\" y=\"36\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"34\" fill=\"#ffffff\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><rect x=\"22\" y=\"47\" width=\"191\" height=\"4\" fill=\"#dfe9f5\"/></svg>"
+}
+]
+}

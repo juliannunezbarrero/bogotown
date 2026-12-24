@@ -1,0 +1,46 @@
+{
+"ancho": 18.9,
+"fondo": 29.2,
+"pisos": 4,
+"marco": {
+"origen": [
+297.59,
+-239.53
+],
+"derecha": [
+0.99999,
+0.00538
+],
+"fondo": [
+0.00538,
+-0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.75,
+"a1": 10.85,
+"y0": 2.02,
+"y1": 2.87,
+"p": 1.87,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 85\"><g fill=\"#1d1715\"><path d=\"M50 3H40C28 3 20 11 20 21.500S28 40 40 40H50V31H42C36 31 32 27 32 21.500S36 12 42 12H50Z\"/><path d=\"M46 3H78V12H46Z\"/><path d=\"M42 17H78V26H42Z\"/><path d=\"M46 31H78V40H46Z\"/><path d=\"M94 62H97V80H94ZM99 62H102V80H99ZM104 62H107V80H104Z\"/></g><text x=\"4\" y=\"60\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#1d1715\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text><text x=\"4\" y=\"79\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#1d1715\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">EMPRESARIAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.35,
+"a1": 5.45,
+"y0": 2.45,
+"y1": 2.8,
+"p": 1.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 35\"><text x=\"4\" y=\"29\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"33\" fill=\"#1d1715\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">10-30</text></svg>"
+}
+]
+}

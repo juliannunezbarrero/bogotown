@@ -1,0 +1,53 @@
+{
+"ancho": 13.6,
+"fondo": 26.4,
+"pisos": 2,
+"marco": {
+"origen": [
+324.77,
+1198.0
+],
+"derecha": [
+0.99892,
+0.04646
+],
+"fondo": [
+0.04646,
+-0.99892
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 12.7,
+"y0": 0.65,
+"y1": 2.75,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 210\"><rect width=\"210\" height=\"210\" fill=\"#17181a\"/><g fill=\"none\" stroke=\"#b39a5b\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"105\" cy=\"105\" r=\"98\" stroke-width=\"5\"/><circle cx=\"105\" cy=\"105\" r=\"90\" stroke-width=\"2\"/><g stroke-width=\"3\"><circle cx=\"98\" cy=\"76\" r=\"46\"/><ellipse cx=\"98\" cy=\"76\" rx=\"20\" ry=\"46\"/><path d=\"M98 30V122M52 76H144M60 51Q98 64 136 51M60 101Q98 88 136 101\"/></g><path d=\"M42 78C34 92 38 112 52 124L74 142C84 150 98 150 108 143L132 128C140 122 134 113 125 117L104 126M52 124C46 136 50 152 62 164L76 178M108 143C112 156 108 168 102 184M42 78C48 76 51 82 51 90L58 108\" stroke-width=\"4\"/><path d=\"M66 134L80 122M78 144L92 128\" stroke-width=\"3\"/><path d=\"M128 146H150L136 176\" stroke-width=\"5\"/><path d=\"M174 128C164 122 154 130 160 138C166 144 174 146 168 156C164 162 156 160 153 156\" stroke-width=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 5.3,
+"y0": 1.4,
+"y1": 2.1,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><rect width=\"70\" height=\"70\" fill=\"#2b211c\"/><rect x=\"2\" y=\"2\" width=\"66\" height=\"66\" fill=\"none\" stroke=\"#15110f\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#a5845a\" stroke-linecap=\"round\"><circle cx=\"35\" cy=\"35\" r=\"25\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"35\" r=\"22\" stroke-width=\"0.8\"/><circle cx=\"33\" cy=\"28\" r=\"11\" stroke-width=\"1.2\"/><ellipse cx=\"33\" cy=\"28\" rx=\"5\" ry=\"11\" stroke-width=\"1\"/><path d=\"M22 28H44M33 17V39\" stroke-width=\"1\"/><path d=\"M20 29C18 36 22 40 28 44Q34 47 43 40M23 40Q22 47 29 53M36 45L35 54\" stroke-width=\"1.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 12.0,
+"y0": 2.97,
+"y1": 3.27,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 30\"><rect width=\"200\" height=\"30\" fill=\"#dedbd2\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#4a4840\"><text x=\"8\" y=\"22\" font-size=\"18\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">CALLE 81</text><text x=\"120\" y=\"23\" font-size=\"22\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">12-80</text></g></svg>"
+}
+]
+}

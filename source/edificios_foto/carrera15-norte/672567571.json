@@ -1,0 +1,75 @@
+{
+"ancho": 15.4,
+"fondo": 30.1,
+"pisos": 7,
+"marco": {
+"origen": [
+8.9,
+-1264.9
+],
+"derecha": [
+0.18553,
+0.98264
+],
+"fondo": [
+0.98264,
+-0.18553
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 2.0,
+"a1": 12.0,
+"y0": 25.15,
+"y1": 26.32,
+"p": 15.22,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 117\"><rect width=\"1000\" height=\"117\" fill=\"#4468a8\"/><path d=\"M12 78 L62 16 Q68 10 74 16 L124 78 L102 78 L68 38 L34 78 Z\" fill=\"#fff\"/><path d=\"M30 98 L62 62 Q68 56 74 62 L106 98 L88 98 L68 78 L48 98 Z\" fill=\"#a9cdf0\"/><text x=\"142\" y=\"89\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"88\" fill=\"#fff\" textLength=\"368\" lengthAdjust=\"spacingAndGlyphs\">Coomeva</text><text x=\"528\" y=\"89\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"56\" fill=\"#fff\" textLength=\"456\" lengthAdjust=\"spacingAndGlyphs\">Medicina Prepagada</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 10.0,
+"y0": 25.15,
+"y1": 26.32,
+"p": -0.12,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 117\"><rect width=\"770\" height=\"117\" fill=\"#4468a8\"/><g transform=\"translate(0 10) scale(.83)\"><path d=\"M12 78 L62 16 Q68 10 74 16 L124 78 L102 78 L68 38 L34 78 Z\" fill=\"#fff\"/><path d=\"M30 98 L62 62 Q68 56 74 62 L106 98 L88 98 L68 78 L48 98 Z\" fill=\"#a9cdf0\"/></g><text x=\"114\" y=\"85\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"70\" fill=\"#fff\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">Coomeva</text><text x=\"416\" y=\"85\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#fff\" textLength=\"342\" lengthAdjust=\"spacingAndGlyphs\">Medicina Prepagada</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.38,
+"a1": 14.24,
+"y0": 0.17,
+"y1": 2.28,
+"p": 0.82,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 286 211\"><rect width=\"286\" height=\"211\" fill=\"#c9dde0\"/><path d=\"M0 92 L112 92 L160 40 L286 150 L286 211 L0 211 Z\" fill=\"#2a9fc6\"/><path d=\"M0 165 L150 150 L286 180 L286 211 L0 211 Z\" fill=\"#2389bd\"/><path d=\"M190 12 L256 78 L190 144 L124 78 Z\" fill=\"#1c6fa6\"/><path d=\"M190 24 L244 78 L190 132 L136 78 Z\" fill=\"#8fb9c9\"/><path d=\"M152 94 Q164 70 182 76 Q202 66 226 96 L190 132 Z\" fill=\"#e8eef0\"/><circle cx=\"176\" cy=\"67\" r=\"13\" fill=\"#b98363\"/><path d=\"M162 65 Q164 48 179 51 Q191 54 189 67 Q178 57 162 65 Z\" fill=\"#3a2a24\"/><circle cx=\"203\" cy=\"73\" r=\"11\" fill=\"#c99475\"/><path d=\"M191 72 Q193 58 205 60 Q216 63 214 76 Q206 65 191 72 Z\" fill=\"#4a3226\"/><g fill=\"#1691a8\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"6\" y=\"34\" font-size=\"27\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Más</text><text x=\"58\" y=\"22\" font-size=\"13\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">que un</text><text x=\"58\" y=\"35\" font-size=\"13\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">plan de</text><text x=\"6\" y=\"68\" font-family=\"Arial Black, Arial\" font-size=\"38\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Salud</text></g><rect x=\"6\" y=\"75\" width=\"86\" height=\"16\" rx=\"3\" fill=\"#2389bd\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"12\" y=\"87\" font-size=\"11\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">es Brindarte</text><text x=\"8\" y=\"112\" font-size=\"15\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">una experiencia</text><text x=\"60\" y=\"126\" font-size=\"13\" textLength=\"26\">que</text><text x=\"10\" y=\"154\" font-family=\"Brush Script MT\" font-weight=\"normal\" font-style=\"italic\" font-size=\"40\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">deseas</text><text x=\"22\" y=\"195\" font-size=\"18\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">CentroMédico</text><text x=\"172\" y=\"195\" font-size=\"13\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Coomeva</text><text x=\"225\" y=\"195\" font-size=\"7\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Medicina Prepagada</text></g><path d=\"M154 194 L162 183 L170 194 L166 194 L162 188 L158 194 Z\" fill=\"#fff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 1.05,
+"a1": 2.48,
+"y0": 0.17,
+"y1": 2.28,
+"p": 14.38,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 143 211\"><rect width=\"143\" height=\"211\" fill=\"#63b5d3\"/><path d=\"M0 0 L60 0 L0 62 Z\" fill=\"#d5e7ec\"/><path d=\"M78 2 L143 66 L143 92 L78 150 L8 74 Z\" fill=\"#1c6fa6\"/><path d=\"M78 14 L136 74 L78 136 L20 74 Z\" fill=\"#a9cbd6\"/><path d=\"M34 90 Q46 68 66 74 Q92 64 122 90 L78 136 Z\" fill=\"#edf2f3\"/><circle cx=\"62\" cy=\"61\" r=\"15\" fill=\"#b98363\"/><path d=\"M46 60 Q47 40 64 42 Q79 45 77 61 Q64 49 46 60 Z\" fill=\"#3a2a24\"/><circle cx=\"94\" cy=\"67\" r=\"13\" fill=\"#c99475\"/><path d=\"M80 66 Q82 49 96 51 Q109 54 107 70 Q98 57 80 66 Z\" fill=\"#4a3226\"/><path d=\"M0 122 Q70 98 143 128 L143 211 L0 211 Z\" fill=\"#2a9fc6\"/><path d=\"M0 172 L143 160 L143 211 L0 211 Z\" fill=\"#2389bd\"/><g fill=\"#fff\"><text x=\"14\" y=\"152\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"44\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">deseas</text><text x=\"12\" y=\"196\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">CentroMédico</text></g></svg>"
+}
+]
+}

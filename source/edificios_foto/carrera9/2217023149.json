@@ -1,0 +1,45 @@
+{
+"ancho": 6.0,
+"fondo": 16.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-955.4,
+-6944.31
+],
+"derecha": [
+0.19972,
+0.97985
+],
+"fondo": [
+0.97985,
+-0.19972
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.55,
+"a1": 4.8,
+"y0": 2.62,
+"y1": 3.16,
+"p": 5.67,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 54\"><rect width=\"425\" height=\"54\" fill=\"#f7c51e\"/><rect y=\"50\" width=\"425\" height=\"4\" fill=\"#d9a312\"/><text x=\"92\" y=\"42\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"37\" fill=\"#1c2340\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">ENERGITECA</text><path d=\"M150 12 Q190 1 232 9 L226 13 Q190 6 150 12 Z\" fill=\"#d9301f\"/><path d=\"M232 9 L217 5 L221 15 Z\" fill=\"#d9301f\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 8.05,
+"a1": 10.2,
+"y0": 2.64,
+"y1": 3.06,
+"p": 5.66,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 42\"><rect width=\"215\" height=\"42\" fill=\"#e8622a\"/><rect y=\"39\" width=\"215\" height=\"3\" fill=\"#c94f1d\"/><text x=\"32\" y=\"29\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" textLength=\"151\" lengthAdjust=\"spacingAndGlyphs\">EDS Sistema</text></svg>"
+}
+]
+}

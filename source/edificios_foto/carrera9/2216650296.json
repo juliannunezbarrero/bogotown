@@ -1,0 +1,52 @@
+{
+"ancho": 6.0,
+"fondo": 15.7,
+"pisos": 4,
+"marco": {
+"origen": [
+-1218.2,
+-7337.24
+],
+"derecha": [
+-0.41612,
+-0.90931
+],
+"fondo": [
+-0.90931,
+0.41612
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 5.1,
+"y0": 5.08,
+"y1": 6.12,
+"p": -0.58,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 104\"><rect width=\"435\" height=\"104\" fill=\"#e9ebee\"/><path d=\"M0 0H22L4 40V78H0Z\" fill=\"#24489c\"/><path d=\"M52 5H128L112 48L120 98H4V82H104V36H40Z\" fill=\"#24489c\"/><path d=\"M22 34H106V84H22Z\" fill=\"#24489c\"/><path d=\"M20 38H36V48H29V80H20Z\" fill=\"#d5282f\"/><rect x=\"48\" y=\"18\" width=\"62\" height=\"15\" fill=\"#e9ebee\"/><text x=\"51\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#24489c\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"32\" y=\"75\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#fff\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">BLER</text><text x=\"137\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"26\" fill=\"#c9302f\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">GRAN FERRETERÍA</text><text x=\"170\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#f2d21b\" stroke=\"#222\" stroke-width=\"2.5\" paint-order=\"stroke\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">DON SEGUNDO</text><text x=\"145\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#24489c\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Materiales Para La Construcción</text><text x=\"130\" y=\"78\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#222\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">CEMENTO - ARENA - BLOQUE - HIERRO - ELÉCTRICOS</text><text x=\"138\" y=\"96\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#c9302f\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">551 81 91  310 335 4960</text><path d=\"M348 72L372 66L378 92L354 98Z\" fill=\"#c9ccd0\" stroke=\"#8a8d92\"/><path d=\"M380 58L394 42L400 47L387 64Z\" fill=\"#d9a62c\"/><path d=\"M390 40L408 46L405 54L388 48Z\" fill=\"#555a60\"/><path d=\"M382 72H412L408 98H386Z\" fill=\"#e3c13a\"/><circle cx=\"412\" cy=\"76\" r=\"13\" fill=\"#7d8794\"/><circle cx=\"412\" cy=\"76\" r=\"5\" fill=\"#c9302f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 5.8,
+"y0": 2.72,
+"y1": 3.1,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 38\"><rect width=\"420\" height=\"38\" fill=\"#1e2c78\"/><text x=\"10\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#fff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">GRAN FERRETERÍA</text><text x=\"226\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#fff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">DON SEGUNDO</text><path d=\"M384 14L393 7L399 12L407 6L415 11L409 18L415 27L406 32L400 24L391 28L386 22L392 18Z\" fill=\"#b3262e\"/></svg>"
+}
+]
+}

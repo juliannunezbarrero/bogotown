@@ -1,0 +1,110 @@
+{
+ "predio": "Ibiza III y IV (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 645848156 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4840.03,
+  4549.73
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#7d6a49",
+   "zocalo": "#9c5f45",
+   "altoZocalo": 0.35,
+   "alto": 2.1,
+   "ligero": true,
+   "amplio": 2,
+   "puntos": [
+    [
+     -4836.26,
+     4511.77
+    ],
+    [
+     -4835.82,
+     4513.02
+    ],
+    [
+     -4833.22,
+     4514.58
+    ],
+    [
+     -4830.22,
+     4515.51
+    ],
+    [
+     -4819.54,
+     4521.34
+    ],
+    [
+     -4779.82,
+     4543.75
+    ],
+    [
+     -4759.13,
+     4556.07
+    ],
+    [
+     -4798.17,
+     4624.23
+    ],
+    [
+     -4870.55,
+     4583.66
+    ],
+    [
+     -4872.16,
+     4580.46
+    ],
+    [
+     -4874.76,
+     4579.01
+    ],
+    [
+     -4876.23,
+     4579.02
+    ],
+    [
+     -4874.94,
+     4578.19
+    ],
+    [
+     -4873.4,
+     4575.57
+    ],
+    [
+     -4872.51,
+     4572.58
+    ],
+    [
+     -4840.2,
+     4517.67
+    ],
+    [
+     -4837.58,
+     4515.68
+    ],
+    [
+     -4836.04,
+     4513.07
+    ],
+    [
+     -4836.26,
+     4511.77
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4798.64,
+   "z": 4533.13,
+   "ancho": 6,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#7d6a49",
+   "pilares": 0.42,
+   "nota": "ubicación deducida de la aérea, sin ver en foto"
+  }
+ ]
+}

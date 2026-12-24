@@ -1,0 +1,57 @@
+{
+"ancho": 16.3,
+"fondo": 7.8,
+"pisos": 8,
+"marco": {
+"origen": [
+936.3,
+-2924.8
+],
+"derecha": [
+0.12033,
+0.99273
+],
+"fondo": [
+0.99273,
+-0.12033
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.92,
+"y0": 2.36,
+"y1": 3.3,
+"p": 0.97,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 142 94\"><rect width=\"142\" height=\"94\" fill=\"#17191c\"/><g transform=\"translate(71 31) scale(.8)\"><g fill=\"#f2f2ee\"><circle cx=\"-10\" cy=\"-23\" r=\"6.5\"/><circle cx=\"10\" cy=\"-23\" r=\"6.5\"/></g><g fill=\"none\" stroke=\"#f2f2ee\" stroke-width=\"8.5\" stroke-linejoin=\"round\"><path d=\"M-3 -7L-13 -10L-24 5L-13 20L-2 20\"/><path d=\"M3 -7L13 -10L24 5L13 20L2 20\"/></g></g><g fill=\"#f2f2ee\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"71\" y=\"71\" font-size=\"10\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">FUNDACIÓN COSME Y DAMIÁN</text><text x=\"71\" y=\"84\" font-size=\"9\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">BANCO DE HUESOS Y TEJIDOS</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.1,
+"a1": 3.1,
+"y0": 2.3,
+"y1": 3.6,
+"p": 0.47,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 130\"><rect width=\"200\" height=\"130\" fill=\"#17191c\"/><g transform=\"translate(100 43) scale(1.15)\"><g fill=\"#f2f2ee\"><circle cx=\"-10\" cy=\"-23\" r=\"6.5\"/><circle cx=\"10\" cy=\"-23\" r=\"6.5\"/></g><g fill=\"none\" stroke=\"#f2f2ee\" stroke-width=\"8.5\" stroke-linejoin=\"round\"><path d=\"M-3 -7L-13 -10L-24 5L-13 20L-2 20\"/><path d=\"M3 -7L13 -10L24 5L13 20L2 20\"/></g></g><g fill=\"#f2f2ee\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"100\" y=\"100\" font-size=\"14\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">FUNDACIÓN COSME Y DAMIÁN</text><text x=\"100\" y=\"118\" font-size=\"12\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">BANCO DE HUESOS Y TEJIDOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 14.7,
+"y0": 0.1,
+"y1": 1.9,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 180\"><rect width=\"170\" height=\"180\" fill=\"#1e2126\"/><g fill=\"none\" stroke=\"#e6e8ea\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 97C10 75 8 55 24 38C42 20 72 24 94 28C108 31 116 27 108 22C100 25 90 20 98 15C112 10 130 14 132 27C133 41 116 46 98 43C72 39 52 43 43 58C36 70 36 84 32 98\"/><path d=\"M105 46C105 70 102 92 95 112\"/><ellipse cx=\"58\" cy=\"82\" rx=\"10\" ry=\"24\" transform=\"rotate(4 58 82)\"/><ellipse cx=\"82\" cy=\"78\" rx=\"10\" ry=\"25\" transform=\"rotate(4 82 78)\"/><path d=\"M53 72L63 81L52 90M77 68L87 77L76 86\"/><circle cx=\"22\" cy=\"104\" r=\"10\"/><path d=\"M31 110L27 120M45 112L56 111M70 112L82 112\"/><path d=\"M27 120C52 116 82 116 107 119C103 136 96 148 86 157C64 161 42 158 22 150C24 140 28 130 27 120Z\"/><path d=\"M28 126L64 131L104 124M25 146L62 133L88 153M30 138L48 128\"/></g><circle cx=\"22\" cy=\"104\" r=\"3\" fill=\"#e6e8ea\"/></svg>"
+}
+]
+}

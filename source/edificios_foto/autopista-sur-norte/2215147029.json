@@ -1,0 +1,57 @@
+{
+"ancho": 9.6,
+"fondo": 21.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-2289.26,
+-5213.81
+],
+"derecha": [
+0.37462,
+0.92718
+],
+"fondo": [
+0.92718,
+-0.37462
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 5.75,
+"y0": 2.84,
+"y1": 3.61,
+"p": 0.48,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 77\"><rect width=\"435\" height=\"77\" fill=\"#e4e2d4\"/><rect y=\"73\" width=\"435\" height=\"4\" fill=\"#c9c6b6\"/><path d=\"M39 27A17 19 0 1 0 39 51\" fill=\"none\" stroke=\"#1d86b4\" stroke-width=\"8\"/><text x=\"58\" y=\"55\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#1d86b4\" stroke=\"#1d86b4\" stroke-width=\"1.2\" textLength=\"334\" lengthAdjust=\"spacingAndGlyphs\">QUIMICOS CAMPOTA</text><text x=\"398\" y=\"55\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#1d86b4\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">S.A.S</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 8.9,
+"y0": 2.84,
+"y1": 3.61,
+"p": 0.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 77\"><rect width=\"285\" height=\"77\" fill=\"#9c2729\"/><rect y=\"72\" width=\"285\" height=\"5\" fill=\"#7d1d20\"/><text x=\"14\" y=\"33\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"31\" fill=\"#f3e6d8\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Panadería</text><text x=\"14\" y=\"65\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#f3e6d8\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">PAN FACTORY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.03,
+"a1": 5.62,
+"y0": 1.15,
+"y1": 1.8,
+"p": 0.92,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 59 65\"><rect width=\"59\" height=\"65\" fill=\"#24423a\"/><path d=\"M44 20A19 20 0 1 0 44 45\" fill=\"none\" stroke=\"#f2f2ee\" stroke-width=\"9\"/></svg>"
+}
+]
+}

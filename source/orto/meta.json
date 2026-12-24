@@ -1,0 +1,45 @@
+{
+  "titulo": "Servicio web geográfico ortoimágen para la zona urbana de la ciudad de Bogotá D.C 2025",
+  "apertura": "Creative Commons Attribution 4.0",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "creditos": "Secretaría Distrital de Planeación (SDP) - Subsecretaría de Información (Propietario/Contratante). Producto generado por SIGLA S.A.S. (Contrato 1047 de 2024). Publicado y distribuido por IDECA - Unidad Administrativa Especial de Catastro Distrital (UAECD).",
+  "variables": "Bandas 1,2,3 RGB y 4 NIR. JPEG de calidad 92. Las superficies visibles no garantizan el material del suelo bajo oclusiones.",
+  "fuente": "https://datosabiertos.bogota.gov.co/dataset/servicio-web-geografico-ortoimagen-para-la-zona-urbana-de-la-ciudad-de-bogota-d-c-2025",
+  "api": "https://serviciosgis.catastrobogota.gov.co/image/rest/services/imagenesfunciones/orthourbana2025funcion/ImageServer/exportImage",
+  "fecha_metadatos": "2026-11-25T20:07:21.347357",
+  "GSD_original_m": 0.05,
+  "ancho": 14400,
+  "alto": 14400,
+  "n": 3600,
+  "oeste": -74.08857383565503,
+  "norte": 4.714467834927936,
+  "epsg": 4326,
+  "paso": 5.050505050505051e-06,
+  "paso_EO_m": 0.5603737373737374,
+  "paso_NS_m": 0.558510101010101,
+  "limites_zona_jugable": [
+    -2900,
+    -3015,
+    2900,
+    2785
+  ],
+  "limites_ortofoto_2025": {
+    "xmin": -74.22495775999994,
+    "ymin": 4.486153902334516,
+    "xmax": -74.01894217515877,
+    "ymax": 4.837963812000055,
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    }
+  },
+  "proyeccion": "u=(longitud−oeste)/paso, v=(norte−latitud)/paso. Coordenadas desde esquina superior izquierda. El centro de cada píxel se sitúa en (i+0,5 j+0,5).",
+  "formula_juego": "a=(lon+74.0526848)*110954; b=(lat-4.6771797)*110585; x=.889*a-.4579*b; z=-.4579*a-.889*b.",
+  "calidad_jpeg": 92,
+  "bandas": {
+    "rgb": "0,1,2",
+    "nir": "3"
+  },
+  "interpolacion": "RSP_BilinearInterpolation",
+  "fecha_consulta": "2026-12-14"
+}

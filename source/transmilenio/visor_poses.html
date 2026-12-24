@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8"><title>Poses de pasajeros</title>
+<style>html,body{margin:0;background:#8f979c;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Hoja de poses de figurasTM.js. ?m=0..5 modelo &vista=quietas|marcha|cerca|ropa &lejos=1 malla reducida
+import * as T from '/dist/three.module.min.js'
+import {figurasTM} from '/dist/figurasTM.js'
+const q=new URLSearchParams(location.search),m=+(q.get('m')||0),vista=q.get('vista')||'quietas',lejos=q.has('lejos')
+const escena=new T.Scene();escena.background=new T.Color(0x8f979c)
+escena.add(new T.HemisphereLight(0xdfe9f2,0x6a6c68,1.15))
+const sol=new T.DirectionalLight(0xfff4e0,2.3);sol.position.set(-3,6,5);escena.add(sol)
+const piso=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:0x8b8d8c}));piso.rotation.x=-Math.PI/2;escena.add(piso)
+const r=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight)
+const f=figurasTM(T,escena)
+while(!f.construir(50))await new Promise(k=>setTimeout(k,20))
+const p=(o)=>({m,x:0,y:0,z:0,a:0,pose:0,fase:.1,cambio:1,cabeza:0,escala:1,ancho:1,pend:0,lado:0,alfa:1,borde:1,brillo:1,sup:[0,0,0,0],inf:[0,0,0,0],bolso:[.03,.04,.07],morral:false,...o})
+let L=[],cam=new T.PerspectiveCamera(26,innerWidth/innerHeight,.05,100)
+if(vista==='quietas'){for(let i=0;i<14;i++){L.push(p({pose:i,x:(i-6)*.85,z:0,morral:i===6}));L.push(p({pose:i,x:(i-6)*.85,z:-3,a:1.9,morral:i===6}))}cam.position.set(0,2.3,11.6);cam.lookAt(0,.75,-1)}
+if(vista==='marcha'){for(let i=0;i<9;i++){L.push(p({pose:14,fase:i/9,x:(i-4)*.95,a:Math.PI/2}));L.push(p({pose:15,fase:i/9,x:(i-4)*.95,z:-3,a:.5,morral:true}))}cam.position.set(0,2.3,10.2);cam.lookAt(0,.75,-1)}
+if(vista==='cerca'){(q.get('p')||'3,4,5,6').split(',').forEach((i,k)=>L.push(p({pose:+i,x:(k-1.5)*.8,a:+(q.get('a')||0),m:q.has('mm')?k+ +q.get('mm'):m,morral:i==6||i==15})));cam.position.set(.4,1.5,3.7);cam.lookAt(0,1.05,0)}
+if(vista==='ropa'){const S=[[0,0,0,0],[.012,.012,.014,1],[.02,.04,.12,1],[.16,.02,.025,1],[.42,.38,.3,1],[.03,.07,.04,1]],I=[[0,0,0,0],[.012,.012,.014,1],[.04,.06,.1,1],[.1,.13,.18,1],[.16,.11,.06,1],[.05,.05,.055,1]]
+ for(let j=0;j<6;j++)for(let i=0;i<6;i++)L.push(p({m:j,pose:[0,1,2,3,5,4][i],x:(i-2.5)*.9+(j%2)*.45,z:-j*1.6,sup:S[i],inf:I[i]}));cam.position.set(0,4.2,9.5);cam.lookAt(0,.7,-3)}
+cam.updateMatrixWorld()
+for(let k=0;k<14;k++){f.dibujar(L,L.length,lejos||q.has('medio')?0:Math.min(4,L.length),q.has('medio')?14:0,0,0,0,20);r.render(escena,cam)}
+if(!lejos&&L.length>4&&!q.has('medio')&&vista!=='ropa'){ // toda la hoja con malla completa, de a cuatro
+ r.autoClear=false;r.clear();const fondo=escena.background
+ for(let i=0;i<L.length;i+=4){const s=L.slice(i,i+4);f.dibujar(s,s.length,4,0,0,0,0,20);r.render(escena,cam);escena.background=null;piso.visible=i<0}
+}
+window.informe={...f.estado(),llamadasThree:r.info.render.calls,prog:r.info.programs.length}
+document.title='listo'
+</script>

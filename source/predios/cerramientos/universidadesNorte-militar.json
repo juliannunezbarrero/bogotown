@@ -1,0 +1,41 @@
+{
+ "predio": "Universidad Militar Nueva Granada",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 11 y Calle 100: fotos de calle de feb-2025 y esférica de nov-2025.",
+ "dentro": [
+  704.9,
+  -1130.1
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     677.6,
+     -1043.5
+    ],
+    [
+     825.2,
+     -1040.2
+    ],
+    [
+     853.2,
+     -1041.5
+    ]
+   ],
+   "nombre": "Calle 100",
+   "retiro": 0.5,
+   "color": "#a9afad",
+   "alto": 2.2,
+   "zocalo": "#a5553d",
+   "altoZocalo": 0.95
+  }
+ ],
+ "porterias": [
+  {
+   "x": 813.1,
+   "z": -1040.4,
+   "ancho": 9,
+   "color": "#1d1f20"
+  }
+ ]
+}

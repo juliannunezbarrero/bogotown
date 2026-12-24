@@ -1,0 +1,78 @@
+{
+"ancho": 19.8,
+"fondo": 21.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-603.79,
+-2319.51
+],
+"derecha": [
+0.99456,
+-0.10419
+],
+"fondo": [
+-0.10419,
+-0.99456
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 5.0,
+"y0": 5.75,
+"y1": 7.0,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 125\"><rect width=\"470\" height=\"125\" fill=\"#1f3f96\"/><g transform=\"translate(66 62) rotate(45)\"><rect x=\"-36\" y=\"-36\" width=\"72\" height=\"72\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"-32\" y=\"-32\" width=\"64\" height=\"31\" rx=\"5\" fill=\"#e31837\"/><rect x=\"-32\" y=\"2\" width=\"64\" height=\"30\" rx=\"5\" fill=\"#006491\"/><circle cx=\"0\" cy=\"-16\" r=\"8\" fill=\"#ffffff\"/><circle cx=\"-17\" cy=\"17\" r=\"8\" fill=\"#ffffff\"/><circle cx=\"17\" cy=\"17\" r=\"8\" fill=\"#ffffff\"/></g><text x=\"130\" y=\"90\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"78\" fill=\"#ffffff\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.3,
+"a1": 19.0,
+"y0": 4.7,
+"y1": 7.0,
+"p": 0.99,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 230\"><rect width=\"370\" height=\"230\" fill=\"#f2f1ee\"/><rect x=\"32\" y=\"30\" width=\"108\" height=\"54\" fill=\"#f0cf1d\"/><rect x=\"144\" y=\"30\" width=\"106\" height=\"54\" fill=\"#1c2f7c\"/><rect x=\"258\" y=\"145\" width=\"80\" height=\"54\" fill=\"#d8232f\"/><text x=\"32\" y=\"141\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#151515\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">COLOM</text><text x=\"92\" y=\"198\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#151515\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">BIKES</text><rect x=\"278\" y=\"32\" width=\"5\" height=\"102\" fill=\"#333333\"/><g fill=\"#555555\"><rect x=\"291\" y=\"36\" width=\"22\" height=\"4\"/><rect x=\"291\" y=\"52\" width=\"16\" height=\"4\"/><rect x=\"291\" y=\"68\" width=\"22\" height=\"4\"/><rect x=\"291\" y=\"84\" width=\"14\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 10.45,
+"y0": 4.7,
+"y1": 8.6,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 390\"><rect width=\"135\" height=\"390\" fill=\"#eeeae2\"/><rect width=\"135\" height=\"58\" fill=\"#253b9b\"/><path d=\"M18 48Q22 18 67 10Q113 18 117 48Z\" fill=\"#3851b5\" stroke=\"#ffffff\" stroke-width=\"3\"/><rect x=\"34\" y=\"34\" width=\"67\" height=\"6\" fill=\"#ffffff\"/><rect y=\"58\" width=\"135\" height=\"10\" fill=\"#e4b93a\"/><path d=\"M43 78H92L114 112L92 148H43L21 112Z\" fill=\"#cf2530\"/><path d=\"M52 92H83L96 112L83 134H52L39 112Z\" fill=\"#e4574f\"/><rect y=\"68\" width=\"10\" height=\"240\" fill=\"#cf2530\"/><rect x=\"125\" y=\"68\" width=\"10\" height=\"240\" fill=\"#cf2530\"/><path d=\"M67 158L88 187H79L102 214H90L117 246H76V272H59V246H18L45 214H33L56 187H47Z\" fill=\"#17764a\"/><rect y=\"290\" width=\"135\" height=\"38\" fill=\"#cf2530\"/><rect y=\"328\" width=\"135\" height=\"12\" fill=\"#e4b93a\"/><rect y=\"340\" width=\"135\" height=\"50\" fill=\"#253b9b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 13.9,
+"y0": 4.6,
+"y1": 6.2,
+"p": 0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 160\"><rect width=\"340\" height=\"160\" fill=\"#e9b83f\"/><rect width=\"340\" height=\"55\" fill=\"#f0cc62\"/><circle cx=\"265\" cy=\"45\" r=\"22\" fill=\"#f8e59b\"/><g fill=\"#d58a2c\"><rect x=\"95\" y=\"85\" width=\"150\" height=\"50\"/><path d=\"M138 85Q124 56 170 32Q216 56 202 85Z\"/><path d=\"M102 85Q98 68 116 60Q134 68 130 85ZM210 85Q206 68 224 60Q242 68 238 85Z\"/><rect x=\"168\" y=\"18\" width=\"4\" height=\"18\"/><rect x=\"65\" y=\"55\" width=\"11\" height=\"80\"/><rect x=\"264\" y=\"55\" width=\"11\" height=\"80\"/><path d=\"M62 55L70 40L79 55ZM261 55L269 40L278 55Z\"/></g><g fill=\"#a95d22\"><path d=\"M153 135V104Q170 82 187 104V135Z\"/><path d=\"M108 135V112Q117 100 126 112V135ZM214 135V112Q223 100 232 112V135Z\"/></g><path d=\"M0 135Q80 120 170 135T340 132V160H0Z\" fill=\"#c98a30\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 8.7,
+"y0": 3.05,
+"y1": 3.55,
+"p": 0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 50\"><rect width=\"320\" height=\"50\" fill=\"#a81c22\"/><text x=\"16\" y=\"36\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"32\" fill=\"#e9c9a0\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+}
+]
+}

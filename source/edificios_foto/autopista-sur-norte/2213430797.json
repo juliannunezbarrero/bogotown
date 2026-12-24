@@ -1,0 +1,69 @@
+{
+"ancho": 23.7,
+"fondo": 10.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3397.84,
+-8711.99
+],
+"derecha": [
+-0.2569,
+0.96644
+],
+"fondo": [
+0.96644,
+0.2569
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.03,
+"a1": 4.87,
+"y0": 2.53,
+"y1": 3.12,
+"p": 1.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 184 59\"><rect width=\"184\" height=\"59\" fill=\"#c6bdaa\"/><circle cx=\"36\" cy=\"30\" r=\"22\" fill=\"#5b4a8c\"/><path d=\"M25 32 Q36 46 47 32\" fill=\"none\" stroke=\"#e9e4ee\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"29\" cy=\"23\" r=\"3\" fill=\"#e9e4ee\"/><circle cx=\"43\" cy=\"23\" r=\"3\" fill=\"#e9e4ee\"/><text x=\"66\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"44\" fill=\"#5b4a8c\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Kao</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.98,
+"a1": 8.72,
+"y0": 2.48,
+"y1": 3.17,
+"p": 1.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 69\"><rect width=\"274\" height=\"69\" fill=\"#2b2628\"/><text x=\"22\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#c8323a\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">POWER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.28,
+"a1": 12.02,
+"y0": 2.48,
+"y1": 3.17,
+"p": 1.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 69\"><rect width=\"274\" height=\"69\" fill=\"#2c2d30\"/><circle cx=\"137\" cy=\"34.5\" r=\"27\" fill=\"#e2e2de\"/><circle cx=\"137\" cy=\"34.5\" r=\"22\" fill=\"#2c2d30\"/><path d=\"M123 36 Q137 18 151 36 Q137 50 123 36Z\" fill=\"#e2e2de\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.45,
+"a1": 18.65,
+"y0": 0.35,
+"y1": 1.55,
+"p": 0.01,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 120\"><rect width=\"220\" height=\"120\" fill=\"#e6e9e4\"/><rect x=\"2\" y=\"2\" width=\"216\" height=\"116\" fill=\"none\" stroke=\"#b9c2bb\" stroke-width=\"3\"/><text x=\"62\" y=\"70\" font-family=\"Arial\" font-weight=\"700\" font-size=\"56\" fill=\"#35463d\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">184</text><path d=\"M158 34 Q174 24 178 40 Q168 52 158 34Z\" fill=\"#b8463f\"/><path d=\"M62 86 H160\" stroke=\"#35463d\" stroke-width=\"4\"/><path d=\"M78 98 H144\" stroke=\"#7d8a82\" stroke-width=\"3\"/></svg>"
+}
+]
+}

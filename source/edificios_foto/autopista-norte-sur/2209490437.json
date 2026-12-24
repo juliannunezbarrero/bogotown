@@ -1,0 +1,57 @@
+{
+"ancho": 5.0,
+"fondo": 78.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-5225.83,
+-13871.23
+],
+"derecha": [
+-0.41227,
+-0.91106
+],
+"fondo": [
+-0.91106,
+0.41227
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 14.3,
+"a1": 16.9,
+"y0": 5.5,
+"y1": 6.2,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 70\"><rect width=\"260\" height=\"70\" fill=\"#454a50\"/><circle cx=\"35\" cy=\"35\" r=\"24\" fill=\"none\" stroke=\"#d5d9dc\" stroke-width=\"3\"/><path d=\"M35 11L38.5 33L55.8 47L35 39L14.2 47L31.5 33Z\" fill=\"#d5d9dc\"/><text x=\"70\" y=\"44\" font-family=\"Georgia, serif\" font-size=\"26\" fill=\"#d5d9dc\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Mercedes-Benz</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 19.0,
+"a1": 22.5,
+"y0": 3.0,
+"y1": 3.35,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 35\"><rect width=\"350\" height=\"35\" fill=\"#f0f1f0\"/><text x=\"15\" y=\"27\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"27\" fill=\"#30343a\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">FREIGHTLINER</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 25.0,
+"a1": 27.5,
+"y0": 3.0,
+"y1": 3.35,
+"p": 0.08,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 35\"><rect width=\"250\" height=\"35\" fill=\"#f0f1f0\"/><text x=\"55\" y=\"28\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"30\" fill=\"#c02038\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">FUSO</text></svg>"
+}
+]
+}

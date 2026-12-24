@@ -1,0 +1,46 @@
+{
+"ancho": 12.0,
+"fondo": 18.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-4029.2,
+-2080.5
+],
+"derecha": [
+0.80897,
+-0.58785
+],
+"fondo": [
+-0.58785,
+-0.80897
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 10.6,
+"y0": 3.0,
+"y1": 3.98,
+"p": 4.48,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 98\"><rect width=\"580\" height=\"98\" fill=\"#f1f1ee\"/><rect x=\"1.5\" y=\"1.5\" width=\"577\" height=\"95\" fill=\"none\" stroke=\"#c9c9c6\" stroke-width=\"2\"/><text x=\"70\" y=\"56\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"56\" fill=\"#303239\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">BPM</text><text x=\"258\" y=\"56\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"50\" fill=\"#3a3d44\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">Security</text><text x=\"70\" y=\"86\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"24\" fill=\"#44464c\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\">Alquiler de Vehículos Blindados</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 4.25,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.05,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><rect width=\"45\" height=\"45\" fill=\"#e4e2dc\"/><rect x=\"10\" y=\"5\" width=\"25\" height=\"27\" rx=\"2\" fill=\"none\" stroke=\"#2a2a2a\" stroke-width=\"2\"/><text x=\"22.5\" y=\"26.5\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#2a2a2a\">P</text><rect x=\"8\" y=\"36\" width=\"29\" height=\"2\" fill=\"#77756f\"/><rect x=\"12\" y=\"40\" width=\"21\" height=\"1.5\" fill=\"#77756f\"/></svg>"
+}
+]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 17.1,
+"fondo": 23.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-4943.0,
+-13513.3
+],
+"derecha": [
+0.32818,
+0.94462
+],
+"fondo": [
+0.94462,
+-0.32818
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 9.25,
+"y0": 6.28,
+"y1": 6.85,
+"p": 0.41,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 57\"><rect width=\"390\" height=\"57\" fill=\"#b02c28\"/><rect x=\"3\" y=\"3\" width=\"384\" height=\"51\" fill=\"none\" stroke=\"#8a1f1d\" stroke-width=\"2\"/><text x=\"195\" y=\"42\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"48\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f5ead8\" stroke=\"#5e1413\" stroke-width=\"1.5\" paint-order=\"stroke\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">Burgers</text><path d=\"M22 28.5H76M314 28.5H368\" stroke=\"#f5ead8\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

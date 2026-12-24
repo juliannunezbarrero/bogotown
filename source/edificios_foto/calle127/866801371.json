@@ -1,0 +1,35 @@
+{
+"ancho": 13.0,
+"fondo": 25.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-2021.0,
+-2678.7
+],
+"derecha": [
+-0.95215,
+0.30563
+],
+"fondo": [
+0.30563,
+0.95215
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 12.65,
+"y0": 3.7,
+"y1": 6.1,
+"p": -0.54,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1245 240\"><rect width=\"1245\" height=\"240\" fill=\"#d3d6d3\"/><path d=\"M0 0H789L705 240H0Z\" fill=\"#2f7f93\"/><path d=\"M789 0H820L736 240H705Z\" fill=\"#d5e04f\"/><text x=\"85\" y=\"162\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"118\" fill=\"#eef2f0\" textLength=\"515\" lengthAdjust=\"spacingAndGlyphs\">COLSERAUTO</text><text x=\"822\" y=\"121\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"50\" fill=\"#3a8ea6\" textLength=\"360\" lengthAdjust=\"spacingAndGlyphs\">Avalúo / Peritaje</text><text x=\"842\" y=\"160\" font-family=\"Verdana, Arial\" font-size=\"31\" fill=\"#3a8ea6\" textLength=\"318\" lengthAdjust=\"spacing\">www.colserauto.com</text></svg>"
+}
+]
+}

@@ -1,0 +1,106 @@
+{
+"ancho": 10.5,
+"fondo": 24.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3337.42,
+-978.4
+],
+"derecha": [
+0.8582,
+-0.51332
+],
+"fondo": [
+-0.51332,
+-0.8582
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.28,
+"a1": 8.28,
+"y0": 2.97,
+"y1": 3.65,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 68\"><rect width=\"200\" height=\"68\" fill=\"#d9d8d5\"/><rect x=\"0.75\" y=\"0.75\" width=\"198.5\" height=\"66.5\" fill=\"none\" stroke=\"#c2c0bc\" stroke-width=\"1.5\"/><g transform=\"translate(27 8) scale(0.74)\" fill=\"#9a7d5c\"><path d=\"M22 2 L31 14 L39 5 L42 18 Q47 25 58 31 Q55 38 45 38 Q38 39 36 45 Q34 55 25 68 Q29 53 26 43 Q23 34 27 27 Q22 17 22 2 Z\"/><path d=\"M19 16 Q3 24 2 41 Q2 58 21 66 Q25 58 23 49 Q21 41 14 42 Q9 44 12 50 Q5 46 8 38 Q12 32 20 34 Q22 27 19 16 Z\"/><path d=\"M36 25 L44 27 L39 30 Z\" fill=\"#d9d8d5\"/><path d=\"M25 10 L29 17 L27 21 Z\" fill=\"#d9d8d5\"/></g><text x=\"77\" y=\"44\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" fill=\"#9a7d5c\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Guzatto</text></svg>"
+},
+{
+"y0": 6.5,
+"y1": 7.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 70\"><g fill=\"#5f6163\" transform=\"translate(1 1)\"><path d=\"M22 2 L31 14 L39 5 L42 18 Q47 25 58 31 Q55 38 45 38 Q38 39 36 45 Q34 55 25 68 Q29 53 26 43 Q23 34 27 27 Q22 17 22 2 Z\"/><path d=\"M19 16 Q3 24 2 41 Q2 58 21 66 Q25 58 23 49 Q21 41 14 42 Q9 44 12 50 Q5 46 8 38 Q12 32 20 34 Q22 27 19 16 Z\"/></g><g fill=\"#96999b\"><path d=\"M22 2 L31 14 L39 5 L42 18 Q47 25 58 31 Q55 38 45 38 Q38 39 36 45 Q34 55 25 68 Q29 53 26 43 Q23 34 27 27 Q22 17 22 2 Z\"/><path d=\"M19 16 Q3 24 2 41 Q2 58 21 66 Q25 58 23 49 Q21 41 14 42 Q9 44 12 50 Q5 46 8 38 Q12 32 20 34 Q22 27 19 16 Z\"/></g><path d=\"M36 25 L44 27 L39 30 Z\" fill=\"#5f6163\"/><path d=\"M25 10 L29 17 L27 21 Z\" fill=\"#5f6163\"/></svg>",
+"perfil": [
+[
+4.4424,
+-0.58
+],
+[
+5.0376,
+-0.58
+]
+]
+},
+{
+"cara": "frente",
+"a0": 2.93,
+"a1": 3.15,
+"y0": 0.54,
+"y1": 2.36,
+"p": -1.46,
+"reemplaza": [
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 22 182\"><rect width=\"22\" height=\"182\" fill=\"#161617\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#f0f0ee\" text-anchor=\"middle\"><text x=\"11\" y=\"17\">C</text><text x=\"11\" y=\"35\">I</text><text x=\"11\" y=\"53\">G</text><text x=\"11\" y=\"71\">A</text><text x=\"11\" y=\"89\">R</text><text x=\"11\" y=\"107\">R</text><text x=\"11\" y=\"125\">E</text><text x=\"11\" y=\"143\">R</text><text x=\"11\" y=\"161\">I</text><text x=\"11\" y=\"179\">A</text></g><path d=\"M10 146.5 L13 143.8 L15 145 L11 147.3 Z\" fill=\"#f0f0ee\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.52,
+"a1": 0.99,
+"y0": 1.28,
+"y1": 1.75,
+"p": -1.43,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 47 47\"><circle cx=\"23.5\" cy=\"23.5\" r=\"23.3\" fill=\"#c93c3a\"/><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"5.5\"><text x=\"23.5\" y=\"13\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">Productos</text><text x=\"23.5\" y=\"19\">Café</text></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"30\" rx=\"4.8\" ry=\"5.5\"/><path d=\"M20 35 L21.5 25 L25 32 L29 25 L30 35\"/><path d=\"M41 26 Q34 24 34 31 Q34 37 38 35 Q41 33 41 26 Q40 34 43 35\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.08,
+"a1": 1.38,
+"y0": 1.78,
+"y1": 1.98,
+"p": -1.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 20\"><rect width=\"130\" height=\"20\" fill=\"#7e8182\"/><text x=\"24\" y=\"15.8\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#151515\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">EXPRESSO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.48,
+"a1": 2.78,
+"y0": 1.78,
+"y1": 1.98,
+"p": -1.4,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 20\"><rect width=\"130\" height=\"20\" fill=\"#7e8182\"/><text x=\"13\" y=\"15.8\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#151515\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CAPPUCCINO</text></svg>"
+}
+]
+}

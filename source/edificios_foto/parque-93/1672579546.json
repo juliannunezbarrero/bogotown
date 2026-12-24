@@ -1,0 +1,45 @@
+{
+"ancho": 18.0,
+"fondo": 35.0,
+"pisos": 4,
+"marco": {
+"origen": [
+841.1,
+-236.41
+],
+"derecha": [
+1.0,
+0.00292
+],
+"fondo": [
+0.00292,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 2.3,
+"y0": 2.4,
+"y1": 2.75,
+"p": 0.94,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 35\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\"><text x=\"7\" y=\"29\" fill=\"#5e382a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">VILLA CHICO</text><text x=\"5\" y=\"27.5\" fill=\"#2a1d18\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">VILLA CHICO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.55,
+"a1": 3.35,
+"y0": 2.05,
+"y1": 2.4,
+"p": 1.19,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 35\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"35\"><text x=\"5\" y=\"31.5\" fill=\"#5e382a\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">9-56</text><text x=\"3\" y=\"30\" fill=\"#2a1d18\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">9-56</text></g></svg>"
+}
+]
+}

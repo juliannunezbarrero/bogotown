@@ -1,0 +1,93 @@
+{
+"ancho": 18.9,
+"fondo": 9.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-808.0,
+6096.3
+],
+"derecha": [
+-0.8647,
+-0.50229
+],
+"fondo": [
+-0.50229,
+0.8647
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.3,
+"y0": 3.08,
+"y1": 4.35,
+"p": 0.28,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 127\"><rect width=\"310\" height=\"127\" fill=\"#1d1f20\"/><path d=\"M0 98H310V127H0Z\" fill=\"#292c2d\"/><text x=\"12\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"58\" fill=\"#ffffff\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">COPISOL</text><text x=\"112\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#e4e9e6\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">PUBLICIDAD</text><g transform=\"translate(277 42)\"><path d=\"M0 0L-24 -8L-8 -28L4 -22Z\" fill=\"#f3c51f\"/><path d=\"M0 0L4 -22L24 -20L24 -2Z\" fill=\"#6cc52b\"/><path d=\"M0 0L24 -2L20 22L4 26Z\" fill=\"#2a8fd0\"/><path d=\"M0 0L4 26L-18 22L-24 -8Z\" fill=\"#e2483a\"/><circle r=\"6\" fill=\"#ffffff\"/></g><g fill=\"#aeb5b2\"><rect x=\"14\" y=\"106\" width=\"80\" height=\"4\"/><rect x=\"14\" y=\"115\" width=\"64\" height=\"4\"/><rect x=\"112\" y=\"106\" width=\"84\" height=\"4\"/><rect x=\"112\" y=\"115\" width=\"70\" height=\"4\"/><rect x=\"214\" y=\"106\" width=\"80\" height=\"4\"/><rect x=\"214\" y=\"115\" width=\"58\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.95,
+"a1": 15.05,
+"y0": 3.78,
+"y1": 4.52,
+"p": 0.03,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 74\"><rect width=\"210\" height=\"74\" fill=\"#6cc52b\"/><path d=\"M0 60Q100 48 210 62V74H0Z\" fill=\"#58ad20\"/><text x=\"10\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#3c7f16\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">COPISOL</text><text x=\"8\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">COPISOL</text><g transform=\"translate(184 34)\"><path d=\"M0 0L-18 -6L-6 -21L3 -16Z\" fill=\"#f6d02a\"/><path d=\"M0 0L3 -16L18 -15L18 -1Z\" fill=\"#ef7d22\"/><path d=\"M0 0L18 -1L15 17L3 20Z\" fill=\"#2a8fd0\"/><path d=\"M0 0L3 20L-14 17L-18 -6Z\" fill=\"#d93b35\"/><circle r=\"4.5\" fill=\"#ffffff\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.05,
+"a1": 13.55,
+"y0": 0.37,
+"y1": 3.36,
+"p": 0.28,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 299\"><rect width=\"50\" height=\"299\" fill=\"#e9e7df\"/><rect x=\"1.5\" y=\"1.5\" width=\"47\" height=\"296\" fill=\"none\" stroke=\"#c4c2ba\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#1b1b1b\" text-anchor=\"middle\"><text x=\"25\" y=\"39\">P</text><text x=\"25\" y=\"80\">L</text><text x=\"25\" y=\"121\">O</text><text x=\"25\" y=\"162\">T</text><text x=\"25\" y=\"203\">T</text><text x=\"25\" y=\"244\">E</text><text x=\"25\" y=\"285\">R</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.14,
+"a1": 15.54,
+"y0": 0.75,
+"y1": 3.31,
+"p": 0.33,
+"reemplaza": [
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 256\"><rect width=\"40\" height=\"256\" fill=\"#e9e7df\"/><rect x=\"1.5\" y=\"1.5\" width=\"37\" height=\"253\" fill=\"none\" stroke=\"#c4c2ba\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#1b1b1b\" text-anchor=\"middle\"><text x=\"20\" y=\"38\">P</text><text x=\"20\" y=\"79\">L</text><text x=\"20\" y=\"120\">A</text><text x=\"20\" y=\"161\">N</text><text x=\"20\" y=\"202\">O</text><text x=\"20\" y=\"243\">S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 8.0,
+"y0": 0.55,
+"y1": 1.25,
+"p": -0.03,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 70\"><rect width=\"205\" height=\"70\" fill=\"#358d3f\"/><rect y=\"54\" width=\"205\" height=\"16\" fill=\"#27702f\"/><text x=\"102.5\" y=\"40\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">CORTE LASER</text></svg>"
+}
+]
+}

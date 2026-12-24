@@ -1,0 +1,100 @@
+{
+ "predio": "Uniminuto, sede principal",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 73A y Diagonal 81C: fotos de calle de mar-2025.",
+ "dentro": [
+  -4698.8,
+  -225.4
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4732.3,
+     -246.8
+    ],
+    [
+     -4696.3,
+     -269.6
+    ],
+    [
+     -4651.6,
+     -297.4
+    ]
+   ],
+   "nombre": "Diagonal 81C",
+   "retiro": 0.6,
+   "color": "#dcdedb",
+   "alto": 2,
+   "zocalo": "#6b665e",
+   "altoZocalo": 0.6,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4732.9,
+     -231.6
+    ],
+    [
+     -4741.0,
+     -226.5
+    ],
+    [
+     -4744.4,
+     -222.4
+    ],
+    [
+     -4743.3,
+     -210.5
+    ]
+   ],
+   "nombre": "Carrera 73A",
+   "retiro": 0.5,
+   "color": "#dcdedb",
+   "alto": 2,
+   "zocalo": "#6b665e",
+   "altoZocalo": 0.6,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4705.4,
+     -209.3
+    ],
+    [
+     -4678.1,
+     -208.7
+    ]
+   ],
+   "nombre": "calle interior",
+   "retiro": 1.4,
+   "color": "#dcdedb",
+   "alto": 2,
+   "zocalo": "#6b665e",
+   "altoZocalo": 0.6,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4690.5,
+   "z": -273.2,
+   "ancho": 5,
+   "color": "#dcdedb",
+   "hojas": "batientes",
+   "colorPilar": "#ecebe7"
+  },
+  {
+   "x": -4734.5,
+   "z": -230.6,
+   "ancho": 3,
+   "color": "#dcdedb",
+   "hojas": "batientes",
+   "colorPilar": "#ecebe7"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 16.0,
+"fondo": 22.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-89.69,
+812.4
+],
+"derecha": [
+0.99976,
+-0.02173
+],
+"fondo": [
+-0.02173,
+-0.99976
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.85,
+"a1": 12.65,
+"y0": 4.8,
+"y1": 5.95,
+"p": 1.19,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 115\"><rect width=\"180\" height=\"115\" fill=\"#2b2c30\"/><path d=\"M52 27H128\" stroke=\"#a08a68\" stroke-width=\"3\" fill=\"none\"/><text x=\"90\" y=\"84\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"58\" text-anchor=\"middle\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a08a68\">Tre's</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.5,
+"a1": 15.8,
+"y0": 4.6,
+"y1": 6.2,
+"p": 1.19,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 160\"><rect width=\"130\" height=\"160\" fill=\"#34363c\"/><g fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M68 14C73 24 86 27 85 38C96 41 99 50 93 57C103 61 104 72 97 77H33C26 72 27 61 37 57C31 49 35 41 46 39C45 28 62 27 68 14Z\"/><path d=\"M46 39C57 45 72 43 85 38M37 57C54 64 77 63 93 57\"/><path d=\"M33 77L65 147L97 77\"/><path d=\"M36 83L44 98L51 84L59 102L66 84L74 100L81 84L87 97L94 83\"/><path d=\"M52 118L70 135M78 118L60 135\"/></g></svg>"
+}
+]
+}

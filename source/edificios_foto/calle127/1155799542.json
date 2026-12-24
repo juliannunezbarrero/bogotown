@@ -1,0 +1,82 @@
+{
+"ancho": 18.0,
+"fondo": 21.3,
+"pisos": 12,
+"marco": {
+"origen": [
+-526.36,
+-3066.06
+],
+"derecha": [
+-0.92913,
+0.36976
+],
+"fondo": [
+0.36976,
+0.92913
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 12.75,
+"y0": 5.45,
+"y1": 6.75,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 130\"><path d=\"M2 65L48 16H94L54 65L94 114H48Z\" fill=\"#f0f0ec\"/><path d=\"M48 16V44M48 86V114M25 40L54 65L25 90M25 40L48 44L70 45M25 90L48 86L70 85\" fill=\"none\" stroke=\"#4b4b50\" stroke-width=\"3\"/><text x=\"90\" y=\"93\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#f0f0ec\" textLength=\"396\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 17.55,
+"y0": 5.45,
+"y1": 6.75,
+"p": -0.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 130\"><text x=\"6\" y=\"94\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#e4e4e0\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\">Clínica 127</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 12.95,
+"y0": 40.55,
+"y1": 41.85,
+"p": -0.09,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 130\"><path d=\"M2 65L44 20H84L48 65L84 110H44Z\" fill=\"#f5c52c\"/><path d=\"M44 20V46M44 84V110M23 42L48 65L23 88M23 42L44 46L63 47M23 88L44 84L63 83\" fill=\"none\" stroke=\"#3c4c62\" stroke-width=\"3\"/><text x=\"80\" y=\"91\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"64\" fill=\"#ffffff\" textLength=\"351\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.45,
+"a1": 17.45,
+"y0": 40.55,
+"y1": 41.85,
+"p": -0.09,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 130\"><text x=\"6\" y=\"92\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\" fill=\"#ffffff\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\">Clínica 127</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.52,
+"a1": 7.13,
+"y0": 2.3,
+"y1": 3.25,
+"p": -0.02,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 61 95\"><rect width=\"61\" height=\"95\" fill=\"#55565a\"/><rect y=\"72\" width=\"61\" height=\"23\" fill=\"#1d1d1f\"/><rect x=\"13\" y=\"18\" width=\"35\" height=\"40\" rx=\"4\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"2\"/><text x=\"30.5\" y=\"50\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#f2f2f2\">P</text><text x=\"4\" y=\"87\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#d9c93a\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Parqueadero</text></svg>"
+}
+]
+}

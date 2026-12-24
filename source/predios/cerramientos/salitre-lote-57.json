@@ -1,0 +1,58 @@
+{
+ "predio": "Lotes de la Calle 24A con Carrera 57",
+ "fuente": "Lindero 677556348 de OpenStreetMap (ODbL); postes y alambre en fotos de calle de La Esperanza (mar-2025). El lote grande sobre la 26 tiene cerca según OSM 1011581904; el tipo no se vio en foto y se supone malla",
+ "dentro": [
+  -2810,
+  5870
+ ],
+ "tramos": [
+  {
+   "tipo": "postes-puas",
+   "puntos": [
+    [
+     -2882,
+     5893.5
+    ],
+    [
+     -2806,
+     5933
+    ],
+    [
+     -2757,
+     5852
+    ]
+   ]
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "alto": 2.2,
+   "dentro": [
+    -2770,
+    5690
+   ],
+   "puntos": [
+    [
+     -2800.8,
+     5568.6
+    ],
+    [
+     -2637,
+     5661.6
+    ],
+    [
+     -2724.2,
+     5813
+    ],
+    [
+     -2888,
+     5720
+    ],
+    [
+     -2800.8,
+     5568.6
+    ]
+   ]
+  }
+ ],
+ "porterias": []
+}

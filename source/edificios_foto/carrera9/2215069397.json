@@ -1,0 +1,46 @@
+{
+"ancho": 12.0,
+"fondo": 3.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-2430.06,
+-10019.02
+],
+"derecha": [
+0.4371,
+0.89941
+],
+"fondo": [
+0.89941,
+-0.4371
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.17,
+"a1": 3.08,
+"y0": 2.9,
+"y1": 3.78,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 191 88\"><rect width=\"191\" height=\"88\" fill=\"#e6e08e\"/><path d=\"M0 60Q50 44 100 58T191 50V88H0Z\" fill=\"#f1eec4\"/><rect y=\"76\" width=\"191\" height=\"12\" fill=\"#cfd9a0\"/><text x=\"8\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#4f7a4a\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO AUTOMOTRIZ</text><g fill=\"#f7f6e6\" stroke=\"#66705a\" stroke-width=\"1.5\"><path d=\"M12 60V50L22 47L30 37H50L59 47L68 50V60Z\"/><path d=\"M118 60V34H158L168 46L178 49V60Z\"/></g><g fill=\"#7d9299\"><path d=\"M26 47L32 40H39V47ZM42 40H49L54 47H42Z\"/><path d=\"M123 38H136V46H123ZM140 38H156L162 46H140Z\"/></g><g fill=\"#3c4238\"><circle cx=\"25\" cy=\"61\" r=\"5.5\"/><circle cx=\"56\" cy=\"61\" r=\"5.5\"/><circle cx=\"131\" cy=\"61\" r=\"5.5\"/><circle cx=\"165\" cy=\"61\" r=\"5.5\"/></g><g fill=\"#d9dccb\"><circle cx=\"25\" cy=\"61\" r=\"2.2\"/><circle cx=\"56\" cy=\"61\" r=\"2.2\"/><circle cx=\"131\" cy=\"61\" r=\"2.2\"/><circle cx=\"165\" cy=\"61\" r=\"2.2\"/></g><path d=\"M95 29L82 49H92L87 66L104 43H94L101 29Z\" fill=\"#e3b51f\" stroke=\"#7a8a3a\" stroke-width=\"1\"/><path d=\"M10 82H181\" stroke=\"#6f8d5e\" stroke-width=\"3\" stroke-dasharray=\"14 4 22 4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.14,
+"a1": 4.95,
+"y0": 2.9,
+"y1": 3.82,
+"p": -0.05,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 181 92\"><rect width=\"181\" height=\"92\" fill=\"#e2a05f\"/><rect y=\"47\" width=\"181\" height=\"45\" fill=\"#e6d3ae\"/><text x=\"6\" y=\"25\" font-family=\"Impact, Arial Black\" font-size=\"25\" fill=\"#b02a1c\" stroke=\"#7c1c12\" stroke-width=\"0.5\" textLength=\"169\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICIDAD</text><text x=\"14\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#c23a20\" textLength=\"153\" lengthAdjust=\"spacingAndGlyphs\">AUTOMOTRIZ</text><text x=\"12\" y=\"61\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#26283a\" textLength=\"157\" lengthAdjust=\"spacingAndGlyphs\">MOJICA FUENTES</text><rect x=\"26\" y=\"64\" width=\"129\" height=\"11\" fill=\"#26283a\"/><text x=\"32\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#f3ead2\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">CEL: 313-8534757</text><rect y=\"77\" width=\"181\" height=\"15\" fill=\"#ece6d6\"/><g stroke=\"#26324f\" stroke-width=\"1\"><rect x=\"7\" y=\"80\" width=\"24\" height=\"9\" fill=\"#d8b437\"/><ellipse cx=\"52\" cy=\"84.5\" rx=\"13\" ry=\"4.8\" fill=\"#2b4f96\"/><rect x=\"75\" y=\"80\" width=\"26\" height=\"9\" fill=\"#3a6db0\"/><circle cx=\"121\" cy=\"84.5\" r=\"5\" fill=\"#f5f5f0\"/><rect x=\"142\" y=\"80\" width=\"30\" height=\"9\" fill=\"#b5402c\"/></g><path d=\"M44 84.5H60M80 84.5H96M117 84.5H125M147 84.5H167\" stroke=\"#f5f5f0\" stroke-width=\"1.5\"/><path d=\"M117 84.5H125\" stroke=\"#26324f\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

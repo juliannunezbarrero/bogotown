@@ -1,0 +1,110 @@
+{
+ "predio": "Colegio Pureza de María",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 7: fotos de calle de feb-2025.",
+ "dentro": [
+  434.0,
+  -5835.5
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     334.3,
+     -5835.7
+    ],
+    [
+     366.3,
+     -5759.2
+    ],
+    [
+     374.3,
+     -5736.8
+    ]
+   ],
+   "nombre": "Carrera 7",
+   "color": "#2e2c31",
+   "alto": 2.3
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     334.3,
+     -5835.7
+    ],
+    [
+     318.6,
+     -5890.9
+    ],
+    [
+     309.0,
+     -5961.5
+    ]
+   ],
+   "nombre": "Carrera 7, costado de la cancha",
+   "color": "#33383a",
+   "colorPoste": "#33383a",
+   "alto": 2.8
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     309.0,
+     -5961.5
+    ],
+    [
+     451.4,
+     -5953.2
+    ],
+    [
+     493.2,
+     -5955.1
+    ],
+    [
+     533.0,
+     -5931.8
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     374.3,
+     -5736.8
+    ],
+    [
+     435.0,
+     -5729.8
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#26282a",
+   "zocalo": "#a89a80",
+   "altoZocalo": 1,
+   "alto": 2.4
+  }
+ ],
+ "porterias": [
+  {
+   "x": 333.7,
+   "z": -5837.8,
+   "ancho": 9,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#a35a40"
+  },
+  {
+   "x": 370.4,
+   "z": -5747.7,
+   "ancho": 5,
+   "color": "#26282a",
+   "colorPilar": "#a35a40"
+  }
+ ]
+}

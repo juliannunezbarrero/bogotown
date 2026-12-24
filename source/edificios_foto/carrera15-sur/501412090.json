@@ -1,0 +1,45 @@
+{
+"ancho": 22.5,
+"fondo": 11.3,
+"pisos": 5,
+"marco": {
+"origen": [
+54.05,
+1836.53
+],
+"derecha": [
+0.08155,
+-0.99667
+],
+"fondo": [
+-0.99667,
+-0.08155
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 14.6,
+"y0": 4.13,
+"y1": 4.9,
+"p": 0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 77\"><rect width=\"680\" height=\"77\" fill=\"#e6e7e7\"/><text x=\"16\" y=\"60\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"62\" fill=\"#222426\" textLength=\"648\" lengthAdjust=\"spacingAndGlyphs\">PISCINAS Y EQUIPOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.35,
+"a1": 14.65,
+"y0": 13.4,
+"y1": 14.7,
+"p": 0.13,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 130\"><rect width=\"330\" height=\"130\" fill=\"#d3c8cf\"/><path d=\"M0 0H42L26 130H0Z\" fill=\"#6f8fc0\"/><path d=\"M42 0H50L34 130H26Z\" fill=\"#f1edf0\"/><text x=\"62\" y=\"58\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#a02c3c\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">SE</text><text x=\"54\" y=\"112\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#a02c3c\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text></svg>"
+}
+]
+}

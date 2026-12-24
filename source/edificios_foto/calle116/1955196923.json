@@ -1,0 +1,150 @@
+{
+"ancho": 8.6,
+"fondo": 23.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3795.15,
+-948.39
+],
+"derecha": [
+0.99973,
+0.02325
+],
+"fondo": [
+0.02325,
+-0.99973
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.7,
+"y0": 8.2,
+"y1": 8.65,
+"p": 0.55,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 45\"><rect width=\"350\" height=\"45\" fill=\"#1f5a3c\"/><rect x=\"1.5\" y=\"1.5\" width=\"347\" height=\"42\" fill=\"none\" stroke=\"#17452e\" stroke-width=\"3\"/><text x=\"175\" y=\"33\" font-family=\"Verdana, Arial\" font-size=\"32\" fill=\"#e8f0ea\" text-anchor=\"middle\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">#yoentrenocontigo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.45,
+"y0": 5.05,
+"y1": 7.05,
+"p": -0.14,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 200\"><rect width=\"325\" height=\"200\" fill=\"#1c1d1f\"/><text x=\"38\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#7cc62f\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">PILATES &amp; WORKOUT</text><text x=\"38\" y=\"39\" font-family=\"Arial\" font-size=\"9\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">ENTRENAMIENTO CON RESULTADOS</text><path d=\"M250 12H288L280 38H242V24H254V30H272L276 20H250Z\" fill=\"#ffffff\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"162\" y=\"67\" font-size=\"27\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">EL MEJOR MÉTODO DE</text><text x=\"162\" y=\"94\" font-size=\"27\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">ENTRENAMIENTO EN</text><text x=\"162\" y=\"121\" font-size=\"27\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">45 MINUTOS</text></g><g fill=\"#ffffff\"><path d=\"M48 130h12l-4 10h-5zM48 146h12l-4 10h-5zM48 162h12l-4 10h-5z\"/><g font-family=\"Arial\" font-size=\"14\"><text x=\"68\" y=\"140\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Resultados garantizados</text><text x=\"68\" y=\"156\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">Somos la diferencia.</text><text x=\"68\" y=\"172\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Agenda tu clase de prueba.</text></g></g><path d=\"M0 200V178L22 200ZM325 200V170L295 200Z\" fill=\"#7cc62f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.6,
+"y0": 4.35,
+"y1": 4.85,
+"p": -0.03,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 50\"><rect width=\"300\" height=\"50\" fill=\"#b9c8c0\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#4fa52a\" stroke=\"#e6f0e4\" stroke-width=\"0.8\"><text x=\"12\" y=\"23\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PILATES &amp;</text><text x=\"12\" y=\"46\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">WORKOUT</text></g><path d=\"M235 8H288L277 42H224V24H241V32H265L271 18H235Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 2.55,
+"a1": 5.55,
+"y0": 4.95,
+"y1": 7.05,
+"p": 8.47,
+"reemplaza": [
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 210\"><rect width=\"300\" height=\"210\" fill=\"#1c1d1f\"/><path d=\"M0 0H34L0 40ZM300 95V108L215 118Z\" fill=\"#7cc62f\"/><path d=\"M24 210L28 125L16 90L30 66H66L88 78L122 72V82L86 92L70 86L68 125L74 210Z\" fill=\"#e9ebe8\"/><path d=\"M66 68L90 78L122 71V80L88 90L66 82ZM28 68L12 92L26 116L32 108L23 92L34 78Z\" fill=\"#b98b6c\"/><ellipse cx=\"48\" cy=\"45\" rx=\"13\" ry=\"17\" fill=\"#b98b6c\"/><path d=\"M35 43Q35 25 48 26Q61 25 61 43L56 35H40Z\" fill=\"#d8d8d4\"/><text x=\"82\" y=\"30\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#7cc62f\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">PILATES &amp; WORKOUT</text><path d=\"M260 12H292L285 36H253V23H264V29H278L281 19H260Z\" fill=\"#ffffff\"/><g fill=\"#ffffff\" font-family=\"Arial\"><text x=\"82\" y=\"43\" font-size=\"10\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">ENTRENAMIENTO CON RESULTADOS</text><text x=\"128\" y=\"74\" font-size=\"14\" font-weight=\"bold\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">Somos la diferencia.</text><text x=\"128\" y=\"94\" font-size=\"13\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Entrenamientos 100% personalizados</text></g><rect x=\"90\" y=\"122\" width=\"200\" height=\"25\" fill=\"#e4e6e2\"/><text x=\"190\" y=\"140\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#1c1d1f\" text-anchor=\"middle\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">MÁS DE 12 AÑOS DE EXPERIENCIA</text><path d=\"M80 170H92L104 184L92 198H80L92 184ZM100 170H112L124 184L112 198H100L112 184Z\" fill=\"#7cc62f\"/><text x=\"132\" y=\"191\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">#YoEntrenoContigo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 3.5,
+"y0": 3.15,
+"y1": 4.05,
+"p": 0.09,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 90\"><rect width=\"300\" height=\"90\" fill=\"#262450\"/><text x=\"24\" y=\"64\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#f2f0f4\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Ta-Da</text><path d=\"M181 19L188 17L184 43H180ZM194 21L201 24L189 46L185 44Z\" fill=\"#f2f0f4\"/><circle cx=\"181\" cy=\"54\" r=\"4\" fill=\"#f2f0f4\"/><path d=\"M222 90L226 38L238 24V8H250V24L262 38L266 90Z\" fill=\"#e0a936\"/><path d=\"M226 48H263L265 74H223Z\" fill=\"#7a55a8\"/><path d=\"M236 5H252V13H236Z\" fill=\"#f2f0f4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.22,
+"a1": 5.73,
+"y0": 3.35,
+"y1": 4.0,
+"p": 0.36,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 151 65\"><rect width=\"151\" height=\"65\" fill=\"#e2e5e1\"/><text x=\"75.5\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#1a1a1a\" text-anchor=\"middle\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">TOSTAO'</text><text x=\"75.5\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#1a1a1a\" text-anchor=\"middle\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ &amp; PAN</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.67,
+"a1": 4.28,
+"y0": 3.35,
+"y1": 4.0,
+"p": 7.99,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 161 65\"><rect width=\"161\" height=\"65\" fill=\"#e2e5e1\"/><text x=\"80.5\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#1a1a1a\" text-anchor=\"middle\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">TOSTAO'</text><text x=\"80.5\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#1a1a1a\" text-anchor=\"middle\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ &amp; PAN</text></svg>"
+},
+{
+"cara": "der",
+"a0": 9.2,
+"a1": 14.3,
+"y0": 7.05,
+"y1": 7.9,
+"p": 8.45,
+"reemplaza": [
+21,
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 85\"><rect width=\"510\" height=\"85\" fill=\"#173b2a\"/><text x=\"20\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#56b848\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">PILATES &amp; WORKOUT</text><text x=\"20\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">ENTRENAMIENTO CON RESULTADOS</text><path d=\"M437 17H496L482 67H423V41H443V53H467L474 31H437Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 15.1,
+"a1": 20.2,
+"y0": 7.0,
+"y1": 7.95,
+"p": 8.45,
+"reemplaza": [
+24,
+25
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 95\"><rect width=\"510\" height=\"95\" fill=\"#a6b82e\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#1d2413\" text-anchor=\"middle\"><text x=\"255\" y=\"43\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">ACADEMIA</text><text x=\"255\" y=\"83\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\">PROFESIONAL</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 19.8,
+"a1": 23.0,
+"y0": 3.0,
+"y1": 3.8,
+"p": 8.47,
+"reemplaza": [
+26
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 80\"><rect width=\"320\" height=\"80\" fill=\"#1c1d1f\"/><text x=\"160\" y=\"60\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-size=\"66\" fill=\"#c9a24a\" text-anchor=\"middle\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Duo</text></svg>"
+}
+]
+}

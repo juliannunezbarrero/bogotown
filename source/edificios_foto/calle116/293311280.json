@@ -1,0 +1,46 @@
+{
+"ancho": 20.0,
+"fondo": 35.9,
+"pisos": 6,
+"marco": {
+"origen": [
+-1803.37,
+-1959.12
+],
+"derecha": [
+0.94792,
+-0.3185
+],
+"fondo": [
+-0.3185,
+-0.94792
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 10.3,
+"y0": 3.0,
+"y1": 3.64,
+"p": -1.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 64\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><g fill=\"#5e463b\"><text x=\"4\" y=\"24\" font-size=\"27\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"64\" y=\"62\" font-size=\"42\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">RIO PRADO</text></g><g fill=\"#1f1b19\"><text x=\"2\" y=\"22\" font-size=\"27\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"62\" y=\"60\" font-size=\"42\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">RIO PRADO</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 6.3,
+"y0": 1.4,
+"y1": 2.05,
+"p": 1.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 65\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"35\"><g fill=\"#5e463b\"><text x=\"4\" y=\"29\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">AV 116</text><text x=\"74\" y=\"63\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">48-53</text></g><g fill=\"#1c1a19\"><text x=\"2\" y=\"27\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">AV 116</text><text x=\"72\" y=\"61\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">48-53</text></g></g></svg>"
+}
+]
+}

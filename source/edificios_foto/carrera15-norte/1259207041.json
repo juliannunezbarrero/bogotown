@@ -1,0 +1,47 @@
+{
+"ancho": 18.1,
+"fondo": 23.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-85.83,
+-2554.67
+],
+"derecha": [
+0.41129,
+0.91151
+],
+"fondo": [
+0.91151,
+-0.41129
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.7,
+"a1": 17.9,
+"y0": 2.95,
+"y1": 4.1,
+"p": -0.29,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 115\"><rect width=\"1020\" height=\"115\" fill=\"#f5c933\"/><path fill=\"#c4202f\" d=\"M-30 115L15 0H51L6 115ZM42 115L87 0H123L78 115ZM114 115L159 0H195L150 115ZM186 115L231 0H267L222 115ZM730 115L775 0H811L766 115ZM802 115L847 0H883L838 115ZM874 115L919 0H955L910 115ZM946 115L991 0H1027L982 115Z\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"76\" stroke-linejoin=\"round\"><g fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"11\"><text x=\"285\" y=\"68\" font-weight=\"bold\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"565\" y=\"68\" font-weight=\"bold\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g><text x=\"285\" y=\"68\" font-weight=\"bold\" fill=\"#c0143c\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"565\" y=\"68\" font-weight=\"bold\" fill=\"#2a2560\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g><text x=\"300\" y=\"106\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"19\" font-weight=\"bold\" fill=\"#8a1530\" textLength=\"390\" lengthAdjust=\"spacing\">MINIMARKET DROGUERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 7.3,
+"y0": 3.2,
+"y1": 3.85,
+"p": 0.33,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 65\"><rect width=\"135\" height=\"65\" fill=\"#a9a297\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#35302c\" text-anchor=\"middle\"><text x=\"67.5\" y=\"20\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"67.5\" y=\"39\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">ANA</text><text x=\"67.5\" y=\"58\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">CAROLINA</text></g></svg>"
+}
+]
+}

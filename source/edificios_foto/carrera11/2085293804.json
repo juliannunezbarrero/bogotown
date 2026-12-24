@@ -1,0 +1,120 @@
+{
+"ancho": 51.3,
+"fondo": 23.5,
+"pisos": 11,
+"marco": {
+"origen": [
+509.8,
+1390.5
+],
+"derecha": [
+0.12766,
+-0.99182
+],
+"fondo": [
+-0.99182,
+-0.12766
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 7.9,
+"y0": 3.5,
+"y1": 4.45,
+"p": 1.74,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 95\"><rect width=\"370\" height=\"95\" fill=\"#c29a18\"/><g fill=\"none\" stroke=\"#1a1fd0\" stroke-width=\"14\"><path d=\"M27 28V88\"/><circle cx=\"45\" cy=\"48\" r=\"18\"/><path d=\"M82 28V70\"/><path d=\"M109 6V48\"/><circle cx=\"127\" cy=\"48\" r=\"18\"/><circle cx=\"181\" cy=\"48\" r=\"18\"/><path d=\"M199 28V70\"/><path d=\"M222 70V46a16 16 0 0 1 32 0V70\"/><path d=\"M277 6V70M308 28L283 49L310 70\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 17.3,
+"y0": 3.5,
+"y1": 4.45,
+"p": 1.74,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 95\"><rect width=\"430\" height=\"95\" fill=\"#c29a18\"/><g transform=\"translate(45 0)\" fill=\"none\" stroke=\"#1a1fd0\" stroke-width=\"14\"><path d=\"M27 28V88\"/><circle cx=\"45\" cy=\"48\" r=\"18\"/><path d=\"M82 28V70\"/><path d=\"M109 6V48\"/><circle cx=\"127\" cy=\"48\" r=\"18\"/><circle cx=\"181\" cy=\"48\" r=\"18\"/><path d=\"M199 28V70\"/><path d=\"M222 70V46a16 16 0 0 1 32 0V70\"/><path d=\"M277 6V70M308 28L283 49L310 70\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 6.6,
+"y0": 1.1,
+"y1": 2.95,
+"p": 1.72,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 185\"><rect width=\"240\" height=\"185\" fill=\"#4d4a35\"/><g font-family=\"Arial\" fill=\"#f0d43a\"><text x=\"50\" y=\"38\" font-size=\"38\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Cuenta</text><text x=\"50\" y=\"76\" font-size=\"38\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Pibank</text></g><rect x=\"8\" y=\"90\" width=\"224\" height=\"74\" rx=\"37\" fill=\"#f2e03c\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#1c1c1c\"><text x=\"28\" y=\"145\" font-size=\"50\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">10%</text><text x=\"144\" y=\"145\" font-size=\"34\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">E.A.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.1,
+"a1": 26.0,
+"y0": 3.75,
+"y1": 4.45,
+"p": 2.22,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 70\"><rect width=\"190\" height=\"70\" fill=\"#353c42\"/><text x=\"12\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#e8e8e8\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">79 35</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.56,
+"a1": 35.86,
+"y0": 3.65,
+"y1": 4.35,
+"p": 1.71,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 70\"><rect width=\"230\" height=\"70\" fill=\"#1d2023\"/><rect width=\"65\" height=\"70\" fill=\"#d8262f\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"><path d=\"M13 23V37a9 9 0 0 0 18 0V23\"/><path d=\"M37 35H54A9 11 0 1 0 51 44\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#fff\"><text x=\"75\" y=\"31\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Universidad</text><text x=\"75\" y=\"58\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">Europea</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 39.06,
+"a1": 41.36,
+"y0": 3.65,
+"y1": 4.35,
+"p": 1.71,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 70\"><rect width=\"230\" height=\"70\" fill=\"#1d2023\"/><rect width=\"65\" height=\"70\" fill=\"#d8262f\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"><path d=\"M13 23V37a9 9 0 0 0 18 0V23\"/><path d=\"M37 35H54A9 11 0 1 0 51 44\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#fff\"><text x=\"75\" y=\"31\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Universidad</text><text x=\"75\" y=\"58\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">Europea</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 38.96,
+"a1": 40.26,
+"y0": 0.5,
+"y1": 2.8,
+"p": 1.71,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 230\"><rect width=\"130\" height=\"230\" fill=\"#b3222b\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#fff\"><text x=\"14\" y=\"62\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Universidad</text><text x=\"14\" y=\"83\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Europea</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 9.2,
+"y0": 34.0,
+"y1": 35.6,
+"p": -0.03,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 160\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"142\" fill=\"#3b3a3a\"><text x=\"12\" y=\"122\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\">HubSp</text><text x=\"552\" y=\"122\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">t</text></g><g fill=\"none\" stroke=\"#ff7a59\"><circle cx=\"501\" cy=\"87\" r=\"29\" stroke-width=\"17\"/><path d=\"M505 54V26M476 66L434 32M480 109L462 127\" stroke-width=\"10\"/></g><g fill=\"#ff7a59\"><circle cx=\"505\" cy=\"20\" r=\"13\"/><circle cx=\"433\" cy=\"31\" r=\"13\"/><circle cx=\"460\" cy=\"129\" r=\"10\"/></g></svg>"
+}
+]
+}

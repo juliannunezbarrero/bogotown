@@ -1,0 +1,67 @@
+{
+"ancho": 18.6,
+"fondo": 29.0,
+"pisos": 9,
+"marco": {
+"origen": [
+459.4,
+1805.3
+],
+"derecha": [
+0.12742,
+-0.99185
+],
+"fondo": [
+-0.99185,
+-0.12742
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.48,
+"a1": 10.68,
+"y0": 1.5,
+"y1": 1.75,
+"p": -1.42,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 25\"><text x=\"60\" y=\"18\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#e8e8e4\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">TOSTADORES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.27,
+"a1": 14.46,
+"y0": 1.5,
+"y1": 1.75,
+"p": -1.42,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 119 25\"><text x=\"59.5\" y=\"18\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#e8e8e4\" textLength=\"111\" lengthAdjust=\"spacingAndGlyphs\">TOSTADORES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.68,
+"a1": 3.4,
+"y0": 3.35,
+"y1": 3.85,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 50\"><rect width=\"72\" height=\"50\" fill=\"#e6eaee\"/><rect x=\"1.2\" y=\"1.2\" width=\"69.6\" height=\"47.6\" fill=\"none\" stroke=\"#27405f\" stroke-width=\"0.8\"/><text x=\"36\" y=\"12.5\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#27405f\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"36\" y=\"23.5\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#27405f\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">PRIVADO</text><circle cx=\"17\" cy=\"36.5\" r=\"9\" fill=\"#ffffff\" stroke=\"#c8323a\" stroke-width=\"2.2\"/><text x=\"17\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12.5\" fill=\"#1d2b40\">P</text><path d=\"M10.8 30.3L23.2 42.7\" stroke=\"#c8323a\" stroke-width=\"2\"/><path d=\"M37 33H60M33 41H65\" stroke=\"#3f6fa3\" stroke-width=\"3.6\" stroke-dasharray=\"3 0.9\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 6.1,
+"y0": 2.25,
+"y1": 2.5,
+"p": -1.42,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 25\"><text x=\"25\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"22\" fill=\"#a9b0ae\" fill-opacity=\"0.7\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">BP</text></svg>"
+}
+]
+}

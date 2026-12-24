@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 18.7,
+"pisos": 7,
+"marco": {
+"origen": [
+1007.3,
+-3622.8
+],
+"derecha": [
+-0.98753,
+0.15743
+],
+"fondo": [
+0.15743,
+0.98753
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.58,
+"a1": 4.14,
+"y0": 1.22,
+"y1": 1.72,
+"p": 0.79,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 50\"><rect width=\"56\" height=\"50\" fill=\"#e6e4de\"/><text x=\"4\" y=\"6.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#3a3a3a\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"10.5\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#222222\">P</text><circle cx=\"17\" cy=\"24\" r=\"12.5\" fill=\"none\" stroke=\"#b8322c\" stroke-width=\"3.4\"/><path d=\"M8.2 15.2L25.8 32.8\" stroke=\"#b8322c\" stroke-width=\"3.2\"/><rect x=\"32\" y=\"2\" width=\"22\" height=\"15\" fill=\"#e3c52f\"/><path d=\"M36 6L47 4.5L49 9.5L38 12ZM42 11L44 15H40Z\" fill=\"#2a2a2a\"/><path d=\"M34 22H52M34 26H52M34 30H48\" stroke=\"#aaa8a2\" stroke-width=\"1.2\"/><text x=\"4\" y=\"43.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#b8322c\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"4\" y=\"48.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#b8322c\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.18,
+"a1": 7.74,
+"y0": 1.22,
+"y1": 1.72,
+"p": 0.79,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 50\"><rect width=\"56\" height=\"50\" fill=\"#e6e4de\"/><text x=\"4\" y=\"6.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#3a3a3a\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"10.5\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#222222\">P</text><circle cx=\"17\" cy=\"24\" r=\"12.5\" fill=\"none\" stroke=\"#b8322c\" stroke-width=\"3.4\"/><path d=\"M8.2 15.2L25.8 32.8\" stroke=\"#b8322c\" stroke-width=\"3.2\"/><rect x=\"32\" y=\"2\" width=\"22\" height=\"15\" fill=\"#e3c52f\"/><path d=\"M36 6L47 4.5L49 9.5L38 12ZM42 11L44 15H40Z\" fill=\"#2a2a2a\"/><path d=\"M34 22H52M34 26H52M34 30H48\" stroke=\"#aaa8a2\" stroke-width=\"1.2\"/><text x=\"4\" y=\"43.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#b8322c\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"4\" y=\"48.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#b8322c\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+}
+]
+}

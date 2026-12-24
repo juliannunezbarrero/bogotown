@@ -1,0 +1,53 @@
+{
+"ancho": 13.5,
+"fondo": 29.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1256.4,
+-1537.2
+],
+"derecha": [
+-0.30901,
+-0.95106
+],
+"fondo": [
+-0.95106,
+0.30901
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 9.6,
+"y0": 2.97,
+"y1": 3.26,
+"p": -0.47,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 29\"><text x=\"4\" y=\"25\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#5a4a40\" textLength=\"592\" lengthAdjust=\"spacingAndGlyphs\">ESCUELA COLOMBIANA DE HOTELERIA Y TURISMO</text><text x=\"3\" y=\"24\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#d2d0cb\" textLength=\"592\" lengthAdjust=\"spacingAndGlyphs\">ESCUELA COLOMBIANA DE HOTELERIA Y TURISMO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 5.5,
+"y0": 0.3,
+"y1": 2.75,
+"p": -0.47,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 245\"><rect width=\"510\" height=\"245\" fill=\"#59b5c4\"/><path d=\"M0 90Q60 40 120 70T250 40T390 60L510 20V190H0Z\" fill=\"#f1e6cb\"/><path d=\"M330 0H510V50Q440 30 400 70Q360 60 330 0Z\" fill=\"#8fd0d8\"/><path d=\"M250 100Q330 60 400 110L380 160H250Z\" fill=\"#efc98a\"/><g fill=\"#2b7f8e\"><path d=\"M10 140H40V230H10ZM85 110H112V230H85ZM275 125H312V210H275ZM330 105H352V200H330Z\"/></g><path d=\"M45 165H78V235H45ZM118 150H140V235H118Z\" fill=\"#c93a3a\"/><path d=\"M0 215L200 212L400 130L510 95V245H0Z\" fill=\"#c9262f\"/><path d=\"M0 232L210 228L420 165L510 150V162L420 180L215 240L0 244Z\" fill=\"#f0dfd0\"/><g stroke=\"#2c3036\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M70 62L160 92M290 62L205 92M95 40L165 82M262 38L200 82\" stroke-width=\"10\"/><path d=\"M25 58L118 50M240 50L335 60M60 32L135 34M222 34L305 28\" stroke-width=\"5\" stroke=\"#59616a\"/><path d=\"M150 120L128 198H150M214 120L236 198H214\" stroke-width=\"8\"/></g><path d=\"M140 78L160 62H205L225 78L218 128H147Z\" fill=\"#3b4047\"/><path d=\"M155 72H210L204 84H161Z\" fill=\"#cf2a33\"/><rect x=\"158\" y=\"122\" width=\"48\" height=\"46\" rx=\"8\" fill=\"#24272c\"/><circle cx=\"182\" cy=\"145\" r=\"17\" fill=\"#b5222c\"/><circle cx=\"182\" cy=\"145\" r=\"9\" fill=\"#15171a\"/><path d=\"M335 84L385 94M345 98L375 80\" stroke=\"#a32a2a\" stroke-width=\"6\"/><path d=\"M425 118Q440 92 470 98Q496 118 492 172L440 178Z\" fill=\"#4c5563\"/><path d=\"M440 168L492 166L500 205L470 222H425L420 208L452 200Z\" fill=\"#2f5673\"/><circle cx=\"447\" cy=\"84\" r=\"15\" fill=\"#c98f6d\"/><path d=\"M428 80Q434 60 462 68L464 82Z\" fill=\"#23272d\"/><path d=\"M455 120L418 148L410 142\" stroke=\"#4c5563\" stroke-width=\"12\" fill=\"none\"/><rect x=\"394\" y=\"134\" width=\"24\" height=\"13\" fill=\"#22252a\"/><circle cx=\"44\" cy=\"42\" r=\"40\" fill=\"#fff\"/><circle cx=\"44\" cy=\"42\" r=\"37\" fill=\"#24479a\"/><circle cx=\"44\" cy=\"42\" r=\"25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M26 30H62V37H49V62H39V37H26Z\" fill=\"#fff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 13.0,
+"y0": 0.3,
+"y1": 2.75,
+"p": -0.47,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 245\"><rect width=\"510\" height=\"245\" fill=\"#62b9c6\"/><path d=\"M0 40Q70 0 140 40T300 20L510 0V130H0Z\" fill=\"#f0e4c8\"/><path d=\"M0 0H90Q60 40 0 50ZM190 0H330Q260 40 190 0Z\" fill=\"#7cc8d2\"/><g fill=\"#2d8a98\"><path d=\"M5 130H30V215H5ZM150 150H172V215H150ZM178 165H200V215H178ZM345 175L352 135L359 175L366 215H338ZM390 170H412V215H390Z\"/></g><path d=\"M130 118Q210 50 360 38L510 22V150Q400 178 250 172Q150 165 130 118Z\" fill=\"#c8232d\"/><path d=\"M130 118Q260 92 510 88V150Q400 178 250 172Q150 165 130 118Z\" fill=\"#d9dcdd\"/><path d=\"M136 128Q300 150 510 122V150Q400 178 250 172Q155 165 136 128Z\" fill=\"#a9b0b4\"/><path d=\"M205 78Q270 52 380 46\" stroke=\"#e8656a\" stroke-width=\"6\" fill=\"none\"/><path d=\"M385 44L402 34L410 48L392 56ZM415 40L432 30L440 44L422 52Z\" fill=\"#2a2d33\"/><path d=\"M0 215Q180 180 330 205T510 175V245H0Z\" fill=\"#c9262f\"/><path d=\"M0 232Q180 200 330 222T510 198V208Q420 238 320 232T0 244Z\" fill=\"#f3e6da\"/><circle cx=\"18\" cy=\"170\" r=\"32\" fill=\"#c8ccce\"/><circle cx=\"18\" cy=\"170\" r=\"24\" fill=\"#33383e\"/><circle cx=\"18\" cy=\"170\" r=\"7\" fill=\"#d5d8da\"/><path d=\"M400 172L510 150V178L425 200Z\" fill=\"#eceeee\"/><circle cx=\"430\" cy=\"200\" r=\"15\" fill=\"#2b2e33\"/><circle cx=\"430\" cy=\"200\" r=\"6\" fill=\"#c9cccd\"/><g><circle cx=\"74\" cy=\"82\" r=\"10\" fill=\"#c98f6d\"/><path d=\"M62 76Q74 62 86 76Z\" fill=\"#23272d\"/><path d=\"M58 98Q74 90 90 98L92 150H56Z\" fill=\"#4d5a69\"/><path d=\"M70 95H78L74 122Z\" fill=\"#fff\"/><path d=\"M60 150H88L86 212H76L74 165L70 212H61Z\" fill=\"#2f3843\"/></g><g><circle cx=\"112\" cy=\"74\" r=\"10\" fill=\"#d39c78\"/><path d=\"M100 70Q112 54 124 70Z\" fill=\"#b71d28\"/><path d=\"M97 90Q112 82 127 90L124 130L132 180H94L101 130Z\" fill=\"#c4202c\"/><path d=\"M107 87H118L112 104Z\" fill=\"#fff\"/><path d=\"M102 180H110V222H102ZM116 180H124V222H116Z\" fill=\"#c98f6d\"/></g></svg>"
+}
+]
+}

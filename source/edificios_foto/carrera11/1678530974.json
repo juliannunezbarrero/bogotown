@@ -1,0 +1,71 @@
+{
+"ancho": 11.3,
+"fondo": 33.8,
+"pisos": 3,
+"marco": {
+"origen": [
+583.77,
+1102.18
+],
+"derecha": [
+-0.12113,
+0.99264
+],
+"fondo": [
+0.99264,
+0.12113
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 7.45,
+"y0": 2.95,
+"y1": 4.0,
+"p": -0.16,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 105\"><rect width=\"115\" height=\"105\" fill=\"#ffffff\"/><rect x=\"2.5\" y=\"2.5\" width=\"110\" height=\"100\" fill=\"#e1251f\"/><g transform=\"rotate(-10 48 52)\"><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M14 14 H44 C70 14 84 30 84 52 C84 75 69 91 44 91 H14 Z M35 34 V71 H43 C55 71 62 64 62 52 C62 41 55 34 43 34 Z\"/></g><circle cx=\"82\" cy=\"50\" r=\"24\" fill=\"#e1251f\"/><circle cx=\"82\" cy=\"50\" r=\"21\" fill=\"#f8c51c\"/><path fill=\"#ffffff\" d=\"M81 36 H89 V65 H80 V46 L74 49 V41 Z\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 1.75,
+"y0": 4.1,
+"y1": 4.55,
+"p": 0.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 45\"><text x=\"6\" y=\"38\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#35e04c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">RAW</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 10.4,
+"y0": 3.9,
+"y1": 4.78,
+"p": 0.4,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 88\"><rect width=\"165\" height=\"88\" fill=\"#15181a\"/><rect x=\"2.5\" y=\"2.5\" width=\"160\" height=\"83\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><g fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"12\" y=\"29\" font-size=\"28\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"12\" y=\"47\" font-size=\"17\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">LOCAL - OFICINAS</text><text x=\"14\" y=\"62\" font-size=\"13\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">200 Mts a 1.300 Mts</text><text x=\"12\" y=\"79\" font-size=\"10\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">Tel.</text><text x=\"35\" y=\"80\" font-size=\"16\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">313 828 10 54</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 2.35,
+"y0": 4.95,
+"y1": 5.7,
+"p": 0.4,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 75\"><rect width=\"100\" height=\"75\" fill=\"#f1efec\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"20\" y=\"19\" font-size=\"18\" fill=\"#c9302c\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><text x=\"8\" y=\"37\" font-size=\"18\" fill=\"#c9302c\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><rect x=\"12\" y=\"42\" width=\"76\" height=\"2\" fill=\"#8a8f9c\"/><rect x=\"18\" y=\"47\" width=\"64\" height=\"2\" fill=\"#8a8f9c\"/><text x=\"6\" y=\"68\" font-size=\"18\" fill=\"#2b3050\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">313 828 1054</text></g></svg>"
+}
+]
+}

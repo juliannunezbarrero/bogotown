@@ -1,0 +1,44 @@
+{
+"ancho": 13.8,
+"fondo": 19.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-4251.03,
+-1919.16
+],
+"derecha": [
+0.81339,
+-0.58173
+],
+"fondo": [
+-0.58173,
+-0.81339
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 11.6,
+"y0": 2.85,
+"y1": 4.05,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 120\"><g fill=\"none\" stroke-linejoin=\"round\"><path transform=\"translate(4 4)\" stroke=\"#3c4540\" stroke-width=\"19\" d=\"M50 12V80Q50 106 28 106H10M75 110V40Q75 14 100 14H122V110M75 70H122M202 14H187Q174 14 170 30L160 90Q156 106 142 106H132M245 58H215M215 14H245Q262 14 262 36Q262 58 245 58Q268 58 268 82Q268 106 245 106H215ZM288 110V40Q288 14 313 14H335V110M288 70H335M355 110V14H380Q405 14 405 40V110\"/><path stroke=\"#8b908e\" stroke-width=\"17\" d=\"M50 12V80Q50 106 28 106H10M75 110V40Q75 14 100 14H122V110M75 70H122M202 14H187Q174 14 170 30L160 90Q156 106 142 106H132M245 58H215M215 14H245Q262 14 262 36Q262 58 245 58Q268 58 268 82Q268 106 245 106H215ZM288 110V40Q288 14 313 14H335V110M288 70H335M355 110V14H380Q405 14 405 40V110\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.9,
+"a1": 13.65,
+"y0": 2.9,
+"y1": 3.68,
+"p": -0.05,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 78\"><rect width=\"175\" height=\"78\" fill=\"#e9e9e6\"/><rect x=\"32\" y=\"3\" width=\"108\" height=\"30\" fill=\"#777b7b\"/><text x=\"86\" y=\"26\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f0f0ee\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">JASBAN</text><text x=\"87.5\" y=\"65\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#2f3234\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">ODONTOLOGÍA</text></svg>"
+}
+]
+}

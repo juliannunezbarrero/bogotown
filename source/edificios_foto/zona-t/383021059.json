@@ -1,0 +1,100 @@
+{
+"ancho": 11.6,
+"fondo": 32.4,
+"pisos": 2,
+"marco": {
+"origen": [
+574.14,
+1222.73
+],
+"derecha": [
+0.99835,
+0.05746
+],
+"fondo": [
+0.05746,
+-0.99835
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.25,
+"a1": 2.85,
+"y0": 3.44,
+"y1": 5.04,
+"p": 0.12,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><circle cx=\"80\" cy=\"80\" r=\"79\" fill=\"#8f8c86\"/><circle cx=\"80\" cy=\"80\" r=\"74\" fill=\"#d9d6cf\"/><circle cx=\"80\" cy=\"80\" r=\"44\" fill=\"none\" stroke=\"#c9b9a0\" stroke-width=\"1\"/><path d=\"M80 48L84 76L102 58L84 80L102 102L80 84L58 102L76 80L58 58L76 76Z\" fill=\"#cdb58c\"/><path d=\"M80 40L85 75L120 80L85 85L80 120L75 85L40 80L75 75Z\" fill=\"#c2a06a\"/><path d=\"M80 40L80 80L85 75ZM120 80L80 80L85 85ZM80 120L80 80L75 85ZM40 80L80 80L75 75Z\" fill=\"#e8dcc2\"/><circle cx=\"80\" cy=\"80\" r=\"4\" fill=\"#b5473f\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#b5473f\" text-anchor=\"middle\"><text x=\"80\" y=\"28\" transform=\"rotate(-66 80 80)\">T</text><text x=\"80\" y=\"28\" transform=\"rotate(-48 80 80)\">H</text><text x=\"80\" y=\"28\" transform=\"rotate(-30 80 80)\">E</text><text x=\"80\" y=\"28\" transform=\"rotate(3 80 80)\">W</text><text x=\"80\" y=\"28\" transform=\"rotate(20 80 80)\">I</text><text x=\"80\" y=\"28\" transform=\"rotate(36 80 80)\">N</text><text x=\"80\" y=\"28\" transform=\"rotate(55 80 80)\">E</text><text x=\"80\" y=\"146\" transform=\"rotate(40 80 80)\">S</text><text x=\"80\" y=\"146\" transform=\"rotate(20 80 80)\">T</text><text x=\"80\" y=\"146\">O</text><text x=\"80\" y=\"146\" transform=\"rotate(-20 80 80)\">R</text><text x=\"80\" y=\"146\" transform=\"rotate(-40 80 80)\">E</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 8.4,
+"y0": 3.72,
+"y1": 4.6,
+"p": 0.05,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 88\"><rect width=\"420\" height=\"88\" fill=\"#c9cac8\"/><rect x=\"1.5\" y=\"1.5\" width=\"417\" height=\"85\" fill=\"none\" stroke=\"#8e908f\" stroke-width=\"3\"/><text x=\"18\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#b3201f\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\">THE WINE STORE</text><text x=\"172\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#4a4a4c\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">THE WINE BAR</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 4.4,
+"y0": 3.72,
+"y1": 4.6,
+"p": 8.43,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 88\"><rect width=\"430\" height=\"88\" fill=\"#c0c1bf\"/><rect x=\"1.5\" y=\"1.5\" width=\"427\" height=\"85\" fill=\"none\" stroke=\"#8e908f\" stroke-width=\"3\"/><text x=\"16\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#b83a37\" textLength=\"398\" lengthAdjust=\"spacingAndGlyphs\">THE WINE STORE</text><text x=\"176\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#a2a3a2\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">THE WINE BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.05,
+"a1": 5.5,
+"y0": 2.68,
+"y1": 3.6,
+"p": 0.27,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 92\"><rect width=\"245\" height=\"92\" fill=\"#e2e2e0\"/><rect width=\"245\" height=\"50\" fill=\"#26262a\"/><text x=\"8\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"30\" fill=\"#f0f0f0\" textLength=\"229\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><rect y=\"50\" width=\"122\" height=\"18\" fill=\"#7a2036\"/><text x=\"6\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#f0f0f0\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">NUEVA DIRECCIÓN</text><path d=\"M10 80L26 71V77H108V83H26V89Z\" fill=\"#9c2434\"/><text x=\"130\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#333333\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">CL 81 # 11-41</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.45,
+"a1": 2.25,
+"y0": 2.7,
+"y1": 3.6,
+"p": 8.22,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 90\"><rect width=\"180\" height=\"90\" fill=\"#26262a\"/><text x=\"7\" y=\"41\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"28\" fill=\"#f0f0f0\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><rect y=\"60\" width=\"180\" height=\"30\" fill=\"#7a2036\"/><text x=\"9\" y=\"81\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0f0f0\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">NUEVA DIRECCIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 6.95,
+"y0": 1.55,
+"y1": 2.22,
+"p": 0.2,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 67\"><rect width=\"115\" height=\"67\" fill=\"#e6e6e2\"/><text x=\"8\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#333333\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><text x=\"12\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#333333\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">Calle 81 # 11-41</text><path d=\"M28 51L46 40V47H88V55H46V62Z\" fill=\"#333333\"/></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 14.0,
+"fondo": 21.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-23.6,
+809.86
+],
+"derecha": [
+0.99983,
+-0.0186
+],
+"fondo": [
+-0.0186,
+-0.99983
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 8.55,
+"y0": 3.05,
+"y1": 3.57,
+"p": -0.14,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 315 52'><rect width='315' height='52' fill='#e6e2dc'/><rect width='172' height='52' fill='#d9432a'/><g font-family='Arial Black, Arial' font-weight='900' font-size='40'><text x='8' y='41' textLength='156' lengthAdjust='spacingAndGlyphs' fill='#ffffff' stroke='#a81f16' stroke-width='3' paint-order='stroke' stroke-linejoin='round'>Cali Mío</text></g><text x='182' y='38' font-family='Arial' font-weight='bold' font-size='31' textLength='124' lengthAdjust='spacingAndGlyphs' fill='#c8281e'>ONESSA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.9,
+"a1": 13.8,
+"y0": 0.45,
+"y1": 2.65,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 220'><rect width='190' height='220' fill='#3f7d5c'/><g fill='#2c5f45'><rect x='14' width='10' height='220'/><rect x='44' width='8' height='220'/><rect x='76' width='12' height='220'/><rect x='112' width='8' height='220'/><rect x='144' width='11' height='220'/><rect x='174' width='8' height='220'/></g><g fill='#79ab88'><rect x='30' width='5' height='220'/><rect x='62' width='4' height='220'/><rect x='98' width='5' height='220'/><rect x='130' width='5' height='220'/><rect x='164' width='4' height='220'/></g><circle cx='95' cy='92' r='78' fill='#4a3014'/><circle cx='95' cy='92' r='74' fill='#dba83a'/><circle cx='95' cy='92' r='46' fill='none' stroke='#4a3014' stroke-width='2.5'/><path d='M38 92A57 57 0 0 1 152 92' fill='none' stroke='#4a3014' stroke-width='13' stroke-dasharray='7 4'/><path d='M50 127A57 57 0 0 0 140 127' fill='none' stroke='#4a3014' stroke-width='9' stroke-dasharray='5 4'/><path d='M95 126C80 113 62 101 62 84C62 66 86 62 95 78C104 62 128 66 128 84C128 101 110 113 95 126Z' fill='#4a3014'/><g fill='none' stroke='#dba83a' stroke-width='4' stroke-linecap='round'><path d='M95 116V86'/><path d='M95 104C84 100 76 92 73 83'/><path d='M95 104C106 100 114 92 117 83'/><path d='M95 92C89 89 85 84 83 78'/><path d='M95 92C101 89 105 84 107 78'/></g></svg>"
+}
+]
+}

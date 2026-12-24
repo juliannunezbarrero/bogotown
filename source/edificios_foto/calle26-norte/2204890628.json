@@ -1,0 +1,47 @@
+{
+"ancho": 14.7,
+"fondo": 27.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-8089.26,
+2759.02
+],
+"derecha": [
+0.99338,
+0.11491
+],
+"fondo": [
+0.11491,
+-0.99338
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 13.4,
+"y0": 5.6,
+"y1": 7.55,
+"p": -0.3,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 780 195\"><rect width=\"780\" height=\"195\" fill=\"#d9dce2\"/><rect x=\"2\" y=\"2\" width=\"776\" height=\"191\" fill=\"none\" stroke=\"#2b3f8c\" stroke-width=\"4\"/><text x=\"60\" y=\"122\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"112\" fill=\"#2b3f8c\" textLength=\"445\" lengthAdjust=\"spacingAndGlyphs\">DEPRIS</text><g fill=\"#d9dce2\"><path d=\"M50 82H345L343 85H50Z\"/><path d=\"M50 92H375L372 96H50Z\"/><path d=\"M50 102H405L401 107H50Z\"/><path d=\"M50 113H435L430 118H50Z\"/></g><path d=\"M606 24L682 122H520Z\" fill=\"#c8352f\"/><path d=\"M512 128C530 94 556 78 592 80C582 86 579 91 581 98C600 98 612 108 616 128H590C582 114 566 112 552 128Z\" fill=\"#d9dce2\"/><path d=\"M524 122C536 103 552 93 570 91C564 98 563 103 565 108C552 109 545 114 540 122Z\" fill=\"#c8352f\"/><g fill=\"#c8352f\"><path d=\"M306 136H416L413 142H303Z\"/><path d=\"M301 148H410L407 154H298Z\"/><path d=\"M296 160H404L401 166H293Z\"/></g><text x=\"418\" y=\"167\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"47\" fill=\"#c8352f\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">Aeropuerto</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 4.6,
+"y0": 4.78,
+"y1": 5.8,
+"p": -0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 102\"><rect width=\"410\" height=\"102\" fill=\"#b4bfd0\"/><text x=\"12\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#26356f\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO EXCLUSIVO CLIENTES</text><text x=\"112\" y=\"87\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"41\" fill=\"#2b3f8c\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">DEPRIS</text><g fill=\"#b4bfd0\"><path d=\"M108 73H206L205 74.5H108Z\"/><path d=\"M108 78H218L217 79.8H108Z\"/><path d=\"M108 83H230L229 85H108Z\"/></g><path d=\"M287 52L314 87H258Z\" fill=\"#c8352f\"/><path d=\"M255 89C262 77 271 71 283 72C279 74 278 76 279 78C285 78 289 82 291 89H282C279 84 273 83 268 89Z\" fill=\"#b4bfd0\"/><path d=\"M259 87C263 80 269 77 275 76C273 79 273 80 274 82C269 82 267 84 265 87Z\" fill=\"#c8352f\"/></svg>"
+}
+]
+}

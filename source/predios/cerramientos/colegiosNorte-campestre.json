@@ -1,0 +1,150 @@
+{
+ "predio": "Gimnasio Campestre",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 165 y Carrera 8F: fotos de calle de feb-2025.",
+ "dentro": [
+  -816.8,
+  -7778.4
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -895.4,
+     -7643.3
+    ],
+    [
+     -786.0,
+     -7674.3
+    ],
+    [
+     -701.9,
+     -7697.6
+    ],
+    [
+     -669.1,
+     -7706.5
+    ]
+   ],
+   "nombre": "Calle 165",
+   "color": "#1b1d1f",
+   "alto": 2.4,
+   "zocalo": "#d6d4cd",
+   "altoZocalo": 0.35,
+   "seto": {
+    "alto": 2.5,
+    "fondo": 1
+   }
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -669.1,
+     -7706.5
+    ],
+    [
+     -659.6,
+     -7708.9
+    ],
+    [
+     -643.2,
+     -7713.4
+    ],
+    [
+     -619.4,
+     -7719.0
+    ]
+   ],
+   "nombre": "Calle 165, portería",
+   "color": "#b59a70",
+   "alto": 2.4
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -895.4,
+     -7643.3
+    ],
+    [
+     -930.9,
+     -7719.1
+    ],
+    [
+     -945.0,
+     -7747.9
+    ],
+    [
+     -959.3,
+     -7779.3
+    ]
+   ],
+   "nombre": "Carrera 8F",
+   "color": "#d5d8cc",
+   "alto": 2.6,
+   "concertina": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -959.3,
+     -7779.3
+    ],
+    [
+     -902.9,
+     -7792.3
+    ],
+    [
+     -843.2,
+     -7811.3
+    ],
+    [
+     -664.2,
+     -7886.4
+    ]
+   ],
+   "nombre": "costado norte",
+   "retiro": 0.8,
+   "color": "#c9c6ba",
+   "alto": 2.4
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -664.2,
+     -7886.4
+    ],
+    [
+     -642.8,
+     -7806.0
+    ],
+    [
+     -619.4,
+     -7719.0
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -653.3,
+   "z": -7710.6,
+   "ancho": 7,
+   "color": "#1b1d1f",
+   "hojas": "corrediza"
+  },
+  {
+   "x": -944.4,
+   "z": -7746.8,
+   "ancho": 9,
+   "color": "#6a5d52",
+   "relleno": "barrotes",
+   "hojas": "batientes"
+  }
+ ]
+}

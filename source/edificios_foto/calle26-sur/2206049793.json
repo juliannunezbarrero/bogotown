@@ -1,0 +1,45 @@
+{
+"ancho": 19.0,
+"fondo": 8.5,
+"pisos": 6,
+"marco": {
+"origen": [
+-7297.9,
+3041.8
+],
+"derecha": [
+-0.89443,
+-0.44721
+],
+"fondo": [
+-0.44721,
+0.89443
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 10.45,
+"y0": 3.53,
+"y1": 4.27,
+"p": -0.54,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 74\"><text x=\"8\" y=\"67\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"84\" textLength=\"394\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5391f\" stroke=\"#e5391f\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\">DUNKIN'</text></svg>"
+},
+{
+"cara": "der",
+"a0": 5.0,
+"a1": 8.1,
+"y0": 4.25,
+"y1": 4.95,
+"p": 18.87,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 70\"><text x=\"7\" y=\"63\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5391f\" stroke=\"#e5391f\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">DUNKIN'</text></svg>"
+}
+]
+}

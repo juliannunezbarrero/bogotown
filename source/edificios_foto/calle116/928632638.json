@@ -1,0 +1,96 @@
+{
+"ancho": 17.3,
+"fondo": 33.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-765.38,
+-2288.19
+],
+"derecha": [
+0.95733,
+-0.289
+],
+"fondo": [
+-0.289,
+-0.95733
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 2.72,
+"y0": 4.22,
+"y1": 5.55,
+"p": 0.17,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 142 133\"><rect width=\"142\" height=\"133\" fill=\"#aeb8b6\"/><g fill=\"#86b04a\"><path d=\"M66 82V26L77 10V82Z\"/><path d=\"M80 82V20L88 34V82Z\" fill=\"#6d9a45\"/><path d=\"M54 82V48L63 38V82Z\" fill=\"#9abf62\"/><path d=\"M91 82V50L97 58V82Z\" fill=\"#9abf62\"/></g><path d=\"M40 86Q72 74 108 86Q72 80 40 86Z\" fill=\"#6d9a45\"/><g stroke=\"#aeb8b6\" stroke-width=\"1\"><path d=\"M66 38L77 30M66 50L77 44M66 62L77 58M66 73L77 71\"/></g><text x=\"6\" y=\"108\" font-family=\"Arial\" font-size=\"22\" fill=\"#5f8a50\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">CIMCOL S.A.</text><text x=\"12\" y=\"125\" font-family=\"Arial\" font-size=\"12\" fill=\"#7b9b6c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">www.cimcolsa.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 5.75,
+"y0": 3.1,
+"y1": 3.7,
+"p": -0.14,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 60\"><rect width=\"315\" height=\"60\" fill=\"#c9202f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 14L16 23H48L55 14\"/><path d=\"M16 23L29 46Q32 50 35 46L48 23\"/></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7.5\" stroke-linejoin=\"round\"><path d=\"M72 48V27Q72 19 80 19H87Q95 19 95 27V48\"/><path d=\"M107 17V48\"/><path d=\"M119 17V37Q119 45 127 45H134Q142 45 142 37V17\"/></g><text x=\"172\" y=\"48\" font-family=\"Arial\" font-size=\"41\" fill=\"#f2c9cc\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.47,
+"a1": 7.47,
+"y0": 3.0,
+"y1": 3.72,
+"p": -0.14,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 72\"><rect width=\"100\" height=\"72\" fill=\"#c9202f\"/><path d=\"M24 8L50 2L76 8L80 22L97 24L88 46H74L68 58L50 70L32 58L26 46H12L3 24L20 22Z\" fill=\"#25262a\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g stroke=\"#d8d8d8\" stroke-width=\"4\"><path d=\"M34 10V21M42 8V21M50 7V21M58 8V21M66 10V21\"/><path d=\"M38 49V57M46 49V62M54 49V62M62 49V57\"/></g><text x=\"10\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#ffffff\" stroke=\"#25262a\" stroke-width=\"0.6\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">VSETT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.62,
+"a1": 9.36,
+"y0": 3.34,
+"y1": 3.74,
+"p": -0.14,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 40\"><rect width=\"174\" height=\"40\" fill=\"#c9202f\"/><circle cx=\"21\" cy=\"20\" r=\"18\" fill=\"#ffffff\"/><path d=\"M12 12Q20 5 28 10Q32 14 28 20L20 33L17 31L23 20Q19 23 15 20Q11 17 12 12Z\" fill=\"#c9202f\"/><circle cx=\"21\" cy=\"14\" r=\"3.5\" fill=\"#ffffff\"/><path d=\"M7 23Q10 31 16 34\" fill=\"none\" stroke=\"#c9202f\" stroke-width=\"2\"/><text x=\"54\" y=\"26\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">Segway-Ninebot</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.62,
+"a1": 9.36,
+"y0": 3.02,
+"y1": 3.32,
+"p": -0.14,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 30\"><rect width=\"174\" height=\"30\" fill=\"#c9202f\"/><text x=\"4\" y=\"23\" font-family=\"Arial Black, Verdana\" font-weight=\"900\" font-size=\"23\" fill=\"#ffffff\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">DUALTRON</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 13.2,
+"y0": 3.02,
+"y1": 3.84,
+"p": -0.17,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 82\"><rect width=\"280\" height=\"82\" fill=\"#b9c1bf\"/><g fill=\"#12553f\" font-family=\"Verdana\" font-weight=\"700\"><text x=\"4\" y=\"49\" font-size=\"54\" stroke=\"#12553f\" stroke-width=\"1.5\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">em</text><text x=\"172\" y=\"49\" font-size=\"54\" stroke=\"#12553f\" stroke-width=\"1.5\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">ve</text></g><circle cx=\"146\" cy=\"28\" r=\"23\" fill=\"#12553f\"/><circle cx=\"150\" cy=\"15\" r=\"4.5\" fill=\"#e4eae7\"/><path d=\"M146 20L137 29L146 35L141 45\" fill=\"none\" stroke=\"#e4eae7\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M147 23L154 28H160\" fill=\"none\" stroke=\"#e4eae7\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"270\" cy=\"11\" r=\"4\" fill=\"none\" stroke=\"#12553f\" stroke-width=\"1.2\"/><text x=\"268\" y=\"13.4\" font-family=\"Arial\" font-weight=\"700\" font-size=\"6\" fill=\"#12553f\">R</text><text x=\"70\" y=\"76\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#12553f\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">SCOOTER'S &amp; BIKES</text></svg>"
+}
+]
+}

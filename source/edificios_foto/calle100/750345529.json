@@ -1,0 +1,57 @@
+{
+"ancho": 13.9,
+"fondo": 57.0,
+"pisos": 15,
+"marco": {
+"origen": [
+216.0,
+-964.0
+],
+"derecha": [
+-0.9999,
+0.01439
+],
+"fondo": [
+0.01439,
+0.9999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 9.8,
+"y0": 3.2,
+"y1": 4.05,
+"p": 0.83,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 85\"><text x=\"6\" y=\"71\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"80\" fill=\"#ff5a2a\" stroke=\"#ff5a2a\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">DUNKIN</text><path d=\"M250 13 H258 Q261 13 260 17 L256 32 Q255 35 252 35 H250 Q247 35 247 32 V16 Q247 13 250 13 Z\" fill=\"#e5397f\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 2.7,
+"a1": 6.1,
+"y0": 3.15,
+"y1": 4.0,
+"p": 12.81,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 85\"><text x=\"7\" y=\"71\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"80\" fill=\"#ff5a2a\" stroke=\"#ff5a2a\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\">DUNKIN</text><path d=\"M322 13 H332 Q336 13 335 17 L330 32 Q329 35 326 35 H323 Q319 35 319 32 V16 Q319 13 322 13 Z\" fill=\"#e5397f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 12.45,
+"y0": 3.2,
+"y1": 3.8,
+"p": 0.9,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 60\"><rect width=\"85\" height=\"60\" fill=\"#20262b\"/><rect x=\"2.5\" y=\"2.5\" width=\"80\" height=\"55\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"1.5\"/><text x=\"42.5\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#f0f0f0\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">AC 100</text><path d=\"M3 31 H82\" stroke=\"#e8e8e8\" stroke-width=\"1.2\"/><text x=\"42.5\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"#f0f0f0\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">N° 13-95</text></svg>"
+}
+]
+}

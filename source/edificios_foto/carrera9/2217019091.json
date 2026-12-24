@@ -1,0 +1,72 @@
+{
+"ancho": 10.1,
+"fondo": 27.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-1123.98,
+-7272.07
+],
+"derecha": [
+0.25242,
+0.96762
+],
+"fondo": [
+0.96762,
+-0.25242
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 9.7,
+"y0": 4.95,
+"y1": 7.2,
+"p": -0.33,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 225\"><defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"#211b1e\"/><stop offset=\".18\" stop-color=\"#2a282d\"/><stop offset=\".3\" stop-color=\"#a9c9dc\"/><stop offset=\".55\" stop-color=\"#e4eef3\"/><stop offset=\".88\" stop-color=\"#b5cfdd\"/><stop offset=\".96\" stop-color=\"#25262a\"/></linearGradient><linearGradient id=\"b\" x2=\"0\" y2=\"1\"><stop offset=\".6\" stop-color=\"#2c93e0\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#1b86dc\"/></linearGradient></defs><rect width=\"960\" height=\"225\" fill=\"url(#g)\"/><rect x=\"170\" width=\"720\" height=\"225\" fill=\"url(#b)\"/><path d=\"M0 60Q50 35 95 55L150 95L165 125L150 165L110 180L0 200Z\" fill=\"#b9bcc0\"/><path d=\"M55 50Q90 48 150 95L165 125L150 160L128 125L95 85Z\" fill=\"#b3261f\"/><path d=\"M35 58Q75 50 105 82L70 84Z\" fill=\"#24272c\"/><path d=\"M0 95L60 110M5 130L70 140M0 165L70 165\" stroke=\"#f2f4f5\" stroke-width=\"9\"/><ellipse cx=\"98\" cy=\"162\" rx=\"25\" ry=\"46\" fill=\"#15161a\"/><ellipse cx=\"98\" cy=\"162\" rx=\"16\" ry=\"34\" fill=\"none\" stroke=\"#c9ccd0\" stroke-width=\"4\"/><path d=\"M98 128V196M83 145L113 179M113 145L83 179\" stroke=\"#c9ccd0\" stroke-width=\"3\"/><path d=\"M188 85L125 135L150 185Z\" fill=\"#fff\" opacity=\".7\"/><path d=\"M70 225Q130 175 215 205V225Z\" fill=\"#e6f1f7\" opacity=\".85\"/><path d=\"M195 35L215 30L222 120L192 120Z\" fill=\"#3a2b2b\"/><path d=\"M880 90L960 60V200L890 190Z\" fill=\"#4b4e53\"/><path d=\"M885 120L955 95M890 145L955 135M895 175L955 160\" stroke=\"#b9bcc0\" stroke-width=\"6\"/><g fill=\"#2f86e0\" stroke=\"#8cc4f5\" stroke-width=\"2\"><circle cx=\"190\" cy=\"20\" r=\"8\"/><circle cx=\"222\" cy=\"32\" r=\"11\"/><circle cx=\"182\" cy=\"62\" r=\"9\"/><circle cx=\"213\" cy=\"66\" r=\"14\"/><circle cx=\"300\" cy=\"42\" r=\"13\"/><circle cx=\"340\" cy=\"20\" r=\"8\"/><circle cx=\"375\" cy=\"32\" r=\"10\"/><circle cx=\"480\" cy=\"25\" r=\"9\"/><circle cx=\"545\" cy=\"38\" r=\"11\"/><circle cx=\"660\" cy=\"28\" r=\"11\"/><circle cx=\"720\" cy=\"42\" r=\"8\"/><circle cx=\"800\" cy=\"32\" r=\"10\"/><circle cx=\"850\" cy=\"50\" r=\"8\"/></g><text x=\"205\" y=\"138\" font-family=\"Impact\" font-style=\"italic\" font-size=\"98\" textLength=\"665\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#14171c\" stroke=\"#fff\" stroke-width=\"7\" paint-order=\"stroke\">Autolavado Chaia</text><rect x=\"188\" y=\"145\" width=\"692\" height=\"46\" rx=\"7\" fill=\"#1b1d22\"/><text x=\"198\" y=\"181\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"37\" textLength=\"672\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">CAMBIO DE ACEITE - MECANICA RAPIDA - MONTALLANTAS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.8,
+"a1": 17.4,
+"y0": 1.7,
+"y1": 3.1,
+"p": 0.04,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1360 140\"><defs><linearGradient id=\"g\"><stop offset=\"0\" stop-color=\"#211d20\"/><stop offset=\".12\" stop-color=\"#2c2b30\"/><stop offset=\".2\" stop-color=\"#a9cbdc\"/><stop offset=\".5\" stop-color=\"#dce9ef\"/><stop offset=\".83\" stop-color=\"#a9c6d4\"/><stop offset=\".91\" stop-color=\"#25272b\"/></linearGradient></defs><rect width=\"1360\" height=\"140\" fill=\"url(#g)\"/><path d=\"M0 38Q60 20 110 40L160 68L165 95L110 115L0 125Z\" fill=\"#b9bcc0\"/><path d=\"M65 30Q105 30 160 68L165 95L145 98L105 58Z\" fill=\"#b3261f\"/><ellipse cx=\"108\" cy=\"98\" rx=\"22\" ry=\"30\" fill=\"#15161a\" stroke=\"#c9ccd0\" stroke-width=\"4\"/><path d=\"M190 50L140 85L155 115Z\" fill=\"#fff\" opacity=\".7\"/><path d=\"M1190 50L1350 25V120L1200 125Z\" fill=\"#4b4e53\"/><path d=\"M1200 70L1345 50M1205 95L1345 80M1210 115L1345 105\" stroke=\"#b9bcc0\" stroke-width=\"6\"/><g fill=\"#2f86e0\"><circle cx=\"195\" cy=\"20\" r=\"8\"/><circle cx=\"330\" cy=\"14\" r=\"8\"/><circle cx=\"560\" cy=\"12\" r=\"7\"/><circle cx=\"820\" cy=\"14\" r=\"8\"/><circle cx=\"1080\" cy=\"14\" r=\"7\"/></g><text x=\"205\" y=\"84\" font-family=\"Impact\" font-style=\"italic\" font-size=\"80\" textLength=\"945\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#15181d\" stroke=\"#fff\" stroke-width=\"6\" paint-order=\"stroke\">Autolavado Chaia</text><rect x=\"190\" y=\"91\" width=\"975\" height=\"42\" rx=\"6\" fill=\"#1c1f24\"/><text x=\"202\" y=\"124\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"34\" textLength=\"950\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">CAMBIO DE ACEITE - MECANICA RAPIDA - MONTALLANTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 10.08,
+"y0": 3.4,
+"y1": 3.85,
+"p": -0.1,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 45\"><rect width=\"218\" height=\"45\" fill=\"#241f1e\"/><circle cx=\"36\" cy=\"20\" r=\"18\" fill=\"#e9a92c\"/><circle cx=\"36\" cy=\"18\" r=\"12\" fill=\"#f6e3b0\"/><path d=\"M25 21Q36 4 47 21Q36 27 25 21Z\" fill=\"#d98a1e\" stroke=\"#8a4a12\" stroke-width=\"1.5\"/><path d=\"M6 29Q36 23 66 29V40Q36 34 6 40Z\" fill=\"#f0b52f\" stroke=\"#7a3a10\"/><path d=\"M16 34Q36 29 56 34\" fill=\"none\" stroke=\"#7a3a10\" stroke-width=\"3\" stroke-dasharray=\"4 1.5\"/><rect x=\"72\" y=\"3\" width=\"74\" height=\"20\" fill=\"#c92a2c\"/><text x=\"75\" y=\"19\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"17\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">EMPANADAS</text><rect x=\"149\" y=\"3\" width=\"66\" height=\"20\" fill=\"#f0c53a\"/><text x=\"152\" y=\"18\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"14\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#241f1e\">ABORRAJADOS</text><text x=\"74\" y=\"39\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"14\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">&amp; MARRANITAS</text><rect x=\"149\" y=\"27\" width=\"66\" height=\"14\" rx=\"3\" fill=\"#c92a2c\"/><path d=\"M156 34H208\" stroke=\"#f0c53a\" stroke-width=\"4\" stroke-dasharray=\"5 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.38,
+"a1": 10.02,
+"y0": 2.84,
+"y1": 3.27,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 264 43\"><rect width=\"264\" height=\"43\" fill=\"#201d20\"/><text x=\"8\" y=\"29\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"20\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1ede2\">EMPANADAS, ABORRAJADOS &amp; MARRANITAS</text></svg>"
+}
+]
+}

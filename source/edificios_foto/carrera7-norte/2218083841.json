@@ -1,0 +1,35 @@
+{
+"ancho": 66.7,
+"fondo": 3.1,
+"pisos": 9,
+"marco": {
+"origen": [
+-334.333911,
+-7928.273959
+],
+"derecha": [
+-0.45738,
+-0.88927
+],
+"fondo": [
+-0.675111,
+0.347231
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.7,
+"a1": 36.5,
+"y0": 25.55,
+"y1": 26.8,
+"p": -0.17,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2180 125\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"125\"><g fill=\"#17264f\"><text x=\"9\" y=\"97\" textLength=\"676\" lengthAdjust=\"spacing\">Hospital</text><text x=\"875\" y=\"97\" textLength=\"501\" lengthAdjust=\"spacing\">Simon</text><text x=\"1575\" y=\"97\" textLength=\"598\" lengthAdjust=\"spacing\">Bolivar</text></g><g fill=\"#263f78\" stroke=\"#263f78\" stroke-width=\"2\"><text x=\"5\" y=\"94\" textLength=\"676\" lengthAdjust=\"spacing\">Hospital</text><text x=\"871\" y=\"94\" textLength=\"501\" lengthAdjust=\"spacing\">Simon</text><text x=\"1571\" y=\"94\" textLength=\"598\" lengthAdjust=\"spacing\">Bolivar</text></g></g></svg>"
+}
+]
+}

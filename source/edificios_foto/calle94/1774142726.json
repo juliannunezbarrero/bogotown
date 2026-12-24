@@ -1,0 +1,53 @@
+{
+"ancho": 16.8,
+"fondo": 29.7,
+"pisos": 7,
+"marco": {
+"origen": [
+49.2,
+-353.4
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 5.3,
+"y0": 3.72,
+"y1": 4.5,
+"p": -0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 78\"><rect width=\"370\" height=\"78\" fill=\"#14532f\"/><rect x=\"3\" y=\"3\" width=\"364\" height=\"72\" fill=\"none\" stroke=\"#0c3a20\" stroke-width=\"3\"/><circle cx=\"44\" cy=\"39\" r=\"28\" fill=\"#e3c84a\"/><circle cx=\"44\" cy=\"39\" r=\"22\" fill=\"none\" stroke=\"#14532f\" stroke-width=\"2.5\"/><path d=\"M32 34h20v9a10 10 0 0 1-20 0zM52 36h4a5 5 0 0 1 0 10h-4\" fill=\"none\" stroke=\"#14532f\" stroke-width=\"3\"/><text x=\"215\" y=\"49\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-size=\"54\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f2ecd0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Brunch</text><path d=\"M145 60Q215 52 288 58Q215 58 145 64z\" fill=\"#e3c84a\"/><path d=\"M318 54Q316 28 346 20Q350 48 318 54zM318 54L338 32\" fill=\"#4f9a4a\" stroke=\"#8cc26a\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 15.2,
+"y0": 3.72,
+"y1": 4.5,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 78\"><rect width=\"460\" height=\"78\" fill=\"#5a211b\"/><rect x=\"3\" y=\"3\" width=\"454\" height=\"72\" fill=\"none\" stroke=\"#3a1410\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"39\" r=\"32\" fill=\"#d8262c\"/><circle cx=\"50\" cy=\"39\" r=\"27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><path d=\"M31 38Q50 62 69 38Q50 48 31 38z\" fill=\"#ffffff\"/><path d=\"M36 29Q50 20 64 29\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 4.6,
+"y0": 3.72,
+"y1": 4.5,
+"p": 16.84,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 78\"><rect width=\"400\" height=\"78\" fill=\"#14233f\"/><rect x=\"3\" y=\"3\" width=\"394\" height=\"72\" fill=\"none\" stroke=\"#0b1528\" stroke-width=\"3\"/><text x=\"200\" y=\"55\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-size=\"54\" font-weight=\"bold\" font-style=\"italic\" fill=\"#dfe9f5\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">los Charlie's</text></svg>"
+}
+]
+}

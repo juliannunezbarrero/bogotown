@@ -1,0 +1,33 @@
+{
+"ancho": 18.1,
+"fondo": 32.3,
+"pisos": 7,
+"marco": {
+"origen": [
+-266.8,
+-349.7
+],
+"derecha": [
+0.99998,
+-0.00619
+],
+"fondo": [
+-0.00619,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 9.0,
+"y0": 3.05,
+"y1": 3.4,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 35\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#1d1715\"><text x=\"4\" y=\"25\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"95\" y=\"25\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">94</text><text x=\"139\" y=\"25\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">Nº</text><text x=\"174\" y=\"25\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">15-56</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,67 @@
+{
+"ancho": 20.0,
+"fondo": 27.6,
+"pisos": 9,
+"marco": {
+"origen": [
+-862.19,
+-663.97
+],
+"derecha": [
+0.29781,
+0.95463
+],
+"fondo": [
+0.95463,
+-0.29781
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 15.5,
+"y0": 18.2,
+"y1": 30.9,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 1270\"><g transform=\"translate(122 1270) rotate(-90)\"><g fill=\"#29265f\" transform=\"translate(4 5)\"><text x=\"12\" y=\"0\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"150\" textLength=\"770\" lengthAdjust=\"spacingAndGlyphs\">Mercure</text><text x=\"820\" y=\"0\" font-family=\"Arial, sans-serif\" font-size=\"132\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">HOTEL</text></g><g fill=\"#5a54c8\"><text x=\"12\" y=\"0\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"150\" textLength=\"770\" lengthAdjust=\"spacingAndGlyphs\">Mercure</text><text x=\"820\" y=\"0\" font-family=\"Arial, sans-serif\" font-size=\"132\" stroke=\"#5a54c8\" stroke-width=\"3\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">HOTEL</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.25,
+"a1": 4.9,
+"y0": 3.35,
+"y1": 4.25,
+"p": 1.67,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 90\"><rect width=\"365\" height=\"90\" fill=\"#2a1b1f\"/><rect x=\"12\" y=\"14\" width=\"62\" height=\"62\" rx=\"3\" fill=\"#f4f0ea\"/><g fill=\"#2a1b1f\"><path d=\"M12 48L28 30L40 44L52 26L74 46V52L52 34L41 52L28 38L12 56Z\"/><ellipse cx=\"32\" cy=\"45\" rx=\"13\" ry=\"3\"/><path d=\"M25 44Q26 35 32 36Q38 35 39 44Z\"/><circle cx=\"32\" cy=\"50\" r=\"5\"/><path d=\"M20 74L24 57Q32 53 40 57L44 74Z\"/><path d=\"M46 74V58L49 46L52 55L55 46L59 57L67 66L63 71L55 67V74Z\"/><circle cx=\"22\" cy=\"23\" r=\"4\"/></g><path d=\"M26 58L38 73M38 58L27 73\" stroke=\"#f4f0ea\" stroke-width=\"2\"/><text x=\"86\" y=\"60\" font-family=\"Brush Script MT, Verdana, cursive\" font-weight=\"bold\" font-size=\"48\" fill=\"#f4f0ea\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">Juan Valdez Café</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 10.75,
+"y0": 3.2,
+"y1": 4.2,
+"p": 0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" fill=\"#b8232f\"/><path d=\"M222 0H240V100H205Q232 55 222 0Z\" fill=\"#2450a8\"/><path d=\"M222 0Q232 55 205 100\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><rect x=\"8\" y=\"62\" width=\"22\" height=\"26\" fill=\"#ffffff\"/><path d=\"M12 68H26M12 75H26M12 82H22\" stroke=\"#b8232f\" stroke-width=\"3\"/><path d=\"M146 4L152 18L168 17L156 27L162 42L148 33L135 42L139 27L126 18L141 18Z\" fill=\"#ffc629\"/><path d=\"M146 4L152 18L168 17L148 24Z\" fill=\"#f28a1e\"/><g fill=\"#ffffff\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"60\" y=\"31\" font-size=\"22\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"54\" y=\"71\" font-size=\"46\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"58\" y=\"91\" font-size=\"17\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 12.45,
+"y0": 3.2,
+"y1": 4.2,
+"p": 0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 100\"><rect width=\"170\" height=\"100\" fill=\"#2450a8\"/><path d=\"M0 0H12Q18 52 0 92Z\" fill=\"#1b3f8c\"/><text x=\"26\" y=\"56\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#ffffff\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">BetPlay</text><path d=\"M44 74H132\" stroke=\"#dfe8fa\" stroke-width=\"5\" stroke-dasharray=\"14 4 8 4\"/></svg>"
+}
+]
+}

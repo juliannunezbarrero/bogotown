@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8"><title>Articulado</title>
+<style>html,body{margin:0;background:#9fb2c0;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Visor de un articulado con la luz del juego.
+// ?p=0..1 puertas &giro=rad &nivel=1|2 &cam=x,y,z &mira=x,y,z (metros del bus, y sobre la calzada)
+// &fov=71 &hora=0|1 &gente=1 bultos en puestosBus &lejos=1 &cuerpo=1 cámara en el cuerpo trasero
+import * as T from '/dist/three.module.min.js'
+import {fabricaBus} from '/dist/articulado.js'
+import {puestosBus,ALTO_ASIENTO} from '/dist/interiorArticulado.js'
+const q=new URLSearchParams(location.search),num=(k,d)=>+(q.get(k)??d),vec=(k,d)=>(q.get(k)??d).split(',').map(Number)
+const hora=num('hora',0),escena=new T.Scene(),cielo=0xa9c3d8
+escena.background=new T.Color(cielo);escena.fog=new T.FogExp2(0xc4d2dc,.002)
+escena.add(new T.HemisphereLight(new T.Color(0xc9e2ff).lerp(new T.Color(0xa6c5ff),hora),new T.Color(0xb8a38d).lerp(new T.Color(0xa07b6b),hora),1.36-.34*hora))
+const sol=new T.DirectionalLight(new T.Color(0xffefd9).lerp(new T.Color(0xffa760),hora),5.2-1.55*hora)
+sol.position.set(...vec('sol','18,30,-14'));sol.castShadow=true
+Object.assign(sol.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sol.shadow.mapSize.setScalar(2048);sol.shadow.normalBias=.019
+escena.add(sol)
+const caja=(c,x,y,z,a,b,d)=>{const m=new T.Mesh(new T.BoxGeometry(a,b,d),new T.MeshLambertMaterial({color:c}));m.position.set(x,y,z);m.receiveShadow=m.castShadow=true;escena.add(m)}
+caja(0x5a5d60,0,-.1,0,60,.2,160);caja(0xa9a69c,-3.3,.53,0,3.6,1.07,60);caja(0x6f8a4e,9,.02,0,5,.2,160)
+for(let i=0;i<14;i++){caja([0xa65b40,0xc9b79a,0x8a8f96,0xb8745a][i%4],18+i%3,5+i%4*2,-70+i*11,8,10+i%4*4,9.5);caja([0xc9b79a,0x8a5a48,0xa9adb0][i%3],-22-i%2*2,6+i%3*2,-72+i*11,8,12+i%3*4,9.6)}
+for(let i=0;i<9;i++){caja(0x5b4637,9,1.5,-48+i*12,.3,3,.3);caja(0x4f7a3c,9,4.2,-48+i*12,3,3.4,3)}
+const r=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true})
+r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.85
+const pm=new T.PMREMGenerator(r),env=new T.CubeTexture()
+const lado=c=>{const l=document.createElement('canvas');l.width=l.height=64;const x=l.getContext('2d');x.fillStyle=c;x.fillRect(0,0,64,64);return l}
+env.images=['#8d9296','#8d9296','#cfe0ec','#5a5d60','#8d9296','#8d9296'].map(lado);env.colorSpace=T.SRGBColorSpace;env.needsUpdate=true
+const crear=fabricaBus(T,{env}),bus=crear(6006,'Caracas');escena.add(bus.grupo)
+const giro=num('giro',0),p=num('p',0)
+const t0=performance.now();bus.animar(0,0,giro,p,!q.has('lejos'));bus.interior(num('nivel',2),q.get('letrero')??'Próxima parada: Virrey');const ms=performance.now()-t0
+if(q.has('gente')){
+ const g=new T.CapsuleGeometry(.19,.95,4,8),s=new T.CapsuleGeometry(.19,.4,4,8),cab=new T.SphereGeometry(.11,10,8)
+ puestosBus.forEach((u,i)=>{
+  const n=u.cuerpo?bus.grupo.children[0]:bus.grupo,col=[0x33415c,0x7a3b2e,0x4d6b57,0xc9b458,0x8c8f99,0x202226][i%6]
+  const m=new T.Mesh(u.sentado?s:g,new T.MeshLambertMaterial({color:col}));m.position.set(u.x,u.y+(u.sentado?ALTO_ASIENTO+.36:.76),u.z)
+  const h=new T.Mesh(cab,new T.MeshLambertMaterial({color:0x9c6b4d}));h.position.set(u.x,u.y+(u.sentado?ALTO_ASIENTO+.78:1.55),u.z)
+  n.add(m,h)
+ })
+}
+const cam=new T.PerspectiveCamera(num('fov',71),innerWidth/innerHeight,.085,2000)
+const nodo=num('cuerpo',0)?bus.grupo.children[0]:bus.grupo
+escena.updateMatrixWorld(true)
+cam.position.copy(nodo.localToWorld(new T.Vector3(...vec('cam','0,2.71,-1'))))
+cam.lookAt(nodo.localToWorld(new T.Vector3(...vec('mira','0,2.5,-8'))))
+r.render(escena,cam)
+let mallas=0,tri=0;bus.grupo.traverseVisible(o=>{if(o.isMesh&&o.geometry.index){mallas++;tri+=o.geometry.index.count/3*(o.count??1)}})
+window.informe={mallas,tri,ms:+ms.toFixed(1),gl:r.getContext().getError()}
+document.title='listo'
+</script>

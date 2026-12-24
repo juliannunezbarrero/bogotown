@@ -1,0 +1,45 @@
+{
+"ancho": 12.1,
+"fondo": 21.0,
+"pisos": 2,
+"marco": {
+"origen": [
+402.94,
+1066.82
+],
+"derecha": [
+0.08663,
+-0.99624
+],
+"fondo": [
+-0.99624,
+-0.08663
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 6.15,
+"y0": 4.95,
+"y1": 6.75,
+"p": 0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 180\"><path d=\"M70 5H126L175 60L126 115H70L119 60Z\" fill=\"#f2f3f4\"/><path d=\"M62 26L69.6 49.5L94.3 49.5L74.4 64L82 87.5L62 73L42 87.5L49.6 64L29.7 49.5L54.4 49.5Z\" fill=\"#f2f3f4\"/><text x=\"5\" y=\"174\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"52\" fill=\"#f2f3f4\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">CONVERSE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 2.75,
+"y0": 5.5,
+"y1": 6.2,
+"p": 2.57,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 70\"><text x=\"5\" y=\"61\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"94\" fill=\"#3f7d1e\" stroke=\"#3f7d1e\" stroke-width=\"2\" stroke-linejoin=\"round\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">crocs</text></svg>"
+}
+]
+}

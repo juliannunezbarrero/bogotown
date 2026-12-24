@@ -1,0 +1,33 @@
+{
+"ancho": 22.6,
+"fondo": 24.9,
+"pisos": 5,
+"marco": {
+"origen": [
+26.65,
+-1968.21
+],
+"derecha": [
+-0.01316,
+0.99991
+],
+"fondo": [
+0.99991,
+0.01316
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 11.5,
+"y0": 3.2,
+"y1": 3.85,
+"p": 0.66,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 65\"><rect width=\"75\" height=\"65\" fill=\"#b9a878\"/><rect x=\"1.5\" y=\"1.5\" width=\"72\" height=\"62\" fill=\"#c9b988\" stroke=\"#8a7748\" stroke-width=\"1\"/><g fill=\"#7a6a42\"><circle cx=\"5\" cy=\"5\" r=\"1.2\"/><circle cx=\"70\" cy=\"5\" r=\"1.2\"/><circle cx=\"5\" cy=\"60\" r=\"1.2\"/><circle cx=\"70\" cy=\"60\" r=\"1.2\"/></g><g fill=\"#3a2c1a\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\"><text x=\"37.5\" y=\"23\" font-size=\"20\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"37.5\" y=\"43\" font-size=\"20\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Matelot</text><text x=\"37.5\" y=\"56\" font-size=\"9\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Carrera 17 Nº</text></g></svg>"
+}
+]
+}

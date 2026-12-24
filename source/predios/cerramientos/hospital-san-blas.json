@@ -1,0 +1,118 @@
+{
+ "predio": "Hospital de San Blas",
+ "fuente": "Fotos de calle de may-2025 y jul-2024; límite 313193639 de OpenStreetMap (ODbL)",
+ "dentro": [
+  2417.529621831077,
+  12115.918180059938
+ ],
+ "tramos": [
+  {
+   "nombre": "Transversal 5 Este",
+   "tipo": "reja-zocalo",
+   "alto": 2.7,
+   "color": "#e6e7e4",
+   "altoZocalo": 0.5,
+   "zocalo": "#2c50a0",
+   "puntos": [
+    [
+     2350.13,
+     12111.56
+    ],
+    [
+     2361.17,
+     12097.56
+    ],
+    [
+     2430.87,
+     12009.2
+    ]
+   ]
+  },
+  {
+   "nombre": "Parqueadero",
+   "tipo": "reja-zocalo",
+   "alto": 2.7,
+   "color": "#e6e7e4",
+   "altoZocalo": 0.6,
+   "zocalo": "#2c50a0",
+   "puntos": [
+    [
+     2341.71,
+     12122.75
+    ],
+    [
+     2321.25,
+     12154.72
+    ],
+    [
+     2331,
+     12160.05
+    ],
+    [
+     2342.14,
+     12164.82
+    ],
+    [
+     2349.68,
+     12167.59
+    ],
+    [
+     2375.58,
+     12175.22
+    ],
+    [
+     2433.73,
+     12201.52
+    ],
+    [
+     2473.55,
+     12217.48
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 4 Este",
+   "tipo": "reja-zocalo",
+   "alto": 2.7,
+   "color": "#e6e7e4",
+   "altoZocalo": 0.6,
+   "zocalo": "#3f6b50",
+   "puntos": [
+    [
+     2473.55,
+     12217.48
+    ],
+    [
+     2470.75,
+     12043.3
+    ],
+    [
+     2469.93,
+     12022.56
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada",
+   "x": 2345.75,
+   "z": 12117.01,
+   "ancho": 9.6,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e6e7e4",
+   "abierta": true
+  },
+  {
+   "nombre": "Salida",
+   "x": 2360.22,
+   "z": 12098.75,
+   "ancho": 12.4,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e6e7e4",
+   "abierta": true
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+"ancho": 36.0,
+"fondo": 20.8,
+"pisos": 5,
+"marco": {
+"origen": [
+352.4,
+-294.4
+],
+"derecha": [
+-1.0,
+0.0
+],
+"fondo": [
+0.0,
+1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 18.3,
+"y0": 2.5,
+"y1": 3.8,
+"p": 0.33,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 130\"><rect width=\"830\" height=\"130\" fill=\"#1f6a5c\"/><rect x=\"5\" y=\"5\" width=\"820\" height=\"120\" fill=\"none\" stroke=\"#2f8573\" stroke-width=\"3\"/><text x=\"70\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><circle cx=\"415\" cy=\"42\" r=\"32\" fill=\"#ffffff\"/><circle cx=\"415\" cy=\"42\" r=\"27\" fill=\"#2b9c8a\"/><path d=\"M403 61V23H418a12 12 0 0 1 0 24H411V61ZM411 30V40H417a5 5 0 0 0 0-10Z\" fill=\"#ffffff\" fill-rule=\"evenodd\"/><text x=\"510\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><text x=\"90\" y=\"114\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"650\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO PUBLICO</text></svg>"
+}
+]
+}

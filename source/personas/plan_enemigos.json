@@ -1,0 +1,25 @@
+[
+{
+"zona": [
+-8.9,
+-161.6
+],
+"tomas": [
+{
+"nombre": "enemigos",
+"x": -8.9,
+"z": -164.5,
+"dist": 5.5,
+"alto": -0.25,
+"lado": -0.6,
+"js": "return (async()=>{const {enemigos}=await import('./enemigos.js');const {T,actor,altura}=window.__p;\nconst E=enemigos({T,scene:q.g.parent,p:actor,altura,salud:{muerto:false,da\u00f1ar(){}}});\nq.activo=()=>false;\nconst a=E.crear({nombre:'And\u00e9n',x:q.x,z:q.z,arma:'glock17',vida:50});E.activar(a,true);\nconst b=E.crear({nombre:'Calle',x:q.x+4.2,z:q.z+1.0,arma:'mp5',vida:50});E.activar(b,true);\nlet last=performance.now();(function f(){const n=performance.now();E.actualizar(Math.min(.1,(n-last)/1000));last=n;requestAnimationFrame(f)})();\nwindow.__E={E,a,b};return 'enemigos '+E.lista.length})()",
+"cuadros": 14,
+"cada": 300,
+"enCuadro": {
+"3": "const {E,a,b}=window.__E,{altura}=window.__p;return JSON.stringify([a,b].map(e=>[+(e.suelo-altura(e.x,e.z)).toFixed(3),e.vida]))",
+"6": "const {E,a,b}=window.__E;for(const e of [a,b])E.tocar(e.x-5,1+(e.suelo||0)+.6,e.z,e.x+5,1+(e.suelo||0)+.6,e.z)?.golpe(999);return JSON.stringify([a.suelo,b.suelo,a.vida,b.vida])"
+}
+}
+]
+}
+]

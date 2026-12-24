@@ -1,0 +1,37 @@
+{
+"ancho": 16.7,
+"fondo": 17.2,
+"pisos": 6,
+"marco": {
+"origen": [
+192.02,
+1160.05
+],
+"derecha": [
+0.04297,
+-0.99908
+],
+"fondo": [
+-0.99908,
+-0.04297
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.42,
+"a1": 14.82,
+"y0": 0.35,
+"y1": 2.8,
+"p": 0.32,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 245\"><rect width=\"140\" height=\"245\" fill=\"#17294a\"/><rect x=\"2\" y=\"2\" width=\"136\" height=\"241\" fill=\"none\" stroke=\"#c9b04a\" stroke-width=\"1.2\"/><g fill=\"#f4f3ea\" font-family=\"Arial Black\" font-weight=\"900\"><text x=\"6\" y=\"25\" font-size=\"15\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">D-</text><path d=\"M37 36C31 27 26 23 26 17A11 11 0 0 1 48 17C48 23 43 27 37 36Z\"/><text x=\"50\" y=\"25\" font-size=\"15\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ARQUEADERO</text></g><circle cx=\"37\" cy=\"17\" r=\"8\" fill=\"#2d62a8\"/><text x=\"37\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\">P</text><text x=\"70\" y=\"56\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#f4f3ea\" text-anchor=\"middle\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">TARIFAS:</text><g fill=\"#24477c\" stroke=\"#f4f3ea\" stroke-width=\"1.5\"><circle cx=\"43\" cy=\"81\" r=\"14\"/><circle cx=\"43\" cy=\"122\" r=\"14\"/><circle cx=\"43\" cy=\"163\" r=\"14\"/></g><g id=\"c\" fill=\"#f4f3ea\"><path d=\"M33 81L36 80L38 75H48L50 80L53 81V87H33Z\"/><path d=\"M33 122L36 121L38 116H48L50 121L53 122V128H33Z\"/></g><g fill=\"#24477c\"><path d=\"M39 76.500H47L48 80H38ZM39 117.500H47L48 121H38Z\"/><circle cx=\"37\" cy=\"84\" r=\"1.500\"/><circle cx=\"49\" cy=\"84\" r=\"1.500\"/><circle cx=\"37\" cy=\"125\" r=\"1.500\"/><circle cx=\"49\" cy=\"125\" r=\"1.500\"/></g><g fill=\"none\" stroke=\"#f4f3ea\" stroke-width=\"1.500\"><circle cx=\"37\" cy=\"166\" r=\"4.500\"/><circle cx=\"49\" cy=\"166\" r=\"4.500\"/><path d=\"M37 166L40 159H47L43 166ZM43 166L39 157H37M49 166L46 156H49\"/></g><g fill=\"#f4f3ea\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\"><text x=\"66\" y=\"88\" textLength=\"46\">$114</text><text x=\"66\" y=\"129\" textLength=\"35\">$80</text><text x=\"66\" y=\"170\" textLength=\"35\">$10</text></g><path d=\"M14 189H126M14 194H126M14 199H126M24 204H116M14 226H126M20 231H120\" stroke=\"#c5cad4\" stroke-width=\"1.600\" stroke-dasharray=\"9 2 5 2\"/><text x=\"70\" y=\"218\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#f4f3ea\" text-anchor=\"middle\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">ZONA DE VIDEO VIGILANCIA</text></svg>"
+}
+]
+}

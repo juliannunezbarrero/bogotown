@@ -1,0 +1,102 @@
+{
+"ancho": 20.2,
+"fondo": 30.2,
+"pisos": 5,
+"marco": {
+"origen": [
+76.47,
+-843.71
+],
+"derecha": [
+-0.27863,
+-0.9604
+],
+"fondo": [
+-0.9604,
+0.27863
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 6.9,
+"y0": 12.8,
+"y1": 15.2,
+"p": 0.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 240\"><path fill=\"#9aa3ab\" fill-rule=\"evenodd\" d=\"M14 12H98C143 12 166 35 166 69C166 92 155 108 137 117C162 125 176 143 176 170C176 211 148 236 102 236H14ZM60 51V101H94C111 101 120 92 120 76C120 60 111 51 94 51ZM60 138V197H98C118 197 129 186 129 168C129 149 118 138 98 138Z\"/><path fill=\"#f4f5f6\" fill-rule=\"evenodd\" d=\"M6 4H90C135 4 158 27 158 61C158 84 147 100 129 109C154 117 168 135 168 162C168 203 140 228 94 228H6ZM52 43V93H86C103 93 112 84 112 68C112 52 103 43 86 43ZM52 130V189H90C110 189 121 178 121 160C121 141 110 130 90 130Z\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 16.8,
+"y0": 7.0,
+"y1": 8.1,
+"p": 3.65,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 110\"><rect width=\"520\" height=\"110\" fill=\"#22344a\"/><text x=\"50\" y=\"88\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"92\" fill=\"#ffffff\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">BRUNATI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 16.8,
+"y0": 5.05,
+"y1": 6.9,
+"p": 3.67,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 185\"><rect width=\"520\" height=\"185\" fill=\"#15191c\"/><g fill=\"#f2f2f2\" font-family=\"Arial, sans-serif\"><text x=\"50\" y=\"70\" font-size=\"68\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">PAGUE</text><g font-weight=\"bold\"><text x=\"16\" y=\"140\" font-size=\"72\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">LA MITAD</text><text x=\"85\" y=\"174\" font-size=\"28\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">O MENOS</text><text x=\"318\" y=\"91\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"92\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"304\" y=\"158\" font-size=\"24\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"333\" y=\"158\" font-size=\"58\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">ALMACÉN</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.6,
+"y0": 4.1,
+"y1": 14.5,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 1040\"><rect width=\"110\" height=\"1040\" fill=\"#7f8790\"/><text transform=\"translate(86 965) rotate(-90)\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"88\" fill=\"#ffffff\" textLength=\"935\" lengthAdjust=\"spacingAndGlyphs\">PAGUE LA MITAD</text><rect y=\"985\" width=\"110\" height=\"55\" fill=\"#26364a\"/><rect x=\"8\" y=\"998\" width=\"26\" height=\"29\" fill=\"#ffffff\"/><text x=\"13\" y=\"1021\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#26364a\">B</text><text x=\"42\" y=\"1019\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">BRUNATI</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.2,
+"a1": 7.0,
+"y0": 11.1,
+"y1": 12.4,
+"p": 0.2,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 130\"><rect width=\"480\" height=\"130\" fill=\"#34495f\"/><text x=\"24\" y=\"104\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"104\" fill=\"#1f2d3d\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">BRUNATI</text><text x=\"20\" y=\"100\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"104\" fill=\"#f2f4f5\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">BRUNATI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 13.1,
+"y0": 2.85,
+"y1": 3.5,
+"p": 3.83,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 65\"><rect width=\"150\" height=\"65\" fill=\"#30353a\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"38\" y=\"24\" font-size=\"25\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">ZONA</text><text x=\"16\" y=\"51\" font-size=\"32\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">OUTLET</text></g><rect x=\"16\" y=\"56\" width=\"118\" height=\"5\" fill=\"#d5d8da\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.5,
+"a1": 14.2,
+"y0": 3.15,
+"y1": 4.15,
+"p": 2.84,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 100\"><rect width=\"70\" height=\"100\" fill=\"#20262c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"12\" y=\"38\" font-size=\"20\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">ZONA</text><text x=\"6\" y=\"62\" font-size=\"24\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">OUTLET</text></g><rect x=\"6\" y=\"70\" width=\"58\" height=\"8\" fill=\"#d5d8da\"/></svg>"
+}
+]
+}

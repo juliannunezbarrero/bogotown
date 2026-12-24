@@ -1,0 +1,58 @@
+{
+"ancho": 10.0,
+"fondo": 17.8,
+"pisos": 2,
+"marco": {
+"origen": [
+305.83,
+1145.07
+],
+"derecha": [
+-0.06357,
+0.99798
+],
+"fondo": [
+0.99798,
+0.06357
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 7.95,
+"y0": 5.65,
+"y1": 7.15,
+"p": 2.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 150\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"136\"><text x=\"7\" y=\"113\" textLength=\"598\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8f8d7c\">Desigual.</text><text x=\"4\" y=\"110\" textLength=\"598\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\">Desigual.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 2.6,
+"y0": 0.5,
+"y1": 1.35,
+"p": 2.75,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 85\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"19\" font-size=\"17\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5342b\">REMATE DE</text><text x=\"3\" y=\"51\" font-size=\"36\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e5342b\" stroke=\"#e5342b\" stroke-width=\"0.8\">REBAJAS</text><rect x=\"30\" y=\"62\" width=\"80\" height=\"19\" rx=\"2\" fill=\"#d9342b\"/><text x=\"70\" y=\"76.5\" font-size=\"13\" text-anchor=\"middle\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">HASTA 50%</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 5.85,
+"y0": 2.15,
+"y1": 2.42,
+"p": 3.12,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 27\"><text x=\"2\" y=\"19.5\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"20\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f5ead0\">Desigual.</text></svg>"
+}
+]
+}

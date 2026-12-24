@@ -1,0 +1,155 @@
+{
+ "predio": "bavaria",
+ "fuente": "Lote 0065010010xx de Catastro, OSM 1529762990 y fotos de calle 2025-2026",
+ "dentro": [-5980,7900],
+ "tramos": [
+  {
+   "tipo": "postes-puas",
+   "puntos": [
+    [-5845,7428],
+    [-5823,7425],
+    [-5777,7462],
+    [-5709,7506],
+    [-5641,7543],
+    [-5564,7594],
+    [-5452,7674],
+    [-5460,7708],
+    [-5506,7854],
+    [-5568,8008],
+    [-5588,8046],
+    [-5616,8096],
+    [-5657,8227],
+    [-5691,8288],
+    [-5732,8386],
+    [-5779,8496],
+    [-5802,8510],
+    [-5900,8545],
+    [-5986,8590],
+    [-6086,8628]
+   ],
+   "alto": 1.4,
+   "maleza": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-6086,8628],
+    [-6103,8628],
+    [-6131,8562],
+    [-6154,8505],
+    [-6198,8360],
+    [-6219,8271],
+    [-6236,8167]
+   ],
+   "concertina": true,
+   "maleza": true,
+   "nota": "sin foto de este costado"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-6236,8167],
+    [-6245,8083],
+    [-6246,7988]
+   ],
+   "alto": 2.4,
+   "concertina": true,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-6246,7988],
+    [-6246,7974]
+   ],
+   "concertina": true,
+   "colorPoste": "#8f3f31",
+   "maleza": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [-6246,7974],
+    [-6238,7964]
+   ],
+   "alto": 2.9,
+   "color": "#33353a",
+   "grafiti": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [-6238,7964],
+    [-6234.2,7941]
+   ],
+   "alto": 3,
+   "color": "#8f3f31",
+   "altoZocalo": 0.1,
+   "zocalo": "#a7a59c"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-6246,7867],
+    [-6239,7770],
+    [-6234,7704]
+   ],
+   "alto": 2.4,
+   "concertina": true,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-6234,7704],
+    [-6214,7700],
+    [-6186,7508],
+    [-6168,7415],
+    [-6157,7400],
+    [-6140,7393],
+    [-6087,7402],
+    [-6046,7393],
+    [-6024,7381],
+    [-6002,7359],
+    [-5986,7355],
+    [-5958,7363],
+    [-5911,7387],
+    [-5897,7390],
+    [-5897,7424],
+    [-5845,7428]
+   ],
+   "concertina": true,
+   "maleza": true,
+   "nota": "sin foto de este costado"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -6236,
+   "z": 7952,
+   "ancho": 12,
+   "tipo": "porton",
+   "color": "#8f3f31",
+   "relleno": "barrotes",
+   "pilares": false
+  },
+  {
+   "x": -6235,
+   "z": 8180,
+   "ancho": 9,
+   "tipo": "porton",
+   "color": "#8f3f31",
+   "abierta": false,
+   "rumbo": 1.57
+  },
+  {
+   "x": -5871,
+   "z": 7426,
+   "ancho": 12,
+   "tipo": "porton",
+   "color": "#8f3f31",
+   "abierta": false,
+   "rumbo": 3.14
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+"ancho": 39.0,
+"fondo": 60.3,
+"pisos": 10,
+"marco": {
+"origen": [
+-4108.0,
+4814.5
+],
+"derecha": [
+-0.86608,
+-0.49991
+],
+"fondo": [
+-0.49991,
+0.86608
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 20.9,
+"a1": 29.5,
+"y0": 33.35,
+"y1": 39.9,
+"p": 0.75,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 860 655\"><g transform=\"translate(250 5) scale(3.6)\"><rect width=\"100\" height=\"100\" fill=\"#d0a62f\"/><g fill=\"none\" stroke=\"#3b3022\" stroke-width=\"6\" stroke-linecap=\"round\"><circle cx=\"37\" cy=\"22\" r=\"13\"/><circle cx=\"72\" cy=\"25\" r=\"12\"/><circle cx=\"51\" cy=\"57\" r=\"9\"/><path d=\"M24 30C5 42 4 66 18 80C30 92 48 88 58 76\"/><path d=\"M46 34C58 40 60 46 42 48C28 50 22 62 30 72\"/><path d=\"M82 34C100 46 98 74 82 86C68 96 48 96 34 90\"/><path d=\"M64 36C56 44 70 50 74 60C78 72 66 82 50 80\"/><path d=\"M4 96C14 88 22 86 30 88\"/></g></g><g fill=\"#3b3431\" font-family=\"Georgia,serif\" font-weight=\"bold\"><text x=\"190\" y=\"488\" font-size=\"118\" textLength=\"500\" lengthAdjust=\"spacingAndGlyphs\">SEGUROS</text><text x=\"5\" y=\"651\" font-size=\"185\" textLength=\"850\" lengthAdjust=\"spacingAndGlyphs\">BOLÍVAR</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 36.6,
+"a1": 50.5,
+"y0": 32.0,
+"y1": 36.0,
+"p": 0.15,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1390 400\"><g transform=\"translate(1005 10) scale(3.8)\"><rect width=\"100\" height=\"100\" fill=\"#d0a62f\"/><g fill=\"none\" stroke=\"#3b3022\" stroke-width=\"6\" stroke-linecap=\"round\"><circle cx=\"37\" cy=\"22\" r=\"13\"/><circle cx=\"72\" cy=\"25\" r=\"12\"/><circle cx=\"51\" cy=\"57\" r=\"9\"/><path d=\"M24 30C5 42 4 66 18 80C30 92 48 88 58 76\"/><path d=\"M46 34C58 40 60 46 42 48C28 50 22 62 30 72\"/><path d=\"M82 34C100 46 98 74 82 86C68 96 48 96 34 90\"/><path d=\"M64 36C56 44 70 50 74 60C78 72 66 82 50 80\"/><path d=\"M4 96C14 88 22 86 30 88\"/></g></g><g fill=\"#3b3431\" font-family=\"Georgia,serif\" font-weight=\"bold\"><text x=\"8\" y=\"206\" font-size=\"122\" textLength=\"560\" lengthAdjust=\"spacingAndGlyphs\">SEGUROS</text><text x=\"5\" y=\"394\" font-size=\"205\" textLength=\"940\" lengthAdjust=\"spacingAndGlyphs\">BOLÍVAR</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 19.0,
+"a1": 31.8,
+"y0": 34.5,
+"y1": 38.6,
+"p": 32.65,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 410\"><g transform=\"translate(905 35) scale(3.65)\"><rect width=\"100\" height=\"100\" fill=\"#d0a62f\"/><g fill=\"none\" stroke=\"#3b3022\" stroke-width=\"6\" stroke-linecap=\"round\"><circle cx=\"37\" cy=\"22\" r=\"13\"/><circle cx=\"72\" cy=\"25\" r=\"12\"/><circle cx=\"51\" cy=\"57\" r=\"9\"/><path d=\"M24 30C5 42 4 66 18 80C30 92 48 88 58 76\"/><path d=\"M46 34C58 40 60 46 42 48C28 50 22 62 30 72\"/><path d=\"M82 34C100 46 98 74 82 86C68 96 48 96 34 90\"/><path d=\"M64 36C56 44 70 50 74 60C78 72 66 82 50 80\"/><path d=\"M4 96C14 88 22 86 30 88\"/></g></g><g fill=\"#4a4541\" font-family=\"Georgia,serif\" font-weight=\"bold\"><text x=\"8\" y=\"90\" font-size=\"120\" textLength=\"480\" lengthAdjust=\"spacingAndGlyphs\">SEGUROS</text><text x=\"5\" y=\"286\" font-size=\"205\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">BOLÍVAR</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 10.6,
+"y0": 3.9,
+"y1": 5.2,
+"p": 3.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 130\"><rect width=\"710\" height=\"130\" fill=\"#d9d7d2\"/><g transform=\"translate(95 15)\"><path d=\"M0 48L58 4L122 40L112 54L104 50V94H18V52L8 60Z\" fill=\"#d8202a\"/><path d=\"M30 50L58 28L92 46V82H72V56H50V82H30Z\" fill=\"#fff\"/></g><text x=\"235\" y=\"88\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#d8202a\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">Davivienda</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.2,
+"a1": 12.0,
+"y0": 3.9,
+"y1": 5.2,
+"p": 3.32,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 780 130\"><rect width=\"780\" height=\"130\" fill=\"#d9d7d2\"/><g transform=\"translate(130 15)\"><path d=\"M0 48L58 4L122 40L112 54L104 50V94H18V52L8 60Z\" fill=\"#d8202a\"/><path d=\"M30 50L58 28L92 46V82H72V56H50V82H30Z\" fill=\"#fff\"/></g><text x=\"270\" y=\"88\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#d8202a\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">Davivienda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.8,
+"a1": 25.0,
+"y0": 0.15,
+"y1": 0.7,
+"p": 1.17,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 55\"><rect width=\"420\" height=\"55\" fill=\"#24211f\"/><text x=\"15\" y=\"41\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#c9c4ba\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">SEGUROS BOLÍVAR</text></svg>"
+}
+]
+}

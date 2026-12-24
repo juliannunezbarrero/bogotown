@@ -1,0 +1,41 @@
+{
+"ancho": 18.0,
+"fondo": 14.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-4920.61,
+-13467.24
+],
+"derecha": [
+0.32787,
+0.94472
+],
+"fondo": [
+0.94472,
+-0.32787
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0,
+"a1": 6.8,
+"y0": 3,
+"y1": 5.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 220\"><defs><pattern id=\"h1\" width=\"16\" height=\"12\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 3H6L9 9H16\" fill=\"none\" stroke=\"#3b4544\" stroke-width=\"1.5\"/></pattern></defs><rect width=\"680\" height=\"220\" fill=\"#1f2627\"/><rect width=\"680\" height=\"220\" fill=\"url(#h1)\"/><text x=\"45\" y=\"165\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"158\" fill=\"#cfd1d3\" textLength=\"590\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 18,
+"y0": 3,
+"y1": 5.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1120 220\"><defs><pattern id=\"h2\" width=\"16\" height=\"12\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 3H6L9 9H16\" fill=\"none\" stroke=\"#3b4544\" stroke-width=\"1.5\"/></pattern></defs><rect width=\"1120\" height=\"220\" fill=\"#1f2627\"/><rect width=\"1120\" height=\"220\" fill=\"url(#h2)\"/><g fill=\"none\" stroke=\"#e2e4e4\" stroke-width=\"7\"><path d=\"M194 62H92M187 78H106M185 94H120M189 110H136M306 62H408M313 78H394M315 94H380M311 110H364\"/><circle cx=\"250\" cy=\"86\" r=\"54\" fill=\"#1f2627\"/></g><text x=\"250\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#e2e4e4\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">MINI</text><text x=\"250\" y=\"188\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"36\" fill=\"#e2e4e4\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">MINI NEXT</text><g font-family=\"Arial, sans-serif\" fill=\"#eef0f0\"><text x=\"530\" y=\"78\" font-weight=\"bold\" font-size=\"70\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">BMW</text><text x=\"530\" y=\"146\" font-weight=\"bold\" font-size=\"70\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">MOTORRAD</text><text x=\"530\" y=\"196\" font-size=\"44\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">Used Bikes</text></g></svg>"
+}
+]
+}

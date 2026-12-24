@@ -1,0 +1,33 @@
+{
+"ancho": 18.5,
+"fondo": 41.5,
+"pisos": 5,
+"marco": {
+"origen": [
+-1020.62,
+-6927.27
+],
+"derecha": [
+-0.22651,
+-0.97401
+],
+"fondo": [
+-0.97401,
+0.22651
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 7.75,
+"y0": 8.95,
+"y1": 9.6,
+"p": 0.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 65\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"65\" fill=\"#f2f0ec\"/><text x=\"50\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#c03a36\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"6\" y=\"56\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#c03a36\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">INF</text><g fill=\"#4a4644\"><rect x=\"31\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"38\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"45\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"53\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"60\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"67\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"75\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"82\" y=\"41\" width=\"5\" height=\"15\"/><rect x=\"89\" y=\"41\" width=\"5\" height=\"15\"/></g></svg>"
+}
+]
+}

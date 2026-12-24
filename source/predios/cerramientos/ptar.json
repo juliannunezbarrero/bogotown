@@ -1,0 +1,211 @@
+{
+ "predio": "Planta El Salitre",
+ "fuente": "Lindero de OSM (vía 114771610, ODbL) y borde interior del canal Salitre; tipo de cerramiento y portería vistos en fotos de calle (jun 2023)",
+ "dentro": [
+  -9900,
+  -2250
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "color": "#4f7a5c",
+   "colorPoste": "#1f6a45",
+   "alto": 2.4,
+   "nota": "Sólo el frente de la portería se vio en la calle; el resto se supone igual.",
+   "puntos": [
+    [
+     -10228,
+     -2030
+    ],
+    [
+     -10241,
+     -2030
+    ],
+    [
+     -10246,
+     -2034
+    ],
+    [
+     -10262,
+     -2078
+    ],
+    [
+     -10250.5,
+     -2108
+    ],
+    [
+     -10245.5,
+     -2126
+    ],
+    [
+     -10245.5,
+     -2146
+    ],
+    [
+     -10251,
+     -2160
+    ],
+    [
+     -10257,
+     -2200
+    ],
+    [
+     -10242,
+     -2352
+    ],
+    [
+     -10233,
+     -2451
+    ],
+    [
+     -10221,
+     -2466
+    ],
+    [
+     -10210,
+     -2471
+    ],
+    [
+     -9984,
+     -2533.5
+    ],
+    [
+     -9960,
+     -2536
+    ],
+    [
+     -9942.6,
+     -2533
+    ]
+   ]
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "color": "#4f7a5c",
+   "colorPoste": "#1f6a45",
+   "alto": 2.4,
+   "nota": "Sólo el frente de la portería se vio en la calle; el resto se supone igual.",
+   "puntos": [
+    [
+     -9922.3,
+     -2529.4
+    ],
+    [
+     -9903,
+     -2524
+    ],
+    [
+     -9677.5,
+     -2463
+    ],
+    [
+     -9593,
+     -2437
+    ],
+    [
+     -9521.7,
+     -2444
+    ],
+    [
+     -9467.6,
+     -2450.4
+    ]
+   ]
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "color": "#4f7a5c",
+   "colorPoste": "#1f6a45",
+   "alto": 2.4,
+   "nota": "Sólo el frente de la portería se vio en la calle; el resto se supone igual.",
+   "puntos": [
+    [
+     -9456.7,
+     -2451.6
+    ],
+    [
+     -9427.4,
+     -2455
+    ],
+    [
+     -9349,
+     -2444
+    ],
+    [
+     -9385,
+     -2322
+    ],
+    [
+     -9421,
+     -2199
+    ],
+    [
+     -9440,
+     -2110
+    ],
+    [
+     -9551.4,
+     -1945
+    ],
+    [
+     -9845.4,
+     -1972.5
+    ],
+    [
+     -9858.4,
+     -1906
+    ],
+    [
+     -9909.8,
+     -1924
+    ],
+    [
+     -9965.4,
+     -1939.5
+    ],
+    [
+     -10100.7,
+     -1965
+    ],
+    [
+     -10216,
+     -1980
+    ],
+    [
+     -10226.3,
+     -1998
+    ],
+    [
+     -10227,
+     -2001
+    ],
+    [
+     -10227,
+     -2025.4
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -10235.5,
+   "z": -2030,
+   "ancho": 9,
+   "tipo": "porton",
+   "color": "#2b55a0",
+   "relleno": "barrotes",
+   "hojas": "corrediza",
+   "caseta": false,
+   "pilares": false,
+   "nota": "La caseta con cubierta curva la dibuja predioTecnico.js"
+  },
+  {
+   "x": -10223.5,
+   "z": -1993.3,
+   "ancho": 7,
+   "tipo": "talanquera",
+   "color": "#2b55a0",
+   "caseta": false
+  }
+ ]
+}

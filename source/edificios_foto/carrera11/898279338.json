@@ -1,0 +1,45 @@
+{
+"ancho": 25.8,
+"fondo": 19.0,
+"pisos": 1,
+"marco": {
+"origen": [
+614.42,
+961.17
+],
+"derecha": [
+-0.30689,
+0.95175
+],
+"fondo": [
+0.95175,
+0.30689
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 9.6,
+"y0": 6.2,
+"y1": 7.0,
+"p": 6.79,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 80\"><rect width=\"620\" height=\"80\" fill=\"#c3202b\"/><rect x=\"6\" y=\"8\" width=\"72\" height=\"64\" rx=\"4\" fill=\"#2b3f8c\"/><path d=\"M12 58 C30 54 48 40 72 16 C64 42 44 62 12 58 Z\" fill=\"#ffffff\"/><path d=\"M12 40 C30 38 44 30 58 15 C50 34 34 46 12 46 Z\" fill=\"#e3343f\"/><text x=\"96\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"60\" fill=\"#ffffff\" textLength=\"508\" lengthAdjust=\"spacingAndGlyphs\">Banco AV Villas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.0,
+"a1": 23.2,
+"y0": 3.78,
+"y1": 4.52,
+"p": 0.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 74\"><rect width=\"320\" height=\"74\" fill=\"#c3202b\"/><path d=\"M26 8 H54 L70 37 L54 66 H26 L10 37 Z\" fill=\"#ffffff\"/><path d=\"M32 21 H48 L57 37 L48 53 H32 L23 37 Z\" fill=\"#c3202b\"/><path d=\"M40 26 L50 37 L40 48 L30 37 Z\" fill=\"#ffffff\"/><text x=\"84\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#ffffff\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">Red Aval</text></svg>"
+}
+]
+}

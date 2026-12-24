@@ -1,0 +1,39 @@
+import {piezas} from './casasPiezas.js'
+// Recetas de la casa popular en lo plano (Bosa). Las demás familias parten de aquí: ver casasBarrios.js.
+// Avisos por negocio: salen del nombre de la pieza, ca_a_<negocio><número>.
+export const porNegocio={};for(const n in piezas){const e=/^ca_a_([a-z]+)\d+$/.exec(n);if(e)(porNegocio[e[1]]??=[]).push(n)}
+export const avisosDeBarrio=Object.values(porNegocio).flat()
+export const popular={
+ // Acabado del frente según la fachada que Catastro califica: 1 pobre, 2 sencilla, 3 o más buena.
+ acabados:{1:[['obra',6],['panete',2],['pelado',2]],2:[['panete',27],['pelado',2],['graniplast',12],['tolete',17],['pintado',20],['quemado',5],['laja',8],['tableta',4],['juntaBlanca',4],['mosaico',4],['obra',6]],3:[['tolete',4],['laja',3],['tableta',3],['pintado',2],['panete',2]]},
+ viejas:'adobe',medianeras:[['bloque',5],['cemento',3],['tolete',2]],
+ claros:['#cdc0a2','#d6cfba','#dcd9ce','#c9bda0','#b9b4a8','#d8d2c0','#cbb594','#e2ddd0'],
+ vivos:['#93b397','#a3b478','#5f8cae','#8db7c4','#dbab58','#c47f64','#d0a098','#6fa8a0','#d3c27a','#a8685c'],
+ parteViva:.42,
+ // El ladrillo pintado de la calle lleva tonos fuertes, no pasteles.
+ pintado:['#c4745a','#bf6a52','#cfa556','#c99a4c','#77636b','#97989a','#6b9ca0','#dcd8cc','#a3ab8e','#a86456','#d8cfb8'],
+ // Carpintería que se ve en el barrio: los nombres son piezas de la lámina.
+ puertas:['p0','p1','p2','p3','p4','p0','p1','p5'],garajes:['g0','g1','g2','g3','g4','g5','g0','g5','g6'],rejas:['v0','v1','v2','v0','v0'],ventanales:['u0','u1','u2','u3','u0','u1','u0','u1','u4'],ventanas:['s0','s1','s2'],
+ placas:[['blanca',5],['canto',3],['muro',2],['color',3]],
+ recercos:{parte:.3,colores:['#8a4a44','#4f6f94','#5d7d58','#b98a4c','#e6e0d2','#6a5a52']},
+ toldos:['#a8483e','#54739a','#5d8262','#d8d2c4','#c99a52'],
+ bloques:[['tolete',6],['tableta',3],['panete',1]],bodegas:[['cemento',3],['pintado',3],['panete',3],['bloque',2]],
+ // Proporciones de volado, alero de lámina y cobertizo; parte de las casas, y metros que sale el volado.
+ volado:{parte:.86,min:.42,max:.72},alero:.6,cobertizo:.22,
+ // Cubierta según el código de Catastro (2 lámina, 3 placa, 4 teja) y, con el 2, el sorteo entre éstas.
+ laminas:[['terraza',36],['eternit',47],['zinc',17]],
+ locales:[['t0',2],['t1',2],['c0',4],['c1',1],['c2',2],['c3',1]],avisos:null,acometidas:true,
+ // Calles que se miraron una por una y no van al sorteo.
+ fijas:{'Carrera 80G':'adoquin','Carrera 81A':'losas','Calle 60 Sur':'asfaltoViejo','Calle 50 Sur':'losas','Calle 56A Sur':'losas','Carrera 78':'asfaltoViejo'},
+ calzadas:{local:[['adoquin',1],['losas',5],['asfaltoViejo',5]],principal:[['asfaltoViejo',1]]},
+ andenes:[['anden',6],['tablon',2],['damero',.9],['cemento',2],['baldosa',.4]],
+ franjas:{parte:.5,juegos:[['#c2a24a','#4c7358','#cfccc2'],['#a24a46','#cfccc2','#4c7358'],['#a24a46','#c9b058'],['#c79f48','#45454a'],['#57769f','#cfccc2']]}
+}
+// El Porvenir, Brasil y Santa Fe: casas más nuevas, a medio terminar. Mucho bloque a la vista, vidrio
+// azul con reja blanca, puertas de lámina oscura y menos sardinel pintado.
+export const porvenir={...popular,parteViva:.38,fijas:{},
+ acabados:{1:[['obra',8],['panete',2],['pelado',1]],2:[['panete',18],['graniplast',12],['tolete',14],['juntaBlanca',7],['pintado',10],['quemado',3],['laja',5],['mosaico',6],['tableta',4],['obra',22]],3:popular.acabados[3]},
+ medianeras:[['bloque',8],['cemento',2],['tolete',1]],
+ puertas:['p0','p1','p5','p6','p5','p4','p2'],garajes:['g6','g7','g3','g1','g5','g7','g0'],rejas:['v0','v3','v1','v0'],ventanales:['u4','u1','u2','u4','u0','u3'],ventanas:['s3','s1','s2','s0'],
+ calzadas:{local:[['losas',6],['asfaltoViejo',5]],principal:[['losas',1],['asfaltoViejo',2]]},
+ franjas:{...popular.franjas,parte:.26}}

@@ -1,0 +1,70 @@
+{
+"ancho": 13.5,
+"fondo": 18.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-3725.82,
+4597.15
+],
+"derecha": [
+-0.13917,
+0.99027
+],
+"fondo": [
+0.99027,
+0.13917
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.37,
+"a1": 5.33,
+"y0": 2.72,
+"y1": 3.38,
+"p": -0.14,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 66\"><rect width=\"196\" height=\"66\" fill=\"#c9302c\"/><path d=\"M130 0H196V66H118Q132 34 130 0Z\" fill=\"#1f4fa3\"/><path d=\"M130 0Q132 34 118 66H113Q127 34 125 0Z\" fill=\"#ffffff\"/><path d=\"M14 19Q55 5 104 13Q58 12 14 19Z\" fill=\"#ffffff\"/><text x=\"14\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"35\" fill=\"#ffffff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">7000</text><circle cx=\"163\" cy=\"25\" r=\"17\" fill=\"#ffffff\"/><path d=\"M146.5 21A17 17 0 0 1 179 19Q171 18 163 23Q154 28 146.5 21Z\" fill=\"#e32934\"/><path d=\"M147 30Q155 35 164 30Q173 24 180 26A17 17 0 0 1 147 30Z\" fill=\"#0b57b5\"/><text x=\"142\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">pepsi</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.12,
+"a1": 7.68,
+"y0": 2.72,
+"y1": 3.23,
+"p": -0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 51\"><rect width=\"156\" height=\"51\" fill=\"#2b5874\"/><rect x=\"2\" y=\"2\" width=\"152\" height=\"47\" fill=\"none\" stroke=\"#6f9bb3\" stroke-width=\"1\"/><circle cx=\"26\" cy=\"25.5\" r=\"17\" fill=\"none\" stroke=\"#d9e4ea\" stroke-width=\"2\"/><path d=\"M20 15V22M23 15V22M26 15V22M20 22H26M23 22V36M32 36V15Q28 19 29 27H32\" fill=\"none\" stroke=\"#d9e4ea\" stroke-width=\"1.8\"/><text x=\"49\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#d9e4ea\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><path d=\"M49 37H148\" stroke=\"#d9e4ea\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.32,
+"a1": 11.58,
+"y0": 3.62,
+"y1": 4.28,
+"p": 0.68,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 66\"><rect width=\"226\" height=\"66\" fill=\"#d2cfc4\"/><rect x=\"1\" y=\"1\" width=\"224\" height=\"64\" fill=\"none\" stroke=\"#a9a597\" stroke-width=\"2\"/><text x=\"16\" y=\"41\" font-family=\"Georgia, serif\" font-size=\"40\" fill=\"#3a352f\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">Barcelona</text><text x=\"62\" y=\"58\" font-family=\"Georgia, serif\" font-size=\"12\" fill=\"#5a5146\" textLength=\"102\" lengthAdjust=\"spacing\">PANADERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.58,
+"a1": 6.22,
+"y0": 0.3,
+"y1": 0.75,
+"p": 0.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 45\"><rect width=\"64\" height=\"45\" fill=\"#eeeae6\"/><path d=\"M5 25Q6 9 30 8Q56 5 60 19Q61 34 36 37Q9 41 5 25Z\" fill=\"#c8352c\"/><text x=\"10\" y=\"27\" font-family=\"Brush Script MT, Arial\" font-style=\"italic\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Helados</text><path d=\"M15 32Q33 34 51 27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

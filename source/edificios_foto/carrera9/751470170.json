@@ -1,0 +1,33 @@
+{
+"ancho": 31.4,
+"fondo": 31.5,
+"pisos": 5,
+"marco": {
+"origen": [
+960.1,
+-496.0
+],
+"derecha": [
+0.0,
+1.0
+],
+"fondo": [
+1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 12.7,
+"a1": 15.1,
+"y0": 1.25,
+"y1": 1.95,
+"p": 2.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 70\"><rect width=\"240\" height=\"70\" fill=\"#bdb5a2\"/><path d=\"M0 69H240M239 0V70\" stroke=\"#958d7b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M0 1H240M1 0V70\" stroke=\"#d0c9b8\" stroke-width=\"2\" fill=\"none\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#d6cfbf\"><text x=\"121\" y=\"23\" font-size=\"19\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"121\" y=\"45\" font-size=\"21\" textLength=\"196\" lengthAdjust=\"spacing\">AZAHARA</text><text x=\"121\" y=\"63\" font-size=\"14\" textLength=\"180\" lengthAdjust=\"spacing\">CALLE 86 No</text></g><g fill=\"#6c6455\"><text x=\"120\" y=\"22\" font-size=\"19\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"120\" y=\"44\" font-size=\"21\" textLength=\"196\" lengthAdjust=\"spacing\">AZAHARA</text><text x=\"120\" y=\"62\" font-size=\"14\" textLength=\"180\" lengthAdjust=\"spacing\">CALLE 86 No</text></g></g></svg>"
+}
+]
+}

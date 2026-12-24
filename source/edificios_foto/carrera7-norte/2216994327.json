@@ -1,0 +1,36 @@
+{
+"ancho": 9.3,
+"fondo": 18.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-1027.89,
+-8904.68
+],
+"derecha": [
+0.51304,
+0.85836
+],
+"fondo": [
+0.85836,
+-0.51304
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 8.85,
+"y0": 4.83,
+"y1": 6.43,
+"p": 1.43,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 790 160\"><rect width=\"790\" height=\"160\" fill=\"#5aa5da\"/><path d=\"M0 0H790V8H0Z\" fill=\"#4a93cb\"/><rect x=\"20\" y=\"12\" width=\"572\" height=\"136\" rx=\"20\" fill=\"#bfd9e3\"/><g><path d=\"M62 70C50 48 62 32 78 38C84 24 104 26 106 40C122 28 138 40 132 70Z\" fill=\"#6dbb58\"/><path d=\"M108 44C112 24 128 18 142 22C140 38 128 48 112 50Z\" fill=\"#3f9f4c\"/><circle cx=\"72\" cy=\"58\" r=\"14\" fill=\"#e3cf55\"/><circle cx=\"98\" cy=\"54\" r=\"15\" fill=\"#a5cf52\"/><circle cx=\"121\" cy=\"60\" r=\"12\" fill=\"#e0bd4c\"/><path d=\"M46 78C50 34 134 34 138 78\" fill=\"none\" stroke=\"#3a9d50\" stroke-width=\"5\"/><path d=\"M44 78H140L129 134Q128 138 123 138H61Q56 138 55 134Z\" fill=\"#55b757\"/><rect x=\"39\" y=\"70\" width=\"106\" height=\"13\" rx=\"5\" fill=\"#3a9d50\"/><path d=\"M66 92L71 128M84 92L86 128M101 92L100 128M118 92L114 128M52 109H132\" stroke=\"#c5e48c\" stroke-width=\"5\" stroke-linecap=\"round\"/></g><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"371\" y=\"54\" font-size=\"38\" fill=\"#5b9fd0\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO</text><text x=\"369\" y=\"104\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"59\" fill=\"#2f79b5\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICO EXPRESS</text><text x=\"369\" y=\"132\" font-size=\"25\" fill=\"#34658f\" textLength=\"404\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS: 301 106 8635 - 601 938 1108</text></g><text x=\"692\" y=\"89\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"48\" fill=\"#e4eef4\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">POSTOBON</text><path d=\"M646 102Q692 138 738 102Q692 122 646 102Z\" fill=\"#e4eef4\" stroke=\"#e4eef4\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

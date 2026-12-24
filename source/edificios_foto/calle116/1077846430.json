@@ -1,0 +1,33 @@
+{
+"ancho": 10.1,
+"fondo": 19.7,
+"pisos": 6,
+"marco": {
+"origen": [
+-3738.9,
+-945.8
+],
+"derecha": [
+0.99953,
+0.0306
+],
+"fondo": [
+0.0306,
+-0.99953
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 2.7,
+"y0": 1.9,
+"y1": 2.4,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\"><circle cx=\"25\" cy=\"25\" r=\"24.5\" fill=\"#eeece6\"/><text x=\"25\" y=\"36.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" text-anchor=\"middle\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#222222\">P</text><path d=\"M10.5 10.5L39.5 39.5\" stroke=\"#b3262b\" stroke-width=\"4.5\" fill=\"none\"/><circle cx=\"25\" cy=\"25\" r=\"21\" fill=\"none\" stroke=\"#b3262b\" stroke-width=\"5\"/></svg>"
+}
+]
+}

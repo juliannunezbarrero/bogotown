@@ -1,0 +1,43 @@
+{
+"ancho": 10.0,
+"fondo": 14.0,
+"pisos": 3,
+"marco": {
+"origen": [
+203.8,
+1397.3
+],
+"derecha": [
+-0.0605,
+0.99817
+],
+"fondo": [
+0.99817,
+0.0605
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.7,
+"y0": 1.7,
+"y1": 4.1,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 240\"><path d=\"M4 118L70 142L148 160L112 184L136 232L70 214L18 234L40 180Z\" fill=\"#dcdddA\" opacity=\"0.8\"/><g fill=\"none\" stroke=\"#1b1c1f\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22L46 16M12 20L4 112M8 62L44 54\" stroke-width=\"10\"/><path d=\"M52 8L38 118L76 48L118 42L72 92L128 78\" stroke-width=\"8\"/><path d=\"M88 122L142 58L132 104L178 62L170 94Q214 58 258 112\" stroke-width=\"8\"/><path d=\"M60 134Q130 92 236 82\" stroke-width=\"5\"/><path d=\"M62 194L66 220M62 196L80 194L82 218M92 218L98 194L108 218M94 210H106M118 220V194L134 196L122 206L138 220\" stroke-width=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.1,
+"y0": 0.88,
+"y1": 1.2,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 32\"><rect width=\"210\" height=\"32\" fill=\"#b4b4b0\"/><path d=\"M0 2H210M0 30H210\" stroke=\"#969793\" stroke-width=\"1.5\"/><text x=\"5\" y=\"26\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#17181b\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">EXCUSADO</text></svg>"
+}
+]
+}

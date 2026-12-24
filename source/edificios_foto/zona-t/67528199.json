@@ -1,0 +1,81 @@
+{
+"ancho": 21.0,
+"fondo": 27.1,
+"pisos": 4,
+"marco": {
+"origen": [
+304.11,
+1197.31
+],
+"derecha": [
+0.99947,
+0.03269
+],
+"fondo": [
+0.03269,
+-0.99947
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 21.9,
+"a1": 23.3,
+"y0": 6.3,
+"y1": 6.65,
+"p": 0.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 35\"><rect width=\"140\" height=\"35\" fill=\"#252b30\"/><g transform=\"translate(140 0) scale(-1 1)\"><g fill=\"none\" stroke=\"#d08a45\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M13 28 A12 12 0 1 1 23 28\"/><path d=\"M18 32 V9 M18 12 L13 16 M18 12 L23 16 M18 17 L11 21 M18 17 L25 21 M18 22 L12 26 M18 22 L24 26\"/></g><text x=\"35\" y=\"25\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#d08a45\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">Timberland</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.6,
+"a1": 9.1,
+"y0": 9.5,
+"y1": 10.5,
+"p": 0.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 100\"><rect width=\"250\" height=\"100\" fill=\"#66727a\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#2f373c\"><text x=\"12\" y=\"27\" font-size=\"22\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">SHOWROOM</text><text x=\"12\" y=\"50\" font-size=\"22\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">DE MARCAS</text><text x=\"12\" y=\"73\" font-size=\"22\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIANAS</text><text x=\"180\" y=\"96\" font-size=\"23\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">3°</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 21.2,
+"a1": 25.2,
+"y0": 3.15,
+"y1": 3.75,
+"p": 0.85,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 60\"><rect width=\"400\" height=\"60\" fill=\"#1d1e20\"/><text x=\"10\" y=\"45\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"42\" fill=\"#f2f2f2\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">EDDIE BAUER</text><path fill=\"#f2f2f2\" d=\"M326 9 C337 10 347 16 353 25 C360 17 373 11 391 10 C386 14 383 17 378 19 C381 19 383 20 384 20 C378 25 371 29 365 32 C370 37 379 40 391 41 L396 44 L388 46 C376 47 366 45 358 41 C350 44 342 47 336 53 L332 48 L325 48 C332 42 340 37 347 34 C339 28 331 19 326 9 Z\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 10.9,
+"a1": 14.1,
+"y0": 3.1,
+"y1": 3.75,
+"p": 0.85,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 65\"><rect width=\"320\" height=\"65\" fill=\"#141a26\"/><text x=\"15\" y=\"47\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#f0f0f0\" textLength=\"290\" lengthAdjust=\"spacing\">COLE HAAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 14.6,
+"y0": 3.08,
+"y1": 3.72,
+"p": 0.79,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 64\"><rect width=\"360\" height=\"64\" fill=\"#6b5a3c\"/><text x=\"18\" y=\"48\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"45\" fill=\"#f5e9c8\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">FERRAGAMO</text></svg>"
+}
+]
+}

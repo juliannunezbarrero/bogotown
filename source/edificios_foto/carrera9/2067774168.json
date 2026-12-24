@@ -1,0 +1,45 @@
+{
+"ancho": 13.6,
+"fondo": 20.8,
+"pisos": 6,
+"marco": {
+"origen": [
+978.6,
+-658.2
+],
+"derecha": [
+0.01456,
+0.99989
+],
+"fondo": [
+0.99989,
+-0.01456
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 11.35,
+"y0": 3.52,
+"y1": 3.96,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 44\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#292726\" stroke=\"#292726\" stroke-width=\"0.8\"><text x=\"4\" y=\"39\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"97\" y=\"39\" textLength=\"199\" lengthAdjust=\"spacingAndGlyphs\">TREBOL</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.7,
+"a1": 12.15,
+"y0": 3.02,
+"y1": 3.46,
+"p": -0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 44\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#292726\" stroke=\"#292726\" stroke-width=\"0.8\"><text x=\"4\" y=\"39\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">CRA</text><text x=\"136\" y=\"39\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">9</text><text x=\"194\" y=\"39\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">No</text><text x=\"291\" y=\"39\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">96-62</text></g></svg>"
+}
+]
+}

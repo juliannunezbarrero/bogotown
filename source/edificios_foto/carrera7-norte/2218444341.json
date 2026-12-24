@@ -1,0 +1,47 @@
+{
+"ancho": 11.8,
+"fondo": 25.9,
+"pisos": 3,
+"marco": {
+"origen": [
+5.6,
+-6891.5
+],
+"derecha": [
+-0.6501,
+-0.75985
+],
+"fondo": [
+-0.75985,
+0.6501
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 11.7,
+"y0": 4.4,
+"y1": 5.85,
+"p": -0.04,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 145'><rect width='1160' height='145' fill='#1f8a5b'/><path d='M0 0H330L300 145H0Z' fill='#4d5753'/><path d='M745 0H1160V145H700Z' fill='#e2ab30'/><path d='M733 0H745L700 145H688Z' fill='#f3cf62'/><g stroke='#2b2d2e' stroke-width='3'><path d='M60 8H150V137H60C5 125 5 20 60 8Z' fill='#a9adae'/><path d='M50 14Q20 72 50 131M75 9Q45 72 75 136M100 9Q70 72 100 136M125 9Q95 72 125 136' fill='none' stroke-width='5'/><path d='M22 45L140 30M16 72L140 60M22 100L140 90M40 124L140 116' stroke-dasharray='14 7'/><path d='M190 5H285V140H190C130 125 130 20 190 5Z' fill='#b9bdbe'/><path d='M182 10Q150 72 182 135M207 6Q175 72 207 139M232 6Q200 72 232 139' fill='none' stroke-width='5'/><path d='M150 45L240 30M145 72L235 60M150 100L235 92M168 124L245 118' stroke-dasharray='14 7'/><ellipse cx='285' cy='72' rx='50' ry='68' fill='#55595a'/><ellipse cx='287' cy='72' rx='38' ry='53' fill='#e4e7e8'/><ellipse cx='287' cy='72' rx='31' ry='45' fill='#3a3d3e'/></g><path d='M287 72V27M287 72L317 58M287 72L306 109M287 72L268 109M287 72L257 58' stroke='#e4e7e8' stroke-width='10'/><ellipse cx='287' cy='72' rx='9' ry='12' fill='#c3c7c8' stroke='#2b2d2e' stroke-width='2'/><g font-family='Impact, Arial Black' font-style='italic' font-size='74'><text x='391' y='110' textLength='308' lengthAdjust='spacingAndGlyphs' fill='#17221c' stroke='#17221c' stroke-width='7'>WEST LAKE</text><text x='385' y='105' textLength='308' lengthAdjust='spacingAndGlyphs' fill='#f3b52f' stroke='#fff0b5' stroke-width='1.5'>WEST LAKE</text></g><text x='768' y='83' font-family='Verdana, Arial' font-weight='bold' font-style='italic' font-size='58' textLength='370' lengthAdjust='spacingAndGlyphs' fill='#1d1d1b'>AUTO TECH</text><text x='890' y='131' font-family='Verdana, Arial' font-size='40' textLength='248' lengthAdjust='spacingAndGlyphs' fill='#1d1d1b'>3102484997</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 1.15,
+"y0": 2.1,
+"y1": 3.0,
+"p": 0.53,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 90'><rect width='105' height='90' fill='#e6d931'/><g font-family='Arial Black, Arial' font-weight='bold' fill='#1d1d1b' text-anchor='middle'><text x='52.5' y='25' font-size='14' textLength='95' lengthAdjust='spacingAndGlyphs'>MONTALLANTAS</text><text x='52.5' y='46' font-size='12' textLength='66' lengthAdjust='spacingAndGlyphs'>ALINEACIÓN</text><text x='52.5' y='62' font-size='12' textLength='56' lengthAdjust='spacingAndGlyphs'>BALANCEO</text><text x='52.5' y='78' font-size='12' textLength='95' lengthAdjust='spacingAndGlyphs'>CAMBIO DE ACEITE</text></g></svg>"
+}
+]
+}

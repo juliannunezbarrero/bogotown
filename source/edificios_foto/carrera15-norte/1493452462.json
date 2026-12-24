@@ -1,0 +1,71 @@
+{
+"ancho": 23.6,
+"fondo": 23.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-21.1,
+-1755.0
+],
+"derecha": [
+-0.00439,
+-0.99999
+],
+"fondo": [
+-0.99999,
+0.00439
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.4,
+"a1": 15.1,
+"y0": 2.15,
+"y1": 5.2,
+"p": 2.08,
+"reemplaza": [
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 305\"><rect width=\"670\" height=\"305\" fill=\"#0d0d0f\"/><path d=\"M0 100H670M0 203H670M223 0V305M447 0V305\" stroke=\"#1b1b1e\" stroke-width=\"1\" fill=\"none\"/><circle cx=\"330\" cy=\"78\" r=\"64\" fill=\"#dededb\"/><path d=\"M296 42C306 30 318 34 323 50L334 92C337 108 330 122 320 120C311 118 309 106 311 92L313 70C308 88 304 104 296 116C287 102 286 60 296 42Z\" fill=\"#0d0d0f\"/><path d=\"M364 42C354 30 342 34 338 50L334 72L343 104C346 118 354 122 358 112C361 104 358 92 354 78L350 60C357 76 361 96 365 116C374 102 374 60 364 42Z\" fill=\"#0d0d0f\"/><path d=\"M308 44C316 62 322 88 322 112M352 44C346 58 344 74 349 104\" fill=\"none\" stroke=\"#dededb\" stroke-width=\"3\"/><g fill=\"#e4e4e2\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"330\" y=\"201\" font-size=\"60\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">ALTA COSTURA</text><text x=\"330\" y=\"249\" font-size=\"56\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL</text><text x=\"330\" y=\"285\" font-size=\"36\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">-1989-</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.16,
+"a1": 22.7,
+"y0": 4.3,
+"y1": 5.35,
+"p": 0.03,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 654 105\"><rect width=\"654\" height=\"105\" fill=\"#e9e8e2\"/><rect width=\"654\" height=\"4\" fill=\"#cfcdc5\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"62\"><text x=\"12\" y=\"65\" fill=\"#bdb79c\" textLength=\"536\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO COLPATRIA</text><text x=\"10\" y=\"63\" fill=\"#85783f\" textLength=\"536\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO COLPATRIA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.5,
+"a1": 22.0,
+"y0": 2.75,
+"y1": 3.1,
+"p": 4.97,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 35\"><text x=\"5\" y=\"27\" font-family=\"Verdana, Arial, sans-serif\" font-style=\"italic\" font-size=\"27\" fill=\"#d9cdb8\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">Av. 15 No 106 - 57</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.86,
+"a1": 8.2,
+"y0": 2.5,
+"y1": 3.05,
+"p": -0.02,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 55\"><rect width=\"34\" height=\"55\" fill=\"#e6e2e0\"/><path d=\"M10 21V17L13 12H21L24 17V21Z\" fill=\"#333333\"/><circle cx=\"17\" cy=\"17\" r=\"12\" fill=\"none\" stroke=\"#b03030\" stroke-width=\"3\"/><path d=\"M8.5 8.5L25.5 25.5\" stroke=\"#b03030\" stroke-width=\"3\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#b03030\" text-anchor=\"middle\"><text x=\"17\" y=\"41\" font-size=\"8\" textLength=\"12\" lengthAdjust=\"spacingAndGlyphs\">NO</text><text x=\"17\" y=\"50\" font-size=\"8\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 49.9,
+"fondo": 62.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-3380.31,
+-8581.41
+],
+"derecha": [
+0.33305,
+0.94291
+],
+"fondo": [
+0.94291,
+-0.33305
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 13.9,
+"y0": 5.5,
+"y1": 6.5,
+"p": -0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 100\"><text x=\"6\" y=\"70\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"70\" fill=\"#f7f7f5\" textLength=\"528\" lengthAdjust=\"spacingAndGlyphs\">Teleperformance</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.5,
+"a1": 18.3,
+"y0": 4.85,
+"y1": 6.85,
+"p": -0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 200\"><path fill=\"#d9782d\" fill-rule=\"evenodd\" d=\"M92 8C130 8 154 36 154 74C154 114 128 142 90 142C52 142 28 114 28 76C28 36 54 8 92 8ZM94 40C74 40 62 56 62 77C62 97 73 110 90 110C109 110 121 95 121 74C121 53 111 40 94 40Z\"/><path fill=\"#e58a3c\" d=\"M94 54C106 54 111 63 109 74C107 86 97 91 91 101C82 95 74 87 75 74C76 62 83 54 94 54Z\"/><g fill=\"#d8b793\"><rect x=\"28\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"47\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"66\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"85\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"104\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"123\" y=\"158\" width=\"14\" height=\"20\"/><rect x=\"142\" y=\"158\" width=\"12\" height=\"20\"/><rect x=\"28\" y=\"184\" width=\"126\" height=\"5\"/></g></svg>"
+}
+]
+}

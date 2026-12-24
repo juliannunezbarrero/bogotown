@@ -1,0 +1,58 @@
+{
+"ancho": 16.7,
+"fondo": 29.6,
+"pisos": 5,
+"marco": {
+"origen": [
+-194.84,
+-2796.19
+],
+"derecha": [
+0.40331,
+0.91506
+],
+"fondo": [
+0.91506,
+-0.40331
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.8,
+"y0": 3.5,
+"y1": 4.8,
+"p": 1.0,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 130\"><rect width=\"280\" height=\"130\" fill=\"#26302f\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#f4f1ea\" stroke=\"#f4f1ea\" stroke-width=\"1\"><text x=\"10\" y=\"60\" font-size=\"62\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">LE</text><text x=\"150\" y=\"60\" font-size=\"62\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">NCY</text></g><path d=\"M122 82C112 64 97 52 97 31A25 25 0 0 1 147 31C147 52 132 64 122 82Z\" fill=\"#f4f1ea\"/><path d=\"M122 73C114 59 102 49 102 31A20 20 0 0 1 142 31C142 49 130 59 122 73Z\" fill=\"#26302f\"/><path d=\"M122 14L128 18L135 19L135 26L138 32L134 38L131 45L122 53L113 45L110 38L106 32L109 26L109 19L116 18Z\" fill=\"#c9a567\"/><path d=\"M115 27L120 30M129 27L124 30M122 30V39M118 39H126L122 43ZM117 46Q122 42 127 46\" fill=\"none\" stroke=\"#26302f\" stroke-width=\"2\"/><text x=\"40\" y=\"121\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"44\" fill=\"#e9b9a8\" stroke=\"#f6e6de\" stroke-width=\"1\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">SALA VIP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 9.6,
+"y0": 2.12,
+"y1": 2.4,
+"p": 1.0,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 28\"><rect width=\"220\" height=\"28\" fill=\"#3a2340\"/><rect x=\"1.5\" y=\"1.5\" width=\"217\" height=\"25\" fill=\"none\" stroke=\"#8d4a86\" stroke-width=\"1.5\"/><text x=\"110\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#f0e8f0\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">SPA - BARBER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.1,
+"y0": 4.2,
+"y1": 4.5,
+"p": -0.95,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 30\"><rect width=\"270\" height=\"30\" fill=\"#2b2c30\"/><text x=\"135\" y=\"24\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#f2f2f2\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">AV. CRA 15 No. 119 - 85</text></svg>"
+}
+]
+}

@@ -1,0 +1,221 @@
+{
+"ancho": 34.4,
+"fondo": 53.7,
+"pisos": 5,
+"marco": {
+"origen": [
+110.9,
+244.9
+],
+"derecha": [
+-0.00186,
+1.0
+],
+"fondo": [
+1.0,
+0.00186
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 11.4,
+"y0": 5.2,
+"y1": 5.8,
+"p": 3.02,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 60\"><rect width=\"400\" height=\"60\" fill=\"#474b4a\"/><text x=\"22\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#f2f4f0\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><path d=\"M340 5h18v16h16v18h-16v16h-18v-16h-16v-18h16z\" fill=\"#1c2321\" stroke=\"#6fa84a\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 10.6,
+"y0": 3.55,
+"y1": 4.95,
+"p": 3.02,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 140\"><rect width=\"320\" height=\"140\" fill=\"#d5dcc0\"/><path d=\"M0 140V40Q8 12 34 14Q62 18 60 58Q58 88 46 98Q70 108 78 140z\" fill=\"#6b4635\"/><path d=\"M14 140Q18 112 26 104Q14 88 16 58Q20 30 38 32Q56 36 54 64Q52 90 40 98Q42 112 66 140z\" fill=\"#dba98b\"/><path d=\"M22 58h9M41 58h8\" stroke=\"#4a2f25\" stroke-width=\"3\"/><path d=\"M31 83q6 5 12 0\" stroke=\"#b1514d\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 32h12v13h13v12h-13v13h-12v-13h-13v-12h13z\" fill=\"#5b9a34\"/><text x=\"130\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"56\" fill=\"#5b9a34\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">dermo</text><text x=\"86\" y=\"116\" font-family=\"Arial\" font-size=\"46\" fill=\"#6fa84a\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">cosmética</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 14.4,
+"y0": 3.55,
+"y1": 4.95,
+"p": 4.25,
+"reemplaza": [
+24,
+25,
+26,
+27,
+28,
+29,
+30,
+31
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 140\"><rect width=\"310\" height=\"140\" fill=\"#9a4fb0\"/><path d=\"M0 0H70Q92 60 62 140H0z\" fill=\"#b56cc6\"/><circle cx=\"42\" cy=\"48\" r=\"32\" fill=\"#3a211c\"/><path d=\"M8 140Q12 108 34 100V84Q22 70 24 50Q28 32 44 32Q60 34 60 54Q60 76 50 86V100Q72 108 76 140z\" fill=\"#b97859\"/><path d=\"M35 70q8 8 15 0z\" fill=\"#fff\"/><path d=\"M31 54h7M47 54h7\" stroke=\"#2a1512\" stroke-width=\"3\"/><path d=\"M96 62h10v12h12v10h-12v12h-10v-12h-12v-10h12z\" fill=\"#1d1420\"/><text x=\"121\" y=\"98\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#1d1420\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">belleza</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 3.5,
+"y0": 2.72,
+"y1": 3.18,
+"p": 0.55,
+"reemplaza": [
+32,
+33,
+34,
+35,
+36,
+37,
+38,
+39,
+40,
+41,
+42
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 46\"><rect width=\"260\" height=\"46\" fill=\"#25304f\"/><circle cx=\"22\" cy=\"23\" r=\"15\" fill=\"#b8433a\"/><path d=\"M17 13v7M20 13v7M14 13v7M14 20h6M17 20v13M28 33V13q-5 4-4 12h4\" stroke=\"#f0e9dc\" stroke-width=\"2\" fill=\"none\"/><text x=\"44\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#f0e9dc\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 7.25,
+"y0": 2.72,
+"y1": 3.18,
+"p": 1.63,
+"reemplaza": [
+43,
+44,
+45,
+46,
+47,
+48
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 46\"><rect width=\"285\" height=\"46\" fill=\"#2459a6\"/><path d=\"M14 23Q36 3 58 23Q36 43 14 23z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"23\" r=\"7\" fill=\"#fff\"/><text x=\"78\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#ffffff\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">OPTICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 10.4,
+"y0": 2.72,
+"y1": 3.18,
+"p": 2.77,
+"reemplaza": [
+49,
+50,
+51,
+52,
+53,
+54,
+55
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 46\"><rect width=\"240\" height=\"46\" fill=\"#191919\"/><path d=\"M12 13l10 9 9-13 9 13 10-9-5 20H17z\" fill=\"#f5f5f5\"/><path d=\"M17 37h28\" stroke=\"#f5f5f5\" stroke-width=\"3\"/><text x=\"64\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#f5f5f5\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">COLLEGE</text></svg>"
+},
+{
+"cara": "der",
+"a0": 18.05,
+"a1": 19.85,
+"y0": 2.72,
+"y1": 3.18,
+"p": 19.97,
+"reemplaza": [
+67,
+68,
+69,
+70
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 46\"><rect width=\"180\" height=\"46\" fill=\"#2a2417\"/><path d=\"M28 8Q90-2 152 8L164 23L152 38Q90 48 28 38L16 23z\" fill=\"#e9b92e\"/><path d=\"M33 12Q90 3 147 12L156 23L147 34Q90 43 33 34L24 23z\" fill=\"#2a2417\"/><text x=\"90\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"27\" fill=\"#e9b92e\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">CAFE</text></svg>"
+},
+{
+"cara": "der",
+"a0": 21.85,
+"a1": 23.2,
+"y0": 2.72,
+"y1": 3.18,
+"p": 22.5,
+"reemplaza": [
+71,
+72,
+73,
+74,
+75,
+76,
+77
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 46\"><rect width=\"135\" height=\"46\" fill=\"#c62f33\"/><text x=\"10\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"33\" fill=\"#ffffff\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">evision</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.7,
+"a1": 23.95,
+"y0": 2.72,
+"y1": 3.18,
+"p": 23.36,
+"reemplaza": [
+78,
+79,
+80,
+81,
+82,
+83,
+84,
+85
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 46\"><rect width=\"125\" height=\"46\" fill=\"#20343c\"/><text x=\"7\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#e8f2f2\" textLength=\"111\" lengthAdjust=\"spacingAndGlyphs\">DIRECTOO</text><rect x=\"7\" y=\"32\" width=\"111\" height=\"6\" fill=\"#3fa9c4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.95,
+"a1": 32.4,
+"y0": 2.72,
+"y1": 3.18,
+"p": 27.57,
+"reemplaza": [
+99,
+100,
+101,
+102,
+103,
+104,
+105,
+106,
+107,
+108,
+109,
+110,
+111,
+112,
+113
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 46\"><rect width=\"345\" height=\"46\" fill=\"#1f7f63\"/><text x=\"10\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">3D</text><text x=\"66\" y=\"37\" font-family=\"Arial\" font-size=\"40\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">ent</text><path d=\"M164 8v30\" stroke=\"#a9d8c6\" stroke-width=\"2\"/><text x=\"180\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">RADIOLOGIA</text></svg>"
+}
+]
+}

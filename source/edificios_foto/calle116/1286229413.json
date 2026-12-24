@@ -1,0 +1,45 @@
+{
+"ancho": 20.0,
+"fondo": 33.4,
+"pisos": 5,
+"marco": {
+"origen": [
+-2184.41,
+-1838.72
+],
+"derecha": [
+0.95103,
+-0.30909
+],
+"fondo": [
+-0.30909,
+-0.95103
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 13.3,
+"y0": 3.46,
+"y1": 3.84,
+"p": -1.42,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 38\"><rect width=\"370\" height=\"38\" fill=\"#47545f\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"34\"><text x=\"13\" y=\"32\" fill=\"#66737d\" textLength=\"268\" lengthAdjust=\"spacing\">ALHAMBRA</text><text x=\"315\" y=\"32\" fill=\"#66737d\" textLength=\"42\" lengthAdjust=\"spacing\">II</text><text x=\"12\" y=\"31\" fill=\"#111417\" textLength=\"268\" lengthAdjust=\"spacing\">ALHAMBRA</text><text x=\"314\" y=\"31\" fill=\"#111417\" textLength=\"42\" lengthAdjust=\"spacing\">II</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.05,
+"a1": 14.65,
+"y0": 2.65,
+"y1": 3.2,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 55\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#25282a\"><text x=\"2\" y=\"23\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">AV 116</text><text x=\"2\" y=\"50\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">53-40</text></g></svg>"
+}
+]
+}

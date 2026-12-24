@@ -1,0 +1,43 @@
+{
+"ancho": 10.0,
+"fondo": 16.2,
+"pisos": 4,
+"marco": {
+"origen": [
+233.02,
+941.21
+],
+"derecha": [
+0.03795,
+0.99928
+],
+"fondo": [
+0.99928,
+-0.03795
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 3.1,
+"y0": 3.85,
+"y1": 4.95,
+"p": -0.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 110\"><g font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"bold\" font-size=\"138\"><text x=\"8\" y=\"105\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8d8587\">VIP</text><text x=\"4\" y=\"102\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f6f4f3\">VIP</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.98,
+"a1": 8.92,
+"y0": 3.02,
+"y1": 3.57,
+"p": -0.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 55\"><rect width=\"294\" height=\"55\" fill=\"#1c1c1e\"/><g font-family=\"Impact, 'Arial Narrow', sans-serif\" font-size=\"58\"><text x=\"7\" y=\"51\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#77777a\">malafama</text><text x=\"5\" y=\"50\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f3ef\">malafama</text></g></svg>"
+}
+]
+}

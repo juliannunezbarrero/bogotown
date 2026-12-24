@@ -1,0 +1,56 @@
+{
+"ancho": 17.0,
+"fondo": 25.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-119.1,
+-2326.3
+],
+"derecha": [
+-0.99369,
+0.11219
+],
+"fondo": [
+0.11219,
+0.99369
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.02,
+"a1": 7.12,
+"y0": 7.45,
+"y1": 8.75,
+"p": -0.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 130\"><path d=\"M105 28L207 84L105 129L3 84Z\" fill=\"#d9d6cf\"/><path d=\"M105 34L196 84L105 124L14 84Z\" fill=\"#a8322a\"/><rect x=\"20\" y=\"2\" width=\"170\" height=\"66\" fill=\"#c9c9c6\"/><rect x=\"25\" y=\"7\" width=\"160\" height=\"57\" fill=\"#2a2b2e\"/><ellipse cx=\"105\" cy=\"76\" rx=\"38\" ry=\"19\" fill=\"#d98a35\"/><path d=\"M70 77Q88 58 112 64Q96 70 92 84Q78 86 70 77Z\" fill=\"#f2d9a0\"/><path d=\"M116 65Q138 68 141 79Q128 88 112 84Q124 76 116 65Z\" fill=\"#8c2a20\"/><text x=\"105\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2efe8\" stroke=\"#77787a\" stroke-width=\"1.5\">BEER</text><path d=\"M12 86H198L190 114H20Z\" fill=\"#f5ead2\"/><path d=\"M17 89H193L187 111H23Z\" fill=\"#2a2b2e\"/><text x=\"105\" y=\"108\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"23\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f5ead2\">STATION</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.1,
+"a1": 14.5,
+"y0": 1.9,
+"y1": 2.9,
+"p": 0.68,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" fill=\"#2b3436\"/><text font-family=\"Georgia\" font-weight=\"bold\" font-size=\"22\" fill=\"#cdb676\" x=\"33.9 44.1 57.7 73.9 92.2 111.7 131.6 150.9 168.9 184.8 197.8\" y=\"81.9 64.8 50.3 38.9 31.2 27.4 27.7 32.2 40.6 52.5 67.5\" rotate=\"-60 -48 -36 -24 -12 0 12 24 36 48 60\">BOULANGERIE</text><text x=\"120\" y=\"76\" text-anchor=\"middle\" font-family=\"Georgia\" font-size=\"22\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#cdb676\">LEGRAND</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.3,
+"a1": 15.3,
+"y0": 7.9,
+"y1": 8.7,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 80\"><rect x=\"8\" y=\"5\" width=\"284\" height=\"2.5\" fill=\"#8b8c8c\"/><text x=\"150\" y=\"67\" text-anchor=\"middle\" font-family=\"Georgia\" font-size=\"62\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8b8c8c\">LEGRAND</text></svg>"
+}
+]
+}

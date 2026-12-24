@@ -1,0 +1,59 @@
+{
+"ancho": 18.1,
+"fondo": 26.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-743.9,
+-3006.3
+],
+"derecha": [
+-0.98326,
+0.18223
+],
+"fondo": [
+0.18223,
+0.98326
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.55,
+"a1": 12.15,
+"y0": 6.85,
+"y1": 8.3,
+"p": -0.05,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 145\"><rect width=\"660\" height=\"145\" fill=\"#1c1f28\"/><rect x=\"2\" y=\"2\" width=\"656\" height=\"141\" fill=\"none\" stroke=\"#11131a\" stroke-width=\"4\"/><ellipse cx=\"132\" cy=\"72\" rx=\"54\" ry=\"49\" fill=\"#22262d\" stroke=\"#aebdb6\" stroke-width=\"8\"/><ellipse cx=\"132\" cy=\"72\" rx=\"46\" ry=\"41\" fill=\"none\" stroke=\"#f2f2ee\" stroke-width=\"2\"/><text x=\"132\" y=\"89\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"48\" fill=\"#f2f2ee\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">BXT</text><text x=\"221\" y=\"80\" font-family=\"Impact, Arial Narrow\" font-size=\"42\" fill=\"#e9e9e6\" textLength=\"375\" lengthAdjust=\"spacingAndGlyphs\">BOXING-CROSS TRAINING</text><path d=\"M207 92l5-2 4 7-4 3q3 6 8 8l3-4 7 4-2 6q-6 3-14-5-9-9-7-17z\" fill=\"#dcdcda\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#dcdcda\"><text x=\"233\" y=\"111\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">716 7582</text><text x=\"343\" y=\"111\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">305 8157244</text><text x=\"488\" y=\"111\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">@BXT_127</text></g><g fill=\"none\" stroke=\"#dcdcda\" stroke-width=\"2\"><path d=\"M320 113l2-6a9 9 0 1 1 4 4z\"/><path d=\"M326 99q1 7 8 8\" stroke-width=\"3\"/><rect x=\"465\" y=\"94\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"474\" cy=\"103\" r=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 4.05,
+"y0": 3.98,
+"y1": 5.33,
+"p": -0.25,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 135\"><rect width=\"400\" height=\"135\" fill=\"#bfc1be\"/><path d=\"M10 0V135M30 0V135M50 0V135M70 0V135M90 0V135M110 0V135M130 0V135M150 0V135M170 0V135M190 0V135M210 0V135M230 0V135M250 0V135M270 0V135M290 0V135M310 0V135M330 0V135M350 0V135M370 0V135M390 0V135\" stroke=\"#a9aca9\" stroke-width=\"4\"/><rect x=\"1\" y=\"1\" width=\"398\" height=\"133\" fill=\"none\" stroke=\"#8f9291\" stroke-width=\"2\"/><g fill=\"#1b1b1b\"><path d=\"M44 22H84V35H71V82H57V35H44zM184 22H224V35H211V82H197V35H184z\"/><path fill-rule=\"evenodd\" d=\"M240 22H255L276 82H261L257 70H237L233 82H219zM247 39L241 58H253z\"/><path d=\"M335 18H347L343 39H336z\"/><circle cx=\"113\" cy=\"52\" r=\"31\"/><circle cx=\"303\" cy=\"52\" r=\"31\"/></g><text x=\"146\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"83\" fill=\"#1b1b1b\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">S</text><g id=\"a\"><g transform=\"translate(113 52) rotate(-30)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#d0a34b\"/><path d=\"M-25-7H25M-27 1H27M-24 9H24M-16-16V16M-8-19V19M0-20V20M8-19V19M16-16V16\" stroke=\"#3a2b17\" stroke-width=\"2.5\"/></g></g><g transform=\"translate(303 52) rotate(-30)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#d0a34b\"/><path d=\"M-25-7H25M-27 1H27M-24 9H24M-16-16V16M-8-19V19M0-20V20M8-19V19M16-16V16\" stroke=\"#3a2b17\" stroke-width=\"2.5\"/></g><text x=\"200\" y=\"119\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"24\" fill=\"#222222\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Café &amp; Pan</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.05,
+"a1": 17.9,
+"y0": 3.1,
+"y1": 4.0,
+"p": 12.47,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 385 90\"><rect width=\"385\" height=\"90\" fill=\"#201d1c\"/><g font-family=\"Arial Black, Arial\" font-weight=\"bold\" fill=\"#e2b84a\"><text x=\"76\" y=\"42\" font-size=\"35\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"129\" y=\"80\" font-size=\"33\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text></g><g fill=\"none\" stroke=\"#c9653f\" stroke-width=\"4\"><path d=\"M12 29L37 10L62 29M15 34V49M59 34V49\"/><path d=\"M10 23L18 16M56 16L64 23M29 9L37 4L45 9\" stroke=\"#e39a62\" stroke-width=\"3\"/><path d=\"M329 36L351 19L373 36M332 40V52M370 40V52\"/><path d=\"M327 30L334 24M368 24L375 30M344 18L351 13L358 18\" stroke=\"#e39a62\" stroke-width=\"3\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"bold\" fill=\"#f3eee6\" text-anchor=\"middle\"><text x=\"37\" y=\"47\" font-size=\"22\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">127</text><text x=\"37\" y=\"66\" font-size=\"16\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text><text x=\"351\" y=\"51\" font-size=\"18\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">127</text><text x=\"351\" y=\"67\" font-size=\"13\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#e39a62\" text-anchor=\"middle\"><text x=\"37\" y=\"77\" textLength=\"18\">HUB</text><text x=\"351\" y=\"77\" textLength=\"16\">HUB</text></g><path d=\"M14 74H25M49 74H60M333 74H341M361 74H369\" stroke=\"#c9653f\" stroke-width=\"2\"/></svg>"
+}
+]
+}

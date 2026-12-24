@@ -1,0 +1,51 @@
+{
+"ancho": 16.0,
+"fondo": 27.6,
+"pisos": 6,
+"marco": {
+"origen": [
+263.99,
+-964.37
+],
+"derecha": [
+-0.99989,
+0.01492
+],
+"fondo": [
+0.01492,
+0.99989
+]
+},
+"logos": [
+{
+"y0": 2.85,
+"y1": 3.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 63\"><rect width=\"170\" height=\"63\" fill=\"#3b4147\"/><text x=\"9\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#8e1a1e\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">YORI</text><text x=\"7\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#e0282e\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">YORI</text><rect y=\"47\" width=\"170\" height=\"16\" fill=\"#17191c\"/><text x=\"12\" y=\"59\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#f4f2ee\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Korean food and grill</text></svg>",
+"perfil": [
+[
+13.0568,
+-1.44
+],
+[
+14.7432,
+-1.44
+]
+]
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.7,
+"y0": 0.12,
+"y1": 0.62,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 50\"><rect width=\"250\" height=\"50\" fill=\"#5c6353\"/><text x=\"40\" y=\"37\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"46\" fill=\"#f1efe6\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Vintage</text></svg>"
+}
+]
+}

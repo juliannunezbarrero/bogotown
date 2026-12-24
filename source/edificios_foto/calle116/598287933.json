@@ -1,0 +1,55 @@
+{
+"ancho": 10.3,
+"fondo": 27.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-3121.3,
+-1112.7
+],
+"derecha": [
+-0.75189,
+0.65929
+],
+"fondo": [
+0.65929,
+0.75189
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 10.25,
+"y0": 6.45,
+"y1": 8.05,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 160\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#dda558\"/><stop offset=\"0.6\" stop-color=\"#dca965\"/><stop offset=\"1\" stop-color=\"#cfa57a\"/></linearGradient></defs><rect width=\"1020\" height=\"160\" fill=\"url(#g)\"/><text x=\"35\" y=\"116\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"102\" fill=\"#29241f\" textLength=\"710\" lengthAdjust=\"spacingAndGlyphs\">Tullanta.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 10.25,
+"y0": 5.5,
+"y1": 6.4,
+"p": -0.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 90\"><rect width=\"1020\" height=\"90\" fill=\"#232325\"/><g fill=\"#dda558\" stroke=\"none\"><path d=\"M45 42L72 42L82 34L108 34L108 42L126 30L130 36L104 64L68 64L64 54L45 48Z\"/><rect x=\"84\" y=\"24\" width=\"18\" height=\"6\"/><path d=\"M40 52q-7 10 0 13q7-3 0-13Z\"/><circle cx=\"230\" cy=\"43\" r=\"25\"/><path d=\"M230 60H266V68H230Z\"/><path d=\"M355 38H411V70H355Z\"/><rect x=\"361\" y=\"28\" width=\"12\" height=\"8\"/><rect x=\"393\" y=\"28\" width=\"12\" height=\"8\"/><path d=\"M376 32V18H390V32Z\"/><g transform=\"rotate(-35 535 45)\"><rect x=\"500\" y=\"32\" width=\"42\" height=\"10\"/><rect x=\"546\" y=\"28\" width=\"20\" height=\"18\"/><rect x=\"506\" y=\"50\" width=\"42\" height=\"10\"/><rect x=\"552\" y=\"48\" width=\"18\" height=\"14\"/></g><rect x=\"670\" y=\"20\" width=\"20\" height=\"50\" rx=\"5\"/><path d=\"M664 22Q646 45 664 68Z\"/><path d=\"M696 22Q714 45 696 68Z\"/></g><g fill=\"none\" stroke=\"#232325\" stroke-width=\"4\"><circle cx=\"230\" cy=\"43\" r=\"15\"/><path d=\"M364 54H376M390 54H402M396 48V60M675 32H685M675 45H685M675 58H685\"/></g><circle cx=\"230\" cy=\"43\" r=\"5\" fill=\"#232325\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.47,
+"a1": 6.28,
+"y0": 2.97,
+"y1": 3.53,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 181 56\"><rect width=\"181\" height=\"56\" fill=\"#1d1e2b\"/><rect x=\"2\" y=\"2\" width=\"177\" height=\"52\" fill=\"none\" stroke=\"#34364a\" stroke-width=\"2\"/><path d=\"M38 14H122\" stroke=\"#8f93c8\" stroke-width=\"3\" stroke-dasharray=\"12 4\"/><text x=\"16\" y=\"43\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"25\" fill=\"#b9bdf0\" textLength=\"149\" lengthAdjust=\"spacingAndGlyphs\">suspensión</text></svg>"
+}
+]
+}

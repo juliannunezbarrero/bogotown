@@ -1,0 +1,35 @@
+{
+"ancho": 21.1,
+"fondo": 5.0,
+"pisos": 1,
+"marco": {
+"origen": [
+700.0,
+19.9
+],
+"derecha": [
+0.99999,
+0.00476
+],
+"fondo": [
+0.00476,
+-0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.38,
+"a1": 10.03,
+"y0": 2.18,
+"y1": 3.08,
+"p": 0.44,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 90\"><rect x=\"0\" y=\"0\" width=\"65\" height=\"90\" fill=\"#9b9da0\"/><g fill=\"#15171c\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"32.5\" y=\"11.5\" font-size=\"8.6\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">EMBAJADA DE</text><text x=\"32.5\" y=\"21.5\" font-size=\"8.6\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">FRANCIA</text></g><rect x=\"17\" y=\"26\" width=\"31\" height=\"17\" fill=\"#ffffff\"/><path d=\"M17 26H30C33 27 34.5 29 34 31L35.5 34L34 35.5C34.5 38 33 39 31 39L30 43H17Z\" fill=\"#23408f\"/><path d=\"M37 26H48V43H34.5C35 41 36 39.5 37 38.5C36 36 38 34 37.5 31C37.5 29 37 27.5 37 26Z\" fill=\"#d9232e\"/><path d=\"M27 28C31 27.500 33 29 32.500 31L34 34L32.500 35.200C32.800 37 31.500 38 29.500 37.800L28 41C27 38 29 36 28 33C27.500 31 28.500 30 27 28Z\" fill=\"#ffffff\"/><g fill=\"#15171c\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"32.5\" y=\"63\" font-size=\"17\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">VISAS</text><text x=\"32.5\" y=\"84\" font-size=\"15\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">10-26</text></g><path d=\"M0 69H65\" stroke=\"#74777b\" stroke-width=\"0.8\" fill=\"none\"/></svg>"
+}
+]
+}

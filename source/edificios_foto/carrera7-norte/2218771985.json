@@ -1,0 +1,45 @@
+{
+"ancho": 46.4,
+"fondo": 9.0,
+"pisos": 2,
+"marco": {
+"origen": [
+164.7,
+-6688.4
+],
+"derecha": [
+0.38477,
+0.92301
+],
+"fondo": [
+0.92301,
+-0.38477
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.5,
+"a1": 16.3,
+"y0": 6.4,
+"y1": 6.75,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 35\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\"><text x=\"5\" y=\"30.5\" textLength=\"171\" lengthAdjust=\"spacing\" fill=\"#a39f90\">ESCUELA</text><text x=\"3.5\" y=\"29\" textLength=\"171\" lengthAdjust=\"spacing\" fill=\"#dedace\">ESCUELA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.1,
+"a1": 17.7,
+"y0": 5.7,
+"y1": 6.12,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 42\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"40\"><text x=\"5\" y=\"36.5\" textLength=\"451\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a39f90\">“AGUSTIN FERNANDEZ”</text><text x=\"3.5\" y=\"35\" textLength=\"451\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dedace\">“AGUSTIN FERNANDEZ”</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 42.1,
+"fondo": 27.7,
+"pisos": 8,
+"marco": {
+"origen": [
+1194.61,
+320.97
+],
+"derecha": [
+0.02761,
+0.99962
+],
+"fondo": [
+0.99962,
+-0.02761
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 19.35,
+"a1": 20.95,
+"y0": 1.98,
+"y1": 2.48,
+"p": 0.07,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 50\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"400\" font-size=\"25\"><g fill=\"#3c3f41\"><text x=\"4.2\" y=\"22.2\" textLength=\"98\" lengthAdjust=\"spacing\">EDIFICIO</text><text x=\"3.2\" y=\"47.2\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">MONTECARLO</text></g><g fill=\"#e0e2df\" stroke=\"#e0e2df\" stroke-width=\"0.4\"><text x=\"3\" y=\"21\" textLength=\"98\" lengthAdjust=\"spacing\">EDIFICIO</text><text x=\"2\" y=\"46\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">MONTECARLO</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.35,
+"a1": 21.15,
+"y0": 2.72,
+"y1": 3.02,
+"p": 0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 30\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"400\" font-size=\"33\"><text x=\"3.2\" y=\"28.2\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3d3f\">88-96</text><text x=\"2\" y=\"27\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9cbc8\" stroke=\"#c9cbc8\" stroke-width=\"0.4\">88-96</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.6,
+"a1": 33.6,
+"y0": 2.35,
+"y1": 2.7,
+"p": 1.47,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 35\"><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"40\"><text x=\"5.2\" y=\"33\" textLength=\"92\" lengthAdjust=\"spacing\" fill=\"#8a5a40\">88-62</text><text x=\"4\" y=\"32\" textLength=\"92\" lengthAdjust=\"spacing\" fill=\"#2b2624\">88-62</text></g></svg>"
+}
+]
+}

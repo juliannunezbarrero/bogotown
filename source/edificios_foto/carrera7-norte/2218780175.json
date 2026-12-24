@@ -1,0 +1,45 @@
+{
+"ancho": 26.2,
+"fondo": 20.2,
+"pisos": 5,
+"marco": {
+"origen": [
+270.1,
+-6135.0
+],
+"derecha": [
+-0.065,
+-0.99789
+],
+"fondo": [
+-0.99789,
+0.065
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 24.2,
+"a1": 25.2,
+"y0": 4.3,
+"y1": 4.75,
+"p": 0.7,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 45\"><text x=\"4\" y=\"36\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#2b2926\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">131-33</text></svg>"
+},
+{
+"cara": "der",
+"a0": 7.8,
+"a1": 10.4,
+"y0": 2.7,
+"y1": 3.2,
+"p": 20.94,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 50\"><rect x=\"0\" y=\"0\" width=\"260\" height=\"50\" fill=\"#e6e2d6\"/><text x=\"130\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#2b2926\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">KALUNA</text></svg>"
+}
+]
+}

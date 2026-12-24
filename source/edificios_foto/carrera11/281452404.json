@@ -1,0 +1,46 @@
+{
+"ancho": 11.9,
+"fondo": 20.0,
+"pisos": 2,
+"marco": {
+"origen": [
+402.54,
+2417.84
+],
+"derecha": [
+-0.11782,
+0.99304
+],
+"fondo": [
+0.99304,
+0.11782
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 4.45,
+"y0": 3.33,
+"y1": 4.13,
+"p": -0.1,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 80\"><rect width=\"410\" height=\"80\" fill=\"#1f5a3a\"/><rect x=\"2\" y=\"2\" width=\"406\" height=\"76\" fill=\"none\" stroke=\"#d9ddd0\" stroke-width=\"2.5\"/><text x=\"10\" y=\"33\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6e6da\" stroke=\"#8fa596\" stroke-width=\"0.6\">PESCADERO BAR RESTAURANTE</text><text x=\"56\" y=\"67\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"38\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e58a7a\" stroke=\"#f3d9d0\" stroke-width=\"0.6\">El Consulado Paisa</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.17,
+"a1": 5.18,
+"y0": 1.78,
+"y1": 2.02,
+"p": -0.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 24\"><rect width=\"101\" height=\"24\" fill=\"#2a2018\"/><text x=\"5\" y=\"17\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"14\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8c040\">El Consulado Paisa</text></svg>"
+}
+]
+}

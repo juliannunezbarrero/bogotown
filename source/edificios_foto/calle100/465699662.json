@@ -1,0 +1,69 @@
+{
+"ancho": 22.1,
+"fondo": 34.2,
+"pisos": 10,
+"marco": {
+"origen": [
+-582.88,
+-860.4
+],
+"derecha": [
+0.95137,
+-0.30806
+],
+"fondo": [
+-0.30806,
+-0.95137
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 15.3,
+"y0": 2.5,
+"y1": 3.38,
+"p": 1.41,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 88\"><rect width=\"830\" height=\"88\" fill=\"#47246f\"/><path d=\"M0 0H213L154 88H0Z\" fill=\"#f3c544\"/><path d=\"M778 0H830V88Z\" fill=\"#f3c544\"/><path d=\"M366 14H388L364 40H342Z\" fill=\"#f9d04a\"/><path d=\"M342 44H364L388 71H366Z\" fill=\"#f0b429\"/><path d=\"M372 32H388L377 43L388 54H372L362 43Z\" fill=\"#f9c93a\"/><text x=\"393\" y=\"58\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"31\">D</tspan>roguería</text><text x=\"588\" y=\"58\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 12.6,
+"y0": 3.42,
+"y1": 3.64,
+"p": 1.49,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 22\"><text x=\"3\" y=\"18\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#2a211c\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">CALLE 100 Nº 19A-50</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.6,
+"a1": 18.85,
+"y0": 3.25,
+"y1": 3.55,
+"p": 1.41,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 30\"><rect width=\"125\" height=\"30\" fill=\"#b4b1a9\"/><text x=\"5\" y=\"16\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#55534f\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">INTERNATIONAL TOWER</text><text x=\"36\" y=\"25\" font-family=\"Arial, sans-serif\" font-size=\"6\" fill=\"#55534f\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">CALLE 100 Nº 19A-50</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.0,
+"a1": 5.6,
+"y0": 3.22,
+"y1": 3.58,
+"p": 18.99,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 36\"><rect width=\"360\" height=\"36\" fill=\"#b4b1a9\"/><text x=\"70\" y=\"21\" font-family=\"Arial, sans-serif\" font-size=\"19\" fill=\"#55534f\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">INTERNATIONAL TOWER</text><text x=\"135\" y=\"31\" font-family=\"Arial, sans-serif\" font-size=\"8\" fill=\"#55534f\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">CALLE 100 Nº 19A-50</text></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 12.3,
+"fondo": 18.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-1484.4,
+-1352.1
+],
+"derecha": [
+-0.95448,
+0.29827
+],
+"fondo": [
+0.29827,
+0.95448
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 2.84,
+"y0": 4.6,
+"y1": 4.92,
+"p": 6.83,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 69 32\"><rect width=\"69\" height=\"32\" fill=\"#e9e8ee\"/><rect x=\"2\" y=\"2.5\" width=\"65\" height=\"15.5\" fill=\"#4a3f86\"/><text x=\"34.5\" y=\"14.6\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"12\" fill=\"#f4f3f8\" text-anchor=\"middle\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><g fill=\"#4a3f86\"><rect x=\"4\" y=\"21.5\" width=\"17\" height=\"6\" opacity=\"0.75\"/><rect x=\"24\" y=\"21.5\" width=\"18\" height=\"6\" opacity=\"0.75\"/><rect x=\"45\" y=\"21.5\" width=\"20\" height=\"6\" opacity=\"0.75\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.87,
+"a1": 3.55,
+"y0": 4.6,
+"y1": 4.92,
+"p": 6.83,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 32\"><rect width=\"68\" height=\"32\" fill=\"#e9e8ee\"/><text x=\"34\" y=\"16.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"16\" fill=\"#4a3f86\" text-anchor=\"middle\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><g fill=\"#4a3f86\"><rect x=\"4\" y=\"21.5\" width=\"17\" height=\"6\" opacity=\"0.75\"/><rect x=\"24\" y=\"21.5\" width=\"18\" height=\"6\" opacity=\"0.75\"/><rect x=\"45\" y=\"21.5\" width=\"19\" height=\"6\" opacity=\"0.75\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 10.05,
+"y0": 2.64,
+"y1": 2.82,
+"p": 1.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 18\"><rect width=\"45\" height=\"18\" fill=\"#15201b\"/><rect x=\"0.8\" y=\"0.8\" width=\"43.4\" height=\"16.4\" fill=\"none\" stroke=\"#3c4a42\" stroke-width=\"0.6\"/><text x=\"22.5\" y=\"13.9\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#f2f2ea\" text-anchor=\"middle\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">48-41</text></svg>"
+}
+]
+}

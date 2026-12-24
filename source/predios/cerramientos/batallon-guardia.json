@@ -1,0 +1,213 @@
+{
+ "predio": "Batallón Guardia Presidencial",
+ "fuente": "Muro de piedra bajo con pilares y reja negra en la Carrera 8 (fotos de calle, ago-2025); muro alto con pilares en la Carrera 9 (oct-2024). Supuesto: Calle 7 igual a la Carrera 8 y Calle 6B igual a la Carrera 9.",
+ "dentro": [
+  1555,
+  9520
+ ],
+ "tramos": [
+  {
+   "nombre": "Carreras 8 y 7",
+   "tipo": "reja-zocalo",
+   "alto": 2.5,
+   "color": "#1d2022",
+   "zocalo": "#c6baa0",
+   "altoZocalo": 0.65,
+   "columnas": {
+    "cada": 3.7,
+    "ancho": 0.65,
+    "material": "cement",
+    "color": "#c9bda3"
+   },
+   "puntos": [
+    [
+     1500.4,
+     9414.45
+    ],
+    [
+     1613.35,
+     9413.4
+    ],
+    [
+     1611.95,
+     9480.0
+    ],
+    [
+     1610.76,
+     9508.43
+    ],
+    [
+     1610.22,
+     9515.28
+    ],
+    [
+     1609.6,
+     9529.98
+    ],
+    [
+     1607.8,
+     9559.81
+    ],
+    [
+     1607.63,
+     9566.79
+    ],
+    [
+     1603.55,
+     9634.4
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Carrera 9 y Calle 6B",
+   "tipo": "muro-concreto",
+   "alto": 2.2,
+   "color": "#c8bda4",
+   "columnas": {
+    "cada": 5.2,
+    "ancho": 0.7,
+    "material": "cement",
+    "color": "#cbc0a7"
+   },
+   "puntos": [
+    [
+     1603.4,
+     9634.55
+    ],
+    [
+     1501.94,
+     9632.58
+    ],
+    [
+     1499.95,
+     9632.36
+    ],
+    [
+     1493.04,
+     9629.73
+    ],
+    [
+     1491.05,
+     9629.62
+    ],
+    [
+     1492.8,
+     9632.24
+    ],
+    [
+     1492.68,
+     9630.29
+    ],
+    [
+     1492.25,
+     9628.37
+    ],
+    [
+     1492.67,
+     9623.47
+    ],
+    [
+     1493.16,
+     9621.49
+    ],
+    [
+     1492.94,
+     9617.61
+    ],
+    [
+     1489.38,
+     9612.04
+    ],
+    [
+     1488.91,
+     9611.01
+    ],
+    [
+     1491.08,
+     9577.4
+    ],
+    [
+     1491.77,
+     9570.5
+    ],
+    [
+     1494.38,
+     9533.93
+    ],
+    [
+     1495.82,
+     9527.08
+    ],
+    [
+     1496.21,
+     9520.11
+    ],
+    [
+     1495.83,
+     9513.11
+    ],
+    [
+     1496.71,
+     9496.2
+    ],
+    [
+     1501.32,
+     9489.46
+    ],
+    [
+     1501.53,
+     9485.48
+    ],
+    [
+     1500.9,
+     9478.47
+    ],
+    [
+     1500.95,
+     9477.47
+    ],
+    [
+     1498.32,
+     9470.35
+    ],
+    [
+     1501.25,
+     9414.66
+    ]
+   ],
+   "vanoLejos": 18
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1612.2,
+   "z": 9473,
+   "ancho": 5,
+   "abierta": false,
+   "color": "#1d2022"
+  },
+  {
+   "x": 1492,
+   "z": 9560,
+   "ancho": 2.6,
+   "abierta": false,
+   "relleno": "lamina",
+   "color": "#26292b"
+  },
+  {
+   "x": 1492.9,
+   "z": 9617.6,
+   "ancho": 8,
+   "abierta": false,
+   "nota": "donde el mapa trae una vía"
+  },
+  {
+   "x": 1501.2,
+   "z": 9481.5,
+   "ancho": 9,
+   "abierta": false,
+   "nota": "donde el mapa trae una vía"
+  }
+ ]
+}

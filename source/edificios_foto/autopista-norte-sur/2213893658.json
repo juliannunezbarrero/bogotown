@@ -1,0 +1,46 @@
+{
+"ancho": 7.5,
+"fondo": 16.8,
+"pisos": 3,
+"marco": {
+"origen": [
+-3147.2,
+-7417.4
+],
+"derecha": [
+-0.27716,
+-0.96082
+],
+"fondo": [
+-0.96082,
+0.27716
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.42,
+"a1": 4.05,
+"y0": 9.42,
+"y1": 10.36,
+"p": -0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 263 94\"><rect width=\"263\" height=\"94\" fill=\"#c4202f\"/><g fill=\"#f0f0ee\"><path d=\"M6 30L28 17V68L6 87Z\"/><path d=\"M38 21L62 5V25L38 45Z\"/><path d=\"M36 52L62 38V78Z\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" stroke=\"#f0f0ee\" stroke-width=\"2\"><text x=\"76\" y=\"70\" font-size=\"61\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">H</text><text x=\"125\" y=\"70\" font-size=\"80\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">ero</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 7.4,
+"y0": 9.06,
+"y1": 9.62,
+"p": -0.32,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 56\"><rect width=\"195\" height=\"56\" fill=\"#c4202f\"/><g fill=\"#f4f4f2\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"30\" font-size=\"32\" font-style=\"italic\" stroke=\"#f4f4f2\" stroke-width=\"0.8\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">OSUMOTORS</text><text x=\"4\" y=\"49\" font-size=\"15\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS / SERVICIO</text></g></svg>"
+}
+]
+}

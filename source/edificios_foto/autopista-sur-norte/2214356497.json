@@ -1,0 +1,44 @@
+{
+"ancho": 13.4,
+"fondo": 36.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-2741.7,
+-6547.41
+],
+"derecha": [
+0.25643,
+0.96656
+],
+"fondo": [
+0.96656,
+-0.25643
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 13.3,
+"y0": 2.15,
+"y1": 6.3,
+"p": 0.33,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 415\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#dba52a\"/><stop offset=\"0.45\" stop-color=\"#d39c24\"/><stop offset=\"0.55\" stop-color=\"#c79120\"/><stop offset=\"1\" stop-color=\"#dda92f\"/></linearGradient></defs><rect width=\"200\" height=\"415\" fill=\"url(#g)\"/><path d=\"M100 0V415\" stroke=\"#b98619\" stroke-width=\"1.5\" opacity=\"0.6\"/><rect x=\"1\" y=\"1\" width=\"198\" height=\"413\" fill=\"none\" stroke=\"#b98619\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.5,
+"a1": 8.65,
+"y0": 0.76,
+"y1": 1.32,
+"p": 0.33,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 56\"><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"2\" y=\"10\" font-size=\"8\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">NUEVO</text><text x=\"2\" y=\"29\" font-size=\"16\" textLength=\"111\" lengthAdjust=\"spacingAndGlyphs\">RENAULT ARKANA</text><text x=\"2\" y=\"47\" font-size=\"16\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">E-TECH HYBRID</text></g></svg>"
+}
+]
+}

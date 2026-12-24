@@ -1,0 +1,45 @@
+{
+"ancho": 22.2,
+"fondo": 49.1,
+"pisos": 7,
+"marco": {
+"origen": [
+-2197.91,
+-2622.93
+],
+"derecha": [
+-0.9556,
+0.29468
+],
+"fondo": [
+0.29468,
+0.9556
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 16.2,
+"y0": 2.4,
+"y1": 3.5,
+"p": -0.84,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 110\"><g fill=\"#2c2018\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"110\" y=\"27\" font-size=\"28\" textLength=\"190\" lengthAdjust=\"spacing\">BALCONES</text><text x=\"110\" y=\"54\" font-size=\"24\" textLength=\"40\" lengthAdjust=\"spacing\">DE</text><text x=\"110\" y=\"82\" font-size=\"28\" textLength=\"170\" lengthAdjust=\"spacing\">SEGOVIA</text><text x=\"110\" y=\"104\" font-size=\"14\" textLength=\"120\" lengthAdjust=\"spacing\">CALLE 127</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 2.75,
+"y0": 3.6,
+"y1": 3.95,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 35\"><rect width=\"90\" height=\"35\" fill=\"#2f6a5c\"/><rect x=\"1.2\" y=\"1.2\" width=\"87.6\" height=\"32.6\" fill=\"none\" stroke=\"#f0f0e8\" stroke-width=\"0.7\"/><path d=\"M6 6H84\" stroke=\"#f0f0e8\" stroke-width=\"2.4\" stroke-dasharray=\"2 0.8 3 0.8 1.5 1.6\" opacity=\"0.75\"/><path d=\"M3 10H87\" stroke=\"#f0f0e8\" stroke-width=\"0.5\"/><g fill=\"#f0f0e8\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"5\" y=\"20.5\" font-size=\"10\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">Av CALLE</text><text x=\"62\" y=\"20.5\" font-size=\"11\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">127</text><text x=\"5\" y=\"31\" font-size=\"10\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">CARRERA</text><text x=\"66\" y=\"31\" font-size=\"11\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">21</text></g></svg>"
+}
+]
+}

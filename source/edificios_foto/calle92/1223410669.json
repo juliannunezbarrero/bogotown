@@ -1,0 +1,33 @@
+{
+"ancho": 20.6,
+"fondo": 49.0,
+"pisos": 9,
+"marco": {
+"origen": [
+304.25,
+135.29
+],
+"derecha": [
+-0.99504,
+0.0995
+],
+"fondo": [
+0.0995,
+0.99504
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 7.7,
+"y0": 1.85,
+"y1": 2.25,
+"p": 0.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 40\"><rect width=\"60\" height=\"40\" fill=\"#a58f68\"/><rect x=\"0.8\" y=\"0.8\" width=\"58.4\" height=\"38.4\" fill=\"none\" stroke=\"#7d6a48\" stroke-width=\"0.8\"/><g fill=\"#3b3022\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"30\" y=\"14.5\" font-size=\"11\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">TORRE LA</text><text x=\"30\" y=\"26.5\" font-size=\"11\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">GAZZETTA</text></g><path d=\"M15 33.5H45\" stroke=\"#3b3022\" stroke-width=\"1.6\" stroke-dasharray=\"2.4 0.9\" fill=\"none\"/></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 41.0,
+"fondo": 86.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-1373.5,
+-9209.3
+],
+"derecha": [
+-0.55121,
+-0.83437
+],
+"fondo": [
+-0.83437,
+0.55121
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 36.79,
+"a1": 40.05,
+"y0": 4.02,
+"y1": 4.82,
+"p": 6.29,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 326 80\"><rect width=\"326\" height=\"80\" fill=\"#2447a8\"/><rect y=\"73\" width=\"326\" height=\"7\" fill=\"#1a3480\"/><text x=\"16\" y=\"57\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"56\" fill=\"#ffffff\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\">Kamana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.54,
+"a1": 19.8,
+"y0": 4.02,
+"y1": 4.82,
+"p": 2.88,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 326 80\"><rect width=\"326\" height=\"80\" fill=\"#d9d9d4\"/><rect x=\"3\" y=\"3\" width=\"320\" height=\"74\" fill=\"none\" stroke=\"#aaaaa4\" stroke-width=\"3\"/><text x=\"43\" y=\"61\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"60\" fill=\"#7a2a24\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">JO.KO</text></svg>"
+}
+]
+}

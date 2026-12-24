@@ -1,0 +1,235 @@
+{
+ "predio": "Hospital Infantil Universitario de San José",
+ "fuente": "Fotos de calle de mar-2025 y ene-2026 (carreras 54 y 52 y Calle 68) y puertas de OpenStreetMap (ODbL)",
+ "dentro": [
+  -1977.4266676805535,
+  2516.245330402531
+ ],
+ "tramos": [
+  {
+   "nombre": "Carrera 54, patio de servicio",
+   "tipo": "muro-concreto",
+   "alto": 2.7,
+   "color": "#d6d1c1",
+   "columnas": {
+    "cada": 4.6,
+    "color": "#d6d1c1",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -2046.36,
+     2562.39
+    ],
+    [
+     -2047.68,
+     2569.67
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 54 y Calle 66A",
+   "tipo": "muro-concreto",
+   "alto": 2.7,
+   "color": "#d6d1c1",
+   "columnas": {
+    "cada": 4.6,
+    "color": "#d6d1c1",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -2049.15,
+     2577.74
+    ],
+    [
+     -2060.15,
+     2638.45
+    ],
+    [
+     -2025.91,
+     2644.66
+    ]
+   ]
+  },
+  {
+   "nombre": "Calle 66A, centro",
+   "tipo": "muro-concreto",
+   "alto": 2.7,
+   "color": "#d6d1c1",
+   "columnas": {
+    "cada": 4.6,
+    "color": "#d6d1c1",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -2013.32,
+     2646.94
+    ],
+    [
+     -1994.43,
+     2650.36
+    ]
+   ]
+  },
+  {
+   "nombre": "Calle 66A y Carrera 52, obra y aulas",
+   "tipo": "muro-concreto",
+   "alto": 2.7,
+   "color": "#d6d1c1",
+   "columnas": {
+    "cada": 4.6,
+    "color": "#d6d1c1",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -1955.46,
+     2657.43
+    ],
+    [
+     -1933.22,
+     2661.46
+    ],
+    [
+     -1906.48,
+     2512.85
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 52, jardín",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#4d6a5b",
+   "colorPoste": "#3f5a4c",
+   "zocalo": "#a8a49a",
+   "altoZocalo": 0.7,
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -1906.48,
+     2512.85
+    ],
+    [
+     -1894.23,
+     2445.25
+    ]
+   ]
+  },
+  {
+   "nombre": "Esquina y Calle 68",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#4d6a5b",
+   "colorPoste": "#3f5a4c",
+   "zocalo": "#a8a49a",
+   "altoZocalo": 0.7,
+   "concertina": true,
+   "ligero": true,
+   "puntos": [
+    [
+     -1892.97,
+     2436.63
+    ],
+    [
+     -1892.86,
+     2428.73
+    ],
+    [
+     -1892.89,
+     2426.69
+    ],
+    [
+     -1894.29,
+     2425.42
+    ],
+    [
+     -1920.29,
+     2410.75
+    ],
+    [
+     -2006.29,
+     2362.63
+    ]
+   ]
+  },
+  {
+   "nombre": "Pabellón azul, Carrera 54",
+   "tipo": "reja-zocalo",
+   "ligero": true,
+   "alto": 2.3,
+   "color": "#2f5f9c",
+   "zocalo": "#e6e4dc",
+   "altoZocalo": 0.55,
+   "columnas": {
+    "cada": 7.5,
+    "color": "#e6e4dc",
+    "ancho": 0.6,
+    "material": "cement"
+   },
+   "puntos": [
+    [
+     -2022.17,
+     2427.84
+    ],
+    [
+     -2012.7,
+     2376.71
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Calle 66A, salida",
+   "x": -2008.99,
+   "z": 2647.72,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#33383a",
+   "pilares": false
+  },
+  {
+   "nombre": "Aulas, Carrera 52",
+   "x": -1912.9,
+   "z": 2548.27,
+   "ancho": 4.4,
+   "tipo": "porton",
+   "relleno": "lamina",
+   "color": "#77797b",
+   "abierta": false
+  },
+  {
+   "nombre": "Esquina de la Calle 68",
+   "x": -1892.89,
+   "z": 2433.4,
+   "ancho": 4.8,
+   "tipo": "porton",
+   "color": "#33383a",
+   "relleno": "malla"
+  },
+  {
+   "nombre": "Pabellón azul",
+   "x": -2017.26,
+   "z": 2401.3,
+   "ancho": 4.6,
+   "tipo": "porton",
+   "color": "#2f5f9c"
+  }
+ ]
+}

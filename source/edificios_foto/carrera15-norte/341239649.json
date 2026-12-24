@@ -1,0 +1,71 @@
+{
+"ancho": 18.4,
+"fondo": 30.6,
+"pisos": 1,
+"marco": {
+"origen": [
+35.7,
+-1150.7
+],
+"derecha": [
+0.19926,
+0.97995
+],
+"fondo": [
+0.97995,
+-0.19926
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.15,
+"y0": 6.2,
+"y1": 7.45,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 505 125\"><rect width=\"505\" height=\"125\" fill=\"#e6e7e6\"/><text x=\"16\" y=\"91\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"88\" fill=\"#8e1620\" stroke=\"#8e1620\" stroke-width=\"2\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">Autociprés</text><text x=\"14\" y=\"89\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"88\" fill=\"#c01f2b\" stroke=\"#c01f2b\" stroke-width=\"2\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">Autociprés</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 14.3,
+"y0": 6.35,
+"y1": 7.25,
+"p": -0.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 90\"><rect width=\"460\" height=\"90\" fill=\"#c4202c\"/><text x=\"12\" y=\"68\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"64\" fill=\"#8f1721\" textLength=\"438\" lengthAdjust=\"spacingAndGlyphs\">Usados Honda</text><text x=\"10\" y=\"66\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"64\" fill=\"#f2f2f2\" textLength=\"438\" lengthAdjust=\"spacingAndGlyphs\">Usados Honda</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.03,
+"a1": 0.98,
+"y0": 2.33,
+"y1": 3.95,
+"p": 17.98,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 162\"><rect width=\"95\" height=\"162\" fill=\"#e6e7e6\"/><rect y=\"90\" width=\"95\" height=\"72\" fill=\"#c4202c\"/><path fill=\"#85898d\" fill-rule=\"evenodd\" d=\"M28 12H67Q77 12 76 22L71 50Q69 60 59 60H36Q26 60 24 50L19 22Q18 12 28 12ZM29 15Q21 15 22 23L27 49Q29 57 37 57H58Q66 57 68 49L73 23Q74 15 66 15Z\"/><path fill=\"#85898d\" d=\"M26 17H36Q37 32 40 34Q47 36 55 34Q58 32 59 17H69Q67 38 61 55H53Q53 44 50 42Q47 41 45 42Q42 44 42 55H34Q28 38 26 17Z\"/><text x=\"12\" y=\"82\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#c4202c\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text><text x=\"10\" y=\"133\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.03,
+"a1": 0.98,
+"y0": 2.33,
+"y1": 3.95,
+"p": 18.14,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 162\"><rect width=\"95\" height=\"162\" fill=\"#e6e7e6\"/><rect y=\"90\" width=\"95\" height=\"72\" fill=\"#c4202c\"/><path fill=\"#85898d\" fill-rule=\"evenodd\" d=\"M28 12H67Q77 12 76 22L71 50Q69 60 59 60H36Q26 60 24 50L19 22Q18 12 28 12ZM29 15Q21 15 22 23L27 49Q29 57 37 57H58Q66 57 68 49L73 23Q74 15 66 15Z\"/><path fill=\"#85898d\" d=\"M26 17H36Q37 32 40 34Q47 36 55 34Q58 32 59 17H69Q67 38 61 55H53Q53 44 50 42Q47 41 45 42Q42 44 42 55H34Q28 38 26 17Z\"/><text x=\"12\" y=\"82\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#c4202c\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text><text x=\"10\" y=\"133\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text></svg>"
+}
+]
+}

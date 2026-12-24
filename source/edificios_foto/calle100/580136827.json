@@ -1,0 +1,94 @@
+{
+"ancho": 20.4,
+"fondo": 21.3,
+"pisos": 10,
+"marco": {
+"origen": [
+144.6,
+-961.7
+],
+"derecha": [
+-0.96221,
+0.27232
+],
+"fondo": [
+0.27232,
+0.96221
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.42,
+"a1": 2.64,
+"y0": 3.25,
+"y1": 4.1,
+"p": -1.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 85\"><rect width=\"222\" height=\"85\" fill=\"#e9e9e5\"/><rect width=\"222\" height=\"5\" fill=\"#2a2b2d\"/><text x=\"40\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#1c1c1e\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"10\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#1c1c1e\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">ABG</text><text x=\"146\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#1c1c1e\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">14-63</text></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.95,
+"a1": 1.9,
+"y0": 3.25,
+"y1": 4.1,
+"p": 0.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 85\"><rect width=\"285\" height=\"85\" fill=\"#e9e9e5\"/><rect width=\"285\" height=\"5\" fill=\"#2a2b2d\"/><text x=\"132\" y=\"60\" font-family=\"Arial\" font-size=\"42\" fill=\"#1c1c1e\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">14-63</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 11.05,
+"y0": 3.22,
+"y1": 4.4,
+"p": -0.1,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 118\"><rect width=\"820\" height=\"118\" fill=\"#4d565c\"/><rect y=\"82\" width=\"820\" height=\"36\" fill=\"#a9c4d2\"/><rect width=\"150\" height=\"118\" fill=\"#a9c4d2\"/><path d=\"M14 100L30 14H54L80 100H56L40 48L32 100Z\" fill=\"#22356f\"/><path d=\"M66 58L98 14H122L138 100H112L104 52L86 80Z\" fill=\"#c3283a\"/><text x=\"149\" y=\"79\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"86\" fill=\"#1f2529\" textLength=\"650\" lengthAdjust=\"spacingAndGlyphs\">arcel-France</text><text x=\"145\" y=\"75\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"86\" fill=\"#f2f2f0\" textLength=\"650\" lengthAdjust=\"spacingAndGlyphs\">arcel-France</text><text x=\"150\" y=\"110\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#1d2c4a\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">SALÓN DE BELLEZA</text><text x=\"520\" y=\"110\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#1d2c4a\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">SALÓN DE BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.88,
+"a1": 4.72,
+"y0": 2.53,
+"y1": 3.17,
+"p": -0.02,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 184 64\"><rect width=\"184\" height=\"64\" fill=\"#23408f\"/><text x=\"12\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#ffffff\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.98,
+"a1": 6.97,
+"y0": 2.33,
+"y1": 3.17,
+"p": -0.02,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 199 84\"><rect width=\"199\" height=\"84\" fill=\"#2a2418\"/><g fill=\"none\" stroke=\"#f0c93a\" stroke-width=\"6\"><circle cx=\"23\" cy=\"26\" r=\"11\"/><path d=\"M23 37V72M23 56H35M23 69H35\"/></g><text x=\"48\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0c93a\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">DUPLICADO</text><text x=\"48\" y=\"69\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0c93a\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">DE LLAVES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.24,
+"a1": 10.96,
+"y0": 2.43,
+"y1": 3.17,
+"p": -0.02,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 372 74\"><rect width=\"372\" height=\"74\" fill=\"#b3202c\"/><text x=\"40\" y=\"51\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"54\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text></svg>"
+}
+]
+}

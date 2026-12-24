@@ -1,0 +1,73 @@
+{
+"ancho": 15.9,
+"fondo": 39.6,
+"pisos": 1,
+"marco": {
+"origen": [
+563.5,
+-979.2
+],
+"derecha": [
+-0.99984,
+0.01767
+],
+"fondo": [
+0.01767,
+0.99984
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 8.5,
+"y0": 3.4,
+"y1": 4.9,
+"p": 3.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 150\"><rect width=\"500\" height=\"150\" fill=\"#e3e4e6\"/><text x=\"8\" y=\"132\" font-family=\"Arial Narrow, Impact, Arial\" font-weight=\"700\" font-size=\"136\" fill=\"#22398c\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">PÁDEL</text><path d=\"M274 36H320V132H294V59H274Z\" fill=\"#22398c\"/><g fill=\"none\" stroke=\"#22398c\" stroke-width=\"25\"><ellipse cx=\"367\" cy=\"84\" rx=\"31\" ry=\"36\"/><ellipse cx=\"449\" cy=\"84\" rx=\"31\" ry=\"36\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 12.9,
+"y0": 3.75,
+"y1": 4.4,
+"p": 3.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 65\"><rect width=\"290\" height=\"65\" fill=\"#e3e4e6\"/><g fill=\"none\" stroke=\"#22398c\" stroke-width=\"4\"><rect x=\"8\" y=\"14\" width=\"38\" height=\"38\" rx=\"10\"/><circle cx=\"27\" cy=\"33\" r=\"9\"/></g><circle cx=\"38\" cy=\"22\" r=\"2.6\" fill=\"#22398c\"/><text x=\"56\" y=\"50\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#22398c\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">@PADELCIEN</text></svg>"
+},
+{
+"y0": 4.1,
+"y1": 7.6,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 350\"><rect width=\"460\" height=\"350\" fill=\"#e3e4e6\"/><text x=\"22\" y=\"150\" font-family=\"Arial Narrow, Impact, Arial\" font-weight=\"700\" font-size=\"152\" fill=\"#22398c\" textLength=\"416\" lengthAdjust=\"spacingAndGlyphs\">PÁDEL</text><path d=\"M34 168H112V284H70V201H34Z\" fill=\"#22398c\"/><g fill=\"none\" stroke=\"#22398c\" stroke-width=\"36\"><ellipse cx=\"193\" cy=\"226\" rx=\"52\" ry=\"40\"/><ellipse cx=\"354\" cy=\"226\" rx=\"52\" ry=\"40\"/></g><text x=\"118\" y=\"335\" font-family=\"Arial\" font-weight=\"400\" font-size=\"35\" fill=\"#6b7280\" textLength=\"224\" lengthAdjust=\"spacing\">BOGOTÁ</text></svg>",
+"perfil": [
+[
+0.2,
+14.4316
+],
+[
+0.15,
+14.1781
+],
+[
+0.15,
+10.1219
+],
+[
+0.2,
+9.8684
+]
+]
+}
+]
+}

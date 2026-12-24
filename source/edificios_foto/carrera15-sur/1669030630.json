@@ -1,0 +1,73 @@
+{
+"ancho": 20.8,
+"fondo": 16.8,
+"pisos": 4,
+"marco": {
+"origen": [
+123.5,
+919.8
+],
+"derecha": [
+0.0238,
+0.99972
+],
+"fondo": [
+0.99972,
+-0.0238
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 5.5,
+"y0": 5.55,
+"y1": 9.0,
+"p": -0.33,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 505 345\"><rect width=\"505\" height=\"345\" fill=\"#ee8420\"/><g fill=\"#2c2a9c\" transform=\"translate(118 0) scale(1.75)\"><path d=\"M0 80L50 8H84L91 34L61 80H34L62 38L32 80Z\"/><path d=\"M67 80L112 8H138L153 80H120L112 42L91 80Z\"/></g><text x=\"4\" y=\"222\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"82\" fill=\"#2c2a9c\" textLength=\"497\" lengthAdjust=\"spacingAndGlyphs\">MONTALVO</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#f4f4f2\"><text x=\"6\" y=\"283\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">ACADEMIA</text><text x=\"6\" y=\"335\" textLength=\"366\" lengthAdjust=\"spacingAndGlyphs\">DE BELLEZA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.7,
+"y0": 3.2,
+"y1": 4.3,
+"p": -0.37,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 110\"><rect width=\"370\" height=\"110\" fill=\"#141518\"/><path fill=\"#f4f4f2\" fill-rule=\"evenodd\" d=\"M66 5A50 50 0 1 0 66 105A50 50 0 1 0 66 5ZM72 12A28 43 0 1 1 72 98A28 43 0 1 1 72 12Z\"/><text x=\"140\" y=\"54\" font-family=\"Arial, sans-serif\" font-size=\"58\" fill=\"#f4f4f2\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">organic</text><text x=\"142\" y=\"100\" font-family=\"Arial, sans-serif\" font-size=\"34\" fill=\"#f4f4f2\" textLength=\"208\" lengthAdjust=\"spacing\">NAILS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.3,
+"a1": 14.5,
+"y0": 3.25,
+"y1": 4.25,
+"p": -0.37,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 100\"><rect width=\"720\" height=\"100\" fill=\"#141518\"/><g fill=\"#f4f4f2\" transform=\"translate(10 1) scale(1 1.1)\"><path d=\"M0 80L50 8H84L91 34L61 80H34L62 38L32 80Z\"/><path d=\"M67 80L112 8H138L153 80H120L112 42L91 80Z\"/></g><text x=\"188\" y=\"77\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#f4f4f2\" textLength=\"522\" lengthAdjust=\"spacingAndGlyphs\">MONTALVO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.6,
+"a1": 20.05,
+"y0": 3.3,
+"y1": 4.3,
+"p": -0.37,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 100\"><rect width=\"345\" height=\"100\" fill=\"#141518\"/><g fill=\"#f4f4f2\"><path fill-rule=\"evenodd\" d=\"M36 94V38C36 18 50 6 68 6C88 6 101 19 101 37C101 56 87 69 68 69H58C57 82 49 91 36 94ZM57 50H67C76 50 81 45 81 37C81 30 76 25 69 25C61 25 57 30 57 38Z\"/><path d=\"M8 14C22 14 31 22 31 38V52C16 48 8 34 8 14Z\"/></g><text x=\"114\" y=\"63\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"60\" fill=\"#f4f4f2\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Probela</text><text x=\"215\" y=\"89\" font-family=\"Arial, sans-serif\" font-size=\"17\" fill=\"#f4f4f2\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">PROFESSIONAL</text></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 6.0,
+"fondo": 16.3,
+"pisos": 1,
+"marco": {
+"origen": [
+449.5,
+1846.6
+],
+"derecha": [
+0.12934,
+-0.9916
+],
+"fondo": [
+-0.9916,
+-0.12934
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 5.95,
+"y0": 0.55,
+"y1": 2.2,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 165\"><g fill=\"#b9bcbd\" stroke=\"#17171a\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M336 40 Q352 12 388 14 Q428 18 434 70 Q438 128 408 148 Q372 160 346 138 Q326 100 336 40Z\"/><path d=\"M246 24 L352 12 L358 50 L326 54 L334 146 L288 150 L284 60 L250 62Z\"/><path d=\"M262 22 Q212 8 192 40 Q184 74 214 90 L228 100 L190 104 L186 144 Q240 160 268 128 Q282 94 250 74 L232 62 L264 60Z\"/><path d=\"M130 28 L178 18 L206 146 L168 150 L162 124 L142 126 L138 152 L98 150Z\"/><path d=\"M112 34 Q82 2 44 22 Q22 38 24 70 L4 92 L26 104 Q34 148 76 154 Q112 152 120 122 L120 78 L70 80 L72 104 L84 106 Q76 120 64 108 Q52 84 64 58 Q76 46 92 62Z\"/></g><g fill=\"#4a2f2a\" stroke=\"#17171a\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M154 66 L160 98 L146 100Z\"/><path d=\"M378 54 Q394 48 398 78 Q400 108 388 114 Q374 112 372 84Z\"/></g><g fill=\"none\" stroke=\"#eceeee\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M36 62 Q40 32 66 28\"/><path d=\"M138 38 L168 31\"/><path d=\"M204 46 Q214 28 242 30\"/><path d=\"M258 34 L340 24\"/><path d=\"M348 48 Q360 26 384 26\"/></g><g fill=\"none\" stroke=\"#55585b\" stroke-width=\"2\"><path d=\"M36 112 Q48 138 76 142\"/><path d=\"M200 134 Q238 144 256 120\"/><path d=\"M298 80 L302 138\"/><path d=\"M356 130 Q380 146 406 134\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.84,
+"a1": 4.38,
+"y0": 4.18,
+"y1": 4.42,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 24\"><rect width=\"54\" height=\"24\" fill=\"#e0a02c\"/><rect x=\"0.6\" y=\"0.6\" width=\"52.8\" height=\"22.8\" fill=\"none\" stroke=\"#b97d1c\" stroke-width=\"0.8\"/><circle cx=\"3.5\" cy=\"3.5\" r=\"0.9\" fill=\"#5a431a\"/><circle cx=\"50.5\" cy=\"3.5\" r=\"0.9\" fill=\"#5a431a\"/><text x=\"27\" y=\"15.5\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#2a2115\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text></svg>"
+}
+]
+}

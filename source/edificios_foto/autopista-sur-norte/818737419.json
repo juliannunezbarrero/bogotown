@@ -1,0 +1,49 @@
+{
+"ancho": 20.1,
+"fondo": 24.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1066.4,
+-1310.4
+],
+"derecha": [
+0.3117,
+0.95018
+],
+"fondo": [
+0.95018,
+-0.3117
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 5.1,
+"y0": 3.7,
+"y1": 4.75,
+"p": -0.22,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 105\"><rect width=\"360\" height=\"105\" fill=\"#23352f\"/><g fill=\"#dfe8c8\"><ellipse cx=\"24\" cy=\"20\" rx=\"9\" ry=\"12\" transform=\"rotate(-15 24 20)\"/><ellipse cx=\"11\" cy=\"39\" rx=\"9\" ry=\"11\" transform=\"rotate(-70 11 39)\"/><ellipse cx=\"17\" cy=\"60\" rx=\"9\" ry=\"12\" transform=\"rotate(40 17 60)\"/></g><g fill=\"#8fb84a\"><ellipse cx=\"42\" cy=\"22\" rx=\"8\" ry=\"12\" transform=\"rotate(35 42 22)\"/><ellipse cx=\"35\" cy=\"68\" rx=\"9\" ry=\"11\" transform=\"rotate(-20 35 68)\"/></g><circle cx=\"28\" cy=\"42\" r=\"10\" fill=\"#23352f\"/><path d=\"M52 27C43 19 27 24 28 36C29 47 48 45 47 57C46 68 30 70 21 62\" fill=\"none\" stroke=\"#23352f\" stroke-width=\"15\"/><path d=\"M52 27C43 19 27 24 28 36C29 47 48 45 47 57C46 68 30 70 21 62\" fill=\"none\" stroke=\"#b5d56a\" stroke-width=\"9\"/><path d=\"M50 80L61 18H72L81 55L88 18H99L88 80H77L68 43L61 80Z\" fill=\"#ffffff\"/><text x=\"118\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"27\" fill=\"#ffffff\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Supermercado</text><text x=\"107\" y=\"81\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"54\" fill=\"#ffffff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">Naturista</text><rect x=\"4\" y=\"97\" width=\"352\" height=\"2\" fill=\"#8e3030\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 3.9,
+"y0": 3.7,
+"y1": 4.75,
+"p": 6.82,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 105\"><rect width=\"360\" height=\"105\" fill=\"#23352f\"/><g fill=\"#dfe8c8\"><ellipse cx=\"24\" cy=\"20\" rx=\"9\" ry=\"12\" transform=\"rotate(-15 24 20)\"/><ellipse cx=\"11\" cy=\"39\" rx=\"9\" ry=\"11\" transform=\"rotate(-70 11 39)\"/><ellipse cx=\"17\" cy=\"60\" rx=\"9\" ry=\"12\" transform=\"rotate(40 17 60)\"/></g><g fill=\"#8fb84a\"><ellipse cx=\"42\" cy=\"22\" rx=\"8\" ry=\"12\" transform=\"rotate(35 42 22)\"/><ellipse cx=\"35\" cy=\"68\" rx=\"9\" ry=\"11\" transform=\"rotate(-20 35 68)\"/></g><circle cx=\"28\" cy=\"42\" r=\"10\" fill=\"#23352f\"/><path d=\"M52 27C43 19 27 24 28 36C29 47 48 45 47 57C46 68 30 70 21 62\" fill=\"none\" stroke=\"#23352f\" stroke-width=\"15\"/><path d=\"M52 27C43 19 27 24 28 36C29 47 48 45 47 57C46 68 30 70 21 62\" fill=\"none\" stroke=\"#b5d56a\" stroke-width=\"9\"/><path d=\"M50 80L61 18H72L81 55L88 18H99L88 80H77L68 43L61 80Z\" fill=\"#ffffff\"/><text x=\"118\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"27\" fill=\"#ffffff\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Supermercado</text><text x=\"107\" y=\"81\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"54\" fill=\"#ffffff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">Naturista</text><rect x=\"4\" y=\"97\" width=\"352\" height=\"2\" fill=\"#8e3030\"/></svg>"
+}
+]
+}

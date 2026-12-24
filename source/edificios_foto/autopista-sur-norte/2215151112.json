@@ -1,0 +1,98 @@
+{
+"ancho": 11.5,
+"fondo": 23.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-2258.24,
+-5023.68
+],
+"derecha": [
+0.41906,
+0.90796
+],
+"fondo": [
+0.90796,
+-0.41906
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.55,
+"a1": 5.85,
+"y0": 3.9,
+"y1": 4.5,
+"p": 2.05,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 60\"><g stroke=\"#173d25\" stroke-width=\"10\" stroke-linejoin=\"round\" fill=\"#173d25\"><path d=\"M40 40H20V34L6 45L20 56V50H40Z\"/><path d=\"M194 20L203 11H210V5L224 15L210 25V19H206L196 29Z\"/><text x=\"28\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"45\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">SUBWAY</text></g><path d=\"M40 41H20V34L6 45L20 56V50H40Z\" fill=\"#ffffff\"/><path d=\"M190 24L203 11H210V5L224 15L210 25V19H206L196 29Z\" fill=\"#f6cf2f\"/><text x=\"28\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"45\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">SUB<tspan fill=\"#f6cf2f\">WAY</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.93,
+"a1": 9.57,
+"y0": 3.78,
+"y1": 4.87,
+"p": 2.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 164 109\"><g fill=\"none\" stroke-linecap=\"round\"><g id=\"a\" stroke=\"#2e2320\" stroke-width=\"11\"><path d=\"M40 22C28 8 8 10 9 22C10 31 22 29 20 21M12 26C18 34 14 38 12 44M124 22C136 8 156 10 155 22C154 31 142 29 144 21M152 26C146 34 150 38 152 44\"/><path d=\"M40 88C28 102 8 100 9 89C10 80 22 82 20 90M12 85C18 80 14 78 12 72M124 88C136 102 156 100 155 89C154 80 142 82 144 90M152 85C146 80 150 78 152 72\"/></g><g stroke=\"#f3eee4\" stroke-width=\"4\"><path d=\"M40 22C28 8 8 10 9 22C10 31 22 29 20 21M12 26C18 34 14 38 12 44M124 22C136 8 156 10 155 22C154 31 142 29 144 21M152 26C146 34 150 38 152 44\"/><path d=\"M40 88C28 102 8 100 9 89C10 80 22 82 20 90M12 85C18 80 14 78 12 72M124 88C136 102 156 100 155 89C154 80 142 82 144 90M152 85C146 80 150 78 152 72\"/></g></g><path d=\"M32 44C34 16 56 4 82 4S130 16 132 44Z\" fill=\"#f7b233\" stroke=\"#2e2320\" stroke-width=\"8\"/><path d=\"M32 74H132C132 95 118 105 100 105H64C46 105 32 95 32 74Z\" fill=\"#f7b233\" stroke=\"#2e2320\" stroke-width=\"8\"/><path d=\"M35 42C37 19 58 7 82 7S127 19 129 42Z\" fill=\"#f7b233\" stroke=\"#f3eee4\" stroke-width=\"2\"/><path d=\"M35 76H129C128 94 116 102 100 102H64C48 102 36 94 35 76Z\" fill=\"#f7b233\" stroke=\"#f3eee4\" stroke-width=\"2\"/><rect x=\"3\" y=\"39\" width=\"158\" height=\"40\" rx=\"8\" fill=\"#2e2320\" stroke=\"#f3eee4\" stroke-width=\"2\"/><text x=\"82\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0642f\">EL CORRAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.53,
+"a1": 7.67,
+"y0": 0.9,
+"y1": 2.37,
+"p": 2.05,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 214 147\"><g fill=\"none\" stroke=\"#4b2c20\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M42 64C44 24 72 6 107 6S170 24 172 64\"/><path d=\"M42 114C44 132 60 141 82 141H132C154 141 170 132 172 114\"/><path d=\"M48 36C36 14 8 16 9 32C10 46 28 44 26 32M14 41C24 50 18 56 14 64\"/><path d=\"M166 36C178 14 206 16 205 32C204 46 186 44 188 32M200 41C190 50 196 56 200 64\"/><path d=\"M48 126C34 142 10 138 11 126C12 116 27 118 25 128\"/><path d=\"M166 126C180 142 204 138 203 126C202 116 187 118 189 128\"/></g><rect x=\"4\" y=\"62\" width=\"206\" height=\"53\" rx=\"8\" fill=\"#241813\" stroke=\"#4b2c20\" stroke-width=\"4\"/><text x=\"107\" y=\"102\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d0a78a\">EL CORRAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 1.6,
+"y0": 3.85,
+"y1": 4.6,
+"p": 2.08,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 75\"><ellipse cx=\"50\" cy=\"37.5\" rx=\"49\" ry=\"36.5\" fill=\"#2b2618\"/><ellipse cx=\"50\" cy=\"37.5\" rx=\"45\" ry=\"32.5\" fill=\"none\" stroke=\"#e6cf3f\" stroke-width=\"3\"/><text x=\"50\" y=\"51\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" font-style=\"italic\" font-size=\"42\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0d64a\">Café</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.67,
+"a1": 5.73,
+"y0": 2.46,
+"y1": 4.55,
+"p": 10.73,
+"reemplaza": [
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 206 209\"><rect width=\"206\" height=\"209\" fill=\"#77736c\"/><rect x=\"2\" y=\"1\" width=\"202\" height=\"28\" fill=\"#d9622b\"/><rect x=\"2\" y=\"33\" width=\"202\" height=\"42\" fill=\"#f1f1ec\"/><rect x=\"2\" y=\"79\" width=\"202\" height=\"44\" fill=\"#f1f1ec\"/><rect x=\"2\" y=\"127\" width=\"202\" height=\"48\" fill=\"#f1f1ec\"/><rect x=\"2\" y=\"179\" width=\"202\" height=\"29\" fill=\"#d9622b\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"103\" y=\"21\" text-anchor=\"middle\" font-size=\"18\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">RESTAURANTES</text><path d=\"M14 64L26 42H46L34 64Z\" fill=\"#3b9a48\"/><path d=\"M30 64L42 42H54L42 64Z\" fill=\"#f0c52e\"/><text x=\"60\" y=\"63\" font-size=\"25\" font-style=\"italic\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2d4c96\">AUTO-GAS</text><path d=\"M76 95C78 77 128 77 130 95ZM76 108H130C130 118 124 121 116 121H90C82 121 76 118 76 108Z\" fill=\"#f7b233\" stroke=\"#2e2320\" stroke-width=\"1.5\"/><rect x=\"59\" y=\"92\" width=\"88\" height=\"18\" rx=\"4\" fill=\"#2e2320\"/><text x=\"103\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0642f\">EL CORRAL</text><path d=\"M38 158H24V154L12 161L24 168V164H38Z\" fill=\"#2f8a3d\"/><path d=\"M168 146L176 138H182V133L194 141L182 149V144H178L172 150Z\" fill=\"#f0b91f\"/><text x=\"30\" y=\"164\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"33\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f8a3d\">SUB<tspan fill=\"#f0b91f\">WAY</tspan></text><text x=\"103\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">EN LA RUTA</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 9.2,
+"a1": 12.5,
+"y0": 3.72,
+"y1": 4.52,
+"p": 10.81,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 80\"><path d=\"M30 8C80 0 200 1 262 8C284 11 290 24 302 34C318 46 328 54 326 66C324 78 306 78 290 78H26C8 78 2 70 5 54L12 24C15 14 20 10 30 8Z\" fill=\"#f5bd27\"/><path d=\"M36 70C110 62 210 62 290 70\" fill=\"none\" stroke=\"#d9622b\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"155\" y=\"57\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" font-style=\"italic\" font-size=\"58\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24398c\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\">En La Ruta</text><text x=\"155\" y=\"57\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" font-style=\"italic\" font-size=\"58\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24398c\">En La Ruta</text></svg>"
+}
+]
+}

@@ -1,0 +1,85 @@
+{
+"ancho": 14.4,
+"fondo": 28.0,
+"pisos": 5,
+"marco": {
+"origen": [
+79.0,
+-548.8
+],
+"derecha": [
+0.01408,
+-0.9999
+],
+"fondo": [
+-0.9999,
+-0.01408
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 6.2,
+"y0": 4.1,
+"y1": 5.1,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 100\"><rect width=\"510\" height=\"100\" fill=\"#d9dcde\"/><g fill=\"none\" stroke=\"#111111\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"7\" d=\"M165 80C175 62 185 38 192 22C192 45 189 62 192 73C202 52 214 32 225 17C220 40 213 62 218 76C224 82 233 68 241 50C236 64 234 77 241 78C248 78 254 63 261 50C258 62 254 72 252 80C260 62 272 47 279 52C285 58 270 78 280 79C292 78 303 48 313 15C304 44 296 70 302 78C308 82 317 74 323 66\"/><path stroke-width=\"5\" d=\"M284 43C303 36 325 37 346 29\"/></g><circle cx=\"247\" cy=\"34\" r=\"4.5\" fill=\"#111111\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 13.85,
+"y0": 4.0,
+"y1": 5.08,
+"p": -0.1,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 108\"><rect width=\"510\" height=\"108\" fill=\"#d8232c\"/><g fill=\"#ffffff\"><path d=\"M150 97V39H166L186 68L206 39H222V97H207V62L190 86H182L165 62V97Z\"/><path d=\"M232 42H247V70Q247 84 261 84Q275 84 275 70V42H290V70Q290 98 261 98Q232 98 232 70Z\"/><path d=\"M297 39H314L330 62L346 39H363L338 74V97H322V74Z\"/><path d=\"M261 7Q272 18 261 31Q250 18 261 7Z\"/><path d=\"M238 14Q256 16 259 36Q240 34 238 14Z\"/><path d=\"M284 14Q266 16 263 36Q282 34 284 14Z\"/><path d=\"M243 36Q257 37 261 53Q265 37 279 36Q277 55 261 59Q245 55 243 36Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 4.3,
+"y0": 3.6,
+"y1": 3.95,
+"p": 0.27,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 35\"><text x=\"5\" y=\"28\" font-family=\"Arial, sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#151515\" textLength=\"150\" lengthAdjust=\"spacing\">SHEIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 6.2,
+"y0": 1.3,
+"y1": 1.96,
+"p": 0.18,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 66\"><rect width=\"540\" height=\"66\" fill=\"#4b2c22\"/><rect x=\"200\" width=\"152\" height=\"66\" fill=\"#35201a\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" fill=\"#f2ece4\"><text x=\"62\" y=\"20\" font-size=\"18\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">PANADERIA</text><text x=\"20\" y=\"40\" font-size=\"18\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">DESAYUNOS</text><text x=\"32\" y=\"60\" font-size=\"18\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><text x=\"364\" y=\"26\" font-size=\"20\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">PLATOS A LA CARTA</text><text x=\"364\" y=\"53\" font-size=\"20\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">LA SAZÓN DEL CHEFF</text></g><circle cx=\"54\" cy=\"14\" r=\"3\" fill=\"#f2ece4\"/><circle cx=\"12\" cy=\"34\" r=\"3\" fill=\"#f2ece4\"/><circle cx=\"24\" cy=\"54\" r=\"3\" fill=\"#f2ece4\"/><path d=\"M265 20V14C256 13 257 3 266 5C269 0 281 0 284 5C293 3 294 13 285 14V20Z\" fill=\"#e7c9a0\"/><text x=\"214\" y=\"52\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"36\" fill=\"#e7c9a0\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Chef Lilo</text><path d=\"M222 60Q275 53 330 59\" fill=\"none\" stroke=\"#e7c9a0\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.4,
+"a1": 10.3,
+"y0": 2.75,
+"y1": 3.1,
+"p": 0.28,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 35\"><rect width=\"90\" height=\"35\" fill=\"#3a2020\"/><text x=\"12\" y=\"25\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"#f0d9b0\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">muy</text></svg>"
+}
+]
+}

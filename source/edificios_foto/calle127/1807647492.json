@@ -1,0 +1,69 @@
+{
+"ancho": 16.2,
+"fondo": 16.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1441.51,
+-2861.69
+],
+"derecha": [
+-0.95151,
+0.30763
+],
+"fondo": [
+0.30763,
+0.95151
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.55,
+"a1": 7.85,
+"y0": 5.25,
+"y1": 6.7,
+"p": 0.06,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 145\"><rect width=\"530\" height=\"145\" fill=\"#f1f1ef\"/><g fill=\"none\" stroke=\"#565b5f\"><ellipse cx=\"82\" cy=\"72\" rx=\"61\" ry=\"40\" stroke-width=\"8\"/><ellipse cx=\"82\" cy=\"54\" rx=\"41\" ry=\"18\" stroke-width=\"7\"/><ellipse cx=\"82\" cy=\"73\" rx=\"16\" ry=\"37\" stroke-width=\"7\"/></g><text x=\"172\" y=\"99\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#c4202e\" stroke=\"#c4202e\" stroke-width=\"2\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">TOYOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 15.95,
+"y0": 5.4,
+"y1": 6.55,
+"p": 1.98,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 115\"><rect width=\"465\" height=\"115\" fill=\"#e9eae8\"/><text x=\"82\" y=\"76\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"60\" fill=\"#33383b\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">Toyonorte</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.5,
+"a1": 16.0,
+"y0": 3.75,
+"y1": 4.22,
+"p": 2.44,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 47\"><rect width=\"250\" height=\"47\" fill=\"#24282b\"/><text x=\"15\" y=\"28\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#e6e8e9\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">TOYO</text><text x=\"113\" y=\"28\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#d03a40\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">NORTE</text><text x=\"65\" y=\"42\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#e6e8e9\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">¡Su mejor amigo!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 10.9,
+"y0": 3.75,
+"y1": 4.22,
+"p": 2.44,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 47\"><rect width=\"240\" height=\"47\" fill=\"#24282b\"/><text x=\"60\" y=\"34\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"31\" fill=\"#b9bdbf\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Usados</text></svg>"
+}
+]
+}

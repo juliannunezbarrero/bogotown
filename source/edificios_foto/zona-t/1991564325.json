@@ -1,0 +1,60 @@
+{
+"ancho": 17.8,
+"fondo": 14.8,
+"pisos": 6,
+"marco": {
+"origen": [
+461.6,
+1331.6
+],
+"derecha": [
+-0.99133,
+-0.13138
+],
+"fondo": [
+-0.13138,
+0.99133
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 1.15,
+"y0": 2.1,
+"y1": 3.1,
+"p": 0.82,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#b9bab8\"/><circle cx=\"50\" cy=\"50\" r=\"47.5\" fill=\"#e6e7e5\"/><text x=\"11\" y=\"56\" font-family=\"Georgia, serif\" font-size=\"23\" fill=\"#55575a\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">D</text><text x=\"28\" y=\"56\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"#55575a\" textLength=\"61\" lengthAdjust=\"spacingAndGlyphs\">esswar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.18,
+"a1": 8.95,
+"y0": 2.74,
+"y1": 3.46,
+"p": 0.74,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 277 72\"><rect width=\"277\" height=\"72\" fill=\"#d9d6c8\"/><rect x=\"1\" y=\"1\" width=\"275\" height=\"70\" fill=\"none\" stroke=\"#8f8c82\" stroke-width=\"2\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><g fill=\"#b5432c\" stroke=\"#7d2c1e\" stroke-width=\"0.6\"><text x=\"8\" y=\"31\" font-size=\"30\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA Y FRUTERIA</text><text x=\"12\" y=\"64\" font-size=\"34\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">CAPRICHOS</text></g><g fill=\"#2f3a36\"><text x=\"153\" y=\"47\" font-size=\"14\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">RANCHO LICORES</text><text x=\"153\" y=\"65\" font-size=\"6\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text><text x=\"197\" y=\"66\" font-size=\"19\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">217 00</text></g><path d=\"M164 54q8-6 16 0v3h-4v-2h-8v2h-4z\" fill=\"#2f3a36\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.6,
+"a1": 16.7,
+"y0": 1.95,
+"y1": 3.35,
+"p": 0.8,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 140\"><path d=\"M34 90L28 136L54 125L82 136L76 90Z\" fill=\"#a9c79a\" stroke=\"#47694a\" stroke-width=\"3\"/><circle cx=\"55\" cy=\"54\" r=\"48\" fill=\"#dfe5c8\" stroke=\"#dfe5c8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-dasharray=\"0 12.566\"/><circle cx=\"55\" cy=\"54\" r=\"46\" fill=\"#47694a\"/><circle cx=\"55\" cy=\"54\" r=\"28\" fill=\"#cfdcb8\"/><path d=\"M36 65Q34 43 50 36L47 31L56 35L60 30L62 37Q73 41 77 53L73 58L63 55Q58 57 62 63L70 70Q58 78 47 73L52 67L42 71L47 62L37 65L45 56Z\" fill=\"#47694a\"/><circle cx=\"63\" cy=\"46\" r=\"2.2\" fill=\"#cfdcb8\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#e6ead6\" text-anchor=\"middle\"><g font-size=\"15\"><text x=\"55\" y=\"22\" transform=\"rotate(-66 55 54)\">O</text><text x=\"55\" y=\"22\" transform=\"rotate(-43 55 54)\">R</text><text x=\"55\" y=\"22\" transform=\"rotate(-23 55 54)\">I</text><text x=\"55\" y=\"22\" transform=\"rotate(-3 55 54)\">N</text><text x=\"55\" y=\"22\" transform=\"rotate(21 55 54)\">O</text><text x=\"55\" y=\"22\" transform=\"rotate(45 55 54)\">C</text><text x=\"55\" y=\"22\" transform=\"rotate(69 55 54)\">O</text></g><g font-size=\"11\"><text x=\"55\" y=\"95\" transform=\"rotate(68 55 54)\">G</text><text x=\"55\" y=\"95\" transform=\"rotate(53 55 54)\">R</text><text x=\"55\" y=\"95\" transform=\"rotate(39 55 54)\">E</text><text x=\"55\" y=\"95\" transform=\"rotate(25 55 54)\">E</text><text x=\"55\" y=\"95\" transform=\"rotate(10 55 54)\">N</text><text x=\"55\" y=\"95\" transform=\"rotate(-14 55 54)\">B</text><text x=\"55\" y=\"95\" transform=\"rotate(-29 55 54)\">E</text><text x=\"55\" y=\"95\" transform=\"rotate(-43 55 54)\">E</text><text x=\"55\" y=\"95\" transform=\"rotate(-57 55 54)\">F</text></g></g></svg>"
+}
+]
+}

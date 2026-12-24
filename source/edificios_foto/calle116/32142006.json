@@ -1,0 +1,33 @@
+{
+"ancho": 20.0,
+"fondo": 36.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-984.76,
+-2171.18
+],
+"derecha": [
+-0.95114,
+0.30877
+],
+"fondo": [
+0.30877,
+0.95114
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.45,
+"a1": 10.05,
+"y0": 4.7,
+"y1": 6.4,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 170\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"170\" rx=\"22\" fill=\"#f2a51e\"/><rect x=\"7\" y=\"7\" width=\"146\" height=\"156\" rx=\"17\" fill=\"none\" stroke=\"#1d1c1e\" stroke-width=\"3\"/><path d=\"M126 24 H114 L103 82 H50\" fill=\"none\" stroke=\"#1d1c1e\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 32 H108 L100 72 H50 Q45 72 43 66 L33 37 Q32 32 36 32 Z\" fill=\"#1d1c1e\"/><path d=\"M39 45 H104 M43 58 H101 M56 34 L60 70 M73 34 V70 M90 34 L86 70\" fill=\"none\" stroke=\"#f2a51e\" stroke-width=\"3\"/><circle cx=\"57\" cy=\"96\" r=\"8.5\" fill=\"#1d1c1e\"/><circle cx=\"57\" cy=\"96\" r=\"3\" fill=\"#f2a51e\"/><circle cx=\"96\" cy=\"96\" r=\"8.5\" fill=\"#1d1c1e\"/><circle cx=\"96\" cy=\"96\" r=\"3\" fill=\"#f2a51e\"/><text x=\"80\" y=\"137\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"33\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1c1e\">Akitoki</text><rect x=\"42\" y=\"147\" width=\"76\" height=\"3\" rx=\"1.5\" fill=\"#1d1c1e\"/></svg>"
+}
+]
+}

@@ -1,0 +1,94 @@
+{
+"ancho": 40.0,
+"fondo": 29.7,
+"pisos": 5,
+"marco": {
+"origen": [
+-2164.29,
+-1841.52
+],
+"derecha": [
+0.94998,
+-0.31232
+],
+"fondo": [
+-0.31232,
+-0.94998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 26.2,
+"a1": 33.8,
+"y0": 2.98,
+"y1": 3.72,
+"p": 0.93,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 74\"><rect width=\"760\" height=\"74\" fill=\"#26345f\"/><path d=\"M485 0H760V74H455Z\" fill=\"#d9783a\"/><path d=\"M473 0H485L455 74H443Z\" fill=\"#4a69a8\"/><g fill=\"#e9a24a\"><path d=\"M42 66C22 60 12 44 14 22C20 34 26 40 34 44C28 32 28 22 32 12C34 28 40 36 42 46C44 36 50 28 52 12C56 22 56 32 50 44C58 40 64 34 70 22C72 44 62 60 42 66Z\"/><circle cx=\"42\" cy=\"14\" r=\"6\"/></g><path d=\"M42 62C36 56 36 50 42 44C48 50 48 56 42 62Z\" fill=\"#26345f\"/><text x=\"84\" y=\"53\" font-family=\"Arial\" font-weight=\"700\" font-size=\"45\" fill=\"#f0dfb8\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA FENIX</text><text x=\"496\" y=\"45\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#27305a\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text><rect x=\"490\" y=\"57\" width=\"252\" height=\"6\" fill=\"#27305a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.4,
+"a1": 39.4,
+"y0": 2.88,
+"y1": 3.7,
+"p": 0.93,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 82\"><rect width=\"500\" height=\"82\" fill=\"#1f2c50\"/><path d=\"M0 0H34L14 82H0Z\" fill=\"#d9783a\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 20H50L59 50H84L91 28H53\"/></g><circle cx=\"62\" cy=\"61\" r=\"5\" fill=\"#f2f2f2\"/><circle cx=\"81\" cy=\"61\" r=\"5\" fill=\"#f2f2f2\"/><text x=\"104\" y=\"51\" font-family=\"Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#f2f2f2\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">MAXIMARKET</text><rect x=\"270\" y=\"62\" width=\"212\" height=\"8\" rx=\"2\" fill=\"#b9c3dc\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.4,
+"a1": 23.0,
+"y0": 2.85,
+"y1": 3.65,
+"p": 1.59,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 80\"><rect width=\"260\" height=\"80\" fill=\"#56645a\"/><text x=\"40\" y=\"40\" font-family=\"Verdana\" font-weight=\"700\" font-size=\"38\" fill=\"#f1f1e8\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">Papeleria</text><g fill=\"#d5dad0\"><rect x=\"62\" y=\"54\" width=\"150\" height=\"5\"/><rect x=\"82\" y=\"65\" width=\"110\" height=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.1,
+"a1": 24.4,
+"y0": 2.5,
+"y1": 2.9,
+"p": 1.59,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 40\"><rect width=\"130\" height=\"40\" fill=\"#b52f35\"/><text x=\"8\" y=\"28\" font-family=\"Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#ffffff\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">PIÑATERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 5.6,
+"y0": 3.0,
+"y1": 3.65,
+"p": 1.59,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 65\"><rect width=\"480\" height=\"65\" fill=\"#25232d\"/><text x=\"135\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"36\" fill=\"#e4e0e6\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">PITI PIZZA</text><rect x=\"150\" y=\"48\" width=\"180\" height=\"6\" fill=\"#a9a4b0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.9,
+"a1": 12.3,
+"y0": 7.0,
+"y1": 7.88,
+"p": -1.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 88\"><path d=\"M0 0H140L112 88H2Z\" fill=\"#e6d52c\"/><text x=\"8\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" fill=\"#1c1c1c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><g font-family=\"Arial\" font-weight=\"700\" font-size=\"23\" fill=\"#1c1c1c\"><text x=\"7\" y=\"60\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">31086525</text><text x=\"7\" y=\"82\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">3142982</text></g></svg>"
+}
+]
+}

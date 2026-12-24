@@ -1,0 +1,50 @@
+{
+"ancho": 25.8,
+"fondo": 22.0,
+"pisos": 12,
+"marco": {
+"origen": [
+844.2,
+2162.0
+],
+"derecha": [
+0.11568,
+-0.99329
+],
+"fondo": [
+-0.99329,
+-0.11568
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 25.25,
+"y0": 3.82,
+"y1": 4.46,
+"p": 3.52,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1650 64\"><rect width=\"1650\" height=\"64\" fill=\"#c9343a\"/><rect y=\"60\" width=\"1650\" height=\"4\" fill=\"#a3262c\"/><g transform=\"translate(84 32)\"><ellipse rx=\"36\" ry=\"25\" fill=\"#ffffff\" transform=\"rotate(-14)\"/><ellipse rx=\"33\" ry=\"22\" fill=\"#1f3f94\" transform=\"rotate(-14)\"/><path d=\"M-19 -5 L-9 -7 L-2 7 C6 -6 18 -15 34 -21 C19 -9 8 4 0 19 L-6 19 Z\" fill=\"#ffffff\"/></g><text x=\"134\" y=\"46\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#ffffff\" textLength=\"334\" lengthAdjust=\"spacingAndGlyphs\">Banco AV Villas</text><text x=\"1560\" y=\"26\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"13\" fill=\"#ffffff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Banco</text><text x=\"1560\" y=\"46\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">AV Villas</text></svg>"
+},
+{
+"y0": 39.0,
+"y1": 42.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 310\"><rect width=\"260\" height=\"310\" fill=\"#1d3f7d\"/><rect x=\"4\" y=\"4\" width=\"252\" height=\"302\" fill=\"none\" stroke=\"#16315f\" stroke-width=\"8\"/><path d=\"M150 48 L164 84 L204 86 L173 110 L184 148 L150 127 L117 148 L128 110 L97 86 L136 84 Z\" fill=\"#3f74c4\"/><path d=\"M84 70 L92 91 L114 92 L97 106 L103 127 L84 115 L65 127 L71 106 L54 92 L76 91 Z\" fill=\"#cf4a45\"/><path d=\"M58 160 C96 164 146 158 194 134 C158 172 100 184 58 160 Z\" fill=\"#3f74c4\"/><text x=\"26\" y=\"248\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#f1f1ec\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">KOE</text></svg>",
+"perfil": [
+[
+1.3461,
+2.6933
+],
+[
+2.3861,
+1.7333
+]
+]
+}
+]
+}

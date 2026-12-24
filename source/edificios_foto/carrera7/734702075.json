@@ -1,0 +1,114 @@
+{
+"ancho": 23.6,
+"fondo": 21.3,
+"pisos": 5,
+"marco": {
+"origen": [
+883.36,
+2448.99
+],
+"derecha": [
+-0.06621,
+0.99781
+],
+"fondo": [
+0.99781,
+0.06621
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 8.5,
+"y0": 2.64,
+"y1": 3.32,
+"p": 0.0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 68\"><rect width=\"290\" height=\"68\" fill=\"#b01e2e\"/><path d=\"M0 0H60L30 68H0Z\" fill=\"#9a1827\"/><rect x=\"14\" y=\"21\" width=\"25\" height=\"25\" rx=\"3\" fill=\"#f3c22b\"/><path d=\"M19 28H34M19 34H34M19 40H29\" stroke=\"#b01e2e\" stroke-width=\"3\"/><text x=\"112\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffd034\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"110\" y=\"45\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#ffffff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"112\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffd034\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO</text><path d=\"M190 1L193.500 8L201 9L195.500 14L197 21L190 17.500L183 21L184.500 14L179 9L186.500 8Z\" fill=\"#ffc629\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 9.9,
+"y0": 2.64,
+"y1": 3.32,
+"p": 0.0,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 68\"><rect width=\"140\" height=\"68\" fill=\"#23407f\"/><path d=\"M0 0H20Q4 30 12 68H0Z\" fill=\"#b01e2e\"/><path d=\"M20 0Q4 30 12 68H17Q10 30 26 0Z\" fill=\"#3f6fb8\"/><circle cx=\"37\" cy=\"32\" r=\"11\" fill=\"#ffffff\"/><path d=\"M37 21A11 11 0 0 1 48 32H37Z\" fill=\"#f3b229\"/><path d=\"M37 43A11 11 0 0 1 26 32H37Z\" fill=\"#d92c3a\"/><circle cx=\"37\" cy=\"32\" r=\"4\" fill=\"#23407f\"/><text x=\"54\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">SU RED</text><rect x=\"55\" y=\"47\" width=\"75\" height=\"3\" fill=\"#f3b229\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 14.3,
+"y0": 2.7,
+"y1": 3.06,
+"p": -0.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 36\"><defs><pattern id=\"c\" width=\"8\" height=\"36\" patternUnits=\"userSpaceOnUse\"><rect width=\"8\" height=\"36\" fill=\"#5c5350\"/><rect width=\"3\" height=\"36\" fill=\"#3b3432\"/><rect x=\"5\" width=\"1.500\" height=\"36\" fill=\"#81776f\"/></pattern></defs><rect width=\"355\" height=\"36\" fill=\"#4e4541\"/><rect width=\"355\" height=\"36\" fill=\"url(#c)\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\"><text x=\"10\" y=\"30\" fill=\"#2a1412\" textLength=\"174\" lengthAdjust=\"spacing\">TAQUERIA</text><text x=\"205\" y=\"30\" fill=\"#2a1412\" textLength=\"142\" lengthAdjust=\"spacing\">POPULAR</text><text x=\"8\" y=\"28\" fill=\"#f0382c\" textLength=\"174\" lengthAdjust=\"spacing\">TAQUERIA</text><text x=\"203\" y=\"28\" fill=\"#f0382c\" textLength=\"142\" lengthAdjust=\"spacing\">POPULAR</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 5.3,
+"y0": 2.67,
+"y1": 3.23,
+"p": -0.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 56\"><rect width=\"500\" height=\"56\" fill=\"#d8d2c2\"/><g fill=\"#1d1d1d\"><path d=\"M18 0H40L22 56H0Z\"/><path d=\"M62 0H84L66 56H44Z\"/><path d=\"M394 0H416L434 56H412Z\"/><path d=\"M438 0H460L478 56H456Z\"/><path d=\"M482 0H500V56Z\"/></g><path d=\"M94 21Q103 13 111 21Q119 13 128 21Q121 31 111 26Q101 31 94 21Z\" fill=\"#1a1a1a\"/><text x=\"140\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"38\" fill=\"#1a1a1a\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">KING'S MEN</text><path d=\"M150 47H198M314 47H362\" stroke=\"#1a1a1a\" stroke-width=\"1.500\"/><text x=\"206\" y=\"51\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#1a1a1a\" textLength=\"100\">BARBER SHOP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.15,
+"y0": 1.45,
+"y1": 1.95,
+"p": 0.27,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 50\"><rect width=\"85\" height=\"50\" fill=\"#17191b\"/><g fill=\"#e8e8e8\" font-family=\"Georgia\" font-weight=\"bold\"><text x=\"4\" y=\"23\" font-size=\"23\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">KING'S</text><text x=\"25\" y=\"44\" font-size=\"22\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">MEN</text></g><path d=\"M5 36H20\" stroke=\"#e8e8e8\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.25,
+"a1": 2.25,
+"y0": 0.6,
+"y1": 2.05,
+"p": 0.27,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 145\"><rect width=\"100\" height=\"145\" fill=\"#17191b\"/><g fill=\"#dfe5e5\" stroke=\"#dfe5e5\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"6\" width=\"36\" height=\"16\" rx=\"6\"/><path d=\"M46 22H58V29H46Z\"/><path d=\"M30 30H74Q80 48 74 73H30Q24 48 30 30Z\"/><path d=\"M13 55H28V63H22V80H13Z\"/><path d=\"M76 55H91V80H82V63H76Z\"/><path d=\"M20 78H84V92H20Z\"/><path d=\"M43 92H61V116H43Z\"/><path d=\"M25 125Q52 108 79 125V131H25Z\"/><path d=\"M22 94L10 122H34\" fill=\"none\" stroke-width=\"5\"/></g><g fill=\"none\" stroke=\"#17191b\" stroke-width=\"2\"><path d=\"M36 36H68Q72 50 68 67H36Q32 50 36 36Z\"/><path d=\"M45 37V66M59 37V66M25 85H79M43 101H61M43 108H61\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 5.0,
+"y0": 0.85,
+"y1": 2.0,
+"p": 0.27,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 115\"><rect width=\"130\" height=\"115\" fill=\"#17191b\"/><path d=\"M52 17L49 4L58 10L65 2L72 10L81 4L78 17Z\" fill=\"#e8e8e8\"/><text x=\"4\" y=\"49\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"31\" fill=\"#e8e8e8\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">KING'S MEN</text><path d=\"M8 60H25M105 60H122\" stroke=\"#e8e8e8\" stroke-width=\"2\"/><text x=\"29\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#e8e8e8\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">BARBER SHOP</text><path d=\"M35 75H95V99L65 110L35 99Z\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"2\"/><path d=\"M42 83H88M42 90H88M49 97H81\" stroke=\"#e8e8e8\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 5.45,
+"y0": 0.9,
+"y1": 2.5,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 25 160\"><rect width=\"25\" height=\"160\" fill=\"#eceae6\"/><g fill=\"#c22a33\"><path d=\"M0 38L25 20V30L0 48Z\"/><path d=\"M0 78L25 60V70L0 88Z\"/><path d=\"M0 118L25 100V110L0 128Z\"/></g><g fill=\"#2b4f93\"><path d=\"M0 58L25 40V50L0 68Z\"/><path d=\"M0 98L25 80V90L0 108Z\"/><path d=\"M0 138L25 120V130L0 148Z\"/></g><rect width=\"25\" height=\"16\" fill=\"#23262b\"/><rect y=\"146\" width=\"25\" height=\"14\" fill=\"#23262b\"/><path d=\"M0 16H25M0 146H25\" stroke=\"#b9bcc0\" stroke-width=\"3\"/></svg>"
+}
+]
+}

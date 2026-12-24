@@ -1,0 +1,57 @@
+{
+"ancho": 20.5,
+"fondo": 17.0,
+"pisos": 3,
+"marco": {
+"origen": [
+1157.1,
+916.5
+],
+"derecha": [
+0.05358,
+-0.99856
+],
+"fondo": [
+-0.99856,
+-0.05358
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 19.4,
+"y0": 12.5,
+"y1": 13.85,
+"p": -0.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1690 135\"><rect width=\"1690\" height=\"135\" fill=\"#24262a\"/><g fill=\"#85888c\" transform=\"translate(4 5)\"><path d=\"M52 22H204L118 114H78L142 47H30Z\"/><path d=\"M36 58H104L92 70H24Z\"/><text x=\"212\" y=\"114\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"128\" textLength=\"1365\" lengthAdjust=\"spacingAndGlyphs\">BODYTECH</text></g><g fill=\"#f4f4f4\"><path d=\"M52 22H204L118 114H78L142 47H30Z\"/><path d=\"M36 58H104L92 70H24Z\"/><text x=\"212\" y=\"114\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"128\" textLength=\"1365\" lengthAdjust=\"spacingAndGlyphs\">BODYTECH</text></g><circle cx=\"1625\" cy=\"46\" r=\"23\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"5\"/><text x=\"1625\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#f4f4f4\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.9,
+"a1": 12.2,
+"y0": 12.55,
+"y1": 13.8,
+"p": 19.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1030 125\"><rect width=\"1030\" height=\"125\" fill=\"#24262a\"/><g fill=\"#85888c\" transform=\"translate(3 4)\"><path d=\"M36 27H138L76 99H46L93 47H20Z\"/><path d=\"M24 56H70L61 66H15Z\"/><text x=\"142\" y=\"99\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"101\" textLength=\"815\" lengthAdjust=\"spacingAndGlyphs\">BODYTECH</text></g><g fill=\"#f4f4f4\"><path d=\"M36 27H138L76 99H46L93 47H20Z\"/><path d=\"M24 56H70L61 66H15Z\"/><text x=\"142\" y=\"99\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"101\" textLength=\"815\" lengthAdjust=\"spacingAndGlyphs\">BODYTECH</text></g><circle cx=\"990\" cy=\"44\" r=\"17\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"4\"/><text x=\"990\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#f4f4f4\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 8.8,
+"y0": 2.4,
+"y1": 2.85,
+"p": 0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 45\"><rect width=\"220\" height=\"45\" fill=\"#e8e8e6\"/><g fill=\"#222222\"><path d=\"M18 13H44L29 32H21L32 18H14Z\"/><path d=\"M14 21H26L23 24H12Z\"/><text x=\"46\" y=\"32\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">BODYTECH</text></g></svg>"
+}
+]
+}

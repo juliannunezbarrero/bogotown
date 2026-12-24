@@ -1,0 +1,103 @@
+{
+"ancho": 18.2,
+"fondo": 33.4,
+"pisos": 7,
+"marco": {
+"origen": [
+587.9,
+-307.99
+],
+"derecha": [
+-1.0,
+-0.00313
+],
+"fondo": [
+-0.00313,
+1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 7.1,
+"y0": 0.45,
+"y1": 1.4,
+"p": 1.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 95\"><g fill=\"none\" stroke=\"#a9bbb6\" stroke-width=\"15\" stroke-opacity=\"0.85\"><path d=\"M6 13H24V90\"/><path d=\"M24 40Q26 13 50 13Q74 13 74 40V90\"/><path d=\"M104 5V90M160 5V90M104 47H160\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.0,
+"y0": 1.75,
+"y1": 2.2,
+"p": 1.12,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 45\"><g fill=\"none\" stroke=\"#b9c2bf\" stroke-width=\"4.5\"><path d=\"M18 5H24V29\"/><path d=\"M24 13Q25 5 33 5Q41 5 41 13V29\"/><path d=\"M51 3V29M69 3V29M51 16H69\"/></g><text x=\"19\" y=\"42\" font-family=\"Arial\" font-size=\"10\" fill=\"#b9c2bf\" textLength=\"52\" lengthAdjust=\"spacing\">HOTELS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 11.9,
+"y0": 1.75,
+"y1": 2.2,
+"p": 1.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 45\"><g fill=\"none\" stroke=\"#b9c2bf\" stroke-width=\"4.5\"><path d=\"M18 5H24V29\"/><path d=\"M24 13Q25 5 33 5Q41 5 41 13V29\"/><path d=\"M51 3V29M69 3V29M51 16H69\"/></g><text x=\"19\" y=\"42\" font-family=\"Arial\" font-size=\"10\" fill=\"#b9c2bf\" textLength=\"52\" lengthAdjust=\"spacing\">HOTELS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.95,
+"a1": 13.65,
+"y0": 1.7,
+"y1": 2.45,
+"p": 1.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 75\"><rect width=\"70\" height=\"75\" fill=\"#e06a30\"/><path d=\"M27 46L14 61\" stroke=\"#2a2220\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M39 10L45 18L56 18L55 29L62 36L54 42L53 52L42 50L34 55L29 46L19 43L24 34L20 24L31 22Z\" fill=\"#2a2220\"/><path d=\"M27 32L52 29L53 37L28 40Z\" fill=\"#e06a30\"/><path d=\"M31 36L49 33\" stroke=\"#2a2220\" stroke-width=\"3\" stroke-dasharray=\"3 1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.4,
+"a1": 13.7,
+"y0": 2.8,
+"y1": 3.1,
+"p": 1.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 30\"><text x=\"5\" y=\"23\" font-family=\"Georgia\" font-size=\"23\" fill=\"#77705f\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">CALLE 94 Nº 11-45</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.45,
+"a1": 17.95,
+"y0": 3.75,
+"y1": 4.35,
+"p": 1.46,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 60\"><g fill=\"none\" stroke=\"#4d4238\" stroke-width=\"6.5\" transform=\"translate(1.5 1.5)\"><path d=\"M4 16H11V45\"/><path d=\"M11 26Q12 16 20 16Q29 16 29 26V45\"/><path d=\"M39 13V45M57 13V45M39 29H57\"/></g><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"6.5\"><path d=\"M4 16H11V45\"/><path d=\"M11 26Q12 16 20 16Q29 16 29 26V45\"/><path d=\"M39 13V45M57 13V45M39 29H57\"/></g><g font-family=\"Arial\" font-size=\"38\"><text x=\"72.5\" y=\"46.5\" fill=\"#4d4238\" textLength=\"273\" lengthAdjust=\"spacingAndGlyphs\">ROYAL PAVILLON</text><text x=\"71\" y=\"45\" fill=\"#f4f4f2\" textLength=\"273\" lengthAdjust=\"spacingAndGlyphs\">ROYAL PAVILLON</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.37,
+"a1": 14.93,
+"y0": 1.57,
+"y1": 2.18,
+"p": 1.42,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 61\"><rect width=\"56\" height=\"61\" fill=\"#e2e3df\"/><g fill=\"none\" stroke=\"#55585a\" stroke-width=\"4.5\"><path d=\"M8 20H13V41\"/><path d=\"M13 27Q14 20 20 20Q26 20 26 27V41\"/><path d=\"M34 18V41M46 18V41M34 29.5H46\"/></g></svg>"
+}
+]
+}

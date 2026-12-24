@@ -1,0 +1,49 @@
+{
+"ancho": 22.0,
+"fondo": 29.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-793.4,
+-452.5
+],
+"derecha": [
+0.30377,
+0.95274
+],
+"fondo": [
+0.95274,
+-0.30377
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 5.1,
+"a1": 17.1,
+"y0": 14.5,
+"y1": 18.4,
+"p": 13.25,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 390\"><defs><radialGradient id=\"f\" cx=\"0.76\" cy=\"0.5\" r=\"0.55\"><stop offset=\"0\" stop-color=\"#ffc35a\"/><stop offset=\"0.3\" stop-color=\"#dc6a20\"/><stop offset=\"0.65\" stop-color=\"#6b2c18\"/><stop offset=\"1\" stop-color=\"#1d1a1f\"/></radialGradient></defs><rect width=\"1200\" height=\"390\" fill=\"#1d1a1f\"/><path d=\"M330 0H765Q895 190 805 390H330Z\" fill=\"url(#f)\"/><path d=\"M765 0Q895 190 805 390\" fill=\"none\" stroke=\"#f0a030\" stroke-width=\"6\"/><path d=\"M748 105L755 105L762 190L772 250L800 345H778Q752 285 726 345H704L731 250L741 190Z\" fill=\"#4a2012\"/><path d=\"M725 250H778M735 190H768\" stroke=\"#4a2012\" stroke-width=\"8\"/><path d=\"M330 390V350L400 330L450 355L640 340L700 360L810 345L805 390Z\" fill=\"#24140f\"/><path d=\"M425 390L435 260L410 205Q415 150 462 138L475 120H505L520 138Q565 150 570 210L560 270L565 390Z\" fill=\"#17181d\"/><path d=\"M477 125L490 165L507 125Z\" fill=\"#59616b\"/><ellipse cx=\"490\" cy=\"88\" rx=\"25\" ry=\"34\" fill=\"#b87950\"/><path d=\"M463 88Q458 45 490 45Q523 45 517 88L509 70H472Z\" fill=\"#20130f\"/><path d=\"M430 230L520 210L525 228L445 255Z\" fill=\"#2c3037\"/><path d=\"M575 390L570 270L558 220Q565 180 600 170L632 168Q668 180 672 235L660 285L667 390Z\" fill=\"#211a1c\"/><path d=\"M588 175Q575 80 616 78Q655 82 645 175Z\" fill=\"#2b1711\"/><ellipse cx=\"615\" cy=\"121\" rx=\"20\" ry=\"29\" fill=\"#c98a60\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f2f2f2\"><text x=\"50\" y=\"174\" font-size=\"110\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">PARIS</text><text x=\"50\" y=\"228\" font-size=\"57\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">BAJO FUEGO</text></g><g font-family=\"Arial\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\"><text x=\"1005\" y=\"74\" font-size=\"38\" fill=\"#f0a030\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">#UnNuevoAtaque</text><circle cx=\"1005\" cy=\"172\" r=\"62\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><rect x=\"855\" y=\"144\" width=\"300\" height=\"56\" fill=\"#1d1a1f\"/><text x=\"1005\" y=\"191\" font-size=\"53\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">UNIVERSAL</text><text x=\"1005\" y=\"270\" font-size=\"23\" fill=\"#f0a030\">ESTRENO</text><text x=\"1005\" y=\"348\" font-size=\"36\" fill=\"#e8e8e8\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">DIRECTV GO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 10.6,
+"a1": 12.8,
+"y0": 14.08,
+"y1": 14.45,
+"p": 13.22,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 37\"><rect width=\"220\" height=\"37\" fill=\"#8a9298\"/><text x=\"110\" y=\"29\" font-family=\"Arial\" font-size=\"30\" text-anchor=\"middle\" fill=\"#3a3e48\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">OUTDOOR</text></svg>"
+}
+]
+}

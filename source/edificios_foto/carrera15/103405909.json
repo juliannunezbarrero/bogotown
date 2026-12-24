@@ -1,0 +1,33 @@
+{
+"ancho": 21.2,
+"fondo": 12.1,
+"pisos": 2,
+"marco": {
+"origen": [
+78.8,
+807.2
+],
+"derecha": [
+-0.03304,
+-0.99945
+],
+"fondo": [
+-0.99945,
+0.03304
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.9,
+"y0": 3.0,
+"y1": 3.53,
+"p": -0.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 53\"><rect width=\"360\" height=\"53\" fill=\"#a5231f\"/><circle cx=\"29\" cy=\"26.5\" r=\"21\" fill=\"#f3c54b\"/><circle cx=\"29\" cy=\"26.5\" r=\"18\" fill=\"#7a1714\"/><path d=\"M15 33 Q15 18 29 18 Q43 18 43 33 Z\" fill=\"#f3c54b\"/><path d=\"M22 22 L25 29 M29 20 L31 28 M36 22 L37 29\" stroke=\"#7a1714\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"60\" y=\"38\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"35\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Hornitos</text><text x=\"222\" y=\"35\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Bistro Panadería</text></svg>"
+}
+]
+}

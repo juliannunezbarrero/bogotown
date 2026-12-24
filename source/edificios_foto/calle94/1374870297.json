@@ -1,0 +1,69 @@
+{
+"ancho": 29.4,
+"fondo": 13.7,
+"pisos": 7,
+"marco": {
+"origen": [
+211.51,
+-352.0
+],
+"derecha": [
+0.99996,
+0.00917
+],
+"fondo": [
+0.00917,
+-0.99996
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 4.4,
+"y0": 2.33,
+"y1": 2.92,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 59\"><rect width=\"395\" height=\"59\" fill=\"#0d5a3c\"/><rect y=\"55\" width=\"395\" height=\"4\" fill=\"#0a4530\"/><text x=\"72\" y=\"42\" font-family=\"Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"37\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Cruz</text><text x=\"158\" y=\"42\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"37\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Verde</text><path d=\"M289 14h12v10h10v12h-10v10h-12v-10h-10v-12h10z\" fill=\"#58b947\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 8.85,
+"y0": 2.33,
+"y1": 2.92,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 59\"><rect width=\"425\" height=\"59\" fill=\"#1d4a3a\"/><rect x=\"2\" y=\"2\" width=\"421\" height=\"55\" fill=\"none\" stroke=\"#12352a\" stroke-width=\"3\"/><text x=\"40\" y=\"43\" font-family=\"Arial\" font-weight=\"700\" font-size=\"38\" fill=\"#e9e6d8\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\">OPTICA EUROPEA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.8,
+"a1": 21.83,
+"y0": 2.3,
+"y1": 2.93,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 403 63\"><rect width=\"403\" height=\"63\" fill=\"#d9d4ca\"/><rect y=\"60\" width=\"403\" height=\"3\" fill=\"#a9a298\"/><text x=\"9\" y=\"47\" font-family=\"Arial\" font-weight=\"700\" font-size=\"45\" fill=\"#a51f24\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">LIBRERIA CENTRAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.9,
+"a1": 29.28,
+"y0": 2.2,
+"y1": 2.93,
+"p": 1.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 738 73\"><rect width=\"738\" height=\"73\" fill=\"#121213\"/><text x=\"40\" y=\"53\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#f2f2f2\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">RAFITT</text><rect x=\"321\" y=\"45\" width=\"8\" height=\"8\" fill=\"#f2f2f2\"/></svg>"
+}
+]
+}

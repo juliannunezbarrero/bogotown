@@ -1,0 +1,60 @@
+{
+"ancho": 36.4,
+"fondo": 58.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-8177.48,
+2719.91
+],
+"derecha": [
+0.99727,
+0.07381
+],
+"fondo": [
+0.07381,
+-0.99727
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 20.0,
+"y0": 6.2,
+"y1": 12.15,
+"p": 1.65,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1620 595\"><rect width=\"1620\" height=\"595\" fill=\"#f3f4f4\"/><rect width=\"66\" height=\"595\" fill=\"#7fbf4d\"/><rect x=\"1554\" width=\"66\" height=\"595\" fill=\"#4a78cc\"/><path d=\"M285 42C205 58 168 105 172 152C178 218 255 268 350 266C270 246 212 205 208 150C206 105 235 65 285 42Z\" fill=\"#6fb543\"/><path d=\"M300 44C420 26 535 80 543 160C547 212 500 252 425 268C475 240 502 205 497 160C488 98 405 50 300 44Z\" fill=\"#2f5cb0\"/><circle cx=\"365\" cy=\"152\" r=\"76\" fill=\"#2b59b3\"/><path d=\"M307 172V146H325V126H343V108L365 88L387 108V126H405V146H423V172Z\" fill=\"#f3f4f4\"/><path d=\"M322 168V154H338V136H354V114L365 104L376 114V136H392V154H408V168Z\" fill=\"#2b59b3\"/><path d=\"M310 184H420M322 198H408\" stroke=\"#f3f4f4\" stroke-width=\"5\"/><g font-family=\"Georgia,serif\" font-weight=\"bold\" font-style=\"italic\"><text x=\"568\" y=\"150\" font-size=\"142\" fill=\"#6fb543\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">O</text><text x=\"656\" y=\"150\" font-size=\"108\" fill=\"#2f5cb0\" textLength=\"445\" lengthAdjust=\"spacingAndGlyphs\">rganización</text><text x=\"748\" y=\"280\" font-size=\"142\" fill=\"#6fb543\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"822\" y=\"273\" font-size=\"108\" fill=\"#2f5cb0\" textLength=\"358\" lengthAdjust=\"spacingAndGlyphs\">asalimpia</text></g><path d=\"M1120 105C1160 48 1270 24 1340 58C1420 100 1405 200 1300 242C1385 190 1392 112 1325 72C1265 42 1175 60 1120 105Z\" fill=\"#b39263\"/><g font-family=\"Georgia,serif\" font-weight=\"bold\" fill=\"#a07c4a\"><text x=\"1177\" y=\"166\" font-size=\"142\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-variant-numeric:lining-nums\">65</text><text x=\"1182\" y=\"222\" font-size=\"70\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">años</text></g><g font-family=\"Verdana,Arial,sans-serif\" font-weight=\"bold\" fill=\"#7da653\"><text x=\"279\" y=\"432\" font-size=\"108\" textLength=\"1043\" lengthAdjust=\"spacingAndGlyphs\">Generando 20.000</text><text x=\"302\" y=\"540\" font-size=\"108\" textLength=\"1013\" lengthAdjust=\"spacingAndGlyphs\">empleos directos.</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.8,
+"a1": 10.8,
+"y0": 10.98,
+"y1": 12.15,
+"p": 1.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 117\"><path d=\"M4 4L92 62V104H122V114H4Z\" fill=\"#7cc433\"/><circle cx=\"58\" cy=\"62\" r=\"40\" fill=\"#2450a4\"/><path d=\"M30 70V56H40V46H49V37L58 29L67 37V46H76V56H86V70Z\" fill=\"#dfe8f5\"/><path d=\"M38 67V59H47V49H54V41L58 37L62 41V49H69V59H78V67Z\" fill=\"#2450a4\"/><g font-family=\"Georgia,serif\" font-weight=\"bold\" font-style=\"italic\"><text x=\"88\" y=\"108\" font-size=\"132\" fill=\"#7cc433\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"172\" y=\"92\" font-size=\"108\" fill=\"#2450a4\" stroke=\"#2450a4\" stroke-width=\"2\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">asalimpia</text><text x=\"606\" y=\"92\" font-size=\"48\" fill=\"#2450a4\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">S.A.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.7,
+"a1": 30.55,
+"y0": 5.85,
+"y1": 7.7,
+"p": 1.66,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 185\"><path d=\"M4 3L122 98V164H172V182H4Z\" fill=\"#7cc433\"/><circle cx=\"76\" cy=\"108\" r=\"54\" fill=\"#2450a4\"/><path d=\"M36 116V98H49V84H62V72L76 60L90 72V84H103V98H116V116Z\" fill=\"#a9c4ea\"/><path d=\"M46 112V103H58V89H69V77L76 71L83 77V89H94V103H106V112Z\" fill=\"#2450a4\"/><path d=\"M40 126H112M50 137H102\" stroke=\"#a9c4ea\" stroke-width=\"4\"/><text x=\"102\" y=\"164\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"142\" fill=\"#7cc433\" stroke=\"#4f8a1f\" stroke-width=\"2\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">C</text></svg>"
+}
+]
+}

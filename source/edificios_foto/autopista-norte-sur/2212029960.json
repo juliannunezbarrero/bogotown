@@ -1,0 +1,37 @@
+{
+"ancho": 8.8,
+"fondo": 13.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-3999.45,
+-10113.12
+],
+"derecha": [
+-0.32551,
+-0.94554
+],
+"fondo": [
+-0.94554,
+0.32551
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 8.75,
+"y0": 2.48,
+"y1": 3.28,
+"p": -0.29,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 705 80\"><rect width=\"705\" height=\"80\" fill=\"#dc9a3c\"/><path d=\"M0 0H705V5H0ZM0 74H705V80H0Z\" fill=\"#c4552c\"/><path d=\"M620 80Q630 45 650 55Q655 25 675 40Q690 15 705 20V80Z\" fill=\"#c8672e\"/><g fill=\"#3a1c14\"><path d=\"M10 8H126V56H10ZM136 8H251V56H136ZM383 8H498V56H383ZM508 8H613V56H508Z\"/></g><rect x=\"261\" y=\"8\" width=\"112\" height=\"48\" fill=\"#e3c27c\"/><g fill=\"#a82a1e\"><path d=\"M10 55H126V75H10ZM136 55H251V75H136ZM261 55H373V75H261ZM383 55H498V75H383ZM508 55H613V75H508Z\"/></g><ellipse cx=\"68\" cy=\"34\" rx=\"50\" ry=\"17\" fill=\"#b98a58\"/><path d=\"M28 34Q36 18 62 22Q92 18 108 34Q96 46 68 43Q40 47 28 34Z\" fill=\"#6b2f1b\"/><path d=\"M44 28L58 39M62 25L78 40M82 26L95 37\" stroke=\"#30130c\" stroke-width=\"3\"/><g stroke-linecap=\"round\" stroke-width=\"8\"><path d=\"M150 24L186 44M166 19L204 44M184 17L222 43M204 17L238 40\" stroke=\"#a34a25\"/><path d=\"M278 42L318 20M294 46L334 20M312 47L348 23M330 47L358 30\" stroke=\"#70301b\"/></g><path d=\"M280 38L316 18M298 42L332 18M316 43L346 21\" stroke=\"#bd7040\" stroke-width=\"2\"/><g stroke-linecap=\"round\" stroke-width=\"11\" stroke=\"#e09a2c\"><path d=\"M396 42L432 20M422 45L458 20M449 45L484 21\"/></g><g stroke=\"#8a4a18\" stroke-width=\"2\" stroke-dasharray=\"3 3\"><path d=\"M396 42L432 20M422 45L458 20M449 45L484 21\"/></g><ellipse cx=\"560\" cy=\"33\" rx=\"45\" ry=\"18\" fill=\"#87642f\"/><path d=\"M524 31L548 20L558 34L536 44Z\" fill=\"#6b2f1b\"/><path d=\"M562 22L590 25L584 39L560 36Z\" fill=\"#9c4524\"/><circle cx=\"552\" cy=\"42\" r=\"6\" fill=\"#dfb14c\"/><circle cx=\"594\" cy=\"34\" r=\"6\" fill=\"#5f7a30\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"15\" fill=\"#f5e6b8\" text-anchor=\"middle\"><text x=\"68\" y=\"70.5\" textLength=\"38\">RES</text><text x=\"193\" y=\"70.5\" textLength=\"66\">CERDO</text><text x=\"317\" y=\"70.5\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">COSTILLAS</text><text x=\"440\" y=\"70.5\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">MAZORCA ASADA</text><text x=\"560\" y=\"70.5\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">PICADAS</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 14.3,
+"fondo": 16.2,
+"pisos": 7,
+"marco": {
+"origen": [
+706.32,
+876.78
+],
+"derecha": [
+-0.99838,
+-0.05687
+],
+"fondo": [
+-0.05687,
+0.99838
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 10.7,
+"y0": 3.65,
+"y1": 4.6,
+"p": 0.57,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 95\"><g fill=\"none\" stroke=\"#111111\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 74 C20 70 27 42 36 20 C38 38 42 52 48 60 C58 46 68 30 80 18 C76 38 74 58 80 72 C84 76 90 72 94 66\"/></g><text x=\"92\" y=\"76\" font-family=\"Brush Script MT, cursive\" font-size=\"84\" font-weight=\"700\" font-style=\"italic\" fill=\"#111111\" stroke=\"#111111\" stroke-width=\"2.5\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">achos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 7.7,
+"y0": 2.18,
+"y1": 3.28,
+"p": 0.57,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\"><g font-family=\"Arial, sans-serif\" font-weight=\"700\" fill=\"#1c1c1c\"><text x=\"3\" y=\"25\" font-size=\"27\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"3\" y=\"67\" font-size=\"43\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">MACHOS</text><text x=\"3\" y=\"103\" font-size=\"28\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">CALLE 85 Nº</text><text x=\"197\" y=\"103\" font-size=\"28\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">10•25</text></g><rect x=\"264\" y=\"84\" width=\"33\" height=\"18\" fill=\"#4a463f\"/></svg>"
+}
+]
+}

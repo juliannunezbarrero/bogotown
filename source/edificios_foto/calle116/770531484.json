@@ -1,0 +1,72 @@
+{
+"ancho": 14.3,
+"fondo": 7.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-3497.1,
+-909.5
+],
+"derecha": [
+-0.99469,
+-0.1029
+],
+"fondo": [
+-0.1029,
+0.99469
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.62,
+"a1": 8.28,
+"y0": 3.15,
+"y1": 4.05,
+"p": -0.25,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 366 90\"><rect width=\"366\" height=\"90\" fill=\"#c8202f\"/><path d=\"M250 0H366V90H226Z\" fill=\"#27348b\"/><path d=\"M244 0H250L226 90H220Z\" fill=\"#ffffff\"/><path d=\"M150 5L156 19L172 19L160 29L166 45L151 36L137 46L141 30L128 21L144 20Z\" fill=\"#f9b51c\"/><path d=\"M150 5L151 36L137 46L141 30L128 21L144 20Z\" fill=\"#f28a1e\"/><g fill=\"#ffffff\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\"><text x=\"76\" y=\"31\" font-size=\"19\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"58\" y=\"63\" font-size=\"38\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"54\" y=\"81\" font-size=\"16\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text></g><g><circle cx=\"268\" cy=\"38\" r=\"7\" fill=\"#f9b51c\"/><circle cx=\"280\" cy=\"44\" r=\"7\" fill=\"#e5352f\"/><circle cx=\"277\" cy=\"57\" r=\"7\" fill=\"#f28a1e\"/><circle cx=\"263\" cy=\"57\" r=\"7\" fill=\"#3fa7dc\"/><circle cx=\"258\" cy=\"45\" r=\"7\" fill=\"#55b04a\"/><circle cx=\"269\" cy=\"49\" r=\"5\" fill=\"#ffffff\"/></g><text x=\"293\" y=\"35\" font-family=\"Arial\" font-size=\"9\" fill=\"#ffffff\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">Aliado</text><text x=\"291\" y=\"57\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">SU RED</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.5,
+"y0": 3.15,
+"y1": 4.02,
+"p": -0.19,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 87\"><rect width=\"350\" height=\"87\" fill=\"#f0eeea\"/><rect x=\"3\" y=\"5\" width=\"88\" height=\"70\" fill=\"#d23a35\"/><rect x=\"266\" y=\"5\" width=\"81\" height=\"56\" fill=\"#d23a35\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"9\" y=\"37\" font-size=\"20\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><rect x=\"9\" y=\"46\" width=\"76\" height=\"4\"/><rect x=\"9\" y=\"56\" width=\"60\" height=\"4\"/><text x=\"271\" y=\"32\" font-size=\"19\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><rect x=\"271\" y=\"40\" width=\"71\" height=\"4\"/><rect x=\"271\" y=\"49\" width=\"56\" height=\"4\"/></g><path d=\"M164 24C158 12 170 6 176 11C182 2 194 6 193 14C202 14 202 24 196 28L194 36H168Z\" fill=\"#d8392f\"/><path d=\"M169 32H193\" stroke=\"#f0eeea\" stroke-width=\"2\"/><text x=\"98\" y=\"63\" font-family=\"Georgia\" font-weight=\"bold\" font-style=\"italic\" font-size=\"29\" fill=\"#3a3a44\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Fritanguería</text><path d=\"M112 73Q180 66 250 73\" fill=\"none\" stroke=\"#d8392f\" stroke-width=\"3\"/></svg>"
+},
+{
+"y0": 0.3,
+"y1": 1.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 105\"><g fill=\"none\" stroke=\"#28305c\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 16L24 4L34 14L46 3L57 14L72 3L84 17Q76 30 82 44Q90 62 80 76Q66 88 50 91L45 101L39 91Q20 88 8 75Q2 60 10 45Q15 30 9 16Z\"/><path d=\"M15 33L30 29L22 43Q34 45 29 57Q24 65 15 60\"/><path d=\"M35 36L41 28V63\"/><path d=\"M58 26L47 48H64M60 37V64\"/><path d=\"M66 29L79 27L71 41Q82 44 77 56Q73 63 66 59\"/><path d=\"M18 74Q45 66 74 73\"/></g></svg>",
+"perfil": [
+[
+11.0036,
+0.9082
+],
+[
+11.5988,
+1.1428
+],
+[
+11.7476,
+1.1262
+],
+[
+11.8964,
+1.1849
+]
+]
+}
+]
+}

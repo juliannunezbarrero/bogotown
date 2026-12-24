@@ -1,0 +1,51 @@
+{
+"ancho": 10.1,
+"fondo": 24.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-1202.57,
+-1368.91
+],
+"derecha": [
+-0.29551,
+-0.95534
+],
+"fondo": [
+-0.95534,
+0.29551
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 9.8,
+"y0": 6.2,
+"y1": 7.6,
+"p": -0.14,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 950 140\"><rect width=\"950\" height=\"140\" fill=\"#2b3f86\"/><circle cx=\"495\" cy=\"70\" r=\"61\" fill=\"#f4f6fa\"/><circle cx=\"495\" cy=\"70\" r=\"57\" fill=\"#d9966b\"/><path d=\"M495 13 A57 57 0 0 1 549 88 C535 100 512 98 500 86 C486 71 516 52 495 13Z\" fill=\"#5b8fc7\"/><path d=\"M488 10 C508 40 470 54 477 76 C483 97 522 104 550 86 C526 92 501 88 496 72 C491 54 520 44 488 10Z\" fill=\"#f4f6fa\"/><path d=\"M508 22 C528 44 504 56 510 70 C515 80 534 80 547 72 C534 73 523 71 521 63 C518 51 532 42 508 22Z\" fill=\"#f4f6fa\"/><path d=\"M446 88 C464 80 476 96 494 99 C512 103 530 101 542 98\" fill=\"none\" stroke=\"#f4f6fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#f4f6fa\"><circle cx=\"463\" cy=\"98\" r=\"5\"/><circle cx=\"476\" cy=\"106\" r=\"5\"/><circle cx=\"490\" cy=\"111\" r=\"5\"/><circle cx=\"505\" cy=\"112\" r=\"5\"/><circle cx=\"519\" cy=\"109\" r=\"4\"/></g><g fill=\"#f4f6fa\" font-family=\"Arial, Helvetica, sans-serif\"><text x=\"15\" y=\"76\" font-size=\"74\" font-weight=\"bold\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\">LA CAROLINA</text><text x=\"562\" y=\"76\" font-size=\"74\" font-weight=\"bold\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">MEDICAL IPS</text><text x=\"230\" y=\"120\" font-size=\"32\" font-weight=\"bold\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">Salud digestiva</text><text x=\"565\" y=\"120\" font-size=\"32\" font-weight=\"bold\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">Bienestar integral</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.45,
+"a1": 9.95,
+"y0": 6.2,
+"y1": 7.6,
+"p": 10.07,
+"reemplaza": [
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 950 140\"><rect width=\"950\" height=\"140\" fill=\"#2b3f86\"/><circle cx=\"495\" cy=\"70\" r=\"61\" fill=\"#f4f6fa\"/><circle cx=\"495\" cy=\"70\" r=\"57\" fill=\"#d9966b\"/><path d=\"M495 13 A57 57 0 0 1 549 88 C535 100 512 98 500 86 C486 71 516 52 495 13Z\" fill=\"#5b8fc7\"/><path d=\"M488 10 C508 40 470 54 477 76 C483 97 522 104 550 86 C526 92 501 88 496 72 C491 54 520 44 488 10Z\" fill=\"#f4f6fa\"/><path d=\"M508 22 C528 44 504 56 510 70 C515 80 534 80 547 72 C534 73 523 71 521 63 C518 51 532 42 508 22Z\" fill=\"#f4f6fa\"/><path d=\"M446 88 C464 80 476 96 494 99 C512 103 530 101 542 98\" fill=\"none\" stroke=\"#f4f6fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#f4f6fa\"><circle cx=\"463\" cy=\"98\" r=\"5\"/><circle cx=\"476\" cy=\"106\" r=\"5\"/><circle cx=\"490\" cy=\"111\" r=\"5\"/><circle cx=\"505\" cy=\"112\" r=\"5\"/><circle cx=\"519\" cy=\"109\" r=\"4\"/></g><g fill=\"#f4f6fa\" font-family=\"Arial, Helvetica, sans-serif\"><text x=\"15\" y=\"76\" font-size=\"74\" font-weight=\"bold\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\">LA CAROLINA</text><text x=\"562\" y=\"76\" font-size=\"74\" font-weight=\"bold\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">MEDICAL IPS</text><text x=\"230\" y=\"120\" font-size=\"32\" font-weight=\"bold\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">Salud digestiva</text><text x=\"565\" y=\"120\" font-size=\"32\" font-weight=\"bold\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">Bienestar integral</text></g></svg>"
+}
+]
+}

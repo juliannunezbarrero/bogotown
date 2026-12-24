@@ -1,0 +1,57 @@
+{
+"ancho": 14.0,
+"fondo": 8.7,
+"pisos": 2,
+"marco": {
+"origen": [
+916.8,
+-3020.9
+],
+"derecha": [
+0.11291,
+0.99361
+],
+"fondo": [
+0.99361,
+-0.11291
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.05,
+"y0": 3.08,
+"y1": 4.12,
+"p": 0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 104\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5f8a3c\"/><stop offset=\"0.45\" stop-color=\"#a9c48f\"/><stop offset=\"1\" stop-color=\"#dfe8da\"/></linearGradient></defs><rect width=\"230\" height=\"104\" fill=\"url(#g)\"/><path d=\"M0 0H105C80 22 40 20 0 50Z\" fill=\"#4d7a30\" opacity=\"0.6\"/><path d=\"M0 66C50 36 90 62 130 48S200 40 230 56V104H0Z\" fill=\"#e6ede2\" opacity=\"0.75\"/><path d=\"M122 14C136 4 150 8 158 17C168 5 188 5 194 19C199 36 178 54 160 66C142 55 116 34 122 14Z\" fill=\"#f6f8f3\"/><path d=\"M192 20C212 14 214 42 184 45\" fill=\"none\" stroke=\"#f6f8f3\" stroke-width=\"6\"/><path d=\"M130 20C140 12 150 16 157 25\" fill=\"none\" stroke=\"#c9d6c0\" stroke-width=\"2\"/><text x=\"10\" y=\"91\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#2f6b35\" stroke=\"#f4f8f0\" stroke-width=\"2\" paint-order=\"stroke\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">Cafetería y Repostería</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 9.55,
+"y0": 3.62,
+"y1": 4.22,
+"p": 0.97,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 60\"><rect width=\"120\" height=\"60\" fill=\"#e6d62e\"/><text x=\"6\" y=\"21\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#b5651d\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"10\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#b5651d\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">ESTA PROPIEDAD</text><text x=\"4\" y=\"55\" font-family=\"Impact, Arial Narrow\" font-size=\"24\" fill=\"#25251c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">310 7515 770</text></svg>"
+},
+{
+"cara": "der",
+"a0": 6.1,
+"a1": 7.5,
+"y0": 4.0,
+"y1": 4.65,
+"p": 10.99,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 65\"><rect width=\"140\" height=\"65\" fill=\"#e6d62e\"/><text x=\"7\" y=\"23\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#b5651d\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"12\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#b5651d\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">ESTA PROPIEDAD</text><text x=\"5\" y=\"60\" font-family=\"Impact, Arial Narrow\" font-size=\"26\" fill=\"#25251c\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">310 7515 770</text></svg>"
+}
+]
+}

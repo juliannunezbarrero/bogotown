@@ -1,0 +1,71 @@
+{
+"ancho": 28.2,
+"fondo": 51.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1733.35,
+-3419.52
+],
+"derecha": [
+0.35112,
+0.93633
+],
+"fondo": [
+0.93633,
+-0.35112
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 18.8,
+"y0": 6.2,
+"y1": 7.25,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1490 105\"><rect width=\"1490\" height=\"105\" fill=\"#352c27\"/><g transform=\"translate(230 52)\"><ellipse rx=\"75\" ry=\"37\" fill=\"none\" stroke=\"#dfe2e5\" stroke-width=\"8\"/><path d=\"M-36 -34C-37 -12 -46 8 -62 22L-42 32C-28 22 -20 12 -15 8C-4 9 14 7 24 2C22 14 18 26 14 37L36 34C37 12 46 -8 62 -22L42 -32C28 -22 20 -12 15 -8C4 -9 -14 -7 -24 -2C-22 -14 -18 -26 -14 -37Z\" fill=\"#dfe2e5\"/></g><text x=\"325\" y=\"80\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#e4e6e8\" stroke=\"#e4e6e8\" stroke-width=\"2\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text></svg>"
+},
+{
+"y0": 6.2,
+"y1": 7.25,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2100 105\"><rect width=\"2100\" height=\"105\" fill=\"#352c27\"/><g transform=\"translate(170 52)\"><ellipse rx=\"75\" ry=\"37\" fill=\"none\" stroke=\"#dfe2e5\" stroke-width=\"8\"/><path d=\"M-36 -34C-37 -12 -46 8 -62 22L-42 32C-28 22 -20 12 -15 8C-4 9 14 7 24 2C22 14 18 26 14 37L36 34C37 12 46 -8 62 -22L42 -32C28 -22 20 -12 15 -8C4 -9 -14 -7 -24 -2C-22 -14 -18 -26 -14 -37Z\" fill=\"#dfe2e5\"/></g><text x=\"265\" y=\"80\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#e4e6e8\" stroke=\"#e4e6e8\" stroke-width=\"2\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text></svg>",
+"perfil": [
+[
+25.7117,
+7.584
+],
+[
+25.8468,
+8.452
+],
+[
+26.0745,
+11.056
+],
+[
+26.8314,
+27.548
+],
+[
+26.8128,
+28.416
+]
+]
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 10.4,
+"y0": 1.7,
+"y1": 2.3,
+"p": 0.79,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 60\"><rect width=\"90\" height=\"60\" fill=\"#2e2724\"/><g transform=\"translate(45 20) scale(0.36)\"><ellipse rx=\"75\" ry=\"37\" fill=\"none\" stroke=\"#e4e6e8\" stroke-width=\"8\"/><path d=\"M-36 -34C-37 -12 -46 8 -62 22L-42 32C-28 22 -20 12 -15 8C-4 9 14 7 24 2C22 14 18 26 14 37L36 34C37 12 46 -8 62 -22L42 -32C28 -22 20 -12 15 -8C4 -9 -14 -7 -24 -2C-22 -14 -18 -26 -14 -37Z\" fill=\"#e4e6e8\"/></g><text x=\"9\" y=\"53\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#e4e6e8\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text></svg>"
+}
+]
+}

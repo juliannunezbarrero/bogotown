@@ -1,0 +1,45 @@
+{
+"ancho": 10.0,
+"fondo": 17.1,
+"pisos": 2,
+"marco": {
+"origen": [
+161.0,
+1062.0
+],
+"derecha": [
+0.00599,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00599
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.76,
+"a1": 1.54,
+"y0": 1.15,
+"y1": 1.6,
+"p": 0.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 45\"><rect x=\"0\" y=\"0\" width=\"78\" height=\"45\" fill=\"#a9b5b2\"/><text x=\"5\" y=\"28.5\" font-family=\"Georgia, serif\" font-size=\"18\" font-style=\"italic\" font-weight=\"400\" fill=\"#4d7770\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">Miss Spa</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 5.1,
+"y0": 2.79,
+"y1": 2.98,
+"p": -0.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 19\"><g font-family=\"Georgia, serif\" font-style=\"italic\" font-weight=\"700\" font-size=\"14\" fill=\"#8a6a35\"><text x=\"3\" y=\"14\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">Cra</text><text x=\"32\" y=\"14\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">11a</text><text x=\"55\" y=\"14\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">#</text><text x=\"67\" y=\"14\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">93</text><text x=\"92\" y=\"14\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">17</text></g><rect x=\"85\" y=\"9\" width=\"4.5\" height=\"1.6\" fill=\"#8a6a35\"/></svg>"
+}
+]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 24.3,
+"fondo": 9.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1297.01,
+-1155.33
+],
+"derecha": [
+0.30628,
+0.95194
+],
+"fondo": [
+0.95194,
+-0.30628
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.4,
+"a1": 1.1,
+"y0": 3.02,
+"y1": 3.26,
+"p": 23.92,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 24\"><rect width=\"70\" height=\"24\" fill=\"#17604a\"/><rect x=\"0.8\" y=\"0.8\" width=\"68.4\" height=\"22.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.5\"/><path d=\"M1 12H69\" stroke=\"#ffffff\" stroke-width=\"0.6\"/><text x=\"5\" y=\"9.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Calle</text><path d=\"M43 3.4V9.6M48 3.4V9.6M53 3.4V9.6\" stroke=\"#ffffff\" stroke-width=\"1.8\" opacity=\"0.75\"/><text x=\"5\" y=\"20.8\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Carrera 47</text></svg>"
+}
+]
+}

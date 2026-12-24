@@ -1,0 +1,33 @@
+{
+"ancho": 27.0,
+"fondo": 14.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-4739.78,
+-12444.89
+],
+"derecha": [
+-0.45165,
+-0.89219
+],
+"fondo": [
+-0.89219,
+0.45165
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.2,
+"a1": 15.6,
+"y0": 1.3,
+"y1": 2.62,
+"p": 0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 132\"><rect width=\"340\" height=\"132\" fill=\"#d8d043\"/><path d=\"M0 0H340V5H0Z\" fill=\"#e4dd62\"/><path d=\"M0 127H340V132H0Z\" fill=\"#c2b938\"/><path d=\"M168 0V132\" stroke=\"#bdb43a\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"13\" y=\"112\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"128\" textLength=\"314\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8a5a24\" stroke=\"#a8742c\" stroke-width=\"2\">VIVERO</text><g fill=\"#77736a\"><circle cx=\"5\" cy=\"5\" r=\"1.8\"/><circle cx=\"335\" cy=\"5\" r=\"1.8\"/><circle cx=\"5\" cy=\"127\" r=\"1.8\"/><circle cx=\"335\" cy=\"127\" r=\"1.8\"/></g></svg>"
+}
+]
+}

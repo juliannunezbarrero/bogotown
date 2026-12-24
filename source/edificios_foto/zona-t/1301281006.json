@@ -1,0 +1,35 @@
+{
+"ancho": 10.0,
+"fondo": 14.9,
+"pisos": 2,
+"marco": {
+"origen": [
+329.4,
+1387.9
+],
+"derecha": [
+0.10083,
+-0.9949
+],
+"fondo": [
+-0.9949,
+-0.10083
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 6.24,
+"y0": 3.68,
+"y1": 4.24,
+"p": -0.15,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 154 56\"><rect width=\"154\" height=\"56\" fill=\"#3f74b8\"/><g fill=\"none\" stroke=\"#f4f4f2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M31 4 A24 24 0 0 0 13 45\" stroke-width=\"2\"/><path d=\"M22 50 A24 24 0 0 0 51 37\" stroke-width=\"2\"/><path d=\"M36 5 A24 24 0 0 1 50 16\" stroke-width=\"1.6\"/><path d=\"M9 37 V24 Q9 18 14 18 Q19 18 19 24 V36 M19 24 Q19 18 24.500 18 Q30 18 30 24 V37\" stroke-width=\"3.4\"/><path d=\"M34 37 V24 Q34 18 39 18 Q44 18 44 24 V36 M44 24 Q44 18 49.500 18 Q55 18 55 24 V37\" stroke-width=\"3.4\"/></g><g fill=\"#f4f4f2\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"21\"><text x=\"65\" y=\"27\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Manual</text><text x=\"65\" y=\"46\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">Moderno</text></g></svg>"
+}
+]
+}

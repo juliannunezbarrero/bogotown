@@ -1,0 +1,57 @@
+{
+"ancho": 20.0,
+"fondo": 35.7,
+"pisos": 6,
+"marco": {
+"origen": [
+762.93,
+-51.61
+],
+"derecha": [
+-0.00575,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00575
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 4.85,
+"y0": 0.25,
+"y1": 0.95,
+"p": 0.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 70\"><rect width=\"55\" height=\"70\" fill=\"#3a3b3d\"/><rect x=\"1\" y=\"1\" width=\"53\" height=\"68\" fill=\"none\" stroke=\"#55575a\" stroke-width=\"1\"/><path d=\"M15 17 L33 7 L33 11 L19 19 Z\" fill=\"#b9babb\"/><text x=\"15\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#e8e8e8\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"10\" y=\"63\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#d4d5d6\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">PARK</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 3.4,
+"y0": 0.65,
+"y1": 0.95,
+"p": 0.92,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 30\"><rect width=\"180\" height=\"30\" fill=\"#c2c1bc\"/><rect x=\"0.5\" y=\"0.5\" width=\"179\" height=\"29\" fill=\"none\" stroke=\"#a3a29d\" stroke-width=\"1\"/><text x=\"12\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#222222\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Cra. 10 Nº 93-42</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 6.95,
+"y0": 3.46,
+"y1": 3.74,
+"p": 1.68,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 28\"><rect width=\"180\" height=\"28\" fill=\"#c9c9c6\"/><rect x=\"0.5\" y=\"0.5\" width=\"179\" height=\"27\" fill=\"none\" stroke=\"#8f8f8c\" stroke-width=\"1\"/><text x=\"10\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#222222\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">ALTURA MÁXIMA</text></svg>"
+}
+]
+}

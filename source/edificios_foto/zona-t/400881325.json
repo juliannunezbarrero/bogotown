@@ -1,0 +1,46 @@
+{
+"ancho": 8.0,
+"fondo": 10.4,
+"pisos": 2,
+"marco": {
+"origen": [
+232.6,
+925.2
+],
+"derecha": [
+0.03881,
+0.99925
+],
+"fondo": [
+0.99925,
+-0.03881
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.85,
+"a1": 4.95,
+"y0": 1.72,
+"y1": 2.35,
+"p": -0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 63\"><text x=\"2\" y=\"36\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#a9aaaa\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Oveja</text><text x=\"1\" y=\"35\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#77787a\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Oveja</text><text x=\"12\" y=\"57\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#77787a\" textLength=\"84\" lengthAdjust=\"spacing\">café bar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.35,
+"a1": 4.75,
+"y0": 2.71,
+"y1": 3.05,
+"p": -1.35,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 34\"><rect width=\"140\" height=\"34\" fill=\"#17191b\"/><path d=\"M70 1L72.2 6.2L77.8 6.6L73.5 10.2L74.9 15.6L70 12.7L65.1 15.6L66.5 10.2L62.2 6.6L67.8 6.2Z\" fill=\"#d8232a\" stroke=\"#f2f2f2\" stroke-width=\"0.7\"/><text x=\"14\" y=\"31\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#f2f2f2\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Heineken</text></svg>"
+}
+]
+}

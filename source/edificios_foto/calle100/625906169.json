@@ -1,0 +1,45 @@
+{
+"ancho": 12.1,
+"fondo": 21.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1234.1,
+-619.9
+],
+"derecha": [
+-0.95372,
+0.30068
+],
+"fondo": [
+0.30068,
+0.95372
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.45,
+"a1": 3.75,
+"y0": 2.54,
+"y1": 2.94,
+"p": -0.22,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 40\"><rect width=\"130\" height=\"40\" fill=\"#3a2b50\"/><g transform=\"rotate(-3 65 20)\"><text x=\"66.5\" y=\"33.5\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f1530\">WOM</text><text x=\"65\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\">WOM</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 2.65,
+"y0": 0.55,
+"y1": 0.95,
+"p": 0.27,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#e6e4e6\"/><text x=\"40\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5b2a86\" stroke=\"#5b2a86\" stroke-width=\"0.6\">WOM</text></svg>"
+}
+]
+}

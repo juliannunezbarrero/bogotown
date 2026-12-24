@@ -1,0 +1,130 @@
+{
+"ancho": 9.6,
+"fondo": 18.6,
+"pisos": 2,
+"marco": {
+"origen": [
+128.0,
+-6641.9
+],
+"derecha": [
+-0.2327,
+-0.97255
+],
+"fondo": [
+-0.97255,
+0.2327
+]
+},
+"logos": [
+{
+"y0": 3.1,
+"y1": 4.2,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 110\"><rect width=\"200\" height=\"110\" fill=\"#141217\"/><path d=\"M150 0H200V60Q185 25 150 0Z\" fill=\"#b9202a\"/><path d=\"M165 0H200V28Q188 10 165 0Z\" fill=\"#e9e4e4\"/><path d=\"M6 20Q22 8 42 9Q58 11 74 21Q54 15 40 14Q22 13 6 20Z\" fill=\"#f2f2f2\"/><path d=\"M20 9Q46 1 66 13L92 21Q64 19 50 11Q38 6 20 9Z\" fill=\"#d8323a\"/><text x=\"8\" y=\"35\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"12\" fill=\"#f2f2f2\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">TECNICENTRO</text><text x=\"57\" y=\"35\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"12\" fill=\"#e8333b\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">CHOCONTA</text><rect x=\"20\" y=\"39\" width=\"64\" height=\"1.5\" fill=\"#e8333b\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#f2f2f2\"><text x=\"9\" y=\"52\" textLength=\"42\">MONTALLANTAS</text><text x=\"9\" y=\"62\" textLength=\"39\">RECTIFICACIÓN</text><text x=\"9\" y=\"72\" textLength=\"30\">NITRÓGENO</text><text x=\"9\" y=\"82\" textLength=\"42\">VULCANIZACIÓN</text><text x=\"9\" y=\"92\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">VENTA DE ACCESORIOS</text></g><path d=\"M98 57Q102 38 122 31Q142 18 166 21Q184 23 197 39V91Q180 101 154 97L128 92L112 84L100 76Z\" fill=\"#d3323b\"/><path d=\"M122 32Q143 21 165 24L176 34Q148 31 122 32Z\" fill=\"#28232b\"/><path d=\"M130 47Q152 36 190 45Q160 43 137 53Z\" fill=\"#f07a7c\"/><path d=\"M137 55L158 48L153 57L140 61Z\" fill=\"#f4eeee\"/><path d=\"M146 75Q170 71 195 73L190 88Q168 92 150 88Z\" fill=\"#251d22\"/><ellipse cx=\"119\" cy=\"72\" rx=\"14\" ry=\"21\" fill=\"#0c0b0d\"/><ellipse cx=\"118\" cy=\"72\" rx=\"10\" ry=\"16\" fill=\"#c9c9ce\"/><path d=\"M118 56V88M108 72H128M111 61L125 83M125 61L111 83\" stroke=\"#38343a\" stroke-width=\"2.5\"/><circle cx=\"118\" cy=\"72\" r=\"3\" fill=\"#d3323b\"/><circle cx=\"60\" cy=\"103\" r=\"3\" fill=\"none\" stroke=\"#fff\"/><text x=\"67\" y=\"106\" font-family=\"Arial\" font-size=\"9\" fill=\"#fff\" textLength=\"48\">3103092717</text></svg>",
+"perfil": [
+[
+2.208,
+0.414
+],
+[
+2.456,
+0.3199
+],
+[
+3.2,
+0.3319
+],
+[
+3.448,
+0.5325
+],
+[
+4.192,
+0.6659
+]
+]
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 4.25,
+"y0": 2.72,
+"y1": 2.97,
+"p": 0.39,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 25\"><rect width=\"190\" height=\"25\" fill=\"#74201f\"/><path d=\"M0 1.5H190M0 23.5H190\" stroke=\"#b99b35\" stroke-width=\"1\"/><text x=\"95\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"20\" fill=\"#e6c93a\" stroke=\"#2a100c\" stroke-width=\"0.7\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 6.03,
+"y0": 4.4,
+"y1": 5.5,
+"p": 0.74,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 153 110\"><rect width=\"153\" height=\"110\" fill=\"#eeeff3\"/><text x=\"76.5\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#3b3f94\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">ALARMAS</text><path d=\"M6 37H147\" stroke=\"#3b3f94\" stroke-width=\"2\"/><text x=\"76.5\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"47\" fill=\"#343a9c\" stroke=\"#343a9c\" stroke-width=\"1.5\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">ULTRA</text><rect y=\"91\" width=\"153\" height=\"16\" fill=\"#343a9c\"/><text x=\"76.5\" y=\"102\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#fff\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">Sistemas Electrónicos de Seguridad</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.8,
+"y0": 3.16,
+"y1": 3.44,
+"p": 0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 28\"><rect width=\"130\" height=\"28\" fill=\"#b9bbbd\"/><path d=\"M0 5H130M0 24H130\" stroke=\"#85888c\" stroke-width=\"2\"/><text x=\"66\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#33343a\" stroke=\"#33343a\" stroke-width=\"3\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">NITROGENO</text><text x=\"65\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#f1f1f2\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">NITROGENO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.68,
+"a1": 5.48,
+"y0": 2.1,
+"y1": 2.5,
+"p": 0.82,
+"reemplaza": [
+34,
+35
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#e6dfc0\"/><path d=\"M0 20L22 18L17 40H0Z\" fill=\"#c9a63c\"/><ellipse cx=\"10\" cy=\"30\" rx=\"7\" ry=\"8\" fill=\"#1a1a1a\"/><ellipse cx=\"10\" cy=\"30\" rx=\"3.5\" ry=\"4.5\" fill=\"#d9d4c2\"/><g font-family=\"Impact, Arial Narrow\" font-style=\"italic\" fill=\"#1a1a1a\"><text x=\"5\" y=\"17\" font-size=\"15\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text><text x=\"23\" y=\"35\" font-size=\"15\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">NITROGENO</text></g><rect x=\"0.5\" y=\"0.5\" width=\"79\" height=\"39\" fill=\"none\" stroke=\"#4a463a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.04,
+"a1": 0.52,
+"y0": 2.5,
+"y1": 2.95,
+"p": -0.06,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 45\"><rect width=\"48\" height=\"45\" fill=\"#e0d62c\"/><text x=\"24\" y=\"20\" text-anchor=\"middle\" font-family=\"Impact, Arial Narrow\" font-size=\"16\" fill=\"#15150f\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text><path d=\"M24 25L39 40H31L24 33L17 40H9Z\" fill=\"#15150f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0,
+"a1": 0.48,
+"y0": 3.1,
+"y1": 3.72,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 62\"><ellipse cx=\"24\" cy=\"31\" rx=\"23.5\" ry=\"30.5\" fill=\"#a87c16\"/><ellipse cx=\"24\" cy=\"31\" rx=\"22\" ry=\"29\" fill=\"#e2ad25\"/><ellipse cx=\"24\" cy=\"31\" rx=\"11\" ry=\"16\" fill=\"#17150f\"/><ellipse cx=\"25\" cy=\"31\" rx=\"8\" ry=\"12\" fill=\"#4a3a18\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#17150f\" text-anchor=\"middle\"><text transform=\"translate(6 33) rotate(-85)\">M</text><text transform=\"translate(7 23) rotate(-65)\">O</text><text transform=\"translate(11 15) rotate(-42)\">N</text><text transform=\"translate(17 10) rotate(-20)\">T</text><text transform=\"translate(24 9)\">A</text><text transform=\"translate(30 10) rotate(18)\">L</text><text transform=\"translate(35 14) rotate(38)\">L</text><text transform=\"translate(39 20) rotate(58)\">A</text><text transform=\"translate(41 28) rotate(78)\">N</text><text transform=\"translate(41 36) rotate(98)\">T</text><text transform=\"translate(38 44) rotate(120)\">A</text><text transform=\"translate(33 51) rotate(143)\">S</text></g></svg>"
+}
+]
+}

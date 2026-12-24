@@ -1,0 +1,33 @@
+{
+"ancho": 16.0,
+"fondo": 7.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-3037.89,
+-2579.67
+],
+"derecha": [
+0.90016,
+-0.43556
+],
+"fondo": [
+-0.43556,
+-0.90016
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.8,
+"a1": 3.05,
+"y0": 2.5,
+"y1": 3.35,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 85\"><rect width=\"225\" height=\"85\" fill=\"#cfe0d2\"/><path d=\"M42 40 Q78 10 112 9 Q150 10 188 40 Q150 19 113 18 Q78 19 42 40 Z\" fill=\"#4f9a5b\"/><path d=\"M78 27 Q98 15 116 21 Q134 15 154 29 Q134 22 117 28 Q98 21 78 27 Z\" fill=\"#7db984\"/><text x=\"42\" y=\"61\" font-family=\"Arial\" font-size=\"27\" font-weight=\"400\" fill=\"#3f7d4c\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">NIZA VIII</text><path d=\"M42 70 Q112 63 184 70 Q112 67 42 70 Z\" fill=\"#4f9a5b\"/></svg>"
+}
+]
+}

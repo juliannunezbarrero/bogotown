@@ -1,0 +1,43 @@
+{
+"ancho": 13.9,
+"fondo": 7.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2490.1,
+-5369.1
+],
+"derecha": [
+-0.26616,
+-0.96393
+],
+"fondo": [
+-0.96393,
+0.26616
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.1,
+"a1": 7.3,
+"y0": 3.1,
+"y1": 6.5,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 340\"><g fill=\"#d8323a\"><path d=\"M168 42 C184 46 196 56 206 68 C222 82 252 82 272 66 C286 54 288 40 300 30 C312 20 332 24 338 38 L354 47 L339 54 C338 74 344 88 338 106 C330 130 304 144 274 146 L240 146 C206 142 180 122 176 94 C174 82 178 74 184 70 C176 64 170 54 168 42 Z\"/><path d=\"M294 32 C286 20 292 10 301 16 C301 3 314 2 317 13 C325 4 336 10 332 26 Z\"/><path d=\"M332 56 C342 60 342 74 334 76 C326 72 326 62 332 56 Z\"/></g><circle cx=\"319\" cy=\"38\" r=\"4\" fill=\"#ffffff\"/><path d=\"M210 88 C222 122 266 124 282 90 C262 100 232 100 210 88 Z\" fill=\"none\" stroke=\"#f4f0ee\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M246 145 V166 M234 168 L246 160 L260 168 M276 145 V166 M264 168 L276 160 L290 168\" fill=\"none\" stroke=\"#d8323a\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"5\" y=\"265\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"118\" fill=\"#f5f5f3\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">AKIKIRIKI</text><rect x=\"195\" y=\"281\" width=\"130\" height=\"4\" fill=\"#f5f5f3\"/><text x=\"195\" y=\"329\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"46\" fill=\"#f5f5f3\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">PARA TI</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.1,
+"a1": 6.9,
+"y0": 2.95,
+"y1": 3.45,
+"p": 0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 50\"><rect width=\"280\" height=\"50\" fill=\"#1d1f24\"/><text x=\"10\" y=\"35\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"36\" fill=\"#f2f2f2\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">www.akikiriki.com</text></svg>"
+}
+]
+}

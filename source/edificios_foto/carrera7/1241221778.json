@@ -1,0 +1,106 @@
+{
+"ancho": 92.0,
+"fondo": 43.2,
+"pisos": 3,
+"marco": {
+"origen": [
+874.58,
+2145.57
+],
+"derecha": [
+0.00771,
+0.99997
+],
+"fondo": [
+0.99997,
+-0.00771
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.8,
+"a1": 29.4,
+"y0": 6.7,
+"y1": 7.6,
+"p": 5.86,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1360 90\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"84\"><text x=\"13\" y=\"78\" textLength=\"1340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6f6756\" opacity=\"0.55\">CENTRO COMERCIAL EL CASTILLO</text><text x=\"8\" y=\"74\" textLength=\"1340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1b1b1d\">CENTRO COMERCIAL EL CASTILLO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.2,
+"a1": 34.8,
+"y0": 5.3,
+"y1": 5.95,
+"p": 6.4,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 65\"><rect width=\"160\" height=\"65\" fill=\"#201c1e\"/><g transform=\"rotate(-4 80 32)\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"50\"><text x=\"16\" y=\"40\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ff4a3c\" stroke=\"#a81f1a\" stroke-width=\"3\" opacity=\"0.5\">Britije</text><text x=\"16\" y=\"40\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ff5a4a\">Britije</text></g><text x=\"22\" y=\"60\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2e6e0\">PASTELERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.1,
+"a1": 24.1,
+"y0": 2.65,
+"y1": 3.12,
+"p": 7.31,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 47\"><rect width=\"200\" height=\"47\" fill=\"#17171a\"/><text x=\"10\" y=\"38\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"40\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8d9a8\">BUENAS MIGAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.2,
+"a1": 35.9,
+"y0": 2.6,
+"y1": 3.2,
+"p": 7.31,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 60\"><rect width=\"470\" height=\"60\" fill=\"#17171a\"/><text x=\"20\" y=\"40\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"30\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f0ea\">PASTELERÍA</text><text x=\"270\" y=\"42\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"56\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1\" transform=\"rotate(-2 358 30)\">Britije</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 70.8,
+"a1": 72.6,
+"y0": 2.65,
+"y1": 3.12,
+"p": 2.41,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 47\"><rect width=\"180\" height=\"47\" fill=\"#a92d2a\"/><text x=\"12\" y=\"35\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f0ea\">24 HORAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 79.4,
+"a1": 82.4,
+"y0": 2.68,
+"y1": 3.42,
+"p": 16.97,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 74\"><rect width=\"300\" height=\"74\" fill=\"#17171a\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#ffffff\"><text x=\"16\" y=\"33\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">CENTRO COMERCIAL</text><text x=\"74\" y=\"62\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">EL CASTILLO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 17.1,
+"a1": 19.8,
+"y0": 2.68,
+"y1": 3.42,
+"p": 82.53,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 74\"><rect width=\"270\" height=\"74\" fill=\"#17171a\"/><circle cx=\"38\" cy=\"37\" r=\"30\" fill=\"#ffffff\"/><circle cx=\"38\" cy=\"37\" r=\"26\" fill=\"#2f6fb5\"/><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M28 19H41C50 19 54 24 54 31C54 38 49 43 41 43H35V55H28ZM35 25V37H40C45 37 47 35 47 31C47 27 45 25 40 25Z\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#ffffff\"><text x=\"80\" y=\"33\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"118\" y=\"60\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text></g></svg>"
+}
+]
+}

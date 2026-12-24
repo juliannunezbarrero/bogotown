@@ -1,0 +1,56 @@
+{
+"ancho": 10.0,
+"fondo": 17.9,
+"pisos": 3,
+"marco": {
+"origen": [
+126.3,
+1061.8
+],
+"derecha": [
+-0.00559,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00559
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.67,
+"a1": 7.68,
+"y0": 5.62,
+"y1": 6.7,
+"p": -0.06,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 601 108\"><rect width=\"601\" height=\"108\" fill=\"#ecebe9\"/><path d=\"M0 1H601M0 107H601\" stroke=\"#cfcdca\" stroke-width=\"2\"/><text x=\"12\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#cf4038\" textLength=\"577\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA EDIFICIO</text><text x=\"12\" y=\"98\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"47\" fill=\"#23232b\" textLength=\"577\" lengthAdjust=\"spacingAndGlyphs\">310 850 4141 • 310 679 2311</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 3.9,
+"y0": 2.7,
+"y1": 3.12,
+"p": -0.15,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 385 42\"><rect width=\"385\" height=\"42\" fill=\"#1d1c1e\"/><g fill=\"none\" stroke=\"#e9e6df\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M12 29C10 22 14 18 19 18C25 18 27 23 26 29Z\"/><path d=\"M30 29C29 23 32 18 37 18C43 18 46 23 44 29Z\"/><path d=\"M20 17C20 11 25 9 28 13C31 9 37 11 36 17M14 25H25M31 25H43\"/></g><circle cx=\"57\" cy=\"23\" r=\"3\" fill=\"#e9e6df\"/><text x=\"70\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#e9e6df\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">AGENCIA DE PANTUFLAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0,
+"a1": 10,
+"y0": 0.05,
+"y1": 2.65,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 260\"><rect width=\"1000\" height=\"260\" fill=\"#8f8a90\"/><path d=\"M0 0H120L40 90L0 200ZM330 0H480L420 60ZM900 0H1000V120L930 60Z\" fill=\"#b9b552\"/><path d=\"M380 20L470 0V260H330ZM690 0H780V110L720 70Z\" fill=\"#4f8f8c\"/><path d=\"M930 60L1000 90V260H900ZM560 0H680L640 40Z\" fill=\"#c07f98\"/><path d=\"M20 235L60 170L40 120L110 40L250 10L370 40L410 130L340 230L200 256H20Z\" fill=\"#1a191d\"/><path d=\"M405 30L560 5L690 60L715 140L640 235L760 256H430L390 150Z\" fill=\"#1a191d\"/><path d=\"M690 5L780 0L850 120L930 20L1000 10L985 90L890 256H790Z\" fill=\"#1a191d\"/><path d=\"M330 215L405 130L425 245H250ZM630 240L715 150L785 250Z\" fill=\"#b5482c\"/><path d=\"M35 85L120 25L250 20Q350 30 335 85Q400 110 380 160Q350 230 200 240L45 235L85 165L70 110Z\" fill=\"#b9b4ba\"/><path d=\"M425 45L550 18Q680 40 690 125Q670 215 540 238L440 235L410 140L450 90Z\" fill=\"#aeb0b3\"/><path d=\"M715 20L775 15L850 150L925 45L980 30L960 90L880 235L805 238Z\" fill=\"#b7b1b8\"/><path d=\"M90 45L230 28L300 55L200 75ZM460 60L560 35L640 80L560 70ZM735 40L770 35L830 170L810 210Z\" fill=\"#c990a6\"/><g fill=\"#c65a30\" stroke=\"#1a191d\" stroke-width=\"8\" stroke-linejoin=\"round\"><path d=\"M25 95L110 90L145 115L80 140Z\"/><path d=\"M165 105Q230 60 300 82Q270 115 165 118Z\"/><path d=\"M340 150L395 120L400 180Z\"/><path d=\"M490 100L600 85Q640 120 580 165L500 190Z\"/><path d=\"M850 150L930 70L960 65L900 165L860 185Z\"/></g><path d=\"M150 150Q260 125 355 145\" fill=\"none\" stroke=\"#1a191d\" stroke-width=\"8\"/><path d=\"M230 155L241 183L272 184L248 203L257 233L230 216L203 233L212 203L188 184L219 183Z\" fill=\"#d9bd62\"/><path d=\"M500 0V260\" stroke=\"#33323a\" stroke-opacity=\".3\" stroke-width=\"1000\" stroke-dasharray=\"2 8\"/><path d=\"M133 0V260M400 0V260M432 0V260M746 0V260M780 0V260\" stroke=\"#3a383c\" stroke-width=\"4\"/></svg>"
+}
+]
+}

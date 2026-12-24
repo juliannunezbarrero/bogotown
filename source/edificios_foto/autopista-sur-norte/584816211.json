@@ -1,0 +1,45 @@
+{
+"ancho": 26.5,
+"fondo": 18.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1086.17,
+-1373.81
+],
+"derecha": [
+0.31623,
+0.94868
+],
+"fondo": [
+0.94868,
+-0.31623
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 18.35,
+"a1": 19.35,
+"y0": 4.35,
+"y1": 5.05,
+"p": 1.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 70\"><rect width=\"100\" height=\"70\" fill=\"#e3bd45\"/><rect y=\"55\" width=\"100\" height=\"15\" fill=\"#26344f\"/><path d=\"M22 6H38L33 14H22Z\" fill=\"#2b3a5c\"/><path d=\"M22 16H31L38 27H22Z\" fill=\"#2b3a5c\"/><path d=\"M22 14L31 16L22 22Z\" fill=\"#f4e6a8\"/><text x=\"41\" y=\"23\" font-family=\"Arial\" font-size=\"14\" fill=\"#6d6a50\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Julkana</text><text x=\"50\" y=\"39\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#b5432a\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><text x=\"50\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2a2420\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">300 4296595</text><circle cx=\"11\" cy=\"62.5\" r=\"4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><path d=\"M7 62.5H15M11 58.5V66.5\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"18\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">www.julkana.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.85,
+"a1": 20.6,
+"y0": 4.5,
+"y1": 5.05,
+"p": 1.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 55\"><rect width=\"75\" height=\"55\" fill=\"#e9e4e0\"/><rect width=\"75\" height=\"18\" fill=\"#b5302c\"/><text x=\"37.5\" y=\"14.5\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">PADS</text><text x=\"37.5\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2a2424\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><text x=\"37.5\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#b5302c\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">314 330 7662</text><rect x=\"8\" y=\"47\" width=\"59\" height=\"3\" fill=\"#8c8582\"/></svg>"
+}
+]
+}

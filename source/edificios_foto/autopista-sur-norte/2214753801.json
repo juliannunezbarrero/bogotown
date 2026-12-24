@@ -1,0 +1,41 @@
+{
+"ancho": 8.0,
+"fondo": 22.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2448.4,
+-5638.0
+],
+"derecha": [
+0.26694,
+0.96371
+],
+"fondo": [
+0.96371,
+-0.26694
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 5.9,
+"y0": 4.2,
+"y1": 5.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 130\"><g font-family=\"Arial Black, Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"128\"><text x=\"4\" y=\"101\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8d8587\">Spring</text><text x=\"7\" y=\"98\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1f0ee\">Spring</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 6.9,
+"y0": 2.55,
+"y1": 3.35,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 80\"><text x=\"3\" y=\"61\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial Black, Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#8e1f2f\">Spring</text><circle cx=\"250\" cy=\"14\" r=\"6\" fill=\"none\" stroke=\"#8e1f2f\" stroke-width=\"1.5\"/><text x=\"250\" y=\"17\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#8e1f2f\">R</text></svg>"
+}
+]
+}

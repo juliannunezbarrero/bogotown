@@ -1,0 +1,35 @@
+{
+"ancho": 12.0,
+"fondo": 21.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-839.8,
+-236.59
+],
+"derecha": [
+-0.30871,
+-0.95116
+],
+"fondo": [
+-0.95116,
+0.30871
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 6.78,
+"y0": 2.6,
+"y1": 3.6,
+"p": -0.19,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 653 100\"><rect width=\"653\" height=\"100\" fill=\"#1c2a80\"/><path d=\"M43 18H64V41H78V63H64V86H43V63H29V41H43Z\" fill=\"#c9ccd2\"/><text x=\"60\" y=\"59\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" fill=\"#1c2a80\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"79\" y=\"59\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"19\" fill=\"#c9ccd2\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">edical</text><text x=\"141\" y=\"70\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"63\" fill=\"#c9ccd2\" stroke=\"#c9ccd2\" stroke-width=\"1\" textLength=\"479\" lengthAdjust=\"spacingAndGlyphs\">CLÍNICA MEDICAL</text><rect x=\"194\" y=\"81\" width=\"321\" height=\"4\" fill=\"#c9ccd2\"/><text x=\"525\" y=\"89\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"18\" fill=\"#c9ccd2\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">Sede Norte</text></svg>"
+}
+]
+}

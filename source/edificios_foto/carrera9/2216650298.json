@@ -1,0 +1,61 @@
+{
+"ancho": 6.1,
+"fondo": 15.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1213.5,
+-7326.1
+],
+"derecha": [
+-0.42033,
+-0.90737
+],
+"fondo": [
+-0.90737,
+0.42033
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 5.55,
+"y0": 2.43,
+"y1": 2.65,
+"p": -1.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 22\"><rect width=\"210\" height=\"22\" fill=\"#1d1d21\"/><text x=\"105\" y=\"16\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"18\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f2f2f2\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Belleza y Color</text></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.02,
+"a1": -0.06,
+"y0": 2.43,
+"y1": 2.65,
+"p": 2.94,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 22\"><rect width=\"96\" height=\"22\" fill=\"#1d1d21\"/><text x=\"48\" y=\"15.5\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"14\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f2f2f2\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Sala de Belleza</text></svg>"
+},
+{
+"y0": 2.43,
+"y1": 2.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 22\"><rect width=\"96\" height=\"22\" fill=\"#1d1d21\"/><text x=\"48\" y=\"15\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"15\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f2f2f2\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Peluquería</text></svg>",
+"perfil": [
+[
+6.05,
+-1.0162
+],
+[
+6.05,
+-0.0638
+]
+]
+}
+]
+}

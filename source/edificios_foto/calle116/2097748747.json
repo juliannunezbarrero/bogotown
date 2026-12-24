@@ -1,0 +1,33 @@
+{
+"ancho": 10.0,
+"fondo": 24.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-3242.2,
+-1006.6
+],
+"derecha": [
+-0.74764,
+0.6641
+],
+"fondo": [
+0.6641,
+0.74764
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 7.25,
+"y0": 5.13,
+"y1": 6.27,
+"p": -0.35,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 114\"><rect x=\"0\" y=\"0\" width=\"465\" height=\"114\" rx=\"57\" ry=\"57\" fill=\"#122f6b\"/><rect x=\"4\" y=\"4\" width=\"457\" height=\"106\" rx=\"53\" ry=\"53\" fill=\"#1b479b\"/><path d=\"M66 24 Q92 36 108 53 Q96 80 70 98 Q82 74 88 57 Q80 40 66 24 Z\" fill=\"#6cc04a\"/><path d=\"M99 50 Q116 32 143 22 Q127 40 118 57 Q127 78 146 95 Q116 82 100 62 Z\" fill=\"#f4f7fa\"/><text x=\"146\" y=\"80\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"82\" font-weight=\"bold\" fill=\"#f4f7fa\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">cayre</text><text x=\"400\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#f4f7fa\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">®</text></svg>"
+}
+]
+}

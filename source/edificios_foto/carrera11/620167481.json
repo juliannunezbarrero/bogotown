@@ -1,0 +1,76 @@
+{
+"ancho": 7.4,
+"fondo": 20.3,
+"pisos": 2,
+"marco": {
+"origen": [
+598.2,
+966.0
+],
+"derecha": [
+-0.17238,
+0.98503
+],
+"fondo": [
+0.98503,
+0.17238
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 5.15,
+"y0": 4.02,
+"y1": 5.42,
+"p": -0.64,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 140\"><rect width=\"340\" height=\"140\" fill=\"#e0622f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\"><g fill=\"#a8431c\"><text x=\"25\" y=\"98\" font-size=\"92\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">Kanú</text><text x=\"249\" y=\"127\" font-size=\"36\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">pet</text></g><g fill=\"#f2efe9\"><text x=\"22\" y=\"95\" font-size=\"92\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">Kanú</text><text x=\"247\" y=\"125\" font-size=\"36\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">pet</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.26,
+"a1": 4.29,
+"y0": 2.88,
+"y1": 3.14,
+"p": 0.53,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 103 26\"><rect width=\"103\" height=\"26\" fill=\"#1c1e21\"/><text x=\"5\" y=\"18\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#e9e9e6\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">www.kanu.pet</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 2.25,
+"y0": 1.46,
+"y1": 2.42,
+"p": 0.87,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 96\"><rect width=\"105\" height=\"96\" fill=\"#20262a\"/><text x=\"24\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">Kanú</text><rect x=\"10\" y=\"33\" width=\"85\" height=\"1\" fill=\"#f0d9c4\"/><g font-family=\"Georgia\" font-weight=\"700\" font-size=\"18\" fill=\"#f0d9c4\"><text x=\"20\" y=\"51\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">Consulta</text><text x=\"7\" y=\"70\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">Veterinaria</text><text x=\"7\" y=\"88\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">Peluquería</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.23,
+"a1": 6.27,
+"y0": 1.46,
+"y1": 2.42,
+"p": 0.87,
+"reemplaza": [
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 96\"><rect width=\"104\" height=\"96\" fill=\"#20262a\"/><text x=\"24\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Kanú</text><rect x=\"10\" y=\"33\" width=\"84\" height=\"1\" fill=\"#f0d9c4\"/><g font-family=\"Georgia\" font-weight=\"700\" font-size=\"18\" fill=\"#f0d9c4\"><text x=\"20\" y=\"51\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Consulta</text><text x=\"7\" y=\"70\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">Veterinaria</text><text x=\"7\" y=\"88\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">Peluquería</text></g></svg>"
+}
+]
+}

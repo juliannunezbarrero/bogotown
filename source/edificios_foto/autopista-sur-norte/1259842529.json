@@ -1,0 +1,60 @@
+{
+"ancho": 22.0,
+"fondo": 33.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-800.94,
+-473.1
+],
+"derecha": [
+0.30422,
+0.9526
+],
+"fondo": [
+0.9526,
+-0.30422
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.4,
+"a1": 16.76,
+"y0": 3.62,
+"y1": 4.48,
+"p": 0.83,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 86\"><rect width=\"436\" height=\"86\" fill=\"#ecdcc0\"/><rect width=\"94\" height=\"86\" fill=\"#f1e8d8\"/><rect x=\"94\" y=\"0\" width=\"2\" height=\"86\" fill=\"#cdbd9f\"/><circle cx=\"47\" cy=\"34\" r=\"25\" fill=\"none\" stroke=\"#a8926c\" stroke-width=\"4\"/><text x=\"47\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" text-anchor=\"middle\" fill=\"#a8926c\">P</text><text x=\"13\" y=\"78\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8b7551\">PÚBLICO</text><path d=\"M118 14H146L142 27H126Q121 27 119 32L116 40H138L134 52H113L106 73H92L104 32Q108 14 118 14Z\" transform=\"translate(12 0)\" fill=\"#7fc0e6\"/><path d=\"M156 14H174Q194 14 190 34Q186 55 165 55H156L151 73H137L146 43H166Q174 43 176 34Q178 27 170 27H152Z\" fill=\"#2f8fd0\"/><text x=\"202\" y=\"60\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"56\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#263040\">Parquia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.08,
+"a1": 5.32,
+"y0": 2.34,
+"y1": 2.68,
+"p": 1.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 34\"><rect width=\"124\" height=\"34\" fill=\"#2f6fc4\"/><text x=\"20\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">MOTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.52,
+"a1": 12.08,
+"y0": 2.34,
+"y1": 2.68,
+"p": 1.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 34\"><rect width=\"156\" height=\"34\" fill=\"#2f6fc4\"/><text x=\"12\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">PEATONAL</text></svg>"
+}
+]
+}

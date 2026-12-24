@@ -1,0 +1,817 @@
+{
+ "batallon-caldas": {
+  "predio": "Batallón Caldas e Intendencia Las Juanas",
+  "fuente": "Lindero: OpenStreetMap (ODbL). Marco de ladrillo con reja negra en la Calle 21 (fotos de calle, ago-2024), la Carrera 46 (foto de oct-2026) y el norte de la Avenida Carrera 50 (feb-2026); murete claro con malla y portón negro de barrotes más al sur (feb-2026); muro rojo oscuro en la esquina suroccidental (oct-2026). Supuesto: el costado del canal.",
+  "dentro": [
+   -2560,
+   7120
+  ],
+  "tramos": [
+   {
+    "nombre": "Carrera 50 norte, Calle 21 y Carrera 46",
+    "tipo": "reja-zocalo",
+    "alto": 2.45,
+    "color": "#1d2022",
+    "zocalo": "#a9573c",
+    "altoZocalo": 0.35,
+    "columnas": {
+     "cada": 4,
+     "ancho": 0.62,
+     "material": "brick",
+     "color": "#a9573c"
+    },
+    "dentro": [
+     -2550,
+     7000
+    ],
+    "puntos": [
+     [
+      -2691.6,
+      6951
+     ],
+     [
+      -2679.6,
+      6881
+     ],
+     [
+      -2661,
+      6780
+     ],
+     [
+      -2335,
+      6887.6
+     ],
+     [
+      -2357.6,
+      6989
+     ],
+     [
+      -2399.6,
+      7183
+     ],
+     [
+      -2414.6,
+      7199.6
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Carrera 46 sur",
+    "tipo": "reja-zocalo",
+    "alto": 2.45,
+    "color": "#1d2022",
+    "zocalo": "#a9573c",
+    "altoZocalo": 0.35,
+    "columnas": {
+     "cada": 4,
+     "ancho": 0.62,
+     "material": "brick",
+     "color": "#a9573c"
+    },
+    "dentro": [
+     -2550,
+     7250
+    ],
+    "puntos": [
+     [
+      -2418.6,
+      7230.4
+     ],
+     [
+      -2411.6,
+      7238
+     ],
+     [
+      -2426.4,
+      7309
+     ],
+     [
+      -2423.4,
+      7362
+     ],
+     [
+      -2420.4,
+      7409
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Avenida Carrera 50",
+    "tipo": "malla-eslabonada",
+    "alto": 2.2,
+    "color": "#b9bdbb",
+    "zocalo": "#b5aa95",
+    "altoZocalo": 0.7,
+    "dentro": [
+     -2600,
+     7100
+    ],
+    "puntos": [
+     [
+      -2691.6,
+      6952
+     ],
+     [
+      -2723.6,
+      7141
+     ],
+     [
+      -2757.6,
+      7333
+     ],
+     [
+      -2757.6,
+      7338
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Esquina suroccidental y canal",
+    "tipo": "muro-ladrillo",
+    "alto": 2.9,
+    "color": "#7b4238",
+    "dentro": [
+     -2650,
+     7430
+    ],
+    "puntos": [
+     [
+      -2757.6,
+      7338.4
+     ],
+     [
+      -2775.6,
+      7426
+     ],
+     [
+      -2783.4,
+      7476
+     ],
+     [
+      -2776.6,
+      7500.6
+     ],
+     [
+      -2764.8,
+      7516.4
+     ],
+     [
+      -2748,
+      7530.4
+     ],
+     [
+      -2727,
+      7540.4
+     ],
+     [
+      -2683,
+      7536.4
+     ],
+     [
+      -2418.4,
+      7432.6
+     ],
+     [
+      -2420.4,
+      7410
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Portada de la Carrera 46, entre los dos cuerpos",
+    "tipo": "reja-zocalo",
+    "alto": 2.45,
+    "color": "#1d2022",
+    "zocalo": "#a9573c",
+    "altoZocalo": 0.35,
+    "dentro": [
+     -2500,
+     7220
+    ],
+    "puntos": [
+     [
+      -2414.8,
+      7199.8
+     ],
+     [
+      -2420.6,
+      7201.6
+     ],
+     [
+      -2425,
+      7227.6
+     ],
+     [
+      -2418.8,
+      7230.2
+     ]
+    ],
+    "vanoLejos": 18
+   }
+  ],
+  "porterias": [
+   {
+    "x": -2422.8,
+    "z": 7214.6,
+    "ancho": 9,
+    "abierta": false,
+    "color": "#1d2022",
+    "pilares": false
+   },
+   {
+    "x": -2725.2,
+    "z": 7151,
+    "ancho": 12,
+    "abierta": false,
+    "color": "#1d2022",
+    "alto": 2.6
+   },
+   {
+    "x": -2773,
+    "z": 7414,
+    "ancho": 6,
+    "abierta": false,
+    "color": "#2a2d2e"
+   }
+  ],
+  "sin": [
+   2215253504,
+   2215253505,
+   2215253506
+  ]
+ },
+ "batallon-canton-norte": {
+  "predio": "Cantón Norte",
+  "fuente": "Lindero: OpenStreetMap (ODbL), cotejado con la aérea. Marco de ladrillo con reja negra en la acera occidental de la Séptima; muro bajo con machones y malla en la oriental (fotos de calle, feb-2025 y jul-2023) y en la Calle 100 (may-2019). Supuesto: los costados de la Carrera 8A y la Calle 102. La Carrera 11 ya estaba en institucionalOnce.js.",
+  "dentro": [
+   1000,
+   -1300
+  ],
+  "tramos": [
+   {
+    "nombre": "Séptima, acera occidental",
+    "tipo": "reja-zocalo",
+    "alto": 2.45,
+    "color": "#1d2022",
+    "zocalo": "#a9573c",
+    "altoZocalo": 0.35,
+    "columnas": {
+     "cada": 4,
+     "ancho": 0.62,
+     "material": "brick",
+     "color": "#a9573c"
+    },
+    "dentro": [
+     1100,
+     -1400
+    ],
+    "puntos": [
+     [
+      1249.6,
+      -1597
+     ],
+     [
+      1256.6,
+      -1417
+     ],
+     [
+      1267.6,
+      -1220
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Calle 100",
+    "tipo": "malla-eslabonada",
+    "alto": 2.1,
+    "color": "#c3c7c5",
+    "zocalo": "#a0583f",
+    "altoZocalo": 0.8,
+    "columnas": {
+     "cada": 5.6,
+     "ancho": 1.1,
+     "material": "brick",
+     "color": "#a0583f"
+    },
+    "dentro": [
+     950,
+     -1100
+    ],
+    "puntos": [
+     [
+      854,
+      -1052
+     ],
+     [
+      1052,
+      -1052
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Carrera 8A",
+    "tipo": "malla-eslabonada",
+    "alto": 2.1,
+    "color": "#c3c7c5",
+    "zocalo": "#a0583f",
+    "altoZocalo": 0.8,
+    "columnas": {
+     "cada": 5.6,
+     "ancho": 1.1,
+     "material": "brick",
+     "color": "#a0583f"
+    },
+    "dentro": [
+     1000,
+     -1100
+    ],
+    "puntos": [
+     [
+      1052,
+      -1052
+     ],
+     [
+      1055.6,
+      -1212
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Calle 102",
+    "tipo": "malla-eslabonada",
+    "alto": 2.1,
+    "color": "#c3c7c5",
+    "zocalo": "#a0583f",
+    "altoZocalo": 0.8,
+    "columnas": {
+     "cada": 5.6,
+     "ancho": 1.1,
+     "material": "brick",
+     "color": "#a0583f"
+    },
+    "dentro": [
+     1100,
+     -1300
+    ],
+    "puntos": [
+     [
+      1055.6,
+      -1214
+     ],
+     [
+      1128,
+      -1215
+     ],
+     [
+      1266.6,
+      -1219.6
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Séptima, acera oriental",
+    "tipo": "malla-eslabonada",
+    "alto": 2.1,
+    "color": "#c3c7c5",
+    "zocalo": "#a0583f",
+    "altoZocalo": 0.8,
+    "columnas": {
+     "cada": 5.6,
+     "ancho": 1.1,
+     "material": "brick",
+     "color": "#a0583f"
+    },
+    "dentro": [
+     1450,
+     -1400
+    ],
+    "puntos": [
+     [
+      1295.6,
+      -1700
+     ],
+     [
+      1299.6,
+      -1645
+     ],
+     [
+      1303.4,
+      -1590
+     ],
+     [
+      1308.4,
+      -1480
+     ],
+     [
+      1310.4,
+      -1451
+     ],
+     [
+      1313.4,
+      -1357
+     ],
+     [
+      1325.4,
+      -1099
+     ],
+     [
+      1324.4,
+      -1047
+     ]
+    ],
+    "vanoLejos": 18
+   }
+  ],
+  "porterias": [
+   {
+    "x": 1299.6,
+    "z": -1643.5,
+    "ancho": 13,
+    "abierta": false,
+    "relleno": "barrotes",
+    "color": "#e9e8e2",
+    "alto": 1.9,
+    "pilares": false,
+    "nota": "Entrada de la Séptima con Calle 106"
+   }
+  ]
+ },
+ "batallon-canton-sur": {
+  "predio": "Cantón Sur",
+  "fuente": "Lindero: OpenStreetMap (ODbL). Muro bajo con tramos de ladrillo rojo y malla hacia la Avenida Calle 51 Sur (fotos de calle, may-2025). El resto del lindero no se vio desde la calle y queda sin reja.",
+  "dentro": [
+   -420,
+   16150
+  ],
+  "tramos": [
+   {
+    "nombre": "Avenida Calle 51 Sur",
+    "tipo": "malla-eslabonada",
+    "alto": 2,
+    "color": "#c3c7c5",
+    "zocalo": "#d3ccbb",
+    "altoZocalo": 0.8,
+    "columnas": {
+     "cada": 6.4,
+     "ancho": 2.2,
+     "material": "brick",
+     "color": "#9c4a3a"
+    },
+    "dentro": [
+     -420,
+     16150
+    ],
+    "puntos": [
+     [
+      -93,
+      16421
+     ],
+     [
+      -137.4,
+      16336
+     ],
+     [
+      -187.4,
+      16243
+     ],
+     [
+      -244.4,
+      16136.4
+     ],
+     [
+      -259.4,
+      16122
+     ],
+     [
+      -254.8,
+      16117
+     ],
+     [
+      -329.4,
+      15989
+     ],
+     [
+      -410.4,
+      15851
+     ],
+     [
+      -468.4,
+      15755
+     ],
+     [
+      -597,
+      15527
+     ]
+    ],
+    "vanoLejos": 18
+   }
+  ],
+  "porterias": [
+   {
+    "x": -251,
+    "z": 16129,
+    "ancho": 10,
+    "abierta": false,
+    "color": "#8f9694"
+   }
+  ]
+ },
+ "batallon-guardia": {
+  "predio": "Batallón Guardia Presidencial",
+  "fuente": "Muro de piedra bajo con pilares y reja negra en la Carrera 8 (fotos de calle, ago-2025); muro alto con pilares en la Carrera 9 (oct-2024). Supuesto: Calle 7 igual a la Carrera 8 y Calle 6B igual a la Carrera 9.",
+  "dentro": [
+   1555,
+   9520
+  ],
+  "tramos": [
+   {
+    "nombre": "Carreras 8 y 7",
+    "tipo": "reja-zocalo",
+    "alto": 2.5,
+    "color": "#1d2022",
+    "zocalo": "#c6baa0",
+    "altoZocalo": 0.65,
+    "columnas": {
+     "cada": 3.7,
+     "ancho": 0.65,
+     "material": "cement",
+     "color": "#c9bda3"
+    },
+    "puntos": [
+     [
+      1500.4,
+      9414.4
+     ],
+     [
+      1613.4,
+      9413.4
+     ],
+     [
+      1612,
+      9480
+     ],
+     [
+      1609.9,
+      9530
+     ],
+     [
+      1603.6,
+      9634.4
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Carrera 9 y Calle 6B",
+    "tipo": "muro-concreto",
+    "alto": 2.2,
+    "color": "#c8bda4",
+    "columnas": {
+     "cada": 5.2,
+     "ancho": 0.7,
+     "material": "cement",
+     "color": "#cbc0a7"
+    },
+    "puntos": [
+     [
+      1603.4,
+      9634.6
+     ],
+     [
+      1490,
+      9632.4
+     ],
+     [
+      1488.8,
+      9612
+     ],
+     [
+      1494.4,
+      9525
+     ],
+     [
+      1500.2,
+      9414.6
+     ]
+    ],
+    "vanoLejos": 18
+   }
+  ],
+  "porterias": [
+   {
+    "x": 1612.2,
+    "z": 9473,
+    "ancho": 5,
+    "abierta": false,
+    "color": "#1d2022"
+   },
+   {
+    "x": 1492,
+    "z": 9560,
+    "ancho": 2.6,
+    "abierta": false,
+    "relleno": "lamina",
+    "color": "#26292b"
+   }
+  ],
+  "sin": [
+   2220398137,
+   2220398138,
+   2220398139,
+   2220398140,
+   2220398141,
+   2220398142,
+   2220398143,
+   2220398144,
+   2220398145,
+   2220398146,
+   2220398147,
+   2220398148,
+   2220398149,
+   2220402180,
+   2220402181,
+   2220402182,
+   2220402183,
+   2220402184,
+   2220402185,
+   2220402186,
+   2220402187,
+   2220402188,
+   2220402189,
+   2220402190,
+   2220402191,
+   2220402192,
+   2220402261,
+   2220402262,
+   2220402263,
+   2220402265,
+   2220402266,
+   2220402267,
+   2220402268,
+   2220402269,
+   2220402270,
+   2220402271,
+   2220402272,
+   2220402273,
+   2220402274,
+   2220402275,
+   2220402276,
+   2220402277,
+   2220402278,
+   2220402279,
+   2220402280,
+   2220402281,
+   2220402282,
+   2220402283
+  ]
+ },
+ "batallon-logistica": {
+  "predio": "Escuela de Logística",
+  "fuente": "Matorral tupido sobre la Calle 8 Sur (fotos de calle, may-2025). No se ve reja: los postes son supuestos.",
+  "dentro": [
+   3500,
+   11300
+  ],
+  "tramos": [
+   {
+    "nombre": "Calle 8 Sur",
+    "tipo": "postes-puas",
+    "alto": 1.6,
+    "maleza": true,
+    "seto": {
+     "alto": 2.7,
+     "fondo": 1.8
+    },
+    "puntos": [
+     [
+      3388,
+      11525
+     ],
+     [
+      3415,
+      11508
+     ],
+     [
+      3446,
+      11503.6
+     ],
+     [
+      3472,
+      11477.4
+     ],
+     [
+      3498,
+      11439.4
+     ],
+     [
+      3511,
+      11425
+     ]
+    ]
+   }
+  ]
+ },
+ "batallon-mantenimiento": {
+  "predio": "Batallón de Mantenimiento",
+  "fuente": "Lindero: OpenStreetMap (ODbL). Muro claro con franja ocre abajo y pilastras hacia la Carrera 8 (foto de ene-2021). En la Carrera 6 el propio edificio es el lindero (fotos de calle, may-2025). Supuesto: las calles 18 y 19 Sur.",
+  "dentro": [
+   1390,
+   12030
+  ],
+  "tramos": [
+   {
+    "nombre": "Carrera 8 y Calle 18 Sur",
+    "tipo": "muro-concreto",
+    "alto": 3.2,
+    "color": "#d2cebf",
+    "columnas": {
+     "cada": 4.6,
+     "ancho": 0.45,
+     "material": "cement",
+     "color": "#c9c0a0"
+    },
+    "puntos": [
+     [
+      1268.6,
+      12078.6
+     ],
+     [
+      1317.4,
+      11916.8
+     ],
+     [
+      1375,
+      11926.8
+     ],
+     [
+      1467,
+      11958.8
+     ],
+     [
+      1484,
+      11970.4
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Calle 19 Sur",
+    "tipo": "muro-concreto",
+    "alto": 3.2,
+    "color": "#d2cebf",
+    "columnas": {
+     "cada": 4.6,
+     "ancho": 0.45,
+     "material": "cement",
+     "color": "#c9c0a0"
+    },
+    "puntos": [
+     [
+      1268.8,
+      12079.2
+     ],
+     [
+      1349,
+      12105.4
+     ]
+    ],
+    "vanoLejos": 18
+   },
+   {
+    "nombre": "Calle 19 Sur, oriente",
+    "tipo": "muro-concreto",
+    "alto": 3.2,
+    "color": "#d2cebf",
+    "puntos": [
+     [
+      1435,
+      12133.6
+     ],
+     [
+      1467,
+      12144
+     ]
+    ],
+    "vanoLejos": 18
+   }
+  ],
+  "porterias": [
+   {
+    "x": 1305,
+    "z": 11957,
+    "ancho": 7,
+    "abierta": false,
+    "relleno": "lamina",
+    "color": "#3c4143"
+   }
+  ]
+ }
+}

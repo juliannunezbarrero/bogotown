@@ -1,0 +1,63 @@
+{
+ "predio": "Hospital Occidente de Kennedy",
+ "fuente": "Fotos de calle de abr-2025 y jul-2026; límite 627294936 de OpenStreetMap (ODbL)",
+ "dentro": [
+  -6866.101663543937,
+  11089.937821551892
+ ],
+ "tramos": [
+  {
+   "nombre": "Patio occidental",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#a9adad",
+   "altoZocalo": 0.35,
+   "zocalo": "#b9b8b2",
+   "puntos": [
+    [
+     -6911.5,
+     11092.25
+    ],
+    [
+     -6918.83,
+     11083.01
+    ],
+    [
+     -6954.97,
+     11110.66
+    ],
+    [
+     -6944.44,
+     11131.66
+    ],
+    [
+     -6941.78,
+     11133.89
+    ],
+    [
+     -6926.76,
+     11135.76
+    ],
+    [
+     -6902.65,
+     11137.19
+    ],
+    [
+     -6880.92,
+     11138.2
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Patio de ambulancias",
+   "x": -6926.07,
+   "z": 11088.37,
+   "ancho": 6,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#a9adad"
+  }
+ ]
+}

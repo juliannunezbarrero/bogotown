@@ -1,0 +1,45 @@
+{
+"ancho": 13.6,
+"fondo": 29.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-1235.8,
+-1472.9
+],
+"derecha": [
+-0.30959,
+-0.95087
+],
+"fondo": [
+-0.95087,
+0.30959
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.56,
+"a1": 10.54,
+"y0": 2.8,
+"y1": 3.18,
+"p": 0.89,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 198 38\"><rect width=\"198\" height=\"38\" fill=\"#4b5257\"/><text x=\"8\" y=\"27\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#e9edef\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">Av Cra 45 # 106-15</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.76,
+"a1": 10.49,
+"y0": 1.43,
+"y1": 1.71,
+"p": 0.89,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 73 28\"><rect width=\"73\" height=\"28\" fill=\"#8f9ba0\"/><text x=\"3\" y=\"17\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"15\" fill=\"#20262b\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">MESSATI</text><rect x=\"16\" y=\"21.5\" width=\"41\" height=\"1.6\" fill=\"#3d464c\"/></svg>"
+}
+]
+}

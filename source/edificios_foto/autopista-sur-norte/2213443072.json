@@ -1,0 +1,58 @@
+{
+"ancho": 23.5,
+"fondo": 13.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3219.6,
+-8072.9
+],
+"derecha": [
+0.3727,
+0.92795
+],
+"fondo": [
+0.92795,
+-0.3727
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 10.95,
+"y0": 4.9,
+"y1": 8.8,
+"p": 8.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 390\"><rect width=\"560\" height=\"390\" fill=\"#d9b750\"/><g stroke=\"#c4a344\" stroke-width=\"1.5\"><path d=\"M0 98H560M0 195H560M0 292H560M140 0V390M280 0V390M420 0V390\"/></g><g fill=\"#33302a\" stroke=\"#33302a\" stroke-width=\"5\" stroke-linejoin=\"round\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"178\"><text x=\"70\" y=\"222\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">éx</text><text x=\"318\" y=\"222\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">to</text></g><path d=\"M273 126H309L304 202H278Z\" fill=\"#33302a\"/><circle cx=\"291\" cy=\"232\" r=\"18\" fill=\"#a5352b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 16.6,
+"y0": 4.9,
+"y1": 8.8,
+"p": 8.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 390\"><rect width=\"560\" height=\"390\" fill=\"#b92f3b\"/><g stroke=\"#a52733\" stroke-width=\"1.5\"><path d=\"M0 98H560M0 195H560M0 292H560M140 0V390M280 0V390M420 0V390\"/></g><circle cx=\"284\" cy=\"172\" r=\"121\" fill=\"#c22f3c\" stroke=\"#f0f0ec\" stroke-width=\"11\"/><circle cx=\"356\" cy=\"62\" r=\"13\" fill=\"#b92f3b\" stroke=\"#f0f0ec\" stroke-width=\"7\"/><text x=\"284\" y=\"192\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"92\" fill=\"#f0f0ec\" stroke=\"#f0f0ec\" stroke-width=\"2\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">easy</text><text x=\"284\" y=\"240\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#f0f0ec\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">homecenter</text><text x=\"284\" y=\"368\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#f2d25a\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">easy.com.co</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.65,
+"a1": 22.85,
+"y0": 6.3,
+"y1": 7.95,
+"p": 7.21,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 165\"><rect width=\"520\" height=\"165\" fill=\"#26402f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"104\" stroke-linejoin=\"round\"><text x=\"26\" y=\"118\" fill=\"#14241a\" stroke=\"#14241a\" stroke-width=\"8\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">Dollarcity</text><text x=\"21\" y=\"112\" fill=\"#e6c92f\" stroke=\"#e6c92f\" stroke-width=\"3\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">Dollarcity</text></g></svg>"
+}
+]
+}

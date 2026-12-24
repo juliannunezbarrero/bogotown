@@ -1,0 +1,43 @@
+{
+"ancho": 13.0,
+"fondo": 21.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-633.69,
+-2317.68
+],
+"derecha": [
+0.9948,
+-0.10188
+],
+"fondo": [
+-0.10188,
+-0.9948
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 8.3,
+"y0": 8.78,
+"y1": 9.82,
+"p": -0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 104\"><rect width=\"450\" height=\"104\" fill=\"#25272b\"/><g fill=\"#f4f4f2\" stroke=\"#f4f4f2\" stroke-width=\"2.5\" stroke-linejoin=\"round\" font-family=\"'Brush Script MT','Segoe Script',cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"92\"><text x=\"22\" y=\"76\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">Pizza</text><text x=\"272\" y=\"76\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Hut</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 2.9,
+"y0": 9.55,
+"y1": 10.85,
+"p": -0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 130\"><circle cx=\"65\" cy=\"65\" r=\"63\" fill=\"#c8202f\"/><path d=\"M65 5 A60 60 0 1 1 22 23\" fill=\"none\" stroke=\"#dc3a45\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M50 43 C54 38 70 36 77 40 C79 47 84 56 94 63 C80 58 54 59 37 67 C45 60 50 52 50 43 Z\" fill=\"#ffffff\"/><path d=\"M18 82 C30 70 55 62 77 63 C93 64 106 69 113 76 C95 70 76 70 61 73 C45 76 31 82 23 87 C19 88 16 85 18 82 Z\" fill=\"#ffffff\"/></svg>"
+}
+]
+}

@@ -1,0 +1,41 @@
+{
+"ancho": 9.7,
+"fondo": 33.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-2283.22,
+-5195.6
+],
+"derecha": [
+0.38182,
+0.92424
+],
+"fondo": [
+0.92424,
+-0.38182
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 6.2,
+"y0": 0.1,
+"y1": 0.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 50\"><rect width=\"470\" height=\"50\" fill=\"#1f7a55\"/><rect width=\"470\" height=\"4\" fill=\"#2f9168\"/><rect y=\"46\" width=\"470\" height=\"4\" fill=\"#155a3e\"/><g fill=\"none\" stroke=\"#d5e8dc\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path id=\"a\" d=\"M30 16h18M39 16v18M54 26v8M54 26h9v8M71 25h9v9h-9zM88 25v9h9v-9M105 34v-9h9\"/><path d=\"M142 16h18M151 16v18M166 26v8M166 26h9v8M183 25h9v9h-9zM200 25v9h9v-9M217 34v-9h9\"/><path d=\"M254 16h18M263 16v18M278 26v8M278 26h9v8M295 25h9v9h-9zM312 25v9h9v-9M329 34v-9h9\"/><path d=\"M366 16h18M375 16v18M390 26v8M390 26h9v8M407 25h9v9h-9zM424 25v9h9v-9M441 34v-9h9\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 6.15,
+"y0": 0.7,
+"y1": 1.95,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 125\"><rect width=\"135\" height=\"125\" fill=\"#d9d6c8\"/><path d=\"M0 90Q35 74 70 88T135 82V125H0z\" fill=\"#a9b58c\"/><ellipse cx=\"42\" cy=\"92\" rx=\"25\" ry=\"28\" fill=\"#b98555\"/><circle cx=\"42\" cy=\"50\" r=\"22\" fill=\"#c99866\"/><path d=\"M23 38Q10 42 15 66Q25 64 28 44zM61 38Q74 42 69 66Q59 64 56 44z\" fill=\"#80532f\"/><ellipse cx=\"42\" cy=\"59\" rx=\"10\" ry=\"8\" fill=\"#f0e2cc\"/><circle cx=\"34\" cy=\"47\" r=\"3\" fill=\"#2a1d14\"/><circle cx=\"50\" cy=\"47\" r=\"3\" fill=\"#2a1d14\"/><ellipse cx=\"42\" cy=\"56\" rx=\"4\" ry=\"3\" fill=\"#2a1d14\"/><ellipse cx=\"97\" cy=\"101\" rx=\"21\" ry=\"22\" fill=\"#eee9df\"/><circle cx=\"97\" cy=\"69\" r=\"18\" fill=\"#f5f1e8\"/><path d=\"M81 60L82 42L94 53zM113 60L112 42L100 53z\" fill=\"#d8b9a5\"/><circle cx=\"91\" cy=\"67\" r=\"2.5\" fill=\"#30251d\"/><circle cx=\"103\" cy=\"67\" r=\"2.5\" fill=\"#30251d\"/><path d=\"M94 74h6l-3 4z\" fill=\"#b96f68\"/></svg>"
+}
+]
+}

@@ -1,0 +1,100 @@
+{
+"ancho": 20.0,
+"fondo": 20.9,
+"pisos": 7,
+"marco": {
+"origen": [
+233.03,
+961.3
+],
+"derecha": [
+0.03843,
+0.99926
+],
+"fondo": [
+0.99926,
+-0.03843
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 7.35,
+"y0": 2.6,
+"y1": 3.12,
+"p": 0.89,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 52\"><rect width=\"220\" height=\"52\" fill=\"#1b1b1d\"/><text x=\"29\" y=\"34\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"22\" fill=\"#f2f2f2\" textLength=\"76\" lengthAdjust=\"spacing\">NATALIA</text><text x=\"119\" y=\"34\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"22\" fill=\"#f2f2f2\" textLength=\"73\" lengthAdjust=\"spacing\">BLANCO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 10.95,
+"y0": 2.68,
+"y1": 3.7,
+"p": 0.97,
+"reemplaza": [
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 102\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#756840\" stroke=\"#756840\" stroke-width=\"0.8\"><text x=\"22\" y=\"27\" font-size=\"30\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text><text x=\"7\" y=\"64\" font-size=\"30\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">COUNTRY</text></g><g font-family=\"Georgia, serif\" fill=\"#6b6350\"><text x=\"18\" y=\"96\" font-size=\"22\">C</text><text x=\"33\" y=\"96\" font-size=\"17\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">RA.</text><text x=\"62\" y=\"96\" font-size=\"21\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">14 N° 83-26/32/</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.65,
+"a1": 13.25,
+"y0": 3.8,
+"y1": 5.05,
+"p": 0.93,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 125\"><rect width=\"260\" height=\"125\" fill=\"#2c2624\"/><rect width=\"58\" height=\"125\" fill=\"#b9aaa2\"/><path d=\"M0 0H58V32L30 48L0 30Z\" fill=\"#d9cdc6\"/><path d=\"M8 62Q30 38 54 60L62 86Q40 108 12 92Z\" fill=\"#ead2c5\"/><path d=\"M14 66Q30 54 46 66\" fill=\"none\" stroke=\"#3a2a25\" stroke-width=\"4\"/><path d=\"M0 88L36 74L58 104V125H0Z\" fill=\"#4a403c\"/><rect x=\"190\" width=\"70\" height=\"125\" fill=\"#d58d96\"/><path d=\"M198 125Q202 100 218 98H238Q256 102 260 125Z\" fill=\"#e9b9aa\"/><ellipse cx=\"226\" cy=\"68\" rx=\"22\" ry=\"31\" fill=\"#efc3b1\"/><path d=\"M202 58Q203 24 230 26Q252 30 249 58Q226 42 202 58Z\" fill=\"#f7e9ea\"/><path d=\"M210 67q6 4 11 0M230 67q6 4 11 0\" fill=\"none\" stroke=\"#4b2c28\" stroke-width=\"2\"/><path d=\"M218 84q8 6 16 0q-8-5-16 0\" fill=\"#b93f55\"/><g fill=\"#eee2d5\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\"><text x=\"70\" y=\"27\" font-size=\"22\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">-Diseño de Cejas</text><text x=\"72\" y=\"104\" font-size=\"17\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">-Laminado de Cejas</text></g><path d=\"M72 38H178M88 93H172\" stroke=\"#a58e78\" stroke-width=\"1\"/><text x=\"66\" y=\"77\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#f4eadf\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Studio Pmu</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.1,
+"a1": 13.2,
+"y0": 2.67,
+"y1": 3.16,
+"p": 0.97,
+"reemplaza": [
+17,
+18,
+19,
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 49\"><text x=\"9\" y=\"15\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"13\" fill=\"#222222\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">MORE</text><text x=\"44\" y=\"15\" font-family=\"Arial, sans-serif\" font-size=\"13\" fill=\"#333333\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">ZON</text><text x=\"109\" y=\"15\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#222222\" textLength=\"57\" lengthAdjust=\"spacing\">SELVA</text><text x=\"2\" y=\"44\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#333333\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">BeMonocromo</text><text x=\"124\" y=\"44\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#222222\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">INFINITA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.3,
+"a1": 18.6,
+"y0": 1.65,
+"y1": 2.3,
+"p": 0.93,
+"reemplaza": [
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 65\"><rect width=\"230\" height=\"65\" fill=\"#3a2420\"/><path d=\"M8 48Q2 22 28 15Q48 2 74 13Q105 3 132 10Q172 4 222 14V53Q170 62 124 54Q64 64 8 48Z\" fill=\"#1d1210\"/><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" stroke-linejoin=\"round\"><g fill=\"none\" stroke=\"#a94b1d\" stroke-width=\"7\"><text x=\"16\" y=\"48\" font-size=\"48\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"96\" y=\"49\" font-size=\"50\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">Pars</text></g><g fill=\"#efc566\" stroke=\"#fff0bd\" stroke-width=\"1\"><text x=\"16\" y=\"48\" font-size=\"48\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"96\" y=\"49\" font-size=\"50\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">Pars</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 3.45,
+"y0": 1.15,
+"y1": 1.5,
+"p": 3.93,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 35\"><rect width=\"170\" height=\"35\" fill=\"#25282c\"/><text x=\"12\" y=\"25\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#dedede\" textLength=\"146\" lengthAdjust=\"spacing\">PELUQUERIA</text></svg>"
+}
+]
+}

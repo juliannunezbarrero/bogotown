@@ -1,0 +1,77 @@
+{
+"ancho": 29.9,
+"fondo": 26.4,
+"pisos": 9,
+"marco": {
+"origen": [
+-1000.09,
+-1104.57
+],
+"derecha": [
+0.31166,
+0.95019
+],
+"fondo": [
+0.95019,
+-0.31166
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 3.2,
+"y0": 2.47,
+"y1": 2.83,
+"p": 0.38,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 36\"><rect width=\"220\" height=\"36\" fill=\"#25282b\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"><circle cx=\"16\" cy=\"18\" r=\"9\"/><path d=\"M16 12V23M11.5 18.5L16 23L20.5 18.5\"/><circle cx=\"204\" cy=\"18\" r=\"9\"/><path d=\"M204 24V13M199.5 17.5L204 13L208.5 17.5\"/></g><rect x=\"30\" y=\"8\" width=\"24\" height=\"20\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M34 23V18L37 12H47L50 18V23H47V21H37V23Z\" fill=\"#25282b\"/><path d=\"M38.5 14H45.5L47 17.5H37Z\" fill=\"#ffffff\"/><rect x=\"166\" y=\"8\" width=\"24\" height=\"20\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M170 23V18L173 12H183L186 18V23H183V21H173V23Z\" fill=\"#25282b\"/><path d=\"M174.5 14H181.5L183 17.5H173Z\" fill=\"#ffffff\"/><g fill=\"#ffffff\" font-family=\"Arial\" text-anchor=\"middle\"><text x=\"110\" y=\"15\" font-size=\"11\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"110\" y=\"29\" font-size=\"14\" font-weight=\"bold\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">PRIVADO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 6.6,
+"y0": 2.47,
+"y1": 2.83,
+"p": 0.38,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 36\"><rect width=\"220\" height=\"36\" fill=\"#25282b\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"><circle cx=\"16\" cy=\"18\" r=\"9\"/><path d=\"M16 12V23M11.5 18.5L16 23L20.5 18.5\"/><circle cx=\"204\" cy=\"18\" r=\"9\"/><path d=\"M204 24V13M199.5 17.5L204 13L208.5 17.5\"/></g><rect x=\"30\" y=\"8\" width=\"24\" height=\"20\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M34 23V18L37 12H47L50 18V23H47V21H37V23Z\" fill=\"#25282b\"/><path d=\"M38.5 14H45.5L47 17.5H37Z\" fill=\"#ffffff\"/><rect x=\"166\" y=\"8\" width=\"24\" height=\"20\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M170 23V18L173 12H183L186 18V23H183V21H173V23Z\" fill=\"#25282b\"/><path d=\"M174.5 14H181.5L183 17.5H173Z\" fill=\"#ffffff\"/><g fill=\"#ffffff\" font-family=\"Arial\" text-anchor=\"middle\"><text x=\"110\" y=\"15\" font-size=\"11\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"110\" y=\"29\" font-size=\"14\" font-weight=\"bold\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text></g></svg>"
+},
+{
+"y0": 1.4,
+"y1": 2.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><g fill=\"#4b4e52\"><rect x=\"35\" y=\"2\" width=\"7\" height=\"12\"/><rect x=\"31\" y=\"17\" width=\"15\" height=\"8\"/><rect x=\"35\" y=\"28\" width=\"7\" height=\"9\"/><rect x=\"28\" y=\"40\" width=\"21\" height=\"8\"/></g><g fill=\"none\" stroke=\"#4b4e52\" stroke-width=\"3\"><path d=\"M5 59V76H13M18 59V76H27V59M41 61H32V76H41V69H37M46 76V60H55V76M46 69H55M60 60H74V76H60Z\"/></g></svg>",
+"perfil": [
+[
+11.5032,
+2.89
+],
+[
+11.6355,
+2.935
+],
+[
+12.2968,
+2.935
+]
+]
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 15.5,
+"y0": 2.98,
+"y1": 3.2,
+"p": 0.13,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 22\"><text x=\"3\" y=\"17\" font-family=\"Arial\" font-size=\"17\" fill=\"#d5d8da\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Av. Cra. 15 • 103-34/40</text></svg>"
+}
+]
+}

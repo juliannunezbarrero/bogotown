@@ -1,0 +1,46 @@
+{
+"ancho": 10.8,
+"fondo": 11.6,
+"pisos": 5,
+"marco": {
+"origen": [
+542.6,
+870.2
+],
+"derecha": [
+-0.99356,
+-0.1133
+],
+"fondo": [
+-0.1133,
+0.99356
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 5.55,
+"y0": 11.33,
+"y1": 12.5,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 117\"><rect width=\"495\" height=\"117\" fill=\"#393b41\"/><text x=\"32\" y=\"55\" font-family=\"Georgia, serif\" font-size=\"56\" fill=\"#f4f4f2\" textLength=\"428\" lengthAdjust=\"spacingAndGlyphs\">L<tspan font-size=\"44\">A</tspan> C<tspan font-size=\"44\">UCHILLERIA</tspan></text><path d=\"M10 82 C8 70 18 65 30 68 C60 75 90 66 122 68 L160 71 L166 66 L172 72 C270 76 390 76 487 64 C455 88 405 104 340 106 C280 108 220 105 176 100 L170 94 C140 91 110 93 84 91 C60 89 48 96 32 101 C16 105 8 96 10 82 Z\" fill=\"#f4f4f2\"/><g fill=\"#393b41\"><circle cx=\"34\" cy=\"83\" r=\"4.5\"/><circle cx=\"84\" cy=\"79\" r=\"4.5\"/><circle cx=\"134\" cy=\"81\" r=\"4.5\"/></g><path d=\"M170 73 L174 99\" stroke=\"#393b41\" stroke-width=\"2\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 10.6,
+"y0": 11.2,
+"y1": 12.5,
+"p": -0.02,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 485 130\"><rect width=\"485\" height=\"130\" fill=\"#393b41\"/><circle cx=\"56\" cy=\"65\" r=\"49\" fill=\"#f4f4f2\"/><g fill=\"none\" stroke=\"#393b41\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 49 L36 42 L29 28\" stroke-width=\"5\"/><path d=\"M57 49 L72 42 L80 28\" stroke-width=\"5\"/><path d=\"M56 72 L52 88 L54 105\" stroke-width=\"6\"/><path d=\"M58 72 L70 82 L62 96\" stroke-width=\"5\"/></g><path d=\"M47 46 L66 46 L61 74 L51 74 Z\" fill=\"#393b41\"/><circle cx=\"56\" cy=\"36\" r=\"7\" fill=\"#393b41\"/><path d=\"M75 18 L86 18 L83 31 L77 31 Z\" fill=\"#393b41\"/><text x=\"118\" y=\"70\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"56\" fill=\"#f4f4f2\" textLength=\"358\" lengthAdjust=\"spacingAndGlyphs\">BARTENDING</text><text x=\"212\" y=\"114\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#f4f4f2\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIA</text></svg>"
+}
+]
+}

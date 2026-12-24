@@ -1,0 +1,95 @@
+{
+"ancho": 31.7,
+"fondo": 44.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3925.0,
+-10260.3
+],
+"derecha": [
+0.30949,
+0.9509
+],
+"fondo": [
+0.9509,
+-0.30949
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 19.35,
+"a1": 24.5,
+"y0": 7.05,
+"y1": 9.95,
+"p": 0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 515 290\"><g fill=\"none\" stroke=\"#37383c\" stroke-width=\"38\"><path d=\"M42 12V118Q42 145 68 145H84\"/><path d=\"M6 62H86\" stroke-width=\"32\"/><path d=\"M117 46V108a34 36 0 0 0 68 0V46\"/><circle cx=\"277\" cy=\"104\" r=\"42\"/><path d=\"M319 46V152Q319 202 275 202Q246 202 229 184\"/><circle cx=\"412\" cy=\"104\" r=\"44\"/></g><path d=\"M466 38L480 11L512 6Z\" fill=\"#e2683f\"/><text x=\"40\" y=\"267\" font-family=\"Verdana, Arial\" font-size=\"46\" font-weight=\"bold\" fill=\"#37383c\" textLength=\"470\" lengthAdjust=\"spacingAndGlyphs\">muebles y objetos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 17.25,
+"y0": 7.1,
+"y1": 10.4,
+"p": 0.05,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 915 330\"><rect width=\"915\" height=\"330\" fill=\"#c9553a\"/><rect x=\"10\" y=\"10\" width=\"895\" height=\"310\" fill=\"#34402f\"/><path d=\"M10 10H250V230H10Z\" fill=\"#8d6d4c\"/><path d=\"M10 225L905 195V320H10Z\" fill=\"#cdb898\"/><path d=\"M10 270L500 235L905 285V320H10Z\" fill=\"#dcc9aa\"/><g fill=\"#55703a\"><circle cx=\"290\" cy=\"60\" r=\"42\"/><circle cx=\"360\" cy=\"85\" r=\"48\"/><circle cx=\"435\" cy=\"60\" r=\"40\"/><circle cx=\"470\" cy=\"125\" r=\"35\"/></g><path d=\"M505 10H517V215H505Z\" fill=\"#b89c76\"/><path d=\"M130 150H400V163H130Z\" fill=\"#6e4c31\"/><g fill=\"#d8d4c8\" stroke=\"#f2efe8\" stroke-width=\"6\"><path d=\"M170 150H240V215H170ZM172 215L160 285M238 215L250 285M310 165H385V230H310ZM312 230L302 300M383 230L396 300M100 135H145V195H100ZM102 195L95 250M143 195L150 250\"/></g><g fill=\"none\" stroke=\"#f4f0e6\" stroke-width=\"11\"><path d=\"M530 165L590 225L700 240M590 225L570 265M690 240L705 272M675 175L730 220L830 232M730 220L715 250M820 232L835 260\"/></g><text x=\"60\" y=\"62\" font-family=\"Arial\" font-size=\"30\" font-weight=\"bold\" fill=\"#fff\" textLength=\"180\">www.tugo.co</text><text x=\"555\" y=\"130\" font-family=\"Arial\" font-size=\"68\" fill=\"#f2efe8\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">Bruma Cálida</text><text x=\"690\" y=\"307\" font-family=\"Arial\" font-size=\"25\" font-weight=\"bold\" fill=\"#4a3d30\" textLength=\"205\">Descúbrela aquí</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.1,
+"a1": 31.6,
+"y0": 7.4,
+"y1": 10.3,
+"p": 0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 290\"><defs><pattern id=\"r\" width=\"25\" height=\"290\" patternUnits=\"userSpaceOnUse\"><path d=\"M1 0V290\" stroke=\"#7b3d55\" stroke-opacity=\".35\" stroke-width=\"2\"/></pattern></defs><rect width=\"550\" height=\"290\" fill=\"#e9a3b0\"/><path d=\"M0 0H150V110H0Z\" fill=\"#d9647c\"/><path d=\"M0 110A75 75 0 0 1 150 110Z\" fill=\"#efb08a\"/><path d=\"M0 110H60V290H0Z\" fill=\"#d98aa6\"/><path d=\"M60 230A60 60 0 0 1 180 230V290H60Z\" fill=\"#f0b58c\"/><path d=\"M85 125Q90 165 115 172Q90 180 85 220Q80 180 55 172Q80 165 85 125Z\" fill=\"#8a3f86\"/><path d=\"M400 130H550V290H400Z\" fill=\"#efb993\"/><path d=\"M390 290V220A60 60 0 0 1 510 220V290Z\" fill=\"#dc7183\"/><g fill=\"none\" stroke-width=\"34\"><path d=\"M165 30A48 48 0 0 1 213 126\" stroke=\"#7fa6dc\"/><path d=\"M165 30A48 48 0 0 1 213 78\" stroke=\"#4b5c94\"/><circle cx=\"335\" cy=\"72\" r=\"52\" stroke=\"#8a4a94\"/><path d=\"M335 20A52 52 0 0 1 387 72\" stroke=\"#7fa6dc\"/><path d=\"M387 72A52 52 0 0 1 335 124\" stroke=\"#3f4a74\"/><path d=\"M300 160H190A32 32 0 0 0 190 224H290\" stroke=\"#8a3f86\"/><path d=\"M180 262H290\" stroke=\"#6f5aa8\"/><path d=\"M320 262V215A30 30 0 0 1 380 215V262\" stroke=\"#8f9ad8\"/></g><path d=\"M500 0H550V80A50 50 0 0 1 500 30Z\" fill=\"#5b4a96\"/><path d=\"M505 95H550M505 111H550M505 127H550M505 143H550\" stroke=\"#6f9fd8\" stroke-width=\"8\"/><path d=\"M550 155A50 50 0 0 0 550 255Z\" fill=\"#3f4a74\"/><rect width=\"550\" height=\"290\" fill=\"url(#r)\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 12.5,
+"y0": 4.2,
+"y1": 7.0,
+"p": 0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 280\"><defs><pattern id=\"r\" width=\"25\" height=\"280\" patternUnits=\"userSpaceOnUse\"><path d=\"M1 0V280\" stroke=\"#7b3d55\" stroke-opacity=\".3\" stroke-width=\"2\"/></pattern><pattern id=\"c\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H25V25H0ZM25 25H50V50H25Z\" fill=\"#34406e\"/></pattern></defs><rect width=\"570\" height=\"280\" fill=\"#eba9b8\"/><path d=\"M0 0H90V130H0Z\" fill=\"#b070b4\"/><path d=\"M40 0H90V100Z\" fill=\"#7d9bd8\"/><path d=\"M0 160H80V250H0Z\" fill=\"#8a3581\"/><path d=\"M100 0H190V280H100Z\" fill=\"#f1ad86\"/><path d=\"M200 40H300V190H200Z\" fill=\"#86aee0\"/><path d=\"M200 40H300V190H200Z\" fill=\"url(#c)\"/><path d=\"M190 280A60 60 0 0 1 310 280Z\" fill=\"#c97ab0\"/><circle cx=\"430\" cy=\"140\" r=\"85\" fill=\"#f5d3cf\"/><path d=\"M310 20Q340 75 400 80Q340 85 310 140Z\" fill=\"#d9566e\"/><g fill=\"none\" stroke-width=\"34\"><path d=\"M330 130C330 200 385 180 385 280\" stroke=\"#8a3f86\"/><path d=\"M365 130C365 200 420 180 420 280\" stroke=\"#e8806f\"/><path d=\"M505 0C505 80 550 70 550 140\" stroke=\"#8a3f86\"/><path d=\"M550 140C550 210 500 200 500 280\" stroke=\"#34406e\"/><path d=\"M470 0C470 80 515 70 515 140\" stroke=\"#f1ad86\"/></g><rect width=\"570\" height=\"280\" fill=\"url(#r)\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.85,
+"a1": 22.8,
+"y0": 1.2,
+"y1": 1.52,
+"p": 1.22,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 32\"><rect width=\"295\" height=\"32\" fill=\"#d9694a\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"28\" y=\"21\" font-size=\"14\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><text x=\"128\" y=\"22\" font-family=\"Arial Black, Arial\" font-size=\"20\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">tugo</text><text x=\"212\" y=\"21\" font-size=\"14\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text></g><path d=\"M168 8L171 3L177 2Z\" fill=\"#fff\"/><path d=\"M147 0V3M147 29V32\" stroke=\"#fff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.25,
+"a1": 24.7,
+"y0": 1.85,
+"y1": 3.2,
+"p": 1.23,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 135\"><path d=\"M0 0H145V35Q145 135 45 135H0Z\" fill=\"#2f7f8c\"/><text x=\"28\" y=\"37\" font-family=\"Verdana, Arial\" font-size=\"27\" font-weight=\"bold\" fill=\"#fff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Cuota</text><rect x=\"24\" y=\"42\" width=\"90\" height=\"27\" rx=\"13\" fill=\"#e3b577\"/><text x=\"37\" y=\"64\" font-family=\"Verdana, Arial\" font-size=\"24\" font-weight=\"bold\" fill=\"#fff\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Fácil</text><g font-family=\"Arial Narrow, Arial\" font-size=\"14\" font-weight=\"bold\"><text x=\"19\" y=\"88\" fill=\"#f0d9a0\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">LLEVA TUS</text><text x=\"19\" y=\"103\" fill=\"#fff\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES A CUOTAS</text></g></svg>"
+}
+]
+}

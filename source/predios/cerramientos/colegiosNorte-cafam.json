@@ -1,0 +1,156 @@
+{
+ "predio": "Colegio Cafam",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 68: fotos de calle de oct-2024.",
+ "dentro": [
+  -3621.1,
+  2802.7
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3426.5,
+     2699.4
+    ],
+    [
+     -3438.4,
+     2773.9
+    ],
+    [
+     -3447.9,
+     2826.1
+    ],
+    [
+     -3453.9,
+     2828.4
+    ],
+    [
+     -3448.0,
+     2841.9
+    ],
+    [
+     -3449.1,
+     2853.0
+    ],
+    [
+     -3463.1,
+     2933.7
+    ],
+    [
+     -3467.3,
+     2940.1
+    ]
+   ],
+   "nombre": "Avenida 68",
+   "color": "#2c3a36",
+   "colorPoste": "#2c3a36",
+   "alto": 2.7,
+   "zocalo": "#a5583f",
+   "altoZocalo": 0.75,
+   "concertina": true,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3843.3,
+     2682.5
+    ],
+    [
+     -3825.0,
+     2688.8
+    ],
+    [
+     -3752.7,
+     2700.0
+    ],
+    [
+     -3651.6,
+     2717.0
+    ],
+    [
+     -3625.4,
+     2716.3
+    ],
+    [
+     -3580.6,
+     2677.1
+    ],
+    [
+     -3559.3,
+     2677.7
+    ],
+    [
+     -3426.5,
+     2699.4
+    ]
+   ],
+   "nombre": "Calle 64C",
+   "color": "#4a5652",
+   "seto": {
+    "alto": 2.4,
+    "fondo": 1
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3843.3,
+     2682.5
+    ],
+    [
+     -3850.3,
+     2771.7
+    ],
+    [
+     -3870.1,
+     2907.3
+    ]
+   ],
+   "nombre": "Carrera 68G",
+   "color": "#5f7f6c",
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3870.1,
+     2907.3
+    ],
+    [
+     -3819.0,
+     2913.2
+    ],
+    [
+     -3754.0,
+     2922.9
+    ]
+   ],
+   "nombre": "Calle 63C",
+   "color": "#5f7f6c",
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3451.7,
+   "z": 2871.2,
+   "ancho": 8,
+   "color": "#2c3a36",
+   "hojas": "batientes",
+   "colorPilar": "#a5583f"
+  },
+  {
+   "x": -3807.8,
+   "z": 2691.6,
+   "ancho": 7,
+   "color": "#2c3a36",
+   "hojas": "batientes"
+  }
+ ]
+}

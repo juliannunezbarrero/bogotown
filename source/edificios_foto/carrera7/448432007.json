@@ -1,0 +1,57 @@
+{
+"ancho": 13.9,
+"fondo": 29.3,
+"pisos": 10,
+"marco": {
+"origen": [
+847.67,
+2484.79
+],
+"derecha": [
+0.06968,
+-0.99757
+],
+"fondo": [
+-0.99757,
+-0.06968
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 5.4,
+"y0": 2.45,
+"y1": 3.15,
+"p": 0.45,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 70\"><rect width=\"300\" height=\"70\" fill=\"#231d1b\"/><rect x=\"2\" y=\"2\" width=\"296\" height=\"66\" fill=\"none\" stroke=\"#3a2f2a\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"38\" fill=\"#b98a55\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">TRUCCO</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#d8c3a0\" textLength=\"150\" lengthAdjust=\"spacing\">PELUQUERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 10.2,
+"y0": 2.5,
+"y1": 3.2,
+"p": 1.94,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#1f2421\"/><text x=\"175\" y=\"46\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"46\" fill=\"#f0f0ea\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">D'Cristian's</text><path d=\"M70 58 Q175 50 285 56 Q175 54 70 58Z\" fill=\"#f0f0ea\" stroke=\"#f0f0ea\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.8,
+"a1": 13.7,
+"y0": 2.6,
+"y1": 3.2,
+"p": 2.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 60\"><rect width=\"290\" height=\"60\" fill=\"#d8d2c4\"/><rect x=\"2\" y=\"2\" width=\"286\" height=\"56\" fill=\"none\" stroke=\"#a89f90\" stroke-width=\"2\"/><text x=\"145\" y=\"39\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#a03028\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERIA</text><path d=\"M18 49H272\" stroke=\"#a03028\" stroke-width=\"3\"/></svg>"
+}
+]
+}

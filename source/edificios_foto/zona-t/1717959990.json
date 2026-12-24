@@ -1,0 +1,67 @@
+{
+"ancho": 15.6,
+"fondo": 17.3,
+"pisos": 5,
+"marco": {
+"origen": [
+635.39,
+1332.9
+],
+"derecha": [
+0.99967,
+0.02563
+],
+"fondo": [
+0.02563,
+-0.99967
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 7.65,
+"a1": 8.95,
+"y0": 1.72,
+"y1": 2.15,
+"p": 0.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 43\"><rect width=\"130\" height=\"43\" fill=\"#5d5040\"/><text x=\"4\" y=\"26\" font-family=\"Georgia, serif\" font-size=\"28\" fill=\"#f2efe8\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">NATURA</text><text x=\"46\" y=\"38\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#f2efe8\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">NEW COLLECTION</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 9.05,
+"a1": 11.0,
+"y0": 2.83,
+"y1": 3.03,
+"p": 0.87,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 20\"><text x=\"3.6\" y=\"17.6\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#5f4a24\" textLength=\"189\" lengthAdjust=\"spacing\">DALMACIA</text><text x=\"3\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#a88445\" textLength=\"189\" lengthAdjust=\"spacing\">DALMACIA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 10.58,
+"a1": 10.86,
+"y0": 2.1,
+"y1": 2.25,
+"p": 0.89,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 15\"><text x=\"1\" y=\"12\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#3a3028\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">80-12</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.65,
+"a1": 10.95,
+"y0": 1.65,
+"y1": 2.2,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 55\"><rect width=\"30\" height=\"55\" fill=\"#29241f\"/><rect x=\"1\" y=\"1\" width=\"28\" height=\"53\" fill=\"none\" stroke=\"#51473a\" stroke-width=\"0.7\"/><ellipse cx=\"15\" cy=\"12\" rx=\"8\" ry=\"4.5\" fill=\"#b5a87c\"/><path d=\"M9 12 Q15 7 21 12 Q15 17 9 12Z\" fill=\"#29241f\"/><circle cx=\"15\" cy=\"12\" r=\"1.6\" fill=\"#b5a87c\"/><path d=\"M10 25H20\" stroke=\"#b5a87c\" stroke-width=\"1\"/><path d=\"M4 39 Q6 31 8 38 Q10 42 11 36 Q13 33 14 38 Q16 41 17 36 Q19 30 20 38 Q22 41 23 36 Q25 35 26 38\" fill=\"none\" stroke=\"#c9bd94\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

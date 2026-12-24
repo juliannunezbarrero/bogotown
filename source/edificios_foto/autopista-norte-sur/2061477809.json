@@ -1,0 +1,57 @@
+{
+"ancho": 13.1,
+"fondo": 6.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-1675.63,
+-2760.17
+],
+"derecha": [
+-0.27881,
+-0.96035
+],
+"fondo": [
+-0.96035,
+0.27881
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 4.0,
+"y0": 3.25,
+"y1": 4.05,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 80\"><rect width=\"365\" height=\"80\" fill=\"#34435f\"/><rect x=\"3\" y=\"3\" width=\"359\" height=\"74\" fill=\"none\" stroke=\"#4d5d7c\" stroke-width=\"2\"/><text x=\"182\" y=\"46\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"44\" fill=\"#d8dde6\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">CISES 127</text><rect x=\"52\" y=\"59\" width=\"260\" height=\"5\" fill=\"#aab4c6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.14,
+"a1": 7.08,
+"y0": 3.22,
+"y1": 4.1,
+"p": -0.22,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 88\"><rect width=\"294\" height=\"88\" fill=\"#9ccb3b\"/><g fill=\"#17351f\"><path d=\"M37 13L10 39L10 45L35 58L42 50L26 41L46 22Z\"/><path d=\"M37 75L64 49L64 43L39 30L32 38L48 47L28 66Z\"/></g><text x=\"76\" y=\"56\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"700\" font-size=\"37\" fill=\"#17351f\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">servibanca</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 11.4,
+"y0": 3.22,
+"y1": 4.1,
+"p": -0.22,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 88\"><rect width=\"245\" height=\"88\" fill=\"#c92a35\"/><rect width=\"52\" height=\"88\" fill=\"#f0d5d8\"/><path d=\"M26 48Q24 66 28 82\" fill=\"none\" stroke=\"#3f7a3a\" stroke-width=\"4\"/><path d=\"M27 68Q38 54 46 60Q40 72 27 70Z\" fill=\"#4f8f45\"/><path d=\"M26 74Q14 60 7 66Q13 77 26 76Z\" fill=\"#4f8f45\"/><circle cx=\"26\" cy=\"32\" r=\"20\" fill=\"#d8344a\"/><path d=\"M8 28Q18 50 40 44Q26 56 12 44Z\" fill=\"#a81d32\"/><path d=\"M26 32Q20 26 27 22Q37 22 35 33Q31 43 20 39Q12 30 19 20\" fill=\"none\" stroke=\"#f6b4bd\" stroke-width=\"3\"/><text x=\"62\" y=\"60\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"58\" fill=\"#ffffff\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Rosas</text><rect x=\"66\" y=\"72\" width=\"160\" height=\"4\" fill=\"#f3c3c8\"/></svg>"
+}
+]
+}

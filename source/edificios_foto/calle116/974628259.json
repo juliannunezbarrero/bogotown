@@ -1,0 +1,95 @@
+{
+"ancho": 10.0,
+"fondo": 26.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2918.95,
+-1293.46
+],
+"derecha": [
+-0.74554,
+0.66646
+],
+"fondo": [
+0.66646,
+0.74554
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 6.8,
+"y0": 5.68,
+"y1": 6.62,
+"p": -0.07,
+"reemplaza": [
+5,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 94\"><rect width=\"660\" height=\"94\" fill=\"#f0d81c\"/><path d=\"M8 4 L84 41 Q90 45 84 49 L22 90 Q30 66 27 47 Q23 22 8 4 Z\" fill=\"#17171a\"/><circle cx=\"42\" cy=\"46\" r=\"23\" fill=\"#c4232b\" stroke=\"#f0d81c\" stroke-width=\"3\"/><path fill-rule=\"evenodd\" d=\"M32 32 H43 Q56 33 56 46 Q56 59 43 60 H32 Z M39 38 V54 H42 Q48 53 48 46 Q48 39 42 38 Z\" fill=\"#ffffff\"/><text x=\"98\" y=\"78\" font-family=\"Rockwell Extra Bold, Rockwell, Georgia, serif\" font-size=\"88\" font-weight=\"900\" font-style=\"italic\" fill=\"#17171a\" stroke=\"#17171a\" stroke-width=\"5\" stroke-linejoin=\"miter\" textLength=\"545\" lengthAdjust=\"spacingAndGlyphs\">DUNLOP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.1,
+"y0": 5.42,
+"y1": 6.02,
+"p": -0.02,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 60\"><rect width=\"210\" height=\"60\" fill=\"#f0d81c\"/><text x=\"6\" y=\"50\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"52\" fill=\"#7d1519\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">TIRE JAG</text><text x=\"4\" y=\"48\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"52\" fill=\"#c4232b\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">TIRE JAG</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 2.6,
+"y0": 4.2,
+"y1": 5.2,
+"p": 0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\"><rect width=\"190\" height=\"100\" fill=\"#dbe7ee\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#1f5fa8\" stroke=\"#1f5fa8\" stroke-width=\"1\"><text x=\"14\" y=\"47\" font-size=\"46\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">TOYO</text><text x=\"14\" y=\"88\" font-size=\"46\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">TIRES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 4.7,
+"y0": 4.2,
+"y1": 5.2,
+"p": 0.11,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#eceeee\"/><text x=\"9\" y=\"67\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"48\" font-weight=\"900\" fill=\"#e0452f\" stroke=\"#e0452f\" stroke-width=\"1\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">MAXXIS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 6.85,
+"y0": 4.2,
+"y1": 5.2,
+"p": 0.11,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 100\"><rect width=\"205\" height=\"100\" fill=\"#cfe0ea\"/><text x=\"9\" y=\"64\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"42\" font-weight=\"900\" font-style=\"italic\" fill=\"#2f6fb5\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">FALKEN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 8.95,
+"y0": 4.2,
+"y1": 5.2,
+"p": 0.11,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#e3e6dc\"/><path d=\"M6 35 L38 49 Q41 51 38 53 L12 69 Q17 51 6 35 Z\" fill=\"#e2cf62\"/><circle cx=\"21\" cy=\"51\" r=\"8\" fill=\"#e3e6dc\"/><text x=\"19\" y=\"55\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" dx=\"2\" fill=\"#e2cf62\">D</text><text x=\"45\" y=\"64\" font-family=\"Rockwell Extra Bold, Georgia, serif\" font-size=\"36\" font-weight=\"900\" font-style=\"italic\" fill=\"#e2cf62\" stroke=\"#e2cf62\" stroke-width=\"2\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">DUNLOP</text></svg>"
+}
+]
+}

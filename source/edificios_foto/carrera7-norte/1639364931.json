@@ -1,0 +1,45 @@
+{
+"ancho": 20.2,
+"fondo": 12.1,
+"pisos": 5,
+"marco": {
+"origen": [
+1177.1,
+-2330.1
+],
+"derecha": [
+0.17976,
+0.98371
+],
+"fondo": [
+0.98371,
+-0.17976
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 8.7,
+"y0": 2.4,
+"y1": 3.15,
+"p": 0.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 545 75\"><rect width=\"545\" height=\"75\" fill=\"#4b2468\"/><path d=\"M0 0H34L0 58Z\" fill=\"#f5b51b\"/><path d=\"M34 0H48L4 75H0V58Z\" fill=\"#6b3a8c\"/><path d=\"M545 12V75H446Z\" fill=\"#f5b51b\"/><path d=\"M545 0V12L446 75H424L530 0Z\" fill=\"#6b3a8c\"/><path d=\"M187 12H204L178 36L204 60H187L160 36Z\" fill=\"#f7a81b\"/><text x=\"210\" y=\"43\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"308\" y=\"66\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.25,
+"a1": 13.7,
+"y0": 0.35,
+"y1": 1.35,
+"p": 1.2,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 100\"><rect width=\"145\" height=\"100\" fill=\"#27368f\"/><text x=\"72.5\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">FRUTAS</text><text x=\"72.5\" y=\"81\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">VERDURAS</text></svg>"
+}
+]
+}

@@ -1,0 +1,120 @@
+{
+"ancho": 74.4,
+"fondo": 82.5,
+"pisos": 10,
+"marco": {
+"origen": [
+-4800.04,
+4416.97
+],
+"derecha": [
+-0.86137,
+-0.50799
+],
+"fondo": [
+-0.50799,
+0.86137
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.4,
+"a1": 26.8,
+"y0": 37.5,
+"y1": 39.4,
+"p": 0.56,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1840 190\"><text x=\"10\" y=\"158\" font-family=\"Verdana, Arial Black, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"178\" fill=\"#2f3b57\" textLength=\"910\" lengthAdjust=\"spacingAndGlyphs\">FINANCIERA</text><text x=\"1030\" y=\"158\" font-family=\"Arial, sans-serif\" font-weight=\"900\" font-size=\"178\" fill=\"#c0292f\" stroke=\"#c0292f\" stroke-width=\"4\" textLength=\"630\" lengthAdjust=\"spacingAndGlyphs\">JURISCOOP</text><path d=\"M1748 160C1715 125 1688 100 1690 68C1692 38 1730 32 1748 62C1766 32 1800 40 1802 70C1803 100 1778 128 1748 160Z\" fill=\"#c0292f\"/><path d=\"M1722 78L1746 108L1788 52\" fill=\"none\" stroke=\"#d3ccbf\" stroke-width=\"10\"/><path d=\"M1796 42L1822 22M1806 54L1832 48\" stroke=\"#2f3b57\" stroke-width=\"9\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.26,
+"a1": 21.84,
+"y0": 4.1,
+"y1": 4.9,
+"p": 1.72,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 458 80\"><rect width=\"458\" height=\"80\" fill=\"#1f9a3c\"/><text x=\"30\" y=\"58\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#ffffff\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><path d=\"M374 8H400V28H422V52H400V72H374V52H352V28H374Z\" fill=\"#ffffff\"/><path d=\"M380 15H394V34H415V46H394V65H380V46H359V34H380Z\" fill=\"#1f9a3c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.74,
+"a1": 27.32,
+"y0": 4.1,
+"y1": 4.9,
+"p": 1.72,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 458 80\"><rect width=\"458\" height=\"80\" fill=\"#d0262b\"/><path d=\"M318 2L325 18L343 19L329 30L334 47L318 38L303 47L307 30L294 19L312 18Z\" fill=\"#f6b321\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"214\" y=\"21\" font-size=\"18\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"206\" y=\"55\" font-size=\"41\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"204\" y=\"74\" font-size=\"18\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.22,
+"a1": 32.8,
+"y0": 4.1,
+"y1": 4.9,
+"p": 1.72,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 458 80\"><rect width=\"458\" height=\"80\" fill=\"#b9b6ae\"/><text x=\"114\" y=\"59\" font-family=\"Arial, sans-serif\" font-weight=\"900\" font-size=\"54\" fill=\"#2c2a28\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">TOSTAO’</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.05,
+"a1": 37.25,
+"y0": 9.95,
+"y1": 12.15,
+"p": 1.82,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 220\"><rect width=\"220\" height=\"220\" fill=\"#d0262b\"/><path d=\"M157 26L168 61L207 60L176 83L190 119L157 98L125 119L137 83L107 61L145 61Z\" fill=\"#f6b321\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"32\" y=\"88\" font-size=\"34\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"16\" y=\"147\" font-size=\"68\" stroke=\"#d0262b\" stroke-width=\"5\" paint-order=\"stroke\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"14\" y=\"183\" font-size=\"32\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 39.6,
+"a1": 41.6,
+"y0": 3.6,
+"y1": 6.8,
+"p": 1.95,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 320\"><g fill=\"#d9782d\"><path d=\"M66 18L96 8V44L66 50Z\"/><path d=\"M102 8L134 18V50L102 44Z\"/><path d=\"M66 56L96 50V86L66 78Z\"/><path d=\"M102 50L134 56V78L102 86Z\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#3a3a3a\"><text x=\"6\" y=\"127\" font-size=\"38\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">ARRECIFE</text><text x=\"20\" y=\"146\" font-size=\"13\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">CENTRO EMPRESARIAL</text><text x=\"40\" y=\"198\" font-size=\"34\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">TORRE</text><text x=\"100\" y=\"284\" font-size=\"60\" text-anchor=\"middle\">1</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.0,
+"a1": 18.0,
+"y0": 19.5,
+"y1": 23.0,
+"p": 41.85,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 350\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#4a4a48\"><text x=\"20\" y=\"205\" font-size=\"235\" textLength=\"1060\" lengthAdjust=\"spacingAndGlyphs\">ARRECIFE</text><text x=\"20\" y=\"320\" font-size=\"98\" textLength=\"1060\" lengthAdjust=\"spacingAndGlyphs\">CENTRO EMPRESARIAL</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 59.95,
+"a1": 69.0,
+"y0": 9.4,
+"y1": 11.5,
+"p": 26.52,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 905 210\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4fa845\"/><stop offset=\"1\" stop-color=\"#08713a\"/></linearGradient></defs><rect x=\"4\" y=\"8\" width=\"186\" height=\"194\" rx=\"12\" fill=\"url(#g)\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 44H88L63 166H40\" stroke-width=\"17\"/><path d=\"M118 44H151L126 166H157\" stroke-width=\"17\"/><path d=\"M32 112C67 90 119 122 168 92\" stroke-width=\"14\"/></g><text x=\"218\" y=\"146\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"128\" fill=\"#1f7a3f\" stroke=\"#1f7a3f\" stroke-width=\"3\" textLength=\"672\" lengthAdjust=\"spacingAndGlyphs\">Holiday Inn</text></svg>"
+}
+]
+}

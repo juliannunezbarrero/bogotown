@@ -1,0 +1,47 @@
+{
+"ancho": 7.5,
+"fondo": 14.7,
+"pisos": 2,
+"marco": {
+"origen": [
+255.1,
+1326.8
+],
+"derecha": [
+-0.0961,
+0.99537
+],
+"fondo": [
+0.99537,
+0.0961
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 6.75,
+"y0": 2.72,
+"y1": 3.52,
+"p": -0.26,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 80\"><rect width=\"595\" height=\"80\" fill=\"#f0f0ee\"/><circle cx=\"51\" cy=\"40\" r=\"36\" fill=\"#1b1c1e\"/><path d=\"M51 21C44 12 27 14 26 29C25 40 33 45 36 54C38 61 41 68 46 67C50 66 48 55 52 49L54 41L73 39C76 34 78 27 74 21C69 13 57 13 51 21Z\" fill=\"#e9e9e7\"/><path d=\"M55 42L73 40L72 45L55 47Z\" fill=\"#d9b45f\"/><path d=\"M55 49L71 47L70 51L55 53ZM55 55L69 53L68 57L56 59ZM56 61L67 59L65 63L57 65ZM57 67L64 65L61 70Z\" fill=\"#c99a3f\"/><g fill=\"#1b1c1e\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\"><text x=\"132\" y=\"38\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">NEW</text><text x=\"128\" y=\"61\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">YORK</text></g><text x=\"205\" y=\"58\" font-family=\"Arial\" font-size=\"49\" fill=\"#222326\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">IMPLANT DENTISTRY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 6.65,
+"y0": 4.36,
+"y1": 4.66,
+"p": -0.06,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 30\"><rect width=\"185\" height=\"30\" fill=\"#aeb5b5\"/><text x=\"5\" y=\"22\" font-family=\"Arial\" font-size=\"20\" fill=\"#5a6468\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">IMPLANT DENTISTRY</text></svg>"
+}
+]
+}

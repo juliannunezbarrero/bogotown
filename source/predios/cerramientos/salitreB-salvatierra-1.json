@@ -1,0 +1,84 @@
+{
+ "predio": "Salvatierra I (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 674149300 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4625.43,
+  4699.44
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#a85a40",
+   "altoZocalo": 0.5,
+   "alto": 2,
+   "puntos": [
+    [
+     -4642.09,
+     4670.21
+    ],
+    [
+     -4616.35,
+     4685.38
+    ],
+    [
+     -4614.38,
+     4687.98
+    ],
+    [
+     -4609.91,
+     4690.06
+    ],
+    [
+     -4611.24,
+     4691.35
+    ],
+    [
+     -4612.74,
+     4693.88
+    ],
+    [
+     -4613.81,
+     4696.66
+    ],
+    [
+     -4626.99,
+     4719.06
+    ],
+    [
+     -4629.71,
+     4719.97
+    ],
+    [
+     -4631.88,
+     4718.58
+    ],
+    [
+     -4634.9,
+     4717.68
+    ],
+    [
+     -4661.17,
+     4702.43
+    ],
+    [
+     -4642.09,
+     4670.21
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4625.47,
+   "z": 4716.47,
+   "ancho": 4,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "ubicación deducida de la aérea, sin ver en foto"
+  }
+ ]
+}

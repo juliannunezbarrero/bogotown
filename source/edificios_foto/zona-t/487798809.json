@@ -1,0 +1,55 @@
+{
+"ancho": 10.0,
+"fondo": 15.3,
+"pisos": 2,
+"marco": {
+"origen": [
+326.08,
+1427.81
+],
+"derecha": [
+0.09172,
+-0.99579
+],
+"fondo": [
+-0.99579,
+-0.09172
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 6.95,
+"y0": 5.87,
+"y1": 6.75,
+"p": -0.15,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 88\"><g font-family=\"'Brush Script MT','Snell Roundhand',cursive\" font-style=\"italic\" font-size=\"74\"><g fill=\"#6e5228\" stroke=\"#6e5228\" stroke-width=\"1\"><text x=\"13\" y=\"70\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Moreen</text><text x=\"207\" y=\"70\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Bridal</text></g><g fill=\"#d2ab66\" stroke=\"#d2ab66\" stroke-width=\"0.8\"><text x=\"11\" y=\"68\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Moreen</text><text x=\"205\" y=\"68\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Bridal</text></g></g><g fill=\"none\" stroke=\"#d2ab66\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M22 66C16 76 4 74 4 66C4 61 9 60 11 63\"/><path d=\"M226 44C204 46 194 32 204 20C216 6 246 4 262 10\"/><path d=\"M212 66C206 74 196 72 197 65\"/><path d=\"M350 66C357 65 362 60 366 54\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.65,
+"a1": 9.82,
+"y0": 3.25,
+"y1": 3.66,
+"p": -0.01,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 317 41\"><text x=\"3\" y=\"29\" font-family=\"'Arial Rounded MT Bold',Arial,sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#1b1b1d\" textLength=\"311\" lengthAdjust=\"spacingAndGlyphs\">www.MoreenBridal.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.86,
+"a1": 1.66,
+"y0": 3.05,
+"y1": 3.85,
+"p": -0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><g fill=\"#1b1b1d\"><path d=\"M26 2L37 6H43L54 2V17L43 13H37L26 17Z\"/><path d=\"M21 10L39 77L10 42L15 36L3 33L9 15Z\"/><path d=\"M59 10L41 77L70 42L65 36L77 33L71 15Z\"/><circle cx=\"40\" cy=\"27\" r=\"2.2\"/><circle cx=\"40\" cy=\"39\" r=\"2.2\"/><circle cx=\"40\" cy=\"51\" r=\"2.2\"/></g></svg>"
+}
+]
+}

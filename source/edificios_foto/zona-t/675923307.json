@@ -1,0 +1,114 @@
+{
+"ancho": 8.2,
+"fondo": 14.5,
+"pisos": 3,
+"marco": {
+"origen": [
+206.77,
+1356.2
+],
+"derecha": [
+-0.06928,
+0.9976
+],
+"fondo": [
+0.9976,
+0.06928
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.13,
+"a1": 7.02,
+"y0": 5.89,
+"y1": 6.39,
+"p": -0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 589 50\"><rect width=\"589\" height=\"50\" fill=\"#1d1e22\"/><rect x=\"1\" y=\"1\" width=\"587\" height=\"48\" fill=\"none\" stroke=\"#34353a\" stroke-width=\"2\"/><text x=\"18\" y=\"37\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"34\" fill=\"#f4f4f4\" stroke=\"#f4f4f4\" stroke-width=\"1\" textLength=\"550\" lengthAdjust=\"spacingAndGlyphs\">CENTRO COMERCIAL EL LAGO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 2.95,
+"y0": 4.68,
+"y1": 5.42,
+"p": 0.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 74\"><rect width=\"245\" height=\"74\" fill=\"#9cc9cf\"/><path d=\"M190 0H245V74H172Q205 40 190 0Z\" fill=\"#4f9a8c\"/><path d=\"M212 0H245V74H200Q226 38 212 0Z\" fill=\"#d8d46a\"/><path d=\"M228 0H245V74H220Q238 36 228 0Z\" fill=\"#2f6f78\"/><text x=\"8\" y=\"30\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#20364a\" stroke=\"#e8f4f4\" stroke-width=\"2\" paint-order=\"stroke\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">CONFECCION</text><text x=\"8\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#1f6b52\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">CLINICA DEL VESTIDO</text><path d=\"M10 61Q60 54 100 61T180 60\" fill=\"none\" stroke=\"#1f6b52\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.33,
+"a1": 3.17,
+"y0": 2.69,
+"y1": 3.47,
+"p": -0.11,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 284 78\"><rect width=\"284\" height=\"78\" fill=\"#2371bd\"/><rect x=\"1.5\" y=\"1.5\" width=\"281\" height=\"75\" fill=\"none\" stroke=\"#1a5795\" stroke-width=\"3\"/><text x=\"22\" y=\"41\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#ffffff\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">ARREGLOS</text><text x=\"32\" y=\"64\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">CONFECCION Y MODA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.3,
+"a1": 5.25,
+"y0": 2.73,
+"y1": 3.45,
+"p": -0.11,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 72\"><rect width=\"195\" height=\"72\" fill=\"#5b8479\"/><circle cx=\"41\" cy=\"12\" r=\"8\" fill=\"#f4f4f0\"/><path d=\"M37 8Q37 16 45 16L46 13L43 12L42 13Q40 12 40 10L41 9L40 7Z\" fill=\"#3f8f62\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#f4f4f0\"><text x=\"54\" y=\"18\" font-size=\"17\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">312 603 3768</text><text x=\"40\" y=\"35\" font-size=\"16\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">SE REFORMA</text><text x=\"6\" y=\"51\" font-size=\"15\" textLength=\"183\" lengthAdjust=\"spacingAndGlyphs\">TODA CLASE DE PRENDAS</text><text x=\"14\" y=\"67\" font-size=\"14\" textLength=\"167\" lengthAdjust=\"spacingAndGlyphs\">LOCAL 105 AL FONDO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 5.3,
+"y0": 3.53,
+"y1": 4.31,
+"p": -0.15,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 78\"><rect width=\"205\" height=\"78\" fill=\"#e6e6e6\"/><rect x=\"0.5\" y=\"0.5\" width=\"204\" height=\"77\" fill=\"none\" stroke=\"#bcbcbc\"/><text x=\"30\" y=\"33\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#18181a\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Victor</text><circle cx=\"170\" cy=\"27\" r=\"17\" fill=\"#a3283c\"/><path d=\"M157 27Q170 13 183 27Z\" fill=\"#2a1a1e\"/><path d=\"M158 31H182M162 36H178\" stroke=\"#f0dede\" stroke-width=\"2\"/><text x=\"48\" y=\"56\" font-family=\"Arial, sans-serif\" font-size=\"10\" fill=\"#6a6a6a\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Sastreria - Arreglos</text><path d=\"M20 65H185M42 71H163\" stroke=\"#a2a2a2\" stroke-width=\"2\" stroke-dasharray=\"9 2 5 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.39,
+"a1": 7.69,
+"y0": 2.77,
+"y1": 3.61,
+"p": -0.13,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 84\"><rect width=\"230\" height=\"84\" fill=\"#b02a50\"/><path d=\"M165 0H230V30Q200 8 165 0Z\" fill=\"#c8486a\"/><path d=\"M196 22Q206 4 220 8Q214 22 196 22ZM204 28Q218 18 227 27Q216 36 204 28Z\" fill=\"#d9a94e\"/><text x=\"8\" y=\"18\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#f0dc6a\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">SASTRERIA</text><text x=\"38\" y=\"47\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"34\" fill=\"#e9c65a\" stroke=\"#5a1428\" stroke-width=\"1.5\" paint-order=\"stroke\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">La aguja de oro</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"8\" y=\"62\" font-size=\"10\" fill=\"#ffffff\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">REPARACION DE TODA CLASE DE PRENDAS</text><text x=\"8\" y=\"75\" font-size=\"10\" fill=\"#f0dc6a\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">CONFECCION - ROPA ORIGINAL Y TODO EN CUERO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 7.5,
+"y0": 0.6,
+"y1": 1.78,
+"p": 0.12,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 118\"><rect width=\"200\" height=\"118\" fill=\"#a3957c\"/><path d=\"M0 84Q100 72 200 86V118H0Z\" fill=\"#8f7f68\"/><path d=\"M160 24Q168 4 184 8Q180 24 160 24ZM168 32Q182 20 195 31Q182 42 168 32Z\" fill=\"#c2a65c\"/><path d=\"M150 38Q164 28 178 16\" fill=\"none\" stroke=\"#7d6a3c\" stroke-width=\"1.5\"/><text x=\"10\" y=\"22\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#5f2430\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">SASTRERIA</text><text x=\"16\" y=\"66\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"38\" fill=\"#5f2430\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">La aguja de oro</text><text x=\"12\" y=\"95\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#eee6cc\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">REPARACION DE PRENDAS</text><path d=\"M24 106H176\" stroke=\"#eee6cc\" stroke-width=\"3\" stroke-dasharray=\"12 3 7 3\"/></svg>"
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"ancho": 8.1,
+"fondo": 24.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-2457.18,
+-5660.68
+],
+"derecha": [
+0.25792,
+0.96617
+],
+"fondo": [
+0.96617,
+-0.25792
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.7,
+"y0": 4.95,
+"y1": 6.05,
+"p": -0.16,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 110\"><defs><pattern id=\"a\" width=\"7\" height=\"110\" patternUnits=\"userSpaceOnUse\"><rect width=\"7\" height=\"110\" fill=\"#c9982c\"/><rect width=\"1.5\" height=\"110\" fill=\"#a87a20\"/></pattern></defs><rect width=\"350\" height=\"110\" fill=\"url(#a)\"/><rect x=\"1.5\" y=\"1.5\" width=\"347\" height=\"107\" fill=\"none\" stroke=\"#3a2a1a\" stroke-width=\"3\"/><text x=\"22\" y=\"33\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"30\" fill=\"#3b2514\" stroke=\"#3b2514\" stroke-width=\"1.5\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\">ROMANOFANTICA</text><circle cx=\"38\" cy=\"72\" r=\"30\" fill=\"#241d18\"/><circle cx=\"38\" cy=\"72\" r=\"23\" fill=\"none\" stroke=\"#d8cba8\" stroke-width=\"3\"/><path d=\"M44 54A19 19 0 1 0 44 90A22 22 0 0 1 44 54Z\" fill=\"#c9982c\"/><text x=\"80\" y=\"101\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"80\" fill=\"#241d18\" stroke=\"#241d18\" stroke-width=\"4\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">MARIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 7.65,
+"y0": 4.95,
+"y1": 6.05,
+"p": -0.16,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 385 110\"><defs><pattern id=\"b\" width=\"7\" height=\"110\" patternUnits=\"userSpaceOnUse\"><rect width=\"7\" height=\"110\" fill=\"#c9982c\"/><rect width=\"1.5\" height=\"110\" fill=\"#a87a20\"/></pattern></defs><rect width=\"385\" height=\"110\" fill=\"url(#b)\"/><rect x=\"1.5\" y=\"1.5\" width=\"382\" height=\"107\" fill=\"none\" stroke=\"#3a2a1a\" stroke-width=\"3\"/><text x=\"36\" y=\"34\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"34\" fill=\"#3b2514\" stroke=\"#3b2514\" stroke-width=\"1.5\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">COLCHONES</text><text x=\"7\" y=\"101\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"80\" fill=\"#241d18\" stroke=\"#241d18\" stroke-width=\"4\" textLength=\"371\" lengthAdjust=\"spacingAndGlyphs\">PICOESLIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 7.7,
+"y0": 2.43,
+"y1": 2.73,
+"p": -0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 30\"><rect width=\"340\" height=\"30\" fill=\"#d8cba8\"/><path d=\"M0 30L14 0H28L14 30ZM28 30L42 0H56L42 30ZM284 30L298 0H312L298 30ZM312 30L326 0H340L326 30ZM56 6L59 0H74L71 6ZM88 6L91 0H106L103 6ZM120 6L123 0H138L135 6ZM152 6L155 0H170L167 6ZM184 6L187 0H202L199 6ZM216 6L219 0H234L231 6ZM248 6L251 0H266L263 6ZM56 30L59 25H74L71 30ZM88 30L91 25H106L103 30ZM120 30L123 25H138L135 30ZM152 30L155 25H170L167 30ZM184 30L187 25H202L199 30ZM216 30L219 25H234L231 30ZM248 30L251 25H266L263 30Z\" fill=\"#1d1b19\"/><rect x=\"54\" y=\"6\" width=\"232\" height=\"19\" fill=\"#d8cba8\"/><text x=\"60\" y=\"21.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#1d1b19\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO CLIENTES</text></svg>"
+}
+]
+}

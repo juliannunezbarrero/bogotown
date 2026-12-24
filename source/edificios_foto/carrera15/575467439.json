@@ -1,0 +1,65 @@
+{
+"ancho": 20.0,
+"fondo": 28.3,
+"pisos": 4,
+"marco": {
+"origen": [
+80.1,
+-274.2
+],
+"derecha": [
+0.00707,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00707
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 8.2,
+"y0": 3.7,
+"y1": 4.75,
+"p": -0.15,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 815 105\"><rect width=\"815\" height=\"105\" fill=\"#2f7650\"/><path d=\"M12 66 Q26 28 50 5 L54 16 Q34 34 12 66Z\" fill=\"#ffffff\"/><path d=\"M50 5 Q66 18 80 46 L70 42 Q62 26 52 17Z\" fill=\"#d9352c\"/><path d=\"M25 66 Q36 42 52 26 L55 36 Q42 47 25 66Z\" fill=\"#ffffff\"/><path d=\"M52 26 Q62 34 69 48 L60 46 Q57 40 53 36Z\" fill=\"#d9352c\"/><text x=\"44\" y=\"92\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"43\" fill=\"#ffffff\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">Bancoomeva</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 16.3,
+"y0": 3.7,
+"y1": 4.75,
+"p": -0.15,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 105\"><rect width=\"810\" height=\"105\" fill=\"#e6e8e8\"/><path d=\"M0 0 H28 Q8 45 4 105 H0Z\" fill=\"#2f7650\"/><path d=\"M446 64 Q458 28 480 6 L484 17 Q465 34 446 64Z\" fill=\"#8dbb3f\"/><path d=\"M480 6 Q496 19 509 46 L499 42 Q492 27 482 18Z\" fill=\"#2f7650\"/><path d=\"M459 64 Q468 42 482 27 L485 37 Q473 47 459 64Z\" fill=\"#8dbb3f\"/><path d=\"M482 27 Q492 35 498 48 L489 46 Q487 41 483 37Z\" fill=\"#2f7650\"/><text x=\"474\" y=\"90\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#2f7650\" textLength=\"314\" lengthAdjust=\"spacingAndGlyphs\">Grupo Coomeva</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 15.3,
+"y0": 9.7,
+"y1": 12.6,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1390 290\"><g fill=\"#d9dbdd\"><path d=\"M8 210 Q62 88 156 8 L170 42 Q92 104 8 210Z\"/><path d=\"M156 8 Q212 52 258 140 L222 128 Q196 78 162 46Z\"/><path d=\"M56 210 Q98 132 164 76 L174 108 Q122 146 56 210Z\"/><path d=\"M164 76 Q200 102 224 146 L192 140 Q182 120 168 108Z\"/><text x=\"122\" y=\"250\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"152\" textLength=\"1256\" lengthAdjust=\"spacingAndGlyphs\">Grupo Coomeva</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.8,
+"a1": 3.4,
+"y0": 11.4,
+"y1": 13.6,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 220\"><rect width=\"260\" height=\"220\" fill=\"#42484d\"/><g fill=\"#e4e6e7\"><path d=\"M10 210 Q62 88 152 8 L166 42 Q90 104 10 210Z\"/><path d=\"M152 8 Q206 52 250 140 L216 128 Q190 78 158 46Z\"/><path d=\"M56 210 Q96 132 160 76 L170 108 Q118 146 56 210Z\"/><path d=\"M160 76 Q196 102 218 146 L188 140 Q178 120 164 108Z\"/></g></svg>"
+}
+]
+}

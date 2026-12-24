@@ -1,0 +1,33 @@
+{
+"ancho": 10.1,
+"fondo": 31.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-2906.91,
+-1310.31
+],
+"derecha": [
+-0.749,
+0.66257
+],
+"fondo": [
+0.66257,
+0.749
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 10.05,
+"y0": 5.45,
+"y1": 6.5,
+"p": -0.29,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 105\"><rect width=\"1000\" height=\"105\" fill=\"#e3a11f\"/><text x=\"262\" y=\"91\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"74\" textLength=\"486\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#20242c\">ENERGITECA</text><path d=\"M348 92 C378 48 440 14 500 14 C536 14 562 21 584 33 C556 25 530 21 500 22 C446 24 394 52 348 92 Z\" fill=\"#3d5f9c\" stroke=\"#e3a11f\" stroke-width=\"1.5\"/><path d=\"M542 4 L546 14 L558 17 L546 21 L542 32 L538 21 L526 17 L538 14 Z\" fill=\"#d3222a\"/></svg>"
+}
+]
+}

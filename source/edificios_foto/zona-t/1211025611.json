@@ -1,0 +1,58 @@
+{
+"ancho": 10.3,
+"fondo": 13.9,
+"pisos": 3,
+"marco": {
+"origen": [
+270.23,
+1466.64
+],
+"derecha": [
+0.07498,
+-0.99719
+],
+"fondo": [
+-0.99719,
+-0.07498
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 3.5,
+"y0": 3.12,
+"y1": 4.08,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 96\"><g font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" stroke-linejoin=\"round\"><g fill=\"#5a3524\" stroke=\"#5a3524\" stroke-width=\"2\" transform=\"translate(1.5 2)\"><text x=\"34\" y=\"68\" font-size=\"50\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">hop</text><text x=\"150\" y=\"74\" font-size=\"50\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">rendy</text></g><g fill=\"#d08a63\" stroke=\"#d08a63\" stroke-width=\"1.5\"><text x=\"34\" y=\"68\" font-size=\"50\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">hop</text><text x=\"150\" y=\"74\" font-size=\"50\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">rendy</text></g></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#5a3524\" transform=\"translate(1.5 2)\"><path stroke-width=\"8\" d=\"M33 14C27 5 13 11 14 23C15 36 33 41 31 56C29 70 11 72 6 60\"/><path stroke-width=\"8\" d=\"M112 18C126 10 144 20 166 11\"/><path stroke-width=\"9\" d=\"M139 17C137 36 137 54 134 75\"/></g><g stroke=\"#d08a63\"><path stroke-width=\"7\" d=\"M33 14C27 5 13 11 14 23C15 36 33 41 31 56C29 70 11 72 6 60\"/><path stroke-width=\"7\" d=\"M112 18C126 10 144 20 166 11\"/><path stroke-width=\"8\" d=\"M139 17C137 36 137 54 134 75\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 10.25,
+"y0": 3.18,
+"y1": 4.02,
+"p": -0.12,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 84\"><rect width=\"230\" height=\"84\" fill=\"#17181a\"/><path d=\"M14 5H216Q217 13 225 14V70Q217 71 216 79H14Q13 71 5 70V14Q13 13 14 5Z\" fill=\"none\" stroke=\"#d8d6cf\" stroke-width=\"1.6\"/><g fill=\"none\" stroke=\"#eeece5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"6\" d=\"M59 19C57 34 54 48 48 62\"/><path stroke-width=\"4.5\" d=\"M44 25C49 12 78 9 81 21C83 32 69 38 58 39C66 43 69 59 82 61\"/><path stroke-width=\"2.5\" d=\"M44 25C41 31 47 33 49 28M48 62C44 67 38 63 41 59\"/></g><text x=\"82\" y=\"52\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#eeece5\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ÚSTICO</text><text x=\"86\" y=\"67\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"9\" fill=\"#d8d6cf\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">BARBER &amp; CONCEPT SHOP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.78,
+"a1": 6.26,
+"y0": 2.15,
+"y1": 2.48,
+"p": 0.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 33\"><rect width=\"48\" height=\"33\" fill=\"#e6ebee\"/><circle cx=\"9\" cy=\"15\" r=\"5\" fill=\"#2a6fb0\"/><circle cx=\"9\" cy=\"15\" r=\"2.2\" fill=\"#8fc0e6\"/><text x=\"16\" y=\"17.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#2a6fb0\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\">INFORMES</text></svg>"
+}
+]
+}

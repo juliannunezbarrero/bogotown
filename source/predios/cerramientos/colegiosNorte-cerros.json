@@ -1,0 +1,119 @@
+{
+ "predio": "Gimnasio de Los Cerros",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 119: fotos de calle de feb-2025.",
+ "dentro": [
+  1711.1,
+  -3070.2
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     1585.9,
+     -2949.6
+    ],
+    [
+     1694.9,
+     -2945.8
+    ]
+   ],
+   "nombre": "Calle 119",
+   "color": "#a68e64",
+   "alto": 2.2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     1715.7,
+     -2945.0
+    ],
+    [
+     1757.8,
+     -2943.5
+    ],
+    [
+     1783.3,
+     -2939.5
+    ],
+    [
+     1798.0,
+     -2947.5
+    ]
+   ],
+   "nombre": "Calle 119, portería",
+   "color": "#3d4244",
+   "colorPoste": "#3d4244",
+   "alto": 2.6,
+   "zocalo": "#b89c72",
+   "altoZocalo": 1.1
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     1798.0,
+     -2947.5
+    ],
+    [
+     1796.8,
+     -2968.9
+    ],
+    [
+     1788.4,
+     -3045.1
+    ],
+    [
+     1777.1,
+     -3144.9
+    ],
+    [
+     1766.1,
+     -3149.6
+    ],
+    [
+     1756.5,
+     -3205.8
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     1585.9,
+     -2949.6
+    ],
+    [
+     1577.2,
+     -3074.5
+    ],
+    [
+     1603.8,
+     -3085.1
+    ],
+    [
+     1590.4,
+     -3169.7
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1722.5,
+   "z": -2944.7,
+   "ancho": 8,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#a35a40"
+  }
+ ]
+}

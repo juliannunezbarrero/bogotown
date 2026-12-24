@@ -1,0 +1,84 @@
+{
+"ancho": 10.0,
+"fondo": 11.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-1838.33,
+-3374.09
+],
+"derecha": [
+-0.33688,
+-0.94155
+],
+"fondo": [
+-0.94155,
+0.33688
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.58,
+"a1": 4.17,
+"y0": 2.7,
+"y1": 3.82,
+"p": -0.17,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 259 112\"><defs><linearGradient id=\"pg\" gradientUnits=\"userSpaceOnUse\" x1=\"12\" y1=\"0\" x2=\"212\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2450a8\"/><stop offset=\"0.3\" stop-color=\"#2b56b0\"/><stop offset=\"0.4\" stop-color=\"#3f9a6a\"/><stop offset=\"0.48\" stop-color=\"#f2cf1d\"/><stop offset=\"0.66\" stop-color=\"#f08a1e\"/><stop offset=\"0.85\" stop-color=\"#dc3a26\"/><stop offset=\"1\" stop-color=\"#c4262a\"/></linearGradient></defs><rect width=\"259\" height=\"112\" fill=\"#e9eaee\"/><rect x=\"1.5\" y=\"1.5\" width=\"256\" height=\"109\" fill=\"none\" stroke=\"#b9bcc4\" stroke-width=\"3\"/><g fill=\"url(#pg)\"><rect x=\"12\" y=\"20\" width=\"200\" height=\"9\"/><rect x=\"95\" y=\"20\" width=\"13\" height=\"51\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"url(#pg)\"><text x=\"12\" y=\"71\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">PIN</text><text x=\"111\" y=\"71\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">ULOR</text></g><text x=\"12\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#c62f28\" textLength=\"201\" lengthAdjust=\"spacingAndGlyphs\">EXPERIENCIA Y CALIDAD</text><rect x=\"226\" y=\"16\" width=\"20\" height=\"18\" rx=\"3\" fill=\"#2d6fc0\"/><path d=\"M231 25l4 4 7-8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"236\" cy=\"70\" r=\"10\" fill=\"#2450a8\"/><rect x=\"229\" y=\"68\" width=\"14\" height=\"4\" fill=\"#fff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.46,
+"a1": 9.8,
+"y0": 2.68,
+"y1": 4.08,
+"p": -0.29,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 434 140\"><rect width=\"434\" height=\"140\" fill=\"#17181b\"/><rect x=\"2.5\" y=\"2.5\" width=\"429\" height=\"135\" fill=\"none\" stroke=\"#c4252b\" stroke-width=\"5\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"14\" y=\"40\" font-family=\"Arial Narrow, Arial\" font-size=\"33\" fill=\"#f0d92c\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Mármoles &amp; Cocinas</text><text x=\"42\" y=\"58\" font-size=\"15\" fill=\"#55b848\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Mobiliario Arquitectónico</text><g font-size=\"14\" fill=\"#eee\"><text x=\"14\" y=\"78\">Bibliotecas</text><text x=\"14\" y=\"94\">Muebles de baño</text><text x=\"14\" y=\"110\">Cocinas integrales</text><text x=\"14\" y=\"126\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Centros de entretenimiento</text><g text-anchor=\"end\"><text x=\"237\" y=\"78\">Escritorios</text><text x=\"237\" y=\"94\">Puertas</text><text x=\"237\" y=\"110\">Mesones</text><text x=\"237\" y=\"126\">Closets</text></g></g><g font-size=\"16\" font-style=\"italic\" fill=\"#eee\" text-anchor=\"end\"><text x=\"423\" y=\"28\">Granitos</text><text x=\"423\" y=\"45\">Mármoles</text><text x=\"423\" y=\"62\">Sinterizados</text></g><path d=\"M240 48L280 13l14 12v-8h9v16l17 15-6 6-34-30-34 30z\" fill=\"#f0d92c\"/><path d=\"M252 53l28-24 28 24v33h-56z\" fill=\"#f0d92c\"/><path d=\"M259 57h17v29h-17zM283 57h18v12h-18zM283 73h18v13h-18z\" fill=\"#17181b\"/><path d=\"M292 57v12M283 63h18M267 57v29\" stroke=\"#f0d92c\" stroke-width=\"2\"/><text x=\"254\" y=\"122\" font-size=\"44\" fill=\"#f4f4f4\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">CSF</text><circle cx=\"336\" cy=\"114\" r=\"7\" fill=\"#3fbf55\"/><path d=\"M333 110q0 7 7 8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"346\" y=\"120\" font-size=\"15\" fill=\"#fff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">305 4258522</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 8.7,
+"y0": 2.36,
+"y1": 2.64,
+"p": 0.48,
+"reemplaza": [
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 28\"><rect width=\"210\" height=\"28\" fill=\"#17181b\"/><text x=\"8\" y=\"21\" font-family=\"Arial\" font-size=\"23\" fill=\"#e5cf35\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">Remodelaciones</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 4.6,
+"y0": 2.05,
+"y1": 2.4,
+"p": 2.26,
+"reemplaza": [
+24
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 35\"><defs><linearGradient id=\"pi\" gradientUnits=\"userSpaceOnUse\" x1=\"5\" y1=\"0\" x2=\"85\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2450a8\"/><stop offset=\"0.32\" stop-color=\"#2b56b0\"/><stop offset=\"0.48\" stop-color=\"#f2cf1d\"/><stop offset=\"0.68\" stop-color=\"#f08a1e\"/><stop offset=\"1\" stop-color=\"#c4262a\"/></linearGradient></defs><rect width=\"90\" height=\"35\" fill=\"#dadce0\"/><g fill=\"url(#pi)\"><rect x=\"5\" y=\"7\" width=\"80\" height=\"3.5\"/><rect x=\"38\" y=\"7\" width=\"5\" height=\"20\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\"><text x=\"5\" y=\"27\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">PIN</text><text x=\"44\" y=\"27\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">ULOR</text></g></g></svg>"
+}
+]
+}

@@ -1,0 +1,53 @@
+{
+"ancho": 8.9,
+"fondo": 24.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1517.11,
+-1257.46
+],
+"derecha": [
+-0.30015,
+-0.95389
+],
+"fondo": [
+-0.95389,
+0.30015
+]
+},
+"logos": [
+{
+"y0": 1.57,
+"y1": 1.97,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 40\"><rect width=\"28\" height=\"40\" fill=\"#e4e5e2\"/><rect x=\"0.5\" y=\"0.5\" width=\"27\" height=\"39\" fill=\"none\" stroke=\"#b4b6b3\" stroke-width=\"0.4\"/><circle cx=\"14\" cy=\"8.8\" r=\"6.6\" fill=\"#d3cbc0\" stroke=\"#b9a798\" stroke-width=\"1.1\"/><text x=\"14\" y=\"13\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"11.5\" text-anchor=\"middle\" fill=\"#1a1a1a\">P</text><text x=\"2\" y=\"22.3\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4.6\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1a1a1a\">PROHIBIDO</text><text x=\"2.6\" y=\"28.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4.6\" textLength=\"22.8\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1a1a1a\">PARQUEAR</text><rect x=\"1.2\" y=\"31\" width=\"25.6\" height=\"7.4\" fill=\"#1a1a1a\"/><text x=\"2.2\" y=\"36.4\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"4.8\" textLength=\"23.6\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0f0\">GARAJE EN USO</text></svg>",
+"perfil": [
+[
+5.9211,
+0.202
+],
+[
+6.1989,
+0.202
+]
+]
+},
+{
+"cara": "frente",
+"a0": 3.82,
+"a1": 4.06,
+"y0": 2.48,
+"y1": 2.58,
+"p": 0.32,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 10\"><rect width=\"24\" height=\"10\" fill=\"#17382c\"/><rect x=\"0.5\" y=\"0.5\" width=\"23\" height=\"9\" fill=\"none\" stroke=\"#0f241c\" stroke-width=\"0.5\"/><text x=\"1.8\" y=\"7.7\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"7.6\" textLength=\"20.4\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">104-75</text></svg>"
+}
+]
+}

@@ -1,0 +1,85 @@
+{
+"ancho": 18.5,
+"fondo": 37.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-2747.37,
+-6564.99
+],
+"derecha": [
+0.25664,
+0.96651
+],
+"fondo": [
+0.96651,
+-0.25664
+]
+},
+"logos": [
+{
+"y0": 4.5,
+"y1": 7.0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 250\"><rect width=\"820\" height=\"250\" fill=\"#1d1e21\"/><g stroke=\"#292a2e\" stroke-width=\"1.5\"><path d=\"M0 62H820M0 125H820M0 188H820\"/></g><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"13\" stroke-linejoin=\"miter\" stroke-miterlimit=\"6\"><path d=\"M170 125L134 57L97 125L138 202\"/><path d=\"M120 125L156 193L193 125L152 48\"/></g><text x=\"250\" y=\"165\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"112\" fill=\"#f4f4f2\" textLength=\"490\" lengthAdjust=\"spacingAndGlyphs\">RENAULT</text></svg>",
+"perfil": [
+[
+10.2328,
+0.2595
+],
+[
+18.3672,
+0.8405
+]
+]
+},
+{
+"cara": "izq",
+"a0": -0.5,
+"a1": 0.3,
+"y0": 3.0,
+"y1": 3.9,
+"p": 10.0,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 90\"><rect width=\"80\" height=\"90\" fill=\"#1d1e21\"/><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"7\" stroke-linejoin=\"miter\"><path d=\"M64 25H30L17 45L30 65H64\"/><path d=\"M31 45H60\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": -0.5,
+"a1": 0.3,
+"y0": 3.0,
+"y1": 3.9,
+"p": 10.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 90\"><rect width=\"80\" height=\"90\" fill=\"#1d1e21\"/><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"7\" stroke-linejoin=\"miter\"><path d=\"M64 25H30L17 45L30 65H64\"/><path d=\"M31 45H60\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 8.2,
+"y0": 4.3,
+"y1": 4.9,
+"p": 0.09,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 60\"><rect width=\"130\" height=\"60\" fill=\"#4a4d51\"/><rect x=\"6\" y=\"7\" width=\"3\" height=\"46\" fill=\"#f0f0f0\"/><text x=\"17\" y=\"26\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"22\" fill=\"#f0f0f0\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Recepción</text><text x=\"17\" y=\"51\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#f0f0f0\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Taller</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.72,
+"a1": 5.15,
+"y0": 4.25,
+"y1": 4.95,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 43 70\"><rect width=\"43\" height=\"70\" fill=\"#4a4d51\"/><path d=\"M12 19L26 9V62\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>"
+}
+]
+}

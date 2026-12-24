@@ -1,0 +1,70 @@
+{
+"ancho": 16.3,
+"fondo": 7.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-3535.4,
+-939.7
+],
+"derecha": [
+0.97939,
+-0.202
+],
+"fondo": [
+-0.202,
+-0.97939
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 5.0,
+"y0": 4.9,
+"y1": 5.56,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 66\"><rect width=\"405\" height=\"66\" fill=\"#eaa81f\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"60\"><text x=\"15\" y=\"56\" textLength=\"378\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8a6418\">PETROBRAS</text><text x=\"12\" y=\"54\" textLength=\"378\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#27408f\" stroke=\"#d9dce6\" stroke-width=\"1.2\">PETROBRAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.52,
+"a1": 5.28,
+"y0": 2.99,
+"y1": 3.19,
+"p": 0.67,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 20\"><rect width=\"76\" height=\"20\" fill=\"#dfe2dc\"/><rect x=\"3\" y=\"3\" width=\"17\" height=\"14\" fill=\"#0b8a48\"/><rect x=\"3\" y=\"14\" width=\"17\" height=\"3\" fill=\"#f5b81c\"/><text x=\"4.5\" y=\"12.8\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"11\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">BR</text><text x=\"23\" y=\"13.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"9.5\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#15804a\">PETROBRAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.22,
+"a1": 11.98,
+"y0": 2.99,
+"y1": 3.19,
+"p": 0.67,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 20\"><rect width=\"76\" height=\"20\" fill=\"#dfe2dc\"/><rect x=\"3\" y=\"3\" width=\"17\" height=\"14\" fill=\"#0b8a48\"/><rect x=\"3\" y=\"14\" width=\"17\" height=\"3\" fill=\"#f5b81c\"/><text x=\"4.5\" y=\"12.8\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"11\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">BR</text><text x=\"23\" y=\"13.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"9.5\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#15804a\">PETROBRAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.52,
+"a1": 5.28,
+"y0": 0.8,
+"y1": 2.6,
+"p": 0.67,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 180\"><rect width=\"76\" height=\"180\" fill=\"#15804a\"/><path d=\"M0 134Q38 118 76 130V180H0Z\" fill=\"#27a35c\"/><circle cx=\"38\" cy=\"42\" r=\"24\" fill=\"none\" stroke=\"#a9d64b\" stroke-width=\"5\"/><path d=\"M26 42L35 51L51 32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"5\" y=\"92\" font-size=\"11\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">COMBUSTIBLE</text><text x=\"5\" y=\"107\" font-size=\"13\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">VERIFICADO</text></g><rect x=\"12\" y=\"114\" width=\"52\" height=\"2\" fill=\"#a9d64b\"/><g fill=\"#d9efdf\"><rect x=\"12\" y=\"146\" width=\"52\" height=\"2\"/><rect x=\"16\" y=\"152\" width=\"44\" height=\"2\"/><rect x=\"20\" y=\"158\" width=\"36\" height=\"2\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 12.1,
+"fondo": 21.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-889.3,
+-393.1
+],
+"derecha": [
+-0.3034,
+-0.95286
+],
+"fondo": [
+-0.95286,
+0.3034
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 3.1,
+"y0": 5.1,
+"y1": 6.84,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 174\"><path d=\"M100 48 A58 62 0 1 0 100 137 L82 113 A30 34 0 1 1 82 72 Z\" fill=\"#55752a\" transform=\"translate(4,3)\"/><path d=\"M100 48 A58 62 0 1 0 100 137 L82 113 A30 34 0 1 1 82 72 Z\" fill=\"#86ad3c\"/><path d=\"M156 10 L176 4 L176 136 L188 136 L188 164 L156 172 Z\" fill=\"#d9962f\"/><path d=\"M116 10 L160 10 L160 142 L174 142 L174 172 L96 172 L96 142 L112 142 L112 56 L92 56 L92 34 Q110 30 116 10 Z\" fill=\"#2c4fae\"/><path d=\"M160 10 L176 4 L132 4 L116 10 Z\" fill=\"#e8ab45\"/><path d=\"M160 142 L174 142 L188 136 L176 136 Z\" fill=\"#b87a22\"/><text transform=\"translate(149,140) rotate(-90)\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">CURADORA</text><text transform=\"translate(174,134) rotate(-90)\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"16\" fill=\"#6b4a1c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">URBANA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 8.7,
+"y0": 5.36,
+"y1": 6.5,
+"p": -0.03,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 114\"><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"50\"><text x=\"5\" y=\"52\" fill=\"#8d9093\" textLength=\"502\" lengthAdjust=\"spacingAndGlyphs\">CURADURÍA URBANA 1</text><text x=\"2\" y=\"50\" fill=\"#34373a\" stroke=\"#34373a\" stroke-width=\"1.2\" textLength=\"502\" lengthAdjust=\"spacingAndGlyphs\">CURADURÍA URBANA 1</text></g><g font-family=\"Verdana\" font-weight=\"bold\" font-size=\"37\"><text x=\"11\" y=\"102\" fill=\"#34373a\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">www.</text><text x=\"119\" y=\"102\" fill=\"#7fa03a\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">curaduría</text><text x=\"302\" y=\"102\" fill=\"#2c4fae\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">1</text><text x=\"323\" y=\"102\" fill=\"#34373a\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">.com.co</text></g></svg>"
+}
+]
+}

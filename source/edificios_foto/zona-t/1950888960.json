@@ -1,0 +1,33 @@
+{
+"ancho": 10.0,
+"fondo": 16.0,
+"pisos": 2,
+"marco": {
+"origen": [
+334.9,
+1338.2
+],
+"derecha": [
+0.10075,
+-0.99491
+],
+"fondo": [
+-0.99491,
+-0.10075
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 9.2,
+"y0": 1.95,
+"y1": 2.55,
+"p": 0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 60\"><rect width=\"120\" height=\"60\" fill=\"#1d3f8c\"/><rect x=\"5\" y=\"16\" width=\"41\" height=\"34\" fill=\"#ffffff\"/><path d=\"M9 24H28V40H9Z\" fill=\"#1d3f8c\"/><path d=\"M30 29H37L42 35V40H30Z\" fill=\"#1d3f8c\"/><path d=\"M32 31H36L39 35H32Z\" fill=\"#ffffff\"/><circle cx=\"15\" cy=\"41\" r=\"3.6\" fill=\"#1d3f8c\" stroke=\"#ffffff\" stroke-width=\"1.2\"/><circle cx=\"36\" cy=\"41\" r=\"3.6\" fill=\"#1d3f8c\" stroke=\"#ffffff\" stroke-width=\"1.2\"/><g fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" text-anchor=\"middle\"><text x=\"83\" y=\"19\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">ZONA</text><text x=\"83\" y=\"36\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">DE CARGA Y</text><text x=\"83\" y=\"53\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">DESCARGA</text></g></svg>"
+}
+]
+}

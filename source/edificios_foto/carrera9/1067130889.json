@@ -1,0 +1,47 @@
+{
+"ancho": 14.0,
+"fondo": 18.5,
+"pisos": 1,
+"marco": {
+"origen": [
+557.3,
+-3779.5
+],
+"derecha": [
+0.43414,
+0.90084
+],
+"fondo": [
+0.90084,
+-0.43414
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.95,
+"y0": 3.6,
+"y1": 5.6,
+"p": -0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\"><path d=\"M97 6H282V88L180 141L78 88V25Z\" fill=\"#1b1c20\" stroke=\"#d3d6d9\" stroke-width=\"7\" stroke-linejoin=\"miter\"/><path fill-rule=\"evenodd\" d=\"M91 82V37L107 20H176V125L157 115V84H111V92ZM111 40V67H157V37H114Z\" fill=\"#d3d6d9\"/><path d=\"M184 125V20H205L250 68V20H270V82L252 92L203 42V115Z\" fill=\"#d9552b\"/><text x=\"4\" y=\"188\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"34\" font-weight=\"bold\" fill=\"#c9cccf\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">AUTO NEGOCIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 12.4,
+"y0": 2.86,
+"y1": 3.3,
+"p": -0.07,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 44\"><rect width=\"410\" height=\"44\" fill=\"#15181a\"/><g transform=\"translate(-19 1) scale(0.29)\"><path d=\"M97 6H282V88L180 141L78 88V25Z\" fill=\"#15181a\" stroke=\"#8f9496\" stroke-width=\"6\"/><path fill-rule=\"evenodd\" d=\"M91 82V37L107 20H176V125L157 115V84H111V92ZM111 40V67H157V37H114Z\" fill=\"#b9bdbf\"/><path d=\"M184 125V20H205L250 68V20H270V82L252 92L203 42V115Z\" fill=\"#d9552b\"/></g><text x=\"88\" y=\"33\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" font-weight=\"bold\" fill=\"#b9bdbf\" textLength=\"316\" lengthAdjust=\"spacingAndGlyphs\">AUTO NEGOCIOS</text></svg>"
+}
+]
+}

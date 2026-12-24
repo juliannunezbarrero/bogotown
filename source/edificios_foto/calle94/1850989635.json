@@ -1,0 +1,57 @@
+{
+"ancho": 35.8,
+"fondo": 27.3,
+"pisos": 6,
+"marco": {
+"origen": [
+403.7,
+-350.62
+],
+"derecha": [
+1.0,
+0.0028
+],
+"fondo": [
+0.0028,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 12.9,
+"y0": 2.22,
+"y1": 2.64,
+"p": 0.36,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 42\"><rect width=\"160\" height=\"42\" fill=\"#151516\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4.6\"><path d=\"M35 10.500A9 9 0 1 0 35 23.500\"/><path d=\"M40 17H53\"/><path d=\"M74 10.500A9 9 0 1 0 74 23.500\"/><path d=\"M82 7V26H92\"/><path d=\"M99 13V26\"/><path d=\"M121 10.500A9 9 0 1 0 121 23.500\"/><circle cx=\"136\" cy=\"17\" r=\"9\"/></g><circle cx=\"99\" cy=\"8\" r=\"2.600\" fill=\"#ffffff\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"6\" fill=\"#d8d8d8\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">CONCEPT STORE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.2,
+"a1": 23.0,
+"y0": 2.25,
+"y1": 2.67,
+"p": 0.38,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 42\"><rect width=\"180\" height=\"42\" fill=\"#7fae9b\"/><text x=\"22\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#1e2c28\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">BOHONY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.9,
+"a1": 35.0,
+"y0": 2.26,
+"y1": 2.66,
+"p": 0.36,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 40\"><rect width=\"210\" height=\"40\" fill=\"#141415\"/><text x=\"20\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f2f2\" textLength=\"170\" lengthAdjust=\"spacing\">BERNINI</text></svg>"
+}
+]
+}

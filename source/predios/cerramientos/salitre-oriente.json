@@ -1,0 +1,52 @@
+{
+ "predio": "Conjunto de la Calle 24A con Carrera 57",
+ "fuente": "Lindero de OpenStreetMap (ODbL) 641368389; reja negra y seto bajo en fotos de calle de la Calle 24A (ago-2025) y La Esperanza (mar-2025)",
+ "dentro": [
+  -2900,
+  5830
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#1b1f20",
+   "zocalo": "#8f958f",
+   "altoZocalo": 0.3,
+   "seto": {
+    "alto": 1.1,
+    "fondo": 0.5
+   },
+   "puntos": [
+    [
+     -2839.4,
+     5812.7
+    ],
+    [
+     -2886.5,
+     5891.5
+    ],
+    [
+     -2964.5,
+     5849.9
+    ],
+    [
+     -2916.6,
+     5769.3
+    ],
+    [
+     -2839.4,
+     5812.7
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Calle 24A",
+   "x": -2859.6,
+   "z": 5801.3,
+   "ancho": 8,
+   "tipo": "talanquera"
+  }
+ ]
+}

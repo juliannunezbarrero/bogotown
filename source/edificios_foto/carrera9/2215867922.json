@@ -1,0 +1,41 @@
+{
+"ancho": 17.9,
+"fondo": 7.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-1911.6491,
+-8945.1404
+],
+"derecha": [
+0.42678,
+0.90436
+],
+"fondo": [
+0.795837,
+-0.375566
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 1.0,
+"y0": 3.2,
+"y1": 3.55,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 35\"><rect width=\"75\" height=\"35\" fill=\"#2f7f6c\"/><rect x=\"2\" y=\"2\" width=\"71\" height=\"31\" fill=\"none\" stroke=\"#d5e5de\" stroke-width=\"1.2\"/><rect x=\"9\" y=\"8\" width=\"42\" height=\"4\" fill=\"#d5e5de\"/><rect x=\"9\" y=\"17\" width=\"57\" height=\"8\" fill=\"#e4eee9\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 3.35,
+"y0": 1.9,
+"y1": 2.35,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><circle cx=\"22.5\" cy=\"22.5\" r=\"22\" fill=\"#b3202a\"/><circle cx=\"22.5\" cy=\"22.5\" r=\"19.5\" fill=\"none\" stroke=\"#d9656a\" stroke-width=\"1\"/><path d=\"M8 24 C14 17 19 28 25 21 S33 19 37 22\" fill=\"none\" stroke=\"#f0dcda\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

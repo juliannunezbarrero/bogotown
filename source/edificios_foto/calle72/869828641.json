@@ -1,0 +1,60 @@
+{
+"ancho": 9.4,
+"fondo": 27.8,
+"pisos": 5,
+"marco": {
+"origen": [
+670.1,
+2330.7
+],
+"derecha": [
+-0.99206,
+-0.12575
+],
+"fondo": [
+-0.12575,
+0.99206
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 5.5,
+"y0": 3.03,
+"y1": 3.79,
+"p": -0.41,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 76\"><rect width=\"440\" height=\"76\" fill=\"#3b2a26\"/><g fill=\"none\" stroke=\"#d9532c\" stroke-linecap=\"round\"><path d=\"M14 27C28 8 58 6 76 20\" stroke-width=\"8\"/><path d=\"M15 41C28 21 60 17 82 32\" stroke-width=\"8\"/><path d=\"M24 52C36 33 62 30 84 44\" stroke-width=\"7\"/><path d=\"M38 61C46 46 64 42 80 54\" stroke-width=\"6\"/><path d=\"M54 66C58 58 66 56 73 61\" stroke-width=\"5\"/></g><path d=\"M20 24C32 12 54 10 70 18M22 37C34 23 58 21 76 31\" fill=\"none\" stroke=\"#f08a4b\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"#f4eee4\" font-family=\"Georgia,serif\" font-weight=\"bold\"><text x=\"102\" y=\"43\" font-size=\"44\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">H</text><text x=\"135\" y=\"43\" font-size=\"35\" textLength=\"173\" lengthAdjust=\"spacingAndGlyphs\">ORNITOS</text></g><circle cx=\"313\" cy=\"17\" r=\"2.5\" fill=\"none\" stroke=\"#f4eee4\" stroke-width=\"1\"/><path d=\"M104 59H126M288 59H310\" stroke=\"#d9a468\" stroke-width=\"1.5\"/><text x=\"132\" y=\"65\" font-family=\"Georgia,serif\" font-style=\"italic\" font-size=\"17\" fill=\"#d9a468\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Panadería · Pastelería</text><text x=\"336\" y=\"46\" font-family=\"Brush Script MT,cursive\" font-style=\"italic\" font-size=\"25\" fill=\"#d9a468\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Desde</text><path d=\"M336 54C360 49 392 49 424 52\" fill=\"none\" stroke=\"#d9a468\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 7.8,
+"a1": 12.1,
+"y0": 2.97,
+"y1": 3.75,
+"p": 7.66,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 78\"><rect width=\"430\" height=\"78\" fill=\"#3b2a26\"/><g fill=\"none\" stroke=\"#d9532c\" stroke-linecap=\"round\"><path d=\"M14 28C28 9 58 7 76 21\" stroke-width=\"8\"/><path d=\"M15 42C28 22 60 18 82 33\" stroke-width=\"8\"/><path d=\"M24 53C36 34 62 31 84 45\" stroke-width=\"7\"/><path d=\"M38 62C46 47 64 43 80 55\" stroke-width=\"6\"/><path d=\"M54 67C58 59 66 57 73 62\" stroke-width=\"5\"/></g><path d=\"M20 25C32 13 54 11 70 19M22 38C34 24 58 22 76 32\" fill=\"none\" stroke=\"#f08a4b\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"#f4eee4\" font-family=\"Georgia,serif\" font-weight=\"bold\"><text x=\"104\" y=\"45\" font-size=\"46\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">H</text><text x=\"139\" y=\"45\" font-size=\"37\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">ORNITOS</text></g><circle cx=\"330\" cy=\"18\" r=\"2.5\" fill=\"none\" stroke=\"#f4eee4\" stroke-width=\"1\"/><path d=\"M106 61H130M302 61H326\" stroke=\"#d9a468\" stroke-width=\"1.5\"/><text x=\"136\" y=\"67\" font-family=\"Georgia,serif\" font-style=\"italic\" font-size=\"17\" fill=\"#d9a468\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Panadería · Pastelería</text><text x=\"346\" y=\"47\" font-family=\"Brush Script MT,cursive\" font-style=\"italic\" font-size=\"25\" fill=\"#d9a468\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Desde</text><path d=\"M346 55C368 50 394 50 418 53\" fill=\"none\" stroke=\"#d9a468\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.65,
+"a1": 7.7,
+"y0": 2.15,
+"y1": 2.75,
+"p": 2.09,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 60\"><g fill=\"#231a17\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"17\"><text x=\"2\" y=\"16\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Por más</text><text x=\"2\" y=\"35\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">familias en</text><text x=\"2\" y=\"54\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">la mesa</text></g></svg>"
+}
+]
+}

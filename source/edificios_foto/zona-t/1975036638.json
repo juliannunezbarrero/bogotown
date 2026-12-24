@@ -1,0 +1,56 @@
+{
+"ancho": 9.5,
+"fondo": 11.1,
+"pisos": 5,
+"marco": {
+"origen": [
+372.41,
+1315.89
+],
+"derecha": [
+-0.99737,
+-0.07254
+],
+"fondo": [
+-0.07254,
+0.99737
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 1.9,
+"y0": 2.9,
+"y1": 3.6,
+"p": 1.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 70\"><rect width=\"170\" height=\"70\" fill=\"#1d1e21\"/><text x=\"8\" y=\"37\" font-family=\"Georgia, serif\" font-size=\"29\" fill=\"#c9c7c0\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">CASA ZIRIO</text><text x=\"46\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#a9a7a0\" textLength=\"78\" lengthAdjust=\"spacing\">GALERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.45,
+"a1": 2.95,
+"y0": 1.65,
+"y1": 2.15,
+"p": 1.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\"><rect width=\"50\" height=\"50\" fill=\"#121315\"/><path d=\"M31 11 A9.5 9.5 0 1 0 31 25\" fill=\"none\" stroke=\"#f0f0ec\" stroke-width=\"4.5\"/><path d=\"M25 14 Q31 18 25 22 Q21 18 25 14Z\" fill=\"#f0f0ec\"/><text x=\"9\" y=\"42\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#f0f0ec\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">CAFE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 9.1,
+"y0": 0.5,
+"y1": 2.9,
+"p": 1.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 240\"><g fill=\"none\"><ellipse cx=\"105\" cy=\"120\" rx=\"96\" ry=\"111\" stroke=\"#d98aa6\" stroke-width=\"16\"/><ellipse cx=\"105\" cy=\"120\" rx=\"86\" ry=\"101\" stroke=\"#c2417c\" stroke-width=\"14\"/><ellipse cx=\"105\" cy=\"120\" rx=\"76\" ry=\"91\" stroke=\"#a82a63\" stroke-width=\"10\"/><ellipse cx=\"105\" cy=\"120\" rx=\"91\" ry=\"106\" stroke=\"#e56a9b\" stroke-width=\"3\"/><ellipse cx=\"105\" cy=\"120\" rx=\"81\" ry=\"96\" stroke=\"#e88db0\" stroke-width=\"2\"/><ellipse cx=\"105\" cy=\"120\" rx=\"71\" ry=\"86\" stroke=\"#6d1c42\" stroke-width=\"3\"/></g></svg>"
+}
+]
+}

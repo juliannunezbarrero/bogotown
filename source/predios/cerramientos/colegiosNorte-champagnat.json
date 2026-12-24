@@ -1,0 +1,108 @@
+{
+ "predio": "Colegio Champagnat",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carreras 17 y 18: fotos de calle de feb-2025; esquina de la Calle 39B: mar-2020.",
+ "dentro": [
+  581.3,
+  5632.0
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     568.6,
+     5672.7
+    ],
+    [
+     577.8,
+     5693.4
+    ],
+    [
+     630.3,
+     5675.6
+    ],
+    [
+     612.5,
+     5621.0
+    ],
+    [
+     610.6,
+     5614.1
+    ]
+   ],
+   "nombre": "Calle 39B y Carrera 17",
+   "color": "#1d2022",
+   "alto": 2.6,
+   "zocalo": "#9a5340",
+   "altoZocalo": 0.45,
+   "columnas": {
+    "cada": 5,
+    "ancho": 0.5,
+    "color": "#bdb6a4",
+    "material": "cement"
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     610.6,
+     5614.1
+    ],
+    [
+     604.7,
+     5593.0
+    ],
+    [
+     562.7,
+     5581.4
+    ],
+    [
+     561.9,
+     5584.2
+    ]
+   ],
+   "nombre": "Carrera 17 norte",
+   "color": "#c9c3b2",
+   "alto": 3,
+   "ligero": true
+  },
+  {
+   "tipo": "lamina-obra",
+   "puntos": [
+    [
+     554.0,
+     5624.1
+    ],
+    [
+     559.3,
+     5642.2
+    ]
+   ],
+   "nombre": "Carrera 18",
+   "color": "#2f7a55",
+   "alto": 2.8,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": 607.5,
+   "z": 5603.0,
+   "ancho": 4,
+   "color": "#2f7a55",
+   "hojas": "batientes",
+   "relleno": "lamina"
+  },
+  {
+   "x": 616.4,
+   "z": 5633.3,
+   "ancho": 3,
+   "abierta": false,
+   "color": "#1d2022",
+   "hojas": "batientes",
+   "pilares": false
+  }
+ ]
+}

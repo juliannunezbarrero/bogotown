@@ -1,0 +1,70 @@
+{
+"ancho": 9.0,
+"fondo": 14.7,
+"pisos": 2,
+"marco": {
+"origen": [
+256.58,
+1310.4
+],
+"derecha": [
+-0.09677,
+0.99531
+],
+"fondo": [
+0.99531,
+0.09677
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 4.0,
+"y0": 6.07,
+"y1": 6.97,
+"p": -0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 90\"><rect width=\"380\" height=\"90\" fill=\"#29235c\"/><rect y=\"6\" width=\"380\" height=\"2\" fill=\"#ea6a45\"/><rect y=\"11\" width=\"380\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"77.4\" width=\"380\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"82\" width=\"380\" height=\"2\" fill=\"#ea6a45\"/><text x=\"36\" y=\"58\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"37\" fill=\"#ea6a45\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Ortopédicos</text><text x=\"254\" y=\"58\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"37\" fill=\"#f2dc6a\" stroke=\"#f2dc6a\" stroke-width=\"0.8\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">W&amp;W</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 8.6,
+"y0": 6.07,
+"y1": 6.97,
+"p": -0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 90\"><rect width=\"370\" height=\"90\" fill=\"#29235c\"/><rect y=\"6\" width=\"370\" height=\"2\" fill=\"#ea6a45\"/><rect y=\"11\" width=\"370\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"77.4\" width=\"370\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"82\" width=\"370\" height=\"2\" fill=\"#ea6a45\"/><text x=\"185\" y=\"57\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"35\" fill=\"#f2dc6a\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">Equipos Ortopédicos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 4.0,
+"y0": 2.98,
+"y1": 3.88,
+"p": -0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 90\"><rect width=\"380\" height=\"90\" fill=\"#29235c\"/><rect y=\"6\" width=\"380\" height=\"2\" fill=\"#ea6a45\"/><rect y=\"11\" width=\"380\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"77.4\" width=\"380\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"82\" width=\"380\" height=\"2\" fill=\"#ea6a45\"/><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"34\" fill=\"#f2dc6a\" stroke=\"#f2dc6a\" stroke-width=\"0.6\"><text x=\"14\" y=\"57\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Williamson</text><text x=\"179\" y=\"57\" fill=\"#ea6a45\" stroke=\"#ea6a45\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">&amp;</text><text x=\"210\" y=\"57\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Williamson</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 8.6,
+"y0": 2.98,
+"y1": 3.88,
+"p": -0.1,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 90\"><rect width=\"370\" height=\"90\" fill=\"#29235c\"/><rect y=\"6\" width=\"370\" height=\"2\" fill=\"#ea6a45\"/><rect y=\"11\" width=\"370\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"77.4\" width=\"370\" height=\"1.6\" fill=\"#f2dc6a\"/><rect y=\"82\" width=\"370\" height=\"2\" fill=\"#ea6a45\"/><text x=\"185\" y=\"58\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" fill=\"#ea6a45\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">Venta y Alquiler</text></svg>"
+}
+]
+}

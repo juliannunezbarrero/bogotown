@@ -1,0 +1,45 @@
+{
+"ancho": 9.6,
+"fondo": 22.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-3677.4,
+-907.22
+],
+"derecha": [
+-0.99965,
+-0.02642
+],
+"fondo": [
+-0.02642,
+0.99965
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": -1.34,
+"a1": 1.4,
+"y0": 3.63,
+"y1": 4.67,
+"p": 0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 104\"><rect width=\"274\" height=\"104\" fill=\"#20201c\"/><rect x=\"2\" y=\"2\" width=\"270\" height=\"100\" fill=\"none\" stroke=\"#0f0f0d\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#8d8768\"><rect x=\"10\" y=\"10\" width=\"254\" height=\"84\" stroke-width=\"8\" stroke-dasharray=\"5 4\"/><rect x=\"10\" y=\"10\" width=\"254\" height=\"84\" stroke=\"#20201c\" stroke-width=\"2\"/><rect x=\"17\" y=\"17\" width=\"240\" height=\"70\" stroke-width=\"1.5\"/></g><rect x=\"18\" y=\"18\" width=\"238\" height=\"68\" fill=\"#191916\"/><text x=\"137\" y=\"69\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"47\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0dc28\" stroke=\"#f0dc28\" stroke-width=\"1.2\">AUTOLAVADO</text></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.34,
+"a1": 1.4,
+"y0": 3.63,
+"y1": 4.67,
+"p": 0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 104\"><rect width=\"274\" height=\"104\" fill=\"#20201c\"/><rect x=\"2\" y=\"2\" width=\"270\" height=\"100\" fill=\"none\" stroke=\"#0f0f0d\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#8d8768\"><rect x=\"10\" y=\"10\" width=\"254\" height=\"84\" stroke-width=\"8\" stroke-dasharray=\"5 4\"/><rect x=\"10\" y=\"10\" width=\"254\" height=\"84\" stroke=\"#20201c\" stroke-width=\"2\"/><rect x=\"17\" y=\"17\" width=\"240\" height=\"70\" stroke-width=\"1.5\"/></g><rect x=\"18\" y=\"18\" width=\"238\" height=\"68\" fill=\"#191916\"/><text x=\"137\" y=\"69\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"47\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0dc28\" stroke=\"#f0dc28\" stroke-width=\"1.2\">AUTOLAVADO</text></svg>"
+}
+]
+}

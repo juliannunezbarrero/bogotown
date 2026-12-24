@@ -1,0 +1,147 @@
+{
+"ancho": 37.1,
+"fondo": 14.0,
+"pisos": 4,
+"marco": {
+"origen": [
+107.8,
+54.17
+],
+"derecha": [
+-0.01626,
+0.99987
+],
+"fondo": [
+0.99987,
+0.01626
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 9.85,
+"y0": 3.22,
+"y1": 3.72,
+"p": 0.78,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 50\"><rect width=\"335\" height=\"50\" fill=\"#e8c92f\"/><rect x=\"1\" y=\"1\" width=\"333\" height=\"48\" fill=\"none\" stroke=\"#8d7a1c\" stroke-width=\"1.5\"/><path d=\"M5 8L36 4L40 15L9 21Z\" fill=\"#2c3a2a\"/><text x=\"9\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"10\" fill=\"#f3dc4a\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-7 22 14)\">DEPÓSITO</text><text x=\"45\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#b3261c\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text><text x=\"198\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#2b2a1c\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS CERRAJERIA</text><text x=\"10\" y=\"44\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#2b2a1c\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Tels: 694 43 92 - 266 02 46</text><text x=\"198\" y=\"42\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#2b2a1c\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICIDAD PLOMERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.35,
+"a1": 13.55,
+"y0": 1.4,
+"y1": 3.58,
+"p": 0.78,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 218\"><rect width=\"320\" height=\"218\" fill=\"#8f8262\"/><path d=\"M0 10H320M0 22H320M0 34H320M0 46H320M0 58H320M0 70H320M0 82H320M0 94H320M0 106H320M0 118H320M0 130H320M0 142H320M0 154H320M0 166H320M0 178H320M0 190H320M0 202H320M0 214H320\" stroke=\"#746849\" stroke-width=\"2\"/><path d=\"M150 48L190 40L172 56L232 44L205 60L246 54\" fill=\"none\" stroke=\"#a03a34\" stroke-width=\"3\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#e9e9e4\" stroke=\"#e9e9e4\" stroke-width=\".6\"><text x=\"12\" y=\"36\" font-size=\"35\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-1 160 30)\">NOS TRASLADAMOS</text><text x=\"128\" y=\"78\" font-size=\"35\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">AL</text><text x=\"48\" y=\"124\" font-size=\"40\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(1 160 115)\">CENTRO 93</text><text x=\"40\" y=\"168\" font-size=\"37\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">LOCAL EXTERIOR</text><text x=\"52\" y=\"209\" font-size=\"34\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\" opacity=\".85\">JUNTO A TOSTAO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.4,
+"a1": 22.1,
+"y0": 3.05,
+"y1": 3.5,
+"p": 0.79,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 45\"><rect width=\"270\" height=\"45\" fill=\"#3c4245\"/><text x=\"14\" y=\"32\" font-family=\"Arial\" font-size=\"27\" fill=\"#c99a35\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"136\" y=\"32\" font-family=\"Arial\" font-size=\"27\" fill=\"#c99a35\" textLength=\"120\" lengthAdjust=\"spacing\">CARMEL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.9,
+"a1": 22.0,
+"y0": 2.3,
+"y1": 2.7,
+"p": 0.8,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 40\"><rect width=\"110\" height=\"40\" fill=\"#5c6c70\"/><text x=\"5\" y=\"33\" font-family=\"Arial\" font-weight=\"700\" font-size=\"37\" fill=\"#e0a92e\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">92-36</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.4,
+"a1": 36.4,
+"y0": 1.2,
+"y1": 3.45,
+"p": 0.81,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 225\"><rect width=\"700\" height=\"225\" fill=\"#2a3033\"/><path d=\"M172 0V225M345 0V225M520 0V225\" stroke=\"#465054\" stroke-width=\"3\"/><path d=\"M12 78Q55 48 92 75Q130 52 162 76Q205 50 235 74Q270 55 302 80L296 162Q255 182 220 164Q175 185 140 166Q90 184 55 166L12 168Z\" fill=\"#596164\" stroke=\"#d5dadb\" stroke-width=\"4\"/><text x=\"22\" y=\"154\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"88\" fill=\"#c9ced0\" stroke=\"#171b1d\" stroke-width=\"4\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">DOPOE</text><path d=\"M318 76Q330 24 370 38Q400 0 426 34Q460 38 454 88Q438 122 390 142Q330 122 318 76Z\" fill=\"#b8323c\" stroke=\"#161a1c\" stroke-width=\"5\"/><path d=\"M338 78Q366 50 388 78Q414 54 438 78Q420 108 390 124Q352 108 338 78Z\" fill=\"#d9656a\"/><path d=\"M320 142Q352 116 388 145Q430 116 478 138L470 188Q400 212 326 188Z\" fill=\"#aeb5b7\" stroke=\"#eef0f0\" stroke-width=\"4\"/><path d=\"M345 174Q360 138 378 172Q400 138 418 172Q438 142 454 172\" fill=\"none\" stroke=\"#202527\" stroke-width=\"6\"/><text x=\"474\" y=\"150\" font-family=\"Impact, Arial Black\" font-size=\"112\" fill=\"#5a6265\" stroke=\"#e2e6e6\" stroke-width=\"5\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-3 580 110)\">LADY</text><text x=\"232\" y=\"38\" font-family=\"Brush Script MT\" font-size=\"36\" fill=\"#e2e6e6\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Kear</text><text x=\"238\" y=\"212\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#d0476a\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">KEAR</text><path d=\"M20 205L30 178L42 204L55 180L66 206L80 184M16 194H84\" fill=\"none\" stroke=\"#8ba4d6\" stroke-width=\"5\"/><path d=\"M176 184H212L194 214Z\" fill=\"#d0476a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.0,
+"a1": 35.3,
+"y0": 4.65,
+"y1": 5.25,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 60\"><rect width=\"230\" height=\"60\" fill=\"#e3cf2c\"/><path d=\"M115 0V60\" stroke=\"#b9a820\" stroke-width=\"2\"/><text x=\"10\" y=\"30\" font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#6b611c\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><path d=\"M14 41H104M126 41H216M14 50H96M126 50H206\" stroke=\"#8a7d22\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.4,
+"a1": 12.2,
+"y0": 3.93,
+"y1": 4.2,
+"p": -0.37,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 27\"><rect width=\"80\" height=\"27\" fill=\"#202326\"/><rect x=\"1.5\" y=\"1.5\" width=\"77\" height=\"24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"5\" y=\"18.5\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">CRA 15 # 92-40</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.3,
+"a1": 36.3,
+"y0": 3.9,
+"y1": 4.22,
+"p": -0.37,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 32\"><rect width=\"100\" height=\"32\" fill=\"#22392f\"/><rect x=\"1.5\" y=\"1.5\" width=\"97\" height=\"29\" fill=\"none\" stroke=\"#dfe6e2\" stroke-width=\"1\"/><path d=\"M10 8H88\" stroke=\"#c9d3cd\" stroke-width=\"3\" stroke-dasharray=\"7 2\"/><text x=\"8\" y=\"25\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#fff\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Carrera 15</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.0,
+"a1": 0.8,
+"y0": 3.9,
+"y1": 4.22,
+"p": 36.87,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 32\"><rect width=\"80\" height=\"32\" fill=\"#22392f\"/><rect x=\"1.5\" y=\"1.5\" width=\"77\" height=\"29\" fill=\"none\" stroke=\"#dfe6e2\" stroke-width=\"1\"/><text x=\"8\" y=\"22\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#fff\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Calle 93</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 1.5,
+"y0": 3.3,
+"y1": 3.65,
+"p": 0.82,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 35\"><rect width=\"135\" height=\"35\" fill=\"#1f3f8c\"/><path d=\"M8 17Q8 9 17 9H34L29 15H18Q15 15 15 17ZM36 18Q36 26 27 26H10L15 20H26Q29 20 29 18Z\" fill=\"#fff\"/><text x=\"45\" y=\"24\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"24\" fill=\"#fff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Agencia</text></svg>"
+}
+]
+}

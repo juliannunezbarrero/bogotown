@@ -1,0 +1,44 @@
+{
+"ancho": 66.9,
+"fondo": 21.5,
+"pisos": 12,
+"marco": {
+"origen": [
+898.94,
+1801.47
+],
+"derecha": [
+0.1106,
+-0.99387
+],
+"fondo": [
+-0.99387,
+-0.1106
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 12.3,
+"y0": 39.5,
+"y1": 41.4,
+"p": 6.7,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 190\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"238\" stroke-linejoin=\"round\"><text x=\"12\" y=\"180\" textLength=\"478\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f4a8c\" stroke=\"#22366b\" stroke-width=\"4\">Ban</text><text x=\"486\" y=\"180\" textLength=\"482\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f2\" stroke=\"#c9c9cb\" stroke-width=\"4\">100</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 12.0,
+"y0": 2.9,
+"y1": 3.6,
+"p": 6.7,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 70\"><rect width=\"840\" height=\"70\" fill=\"#d8202a\"/><rect x=\"365\" y=\"4\" width=\"110\" height=\"62\" fill=\"#f6b21b\"/><rect x=\"365\" y=\"13\" width=\"110\" height=\"44\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#d8202a\" stroke-width=\"7\"><rect x=\"372\" y=\"21\" width=\"20\" height=\"28\" rx=\"9\"/><path d=\"M397 19L418 51M418 19L397 51M422 19L443 51M443 19L422 51\"/><rect x=\"448\" y=\"21\" width=\"20\" height=\"28\" rx=\"9\"/></g></svg>"
+}
+]
+}

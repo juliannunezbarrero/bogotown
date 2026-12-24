@@ -1,0 +1,98 @@
+{
+"ancho": 12.1,
+"fondo": 25.1,
+"pisos": 4,
+"marco": {
+"origen": [
+85.64,
+610.39
+],
+"derecha": [
+-0.01195,
+-0.99993
+],
+"fondo": [
+-0.99993,
+0.01195
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.9,
+"y0": 2.75,
+"y1": 3.95,
+"p": -0.33,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 120\"><rect width=\"480\" height=\"120\" fill=\"#dcdcdd\"/><rect y=\"116\" width=\"480\" height=\"4\" fill=\"#b4b4b6\"/><circle cx=\"132\" cy=\"58\" r=\"31\" fill=\"#a97680\"/><circle cx=\"130\" cy=\"56\" r=\"31\" fill=\"#c08a95\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"miter\"><path d=\"M106 71 L119 39 L132 71\"/><path d=\"M128 71 L141 39 L154 71\"/><path d=\"M112 62 H126 M134 62 H148\" stroke-width=\"4\"/></g><text x=\"176\" y=\"73\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#17181a\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">AIMA</text><text x=\"176\" y=\"97\" font-family=\"Arial, sans-serif\" font-size=\"17\" fill=\"#2a2b2d\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Style Technology E-mobility</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.35,
+"a1": 4.75,
+"y0": 0.3,
+"y1": 2.6,
+"p": -0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 230\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d2038\"/><stop offset=\"0.55\" stop-color=\"#34294a\"/><stop offset=\"1\" stop-color=\"#17213f\"/></linearGradient></defs><rect width=\"140\" height=\"230\" fill=\"url(#g)\"/><path d=\"M0 120 L140 88 V96 L0 132Z\" fill=\"#7a3048\" opacity=\"0.6\"/><path d=\"M0 200 L140 165 V172 L0 212Z\" fill=\"#3a5a92\" opacity=\"0.6\"/><circle cx=\"20\" cy=\"23\" r=\"10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M12 28 L16.500 17 L21 28 M19 28 L23.500 17 L28 28\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.800\"/><text x=\"35\" y=\"31\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#fff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">AIMA</text><g fill=\"#0c0d14\" stroke=\"#555b72\" stroke-width=\"4\"><circle cx=\"34\" cy=\"168\" r=\"22\"/><circle cx=\"112\" cy=\"160\" r=\"22\"/></g><path d=\"M30 128 L58 118 L80 126 L100 108 L114 116 L108 138 L84 156 L52 158 L40 142Z\" fill=\"#a52c38\"/><path d=\"M24 124 L58 114 L78 124 L54 130Z\" fill=\"#11121a\"/><path d=\"M98 110 L88 96 M100 110 L112 158 M52 156 L34 168\" stroke=\"#8b90a4\" stroke-width=\"4\" fill=\"none\"/><path d=\"M108 114 L122 118 L112 126Z\" fill=\"#f0e3cf\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 2.65,
+"y0": 0.4,
+"y1": 2.1,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 170\"><path d=\"M46 48 Q62 26 92 24 Q98 6 124 6 Q152 4 172 16 Q160 26 146 24 Q150 52 134 70 Q114 88 88 80 Q92 68 104 64 Q72 66 46 48Z\" fill=\"#c9cccd\" stroke=\"#eceeee\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M94 26 Q112 36 144 24 M58 48 Q88 56 118 48 M106 64 Q122 60 128 46\" fill=\"none\" stroke=\"#34373c\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"37\" r=\"5\" fill=\"#34373c\"/><ellipse cx=\"52\" cy=\"46\" rx=\"7\" ry=\"5\" fill=\"#34373c\"/><path d=\"M8 100 L114 94 L118 160 L10 166Z\" fill=\"#d5d7d8\" opacity=\"0.3\"/><text x=\"12\" y=\"158\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"66\" fill=\"#d5d7d8\" stroke=\"#f2f3f3\" stroke-width=\"2\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">KAIZE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 12.05,
+"y0": 2.7,
+"y1": 3.36,
+"p": -1.01,
+"reemplaza": [
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 415 66\"><rect width=\"415\" height=\"66\" fill=\"#dfe5e8\"/><text x=\"10\" y=\"34\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"29\" fill=\"#14181b\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">NÓRDICO</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#2c3438\"><text x=\"12\" y=\"47\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Tu lugar para volver</text><text x=\"30\" y=\"59\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">al PRESENTE</text></g><g stroke=\"#5b7f90\" stroke-width=\"1.500\" fill=\"none\"><path d=\"M148 14 V28 M142 17.500 L154 24.500 M142 24.500 L154 17.500\"/><path d=\"M148 40 V54 M142 43.500 L154 50.500 M142 50.500 L154 43.500\"/><circle cx=\"275\" cy=\"16\" r=\"2\"/><path d=\"M275 18 V24 M268 27 H282 L275 22Z\"/><circle cx=\"275\" cy=\"42\" r=\"2\"/><path d=\"M275 44 V50 M268 53 H282 L275 48Z\"/><path d=\"M341 27 Q337 23 341 20 T341 14 M346 27 Q342 23 346 20 T346 14\"/><path d=\"M337 52 Q344 38 350 52Z\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#35505e\"><text x=\"159\" y=\"25\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">INMERSIÓN EN HIELO</text><text x=\"159\" y=\"51\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">TERAPIA DE CONTRASTE</text><text x=\"286\" y=\"25\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">YOGA</text><text x=\"286\" y=\"51\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">MEDITACIÓN</text><text x=\"354\" y=\"25\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">SAUNA</text><text x=\"354\" y=\"51\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">RESPIRACIÓN</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 9.5,
+"y0": 1.6,
+"y1": 1.98,
+"p": 0.09,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 38\"><path d=\"M10 17 L25 6 L31 11 L40 3 L50 11 L55 8 L66 17\" fill=\"none\" stroke=\"#d8cfc6\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M25 6 L27 13 L31 11 M40 3 L42 12 L50 11\" fill=\"none\" stroke=\"#d8cfc6\" stroke-width=\"1.200\"/><text x=\"5\" y=\"35\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"18\" fill=\"#d8cfc6\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">NÓRDICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 7.25,
+"y0": 2.74,
+"y1": 3.0,
+"p": -0.21,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 26\"><rect width=\"220\" height=\"26\" fill=\"#6f6b62\"/><text x=\"8\" y=\"19\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#161616\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 15 # 86 B - 31</text></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 20.1,
+"fondo": 35.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-1076.24,
+-1328.2
+],
+"derecha": [
+0.3116,
+0.95021
+],
+"fondo": [
+0.95021,
+-0.3116
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 12.2,
+"y0": 17.85,
+"y1": 18.5,
+"p": 2.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 65\"><text x=\"4\" y=\"61\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#e2e3e0\" stroke=\"#e2e3e0\" stroke-width=\"1.5\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">CECIMIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.65,
+"a1": 11.45,
+"y0": 0.8,
+"y1": 1.22,
+"p": 2.82,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 42\"><rect width=\"180\" height=\"42\" fill=\"#d9dcda\"/><g fill=\"#343b39\"><path d=\"M23 35C10 34 6 26 6 15C17 17 23 24 23 35Z\"/><path d=\"M24 35C23 22 28 12 39 8C42 21 37 32 24 35Z\"/><path d=\"M67 35C54 34 50 26 50 15C61 17 67 24 67 35Z\"/><path d=\"M68 35C67 22 72 12 83 8C86 21 81 32 68 35Z\"/><path d=\"M111 35C98 34 94 26 94 15C105 17 111 24 111 35Z\"/><path d=\"M112 35C111 22 116 12 127 8C130 21 125 32 112 35Z\"/><path d=\"M155 35C142 34 138 26 138 15C149 17 155 24 155 35Z\"/><path d=\"M156 35C155 22 160 12 171 8C174 21 169 32 156 35Z\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,152 @@
+{
+ "predio": "Instituto Técnico Industrial Francisco José de Caldas",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 63: fotos esféricas de nov-2025. Avenida 68: fotos de calle de mar-2025.",
+ "dentro": [
+  -3688.8,
+  3035.8
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3847.5,
+     3104.7
+    ],
+    [
+     -3834.2,
+     3105.5
+    ],
+    [
+     -3698.9,
+     3115.1
+    ],
+    [
+     -3648.8,
+     3110.6
+    ],
+    [
+     -3594.0,
+     3104.1
+    ],
+    [
+     -3552.3,
+     3097.8
+    ],
+    [
+     -3534.2,
+     3090.8
+    ]
+   ],
+   "nombre": "Calle 63",
+   "color": "#6d6f64",
+   "altoZocalo": 0,
+   "alto": 2.3,
+   "seto": {
+    "alto": 2.5,
+    "fondo": 1.1
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3534.2,
+     3090.8
+    ],
+    [
+     -3525.7,
+     3082.8
+    ],
+    [
+     -3518.8,
+     3072.4
+    ],
+    [
+     -3510.4,
+     3057.8
+    ],
+    [
+     -3467.4,
+     2939.9
+    ]
+   ],
+   "nombre": "Avenida 68",
+   "color": "#8fb0a8",
+   "colorPoste": "#b9cdc8",
+   "alto": 2.3,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3467.4,
+     2939.9
+    ],
+    [
+     -3671.0,
+     2774.4
+    ],
+    [
+     -3747.3,
+     2871.0
+    ],
+    [
+     -3753.9,
+     2922.9
+    ]
+   ],
+   "nombre": "costado del Cafam",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3753.9,
+     2922.9
+    ],
+    [
+     -3796.2,
+     2982.8
+    ],
+    [
+     -3840.5,
+     3046.1
+    ],
+    [
+     -3855.3,
+     3067.6
+    ],
+    [
+     -3855.0,
+     3094.6
+    ],
+    [
+     -3847.5,
+     3104.7
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3733.1,
+   "z": 3112.7,
+   "ancho": 6.5,
+   "color": "#62b41f",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#a9a79f",
+   "alto": 2.4
+  }
+ ]
+}

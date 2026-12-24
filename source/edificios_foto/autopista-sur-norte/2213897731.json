@@ -1,0 +1,67 @@
+{
+"ancho": 10.2,
+"fondo": 20.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-2980.91,
+-7298.92
+],
+"derecha": [
+0.27671,
+0.96095
+],
+"fondo": [
+0.96095,
+-0.27671
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 6.7,
+"y0": 8.53,
+"y1": 10.6,
+"p": -0.97,
+"reemplaza": [
+0,
+1,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 207\"><path d=\"M6 78L168 22L408 72V188H6Z\" fill=\"#e3cf45\"/><path d=\"M5 62L150 5H182L408 62V74L172 29L5 84Z\" fill=\"#24262a\"/><text x=\"222\" y=\"109\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"#24262a\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">OIKOS</text><path d=\"M6 190H290V197H6ZM362 190H412V197H362Z\" fill=\"#24262a\"/><text x=\"8\" y=\"181\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"104\" fill=\"#24262a\" stroke=\"#24262a\" stroke-width=\"2\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\">storage</text><circle cx=\"386\" cy=\"20\" r=\"14\" fill=\"none\" stroke=\"#24262a\" stroke-width=\"3\"/><text x=\"386\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#24262a\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 6.7,
+"y0": 8.05,
+"y1": 8.49,
+"p": -0.95,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 44\"><rect width=\"420\" height=\"44\" fill=\"#303338\"/><text x=\"68\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#f0f0ee\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">MINIBODEGAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 2.8,
+"y0": 7.42,
+"y1": 7.92,
+"p": -0.95,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\"><path d=\"M5 45L8 34A20 20 0 1 1 16 42Z\" fill=\"none\" stroke=\"#24262a\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M17 14C19 12 21 13 22 15L24 19C24 21 22 22 22 23C24 27 27 29 30 30C31 30 32 27 34 28L38 30C40 31 38 35 36 36C31 39 24 35 20 31C16 27 12 19 17 14Z\" fill=\"#24262a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 10.1,
+"y0": 0.1,
+"y1": 2.9,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 280\"><rect width=\"1000\" height=\"280\" fill=\"#17302b\"/><rect x=\"140\" y=\"0\" width=\"310\" height=\"150\" fill=\"#c98a26\"/><path d=\"M210 60Q240 25 260 60T310 55M200 90Q250 70 300 95M235 50L225 115M270 45L285 110\" fill=\"none\" stroke=\"#5b4322\" stroke-width=\"5\"/><g fill=\"#2f6457\"><path d=\"M0 60Q70 90 120 200Q40 190 0 130Z\"/><path d=\"M110 0Q160 90 100 190Q60 90 110 0Z\"/><path d=\"M450 0Q540 50 520 170Q440 110 450 0Z\"/><path d=\"M640 10Q760 20 790 130Q680 120 640 10Z\"/><path d=\"M1000 20Q880 50 860 180Q970 150 1000 20Z\"/><path d=\"M560 280Q580 190 690 180Q680 270 560 280Z\"/></g><g fill=\"#5f8a45\"><path d=\"M20 270Q40 150 170 160Q150 270 20 270Z\"/><path d=\"M190 275Q200 160 320 150Q320 260 190 275Z\"/><path d=\"M350 280Q340 180 440 150Q470 240 350 280Z\"/><path d=\"M520 200Q560 80 680 100Q640 210 520 200Z\"/><path d=\"M740 270Q750 160 880 160Q870 270 740 270Z\"/></g><g fill=\"none\" stroke=\"#1c3d2c\" stroke-width=\"5\"><path d=\"M20 270L170 160M60 190L75 230L125 250M95 168L110 204L155 220\"/><path d=\"M190 275L320 150M215 200L230 236L285 240M255 165L270 198L312 200\"/><path d=\"M350 280L440 150M352 215L380 237L430 235M385 172L408 196L450 195\"/><path d=\"M520 200L680 100M560 125L575 166L630 180M605 100L620 138L662 145\"/><path d=\"M740 270L880 160M770 190L785 235L840 245M815 165L830 200L872 210\"/></g><g fill=\"none\" stroke=\"#8fb5a0\" stroke-width=\"4\"><path d=\"M0 80Q70 110 120 200M110 0Q125 90 100 190M450 0Q500 80 520 170M640 10Q710 60 790 130M1000 20Q910 90 860 180M560 280Q630 240 690 180\"/></g><g fill=\"#467a63\"><ellipse cx=\"40\" cy=\"25\" rx=\"32\" ry=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"9\"/><ellipse cx=\"580\" cy=\"35\" rx=\"34\" ry=\"10\"/><ellipse cx=\"600\" cy=\"62\" rx=\"30\" ry=\"9\"/><ellipse cx=\"840\" cy=\"40\" rx=\"34\" ry=\"10\"/><ellipse cx=\"940\" cy=\"230\" rx=\"40\" ry=\"14\"/></g></svg>"
+}
+]
+}

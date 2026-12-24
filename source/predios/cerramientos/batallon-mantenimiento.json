@@ -1,0 +1,205 @@
+{
+ "predio": "Batallón de Mantenimiento",
+ "fuente": "Lindero: OpenStreetMap (ODbL). Muro claro con franja ocre abajo y pilastras hacia la Carrera 8 (foto de ene-2021). En la Carrera 6 el propio edificio es el lindero (fotos de calle, may-2025). Supuesto: las calles 18 y 19 Sur.",
+ "dentro": [
+  1390,
+  12030
+ ],
+ "tramos": [
+  {
+   "nombre": "Carrera 8 y Calle 18 Sur",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "columnas": {
+    "cada": 4.6,
+    "ancho": 0.45,
+    "material": "cement",
+    "color": "#c9c0a0"
+   },
+   "puntos": [
+    [
+     1268.65,
+     12078.61
+    ],
+    [
+     1287.99,
+     12014.47
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Carrera 8 y Calle 18 Sur",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "columnas": {
+    "cada": 4.6,
+    "ancho": 0.45,
+    "material": "cement",
+    "color": "#c9c0a0"
+   },
+   "puntos": [
+    [
+     1301.57,
+     11969.47
+    ],
+    [
+     1317.39,
+     11916.85
+    ],
+    [
+     1374.98,
+     11926.85
+    ],
+    [
+     1412.53,
+     11939.91
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Carrera 8 y Calle 18 Sur",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "columnas": {
+    "cada": 4.6,
+    "ancho": 0.45,
+    "material": "cement",
+    "color": "#c9c0a0"
+   },
+   "puntos": [
+    [
+     1416.29,
+     11941.21
+    ],
+    [
+     1460.41,
+     11956.56
+    ],
+    [
+     1465.34,
+     11960.54
+    ],
+    [
+     1465.56,
+     11960.91
+    ],
+    [
+     1468.8,
+     11963.12
+    ],
+    [
+     1475.88,
+     11964.92
+    ],
+    [
+     1483.97,
+     11970.44
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 19 Sur",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "columnas": {
+    "cada": 4.6,
+    "ancho": 0.45,
+    "material": "cement",
+    "color": "#c9c0a0"
+   },
+   "puntos": [
+    [
+     1269.28,
+     12077.73
+    ],
+    [
+     1275.89,
+     12079.88
+    ],
+    [
+     1282.57,
+     12081.8
+    ],
+    [
+     1294.83,
+     12085.81
+    ],
+    [
+     1301.52,
+     12087.73
+    ],
+    [
+     1310.95,
+     12090.81
+    ],
+    [
+     1317.48,
+     12093.21
+    ],
+    [
+     1349.56,
+     12103.69
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 19 Sur, oriente",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "puntos": [
+    [
+     1435.25,
+     12132.84
+    ],
+    [
+     1439.01,
+     12134.06
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 19 Sur, oriente",
+   "tipo": "muro-concreto",
+   "alto": 3.2,
+   "color": "#d2cebf",
+   "puntos": [
+    [
+     1443.72,
+     12135.59
+    ],
+    [
+     1467.09,
+     12143.71
+    ]
+   ],
+   "vanoLejos": 18
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1305,
+   "z": 11957,
+   "ancho": 7,
+   "abierta": false,
+   "relleno": "lamina",
+   "color": "#3c4143"
+  },
+  {
+   "x": 1465.6,
+   "z": 11960.9,
+   "ancho": 9,
+   "abierta": false,
+   "nota": "donde el mapa trae una vía"
+  }
+ ]
+}

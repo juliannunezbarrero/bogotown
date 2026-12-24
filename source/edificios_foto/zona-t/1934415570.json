@@ -1,0 +1,81 @@
+{
+"ancho": 18.3,
+"fondo": 18.0,
+"pisos": 2,
+"marco": {
+"origen": [
+673.05,
+1260.66
+],
+"derecha": [
+-0.9976,
+-0.06928
+],
+"fondo": [
+-0.06928,
+0.9976
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 4.0,
+"y0": 2.6,
+"y1": 3.36,
+"p": -0.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 76\"><g font-family=\"Arial\" font-size=\"66\" fill=\"#f0eee6\"><text x=\"0\" y=\"52\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">ETH</text><text x=\"172\" y=\"52\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">S</text></g><ellipse cx=\"147\" cy=\"28\" rx=\"20\" ry=\"22\" fill=\"none\" stroke=\"#f0eee6\" stroke-width=\"6\"/><path d=\"M134 13L160 43M160 13L134 43\" stroke=\"#c9b52e\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"131\" y=\"74\" font-family=\"Arial\" font-size=\"18\" fill=\"#e0ddd0\" textLength=\"76\">ACTIVE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.42,
+"a1": 14.06,
+"y0": 3.02,
+"y1": 3.44,
+"p": -0.1,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 164 42\"><rect width=\"164\" height=\"42\" fill=\"#a87c49\"/><rect x=\"1\" y=\"1\" width=\"162\" height=\"40\" fill=\"none\" stroke=\"#8a6238\" stroke-width=\"2\"/><text x=\"22\" y=\"30\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#17130f\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">FIGARO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.46,
+"a1": 14.04,
+"y0": 1.06,
+"y1": 2.74,
+"p": -0.07,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 158 168\"><rect width=\"158\" height=\"168\" fill=\"#20272b\"/><path d=\"M0 120H158V168H0Z\" fill=\"#2b3030\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" fill=\"#7fb4ff\"><text x=\"8\" y=\"13\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Empanadas</text><text x=\"8\" y=\"23\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Argentinas</text></g><path d=\"M55 21Q60 11 67 18Q63 24 55 21Z\" fill=\"#e0a94a\"/><g fill=\"#d9b469\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\"><text transform=\"translate(18 52) rotate(-13)\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">EMPANADAS</text><text transform=\"translate(81 39) rotate(13)\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">ARGENTINAS</text></g><path d=\"M52 59H106M58 110H100\" stroke=\"#d9b469\" stroke-width=\"2\"/><text x=\"14\" y=\"97\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#d9b469\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">FIGARO</text><path d=\"M24 116Q79 148 134 116\" fill=\"none\" stroke=\"#c9a65f\" stroke-width=\"6\" stroke-dasharray=\"5 2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 7.38,
+"y0": 1.02,
+"y1": 2.7,
+"p": -0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 193 168\"><rect width=\"193\" height=\"168\" fill=\"#26343a\"/><path d=\"M0 0H60L25 168H0Z\" fill=\"#35464b\"/><path d=\"M82 98H156L125 166H114Z\" fill=\"#d9a066\"/><path d=\"M91 100L126 162M108 100L134 146M126 100L143 126M148 100L114 162M130 100L105 146M112 100L96 126\" stroke=\"#8f5a34\" stroke-width=\"2.5\"/><path d=\"M70 88Q66 72 82 66Q80 48 98 43Q100 22 122 8Q124 24 136 30Q147 37 143 49Q160 53 157 68Q173 74 168 90Q164 102 152 98Q146 110 136 100Q126 112 116 101Q104 110 96 100Q74 106 70 88Z\" fill=\"#e58f9b\"/><path d=\"M99 47Q121 56 141 47M83 69Q118 82 155 68\" fill=\"none\" stroke=\"#c76678\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M108 36Q111 26 119 19M91 61Q94 53 102 51\" fill=\"none\" stroke=\"#f8c5c9\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"149\" y=\"20\" width=\"38\" height=\"20\" rx=\"3\" fill=\"#173a44\" stroke=\"#9fe8e0\" stroke-width=\"1.5\"/><text x=\"153\" y=\"34\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#9fe8e0\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">OPEN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.26,
+"a1": 10.7,
+"y0": 3.55,
+"y1": 3.88,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 144 33\"><rect width=\"144\" height=\"33\" fill=\"#6f9f91\"/><rect x=\"1\" y=\"1\" width=\"142\" height=\"31\" fill=\"none\" stroke=\"#4f7a6e\" stroke-width=\"2\"/><path d=\"M20 9Q11 8 14 14Q22 18 15 22Q10 22 9 19M25 14Q24 22 28 20Q32 18 32 13V20M42 8V21M42 15Q50 11 50 21M58 14Q52 17 57 21Q64 18 58 14M67 21V14Q74 12 74 21M79 18Q87 14 82 13Q77 17 82 21L88 19M92 13Q92 21 98 17L100 13Q99 26 93 27\" fill=\"none\" stroke=\"#1f3f38\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M109 17Q115 6 121 15Q128 7 134 17Q128 25 121 18Q115 26 109 17Z\" fill=\"none\" stroke=\"#1f3f38\" stroke-width=\"2\"/></svg>"
+}
+]
+}

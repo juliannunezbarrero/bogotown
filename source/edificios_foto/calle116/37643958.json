@@ -1,0 +1,49 @@
+{
+"ancho": 17.0,
+"fondo": 25.4,
+"pisos": 7,
+"marco": {
+"origen": [
+-246.2,
+-2308.4
+],
+"derecha": [
+-0.99252,
+0.1221
+],
+"fondo": [
+0.1221,
+0.99252
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 6.45,
+"y0": 2.68,
+"y1": 3.22,
+"p": -0.14,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 54\"><rect width=\"465\" height=\"54\" fill=\"#3f86c4\"/><rect x=\"5\" y=\"4\" width=\"313\" height=\"27\" fill=\"#dfeaf2\"/><text x=\"12\" y=\"25\" font-family=\"Arial, sans-serif\" font-size=\"21\" fill=\"#2f6faa\" stroke=\"#2f6faa\" stroke-width=\"0.4\" textLength=\"299\" lengthAdjust=\"spacingAndGlyphs\">LA FARMACIA HOMEOPATICA</text><text x=\"18\" y=\"47\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">Más alternativas, más salud</text><path d=\"M345 10 C341 13 343 19 348 23 C352 27 357 28 360 24 L355 20 L352 21 C350 20 348 18 347 16 L349 14 Z\" fill=\"#ffffff\"/><text x=\"366\" y=\"25\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">619 2253</text><text x=\"368\" y=\"46\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 9.9,
+"y0": 2.92,
+"y1": 3.68,
+"p": -0.02,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 76\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#2c2220\"><text x=\"4\" y=\"24\" font-size=\"23\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO AV PEPE SIERRA</text><text x=\"85\" y=\"70\" font-size=\"23\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">LOS ANDES</text></g></svg>"
+}
+]
+}

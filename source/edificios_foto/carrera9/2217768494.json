@@ -1,0 +1,57 @@
+{
+"ancho": 14.8,
+"fondo": 10.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-408.36,
+-5674.82
+],
+"derecha": [
+-0.05398,
+-0.99854
+],
+"fondo": [
+-0.99854,
+0.05398
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 7.1,
+"y0": 3.2,
+"y1": 3.68,
+"p": 2.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 48\"><text x=\"6\" y=\"39\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#f7f5ef\" stroke=\"#5a3a32\" stroke-width=\"3\" paint-order=\"stroke\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">EXPRESS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.28,
+"a1": 3.47,
+"y0": 3.78,
+"y1": 4.82,
+"p": 0.71,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 319 104\"><rect width=\"319\" height=\"104\" fill=\"#b04a4b\"/><g fill=\"none\" stroke=\"#f0dcd4\"><path d=\"M49 40 C46 28 40 25 34 25 C22 25 18 37 18 52 C18 67 22 79 34 79 C41 79 47 76 49 65\" stroke-width=\"6\"/><path d=\"M41 41 C40 35 37 33 34 33 C28 33 26 41 26 52 C26 63 28 71 34 71 C38 71 40 69 41 64\" stroke-width=\"2.5\"/><circle cx=\"119\" cy=\"52\" r=\"26\" stroke-width=\"6\"/><circle cx=\"119\" cy=\"52\" r=\"17\" stroke-width=\"2.5\"/></g><circle cx=\"119\" cy=\"48\" r=\"7\" fill=\"#f0dcd4\"/><path d=\"M108 62 Q119 51 130 62 Q119 70 108 62Z\" fill=\"#f0dcd4\"/><g fill=\"#f0dcd4\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"80\"><text x=\"56\" y=\"81\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">H</text><text x=\"152\" y=\"81\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PINAR</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 4.07,
+"a1": 4.63,
+"y0": 3.72,
+"y1": 4.28,
+"p": 14.65,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\"><circle cx=\"28\" cy=\"28\" r=\"26\" fill=\"#c9cac6\" stroke=\"#4d5250\" stroke-width=\"2.5\"/><circle cx=\"28\" cy=\"28\" r=\"22\" fill=\"none\" stroke=\"#4d5250\" stroke-width=\"1\"/><text x=\"9\" y=\"34\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#4d5250\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">CLUB</text><path d=\"M17 17 H39 M17 40 H39\" stroke=\"#4d5250\" stroke-width=\"2\"/></svg>"
+}
+]
+}

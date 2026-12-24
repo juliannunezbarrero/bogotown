@@ -1,0 +1,45 @@
+{
+"ancho": 50.1,
+"fondo": 58.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-5343.64,
+-14726.15
+],
+"derecha": [
+0.42482,
+0.90528
+],
+"fondo": [
+0.90528,
+-0.42482
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 23.4,
+"a1": 30.6,
+"y0": 4.2,
+"y1": 6.0,
+"p": 0.24,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 180\"><rect width=\"720\" height=\"180\" fill=\"#5b5e63\"/><text x=\"40\" y=\"132\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"150\" fill=\"#ffffff\" textLength=\"640\" lengthAdjust=\"spacingAndGlyphs\">cor<tspan fill=\"#2f6fe0\">a</tspan>utos</text></svg>"
+},
+{
+"cara": "der",
+"a0": 18.4,
+"a1": 26.4,
+"y0": 4.0,
+"y1": 6.2,
+"p": 41.54,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 220\"><rect width=\"800\" height=\"220\" fill=\"#3b4148\"/><text x=\"60\" y=\"150\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"112\" fill=\"#f0f0f0\" textLength=\"680\" lengthAdjust=\"spacingAndGlyphs\">DONGFENG</text></svg>"
+}
+]
+}

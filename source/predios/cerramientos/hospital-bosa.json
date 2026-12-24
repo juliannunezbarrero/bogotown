@@ -1,0 +1,79 @@
+{
+ "predio": "Hospital de Bosa",
+ "fuente": "Fotos de calle de abr-2025; límite 708293046 de OpenStreetMap (ODbL)",
+ "dentro": [
+  -13029.80326729948,
+  11938.408217146645
+ ],
+ "tramos": [
+  {
+   "nombre": "Carrera 103, occidente",
+   "tipo": "muro-concreto",
+   "alto": 2.9,
+   "color": "#a3a29c",
+   "puntos": [
+    [
+     -13119.51,
+     11936.1
+    ],
+    [
+     -13122.06,
+     11939.18
+    ],
+    [
+     -13008.49,
+     12033.13
+    ],
+    [
+     -12940.92,
+     11951.45
+    ],
+    [
+     -12947.4,
+     11946.1
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 103, junto a la portería",
+   "tipo": "muro-concreto",
+   "alto": 2.9,
+   "color": "#a3a29c",
+   "puntos": [
+    [
+     -13105.62,
+     11919.3
+    ],
+    [
+     -13102.82,
+     11915.91
+    ],
+    [
+     -13096.5,
+     11921.14
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada de carros",
+   "x": -13116.3,
+   "z": 11932.53,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "pilares": false,
+   "color": "#c9402c",
+   "rumbo": -0.8796950733782587
+  },
+  {
+   "nombre": "Portón de servicio",
+   "x": -13108.72,
+   "z": 11923.36,
+   "ancho": 8,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#23272a"
+  }
+ ]
+}

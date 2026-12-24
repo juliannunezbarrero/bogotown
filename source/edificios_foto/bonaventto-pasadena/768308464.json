@@ -1,0 +1,45 @@
+{
+"ancho": 13.6,
+"fondo": 24.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1598.06,
+-1343.78
+],
+"derecha": [
+0.95251,
+-0.30449
+],
+"fondo": [
+-0.30449,
+-0.95251
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 0.65,
+"y0": 2.62,
+"y1": 2.84,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 22\"><rect width=\"45\" height=\"22\" fill=\"#2f7f86\"/><rect x=\"1\" y=\"1\" width=\"43\" height=\"20\" fill=\"none\" stroke=\"#d5e6e6\" stroke-width=\"0.6\"/><text x=\"22.5\" y=\"14\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 5.65,
+"y0": 2.8,
+"y1": 3.12,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 32\"><rect width=\"50\" height=\"32\" fill=\"#e0c030\"/><rect y=\"14\" width=\"50\" height=\"10\" fill=\"#2f86b5\"/><text x=\"25\" y=\"11\" font-family=\"Arial Black\" font-weight=\"bold\" font-size=\"10\" fill=\"#1d2f4a\" text-anchor=\"middle\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><rect x=\"5\" y=\"17\" width=\"40\" height=\"3\" fill=\"#d8e6d0\"/><rect x=\"5\" y=\"27\" width=\"40\" height=\"2\" fill=\"#1d4f8a\"/></svg>"
+}
+]
+}

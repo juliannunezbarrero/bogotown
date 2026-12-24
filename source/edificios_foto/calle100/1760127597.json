@@ -1,0 +1,55 @@
+{
+"ancho": 16.8,
+"fondo": 24.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-429.6,
+-910.9
+],
+"derecha": [
+0.95224,
+-0.30536
+],
+"fondo": [
+-0.30536,
+-0.95224
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 14.5,
+"y0": 4.68,
+"y1": 5.38,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 70\"><g font-family=\"Arial\" font-size=\"62\"><text x=\"8\" y=\"53\" textLength=\"926\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#34383b\">CENTRO DE DIANÉTICA Y SCIENTOLOGY</text><text x=\"5\" y=\"51\" textLength=\"926\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6d7377\">CENTRO DE DIANÉTICA Y SCIENTOLOGY</text></g><rect x=\"5\" y=\"58\" width=\"930\" height=\"8\" fill=\"#34383b\"/><rect x=\"5\" y=\"57\" width=\"930\" height=\"5\" fill=\"#7d8387\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 8.5,
+"a1": 18.0,
+"y0": 4.68,
+"y1": 5.38,
+"p": 16.83,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 950 70\"><g font-family=\"Arial\" font-size=\"62\"><text x=\"8\" y=\"53\" textLength=\"936\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#34383b\">CENTRO DE DIANÉTICA Y SCIENTOLOGY</text><text x=\"5\" y=\"51\" textLength=\"936\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6d7377\">CENTRO DE DIANÉTICA Y SCIENTOLOGY</text></g><rect x=\"5\" y=\"58\" width=\"940\" height=\"8\" fill=\"#34383b\"/><rect x=\"5\" y=\"57\" width=\"940\" height=\"5\" fill=\"#7d8387\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.0,
+"a1": 3.0,
+"y0": 4.5,
+"y1": 29.8,
+"p": 16.83,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 2530\"><rect width=\"300\" height=\"2530\" fill=\"#b08355\"/><path d=\"M150 0V2530\" stroke=\"#76502f\" stroke-width=\"300\" stroke-dasharray=\"5 10\" fill=\"none\"/><g transform=\"translate(16 50) scale(.85)\" fill=\"none\" stroke-linejoin=\"miter\"><g stroke=\"#54585b\" stroke-width=\"36\"><path d=\"M26 42L220 119L26 202Z\"/><path d=\"M126 130L284 224L76 318Z\"/><path d=\"M232 56C195 62 175 25 125 25C75 25 65 65 98 100L190 205C225 255 185 300 135 292C95 286 75 252 24 266\"/></g><g stroke=\"#f1f1ee\" stroke-width=\"27\"><path d=\"M26 42L220 119L26 202Z\"/><path d=\"M126 130L284 224L76 318Z\"/></g><path d=\"M232 56C195 62 175 25 125 25C75 25 65 65 98 100L190 205C225 255 185 300 135 292C95 286 75 252 24 266\" stroke=\"#54585b\" stroke-width=\"38\"/><path d=\"M232 56C195 62 175 25 125 25C75 25 65 65 98 100L190 205C225 255 185 300 135 292C95 286 75 252 24 266\" stroke=\"#f1f1ee\" stroke-width=\"28\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"155\" text-anchor=\"middle\" fill=\"#f1f1ee\" stroke=\"#6a6258\" stroke-width=\"3\"><text x=\"150\" y=\"605\">S</text><text x=\"150\" y=\"775\">C</text><text x=\"150\" y=\"945\">I</text><text x=\"150\" y=\"1115\">E</text><text x=\"150\" y=\"1285\">N</text><text x=\"150\" y=\"1455\">T</text><text x=\"150\" y=\"1625\">O</text><text x=\"150\" y=\"1795\">L</text><text x=\"150\" y=\"1965\">O</text><text x=\"150\" y=\"2135\">G</text><text x=\"150\" y=\"2305\">Y</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,51 @@
+{
+"ancho": 12.0,
+"fondo": 24.4,
+"pisos": 4,
+"marco": {
+"origen": [
+94.51,
+1249.21
+],
+"derecha": [
+0.04095,
+-0.99916
+],
+"fondo": [
+-0.99916,
+-0.04095
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 4.8,
+"y0": 5.0,
+"y1": 6.2,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 120\"><g font-family=\"Arial\" font-weight=\"bold\"><g fill=\"#8d9490\"><text x=\"7\" y=\"65\" font-size=\"86\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"64\" y=\"65\" font-size=\"74\" textLength=\"398\" lengthAdjust=\"spacingAndGlyphs\">ARTENDING</text><text x=\"88\" y=\"117\" font-size=\"64\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"132\" y=\"117\" font-size=\"58\" textLength=\"231\" lengthAdjust=\"spacingAndGlyphs\">OLOMBIA</text></g><g fill=\"#f4f5f3\"><text x=\"4\" y=\"62\" font-size=\"86\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"61\" y=\"62\" font-size=\"74\" textLength=\"398\" lengthAdjust=\"spacingAndGlyphs\">ARTENDING</text><text x=\"85\" y=\"114\" font-size=\"64\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"129\" y=\"114\" font-size=\"58\" textLength=\"231\" lengthAdjust=\"spacingAndGlyphs\">OLOMBIA</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.25,
+"a1": 11.4,
+"y0": 5.0,
+"y1": 6.25,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 615 125\"><defs><linearGradient id=\"k\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fafbfa\"/><stop offset=\"1\" stop-color=\"#d3d8d8\"/></linearGradient></defs><g font-family=\"Georgia\" fill=\"#f1f3f1\" stroke=\"#f1f3f1\" stroke-width=\"1\"><text x=\"38\" y=\"54\" font-size=\"66\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">L</text><text x=\"73\" y=\"54\" font-size=\"56\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"125\" y=\"54\" font-size=\"66\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"170\" y=\"54\" font-size=\"56\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\">UCHILLERIA</text></g><path fill=\"url(#k)\" stroke=\"#a9b0ae\" stroke-width=\"1.5\" d=\"M24 64 C60 58 100 66 145 66 C180 66 205 64 230 70 C330 80 480 76 612 62 C590 92 545 112 480 116 C390 121 300 116 222 106 L216 96 C180 94 145 94 115 98 C80 103 65 118 32 120 C8 121 1 106 4 90 C6 76 11 66 24 64 Z\"/><g fill=\"#20251f\"><circle cx=\"45\" cy=\"83\" r=\"7\"/><circle cx=\"112\" cy=\"82\" r=\"7\"/><circle cx=\"181\" cy=\"81\" r=\"7\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 2.75,
+"y0": 8.15,
+"y1": 9.45,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 130\"><circle cx=\"65\" cy=\"65\" r=\"63\" fill=\"#eef0ee\" stroke=\"#b9beba\" stroke-width=\"2\"/><g fill=\"#161816\"><circle cx=\"58\" cy=\"37\" r=\"6\"/><path d=\"M40 22 L46 20 L50 41 C55 47 62 47 68 43 L85 31 L88 35 L72 51 C67 57 66 63 67 70 C68 82 62 96 57 112 L52 112 C54 96 53 84 54 72 C55 62 51 55 46 47 Z\"/><path d=\"M36 13 L47 11 L48 21 L40 23 Z\"/><path d=\"M82 28 L96 17 L101 24 L88 36 Z\"/><path d=\"M76 43 L98 34 L95 40 L79 47 Z\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 14.1,
+"fondo": 24.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-512.51,
+-2280.93
+],
+"derecha": [
+-0.95151,
+0.30763
+],
+"fondo": [
+0.30763,
+0.95151
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 3.4,
+"y0": 5.61,
+"y1": 6.39,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 78\"><path d=\"M126 2 Q135 0 144 2 L265 36 Q270 39 265 42 L144 76 Q135 78 126 76 L5 42 Q0 39 5 36 Z\" fill=\"#15171a\"/><path d=\"M128 7 Q135 5 142 7 L251 37 Q256 39 251 41 L142 71 Q135 73 128 71 L19 41 Q14 39 19 37 Z\" fill=\"#e9ebee\"/><text x=\"135\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"39\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#15171a\">Haceb</text></svg>"
+}
+]
+}

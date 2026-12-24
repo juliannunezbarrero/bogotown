@@ -1,0 +1,48 @@
+{
+"ancho": 24.1,
+"fondo": 18.9,
+"pisos": 5,
+"marco": {
+"origen": [
+851.59,
+-3596.39
+],
+"derecha": [
+-0.98875,
+0.14956
+],
+"fondo": [
+0.14956,
+0.98875
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 8.7,
+"y0": 1.75,
+"y1": 4.15,
+"p": 1.58,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 240\"><rect width=\"365\" height=\"240\" fill=\"#c6cdd2\"/><path d=\"M134 82C128 44 158 22 192 24C226 26 246 54 243 88C222 74 200 78 180 88C162 96 144 94 134 82Z\" fill=\"#d9bd3a\"/><path d=\"M122 88C138 104 162 104 184 95C206 85 228 82 244 98C243 134 216 160 184 159C148 158 122 128 122 88Z\" fill=\"#2f6fae\"/><path d=\"M126 122C152 134 176 124 196 108L178 88L189 85L213 97C224 88 236 82 242 86C245 92 236 101 225 108L226 137L217 143L206 119C184 137 154 146 134 138Z\" fill=\"#f4f6f7\"/><text x=\"232\" y=\"166\" font-family=\"Brush Script MT, cursive\" font-size=\"38\" font-style=\"italic\" font-weight=\"bold\" fill=\"#23262b\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Viajes</text><text x=\"50\" y=\"210\" font-family=\"Verdana, Arial\" font-size=\"50\" fill=\"#23262b\" stroke=\"#23262b\" stroke-width=\"1.5\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">COLMUNDO</text><text x=\"107\" y=\"229\" font-family=\"Verdana, Arial\" font-size=\"16\" fill=\"#4a4e52\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">colmundoviajes.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.4,
+"a1": 19.1,
+"y0": 1.75,
+"y1": 4.15,
+"p": 1.58,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 240\"><rect width=\"370\" height=\"240\" fill=\"#c6cdd2\"/><path d=\"M154 62L182 26L198 50L184 76L186 128L160 104Z\" fill=\"#b3a77c\"/><path d=\"M182 26L236 30L222 54L198 50Z\" fill=\"#cbbf95\"/><path d=\"M236 30L260 72L232 78L222 54Z\" fill=\"#a99c6e\"/><path d=\"M260 72L234 112L212 98L232 78Z\" fill=\"#beb287\"/><path d=\"M234 112L186 128L185 100L212 98Z\" fill=\"#d2c8a3\"/><text x=\"45\" y=\"183\" font-family=\"Verdana, Arial\" font-size=\"48\" fill=\"#a39a72\" stroke=\"#a39a72\" stroke-width=\"1\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">PUBLI</text><text x=\"160\" y=\"183\" font-family=\"Verdana, Arial\" font-size=\"48\" fill=\"#4b4a42\" stroke=\"#4b4a42\" stroke-width=\"1\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">MUNDO</text><text x=\"100\" y=\"206\" font-family=\"Verdana, Arial\" font-size=\"19\" fill=\"#85805f\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Fundación editorial</text><text x=\"125\" y=\"226\" font-family=\"Verdana, Arial\" font-size=\"14\" fill=\"#6d6a55\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">publimundo.com.co</text></svg>"
+}
+]
+}

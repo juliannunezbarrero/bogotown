@@ -1,0 +1,33 @@
+{
+"ancho": 12.1,
+"fondo": 15.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1450.23,
+-1363.08
+],
+"derecha": [
+-0.9546,
+0.29789
+],
+"fondo": [
+0.29789,
+0.9546
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.35,
+"a1": 9.15,
+"y0": 3.8,
+"y1": 5.2,
+"p": 2.52,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 140\"><rect width=\"180\" height=\"140\" fill=\"#252a33\"/><g fill=\"#ffffff\"><path d=\"M66 34 Q70 16 90 14 L124 8 Q120 24 102 27 L80 31 Q70 33 66 40 Z\"/><path d=\"M62 58 Q64 40 84 37 L116 31 Q112 47 95 50 L77 53 Q67 55 62 64 Z\"/><path d=\"M60 66 Q66 59 76 60 L112 56 Q107 74 90 77 L58 83 Q56 73 60 66 Z\"/></g><text x=\"90\" y=\"112\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Emprender</text><rect x=\"14\" y=\"123\" width=\"152\" height=\"3\" fill=\"#ffffff\" opacity=\"0.55\"/></svg>"
+}
+]
+}

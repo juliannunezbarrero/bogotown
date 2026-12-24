@@ -1,0 +1,38 @@
+{
+"ancho": 20.1,
+"fondo": 25.1,
+"pisos": 6,
+"marco": {
+"origen": [
+-14.3,
+-2048.7
+],
+"derecha": [
+0.02016,
+-0.9998
+],
+"fondo": [
+-0.9998,
+-0.02016
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 18.7,
+"a1": 19.4,
+"y0": 2.05,
+"y1": 4.1,
+"p": -0.04,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 205\"><g font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"35\" text-anchor=\"middle\"><g fill=\"#5f6368\" opacity=\"0.55\"><text x=\"36.2\" y=\"31.2\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"36.2\" y=\"62.2\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"36.2\" y=\"93.2\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"36.2\" y=\"124.2\">I</text><text x=\"36.2\" y=\"156.2\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">K</text></g><g fill=\"#85898e\"><text x=\"35\" y=\"30\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">B</text><text x=\"35\" y=\"61\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"35\" y=\"92\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"35\" y=\"123\">I</text><text x=\"35\" y=\"155\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">K</text></g></g><text x=\"35\" y=\"184\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"27\" text-anchor=\"middle\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#62666b\">110</text><g fill=\"#62666b\"><rect x=\"9\" y=\"191\" width=\"4\" height=\"6\"/><rect x=\"14.5\" y=\"191\" width=\"4\" height=\"6\"/><rect x=\"22\" y=\"191\" width=\"2\" height=\"6\"/><rect x=\"25.5\" y=\"191\" width=\"4\" height=\"6\"/><rect x=\"33\" y=\"191\" width=\"4\" height=\"6\"/><rect x=\"40\" y=\"191\" width=\"2\" height=\"6\"/><rect x=\"43.5\" y=\"191\" width=\"2\" height=\"6\"/><rect x=\"47\" y=\"191\" width=\"4\" height=\"6\"/><rect x=\"52.5\" y=\"193.3\" width=\"2.5\" height=\"1.4\"/><rect x=\"56.5\" y=\"191\" width=\"4\" height=\"6\"/></g></svg>"
+}
+]
+}

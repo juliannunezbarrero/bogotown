@@ -1,0 +1,59 @@
+{
+"ancho": 10.0,
+"fondo": 14.8,
+"pisos": 2,
+"marco": {
+"origen": [
+344.47,
+1425.02
+],
+"derecha": [
+-0.10682,
+0.99428
+],
+"fondo": [
+0.99428,
+0.10682
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.48,
+"a1": 5.1,
+"y0": 3.45,
+"y1": 4.47,
+"p": 0.39,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 162 102\"><path d=\"M8 0H108C140 0 162 22 162 51C162 80 140 102 108 102H20C8 102 0 94 0 82V8C0 3 3 0 8 0Z\" fill=\"#222326\"/><path d=\"M116 23C132 27 141 38 141 51C141 64 132 75 116 79C122 71 125 62 125 51C125 40 122 31 116 23Z\" fill=\"#f4f4f4\"/><text x=\"7\" y=\"47\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#f4f4f4\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">RPM</text><text x=\"9\" y=\"68\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#f4f4f4\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">RECORDS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 10,
+"y0": 2.65,
+"y1": 3.22,
+"p": 0.31,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 655 57\"><rect width=\"655\" height=\"57\" fill=\"#222326\"/><text x=\"18\" y=\"40\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"31\" fill=\"#f2f2f2\" textLength=\"622\" lengthAdjust=\"spacingAndGlyphs\">RPM RECORDS • VINILO • MUSICA • CAFÉ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.57,
+"a1": 7.67,
+"y0": 1.07,
+"y1": 2.17,
+"p": 0.53,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><circle cx=\"55\" cy=\"55\" r=\"55\" fill=\"#e0ac2b\"/><text x=\"17\" y=\"59\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"46\" fill=\"#22201a\" stroke=\"#22201a\" stroke-width=\"0.8\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Tulia</text><path d=\"M18 25Q34 17 53 21\" fill=\"none\" stroke=\"#22201a\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"55\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#22201a\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ</text></svg>"
+}
+]
+}

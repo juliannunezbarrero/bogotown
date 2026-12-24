@@ -1,0 +1,69 @@
+{
+"ancho": 22.3,
+"fondo": 39.2,
+"pisos": 12,
+"marco": {
+"origen": [
+-435.26,
+-837.95
+],
+"derecha": [
+-0.95231,
+0.30514
+],
+"fondo": [
+0.30514,
+0.95231
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 7.7,
+"y0": 2.65,
+"y1": 3.42,
+"p": 1.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 77\"><rect width=\"330\" height=\"77\" fill=\"#989b9a\"/><text x=\"32\" y=\"46\" font-family=\"Arial\" font-size=\"35\" fill=\"#1f2a38\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">AUDIFARMA</text><rect x=\"66\" y=\"55\" width=\"170\" height=\"4\" fill=\"#1f2a38\" opacity=\"0.65\"/><path d=\"M250 58 L276 18 L276 58 L266 58 L266 48 Z\" fill=\"#1f2a38\"/><path d=\"M281 18 L296 12 L296 46 Q293 57 281 58 Z\" fill=\"#33475c\"/><path d=\"M252 62 Q280 66 300 48 Q290 70 252 62 Z\" fill=\"#1f2a38\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 12.0,
+"y0": 2.65,
+"y1": 3.42,
+"p": 1.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 77\"><rect width=\"210\" height=\"77\" fill=\"#1d3566\"/><text x=\"20\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#dfe6f0\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Banco Caja Social</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.2,
+"a1": 20.0,
+"y0": 2.64,
+"y1": 3.42,
+"p": 1.34,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 780 78\"><rect width=\"780\" height=\"78\" fill=\"#0f4a34\"/><path d=\"M372 78 L424 0 L458 0 L406 78 Z\" fill=\"#e9b93a\"/><path d=\"M406 78 L458 0 L608 0 L556 78 Z\" fill=\"#d5dbd3\"/><path d=\"M494 5 H518 V27 H542 V51 H518 V73 H494 V51 H470 V27 H494 Z\" fill=\"#12613c\"/><text x=\"152\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"150\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"47\" fill=\"#ffffff\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.3,
+"a1": 21.25,
+"y0": 2.45,
+"y1": 3.4,
+"p": 1.38,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 95\"><rect width=\"95\" height=\"95\" fill=\"#d8412f\"/><text x=\"13\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">ABIERTO</text><text x=\"15\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"59\" fill=\"#ffffff\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"13\" y=\"87\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></svg>"
+}
+]
+}

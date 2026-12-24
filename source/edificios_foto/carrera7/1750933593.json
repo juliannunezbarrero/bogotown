@@ -1,0 +1,67 @@
+{
+"ancho": 22.8,
+"fondo": 50.5,
+"pisos": 10,
+"marco": {
+"origen": [
+851.85,
+2076.85
+],
+"derecha": [
+0.112,
+-0.99371
+],
+"fondo": [
+-0.99371,
+-0.112
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.85,
+"a1": 18.55,
+"y0": 31.9,
+"y1": 33.75,
+"p": -1.34,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 970 185\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"226\"><text x=\"14\" y=\"177\" textLength=\"946\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#73777c\">AURORA</text><text x=\"8\" y=\"172\" textLength=\"946\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9cdd0\">AURORA</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.9,
+"a1": 1.7,
+"y0": 31.1,
+"y1": 33.4,
+"p": 7.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 230\"><g fill=\"#d3d6d8\"><path d=\"M126 8 Q104 105 8 178 L30 192 Q112 118 126 8Z\"/><path d=\"M129 30 Q122 130 42 199 L66 209 Q128 142 129 30Z\"/><path d=\"M131 60 Q134 152 79 214 L106 220 Q140 160 131 60Z\"/><path d=\"M132 8 Q154 105 252 178 L230 192 Q146 118 132 8Z\"/><path d=\"M134 44 Q150 134 218 199 L194 209 Q141 146 134 44Z\"/><path d=\"M137 90 Q148 160 181 214 L154 220 Q143 170 137 90Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.65,
+"a1": 14.4,
+"y0": 3.68,
+"y1": 4.5,
+"p": 0.74,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 82\"><rect width=\"475\" height=\"82\" fill=\"#111215\"/><g fill=\"none\" stroke=\"#c9cdd1\" stroke-linecap=\"round\"><path d=\"M8 21 Q28 8 43 15 Q58 25 46 39 Q38 47 27 45\" stroke-width=\"7\"/><path d=\"M29 28 Q24 48 17 69\" stroke-width=\"7\"/><path d=\"M8 34 Q18 27 29 28\" stroke-width=\"5\"/></g><g font-family=\"Arial, Helvetica, sans-serif\" fill=\"#d2d5d8\"><text x=\"70\" y=\"60\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"66\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Col</text><text x=\"195\" y=\"60\" font-size=\"55\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">pensiones</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.1,
+"a1": 17.7,
+"y0": 3.85,
+"y1": 4.25,
+"p": 0.74,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 40\"><rect width=\"260\" height=\"40\" fill=\"#111215\"/><text x=\"5\" y=\"29\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#b4b8bc\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">Sede Administrativa</text></svg>"
+}
+]
+}

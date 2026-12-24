@@ -1,0 +1,60 @@
+{
+"ancho": 7.8,
+"fondo": 15.2,
+"pisos": 4,
+"marco": {
+"origen": [
+-3124.9,
+-7361.4
+],
+"derecha": [
+-0.29409,
+-0.95578
+],
+"fondo": [
+-0.95578,
+0.29409
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 5.6,
+"y0": 3.3,
+"y1": 4.35,
+"p": -0.82,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 555 105\"><rect width=\"555\" height=\"105\" fill=\"#e9e9e6\"/><path transform=\"translate(78 8) scale(1.08 1.02)\" fill=\"#d3222a\" d=\"M2 62C8 40 22 28 45 18L98 2C96 10 90 14 82 17L60 25L88 19C86 27 80 30 72 32L54 37L78 33C75 41 70 43 62 45L48 48L68 46C64 54 58 55 50 57L38 59L56 59C50 67 40 68 28 68C16 68 8 66 2 62Z\"/><text x=\"196\" y=\"76\" font-family=\"Georgia, serif\" font-weight=\"900\" font-size=\"76\" fill=\"#d3222a\" stroke=\"#d3222a\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text><text x=\"16\" y=\"97\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#d3222a\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">LTH MOVIMIENTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.75,
+"y0": 3.3,
+"y1": 4.35,
+"p": -0.82,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 105\"><rect width=\"215\" height=\"105\" fill=\"#d3222a\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"24\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"110\" y=\"35\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS</text><text x=\"110\" y=\"62\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO Y</text><text x=\"110\" y=\"89\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">ACCESORIOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.05,
+"a1": 4.3,
+"y0": 1.2,
+"y1": 2.35,
+"p": 1.9,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 115\"><rect width=\"125\" height=\"115\" fill=\"#d6d6d3\"/><path transform=\"translate(7 6) scale(1.1)\" fill=\"#b51f27\" d=\"M2 62C8 40 22 28 45 18L98 2C96 10 90 14 82 17L60 25L88 19C86 27 80 30 72 32L54 37L78 33C75 41 70 43 62 45L48 48L68 46C64 54 58 55 50 57L38 59L56 59C50 67 40 68 28 68C16 68 8 66 2 62Z\"/><text x=\"9\" y=\"107\" font-family=\"Georgia, serif\" font-weight=\"900\" font-size=\"27\" fill=\"#b51f27\" stroke=\"#b51f27\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+}
+]
+}

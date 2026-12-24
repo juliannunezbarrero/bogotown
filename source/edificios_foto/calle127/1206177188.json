@@ -1,0 +1,82 @@
+{
+"ancho": 36.4,
+"fondo": 29.0,
+"pisos": 7,
+"marco": {
+"origen": [
+-1367.65,
+-2948.72
+],
+"derecha": [
+0.97805,
+-0.20839
+],
+"fondo": [
+-0.20839,
+-0.97805
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.1,
+"a1": 19.3,
+"y0": 3.15,
+"y1": 3.5,
+"p": 2.0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 35\"><g font-family=\"Georgia, serif\" font-weight=\"bold\"><text x=\"5\" y=\"28\" fill=\"#6b5a35\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"30\">E</tspan><tspan font-size=\"23\">DIFICIO </tspan><tspan font-size=\"30\">H</tspan><tspan font-size=\"23\">ORIZONTE</tspan></text><text x=\"3\" y=\"27\" fill=\"#ead9ae\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"30\">E</tspan><tspan font-size=\"23\">DIFICIO </tspan><tspan font-size=\"30\">H</tspan><tspan font-size=\"23\">ORIZONTE</tspan></text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.3,
+"a1": 19.1,
+"y0": 2.55,
+"y1": 2.8,
+"p": 2.0,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 25\"><text x=\"3\" y=\"20\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#e2cf9c\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">AV. C. 127 No. 20-78</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 9.35,
+"y0": 2.5,
+"y1": 3.05,
+"p": 1.77,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 55\"><rect width=\"405\" height=\"55\" fill=\"#24448c\"/><path d=\"M250 0H405V55H222Q244 32 250 0Z\" fill=\"#dfe6ee\"/><path d=\"M240 0H250Q244 32 222 55H212Q234 32 240 0Z\" fill=\"#d8372c\"/><text x=\"32\" y=\"34\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" fill=\"#e0402f\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">Confort</text><text x=\"34\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"15\" fill=\"#ffffff\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><text x=\"266\" y=\"37\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"31\" fill=\"#24448c\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Farma</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.1,
+"a1": 30.2,
+"y0": 2.68,
+"y1": 3.05,
+"p": 1.22,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 37\"><rect width=\"110\" height=\"37\" fill=\"#1c2a3a\"/><text x=\"10\" y=\"27\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 30.5,
+"a1": 32.8,
+"y0": 2.68,
+"y1": 3.05,
+"p": 1.22,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 37\"><rect width=\"230\" height=\"37\" fill=\"#24302f\"/><circle cx=\"24\" cy=\"18.5\" r=\"14\" fill=\"#8fd0c4\"/><path d=\"M20 28V11H26A5.5 5.5 0 0 1 26 22H20\" fill=\"none\" stroke=\"#24302f\" stroke-width=\"4\"/><text x=\"48\" y=\"26\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#8fd0c4\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">parking</text></svg>"
+}
+]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<title>Impactos · Bogotown</title>
+<base href="../dist/">
+<style>body{margin:0;background:#101d26;color:white;font:15px system-ui}main{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:8px 14px}h1{font-size:20px;padding:9px 14px 0;margin:0}header{padding:14px 0 5px;font-weight:600;color:#b6dcf1}section{position:relative;overflow:hidden}label{position:absolute;left:10px;bottom:8px;background:#112633de;padding:5px 9px;border-radius:5px;font-weight:600}img{display:block;width:100%}</style>
+<h1>Bogotown · Prueba de impacto a 43 km/h</h1><main><header>Antes del contacto</header><header>0,25 s · Reacción</header><header>1 s · Caída</header><header>Al levantarse</header><header>9 s · Recuperación</header></main>
+<p id="loading">Cargando modelos y simulando impactos…</p>
+<script type=module>
+// Servir la raíz del repositorio por HTTP y abrir /source/prueba_impactos.html.
+// Se aísla cada modelo en terreno plano, sin tráfico ni edificios.
+// window.medidas contiene llamadas, triángulos, programas y bytes subidos por
+// bufferSubData en cada fotograma observado. No mide el tiempo de GPU.
+import * as T from './three.module.min.js'
+import * as autos from './autosReales.js'
+import {circular} from './rodantes.js'
+import {GLTFLoader} from './GLTFLoader.js'
+import {clone} from './SkeletonUtils.js'
+import {mergeGeometries} from './BufferGeometryUtils.js'
+try{
+const medidas=window.medidas=[];const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+const gl=renderer.getContext(),subir=gl.bufferSubData.bind(gl)
+let bytes=0
+gl.bufferSubData=(destino,inicio,datos,offset=0,n=0)=>{
+ bytes+=(n||datos.length-offset)*datos.BYTES_PER_ELEMENT
+ subir(destino,inicio,datos,offset,n)
+}
+renderer.setSize(600,390)
+renderer.shadowMap.enabled=true
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-1.72,1.72,1.118,-1.118,.1,40)
+const dir=new T.DirectionalLight(0xfff1d2,2.2)
+dir.position.set(1,7,2);dir.castShadow=true;dir.shadow.mapSize.set(2048,2048)
+dir.shadow.bias=-.0004
+scene.add(dir,new T.HemisphereLight(0xf1fbff,0xc9d5e0,1.92))
+const ground=new T.Mesh(new T.PlaneGeometry(50,50),new T.MeshStandardMaterial({color:0x747e85}))
+ground.receiveShadow=true;ground.rotation.x=-Math.PI/2;scene.add(ground)
+const caller=async(file,deps,code)=>{
+const s=(await(await fetch(file+'.js')).text()).replace(/^import .*$/gm,'').replace(/^export /gm,'')
+return new Function(...Object.keys(deps),s+'\n'+code)(...Object.values(deps))}
+const bloqueo=()=>false
+const deps={T,scene,cars:[{sport:true,x:100,z:100}],traffic:[],bloqueo,chocaPilar:bloqueo,altura:()=>0,mobile:true,hour:0,personaDe:t=>t,ubicarAuto:(q,x,z,a)=>{q.obj.position.set(x,0,z);q.obj.rotation.set(0,-a,0,'YXZ');q.apoyo=0}}
+const conducir=await caller('choques',deps,'return conducir')
+await autos.prepararAutos()
+const {pilotos,pose,updateRides}=await caller('rides',{...deps,...autos},'return {pilotos,pose,updateRides}')
+const datos=await new Response((await fetch('calle/casual-man.bin')).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+const gltf=await new GLTFLoader().parseAsync(datos,'')
+const {vida,rutas}=await caller('vida',{...deps,gltf,clone,mergeGeometries},'rutas.length=0;mergeGeo=mergeGeometries;plantillas.set(0,{gltf,clone,ciclos:ciclos(gltf),...unir(gltf,mergeGeo)});return {vida,rutas}')
+const flota=pilotos(false)
+for(const tipo of ['moto','bike','a pie']){
+ const pie=tipo==='a pie',q=pie?{x:0,z:-2.61,u:0,v:-2.61,suelo:0,len:0,f:0,vel:1.2,tipo:0}:flota.find(o=>o.tipo===tipo)
+ const c={x:0,z:0,a:0,nivel:0},p={seat:c,x:0,z:0,a:0,v:12,movilidad:{ligeros:pie?[]:[q]}}
+ if(pie){rutas.push(q);vida(p,1/60,0,[])}
+ else{
+  Object.assign(q,{x:0,z:-3.36,a:0,nivel:0,marcha:0,d:0,activo:true,lado:0,lateral:0,minimo:-1,maximo:1})
+  q.obj.visible=true;pose(q)
+  for(let n=0;n<80&&q.pendiente;n++){updateRides(p);await new Promise(r=>setTimeout(r,20))}
+ }
+ const obj=pie?q.g:q.obj
+ const fotos=[0,15,60,pie?449:tipo==="moto"?290:224,540]
+ for(let i=0;i<=540;i++){
+  if(i===1){conducir(p,0,-.192,0,null,.016);p.x=10}
+  if(i>0){
+   if(pie)vida(p,1/60,i*1000/60,[])
+   else if(q.vuelco)circular(p,1/60,false,null,null,bloqueo,pose,()=>false)
+  }
+  // Dibujar también el cuadro anterior para que la pasada de sombras y
+  // la de color hayan consumido los cambios de pose antes de medir reposo.
+  const previa=fotos.includes(i+1)
+  if(!previa&&!fotos.includes(i)&&i!==120)continue
+  const X=obj.position.x,Z=obj.position.z
+  const centrar=i>=60&&i<540?(pie?.36:1.03):i===15?.35:0
+  const longitudinal=i>=60&&i<540&&!pie?-.5:0;camera.position.set(X+4+centrar,3.35,Z+1.8+longitudinal);camera.lookAt(X+centrar,i===60?.44:i===15?.64:.79,Z+longitudinal)
+  bytes=0
+  renderer.render(scene,camera)
+  if(previa)continue
+  const {calls,triangles}=renderer.info.render
+  medidas.push([tipo,i,calls,triangles,renderer.info.programs.length,bytes])
+  if(i===120){
+   if(bytes!==0)throw Error(tipo+' subió vértices en reposo')
+   continue
+  }
+  if(i===540&&(q.vuelco||q.reaccion))throw Error(tipo+' no se recuperó')
+  if(i===60){
+   const v=new T.Vector3()
+   let apoyo=Infinity
+   ;(pie?obj:obj.userData.rider).traverse(m=>{
+    if(!m.isMesh||m===q.sombra)return
+    for(let j=0;j<m.geometry.attributes.position.count;j++){
+     m.getVertexPosition(j,v);v.applyMatrix4(m.matrixWorld);apoyo=Math.min(apoyo,v.y)
+    }
+   })
+   medidas.push(['apoyo',tipo,apoyo])
+   if(!(Math.abs(apoyo)<.025))throw Error(tipo+' fuera del suelo a '+apoyo+' m')
+  }
+  const el=document.createElement('section'),img=new Image();img.src=renderer.domElement.toDataURL();el.append(img)
+  if(!i){const label=document.createElement('label');label.innerText=pie?'Peatón':tipo==='bike'?'Bicicleta':'Moto';el.append(label)}
+  document.querySelector('main').append(el)
+ }
+ obj.visible=false
+}
+window.fin='OK'
+}catch(e){window.fin=e.stack;console.error(e)}
+const estado=document.querySelector('#loading')
+estado.hidden=window.fin==='OK'
+estado.textContent=window.fin
+</script></html>

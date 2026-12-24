@@ -1,0 +1,49 @@
+{
+"ancho": 7.2,
+"fondo": 20.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-2178.77,
+-4449.09
+],
+"derecha": [
+-0.13947,
+-0.99023
+],
+"fondo": [
+-0.99023,
+0.13947
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 5.9,
+"y0": 2.7,
+"y1": 4.25,
+"p": -0.12,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 155\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a9c2dc\"/><stop offset=\"0.5\" stop-color=\"#7f9dbf\"/><stop offset=\"0.72\" stop-color=\"#3d5470\"/><stop offset=\"1\" stop-color=\"#1c2939\"/></linearGradient></defs><rect width=\"320\" height=\"155\" fill=\"url(#g)\"/><path d=\"M0 74Q45 58 88 70L122 92L114 112L0 122Z\" fill=\"#4d6581\" opacity=\"0.6\"/><circle cx=\"82\" cy=\"105\" r=\"31\" fill=\"#1a222d\"/><circle cx=\"82\" cy=\"105\" r=\"21\" fill=\"#64798f\"/><circle cx=\"82\" cy=\"105\" r=\"16\" fill=\"#2a3746\"/><path d=\"M82 86V124M63 105H101M69 92L95 118M95 92L69 118\" stroke=\"#8396aa\" stroke-width=\"2.5\"/><circle cx=\"82\" cy=\"105\" r=\"5\" fill=\"#a5b4c4\"/><text x=\"120\" y=\"38\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"37\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f55a5\">moto</text><text x=\"134\" y=\"57\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c2f5c\">SERVICE</text><text x=\"140\" y=\"96\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"22\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c2f7c\">EBC</text><text x=\"200\" y=\"94\" font-family=\"Arial\" font-style=\"italic\" font-weight=\"700\" font-size=\"21\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#20262c\">wolf</text><path d=\"M199 99Q224 94 252 97\" fill=\"none\" stroke=\"#20262c\" stroke-width=\"2\"/><rect x=\"265\" y=\"74\" width=\"40\" height=\"26\" fill=\"#2468c4\"/><path d=\"M272 95L282 79L288 88L292 83L299 95Z\" fill=\"#eef4fb\"/><text x=\"168\" y=\"136\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e0483c\" stroke=\"#ffffff\" stroke-width=\"0.8\">K&amp;N</text><text x=\"232\" y=\"133\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0f0\">PHILIPS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 4.2,
+"y0": 0.45,
+"y1": 1.0,
+"p": 0.16,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 55\"><rect width=\"205\" height=\"55\" fill=\"#c9d3d6\"/><text x=\"10\" y=\"35\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"42\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24489a\" stroke=\"#eef3f6\" stroke-width=\"1\">moto</text><text x=\"108\" y=\"51\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#26345c\">Service</text></svg>"
+}
+]
+}

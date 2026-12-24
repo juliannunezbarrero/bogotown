@@ -1,0 +1,33 @@
+{
+"ancho": 10.0,
+"fondo": 15.3,
+"pisos": 3,
+"marco": {
+"origen": [
+330.7,
+1378.0
+],
+"derecha": [
+0.09172,
+-0.99579
+],
+"fondo": [
+-0.99579,
+-0.09172
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.88,
+"a1": 6.2,
+"y0": 2.03,
+"y1": 2.36,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 33\"><rect width=\"32\" height=\"33\" fill=\"#e9a51c\"/><rect width=\"32\" height=\"11.5\" fill=\"#1a1a1a\"/><circle cx=\"4.6\" cy=\"4.6\" r=\"2.3\" fill=\"none\" stroke=\"#f2b01e\" stroke-width=\"1.1\"/><circle cx=\"4.6\" cy=\"4.6\" r=\"0.8\" fill=\"#f2b01e\"/><text x=\"8\" y=\"6.2\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"4.4\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2b01e\">PROSEGUR</text><text x=\"16\" y=\"10\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"3\" text-anchor=\"middle\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2b01e\">ALARMAS</text><g fill=\"#1a1a1a\"><rect x=\"4\" y=\"14.5\" width=\"24\" height=\"2\"/><rect x=\"6\" y=\"18.3\" width=\"20\" height=\"2\"/><rect x=\"4\" y=\"23.5\" width=\"24\" height=\"0.9\"/><rect x=\"5\" y=\"26\" width=\"22\" height=\"0.9\"/><rect x=\"8\" y=\"28.5\" width=\"16\" height=\"0.9\"/></g></svg>"
+}
+]
+}

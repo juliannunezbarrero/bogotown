@@ -1,0 +1,108 @@
+{
+"ancho": 17.5,
+"fondo": 12.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-3979.9,
+-10055.3
+],
+"derecha": [
+-0.31965,
+-0.94754
+],
+"fondo": [
+-0.94754,
+0.31965
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 9.75,
+"y0": 5.95,
+"y1": 6.82,
+"p": -0.08,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 87'><rect width='350' height='87' fill='#23466f'/><rect width='82' height='87' fill='#1d3556'/><path d='M14 24L22 9L31 16L42 5L53 16L62 9L70 24Z' fill='#c9b98a'/><path d='M10 28Q42 18 74 28L70 66Q42 82 14 66Z' fill='#8d8f86' stroke='#d8c58c' stroke-width='2'/><path d='M7 38L77 32L77 55L7 61Z' fill='#1a2c49' stroke='#d8c58c' stroke-width='1.5'/><text x='42' y='53' text-anchor='middle' font-family='Arial Black' font-weight='900' font-size='16' fill='#f0e6c4' textLength='62' lengthAdjust='spacingAndGlyphs' transform='rotate(-5 42 47)'>ANDINA</text><text x='192' y='15' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='12' fill='#e9e6d8' textLength='66' lengthAdjust='spacingAndGlyphs'>ASADERO</text><text x='192' y='45' text-anchor='middle' font-family='Arial Narrow, Arial' font-weight='bold' font-size='33' fill='#f1eee2' textLength='200' lengthAdjust='spacingAndGlyphs'>EL GUAYATUNO</text><text x='192' y='62' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' fill='#e9e6d8' textLength='204' lengthAdjust='spacingAndGlyphs'>SOPAS - CHIGUIRO - PECHUGA</text><text x='192' y='79' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' fill='#e9e6d8' textLength='160' lengthAdjust='spacingAndGlyphs'>EVENTOS: 313 495 4264</text><path d='M306 12L336 12L340 44L336 76L306 76L302 44Z' fill='#1d3556' stroke='#8d9aa8' stroke-width='2'/><path d='M308 48L316 34L321 40L328 28L336 48Z' fill='#c9b98a'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.85,
+"a1": 13.65,
+"y0": 5.95,
+"y1": 6.82,
+"p": -0.08,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 87'><rect width='380' height='87' fill='#b5402c'/><rect width='86' height='87' fill='#e5b92c'/><path d='M43 14L48 20Q62 10 78 16Q74 28 58 30L43 38L28 30Q12 28 8 16Q24 10 38 20Z' fill='#2a1d14'/><text x='43' y='56' text-anchor='middle' font-family='Impact' font-size='21' fill='#a62a1c' textLength='76' lengthAdjust='spacingAndGlyphs'>Colombiana</text><rect x='16' y='63' width='54' height='6' fill='#a62a1c'/><text x='233' y='33' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='28' fill='#f6ecd8' textLength='278' lengthAdjust='spacingAndGlyphs'>ASADERO EL GUAYATUNO</text><rect x='94' y='42' width='160' height='40' fill='#6d2418'/><ellipse cx='122' cy='62' rx='24' ry='15' fill='#d9c3a0'/><path d='M103 62Q110 48 124 52Q142 54 140 66Q124 76 103 62Z' fill='#8a4420'/><path d='M110 60L132 58M112 66L134 64' stroke='#d58a3c' stroke-width='3'/><ellipse cx='174' cy='62' rx='23' ry='15' fill='#3a1a10'/><path d='M156 64Q162 48 178 52Q194 56 190 68Q174 76 156 64Z' fill='#b5652a'/><circle cx='172' cy='59' r='4' fill='#e0a050'/><ellipse cx='226' cy='62' rx='23' ry='15' fill='#d9c3a0'/><path d='M208 60Q222 46 242 58Q242 72 224 73Q210 72 208 60Z' fill='#7a3518'/><path d='M216 60L236 64' stroke='#d58a3c' stroke-width='3'/><text x='316' y='56' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' fill='#f6ecd8' textLength='100' lengthAdjust='spacingAndGlyphs'>EVENTOS</text><text x='316' y='77' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='18' fill='#f5dd8a' textLength='108' lengthAdjust='spacingAndGlyphs'>313 495 4264</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.8,
+"a1": 17.35,
+"y0": 5.95,
+"y1": 6.82,
+"p": -0.08,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 355 87'><rect width='355' height='87' fill='#b5402c'/><rect width='76' height='87' fill='#e5b92c'/><path d='M38 14L42 20Q56 10 70 16Q66 28 52 30L38 38L24 30Q10 28 6 16Q20 10 34 20Z' fill='#2a1d14'/><text x='38' y='56' text-anchor='middle' font-family='Impact' font-size='20' fill='#a62a1c' textLength='68' lengthAdjust='spacingAndGlyphs'>Colombiana</text><rect x='14' y='63' width='48' height='6' fill='#a62a1c'/><text x='216' y='33' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='27' fill='#f6ecd8' textLength='264' lengthAdjust='spacingAndGlyphs'>ASADERO EL GUAYATUNO</text><rect x='84' y='42' width='158' height='40' fill='#6d2418'/><ellipse cx='111' cy='62' rx='23' ry='15' fill='#d9c3a0'/><path d='M93 62Q100 48 114 52Q131 54 129 66Q113 76 93 62Z' fill='#8a4420'/><path d='M100 60L121 58M102 66L123 64' stroke='#d58a3c' stroke-width='3'/><ellipse cx='163' cy='62' rx='23' ry='15' fill='#3a1a10'/><path d='M145 64Q151 48 167 52Q183 56 179 68Q163 76 145 64Z' fill='#b5652a'/><circle cx='161' cy='59' r='4' fill='#e0a050'/><ellipse cx='214' cy='62' rx='23' ry='15' fill='#d9c3a0'/><path d='M196 60Q210 46 230 58Q230 72 212 73Q198 72 196 60Z' fill='#7a3518'/><path d='M204 60L224 64' stroke='#d58a3c' stroke-width='3'/><text x='298' y='56' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='13' fill='#f6ecd8' textLength='92' lengthAdjust='spacingAndGlyphs'>EVENTOS</text><text x='298' y='77' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='17' fill='#f5dd8a' textLength='102' lengthAdjust='spacingAndGlyphs'>313 495 4264</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.15,
+"a1": 7.25,
+"y0": 4.4,
+"y1": 5.1,
+"p": -0.02,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 70'><path d='M55 4L60 11Q78 1 98 9L90 13L93 17L83 18L84 23L73 22L70 27L62 25L55 33L48 25L40 27L37 22L26 23L27 18L17 17L20 13L12 9Q32 1 50 11Z' fill='#2a2015'/><text x='55' y='54' text-anchor='middle' font-family='Impact' font-size='26' fill='#b32a18' stroke='#b32a18' stroke-width='0.6' textLength='104' lengthAdjust='spacingAndGlyphs'>Colombiana</text><path d='M30 60H92V65H30Z' fill='#3a2a18'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 17.3,
+"y0": 3.1,
+"y1": 3.8,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 740 70'><rect width='740' height='70' fill='#b8541f'/><g fill='none' stroke='#e5b22c' stroke-width='11'><path d='M20 14L58 56M58 14L20 56'/><path d='M105 12L130 35L105 58L80 35Z'/><path d='M154 14L192 56M192 14L154 56'/><path d='M222 10V60M258 12L232 35L258 58'/><path d='M306 12L331 35L306 58L281 35Z'/><path d='M356 14L394 56M394 14L356 56'/><path d='M424 10V60M460 12L434 35L460 58'/><path d='M506 12L531 35L506 58L481 35Z'/><path d='M554 14L592 56M592 14L554 56'/></g><g fill='#e5b22c'><circle cx='105' cy='35' r='6'/><circle cx='306' cy='35' r='6'/><circle cx='506' cy='35' r='6'/><path d='M638 8L647 20L638 32L629 20ZM638 38L647 50L638 62L629 50ZM611 35L623 26L635 35L623 44ZM641 35L653 26L665 35L653 44Z'/></g><path d='M703 62L676 34V18L690 8L703 18L716 8L730 18V34Z' fill='#e5b22c'/><path d='M703 53L684 33V22L692 16L703 26L714 16L722 22V33Z' fill='#2b5d96'/><path d='M703 30L710 37L703 44L696 37Z' fill='#c22e22'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.95,
+"a1": 17.4,
+"y0": 3.9,
+"y1": 5.85,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 195'><path d='M16 4H29V14L28 18Q29 48 35 62Q42 74 42 88V182Q42 192 34 192H11Q3 192 3 182V88Q3 74 10 62Q16 48 17 18L16 14Z' fill='#e9e8df' stroke='#b9b7a8' stroke-width='1.5'/><path d='M16 4H29V14H16Z' fill='#c9c8bd'/><path d='M4 98H41V144H4Z' fill='#d6d5ca'/><path d='M22.5 106L34 121L22.5 136L11 121Z' fill='#f4f3ec' stroke='#aaa99c' stroke-width='1.5'/><path d='M9 84V180' stroke='#ffffff' stroke-width='3'/></svg>"
+},
+{
+"cara": "der",
+"a0": -0.96,
+"a1": -0.07,
+"y0": 3.5,
+"y1": 4.3,
+"p": 6.58,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 89 80'><rect width='89' height='80' fill='#b5402c'/><rect width='29' height='80' fill='#e5b92c'/><path d='M14.5 20L17 24Q22 18 27 21Q25 28 19 29L14.5 33L10 29Q4 28 2 21Q7 18 12 24Z' fill='#2a1d14'/><text x='14.5' y='45' text-anchor='middle' font-family='Impact' font-size='9' fill='#a62a1c' textLength='26' lengthAdjust='spacingAndGlyphs'>Colombiana</text><rect x='5' y='49' width='19' height='3' fill='#a62a1c'/><text x='59' y='16' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='12' fill='#f6ecd8' textLength='52' lengthAdjust='spacingAndGlyphs'>ASADERO</text><text x='59' y='31' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='12' fill='#f6ecd8' textLength='54' lengthAdjust='spacingAndGlyphs'>EL GUAYATUNO</text><rect x='32' y='38' width='54' height='36' fill='#6d2418'/><ellipse cx='59' cy='56' rx='24' ry='14' fill='#d9c3a0'/><path d='M40 57Q46 44 60 47Q78 48 77 60Q60 70 40 57Z' fill='#8a4420'/><path d='M48 55L69 53M50 61L71 59' stroke='#d58a3c' stroke-width='3'/></svg>"
+}
+]
+}

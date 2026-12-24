@@ -1,0 +1,58 @@
+{
+"ancho": 9.1,
+"fondo": 5.4,
+"pisos": 1,
+"marco": {
+"origen": [
+617.3,
+909.0
+],
+"derecha": [
+-0.12132,
+0.99261
+],
+"fondo": [
+0.99261,
+0.12132
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 9.05,
+"y0": 3.6,
+"y1": 4.4,
+"p": -0.18,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 80\"><rect width=\"330\" height=\"80\" fill=\"#1769ad\"/><rect y=\"76\" width=\"330\" height=\"4\" fill=\"#0f4f88\"/><rect x=\"10\" y=\"13\" width=\"54\" height=\"54\" rx=\"9\" fill=\"#2f86c9\" stroke=\"#ffffff\" stroke-width=\"4\"/><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M25 22H39C49 22 54 27 54 35.500C54 44 49 49 39 49H34V59H25ZM34 30V41H38.500C43 41 45 39 45 35.500C45 32 43 30 38.500 30Z\"/><text x=\"80\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"34\" fill=\"#ffffff\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">CITY PARKING</text><path d=\"M286 64C304 56 316 40 319 14C323 40 311 60 286 64Z\" fill=\"#8cc8ee\"/><path d=\"M292 48C301 42 307 33 309 20C312 34 305 45 292 48Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 4.85,
+"y0": 3.5,
+"y1": 4.2,
+"p": -0.18,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 70\"><rect width=\"400\" height=\"70\" fill=\"#c3c5ca\"/><rect x=\"1\" y=\"1\" width=\"398\" height=\"68\" fill=\"none\" stroke=\"#8d9096\" stroke-width=\"2\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#30353e\"><text x=\"18\" y=\"23\" font-size=\"16\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Pruebas para</text><text x=\"18\" y=\"41\" font-size=\"16\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">detección de</text><text x=\"30\" y=\"59\" font-size=\"16\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">COVID-19</text><text x=\"142\" y=\"56\" font-size=\"18\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">317 656 5277</text></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#3f6f9c\"><text x=\"146\" y=\"20\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Llámanos para</text><text x=\"146\" y=\"35\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">más información</text></g><path d=\"M268 68C268 48 278 42 290 42C303 42 312 50 313 68Z\" fill=\"#4a5562\"/><circle cx=\"291\" cy=\"28\" r=\"11\" fill=\"#d2a58c\"/><path d=\"M279 28C277 14 287 10 295 13C302 15 303 20 301 23C293 20 286 22 284 32Z\" fill=\"#23262d\"/><path d=\"M289 29L303 27L301 38L291 38Z\" fill=\"#eef3f6\"/><path d=\"M340 68C340 48 350 40 364 40C380 40 389 50 390 68Z\" fill=\"#252b36\"/><circle cx=\"362\" cy=\"25\" r=\"12\" fill=\"#d2a58c\"/><path d=\"M351 20C353 7 371 6 376 17C379 26 376 34 370 37C371 28 367 21 351 20Z\" fill=\"#1d2027\"/><path d=\"M349 26L364 28L362 37L351 36Z\" fill=\"#7fb4cf\"/><path d=\"M344 56L318 44\" stroke=\"#d2a58c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M320 45L304 36\" stroke=\"#ffffff\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 5.45,
+"y0": 1.92,
+"y1": 2.28,
+"p": 0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 36\"><rect width=\"260\" height=\"36\" fill=\"#d9d9d4\"/><path d=\"M0 9H260M0 18H260M0 27H260\" stroke=\"#bfc0bb\" stroke-width=\"1\"/><text x=\"6\" y=\"31\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#151515\" stroke=\"#151515\" stroke-width=\"0.8\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text></svg>"
+}
+]
+}

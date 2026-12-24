@@ -1,0 +1,64 @@
+{
+"ancho": 10.0,
+"fondo": 29.9,
+"pisos": 2,
+"marco": {
+"origen": [
+164.4,
+901.93
+],
+"derecha": [
+0.99998,
+0.00676
+],
+"fondo": [
+0.00676,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 6.2,
+"y0": 2.32,
+"y1": 3.52,
+"p": -0.19,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 585 120'><rect width='585' height='120' fill='#f3d321'/><text x='14' y='54' font-family='Arial Black, Arial' font-weight='900' font-size='46' fill='#c3261d' textLength='532' lengthAdjust='spacingAndGlyphs'>SE VENDE - 300 METROS</text><text x='551' y='34' font-family='Arial Black, Arial' font-weight='900' font-size='24' fill='#c3261d' textLength='18' lengthAdjust='spacingAndGlyphs'>2</text><text x='14' y='108' font-family='Arial Black, Arial' font-weight='900' font-size='48' fill='#26231c' textLength='556' lengthAdjust='spacingAndGlyphs'>INFO TEL : 3176547803</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 4.7,
+"y0": 4.6,
+"y1": 6.4,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 180'><g fill='none' stroke='#b39a45' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'><path d='M60 8C36 20 34 48 60 62C86 48 84 20 60 8Z'/><path d='M60 24V88'/><path d='M34 48C18 66 34 88 60 88C86 88 102 66 86 48'/><path d='M14 104H52L16 142H54'/><path d='M66 142L84 104L104 142M73 129H97'/><path d='M22 160H98'/><path d='M44 173H76'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 7.7,
+"y0": 3.1,
+"y1": 3.7,
+"p": -0.19,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'><rect width='100' height='60' fill='#4a2118'/><rect x='4' y='4' width='92' height='52' fill='#8c3522'/><path d='M12 35C22 12 40 10 50 22C62 8 82 14 88 35Z' fill='#d9823b'/><path d='M24 31C32 20 42 20 50 29C60 19 70 21 77 31Z' fill='#f0c79a'/><rect x='12' y='40' width='76' height='8' fill='#e6d2b4'/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.5,
+"a1": 1.5,
+"y0": 0.5,
+"y1": 1.7,
+"p": 10.06,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'><g fill='none' stroke='#dcdedf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M46 14C50 4 66 6 64 17C62 27 46 25 46 14Z'/><path d='M88 32H50V94C48 108 28 112 10 102'/><path d='M50 60H80'/><path d='M88 32V44H62V50H80V70H62V96C56 118 26 120 10 112V102'/><path d='M28 72L38 80L26 88'/></g></svg>"
+}
+]
+}

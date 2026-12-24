@@ -1,0 +1,66 @@
+{
+"ancho": 13.1,
+"fondo": 21.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-2423.77,
+-361.98
+],
+"derecha": [
+0.99106,
+-0.13341
+],
+"fondo": [
+-0.13341,
+-0.99106
+]
+},
+"logos": [
+{
+"y0": 14.66,
+"y1": 16.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 615 136\"><rect width=\"615\" height=\"136\" fill=\"#e4e5e6\"/><g fill=\"none\" stroke=\"#2b459c\" stroke-width=\"15\" stroke-linejoin=\"round\"><path d=\"M62 25A32 34 0 1 0 50 83Q58 79 63 68L80 32L104 87\"/></g><g fill=\"#2b459c\"><path d=\"M40 32L55 49H45V66H35V49H25Z\"/><path d=\"M80 56L92 72H85V88H75V72H68Z\"/></g><text x=\"120\" y=\"88\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"94\" fill=\"#2b459c\" stroke=\"#2b459c\" stroke-width=\"2\" textLength=\"490\" lengthAdjust=\"spacingAndGlyphs\">COASMEDAS</text><text x=\"318\" y=\"122\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"23\" fill=\"#5d6570\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">Cooperativa de Ahorro y Crédito</text></svg>",
+"perfil": [
+[
+3.1746,
+0.225
+],
+[
+9.2754,
+0.225
+]
+]
+},
+{
+"cara": "frente",
+"a0": 8.72,
+"a1": 10.34,
+"y0": 10.9,
+"y1": 13.6,
+"p": 0.28,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 162 270\"><rect width=\"162\" height=\"270\" fill=\"#b4bfbd\"/><g transform=\"translate(45 6) scale(.66)\"><path d=\"M62 25A32 34 0 1 0 50 83Q58 79 63 68L80 32L104 87\" fill=\"none\" stroke=\"#3f7f9c\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M40 32L55 49H45V66H35V49H25ZM80 56L92 72H85V88H75V72H68Z\" fill=\"#3f7f9c\"/></g><text x=\"41\" y=\"84\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#3f7f9c\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">COASMEDAS</text><text x=\"8\" y=\"143\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#46595f\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">TENEMOS</text><rect x=\"8\" y=\"157\" width=\"146\" height=\"30\" fill=\"#6d7d80\"/><text x=\"8\" y=\"253\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#46595f\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">PARTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.57,
+"a1": 10.42,
+"y0": 1.2,
+"y1": 1.7,
+"p": 0.28,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 50\"><rect width=\"85\" height=\"50\" fill=\"#e2553a\"/><circle cx=\"13\" cy=\"25\" r=\"8\" fill=\"#ffffff\"/><path d=\"M13 20V30M8 25H18\" stroke=\"#e2553a\" stroke-width=\"2.5\"/><text x=\"25\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">Seguros</text></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 12.7,
+"fondo": 27.8,
+"pisos": 4,
+"marco": {
+"origen": [
+149.9,
+2216.8
+],
+"derecha": [
+0.98995,
+0.14142
+],
+"fondo": [
+0.14142,
+-0.98995
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 11.2,
+"y0": 11.9,
+"y1": 12.9,
+"p": -0.15,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1090 100\"><rect width=\"1090\" height=\"100\" fill=\"#c65a26\"/><rect width=\"1090\" height=\"4\" fill=\"#a94a1e\"/><rect y=\"96\" width=\"1090\" height=\"4\" fill=\"#a94a1e\"/><g fill=\"none\" stroke-width=\"9.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(113,19)\" stroke=\"#8d4322\"><path d=\"M5 5V50M27 20L8 36L28 50M42 20V36a14 14 0 0 0 28 0V20M85 35H113A14 14 0 1 0 109 45M128 35V65M200 21V49\"/><circle cx=\"142\" cy=\"35\" r=\"14\"/><circle cx=\"186\" cy=\"35\" r=\"14\"/></g><g transform=\"translate(110,16)\" stroke=\"#f6f3ee\"><path d=\"M5 5V50M27 20L8 36L28 50M42 20V36a14 14 0 0 0 28 0V20M85 35H113A14 14 0 1 0 109 45M128 35V65M200 21V49\"/><circle cx=\"142\" cy=\"35\" r=\"14\"/><circle cx=\"186\" cy=\"35\" r=\"14\"/></g></g><circle cx=\"338\" cy=\"52\" r=\"4.5\" fill=\"#f0d9c8\"/><text x=\"360\" y=\"63\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" fill=\"#f0d9c8\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Educación para toda la vida</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.82,
+"a1": 2.78,
+"y0": 3.02,
+"y1": 3.83,
+"p": 0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 81\"><rect width=\"196\" height=\"81\" fill=\"#d45a1e\"/><g transform=\"translate(16,3) scale(.8)\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"9.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5V50M27 20L8 36L28 50M42 20V36a14 14 0 0 0 28 0V20M85 35H113A14 14 0 1 0 109 45M128 35V62M200 21V49\"/><circle cx=\"142\" cy=\"35\" r=\"14\"/><circle cx=\"186\" cy=\"35\" r=\"14\"/></g><path d=\"M44 61H152V68H114L98 77L82 68H44Z\" fill=\"#ffffff\"/></svg>"
+}
+]
+}

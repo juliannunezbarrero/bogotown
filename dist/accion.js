@@ -1,0 +1,249 @@
+// Locomoción y acciones de juego. Tanto los gestos como las teclas disparan
+// el mismo estado. La integración vertical es independiente del FPS.
+import {protagonista,vistaEquipo} from './protagonista.js'
+import {movimiento} from './salto.js'
+import {seguimiento} from './seguimiento.js'
+import {libre} from './impactos.js'
+import {efectos} from './efectos.js'
+import {arsenal,ARMAS,CALIBRES} from './arsenal.js'
+import {tr} from './idioma.js'
+const {sin,cos,min,max,hypot,exp,atan2}=Math
+const $=id=>document.getElementById(id)
+export {movimiento}
+export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invalidar,sonido,habilitado,activar,tercera,estatica,alDisparar,persona}){
+ const fis=movimiento(p,altura,piso),fx=efectos(T,scene)
+ let avatar=estatica?null:protagonista(T,scene,{persona,armasReales:true}),puesta=persona
+ const destello=new T.Vector3()
+ const primera=estatica?null:vistaEquipo(T,scene,camera,persona),desde=new T.Vector3()
+ let acierto=0
+ let sel=ARMAS[0],zoom=1
+ const mirilla=document.createElement('div')
+ mirilla.id='mirilla';mirilla.hidden=true
+ mirilla.innerHTML='<i></i><b></b>'
+ document.body.appendChild(mirilla)
+ const estiloMira=document.createElement('style')
+ estiloMira.textContent='#mirilla{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,#0000 0 37vmin,#000c 37.4vmin 39vmin,#000 39.5vmin)}'+
+  '#mirilla i,#mirilla b{position:absolute;left:50%;top:50%;background:#000c;transform:translate(-50%,-50%)}#mirilla i{width:74vmin;height:1.5px}#mirilla b{width:1.5px;height:74vmin}'
+ document.head.appendChild(estiloMira)
+ let listo=false,cam3=tercera,arma=0,combo=0,fase=-1,mirando=false,mantener=false,disparo=false
+ let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false
+ const llevado=[0,0,0,0],direccion=new T.Vector3(),pos=new T.Vector3()
+ const estado={x:p.x,y:0,z:p.z,a:rumbo,suelo:0,velocidad:0,salto:0,vertical:0,arma:0,ataque:-1,apuntar:false,visible:false,pitch:0,combo:0}
+ const sueloCam=(x,z)=>altura(x,z)+piso.nivelCamara(x,z)
+ const seg=seguimiento(T,camera,(x,z,r,y)=>piso.bloqueaCamara(x,z,r,y),sueloCam,()=>piso.techoCamara??Infinity)
+ const menu=$('equipo'),mira=$('mira'),golpear=$('golpear'),saltar=$('saltar')
+ const botones=Array.from(menu.querySelectorAll('button'))
+ function UI(){
+  menu.dataset.arma=arma
+  for(const [i,b] of botones.entries())b.setAttribute('aria-pressed',String(i===arma))
+  $('nombreArma').textContent=sel.calibre?sel.nombre+' · '+arsenal.balas(sel.calibre):tr(sel.nombre);$('tocarAtaque').textContent=tr(arma?'Disparar':'Golpear')
+  $('ojos').setAttribute('aria-label',tr(cam3?'Ver en primera persona':'Ver en tercera persona'))
+  $('ojos').setAttribute('aria-pressed',String(cam3))
+  $('accion73').style.setProperty('--activo',['#ffdd69','#70efe6','#ff9752'][arma])
+  reticula()
+ }
+ function reticula(){
+  mira.hidden=!!p.seat||!arma&&fase<0||estatica
+  mira.classList.toggle('foco',mirando)
+  mira.classList.toggle('acierto',acierto>0)
+  mira.classList.toggle('emite',fase>=0&&fase<.45)
+ }
+ const preparado=avatar?.listo.then(()=>{listo=true;invalidar()}).catch(e=>{console.warn('Personaje',e);cam3=false;UI();say(tr('Vista en primera persona · vuelve a cargar para ver el personaje'))})
+ // Cambio de ropa: la pinta nueva reemplaza al cuerpo cuando termina de cargar.
+ let solicitud=0,mostrada=persona
+ function retirar(a){
+  scene.remove(a.raiz)
+  // Los huesos son de la copia. Las geometrías y los mapas se comparten.
+  const esqueletos=new Set()
+  a.raiz.traverse(o=>{if(o.skeleton)esqueletos.add(o.skeleton)})
+  for(const e of esqueletos)e.dispose()
+ }
+ function vestir(clave){
+  if(!avatar||clave===puesta)return Promise.resolve()
+  puesta=clave
+  const turno=++solicitud
+  if(clave===mostrada)return Promise.resolve()
+  const nuevo=protagonista(T,scene,{persona:clave,armasReales:true})
+  return nuevo.listo.then(()=>{
+   if(turno!==solicitud){retirar(nuevo);return}
+   retirar(avatar);avatar=nuevo;mostrada=clave
+   primera?.vestir(clave);invalidar()
+  },e=>{
+   if(turno===solicitud)puesta=mostrada
+   console.warn('Pinta',clave,e);retirar(nuevo)
+  })
+ }
+ function salto(){
+  if(!habilitado()||p.seat)return
+  activar();fis.pedir()
+ }
+ function cambiar(i){
+  if(!habilitado()||p.seat)return
+  const propias=arsenal.propias()
+  let nueva
+  if(typeof i==='object')nueva=i
+  else{
+   const clase=(i+3)%3,deClase=propias.filter(a=>a.clase===clase)
+   if(!deClase.length){say(tr(clase===1?'No tienes armas cortas · cómpralas en la armería':'No tienes armas largas · cómpralas en la armería'));return}
+   // Repetir la tecla recorre las armas de esa clase
+   nueva=sel.clase===clase?deClase[(deClase.indexOf(sel)+1)%deClase.length]:deClase[0]
+  }
+  if(nueva===sel&&typeof i!=='object')return
+  activar();sel=nueva;arma=sel.clase;fase=-1;disparo=false;mantener=false;temblor=0;UI()
+  if(sel.calibre)say(tr('{arma} · {n} balas de {calibre}',{arma:sel.nombre,n:arsenal.balas(sel.calibre),calibre:tr(CALIBRES[sel.calibre].nombre)}))
+  sonido(5)
+ }
+ // Q y la rueda recorren todas las armas que se tienen
+ function rotar(paso){
+  const propias=arsenal.propias()
+  cambiar(propias[(propias.indexOf(sel)+paso+propias.length)%propias.length])
+ }
+ arsenal.alCambiar(()=>{if(!arsenal.tiene(sel.id)){sel=ARMAS[0];arma=0}UI()})
+ function alternar(){
+  if(!habilitado()||p.seat||estatica)return
+  activar();cam3=!cam3;seg.reiniciar();invalidar();UI()
+  say(tr(cam3?'Tercera persona':'Primera persona'))
+ }
+ function atacar(){
+  if(!habilitado()||p.seat||estatica)return
+  activar();mantener=true;recien=true
+ }
+ function detener(){mantener=mirando=recien=false;golpear.classList.remove('held');saltar.classList.remove('held')}
+ function reiniciar(){
+  detener();seg.reiniciar();fis.reiniciar();fx.limpiar();acierto=0;fase=-1;temblor=0;vel=0;rumbo=anteriorA=p.a
+  anteriorX=p.x;anteriorZ=p.z;reticula()
+ }
+ function tecla(code){
+  if(code==='Space')salto()
+  if(code==='KeyQ')rotar(1)
+  if(code==='KeyJ')atacar()
+  if(/^Digit[123]$/.test(code))cambiar(Number(code.at(-1))-1)
+ }
+ const view=$('game')
+ view.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||!habilitado()||p.seat)return
+  if(e.button===0)atacar()
+  if(e.button===2){mirando=true;reticula()}
+ })
+ view.addEventListener('wheel',e=>{
+  if(!habilitado()||p.seat||e.ctrlKey||!e.deltaY)return
+  e.preventDefault()
+  if(performance.now()-(view.ultimoCambio||0)>210){rotar(Math.sign(e.deltaY));view.ultimoCambio=performance.now()}
+ },{passive:false})
+ function soltar(e){
+  if(e.pointerType!=='mouse')return
+  if(e.type==='pointercancel')recien=mantener=false
+  else if(!e.button)mantener=false
+  if(e.button===2||e.type==='pointercancel')mirando=false
+ }
+ window.addEventListener('pointerup',soltar);window.addEventListener('pointercancel',soltar)
+ window.addEventListener('keyup',e=>{if(e.code==='KeyJ')mantener=false})
+ for(const [i,b] of botones.entries())b.onclick=()=>{b.blur();cambiar(i)}
+ $('ojos').onclick=()=>{$('ojos').blur();alternar()}
+ function pulsar(b,fn,fin){
+  b.onpointerdown=e=>{if(!habilitado())return;e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('held');fn()}
+  b.onlostpointercapture=()=>{b.classList.remove('held');fin?.()}
+  b.onclick=e=>{if(e.detail===0){fn();fin?.()}}
+ }
+ pulsar(golpear,atacar,()=>{mantener=false});pulsar(saltar,salto)
+ function preparar(dt){
+  // Dentro de un bus en marcha solo cuentan los pasos dados en el salón.
+  if(piso.arrastrar){
+   const [x,z,a,y]=piso.arrastrar(llevado)
+   if(y)fis.llevar(y)
+   anteriorX+=x;anteriorZ+=z;rumbo+=a;anteriorA+=a
+  }
+  const dx=p.x-anteriorX,dz=p.z-anteriorZ,dist=hypot(dx,dz)
+  anteriorX=p.x;anteriorZ=p.z
+  vel=dt>0&&dist<2?min(6,dist/dt):0
+  if(!p.seat&&!piso.perfilSalto)fis.paso(dt)
+  if((fase>=0||mantener||recien)&&(p.seat||!habilitado())){detener();fase=-1}
+  if(!p.seat&&(recien||mantener&&sel.auto)&&fase<0){
+   if(arsenal.usar(sel.calibre)){fase=0;combo=1-combo;disparo=false}
+   else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=false;sonido(-1)}
+   recien=false
+  }
+  if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
+  const apuntar=arma!==0&&(mirando||mantener||fase>=0)
+  let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a
+  if(vel<.16&&fase<0&&!apuntar&&Math.abs(atan2(sin(p.a-rumbo),cos(p.a-rumbo)))<.56)objetivo=rumbo
+  const giro=atan2(sin(objetivo-rumbo),cos(objetivo-rumbo))
+  rumbo+=giro*(1-exp(-dt*(fase>=0||apuntar?31:14)))
+  if(Math.abs(anteriorA-p.a)>2.95)rumbo=objetivo
+  anteriorA=p.a
+  const suelo=altura(p.x,p.z)+piso.offset+piso.apoyo()+fis.apoyo
+  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar})
+ }
+ // retrato(camera): otra cámara mira al jugador, que se dibuja aunque se juegue en primera persona.
+ let retrato=null
+ function colocar(dt){
+  if(retrato&&listo&&!estatica&&!p.seat){estado.visible=true;retrato(camera);return true}
+  if(!cam3||!listo||estatica||p.seat)return false
+  estado.visible=seg.colocar(dt,p,estado)
+  camera.position.y+=piso.nivelCamara(camera.position.x,camera.position.z)
+  return true
+ }
+ // La retícula sigue la cámara también en tercera persona. Se comprueba
+ // por separado el tramo desde el personaje para evitar atravesar esquinas.
+ function impacto(){
+  const u=sin(p.a),w=-cos(p.a),mano=(arma||combo?1:-1)*.20,y=estado.y+1.42
+  const x=p.x+.62*u-mano*w,z=p.z+.62*w+mano*u
+  camera.getWorldDirection(direccion)
+  const r=sel.alcance
+  const adelante=max(0,-(camera.position.x-p.x)*u-(camera.position.z-p.z)*w)
+  const horizontal=max(.37,hypot(direccion.x,direccion.z))
+  if(arma){
+   desde.copy(camera.position).addScaledVector(direccion,max(0,adelante-.2)/horizontal)
+   pos.copy(camera.position).addScaledVector(direccion,(r+adelante)/horizontal)
+  }else{
+   desde.set(p.x,y,p.z);pos.set(p.x+r*u,y,p.z+r*w)
+  }
+  const objetivo=contacto?.(desde.x,desde.y,desde.z,pos.x,pos.y,pos.z,arma?.073:.29)
+  if(objetivo)pos.lerpVectors(desde,pos,objetivo.t)
+  const pared=!libre(altura,piso,p.x,y,p.z,pos.x,pos.y,pos.z,.09,pos)
+  const tx=pos.x,ty=pos.y,tz=pos.z
+  let delito=false
+  if(!pared&&objetivo){
+   delito=objetivo.golpe(sel.daño)==='delito'
+   acierto=.18
+  }
+  if(arma){
+   // Sólo cambia el origen visual. El impacto sigue usando la retícula
+   // y la prueba de paredes desde el personaje.
+   const modelo=(estado.visible?avatar?.raiz:zoom<2?camera:null)?.getObjectByName(sel.id)
+   const boca=modelo?.visible&&modelo.parent?.visible&&modelo.userData.boca
+   if(boca)modelo.localToWorld(destello.set(0,boca[0],boca[1]))
+   else if(estado.visible)destello.set(x,y,z)
+   else destello.set(camera.position.x+u*.54-.19*w,camera.position.y-.2,camera.position.z+w*.54+.19*u)
+   fx.trazo(destello.x,destello.y,destello.z,tx,ty,tz,arma)
+   alDisparar?.(estado.visible?x:camera.position.x,estado.visible?y:camera.position.y-.2,estado.visible?z:camera.position.z,tx,ty,tz,delito)
+   if(pared||objetivo)fx.impacto(tx,ty,tz,arma)
+  }else fx.impacto(pared||objetivo?tx:x+.36*u,pared||objetivo?ty:y,pared||objetivo?tz:z+.36*w,0)
+  if(!objetivo||pared)piso.reaccion(p.x,p.z,tx,ty,tz,arma,u,w)
+  sonido(arma,arma?sel.id:null);temblor=sel.retroceso
+ }
+ function animar(dt){
+  if(!cam3&&!retrato||!listo||p.seat||estatica)estado.visible=false
+  estado.pitch=camera.rotation.x
+  acierto=max(0,acierto-dt)
+  estado.fasePaso=avatar?.actualizar(dt,estado)
+  // Mira telescópica: clic derecho con el Remington 700 acerca 4x
+  const zoomMeta=sel.id==='r700'&&mirando&&!p.seat?4:1
+  zoom+=(zoomMeta-zoom)*(1-exp(-dt*14))
+  if(Math.abs(zoom-zoomMeta)<.01)zoom=zoomMeta
+  if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
+  mirilla.hidden=zoom<2
+  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando,velocidad:vel,dt})
+  fx.actualizar(dt)
+  if(fase>=0&&!disparo&&fase>=(arma?.25:.39)){
+   disparo=true;impacto()
+  }
+  if(temblor>.0001){
+   camera.rotateX(temblor);temblor*=exp(-26*dt)
+  }
+  if(fase>=1)fase=-1
+  reticula()
+ }
+ UI()
+ return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get estado(){return estado}}
+}

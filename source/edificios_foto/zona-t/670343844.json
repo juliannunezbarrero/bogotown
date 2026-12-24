@@ -1,0 +1,57 @@
+{
+"ancho": 10.0,
+"fondo": 12.6,
+"pisos": 2,
+"marco": {
+"origen": [
+270.22,
+1456.4
+],
+"derecha": [
+0.08766,
+-0.99615
+],
+"fondo": [
+-0.99615,
+-0.08766
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 3.35,
+"y0": 1.45,
+"y1": 2.25,
+"p": 0.52,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 80\"><rect width=\"160\" height=\"80\" fill=\"#252c31\"/><g fill=\"none\" stroke=\"#9a9da0\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M74 6V20M74 13C77 9 84 9 84 15C84 21 77 22 74 19\"/><path d=\"M79 5C85 3 90 7 88 12\"/></g><text x=\"5\" y=\"56\" font-family=\"Georgia, serif\" font-size=\"35\" fill=\"#9a9da0\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Blow</text><text x=\"93\" y=\"56\" font-family=\"Georgia, serif\" font-size=\"35\" font-weight=\"bold\" fill=\"#9a9da0\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Dry</text><text x=\"64\" y=\"72\" font-family=\"Georgia, serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#9a9da0\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.32,
+"a1": 9.33,
+"y0": 1.5,
+"y1": 2.15,
+"p": 0.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 65\"><rect width=\"101\" height=\"65\" fill=\"#39434a\"/><g fill=\"none\" stroke=\"#15171a\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M47 7V18M47 12C49 9 55 9 55 14C55 19 49 20 47 17\"/><path d=\"M51 6C56 4 60 7 58 11\"/></g><text x=\"3\" y=\"45\" font-family=\"Georgia, serif\" font-size=\"23\" fill=\"#15171a\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Blow</text><text x=\"58\" y=\"45\" font-family=\"Georgia, serif\" font-size=\"23\" font-weight=\"bold\" fill=\"#15171a\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Dry</text><text x=\"40\" y=\"58\" font-family=\"Georgia, serif\" font-size=\"7\" font-weight=\"bold\" fill=\"#15171a\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 9.1,
+"y0": 4.85,
+"y1": 5.4,
+"p": 0.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 55\"><text x=\"5\" y=\"42\" font-family=\"Georgia, serif\" font-size=\"40\" fill=\"#f0f0f0\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">Blow</text><text x=\"113\" y=\"42\" font-family=\"Georgia, serif\" font-size=\"40\" font-weight=\"bold\" fill=\"#f0f0f0\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">Dry</text></svg>"
+}
+]
+}

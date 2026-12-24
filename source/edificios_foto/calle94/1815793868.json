@@ -1,0 +1,59 @@
+{
+"ancho": 19.3,
+"fondo": 34.4,
+"pisos": 2,
+"marco": {
+"origen": [
+259.85,
+-308.08
+],
+"derecha": [
+-0.99999,
+-0.00429
+],
+"fondo": [
+-0.00429,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.38,
+"a1": 8.58,
+"y0": 3.52,
+"y1": 7.56,
+"p": -0.37,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 404\"><rect width=\"320\" height=\"404\" fill=\"#101113\"/><path fill=\"#f4f4f4\" fill-rule=\"evenodd\" d=\"M156 22C202 22 238 56 238 101V168Q238 179 227 179H156C110 179 74 146 74 101C74 56 110 22 156 22ZM157 61C132 61 113 77 113 99C113 121 132 137 157 137H202V99C202 77 182 61 157 61Z\"/><path fill=\"#e0332c\" d=\"M202 92V137H155C181 133 197 117 202 92Z\"/><text x=\"17\" y=\"270\" font-family=\"Arial Rounded MT Bold, Arial, sans-serif\" font-weight=\"bold\" font-size=\"104\" fill=\"#f4f4f4\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">mepal</text><text x=\"44\" y=\"370\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#f0f0f0\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Carvajal</text><g fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"3.5\" stroke-linejoin=\"round\"><path d=\"M244 318H274L281 325V357L274 364H244L237 357V325Z\"/><path d=\"M259 322L277 341L259 360L241 341Z\"/><circle cx=\"259\" cy=\"341\" r=\"8\"/></g><path d=\"M259 334V348M252 341H266\" stroke=\"#f0f0f0\" stroke-width=\"3\"/><text x=\"194\" y=\"392\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#c8c8c8\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">ESPACIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.25,
+"a1": 16.1,
+"y0": 2.85,
+"y1": 3.15,
+"p": 0.36,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 30\"><text x=\"3\" y=\"24\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" fill=\"#dfe5e6\" stroke=\"#dfe5e6\" stroke-width=\"0.6\" textLength=\"279\" lengthAdjust=\"spacingAndGlyphs\">CALLE 94 N° 13-73</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.6,
+"a1": 17.8,
+"y0": 2.4,
+"y1": 2.8,
+"p": 0.45,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><text x=\"3\" y=\"30\" font-family=\"Arial Rounded MT Bold, Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#7f8b8d\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">mepal</text></svg>"
+}
+]
+}

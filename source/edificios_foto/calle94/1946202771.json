@@ -1,0 +1,101 @@
+{
+"ancho": 36.4,
+"fondo": 27.3,
+"pisos": 7,
+"marco": {
+"origen": [
+439.45,
+-350.5
+],
+"derecha": [
+0.99998,
+0.00549
+],
+"fondo": [
+0.00549,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 8.5,
+"y0": 2.47,
+"y1": 2.85,
+"p": 2.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 38\"><rect width=\"270\" height=\"38\" fill=\"#2b272c\"/><text x=\"135\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"24\" fill=\"#efebe4\" text-anchor=\"middle\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Boutique</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 13.65,
+"y0": 2.38,
+"y1": 2.86,
+"p": 2.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 48\"><rect width=\"290\" height=\"48\" fill=\"#b9a48e\"/><text x=\"8\" y=\"38\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"40\" fill=\"#2a211c\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">ANTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 13.25,
+"y0": 0.45,
+"y1": 2.3,
+"p": 2.34,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 185\"><rect width=\"230\" height=\"185\" fill=\"#8f8177\"/><rect x=\"4\" y=\"4\" width=\"222\" height=\"177\" fill=\"none\" stroke=\"#c9bdb0\" stroke-width=\"3\"/><circle cx=\"122\" cy=\"94\" r=\"78\" fill=\"#211a1a\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#d9583f\"><text x=\"66\" y=\"66\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">What's</text><text x=\"66\" y=\"92\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">your best</text><text x=\"66\" y=\"118\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">feeling</text><text x=\"66\" y=\"144\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">today?</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.75,
+"a1": 15.85,
+"y0": 1.95,
+"y1": 2.25,
+"p": 2.36,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 30\"><text x=\"55\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#e6dccb\" text-anchor=\"middle\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">114-45</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.4,
+"a1": 24.6,
+"y0": 2.38,
+"y1": 2.86,
+"p": 2.34,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 48\"><rect width=\"220\" height=\"48\" fill=\"#a99a8c\"/><text x=\"110\" y=\"36\" font-family=\"Arial\" font-size=\"34\" fill=\"#f5f1ea\" text-anchor=\"middle\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">ESTUDIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.1,
+"a1": 31.8,
+"y0": 2.35,
+"y1": 2.86,
+"p": 2.34,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 51\"><rect width=\"370\" height=\"51\" fill=\"#2d211c\"/><text x=\"185\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"31\" fill=\"#e9dcc6\" text-anchor=\"middle\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">DISTRITO TABAQUERO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.5,
+"a1": 33.5,
+"y0": 1.7,
+"y1": 2.25,
+"p": 2.34,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 55\"><rect width=\"100\" height=\"55\" fill=\"#231f28\"/><ellipse cx=\"50\" cy=\"27.5\" rx=\"44\" ry=\"23\" fill=\"#4b2f78\" stroke=\"#d9d0ea\" stroke-width=\"3\"/><path d=\"M26 24H74M32 33H68\" stroke=\"#efeaf6\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

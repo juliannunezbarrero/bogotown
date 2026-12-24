@@ -1,0 +1,352 @@
+{
+ "predio": "Universidades de Chapinero",
+ "fuente": "OpenStreetMap (linderos 222836689 y 38632979 y los de cada campus; ODbL) y fotos de calle: Carrera 5 y Carrera 4A (feb-2025), Calle 57 (abr-2022), Calle 74 (feb-2025), Carrera 24 y Calle 63C (feb-2025), Avenida Caracas (jun-2023 y jun-2024), Circunvalar (ene-2026), Calle 47B (feb-2025), costado occidental del Politécnico (ago-2018)",
+ "tramos": [
+  {
+   "nombre": "La Salle, reja de la entrada sur",
+   "tipo": "reja-zocalo",
+   "alto": 3.3,
+   "color": "#2a2d2f",
+   "zocalo": "#a85a43",
+   "altoZocalo": 0.3,
+   "dentro": [
+    940,
+    3631
+   ],
+   "puntos": [
+    [
+     926.6,
+     3625.2
+    ],
+    [
+     926,
+     3636
+    ]
+   ]
+  },
+  {
+   "nombre": "La Salle, Carrera 5 frente al parque",
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#2a2d2f",
+   "zocalo": "#b79a72",
+   "altoZocalo": 0.9,
+   "seto": true,
+   "dentro": [
+    930,
+    3540
+   ],
+   "puntos": [
+    [
+     910.4,
+     3570
+    ],
+    [
+     911.6,
+     3546
+    ],
+    [
+     913.2,
+     3515.5
+    ],
+    [
+     914.6,
+     3489
+    ]
+   ]
+  },
+  {
+   "nombre": "Politécnico, costado occidental",
+   "tipo": "malla-eslabonada",
+   "alto": 2.2,
+   "color": "#6f7f6a",
+   "seto": true,
+   "dentro": [
+    1760,
+    4100
+   ],
+   "puntos": [
+    [
+     1726,
+     4105
+    ],
+    [
+     1733.8,
+     4119.6
+    ],
+    [
+     1738.8,
+     4146.6
+    ],
+    [
+     1751,
+     4186
+    ]
+   ]
+  },
+  {
+   "nombre": "Sergio Arboleda, reja de la Calle 74",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#1d2022",
+   "zocalo": "#a85f48",
+   "altoZocalo": 0.9,
+   "seto": true,
+   "columnas": {
+    "cada": 4.6,
+    "color": "#a85f48",
+    "ancho": 0.5,
+    "material": "brick"
+   },
+   "dentro": [
+    125,
+    1955
+   ],
+   "puntos": [
+    [
+     101.6,
+     1973.4
+    ],
+    [
+     126,
+     1976.3
+    ],
+    [
+     149.5,
+     1979
+    ]
+   ]
+  },
+  {
+   "nombre": "Rosario, muro de la Carrera 24 al sur de la iglesia",
+   "tipo": "muro-ladrillo",
+   "alto": 2.5,
+   "color": "#a2614a",
+   "dentro": [
+    -790,
+    3290
+   ],
+   "puntos": [
+    [
+     -746.6,
+     3258.6
+    ],
+    [
+     -733.5,
+     3302.5
+    ]
+   ]
+  },
+  {
+   "nombre": "Rosario, muro de la Carrera 24 al norte de la iglesia",
+   "tipo": "muro-ladrillo",
+   "alto": 2.5,
+   "color": "#a2614a",
+   "dentro": [
+    -790,
+    3230
+   ],
+   "puntos": [
+    [
+     -758.4,
+     3222.6
+    ],
+    [
+     -766.4,
+     3192
+    ]
+   ]
+  },
+  {
+   "nombre": "Rosario, muro de la Calle 63C",
+   "tipo": "muro-ladrillo",
+   "alto": 2.3,
+   "color": "#8f5746",
+   "dentro": [
+    -850,
+    3300
+   ],
+   "puntos": [
+    [
+     -924,
+     3361
+    ],
+    [
+     -853,
+     3340.2
+    ]
+   ]
+  },
+  {
+   "nombre": "Manuela Beltrán, reja de la Circunvalar",
+   "tipo": "reja-zocalo",
+   "alto": 2.8,
+   "color": "#22272a",
+   "zocalo": "#a85c44",
+   "altoZocalo": 0.6,
+   "seto": true,
+   "columnas": {
+    "cada": 4.6,
+    "color": "#a85c44",
+    "ancho": 0.6,
+    "material": "brick"
+   },
+   "dentro": [
+    1600,
+    3490
+   ],
+   "puntos": [
+    [
+     1582.6,
+     3478
+    ],
+    [
+     1581.8,
+     3490
+    ],
+    [
+     1579.2,
+     3508
+    ],
+    [
+     1578.6,
+     3527
+    ],
+    [
+     1589,
+     3560
+    ]
+   ]
+  },
+  {
+   "nombre": "Cooperativa, reja de la Avenida Caracas",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#1c1f21",
+   "zocalo": "#34353b",
+   "altoZocalo": 1.1,
+   "columnas": {
+    "cada": 6.2,
+    "color": "#9a5b42",
+    "ancho": 0.7,
+    "material": "brick"
+   },
+   "dentro": [
+    950,
+    5850
+   ],
+   "puntos": [
+    [
+     963.6,
+     5823
+    ],
+    [
+     976.4,
+     5864.4
+    ]
+   ]
+  },
+  {
+   "nombre": "Área Andina, reja de la Avenida Caracas",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#1c1f21",
+   "zocalo": "#a9634a",
+   "altoZocalo": 0.3,
+   "seto": true,
+   "dentro": [
+    20,
+    2405
+   ],
+   "puntos": [
+    [
+     29.6,
+     2396.4
+    ],
+    [
+     36.4,
+     2411.6
+    ]
+   ]
+  },
+  {
+   "nombre": "Antonio Nariño, muro de la Calle 47B",
+   "tipo": "muro-ladrillo",
+   "alto": 2.4,
+   "color": "#a65a42",
+   "columnas": {
+    "cada": 3.4,
+    "color": "#6f9484",
+    "ancho": 0.45,
+    "material": "cement"
+   },
+   "dentro": [
+    1640,
+    4530
+   ],
+   "puntos": [
+    [
+     1636,
+     4567.4
+    ],
+    [
+     1651,
+     4557.8
+    ]
+   ]
+  },
+  {
+   "nombre": "Rosario, muro de la Calle 63C, oriente",
+   "tipo": "muro-ladrillo",
+   "alto": 2.3,
+   "color": "#8f5746",
+   "dentro": [
+    -850,
+    3300
+   ],
+   "puntos": [
+    [
+     -828,
+     3333
+    ],
+    [
+     -790,
+     3322
+    ],
+    [
+     -740,
+     3307.5
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Sergio Arboleda, portón de la Calle 74",
+   "x": 110.5,
+   "z": 1974.4,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1d2022",
+   "relleno": "lamina"
+  },
+  {
+   "nombre": "Cooperativa, entrada",
+   "x": 971.2,
+   "z": 5847.5,
+   "ancho": 3,
+   "tipo": "porton",
+   "color": "#1c1f21"
+  },
+  {
+   "nombre": "Rosario, portón de la Calle 63C",
+   "x": -893,
+   "z": 3352,
+   "ancho": 8,
+   "tipo": "porton",
+   "color": "#24282b",
+   "relleno": "lamina",
+   "abierta": false
+  }
+ ]
+}

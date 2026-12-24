@@ -1,0 +1,34 @@
+{
+"ancho": 8.0,
+"fondo": 12.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-80.06,
+-7449.3
+],
+"derecha": [
+0.09407,
+0.99557
+],
+"fondo": [
+0.99557,
+-0.09407
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 4.75,
+"y0": 2.68,
+"y1": 3.68,
+"p": -0.16,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 100\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6ebdf\"/><stop offset=\"0.55\" stop-color=\"#dbe6cb\"/><stop offset=\"1\" stop-color=\"#b9d08f\"/></linearGradient></defs><rect width=\"380\" height=\"100\" fill=\"url(#g)\"/><path d=\"M0 0H30Q50 22 40 50Q34 78 52 100H0Z\" fill=\"#8fb765\"/><path d=\"M4 40Q2 12 24 8Q44 12 40 36Q30 50 18 48Z\" fill=\"#2f7a3a\"/><path d=\"M10 38Q14 20 24 12M22 44Q24 28 34 20\" stroke=\"#a9cf7a\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"14\" cy=\"60\" r=\"12\" fill=\"#e0b02e\"/><circle cx=\"32\" cy=\"62\" r=\"11\" fill=\"#c8452f\"/><circle cx=\"22\" cy=\"79\" r=\"12\" fill=\"#e08a2c\"/><circle cx=\"40\" cy=\"82\" r=\"9\" fill=\"#6b3f7c\"/><circle cx=\"6\" cy=\"84\" r=\"9\" fill=\"#5c9a3c\"/><path d=\"M58 100Q130 86 210 94T380 86V100Z\" fill=\"#86b04f\"/><g><circle cx=\"230\" cy=\"94\" r=\"6\" fill=\"#d98a35\"/><circle cx=\"244\" cy=\"95\" r=\"6\" fill=\"#c05a78\"/><circle cx=\"258\" cy=\"94\" r=\"6\" fill=\"#d9b940\"/><circle cx=\"272\" cy=\"95\" r=\"6\" fill=\"#b8432f\"/><circle cx=\"286\" cy=\"94\" r=\"6\" fill=\"#5c9a3c\"/></g><text x=\"53\" y=\"50\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#17211b\" stroke=\"#17211b\" stroke-width=\"1.2\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">EXPOCARNES</text><text x=\"55\" y=\"80\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#2f7a3a\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">Frutas Verduras y Abarrotes</text><ellipse cx=\"351\" cy=\"46\" rx=\"25\" ry=\"33\" fill=\"#17302b\" stroke=\"#e6ebdf\" stroke-width=\"2\"/><path d=\"M336 34H366M333 44H369M333 54H369M338 64H364\" stroke=\"#b9cfc0\" stroke-width=\"4\"/></svg>"
+}
+]
+}

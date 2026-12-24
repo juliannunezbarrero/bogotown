@@ -1,0 +1,151 @@
+{
+"ancho": 29.9,
+"fondo": 12.9,
+"pisos": 4,
+"marco": {
+"origen": [
+99.0,
+1143.88
+],
+"derecha": [
+-0.01678,
+-0.99986
+],
+"fondo": [
+-0.99986,
+0.01678
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.83,
+"a1": 18.82,
+"y0": 3.45,
+"y1": 4.15,
+"p": -1.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 299 70\"><rect width=\"299\" height=\"70\" fill=\"#efefec\"/><rect x=\"1\" y=\"1\" width=\"297\" height=\"68\" fill=\"none\" stroke=\"#c9c9c4\" stroke-width=\"1.5\"/><text x=\"44\" y=\"46\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"50\" fill=\"#1b1b1b\" stroke=\"#1b1b1b\" stroke-width=\"0.8\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">Notaría 8</text><text x=\"18\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#2b2b2b\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">Vigilada Superintendencia de Notariado y Registro</text><text x=\"245\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#b3262e\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">SNR</text><rect x=\"269\" y=\"54\" width=\"22\" height=\"2\" fill=\"#555\"/><rect x=\"269\" y=\"58\" width=\"22\" height=\"2\" fill=\"#777\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.3,
+"a1": 26.1,
+"y0": 3.35,
+"y1": 8.55,
+"p": -0.12,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 520\"><rect width=\"80\" height=\"520\" fill=\"#b4c9c8\"/><path d=\"M0 130H80M0 260H80M0 390H80\" stroke=\"#9db4b3\" stroke-width=\"1\"/><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" fill=\"#17201f\" stroke=\"#17201f\" stroke-width=\"2\" text-anchor=\"middle\"><text x=\"39\" y=\"68\" font-size=\"84\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"40\" y=\"123\" font-size=\"78\">o</text><text x=\"40\" y=\"187\" font-size=\"78\">t</text><text x=\"40\" y=\"245\" font-size=\"78\">a</text><text x=\"40\" y=\"304\" font-size=\"78\">r</text><text x=\"40\" y=\"368\" font-size=\"78\">í</text><text x=\"40\" y=\"426\" font-size=\"78\">a</text><text x=\"40\" y=\"506\" font-size=\"92\">8</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.73,
+"a1": 6.47,
+"y0": 3.43,
+"y1": 4.32,
+"p": 0.01,
+"reemplaza": [
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 89\"><rect width=\"274\" height=\"89\" fill=\"#a9bcbc\"/><rect x=\"1.5\" y=\"1.5\" width=\"271\" height=\"86\" fill=\"none\" stroke=\"#7f9292\" stroke-width=\"3\"/><text x=\"20\" y=\"65\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"70\" fill=\"#f1f5f4\" stroke=\"#f1f5f4\" stroke-width=\"3\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Notaría 8</text><text x=\"17\" y=\"63\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"70\" fill=\"#141818\" stroke=\"#141818\" stroke-width=\"2.5\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Notaría 8</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 4.4,
+"y0": 2.68,
+"y1": 3.14,
+"p": -0.16,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 46\"><rect width=\"350\" height=\"46\" fill=\"#1f6b3c\"/><path d=\"M0 0H52L34 46H0Z\" fill=\"#2f9a4c\"/><path d=\"M17 7H29V17H39V29H29V39H17V29H7V17H17Z\" fill=\"#ffffff\"/><path d=\"M29 29H39L29 39Z\" fill=\"#d9d64a\"/><text x=\"188\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.5,
+"a1": 4.2,
+"y0": 2.68,
+"y1": 3.14,
+"p": 0.01,
+"reemplaza": [
+24
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 46\"><rect width=\"370\" height=\"46\" fill=\"#1f6b3c\"/><path d=\"M322 0H370V46H304Z\" fill=\"#2f9a4c\"/><text x=\"118\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#ffffff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><path d=\"M337 7H349V17H359V29H349V39H337V29H327V17H337Z\" fill=\"#ffffff\"/><path d=\"M349 29H359L349 39Z\" fill=\"#d9d64a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 9.35,
+"y0": 2.71,
+"y1": 3.13,
+"p": -0.08,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 42\"><rect width=\"395\" height=\"42\" fill=\"#a49a8d\"/><rect y=\"39\" width=\"395\" height=\"3\" fill=\"#7d746a\"/><text x=\"52\" y=\"33\" font-family=\"Arial\" font-size=\"34\" fill=\"#a3211f\" stroke=\"#a3211f\" stroke-width=\"0.7\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">DIVISAS COUNTRY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.98,
+"a1": 12.32,
+"y0": 2.69,
+"y1": 3.11,
+"p": -0.08,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 234 42\"><rect width=\"234\" height=\"42\" fill=\"#3d1f18\"/><rect y=\"38\" width=\"234\" height=\"4\" fill=\"#6b3527\"/><g fill=\"#f0e6d6\" font-family=\"Georgia, serif\" font-weight=\"bold\"><text x=\"8\" y=\"27\" font-size=\"20\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Café Capuccino</text><text x=\"139\" y=\"32\" font-size=\"33\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">&amp;</text><text x=\"166\" y=\"27\" font-size=\"20\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Crepes</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.32,
+"a1": 22.63,
+"y0": 2.56,
+"y1": 3.15,
+"p": -0.14,
+"reemplaza": [
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 231 59\"><rect width=\"231\" height=\"59\" fill=\"#e2e0d8\"/><rect y=\"38\" width=\"231\" height=\"21\" fill=\"#4b86b8\"/><path d=\"M0 38Q115 31 231 38V41H0Z\" fill=\"#e0b43c\"/><text x=\"8\" y=\"11\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#26456e\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Comercializadora</text><g font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"25\"><text x=\"24\" y=\"32\" fill=\"#a8281f\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">ComercialPlast</text></g><path d=\"M22 35H206\" stroke=\"#26456e\" stroke-width=\"1.5\"/><text x=\"26\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Suministros institucionales</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.67,
+"a1": 23.38,
+"y0": 2.57,
+"y1": 3.15,
+"p": -0.14,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 58\"><rect width=\"71\" height=\"58\" fill=\"#2b7fb0\"/><circle cx=\"35.5\" cy=\"25\" r=\"22\" fill=\"#3f9a63\" stroke=\"#f4e36a\" stroke-width=\"2\"/><text x=\"35.5\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#f4e36a\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">20</text><text x=\"35.5\" y=\"40\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\">años</text><rect x=\"10\" y=\"51\" width=\"51\" height=\"3\" fill=\"#d9ebf4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.18,
+"a1": 29.12,
+"y0": 2.61,
+"y1": 3.14,
+"p": -0.14,
+"reemplaza": [
+21,
+22,
+23
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 394 53\"><rect width=\"394\" height=\"53\" fill=\"#d5d1cb\"/><path d=\"M0 0H112L88 38H0Z\" fill=\"#b5474a\"/><path d=\"M112 0H120L96 38H88Z\" fill=\"#ffffff\"/><text x=\"16\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">ASEO</text><text x=\"128\" y=\"35\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"37\" fill=\"#1c1c1c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">V &amp; M</text><ellipse cx=\"289\" cy=\"20\" rx=\"30\" ry=\"18\" fill=\"#c93b3f\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"289\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"25\" fill=\"#ffffff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">S2</text><path d=\"M330 12H384M330 20H384M330 28H370\" stroke=\"#8a8580\" stroke-width=\"3\"/><rect y=\"40\" width=\"394\" height=\"13\" fill=\"#b5474a\"/><path d=\"M18 46.5H376\" stroke=\"#ead9d6\" stroke-width=\"3\" stroke-dasharray=\"26 5 14 5 34 5\"/></svg>"
+}
+]
+}

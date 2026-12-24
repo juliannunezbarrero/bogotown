@@ -1,0 +1,370 @@
+{
+ "_nota": "Remate del Centro Internacional (19 dic. 2026). 'predios': entradas que sustituyen la del consolidado (mismo esquema que segunda_busqueda.json). 'cerramientos': muros reales y accesos de lotes abiertos vistos; se suman al modelo del predio como código 'cerco'. lados: índices de lado del anillo catastral del juego (orden del .bin) que llevan muro; vanos: [lado, desde_m, hasta_m] medidos desde el primer vértice del lado.",
+ "predios": {
+  "2220115460": {
+   "evidencia": "vista_directa",
+   "asociacion": "esquina NE de la Cl 25 con la Cra 13A; la cubierta medida en la cenital del juego es verde (#5b6855), la de 2220115459 gris",
+   "descripcion": "Lote de pasto en la esquina, sin edificio ni tapia a la calle: solo postes sueltos de una cerca caída. Al oriente lo cierra el muro de ladrillo grafiteado, culata de la casa naranja (2220115459).",
+   "pisos": 1,
+   "material": "pasto",
+   "color_fachada": "#6f7d4f",
+   "planta_baja": "lote abierto",
+   "cubierta": "ninguna",
+   "fuente_extra": {
+    "tipo": "street_view",
+    "fecha": "oct 2024",
+    "direccion": "1398 Cl. 25",
+    "rumbo": 30
+   },
+   "corrige": "La entrega de San Diego ponía la casa naranja de 2 plantas en la esquina. Desde 1398 Cl. 25 la casa queda al oriente del lote de pasto, detrás de un portón de lámina gris.",
+   "modelo": {
+    "t": "abierto",
+    "p": 1,
+    "c": "#6f7d4f",
+    "pasto": 1
+   }
+  },
+  "2220115459": {
+   "evidencia": "vista_directa",
+   "asociacion": "primer frente al oriente del lote de pasto de la esquina (2220115460)",
+   "descripcion": "Casa de 2 plantas pañetada naranja terracota sobre la Cl 25, con un portón ancho de lámina gris grafiteado en la planta baja y marco blanco; su culata occidental y la tapia del patio son de ladrillo con grafiti, de 1 planta, y dan al lote de pasto.",
+   "pisos": 2,
+   "material": "pañete pintado",
+   "color_fachada": "#c9693f",
+   "planta_baja": "portón de lámina",
+   "cubierta": "lámina",
+   "corrige": "Antes era un lote abierto con tapia grafiteada de 2,6 m y sin acceso real. El muro grafiteado es la culata de esta casa, vista desde la esquina.",
+   "limitacion": "La culata y la tapia del patio, de ladrillo y de 1 planta, no se dibujan aparte: el volumen de la casa ocupa toda la huella.",
+   "modelo": {
+    "t": "casa",
+    "p": 2,
+    "c": "#c9693f",
+    "a": 3,
+    "cb": "z",
+    "pb": "g",
+    "gr": 1
+   }
+  },
+  "2220361243": {
+   "evidencia": "vista_directa",
+   "descripcion": "Caseta de vigilancia de 1 piso en la esquina de la Cl 28 con la Cra 6, amarilla con franjas negras en las aristas, ventanilla roja y cubierta de lámina. A su lado, el acceso cubierto del parqueadero.",
+   "pisos": 1,
+   "material": "mampostería pintada",
+   "color_fachada": "#e8b020",
+   "planta_baja": "caseta",
+   "cubierta": "lámina",
+   "corrige": "Es un volumen cerrado con cubierta, no un lote con tapia: pasa de 'abierto' a casa de 1 piso. La colisión es la de su huella.",
+   "modelo": {
+    "t": "casa",
+    "p": 1,
+    "c": "#e8b020",
+    "a": 3,
+    "cb": "z",
+    "pb": "c"
+   }
+  },
+  "2220115469": {
+   "evidencia": "vista_directa",
+   "asociacion": "secuencia del costado norte de la Cl 24A peatonal, anclada al occidente en el INCCA (2220115472, verificado) y al oriente en la esquina de la Cra 13 (2220115486); los anchos de frente coinciden con el catastro (470 5,2 m, 469 8,3 m, 468 5,2 m, 467 5,0 m)",
+   "descripcion": "Casa blanca de 1 planta con dos locales de marcos y aleros de teja rojos, banderines y una puerta de vivienda; unos 8 m de frente.",
+   "pisos": 1,
+   "material": "pañete pintado",
+   "color_fachada": "#e9e6dc",
+   "color_planta_baja": "#a63a2e",
+   "planta_baja": "locales",
+   "modelo": {
+    "t": "casa",
+    "p": 1,
+    "c": "#e9e6dc",
+    "a": 3,
+    "pb": "l",
+    "pbc": "#a63a2e"
+   }
+  },
+  "2220115468": {
+   "evidencia": "vista_directa",
+   "asociacion": "secuencia del costado norte de la Cl 24A peatonal, anclada al occidente en el INCCA (2220115472, verificado) y al oriente en la esquina de la Cra 13 (2220115486); los anchos de frente coinciden con el catastro (470 5,2 m, 469 8,3 m, 468 5,2 m, 467 5,0 m)",
+   "descripcion": "Edificio blanco angosto con ventanas de vidrio azul en franjas; planta baja con cortina metálica («ANDINA») y puerta, grafitis. Se ven 3 niveles en la toma; el catastro da 4 y se conservan.",
+   "material": "pañete pintado",
+   "color_fachada": "#e6e6e2",
+   "planta_baja": "local con cortina y grafiti",
+   "modelo": {
+    "c": "#e6e6e2",
+    "a": 3,
+    "pb": "l",
+    "gr": 1
+   }
+  },
+  "2220115467": {
+   "evidencia": "vista_directa",
+   "asociacion": "secuencia del costado norte de la Cl 24A peatonal, anclada al occidente en el INCCA (2220115472, verificado) y al oriente en la esquina de la Cra 13 (2220115486); los anchos de frente coinciden con el catastro (470 5,2 m, 469 8,3 m, 468 5,2 m, 467 5,0 m)",
+   "descripcion": "Edificio beige con bandas horizontales y ventanas con reja; planta baja con cortina negra pintada «Se arrienda local bodega». La toma corta los pisos altos: se conservan los 5 del catastro.",
+   "material": "pañete pintado",
+   "color_fachada": "#cbbf9f",
+   "planta_baja": "local con cortina",
+   "modelo": {
+    "c": "#cbbf9f",
+    "a": 3,
+    "pb": "l"
+   }
+  },
+  "2220119632": {
+   "evidencia": "vista_directa",
+   "asociacion": "primer frente al sur del edificio crema de 5 plantas (2220119633, verificado) y al norte de la casa colonial de la esquina de la Cl 24 (2220119631, verificada); 11,9 m de frente catastral",
+   "descripcion": "Casa gris de 2 plantas con cubierta de teja de barro, ventanas con reja y locales grafiteados en la planta baja. Al sur, la tapia blanca con portada de arco y reja negra.",
+   "pisos": 2,
+   "material": "pañete pintado",
+   "color_fachada": "#9a9c99",
+   "planta_baja": "locales con grafiti",
+   "cubierta": "teja de barro",
+   "corrige": "La ficha anterior era la tapia blanca con portada de arco, de 1 planta. La tapia queda en el tramo de 5,4 m sin predio entre 2220119632 y 2220119631.",
+   "limitacion": "La tapia con portada de arco cae fuera de todo predio del catastro del juego y no se dibuja.",
+   "modelo": {
+    "t": "casa",
+    "p": 2,
+    "c": "#9a9c99",
+    "a": 3,
+    "cb": "t",
+    "pb": "l",
+    "gr": 1
+   }
+  },
+  "2220119592": {
+   "evidencia": "vista_directa",
+   "asociacion": "lado 0 del anillo del juego, 4,0 m sobre la Cl 24A entre 2220119593 (tapia blanca alta con contador, al oriente) y el portón azul del parqueadero de motos (hueco sin predio delante de 2220119594, al poniente). Con dos panos de ago. 2025 situados con los bordes conocidos (ladrillo de 2220119595 y esquina de 2220115489), el tramo de murete con reja cae entre 0,0 y 3,9 m del marco del frente; el catastro da 0,0 a 4,0",
+   "descripcion": "Sobre la Cl 24A no hay fachada: murete blanco de 1 m con reja azul de barrotes y malla hasta unos 2,85 m, puntas inclinadas hacia la calle y concertina. Detrás, un cubierto en penumbra; en la cenital, cubierta azul a lo largo del lote y el rótulo de Maps «City Parking - Motos y Bicicletas» en su extremo sur.",
+   "pisos": null,
+   "material": "murete pañetado y reja metálica",
+   "color_fachada": "#d8d8d2",
+   "planta_baja": "reja",
+   "cubierta": null,
+   "fuente_extra": [
+    {
+     "tipo": "street_view",
+     "fecha": "ago 2025",
+     "direccion": "1381 Cl. 24a",
+     "rumbo": 170
+    },
+    {
+     "tipo": "satelite"
+    }
+   ],
+   "corrige": "El frente de la Cl 24A no es un muro ciego: lleva murete y reja ante el cubierto. Se conservan el volumen, la cubierta y la colisión de la huella; solo cambia la cara de ese lado.",
+   "limitacion": "Alturas medidas sobre la foto con la puerta vecina de unos 2 m (murete 1,0 m, reja 2,85 m, puntas a 3,25 m, ±0,2 m). No se ve dónde arranca la cubierta azul ni su altura: por encima de la reja asoma el edificio de la esquina. La concertina no se dibuja. Los colores son estimados sobre la foto.",
+   "modelo": {
+    "reja": {
+     "l": [
+      0
+     ],
+     "murete": 1.0,
+     "alto": 2.85,
+     "puntas": 0.4,
+     "c": "#d8d8d2",
+     "r": "#4b82b8"
+    }
+   }
+  }
+ },
+ "cerramientos": {
+  "2220115462": {
+   "lados": [
+    3
+   ],
+   "vanos": [
+    [
+     3,
+     3.2,
+     7.02
+    ]
+   ],
+   "descripcion": "Sobre la Cra 13A, tapia blanca con zócalo de franjas amarillas y negras de unos 3 m al sur; al norte, acceso abierto hacia los pilotes de la torre vecina."
+  },
+  "2220115487": {
+   "lados": [
+    4,
+    5
+   ],
+   "vanos": [
+    [
+     5,
+     8.4,
+     12.36
+    ]
+   ],
+   "descripcion": "Esquina SO de la Cl 25 con la Cra 13: locales con toldo a la Cra 13 y, al sur de ellos, el portón amarillo del Parqueadero Alameda con las tarifas. Sobre la Cl 25, muro corrido sin acceso."
+  },
+  "2220353115": {
+   "lados": [
+    0
+   ],
+   "vanos": [
+    [
+     0,
+     1.6,
+     5.2
+    ]
+   ],
+   "descripcion": "Muro negro grafiteado sobre la Cl 32 con un portón de lámina negra en el tramo central, entre dos juntas verticales."
+  },
+  "2220361242": {
+   "lados": [
+    6,
+    7
+   ],
+   "vanos": [
+    [
+     7,
+     0.0,
+     3.8
+    ]
+   ],
+   "descripcion": "El acceso cubierto del parqueadero queda junto a la caseta de la esquina (2220361243). En el juego equivale al extremo norte del muro grafiteado, que da al bolsillo de 3,8 m entre la caseta y 2220361244, abierto a la Cl 28.",
+   "limitacion": "En la calle, la tapia grafiteada da a la Cra 6, donde el catastro del juego pone 2220361244. No se movieron huellas: el vano se pone en el punto equivalente del lote."
+  },
+  "1140825069": {
+   "lados": [
+    0,
+    2,
+    6,
+    8
+   ],
+   "vanos": [
+    [
+     0,
+     8.6,
+     13.1
+    ]
+   ],
+   "descripcion": "Tapia blanca con el letrero «Parqueadero», concertina y una pancarta; en el extremo oriental, cuesta arriba, portón corredizo de lámina blanca de unos 4,5 m."
+  },
+  "1091297184": {
+   "lados": [
+    0,
+    1
+   ],
+   "vanos": [
+    [
+     1,
+     0.6,
+     3.6
+    ]
+   ],
+   "descripcion": "Sobre la Cl 28: tramo corto de muro grafiteado y, a continuación, portón metálico blanco de unos 3 m, mural azul y casita baja con concertina."
+  },
+  "1972941841": {
+   "lados": [
+    2,
+    3,
+    5
+   ],
+   "vanos": [
+    [
+     5,
+     0.0,
+     3.86
+    ],
+    [
+     3,
+     3.4,
+     5.22
+    ]
+   ],
+   "descripcion": "City Parking: al oriente de la casita de teja y de su pilar con mural, un tramo fijo de reja de 1 m y luego el portón corredizo de reja de unos 4,5 m, con marco y viga superior. Después sigue la reja sobre murete a lo largo de la Cl 27.",
+   "limitacion": "El tramo de reja al oriente cae fuera de todo predio del catastro del juego y sigue sin dibujarse."
+  },
+  "1442256322": {
+   "lados": [
+    0,
+    4
+   ],
+   "vanos": [],
+   "descripcion": "Parqueadero de la Cl 28 # 5-3x: el acceso es la rampa de concreto de 4,5 m del lado 5 sobre la Cl 28, con el portón de malla abierto hacia dentro junto al muro amarillo; los costados de la rampa (lados 0 y 4) son muros. El lado de la calle queda abierto.",
+   "limitacion": "El muro amarillo largo sobre la Cl 28 cae en el predio vecino del catastro del juego; aquí solo se cierran los costados de la rampa."
+  }
+ },
+ "frentes": {
+  "2220115467": {
+   "l": [
+    2
+   ],
+   "motivo": "su lado sobre la Cl 24A peatonal; el catastro no le marcaba ningún frente"
+  },
+  "2220115468": {
+   "l": [
+    1
+   ],
+   "motivo": "su lado sobre la Cl 24A; el catastro marcaba la medianera interior"
+  },
+  "2220115469": {
+   "l": [
+    6
+   ],
+   "motivo": "su lado sobre la Cl 24A; el catastro marcaba la medianera con 470"
+  },
+  "2220115470": {
+   "l": [
+    2
+   ],
+   "motivo": "su lado sobre la Cl 24A; el catastro no le marcaba ningún frente"
+  },
+  "2220115486": {
+   "l": [
+    1,
+    2,
+    3
+   ],
+   "motivo": "se añade su lado sobre la Cl 24A, donde se ven sus fachadas"
+  },
+  "2220353095": {
+   "l": [
+    2
+   ],
+   "motivo": "su lado sobre la Cl 31, donde la segunda búsqueda vio la fachada (616 y 62 Cl. 31, ago. 2025); el catastro marcaba la medianera"
+  },
+  "2220353096": {
+   "l": [
+    1
+   ],
+   "motivo": "su lado sobre la Cl 31, donde la segunda búsqueda vio la fachada (616 y 62 Cl. 31, ago. 2025); el catastro marcaba la medianera"
+  },
+  "2220353097": {
+   "l": [
+    2
+   ],
+   "motivo": "su lado sobre la Cl 31, donde la segunda búsqueda vio la fachada (616 y 62 Cl. 31, ago. 2025); el catastro marcaba la medianera"
+  },
+  "2220119595": {
+   "l": [
+    1,
+    2,
+    3
+   ],
+   "motivo": "su lado sobre la Cl 24A, donde foto \"1381 Cl. 24a\" (ago. 2025) ve la fachada; el catastro solo marcaba el lado posterior. Se conserva el frente del catastro (revisión de la tanda 1)"
+  },
+  "2220119596": {
+   "l": [
+    0,
+    2
+   ],
+   "motivo": "su lado sobre la Cl 24A, donde foto \"1381 Cl. 24a\" (ago. 2025) ve la fachada; el catastro solo marcaba el lado posterior. Se conserva el frente del catastro (revisión de la tanda 1)"
+  },
+  "2220119597": {
+   "l": [
+    0,
+    2
+   ],
+   "motivo": "su lado sobre la Cl 24A, donde foto \"1381 Cl. 24a\" (ago. 2025) ve la fachada; el catastro solo marcaba el lado posterior. Se conserva el frente del catastro (revisión de la tanda 1)"
+  }
+ },
+ "notas": {
+  "2220361218": "Cenital y oblicua de Maps (19 dic. 2026): planta circular, no octogonal, de unos 10,5 m de diámetro con pretil, sobre una terraza; sobresale poco de ella. La altura total no se puede medir: se conservan 11 pisos y la piel cilindro. Sin fachada vista.",
+  "2220111364": "Cenital: bloque de cubierta blanca de unos 33 m junto a la torre del helipuerto. Desde la Cl 28, abr. 2025) los árboles lo tapan; la oblicua queda en sombra. Los 12 pisos siguen sin confirmar.",
+  "2220369503": "Desde la Cl 24, ago. 2024) se ve 2220369504 y no la torre. Un anuncio de arriendo cita un piso 11: al menos 11 pisos. Se conservan 21.",
+  "2220353118": "Cenital: la copa de un árbol grande tapa casi todo el lote; al norte, la lámina azul de 2220353115. Sin cubierta visible: sigue insuficiente.",
+  "2220115470": "Volumen bajo gris entre el INCCA y la casa blanca de 469, visto de lado y lejos: no se separa con seguridad. Solo se corrige su frente.",
+  "2220115471": "Su frente catastral da al patio interior de la manzana: no se cotejó de nuevo en esta pasada.",
+  "2220115473": "Su frente catastral da al patio interior de la manzana: no se cotejó de nuevo en esta pasada.",
+  "2220115480": "No se cotejó de nuevo en esta pasada: su frente catastral no da a la Cl 24A.",
+  "2220115482": "No se cotejó de nuevo en esta pasada: su frente catastral no da a la Cl 24A."
+ }
+}

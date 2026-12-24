@@ -1,0 +1,56 @@
+{
+"ancho": 13.4,
+"fondo": 25.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-1586.52,
+-2578.33
+],
+"derecha": [
+-0.30419,
+-0.95261
+],
+"fondo": [
+-0.95261,
+0.30419
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 9.0,
+"y0": 6.9,
+"y1": 8.8,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 190\"><rect width=\"190\" height=\"190\" fill=\"#f4f2f2\"/><rect x=\"8\" y=\"8\" width=\"174\" height=\"174\" fill=\"#d0202e\"/><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M24 30 L84 24 C124 22 146 52 142 92 C138 134 108 164 66 166 L42 167 Z M66 62 L76 128 C94 126 104 110 104 92 C104 72 92 60 66 62 Z\"/><circle cx=\"133\" cy=\"72\" r=\"36\" fill=\"#d0202e\"/><circle cx=\"133\" cy=\"72\" r=\"31\" fill=\"#f6b626\"/><path fill=\"#20509e\" d=\"M118 62 L134 48 L143 48 L143 84 L151 84 L151 94 L120 94 L120 84 L130 84 L130 65 L123 71 Z\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.12,
+"a1": 13.0,
+"y0": 2.93,
+"y1": 3.62,
+"p": 1.1,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 69\"><rect width=\"288\" height=\"69\" fill=\"#d2322f\"/><circle cx=\"40\" cy=\"34.5\" r=\"27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><text x=\"40\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\" text-anchor=\"middle\">P</text><rect x=\"80\" y=\"5\" width=\"1.5\" height=\"59\" fill=\"#ffffff\" opacity=\"0.6\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"184\" y=\"24\" font-size=\"20\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"184\" y=\"43\" font-size=\"19\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"184\" y=\"61\" font-size=\"17\" font-weight=\"normal\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">PARA CLIENTES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.36,
+"a1": 6.9,
+"y0": 1.78,
+"y1": 2.32,
+"p": 1.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 54\"><circle cx=\"27\" cy=\"27\" r=\"26.5\" fill=\"#58ad3b\"/><text x=\"27\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><path d=\"M17 37 H34 M29 32 L35 37 L29 42\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 13.0,
+"fondo": 6.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-468.5,
+-5746.09
+],
+"derecha": [
+-0.04646,
+-0.99892
+],
+"fondo": [
+-0.99892,
+0.04646
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 4.65,
+"y0": 1.55,
+"y1": 3.05,
+"p": -0.08,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 150\"><rect width=\"460\" height=\"150\" fill=\"#2f5a26\"/><path d=\"M0 95Q60 70 120 100T260 90T460 100V150H0Z\" fill=\"#24481f\"/><path d=\"M95 0Q120 45 175 38Q215 60 262 34Q300 40 320 0Z\" fill=\"#6f9f35\"/><path d=\"M120 0Q150 28 185 0ZM205 0Q235 34 270 0Z\" fill=\"#a9c65a\"/><path d=\"M150 0L172 36M235 0L228 44M290 0L268 32\" stroke=\"#3f7029\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"22\" cy=\"24\" r=\"32\" fill=\"#e2b52c\"/><circle cx=\"72\" cy=\"18\" r=\"28\" fill=\"#d98a26\"/><circle cx=\"18\" cy=\"76\" r=\"27\" fill=\"#86ab38\"/><circle cx=\"18\" cy=\"76\" r=\"20\" fill=\"#c6d777\"/><path d=\"M18 56V96M-2 76H38M4 62L32 90M32 62L4 90\" stroke=\"#86ab38\" stroke-width=\"2\"/><circle cx=\"58\" cy=\"58\" r=\"21\" fill=\"#e8c53a\"/><circle cx=\"14\" cy=\"126\" r=\"24\" fill=\"#d9a52b\"/><path d=\"M318 0Q325 38 372 40Q425 36 440 0Z\" fill=\"#e6c93c\"/><path d=\"M335 0Q350 24 385 24Q412 20 424 0\" fill=\"none\" stroke=\"#b9942a\" stroke-width=\"3\"/><ellipse cx=\"424\" cy=\"62\" rx=\"46\" ry=\"27\" transform=\"rotate(-18 424 62)\" fill=\"#e9d04a\"/><ellipse cx=\"428\" cy=\"112\" rx=\"44\" ry=\"24\" transform=\"rotate(-12 428 112)\" fill=\"#c9d46a\"/><path d=\"M390 118Q425 118 466 98\" fill=\"none\" stroke=\"#8fa83e\" stroke-width=\"3\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\" stroke=\"#1d3a18\" stroke-width=\"7\" stroke-linejoin=\"round\" paint-order=\"stroke\"><text x=\"92\" y=\"90\" font-size=\"52\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">FRUTAS Y</text><text x=\"80\" y=\"137\" font-size=\"52\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">VERDURAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 9.2,
+"y0": 1.5,
+"y1": 2.3,
+"p": -0.08,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 80\"><rect width=\"140\" height=\"80\" fill=\"#17191a\"/><rect x=\"3\" y=\"3\" width=\"134\" height=\"74\" fill=\"none\" stroke=\"#4a4c4a\" stroke-width=\"1.5\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#d8d8d0\" text-anchor=\"middle\"><text x=\"70\" y=\"35\" font-size=\"25\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">PUNTO DE</text><text x=\"70\" y=\"65\" font-size=\"28\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">PAGO</text></g></svg>"
+}
+]
+}

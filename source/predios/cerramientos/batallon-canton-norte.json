@@ -1,0 +1,312 @@
+{
+ "predio": "Cantón Norte",
+ "fuente": "Lindero: OpenStreetMap (ODbL), cotejado con la aérea. Marco de ladrillo con reja negra en la acera occidental de la Séptima; muro bajo con machones y malla en la oriental (fotos de calle, feb-2025 y jul-2023) y en la Calle 100 (may-2019). Supuesto: los costados de la Carrera 8A y la Calle 102. La Carrera 11 ya estaba en institucionalOnce.js.",
+ "dentro": [
+  1000,
+  -1300
+ ],
+ "tramos": [
+  {
+   "nombre": "Séptima, acera occidental",
+   "tipo": "reja-zocalo",
+   "alto": 2.45,
+   "color": "#1d2022",
+   "zocalo": "#a9573c",
+   "altoZocalo": 0.35,
+   "columnas": {
+    "cada": 4,
+    "ancho": 0.62,
+    "material": "brick",
+    "color": "#a9573c"
+   },
+   "dentro": [
+    1100,
+    -1400
+   ],
+   "puntos": [
+    [
+     1249.55,
+     -1597.0
+    ],
+    [
+     1251.99,
+     -1534.35
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Séptima, acera occidental",
+   "tipo": "reja-zocalo",
+   "alto": 2.45,
+   "color": "#1d2022",
+   "zocalo": "#a9573c",
+   "altoZocalo": 0.35,
+   "columnas": {
+    "cada": 4,
+    "ancho": 0.62,
+    "material": "brick",
+    "color": "#a9573c"
+   },
+   "dentro": [
+    1100,
+    -1400
+   ],
+   "puntos": [
+    [
+     1254.35,
+     -1473.68
+    ],
+    [
+     1256.55,
+     -1417.0
+    ],
+    [
+     1267.55,
+     -1220.0
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 100",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    950,
+    -1100
+   ],
+   "puntos": [
+    [
+     854.0,
+     -1052.05
+    ],
+    [
+     1052.0,
+     -1052.05
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Carrera 8A",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1000,
+    -1100
+   ],
+   "puntos": [
+    [
+     1051.95,
+     -1052.0
+    ],
+    [
+     1055.21,
+     -1197.09
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 102",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1100,
+    -1300
+   ],
+   "puntos": [
+    [
+     1064.53,
+     -1214.17
+    ],
+    [
+     1128.0,
+     -1215.05
+    ],
+    [
+     1210.76,
+     -1217.8
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Calle 102",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1100,
+    -1300
+   ],
+   "puntos": [
+    [
+     1233.69,
+     -1218.56
+    ],
+    [
+     1266.6,
+     -1219.65
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Séptima, acera oriental",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1450,
+    -1400
+   ],
+   "puntos": [
+    [
+     1295.65,
+     -1700.0
+    ],
+    [
+     1303.45,
+     -1590.0
+    ],
+    [
+     1308.45,
+     -1480.0
+    ],
+    [
+     1310.45,
+     -1451.0
+    ],
+    [
+     1313.45,
+     -1357.0
+    ],
+    [
+     1322.39,
+     -1164.75
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Séptima, acera oriental",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1450,
+    -1400
+   ],
+   "puntos": [
+    [
+     1322.67,
+     -1158.77
+    ],
+    [
+     1324.48,
+     -1119.92
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Séptima, acera oriental",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "color": "#c3c7c5",
+   "zocalo": "#a0583f",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 5.6,
+    "ancho": 1.1,
+    "material": "brick",
+    "color": "#a0583f"
+   },
+   "dentro": [
+    1450,
+    -1400
+   ],
+   "puntos": [
+    [
+     1324.62,
+     -1116.93
+    ],
+    [
+     1325.45,
+     -1099.0
+    ],
+    [
+     1324.45,
+     -1047.0
+    ]
+   ],
+   "vanoLejos": 18
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1299.6,
+   "z": -1643.5,
+   "ancho": 13,
+   "abierta": false,
+   "relleno": "barrotes",
+   "color": "#e9e8e2",
+   "alto": 1.9,
+   "pilares": false,
+   "nota": "Entrada de la Séptima con Calle 106"
+  }
+ ]
+}

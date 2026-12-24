@@ -1,0 +1,89 @@
+{
+"ancho": 19.9,
+"fondo": 28.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-924.21,
+-864.32
+],
+"derecha": [
+0.30715,
+0.95166
+],
+"fondo": [
+0.95166,
+-0.30715
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 7.8,
+"y0": 4.5,
+"y1": 6.0,
+"p": -0.22,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 150\"><rect width=\"750\" height=\"150\" fill=\"#2f86a3\"/><rect y=\"0\" width=\"750\" height=\"4\" fill=\"#256f88\"/><g fill=\"#f4f8fa\" font-family=\"Arial\"><text x=\"30\" y=\"94\" font-size=\"84\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">Fajate</text><text x=\"118\" y=\"127\" font-size=\"25\" font-weight=\"bold\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Tu segunda piel</text><rect x=\"333\" y=\"22\" width=\"3\" height=\"106\"/><text x=\"410\" y=\"94\" font-size=\"88\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Delie</text><text x=\"510\" y=\"127\" font-size=\"26\" font-weight=\"bold\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">by Fájate</text><path d=\"M99 45C84 38 82 22 91 20C98 19 100 27 101 32C104 24 113 17 119 22C125 29 113 41 99 45Z\"/><path d=\"M596 44C580 37 578 20 588 18C595 17 598 26 599 31C603 22 613 15 619 21C625 29 611 41 596 44Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 11.3,
+"y0": 4.7,
+"y1": 6.8,
+"p": -0.14,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 210\"><rect width=\"295\" height=\"210\" fill=\"#c6c8cc\"/><path d=\"M184 16C214 2 246 17 249 46L261 72L250 77L250 91L245 97L244 109C240 117 225 113 217 114L213 137C205 127 194 123 184 122Z\" fill=\"#3569ad\"/><g fill=\"none\" stroke=\"#263f7c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M72 66H88L95 53L103 78L112 40L121 98L132 28L143 120L155 38L166 136L177 20L186 112\"/></g><text y=\"178\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"51\"><tspan x=\"8\" fill=\"#1f8f8c\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Neuro</tspan><tspan x=\"142\" fill=\"#2a3f73\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">salud</tspan></text><rect x=\"10\" y=\"190\" width=\"275\" height=\"3\" fill=\"#7d8796\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.12,
+"a1": 18.3,
+"y0": 2.78,
+"y1": 3.75,
+"p": 0.27,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 618 97\"><rect width=\"618\" height=\"97\" fill=\"#9dbb6a\"/><g fill=\"none\" stroke=\"#d4e3b8\" stroke-linecap=\"round\"><path d=\"M36 31C46 25 60 27 72 21M41 49H64\" stroke-width=\"4\"/><path d=\"M52 28C55 46 52 65 47 80\" stroke-width=\"5\"/><path d=\"M84 48C73 40 64 48 64 60C64 74 75 80 85 73\" stroke-width=\"5\"/></g><circle cx=\"53\" cy=\"17\" r=\"5\" fill=\"#d4e3b8\"/><text x=\"125\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"94\" fill=\"#e4eed2\" textLength=\"475\" lengthAdjust=\"spacingAndGlyphs\">Abierto</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.15,
+"a1": 7.7,
+"y0": 2.8,
+"y1": 4.05,
+"p": -0.09,
+"reemplaza": [
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 125\"><rect width=\"355\" height=\"125\" fill=\"#b9c6c8\"/><rect x=\"120\" width=\"235\" height=\"125\" fill=\"#c9b7a5\"/><rect x=\"120\" y=\"96\" width=\"235\" height=\"29\" fill=\"#dccdbd\"/><path d=\"M140 34C136 12 166 6 170 26C174 44 166 58 152 64C140 60 144 46 140 34Z\" fill=\"#6b4430\"/><ellipse cx=\"158\" cy=\"30\" rx=\"9\" ry=\"12\" fill=\"#d9a583\"/><path d=\"M152 42C170 42 180 56 194 70L226 50C236 46 242 54 248 64L278 98L268 104L232 74L208 102C186 108 164 104 148 100L122 104L121 96L142 88Z\" fill=\"#d9a583\"/><path d=\"M154 54L174 52C184 64 196 72 208 78L200 102C182 106 168 100 160 90Z\" fill=\"#efe3da\"/><text x=\"8\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#f7f7f5\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">LUCE</text><text x=\"10\" y=\"98\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"34\" fill=\"#3a8da5\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">sin límites</text><circle cx=\"316\" cy=\"45\" r=\"36\" fill=\"#fff\"/><circle cx=\"316\" cy=\"45\" r=\"32\" fill=\"#4b9db4\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"316\" y=\"41\" font-size=\"13\">MARCA</text><text x=\"316\" y=\"58\" font-size=\"17\">LÍDER</text></g><g fill=\"#333\"><circle cx=\"292\" cy=\"106\" r=\"5\"/><circle cx=\"308\" cy=\"106\" r=\"5\"/><circle cx=\"324\" cy=\"106\" r=\"5\"/><circle cx=\"340\" cy=\"106\" r=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 7.7,
+"y0": 1.75,
+"y1": 2.45,
+"p": -0.07,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#3b93ae\"/><g fill=\"#f4f8fa\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"12\" y=\"49\" font-size=\"36\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">FÁJATE</text><text x=\"168\" y=\"56\" font-size=\"58\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">OUTLET</text></g></svg>"
+}
+]
+}

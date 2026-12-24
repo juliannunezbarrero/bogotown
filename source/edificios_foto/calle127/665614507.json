@@ -1,0 +1,45 @@
+{
+"ancho": 12.0,
+"fondo": 32.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-1411.4,
+-2880.4
+],
+"derecha": [
+-0.95387,
+0.30023
+],
+"fondo": [
+0.30023,
+0.95387
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 10.7,
+"y0": 4.85,
+"y1": 5.85,
+"p": -0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 100\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d3d5d9\"/><stop offset=\"0.55\" stop-color=\"#c3c5c9\"/><stop offset=\"1\" stop-color=\"#adb0b5\"/></linearGradient></defs><rect width=\"430\" height=\"100\" fill=\"url(#g)\"/><rect width=\"430\" height=\"3\" fill=\"#e4e6e9\"/><rect y=\"95\" width=\"430\" height=\"5\" fill=\"#8d9095\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"50\"><g fill=\"#eceef0\"><text x=\"67\" y=\"67\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Servicio</text><text x=\"223\" y=\"67\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Repuestos</text></g><g fill=\"#44474b\"><text x=\"65\" y=\"65\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Servicio</text><text x=\"221\" y=\"65\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Repuestos</text></g></g><rect x=\"206\" y=\"46\" width=\"10\" height=\"8\" fill=\"#44474b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 3.5,
+"y0": 2.25,
+"y1": 3.15,
+"p": 5.97,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 90\"><rect width=\"180\" height=\"90\" fill=\"#e9e6e2\"/><text x=\"10\" y=\"48\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"42\" fill=\"#b3262a\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">BOUTIQUE</text><rect x=\"12\" y=\"67\" width=\"24\" height=\"3\" fill=\"#55565a\"/><rect x=\"144\" y=\"67\" width=\"24\" height=\"3\" fill=\"#55565a\"/><g fill=\"none\" stroke=\"#b3262a\" stroke-width=\"2\"><ellipse cx=\"53\" cy=\"68\" rx=\"11\" ry=\"7.5\"/><ellipse cx=\"53\" cy=\"64.5\" rx=\"6.5\" ry=\"3\"/><ellipse cx=\"53\" cy=\"68\" rx=\"3\" ry=\"7\"/></g><text x=\"69\" y=\"75\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"18\" fill=\"#44474b\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">TOYOTA</text></svg>"
+}
+]
+}

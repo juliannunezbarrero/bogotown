@@ -1,0 +1,33 @@
+{
+"ancho": 9.1,
+"fondo": 21.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-1467.51,
+-1163.38
+],
+"derecha": [
+0.28735,
+0.95783
+],
+"fondo": [
+0.95783,
+-0.28735
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.77,
+"a1": 5.91,
+"y0": 2.26,
+"y1": 2.48,
+"p": 1.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 22\"><rect width=\"114\" height=\"22\" fill=\"#1d1719\"/><rect x=\"0.6\" y=\"0.6\" width=\"112.8\" height=\"20.8\" fill=\"none\" stroke=\"#3a2c2b\" stroke-width=\"0.8\"/><text x=\"57\" y=\"11\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#c9836a\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Edificio Anela</text><text x=\"8\" y=\"18.6\" font-family=\"Arial, sans-serif\" font-size=\"6.5\" font-weight=\"bold\" fill=\"#c9836a\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Transversal</text><path d=\"M61 16.4h7M71 16.4h9M83 16.4h11M96 16.4h2M100 16.4h6\" stroke=\"#c9836a\" stroke-width=\"3.6\" stroke-dasharray=\"1.6 0.9\" opacity=\"0.75\" fill=\"none\"/></svg>"
+}
+]
+}

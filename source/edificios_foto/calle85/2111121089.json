@@ -1,0 +1,81 @@
+{
+"ancho": 8.6,
+"fondo": 18.0,
+"pisos": 3,
+"marco": {
+"origen": [
+754.8,
+849.0
+],
+"derecha": [
+0.99842,
+0.05625
+],
+"fondo": [
+0.05625,
+-0.99842
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.77,
+"a1": 5.17,
+"y0": 2.44,
+"y1": 2.98,
+"p": -0.36,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 54\"><rect width=\"240\" height=\"54\" fill=\"#e6e2dc\"/><text x=\"120\" y=\"17\" font-family=\"Arial\" font-size=\"18\" fill=\"#4a3038\" text-anchor=\"middle\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA</text><rect x=\"4\" y=\"20.5\" width=\"232\" height=\"1.5\" fill=\"#c41f2c\"/><text x=\"120\" y=\"48\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" fill=\"#c41f2c\" stroke=\"#c41f2c\" stroke-width=\"0.6\" text-anchor=\"middle\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">EL RETIRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.04,
+"a1": 7.1,
+"y0": 4.1,
+"y1": 4.9,
+"p": -0.93,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 80\"><rect width=\"106\" height=\"80\" fill=\"#22282b\"/><g fill=\"#f0f0ec\"><text x=\"5\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">Eur</text><circle cx=\"45\" cy=\"15\" r=\"6\" fill=\"none\" stroke=\"#f0f0ec\" stroke-width=\"2.4\"/><circle cx=\"45\" cy=\"15\" r=\"2\"/><text x=\"53\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">link</text><text x=\"5\" y=\"39\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"11\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Calle de los</text><text x=\"5\" y=\"51\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"11\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Anticuarios.</text><text x=\"5\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">CALLE 79B #8-21</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 3.7,
+"y0": 4.45,
+"y1": 4.65,
+"p": -0.93,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 20\"><g fill=\"#e8e8e4\"><text x=\"3\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">Eur</text><circle cx=\"33\" cy=\"10\" r=\"4.4\" fill=\"none\" stroke=\"#e8e8e4\" stroke-width=\"1.8\"/><circle cx=\"33\" cy=\"10\" r=\"1.4\"/><text x=\"39\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">link</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 5.15,
+"y0": 0.5,
+"y1": 2.36,
+"p": 0.23,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 186\"><rect width=\"90\" height=\"186\" fill=\"#2456a8\"/><path d=\"M0 0H30Q34 18 18 24Q6 28 0 42Z\" fill=\"#d8322f\"/><path d=\"M62 0H90V34Q76 36 72 22Q70 10 62 0Z\" fill=\"#f08a24\"/><path d=\"M0 50Q14 44 20 56Q24 70 0 76Z\" fill=\"#58b4dc\"/><path d=\"M90 42Q74 44 72 56Q76 66 90 66Z\" fill=\"#e66a9c\"/><g fill=\"#f6c62c\" stroke=\"#20305c\" stroke-width=\"1\"><circle cx=\"45\" cy=\"13\" r=\"7\"/><circle cx=\"55\" cy=\"21\" r=\"7\"/><circle cx=\"51\" cy=\"32\" r=\"7\"/><circle cx=\"39\" cy=\"32\" r=\"7\"/><circle cx=\"35\" cy=\"21\" r=\"7\"/></g><circle cx=\"45\" cy=\"24\" r=\"6\" fill=\"#e8542c\"/><path d=\"M12 66Q12 54 25 56Q32 44 46 51Q62 44 67 56Q82 56 80 70Q88 82 78 92Q78 106 64 104Q52 114 40 106Q22 112 18 98Q4 94 10 82Q4 72 12 66Z\" fill=\"#f2efe8\" stroke=\"#20305c\" stroke-width=\"1.5\"/><g fill=\"#20305c\" font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"45\" y=\"75\" font-size=\"17\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">HOO</text><text x=\"45\" y=\"94\" font-size=\"18\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">SQUID</text></g><path d=\"M0 108Q20 110 26 124Q30 142 0 148Z\" fill=\"#f6c62c\"/><path d=\"M32 116Q48 110 54 124Q60 142 44 150Q28 142 32 116Z\" fill=\"#d8322f\"/><path d=\"M90 104Q64 112 66 130Q70 146 90 146Z\" fill=\"#58b4dc\"/><path d=\"M90 150Q62 146 54 164Q50 178 56 186H90Z\" fill=\"#f08a24\"/><path d=\"M0 154H36Q44 170 36 186H0Z\" fill=\"#f2efe8\"/><text x=\"4\" y=\"176\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#d8322f\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">estiz</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.66,
+"a1": 1.22,
+"y0": 3.09,
+"y1": 3.31,
+"p": -0.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 22\"><rect width=\"56\" height=\"22\" fill=\"#14233f\"/><rect x=\"1\" y=\"1\" width=\"54\" height=\"20\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.6\"/><text x=\"28\" y=\"7.5\" font-family=\"Arial\" font-size=\"5.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">AC Calle 85</text><text x=\"28\" y=\"18.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Calle 85</text></svg>"
+}
+]
+}

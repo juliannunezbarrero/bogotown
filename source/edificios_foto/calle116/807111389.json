@@ -1,0 +1,119 @@
+{
+"ancho": 18.0,
+"fondo": 26.5,
+"pisos": 7,
+"marco": {
+"origen": [
+-1104.99,
+-2179.46
+],
+"derecha": [
+0.95347,
+-0.30149
+],
+"fondo": [
+-0.30149,
+-0.95347
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.5,
+"a1": 17.8,
+"y0": 3.3,
+"y1": 4.04,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 74\"><g fill=\"#2b211d\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"110\" y=\"14\" font-size=\"15\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"112\" y=\"45\" font-size=\"29\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">LA SIERRA</text><text x=\"115\" y=\"70\" font-size=\"17\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">CALLE 118 No. 21-05</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.27,
+"a1": 2.48,
+"y0": 2.7,
+"y1": 3.02,
+"p": 0.55,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 32\"><rect width=\"221\" height=\"32\" fill=\"#1f6b43\"/><circle cx=\"17\" cy=\"16\" r=\"11\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M8 19L25 10M9 23L27 14\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\"/><text x=\"34\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"23\" fill=\"#ffffff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">SERVIENTREGA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.27,
+"a1": 1.72,
+"y0": 2.3,
+"y1": 2.68,
+"p": 0.55,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 38\"><rect width=\"145\" height=\"38\" fill=\"#25231c\"/><rect x=\"2\" y=\"2\" width=\"141\" height=\"34\" fill=\"#d9c53a\"/><text x=\"8\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#25231c\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">PAPELERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.77,
+"a1": 4.2,
+"y0": 2.62,
+"y1": 3.02,
+"p": 0.55,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 143 40\"><rect width=\"143\" height=\"40\" fill=\"#b3292d\"/><path d=\"M126 0H143V40H108Q124 24 126 0Z\" fill=\"#8e1f26\"/><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"32\" y=\"22\" font-family=\"Arial Black\" font-size=\"21\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"32\" y=\"35\" font-size=\"11\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.87,
+"a1": 12.48,
+"y0": 2.66,
+"y1": 3.02,
+"p": 0.55,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 361 36\"><rect width=\"361\" height=\"36\" fill=\"#2a2523\"/><text x=\"8\" y=\"21\" font-family=\"Arial\" font-size=\"13\" fill=\"#e9e4da\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">ALEJANDRA</text><text x=\"88\" y=\"30\" font-family=\"Arial\" font-size=\"33\" fill=\"#e9e4da\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">GLAMOUR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.87,
+"a1": 11.3,
+"y0": 2.28,
+"y1": 2.64,
+"p": 0.55,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 243 36\"><rect width=\"243\" height=\"36\" fill=\"#d0418c\"/><text x=\"5\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#2a1020\" textLength=\"233\" lengthAdjust=\"spacingAndGlyphs\">DISTRIBUIDORA DE BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.97,
+"a1": 15.5,
+"y0": 2.68,
+"y1": 3.02,
+"p": 0.55,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 253 34\"><rect width=\"253\" height=\"34\" fill=\"#2b2a26\"/><g fill=\"none\" stroke=\"#e2cc3a\" stroke-width=\"4\"><circle cx=\"18\" cy=\"17\" r=\"7\"/><path d=\"M25 17H48M40 17V25M46 17V24\"/></g><text x=\"60\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#e2cc3a\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 15.5,
+"y0": 2.26,
+"y1": 2.66,
+"p": 0.55,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 40\"><rect width=\"150\" height=\"40\" fill=\"#23211a\"/><rect x=\"2\" y=\"2\" width=\"146\" height=\"36\" fill=\"#e0c834\"/><text x=\"7\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#23211a\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERIA</text></svg>"
+}
+]
+}

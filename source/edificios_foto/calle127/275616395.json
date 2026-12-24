@@ -1,0 +1,43 @@
+{
+"ancho": 13.0,
+"fondo": 19.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-1981.89,
+-2684.32
+],
+"derecha": [
+-0.95249,
+0.30457
+],
+"fondo": [
+0.30457,
+0.95249
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 6.1,
+"y0": 2.7,
+"y1": 3.03,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 33\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\"><g fill=\"#17171a\"><text x=\"5.2\" y=\"28.2\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">CLL</text><text x=\"81.2\" y=\"28.2\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">127</text><text x=\"137.2\" y=\"28.2\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"161.2\" y=\"19.2\" font-size=\"16\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">o</text><text x=\"175.2\" y=\"28.2\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">48-27</text></g><g fill=\"#d9d9d9\"><text x=\"4\" y=\"27\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">CLL</text><text x=\"80\" y=\"27\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">127</text><text x=\"136\" y=\"27\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"160\" y=\"18\" font-size=\"16\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">o</text><text x=\"174\" y=\"27\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">48-27</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 6.13,
+"y0": 3.95,
+"y1": 4.43,
+"p": -0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 48\"><rect width=\"38\" height=\"48\" fill=\"#e3b32c\"/><rect x=\"1\" y=\"1\" width=\"36\" height=\"46\" fill=\"none\" stroke=\"#b98d1c\" stroke-width=\"1\"/><rect x=\"7\" y=\"7\" width=\"24\" height=\"4\" fill=\"#5a4a1c\"/><path d=\"M19 15 L27 18 V25 Q27 31 19 34 Q11 31 11 25 V18 Z\" fill=\"#5a4a1c\"/><rect x=\"7\" y=\"37\" width=\"24\" height=\"2.5\" fill=\"#5a4a1c\"/><rect x=\"10\" y=\"41.5\" width=\"18\" height=\"2\" fill=\"#5a4a1c\"/></svg>"
+}
+]
+}

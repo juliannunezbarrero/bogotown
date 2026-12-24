@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>Visor de estaciones TM</title>
+<style>html,body{margin:0;height:100%;background:#222;font:12px sans-serif}canvas{display:block}#t{position:fixed;left:8px;top:6px;color:#fff;text-shadow:0 0 3px #000}</style>
+<div id="t"></div>
+<!-- ?id=2104&cam=s,d,h&mira=s,d,h[&buses=1][&pieza=k][&puertas=1][&sol=rumbo,alto]
+ s: metros a lo largo del eje de la pieza (o del grupo 0), d: metros a la derecha, h: sobre la calzada.
+ Con pieza=k el origen es el centro de esa pieza y s apunta hacia adentro si tiene entrada. -->
+<script type="module">
+import * as T from '../../dist/three.module.min.js'
+import {estacionesTM,ANDEN} from '../../dist/pisoTM.js'
+import {fabricaEstacionTM,gruposPuertas,puertasEstacion} from '../../dist/estacionTM.js'
+import {fabricaBus} from '../../dist/articulado.js'
+const q=new URLSearchParams(location.search),e=estacionesTM.find(e=>e.id===+(q.get('id')??2104))
+const num=(k,d)=>q.get(k)?q.get(k).split(',').map(Number):d
+const altura=(x,z)=>.006*(x-e.x)-.004*(z-e.z)
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);document.body.append(R.domElement)
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1
+const S=new T.Scene();S.background=new T.Color(0xa9c6e4);S.fog=new T.FogExp2(0xc4d2dc,.0012)
+S.add(new T.HemisphereLight(0xc9e2ff,0xb8a38d,1.36))
+let [sx,sz,rumbo]=e.grupos[0],inv=1
+const k=q.get('pieza')
+if(k!==null){
+ const p=e.piezas[+k];sx=(p.caja[0]+p.caja[2])/2;sz=(p.caja[1]+p.caja[3])/2;rumbo=e.grupos[p.grupo][2]
+ if(p.entrada){[sx,sz,rumbo]=p.entrada;rumbo+=Math.PI}
+}
+const punto=([s,d,h])=>{const x=sx+Math.sin(rumbo)*s+Math.cos(rumbo)*d,z=sz-Math.cos(rumbo)*s+Math.sin(rumbo)*d;return new T.Vector3(x,altura(x,z)+.188+h,z)}
+const cam=punto(num('cam',[-30,14,1.7])),mira=punto(num('mira',[0,0,2]))
+const C=new T.PerspectiveCamera(+(q.get('fov')??62),innerWidth/innerHeight,.085,4000);C.position.copy(cam);C.lookAt(mira)
+const sol=new T.DirectionalLight(0xffefd9,5.2),[sr,sh]=num('sol',[rumbo+1.15,.95]);sol.castShadow=true
+sol.target.position.copy(cam.clone().lerp(mira,.4));sol.position.copy(sol.target.position).add(new T.Vector3(Math.sin(sr)*90,sh*100,-Math.cos(sr)*90))
+Object.assign(sol.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:2,far:300});sol.shadow.mapSize.setScalar(4096);sol.shadow.normalBias=.019;sol.shadow.bias=-.00006;S.add(sol,sol.target)
+// Calzada a la cota del MDT y prado alrededor.
+{const g=new T.PlaneGeometry(1400,1400,40,40).rotateX(-Math.PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,altura(p.getX(i)+e.x,p.getZ(i)+e.z)+.188)
+ const m=new T.Mesh(g,new T.MeshLambertMaterial({color:0x5a5c5d}));m.position.set(e.x,0,e.z);m.receiveShadow=true;S.add(m)
+ const l=new T.InstancedMesh(new T.BoxGeometry(.14,.01,3),new T.MeshLambertMaterial({color:0xe8e8e0}),480),M=new T.Matrix4()
+ const [x,z,a]=e.grupos[0];let n=0;for(const d of [-15,-11.5,-8,8,11.5,15])for(let i=-40;i<40;i++){const s=i*8,X=x+Math.sin(a)*s+Math.cos(a)*d,Z=z-Math.cos(a)*s+Math.sin(a)*d;l.setMatrixAt(n++,M.makeRotationY(-a).setPosition(X,altura(X,Z)+.2,Z))}
+ S.add(l)}
+const t0=performance.now(),fabrica=fabricaEstacionTM(T),t1=performance.now(),o=fabrica(e),t2=performance.now();o.asentar(altura);const t3=performance.now()
+S.add(o.grupo)
+if(q.get('lejos'))o.detalle.visible=false
+if(q.get('buses')){
+ const bus=fabricaBus(T),gs=gruposPuertas(e)
+ for(const i of num('buses',[0])){const g=gs[i%gs.length],b=bus(6000+i,e.nombre);const l=1.42,x=g.x+Math.cos(g.a)*l,z=g.z+Math.sin(g.a)*l;b.grupo.position.set(x,altura(x,z)+.188,z);b.grupo.rotation.set(0,-g.a,0);S.add(b.grupo);b.animar?.(.01,0,0,1,true)
+  if(q.get('puertas'))puertasEstacion(e).forEach((v,j)=>v.grupo===i%gs.length&&o.abrir(j,1))}
+}
+R.info.autoReset=false;R.info.reset();R.render(S,C)
+let solo=0;o.grupo.traverse(m=>m.isMesh&&solo++)
+document.querySelector('#t').textContent=q.get('txt')==='0'?'':`${e.id} ${e.nombre} · ${e.troncal} · ${o.triangulos} tri (${o.triangulosLejos} lejos) · ${solo} llamadas · atlas ${(t1-t0).toFixed(0)} ms · crear ${(t2-t1).toFixed(1)} · asentar ${(t3-t2).toFixed(1)} ms`
+window.__o=o;window.__listo=true
+</script>

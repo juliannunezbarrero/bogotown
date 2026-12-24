@@ -1,0 +1,57 @@
+{
+"ancho": 16.7,
+"fondo": 25.9,
+"pisos": 11,
+"marco": {
+"origen": [
+847.03,
+2470.89
+],
+"derecha": [
+0.06983,
+-0.99756
+],
+"fondo": [
+-0.99756,
+-0.06983
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 12.3,
+"y0": 2.45,
+"y1": 3.1,
+"p": 1.93,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 65\"><rect width=\"270\" height=\"65\" fill=\"#e4e8ec\"/><path d=\"M37 7C45 19 53 27 53 39C53 50 46 57 36 57C26 57 19 50 19 40C19 29 31 22 37 7Z\" fill=\"#1f3f8f\"/><path d=\"M10 36C20 34 25 47 36 46C46 45 50 37 60 33C57 49 48 60 35 60C21 60 13 50 10 36Z\" fill=\"#2f7fc4\"/><path d=\"M33 25h7v7h7v7h-7v7h-7v-7h-7v-7h7Z\" fill=\"#ffffff\"/><text x=\"72\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"29\" fill=\"#1f3f8f\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">MEDD</text><text x=\"72\" y=\"57\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#1f3f8f\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">PHARMACY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 14.42,
+"y0": 1.0,
+"y1": 2.7,
+"p": 4.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 107 170\"><rect width=\"107\" height=\"170\" fill=\"#1f5fa8\"/><rect width=\"107\" height=\"108\" fill=\"#e8ecf0\"/><path d=\"M0 102Q50 116 107 96V170H0Z\" fill=\"#1f5fa8\"/><path d=\"M54 8C61 19 69 26 69 37C69 47 62 53 53 53C44 53 37 47 37 38C37 28 48 22 54 8Z\" fill=\"#1f3f8f\"/><path d=\"M29 34C38 32 43 44 53 43C62 42 67 35 77 31C74 46 65 56 52 56C40 56 32 47 29 34Z\" fill=\"#2f7fc4\"/><path d=\"M50 24h6v6h6v6h-6v6h-6v-6h-6v-6h6Z\" fill=\"#ffffff\"/><text x=\"53.5\" y=\"76\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#1f3f8f\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">MEDD</text><text x=\"53.5\" y=\"94\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#1f3f8f\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">PHARMACY</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.9,
+"a1": 4.0,
+"y0": 1.2,
+"y1": 2.6,
+"p": 13.32,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 140\"><rect width=\"210\" height=\"140\" fill=\"#1f5fa8\"/><path d=\"M0 0H210V76Q105 98 0 84Z\" fill=\"#e8ecf0\"/><path d=\"M35 14C43 26 51 34 51 46C51 57 44 64 34 64C24 64 17 57 17 47C17 36 29 29 35 14Z\" fill=\"#1f3f8f\"/><path d=\"M8 43C18 41 23 54 34 53C44 52 48 44 58 40C55 56 46 67 33 67C19 67 11 57 8 43Z\" fill=\"#2f7fc4\"/><path d=\"M31 32h7v7h7v7h-7v7h-7v-7h-7v-7h7Z\" fill=\"#ffffff\"/><text x=\"66\" y=\"41\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"29\" fill=\"#1f3f8f\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">MEDD</text><text x=\"66\" y=\"68\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#1f3f8f\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">PHARMACY</text></svg>"
+}
+]
+}

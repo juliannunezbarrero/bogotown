@@ -1,0 +1,45 @@
+{
+"ancho": 17.6,
+"fondo": 32.1,
+"pisos": 8,
+"marco": {
+"origen": [
+1001.19,
+136.95
+],
+"derecha": [
+-0.99999,
+0.00332
+],
+"fondo": [
+0.00332,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.08,
+"a1": 9.82,
+"y0": 2.6,
+"y1": 2.95,
+"p": 1.74,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 35\"><g fill=\"#1a1412\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\"><text x=\"2\" y=\"24\" textLength=\"10\" lengthAdjust=\"spacingAndGlyphs\">9</text><text x=\"30\" y=\"24\" textLength=\"42\" lengthAdjust=\"spacing\">8-13</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.15,
+"a1": 11.55,
+"y0": 1.75,
+"y1": 2.02,
+"p": 2.46,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 27\"><rect width=\"40\" height=\"27\" fill=\"#d8d2cc\"/><rect x=\"1\" y=\"1\" width=\"38\" height=\"8\" fill=\"#a52420\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"20\" y=\"7.2\" font-size=\"6\" fill=\"#f0e8e2\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">NO PARQUEAR</text><text x=\"20\" y=\"16.8\" font-size=\"8\" fill=\"#a52420\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"20\" y=\"24.8\" font-size=\"8\" fill=\"#a52420\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">AUTOMATICA</text></g></svg>"
+}
+]
+}

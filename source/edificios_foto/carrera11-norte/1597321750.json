@@ -1,0 +1,35 @@
+{
+"ancho": 9.1,
+"fondo": 23.6,
+"pisos": 1,
+"marco": {
+"origen": [
+644.6,
+-1861.8
+],
+"derecha": [
+0.06343,
+0.99799
+],
+"fondo": [
+0.99799,
+-0.06343
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 8.8,
+"y0": 5.45,
+"y1": 7.3,
+"p": -0.05,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 185\"><rect width=\"420\" height=\"185\" fill=\"#23252a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"21\" stroke-linejoin=\"miter\"><path d=\"M27 30V111H92\"/><path d=\"M88 121L132 42L176 121\"/><path d=\"M159 30L203 109L247 30\"/><path d=\"M228 121L272 42L316 121\"/></g><path d=\"M112 100H152L158 111H106ZM252 100H292L298 111H246Z\" fill=\"#ffffff\"/><g fill=\"none\" stroke-linecap=\"butt\"><path d=\"M402 27H338L330 82C346 68 392 66 394 106C396 146 350 158 318 143\" stroke=\"#58b4f0\" stroke-width=\"21\"/><path d=\"M400 20H333L326 70\" stroke=\"#a9dcfb\" stroke-width=\"4\"/><path d=\"M401 98C408 142 358 166 316 151\" stroke=\"#2f86cc\" stroke-width=\"4\"/></g><path d=\"M322 113L334 110L343 99H364L376 110L385 114V123H322Z\" fill=\"#ffffff\"/><path d=\"M341 109L347 103H353V109ZM357 103H362L369 109H357Z\" fill=\"#23252a\"/><circle cx=\"337\" cy=\"123\" r=\"6\" fill=\"#23252a\" stroke=\"#ffffff\" stroke-width=\"2\"/><circle cx=\"371\" cy=\"123\" r=\"6\" fill=\"#23252a\" stroke=\"#ffffff\" stroke-width=\"2\"/><g stroke-width=\"3\"><path d=\"M18 134H306\" stroke=\"#ffffff\"/><path d=\"M32 145H190\" stroke=\"#58b4f0\"/><path d=\"M48 156H190\" stroke=\"#ffffff\"/></g><text x=\"200\" y=\"160\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\" font-style=\"italic\" fill=\"#58b4f0\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Autolavado</text></svg>"
+}
+]
+}

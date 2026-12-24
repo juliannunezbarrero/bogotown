@@ -1,0 +1,58 @@
+{
+"ancho": 12.2,
+"fondo": 24.7,
+"pisos": 4,
+"marco": {
+"origen": [
+-1606.28,
+-1130.23
+],
+"derecha": [
+0.3089,
+0.95109
+],
+"fondo": [
+0.95109,
+-0.3089
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.05,
+"y0": 1.78,
+"y1": 2.4,
+"p": 0.79,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 62\"><g fill=\"#1c1614\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"72.5\" y=\"20\" font-size=\"23\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">EL MOLINO</text><text x=\"37\" y=\"57\" font-size=\"23\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">103</text><text x=\"107\" y=\"57\" font-size=\"23\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">86</text><rect x=\"68\" y=\"47\" width=\"14\" height=\"5\"/></g><g fill=\"none\" stroke=\"#1c1614\" stroke-width=\"3.5\"><circle cx=\"75\" cy=\"28\" r=\"3.8\"/><circle cx=\"75\" cy=\"37\" r=\"4.6\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.71,
+"a1": 3.95,
+"y0": 1.41,
+"y1": 1.75,
+"p": 0.72,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 34\"><rect width=\"24\" height=\"34\" fill=\"#f0f0ec\"/><text x=\"12\" y=\"17.2\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#151515\">P</text><circle cx=\"12\" cy=\"12\" r=\"8.8\" fill=\"none\" stroke=\"#b32020\" stroke-width=\"2.2\"/><path d=\"M5.8 5.8L18.2 18.2\" stroke=\"#b32020\" stroke-width=\"2.2\"/><g fill=\"#2a2a2a\"><rect x=\"3\" y=\"24.5\" width=\"18\" height=\"2.4\"/><rect x=\"5\" y=\"28.8\" width=\"14\" height=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 4.51,
+"y0": 1.41,
+"y1": 1.75,
+"p": 0.72,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26 34\"><rect width=\"26\" height=\"34\" fill=\"#e9c22e\"/><path d=\"M13 3L23.5 21H2.5Z\" fill=\"#f3cf35\" stroke=\"#151515\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M11.7 8.5H14.3L13.7 15H12.3Z\" fill=\"#151515\"/><circle cx=\"13\" cy=\"17.6\" r=\"1.3\" fill=\"#151515\"/><rect x=\"2\" y=\"24\" width=\"22\" height=\"8\" fill=\"#f0f0ec\"/><g fill=\"#2a2a2a\"><rect x=\"4\" y=\"25.5\" width=\"18\" height=\"1.8\"/><rect x=\"6\" y=\"28.8\" width=\"14\" height=\"1.6\"/></g></svg>"
+}
+]
+}

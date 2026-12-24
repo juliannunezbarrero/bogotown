@@ -1,0 +1,54 @@
+{
+"ancho": 10.1,
+"fondo": 22.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-3010.6,
+-7363.0
+],
+"derecha": [
+0.26694,
+0.96371
+],
+"fondo": [
+0.96371,
+-0.26694
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 9.7,
+"y0": 3.0,
+"y1": 6.3,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 330\"><rect width=\"960\" height=\"330\" fill=\"#1d2536\"/><path d=\"M0 0H330Q250 170 330 330H0Z\" fill=\"#26346f\"/><path d=\"M960 60Q850 190 700 330H960Z\" fill=\"#26346f\"/><path d=\"M215 330C290 255 370 228 470 236C620 248 730 290 960 238V304C760 345 620 305 480 292C410 287 360 300 320 330Z\" fill=\"#c23a40\"/><circle cx=\"155\" cy=\"162\" r=\"140\" fill=\"#f2f3f5\"/><ellipse cx=\"178\" cy=\"97\" rx=\"46\" ry=\"42\" fill=\"#c23a40\"/><ellipse cx=\"164\" cy=\"98\" rx=\"44\" ry=\"37\" fill=\"#f2f3f5\"/><ellipse cx=\"152\" cy=\"98\" rx=\"49\" ry=\"36\" fill=\"#26346f\"/><path d=\"M152 74L158 91H176L161 101L167 118L152 108L137 118L143 101L128 91H146Z\" fill=\"#fff\"/><text x=\"35\" y=\"186\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#1d2536\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">AMERICAN</text><text x=\"268\" y=\"166\" font-family=\"Arial\" font-size=\"10\" fill=\"#1d2536\">TM</text><text x=\"82\" y=\"228\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"42\" fill=\"#c23a40\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">School Way</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f0f1f3\"><text x=\"305\" y=\"112\" font-size=\"112\" textLength=\"625\" lengthAdjust=\"spacingAndGlyphs\">ACADEMIA</text><text x=\"335\" y=\"218\" font-size=\"112\" textLength=\"595\" lengthAdjust=\"spacingAndGlyphs\">DE INGLÉS</text></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#f0f1f3\"><text x=\"385\" y=\"277\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(4 385 277)\">IF NOT</text><text x=\"572\" y=\"292\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(4 572 292)\">NOW,</text><text x=\"732\" y=\"304\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-3 732 304)\">WHEN?</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 7.6,
+"y0": 9.3,
+"y1": 12.6,
+"p": -0.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 330\"><ellipse cx=\"274\" cy=\"78\" rx=\"92\" ry=\"74\" fill=\"#c23f48\"/><ellipse cx=\"246\" cy=\"82\" rx=\"88\" ry=\"64\" fill=\"#d9dbdd\"/><ellipse cx=\"204\" cy=\"86\" rx=\"100\" ry=\"67\" fill=\"#1f2b5e\"/><ellipse cx=\"202\" cy=\"83\" rx=\"98\" ry=\"65\" fill=\"#2f4189\"/><path d=\"M202 42L212 71H243L218 89L227 118L202 100L177 118L186 89L161 71H192Z\" fill=\"#f5f6f8\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"90\"><text x=\"8\" y=\"237\" fill=\"#1f2b5e\" textLength=\"446\" lengthAdjust=\"spacingAndGlyphs\">AMERICAN</text><text x=\"5\" y=\"233\" fill=\"#2f4189\" textLength=\"446\" lengthAdjust=\"spacingAndGlyphs\">AMERICAN</text></g><text x=\"454\" y=\"180\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#2f4189\">TM</text><text x=\"112\" y=\"305\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"82\" fill=\"#c8323a\" stroke=\"#c8323a\" stroke-width=\"2\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">School Way</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.25,
+"a1": 9.85,
+"y0": 0.75,
+"y1": 2.35,
+"p": 0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><rect width=\"160\" height=\"160\" fill=\"#1b1d26\"/><circle cx=\"80\" cy=\"80\" r=\"77\" fill=\"#f0f1f3\"/><circle cx=\"80\" cy=\"80\" r=\"72\" fill=\"#1b1d26\"/><circle cx=\"80\" cy=\"80\" r=\"68\" fill=\"#f0f1f3\"/><ellipse cx=\"91\" cy=\"48\" rx=\"25\" ry=\"21\" fill=\"#c23a40\"/><ellipse cx=\"84\" cy=\"49\" rx=\"24\" ry=\"18\" fill=\"#f0f1f3\"/><ellipse cx=\"75\" cy=\"49\" rx=\"26\" ry=\"18\" fill=\"#26346f\"/><path d=\"M75 37L78 46H87L80 51L83 60L75 54L67 60L70 51L63 46H72Z\" fill=\"#fff\"/><text x=\"20\" y=\"93\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#1d2536\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">AMERICAN</text><text x=\"42\" y=\"116\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"23\" fill=\"#c23a40\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">School Way</text></svg>"
+}
+]
+}

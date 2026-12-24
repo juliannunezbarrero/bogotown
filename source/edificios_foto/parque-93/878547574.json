@@ -1,0 +1,58 @@
+{
+"ancho": 27.7,
+"fondo": 28.1,
+"pisos": 8,
+"marco": {
+"origen": [
+533.1,
+10.9
+],
+"derecha": [
+0.00365,
+-0.99999
+],
+"fondo": [
+-0.99999,
+-0.00365
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.1,
+"a1": 5.6,
+"y0": 0.38,
+"y1": 1.07,
+"p": 1.68,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 69\"><rect width=\"250\" height=\"69\" fill=\"#35363a\"/><g fill=\"#e2e2de\" font-family=\"Georgia, serif\"><text x=\"17\" y=\"33\" font-size=\"27\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\" opacity=\"0\">C</text><text x=\"16\" y=\"33\" font-size=\"25\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">C<tspan font-size=\"21\">APITAL</tspan></text><rect x=\"123\" y=\"7\" width=\"3\" height=\"53\"/><text x=\"131\" y=\"33\" font-size=\"25\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">P<tspan font-size=\"21\">ARK 93</tspan></text><text x=\"133\" y=\"54\" font-size=\"10\" fill=\"#c4c4c0\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">CENTRO  EMPRESARIAL</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 5.7,
+"a1": 7.9,
+"y0": 2.35,
+"y1": 2.65,
+"p": 2.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 30\"><text x=\"4\" y=\"23\" font-family=\"Georgia, serif\" font-size=\"23\" fill=\"#d8dcdc\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">C<tspan font-size=\"19\">ALLE 93 </tspan>N<tspan font-size=\"19\">o 11A-28</tspan></text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.6,
+"a1": 14.05,
+"y0": 1.15,
+"y1": 1.42,
+"p": 2.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 545 27\"><rect width=\"545\" height=\"27\" fill=\"#8d9396\"/><g fill=\"#25292b\" font-family=\"Georgia, serif\" font-size=\"15\"><text x=\"92\" y=\"19\" font-size=\"13\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">CENTRO EMPRESARIAL</text><text x=\"190\" y=\"19\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CAPITAL PARK 93</text><text x=\"279\" y=\"19\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CAPITAL PARK 93</text><text x=\"364\" y=\"19\" font-size=\"13\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">CENTRO EMPRESARIAL</text></g><g fill=\"#25292b\"><rect x=\"183\" y=\"0\" width=\"1.5\" height=\"27\"/><rect x=\"272\" y=\"0\" width=\"1.5\" height=\"27\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,56 @@
+{
+"ancho": 54.3,
+"fondo": 67.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-1799.6,
+-3261.39
+],
+"derecha": [
+-0.29778,
+-0.95464
+],
+"fondo": [
+-0.95464,
+0.29778
+]
+},
+"logos": [
+{
+"y0": 1.35,
+"y1": 9.55,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 820\"><rect width=\"1200\" height=\"820\" fill=\"#f2f2f4\"/><path d=\"M10 60Q12 14 60 14H105Q122 14 130 38L240 406L200 496H14Z\" fill=\"#1f3678\"/><path d=\"M12 506L157 637L111 782L277 682L441 813H60Q12 813 12 765Z\" fill=\"#1f3678\"/><path d=\"M152 7H1200V813H483Z\" fill=\"#c8323a\"/><path d=\"M700 193H1200M755 408H1200\" stroke=\"#f2f2f4\" stroke-width=\"26\"/><path d=\"M140 50C230 40 270 118 370 118C480 118 530 22 640 22H735L848 78L735 262\" fill=\"none\" stroke=\"#f2f2f4\" stroke-width=\"38\"/><path d=\"M700 20V90\" stroke=\"#f2f2f4\" stroke-width=\"16\"/><circle cx=\"700\" cy=\"100\" r=\"36\" fill=\"#f2f2f4\"/><path d=\"M328 265H685L720 250L757 327L758 396L797 475L762 489L768 520L750 530Q752 552 720 556L590 580Q568 600 568 637L708 689L640 813H588L642 710L545 668L556 586L470 570L431 458Z\" fill=\"#f2f2f4\"/><path d=\"M500 263H550Q562 420 440 505L412 448Q502 390 500 263Z\" fill=\"#c8323a\"/><path d=\"M632 385Q665 372 695 350L702 374L712 396Q670 408 632 385Z\" fill=\"#c8323a\"/></svg>",
+"perfil": [
+[
+53.4363,
+17.448
+],
+[
+53.4489,
+17.944
+],
+[
+52.7784,
+29.352
+]
+]
+},
+{
+"cara": "frente",
+"a0": 31.1,
+"a1": 41.7,
+"y0": 5.85,
+"y1": 9.6,
+"p": 17.11,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1060 375\"><rect width=\"1060\" height=\"375\" fill=\"#3a302d\"/><rect x=\"600\" y=\"300\" width=\"460\" height=\"75\" fill=\"#241d1c\"/><path d=\"M820 95H855Q858 170 900 210Q940 260 895 305H780Q735 260 775 210Q817 170 820 95Z\" fill=\"#a85f3c\"/><path d=\"M838 90Q815 60 840 35T835 0\" fill=\"none\" stroke=\"#b9b4b8\" stroke-width=\"9\" opacity=\".6\"/><path d=\"M960 160H1000V300H960ZM1015 190H1045V300H1015Z\" fill=\"#6b4a34\"/><path d=\"M0 0H660Q590 180 760 375H0Z\" fill=\"#2e3c8c\"/><path d=\"M0 0H645Q575 180 735 375H0Z\" fill=\"#4fa9a8\"/><g fill=\"#a9a2e6\" stroke=\"#6a62c4\" stroke-width=\"4\"><path id=\"f\" d=\"M590 100L560 45L595 35L605 80L640 20L670 45L630 95L675 100L665 135L625 120L640 180L600 190L595 130L550 165L525 135L575 110L515 85L530 50Z\"/><path d=\"M45 45L30 5H60L62 40L100 15L105 45L70 60L95 85L65 95L50 70L20 95L5 70L35 55L5 35L15 15ZM40 115L55 100L60 120L85 118L65 135L70 155L48 142L25 155L30 132L10 120Z\"/></g><circle cx=\"602\" cy=\"106\" r=\"10\" fill=\"#fff\"/><text x=\"125\" y=\"132\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"116\" fill=\"#2e3c8c\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\">CUIDA</text><text x=\"208\" y=\"180\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"100\" fill=\"#fff\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">de ti</text><text x=\"40\" y=\"231\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#2e3c8c\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Desconéctate del mundo,</text><text x=\"318\" y=\"231\" font-family=\"Arial\" font-size=\"25\" fill=\"#fff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">CONÉCTATE CONTIGO</text><rect x=\"54\" y=\"256\" width=\"490\" height=\"88\" rx=\"10\" fill=\"#f2f2f2\"/><path d=\"M92 275L215 252L228 325L105 348Z\" fill=\"#24242c\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"335\" y=\"281\" font-size=\"22\" fill=\"#c23a40\">¡AHORA!</text><text x=\"335\" y=\"304\" font-size=\"19\" fill=\"#33333b\">solicita tu tarjeta desde</text><text x=\"335\" y=\"326\" font-size=\"19\" fill=\"#33333b\">la APP DAVIVIENDA</text></g><path d=\"M455 270H505V320H455Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"10\" stroke-dasharray=\"12 5\"/><path d=\"M470 285H490V305H470Z\" fill=\"#222\"/><text x=\"570\" y=\"340\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\" textLength=\"475\" lengthAdjust=\"spacingAndGlyphs\">www.homesentry.co | Precios Bajos, Precios Sentry</text></svg>"
+}
+]
+}

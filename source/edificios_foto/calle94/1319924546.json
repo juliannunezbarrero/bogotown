@@ -1,0 +1,43 @@
+{
+"ancho": 30.8,
+"fondo": 15.6,
+"pisos": 7,
+"marco": {
+"origen": [
+240.8,
+-309.5
+],
+"derecha": [
+-0.99999,
+-0.00333
+],
+"fondo": [
+-0.00333,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 24.05,
+"a1": 27.65,
+"y0": 2.95,
+"y1": 4.7,
+"p": 1.55,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 175\"><rect width=\"360\" height=\"175\" fill=\"#27332e\"/><g fill=\"none\" stroke=\"#8fa39a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M150 14H210L252 50V125L210 161H150L108 125V50Z\"/><path d=\"M142 6H218L275 44V131L218 169H142L85 131V44Z\"/><path d=\"M128 3H232L299 40V135L232 172H128L61 135V40Z\"/><path d=\"M110 3H250L324 38V137L250 172H110L36 137V38Z\"/></g><g fill=\"#b4c5bb\"><path d=\"M180 68L166 44L180 18L194 44Z\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(45 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(90 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(135 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(180 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(225 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(270 180 87.5)\"/><path d=\"M180 68L166 44L180 18L194 44Z\" transform=\"rotate(315 180 87.5)\"/></g><g fill=\"none\" stroke=\"#b4c5bb\" stroke-width=\"4\"><path d=\"M180 65L188 79.5L202.500 87.500L188 95.500L180 110L172 95.500L157.500 87.500L172 79.500Z\"/></g><rect x=\"178\" width=\"4\" height=\"175\" fill=\"#17201c\"/><rect x=\"2\" y=\"2\" width=\"356\" height=\"171\" fill=\"none\" stroke=\"#1b1a18\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.7,
+"a1": 26.5,
+"y0": 2.32,
+"y1": 2.62,
+"p": 1.57,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 30\"><text x=\"4\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#2a1c17\" textLength=\"172\" lengthAdjust=\"spacing\">CLL 84A 12-62</text></svg>"
+}
+]
+}

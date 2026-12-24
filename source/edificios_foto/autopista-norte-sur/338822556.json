@@ -1,0 +1,47 @@
+{
+"ancho": 12.0,
+"fondo": 21.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-771.28,
+-22.61
+],
+"derecha": [
+-0.31058,
+-0.95055
+],
+"fondo": [
+-0.95055,
+0.31058
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 3.66,
+"y0": 1.6,
+"y1": 2.18,
+"p": 0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 58\"><rect width=\"56\" height=\"58\" fill=\"#f0eee2\"/><rect y=\"27\" width=\"56\" height=\"31\" fill=\"#e6c63a\"/><path d=\"M22 24V4H30A6.5 6.5 0 0 1 30 17H26V24ZM26 7.5V13.5H29.5A3 3 0 0 0 29.5 7.5Z\" fill=\"#d9b21c\" fill-rule=\"evenodd\"/><path d=\"M19 4H30A6.5 6.5 0 0 1 36 8\" fill=\"none\" stroke=\"#23402f\" stroke-width=\"1.5\"/><text x=\"28\" y=\"39.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"9\" fill=\"#23402f\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"28\" y=\"51\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"9\" fill=\"#23402f\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.51,
+"a1": 6.44,
+"y0": 3.43,
+"y1": 3.94,
+"p": -0.06,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 93 51\"><rect width=\"93\" height=\"51\" fill=\"#cfcdc6\"/><rect x=\"0.75\" y=\"0.75\" width=\"91.5\" height=\"49.5\" fill=\"none\" stroke=\"#aaa79f\" stroke-width=\"1.5\"/><g fill=\"#77756f\"><circle cx=\"4\" cy=\"4\" r=\"1\"/><circle cx=\"89\" cy=\"4\" r=\"1\"/><circle cx=\"4\" cy=\"47\" r=\"1\"/><circle cx=\"89\" cy=\"47\" r=\"1\"/></g><text x=\"46.5\" y=\"20\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#2b3050\" stroke=\"#2b3050\" stroke-width=\"0.3\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">AUTOPISTA  NORTE</text><text x=\"46.5\" y=\"39\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#2b3050\" stroke=\"#2b3050\" stroke-width=\"0.3\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Cra 45 # 93 - 15</text></svg>"
+}
+]
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 8.6,
+"fondo": 28.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-2017.0,
+-518.86
+],
+"derecha": [
+0.9999,
+0.01423
+],
+"fondo": [
+0.01423,
+-0.9999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 4.15,
+"y0": 3.0,
+"y1": 4.1,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\"><rect width=\"320\" height=\"110\" fill=\"#e6e8ea\"/><g fill=\"#2f6fc0\"><circle cx=\"58\" cy=\"27\" r=\"10\"/><path d=\"M28 33 Q38 43 51 40 Q62 38 70 44 Q80 48 90 41 L93 46 Q84 57 73 56 Q69 64 74 73 Q79 82 73 92 Q68 84 60 79 Q47 72 48 53 Q35 50 26 37 Z\"/></g><text x=\"94\" y=\"88\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#2b5ca6\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">CEMD</text><path d=\"M244 85 H288\" stroke=\"#2b5ca6\" stroke-width=\"6\"/><rect x=\"254\" y=\"25\" width=\"33\" height=\"62\" rx=\"4\" fill=\"#e6e8ea\" stroke=\"#2b5ca6\" stroke-width=\"5\"/><rect x=\"261\" y=\"32\" width=\"19\" height=\"23\" rx=\"1\" fill=\"#5b9bdc\"/><path d=\"M270.500 62 Q278 72 275 76 Q270.500 81 266 76 Q263 72 270.500 62 Z\" fill=\"#2b5ca6\"/></svg>"
+},
+{
+"cara": "der",
+"a0": -0.15,
+"a1": 2.7,
+"y0": 3.0,
+"y1": 4.1,
+"p": 4.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 110\"><rect width=\"285\" height=\"110\" fill=\"#e6e8ea\"/><text x=\"34\" y=\"86\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#2b5ca6\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">CEMD</text><path d=\"M202 83 H250\" stroke=\"#2b5ca6\" stroke-width=\"6\"/><rect x=\"213\" y=\"21\" width=\"35\" height=\"64\" rx=\"4\" fill=\"#e6e8ea\" stroke=\"#2b5ca6\" stroke-width=\"5\"/><rect x=\"220\" y=\"28\" width=\"21\" height=\"24\" rx=\"1\" fill=\"#5b9bdc\"/><path d=\"M230.500 59 Q238 69 235 73 Q230.500 78 226 73 Q223 69 230.500 59 Z\" fill=\"#2b5ca6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 8.45,
+"y0": 3.0,
+"y1": 4.1,
+"p": 2.73,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 110\"><rect width=\"425\" height=\"110\" fill=\"#4a88cb\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#f2f6fa\"><text x=\"132\" y=\"50\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE EXCELENCIA PARA</text><text x=\"132\" y=\"84\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">EL MANEJO DE LA DIABETES</text></g></svg>"
+}
+]
+}

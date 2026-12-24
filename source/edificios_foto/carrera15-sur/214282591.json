@@ -1,0 +1,133 @@
+{
+"ancho": 12.0,
+"fondo": 14.5,
+"pisos": 4,
+"marco": {
+"origen": [
+121.54,
+1299.4
+],
+"derecha": [
+-0.02796,
+0.99961
+],
+"fondo": [
+0.99961,
+0.02796
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 2.95,
+"y0": 5.6,
+"y1": 6.42,
+"p": -0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 82\"><rect width=\"195\" height=\"82\" fill=\"#e6e3e7\"/><rect x=\"1\" y=\"1\" width=\"193\" height=\"80\" fill=\"none\" stroke=\"#c9c5cc\" stroke-width=\"1.5\"/><text x=\"97\" y=\"46\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"42\" fill=\"#4a4560\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Master Cut</text><path d=\"M58 22 Q74 17 90 20\" fill=\"none\" stroke=\"#4a4560\" stroke-width=\"1.6\"/><text x=\"97\" y=\"66\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#6a6578\" textLength=\"82\">BARBER STUDIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 7.35,
+"y0": 6.22,
+"y1": 6.74,
+"p": -0.14,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 52\"><rect width=\"270\" height=\"52\" fill=\"#eceadb\"/><path d=\"M0 0H62L48 52H0Z\" fill=\"#d8d32c\"/><path d=\"M0 44H270V52H0Z\" fill=\"#d8d32c\"/><path d=\"M7 27Q12 12 27 11L33 6L37 12Q48 15 52 25L46 32L34 31L27 37L20 31L11 35Z\" fill=\"#1b1b1b\"/><path d=\"M35 19L43 21L37 24Z\" fill=\"#d8d32c\"/><circle cx=\"18\" cy=\"22\" r=\"2.5\" fill=\"#d8d32c\"/><circle cx=\"26\" cy=\"18\" r=\"2.2\" fill=\"#d8d32c\"/><circle cx=\"25\" cy=\"27\" r=\"2\" fill=\"#d8d32c\"/><text x=\"6\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"9\" fill=\"#1b1b1b\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">LEOPARD</text><text x=\"66\" y=\"34\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"23\" fill=\"#20241c\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">LEOPARD SYSTEM</text><path d=\"M240 0H270V18H234Z\" fill=\"#d8d32c\"/><g fill=\"#20241c\"><rect x=\"238\" y=\"25\" width=\"6\" height=\"6\"/><rect x=\"247\" y=\"25\" width=\"6\" height=\"6\"/><rect x=\"256\" y=\"25\" width=\"6\" height=\"6\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 6.95,
+"y0": 7.3,
+"y1": 8.3,
+"p": 0.26,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#51616b\"/><path d=\"M0 0H200V24L0 34Z\" fill=\"#71818a\"/><text x=\"8\" y=\"22\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"19\" fill=\"#15191c\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Leopard</text><text x=\"100\" y=\"39\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#b8322f\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">CONSTRUCCION Y PARTES</text><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#1f58ac\" stroke=\"#dfe6ea\" stroke-width=\"0.8\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">PORTATILES</text><text x=\"100\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#e4e9ec\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">REPARACION DE BOARDS</text><text x=\"100\" y=\"91\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#e4e9ec\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">QUEMADURA DE BISAGRAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.08,
+"a1": 7.7,
+"y0": 8.08,
+"y1": 8.42,
+"p": 0.26,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 34\"><rect width=\"62\" height=\"34\" fill=\"#e3d92f\"/><text x=\"31\" y=\"15\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"13\" fill=\"#1a1a1a\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"31\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"13\" fill=\"#1a1a1a\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">TECNICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.24,
+"a1": 4.84,
+"y0": 8.08,
+"y1": 8.42,
+"p": 0.26,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 34\"><rect width=\"60\" height=\"34\" fill=\"#e3d92f\"/><text x=\"30\" y=\"15\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"13\" fill=\"#1a1a1a\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">COMPRA</text><text x=\"30\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"13\" fill=\"#1a1a1a\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Y VENTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.74,
+"a1": 8.16,
+"y0": 6.98,
+"y1": 8.2,
+"p": -0.17,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 122\"><rect width=\"42\" height=\"122\" fill=\"#e3d92f\"/><ellipse cx=\"21\" cy=\"31\" rx=\"17\" ry=\"25\" fill=\"#1a1a1a\"/><circle cx=\"21\" cy=\"31\" r=\"11\" fill=\"none\" stroke=\"#e3d92f\" stroke-width=\"2\"/><circle cx=\"21\" cy=\"31\" r=\"4\" fill=\"#e3d92f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#1a1a1a\" text-anchor=\"middle\" font-size=\"16\"><text x=\"21\" y=\"80\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">RAM</text><text x=\"21\" y=\"105\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">USB</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.9,
+"y0": 2.66,
+"y1": 3.16,
+"p": 0.49,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 50\"><rect width=\"200\" height=\"50\" fill=\"#211d1c\"/><g fill=\"none\" stroke=\"#e8c184\" stroke-width=\"5\"><path d=\"M20 9H34V32Q34 42 24 41Q17 40 17 33\"/><path d=\"M39 42V9H48Q58 9 58 18Q58 26 48 26H39M48 26L60 42\"/></g><text x=\"72\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" fill=\"#e8c184\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">BAR</text><circle cx=\"171\" cy=\"25\" r=\"15\" fill=\"none\" stroke=\"#e8c184\" stroke-width=\"2\"/><text x=\"171\" y=\"31\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"16\" fill=\"#e8c184\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">JR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 7.85,
+"y0": 2.85,
+"y1": 3.62,
+"p": 0.01,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 77\"><rect width=\"390\" height=\"77\" fill=\"#cddce6\"/><path d=\"M207 0H390V77H190Q216 42 207 0Z\" fill=\"#5b94c5\"/><path d=\"M318 0H390V77H304Q340 45 318 0Z\" fill=\"#1f4b8c\"/><path d=\"M308 0H320Q341 45 306 77H294Q328 43 308 0Z\" fill=\"#eef3f6\"/><text x=\"9\" y=\"48\" font-family=\"Arial\" font-weight=\"700\" font-size=\"42\" fill=\"#24487c\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">PAPELERÍA</text><path d=\"M10 57H70M134 57H188\" stroke=\"#5b94c5\" stroke-width=\"2\"/><text x=\"102\" y=\"67\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#24487c\" textLength=\"54\">FOTOCOPIAS</text><g font-family=\"Arial\" font-weight=\"700\" fill=\"#eef3f6\" text-anchor=\"middle\"><text x=\"260\" y=\"25\" font-size=\"13\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">FOTOCOPIAS</text><text x=\"260\" y=\"43\" font-size=\"13\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">IMPRESIONES</text></g><path d=\"M220 55H296M222 63H288\" stroke=\"#dce8f0\" stroke-width=\"2\" stroke-dasharray=\"9 3\"/><circle cx=\"361\" cy=\"40\" r=\"22\" fill=\"#f2f2f2\"/><path d=\"M371 30A13 13 0 1 0 371 50M343 37H365M343 43H363\" fill=\"none\" stroke=\"#1f4b8c\" stroke-width=\"4.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 11.0,
+"y0": 2.85,
+"y1": 3.45,
+"p": -0.15,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 60\"><rect width=\"310\" height=\"60\" fill=\"#e58c2b\"/><path d=\"M0 38H310V60H0Z\" fill=\"#c9482c\"/><path d=\"M0 0H30Q12 14 0 38Z\" fill=\"#efb23c\"/><text x=\"136\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" fill=\"#fbeed6\" stroke=\"#b8432a\" stroke-width=\"0.8\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">SAN RENZZO</text><text x=\"122\" y=\"54\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#f8e9b8\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">PASTELERIA - PANADERIA Y CAFETERIA</text><path d=\"M242 60Q240 34 261 25Q282 14 310 23V60Z\" fill=\"#29306f\"/><g fill=\"none\" stroke=\"#efad3b\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M253 53Q251 43 257 37\"/><path d=\"M267 53Q264 39 270 30\"/><path d=\"M282 53Q280 38 286 28\"/><path d=\"M297 53Q296 40 302 31\"/></g></svg>"
+}
+]
+}

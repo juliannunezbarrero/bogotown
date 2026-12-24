@@ -1,0 +1,47 @@
+{
+"ancho": 15.0,
+"fondo": 16.5,
+"pisos": 3,
+"marco": {
+"origen": [
+425.58,
+-5745.2
+],
+"derecha": [
+-0.15847,
+0.98736
+],
+"fondo": [
+0.98736,
+0.15847
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 14.9,
+"y0": 0.1,
+"y1": 2.95,
+"p": -0.12,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 870 285\"><rect width=\"870\" height=\"285\" fill=\"#b56a70\"/><path d=\"M0 0H640L560 60L500 150L540 285H0Z\" fill=\"#a3202c\"/><path d=\"M0 10H610L425 82H520L330 175Q440 190 455 285H0Z\" fill=\"#17151a\"/><path d=\"M0 22H115L70 110H0Z M0 140H55L20 225L60 230L25 285H0Z\" fill=\"#c9c7c4\"/><path d=\"M160 24H560L335 100H455L100 205L170 135H75Z\" fill=\"#c9c7c4\"/><path d=\"M130 285Q140 210 260 195Q390 195 410 285Z\" fill=\"#c9c7c4\"/><g stroke=\"#8d8b8c\" stroke-width=\"1\" opacity=\".5\"><path d=\"M0 40H105M0 60H95M0 80H85M0 160H45M0 180H38M0 250H45M150 45H490M135 65H430M120 85H370M105 105H430M90 125H370M160 150H280M190 220H360M145 245H395M138 265H405\"/></g><text x=\"212\" y=\"70\" font-family=\"Brush Script MT\" font-weight=\"bold\" font-size=\"44\" fill=\"#a3202c\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">TBKG</text><text x=\"600\" y=\"58\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"58\" fill=\"#b8706f\" stroke=\"#39499a\" stroke-width=\"5\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">SOLI</text><g fill=\"none\" stroke=\"#7fa6cc\" stroke-width=\"9\"><path d=\"M615 90L665 65L715 90M665 70V142M625 92H705M740 142V75H785Q808 92 780 110H742\"/></g><g font-family=\"Brush Script MT\" font-weight=\"bold\" font-size=\"36\" fill=\"#2a2230\"><text x=\"465\" y=\"98\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-5 465 98)\">YHSN</text><text x=\"545\" y=\"135\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-5 545 135)\">LSDN</text></g><path d=\"M470 150Q560 170 545 280M610 280V215Q650 195 660 275M680 215V270H730V210M750 275V210H800Q825 230 775 240Q840 250 800 275H750\" fill=\"none\" stroke=\"#4f78ad\" stroke-width=\"9\"/><text x=\"520\" y=\"200\" font-family=\"Impact\" font-size=\"62\" fill=\"#d8cfc8\" stroke=\"#8d6f7c\" stroke-width=\"2\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 6.0,
+"y0": 0.1,
+"y1": 2.95,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 285\"><rect width=\"580\" height=\"285\" fill=\"#c9c9c8\"/><path d=\"M0 0H580V24H100L0 95Z\" fill=\"#c4666c\"/><path d=\"M0 0H90L0 70Z\" fill=\"#c9523f\"/><path d=\"M0 0H580V7H0Z\" fill=\"#4a2f35\"/><path d=\"M85 45H180V270H0V200H60Q85 200 85 165Z\" fill=\"#3d4654\"/><path d=\"M200 45H395V100H285V125H365V180H285V205H400V265H200Z\" fill=\"#3d4654\"/><path d=\"M420 45H565Q580 50 580 65V255Q575 262 560 262H420Z\" fill=\"#3d4654\"/><path d=\"M490 98H535L548 112L535 128H490Z M490 170H535L550 187L535 204H490Z\" fill=\"#c9c9c8\"/><path d=\"M0 272H580V285H0Z\" fill=\"#4b4644\"/><g stroke=\"#8f9296\" stroke-width=\"1\" opacity=\".35\"><path d=\"M0 60H580M0 80H580M0 100H580M0 120H580M0 140H580M0 160H580M0 180H580M0 200H580M0 220H580M0 240H580\"/></g></svg>"
+}
+]
+}

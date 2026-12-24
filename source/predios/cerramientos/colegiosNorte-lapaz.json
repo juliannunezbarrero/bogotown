@@ -1,0 +1,119 @@
+{
+ "predio": "Colegio La Paz, sede B Fe y Alegría",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 49D Sur: fotos de calle de may-2025.",
+ "dentro": [
+  869.0,
+  16069.6
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     778.5,
+     15971.0
+    ],
+    [
+     794.7,
+     15973.7
+    ],
+    [
+     829.9,
+     15991.5
+    ],
+    [
+     879.1,
+     16012.3
+    ],
+    [
+     958.5,
+     16037.1
+    ],
+    [
+     967.2,
+     16035.6
+    ]
+   ],
+   "nombre": "Calle 49D Sur",
+   "color": "#5f7488",
+   "colorPoste": "#2f5fa8",
+   "alto": 2.7,
+   "zocalo": "#cdc6bb",
+   "altoZocalo": 0.8,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     967.2,
+     16035.6
+    ],
+    [
+     952.5,
+     16099.2
+    ],
+    [
+     944.9,
+     16105.9
+    ],
+    [
+     943.1,
+     16114.2
+    ],
+    [
+     945.9,
+     16129.4
+    ],
+    [
+     929.3,
+     16206.0
+    ],
+    [
+     732.5,
+     16162.3
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#8f9694",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     732.5,
+     16162.3
+    ],
+    [
+     745.3,
+     16110.3
+    ],
+    [
+     764.5,
+     16026.6
+    ],
+    [
+     778.5,
+     15971.0
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#8f9694",
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": 811.5,
+   "z": 15982.2,
+   "ancho": 6,
+   "color": "#27408f",
+   "hojas": "batientes",
+   "colorPilar": "#2f7fd0",
+   "alto": 2.6
+  }
+ ]
+}

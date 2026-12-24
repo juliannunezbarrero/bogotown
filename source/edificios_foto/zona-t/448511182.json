@@ -1,0 +1,48 @@
+{
+"ancho": 27.4,
+"fondo": 21.7,
+"pisos": 5,
+"marco": {
+"origen": [
+236.1,
+1191.16
+],
+"derecha": [
+0.99694,
+0.07812
+],
+"fondo": [
+0.07812,
+-0.99694
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.3,
+"a1": 24.9,
+"y0": 3.05,
+"y1": 4.25,
+"p": 1.48,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 120\"><rect width=\"360\" height=\"120\" fill=\"#c5282f\"/><rect x=\"31\" y=\"20\" width=\"80\" height=\"80\" rx=\"9\" fill=\"#f4f0ee\"/><rect x=\"37\" y=\"26\" width=\"68\" height=\"68\" rx=\"5\" fill=\"#c5282f\"/><rect x=\"41\" y=\"30\" width=\"60\" height=\"60\" rx=\"3\" fill=\"#f4f0ee\"/><path fill=\"#c5282f\" fill-rule=\"evenodd\" d=\"M55 37H74C86 37 92 44 92 54C92 64 86 71 74 71H66V84H55ZM66 46V62H73C78 62 81 59 81 54C81 49 78 46 73 46Z\"/><text x=\"234\" y=\"46\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, serif\" font-size=\"38\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">Rock 'n Jazz</text><text x=\"172\" y=\"69\" font-family=\"Arial, sans-serif\" font-size=\"17\" fill=\"#ffffff\" textLength=\"126\" lengthAdjust=\"spacing\">CASINO</text><text x=\"136\" y=\"99\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"23\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO CLIENTES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 13.8,
+"y0": 4.3,
+"y1": 5.3,
+"p": -0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" fill=\"#20242b\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.6\"><path d=\"M10 31C6 19 20 15 38 18C54 21 68 20 80 13\"/><path d=\"M44 20C40 36 35 50 27 63C24 67 19 66 18 62\"/><path d=\"M58 41C48 41 42 52 46 60C51 66 63 57 64 48C65 43 62 40 58 41C62 46 69 46 74 42\"/><path d=\"M76 41L71 63C75 51 82 42 91 42\"/><path d=\"M97 41L92 63C96 51 103 42 112 42\"/><path d=\"M112 55C122 54 130 48 127 43C122 38 111 49 112 58C114 66 126 62 134 55\"/><path d=\"M160 22C157 38 152 52 146 65\"/><path d=\"M140 31C146 16 176 9 189 19C198 30 178 44 155 44\"/><path d=\"M190 42L185 59C185 65 191 62 196 56M194 32L195 31\"/><path d=\"M199 55C209 54 217 48 214 43C209 38 198 49 199 58C201 66 213 62 221 54\"/><path d=\"M243 44C234 37 221 49 223 58C226 67 239 55 244 44C240 62 231 86 212 92C194 96 190 83 207 76C224 69 246 67 261 56\"/><path d=\"M270 44C261 37 248 49 250 58C253 67 266 55 271 44L267 58C267 65 274 61 279 54\"/><path d=\"M291 19C287 34 281 48 280 58C280 65 287 63 292 57\"/><path d=\"M272 33C284 29 298 29 310 25\"/><path d=\"M303 41C293 41 287 52 291 60C296 66 309 58 310 48C310 43 307 40 303 41\"/></g></svg>"
+}
+]
+}

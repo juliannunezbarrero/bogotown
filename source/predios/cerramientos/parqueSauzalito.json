@@ -1,0 +1,20 @@
+{
+"predio":"Parque Sauzalito (IDRD)",
+"fuente":"Lote 006319006001 de Catastro. Paseo y Calle 23A: fotos de calle de sep-2012; Carrera 68D y acceso norte: mar y ago-2025.",
+"dentro":[-4700, 5340],
+"tramos":[
+ {"tipo": "reja-zocalo", "alto": 2.1, "color": "#24493c", "zocalo": "#8f8b80", "altoZocalo": 0.18, "retiro": 0.4, "puntos": [[-4848.6, 5382.1], [-4695.2, 5284.5], [-4669.6, 5239.6]], "nombre": "paseo"},
+ {"tipo": "malla-eslabonada", "alto": 2, "color": "#33413b", "colorPoste": "#2b3632", "altoZocalo": 0, "retiro": 0.6, "puntos": [[-4848.3, 5384.5], [-4625.5, 5435.1]], "nombre": "Calle 23A"},
+ {"tipo": "malla-eslabonada", "alto": 2.4, "color": "#2f6650", "colorPoste": "#24493c", "altoZocalo": 0.12, "retiro": 0.6, "puntos": [[-4625.5, 5435.1], [-4603, 5335.3], [-4599.9, 5321.6], [-4600.6, 5314.2], [-4601.9, 5306.9], [-4603.9, 5299.8], [-4606.5, 5292.8], [-4609.7, 5286.2], [-4613.5, 5279.8], [-4617.9, 5273.8], [-4622.8, 5268.3], [-4628.2, 5263.2], [-4669.6, 5239.6]], "nombre": "Carrera 68D y La Esperanza"},
+ {"tipo": "polisombra", "alto": 3, "color": "#1f5a41", "colorPoste": "#24493c", "dentro": [-4655, 5298], "puntos": [[-4670.5, 5292.7], [-4642.4, 5276.1], [-4625.5, 5305.8], [-4653.1, 5321.3], [-4670.5, 5292.7]], "nombre": "tenis 1 y 2"},
+ {"tipo": "polisombra", "alto": 3, "color": "#1f5a41", "colorPoste": "#24493c", "dentro": [-4624, 5283], "puntos": [[-4640.3, 5274.2], [-4624.3, 5265.3], [-4607.3, 5292.4], [-4622.8, 5302.3], [-4640.3, 5274.2]], "nombre": "tenis 3"},
+ {"tipo": "polisombra", "alto": 3, "color": "#1f5a41", "colorPoste": "#24493c", "dentro": [-4621, 5327], "puntos": [[-4622.2, 5307.6], [-4636.5, 5315.9], [-4619.1, 5345.1], [-4604.9, 5337.0]], "nombre": "tenis 4"},
+ {"tipo": "malla-eslabonada", "alto": 2.2, "color": "#2f6650", "colorPoste": "#24493c", "altoZocalo": 0.12, "dentro": [-4680, 5263], "puntos": [[-4676.6, 5253.8], [-4689.8, 5261.4], [-4684.2, 5271.2]], "nombre": "juegos"}
+],
+"porterias":[
+ {"x": -4695.8, "z": 5284.9, "ancho": 9, "tipo": "porton", "hojas": "batientes", "color": "#24493c", "abierta": true, "pilares": false, "nombre": "acceso principal, plaza"},
+ {"x": -4673.6, "z": 5246.6, "ancho": 6, "tipo": "porton", "color": "#24493c", "abierta": true, "nombre": "parqueadero, Carrera 69 # 23C-36"},
+ {"x": -4840, "z": 5386.4, "ancho": 3, "tipo": "porton", "hojas": "batientes", "color": "#24493c", "abierta": true, "nombre": "Calle 23A # 68D-98"},
+ {"x": -4611.3, "z": 5372, "ancho": 3, "tipo": "porton", "hojas": "batientes", "color": "#24493c", "abierta": true, "nombre": "Carrera 68D"}
+]
+}

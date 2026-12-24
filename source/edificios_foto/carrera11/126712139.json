@@ -1,0 +1,80 @@
+{
+"ancho": 9.9,
+"fondo": 11.4,
+"pisos": 2,
+"marco": {
+"origen": [
+392.85,
+2331.82
+],
+"derecha": [
+0.10653,
+-0.99431
+],
+"fondo": [
+-0.99431,
+-0.10653
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 8.0,
+"y0": 5.62,
+"y1": 6.18,
+"p": -0.22,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 56\"><rect width=\"130\" height=\"56\" fill=\"#2c2622\"/><path d=\"M112 0H130V56H92Q113 34 112 0Z\" fill=\"#b79b6c\"/><path d=\"M117 0L130 13M114 12L130 28M111 25L130 44M105 36L125 56M130 6L107 34M130 22L101 52M130 38L113 56\" stroke=\"#8a6e47\" stroke-width=\"1.2\"/><ellipse cx=\"15\" cy=\"17\" rx=\"11\" ry=\"14\" fill=\"none\" stroke=\"#d8d2c8\" stroke-width=\"1.6\"/><path d=\"M17 5C6 10 7 23 15 29C13 20 23 16 17 5Z\" fill=\"#d8d2c8\"/><path d=\"M20 9C25 16 18 21 18 28C26 23 26 14 20 9Z\" fill=\"#a99f94\"/><g font-family=\"Georgia,serif\" font-weight=\"bold\" fill=\"#e9a08c\" stroke=\"#b5473c\" stroke-width=\".5\"><text x=\"30\" y=\"17\" font-size=\"18\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">Mi</text><text x=\"27\" y=\"32\" font-size=\"18\" font-style=\"italic\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Cafelatino</text></g><text x=\"55\" y=\"14\" font-family=\"Arial\" font-size=\"8.5\" fill=\"#e8e2d8\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Restaurante</text><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f4f1ea\"><text x=\"12\" y=\"43\" font-size=\"10\" textLength=\"87\" lengthAdjust=\"spacingAndGlyphs\">Almuerzo Ejecutivo</text><text x=\"65\" y=\"53\" font-size=\"9\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">2do piso</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 7.4,
+"y0": 2.36,
+"y1": 2.61,
+"p": -1.19,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 25\"><rect width=\"200\" height=\"25\" fill=\"#4d3530\"/><path d=\"M13 3C5 9 5 18 13 22C21 18 21 9 13 3Z\" fill=\"#f3ece2\"/><path d=\"M13 7V22M13 13L9 10M13 13L17 10M13 18L8 14M13 18L18 14\" stroke=\"#4d3530\" stroke-width=\"1.1\" fill=\"none\"/><text x=\"29\" y=\"19\" font-family=\"Brush Script MT,Georgia,cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"22\" fill=\"#f3ece2\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">Pandebono de la</text><text x=\"174\" y=\"19\" font-family=\"Georgia,serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"20\" fill=\"#f3ece2\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">11</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.86,
+"y0": 2.64,
+"y1": 3.34,
+"p": -0.16,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 176 70\"><rect width=\"176\" height=\"70\" fill=\"#d8dccb\"/><path d=\"M48 0H176V14Q110 20 48 10Z\" fill=\"#b9a7a0\"/><path d=\"M0 43Q30 36 60 40H176V57H0Z\" fill=\"#2f6fb4\"/><rect y=\"57\" width=\"176\" height=\"13\" fill=\"#e6e6e0\"/><circle cx=\"22\" cy=\"22\" r=\"18\" fill=\"#eef0ea\"/><path d=\"M31 8A17 17 0 1 0 31 36\" fill=\"none\" stroke=\"#2b78b8\" stroke-width=\"5\"/><path d=\"M22 36V14H31A7 7 0 0 1 31 28H22\" fill=\"none\" stroke=\"#2a4f97\" stroke-width=\"4.5\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\"><text x=\"50\" y=\"14\" font-size=\"15\" fill=\"#d6d43c\" stroke=\"#56702c\" stroke-width=\".7\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Copiado</text><text x=\"75\" y=\"30\" font-size=\"18\" fill=\"#2a4f97\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">PUNTO 71</text></g><text x=\"46\" y=\"39\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#222\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA - MISCELANEA - INTERNET</text><path d=\"M36 47H164M28 53H150\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-dasharray=\"13 2 7 2\"/><text x=\"38\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#222\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Cra. 11 No. 71-69 Int. 101</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 5.15,
+"y0": 0.1,
+"y1": 1.6,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 150\"><rect width=\"30\" height=\"150\" fill=\"#5a2f26\"/><rect x=\"1\" y=\"1\" width=\"28\" height=\"148\" fill=\"none\" stroke=\"#3a1e19\" stroke-width=\"2\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#efd3b4\" text-anchor=\"middle\"><text x=\"15\" y=\"19\">A</text><text x=\"15\" y=\"37\">L</text><text x=\"15\" y=\"55\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"15\" y=\"73\">U</text><text x=\"15\" y=\"91\">E</text><text x=\"15\" y=\"109\">R</text><text x=\"15\" y=\"127\">Z</text><text x=\"15\" y=\"145\">O</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 4.8,
+"y0": 0.1,
+"y1": 3.1,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 300\"><rect width=\"450\" height=\"300\" fill=\"#2c4954\"/><path d=\"M0 20L130 38L270 60L450 82V190L390 172L340 196L280 165L215 190L150 150L85 178L0 135Z\" fill=\"#c4452f\"/><path d=\"M0 75L70 105L120 88L190 122L260 100L330 135L450 118V145L330 160L250 128L185 148L115 112L65 132L0 102Z\" fill=\"#d9694b\"/><g stroke=\"#3a3431\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M190 105C150 75 95 85 62 130C85 124 98 126 108 132C92 150 88 170 90 190C106 172 118 166 130 168C120 190 120 212 128 236C142 206 158 192 176 186C176 202 180 216 190 228C198 200 212 186 226 178Z\" fill=\"#e9e1cf\"/><path d=\"M120 92C140 60 185 50 215 72C250 90 262 125 262 158C285 178 302 198 318 222L285 212L290 236L258 212L250 232C232 212 212 190 196 160C178 135 150 125 120 92Z\" fill=\"#f1ebdc\"/><path d=\"M120 92C104 94 96 104 98 118C110 110 124 110 136 108Z\" fill=\"#d9a441\"/><path d=\"M262 170C290 170 305 182 318 196L342 190L330 204L350 214L326 214L326 232L308 210C292 200 276 194 262 190Z\" fill=\"#d9a56a\"/></g><circle cx=\"143\" cy=\"88\" r=\"4\" fill=\"#222\"/><path d=\"M110 132Q145 118 182 132M130 168Q155 150 190 154M178 186Q190 172 206 172M215 95Q240 120 240 155M195 90Q218 125 222 160\" fill=\"none\" stroke=\"#8d8272\" stroke-width=\"3\"/></svg>"
+}
+]
+}

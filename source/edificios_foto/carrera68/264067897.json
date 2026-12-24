@@ -1,0 +1,59 @@
+{
+"ancho": 7.6,
+"fondo": 9.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-2713.0,
+52.4
+],
+"derecha": [
+0.45548,
+-0.89025
+],
+"fondo": [
+-0.89025,
+-0.45548
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.75,
+"a1": 8.45,
+"y0": 3.26,
+"y1": 3.96,
+"p": 0.03,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 70\"><rect width=\"470\" height=\"70\" fill=\"#d0342d\"/><rect width=\"170\" height=\"70\" fill=\"#eef0f0\"/><path d=\"M12 13L32 23L52 13V27L32 37L12 27Z\" fill=\"#0b5fa8\"/><path d=\"M12 32L32 42L52 32V46L32 56L12 46Z\" fill=\"#d5243b\"/><text x=\"61\" y=\"44\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#24599a\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">Chevron</text><text x=\"282\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#fff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CAMBIO DE</text><text x=\"282\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#fff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text><rect x=\"395\" width=\"75\" height=\"70\" fill=\"#235c9e\"/><text x=\"432\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#fff\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Delo</text><path d=\"M405 50H460L457 55H402Z\" fill=\"#d5243b\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.4,
+"a1": 7.2,
+"y0": 1.75,
+"y1": 2.45,
+"p": 0.03,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 70\"><rect width=\"380\" height=\"70\" fill=\"#c83a33\"/><rect x=\"8\" y=\"8\" width=\"76\" height=\"54\" fill=\"#f1f1ef\"/><path d=\"M29 14L46 22L63 14V25L46 33L29 25Z\" fill=\"#0b5fa8\"/><path d=\"M29 29L46 37L63 29V40L46 48L29 40Z\" fill=\"#d5243b\"/><text x=\"46\" y=\"59\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#24599a\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Chevron</text><text x=\"232\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#fff\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 5.69,
+"y0": 2.03,
+"y1": 2.42,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 144 39\"><rect width=\"144\" height=\"39\" fill=\"#e5ad20\"/><path d=\"M0 28H144V39H0Z\" fill=\"#25211c\"/><path d=\"M118 7H126V11L131 15V26H113V15L118 11Z\" fill=\"#25211c\"/><rect x=\"115\" y=\"17\" width=\"14\" height=\"6\" fill=\"#d0342d\"/><text x=\"57\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#25211c\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">LUBRICANTES</text></svg>"
+}
+]
+}

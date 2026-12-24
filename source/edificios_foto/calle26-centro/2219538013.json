@@ -1,0 +1,46 @@
+{
+"ancho": 6.3,
+"fondo": 15.9,
+"pisos": 1,
+"marco": {
+"origen": [
+667.1,
+6780.6
+],
+"derecha": [
+0.71647,
+0.69762
+],
+"fondo": [
+0.69762,
+-0.71647
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.05,
+"y0": 4.02,
+"y1": 4.78,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 565 76\"><rect width=\"565\" height=\"76\" fill=\"#22352d\"/><rect x=\"1.5\" y=\"1.5\" width=\"562\" height=\"73\" fill=\"none\" stroke=\"#18261f\" stroke-width=\"3\"/><text x=\"22\" y=\"60\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#101a15\" textLength=\"524\" lengthAdjust=\"spacingAndGlyphs\">FIBRA DE VIDRIO</text><text x=\"19\" y=\"58\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#f1f1ea\" textLength=\"524\" lengthAdjust=\"spacingAndGlyphs\">FIBRA DE VIDRIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.05,
+"y0": 3.3,
+"y1": 3.92,
+"p": -0.11,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 565 62\"><rect width=\"565\" height=\"62\" fill=\"#1c1c1f\"/><text x=\"12\" y=\"27\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#d8d4d0\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">TEJAS - TANQUES - RESINAS</text><text x=\"12\" y=\"51\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#b98a90\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">PRODUCTOS EN FIBRA DE VIDRIO</text><g stroke=\"#e4e6e4\" stroke-width=\"1.5\"><rect x=\"368\" y=\"7\" width=\"54\" height=\"23\" fill=\"#8fa3a8\"/><rect x=\"368\" y=\"33\" width=\"54\" height=\"23\" fill=\"#c9cfcd\"/><rect x=\"428\" y=\"7\" width=\"58\" height=\"49\" fill=\"#b9c8cc\"/><rect x=\"492\" y=\"7\" width=\"62\" height=\"23\" fill=\"#5fa39a\"/><rect x=\"492\" y=\"33\" width=\"62\" height=\"23\" fill=\"#d5dad8\"/></g><path d=\"M372 26L384 14L396 26L408 14L418 26Z\" fill=\"#4b5b60\"/><path d=\"M374 51V41H394V51ZM398 51V38H416V51Z\" fill=\"#59676a\"/><path d=\"M438 50V25Q457 13 476 25V50Z\" fill=\"#3f5960\"/><path d=\"M438 32H476M438 40H476\" stroke=\"#8fa3a8\" stroke-width=\"2\"/><path d=\"M497 25L510 13H548L536 25Z\" fill=\"#d9ece8\"/><path d=\"M499 42H547L540 52H506Z\" fill=\"#4d6f78\"/></svg>"
+}
+]
+}

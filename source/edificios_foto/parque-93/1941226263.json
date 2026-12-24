@@ -1,0 +1,45 @@
+{
+"ancho": 19.0,
+"fondo": 35.0,
+"pisos": 5,
+"marco": {
+"origen": [
+180.3,
+-257.0
+],
+"derecha": [
+-0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.85,
+"a1": 14.0,
+"y0": 2.55,
+"y1": 2.98,
+"p": 0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 43\"><g font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"bold\" fill=\"#24483a\"><text x=\"2\" y=\"35\" font-size=\"38\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-variant-numeric:lining-nums\">93</text><text x=\"46\" y=\"35\" font-size=\"13\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">B</text><rect x=\"56\" y=\"21\" width=\"10\" height=\"4\"/><text x=\"71\" y=\"35\" font-size=\"38\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-variant-numeric:lining-nums\">29</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.6,
+"y0": 2.0,
+"y1": 2.85,
+"p": 1.97,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 85\"><g fill=\"#1f2f2a\"><path d=\"M4 12H42V50H31C37 42 35 31 25 28C17 26 9 29 4 35Z\"/><path d=\"M4 41C10 33 21 31 27 37C31 41 30 47 26 50H4Z\"/></g><path d=\"M4 38C11 29 24 27 30 35C33 40 32 46 28 50\" fill=\"none\" stroke=\"#6f8a78\" stroke-width=\"2\"/><g font-family=\"Georgia, 'Times New Roman', serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#1f2f2a\" stroke=\"#1f2f2a\" stroke-width=\"0.6\"><text x=\"49\" y=\"28\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">MEMORIAL</text><text x=\"49\" y=\"53\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">BUSINESS</text><text x=\"49\" y=\"78\" textLength=\"98\" lengthAdjust=\"spacing\">CENTER</text></g></svg>"
+}
+]
+}

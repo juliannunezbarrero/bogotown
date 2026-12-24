@@ -1,0 +1,33 @@
+{
+"ancho": 24.4,
+"fondo": 30.2,
+"pisos": 7,
+"marco": {
+"origen": [
+-219.31,
+-905.4
+],
+"derecha": [
+-0.95021,
+0.31161
+],
+"fondo": [
+0.31161,
+0.95021
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 6.6,
+"y0": 2.7,
+"y1": 3.2,
+"p": 2.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 50\"><rect width=\"430\" height=\"50\" fill=\"#1d1c1b\"/><g fill=\"#e6e2d6\"><path d=\"M25 8C32 14 32 23 25 29C18 23 18 14 25 8Z\"/><path d=\"M11 20C20 20 24 26 24 36C15 36 11 30 11 20Z\"/><path d=\"M39 20C30 20 26 26 26 36C35 36 39 30 39 20Z\"/><rect x=\"13\" y=\"39\" width=\"24\" height=\"3\"/></g><text x=\"54\" y=\"35\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"30\" font-weight=\"400\" fill=\"#e6e2d6\" textLength=\"362\" lengthAdjust=\"spacingAndGlyphs\">Banco Agrario de Colombia</text></svg>"
+}
+]
+}

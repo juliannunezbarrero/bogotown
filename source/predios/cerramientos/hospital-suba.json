@@ -1,0 +1,82 @@
+{
+ "predio": "Hospital de Suba",
+ "fuente": "Fotos de calle de ene-2025 (Carrera 103B); límite 557698998 de OpenStreetMap (ODbL)",
+ "dentro": [
+  -7712.558141059414,
+  -5500.747437932337
+ ],
+ "tramos": [
+  {
+   "nombre": "Carrera 103B",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#a7abaa",
+   "altoZocalo": 0.15,
+   "zocalo": "#b9b8b2",
+   "puntos": [
+    [
+     -7664.9,
+     -5492.4
+    ],
+    [
+     -7666.7,
+     -5514
+    ],
+    [
+     -7670.1,
+     -5556
+    ],
+    [
+     -7673.6,
+     -5566.4
+    ],
+    [
+     -7682.5,
+     -5570
+    ]
+   ]
+  },
+  {
+   "nombre": "Costado sur",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#a7abaa",
+   "altoZocalo": 0.15,
+   "zocalo": "#b9b8b2",
+   "puntos": [
+    [
+     -7734.01,
+     -5471.87
+    ],
+    [
+     -7664.95,
+     -5478.7
+    ],
+    [
+     -7665.11,
+     -5481.6
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Urgencias",
+   "x": -7668.1,
+   "z": -5531,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#a7abaa",
+   "pilares": false
+  },
+  {
+   "nombre": "Entrada peatonal",
+   "x": -7667.2,
+   "z": -5520.5,
+   "ancho": 3,
+   "tipo": "porton",
+   "color": "#a7abaa",
+   "pilares": false
+  }
+ ]
+}

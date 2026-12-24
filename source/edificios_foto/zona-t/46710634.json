@@ -1,0 +1,79 @@
+{
+"ancho": 12.0,
+"fondo": 18.6,
+"pisos": 2,
+"marco": {
+"origen": [
+145.2,
+1269.82
+],
+"derecha": [
+0.99882,
+0.04859
+],
+"fondo": [
+0.04859,
+-0.99882
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 6.1,
+"y0": 2.7,
+"y1": 3.65,
+"p": -0.28,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 605 95\"><rect width=\"605\" height=\"95\" fill=\"#f2ae1c\"/><g stroke=\"#3a1c14\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M142 95 Q144 80 160 77 L190 77 Q207 80 210 95 Z\" fill=\"#fff\"/><path d=\"M150 34 Q138 52 145 68 Q153 84 174 84 Q197 83 202 66 Q206 48 196 33 Z\" fill=\"#f58a1f\"/><path d=\"M147 32 Q132 29 135 17 Q139 7 152 10 Q160 1 174 4 Q188 1 193 11 Q206 13 203 24 Q201 31 195 33 L194 41 Q172 33 151 42 Z\" fill=\"#fff\"/><path d=\"M151 35 Q172 27 195 34\" fill=\"none\"/><ellipse cx=\"165\" cy=\"49\" rx=\"7\" ry=\"9\" fill=\"#fff\"/><ellipse cx=\"182\" cy=\"49\" rx=\"7\" ry=\"9\" fill=\"#fff\"/><path d=\"M150 61 Q162 57 173 55 Q187 57 199 60 Q193 77 175 79 Q157 78 150 61 Z\" fill=\"#d3202c\"/><path d=\"M148 60 Q162 57 173 52 Q186 57 201 59 Q187 67 174 66 Q160 67 148 60 Z\" fill=\"#ffc928\"/><path d=\"M159 80 L174 85 L190 80 L187 93 L174 87 L162 93 Z\" fill=\"#d3202c\"/><path d=\"M218 92 Q208 80 214 73 Q219 70 222 77 Q222 65 229 66 Q234 68 232 77 Q239 69 243 75 Q245 80 238 85 Q246 86 242 92 Z\" fill=\"#fff\"/></g><circle cx=\"167\" cy=\"51\" r=\"3.2\" fill=\"#17171a\"/><circle cx=\"181\" cy=\"51\" r=\"3.2\" fill=\"#17171a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"64\" stroke-linejoin=\"round\" transform=\"rotate(2 325 50)\"><text x=\"228\" y=\"67\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d3202c\" stroke=\"#d3202c\" stroke-width=\"13\">Frisby</text><text x=\"228\" y=\"67\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"8\">Frisby</text><text x=\"228\" y=\"67\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d3202c\">Frisby</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 3.5,
+"y0": 2.32,
+"y1": 2.61,
+"p": 0.28,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 29\"><rect width=\"70\" height=\"29\" fill=\"#f2ae1c\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"19\" stroke-linejoin=\"round\"><text x=\"7\" y=\"20\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\">Frisby</text><text x=\"7\" y=\"20\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d3202c\">Frisby</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 8.55,
+"y0": 3.32,
+"y1": 3.94,
+"p": 0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 62\"><ellipse cx=\"27.5\" cy=\"31\" rx=\"27\" ry=\"30.5\" fill=\"#b9bab8\"/><ellipse cx=\"27.5\" cy=\"31\" rx=\"25\" ry=\"28.5\" fill=\"#f3f3f1\"/><path d=\"M7 23 Q27 34 48 23 Q46 45 28 46 Q10 45 7 23 Z\" fill=\"#d3322f\"/><path d=\"M12 30 Q28 39 43 30 Q28 45 12 30 Z\" fill=\"#fff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.17,
+"a1": 8.72,
+"y0": 2.27,
+"y1": 2.63,
+"p": 0.48,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 36\"><rect width=\"55\" height=\"36\" fill=\"#26282b\"/><text x=\"5\" y=\"27\" font-family=\"Impact, Arial Black\" font-style=\"italic\" font-size=\"26\" fill=\"#fff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">TBU</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 11.15,
+"y0": 2.27,
+"y1": 2.63,
+"p": 0.48,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 36\"><rect width=\"240\" height=\"36\" fill=\"#d5d6d3\"/><g font-family=\"Impact, Arial Narrow\" font-size=\"21\"><text x=\"10\" y=\"26\" fill=\"#a3262b\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">PINTE</text><text x=\"64\" y=\"26\" fill=\"#2a2020\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">LO QUE SE LE DE LA GANA</text></g></svg>"
+}
+]
+}

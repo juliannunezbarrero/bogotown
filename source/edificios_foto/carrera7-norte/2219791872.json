@@ -1,0 +1,33 @@
+{
+"ancho": 20.5,
+"fondo": 20.0,
+"pisos": 3,
+"marco": {
+"origen": [
+1127.21,
+-3106.02
+],
+"derecha": [
+0.16521,
+0.98626
+],
+"fondo": [
+0.98626,
+-0.16521
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 7.6,
+"y0": 4.2,
+"y1": 5.45,
+"p": 20.45,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 125\"><rect width=\"750\" height=\"125\" fill=\"#a98450\"/><g stroke=\"#8d6b3d\" stroke-width=\"1.2\" opacity=\"0.6\"><path d=\"M0 21H750M0 42H750M0 63H750M0 84H750M0 105H750\"/></g><circle cx=\"60\" cy=\"65\" r=\"54\" fill=\"#7d2430\"/><circle cx=\"57\" cy=\"62\" r=\"53\" fill=\"#f4f1ea\"/><path d=\"M80 17C42 3 9 29 9 63C9 96 38 114 66 109C88 105 101 90 105 74C92 95 70 102 50 95C24 86 17 62 29 43C39 27 57 18 80 17Z\" fill=\"#1f56a5\"/><g transform=\"rotate(-10 62 60)\"><path d=\"M29 41C31 24 45 18 62 18C80 18 94 25 96 41Z\" fill=\"#f0a32c\"/><path d=\"M30 82H96C94 94 82 98 63 98C44 98 32 94 30 82Z\" fill=\"#f0a32c\"/><path d=\"M43 28Q50 23 60 23\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"26\" y=\"59\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" fill=\"#d0252f\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">BURGER</text><text x=\"31\" y=\"79\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#d0252f\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">KING</text></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"122\" stroke-linejoin=\"round\" stroke-width=\"5\"><g fill=\"#741f2b\" stroke=\"#741f2b\"><text x=\"128\" y=\"110\" textLength=\"344\" lengthAdjust=\"spacingAndGlyphs\">BURGER</text><text x=\"498\" y=\"110\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">KING</text></g><g fill=\"#b02f3f\" stroke=\"#b02f3f\"><text x=\"124\" y=\"106\" textLength=\"344\" lengthAdjust=\"spacingAndGlyphs\">BURGER</text><text x=\"494\" y=\"106\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">KING</text></g></g><circle cx=\"738\" cy=\"20\" r=\"7\" fill=\"none\" stroke=\"#f4f1ea\" stroke-width=\"1.5\"/><text x=\"738\" y=\"24\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#f4f1ea\">R</text></svg>"
+}
+]
+}

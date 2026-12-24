@@ -1,0 +1,68 @@
+{
+"ancho": 10.9,
+"fondo": 25.2,
+"pisos": 6,
+"marco": {
+"origen": [
+-1594.6,
+-2603.99
+],
+"derecha": [
+-0.30152,
+-0.95346
+],
+"fondo": [
+-0.95346,
+0.30152
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 8.0,
+"y0": 1.55,
+"y1": 2.75,
+"p": 0.16,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\"><path d=\"M16 52 Q18 42 32 43 L52 43 Q50 28 66 27 Q70 12 84 14 Q100 -4 116 14 Q130 12 134 27 Q150 28 148 43 L168 43 Q182 42 184 52 Q198 56 195 72 Q200 88 184 94 Q182 106 168 105 L138 105 Q132 117 116 114 Q100 122 84 114 Q68 117 62 105 L32 105 Q18 106 16 94 Q0 88 5 72 Q2 56 16 52 Z\" fill=\"#cfc65a\" stroke=\"#8f8730\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#4a4a1c\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M100 50 Q88 32 100 14 Q112 32 100 50Z\"/><path d=\"M100 50 Q82 40 82 22 Q97 30 100 50Z\"/><path d=\"M100 50 Q118 40 118 22 Q103 30 100 50Z\"/><path d=\"M100 50 Q78 50 68 35 Q88 34 100 50Z\"/><path d=\"M100 50 Q122 50 132 35 Q112 34 100 50Z\"/></g><text x=\"100\" y=\"85\" font-family=\"Georgia, serif\" font-size=\"38\" fill=\"#3f3f18\" text-anchor=\"middle\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">TAJBODY</text><text x=\"180\" y=\"100\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#3f3f18\" text-anchor=\"end\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Medical Center</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.98,
+"a1": 1.86,
+"y0": 4.72,
+"y1": 5.1,
+"p": 1.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 88 38\"><rect width=\"88\" height=\"38\" fill=\"#8d979d\"/><circle cx=\"14\" cy=\"19\" r=\"9\" fill=\"#25303a\"/><path d=\"M7 22 Q12 11 21 15 Q14 16 12 25\" fill=\"none\" stroke=\"#8d979d\" stroke-width=\"2\"/><path d=\"M12 25 Q18 24 20 19\" fill=\"none\" stroke=\"#8d979d\" stroke-width=\"1.5\"/><text x=\"26\" y=\"24\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"20\" fill=\"#25303a\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">Plenitud</text><path d=\"M30 30 H79\" stroke=\"#25303a\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 17.1,
+"a1": 18.6,
+"y0": 2.68,
+"y1": 3.22,
+"p": 10.56,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 54\"><rect width=\"150\" height=\"54\" fill=\"#17171a\"/><text x=\"75\" y=\"29\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#eeeae0\" text-anchor=\"middle\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">11 - El Paraíso</text><path d=\"M40 41 H110\" stroke=\"#bdb8ac\" stroke-width=\"3\" stroke-dasharray=\"9 2 5 2\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 18.7,
+"a1": 20.2,
+"y0": 2.68,
+"y1": 3.22,
+"p": 10.56,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 54\"><rect width=\"150\" height=\"54\" fill=\"#141315\"/><g fill=\"none\" stroke=\"#d5ae58\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 14 Q18 12 18 25 Q19 36 33 30 Q40 24 42 12 Q39 24 40 30 Q44 20 48 23 L48 30 Q54 20 58 23 Q52 32 60 30 Q65 24 67 12 Q63 26 67 30 Q74 20 77 23 Q71 32 80 30\" stroke-width=\"2.5\"/><path d=\"M101 14 Q89 12 91 20 Q102 24 97 30 Q91 34 87 28 M106 23 Q100 32 109 30 L112 22 Q110 32 116 29 Q121 23 122 12 Q118 28 123 30 Q130 20 132 23 Q126 32 136 29\" stroke-width=\"2.5\"/><path d=\"M42 42 H108\" stroke-width=\"2\" stroke-dasharray=\"7 4 3 4\"/></g></svg>"
+}
+]
+}

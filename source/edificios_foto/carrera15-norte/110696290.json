@@ -1,0 +1,58 @@
+{
+"ancho": 18.4,
+"fondo": 35.7,
+"pisos": 1,
+"marco": {
+"origen": [
+21.01,
+-1203.01
+],
+"derecha": [
+0.15668,
+0.98765
+],
+"fondo": [
+0.98765,
+-0.15668
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 5.15,
+"y0": 3.4,
+"y1": 4.12,
+"p": 0.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 72\"><rect width=\"340\" height=\"72\" fill=\"#f4f5f6\"/><text x=\"62\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#15181c\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">Colwagen</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 11.7,
+"y0": 3.42,
+"y1": 4.62,
+"p": 0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"59\" fill=\"#8f979e\"/><circle cx=\"60\" cy=\"60\" r=\"57\" fill=\"#e6eaed\"/><circle cx=\"60\" cy=\"60\" r=\"49\" fill=\"#101d42\"/><g fill=\"none\" stroke=\"#e6eaed\" stroke-width=\"8\" stroke-linejoin=\"miter\"><path d=\"M41 13L57 50H63L79 13\"/><path d=\"M17 35L42 98L57 62H63L78 98L103 35\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.2,
+"a1": 17.1,
+"y0": 3.1,
+"y1": 4.9,
+"p": 0.4,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 180\"><rect width=\"490\" height=\"180\" fill=\"#17212b\"/><path d=\"M215 0H490V95H235Z\" fill=\"#2c3a2c\"/><path d=\"M300 0H440L425 40L380 28L330 42Z\" fill=\"#a9b4b8\"/><path d=\"M235 88L490 72V180H205Z\" fill=\"#5c7a2c\"/><ellipse cx=\"340\" cy=\"128\" rx=\"100\" ry=\"9\" fill=\"#2f4218\"/><path d=\"M246 72L262 38Q300 26 350 32L386 60Q424 64 430 80L432 112L420 122L300 128L250 114Z\" fill=\"#24365c\"/><path d=\"M264 60L272 42L302 38L308 62ZM314 62L308 38Q340 35 350 38L376 60Z\" fill=\"#0d141d\"/><path d=\"M336 82L428 78L430 90L340 96Z\" fill=\"#0d141d\"/><path d=\"M336 84L362 82V88L338 91ZM408 80L428 79V85L410 86Z\" fill=\"#f2f6fa\"/><path d=\"M345 108L428 102L424 116L348 121Z\" fill=\"#b9c1c8\"/><g fill=\"#0b0e12\" stroke=\"#aab2b9\" stroke-width=\"4\"><circle cx=\"262\" cy=\"108\" r=\"14\"/><circle cx=\"318\" cy=\"115\" r=\"16\"/></g><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"><circle cx=\"471\" cy=\"134\" r=\"13\"/><path d=\"M466 122L470 132H472L476 122M460 128L466 143L470 135H472L476 143L482 128\"/></g><g fill=\"#fff\" font-family=\"Arial, sans-serif\"><text x=\"22\" y=\"32\" font-size=\"16\" textLength=\"84\">Volkswagen</text><text x=\"22\" y=\"66\" font-size=\"38\" font-weight=\"bold\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">T-Cross</text><text x=\"22\" y=\"88\" font-size=\"14\" font-weight=\"bold\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">¡El SUVW que lo tiene todo!</text></g><rect x=\"22\" y=\"98\" width=\"188\" height=\"52\" fill=\"#7cc6e2\"/><g fill=\"#14283a\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\"><text x=\"32\" y=\"121\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">Estrena hoy y empieza</text><text x=\"32\" y=\"141\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">a pagar en 2026*</text></g></svg>"
+}
+]
+}

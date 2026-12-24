@@ -1,0 +1,49 @@
+{
+"ancho": 6.0,
+"fondo": 17.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-3424.2,
+-8241.7
+],
+"derecha": [
+-0.16532,
+-0.98624
+],
+"fondo": [
+-0.98624,
+0.16532
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.9,
+"y0": 8.6,
+"y1": 9.85,
+"p": -0.13,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 125\"><rect width=\"580\" height=\"125\" fill=\"#26272b\"/><path d=\"M42 26H88L82 42H54L50 54H34Z\" fill=\"#e5482d\"/><path d=\"M32 58H78L73 72H45L42 82H72L66 98H20Z\" fill=\"#ffffff\"/><path d=\"M32 58H50L36 98H20Z\" fill=\"#e5482d\"/><text x=\"92\" y=\"97\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#ffffff\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">LEKTRON</text><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"466\" cy=\"96\" r=\"14\" fill=\"#17181a\" stroke=\"#e5482d\" stroke-width=\"5\"/><circle cx=\"466\" cy=\"96\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"548\" cy=\"96\" r=\"14\" fill=\"#17181a\" stroke=\"#e5482d\" stroke-width=\"5\"/><circle cx=\"548\" cy=\"96\" r=\"5\" fill=\"#ffffff\"/><path d=\"M446 72Q450 60 468 60H498L506 84H522L528 48L538 44L545 74Q558 74 565 86Q546 78 535 96H484Q480 76 464 77Z\" fill=\"#ffffff\"/><path d=\"M452 70L486 66L494 82L480 80Q470 70 452 74Z\" fill=\"#e5482d\"/><path d=\"M488 92H532\" stroke=\"#e5482d\" stroke-width=\"5\"/><path d=\"M452 57Q474 48 500 56L498 62H456Z\" fill=\"#0d0e10\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M534 46L528 28M518 30L538 24M530 28L526 16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"536\" cy=\"39\" r=\"5\" fill=\"#ffd9a0\"/><path d=\"M532 54L538 72\" stroke=\"#e5482d\" stroke-width=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.25,
+"a1": 4.65,
+"y0": 2.93,
+"y1": 3.88,
+"p": -0.13,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 95\"><rect width=\"340\" height=\"95\" fill=\"#26272b\"/><path d=\"M17 8H39L36 16H22L20 22H12Z\" fill=\"#e5482d\"/><path d=\"M12 24H34L31 31H18L16 36H31L28 44H6Z\" fill=\"#ffffff\"/><path d=\"M12 24H20L13 44H6Z\" fill=\"#e5482d\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"41\" y=\"44\" font-size=\"43\" fill=\"#ffffff\" textLength=\"177\" lengthAdjust=\"spacingAndGlyphs\">LEKTRON</text><text x=\"8\" y=\"67\" font-size=\"22\" fill=\"#e5482d\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">MOTOS ELECTRICAS</text><text x=\"8\" y=\"87\" font-size=\"13\" fill=\"#ffffff\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO - REPUESTOS</text></g><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"250\" cy=\"52\" r=\"9\" fill=\"#17181a\" stroke=\"#e5482d\" stroke-width=\"3\"/><circle cx=\"250\" cy=\"52\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"310\" cy=\"52\" r=\"9\" fill=\"#17181a\" stroke=\"#e5482d\" stroke-width=\"3\"/><circle cx=\"310\" cy=\"52\" r=\"3\" fill=\"#ffffff\"/><path d=\"M236 36Q239 28 252 28H273L279 44H291L295 20L302 17L307 37Q317 37 322 45Q308 40 301 52H263Q260 38 248 39Z\" fill=\"#ffffff\"/><path d=\"M241 35L265 32L270 43L260 42Q252 35 241 37Z\" fill=\"#e5482d\"/><path d=\"M266 50H298\" stroke=\"#e5482d\" stroke-width=\"3\"/><path d=\"M240 26Q256 20 274 25L273 29H243Z\" fill=\"#0d0e10\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><path d=\"M299 18L295 8M287 10L302 6\" stroke=\"#ffffff\" stroke-width=\"3\"/></g></svg>"
+}
+]
+}

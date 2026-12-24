@@ -1,0 +1,45 @@
+{
+"ancho": 17.8,
+"fondo": 32.9,
+"pisos": 6,
+"marco": {
+"origen": [
+941.59,
+888.06
+],
+"derecha": [
+-0.99907,
+-0.0431
+],
+"fondo": [
+-0.0431,
+0.99907
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.4,
+"a1": 12.5,
+"y0": 2.5,
+"y1": 3.2,
+"p": 5.95,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 70\"><rect width=\"110\" height=\"70\" fill=\"#1c1a16\"/><rect x=\"2\" y=\"2\" width=\"106\" height=\"66\" fill=\"none\" stroke=\"#e3c21c\" stroke-width=\"1.5\"/><text x=\"55\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" fill=\"#e3c21c\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><rect x=\"8\" y=\"46\" width=\"94\" height=\"15\" fill=\"#e3c21c\" fill-opacity=\"0.25\"/><g fill=\"#e3c21c\"><rect x=\"11\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"21\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"31\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"44\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"54\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"64\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"77\" y=\"48\" width=\"7\" height=\"11\"/><rect x=\"87\" y=\"48\" width=\"7\" height=\"11\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.8,
+"a1": 16.8,
+"y0": 3.35,
+"y1": 4.05,
+"p": 7.47,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 70\"><path d=\"M8 30 C20 8 34 6 30 18 C27 27 16 32 12 27\" fill=\"none\" stroke=\"#2a211c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"26\" y=\"37\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-size=\"32\" fill=\"#2a211c\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"112\" y=\"63\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#2a211c\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">9-61</text></svg>"
+}
+]
+}

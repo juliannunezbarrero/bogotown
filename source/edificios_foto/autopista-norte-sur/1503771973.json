@@ -1,0 +1,33 @@
+{
+"ancho": 15.0,
+"fondo": 20.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-1465.7,
+-2196.6
+],
+"derecha": [
+-0.29409,
+-0.95578
+],
+"fondo": [
+-0.95578,
+0.29409
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 13.3,
+"y0": 6.0,
+"y1": 7.2,
+"p": -0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 120\"><rect width=\"850\" height=\"120\" fill=\"#f26a2e\"/><text x=\"306\" y=\"78\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#ffffff\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">Banco</text><circle cx=\"495\" cy=\"60\" r=\"42\" fill=\"#3f9c8c\"/><path d=\"M473 43 V62 Q473 77 484 77 Q495 77 495 62 V45 V62 Q495 77 506 77 Q517 77 517 62 V43\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

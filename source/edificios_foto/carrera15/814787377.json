@@ -1,0 +1,149 @@
+{
+"ancho": 29.0,
+"fondo": 14.0,
+"pisos": 4,
+"marco": {
+"origen": [
+85.99,
+574.17
+],
+"derecha": [
+-0.02631,
+-0.99965
+],
+"fondo": [
+-0.99965,
+0.02631
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 2.9,
+"y0": 2.4,
+"y1": 3.04,
+"p": 1.08,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 64\"><rect width=\"255\" height=\"64\" fill=\"#1d56b0\"/><text x=\"10\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">Droguería Monaco .R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 4.0,
+"y0": 2.4,
+"y1": 3.04,
+"p": 1.08,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 64\"><rect width=\"110\" height=\"64\" fill=\"#e4e9ee\"/><g fill=\"none\" stroke=\"#1d56b0\" stroke-width=\"5.5\" stroke-linecap=\"round\"><circle cx=\"21\" cy=\"36\" r=\"9\"/><path d=\"M30 15V45M39 45V34Q39 27 47 27M75 28L88 45M88 28L75 45M97 28V45\"/></g><circle cx=\"60\" cy=\"36\" r=\"9\" fill=\"none\" stroke=\"#3d8fd6\" stroke-width=\"5.5\"/><path d=\"M60 32V40M56 36H64\" stroke=\"#1d56b0\" stroke-width=\"2.5\"/><circle cx=\"97\" cy=\"18\" r=\"3.4\" fill=\"#3d8fd6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.15,
+"a1": 7.75,
+"y0": 2.4,
+"y1": 3.04,
+"p": 1.08,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 64\"><rect width=\"360\" height=\"64\" fill=\"#1f6b38\"/><circle cx=\"36\" cy=\"32\" r=\"27\" fill=\"#f4f6f0\"/><path d=\"M36 9L43 17L40 18L49 25L44 26L55 34L46 35L57 43L39 42V51H45V54H27V51H33V42L15 43L26 35L17 34L28 26L23 25L32 18L29 17Z\" fill=\"#1f6b38\"/><text x=\"76\" y=\"26\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">Panaderia Arabe LA 85</text><text x=\"112\" y=\"41\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"13\" fill=\"#f0d850\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">Especialidad pan y comida ARABE</text><text x=\"213\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#f0d850\">خبز عربي</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 11.0,
+"y0": 2.4,
+"y1": 3.04,
+"p": 1.08,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 64\"><rect width=\"310\" height=\"64\" fill=\"#24583a\"/><path d=\"M31 14H75L65 50H21Z\" fill=\"none\" stroke=\"#b9cdbb\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M65 22H44Q37 22 37 27Q37 32 44 32H52Q58 32 57 37Q56 42 49 42H30\" fill=\"none\" stroke=\"#b9cdbb\" stroke-width=\"5.5\"/><text x=\"84\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"27\" fill=\"#b9cdbb\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">SERVIENTREGA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 13.85,
+"y0": 2.3,
+"y1": 3.04,
+"p": 1.08,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 74\"><rect width=\"265\" height=\"74\" fill=\"#e2e3df\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#1c1c1c\"><text x=\"67\" y=\"27\" font-size=\"29\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">ACUARIO</text><text x=\"55\" y=\"43\" font-size=\"15\" textLength=\"159\" lengthAdjust=\"spacingAndGlyphs\">PRODUCTOS DE ASEO</text><text x=\"62\" y=\"68\" font-size=\"28\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.33,
+"a1": 0.73,
+"y0": 0.35,
+"y1": 2.32,
+"p": 0.96,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 197\"><rect width=\"40\" height=\"197\" fill=\"#1f4fa8\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#f4d23c\" text-anchor=\"middle\"><text x=\"20\" y=\"29\">B</text><text x=\"20\" y=\"61\">A</text><text x=\"20\" y=\"93\">L</text><text x=\"20\" y=\"125\">O</text><text x=\"20\" y=\"157\">T</text><text x=\"20\" y=\"189\">O</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 9.1,
+"y0": 1.2,
+"y1": 2.0,
+"p": 3.9,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#1f5a3a\"/><path d=\"M20 13H73L60 67H7Z\" fill=\"none\" stroke=\"#e8efe9\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M62 25H36Q27 25 27 32Q27 39 36 39H46Q54 39 53 47Q52 55 43 55H18\" fill=\"none\" stroke=\"#e8efe9\" stroke-width=\"8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.05,
+"a1": 3.75,
+"y0": 0.25,
+"y1": 0.7,
+"p": 1.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 45\"><rect width=\"70\" height=\"45\" fill=\"#f1efec\"/><ellipse cx=\"35\" cy=\"22.5\" rx=\"32\" ry=\"19\" fill=\"#c92a2f\" transform=\"rotate(-6 35 22.5)\"/><g font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"bold\" fill=\"#ffffff\" transform=\"rotate(-6 35 22.5)\"><text x=\"14\" y=\"21\" font-size=\"18\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Crem</text><text x=\"14\" y=\"36\" font-size=\"18\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">Helado</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.95,
+"a1": 15.7,
+"y0": 2.82,
+"y1": 3.04,
+"p": 0.96,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 22\"><rect width=\"175\" height=\"22\" fill=\"#b9b8ae\"/><text x=\"25\" y=\"16\" font-family=\"Georgia\" font-size=\"14\" fill=\"#2a2a2a\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">Edificio Francisco Ortiz</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 27.95,
+"a1": 28.65,
+"y0": 3.65,
+"y1": 4.0,
+"p": 1.07,
+"reemplaza": [
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 35\"><rect width=\"70\" height=\"35\" fill=\"#1f4a48\"/><rect x=\"1.5\" y=\"1.5\" width=\"67\" height=\"32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"7\" y=\"12\" font-family=\"Arial\" font-size=\"7\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Av. Cra. 15</text><text x=\"7\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Carrera 15</text></svg>"
+}
+]
+}

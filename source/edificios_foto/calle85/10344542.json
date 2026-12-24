@@ -1,0 +1,133 @@
+{
+"ancho": 16.6,
+"fondo": 22.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-285.6,
+817.84
+],
+"derecha": [
+0.99964,
+-0.02666
+],
+"fondo": [
+-0.02666,
+-0.99964
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 5.42,
+"y0": 2.53,
+"y1": 3.17,
+"p": -0.24,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 372 64\"><rect width=\"372\" height=\"64\" fill=\"#b9282f\"/><rect width=\"75\" height=\"64\" fill=\"#d9182a\"/><path d=\"M0 50C20 38 45 60 75 44V49C46 64 20 43 0 55Z\" fill=\"#fff\"/><text x=\"5\" y=\"36\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#fff\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text><path d=\"M10 17C22 8 32 18 46 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"88\" y=\"33\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">PANES Y PANES</text><text x=\"145\" y=\"54\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"17\" fill=\"#fff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Domicilios</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.53,
+"a1": 8.82,
+"y0": 2.53,
+"y1": 3.17,
+"p": -0.24,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 329 64\"><rect width=\"329\" height=\"64\" fill=\"#cf2734\"/><path d=\"M207 0H329V64H207C224 44 224 20 207 0Z\" fill=\"#2b3f94\"/><path d=\"M203 0H209C227 20 227 44 209 64H203C220 44 220 20 203 0Z\" fill=\"#fff\"/><rect x=\"5\" y=\"44\" width=\"15\" height=\"14\" fill=\"#f0d9a0\"/><path d=\"M8 48H17M8 51H17M8 54H14\" stroke=\"#b52c30\" stroke-width=\"1.5\"/><path d=\"M112 1L117 13L131 12L120 21L126 34L113 27L102 35L105 22L94 14L107 13Z\" fill=\"#f6b52c\"/><text x=\"62\" y=\"18\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"15\" fill=\"#fff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"55\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#fff\" stroke=\"#cf2734\" stroke-width=\"2\" paint-order=\"stroke\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"50\" y=\"58\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#fff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text><circle cx=\"242\" cy=\"27\" r=\"9\" fill=\"#fff\"/><path d=\"M233 27A9 9 0 0 1 251 27Z\" fill=\"#e23a3f\"/><circle cx=\"242\" cy=\"27\" r=\"3.5\" fill=\"#f6c52c\"/><text x=\"257\" y=\"19\" font-family=\"Arial\" font-size=\"8\" fill=\"#fff\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">Paga</text><text x=\"256\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#fff\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">SU RED</text><path d=\"M234 50H318\" stroke=\"#8fa0dc\" stroke-width=\"3\" stroke-dasharray=\"14 3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.9,
+"a1": 13.08,
+"y0": 3.11,
+"y1": 3.33,
+"p": -0.62,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 418 22\"><rect width=\"418\" height=\"22\" fill=\"#e0d033\"/><text x=\"50\" y=\"17.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#1c1b18\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA - BAR EL COUNTRY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.93,
+"a1": 12.67,
+"y0": 2.43,
+"y1": 3.1,
+"p": -0.27,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 374 67\"><rect width=\"374\" height=\"67\" fill=\"#d6c62c\"/><text x=\"14\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#1c1b18\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA BAR</text><text x=\"62\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#1c1b18\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">EL COUNTRY</text><path d=\"M14 58H250\" stroke=\"#1c1b18\" stroke-width=\"4\" stroke-dasharray=\"18 3 9 3 26 4\"/><path d=\"M276 6H370L364 61H270Z\" fill=\"#1c1b18\"/><text x=\"279\" y=\"39\" font-family=\"Impact, Arial Black\" font-style=\"italic\" font-size=\"34\" fill=\"#d9e02f\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">SPEED</text><path d=\"M278 44H362L360 47H278Z\" fill=\"#d9e02f\"/><path d=\"M296 52H346\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"12 2 20 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.3,
+"a1": 16.1,
+"y0": 2.54,
+"y1": 3.17,
+"p": -0.22,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 63\"><rect width=\"280\" height=\"63\" fill=\"#1d1c1e\"/><text x=\"72\" y=\"39\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"44\" fill=\"#d8343a\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Kaluma</text><text x=\"100\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#f2ece0\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">¡El sabor es puro!</text><g fill=\"none\" stroke=\"#f2ece0\" stroke-width=\"1.8\"><circle cx=\"259\" cy=\"14\" r=\"4\"/><circle cx=\"267\" cy=\"26\" r=\"4\"/><circle cx=\"254\" cy=\"29\" r=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 7.6,
+"y0": 0.4,
+"y1": 1.12,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 72\"><rect width=\"75\" height=\"72\" fill=\"#cf2e30\"/><path d=\"M52 6L55 15L66 15L57 22L61 33L51 26L42 33L45 22L37 16L48 15Z\" fill=\"#f6b52c\"/><text x=\"9\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"13\" fill=\"#fff\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"6\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#fff\" stroke=\"#cf2e30\" stroke-width=\"1.5\" paint-order=\"stroke\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><text x=\"7\" y=\"58\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#fff\" textLength=\"61\" lengthAdjust=\"spacingAndGlyphs\">PARA TODO!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.05,
+"a1": 14.4,
+"y0": 0.3,
+"y1": 0.95,
+"p": -0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 65\"><rect width=\"135\" height=\"65\" fill=\"#1d1c1e\"/><text x=\"47\" y=\"23\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#d8343a\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Café</text><text x=\"39\" y=\"41\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#f2ece0\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">POLLO</text><ellipse cx=\"23\" cy=\"54\" rx=\"17\" ry=\"8\" fill=\"#f2ece0\"/><ellipse cx=\"23\" cy=\"52\" rx=\"11\" ry=\"5\" fill=\"#b8772f\"/><ellipse cx=\"111\" cy=\"54\" rx=\"17\" ry=\"8\" fill=\"#f2ece0\"/><ellipse cx=\"111\" cy=\"52\" rx=\"11\" ry=\"5\" fill=\"#5a3420\"/><path d=\"M50 52H86\" stroke=\"#d8343a\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.25,
+"a1": 8.85,
+"y0": 2.53,
+"y1": 3.17,
+"p": 1.65,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 64\"><rect width=\"560\" height=\"64\" fill=\"#d5dde2\"/><path d=\"M400 64C450 50 480 20 560 8V64Z\" fill=\"#a9cbe2\"/><path d=\"M430 64C480 54 510 34 560 26V64Z\" fill=\"#6fa8d0\"/><text x=\"50\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#2c6ca8\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">Exce...ry</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 11.03,
+"a1": 13.87,
+"y0": 2.63,
+"y1": 3.07,
+"p": 1.69,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 284 44\"><rect width=\"284\" height=\"44\" fill=\"#2c241e\"/><rect x=\"3\" y=\"3\" width=\"278\" height=\"38\" fill=\"none\" stroke=\"#e3d3a4\" stroke-width=\"1.5\"/><text x=\"18\" y=\"31\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#e3d3a4\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+}
+]
+}

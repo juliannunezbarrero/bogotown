@@ -1,0 +1,310 @@
+{
+ "predio": "INEM Francisco de Paula Santander",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Plazoletas de los dos costados: fotos esféricas de ago y oct-2026.",
+ "dentro": [
+  -7593.8,
+  10363.4
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7874.3,
+     10347.8
+    ],
+    [
+     -7824.1,
+     10360.8
+    ],
+    [
+     -7807.1,
+     10367.9
+    ],
+    [
+     -7782.3,
+     10368.8
+    ],
+    [
+     -7754.3,
+     10382.6
+    ],
+    [
+     -7727.1,
+     10382.3
+    ],
+    [
+     -7701.6,
+     10396.9
+    ],
+    [
+     -7675.3,
+     10395.8
+    ],
+    [
+     -7648.4,
+     10410.6
+    ],
+    [
+     -7618.5,
+     10412.2
+    ],
+    [
+     -7592.8,
+     10425.5
+    ],
+    [
+     -7577.5,
+     10426.2
+    ],
+    [
+     -7567.1,
+     10429.0
+    ]
+   ],
+   "nombre": "Calle 38C Sur",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7567.1,
+     10429.0
+    ],
+    [
+     -7541.8,
+     10415.9
+    ]
+   ],
+   "nombre": "Calle 38C Sur, plazoleta",
+   "color": "#b79d7f",
+   "alto": 2.4,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -7541.8,
+     10415.9
+    ],
+    [
+     -7524.6,
+     10407.0
+    ]
+   ],
+   "nombre": "Calle 38C Sur, reja de la portería",
+   "color": "#2c7a4a",
+   "alto": 2.2,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7524.6,
+     10407.0
+    ],
+    [
+     -7519.5,
+     10416.0
+    ],
+    [
+     -7501.8,
+     10447.0
+    ]
+   ],
+   "nombre": "Calle 38C Sur, costado de la plazoleta",
+   "color": "#b79d7f",
+   "alto": 2.4,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7500.8,
+     10449.1
+    ],
+    [
+     -7394.0,
+     10476.2
+    ],
+    [
+     -7372.6,
+     10464.7
+    ]
+   ],
+   "nombre": "Calle 38C Sur, sur",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7372.6,
+     10464.7
+    ],
+    [
+     -7338.9,
+     10339.2
+    ]
+   ],
+   "nombre": "Carrera 78M",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -7338.9,
+     10339.2
+    ],
+    [
+     -7346.7,
+     10324.9
+    ],
+    [
+     -7354.6,
+     10310.5
+    ]
+   ],
+   "nombre": "Carrera 78M, portería",
+   "color": "#2c7a4a",
+   "alto": 2.3,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7354.6,
+     10310.5
+    ],
+    [
+     -7326.4,
+     10292.1
+    ]
+   ],
+   "nombre": "Carrera 78M, norte",
+   "color": "#b79d7f",
+   "alto": 2.4,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7326.4,
+     10292.1
+    ],
+    [
+     -7306.4,
+     10219.8
+    ]
+   ],
+   "nombre": "Carrera 78M, oriente",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7306.4,
+     10219.8
+    ],
+    [
+     -7550.5,
+     10155.0
+    ]
+   ],
+   "nombre": "Calle 36 Sur",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7550.5,
+     10155.0
+    ],
+    [
+     -7589.9,
+     10301.8
+    ],
+    [
+     -7866.8,
+     10229.8
+    ]
+   ],
+   "nombre": "costado del canal",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7866.8,
+     10229.8
+    ],
+    [
+     -7890.2,
+     10318.8
+    ],
+    [
+     -7874.3,
+     10347.8
+    ]
+   ],
+   "nombre": "Carrera 80",
+   "color": "#2c7a4a",
+   "colorPoste": "#2c7a4a",
+   "alto": 2.6,
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -7532.0,
+   "z": 10410.9,
+   "ancho": 6,
+   "color": "#2c7a4a",
+   "hojas": "batientes",
+   "pilares": false
+  },
+  {
+   "x": -7344.4,
+   "z": 10329.2,
+   "ancho": 6,
+   "color": "#2c7a4a",
+   "hojas": "batientes",
+   "pilares": false
+  }
+ ]
+}

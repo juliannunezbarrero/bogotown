@@ -1,0 +1,46 @@
+{
+"ancho": 12.3,
+"fondo": 30.5,
+"pisos": 7,
+"marco": {
+"origen": [
+485.84,
+1334.71
+],
+"derecha": [
+-0.99142,
+-0.13074
+],
+"fondo": [
+-0.13074,
+0.99142
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.65,
+"a1": 3.8,
+"y0": 4.08,
+"y1": 5.03,
+"p": -0.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 95\"><g fill=\"none\" stroke=\"#2e2618\" stroke-width=\"3.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 15 C55 6 51 2 46 3 C41 4 40 11 44 14 C47 16 52 15 56 15 Z\"/><path d=\"M59 15 C60 6 64 2 69 3 C74 4 75 11 71 14 C68 16 63 15 59 15 Z\"/><path d=\"M56 17 C49 16 42 17 42 22 C42 27 48 29 52 26 C55 24 56 20 56 17 Z\"/><path d=\"M59 17 C66 16 73 17 73 22 C73 27 67 29 63 26 C60 24 59 20 59 17 Z\"/><path d=\"M57.5 5 V30\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\"><g fill=\"#4f3d18\" transform=\"translate(0.9 0.9)\"><text x=\"2\" y=\"60\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">CALLE 80</text><text x=\"2\" y=\"92\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Nº 11-59</text></g><g fill=\"#8a6d2b\"><text x=\"2\" y=\"60\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">CALLE 80</text><text x=\"2\" y=\"92\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Nº 11-59</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.03,
+"y0": 3.05,
+"y1": 3.4,
+"p": 1.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 53 35\"><text x=\"2\" y=\"32\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#c9cdcc\" fill-opacity=\"0.85\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">80</text></svg>"
+}
+]
+}

@@ -1,0 +1,31 @@
+{
+"ancho": 15.2,
+"fondo": 24.9,
+"pisos": 5,
+"marco": {
+"origen": [
+29.6,
+91.4
+],
+"derecha": [
+0.99997,
+0.00803
+],
+"fondo": [
+0.00803,
+-0.99997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 1.2,
+"y0": 1.65,
+"y1": 2.1,
+"p": 1.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 45\"><rect width=\"80\" height=\"45\" fill=\"#e4e2d6\"/><rect x=\"1\" y=\"1\" width=\"78\" height=\"43\" fill=\"none\" stroke=\"#b9b6a6\" stroke-width=\"1\"/><rect x=\"4\" y=\"8\" width=\"24\" height=\"29\" rx=\"2\" fill=\"#e2b32c\"/><path fill-rule=\"evenodd\" d=\"M10 12H18.5A7.5 7.5 0 0 1 18.5 27H15.5V33H10ZM15.5 17V22H18A2.5 2.5 0 0 0 18 17Z\" fill=\"#23211e\"/><text x=\"31\" y=\"20\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"10\" fill=\"#2b2a28\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"31\" y=\"34\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#2b2a28\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">PRIVADO</text></svg>"
+}
+]
+}

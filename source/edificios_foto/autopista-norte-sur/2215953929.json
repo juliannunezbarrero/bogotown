@@ -1,0 +1,45 @@
+{
+"ancho": 12.3,
+"fondo": 24.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1879.36,
+-3505.07
+],
+"derecha": [
+-0.36204,
+-0.93216
+],
+"fondo": [
+-0.93216,
+0.36204
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.31,
+"a1": 10.83,
+"y0": 2.78,
+"y1": 3.72,
+"p": -0.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 952 94\"><defs><linearGradient id=\"m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#6f7677\"/><stop offset=\"0.12\" stop-color=\"#8d9495\"/><stop offset=\"0.3\" stop-color=\"#a9afb0\"/><stop offset=\"0.55\" stop-color=\"#8b9294\"/><stop offset=\"0.8\" stop-color=\"#9ba1a2\"/><stop offset=\"1\" stop-color=\"#747b7c\"/></linearGradient><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#30383a\" stop-opacity=\"0.5\"/><stop offset=\"0.45\" stop-color=\"#ffffff\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0.25\"/></linearGradient></defs><rect width=\"952\" height=\"94\" fill=\"#92989a\"/><rect width=\"952\" height=\"94\" fill=\"url(#m)\"/><rect width=\"952\" height=\"94\" fill=\"url(#s)\"/><rect x=\"1\" y=\"1\" width=\"950\" height=\"92\" fill=\"none\" stroke=\"#596163\" stroke-width=\"2\"/><circle cx=\"258\" cy=\"47\" r=\"39\" fill=\"#1f3f94\"/><circle cx=\"258\" cy=\"47\" r=\"36.5\" fill=\"#ffffff\"/><circle cx=\"258\" cy=\"47\" r=\"32\" fill=\"#1f4a9e\"/><path d=\"M270 25 A25 25 0 1 0 270 69\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5.5\"/><path d=\"M242 34 L252 60 L262 38 L272 60 L283 34\" fill=\"none\" stroke=\"#1f4a9e\" stroke-width=\"13\"/><path d=\"M242 34 L252 60 L262 38 L272 60 L283 34\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><text x=\"326\" y=\"67\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#16256b\" textLength=\"384\" lengthAdjust=\"spacingAndGlyphs\">Crosswagen</text><text x=\"324\" y=\"65\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#2546c8\" textLength=\"384\" lengthAdjust=\"spacingAndGlyphs\">Crosswagen</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 8.3,
+"y0": 2.3,
+"y1": 2.62,
+"p": 0.36,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 32\"><rect width=\"135\" height=\"32\" fill=\"#2460b8\"/><text x=\"9\" y=\"26\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#123a7c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">128A-07</text><text x=\"8\" y=\"25\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#f2f2ee\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">128A-07</text></svg>"
+}
+]
+}

@@ -1,0 +1,50 @@
+{
+"ancho": 10.3,
+"fondo": 24.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-1134.12,
+-1155.86
+],
+"derecha": [
+-0.31868,
+-0.94786
+],
+"fondo": [
+-0.94786,
+0.31868
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 4.95,
+"y0": 1.3,
+"y1": 2.32,
+"p": -1.4,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 102\"><rect width=\"155\" height=\"102\" fill=\"#f1ede6\"/><text x=\"77.5\" y=\"31\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#cf2a22\" stroke=\"#8f1a15\" stroke-width=\"0.8\" text-anchor=\"middle\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">RENTA</text><text x=\"77.5\" y=\"57\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#1c1c1c\" stroke=\"#1c1c1c\" stroke-width=\"0.7\" text-anchor=\"middle\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">321 6315 727</text><text x=\"77.5\" y=\"82\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#1c1c1c\" stroke=\"#1c1c1c\" stroke-width=\"0.7\" text-anchor=\"middle\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">319 3166 481</text><rect x=\"0\" y=\"88\" width=\"155\" height=\"14\" fill=\"#cf2a22\"/><text x=\"77.5\" y=\"98.5\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">VENTAS COMISIONES Y SERVICIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.28,
+"a1": 3.26,
+"y0": 4.98,
+"y1": 5.68,
+"p": 0.22,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 98 70\"><rect width=\"98\" height=\"70\" fill=\"#e5ded2\"/><text x=\"49\" y=\"18\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#d6502c\" stroke=\"#d6502c\" stroke-width=\"0.5\" text-anchor=\"middle\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#222222\" text-anchor=\"middle\"><text x=\"49\" y=\"34\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">321 601 57 57</text><text x=\"49\" y=\"50\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">319 318 64 81</text><text x=\"49\" y=\"66\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">601 746 94 48</text></g></svg>"
+}
+]
+}

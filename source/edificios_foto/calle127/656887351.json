@@ -1,0 +1,34 @@
+{
+"ancho": 13.0,
+"fondo": 25.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-3722.26,
+-2242.52
+],
+"derecha": [
+-0.89443,
+0.44721
+],
+"fondo": [
+0.44721,
+0.89443
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 8.22,
+"y0": 4.58,
+"y1": 5.47,
+"p": -0.52,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 402 89\"><rect width=\"402\" height=\"89\" fill=\"#4b4a48\"/><path d=\"M4 4H300L4 58Z\" fill=\"#6b6a66\"/><path d=\"M70 4V46M140 4V34M210 4V21\" stroke=\"#55544f\" stroke-width=\"2\"/><text x=\"394\" y=\"30\" text-anchor=\"end\" font-family=\"Arial\" font-weight=\"700\" font-size=\"31\" fill=\"#f0f0ec\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"394\" y=\"52\" text-anchor=\"end\" font-family=\"Arial\" font-weight=\"700\" font-size=\"19\" fill=\"#f0f0ec\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">DOS 4 PISOS</text><text x=\"394\" y=\"81\" text-anchor=\"end\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#f0f0ec\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">571 602 8999</text><path d=\"M0 52L120 36L340 3L262 33L205 62L150 76L108 89H0Z\" fill=\"#dedfdc\"/><path d=\"M0 52L120 36L340 3L215 38L90 58L0 72Z\" fill=\"#eeeeeb\"/><path d=\"M20 80L130 60L250 30M60 87L150 68L215 48\" fill=\"none\" stroke=\"#bfc0bd\" stroke-width=\"2\"/><rect x=\"1.5\" y=\"1.5\" width=\"399\" height=\"86\" fill=\"none\" stroke=\"#c9c8c3\" stroke-width=\"3\"/></svg>"
+}
+]
+}

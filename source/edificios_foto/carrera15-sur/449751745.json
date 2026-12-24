@@ -1,0 +1,95 @@
+{
+"ancho": 13.4,
+"fondo": 23.7,
+"pisos": 6,
+"marco": {
+"origen": [
+108.1,
+1657.2
+],
+"derecha": [
+-0.01695,
+0.99986
+],
+"fondo": [
+0.99986,
+0.01695
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 5.1,
+"y0": 5.75,
+"y1": 6.35,
+"p": -0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 505 60\"><rect width=\"505\" height=\"60\" fill=\"#c3202b\"/><text x=\"14\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Claro</text><g stroke=\"#ffffff\" stroke-width=\"4.5\" stroke-linecap=\"round\"><path d=\"M109 14L111 6\"/><path d=\"M118 19L126 12\"/><path d=\"M122 28L132 27\"/></g><text x=\"490\" y=\"27\" text-anchor=\"end\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Centro de</text><text x=\"490\" y=\"49\" text-anchor=\"end\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Ventas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.12,
+"a1": 6.83,
+"y0": 2.68,
+"y1": 3.67,
+"p": 0.34,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 371 99\"><rect width=\"371\" height=\"99\" fill=\"#23877f\"/><rect width=\"143\" height=\"99\" fill=\"#1c5fae\"/><rect y=\"86\" width=\"143\" height=\"13\" fill=\"#174d92\"/><rect x=\"143\" y=\"86\" width=\"228\" height=\"13\" fill=\"#1b6f69\"/><text x=\"14\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#ffffff\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">Cafam</text><text x=\"157\" y=\"64\" font-family=\"Arial\" font-style=\"italic\" font-weight=\"bold\" font-size=\"44\" fill=\"#c9f0e6\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 8.8,
+"y0": 3.5,
+"y1": 3.9,
+"p": 0.31,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><rect width=\"120\" height=\"40\" fill=\"#151515\"/><text x=\"10\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8e4da\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Classic</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.4,
+"a1": 10.6,
+"y0": 3.5,
+"y1": 3.9,
+"p": 0.31,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><rect width=\"120\" height=\"40\" fill=\"#151515\"/><text x=\"10\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8e4da\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Classic</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 12.4,
+"y0": 3.5,
+"y1": 3.9,
+"p": 0.31,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><rect width=\"120\" height=\"40\" fill=\"#151515\"/><text x=\"10\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8e4da\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Classic</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 11.8,
+"y0": 1.75,
+"y1": 2.2,
+"p": 2.44,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 45\"><rect width=\"50\" height=\"45\" fill=\"#d9d5cc\"/><circle cx=\"25\" cy=\"22.5\" r=\"17\" fill=\"#ffffff\"/><text x=\"25\" y=\"31.5\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#151515\">P</text><circle cx=\"25\" cy=\"22.5\" r=\"17\" fill=\"none\" stroke=\"#b02522\" stroke-width=\"4\"/><path d=\"M13 10.5L37 34.5\" stroke=\"#b02522\" stroke-width=\"4\"/></svg>"
+}
+]
+}

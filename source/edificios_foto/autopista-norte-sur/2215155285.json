@@ -1,0 +1,49 @@
+{
+"ancho": 13.1,
+"fondo": 13.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-2269.95,
+-4715.74
+],
+"derecha": [
+-0.25149,
+-0.96786
+],
+"fondo": [
+-0.96786,
+0.25149
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 2.2,
+"a1": 6.9,
+"y0": 4.95,
+"y1": 6.35,
+"p": 13.06,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 140\"><rect width=\"470\" height=\"140\" fill=\"#2f66c4\"/><g transform=\"translate(3 0)\" fill=\"none\" stroke-width=\"19\"><g stroke=\"#1f4a98\" transform=\"translate(3 3)\"><path d=\"M75 51A27 27 0 1 0 75 89\"/><circle cx=\"128\" cy=\"70\" r=\"27\"/><path d=\"M182 106V34M182 72Q182 44 212 44\"/><circle cx=\"256\" cy=\"70\" r=\"27\"/><path d=\"M310 106V34M310 106V66A22 23 0 0 1 354 66V106\"/><circle cx=\"408\" cy=\"70\" r=\"27\"/><path d=\"M435 34V106\"/></g><g stroke=\"#ffffff\"><path d=\"M75 51A27 27 0 1 0 75 89\"/><circle cx=\"128\" cy=\"70\" r=\"27\"/><path d=\"M182 106V34M182 72Q182 44 212 44\"/><circle cx=\"256\" cy=\"70\" r=\"27\"/><path d=\"M310 106V34M310 106V66A22 23 0 0 1 354 66V106\"/><circle cx=\"408\" cy=\"70\" r=\"27\"/><path d=\"M435 34V106\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 11.45,
+"y0": 2.72,
+"y1": 4.95,
+"p": 0.14,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 223\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a9cf9c\"/><stop offset=\".5\" stop-color=\"#5f9a5c\"/><stop offset=\"1\" stop-color=\"#3f7a40\"/></linearGradient></defs><rect width=\"365\" height=\"223\" fill=\"url(#g)\"/><path d=\"M232 62h36v28h-36zM270 40h40v30h-40zM238 98h34v24h-34z\" fill=\"#8a9a45\"/><path d=\"M232 90v14M268 90v14M272 70v16M308 70v16\" stroke=\"#4d4a2a\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#dfe8d8\" stroke-width=\"2.5\"><ellipse cx=\"186\" cy=\"50\" rx=\"17\" ry=\"27\"/><ellipse cx=\"208\" cy=\"116\" rx=\"20\" ry=\"31\"/><path d=\"M186 50L212 62L208 116L190 82ZM212 62L222 40M214 38h16\"/></g><path d=\"M296 86Q316 66 338 86L346 128L330 146H296L288 122Z\" fill=\"#d9c45a\"/><path d=\"M300 110h32v36h-32z\" fill=\"#3d6a6a\"/><circle cx=\"316\" cy=\"62\" r=\"13\" fill=\"#b98560\"/><path d=\"M302 60Q304 44 317 45Q331 46 330 60Q316 52 302 60Z\" fill=\"#33261d\"/><rect x=\"13\" y=\"54\" width=\"160\" height=\"20\" fill=\"#3f86bd\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\"><text x=\"17\" y=\"69\" font-weight=\"normal\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">RENUEVA TUS AMBIENTES</text><text x=\"15\" y=\"93\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">CAMBIÁNDOTE A PORCELANATO</text><text x=\"15\" y=\"116\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Y PREGUNTA POR CREDICORONA</text></g><rect x=\"205\" y=\"150\" width=\"66\" height=\"53\" fill=\"#2a62b5\"/><text x=\"213\" y=\"182\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#fff\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">corona</text><rect x=\"271\" y=\"150\" width=\"87\" height=\"53\" fill=\"#2f7fae\"/><path d=\"M305 156L314 159V167Q314 175 305 179Q296 175 296 167V159Z\" fill=\"#fff\"/><path d=\"M300 167L304 171L311 163\" fill=\"none\" stroke=\"#2f7fae\" stroke-width=\"2.5\"/><text x=\"277\" y=\"194\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#fff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">CREDICORONA</text></svg>"
+}
+]
+}

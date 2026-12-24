@@ -1,0 +1,53 @@
+{
+"ancho": 16.8,
+"fondo": 15.7,
+"pisos": 4,
+"marco": {
+"origen": [
+523.98,
+1261.22
+],
+"derecha": [
+0.10361,
+-0.99462
+],
+"fondo": [
+-0.99462,
+-0.10361
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 13.2,
+"y0": 7.2,
+"y1": 8.4,
+"p": 0.34,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 120\"><text x=\"8\" y=\"118\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"154\" fill=\"#7d1518\" textLength=\"508\" lengthAdjust=\"spacingAndGlyphs\">KARE</text><text x=\"4\" y=\"114\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"154\" fill=\"#e0262b\" textLength=\"508\" lengthAdjust=\"spacingAndGlyphs\">KARE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 13.2,
+"y0": 6.32,
+"y1": 6.78,
+"p": 0.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 46\"><text x=\"4\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"44\" fill=\"#f2f4f6\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES Y DECORACIÓN</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.6,
+"a1": 2.9,
+"y0": 4.4,
+"y1": 10.4,
+"p": 16.85,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 600\"><g transform=\"translate(0 600) rotate(-90)\"><text x=\"12\" y=\"126\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"164\" fill=\"#7d1518\" textLength=\"580\" lengthAdjust=\"spacing\">KARE</text><text x=\"8\" y=\"122\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"164\" fill=\"#e0262b\" textLength=\"580\" lengthAdjust=\"spacing\">KARE</text></g></svg>"
+}
+]
+}

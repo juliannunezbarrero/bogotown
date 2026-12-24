@@ -1,0 +1,93 @@
+{
+"ancho": 14.4,
+"fondo": 8.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-8057.63,
+2744.97
+],
+"derecha": [
+0.98434,
+0.1763
+],
+"fondo": [
+0.1763,
+-0.98434
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 14.1,
+"y0": 9.76,
+"y1": 11.06,
+"p": -0.07,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 130\"><rect width=\"440\" height=\"130\" fill=\"#dedfdc\"/><rect x=\"1.5\" y=\"1.5\" width=\"437\" height=\"127\" fill=\"none\" stroke=\"#b9bcbc\" stroke-width=\"3\"/><text x=\"12\" y=\"55\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#34383d\" textLength=\"414\" lengthAdjust=\"spacingAndGlyphs\">VEHICULOS</text><text x=\"20\" y=\"119\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#3f78b5\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">515</text></svg>"
+},
+{
+"y0": 3.5,
+"y1": 4.3,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 80\"><rect x=\"2\" y=\"2\" width=\"62\" height=\"76\" rx=\"4\" fill=\"#f0b429\"/><path d=\"M12 34C8 16 24 8 36 10C52 10 60 22 55 34C53 39 51 40 51 44V62Q51 68 45 68H22Q16 68 16 62V44C16 40 13 38 12 34Z\" fill=\"#f7d774\" stroke=\"#6b3a14\" stroke-width=\"3\"/><path d=\"M24 26Q29 20 34 26M39 26Q44 20 49 26M24 44Q34 56 45 44\" fill=\"none\" stroke=\"#6b3a14\" stroke-width=\"3\" stroke-linecap=\"round\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"68\"><text x=\"74\" y=\"68\" fill=\"#6d1019\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">PAN KEY</text><text x=\"71\" y=\"65\" fill=\"#b01e2c\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">PAN KEY</text></g></svg>",
+"perfil": [
+[
+8.7148,
+0.05
+],
+[
+12.3852,
+0.05
+]
+]
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 13.0,
+"y0": 2.44,
+"y1": 2.72,
+"p": -1.32,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 28\"><rect width=\"740\" height=\"28\" fill=\"#5c1522\"/><text x=\"10\" y=\"23\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" fill=\"#f4efe8\" textLength=\"720\" lengthAdjust=\"spacingAndGlyphs\">PANADERIA Y PASTELERIA PANKEY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.56,
+"a1": 14.17,
+"y0": 0.28,
+"y1": 2.38,
+"p": 0.03,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 61 210\"><rect width=\"61\" height=\"210\" fill=\"#5e1c28\"/><rect width=\"35\" height=\"210\" fill=\"#2a1a1c\"/><rect x=\"1\" y=\"1\" width=\"59\" height=\"208\" fill=\"none\" stroke=\"#e8e2d8\" stroke-width=\"2\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><g font-size=\"28\" fill=\"#f0d040\"><text x=\"18\" y=\"25\">D</text><text x=\"18\" y=\"47\">E</text><text x=\"18\" y=\"69\">S</text><text x=\"18\" y=\"91\">A</text><text x=\"18\" y=\"113\">Y</text><text x=\"18\" y=\"135\">U</text><text x=\"18\" y=\"157\">N</text><text x=\"18\" y=\"179\">O</text><text x=\"18\" y=\"201\">S</text></g><g font-size=\"19\" fill=\"#f2eee6\"><text x=\"47\" y=\"21\">A</text><text x=\"47\" y=\"48\">T</text><text x=\"47\" y=\"66\">O</text><text x=\"47\" y=\"84\">D</text><text x=\"47\" y=\"102\">A</text><text x=\"47\" y=\"135\">H</text><text x=\"47\" y=\"155\">O</text><text x=\"47\" y=\"175\">R</text><text x=\"47\" y=\"195\">A</text></g></g></svg>"
+}
+]
+}

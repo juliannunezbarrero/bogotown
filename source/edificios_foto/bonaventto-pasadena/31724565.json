@@ -1,0 +1,43 @@
+{
+"ancho": 9.1,
+"fondo": 27.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1447.16,
+-1207.28
+],
+"derecha": [
+-0.95087,
+0.30959
+],
+"fondo": [
+0.30959,
+0.95087
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 7.04,
+"y0": 3.47,
+"y1": 3.83,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 36\"><ellipse cx=\"17\" cy=\"18\" rx=\"15.6\" ry=\"16.6\" fill=\"#e3cf1f\" stroke=\"#2b2a1c\" stroke-width=\"1.8\" stroke-dasharray=\"1.7 1.4\"/><ellipse cx=\"17\" cy=\"18\" rx=\"14.4\" ry=\"15.4\" fill=\"#e8d422\"/><path d=\"M10 7.2Q17 3.8 24 7.2\" fill=\"none\" stroke=\"#4a431a\" stroke-width=\"1.1\" stroke-dasharray=\"1.5 0.6\"/><path d=\"M10.5 15.2L11.5 12.3L15 12.3L15.6 9.6L18.4 8.6L19.6 10.8L19 12.2L23 12.2L24 15.2Z\" fill=\"#1f1e18\"/><rect x=\"4.5\" y=\"16.6\" width=\"25\" height=\"4.4\" fill=\"#2a281c\"/><path d=\"M6 18.8H28\" stroke=\"#d9c526\" stroke-width=\"1.5\" stroke-dasharray=\"1.4 0.6\"/><path d=\"M8.5 24.6H15.2M17 24.6H25.5\" stroke=\"#29271a\" stroke-width=\"3\" stroke-dasharray=\"1.6 0.5\"/><path d=\"M11.5 29.3H22.5\" stroke=\"#5a511c\" stroke-width=\"1\" stroke-dasharray=\"1.4 0.6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.37,
+"a1": 2.75,
+"y0": 1.19,
+"y1": 1.31,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 12\"><rect width=\"38\" height=\"12\" fill=\"#25262a\"/><rect x=\"0.4\" y=\"0.4\" width=\"37.2\" height=\"11.2\" fill=\"none\" stroke=\"#3d4047\" stroke-width=\"0.6\"/><text x=\"19\" y=\"8.9\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#b98a4a\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">BUZON</text></svg>"
+}
+]
+}

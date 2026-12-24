@@ -1,0 +1,50 @@
+{
+"ancho": 15.3,
+"fondo": 28.8,
+"pisos": 5,
+"marco": {
+"origen": [
+118.71,
+1373.99
+],
+"derecha": [
+-0.04192,
+0.99912
+],
+"fondo": [
+0.99912,
+0.04192
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 5.0,
+"y0": 3.6,
+"y1": 7.35,
+"p": -0.12,
+"reemplaza": [
+14,
+15,
+16,
+17,
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 375\"><rect width=\"495\" height=\"375\" fill=\"#f0d92c\"/><path d=\"M94 73L200 21Q206 18 213 21L366 69L338 69L207 37L112 73Z\" fill=\"#141414\"/><circle cx=\"331\" cy=\"30\" r=\"12\" fill=\"none\" stroke=\"#141414\" stroke-width=\"2.5\"/><text x=\"331\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" text-anchor=\"middle\" fill=\"#141414\">R</text><text x=\"240\" y=\"107\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"39\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141414\">OIKOS</text><rect x=\"97\" y=\"176\" width=\"278\" height=\"7\" fill=\"#141414\"/><text x=\"94\" y=\"164\" font-family=\"Arial, Helvetica\" font-weight=\"bold\" font-size=\"84\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141414\" stroke=\"#f0d92c\" stroke-width=\"7\" paint-order=\"stroke\">storage</text><rect x=\"98\" y=\"196\" width=\"277\" height=\"38\" fill=\"#141414\"/><text x=\"144\" y=\"225\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0d92c\">MINIBODEGAS</text><path d=\"M76 296L81 280A19 19 0 1 1 90 290Z\" fill=\"none\" stroke=\"#141414\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M90 264Q94 260 97 265L99 270L96 274Q99 280 105 282L109 278L115 281Q116 287 109 289Q101 289 94 281Q87 272 90 264Z\" fill=\"#141414\"/><text x=\"124\" y=\"306\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"76\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141414\">333 600 4000</text><text x=\"106\" y=\"341\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141414\">WWW.OIKOS-STORAGE.COM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.03,
+"a1": 11.92,
+"y0": 3.48,
+"y1": 3.8,
+"p": -0.12,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 189 32\"><rect width=\"189\" height=\"32\" fill=\"#111111\"/><text x=\"7\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f4\">MINIBODEGAS</text></svg>"
+}
+]
+}

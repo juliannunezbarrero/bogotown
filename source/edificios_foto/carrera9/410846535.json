@@ -1,0 +1,45 @@
+{
+"ancho": 40.4,
+"fondo": 20.3,
+"pisos": 6,
+"marco": {
+"origen": [
+958.3,
+-672.4
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 34.25,
+"a1": 34.65,
+"y0": 1.12,
+"y1": 1.34,
+"p": 0.54,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 22\"><rect width=\"40\" height=\"22\" fill=\"#f0f0ee\"/><text x=\"20\" y=\"9.6\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"20\" y=\"17.4\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">AUTOMATICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 37.75,
+"a1": 38.15,
+"y0": 1.12,
+"y1": 1.34,
+"p": 0.54,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 22\"><rect width=\"40\" height=\"22\" fill=\"#f0f0ee\"/><text x=\"20\" y=\"9.6\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"20\" y=\"17.4\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">AUTOMATICA</text></svg>"
+}
+]
+}

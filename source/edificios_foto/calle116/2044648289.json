@@ -1,0 +1,90 @@
+{
+"ancho": 5.9,
+"fondo": 20.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-3516.0,
+-938.29
+],
+"derecha": [
+0.98225,
+-0.18757
+],
+"fondo": [
+-0.18757,
+-0.98225
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 4.14,
+"y0": 3.82,
+"y1": 4.92,
+"p": -0.14,
+"reemplaza": [
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 110\"><rect width=\"274\" height=\"110\" fill=\"#1d1e20\"/><rect x=\"1.5\" y=\"1.5\" width=\"271\" height=\"107\" fill=\"none\" stroke=\"#33353a\" stroke-width=\"3\"/><g fill=\"#ffffff\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"137\" y=\"46\" font-size=\"38\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><text x=\"137\" y=\"78\" font-size=\"35\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"137\" y=\"98\" font-size=\"19\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.18,
+"a1": 3.58,
+"y0": 5.1,
+"y1": 6.5,
+"p": -0.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\"><circle cx=\"70\" cy=\"70\" r=\"69\" fill=\"#111214\"/><circle cx=\"70\" cy=\"70\" r=\"67.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><g fill=\"#fff\" font-family=\"Arial, sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><text font-size=\"13\" x=\"17.8 21.1 25.8 31.8 39 47.2 56 65.3 74.7 84 92.8 101 108.2 114.2 118.9 122.2\" y=\"56 47.2 39 31.8 25.8 21.1 17.8 16.2 16.2 17.8 21.1 25.8 31.8 39 47.2 56\" rotate=\"-75 -65 -55 -45 -35 -25 -15 -5 5 15 25 35 45 55 65 75\">Cuatro Huellitas</text><text font-size=\"10\" x=\"9.6 11.7 14.8 18.6 23.2 28.5 34.4 40.9 47.8 55 62.4 70 77.6 85 92.2 99.1 105.6 111.5 116.8 121.4 125.2 128.3 130.4\" y=\"83.9 91.2 98.1 104.7 110.7 116.1 120.8 124.7 127.9 130.2 131.5 132 131.5 130.2 127.9 124.7 120.8 116.1 110.7 104.7 98.1 91.2 83.9\" rotate=\"77 70 63 56 49 42 35 28 21 14 7 0 -7 -14 -21 -28 -35 -42 -49 -56 -63 -70 -77\">Consultorio Veterinario</text></g><g fill=\"#fff\"><path id=\"a\" transform=\"rotate(45 70 70)\" d=\"M70 68C58 56 50 48 54 39C58 32 67 33 70 39C73 33 82 32 86 39C90 48 82 56 70 68Z\"/><path transform=\"rotate(135 70 70)\" d=\"M70 68C58 56 50 48 54 39C58 32 67 33 70 39C73 33 82 32 86 39C90 48 82 56 70 68Z\"/><path transform=\"rotate(225 70 70)\" d=\"M70 68C58 56 50 48 54 39C58 32 67 33 70 39C73 33 82 32 86 39C90 48 82 56 70 68Z\"/><path transform=\"rotate(315 70 70)\" d=\"M70 68C58 56 50 48 54 39C58 32 67 33 70 39C73 33 82 32 86 39C90 48 82 56 70 68Z\"/></g><g stroke=\"#111214\" stroke-width=\"5\" stroke-linecap=\"round\"><path transform=\"rotate(45 70 70)\" d=\"M61 47v1M67 42v1M73 42v1M79 47v1M68 53h4\"/><path transform=\"rotate(135 70 70)\" d=\"M61 47v1M67 42v1M73 42v1M79 47v1M68 53h4\"/><path transform=\"rotate(225 70 70)\" d=\"M61 47v1M67 42v1M73 42v1M79 47v1M68 53h4\"/><path transform=\"rotate(315 70 70)\" d=\"M61 47v1M67 42v1M73 42v1M79 47v1M68 53h4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.64,
+"a1": 2.08,
+"y0": 0.08,
+"y1": 3.8,
+"p": -0.12,
+"reemplaza": [
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+21,
+22,
+23,
+24,
+25
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44 372\"><rect width=\"44\" height=\"372\" fill=\"#1d1e20\"/><rect x=\"1\" y=\"1\" width=\"42\" height=\"370\" fill=\"none\" stroke=\"#3a3c40\" stroke-width=\"2\"/><text fill=\"#ffffff\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"30\" text-anchor=\"middle\" x=\"22 22 22 22 22 22 22 22 22 22 22 22\" y=\"28 58.6 89.2 119.8 150.4 181 211.6 242.2 272.8 303.4 334 364.6\">MONTALLANTAS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.0,
+"a1": 4.2,
+"y0": 3.13,
+"y1": 3.73,
+"p": 0.88,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 60\"><rect width=\"320\" height=\"60\" fill=\"#a3202a\"/><rect y=\"56\" width=\"320\" height=\"4\" fill=\"#1d1e20\"/><text x=\"160\" y=\"42\" fill=\"#ffffff\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"36\" text-anchor=\"middle\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">EXPOLLANTAS</text></svg>"
+}
+]
+}

@@ -1,0 +1,91 @@
+{
+"ancho": 10.1,
+"fondo": 26.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-3265.49,
+-1033.68
+],
+"derecha": [
+0.74444,
+-0.66769
+],
+"fondo": [
+-0.66769,
+-0.74444
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.2,
+"y0": 2.95,
+"y1": 3.95,
+"p": 0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 100\"><rect width=\"410\" height=\"100\" fill=\"#b3202f\"/><path d=\"M36 53 L88 45 C92 27 80 15 64 16 C43 17 27 34 28 55 C29 75 44 86 63 84 C78 82 91 74 101 62 C88 69 76 72 66 71 C53 70 47 63 48 56 Z M50 42 C53 32 60 27 66 28 C72 29 73 34 71 39 Z\" fill=\"#ffffff\" fill-rule=\"evenodd\"/><path d=\"M10 60 C18 57 25 55 34 53 L32 60 C24 60 17 60 10 60 Z\" fill=\"#ffffff\"/><text x=\"135\" y=\"62\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"66\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">envia</text><text x=\"128\" y=\"87\" font-family=\"Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\">Mensajería y Mercancías</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 7.4,
+"y0": 3.45,
+"y1": 5.2,
+"p": 1.06,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 175\"><rect width=\"295\" height=\"175\" fill=\"#25282a\"/><rect x=\"3\" y=\"3\" width=\"289\" height=\"169\" fill=\"none\" stroke=\"#c9b02f\" stroke-width=\"4\"/><g fill=\"#34393b\"><rect x=\"14\" y=\"38\" width=\"84\" height=\"64\"/><rect x=\"105\" y=\"38\" width=\"84\" height=\"64\"/><rect x=\"196\" y=\"38\" width=\"84\" height=\"64\"/></g><g fill=\"#e6cf3a\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"147.5\" y=\"28\" font-size=\"20\" textLength=\"271\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES NUEVOS Y USADOS</text><text x=\"147.5\" y=\"122\" font-size=\"15\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">COMPRAMOS Y VENDEMOS</text><text x=\"147.5\" y=\"142\" font-size=\"14\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">JUGUETES - COCHES - CORRALES</text><text x=\"147.5\" y=\"162\" font-size=\"14\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">CUNAS - MUEBLES - BICICLETAS - TRICICLOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.78,
+"a1": 7.42,
+"y0": 2.74,
+"y1": 3.28,
+"p": 1.04,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 264 54\"><rect width=\"264\" height=\"54\" fill=\"#f0eeee\"/><rect width=\"264\" height=\"23\" fill=\"#cfd6ea\"/><rect width=\"30\" height=\"23\" fill=\"#26346f\"/><path d=\"M15 3 L17.5 9 L24 9.5 L19 13.5 L21 20 L15 16.5 L9 20 L11 13.5 L6 9.5 L12.5 9 Z\" fill=\"#ffffff\"/><text x=\"36\" y=\"18\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"17\" font-weight=\"bold\" fill=\"#26346f\" textLength=\"221\" lengthAdjust=\"spacingAndGlyphs\">ROPA AMERICANA</text><text x=\"6\" y=\"43\" font-family=\"Arial, sans-serif\" font-size=\"17\" font-weight=\"bold\" fill=\"#26346f\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">DESDE</text><text x=\"88\" y=\"50\" font-family=\"Arial Black, Arial, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#c4202c\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">$5.000</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 9.7,
+"y0": 3.35,
+"y1": 5.25,
+"p": 0.41,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 190\"><rect width=\"185\" height=\"190\" fill=\"#b4bcc0\"/><rect x=\"2\" y=\"2\" width=\"181\" height=\"186\" fill=\"none\" stroke=\"#1d1e21\" stroke-width=\"4\"/><path d=\"M62 22 H124 V38 H102 V78 Q102 84 110 82 V94 Q84 100 84 80 V38 H62 Z\" fill=\"#1d1e21\"/><path d=\"M112 48 A30 30 0 0 1 112 92\" fill=\"none\" stroke=\"#e9c81a\" stroke-width=\"7\"/><text x=\"12\" y=\"128\" font-family=\"Arial, sans-serif\" font-size=\"30\" font-weight=\"bold\" fill=\"#1d1e21\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">trastos</text><text x=\"114\" y=\"128\" font-family=\"Arial, sans-serif\" font-size=\"30\" font-weight=\"bold\" fill=\"#d9b916\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">.com</text><rect y=\"152\" width=\"185\" height=\"38\" fill=\"#1d1e21\"/><text x=\"92.5\" y=\"178\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#e9c81a\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">COMPRA - VENTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 8.67,
+"y0": 0.4,
+"y1": 2.55,
+"p": 0.42,
+"reemplaza": [
+11,
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 87 215\"><rect width=\"87\" height=\"215\" fill=\"#f0c51a\"/><rect x=\"1.5\" y=\"1.5\" width=\"84\" height=\"212\" fill=\"none\" stroke=\"#17181a\" stroke-width=\"3\"/><g fill=\"#17181a\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"43.5\" y=\"32\" font-size=\"19\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">CONSIGNA</text><text x=\"43.5\" y=\"60\" font-size=\"22\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"43.5\" y=\"168\" font-size=\"17\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">TRASTEOS</text><text x=\"43.5\" y=\"196\" font-size=\"17\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">Y ACARREOS</text></g><path d=\"M10 82 H52 V124 H10 Z M55 94 H68 L78 108 V124 H55 Z\" fill=\"#17181a\"/><path d=\"M59 98 H66 L72 108 H59 Z\" fill=\"#f0c51a\"/><g fill=\"#17181a\" stroke=\"#f0c51a\" stroke-width=\"3\"><circle cx=\"24\" cy=\"126\" r=\"8\"/><circle cx=\"64\" cy=\"126\" r=\"8\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,95 @@
+{
+"ancho": 11.2,
+"fondo": 31.8,
+"pisos": 4,
+"marco": {
+"origen": [
+1110.53,
+-3165.02
+],
+"derecha": [
+0.38059,
+-0.92474
+],
+"fondo": [
+-0.92474,
+-0.38059
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.45,
+"y0": 2.38,
+"y1": 3.18,
+"p": 0.26,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 80\"><rect width=\"270\" height=\"80\" fill=\"#2445a0\"/><rect x=\"1.5\" y=\"1.5\" width=\"267\" height=\"77\" fill=\"none\" stroke=\"#1a3480\" stroke-width=\"2\"/><text x=\"9\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#f0d443\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">BICICLETAS</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#f0f0ea\"><text x=\"10\" y=\"43\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">MANTENIMIENTO</text><text x=\"50\" y=\"57\" font-size=\"9\">&amp;</text><text x=\"20\" y=\"72\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">ACCESORIOS</text><text x=\"116\" y=\"74\" font-size=\"8.5\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">MONTAÑA - CARRERAS</text></g><text x=\"112\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"36\" fill=\"#f0d443\" stroke=\"#14265e\" stroke-width=\"1\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CASTILLA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.65,
+"a1": 7.35,
+"y0": 2.4,
+"y1": 3.18,
+"p": 0.28,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 78\"><rect width=\"370\" height=\"78\" fill=\"#b9bd62\"/><rect x=\"312\" width=\"58\" height=\"78\" fill=\"#cda27c\"/><rect y=\"70\" width=\"370\" height=\"8\" fill=\"#d6d58e\"/><text x=\"12\" y=\"52\" font-family=\"Verdana, Arial\" font-size=\"42\" fill=\"#f3f1cf\" stroke=\"#8d9140\" stroke-width=\"0.8\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">coora</text><text x=\"129\" y=\"52\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#d9c437\" stroke=\"#8d9140\" stroke-width=\"0.8\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">tiendas</text><g fill=\"none\" stroke=\"#d9c437\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M259 57 Q260 34 270 20 Q280 34 281 57 Z\"/><path d=\"M281 57 Q282 34 292 20 Q302 34 303 57 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.95,
+"y0": 2.4,
+"y1": 3.08,
+"p": 0.24,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 68\"><rect width=\"275\" height=\"68\" fill=\"#2b2950\"/><rect x=\"222\" width=\"53\" height=\"68\" fill=\"#54467c\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#f2f2f2\"><text x=\"16\" y=\"30\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text><text x=\"16\" y=\"58\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">FOTOCOPIAS</text></g><g stroke=\"#d8d4e4\" stroke-width=\"1.5\"><rect x=\"234\" y=\"27\" width=\"31\" height=\"22\" rx=\"2\" fill=\"#8f86a8\"/><path d=\"M239 27V13H260V27Z\" fill=\"#f2f2f2\"/><path d=\"M239 41H260V57H239Z\" fill=\"#f2f2f2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.85,
+"a1": 10.8,
+"y0": 3.1,
+"y1": 3.88,
+"p": 0.28,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 78\"><rect width=\"195\" height=\"78\" fill=\"#e3dc9a\"/><path d=\"M0 60Q45 44 95 60T195 54V78H0Z\" fill=\"#6f9c45\"/><text x=\"10\" y=\"27\" font-family=\"Brush Script MT, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"27\" fill=\"#b23a2a\" stroke=\"#fff6cf\" stroke-width=\"0.5\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Comidas Rápidas</text><g><path d=\"M18 52Q20 35 40 35T62 52Z\" fill=\"#cf8b3c\"/><rect x=\"16\" y=\"52\" width=\"48\" height=\"5\" fill=\"#4e8a35\"/><rect x=\"18\" y=\"57\" width=\"44\" height=\"6\" fill=\"#6b3520\"/><path d=\"M18 63H62Q60 72 52 72H28Q20 72 18 63Z\" fill=\"#cf8b3c\"/></g><g><rect x=\"78\" y=\"45\" width=\"58\" height=\"23\" rx=\"11\" fill=\"#d59a4b\"/><rect x=\"74\" y=\"49\" width=\"66\" height=\"11\" rx=\"5.5\" fill=\"#b23a2a\"/><path d=\"M80 54L88 51L96 57L104 51L112 57L120 51L132 55\" fill=\"none\" stroke=\"#f2d84e\" stroke-width=\"2.5\"/></g><path d=\"M154 42H178L174 72H158Z\" fill=\"#b23a2a\"/><path d=\"M157 42V34M163 42V31M169 42V33M175 42V32\" stroke=\"#f2d84e\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 1.68,
+"y0": 2.4,
+"y1": 3.08,
+"p": 11.13,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 68\"><rect width=\"108\" height=\"68\" fill=\"#8f7fa8\"/><rect width=\"23\" height=\"68\" fill=\"#6a5a8c\"/><rect x=\"32\" y=\"10\" width=\"66\" height=\"34\" rx=\"2\" fill=\"#b9aecb\"/><g stroke=\"#4b3f68\" stroke-width=\"1.5\"><rect x=\"49\" y=\"22\" width=\"32\" height=\"14\" rx=\"2\" fill=\"#756794\"/><path d=\"M55 22V13H75V22ZM55 31H75V41H55Z\" fill=\"#f0eef2\"/></g><text x=\"30\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#f0eef2\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">FOTOCOPIAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.85,
+"a1": 2.7,
+"y0": 3.3,
+"y1": 4.95,
+"p": 11.12,
+"reemplaza": [
+19,
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 165\"><rect width=\"85\" height=\"165\" fill=\"#20211f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#e0d65a\"><text x=\"6\" y=\"20\" font-size=\"15\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text><text x=\"6\" y=\"39\" font-size=\"15\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">EL CEBAR</text></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#e8e8e0\"><text x=\"7\" y=\"58\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">FOTOCOPIAS</text></g><g fill=\"#e8e8e0\" opacity=\"0.75\"><rect x=\"10\" y=\"70\" width=\"65\" height=\"5\"/><rect x=\"16\" y=\"83\" width=\"53\" height=\"5\"/><rect x=\"10\" y=\"96\" width=\"65\" height=\"5\"/><rect x=\"20\" y=\"109\" width=\"45\" height=\"5\"/><rect x=\"12\" y=\"122\" width=\"61\" height=\"5\"/><rect x=\"18\" y=\"135\" width=\"49\" height=\"5\"/><rect x=\"12\" y=\"148\" width=\"61\" height=\"5\"/></g></svg>"
+}
+]
+}

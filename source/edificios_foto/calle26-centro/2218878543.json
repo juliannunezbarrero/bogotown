@@ -1,0 +1,147 @@
+{
+"ancho": 150.0,
+"fondo": 70.2,
+"pisos": 4,
+"marco": {
+"origen": [
+221.49,
+6593.27
+],
+"derecha": [
+0.87732,
+0.4799
+],
+"fondo": [
+0.4799,
+-0.87732
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 71.5,
+"a1": 83.1,
+"y0": 4.4,
+"y1": 5.95,
+"p": 21.1,
+"reemplaza": [
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1160 155\"><rect width=\"1160\" height=\"155\" fill=\"#1d80c8\"/><polygon points=\"0,0 285,0 205,155 0,155\" fill=\"#f6d13a\"/><polygon points=\"285,0 325,0 245,155 205,155\" fill=\"#59b4e4\"/><path d=\"M82 78 L118 28 H170 Q206 34 206 78 Q206 122 170 128 H118 Z\" fill=\"#1d64b4\"/><path d=\"M128 46 L102 78 L128 110\" fill=\"none\" stroke=\"#f6d13a\" stroke-width=\"15\"/><text x=\"132\" y=\"99\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"64\" fill=\"#fff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">m</text><g fill=\"#fff\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"104\"><text x=\"400\" y=\"112\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">mer</text><text x=\"632\" y=\"112\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">ado</text></g><path d=\"M622 40 L584 76 L622 112\" fill=\"none\" stroke=\"#fff\" stroke-width=\"21\"/><text x=\"835\" y=\"110\" font-family=\"Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#fff\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 58.1,
+"a1": 65.2,
+"y0": 4.4,
+"y1": 5.5,
+"p": 21.57,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 110\"><rect width=\"710\" height=\"110\" fill=\"#e9edf2\"/><polygon points=\"385,0 710,0 710,110 330,110\" fill=\"#2b9fc4\"/><polygon points=\"355,0 390,0 335,110 300,110\" fill=\"#24539b\"/><path d=\"M46 34 L24 55 L46 76\" fill=\"none\" stroke=\"#f4c522\" stroke-width=\"12\"/><text x=\"62\" y=\"69\" font-family=\"Arial\" font-weight=\"700\" font-size=\"40\" fill=\"#24539b\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Centro Médico</text><circle cx=\"425\" cy=\"39\" r=\"9\" fill=\"#fff\"/><path d=\"M405 57 Q425 45 445 57 L436 80 H414 Z\" fill=\"#fff\"/><text x=\"460\" y=\"72\" font-family=\"Arial\" font-weight=\"700\" font-size=\"46\" fill=\"#fff\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">Famisanar</text></svg>"
+},
+{
+"cara": "der",
+"a0": 10.0,
+"a1": 17.0,
+"y0": 32.7,
+"y1": 35.2,
+"p": 52.05,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 250\"><rect width=\"700\" height=\"250\" fill=\"#1d5596\"/><polygon points=\"100,55 170,55 105,125 35,125\" fill=\"#f4c522\"/><polygon points=\"35,125 105,125 170,195 100,195\" fill=\"#e5a91c\"/><text x=\"190\" y=\"154\" font-family=\"Arial\" font-weight=\"700\" font-size=\"90\" fill=\"#fff\" textLength=\"475\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 109.58,
+"a1": 113.8,
+"y0": 1.3,
+"y1": 2.35,
+"p": 1.22,
+"reemplaza": [
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 422 105\"><rect width=\"422\" height=\"105\" fill=\"#1f62c4\"/><polygon points=\"42,10 80,10 46,52 8,52\" fill=\"#f4c522\"/><polygon points=\"8,52 46,52 80,95 42,95\" fill=\"#e5a91c\"/><text x=\"92\" y=\"71\" font-family=\"Arial\" font-weight=\"700\" font-size=\"58\" fill=\"#fff\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 99.08,
+"a1": 103.35,
+"y0": 1.35,
+"y1": 2.3,
+"p": 1.22,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 427 95\"><rect width=\"427\" height=\"95\" fill=\"#1f62c4\"/><text x=\"12\" y=\"38\" font-family=\"Arial\" font-weight=\"700\" font-size=\"34\" fill=\"#fff\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Cuando construimos algo,</text><text x=\"12\" y=\"80\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#f4c522\" textLength=\"403\" lengthAdjust=\"spacingAndGlyphs\">lo hacemos en grande.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 104.35,
+"a1": 108.62,
+"y0": 1.4,
+"y1": 2.3,
+"p": 1.22,
+"reemplaza": [
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 427 90\"><rect width=\"427\" height=\"90\" fill=\"#1f62c4\"/><text x=\"12\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"34\" fill=\"#fff\" textLength=\"403\" lengthAdjust=\"spacingAndGlyphs\">Aquí lo estamos haciendo</text><text x=\"151\" y=\"74\" font-family=\"Arial\" font-weight=\"700\" font-size=\"34\" fill=\"#fff0a0\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">para ti.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 120.28,
+"a1": 121.38,
+"y0": 1.3,
+"y1": 2.4,
+"p": 1.22,
+"reemplaza": [
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#2b2a5e\"/><polygon points=\"53,12 69,12 55,29 39,29\" fill=\"#f4c522\"/><polygon points=\"39,29 55,29 69,46 53,46\" fill=\"#e5a91c\"/><text x=\"8\" y=\"72\" font-family=\"Arial\" font-weight=\"700\" font-size=\"21\" fill=\"#fff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"27\" y=\"88\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#fff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.6,
+"a1": 5.7,
+"y0": 8.7,
+"y1": 10.3,
+"p": 56.99,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 160\"><rect width=\"410\" height=\"160\" fill=\"#4a1a22\"/><g fill=\"#f0d9a8\" font-family=\"Georgia\" font-weight=\"700\"><text x=\"75\" y=\"57\" font-size=\"52\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">FESTIVAL</text><text x=\"25\" y=\"106\" font-size=\"28\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">DEL</text><text x=\"92\" y=\"112\" font-size=\"52\" textLength=\"293\" lengthAdjust=\"spacingAndGlyphs\">MARIACHI</text><text x=\"50\" y=\"143\" font-size=\"19\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">EL POPULAR MEXICANO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.5,
+"a1": 11.9,
+"y0": 9.2,
+"y1": 10.7,
+"p": 56.99,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 150\"><rect width=\"440\" height=\"150\" fill=\"#b23a3c\"/><text x=\"25\" y=\"117\" font-family=\"Impact,Arial Narrow\" font-size=\"112\" fill=\"#fff\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">FESTIVAL</text></svg>"
+},
+{
+"cara": "der",
+"a0": 13.9,
+"a1": 17.9,
+"y0": 3.3,
+"y1": 4.5,
+"p": 56.97,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 120\"><g fill=\"#55585a\" font-family=\"Georgia\" font-weight=\"700\"><text x=\"10\" y=\"50\" font-size=\"36\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">TEATRO COLSUBSIDIO</text><text x=\"10\" y=\"98\" font-size=\"34\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">ROBERTO ARIAS PÉREZ</text></g></svg>"
+}
+]
+}

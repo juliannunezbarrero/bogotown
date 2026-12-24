@@ -1,0 +1,95 @@
+{
+"ancho": 20.6,
+"fondo": 8.7,
+"pisos": 4,
+"marco": {
+"origen": [
+799.6,
+-3587.4
+],
+"derecha": [
+-0.98824,
+0.15294
+],
+"fondo": [
+0.15294,
+0.98824
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 9.95,
+"y0": 8.8,
+"y1": 9.65,
+"p": -0.17,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 85\"><rect width=\"370\" height=\"85\" fill=\"#3a3e44\"/><g transform=\"translate(3 2.5) scale(0.8)\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#f5f6f7\" stroke-width=\"9\"/><path d=\"M80 29H47Q35 29 31 40L27 52H67L71 42H43Q45 39 49 39H76Z\" fill=\"#f5f6f7\"/><path d=\"M20 71H53Q65 71 69 60L70 57H25L22 64H51Q50 62 48 62H24Z\" fill=\"#f5f6f7\"/></g><text x=\"93\" y=\"61\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#f5f6f7\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">CFMOTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.45,
+"a1": 10.95,
+"y0": 3.6,
+"y1": 5.1,
+"p": -0.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\"><g transform=\"scale(1.5)\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#f5f6f7\" stroke-width=\"9\"/><path d=\"M80 29H47Q35 29 31 40L27 52H67L71 42H43Q45 39 49 39H76Z\" fill=\"#f5f6f7\"/><path d=\"M20 71H53Q65 71 69 60L70 57H25L22 64H51Q50 62 48 62H24Z\" fill=\"#f5f6f7\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 4.3,
+"y0": 5.45,
+"y1": 6.1,
+"p": -0.02,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 65\"><rect width=\"380\" height=\"65\" fill=\"#3a3e44\"/><text x=\"12\" y=\"48\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#f2f3f4\" textLength=\"356\" lengthAdjust=\"spacingAndGlyphs\">Autocolombiana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.0,
+"y0": 3.1,
+"y1": 5.1,
+"p": 0.08,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 200\"><rect width=\"390\" height=\"200\" fill=\"#b9bdc0\"/><g transform=\"translate(24 18) scale(0.5)\"><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#24272b\" stroke-width=\"9\"/><path d=\"M80 29H47Q35 29 31 40L27 52H67L71 42H43Q45 39 49 39H76Z\" fill=\"#24272b\"/><path d=\"M20 71H53Q65 71 69 60L70 57H25L22 64H51Q50 62 48 62H24Z\" fill=\"#24272b\"/></g><text x=\"82\" y=\"56\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#24272b\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">CFMOTO</text><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"34\" fill=\"#3a3e42\"><text x=\"80\" y=\"112\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Cada vez</text><text x=\"80\" y=\"145\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">más grandes.</text></g><g><circle cx=\"290\" cy=\"142\" r=\"18\" fill=\"none\" stroke=\"#24272b\" stroke-width=\"7\"/><circle cx=\"362\" cy=\"142\" r=\"18\" fill=\"none\" stroke=\"#24272b\" stroke-width=\"7\"/><path d=\"M290 142L306 98L322 92L334 104L374 96L366 110L346 118L362 142L334 138L320 148L304 136Z\" fill=\"#30353a\"/><path d=\"M302 88L314 84L322 94L306 102Z\" fill=\"#59636b\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 7.6,
+"y0": 3.1,
+"y1": 5.0,
+"p": 0.18,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\"><rect width=\"260\" height=\"190\" fill=\"#20282b\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#69c5bd\"><text x=\"20\" y=\"42\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Esta es la</text><text x=\"20\" y=\"76\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">nueva casa</text><text x=\"20\" y=\"110\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">de CFMOTO.</text></g><g fill=\"#a9b5b6\"><rect x=\"20\" y=\"132\" width=\"150\" height=\"4\"/><rect x=\"20\" y=\"143\" width=\"164\" height=\"4\"/><rect x=\"20\" y=\"154\" width=\"120\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.3,
+"a1": 18.6,
+"y0": 2.55,
+"y1": 3.1,
+"p": 0.08,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 55\"><rect width=\"230\" height=\"55\" fill=\"#17191c\"/><text x=\"32\" y=\"40\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"34\" fill=\"#ffffff\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text></svg>"
+}
+]
+}

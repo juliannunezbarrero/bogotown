@@ -1,0 +1,33 @@
+{
+"ancho": 19.5,
+"fondo": 26.7,
+"pisos": 5,
+"marco": {
+"origen": [
+944.48,
+137.79
+],
+"derecha": [
+-0.99999,
+0.00444
+],
+"fondo": [
+0.00444,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 11.5,
+"y0": 3.75,
+"y1": 4.05,
+"p": 0.98,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect x=\"0\" y=\"0\" width=\"55\" height=\"30\" fill=\"#1f5a3c\"/><rect x=\"42\" y=\"0\" width=\"13\" height=\"30\" fill=\"#e9e6e2\"/><rect x=\"43.5\" y=\"1.5\" width=\"10\" height=\"12.5\" fill=\"#a82a5c\"/><rect x=\"43.5\" y=\"16\" width=\"10\" height=\"12.5\" fill=\"#a82a5c\"/><rect x=\"46.5\" y=\"5.5\" width=\"4\" height=\"4.5\" fill=\"#f0dbe4\"/><rect x=\"46.5\" y=\"20\" width=\"4\" height=\"4.5\" fill=\"#f0dbe4\"/><text x=\"21\" y=\"15.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">883</text><rect x=\"9\" y=\"20\" width=\"9\" height=\"5\" fill=\"#dfe9e2\"/><rect x=\"20\" y=\"20\" width=\"7\" height=\"5\" fill=\"#8fb39d\"/></svg>"
+}
+]
+}

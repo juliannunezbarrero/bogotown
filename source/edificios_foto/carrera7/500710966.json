@@ -1,0 +1,53 @@
+{
+"ancho": 25.0,
+"fondo": 39.4,
+"pisos": 11,
+"marco": {
+"origen": [
+1183.96,
+145.9
+],
+"derecha": [
+0.04398,
+0.99903
+],
+"fondo": [
+0.99903,
+-0.04398
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.77,
+"a1": 16.73,
+"y0": 3.87,
+"y1": 4.2,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 33\"><rect width=\"96\" height=\"33\" fill=\"#1f5558\"/><rect x=\"0.6\" y=\"0.6\" width=\"94.8\" height=\"31.8\" fill=\"none\" stroke=\"#3f7476\" stroke-width=\"0.6\"/><text x=\"48\" y=\"11.5\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Av. Alberto Lleras Camargo</text><text x=\"48\" y=\"26\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Carrera 7</text></svg>"
+},
+{
+"y0": 0.1,
+"y1": 2.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 230\"><path d=\"M26 9L122 14L245 17L396 25L413 102L390 116L426 222L268 222L175 212L70 200L18 186L9 112L28 72Z\" fill=\"#111111\" stroke=\"#c3cc3a\" stroke-width=\"9\" stroke-linejoin=\"round\"/><g fill=\"#a9a9ab\" stroke=\"#111111\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M31 13L66 14L56 104Q62 124 76 104L82 15L118 19L112 78L128 122L100 190L62 196L22 182L15 114L34 72Z\"/><path d=\"M124 19L180 22L204 84L202 22L242 24L236 66L252 214L186 210L160 120L144 118L122 200L98 194L130 122L116 78Z\"/><path d=\"M250 24L390 31L405 98L330 116L384 120L418 216L272 216L254 116L330 88L252 84L242 62Z\"/></g><g fill=\"#1b1b1b\"><path d=\"M252 98L352 86L388 88L318 110L382 114L380 120L256 116Z\"/><ellipse cx=\"52\" cy=\"46\" rx=\"6\" ry=\"8\"/><ellipse cx=\"68\" cy=\"134\" rx=\"9\" ry=\"13\"/><ellipse cx=\"146\" cy=\"46\" rx=\"8\" ry=\"11\"/><ellipse cx=\"216\" cy=\"148\" rx=\"9\" ry=\"16\"/><ellipse cx=\"270\" cy=\"52\" rx=\"9\" ry=\"9\"/><ellipse cx=\"300\" cy=\"54\" rx=\"5\" ry=\"6\"/><ellipse cx=\"368\" cy=\"150\" rx=\"12\" ry=\"14\"/><ellipse cx=\"354\" cy=\"176\" rx=\"7\" ry=\"6\"/></g><g fill=\"#dcdcde\"><circle cx=\"150\" cy=\"134\" r=\"6\"/><circle cx=\"230\" cy=\"40\" r=\"8\"/><circle cx=\"68\" cy=\"108\" r=\"6\"/><circle cx=\"374\" cy=\"74\" r=\"6\"/></g><text x=\"326\" y=\"67\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"27\" fill=\"#111111\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">23</text></svg>",
+"perfil": [
+[
+11.8,
+1.1
+],
+[
+14,
+0
+],
+[
+16.15,
+0
+]
+]
+}
+]
+}

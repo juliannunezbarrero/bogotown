@@ -1,0 +1,84 @@
+{
+"ancho": 34.0,
+"fondo": 13.5,
+"pisos": 6,
+"marco": {
+"origen": [
+82.5,
+-466.4
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.45,
+"a1": 5.75,
+"y0": 3.2,
+"y1": 4.1,
+"p": 0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\"><rect width=\"330\" height=\"90\" fill=\"#1f4b3d\"/><ellipse cx=\"88\" cy=\"45\" rx=\"84\" ry=\"42\" fill=\"#7db83a\"/><text x=\"22\" y=\"58\" font-family=\"Brush Script MT, cursive\" font-size=\"50\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Carulla</text><text x=\"181\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"38\" font-weight=\"bold\" fill=\"#f2f2ee\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">express</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.25,
+"a1": 14.55,
+"y0": 3.2,
+"y1": 4.1,
+"p": 0.03,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 90\"><rect width=\"330\" height=\"90\" fill=\"#1f4b3d\"/><ellipse cx=\"88\" cy=\"45\" rx=\"84\" ry=\"42\" fill=\"#7db83a\"/><text x=\"22\" y=\"58\" font-family=\"Brush Script MT, cursive\" font-size=\"50\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Carulla</text><text x=\"181\" y=\"64\" font-family=\"Georgia, serif\" font-size=\"38\" font-weight=\"bold\" fill=\"#f2f2ee\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">express</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.4,
+"a1": 30.5,
+"y0": 4.7,
+"y1": 5.7,
+"p": -0.12,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 100\"><rect width=\"210\" height=\"100\" fill=\"#f2b233\"/><rect x=\"5\" y=\"14\" width=\"200\" height=\"72\" fill=\"#d9121f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\"><ellipse cx=\"40\" cy=\"50\" rx=\"22\" ry=\"20\"/><ellipse cx=\"170\" cy=\"50\" rx=\"22\" ry=\"20\"/><path d=\"M68 27L105 73L142 27M68 73L105 27L142 73\" stroke-linejoin=\"miter\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.45,
+"a1": 32.55,
+"y0": 4.73,
+"y1": 5.73,
+"p": 0.03,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 100\"><rect width=\"110\" height=\"100\" fill=\"#b5141f\"/><text x=\"11\" y=\"61\" font-family=\"Arial, sans-serif\" font-size=\"72\" font-weight=\"bold\" fill=\"#f3dede\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"9\" y=\"91\" font-family=\"Arial, sans-serif\" font-size=\"27\" font-weight=\"bold\" fill=\"#f3dede\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.6,
+"a1": 4.9,
+"y0": 4.35,
+"y1": 5.45,
+"p": 33.4,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 110\"><rect width=\"230\" height=\"110\" fill=\"#f2b233\"/><rect x=\"5\" y=\"15\" width=\"220\" height=\"80\" fill=\"#d9121f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"12\"><ellipse cx=\"44\" cy=\"55\" rx=\"24\" ry=\"22\"/><ellipse cx=\"186\" cy=\"55\" rx=\"24\" ry=\"22\"/><path d=\"M75 30L115 80L155 30M75 80L115 30L155 80\" stroke-linejoin=\"miter\"/></g></svg>"
+}
+]
+}

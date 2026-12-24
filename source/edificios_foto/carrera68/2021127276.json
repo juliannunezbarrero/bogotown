@@ -1,0 +1,117 @@
+{
+"ancho": 9.0,
+"fondo": 37.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-2738.7,
+131.5
+],
+"derecha": [
+0.44185,
+-0.89709
+],
+"fondo": [
+-0.89709,
+-0.44185
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.22,
+"a1": 5.68,
+"y0": 3.45,
+"y1": 4.38,
+"p": 3.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 246 93\"><rect width=\"246\" height=\"93\" fill=\"#e9b04a\"/><rect x=\"0\" y=\"9\" width=\"246\" height=\"75\" fill=\"#ffffff\"/><rect x=\"0\" y=\"12\" width=\"246\" height=\"69\" fill=\"#d0202e\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\"><ellipse cx=\"46\" cy=\"46.5\" rx=\"27\" ry=\"21\"/><ellipse cx=\"200\" cy=\"46.5\" rx=\"27\" ry=\"21\"/><path d=\"M76 22L121 71M121 22L76 71M125 22L170 71M170 22L125 71\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 6.67,
+"a1": 9.13,
+"y0": 3.45,
+"y1": 4.38,
+"p": 8.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 246 93\"><rect width=\"246\" height=\"93\" fill=\"#e9b04a\"/><rect x=\"0\" y=\"9\" width=\"246\" height=\"75\" fill=\"#ffffff\"/><rect x=\"0\" y=\"12\" width=\"246\" height=\"69\" fill=\"#d0202e\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\"><ellipse cx=\"46\" cy=\"46.5\" rx=\"27\" ry=\"21\"/><ellipse cx=\"200\" cy=\"46.5\" rx=\"27\" ry=\"21\"/><path d=\"M76 22L121 71M121 22L76 71M125 22L170 71M170 22L125 71\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 3.85,
+"a1": 5.0,
+"y0": 3.42,
+"y1": 4.42,
+"p": 8.9,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 100\"><rect width=\"115\" height=\"100\" fill=\"#c3202c\"/><text x=\"57.5\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"76\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"57.5\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 13.1,
+"a1": 14.8,
+"y0": 0.5,
+"y1": 2.4,
+"p": 8.85,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 190\"><rect width=\"170\" height=\"190\" fill=\"#e9b52c\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#222222\" text-anchor=\"middle\"><text x=\"85\" y=\"36\" font-size=\"28\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">ABIERTO</text><text x=\"85\" y=\"68\" font-size=\"28\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">24 HORAS</text></g><path d=\"M20 128Q28 92 78 88Q132 86 148 122L156 160Q152 176 136 168L118 150L58 154L40 174Q22 180 18 162Z\" fill=\"#222222\"/><path d=\"M54 104L62 132M78 99L82 128M102 99L101 128M124 106L118 132\" fill=\"none\" stroke=\"#e9b52c\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 21.8,
+"a1": 26.4,
+"y0": 3.95,
+"y1": 4.65,
+"p": 8.87,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 70\"><rect width=\"460\" height=\"70\" fill=\"#c3202c\"/><text x=\"230\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text></svg>"
+},
+{
+"cara": "der",
+"a0": -1.3,
+"a1": 10.6,
+"y0": 15.0,
+"y1": 19.2,
+"p": 2.19,
+"reemplaza": [
+7,
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1190 420\"><defs><linearGradient id=\"s\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0.3\" stop-color=\"#d9dce2\"/><stop offset=\"0.75\" stop-color=\"#6f8fc0\"/></linearGradient></defs><rect width=\"1190\" height=\"420\" fill=\"url(#s)\"/><rect width=\"1190\" height=\"56\" fill=\"#8794ad\"/><path d=\"M400 420V350L520 330L960 350V420Z\" fill=\"#6d7d70\"/><path d=\"M440 390V190L560 150V400Z\" fill=\"#59627f\"/><path d=\"M560 400V80L620 50L690 85V400Z\" fill=\"#b9ada6\"/><path d=\"M690 400V130L770 170V400Z\" fill=\"#747b92\"/><path d=\"M580 90V395M605 75V395M640 75V395M668 90V395M470 190V385M500 180V385M530 170V385M715 155V395M742 170V395\" stroke=\"#3f4965\" stroke-width=\"9\" stroke-dasharray=\"10 7\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#2d3553\"><text x=\"20\" y=\"42\" font-size=\"38\" fill=\"#ffffff\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">NUEVOS TIPOS DE APTOS</text><text x=\"45\" y=\"185\" font-size=\"88\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">39 y 97 m²</text><text x=\"80\" y=\"352\" font-size=\"120\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">$405</text><text x=\"125\" y=\"395\" font-size=\"34\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">MILLONES</text></g><rect x=\"980\" y=\"250\" width=\"210\" height=\"170\" fill=\"#3d3b6b\"/><path d=\"M980 275V75L1085 8L1190 75V275Z\" fill=\"#2f8a3e\"/><path d=\"M1045 85H1125V160H1045Z\" fill=\"#e6d35c\"/><path d=\"M1052 150Q1065 105 1085 120Q1105 95 1118 150M1070 100L1085 112L1102 96\" fill=\"none\" stroke=\"#2f8a3e\" stroke-width=\"8\"/><g text-anchor=\"middle\" font-family=\"Georgia\"><text x=\"1085\" y=\"192\" font-size=\"20\" fill=\"#f0e6a0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CONSTRUCTORA</text><text x=\"1085\" y=\"238\" font-size=\"42\" font-weight=\"bold\" fill=\"#f0e6a0\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">BOLÍVAR</text><text x=\"1085\" y=\"355\" font-size=\"46\" fill=\"#ffffff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">La Finca</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.3,
+"a1": 10.6,
+"y0": 15.0,
+"y1": 19.2,
+"p": 0.81,
+"reemplaza": [
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1190 420\"><defs><linearGradient id=\"t\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0.25\" stop-color=\"#6f8fc0\"/><stop offset=\"0.7\" stop-color=\"#d9dce2\"/></linearGradient></defs><rect width=\"1190\" height=\"420\" fill=\"url(#t)\"/><rect width=\"1190\" height=\"56\" fill=\"#8794ad\"/><path d=\"M210 420V350L640 330L790 350V420Z\" fill=\"#6d7d70\"/><path d=\"M350 390V190L450 150V400Z\" fill=\"#59627f\"/><path d=\"M450 400V80L520 50L590 85V400Z\" fill=\"#b9ada6\"/><path d=\"M590 400V120L710 170V400Z\" fill=\"#747b92\"/><path d=\"M470 90V395M498 75V395M540 75V395M568 90V395M375 195V385M400 185V385M426 175V385M615 145V395M645 155V395M680 170V395\" stroke=\"#3f4965\" stroke-width=\"9\" stroke-dasharray=\"10 7\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#2d3553\"><text x=\"650\" y=\"42\" font-size=\"38\" fill=\"#ffffff\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">NUEVOS TIPOS DE APTOS</text><text x=\"775\" y=\"185\" font-size=\"88\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">39 y 97 m²</text><text x=\"830\" y=\"352\" font-size=\"120\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">$405</text><text x=\"885\" y=\"395\" font-size=\"34\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">MILLONES</text></g><rect x=\"0\" y=\"250\" width=\"210\" height=\"170\" fill=\"#3d3b6b\"/><path d=\"M0 275V75L105 8L210 75V275Z\" fill=\"#2f8a3e\"/><path d=\"M65 85H145V160H65Z\" fill=\"#e6d35c\"/><path d=\"M72 150Q85 105 105 120Q125 95 138 150M90 100L105 112L122 96\" fill=\"none\" stroke=\"#2f8a3e\" stroke-width=\"8\"/><g text-anchor=\"middle\" font-family=\"Georgia\"><text x=\"105\" y=\"192\" font-size=\"20\" fill=\"#f0e6a0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CONSTRUCTORA</text><text x=\"105\" y=\"238\" font-size=\"42\" font-weight=\"bold\" fill=\"#f0e6a0\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">BOLÍVAR</text><text x=\"105\" y=\"355\" font-size=\"46\" fill=\"#ffffff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">La Finca</text></g></svg>"
+}
+]
+}

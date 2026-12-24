@@ -1,0 +1,58 @@
+{
+"ancho": 19.9,
+"fondo": 32.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-3969.7,
+-10347.6
+],
+"derecha": [
+0.29934,
+0.95415
+],
+"fondo": [
+0.95415,
+-0.29934
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 10.8,
+"a1": 18.9,
+"y0": 3.98,
+"y1": 5.5,
+"p": 6.09,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 152\"><rect width=\"810\" height=\"152\" fill=\"#33291f\"/><path d=\"M0 19H810M0 38H810M0 57H810M0 76H810M0 95H810M0 114H810M0 133H810\" stroke=\"#1f1812\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#e0a02c\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M38 10Q50 4 54 12L52 44Q66 38 82 45\" stroke-width=\"8\"/><path d=\"M104 25Q88 20 86 34Q86 46 104 40M105 23V41L112 43\" stroke-width=\"6\"/><path d=\"M22 62Q36 48 46 62Q50 92 42 126Q36 140 22 134\" stroke-width=\"12\"/><path d=\"M46 64L82 112L116 58\" stroke-width=\"12\"/><path d=\"M116 58Q110 98 118 128Q124 138 134 130\" stroke-width=\"13\"/></g><text x=\"142\" y=\"134\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"98\" fill=\"#e0a02c\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">unich</text><text x=\"535\" y=\"132\" font-family=\"Georgia, Times New Roman, serif\" font-size=\"104\" fill=\"#e9e7e2\" stroke=\"#e9e7e2\" stroke-width=\"2\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-variant-numeric:lining-nums\">1974</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 12.7,
+"y0": 3.8,
+"y1": 4.9,
+"p": 26.21,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 110\"><rect width=\"550\" height=\"110\" fill=\"#33291f\"/><path d=\"M0 18H550M0 37H550M0 55H550M0 73H550M0 92H550\" stroke=\"#1f1812\" stroke-width=\"3\"/><g font-family=\"Georgia, Times New Roman, serif\" fill=\"#f0eeea\" stroke=\"#f0eeea\" stroke-width=\"1.5\"><text x=\"8\" y=\"99\" font-size=\"120\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"104\" y=\"88\" font-size=\"98\" textLength=\"348\" lengthAdjust=\"spacingAndGlyphs\">ARNE</text><text x=\"460\" y=\"99\" font-size=\"120\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 17.9,
+"y0": 3.8,
+"y1": 4.9,
+"p": 26.21,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 110\"><rect width=\"430\" height=\"110\" fill=\"#33291f\"/><path d=\"M0 18H430M0 37H430M0 55H430M0 73H430M0 92H430\" stroke=\"#1f1812\" stroke-width=\"3\"/><g font-family=\"Georgia, Times New Roman, serif\" font-weight=\"bold\" fill=\"#e0a02c\"><text x=\"8\" y=\"98\" font-size=\"120\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">F</text><text x=\"94\" y=\"90\" font-size=\"100\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">INA</text><text x=\"338\" y=\"98\" font-size=\"120\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">S</text></g></svg>"
+}
+]
+}

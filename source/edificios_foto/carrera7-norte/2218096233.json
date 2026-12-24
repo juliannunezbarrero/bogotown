@@ -1,0 +1,43 @@
+{
+"ancho": 12.1,
+"fondo": 7.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-212.6,
+-7246.8
+],
+"derecha": [
+-0.19002,
+-0.98178
+],
+"fondo": [
+-0.98178,
+0.19002
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.22,
+"a1": 4.08,
+"y0": 2.23,
+"y1": 2.92,
+"p": -0.6,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 286 69\"><rect width=\"286\" height=\"69\" fill=\"#28569a\"/><rect x=\"2\" y=\"2\" width=\"282\" height=\"65\" fill=\"none\" stroke=\"#6f93c4\" stroke-width=\"2\"/><text x=\"143\" y=\"53\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"52\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1f3f5\">HOTEL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 8.5,
+"y0": 3.5,
+"y1": 4.3,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 80\"><g fill=\"none\" stroke=\"#4f63a6\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 68 L24 14 L42 48 L62 12 L70 68\"/><path d=\"M88 66 L104 14 L122 66 M94 46 L117 46\"/><path d=\"M140 68 L142 14 Q176 12 168 34 Q160 44 143 42 L174 68\"/><path d=\"M222 18 Q190 8 192 30 Q198 42 216 46 Q228 66 190 66\"/></g></svg>"
+}
+]
+}

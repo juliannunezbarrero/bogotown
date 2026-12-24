@@ -1,0 +1,47 @@
+{
+"ancho": 15.8,
+"fondo": 37.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-27.5,
+88.6
+],
+"derecha": [
+1.0,
+-0.0
+],
+"fondo": [
+-0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 14.3,
+"y0": 3.25,
+"y1": 4.55,
+"p": -0.03,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 130\"><g fill=\"#1f2f9c\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"5\" y=\"37\" font-size=\"29\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">Fundación Santa Fe</text><text x=\"145\" y=\"64\" font-size=\"29\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">de Bogotá</text></g><path d=\"M36 62H56V85H78V105H56V128H36V105H14V85H36Z\" fill=\"#1f2f9c\"/><text x=\"88\" y=\"125\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\" fill=\"#8f8d88\" textLength=\"219\" lengthAdjust=\"spacingAndGlyphs\">Cerca</text><text x=\"86\" y=\"123\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\" fill=\"#e6e8e8\" textLength=\"219\" lengthAdjust=\"spacingAndGlyphs\">Cerca</text><g transform=\"translate(373 66)\" fill=\"none\" stroke=\"#1f2f9c\" stroke-width=\"10\" stroke-linejoin=\"round\"><path d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(30)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(60)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(90)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(120)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(150)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(180)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(210)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(240)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(270)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(300)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/><path transform=\"rotate(330)\" d=\"M0-25V-39M-10-57L0-39L10-57\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 7.16,
+"y0": 3.12,
+"y1": 3.42,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 171 30\"><rect width=\"171\" height=\"30\" fill=\"#aab3a9\"/><text x=\"4\" y=\"23\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#15181a\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Calle 92 # 15-80</text></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 15.6,
+"fondo": 36.0,
+"pisos": 9,
+"marco": {
+"origen": [
+-305.8,
+91.2
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.25,
+"a1": 15.1,
+"y0": 3.3,
+"y1": 3.58,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 28\"><rect width=\"85\" height=\"28\" fill=\"#1f4d47\"/><rect x=\"1\" y=\"1\" width=\"83\" height=\"26\" fill=\"none\" stroke=\"#2f665e\" stroke-width=\"0.6\"/><text x=\"42.5\" y=\"9.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Av. Alejandro Obregón</text><text x=\"42.5\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Calle 92</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 3.0,
+"y0": 1.35,
+"y1": 1.62,
+"p": 1.65,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 27\"><rect width=\"38\" height=\"27\" fill=\"#1c1f22\"/><rect x=\"1\" y=\"1\" width=\"19\" height=\"25\" fill=\"#34383b\"/><path d=\"M3 13h9v-5h5v5h1v5H3z\" fill=\"#8d9192\"/><circle cx=\"6\" cy=\"19\" r=\"2\" fill=\"#8d9192\"/><circle cx=\"15\" cy=\"19\" r=\"2\" fill=\"#8d9192\"/><rect x=\"16\" y=\"3\" width=\"3\" height=\"3\" fill=\"#b03a2a\"/><rect x=\"22\" y=\"2\" width=\"15\" height=\"23\" fill=\"#111315\" stroke=\"#ffffff\" stroke-width=\"1\"/><path d=\"M24 8h7v3h3l1 3v4H24z\" fill=\"#ffffff\"/><circle cx=\"27\" cy=\"19\" r=\"2\" fill=\"#ffffff\"/><circle cx=\"33\" cy=\"19\" r=\"2\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.05,
+"a1": 3.5,
+"y0": 1.35,
+"y1": 1.58,
+"p": 1.65,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 23\"><rect width=\"45\" height=\"23\" fill=\"#e8e4dc\"/><rect x=\"0.7\" y=\"0.7\" width=\"43.6\" height=\"21.6\" fill=\"none\" stroke=\"#b03a2a\" stroke-width=\"0.8\"/><rect x=\"3\" y=\"3\" width=\"39\" height=\"5\" fill=\"#b03a2a\" opacity=\"0.85\"/><text x=\"22.5\" y=\"14.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#b03a2a\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><rect x=\"6\" y=\"17\" width=\"33\" height=\"2.5\" fill=\"#55504a\" opacity=\"0.7\"/></svg>"
+}
+]
+}

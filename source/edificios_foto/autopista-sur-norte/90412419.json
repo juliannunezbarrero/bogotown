@@ -1,0 +1,33 @@
+{
+"ancho": 21.0,
+"fondo": 27.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-1382.95,
+-2299.02
+],
+"derecha": [
+0.30203,
+0.9533
+],
+"fondo": [
+0.9533,
+-0.30203
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 10.6,
+"y0": 1.5,
+"y1": 2.1,
+"p": 2.57,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 60\"><rect width=\"130\" height=\"60\" fill=\"#7c5a50\"/><rect x=\"1.5\" y=\"1.5\" width=\"127\" height=\"57\" fill=\"none\" stroke=\"#5f423a\" stroke-width=\"1.5\"/><text x=\"65\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#e6ddd0\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><g fill=\"#e6ddd0\" opacity=\"0.75\"><path d=\"M16 29h5v9h-5zM23 29h7v9h-7zM32 29h5v9h-5zM39 29h7v9h-7zM48 29h5v9h-5zM60 29h7v9h-7zM69 29h5v9h-5zM76 29h7v9h-7zM85 29h5v9h-5zM92 29h7v9h-7zM101 29h5v9h-5zM108 29h6v9h-6z\"/><path d=\"M40 45h5v7h-5zM47 45h5v7h-5zM56 48h5v1.5h-5zM65 45h5v7h-5zM72 45h5v7h-5zM79 45h5v7h-5zM86 45h4v7h-4z\"/></g></svg>"
+}
+]
+}

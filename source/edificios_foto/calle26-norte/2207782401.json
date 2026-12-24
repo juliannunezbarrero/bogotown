@@ -1,0 +1,85 @@
+{
+"ancho": 33.0,
+"fondo": 9.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-6521.3,
+3226.8
+],
+"derecha": [
+0.8675,
+0.49744
+],
+"fondo": [
+0.49744,
+-0.8675
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 13.7,
+"y0": 3.95,
+"y1": 5.7,
+"p": 2.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1030 175\"><rect width=\"1030\" height=\"175\" fill=\"#f3f4f4\"/><g stroke=\"#1b2140\" stroke-width=\"9\" stroke-linejoin=\"round\"><path d=\"M150 38V18H168V42Z\" fill=\"#1c3f9c\"/><path d=\"M38 84L82 30L122 84Z\" fill=\"#f6cf2e\"/><path d=\"M38 84H122V148H38Z\" fill=\"#d3232e\"/><path d=\"M122 84H205V148H122Z\" fill=\"#ffffff\"/><path d=\"M82 30H176L218 84H122Z\" fill=\"#1f4fb0\"/></g><text x=\"245\" y=\"91\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"98\" fill=\"#1c2f86\" stroke=\"#1c2f86\" stroke-width=\"3\" textLength=\"752\" lengthAdjust=\"spacingAndGlyphs\">HOMECENTER</text><text x=\"555\" y=\"151\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"47\" fill=\"#c3272f\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">SODIMAC</text><text x=\"784\" y=\"151\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#1c2f86\" textLength=\"213\" lengthAdjust=\"spacingAndGlyphs\">corona</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.7,
+"a1": 15.65,
+"y0": 2.45,
+"y1": 3.55,
+"p": -0.14,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 110\"><rect width=\"295\" height=\"110\" fill=\"#2b2c30\"/><path d=\"M116 13H48C22 13 8 32 8 55S22 97 48 97H100L107 79H52C36 79 29 69 29 55S37 31 52 31H109Z\" fill=\"#d52b35\"/><path d=\"M106 39H60C48 39 40 45 40 55S48 71 60 71H94L100 57H64V53H101Z\" fill=\"#d52b35\"/><text x=\"118\" y=\"59\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"62\" fill=\"#ffffff\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">CAR</text><text x=\"108\" y=\"98\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"39\" fill=\"#ffffff\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.87,
+"a1": 16.35,
+"y0": 0.9,
+"y1": 2.42,
+"p": 0.48,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 148 152\"><rect width=\"148\" height=\"152\" fill=\"#cf2f3c\"/><path d=\"M0 152L148 98V152Z\" fill=\"#b92532\"/><path d=\"M57 48H32C19 48 12 57 12 68S19 88 32 88H51L55 79H34C26 79 22 75 22 68S26 57 34 57H53Z\" fill=\"#ffffff\"/><path d=\"M52 61H36C31 61 28 64 28 68S31 75 36 75H47L49 69H38V67H50Z\" fill=\"#ffffff\"/><text x=\"59\" y=\"70\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"30\" fill=\"#ffffff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CAR</text><text x=\"55\" y=\"89\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.3,
+"a1": 27.4,
+"y0": 4.15,
+"y1": 5.65,
+"p": 2.14,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 150\"><rect width=\"510\" height=\"150\" fill=\"#e99a4f\"/><path d=\"M250 0H510V150H222Z\" fill=\"#8794ae\"/><path d=\"M232 105H510V150H222Z\" fill=\"#b9b3ad\"/><rect x=\"275\" y=\"18\" width=\"58\" height=\"62\" fill=\"#d8e0e8\"/><path d=\"M304 18V80M275 48H333\" stroke=\"#5d6b86\" stroke-width=\"4\"/><rect x=\"350\" y=\"30\" width=\"40\" height=\"92\" fill=\"#46526e\"/><path d=\"M262 88H338V122H262Z\" fill=\"#e4e2df\"/><rect x=\"405\" y=\"74\" width=\"84\" height=\"48\" fill=\"#35588f\"/><rect x=\"414\" y=\"24\" width=\"64\" height=\"34\" fill=\"#c9824c\"/><text x=\"22\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"35\" fill=\"#ffffff\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">TEMPORADA</text><text x=\"22\" y=\"94\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"#ffffff\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">DE CASA</text><rect x=\"22\" y=\"107\" width=\"184\" height=\"11\" fill=\"#ffffff\"/><rect x=\"52\" y=\"126\" width=\"124\" height=\"7\" fill=\"#fbe3c8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 30.3,
+"a1": 32.4,
+"y0": 1.05,
+"y1": 2.15,
+"p": 0.48,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 110\"><rect width=\"210\" height=\"110\" fill=\"#2b2c30\"/><path d=\"M138 0H172C204 24 208 82 174 110H140C178 82 176 26 138 0Z\" fill=\"#cf2f3c\"/><text x=\"16\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Bateriacar</text></svg>"
+}
+]
+}

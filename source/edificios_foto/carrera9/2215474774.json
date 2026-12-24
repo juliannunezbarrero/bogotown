@@ -1,0 +1,47 @@
+{
+"ancho": 33.8,
+"fondo": 15.1,
+"pisos": 6,
+"marco": {
+"origen": [
+-2054.02,
+-9080.78
+],
+"derecha": [
+-0.43857,
+-0.8987
+],
+"fondo": [
+-0.8987,
+0.43857
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 9.8,
+"y0": 4.54,
+"y1": 5.34,
+"p": 1.04,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 80\"><rect width=\"440\" height=\"80\" fill=\"#1f6b47\"/><path d=\"M0 0H440V5H0Z\" fill=\"#2f8058\"/><path d=\"M0 75H440V80H0Z\" fill=\"#154d33\"/><path d=\"M20 0V80M420 0V80\" stroke=\"#154d33\" stroke-width=\"2\"/><rect x=\"28\" y=\"11\" width=\"384\" height=\"58\" fill=\"#dde2da\" stroke=\"#154d33\" stroke-width=\"2\"/><g fill=\"#2a4538\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"40\" y=\"57\" font-size=\"47\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">F.C.</text><text x=\"117\" y=\"57\" font-size=\"25\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">DEL</text><text x=\"171\" y=\"57\" font-size=\"47\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">NORDESTE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 10.3,
+"y0": 0.55,
+"y1": 3.1,
+"p": 1.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 255\"><rect width=\"120\" height=\"255\" fill=\"#e9ebe8\"/><rect x=\"3\" y=\"3\" width=\"114\" height=\"112\" fill=\"#1d2850\"/><g fill=\"none\" stroke-width=\"8\"><path d=\"M22 84A44 44 0 1 1 98 84\" stroke=\"#e9ebe8\"/><path d=\"M31 79A34 34 0 1 1 89 79\" stroke=\"#3f8f68\"/><path d=\"M39 74A24 24 0 1 1 81 74\" stroke=\"#c9473f\"/><path d=\"M47 69A15 15 0 1 1 73 69\" stroke=\"#e9ebe8\" stroke-width=\"6\"/></g><circle cx=\"60\" cy=\"62\" r=\"7\" fill=\"#d9873f\"/><path d=\"M20 87Q43 77 60 94Q77 77 100 87Q82 107 60 107Q38 107 20 87Z\" fill=\"#e9ebe8\"/><path d=\"M60 94V107\" stroke=\"#1d2850\" stroke-width=\"2\"/><g fill=\"#1d2333\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"60\" y=\"142\" font-size=\"20\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Fundación</text><text x=\"60\" y=\"176\" font-size=\"20\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Manuela</text><text x=\"60\" y=\"201\" font-size=\"20\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Villamizar</text></g></svg>"
+}
+]
+}

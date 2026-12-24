@@ -1,0 +1,43 @@
+{
+"ancho": 18.0,
+"fondo": 30.0,
+"pisos": 5,
+"marco": {
+"origen": [
+1186.28,
+22.98
+],
+"derecha": [
+0.02678,
+0.99964
+],
+"fondo": [
+0.99964,
+-0.02678
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.55,
+"a1": 11.45,
+"y0": 6.85,
+"y1": 7.85,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 100\"><path d=\"M2 2H88V76Q88 86 78 88L56 91Q48 93 45 98Q42 93 34 91L12 88Q2 86 2 76Z\" fill=\"#1549a8\" stroke=\"#d9b53a\" stroke-width=\"2\"/><g fill=\"#f2c81e\" stroke=\"#8a6510\" stroke-width=\".8\" stroke-linejoin=\"round\"><path d=\"M37 30C32 20 24 14 12 12C8 24 8 42 13 58L17 54L19 63L23 57L26 66L30 58L35 62L38 50Z\"/><path d=\"M53 30C58 20 66 14 78 12C82 24 82 42 77 58L73 54L71 63L67 57L64 66L60 58L55 62L52 50Z\"/><path d=\"M37 66L31 85L38 81L41 89L45 83L49 89L52 81L59 85L53 66Z\"/><path d=\"M36 32Q39 26 39 20Q40 14 46 14Q51 14 52 20Q51 26 54 32L56 60Q52 69 45 71Q38 69 34 60Z\"/><path d=\"M35 64L25 71L20 70L24 75L30 75L39 69ZM55 64L65 71L70 70L66 75L60 75L51 69Z\"/><path d=\"M40 13L38 5L42 8L45 3L48 8L52 5L50 13Z\"/></g><path d=\"M40 18L30 17L39 22Z\" fill=\"#d3222a\"/><circle cx=\"43\" cy=\"18\" r=\"1\" fill=\"#222\"/><path d=\"M16 82L28 66\" stroke=\"#e8e8e8\" stroke-width=\"2.5\"/><path d=\"M62 66L74 82\" stroke=\"#e8e8e8\" stroke-width=\"2.5\"/><circle cx=\"74\" cy=\"82\" r=\"3\" fill=\"#e8e8e8\"/><path d=\"M35 34H45V47H35Z\" fill=\"#1c4fb0\"/><path d=\"M45 34H55V47H45Z\" fill=\"#c8202b\"/><path d=\"M35 47H45V63Q36 61 35 54Z\" fill=\"#c8202b\"/><path d=\"M45 47H55V54Q54 61 45 63Z\" fill=\"#1c4fb0\"/><path d=\"M37 38L40 41L43 38L42 44H38Z\" fill=\"#f2c81e\"/><path d=\"M47 38L50 37L53 39L51 44H48Z\" fill=\"#f2c81e\"/><path d=\"M38 50H43V57H38Z\" fill=\"#222\"/><path d=\"M47 55L48 50L50 53L52 50L53 55Z\" fill=\"#f2c81e\"/><path d=\"M35 34H55V54Q54 61 45 63Q36 61 35 54ZM45 34V63M35 47H55\" fill=\"none\" stroke=\"#5a3a10\" stroke-width=\".8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.55,
+"a1": 5.1,
+"y0": 2.98,
+"y1": 3.28,
+"p": 1.0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect width=\"55\" height=\"30\" fill=\"#15171a\"/><text x=\"27.5\" y=\"11\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#f2f2f2\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 7</text><text x=\"27.5\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#f2f2f2\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">92 - 58</text></svg>"
+}
+]
+}

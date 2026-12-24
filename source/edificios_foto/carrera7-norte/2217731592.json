@@ -1,0 +1,51 @@
+{
+"ancho": 8.5,
+"fondo": 22.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-413.27,
+-8065.91
+],
+"derecha": [
+-0.37922,
+-0.92531
+],
+"fondo": [
+-0.92531,
+0.37922
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.7,
+"y0": 0.3,
+"y1": 3.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 320'><rect width='120' height='320' fill='#f3f2f4'/><path d='M10 12H30V28Q30 38 20 42Q10 38 10 28Z' fill='#fff' stroke='#27479b' stroke-width='2'/><path d='M12 31H28Q26 37 20 40Q14 37 12 31Z' fill='#c8453c'/><circle cx='20' cy='21' r='6' fill='#2c6b3f'/><rect x='19' y='24' width='2' height='8' fill='#5b4026'/><text x='72' y='20' font-family='Arial' font-size='8' fill='#27479b' text-anchor='middle' textLength='38' lengthAdjust='spacingAndGlyphs'>INSTITUTO</text><text x='73' y='32' font-family='Arial' font-weight='bold' font-size='11' fill='#27479b' text-anchor='middle' textLength='78' lengthAdjust='spacingAndGlyphs'>COLOMBO SUECO</text><text x='60' y='66' font-family='Arial' font-weight='bold' font-size='15' fill='#b5362f' text-anchor='middle' textLength='102' lengthAdjust='spacingAndGlyphs'>INSCRIPCIONES</text><text x='60' y='88' font-family='Arial Black' font-weight='bold' font-size='22' fill='#b5362f' text-anchor='middle' textLength='102' lengthAdjust='spacingAndGlyphs'>ABIERTAS</text><text x='60' y='101' font-family='Arial' font-weight='bold' font-size='8' fill='#b5362f' text-anchor='middle' textLength='34' lengthAdjust='spacingAndGlyphs'>INGRESA A:</text><text x='60' y='113' font-family='Arial' font-weight='bold' font-size='9' fill='#b5362f' text-anchor='middle' textLength='106' lengthAdjust='spacingAndGlyphs'>institutocolombosueco.edu.co</text><rect y='120' width='120' height='105' fill='#8b8583'/><rect y='120' width='120' height='28' fill='#b9b3ae'/><path d='M4 220V178Q18 160 34 178V220Z' fill='#e9edf2'/><circle cx='19' cy='160' r='10' fill='#b98667'/><path d='M34 222V186Q52 168 70 186V222Z' fill='#d7dfea'/><circle cx='51' cy='168' r='10' fill='#a87556'/><path d='M66 224V172Q90 148 114 172V224Z' fill='#1f2a48'/><circle cx='90' cy='150' r='12' fill='#ae7b5c'/><path d='M78 148Q90 128 102 148Q90 140 78 148Z' fill='#231d1c'/><path d='M0 216Q55 230 120 214V320H0Z' fill='#1f4fa8'/><circle cx='12' cy='245' r='7' fill='none' stroke='#fff' stroke-width='1.5'/><path d='M9 241Q9 248 16 249' stroke='#fff' stroke-width='2.5' fill='none'/><text x='22' y='252' font-family='Arial' font-weight='bold' font-size='18' fill='#fff' textLength='92' lengthAdjust='spacingAndGlyphs'>601 7946462</text><text x='12' y='276' font-family='Arial' font-weight='bold' font-size='9' fill='#fff' textLength='38' lengthAdjust='spacingAndGlyphs'>DEJANDO</text><text x='12' y='294' font-family='Arial Black' font-weight='bold' font-size='17' fill='#f4c531' textLength='44' lengthAdjust='spacingAndGlyphs'>HUELLA</text><path d='M68 272H110M68 282H106M68 292H112M68 302H108' stroke='#dce6f7' stroke-width='3'/></svg>"
+},
+{
+"cara": "fondo",
+"a0": 5.2,
+"a1": 8.4,
+"y0": 0.1,
+"y1": 2.7,
+"p": 22.8,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260'><defs><pattern id='b' width='24' height='16' patternUnits='userSpaceOnUse'><path d='M0 0H24M0 8H24M6 0V8M18 8V16' stroke='#3c3d35' stroke-width='1' opacity='.5'/></pattern></defs><rect width='320' height='260' fill='#a39c62'/><path d='M0 20Q60 0 110 40L90 140L30 170L0 130Z' fill='#4f8a94'/><path d='M200 30Q270 10 300 80Q290 160 210 170Z' fill='#4b8790'/><path d='M225 70Q260 50 280 90Q250 120 225 110Z' fill='#7fae8c'/><path d='M20 60Q50 40 80 80Q50 110 20 90Z' fill='#416aa0'/><path d='M0 90Q50 60 100 100M200 100Q260 90 320 50M20 230Q50 190 90 170' fill='none' stroke='#6e3b31' stroke-width='9' stroke-linecap='round'/><path d='M96 230Q70 110 112 40Q150 -4 190 30Q222 80 206 170Q200 215 180 235Z' fill='#33375c'/><path d='M118 90Q122 40 155 34Q188 42 188 95Q186 150 166 186Q150 200 138 184Q118 145 118 90Z' fill='#d3bd5c'/><path d='M158 36Q188 44 188 95Q186 150 166 186Q158 193 152 192Q168 120 158 36Z' fill='#a98a45'/><path d='M122 86Q133 76 146 86M160 86Q172 76 184 86' fill='none' stroke='#2a2738' stroke-width='5'/><path d='M124 99Q134 90 146 100Q134 106 124 99ZM160 100Q172 90 183 99Q172 106 160 100Z' fill='#f0e6b4' stroke='#2a2738' stroke-width='3'/><circle cx='135' cy='99' r='4' fill='#2a2738'/><circle cx='171' cy='99' r='4' fill='#2a2738'/><path d='M154 98L149 134Q155 141 162 134' fill='none' stroke='#6c5230' stroke-width='3'/><path d='M138 158Q152 148 168 158Q152 170 138 158Z' fill='#8e3f3e'/><path d='M50 140Q80 120 104 150L112 200Q90 230 64 210Z' fill='#a86a58'/><path d='M62 150L88 205M78 142L100 196' stroke='#6e3b31' stroke-width='3'/><rect width='320' height='260' fill='url(#b)'/></svg>"
+},
+{
+"cara": "fondo",
+"a0": 1.9,
+"a1": 5.1,
+"y0": 0.1,
+"y1": 2.7,
+"p": 22.8,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260'><defs><pattern id='c' width='24' height='16' patternUnits='userSpaceOnUse'><path d='M0 0H24M0 8H24M6 0V8M18 8V16' stroke='#45463e' stroke-width='1' opacity='.45'/></pattern></defs><rect width='320' height='260' fill='#b9b795'/><path d='M0 30Q60 10 100 60L70 150L0 170Z' fill='#93b3b8'/><path d='M250 20Q310 40 320 110L270 170L240 100Z' fill='#8fb0bd'/><path d='M20 180Q60 150 100 200L60 240Z' fill='#a5b98f'/><path d='M260 180Q300 160 310 210L270 235Z' fill='#c4a19c'/><g stroke='#26272d' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'><path d='M110 130L98 215L190 225L200 130Z' fill='#dcdccb'/><path d='M104 200Q60 225 30 190' fill='none'/><path d='M100 195L92 235Q130 252 188 246L194 214Q180 206 172 218Z' fill='#e3dfd3'/><path d='M168 216Q196 204 200 226Q198 248 172 246Z' fill='#c58a92'/><ellipse cx='198' cy='64' rx='52' ry='54' fill='#e2e2d6'/><ellipse cx='202' cy='66' rx='33' ry='37' fill='#83b3ae'/><path d='M106 118Q88 70 128 48Q168 38 178 84Q180 122 146 132Q120 138 106 118Z' fill='#e4e3d6'/><path d='M112 116Q90 150 118 160Q136 158 130 138' fill='#e4e3d6'/><ellipse cx='142' cy='84' rx='9' ry='14' fill='#fff'/><ellipse cx='162' cy='82' rx='8' ry='13' fill='#fff'/><path d='M190 140Q216 150 226 136M190 164Q214 180 226 168' fill='none'/><circle cx='238' cy='132' r='17' fill='#a9656b'/><circle cx='230' cy='168' r='17' fill='#a9656b'/></g><circle cx='144' cy='88' r='4' fill='#222'/><circle cx='162' cy='86' r='4' fill='#222'/><path d='M150 166V194M150 180L164 168M150 180L164 194' stroke='#4f8790' stroke-width='4' fill='none'/><rect width='320' height='260' fill='url(#c)'/></svg>"
+}
+]
+}

@@ -1,0 +1,134 @@
+{
+"ancho": 15.1,
+"fondo": 41.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-2252.67,
+-4659.37
+],
+"derecha": [
+-0.30756,
+-0.95153
+],
+"fondo": [
+-0.95153,
+0.30756
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 14.75,
+"y0": 4.17,
+"y1": 5.42,
+"p": -0.37,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1340 125\"><rect width=\"1340\" height=\"125\" fill=\"#c0202f\"/><rect width=\"6\" height=\"125\" fill=\"#e4dedb\"/><path d=\"M690 125C640 118 628 82 648 48C668 14 710 0 755 0H880C928 6 942 42 922 77C902 111 860 125 815 125Z\" fill=\"#f4f3f0\"/><path d=\"M742 27C700 25 664 47 660 73C657 98 690 105 724 87C700 94 677 91 679 73C682 51 709 34 742 27Z\" fill=\"#b81d2e\"/><path d=\"M676 94C700 112 746 101 764 78C744 95 708 103 676 94Z\" fill=\"#77787b\"/><text x=\"688\" y=\"80\" font-family=\"Verdana, Arial\" font-size=\"47\" font-weight=\"bold\" font-style=\"italic\" fill=\"#b81d2e\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">COVAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 11.3,
+"y0": 5.55,
+"y1": 6.95,
+"p": -0.09,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 555 140\"><rect width=\"555\" height=\"140\" fill=\"#1f82c8\"/><circle cx=\"160\" cy=\"70\" r=\"55\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><circle cx=\"161\" cy=\"36\" r=\"10\" fill=\"#fff\"/><path d=\"M116 50C126 70 140 71 151 53C158 46 169 46 175 53C185 69 197 66 205 49C208 72 193 86 175 84C158 91 137 88 125 77C118 69 115 59 116 50Z\" fill=\"#fff\"/><path d=\"M112 83Q128 99 145 89T177 91T209 82M119 97Q134 110 149 100T179 102T202 96M133 111Q147 119 159 111T187 111\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"240\" y=\"72\" font-family=\"Arial\" font-size=\"44\" font-weight=\"bold\" fill=\"#fff\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Iglesia Red IN</text><text x=\"240\" y=\"109\" font-family=\"Arial\" font-size=\"28\" fill=\"#fff\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Cruzada Cristiana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 5.1,
+"y0": 2.35,
+"y1": 2.8,
+"p": 3.18,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 45\"><rect width=\"165\" height=\"45\" fill=\"#c4202e\"/><path d=\"M10 33L23 11L36 33H28L23 24L18 33Z\" fill=\"#fff\"/><text x=\"45\" y=\"33\" font-family=\"Arial\" font-size=\"31\" font-weight=\"bold\" fill=\"#fff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Eternit</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.98,
+"y0": 2.95,
+"y1": 3.75,
+"p": 0.49,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 238 80\"><rect width=\"238\" height=\"80\" fill=\"#d0703f\"/><circle cx=\"30\" cy=\"40\" r=\"31\" fill=\"#dc8a5f\"/><path d=\"M13 35H37Q47 35 47 47V53H37V46H13ZM22 35V26H32V35M17 21H37V26H17Z\" fill=\"#fff\"/><path d=\"M42 57Q36 66 42 67Q48 66 42 57Z\" fill=\"#fff\"/><g font-family=\"Arial\" font-size=\"19\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"151\" y=\"36\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">REDES E</text><text x=\"151\" y=\"59\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">INFRAESTRUCTURA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.98,
+"y0": 2.1,
+"y1": 2.92,
+"p": 0.49,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 238 82\"><rect width=\"238\" height=\"82\" fill=\"#1f5fae\"/><circle cx=\"32\" cy=\"41\" r=\"28\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M15 40H49Q47 54 37 55V61H27V55Q17 54 15 40ZM29 36V25Q29 20 35 20H42V27H36V36Z\" fill=\"#fff\"/><text x=\"153\" y=\"49\" font-family=\"Arial\" font-size=\"22\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">ACABADOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 10.4,
+"y0": 2.95,
+"y1": 3.75,
+"p": 0.49,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 80\"><rect width=\"210\" height=\"80\" fill=\"#5f3b8c\"/><circle cx=\"27\" cy=\"40\" r=\"25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M13 25H32Q39 26 41 34L32 32V35H26V57H20V35H13Z\" fill=\"#fff\"/><g font-family=\"Arial\" font-size=\"17\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"130\" y=\"36\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">HERRAMIENTAS,</text><text x=\"130\" y=\"58\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">ALAMBRES Y OTROS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 10.4,
+"y0": 2.1,
+"y1": 2.92,
+"p": 0.49,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 82\"><rect width=\"210\" height=\"82\" fill=\"#dfb52f\"/><path d=\"M10 30H36V59Q23 65 10 59Z\" fill=\"#fff\"/><path d=\"M10 30Q23 10 36 30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M17 40H29V52H17Z\" fill=\"#dfb52f\"/><g font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"125\" y=\"27\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">IMPERMEABILIZANTES,</text><text x=\"125\" y=\"47\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">ADHESIVOS Y</text><text x=\"125\" y=\"67\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.75,
+"a1": 12.4,
+"y0": 2.95,
+"y1": 3.75,
+"p": 0.49,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 80\"><rect width=\"165\" height=\"80\" fill=\"#b52b36\"/><path d=\"M7 29H22V37H7ZM24 29H39V37H24ZM7 39H14V47H7ZM16 39H31V47H16ZM33 39H39V47H33ZM7 49H22V57H7ZM24 49H39V57H24Z\" fill=\"#fff\"/><g font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"103\" y=\"37\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">ELEMENTOS DE</text><text x=\"103\" y=\"58\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">CONSTRUCCIÓN</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 14.3,
+"y0": 2.8,
+"y1": 3.7,
+"p": 0.37,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 90\"><rect width=\"95\" height=\"90\" fill=\"#e9e9e6\"/><circle cx=\"47.5\" cy=\"32\" r=\"25\" fill=\"#2a5f98\"/><circle cx=\"48\" cy=\"17\" r=\"4.5\" fill=\"#fff\"/><path d=\"M28 23Q35 33 43 25Q48 20 53 25Q61 32 67 23Q68 36 55 38Q34 43 28 23Z\" fill=\"#fff\"/><path d=\"M27 39Q35 46 43 41T58 42T68 38M33 47Q40 52 47 47T62 47\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><text x=\"47.5\" y=\"71\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#2a5f98\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Iglesia Red IN</text><text x=\"47.5\" y=\"82\" font-family=\"Arial\" font-size=\"8\" fill=\"#2a5f98\" text-anchor=\"middle\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Cruzada Cristiana</text></svg>"
+}
+]
+}

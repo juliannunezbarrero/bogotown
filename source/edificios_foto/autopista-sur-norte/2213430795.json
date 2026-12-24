@@ -1,0 +1,71 @@
+{
+"ancho": 111.3,
+"fondo": 56.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-3438.6,
+-8730.44
+],
+"derecha": [
+0.61145,
+0.79129
+],
+"fondo": [
+0.79129,
+-0.61145
+]
+},
+"logos": [
+{
+"y0": 0.8,
+"y1": 2.85,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 373 205'><rect width='373' height='205' fill='#86b84c'/><path d='M12 12 H190 V84 L150 120 H12Z' fill='#e9ebe2'/><path d='M12 48 L190 30 M60 12 L84 120 M130 12 L112 120 M12 92 L170 78' stroke='#b4bab2' stroke-width='5' fill='none'/><circle cx='100' cy='60' r='7' fill='#d8322c'/><text x='208' y='58' font-family='Brush Script MT' font-style='italic' font-weight='bold' font-size='62' fill='#f4f0c0' stroke='#5c8a2c' stroke-width='1' textLength='145' lengthAdjust='spacingAndGlyphs'>Fruit</text><rect x='212' y='70' width='136' height='22' rx='6' fill='#f08a24'/><rect x='224' y='79' width='112' height='4' fill='#fff'/><rect x='206' y='104' width='148' height='5' fill='#f4f0c0'/><rect x='206' y='116' width='148' height='5' fill='#f4f0c0'/><rect x='206' y='128' width='110' height='5' fill='#f4f0c0'/><rect y='148' width='373' height='57' fill='#d2342e'/><rect x='10' y='112' width='84' height='84' fill='#fff'/><g fill='#222'><path d='M16 118h24v24h-24zM64 118h24v24h-24zM16 166h24v24h-24z'/><path d='M46 120h6v12h-6zM54 134h6v10h-6zM18 148h12v6h-12zM36 150h10v10h-10zM52 152h14v6h-14zM72 148h14v8h-14zM46 168h8v20h-8zM60 164h10v10h-10zM76 166h10v8h-10zM62 180h22v8h-22z'/></g><path d='M21 123h14v14h-14zM69 123h14v14h-14zM21 171h14v14h-14z' fill='#fff'/><path d='M24 126h8v8h-8zM72 126h8v8h-8zM24 174h8v8h-8z' fill='#222'/><g fill='#fff'><rect x='110' y='160' width='248' height='7'/><rect x='110' y='174' width='248' height='7'/><rect x='160' y='188' width='148' height='7'/></g></svg>",
+"perfil": [
+[
+1.0049,
+3.6417
+],
+[
+4.7051,
+2.5183
+]
+]
+},
+{
+"y0": 2.85,
+"y1": 3.35,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'><rect width='200' height='50' fill='#c9ccd0'/><rect width='108' height='50' fill='#29477f'/><path d='M54 7 L68 22 H40Z' fill='#f2f2f2'/><path d='M40 25 H68 L62 34 H46Z' fill='#d8453a'/><rect x='30' y='39' width='48' height='4' fill='#f2f2f2'/><path d='M154 6 L173 25 L154 44 L135 25Z' fill='#34383f'/><path d='M154 16 L163 25 L154 34 L145 25Z' fill='#f2f2f2'/></svg>",
+"perfil": [
+[
+5.008,
+2.4246
+],
+[
+5.256,
+2.4212
+],
+[
+6.992,
+1.8843
+]
+]
+},
+{
+"cara": "der",
+"a0": 2.35,
+"a1": 4.45,
+"y0": 3.15,
+"y1": 3.85,
+"p": 10.21,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 70'><rect width='210' height='70' fill='#2c2a2c'/><path d='M14 36 L28 20 L42 36 L28 52Z' fill='#d2342e'/><path d='M21 41 L28 28 L35 41' fill='none' stroke='#fff' stroke-width='4'/><text x='52' y='47' font-family='Arial' font-weight='bold' font-style='italic' font-size='38' fill='#f2f2f2' textLength='144' lengthAdjust='spacingAndGlyphs'>Agaval</text></svg>"
+}
+]
+}

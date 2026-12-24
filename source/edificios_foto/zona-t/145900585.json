@@ -1,0 +1,74 @@
+{
+"ancho": 15.2,
+"fondo": 24.3,
+"pisos": 2,
+"marco": {
+"origen": [
+61.12,
+1163.52
+],
+"derecha": [
+-0.99943,
+-0.03388
+],
+"fondo": [
+-0.03388,
+0.99943
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 9.6,
+"y0": 3.36,
+"y1": 4.2,
+"p": 0.45,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 84\"><rect width=\"430\" height=\"84\" fill=\"#dfe3e8\"/><rect x=\"1.5\" y=\"1.5\" width=\"427\" height=\"81\" fill=\"none\" stroke=\"#c3c8cf\" stroke-width=\"3\"/><rect x=\"30\" y=\"22\" width=\"90\" height=\"42\" fill=\"#a8359a\"/><text x=\"37\" y=\"56\" font-family=\"Georgia, serif\" font-size=\"36\" fill=\"#2b2360\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PHS</text><text x=\"136\" y=\"57\" font-family=\"Georgia, serif\" font-style=\"italic\" font-size=\"49\" fill=\"#2c3f7c\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">Pharmaskin</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 12.6,
+"y0": 2.6,
+"y1": 3.3,
+"p": 1.07,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 70\"><rect width=\"440\" height=\"70\" fill=\"#25262a\"/><text x=\"65\" y=\"27\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"24\" fill=\"#e8632a\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">INTER</text><text x=\"62\" y=\"60\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#ffffff\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\">RAPIDISIMO</text><circle cx=\"406\" cy=\"15\" r=\"6\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M400 25L392 41\" stroke-width=\"9\"/><path d=\"M400 26L410 34L420 29M397 25L384 26L379 34\" stroke-width=\"4.5\"/><path d=\"M393 42L406 47L401 61M391 42L385 53L373 54\" stroke-width=\"5.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.65,
+"a1": 14.5,
+"y0": 2.6,
+"y1": 3.3,
+"p": 1.07,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 70\"><rect width=\"185\" height=\"70\" fill=\"#d9dbd3\"/><text x=\"10\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#222222\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text><text x=\"20\" y=\"61\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#222222\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">INTERNET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 5.2,
+"y0": 2.67,
+"y1": 2.97,
+"p": -0.33,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 30\"><rect width=\"490\" height=\"30\" fill=\"#b3262b\"/><g fill=\"#ffffff\"><text x=\"8\" y=\"21\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"25\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text><text x=\"108\" y=\"21\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE CAFETERIA EL LAGO</text><text x=\"396\" y=\"21\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"25\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M16 25C32 20 44 29 62 24\"/><path d=\"M404 25C420 20 432 29 450 24\"/></g></svg>"
+}
+]
+}

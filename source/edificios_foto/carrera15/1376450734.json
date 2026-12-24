@@ -1,0 +1,103 @@
+{
+"ancho": 74.0,
+"fondo": 29.2,
+"pisos": 8,
+"marco": {
+"origen": [
+109.8,
+302.44
+],
+"derecha": [
+0.00671,
+0.99998
+],
+"fondo": [
+0.99998,
+-0.00671
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 8.0,
+"y0": 3.55,
+"y1": 4.15,
+"p": 1.41,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 60\"><rect width=\"400\" height=\"60\" fill=\"#172a50\"/><text x=\"12\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Banco de Bogotá</text><path d=\"M336 10H362Q382 10 382 21Q382 30 368 30H354Q362 27 362 22Q362 17 352 17Q342 17 336 10Z\" fill=\"#f2b632\"/><path d=\"M382 50H356Q336 50 336 39Q336 30 350 30H364Q356 33 356 38Q356 43 366 43Q376 43 382 50Z\" fill=\"#d5313a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 18.0,
+"y0": 3.55,
+"y1": 4.15,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 60\"><rect width=\"400\" height=\"60\" fill=\"#172a50\"/><text x=\"12\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Banco de Bogotá</text><path d=\"M336 10H362Q382 10 382 21Q382 30 368 30H354Q362 27 362 22Q362 17 352 17Q342 17 336 10Z\" fill=\"#f2b632\"/><path d=\"M382 50H356Q336 50 336 39Q336 30 350 30H364Q356 33 356 38Q356 43 366 43Q376 43 382 50Z\" fill=\"#d5313a\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 9.0,
+"a1": 16.0,
+"y0": 3.1,
+"y1": 3.75,
+"p": 1.44,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 65\"><rect width=\"700\" height=\"65\" fill=\"#172a50\"/><text x=\"155\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">Banco de Bogotá</text><g transform=\"translate(155 2)\"><path d=\"M336 10H362Q382 10 382 21Q382 30 368 30H354Q362 27 362 22Q362 17 352 17Q342 17 336 10Z\" fill=\"#f2b632\"/><path d=\"M382 50H356Q336 50 336 39Q336 30 350 30H364Q356 33 356 38Q356 43 366 43Q376 43 382 50Z\" fill=\"#d5313a\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.2,
+"a1": 29.8,
+"y0": 5.05,
+"y1": 5.7,
+"p": -0.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 65\"><rect width=\"560\" height=\"65\" fill=\"#c9cbcc\"/><g fill=\"#4a4d50\"><rect x=\"110\" y=\"24\" width=\"28\" height=\"4\"/><rect x=\"110\" y=\"36\" width=\"28\" height=\"4\"/><rect x=\"422\" y=\"24\" width=\"28\" height=\"4\"/><rect x=\"422\" y=\"36\" width=\"28\" height=\"4\"/></g><text x=\"150\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#3a3d40\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">TORRE ZIMMA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 39.8,
+"a1": 43.4,
+"y0": 3.62,
+"y1": 4.13,
+"p": 0.0,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 51\"><rect width=\"360\" height=\"51\" fill=\"#1f2124\"/><text x=\"10\" y=\"37\" font-family=\"Verdana\" font-size=\"36\" fill=\"#f2f2f2\" stroke=\"#f2f2f2\" stroke-width=\"0.8\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">Implante Capilar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 54.8,
+"a1": 59.2,
+"y0": 3.65,
+"y1": 4.15,
+"p": -0.14,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 50\"><rect width=\"440\" height=\"50\" fill=\"#1d4a80\"/><circle cx=\"105\" cy=\"25\" r=\"16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><path d=\"M96 34V19L105 28L114 19V34\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><text x=\"132\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Mundo Mujer</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 65.2,
+"a1": 66.2,
+"y0": 3.72,
+"y1": 4.12,
+"p": -0.14,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 40\"><rect width=\"100\" height=\"40\" fill=\"#2a62ad\"/><text x=\"20\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">VIP</text></svg>"
+}
+]
+}

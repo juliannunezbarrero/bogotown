@@ -1,0 +1,79 @@
+{
+"ancho": 13.5,
+"fondo": 31.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-148.78,
+-2381.21
+],
+"derecha": [
+0.99923,
+-0.03931
+],
+"fondo": [
+-0.03931,
+-0.99923
+]
+},
+"logos": [
+{
+"y0": 7.15,
+"y1": 8.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 100\"><rect width=\"170\" height=\"100\" fill=\"#17191c\"/><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"><path d=\"M7 71L37 22L35 69\"/><path d=\"M14 54L41 48\" stroke-width=\"6\"/><path d=\"M66 29C57 24 47 40 46 52C45 66 53 66 62 57\"/><path d=\"M62 24L101 15\"/><path d=\"M82 20L73 64\"/><path d=\"M96 33L90 60\"/><path d=\"M97 27L100 21\" stroke-width=\"6\"/><path d=\"M119 20C108 20 102 38 103 49C104 61 116 57 121 43C126 29 126 20 116 21\"/><path d=\"M128 58L137 15L146 52L158 8\"/></g><g fill=\"none\" stroke=\"#17191c\" stroke-width=\"0.8\"><path d=\"M11 67L34 29M66 25L98 17M80 27L75 59M131 53L137 24M148 48L156 16\"/></g><text x=\"88\" y=\"87\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"30\" fill=\"#f4f4f2\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-4 88 87)\">Black</text></svg>",
+"perfil": [
+[
+9.9568,
+1.0563
+],
+[
+11.4023,
+2.0355
+],
+[
+11.6432,
+2.1262
+]
+]
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 7.9,
+"y0": 5.25,
+"y1": 6.29,
+"p": -0.77,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 104\"><rect width=\"280\" height=\"104\" fill=\"#17191c\"/><g fill=\"#f1f1ef\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"33\" text-anchor=\"middle\"><text x=\"140\" y=\"31\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">ENTRENAMIENTO</text><text x=\"140\" y=\"64\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">RÁPIDO, DIFERENTE</text><text x=\"140\" y=\"97\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">EFECTIVO Y FÁCIL</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 8.2,
+"y0": 0.95,
+"y1": 3.85,
+"p": 0.42,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 290\"><rect width=\"320\" height=\"290\" fill=\"#17191c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#f1f1ef\"><text x=\"14\" y=\"49\" font-size=\"58\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">WE'RE NOT</text><text x=\"6\" y=\"122\" font-family=\"Impact, Arial Black, sans-serif\" font-weight=\"normal\" font-size=\"78\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">A F*CKING</text></g><text x=\"10\" y=\"282\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"184\" fill=\"#17191c\" stroke=\"#e4e4e2\" stroke-width=\"5\" stroke-linejoin=\"round\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">GYM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 3.35,
+"y0": 2.15,
+"y1": 3.75,
+"p": 0.42,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><rect width=\"160\" height=\"160\" fill=\"#f1f1ef\"/><g stroke=\"#17191c\" stroke-width=\"5\" fill=\"none\"><path d=\"M55 12.5H105M55 27.5H105M55 42.5H105M10 62.5H150M10 82.5H150M10 97.5H150M55 117.5H150M55 132.5H150M55 147.5H150\" stroke-dasharray=\"10 5 5 10 15 5 5 5\"/><path d=\"M60 17.5H105M55 32.5H105M10 57.5H150M10 72.5H150M10 92.5H150M60 112.5H150M55 127.5H150M60 142.5H150\" stroke-dasharray=\"5 10 10 5 5 5 20 10\"/><path d=\"M55 22.5H105M60 37.5H105M55 47.5H105M10 67.5H150M10 77.5H150M10 87.5H150M10 102.5H150M55 122.5H150M55 137.5H150\" stroke-dasharray=\"15 10 5 5 5 15\"/><path d=\"M12.5 12.5H42.5V42.5H12.5ZM117.5 12.5H147.5V42.5H117.5ZM12.5 117.5H42.5V147.5H12.5Z\"/></g><path d=\"M20 20H35V35H20ZM125 20H140V35H125ZM20 125H35V140H20Z\" fill=\"#17191c\"/><rect x=\"52\" y=\"64\" width=\"56\" height=\"32\" fill=\"#f1f1ef\"/><text x=\"56\" y=\"82\" font-family=\"Impact, sans-serif\" font-style=\"italic\" font-size=\"18\" fill=\"#17191c\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">ACTiON</text><text x=\"80\" y=\"93\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"12\" fill=\"#17191c\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">Black</text></svg>"
+}
+]
+}

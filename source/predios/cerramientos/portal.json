@@ -1,0 +1,46 @@
+{
+ "predio": "portal",
+ "fuente": "Lotes 002589067xxx de Catastro y fotos de calle de la Caracas, may-2025",
+ "dentro": [530,17060],
+ "tramos": [
+  {
+   "tipo": "lamina-obra",
+   "puntos": [
+    [674.2,16994.2],
+    [609.6,16927.9],
+    [586.7,16916.7],
+    [553.3,16918.3],
+    [520,16914.6],
+    [487.5,16899.2],
+    [354.2,17034.2],
+    [354,17039],
+    [380,17084],
+    [407,17122],
+    [450,17183],
+    [466,17199]
+   ],
+   "concertina": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [466,17199],
+    [492,17218],
+    [508,17240],
+    [520,17277],
+    [525,17318]
+   ],
+   "concertina": true,
+   "maleza": true,
+   "nota": "arboleda: sin foto de este costado"
+  }
+ ],
+ "porterias": [
+  {
+   "x": 372,
+   "z": 17017,
+   "ancho": 8,
+   "tipo": "porton"
+  }
+ ]
+}

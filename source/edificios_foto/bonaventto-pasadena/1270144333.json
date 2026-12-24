@@ -1,0 +1,57 @@
+{
+"ancho": 8.9,
+"fondo": 23.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1230.3,
+-1229.2
+],
+"derecha": [
+-0.31287,
+-0.94979
+],
+"fondo": [
+-0.94979,
+0.31287
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.28,
+"a1": 5.12,
+"y0": 2.24,
+"y1": 2.44,
+"p": -1.44,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 20\"><rect width=\"84\" height=\"20\" fill=\"#2f6b58\"/><rect x=\"1\" y=\"1\" width=\"82\" height=\"18\" fill=\"none\" stroke=\"#dfe9e4\" stroke-width=\"0.6\"/><text x=\"42\" y=\"14.4\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12.5\" fill=\"#ffffff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CAMPOBELLO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.28,
+"a1": 6.12,
+"y0": 2.24,
+"y1": 2.44,
+"p": -1.44,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 20\"><rect width=\"84\" height=\"20\" fill=\"#2f6b58\"/><rect x=\"1\" y=\"1\" width=\"82\" height=\"18\" fill=\"none\" stroke=\"#dfe9e4\" stroke-width=\"0.6\"/><text x=\"42\" y=\"13.8\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"10.5\" fill=\"#ffffff\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">CRA 45A No 106A - 13</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.27,
+"a1": 5.58,
+"y0": 2.65,
+"y1": 2.83,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 31 18\"><rect width=\"31\" height=\"18\" fill=\"#3b6657\"/><rect x=\"0.8\" y=\"0.8\" width=\"29.4\" height=\"16.4\" fill=\"none\" stroke=\"#dfe9e4\" stroke-width=\"0.5\"/><text x=\"15.5\" y=\"11.8\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">106A-13</text></svg>"
+}
+]
+}

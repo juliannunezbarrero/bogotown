@@ -1,0 +1,48 @@
+{
+"ancho": 13.4,
+"fondo": 22.3,
+"pisos": 4,
+"marco": {
+"origen": [
+108.64,
+1684.2
+],
+"derecha": [
+-0.01818,
+0.99983
+],
+"fondo": [
+0.99983,
+0.01818
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 9.05,
+"y0": 2.8,
+"y1": 3.68,
+"p": -0.31,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 88\"><rect width=\"315\" height=\"88\" fill=\"#1d2b22\"/><path d=\"M70 17Q107 3 144 17\" fill=\"none\" stroke=\"#d8c94a\" stroke-width=\"2.5\"/><text x=\"107\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#d8c94a\" text-anchor=\"middle\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><text x=\"107\" y=\"48\" font-family=\"Impact, Arial Black\" font-size=\"27\" fill=\"#f1ecc6\" text-anchor=\"middle\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">PARRILLA MIXTA</text><path d=\"M24 54H76M138 54H190\" stroke=\"#d8c94a\" stroke-width=\"2\"/><path d=\"M36 60H76M138 60H178\" stroke=\"#d8c94a\" stroke-width=\"1.5\"/><text x=\"107\" y=\"69\" font-family=\"Impact, Arial Black\" font-size=\"20\" fill=\"#d8c94a\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">LA 15</text><path d=\"M76 74Q107 88 138 74\" fill=\"none\" stroke=\"#d8c94a\" stroke-width=\"2.5\"/><circle cx=\"224\" cy=\"38\" r=\"17\" fill=\"#a9c83c\"/><path d=\"M214 34H231V41Q231 48 222.500 48Q214 48 214 41Z\" fill=\"#f1ecc6\"/><path d=\"M231 36Q238 36 236 41Q234 44 230 43\" fill=\"none\" stroke=\"#f1ecc6\" stroke-width=\"2\"/><path d=\"M219 31Q216 28 219 25M226 31Q223 28 226 25\" fill=\"none\" stroke=\"#f1ecc6\" stroke-width=\"1.500\"/><text x=\"247\" y=\"50\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"36\" fill=\"#a9c83c\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Café</text><path d=\"M212 68H300\" stroke=\"#e9e3b4\" stroke-width=\"3\" stroke-dasharray=\"9 3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.1,
+"y0": 2.92,
+"y1": 3.62,
+"p": -0.23,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 70\"><rect width=\"280\" height=\"70\" fill=\"#27306b\"/><rect x=\"103\" y=\"0\" width=\"66\" height=\"58\" fill=\"#f2f3f8\"/><circle cx=\"136\" cy=\"29\" r=\"20\" fill=\"none\" stroke=\"#27306b\" stroke-width=\"3\"/><path d=\"M136 15V42M124 20H148M128 43H144M124 20L118 33H130ZM148 20L142 33H154Z\" fill=\"none\" stroke=\"#27306b\" stroke-width=\"2\"/><text x=\"8\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#f2f3f8\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">ASESORÍAS</text><path d=\"M8 26H88M8 34H94M8 42H80M8 50H90\" stroke=\"#f2f3f8\" stroke-width=\"3.500\" stroke-dasharray=\"15 3 9 3\"/><text x=\"178\" y=\"17\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#f2f3f8\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">TRÁMITES</text><path d=\"M178 26H266M178 34H258M178 42H270M178 50H250\" stroke=\"#f2f3f8\" stroke-width=\"3.500\" stroke-dasharray=\"12 3 18 3\"/><path d=\"M8 63H272\" stroke=\"#f2f3f8\" stroke-width=\"5\" stroke-dasharray=\"20 4 11 4\"/></svg>"
+}
+]
+}

@@ -1,0 +1,161 @@
+{
+ "predio": "Colegio Anglo Colombiano",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 19 y Calle 153: fotos de calle de ene-2025 y foto esférica de dic-2025.",
+ "dentro": [
+  -1784.1,
+  -6254.6
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2092.7,
+     -6221.7
+    ],
+    [
+     -2064.1,
+     -6099.9
+    ]
+   ],
+   "nombre": "Avenida 19",
+   "color": "#26282a",
+   "colorPoste": "#26282a",
+   "alto": 2.1,
+   "seto": {
+    "alto": 2.3,
+    "fondo": 1.1
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2092.7,
+     -6221.7
+    ],
+    [
+     -2023.6,
+     -6239.1
+    ],
+    [
+     -2011.5,
+     -6257.7
+    ],
+    [
+     -2013.4,
+     -6298.1
+    ]
+   ],
+   "nombre": "costado de la esquina",
+   "color": "#26282a",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "polisombra",
+   "puntos": [
+    [
+     -2013.4,
+     -6298.1
+    ],
+    [
+     -1925.0,
+     -6298.4
+    ],
+    [
+     -1846.9,
+     -6301.5
+    ],
+    [
+     -1803.0,
+     -6303.2
+    ],
+    [
+     -1682.8,
+     -6306.4
+    ],
+    [
+     -1672.3,
+     -6304.0
+    ],
+    [
+     -1658.3,
+     -6287.3
+    ],
+    [
+     -1645.2,
+     -6277.8
+    ],
+    [
+     -1631.7,
+     -6275.5
+    ],
+    [
+     -1587.2,
+     -6280.6
+    ]
+   ],
+   "nombre": "Calle 153",
+   "color": "#1f4a3e",
+   "colorPoste": "#26282a",
+   "alto": 2.3
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1587.2,
+     -6280.6
+    ],
+    [
+     -1569.7,
+     -6159.7
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1569.7,
+     -6159.7
+    ],
+    [
+     -1725.7,
+     -6114.9
+    ],
+    [
+     -1744.6,
+     -6189.9
+    ],
+    [
+     -1895.2,
+     -6147.5
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#8f9694",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2071.5,
+   "z": -6131.7,
+   "ancho": 8,
+   "colorPilar": "#4a4b4c",
+   "color": "#26282a",
+   "relleno": "barrotes",
+   "hojas": "batientes"
+  },
+  {
+   "x": -1727.5,
+   "z": -6122.1,
+   "ancho": 6,
+   "color": "#26282a"
+  }
+ ]
+}

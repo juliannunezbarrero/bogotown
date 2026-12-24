@@ -1,0 +1,46 @@
+{
+"ancho": 10.0,
+"fondo": 31.5,
+"pisos": 3,
+"marco": {
+"origen": [
+186.05,
+1341.4
+],
+"derecha": [
+0.04454,
+-0.99901
+],
+"fondo": [
+-0.99901,
+-0.04454
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 9.25,
+"y0": 3.09,
+"y1": 3.95,
+"p": -0.18,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 625 86\"><rect width=\"625\" height=\"86\" fill=\"#e9ebee\"/><path d=\"M5 5H36V46H5Z\" fill=\"#2f9e6e\"/><path d=\"M5 46H36V81H5Z\" fill=\"#5fae3c\"/><path d=\"M36 5H78V48H36Z\" fill=\"#ee7a2b\"/><path d=\"M78 5H128V50H78Z\" fill=\"#d8433a\"/><path d=\"M36 48H78V81H36Z\" fill=\"#2a62b8\"/><path d=\"M78 50H128V81H78Z\" fill=\"#e9a52c\"/><path d=\"M14 81V58Q14 42 28 42Q42 42 42 58V81Z\" fill=\"#2450b0\"/><path d=\"M62 20V50Q62 70 84 70Q106 70 106 50V20H93V49Q93 57 84 57Q75 57 75 49V20Z\" fill=\"#e9ebee\"/><text x=\"150\" y=\"43\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#24479f\" textLength=\"462\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO CLIENTES</text><path d=\"M154 55H625V81H154Q142 81 142 68Q142 55 154 55Z\" fill=\"#2450b0\"/><text x=\"348\" y=\"74\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">www.ortopedicosfuturo.com</text></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.78,
+"a1": -0.05,
+"y0": 3.4,
+"y1": 3.9,
+"p": 9.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 73 50\"><rect width=\"73\" height=\"50\" fill=\"#1c2f63\"/><ellipse cx=\"36.5\" cy=\"25\" rx=\"33\" ry=\"22\" fill=\"#24479f\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"36.5\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#ffffff\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">P</text></svg>"
+}
+]
+}

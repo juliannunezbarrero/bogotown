@@ -1,0 +1,55 @@
+{
+"ancho": 9.1,
+"fondo": 24.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-1043.15,
+-870.91
+],
+"derecha": [
+-0.31131,
+-0.95031
+],
+"fondo": [
+-0.95031,
+0.31131
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 7.25,
+"y0": 7.12,
+"y1": 7.68,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 56\"><text x=\"5\" y=\"45\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"46\" fill=\"#d8d8d6\" textLength=\"540\" lengthAdjust=\"spacingAndGlyphs\">PISOS EN MADERA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 8.75,
+"y0": 10.5,
+"y1": 11.2,
+"p": 1.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 70\"><path d=\"M5 58L24 12H35L16 58Z\" fill=\"#d9705c\"/><path d=\"M26 12H38L57 58H44Z\" fill=\"#f1efed\"/><text x=\"60\" y=\"58\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"60\" fill=\"#f1efed\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">lbornoz</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.0,
+"a1": 4.0,
+"y0": 9.1,
+"y1": 11.3,
+"p": 9.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 220\"><path d=\"M4 212L68 8H116L52 212Z\" fill=\"#f3f1ee\"/><path d=\"M116 8L196 212H146L92 74Z\" fill=\"#f3f1ee\"/><path d=\"M114 20L186 212H150L97 72Z\" fill=\"#b8714f\"/></svg>"
+}
+]
+}

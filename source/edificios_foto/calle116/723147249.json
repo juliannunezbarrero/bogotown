@@ -1,0 +1,59 @@
+{
+"ancho": 21.1,
+"fondo": 31.8,
+"pisos": 5,
+"marco": {
+"origen": [
+-1743.35,
+-1971.65
+],
+"derecha": [
+0.94868,
+-0.31623
+],
+"fondo": [
+-0.31623,
+-0.94868
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 16.2,
+"a1": 19.9,
+"y0": 2.95,
+"y1": 3.52,
+"p": 2.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 57\"><rect width=\"370\" height=\"57\" fill=\"#b9b2a6\"/><rect width=\"50\" height=\"57\" fill=\"#2a2426\"/><ellipse cx=\"25\" cy=\"27\" rx=\"23\" ry=\"20\" fill=\"#d92b27\"/><text x=\"25\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"14\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><circle cx=\"78\" cy=\"28.5\" r=\"24\" fill=\"#1b1b1d\"/><circle cx=\"78\" cy=\"28.5\" r=\"20.5\" fill=\"none\" stroke=\"#e9e4da\" stroke-width=\"1.5\"/><path d=\"M66 17h4l3 10h15l3-8H71\" fill=\"none\" stroke=\"#e9e4da\" stroke-width=\"1.8\"/><circle cx=\"75\" cy=\"30\" r=\"1.8\" fill=\"#e9e4da\"/><circle cx=\"86\" cy=\"30\" r=\"1.8\" fill=\"#e9e4da\"/><text x=\"78\" y=\"40\" font-family=\"Arial\" font-weight=\"700\" font-size=\"7\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">ChiquiTienda</text><text x=\"107\" y=\"31\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#1b1b1d\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">ChiquiTienda</text><text x=\"196\" y=\"50\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#1b1b1d\" text-anchor=\"middle\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Mini Market</text><circle cx=\"298\" cy=\"15\" r=\"4.5\" fill=\"#1b1b1d\"/><circle cx=\"298\" cy=\"39\" r=\"4.5\" fill=\"#1b1b1d\"/><g fill=\"#3a3734\"><rect x=\"308\" y=\"9\" width=\"50\" height=\"4\"/><rect x=\"308\" y=\"19\" width=\"50\" height=\"4\"/><rect x=\"308\" y=\"32\" width=\"54\" height=\"4\"/><rect x=\"308\" y=\"42\" width=\"54\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.2,
+"a1": 18.0,
+"y0": 1.1,
+"y1": 2.88,
+"p": 2.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 178\"><rect width=\"180\" height=\"178\" fill=\"#1c559f\"/><path d=\"M0 125Q70 100 180 138V178H0Z\" fill=\"#2f7cc9\"/><circle cx=\"35\" cy=\"62\" r=\"33\" fill=\"#ffffff\"/><circle cx=\"35\" cy=\"62\" r=\"30\" fill=\"#17181c\"/><path d=\"M18 42h6l5 16h20l5-12H26\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><circle cx=\"32\" cy=\"62\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"46\" cy=\"62\" r=\"2.5\" fill=\"#ffffff\"/><text x=\"35\" y=\"76\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">ChiquiTienda</text><g font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"20\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"124\" y=\"26\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Los mejores</text><text x=\"124\" y=\"51\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">productos</text><text x=\"124\" y=\"76\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Directo</text><text x=\"124\" y=\"101\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">a tu Hogar</text></g><g><rect x=\"12\" y=\"128\" width=\"16\" height=\"44\" rx=\"4\" fill=\"#e8b52c\"/><rect x=\"32\" y=\"136\" width=\"22\" height=\"36\" fill=\"#d8392f\"/><rect x=\"58\" y=\"130\" width=\"18\" height=\"42\" rx=\"3\" fill=\"#f1efe8\"/><rect x=\"80\" y=\"140\" width=\"24\" height=\"32\" fill=\"#4f9a46\"/><rect x=\"108\" y=\"134\" width=\"16\" height=\"38\" rx=\"4\" fill=\"#e07a2b\"/><rect x=\"128\" y=\"142\" width=\"26\" height=\"30\" fill=\"#f1efe8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.06,
+"a1": 19.9,
+"y0": 1.1,
+"y1": 2.88,
+"p": 2.04,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 184 178\"><rect width=\"184\" height=\"178\" fill=\"#2360b5\"/><path d=\"M0 0H184V60Q90 20 0 90Z\" fill=\"#2f74cc\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#ff5a3c\" stroke=\"#7c1c1c\" stroke-width=\"1.2\" text-anchor=\"middle\"><text x=\"72\" y=\"42\" font-size=\"27\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"72\" y=\"70\" font-size=\"25\">A</text><text x=\"72\" y=\"99\" font-size=\"27\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIO</text></g><path d=\"M143 62h34l-5 58h-24Z\" fill=\"#d9a066\"/><circle cx=\"150\" cy=\"57\" r=\"9\" fill=\"#d8392f\"/><circle cx=\"168\" cy=\"54\" r=\"10\" fill=\"#5aa845\"/><path d=\"M156 60l4-30h6l2 30Z\" fill=\"#f0c23a\"/><text x=\"76\" y=\"141\" font-family=\"Arial\" font-weight=\"700\" font-size=\"25\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">314 295 8180</text></svg>"
+}
+]
+}

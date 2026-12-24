@@ -1,0 +1,81 @@
+{
+"ancho": 17.9,
+"fondo": 44.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-1135.1,
+-2986.7
+],
+"derecha": [
+0.96508,
+-0.26195
+],
+"fondo": [
+-0.26195,
+-0.96508
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 4.2,
+"y0": 8.6,
+"y1": 9.3,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 70\"><rect width=\"310\" height=\"70\" fill=\"#bfc2c4\"/><rect x=\"1\" y=\"1\" width=\"308\" height=\"68\" fill=\"none\" stroke=\"#a3a7aa\" stroke-width=\"2\"/><path transform=\"translate(17 10) scale(.52 .5)\" d=\"M50 0L100 35H72L50 20L40 27L100 67L50 100L0 65H28L50 80L60 73L0 33Z\" fill=\"#d8343a\"/><text x=\"77\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#26479b\" stroke=\"#26479b\" stroke-width=\"1\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 9.25,
+"y0": 8.4,
+"y1": 9.6,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 120\"><rect width=\"495\" height=\"120\" fill=\"#74777a\"/><path d=\"M0 40H495M0 80H495M165 0V120M330 0V120\" stroke=\"#696c6f\" stroke-width=\"1\"/><clipPath id=\"c\"><ellipse cx=\"68\" cy=\"57\" rx=\"21\" ry=\"26\"/></clipPath><g fill=\"none\" stroke=\"#f0f1f2\"><ellipse cx=\"68\" cy=\"57\" rx=\"23\" ry=\"28\" stroke-width=\"4\"/><path clip-path=\"url(#c)\" d=\"M42 65L68 42L94 65M42 84L68 61L94 84\" stroke-width=\"8\"/></g><text x=\"108\" y=\"69\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#f0f1f2\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">CITROËN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 14.85,
+"y0": 8.5,
+"y1": 9.4,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 515 90\"><path d=\"M16 9Q38 5 60 9Q72 11 72 24Q71 50 65 70Q62 80 52 81Q38 83 24 81Q14 80 11 70Q5 50 4 24Q4 11 16 9Z\" fill=\"#f4f5f6\" stroke=\"#777c80\" stroke-width=\"3\"/><path d=\"M18 15Q38 11 58 15Q66 17 66 26Q65 49 60 67Q58 74 51 75Q38 77 25 75Q18 74 16 67Q11 49 10 26Q10 17 18 15Z\" fill=\"#dfe2e4\" stroke=\"#8b9094\" stroke-width=\"1.5\"/><path d=\"M14 16L25 14Q26 34 29 42Q31 45 38 45Q45 45 47 42Q50 34 51 14L62 16Q60 46 54 75L43 76Q42 62 40 58Q38 56 36 58Q34 62 33 76L22 75Q16 46 14 16Z\" fill=\"#fafafa\" stroke=\"#777c80\" stroke-width=\"2\"/><text x=\"107\" y=\"75\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"84\" fill=\"#b3262b\" stroke=\"#b3262b\" stroke-width=\"4\" textLength=\"404\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.7,
+"a1": 15.35,
+"y0": 4.05,
+"y1": 4.48,
+"p": 0.06,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 43\"><rect width=\"165\" height=\"43\" fill=\"#e8e9ea\"/><text x=\"8\" y=\"32\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#b3262b\" stroke=\"#b3262b\" stroke-width=\"1.4\" textLength=\"149\" lengthAdjust=\"spacingAndGlyphs\">HONDA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.45,
+"a1": 9.55,
+"y0": 16.45,
+"y1": 19.85,
+"p": 17.32,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 910 340\"><rect width=\"910\" height=\"340\" fill=\"#58ace0\"/><rect width=\"240\" height=\"340\" fill=\"#2f81bd\"/><path d=\"M0 0H70L95 130L60 290H0Z\" fill=\"#26323d\"/><path d=\"M130 0H240V290H165L120 150Z\" fill=\"#4d5057\"/><path d=\"M70 180L170 160L200 290H50Z\" fill=\"#3d9bd8\"/><rect x=\"240\" width=\"70\" height=\"290\" fill=\"#c9ced3\"/><g font-family=\"Arial, sans-serif\" fill=\"#18222e\"><text x=\"345\" y=\"82\" font-weight=\"bold\" font-size=\"66\" textLength=\"365\">DERECHO</text><text x=\"345\" y=\"153\" font-weight=\"bold\" font-size=\"66\" textLength=\"365\" lengthAdjust=\"spacingAndGlyphs\">SOCIETARIO</text><text x=\"345\" y=\"209\" font-size=\"52\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">LA SAS</text><text x=\"345\" y=\"260\" font-size=\"34\" textLength=\"365\">FRANCISCO</text></g><rect x=\"745\" y=\"25\" width=\"140\" height=\"240\" fill=\"#22262b\"/><circle cx=\"815\" cy=\"105\" r=\"35\" fill=\"#a69d97\"/><path d=\"M755 265Q760 165 815 155Q870 165 877 265Z\" fill=\"#555b63\"/><path d=\"M803 154L815 200L827 154Z\" fill=\"#e4e6e8\"/><rect y=\"290\" width=\"910\" height=\"50\" fill=\"#1c242c\"/><circle cx=\"535\" cy=\"315\" r=\"17\" fill=\"#d9593a\"/></svg>"
+}
+]
+}

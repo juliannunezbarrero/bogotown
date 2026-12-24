@@ -1,0 +1,33 @@
+{
+"ancho": 42.7,
+"fondo": 39.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-176.04,
+-2575.1
+],
+"derecha": [
+-0.37139,
+-0.92848
+],
+"fondo": [
+-0.92848,
+0.37139
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 30.95,
+"a1": 33.65,
+"y0": 4.36,
+"y1": 4.86,
+"p": 5.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 50\"><rect width=\"270\" height=\"50\" fill=\"#d6c8a5\"/><path d=\"M0 1.5H270M0 48.5H270\" stroke=\"#b9a980\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#5a3a22\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\"><text x=\"14\" y=\"37\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">SANTA</text><text x=\"136\" y=\"37\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">BEATRIZ</text></g><path d=\"M124 7V25M118.500 12.500H129.500\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\"/></svg>"
+}
+]
+}

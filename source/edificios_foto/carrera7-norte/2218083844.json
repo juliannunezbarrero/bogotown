@@ -1,0 +1,36 @@
+{
+"ancho": 5.9,
+"fondo": 15.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-313.8,
+-8033.71
+],
+"derecha": [
+0.25449,
+0.96707
+],
+"fondo": [
+0.96707,
+-0.25449
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.5,
+"y0": 2.78,
+"y1": 3.68,
+"p": 2.72,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 90\"><rect width=\"540\" height=\"90\" fill=\"#d2492f\"/><path d=\"M0 0H176L130 90H0Z\" fill=\"#23407f\"/><path d=\"M150 0H161L115 90H104Z\" fill=\"#ffffff\"/><path d=\"M161 0H172L126 90H115Z\" fill=\"#d2492f\"/><path d=\"M172 0H183L137 90H126Z\" fill=\"#ffffff\"/><path d=\"M183 0H196L150 90H137Z\" fill=\"#23407f\"/><path d=\"M196 0H207L161 90H150Z\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"9\" stroke-linejoin=\"round\"><path d=\"M65 17H42C28 17 17 27 17 38C17 48 25 54 36 54H52L62 35\"/><path d=\"M59 54L77 17H92C104 17 110 24 107 34C104 46 94 54 81 54H59\"/></g><text x=\"12\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">COPIDROGAS</text><text x=\"266\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#ffffff\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"222\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#ffffff\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">FAMISALUD DE LA 165</text></svg>"
+}
+]
+}

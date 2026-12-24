@@ -1,0 +1,60 @@
+{
+"ancho": 14.7,
+"fondo": 23.8,
+"pisos": 4,
+"marco": {
+"origen": [
+87.2,
+702.0
+],
+"derecha": [
+-0.0272,
+-0.99963
+],
+"fondo": [
+-0.99963,
+0.0272
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.02,
+"a1": 5.08,
+"y0": 2.68,
+"y1": 3.58,
+"p": -0.33,
+"reemplaza": [
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 506 90\"><rect width=\"506\" height=\"90\" fill=\"#1f5674\"/><g fill=\"none\" stroke=\"#dfeaf0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 17L43 13\" stroke-width=\"6\"/><path d=\"M38 16L47 50Q48 58 40 61L27 67\" stroke-width=\"7\"/><path d=\"M28 68L62 63\" stroke-width=\"8\"/></g><circle cx=\"23\" cy=\"71\" r=\"7\" fill=\"#dfeaf0\"/><circle cx=\"66\" cy=\"65\" r=\"7\" fill=\"#dfeaf0\"/><g fill=\"#fff\" font-family=\"Verdana, Arial, sans-serif\"><text x=\"86\" y=\"41\" font-size=\"19\" font-weight=\"bold\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Patinetas Eléctricas</text><text x=\"93\" y=\"61\" font-size=\"12\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">Servicio técnico Multimarca</text><text x=\"423\" y=\"44\" font-size=\"18\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">by EcoMI</text><text x=\"425\" y=\"60\" font-size=\"11\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">@ecomioficial</text></g><path d=\"M270 69V32Q270 23 279 23H309Q323 23 323 37V69M297 25V69\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M344 23V69\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M382 12C386 27 402 36 402 54C402 69 392 77 380 77C367 77 358 68 358 56C358 40 377 32 382 12Z\" fill=\"#fff\"/><path d=\"M384 36C383 46 371 49 371 58C371 64 375 67 380 67C387 67 391 62 390 55C389 48 384 45 384 36Z\" fill=\"#1f5674\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.12,
+"a1": 12.7,
+"y0": 2.68,
+"y1": 3.6,
+"p": -0.4,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 758 92\"><rect width=\"758\" height=\"92\" fill=\"#202124\"/><circle cx=\"194\" cy=\"46\" r=\"33\" fill=\"#fff\"/><circle cx=\"200\" cy=\"24\" r=\"6\" fill=\"#202124\"/><path d=\"M178 35H206Q212 35 210 41L199 70\" fill=\"none\" stroke=\"#202124\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M176 46H196M181 56H192\" stroke=\"#202124\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M197 44L190 67\" stroke=\"#202124\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"236\" y=\"62\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"49\" font-weight=\"bold\" fill=\"#fff\" textLength=\"362\" lengthAdjust=\"spacingAndGlyphs\">Segway - Ninebot</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.15,
+"a1": 0.95,
+"y0": 7.2,
+"y1": 12.6,
+"p": 0.01,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 540\"><rect width=\"80\" height=\"540\" fill=\"#1f5674\"/><g transform=\"translate(80 0) rotate(90)\"><g fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 14L48 10\" stroke-width=\"6\"/><path d=\"M42 13L52 46Q53 54 45 57L32 63\" stroke-width=\"7\"/><path d=\"M32 64L76 58\" stroke-width=\"8\"/></g><circle cx=\"27\" cy=\"66\" r=\"7\" fill=\"#fff\"/><circle cx=\"81\" cy=\"60\" r=\"7\" fill=\"#fff\"/><g fill=\"#fff\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\"><text x=\"112\" y=\"35\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Patinetas</text><text x=\"112\" y=\"68\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Eléctricas</text></g><path d=\"M360 62V29Q360 20 369 20H403Q417 20 417 34V62M389 22V62\" fill=\"none\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M440 20V62\" stroke=\"#fff\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M482 8C486 23 503 31 503 48C503 62 493 70 480 70C466 70 456 62 456 50C456 35 477 28 482 8Z\" fill=\"#fff\"/><path d=\"M484 31C483 41 470 43 470 52C470 58 475 61 480 61C487 61 491 56 490 50C489 43 484 40 484 31Z\" fill=\"#1f5674\"/></g></svg>"
+}
+]
+}

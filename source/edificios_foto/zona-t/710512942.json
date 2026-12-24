@@ -1,0 +1,47 @@
+{
+"ancho": 9.7,
+"fondo": 25.3,
+"pisos": 2,
+"marco": {
+"origen": [
+174.4,
+897.4
+],
+"derecha": [
+0.99902,
+-0.04431
+],
+"fondo": [
+-0.04431,
+-0.99902
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 6.0,
+"y0": 4.1,
+"y1": 6.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 270\"><g fill=\"none\" stroke=\"#a8935a\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M50 88 L22 52 L14 8 L42 34 L64 80 Z\"/><path d=\"M22 52 L42 34 M14 8 L50 88\"/><path d=\"M84 80 L98 36 L140 6 L132 44 L100 88 Z\"/><path d=\"M98 36 L132 44 M140 6 L100 88\"/><path d=\"M50 88 L64 80 L84 80 L100 88 L114 126 L98 160 L75 184 L52 160 L36 126 Z\"/><path d=\"M50 88 L75 112 L100 88 M64 80 L75 112 L84 80\"/><path d=\"M36 126 L75 112 L114 126 M75 112 L62 154 L75 164 L88 154 Z\"/><path d=\"M52 160 L62 154 M98 160 L88 154 M75 164 L75 184\"/><path d=\"M46 128 L62 126 L56 137 Z M104 128 L88 126 L94 137 Z\"/></g><text x=\"64\" y=\"254\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"60\" fill=\"#a8935a\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">ITO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.58,
+"a1": 8.67,
+"y0": 4.33,
+"y1": 6.28,
+"p": 1.05,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 209 195\"><rect width=\"209\" height=\"195\" fill=\"#e9e9e9\"/><rect x=\"4\" y=\"4\" width=\"201\" height=\"58\" fill=\"#cb5147\"/><rect x=\"4\" y=\"62\" width=\"201\" height=\"84\" fill=\"#30479f\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\"><text x=\"104.5\" y=\"29\" font-size=\"25\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">EN VENTA</text><text x=\"104.5\" y=\"56\" font-size=\"25\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">EN ARRIENDO</text><text x=\"104.5\" y=\"98\" font-size=\"35\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">310 3031317</text><text x=\"104.5\" y=\"137\" font-size=\"35\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">321 2174646</text><text x=\"104.5\" y=\"179\" font-size=\"26\" fill=\"#c6453c\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Cita Previa</text></g><g fill=\"none\" stroke=\"#5b6eb5\" stroke-width=\"3\"><path d=\"M8 158 L20 152 L32 158 M8 164 L20 158 L32 164 M8 170 L20 164 L32 170 M8 176 L20 170 L32 176 M8 182 L20 176 L32 182\"/><path d=\"M177 158 L189 152 L201 158 M177 164 L189 158 L201 164 M177 170 L189 164 L201 170 M177 176 L189 170 L201 176 M177 182 L189 176 L201 182\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,107 @@
+{
+"ancho": 16.9,
+"fondo": 22.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-150.97,
+-2704.52
+],
+"derecha": [
+0.39988,
+0.91657
+],
+"fondo": [
+0.91657,
+-0.39988
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 16.8,
+"y0": 5.35,
+"y1": 8.05,
+"p": 1.75,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 270\"><rect width=\"810\" height=\"270\" fill=\"#17181b\"/><path d=\"M15 0V270M45 0V270M75 0V270M105 0V270M135 0V270M165 0V270M195 0V270M225 0V270M255 0V270M285 0V270M315 0V270M345 0V270M375 0V270M405 0V270M435 0V270M465 0V270M495 0V270M525 0V270M555 0V270M585 0V270M615 0V270M645 0V270M675 0V270M705 0V270M735 0V270M765 0V270M795 0V270\" stroke=\"#26272b\" stroke-width=\"5\"/><g fill=\"#eeeeec\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"130\" text-anchor=\"middle\"><text transform=\"translate(93 122) rotate(-13)\" y=\"46\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">H</text><text transform=\"translate(212 98) rotate(-9)\" y=\"46\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">A</text><text transform=\"translate(334 80) rotate(-4)\" y=\"46\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">L</text><text transform=\"translate(462 76) rotate(3)\" y=\"46\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">L</text><text transform=\"translate(586 90) rotate(9)\" y=\"46\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">E</text><text transform=\"translate(708 118) rotate(14)\" y=\"46\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Y</text></g><text x=\"82\" y=\"225\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"#eeeeec\" textLength=\"640\" lengthAdjust=\"spacing\">CENTRO COMERCIAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 6.1,
+"y0": 3.42,
+"y1": 4.02,
+"p": -0.03,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 475 60\"><rect width=\"475\" height=\"60\" fill=\"#2a2b2f\"/><path d=\"M8 30Q48 -16 92 32Q50 4 8 30Z\" fill=\"#ffffff\"/><path d=\"M66 26A18 18 0 1 0 66 46\" fill=\"none\" stroke=\"#3a9a6c\" stroke-width=\"9\"/><path d=\"M8 36L26 32L30 46Q18 44 8 36Z\" fill=\"#3a9a6c\"/><g font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"32\"><text x=\"105\" y=\"42\" fill=\"#ffffff\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">Centro Óptico</text><text x=\"344\" y=\"42\" fill=\"#3a9a6c\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Óptimo</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 8.1,
+"y0": 4.5,
+"y1": 6.0,
+"p": 0.2,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\"><circle cx=\"75\" cy=\"75\" r=\"74\" fill=\"#1d4a38\"/><circle cx=\"75\" cy=\"75\" r=\"68\" fill=\"none\" stroke=\"#d9e0cf\" stroke-width=\"1.5\"/><g fill=\"#d9e0cf\" font-family=\"Georgia\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"75\" y=\"70\" font-size=\"29\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">FLOR</text><text x=\"75\" y=\"97\" font-size=\"25\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">DE MARZO</text></g><path d=\"M45 110H105M75 40V26M75 34Q63 32 62 22Q73 23 75 34Q77 23 88 22Q87 32 75 34\" fill=\"none\" stroke=\"#d9e0cf\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 8.1,
+"y0": 2.79,
+"y1": 3.02,
+"p": -0.97,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 23\"><rect width=\"180\" height=\"23\" fill=\"#17181b\"/><path d=\"M3 11Q18 -6 34 12Q19 2 3 11Z\" fill=\"#ffffff\"/><path d=\"M24 10A6.5 6.5 0 1 0 24 17\" fill=\"none\" stroke=\"#3a9a6c\" stroke-width=\"3.4\"/><g font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"12.5\"><text x=\"39\" y=\"16\" fill=\"#ffffff\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Centro Óptico</text><text x=\"129\" y=\"16\" fill=\"#3a9a6c\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">Óptimo</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 5.6,
+"y0": 0.25,
+"y1": 0.5,
+"p": 0.22,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 25\"><rect width=\"160\" height=\"25\" fill=\"#26302d\"/><path d=\"M3 12Q16 -4 30 13Q17 4 3 12Z\" fill=\"#e6efe9\"/><path d=\"M21 11A6 6 0 1 0 21 18\" fill=\"none\" stroke=\"#3a9a6c\" stroke-width=\"3.2\"/><g font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"11.5\"><text x=\"34\" y=\"17\" fill=\"#e6efe9\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">Centro Óptico</text><text x=\"115\" y=\"17\" fill=\"#3a9a6c\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">Óptimo</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 2.9,
+"a1": 6.4,
+"y0": 3.15,
+"y1": 3.85,
+"p": 8.63,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 70\"><rect width=\"350\" height=\"70\" fill=\"#17181b\"/><text x=\"25\" y=\"54\" font-family=\"Arial\" font-weight=\"700\" font-size=\"54\" fill=\"#d5d6d6\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">119-32/38</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 15.5,
+"y0": 3.15,
+"y1": 3.75,
+"p": 6.57,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 60\"><rect width=\"190\" height=\"60\" fill=\"#e9e9e6\"/><text x=\"8\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"44\" fill=\"#1d3f94\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">ÁGILE</text><path d=\"M134 18H150L176 50H159Z\" fill=\"#f2b61c\"/><path d=\"M168 14H185L145 50H128Z\" fill=\"#f2b61c\"/></svg>"
+}
+]
+}

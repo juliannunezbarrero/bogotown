@@ -1,0 +1,57 @@
+{
+"ancho": 24.0,
+"fondo": 16.5,
+"pisos": 8,
+"marco": {
+"origen": [
+701.17,
+-3485.57
+],
+"derecha": [
+0.43122,
+0.90225
+],
+"fondo": [
+0.90225,
+-0.43122
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 5.4,
+"y0": 1.2,
+"y1": 1.85,
+"p": 1.22,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 65\"><rect width=\"90\" height=\"65\" fill=\"#2277b8\"/><text x=\"45\" y=\"17\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">ZONA EXCLUSIVA</text><text x=\"45\" y=\"32\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">PARA DESCARGUE</text><rect x=\"35\" y=\"38\" width=\"20\" height=\"22\" fill=\"#f1eed2\"/><path d=\"M40 57V42H46Q51 42 51 46.500Q51 51 46 51H43V57ZM43 45V48H46Q48 48 48 46.500Q48 45 46 45Z\" fill=\"#2b4a5c\" fill-rule=\"evenodd\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 7.75,
+"y0": 1.15,
+"y1": 1.5,
+"p": 1.22,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 35\"><rect width=\"60\" height=\"35\" fill=\"#e0a92c\"/><rect x=\"1.5\" y=\"1.5\" width=\"57\" height=\"32\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1\"/><text x=\"30\" y=\"15.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"30\" y=\"28\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.3,
+"a1": 16.9,
+"y0": 1.25,
+"y1": 1.55,
+"p": 1.22,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 30\"><rect width=\"60\" height=\"30\" fill=\"#e0a92c\"/><rect x=\"1.5\" y=\"1.5\" width=\"57\" height=\"27\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1\"/><text x=\"30\" y=\"13.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"30\" y=\"24.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICA</text></svg>"
+}
+]
+}

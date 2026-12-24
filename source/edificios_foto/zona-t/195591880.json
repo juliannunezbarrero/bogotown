@@ -1,0 +1,45 @@
+{
+"ancho": 8.5,
+"fondo": 17.5,
+"pisos": 6,
+"marco": {
+"origen": [
+358.73,
+898.37
+],
+"derecha": [
+0.91915,
+0.39392
+],
+"fondo": [
+0.39392,
+-0.91915
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.85,
+"a1": 5.55,
+"y0": 5.83,
+"y1": 6.5,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 67\"><g fill=\"#25408f\"><circle cx=\"85\" cy=\"5\" r=\"4\"/><circle cx=\"66\" cy=\"8\" r=\"3\"/><circle cx=\"104\" cy=\"8\" r=\"3\"/><path d=\"M64 10 L77 17 L85 8 L93 17 L106 10 L98 25 L72 25 Z\"/><path d=\"M73 27 L97 27 L92 31 L103 37 L94 37 L85 33 L76 37 L67 37 L78 31 Z\"/><text x=\"2\" y=\"64\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"30\" stroke=\"#25408f\" stroke-width=\"0.8\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">CAVALIER</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.38,
+"a1": 1.32,
+"y0": 5.18,
+"y1": 6.12,
+"p": -0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 94 94\"><circle cx=\"47\" cy=\"47\" r=\"46.5\" fill=\"#17181a\"/><text x=\"7\" y=\"53\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#f2f2f2\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">breathe</text><rect x=\"29\" y=\"63\" width=\"36\" height=\"2\" fill=\"#a5a6a8\"/></svg>"
+}
+]
+}

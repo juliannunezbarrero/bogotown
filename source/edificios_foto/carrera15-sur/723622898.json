@@ -1,0 +1,59 @@
+{
+"ancho": 12.9,
+"fondo": 22.2,
+"pisos": 4,
+"marco": {
+"origen": [
+108.45,
+1710.46
+],
+"derecha": [
+-0.08031,
+0.99677
+],
+"fondo": [
+0.99677,
+0.08031
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 8.4,
+"y0": 2.84,
+"y1": 3.24,
+"p": 0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 40\"><rect width=\"390\" height=\"40\" fill=\"#85868a\"/><text x=\"6\" y=\"31\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#f4f4f4\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">idime</text><text x=\"132\" y=\"27\" font-family=\"Arial\" font-size=\"18\" fill=\"#e6e6e6\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Salud &amp; Bienestar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.9,
+"a1": 12.4,
+"y0": 2.68,
+"y1": 3.24,
+"p": -0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 56\"><rect width=\"350\" height=\"56\" fill=\"#4a211b\"/><rect width=\"350\" height=\"3\" fill=\"#6b2c22\"/><rect x=\"4\" y=\"3\" width=\"82\" height=\"50\" fill=\"#8e2a1f\"/><path d=\"M17 25C18 11 30 6 45 6S72 11 73 25Z\" fill=\"#f2b23a\"/><path d=\"M24 20C27 13 34 10 43 10\" fill=\"none\" stroke=\"#ffe08a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M17 40H73C72 47 66 50 58 50H32C24 50 18 47 17 40Z\" fill=\"#f2b23a\"/><path d=\"M13 25Q45 20 77 25V40Q45 36 13 40Z\" fill=\"#d3261c\" stroke=\"#ffe9b8\" stroke-width=\"1.5\"/><text x=\"18\" y=\"35.5\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"11\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"103\" y=\"43\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"40\" fill=\"#7a1a10\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"101\" y=\"41\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"40\" fill=\"#e5452c\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 5.2,
+"y0": 2.7,
+"y1": 3.2,
+"p": 12.72,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 50\"><rect width=\"430\" height=\"50\" fill=\"#4a211b\"/><rect width=\"430\" height=\"3\" fill=\"#6b2c22\"/><rect x=\"4\" y=\"2\" width=\"92\" height=\"46\" fill=\"#8e2a1f\"/><path d=\"M22 22C23 9 35 4 50 4S77 9 78 22Z\" fill=\"#f2b23a\"/><path d=\"M29 17C32 11 39 8 48 8\" fill=\"none\" stroke=\"#ffe08a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M22 36H78C77 43 71 46 63 46H37C29 46 23 43 22 36Z\" fill=\"#f2b23a\"/><path d=\"M18 22Q50 17 82 22V37Q50 33 18 37Z\" fill=\"#d3261c\" stroke=\"#ffe9b8\" stroke-width=\"1.5\"/><text x=\"23\" y=\"32.5\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"11\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"132\" y=\"40\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"38\" fill=\"#7a1a10\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"130\" y=\"38\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"38\" fill=\"#e5452c\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text></svg>"
+}
+]
+}

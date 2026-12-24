@@ -1,0 +1,62 @@
+{
+"ancho": 8.8,
+"fondo": 21.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2034.6,
+-515.6
+],
+"derecha": [
+0.99983,
+0.0186
+],
+"fondo": [
+0.0186,
+-0.99983
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.38,
+"a1": 7.91,
+"y0": 3.56,
+"y1": 4.64,
+"p": -0.12,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 253 108\"><rect width=\"253\" height=\"108\" fill=\"#f0e6d6\"/><rect x=\"1.5\" y=\"1.5\" width=\"250\" height=\"105\" fill=\"none\" stroke=\"#c0251f\" stroke-width=\"2\"/><text x=\"126.5\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#c0251f\" textLength=\"239\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE CHINO</text><text x=\"126.5\" y=\"66\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#c0251f\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">PHOENIX</text><text x=\"126.5\" y=\"100\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#c0251f\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">DORADO</text><g fill=\"none\" stroke-linecap=\"round\" stroke-width=\"3\"><path d=\"M14 94C22 84 20 72 30 62\" stroke=\"#d9962a\"/><path d=\"M18 98C30 90 32 80 40 74\" stroke=\"#c0251f\"/><path d=\"M239 94C231 84 233 72 223 62\" stroke=\"#3f8a4c\"/><path d=\"M235 98C223 90 221 80 213 74\" stroke=\"#d9962a\"/></g><path d=\"M22 66Q30 50 38 54L42 57L37 59Q38 72 26 76Z\" fill=\"#c0251f\"/><path d=\"M231 66Q223 50 215 54L211 57L216 59Q215 72 227 76Z\" fill=\"#d9962a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.23,
+"a1": 8.69,
+"y0": 6.12,
+"y1": 7.22,
+"p": -0.14,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 46 110\"><rect width=\"46\" height=\"110\" fill=\"#e3bd48\"/><rect x=\"1.5\" y=\"1.5\" width=\"43\" height=\"107\" fill=\"none\" stroke=\"#2f6b3c\" stroke-width=\"1.5\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#2f6b3c\" text-anchor=\"middle\"><text x=\"23\" y=\"45\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">中</text><text x=\"23\" y=\"95\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">餐</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.18,
+"a1": 8.74,
+"y0": 3.99,
+"y1": 5.93,
+"p": -0.02,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 194\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#e8c040\" text-anchor=\"middle\"><text x=\"28\" y=\"48\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">金</text><text x=\"28\" y=\"116\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">凰</text><text x=\"28\" y=\"184\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">樓</text></g></svg>"
+}
+]
+}

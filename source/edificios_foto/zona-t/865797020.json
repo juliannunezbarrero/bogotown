@@ -1,0 +1,59 @@
+{
+"ancho": 10.1,
+"fondo": 15.9,
+"pisos": 2,
+"marco": {
+"origen": [
+295.91,
+1415.29
+],
+"derecha": [
+-0.06989,
+0.99755
+],
+"fondo": [
+0.99755,
+0.06989
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.55,
+"a1": 6.4,
+"y0": 3.6,
+"y1": 5.2,
+"p": 0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 160\"><g fill=\"#d0b67c\" font-family=\"Georgia, serif\"><text x=\"5\" y=\"29\" font-size=\"28\" font-weight=\"bold\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">JUAN CARLOS TRUJILLO</text><text x=\"80\" y=\"57\" font-size=\"21\" font-weight=\"bold\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERÍA</text></g><g fill=\"#c9a452\"><path d=\"M46 116 Q90 121 150 92 Q112 126 66 127 Q54 126 44 121 Z\"/><path d=\"M44 129 Q70 117 100 117 L152 116 Q110 126 76 127 Q58 129 46 135 Z\"/></g><g fill=\"none\" stroke=\"#c9a452\" stroke-width=\"4\" stroke-linecap=\"round\"><ellipse cx=\"31\" cy=\"113\" rx=\"16\" ry=\"8\" transform=\"rotate(12 31 113)\"/><ellipse cx=\"32\" cy=\"138\" rx=\"16\" ry=\"8\" transform=\"rotate(-22 32 138)\"/><path d=\"M16 109 Q8 107 5 101\"/><path d=\"M18 144 Q11 149 5 148\"/></g><circle cx=\"72\" cy=\"122\" r=\"2.5\" fill=\"#4b5552\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.3,
+"a1": 8.4,
+"y0": 2.58,
+"y1": 3.18,
+"p": -0.36,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 60\"><rect width=\"110\" height=\"60\" fill=\"#1d1d20\"/><g fill=\"#d8b98a\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"50\"><text x=\"7\" y=\"40\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">E</text><text x=\"58\" y=\"40\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">A</text></g><path d=\"M53 21 L57 26 L53 31 L49 26 Z\" fill=\"#d8b98a\"/><text x=\"11\" y=\"54\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#b8a588\" textLength=\"88\" lengthAdjust=\"spacing\">ELKIN ALZATE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 3.0,
+"y0": 1.42,
+"y1": 1.88,
+"p": 0.52,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 46\"><rect width=\"165\" height=\"46\" fill=\"#7c8483\"/><text x=\"6\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"40\" fill=\"#f0f0ec\" textLength=\"153\" lengthAdjust=\"spacingAndGlyphs\">Estación</text></svg>"
+}
+]
+}

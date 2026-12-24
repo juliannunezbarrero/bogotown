@@ -1,0 +1,77 @@
+{
+"ancho": 66.7,
+"fondo": 100.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-1691.9,
+-2791.0
+],
+"derecha": [
+-0.95955,
+0.28152
+],
+"fondo": [
+0.28152,
+0.95955
+]
+},
+"logos": [
+{
+"y0": 4.3,
+"y1": 5.7,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 140\"><rect width=\"250\" height=\"140\" fill=\"#b9b8be\"/><text x=\"22\" y=\"68\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linejoin=\"round\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">elf</text><text x=\"22\" y=\"68\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" fill=\"#24409a\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">elf</text><circle cx=\"184\" cy=\"40\" r=\"33\" fill=\"#ffffff\"/><path d=\"M184 10A30 30 0 0 0 158 55C166 45 164 28 184 10Z\" fill=\"#24409a\"/><path d=\"M190 11A30 30 0 0 1 212 50C204 34 188 34 190 11Z\" fill=\"#d9232e\"/><path d=\"M163 61A30 30 0 0 0 209 57C196 46 180 47 163 61Z\" fill=\"#d9232e\"/><path d=\"M176 34Q188 26 195 39Q190 52 177 47Z\" fill=\"#24409a\"/><path d=\"M30 82H236L222 134H14Z\" fill=\"#2a2748\"/><text x=\"32\" y=\"125\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"46\" fill=\"#ffffff\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">EXPERT</text><path d=\"M66 129L104 86H114L78 129Z\" fill=\"#d9232e\"/></svg>",
+"perfil": [
+[
+8.81,
+2.3423
+],
+[
+11.29,
+2.3423
+]
+]
+},
+{
+"cara": "frente",
+"a0": 19.0,
+"a1": 21.8,
+"y0": 4.98,
+"y1": 5.58,
+"p": 3.78,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 60\"><rect width=\"280\" height=\"60\" fill=\"#b4b3b3\"/><text x=\"10\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#1e1e22\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">Calle 127</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.4,
+"a1": 32.2,
+"y0": 4.85,
+"y1": 5.55,
+"p": 5.13,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 70\"><rect width=\"280\" height=\"70\" fill=\"#26272a\"/><text x=\"10\" y=\"54\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#ffffff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">Kawasaki</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.7,
+"a1": 31.0,
+"y0": 9.15,
+"y1": 10.15,
+"p": 7.92,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 100\"><rect width=\"830\" height=\"100\" fill=\"#25282a\"/><text x=\"20\" y=\"76\" font-family=\"Arial\" font-size=\"48\" fill=\"#9aa04a\" textLength=\"325\" lengthAdjust=\"spacing\">CLUB DE PADEL</text><text x=\"370\" y=\"80\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"78\" fill=\"#d3dc3a\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">LA PALA</text><g transform=\"rotate(-15 768 50)\"><ellipse cx=\"768\" cy=\"50\" rx=\"46\" ry=\"35\" fill=\"#d3dc3a\"/><path d=\"M730 55Q752 24 798 34Q766 38 748 72Q735 67 730 55Z\" fill=\"#25282a\"/><path d=\"M764 74Q778 50 806 46\" fill=\"none\" stroke=\"#25282a\" stroke-width=\"7\"/></g></svg>"
+}
+]
+}

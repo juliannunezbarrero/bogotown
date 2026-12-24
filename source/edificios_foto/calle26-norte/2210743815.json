@@ -1,0 +1,79 @@
+{
+"ancho": 5.2,
+"fondo": 11.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-4901.7,
+4192.4
+],
+"derecha": [
+0.94595,
+0.32432
+],
+"fondo": [
+0.32432,
+-0.94595
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 2.15,
+"y0": 3.45,
+"y1": 4.15,
+"p": 9.3,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 70\"><rect width=\"195\" height=\"70\" fill=\"#25282c\"/><path d=\"M10 14H42V44L26 55L10 44Z\" fill=\"#f4f4f2\"/><path d=\"M12.500 16H39.500V25L26 33L12.500 25Z\" fill=\"#1f66b0\"/><path d=\"M12.500 28L26 36L39.500 28V34L26 42L12.500 34Z\" fill=\"#d5282f\"/><path d=\"M12.500 37L26 45L39.500 37V43L26 52L12.500 43Z\" fill=\"#1f66b0\"/><text x=\"50\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#e6c52e\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Havoline</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 4.82,
+"y0": 3.6,
+"y1": 4.1,
+"p": 9.3,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 232 50\"><rect width=\"232\" height=\"50\" fill=\"#d9d5d2\"/><text x=\"8\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#7a2730\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE LUBRICACION</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 2.0,
+"y0": 2.65,
+"y1": 3.2,
+"p": 9.42,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 55\"><rect width=\"175\" height=\"55\" fill=\"#2c2f33\"/><text x=\"8\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#e8e8e4\" textLength=\"159\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text><g fill=\"none\" stroke=\"#b9bbb9\"><circle cx=\"21\" cy=\"39\" r=\"9\" stroke-width=\"4\"/><circle cx=\"21\" cy=\"39\" r=\"3\" stroke-width=\"2\"/></g><text x=\"40\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#e8e8e4\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">ALINEACION</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.65,
+"a1": 4.75,
+"y0": 2.8,
+"y1": 3.2,
+"p": 9.42,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 40\"><rect width=\"210\" height=\"40\" fill=\"#1d1f22\"/><rect x=\"2.500\" y=\"2.500\" width=\"205\" height=\"35\" fill=\"none\" stroke=\"#d8d3bd\" stroke-width=\"1.500\"/><text x=\"14\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f0eee6\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACION</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.18,
+"a1": 2.47,
+"y0": 3.45,
+"y1": 4.15,
+"p": 9.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 70\"><rect width=\"29\" height=\"70\" fill=\"#25282c\"/><path d=\"M7 5H14L9 65H2ZM20 5H27L22 65H15Z\" fill=\"#e6c52e\"/></svg>"
+}
+]
+}

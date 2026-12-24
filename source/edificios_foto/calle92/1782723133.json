@@ -1,0 +1,46 @@
+{
+"ancho": 18.0,
+"fondo": 35.5,
+"pisos": 6,
+"marco": {
+"origen": [
+-503.6,
+89.98
+],
+"derecha": [
+0.99998,
+0.00573
+],
+"fondo": [
+0.00573,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.55,
+"y0": 5.02,
+"y1": 5.8,
+"p": 2.97,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 78\"><g fill=\"#1e1a18\" stroke=\"#1e1a18\" stroke-width=\"0.6\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"3\" y=\"29\" font-size=\"29\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"124\" y=\"29\" font-size=\"29\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">92</text><text x=\"12\" y=\"71\" font-size=\"29\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Nº19C-44</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 7.05,
+"y0": 2.4,
+"y1": 2.85,
+"p": 1.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 45\"><rect width=\"30\" height=\"45\" fill=\"#e8e6e0\"/><circle cx=\"15\" cy=\"13.5\" r=\"10\" fill=\"#f4f2ee\" stroke=\"#b02a2a\" stroke-width=\"2.6\"/><text x=\"8.5\" y=\"16\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#1e1a18\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">2.20m</text><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#b02a2a\"><text x=\"4\" y=\"33\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">ALTURA</text><text x=\"4\" y=\"41\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">MÁXIMA</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,141 @@
+{
+"ancho": 24.3,
+"fondo": 20.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-179.25,
+-916.38
+],
+"derecha": [
+-0.95506,
+0.2964
+],
+"fondo": [
+0.2964,
+0.95506
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.98,
+"a1": 13.87,
+"y0": 5.23,
+"y1": 6.12,
+"p": -0.23,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 289 89\"><rect width=\"289\" height=\"89\" fill=\"#17191c\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 30 L62 45 L40 60 Z\"/><path d=\"M84 30 L62 45 L84 60 Z\"/></g><text x=\"104\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Mr Jeff</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.03,
+"a1": 19.27,
+"y0": 3.78,
+"y1": 4.42,
+"p": -0.23,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 424 64\"><rect width=\"424\" height=\"64\" fill=\"#1c1715\"/><rect x=\"4\" y=\"4\" width=\"62\" height=\"56\" fill=\"#9c2424\"/><text x=\"35\" y=\"48\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"50\" fill=\"#f2dfc0\">M</text><text x=\"80\" y=\"42\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"30\" fill=\"#d9b679\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\">Mediterraneo de la Moda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.33,
+"a1": 17.57,
+"y0": 3.03,
+"y1": 3.59,
+"p": -0.01,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 224 56\"><rect width=\"224\" height=\"56\" fill=\"#17191a\"/><text x=\"32\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"#f2efe2\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">BBC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.63,
+"a1": 23.67,
+"y0": 3.75,
+"y1": 4.37,
+"p": -0.23,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 404 62\"><rect width=\"404\" height=\"62\" fill=\"#eceeed\"/><path d=\"M46 14 A18 18 0 1 0 46 48\" fill=\"none\" stroke=\"#2f4a86\" stroke-width=\"8\"/><circle cx=\"43\" cy=\"31\" r=\"7\" fill=\"#e2572b\"/><text x=\"212\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#2f4a86\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Colfondos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.63,
+"a1": 23.77,
+"y0": 3.03,
+"y1": 3.71,
+"p": -0.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 414 68\"><rect width=\"414\" height=\"68\" fill=\"#d9482b\"/><g fill=\"#f0a63a\"><path d=\"M0 68 L30 0 H54 L24 68 Z\"/><path d=\"M52 68 L82 0 H106 L76 68 Z\"/><path d=\"M104 68 L134 0 H158 L128 68 Z\"/><path d=\"M156 68 L186 0 H210 L180 68 Z\"/><path d=\"M208 68 L238 0 H262 L232 68 Z\"/><path d=\"M260 68 L290 0 H314 L284 68 Z\"/><path d=\"M312 68 L342 0 H366 L336 68 Z\"/><path d=\"M364 68 L394 0 H414 V10 L388 68 Z\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.08,
+"a1": 4.47,
+"y0": 3.63,
+"y1": 4.37,
+"p": 23.93,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 439 74\"><rect width=\"439\" height=\"74\" fill=\"#eceeed\"/><text x=\"28\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#2f4a86\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Colfondos</text><path d=\"M392 18 A21 21 0 1 0 392 56\" fill=\"none\" stroke=\"#2f4a86\" stroke-width=\"9\"/><circle cx=\"389\" cy=\"37\" r=\"8\" fill=\"#e2572b\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 4.83,
+"a1": 9.37,
+"y0": 3.63,
+"y1": 4.32,
+"p": 23.93,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 454 69\"><rect width=\"454\" height=\"69\" fill=\"#1c1715\"/><rect x=\"4\" y=\"4\" width=\"66\" height=\"61\" fill=\"#9c2424\"/><text x=\"37\" y=\"52\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"54\" fill=\"#f2dfc0\">M</text><text x=\"86\" y=\"45\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"32\" fill=\"#d9b679\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Mediterraneo de la Moda</text></svg>"
+},
+{
+"cara": "der",
+"a0": 9.53,
+"a1": 12.57,
+"y0": 3.58,
+"y1": 4.32,
+"p": 23.93,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 74\"><rect width=\"304\" height=\"74\" fill=\"#202427\"/><text x=\"16\" y=\"56\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#ffffff\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">INTERNET</text></svg>"
+},
+{
+"cara": "der",
+"a0": 12.78,
+"a1": 19.77,
+"y0": 3.53,
+"y1": 4.22,
+"p": 23.93,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 699 69\"><rect width=\"699\" height=\"69\" fill=\"#18191b\"/><text x=\"170\" y=\"51\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"56\" fill=\"#f1efe9\" textLength=\"440\" lengthAdjust=\"spacingAndGlyphs\">Sport Garden</text></svg>"
+},
+{
+"cara": "der",
+"a0": 4.53,
+"a1": 6.87,
+"y0": 4.53,
+"y1": 6.12,
+"p": 23.91,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 234 159\"><rect width=\"234\" height=\"159\" fill=\"#c9cccb\"/><text x=\"16\" y=\"48\" font-family=\"Arial\" font-size=\"38\" fill=\"#3a3d40\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">ZENIT</text><path d=\"M170 26 V46 M160 36 H180\" stroke=\"#3a3d40\" stroke-width=\"4\"/></svg>"
+}
+]
+}

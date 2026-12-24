@@ -1,0 +1,67 @@
+{
+"ancho": 36.0,
+"fondo": 32.5,
+"pisos": 5,
+"marco": {
+"origen": [
+-3286.19,
+2342.83
+],
+"derecha": [
+-0.17683,
+0.98424
+],
+"fondo": [
+0.98424,
+0.17683
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 2.4,
+"a1": 6.9,
+"y0": 8.8,
+"y1": 17,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 820\"><rect width=\"450\" height=\"820\" rx=\"26\" fill=\"#f4f4f2\"/><text x=\"28\" y=\"104\" font-family=\"Georgia,serif\" font-weight=\"900\" font-size=\"100\" fill=\"#17191d\" stroke=\"#17191d\" stroke-width=\"3\"><tspan x=\"24\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">H</tspan><tspan x=\"136\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">O</tspan><tspan x=\"236\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">M</tspan><tspan x=\"356\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">E</tspan></text><path d=\"M50 125H92L290 620H50Q20 620 20 590V155Q20 125 50 125Z\" fill=\"#234a9b\"/><path d=\"M110 125H400Q430 125 430 155V590Q430 620 400 620H296Z\" fill=\"#e4572a\"/><path d=\"M112 185L172 330L290 620L192 545L112 596L136 478L42 398L136 386Z\" fill=\"#f4f4f2\"/><path d=\"M112 162C170 170 190 225 250 222C310 206 360 205 398 262C350 236 310 238 262 254C200 262 180 212 128 204Z\" fill=\"#f4f4f2\"/><path d=\"M244 330C290 346 340 340 378 312L386 362L408 418L392 428L397 448L386 458L391 476Q390 502 350 500L346 530L372 620H334L300 540C268 500 262 450 290 424C304 390 280 352 244 330Z\" fill=\"#f4f4f2\"/><path d=\"M186 292C200 380 216 480 306 620\" fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"9\"/><path d=\"M346 384Q364 370 382 382L378 396Q362 388 350 398Z\" fill=\"#e4572a\"/><circle cx=\"362\" cy=\"278\" r=\"13\" fill=\"#f4f4f2\"/><text x=\"22\" y=\"790\" font-family=\"Impact,Arial Black,sans-serif\" font-size=\"182\" fill=\"#23272e\" textLength=\"406\" lengthAdjust=\"spacingAndGlyphs\">SENTRY</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.4,
+"a1": 4.2,
+"y0": 2.6,
+"y1": 3.4,
+"p": 0.65,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 80\"><rect width=\"280\" height=\"80\" fill=\"#23242a\"/><rect x=\"16\" y=\"20\" width=\"36\" height=\"40\" fill=\"#ffffff\"/><path d=\"M24 28H32Q44 28 44 40T32 52H24Z\" fill=\"#23242a\"/><text x=\"62\" y=\"57\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#ffffff\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">Decor Art</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 6.45,
+"y0": 3.05,
+"y1": 3.75,
+"p": 1.39,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 70\"><rect width=\"250\" height=\"70\" fill=\"#e0562b\"/><text x=\"25\" y=\"53\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#ffffff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Entrada</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 9.7,
+"y0": 3.35,
+"y1": 3.75,
+"p": 1.5,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 40\"><text x=\"6\" y=\"32\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#e6e6e2\" textLength=\"283\" lengthAdjust=\"spacingAndGlyphs\">AV. CRA. 68 Nº 64-50</text></svg>"
+}
+]
+}

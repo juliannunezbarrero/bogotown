@@ -1,0 +1,109 @@
+{
+"ancho": 10.0,
+"fondo": 15.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-2871.4,
+-6937.0
+],
+"derecha": [
+0.25321,
+0.96741
+],
+"fondo": [
+0.96741,
+-0.25321
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.1,
+"a1": 3.65,
+"y0": 5.15,
+"y1": 7.7,
+"p": 9.96,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 255\"><rect width=\"255\" height=\"255\" fill=\"#17384a\"/><g fill=\"#f0f0ea\" font-family=\"Georgia\" font-weight=\"bold\"><text x=\"12\" y=\"44\" font-size=\"25\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Decoración</text><text x=\"18\" y=\"78\" font-size=\"32\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">artifical</text><text x=\"150\" y=\"46\" font-size=\"31\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">Jardín</text><text x=\"150\" y=\"78\" font-size=\"29\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">vertical</text></g><rect x=\"140\" y=\"14\" width=\"2\" height=\"76\" fill=\"#f0f0ea\"/><rect x=\"12\" y=\"100\" width=\"112\" height=\"142\" fill=\"#dfe5dc\"/><rect x=\"12\" y=\"142\" width=\"76\" height=\"74\" fill=\"#3f7a35\"/><g fill=\"#69a34e\"><circle cx=\"24\" cy=\"156\" r=\"7\"/><circle cx=\"46\" cy=\"164\" r=\"8\"/><circle cx=\"68\" cy=\"154\" r=\"7\"/><circle cx=\"30\" cy=\"186\" r=\"8\"/><circle cx=\"56\" cy=\"192\" r=\"8\"/><circle cx=\"76\" cy=\"180\" r=\"7\"/></g><path d=\"M12 216H124V242H12Z\" fill=\"#b9b8a8\"/><circle cx=\"96\" cy=\"133\" r=\"6\" fill=\"#8a6048\"/><path d=\"M88 141H104L107 180H102L101 226H92L90 180H86Z\" fill=\"#20262b\"/><rect x=\"132\" y=\"100\" width=\"111\" height=\"142\" fill=\"#d9ddd6\"/><path d=\"M132 118L243 128V178L132 170Z\" fill=\"#a9bd8c\"/><path d=\"M150 119V171M170 121V173M190 123V175M210 125V176M230 127V177M132 144L243 153\" stroke=\"#f4f4ee\" stroke-width=\"4\"/><path d=\"M176 192L243 180V242H158Z\" fill=\"#a34a4c\"/><path d=\"M132 178L176 192L158 242H132Z\" fill=\"#eceae2\"/><rect x=\"2\" y=\"2\" width=\"251\" height=\"251\" fill=\"none\" stroke=\"#102a38\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 1.1,
+"a1": 4.7,
+"y0": 3.4,
+"y1": 5.1,
+"p": 9.96,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 170\"><g fill=\"#b9bfc0\" stroke=\"#2b3032\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M62 14L20 24L10 62L38 84L14 104L8 146L48 156L68 120L46 90L68 66L44 48L64 40Z\"/><path d=\"M84 26L120 20L132 70L124 142L88 150L72 100ZM96 56L92 104L106 112L112 66Z\" fill-rule=\"evenodd\"/><path d=\"M126 18L184 12L188 36L168 40L172 142L150 148L146 44L128 46Z\"/><path d=\"M194 24L222 20L240 146L218 148L212 110L200 112L196 148L178 146Z\"/><path d=\"M236 18L286 12L284 36L260 40L262 66L280 64L280 86L264 88L268 148L246 150Z\"/><path d=\"M288 24L306 20L306 122L324 118L322 18L346 26L350 136L328 156L288 148Z\"/></g><path d=\"M22 34L16 58M90 38L82 88M158 48L160 134M208 40L214 90M252 28L256 130M296 34L298 134M338 36L338 130\" stroke=\"#eef0ee\" stroke-width=\"5\" fill=\"none\"/><path d=\"M30 156V168M110 148V166M254 150V168M332 154V166\" stroke=\"#6d7577\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 1.45,
+"y0": 3.65,
+"y1": 4.25,
+"p": 0.04,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 60\"><rect width=\"135\" height=\"60\" fill=\"#f2f3f4\"/><path d=\"M10 14H22A10 10 0 0 1 22 34H17L13 42H7Z\" fill=\"#f08a24\"/><path d=\"M16 20H22A4 4 0 0 1 22 28H14Z\" fill=\"#f2f3f4\"/><path d=\"M6 24L14 18L11 34L5 38Z\" fill=\"#25408f\"/><text x=\"37\" y=\"33\" font-family=\"Verdana\" font-weight=\"bold\" font-style=\"italic\" font-size=\"19\" fill=\"#25408f\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">pagafácil</text><rect x=\"37\" y=\"43\" width=\"90\" height=\"3\" fill=\"#8b93a8\"/><rect x=\"37\" y=\"49\" width=\"62\" height=\"2\" fill=\"#b0b5c2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.57,
+"a1": 2.71,
+"y0": 3.75,
+"y1": 4.25,
+"p": 0.04,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 50\"><rect width=\"114\" height=\"50\" fill=\"#1d1d1f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.6\"><path d=\"M9 15Q16 14 23 10\"/><path d=\"M7 23Q16 21 25 16\"/><path d=\"M10 30Q18 28 25 24\"/></g><text x=\"30\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text><text x=\"30\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#fdda24\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">Corresponsal Bancario</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 5.2,
+"y0": 3.55,
+"y1": 4.45,
+"p": -0.03,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 90\"><rect width=\"235\" height=\"90\" fill=\"#d9d8d0\"/><rect x=\"3\" y=\"3\" width=\"229\" height=\"84\" fill=\"none\" stroke=\"#3a3a38\" stroke-width=\"3\"/><text x=\"14\" y=\"56\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"49\" fill=\"#1a1a1a\" textLength=\"207\" lengthAdjust=\"spacingAndGlyphs\">Barbería</text><path d=\"M16 70H150\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><rect x=\"160\" y=\"66\" width=\"58\" height=\"8\" fill=\"#55544f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 5.85,
+"y0": 2.42,
+"y1": 2.88,
+"p": 0.75,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 46\"><rect width=\"160\" height=\"46\" fill=\"#232427\"/><text x=\"10\" y=\"35\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"30\" fill=\"#e8e8e8\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">BARBERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 9.85,
+"y0": 3.38,
+"y1": 4.82,
+"p": 0.07,
+"reemplaza": [
+14,
+15,
+16,
+17,
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 144\"><rect width=\"340\" height=\"144\" fill=\"#1d4fa6\"/><path d=\"M0 0H340V30Q170 70 0 44Z\" fill=\"#2c6cc4\"/><path d=\"M0 122H340V144H0Z\" fill=\"#173f8a\"/><g fill=\"#5f9a86\"><rect x=\"14\" y=\"48\" width=\"44\" height=\"32\"/><rect x=\"40\" y=\"72\" width=\"44\" height=\"40\"/><rect x=\"126\" y=\"74\" width=\"52\" height=\"42\"/><rect x=\"232\" y=\"44\" width=\"50\" height=\"32\"/><rect x=\"226\" y=\"86\" width=\"50\" height=\"32\"/></g><g fill=\"#cfe0c4\"><rect x=\"20\" y=\"52\" width=\"14\" height=\"18\"/><rect x=\"38\" y=\"52\" width=\"14\" height=\"18\"/><rect x=\"48\" y=\"78\" width=\"26\" height=\"18\"/><path d=\"M232 76L250 60H282V76ZM226 118L246 100H276V118Z\"/></g><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#f0a08c\" stroke=\"#a8322c\" stroke-width=\".7\"><text x=\"42\" y=\"24\" font-size=\"22\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">Acabados y Decoraciones</text><text x=\"128\" y=\"45\" font-size=\"22\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Floren</text></g><text x=\"92\" y=\"61\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"12\" fill=\"#9ad24a\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Remodelación y Pintura</text><g font-family=\"Georgia\" font-weight=\"bold\" font-style=\"italic\" font-size=\"11\" fill=\"#f4e04c\"><text x=\"12\" y=\"84\" textLength=\"44\">Cortinas</text><text x=\"130\" y=\"92\" textLength=\"46\">Drywall y</text><text x=\"130\" y=\"106\" textLength=\"46\">Cornisas</text><text x=\"212\" y=\"84\" textLength=\"88\">Pisos Laminados</text></g><path d=\"M308 78L313 91L327 88L319 99L328 112H288L297 99L289 88L303 91Z\" fill=\"#f2c22e\"/><path d=\"M297 104L308 94L319 104V116H297Z\" fill=\"#b5342b\"/><rect x=\"304\" y=\"106\" width=\"8\" height=\"10\" fill=\"#fff\"/><text x=\"12\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"12\" fill=\"#fff\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">313 301 09 81  Autopista Norte # 163 A - 40</text></svg>"
+}
+]
+}

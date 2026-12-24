@@ -1,0 +1,140 @@
+{
+"ancho": 16.2,
+"fondo": 29.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-122.4,
+-2513.7
+],
+"derecha": [
+-0.40423,
+-0.91466
+],
+"fondo": [
+-0.91466,
+0.40423
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 11.1,
+"y0": 6.3,
+"y1": 7.02,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 72\"><text x=\"7\" y=\"64\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\" fill=\"#6f757b\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">ORBICENTRO</text><text x=\"4\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\" fill=\"#a9b0b6\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">ORBICENTRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.8,
+"y0": 5.64,
+"y1": 5.94,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 30\"><text x=\"2\" y=\"25\" font-family=\"Impact, Arial Narrow\" font-size=\"26\" fill=\"#25262a\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">CRA 15 No 118-45</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.0,
+"y0": 3.6,
+"y1": 5.35,
+"p": 4.32,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 175\"><rect width=\"260\" height=\"175\" fill=\"#46535a\"/><path d=\"M0 0H100L70 175H0Z\" fill=\"#59676d\"/><circle cx=\"40\" cy=\"32\" r=\"24\" fill=\"#e9ecec\"/><text x=\"22\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"42\" fill=\"#16191c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">iS</text><rect x=\"98\" y=\"10\" width=\"154\" height=\"30\" fill=\"#b8433a\"/><text x=\"104\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#fff\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO</text><text x=\"104\" y=\"56\" font-family=\"Arial\" font-size=\"11\" fill=\"#f0eeee\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Impresoras - Computadores</text><path d=\"M14 86L26 74H82L92 86V124H14Z\" fill=\"#1b1f22\"/><rect x=\"26\" y=\"96\" width=\"54\" height=\"14\" fill=\"#8b979c\"/><rect x=\"32\" y=\"112\" width=\"42\" height=\"18\" fill=\"#e8e8e6\"/><path d=\"M108 84H148V118H108Z M158 92H198V120H158Z M208 84H246V118H208Z\" fill=\"#171a1d\"/><path d=\"M113 89H143V106H113Z M163 97H193V106H163Z M213 89H241V104H213Z\" fill=\"#a5afb3\"/><text x=\"88\" y=\"160\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#fff\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Domicilios</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.65,
+"a1": 10.55,
+"y0": 3.85,
+"y1": 5.2,
+"p": 4.32,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 135\"><rect width=\"190\" height=\"135\" fill=\"#241f20\"/><path d=\"M68 12L122 42M122 12L68 42\" stroke=\"#a9a39a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M95 5C80 5 75 15 77 26L84 32V42H106V32L113 26C115 15 110 5 95 5Z\" fill=\"#c9c3b8\"/><circle cx=\"88\" cy=\"23\" r=\"5\" fill=\"#241f20\"/><circle cx=\"102\" cy=\"23\" r=\"5\" fill=\"#241f20\"/><path d=\"M95 28L92 33H98Z\" fill=\"#241f20\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#b98a4b\"><text x=\"20\" y=\"66\" font-size=\"18\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">EL TABACO ALMACEN</text><text x=\"20\" y=\"81\" font-size=\"11\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">LAS PROBABILIDADES DE</text><text x=\"20\" y=\"101\" font-size=\"19\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">ENTRE 20% Y 30%</text></g><text x=\"40\" y=\"121\" font-family=\"Arial\" font-size=\"13\" fill=\"#c9c3b8\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">CAMBIA TU VIDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.32,
+"a1": 10.8,
+"y0": 2.15,
+"y1": 2.96,
+"p": 2.52,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 348 81\"><rect width=\"348\" height=\"81\" fill=\"#b9ae35\"/><path d=\"M0 0H120C80 20 60 50 70 81H0Z\" fill=\"#d2c74e\"/><path d=\"M348 0V81H270C310 65 325 35 315 0Z\" fill=\"#8f8526\"/><g fill=\"none\" stroke=\"#3a3418\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M6 76C12 40 40 48 36 28C33 14 16 18 20 30C23 38 32 33 29 27\"/><path d=\"M16 56C38 66 62 58 58 42C54 32 42 38 47 46\"/><path d=\"M36 30C42 14 60 8 66 18C69 27 57 29 57 21\"/></g><g fill=\"#3a3418\"><ellipse cx=\"12\" cy=\"44\" rx=\"4\" ry=\"9\" transform=\"rotate(-25 12 44)\"/><ellipse cx=\"40\" cy=\"68\" rx=\"9\" ry=\"4\"/><circle cx=\"76\" cy=\"14\" r=\"3\"/></g><g fill=\"#e8df86\"><circle cx=\"295\" cy=\"18\" r=\"5\"/><circle cx=\"318\" cy=\"34\" r=\"7\"/><circle cx=\"304\" cy=\"56\" r=\"4\"/></g><text x=\"92\" y=\"44\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"52\" fill=\"#2a2618\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Bellino</text><text x=\"168\" y=\"59\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"19\" fill=\"#2a2618\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Cosméticos</text><text x=\"104\" y=\"75\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"13\" fill=\"#2a2618\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">TIENDAS DE BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 8.8,
+"y0": 0.65,
+"y1": 1.95,
+"p": 2.51,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 130\"><rect width=\"80\" height=\"130\" fill=\"#c8d3cb\"/><path d=\"M40 12C18 12 14 34 14 56C14 76 6 84 12 100H68C74 84 64 74 65 54C66 30 60 12 40 12Z\" fill=\"#33211d\"/><path d=\"M33 64H49V80L66 92V112H14V92L33 80Z\" fill=\"#d3a18a\"/><ellipse cx=\"41\" cy=\"46\" rx=\"15\" ry=\"22\" fill=\"#dfb09a\"/><path d=\"M25 44C26 26 38 22 46 22C56 26 57 36 57 44C52 38 48 32 45 27C40 36 32 40 25 44Z\" fill=\"#33211d\"/><path d=\"M31 44H38M45 44H52\" stroke=\"#33211d\" stroke-width=\"2.5\"/><path d=\"M35 57Q41 54 48 57Q41 63 35 57Z\" fill=\"#a8413f\"/><rect y=\"108\" width=\"80\" height=\"22\" fill=\"#e6ebe6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.86,
+"a1": 13.7,
+"y0": 2.15,
+"y1": 2.96,
+"p": 2.52,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 284 81\"><rect width=\"284\" height=\"81\" fill=\"#6ba3c4\"/><path d=\"M0 81V68H14V60L20 52L26 60V66H44V58Q54 44 64 58V66H78V50L81 42L84 50V66H98V60Q112 42 126 60V66H138V48L141 40L144 48V66H158V58Q170 44 182 58V66H198V52L201 44L204 52V66H220V60Q232 46 244 60V66H258V56L263 49L268 56V68H284V81Z\" fill=\"#c3dce8\"/><text x=\"8\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#fff\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">Distribuidor de Belleza</text><text x=\"88\" y=\"43\" font-family=\"Georgia\" font-weight=\"bold\" font-style=\"italic\" font-size=\"14\" fill=\"#fff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Donde el turco</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.85,
+"a1": 16.0,
+"y0": 2.1,
+"y1": 2.9,
+"p": 2.5,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 80\"><rect width=\"215\" height=\"80\" fill=\"#4a2f20\"/><path d=\"M5 0V80M15 0V80M25 0V80M35 0V80M45 0V80M55 0V80M65 0V80M75 0V80M85 0V80M95 0V80M105 0V80M115 0V80M125 0V80M135 0V80M145 0V80M155 0V80M165 0V80M175 0V80M185 0V80M195 0V80M205 0V80\" stroke=\"#9a6b40\" stroke-width=\"5\"/><g transform=\"translate(96 6) scale(1.1)\" fill=\"#fff\"><path d=\"M12 7C9 5 2 5 2 14C2 20 6 26 9 26C11 26 11 25 13 25C15 25 15 26 17 26C20 26 23 21 23 19C18 17 18 10 22 8C19 4 15 6 12 7Z\"/><path d=\"M12 5C12 2 14 0 17 0C17 3 15 5 12 5Z\"/></g><rect x=\"14\" y=\"42\" width=\"187\" height=\"26\" fill=\"#7d2a22\"/><text x=\"20\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ff5a48\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 15.1,
+"y0": 1.1,
+"y1": 1.9,
+"p": 2.48,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 80\"><g transform=\"translate(3 4) scale(2.6)\" fill=\"#20262b\" stroke=\"#e4f1fa\" stroke-width=\"1.3\" stroke-linejoin=\"round\"><path d=\"M12 7C9 5 2 5 2 14C2 20 6 26 9 26C11 26 11 25 13 25C15 25 15 26 17 26C20 26 23 21 23 19C18 17 18 10 22 8C19 4 15 6 12 7Z\"/><path d=\"M12 5C12 2 14 0.5 17 0.5C17 3 15 5 12 5Z\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.36,
+"a1": 2.84,
+"y0": 2.72,
+"y1": 3.05,
+"p": 0.32,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 148 33\"><rect width=\"148\" height=\"33\" fill=\"#3a3c3e\"/><text x=\"12\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#e8e8e8\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">ORBICENTRO</text></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 15.8,
+"fondo": 27.0,
+"pisos": 7,
+"marco": {
+"origen": [
+619.6,
+-201.8
+],
+"derecha": [
+-0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.9,
+"a1": 10.0,
+"y0": 3.02,
+"y1": 4.42,
+"p": -0.8,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 140\"><rect width=\"110\" height=\"140\" fill=\"#f2f0ec\"/><text x=\"55\" y=\"23\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#d3242b\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text><rect x=\"7\" y=\"32\" width=\"96\" height=\"101\" fill=\"#d9252c\"/><path d=\"M14 66 L66 43 L97 74 L88 80 L84 76 L80 104 L48 123 L25 104 L29 71 L18 75 Z\" fill=\"#ffffff\"/><path d=\"M40 70 L64 59 L73 69 L69 97 L49 109 L37 99 Z\" fill=\"#d9252c\"/><path d=\"M49 78 L60 73 L58 92 L47 98 Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.98,
+"a1": 1.32,
+"y0": 2.53,
+"y1": 2.92,
+"p": 0.86,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 39\"><rect width=\"34\" height=\"39\" fill=\"#eeeeee\"/><rect x=\"1.5\" y=\"1.5\" width=\"31\" height=\"36\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1\"/><text x=\"17\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#222222\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">P</text></svg>"
+}
+]
+}

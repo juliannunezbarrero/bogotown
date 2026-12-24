@@ -1,0 +1,43 @@
+{
+"ancho": 18.5,
+"fondo": 22.0,
+"pisos": 5,
+"marco": {
+"origen": [
+459.18,
+92.31
+],
+"derecha": [
+0.99998,
+0.00549
+],
+"fondo": [
+0.00549,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.08,
+"a1": 0.72,
+"y0": 4.5,
+"y1": 4.8,
+"p": 16.97,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 30\"><rect width=\"64\" height=\"30\" fill=\"#1d3f73\"/><rect x=\"1\" y=\"1\" width=\"62\" height=\"28\" rx=\"1.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.5\"/><text x=\"60\" y=\"8.5\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"6\" fill=\"#ffffff\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">Bogotá</text><text x=\"4\" y=\"24.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Calle 92</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.36,
+"a1": 0.72,
+"y0": 4.2,
+"y1": 4.44,
+"p": 16.97,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 24\"><text x=\"2\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#17120f\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">-12</text></svg>"
+}
+]
+}

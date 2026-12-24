@@ -1,0 +1,79 @@
+{
+"ancho": 6.7,
+"fondo": 21.0,
+"pisos": 3,
+"marco": {
+"origen": [
+162.23,
+956.5
+],
+"derecha": [
+-0.01904,
+-0.99982
+],
+"fondo": [
+-0.99982,
+0.01904
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 6.2,
+"y0": 4.25,
+"y1": 5.0,
+"p": 2.29,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 75\"><rect width=\"200\" height=\"75\" fill=\"#1b1c1f\"/><path d=\"M4 29H36V5H164V25H196L190 43L196 70H4Z\" fill=\"#08090a\" stroke=\"#a9aaa8\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"44\" y=\"24\" font-family=\"Arial\" font-size=\"19\" fill=\"#e4e4e0\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">TEATRO</text><text x=\"9\" y=\"64\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"47\" fill=\"#f4f3ee\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"34\" y=\"64\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"41\" fill=\"#f4f3ee\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">EPUBLI</text><text x=\"162\" y=\"64\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"47\" fill=\"#f4f3ee\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">K</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.2,
+"y0": 3.75,
+"y1": 5.15,
+"p": 2.29,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 140\"><defs><pattern id=\"g\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\"><rect width=\"8\" height=\"8\" fill=\"#a98a50\"/><path d=\"M0 8L8 0M0 0L8 8\" stroke=\"#806536\" stroke-width=\"1.2\"/></pattern></defs><rect width=\"290\" height=\"140\" fill=\"#202124\"/><rect x=\"12\" y=\"12\" width=\"266\" height=\"116\" fill=\"url(#g)\"/><g transform=\"rotate(-5 145 70)\" font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" font-style=\"italic\" font-size=\"98\"><text x=\"80\" y=\"104\" fill=\"#3a2d18\" stroke=\"#3a2d18\" stroke-width=\"5\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Dura</text><text x=\"76\" y=\"100\" fill=\"#fbfaf5\" stroke=\"#fbfaf5\" stroke-width=\"3\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Dura</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 1.5,
+"y0": 1.72,
+"y1": 2.06,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 34\"><text x=\"19\" y=\"10\" font-family=\"Arial\" font-size=\"9\" fill=\"#d9d5c4\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">TEATRO</text><text x=\"3\" y=\"30\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"22\" fill=\"#d9d5c4\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">REPUBLIK</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.12,
+"a1": 3.02,
+"y0": 1.72,
+"y1": 2.06,
+"p": 0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 34\"><text x=\"19\" y=\"10\" font-family=\"Arial\" font-size=\"9\" fill=\"#d9d5c4\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">TEATRO</text><text x=\"3\" y=\"30\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"22\" fill=\"#d9d5c4\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">REPUBLIK</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 5.85,
+"y0": 1.7,
+"y1": 2.08,
+"p": 0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 38\"><text x=\"21\" y=\"11\" font-family=\"Arial\" font-size=\"10\" fill=\"#d9d5c4\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TEATRO</text><text x=\"3\" y=\"33\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#d9d5c4\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">REPUBLIK</text></svg>"
+}
+]
+}

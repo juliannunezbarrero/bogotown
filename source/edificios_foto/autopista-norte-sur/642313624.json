@@ -1,0 +1,71 @@
+{
+"ancho": 47.9,
+"fondo": 17.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-845.26,
+-260.18
+],
+"derecha": [
+-0.30563,
+-0.95215
+],
+"fondo": [
+-0.95215,
+0.30563
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 8.8,
+"y0": 21.2,
+"y1": 22.95,
+"p": -0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 175\"><rect width=\"800\" height=\"175\" fill=\"#6d8dc2\"/><path d=\"M22 12 L58 12 L50 60 L28 68 Z\" fill=\"#f6b719\"/><path d=\"M98 14 L128 14 L82 86 L128 161 L88 161 L42 92 Q38 86 42 80 Z\" fill=\"#fbc926\"/><path d=\"M24 80 L38 98 L60 161 L22 161 Z\" fill=\"#f6b719\"/><text x=\"142\" y=\"132\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"138\" fill=\"#ffffff\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">salud</text><text x=\"496\" y=\"132\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#ffffff\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.0,
+"a1": 47.2,
+"y0": 21.4,
+"y1": 22.95,
+"p": -0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1220 155\"><rect width=\"1220\" height=\"155\" fill=\"#6d8dc2\"/><text x=\"25\" y=\"116\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"122\" fill=\"#ffffff\" textLength=\"1170\" lengthAdjust=\"spacingAndGlyphs\">Clínica La Castellana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.7,
+"a1": 40.6,
+"y0": 3.4,
+"y1": 4.95,
+"p": -0.1,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 155\"><rect width=\"590\" height=\"155\" fill=\"#6d8dc2\"/><path d=\"M12 14 L42 14 L35 54 L17 61 Z\" fill=\"#f6b719\"/><path d=\"M72 16 L98 16 L60 77 L98 141 L65 141 L28 82 Q25 77 28 72 Z\" fill=\"#fbc926\"/><path d=\"M13 71 L25 87 L43 141 L12 141 Z\" fill=\"#f6b719\"/><text x=\"108\" y=\"114\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"112\" fill=\"#ffffff\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">salud</text><text x=\"380\" y=\"114\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 41.0,
+"a1": 47.7,
+"y0": 3.5,
+"y1": 4.8,
+"p": -0.1,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 130\"><rect width=\"670\" height=\"130\" fill=\"#6d8dc2\"/><text x=\"18\" y=\"90\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"74\" fill=\"#ffffff\" textLength=\"634\" lengthAdjust=\"spacingAndGlyphs\">Clínica La Castellana</text></svg>"
+}
+]
+}

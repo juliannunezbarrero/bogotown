@@ -1,0 +1,138 @@
+{
+"ancho": 18.9,
+"fondo": 12.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-1871.3,
+-3472.05
+],
+"derecha": [
+-0.29138,
+-0.95661
+],
+"fondo": [
+-0.95661,
+0.29138
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.15,
+"a1": 18.5,
+"y0": 7.5,
+"y1": 8.6,
+"p": -1.32,
+"reemplaza": [
+0,
+2,
+4,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 635 110\"><rect width=\"635\" height=\"110\" fill=\"#d9dcdf\"/><path d=\"M82 27A40 40 0 1 0 88 82V52H58V67H70V74A24 24 0 1 1 70 39Z\" fill=\"#2446a8\"/><path d=\"M46 54L68 32L94 54H84V46L68 40L54 54Z\" fill=\"#d9482b\"/><circle cx=\"54\" cy=\"62\" r=\"8\" fill=\"#d9482b\"/><g font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"54\"><text x=\"104\" y=\"72\" fill=\"#d9482b\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">grupo</text><text x=\"256\" y=\"72\" fill=\"#2446a8\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">inmobiliario</text><text x=\"544\" y=\"72\" fill=\"#d9482b\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">sas</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": -1.05,
+"a1": 5.75,
+"y0": 7.5,
+"y1": 8.6,
+"p": 18.7,
+"reemplaza": [
+1,
+3,
+5,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 110\"><rect width=\"680\" height=\"110\" fill=\"#d9dcdf\"/><path d=\"M84 27A40 40 0 1 0 90 82V52H60V67H72V74A24 24 0 1 1 72 39Z\" fill=\"#2446a8\"/><path d=\"M48 54L70 32L96 54H86V46L70 40L56 54Z\" fill=\"#d9482b\"/><circle cx=\"56\" cy=\"62\" r=\"8\" fill=\"#d9482b\"/><g font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"56\"><text x=\"110\" y=\"73\" fill=\"#d9482b\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">grupo</text><text x=\"274\" y=\"73\" fill=\"#2446a8\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">inmobiliario</text><text x=\"582\" y=\"73\" fill=\"#d9482b\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">sas</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 8.65,
+"y0": 3.5,
+"y1": 4.72,
+"p": -0.39,
+"reemplaza": [
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 122\"><rect width=\"435\" height=\"122\" fill=\"#f0c524\"/><rect x=\"310\" width=\"125\" height=\"122\" fill=\"#e6e6e6\"/><rect x=\"30\" y=\"27\" width=\"68\" height=\"68\" fill=\"#17181a\"/><path d=\"M36 82V40H46L64 64V40H92L84 49H74V56H86L79 65H74V73H92L84 82H63L46 59V82Z\" fill=\"#f0c524\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"41\" fill=\"#17181a\"><text x=\"108\" y=\"57\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL DE</text><text x=\"108\" y=\"97\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">ELÉCTRICOS</text></g><text x=\"326\" y=\"86\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"70\" fill=\"#e0202a\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">3M</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.28,
+"y0": 3.15,
+"y1": 4.8,
+"p": -0.14,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 165\"><rect width=\"328\" height=\"165\" fill=\"#6e1a20\"/><path d=\"M0 165L120 0H210L90 165Z\" fill=\"#7d2027\"/><circle cx=\"36\" cy=\"42\" r=\"23\" fill=\"#d9c9c6\"/><path d=\"M24 42H48M36 30V54\" stroke=\"#6e1a20\" stroke-width=\"4\"/><circle cx=\"36\" cy=\"42\" r=\"12\" fill=\"none\" stroke=\"#6e1a20\" stroke-width=\"3\"/><text x=\"72\" y=\"48\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#e8d6d6\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">Movemos tu mundo con</text><g fill=\"none\" stroke=\"#d98a8a\" stroke-width=\"3\"><circle cx=\"100\" cy=\"104\" r=\"27\"/><circle cx=\"185\" cy=\"104\" r=\"27\"/><circle cx=\"270\" cy=\"104\" r=\"27\"/><path d=\"M94 116V108A13 13 0 1 1 106 108V116ZM95 121H105\"/><path d=\"M170 116V102L180 108V102L190 108V92H198V116Z\"/><path d=\"M254 110V101L261 92H279L286 101V110Z\"/><circle cx=\"262\" cy=\"112\" r=\"4\"/><circle cx=\"278\" cy=\"112\" r=\"4\"/></g><text x=\"100\" y=\"149\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\" fill=\"#e8d6d6\">Electricidad</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.67,
+"a1": 11.4,
+"y0": 3.15,
+"y1": 4.8,
+"p": -0.14,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 273 165\"><rect width=\"273\" height=\"165\" fill=\"#6e1a20\"/><path d=\"M0 165L110 0H190L80 165Z\" fill=\"#7d2027\"/><text x=\"58\" y=\"43\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#fff\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">soluciones en:</text><circle cx=\"236\" cy=\"44\" r=\"30\" fill=\"#d9c9c6\"/><path d=\"M218 58V40H229V58M229 58V28H242V58M242 58V36H254V58M214 58H258\" fill=\"none\" stroke=\"#8d2a30\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#e58d8d\" stroke-width=\"3\"><circle cx=\"82\" cy=\"100\" r=\"30\"/><circle cx=\"174\" cy=\"100\" r=\"30\"/><path d=\"M82 118L66 101A9 9 0 0 1 82 91A9 9 0 0 1 98 101Z\"/><path d=\"M154 101L174 82L194 101M160 97V117H188V97M170 117V105H179V117\"/></g><g font-family=\"Arial\" font-size=\"15\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"82\" y=\"149\">Salud</text><text x=\"174\" y=\"149\">Hogar</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 4.75,
+"y0": 0.6,
+"y1": 2.6,
+"p": -0.1,
+"reemplaza": [
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 200\"><rect width=\"425\" height=\"200\" fill=\"#24282a\"/><path d=\"M260 0H425V200H330Z\" fill=\"#303638\"/><text x=\"24\" y=\"116\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#f2f2f2\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">3M</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f2f2\"><text x=\"110\" y=\"89\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Ciencia.</text><text x=\"110\" y=\"116\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Aplicada a la vida.</text></g><path d=\"M334 200L340 150L326 128L340 88L360 76H382L402 90L412 132L398 150L402 200Z\" fill=\"#141a26\"/><path d=\"M344 92L352 84L366 150H354ZM398 92L390 84L378 150H390Z\" fill=\"#d8c84a\"/><path d=\"M342 134L396 124L400 136L346 147Z\" fill=\"#1d2636\"/><circle cx=\"396\" cy=\"130\" r=\"8\" fill=\"#c98f70\"/><path d=\"M358 45H384V62Q382 78 371 78Q360 78 358 62Z\" fill=\"#c98f70\"/><path d=\"M352 47Q352 22 371 22Q390 22 390 47Z\" fill=\"#ece9dc\"/><path d=\"M349 45H393V50H349Z\" fill=\"#d6d2c2\"/><path d=\"M358 53H384V60H358Z\" fill=\"#33404a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 18.1,
+"y0": 3.1,
+"y1": 4.75,
+"p": -0.24,
+"reemplaza": [
+17,
+18,
+19,
+20,
+21,
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 165\"><rect width=\"640\" height=\"165\" fill=\"#e4e5e3\"/><path d=\"M268 0H640V127H362Z\" fill=\"#4f9fc0\"/><path d=\"M500 0H640V127H590Z\" fill=\"#65b0cc\"/><text x=\"18\" y=\"76\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"82\" fill=\"#1c1c1e\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">PISOS</text><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"23\" fill=\"#3a3532\"><text x=\"14\" y=\"106\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">laminados-vinílicos-pvc</text><text x=\"14\" y=\"130\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">madera natural-deck</text><text x=\"14\" y=\"154\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">persianas y piso colgadura</text></g><g fill=\"#fff\"><text x=\"366\" y=\"60\" font-family=\"Georgia\" font-size=\"25\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">CASA</text><text x=\"366\" y=\"101\" font-family=\"Verdana, Arial\" font-size=\"42\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"bold\">wi</tspan>parquet®</text></g><circle cx=\"394\" cy=\"146\" r=\"7\" fill=\"#4f9fc0\"/><text x=\"408\" y=\"152\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"17\" fill=\"#44606e\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">www.distribuidoratrevo.com</text></svg>"
+},
+{
+"cara": "der",
+"a0": -0.15,
+"a1": 7.0,
+"y0": 3.1,
+"y1": 4.75,
+"p": 18.17,
+"reemplaza": [
+23,
+24,
+25,
+26,
+27,
+28
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 715 165\"><rect width=\"715\" height=\"165\" fill=\"#e4e5e3\"/><path d=\"M300 0H715V127H404Z\" fill=\"#4f9fc0\"/><path d=\"M560 0H715V127H660Z\" fill=\"#65b0cc\"/><text x=\"18\" y=\"76\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"82\" fill=\"#1c1c1e\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">PISOS</text><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"23\" fill=\"#3a3532\"><text x=\"14\" y=\"106\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">laminados-vinílicos-pvc</text><text x=\"14\" y=\"130\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">madera natural-deck</text><text x=\"14\" y=\"154\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">persianas y piso colgadura</text></g><g fill=\"#fff\"><text x=\"412\" y=\"60\" font-family=\"Georgia\" font-size=\"25\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">CASA</text><text x=\"412\" y=\"101\" font-family=\"Verdana, Arial\" font-size=\"43\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"bold\">wi</tspan>parquet®</text></g><circle cx=\"440\" cy=\"146\" r=\"7\" fill=\"#4f9fc0\"/><text x=\"454\" y=\"152\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"17\" fill=\"#44606e\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">www.distribuidoratrevo.com</text></svg>"
+}
+]
+}

@@ -1,0 +1,71 @@
+{
+"ancho": 18.0,
+"fondo": 28.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-218.6,
+-2378.4
+],
+"derecha": [
+0.9996,
+-0.02816
+],
+"fondo": [
+-0.02816,
+-0.9996
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.27,
+"a1": 6.13,
+"y0": 5.49,
+"y1": 6.69,
+"p": -0.12,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 120\"><rect width=\"186\" height=\"120\" fill=\"#f4f4f4\"/><rect x=\"5\" y=\"5\" width=\"176\" height=\"54\" fill=\"#25306e\"/><rect x=\"5\" y=\"61\" width=\"176\" height=\"54\" fill=\"#b5222f\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" text-anchor=\"middle\"><text x=\"93\" y=\"51\" font-size=\"54\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">LIQUI</text><text x=\"93\" y=\"107\" font-size=\"54\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">MOLY</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.85,
+"a1": 13.9,
+"y0": 5.8,
+"y1": 6.6,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 80\"><g fill=\"none\" stroke-linejoin=\"round\"><g id=\"a\" stroke=\"#6e1420\" stroke-width=\"19\" transform=\"translate(3 3)\"><path d=\"M101 16H37Q29 16 27 25T34 38H78Q87 38 85 48T73 62H9\"/><path d=\"M104 70L118 16H172Q182 16 179 27T166 42H122M150 42L176 70\"/><path d=\"M190 70L202 30Q206 16 220 16H266L252 70M200 48H256\"/><path d=\"M277 70L291 16H370Q382 16 379 28L368 70M335 18L322 70\"/></g><g stroke=\"#b01e2b\" stroke-width=\"18\"><path d=\"M101 16H37Q29 16 27 25T34 38H78Q87 38 85 48T73 62H9\"/><path d=\"M104 70L118 16H172Q182 16 179 27T166 42H122M150 42L176 70\"/><path d=\"M190 70L202 30Q206 16 220 16H266L252 70M200 48H256\"/><path d=\"M277 70L291 16H370Q382 16 379 28L368 70M335 18L322 70\"/></g></g><circle cx=\"394\" cy=\"66\" r=\"5\" fill=\"none\" stroke=\"#b01e2b\" stroke-width=\"2\"/><text x=\"394\" y=\"69\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" text-anchor=\"middle\" fill=\"#b01e2b\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 10.75,
+"y0": 2.88,
+"y1": 3.92,
+"p": 0.73,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 104\"><rect width=\"430\" height=\"104\" fill=\"#26272b\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f1f1f1\"><text x=\"4\" y=\"72\" font-size=\"86\" stroke=\"#f1f1f1\" stroke-width=\"2\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">Pr</text><text x=\"155\" y=\"72\" font-size=\"78\" stroke=\"#f1f1f1\" stroke-width=\"2\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">partes</text><text x=\"162\" y=\"99\" font-size=\"17\" fill=\"#e4e4e4\" stroke=\"#26272b\" stroke-width=\"4\" paint-order=\"stroke\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">Promotora Internacional de Partes</text></g><g transform=\"translate(128 54) rotate(12)\" fill=\"none\" stroke=\"#f1f1f1\" stroke-width=\"3.5\"><ellipse rx=\"24\" ry=\"31\"/><ellipse rx=\"11\" ry=\"31\"/><path d=\"M0 -31V31M-24 0H24M-20 -16Q0 -10 20 -16M-20 16Q0 10 20 16\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.13,
+"a1": 1.72,
+"y0": 1.75,
+"y1": 2.45,
+"p": 0.84,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 59 70\"><rect width=\"59\" height=\"70\" fill=\"#f2efe4\"/><rect y=\"53\" width=\"59\" height=\"17\" fill=\"#e3c93a\"/><rect x=\"8\" y=\"4\" width=\"43\" height=\"4\" fill=\"#55534e\"/><text x=\"29.5\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" text-anchor=\"middle\" fill=\"#26272b\">P</text><circle cx=\"29.5\" cy=\"30\" r=\"18\" fill=\"none\" stroke=\"#c98a1c\" stroke-width=\"4\"/><path d=\"M17 17L42 43\" stroke=\"#c98a1c\" stroke-width=\"4\"/><path d=\"M8 59H51M13 64H46\" stroke=\"#55534e\" stroke-width=\"2\"/></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 12.1,
+"fondo": 23.2,
+"pisos": 6,
+"marco": {
+"origen": [
+-1755.01,
+-1340.42
+],
+"derecha": [
+0.30909,
+0.95103
+],
+"fondo": [
+0.95103,
+-0.30909
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 5.45,
+"y0": 3.72,
+"y1": 4.02,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 30\"><circle cx=\"15\" cy=\"15\" r=\"8.5\" fill=\"none\" stroke=\"#1d1714\" stroke-width=\"5\"/><circle cx=\"15\" cy=\"15\" r=\"2.6\" fill=\"#1d1714\"/><text x=\"29\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"28\" fill=\"#1d1714\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">RBE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 5.45,
+"y0": 3.22,
+"y1": 3.66,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 44\"><text x=\"6\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#1d1714\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">106</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 8.6,
+"y0": 3.08,
+"y1": 3.3,
+"p": 0.08,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 22\"><text x=\"3\" y=\"18\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" fill=\"#1d1714\" textLength=\"234\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 21 Nº 106</text></svg>"
+}
+]
+}

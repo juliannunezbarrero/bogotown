@@ -1,0 +1,90 @@
+{
+"ancho": 10.0,
+"fondo": 12.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-1835.07,
+-3364.62
+],
+"derecha": [
+-0.33191,
+-0.94331
+],
+"fondo": [
+-0.94331,
+0.33191
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 2.2,
+"y0": 3.05,
+"y1": 4.4,
+"p": -0.23,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 135\"><rect width=\"200\" height=\"135\" fill=\"#e9e8e4\"/><g fill=\"none\" stroke=\"#33333a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M72 56V28L84 14H112L126 26V56H114V42Q105 34 96 42V56H84V34\"/><path d=\"M84 14L96 28L112 14M96 28V42M72 28L64 38V52\"/></g><text x=\"16\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#33333a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">BEMADERA</text><text x=\"42\" y=\"113\" font-family=\"Arial\" font-size=\"16\" fill=\"#77777c\" textLength=\"116\" lengthAdjust=\"spacing\">FLOORING</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 4.2,
+"y0": 3.05,
+"y1": 4.4,
+"p": -0.23,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 135\"><rect width=\"200\" height=\"135\" fill=\"#eeedea\"/><path d=\"M0 0H42L66 34L48 74L62 117H0Z\" fill=\"#c32a35\"/><path d=\"M10 24L44 14L58 40L46 66L14 60Z\" fill=\"#f3f1ee\"/><path d=\"M20 32H46M20 42H48M20 52H42\" stroke=\"#8a868a\" stroke-width=\"4\"/><path d=\"M22 72L40 78L34 108L16 102Z\" fill=\"#e7c9c4\"/><path d=\"M126 18V9L131 4H139L144 9V18M131 18V12H139V18\" fill=\"none\" stroke=\"#33333a\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\"><text x=\"80\" y=\"39\" font-size=\"13\" fill=\"#44444a\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><rect x=\"78\" y=\"46\" width=\"114\" height=\"24\" rx=\"3\" fill=\"#c32a35\"/><text x=\"84\" y=\"63\" font-size=\"14\" fill=\"#fff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">NUEVA DIRECCIÓN</text><text x=\"86\" y=\"93\" font-size=\"20\" fill=\"#c32a35\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Calle 170</text></g><path d=\"M94 105H176\" stroke=\"#8a868a\" stroke-width=\"3\"/><rect y=\"117\" width=\"200\" height=\"18\" fill=\"#c32a35\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 5.8,
+"y0": 3.05,
+"y1": 4.4,
+"p": -0.23,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 135\"><rect width=\"160\" height=\"135\" fill=\"#d8d4ca\"/><text x=\"16\" y=\"52\" font-family=\"Arial\" font-size=\"23\" fill=\"#55534f\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"bold\">CARD</tspan><tspan fill=\"#8a867e\">design</tspan></text><path d=\"M36 65H124\" stroke=\"#aaa59a\" stroke-width=\"1.5\"/><text x=\"34\" y=\"87\" font-family=\"Arial\" font-size=\"16\" fill=\"#8a867e\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">AUTOPISTA</text><rect y=\"113\" width=\"160\" height=\"22\" fill=\"#c32a35\"/><text x=\"14\" y=\"129\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" textLength=\"132\" lengthAdjust=\"spacing\">www.bemadera.co</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 9.8,
+"y0": 3.05,
+"y1": 4.4,
+"p": -0.23,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 135\"><rect width=\"370\" height=\"135\" fill=\"#15181f\"/><path d=\"M286 0H370V135H252Q302 86 270 44Z\" fill=\"#2c9bd6\"/><path d=\"M298 0H370V135H276Q318 84 284 42Z\" fill=\"#b9b6b0\"/><path d=\"M308 12H370V40H318Z\" fill=\"#4a4643\"/><path d=\"M314 66H370V72H314Z\" fill=\"#f0eeea\"/><path d=\"M318 72H370V120H304Z\" fill=\"#6b625b\"/><path d=\"M342 74V118\" stroke=\"#b9b6b0\" stroke-width=\"2\"/><g fill=\"none\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M38 13A15 15 0 1 0 38 39\" stroke=\"#2c9bd6\"/><path d=\"M28 26H42A9 9 0 0 1 42 45H30\" stroke=\"#fff\" stroke-width=\"4\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#fff\"><text x=\"62\" y=\"28\" font-size=\"21\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">COCINAS INTEGRALES</text><rect x=\"62\" y=\"34\" width=\"196\" height=\"19\" rx=\"3\" fill=\"#2c9bd6\"/><text x=\"70\" y=\"48\" font-size=\"14\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">INNOVACIÓN Y CALIDAD</text><text x=\"14\" y=\"74\" font-size=\"13\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">COCINAS - CLOSETS - MUEBLES DE BAÑO</text><text x=\"14\" y=\"93\" font-size=\"13\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">CENTROS DE ENTRETENIMIENTO - BIBLIOTECAS</text><circle cx=\"20\" cy=\"115\" r=\"7\" fill=\"#35b84b\"/><text x=\"32\" y=\"121\" font-size=\"18\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">314 476 8788</text><circle cx=\"150\" cy=\"115\" r=\"7\" fill=\"#35b84b\"/><text x=\"162\" y=\"121\" font-size=\"18\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">319 350 0164</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 9.8,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.18,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 50\"><rect width=\"360\" height=\"50\" fill=\"#1d3f7c\"/><text x=\"16\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#fff\" textLength=\"328\" lengthAdjust=\"spacing\">COCINAS INTEGRALES</text></svg>"
+}
+]
+}

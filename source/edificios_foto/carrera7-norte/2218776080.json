@@ -1,0 +1,81 @@
+{
+"ancho": 12.9,
+"fondo": 18.1,
+"pisos": 1,
+"marco": {
+"origen": [
+161.0,
+-6535.9
+],
+"derecha": [
+-0.13362,
+-0.99103
+],
+"fondo": [
+-0.99103,
+0.13362
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 6.6,
+"y0": 4.8,
+"y1": 5.54,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 74'><rect width='420' height='74' fill='#e2622b'/><path d='M0 74V66H420V74Z' fill='#f1efec'/><g transform='translate(26 6)'><path d='M4 4H34L50 20L38 30L26 18H14Z' fill='#ffffff'/><path d='M54 24V54H24L38 42H42V36Z' fill='#f7b21b'/><path d='M4 14L30 34L4 54Z' fill='#ffffff'/></g><text x='100' y='55' font-family='Arial Black, Arial' font-weight='900' font-size='54' fill='#ffffff' textLength='290' lengthAdjust='spacingAndGlyphs'>PRIMAX</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.2,
+"a1": 2.6,
+"y0": 4.8,
+"y1": 5.54,
+"p": 0.28,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 74'><rect width='240' height='74' fill='#e2622b'/><path d='M0 74V66H240V74Z' fill='#f1efec'/><text x='14' y='52' font-family='Arial Black, Arial' font-weight='900' font-size='46' fill='#ffffff' textLength='212' lengthAdjust='spacingAndGlyphs'>PRIMAX</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 4.2,
+"y0": 4.8,
+"y1": 5.54,
+"p": 12.82,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 74'><rect width='360' height='74' fill='#e2622b'/><path d='M0 74V66H360V74Z' fill='#f1efec'/><text x='28' y='55' font-family='Arial Black, Arial' font-weight='900' font-size='54' fill='#ffffff' textLength='304' lengthAdjust='spacingAndGlyphs'>PRIMAX</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.3,
+"a1": 8.2,
+"y0": 3.5,
+"y1": 4.1,
+"p": 3.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 60'><rect width='490' height='60' fill='#65508f'/><g transform='translate(24 10)'><rect width='40' height='40' rx='8' fill='#ffffff'/><path d='M12 32V9H23A8 8 0 0 1 23 25H18V32Z' fill='#65508f'/><circle cx='22' cy='17' r='3' fill='#ffffff'/></g><text x='84' y='44' font-family='Arial' font-weight='700' font-size='40' fill='#ffffff' textLength='370' lengthAdjust='spacingAndGlyphs'>PRIMAX</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.3,
+"a1": 8.2,
+"y0": 3.5,
+"y1": 4.1,
+"p": 9.54,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 60'><rect width='490' height='60' fill='#65508f'/><g transform='translate(24 10)'><rect width='40' height='40' rx='8' fill='#ffffff'/><path d='M12 32V9H23A8 8 0 0 1 23 25H18V32Z' fill='#65508f'/><circle cx='22' cy='17' r='3' fill='#ffffff'/></g><text x='84' y='44' font-family='Arial' font-weight='700' font-size='40' fill='#ffffff' textLength='370' lengthAdjust='spacingAndGlyphs'>PRIMAX</text></svg>"
+}
+]
+}

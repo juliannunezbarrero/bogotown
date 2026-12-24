@@ -1,0 +1,67 @@
+{
+"ancho": 15.5,
+"fondo": 16.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-2763.1,
+-6602.7
+],
+"derecha": [
+0.24923,
+0.96844
+],
+"fondo": [
+0.96844,
+-0.24923
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.2,
+"a1": 4.7,
+"y0": 3.34,
+"y1": 4.46,
+"p": 15.26,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 112\"><rect width=\"350\" height=\"112\" fill=\"#1c3529\"/><path d=\"M0 0H350V20L0 60Z\" fill=\"#24463a\" opacity=\".6\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke=\"#10201a\" stroke-width=\".6\"><text x=\"5\" y=\"23\" font-size=\"24\" fill=\"#7fb4d6\">C</text><text x=\"17\" y=\"39\" font-size=\"24\" fill=\"#f2f5f5\">S</text><text x=\"29\" y=\"55\" font-size=\"24\" fill=\"#5a9bd0\">A</text></g><text x=\"62\" y=\"15\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#c9c98a\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE SERVICIO AUTOMOTRIZ</text><text x=\"56\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"39\" fill=\"#7fb4d6\" stroke=\"#dcebf2\" stroke-width=\"1\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">ALCIRAUTOS</text><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" fill=\"#d6cf5a\"><text x=\"12\" y=\"69\" font-size=\"15\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">COMPRAS, VENTAS, PERMUTAS DE VEHICULOS</text><text x=\"12\" y=\"87\" font-size=\"15\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">EN CONSIGNACION, LE PRESTAMOS SOBRE SU VEHICULO</text><text x=\"12\" y=\"105\" font-size=\"15\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">AUTOPISTA NORTE</text></g><rect x=\"200\" y=\"94\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#4f8fd0\"/><text x=\"203\" y=\"104\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#fff\">f</text><text x=\"216\" y=\"104\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#f2f5f5\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">alcirautos csa</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 5.7,
+"y0": 0.2,
+"y1": 3.2,
+"p": 15.26,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 300\"><rect width=\"480\" height=\"300\" fill=\"#dcdcd6\"/><g fill=\"none\" stroke=\"#55595a\" stroke-width=\"2\"><path d=\"M150 170L185 138L205 158L238 120L270 160L300 142L335 176\"/><path d=\"M300 205L335 180L360 200L395 168L440 205\"/><path d=\"M210 60q8 -8 14 0q7 -8 14 0M250 85q7 -7 12 0q6 -7 12 0M290 50q6 -6 11 0q6 -6 11 0\"/><path d=\"M200 262q60 -14 120 0t130 -4\"/></g><g fill=\"none\" stroke=\"#26352d\" stroke-linecap=\"round\"><path d=\"M78 245Q84 130 72 30\" stroke-width=\"5\"/><path d=\"M95 245Q104 140 122 50\" stroke-width=\"5\"/><path d=\"M62 245Q60 170 40 95\" stroke-width=\"4\"/><path d=\"M110 245Q126 180 150 125\" stroke-width=\"3\"/></g><g fill=\"#26352d\"><path d=\"M72 32Q50 34 38 54Q62 52 72 32ZM73 40Q94 40 106 60Q82 60 73 40ZM76 85Q54 86 44 106Q68 104 76 85ZM80 120Q98 116 110 132Q92 138 80 120ZM121 52Q142 48 156 64Q134 70 121 52ZM119 60Q102 66 98 84Q116 78 119 60ZM112 100Q132 96 146 112Q124 118 112 100ZM42 98Q24 102 18 120Q38 116 42 98ZM52 140Q34 144 26 162Q48 158 52 140ZM148 128Q166 126 176 140Q158 144 148 128ZM130 168Q150 164 162 180Q140 184 130 168Z\"/></g><path d=\"M20 280L36 255L58 260L70 236L100 242L116 228L136 248L164 244L178 262L204 266L186 278L150 274L128 288L92 278L60 292Z\" fill=\"#17201f\"/><path d=\"M50 270L80 256L104 262M118 262L150 256\" stroke=\"#dcdcd6\" stroke-width=\"3\" fill=\"none\"/><ellipse cx=\"385\" cy=\"82\" rx=\"32\" ry=\"34\" fill=\"#c9363a\"/><path d=\"M350 72Q380 64 410 70M352 86Q385 78 419 84M358 100Q388 94 414 98\" stroke=\"#dcdcd6\" stroke-width=\"3\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 10.6,
+"y0": 0.1,
+"y1": 2.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 240\"><rect width=\"270\" height=\"240\" fill=\"#b98a35\"/><path d=\"M0 30H270M0 60H270M0 90H270M0 120H270M0 150H270M0 180H270M0 210H270\" stroke=\"#8f6825\" stroke-width=\"2\"/><text x=\"22\" y=\"24\" font-family=\"Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#5a3f1c\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">TRASTADOS</text><path d=\"M45 110Q28 88 44 80Q58 78 72 104L64 48Q66 32 82 38L108 92L122 42Q134 28 146 42L144 98L180 66Q202 58 202 76L180 118Q222 106 226 124Q220 144 188 158Q168 192 118 190Q66 186 52 146Z\" fill=\"#2c5f9e\" stroke=\"#d9dfe4\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M78 126Q104 106 132 126Q154 140 136 158Q110 168 88 150M144 98L136 122M108 92L112 114\" fill=\"none\" stroke=\"#16305c\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M22 48L38 76L48 40M160 34L172 56L190 32M206 36H234M208 48H230M206 62H236\" fill=\"none\" stroke=\"#3a3d48\" stroke-width=\"5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.8,
+"a1": 13.4,
+"y0": 0.1,
+"y1": 2.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 240\"><rect width=\"260\" height=\"240\" fill=\"#c2923a\"/><path d=\"M88 0V240M174 0V240\" stroke=\"#8f6825\" stroke-width=\"3\"/><g fill=\"#b9c3ca\" stroke=\"#26334d\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M12 64Q10 42 34 44L92 40Q108 50 92 66L74 70L76 134Q62 152 46 136L44 74Q22 82 12 64Z\"/><path d=\"M88 72Q102 58 114 72L116 112Q126 122 132 108L130 62Q146 46 158 62L160 124Q146 154 112 148Q88 142 88 112Z\"/><path d=\"M160 58Q176 36 194 48Q218 36 238 56Q254 76 240 94Q256 116 238 136Q214 154 180 146Q160 136 164 108Z\"/></g><path d=\"M186 72Q206 60 216 74Q210 90 188 88ZM188 108Q212 100 218 116Q208 130 188 126Z\" fill=\"#5f8fc0\" stroke=\"#26334d\" stroke-width=\"4\"/><path d=\"M52 86L54 126M98 84L100 116M144 70L146 112M26 56L82 52\" stroke=\"#6d9bc6\" stroke-width=\"6\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"#2b2418\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 170V218Q52 218 42 196Q34 188 22 194Q48 182 38 170Q30 164 20 170M60 184Q56 214 72 214Q88 206 80 184Q70 174 60 184M98 174V216M98 178Q122 172 118 190Q110 200 98 196L122 218M150 174H134V216H152M134 194H148M164 216V174L188 214V172M204 176Q198 214 214 214Q236 204 226 178Q214 168 204 176\"/></g></svg>"
+}
+]
+}

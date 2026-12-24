@@ -1,0 +1,31 @@
+{
+"ancho": 10.0,
+"fondo": 15.3,
+"pisos": 4,
+"marco": {
+"origen": [
+301.06,
+1365.49
+],
+"derecha": [
+-0.06565,
+0.99784
+],
+"fondo": [
+0.99784,
+0.06565
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 6.25,
+"y0": 2.3,
+"y1": 3.2,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 90\"><circle cx=\"45\" cy=\"45\" r=\"44\" fill=\"#d9b3a8\"/><circle cx=\"45\" cy=\"45\" r=\"41\" fill=\"#efe9e4\"/><path d=\"M31 27 Q45 15 59 27\" fill=\"none\" stroke=\"#c4553f\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"45\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#c4452f\" text-anchor=\"middle\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">NUPTAM</text><path d=\"M25 60 H65 M32 67 H58\" fill=\"none\" stroke=\"#c98271\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

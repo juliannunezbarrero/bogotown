@@ -1,0 +1,33 @@
+{
+"ancho": 9.1,
+"fondo": 28.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3867.2,
+-944.88
+],
+"derecha": [
+0.99978,
+0.02097
+],
+"fondo": [
+0.02097,
+-0.99978
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 3.55,
+"y0": 1.95,
+"y1": 2.68,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 73\"><rect width=\"75\" height=\"73\" fill=\"#d9cf3a\"/><path d=\"M0 0H75V3Q38 7 0 3Z\" fill=\"#e6dd55\"/><path d=\"M0 73V68Q36 64 75 69V73Z\" fill=\"#c2b82f\"/><path d=\"M14 5L18 68M58 5L55 68\" stroke=\"#c9bf33\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"37.5\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6b6420\">AVISO</text><g stroke=\"#6b6420\" stroke-width=\"1.6\" stroke-opacity=\"0.65\" fill=\"none\"><path d=\"M9 27H66\" stroke-dasharray=\"9 2 5 2 12 2\"/><path d=\"M9 33H66\" stroke-dasharray=\"6 2 11 2 4 2\"/><path d=\"M9 39H66\" stroke-dasharray=\"12 2 7 2 8 2\"/><path d=\"M9 45H66\" stroke-dasharray=\"5 2 9 2 10 2\"/><path d=\"M9 51H66\" stroke-dasharray=\"10 2 4 2 7 2\"/><path d=\"M20 59H55\" stroke-dasharray=\"8 2 11 2\"/></g><g fill=\"#8a8230\"><circle cx=\"3\" cy=\"3\" r=\"1\"/><circle cx=\"72\" cy=\"3\" r=\"1\"/><circle cx=\"3\" cy=\"70\" r=\"1\"/><circle cx=\"72\" cy=\"70\" r=\"1\"/></g></svg>"
+}
+]
+}

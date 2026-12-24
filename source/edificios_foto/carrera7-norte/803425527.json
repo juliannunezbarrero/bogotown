@@ -1,0 +1,139 @@
+{
+"ancho": 15.4,
+"fondo": 20.5,
+"pisos": 5,
+"marco": {
+"origen": [
+1099.8,
+-2735.2
+],
+"derecha": [
+0.09853,
+0.99513
+],
+"fondo": [
+0.99513,
+-0.09853
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.5,
+"y0": 3.82,
+"y1": 4.4,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 58\"><text x=\"4\" y=\"52\" font-family=\"Georgia, serif\" font-size=\"66\" fill=\"#2b2624\" stroke=\"#2b2624\" stroke-width=\"0.8\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">MEDICIS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 13.9,
+"y0": 15.05,
+"y1": 15.7,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1260 65\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"68\" fill=\"#2b2b2e\"><text x=\"6\" y=\"57\" textLength=\"370\" lengthAdjust=\"spacing\">CENTRO</text><text x=\"440\" y=\"57\" textLength=\"365\" lengthAdjust=\"spacing\">MEDICO</text><text x=\"868\" y=\"57\" textLength=\"386\" lengthAdjust=\"spacing\">MEDICIS</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.6,
+"a1": 3.9,
+"y0": 3.8,
+"y1": 4.3,
+"p": 0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 50\"><text x=\"4\" y=\"43\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#2b2624\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">MEDICIS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.4,
+"a1": 8.5,
+"y0": 3.8,
+"y1": 4.3,
+"p": 0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 50\"><text x=\"4\" y=\"43\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#2b2624\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">MEDICO</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 11.05,
+"a1": 13.15,
+"y0": 3.8,
+"y1": 4.3,
+"p": 0.1,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 50\"><text x=\"4\" y=\"43\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#2b2624\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.17,
+"a1": 0.95,
+"y0": 3.2,
+"y1": 3.52,
+"p": -0.08,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 32\"><rect width=\"78\" height=\"32\" fill=\"#1f5a48\"/><rect x=\"1.2\" y=\"1.2\" width=\"75.6\" height=\"29.6\" fill=\"none\" stroke=\"#dfe9e3\" stroke-width=\"0.7\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" fill=\"#ffffff\"><text x=\"4\" y=\"14\" font-size=\"10.5\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Av Carrera</text><text x=\"66\" y=\"14\" font-size=\"12\">7</text><text x=\"4\" y=\"27.5\" font-size=\"10.5\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">Calle</text><text x=\"53\" y=\"27.5\" font-size=\"12\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">117</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 5.55,
+"y0": 2.54,
+"y1": 3.42,
+"p": 2.46,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 88\"><rect width=\"435\" height=\"88\" fill=\"#d8352c\"/><g fill=\"#f3b92f\"><path d=\"M0 0H42L0 44Z\"/><path d=\"M22 88L106 0H150L66 88Z\"/><path d=\"M116 88L200 0H244L160 88Z\"/></g><text x=\"246\" y=\"53\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"52\" fill=\"#ffe9d8\" stroke=\"#a81f1c\" stroke-width=\"3\" paint-order=\"stroke\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"246\" y=\"82\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" stroke=\"#2a1716\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 11.3,
+"y0": 2.72,
+"y1": 3.22,
+"p": 2.48,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 50\"><rect width=\"300\" height=\"50\" fill=\"#24324e\"/><text x=\"20\" y=\"38\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"36\" fill=\"#e8e8e8\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.82,
+"a1": 10.13,
+"y0": 0.22,
+"y1": 2.56,
+"p": 2.46,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 31 234\"><rect width=\"31\" height=\"234\" fill=\"#26304a\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"25\" fill=\"#f2f2f2\" text-anchor=\"middle\"><text x=\"15.5\" y=\"21\">F</text><text x=\"15.5\" y=\"44\">E</text><text x=\"15.5\" y=\"67\">R</text><text x=\"15.5\" y=\"90\">R</text><text x=\"15.5\" y=\"113\">E</text><text x=\"15.5\" y=\"136\">T</text><text x=\"15.5\" y=\"159\">E</text><text x=\"15.5\" y=\"182\">R</text><text x=\"15.5\" y=\"205\">I</text><text x=\"15.5\" y=\"228\">A</text></g></svg>"
+}
+]
+}

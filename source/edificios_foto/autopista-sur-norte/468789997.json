@@ -1,0 +1,127 @@
+{
+"ancho": 25.7,
+"fondo": 34.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-1063.16,
+-1290.43
+],
+"derecha": [
+0.31323,
+0.94968
+],
+"fondo": [
+0.94968,
+-0.31323
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 18.8,
+"a1": 25.2,
+"y0": 5.4,
+"y1": 6.2,
+"p": 0.06,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 80\"><rect width=\"640\" height=\"80\" fill=\"#e5ae38\"/><path d=\"M0 30 C70 20 160 26 250 80 L0 80 Z\" fill=\"#e9e8dc\"/><path d=\"M0 38 C70 30 135 40 185 80 L0 80 Z\" fill=\"#1d5a40\"/><text x=\"284\" y=\"60\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"54\" fill=\"#27366b\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">PETROBRAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 24.8,
+"a1": 29.2,
+"y0": 5.4,
+"y1": 6.2,
+"p": 25.67,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 80\"><rect width=\"440\" height=\"80\" fill=\"#c3c6c8\"/><text x=\"16\" y=\"61\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"58\" fill=\"#27366b\" textLength=\"404\" lengthAdjust=\"spacingAndGlyphs\">PETROBRAS</text></svg>"
+},
+{
+"y0": 2.58,
+"y1": 8.1,
+"reemplaza": [
+22,
+23,
+24,
+25,
+26,
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 552\"><rect width=\"146\" height=\"552\" fill=\"#d9dcdc\"/><rect width=\"146\" height=\"438\" fill=\"#1d4a38\"/><path d=\"M0 0 H146 V30 C80 32 28 60 0 112 Z\" fill=\"#e9e8dc\"/><path d=\"M0 0 H146 V20 C76 22 26 46 0 88 Z\" fill=\"#e5ae38\"/><g fill=\"#263a33\"><rect x=\"5\" y=\"234\" width=\"136\" height=\"58\"/><rect x=\"5\" y=\"302\" width=\"136\" height=\"58\"/><rect x=\"5\" y=\"370\" width=\"136\" height=\"58\"/></g><g fill=\"#fff\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\"><text x=\"10\" y=\"200\" font-size=\"22\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">EDS Navarra</text><text x=\"10\" y=\"254\" font-size=\"19\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Corriente</text><text x=\"10\" y=\"322\" font-size=\"19\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Super</text><text x=\"10\" y=\"390\" font-size=\"19\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Diesel</text><g font-size=\"9\"><text x=\"90\" y=\"254\" textLength=\"48\">Precio x gal</text><text x=\"68\" y=\"322\" textLength=\"52\">Precio x gal</text><text x=\"72\" y=\"390\" textLength=\"52\">Precio x gal</text></g></g><rect x=\"3\" y=\"450\" width=\"140\" height=\"47\" fill=\"#1d4a38\"/><text x=\"16\" y=\"482\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">24 Horas</text><rect y=\"508\" width=\"146\" height=\"44\" fill=\"#2f78bd\"/><text x=\"10\" y=\"538\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"24\" fill=\"#f2d04a\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Spacio 1</text><path d=\"M102 516 L118 522 L122 544 Z\" fill=\"#f2d04a\"/><path d=\"M122 544 L120 524 L138 514 Z\" fill=\"#1d5a40\"/></svg>",
+"perfil": [
+[
+8.2,
+4.1542
+],
+[
+8.185,
+2.7058
+]
+]
+},
+{
+"y0": 2.58,
+"y1": 8.1,
+"reemplaza": [
+28,
+29,
+30,
+31,
+32,
+33
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 552\"><rect width=\"146\" height=\"552\" fill=\"#d9dcdc\"/><rect width=\"146\" height=\"438\" fill=\"#1d4a38\"/><path d=\"M0 0 H146 V30 C80 32 28 60 0 112 Z\" fill=\"#e9e8dc\"/><path d=\"M0 0 H146 V20 C76 22 26 46 0 88 Z\" fill=\"#e5ae38\"/><g fill=\"#263a33\"><rect x=\"5\" y=\"234\" width=\"136\" height=\"58\"/><rect x=\"5\" y=\"302\" width=\"136\" height=\"58\"/><rect x=\"5\" y=\"370\" width=\"136\" height=\"58\"/></g><g fill=\"#fff\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\"><text x=\"10\" y=\"200\" font-size=\"22\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">EDS Navarra</text><text x=\"10\" y=\"254\" font-size=\"19\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Corriente</text><text x=\"10\" y=\"322\" font-size=\"19\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Super</text><text x=\"10\" y=\"390\" font-size=\"19\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Diesel</text><g font-size=\"9\"><text x=\"90\" y=\"254\" textLength=\"48\">Precio x gal</text><text x=\"68\" y=\"322\" textLength=\"52\">Precio x gal</text><text x=\"72\" y=\"390\" textLength=\"52\">Precio x gal</text></g></g><rect x=\"3\" y=\"450\" width=\"140\" height=\"47\" fill=\"#1d4a38\"/><text x=\"16\" y=\"482\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">24 Horas</text><rect y=\"508\" width=\"146\" height=\"44\" fill=\"#2f78bd\"/><text x=\"10\" y=\"538\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"24\" fill=\"#f2d04a\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Spacio 1</text><path d=\"M102 516 L118 522 L122 544 Z\" fill=\"#f2d04a\"/><path d=\"M122 544 L120 524 L138 514 Z\" fill=\"#1d5a40\"/></svg>",
+"perfil": [
+[
+8.715,
+2.7058
+],
+[
+8.7,
+4.1542
+]
+]
+},
+{
+"cara": "der",
+"a0": 6.2,
+"a1": 9.4,
+"y0": 2.95,
+"y1": 3.5,
+"p": 8.62,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 55\"><rect width=\"320\" height=\"55\" fill=\"#1e4c8f\"/><text x=\"30\" y=\"41\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"40\" fill=\"#f0c040\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Spacio 1</text><path d=\"M212 6 L242 15 L250 50 Z\" fill=\"#f0c040\"/><path d=\"M250 50 L247 18 L282 5 Z\" fill=\"#1d6a48\"/><path d=\"M247 18 L282 5 L262 24 Z\" fill=\"#f0c040\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 15.3,
+"a1": 16.7,
+"y0": 0.9,
+"y1": 2.8,
+"p": 8.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 190\"><rect width=\"140\" height=\"190\" fill=\"#2467ad\"/><path d=\"M0 145 C45 125 95 160 140 125 V190 H0 Z\" fill=\"#174b87\"/><path d=\"M26 28 L64 42 L74 108 Z\" fill=\"#f2d04a\"/><path d=\"M74 108 L70 46 L116 24 Z\" fill=\"#1d6a48\"/><path d=\"M70 46 L116 24 L90 58 Z\" fill=\"#f2d04a\"/><text x=\"16\" y=\"148\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"32\" fill=\"#f2d04a\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Lubrax</text></svg>"
+},
+{
+"cara": "der",
+"a0": 19.2,
+"a1": 22.62,
+"y0": 3.0,
+"y1": 3.6,
+"p": 8.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 60\"><rect width=\"342\" height=\"60\" fill=\"#1f2224\"/><text x=\"26\" y=\"46\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"44\" fill=\"#f0f0ea\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text></svg>"
+}
+]
+}

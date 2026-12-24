@@ -1,0 +1,219 @@
+{
+ "predio": "Universidad de La Salle, sede Norte",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 7: fotos de calle de feb-2025 y feb-2026; Carrera 9, ago-2018.",
+ "dentro": [
+  -1475.4,
+  -8866.7
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -1251.5,
+     -9173.7
+    ],
+    [
+     -1219.8,
+     -9130.2
+    ],
+    [
+     -1202.2,
+     -9105.8
+    ]
+   ],
+   "nombre": "Carrera 7, norte de la entrada",
+   "retiro": 0.6,
+   "color": "#a4553d",
+   "alto": 2.5
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -1202.2,
+     -9105.8
+    ],
+    [
+     -1186.9,
+     -9084.5
+    ],
+    [
+     -1176.2,
+     -9069.4
+    ]
+   ],
+   "nombre": "Carrera 7, entrada",
+   "retiro": 0.6,
+   "color": "#33383a",
+   "alto": 2.4,
+   "zocalo": "#a4553d",
+   "altoZocalo": 0.7,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.7,
+    "color": "#a4553d",
+    "material": "brick"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1176.2,
+     -9069.4
+    ],
+    [
+     -1207.0,
+     -9051.6
+    ],
+    [
+     -1249.0,
+     -9033.3
+    ],
+    [
+     -1230.7,
+     -8994.9
+    ],
+    [
+     -1191.3,
+     -8916.7
+    ]
+   ],
+   "nombre": "costado suroriental",
+   "retiro": 0.6,
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -1891.1,
+     -8872.6
+    ],
+    [
+     -1848.2,
+     -8777.2
+    ],
+    [
+     -1818.9,
+     -8714.2
+    ],
+    [
+     -1798.3,
+     -8670.2
+    ],
+    [
+     -1741.2,
+     -8549.3
+    ]
+   ],
+   "nombre": "Carrera 9",
+   "retiro": 1,
+   "color": "#8b9094",
+   "alto": 2.4,
+   "altoZocalo": 0.2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1891.1,
+     -8872.6
+    ],
+    [
+     -1710.9,
+     -8957.1
+    ],
+    [
+     -1529.4,
+     -9037.1
+    ],
+    [
+     -1358.3,
+     -9121.0
+    ],
+    [
+     -1252.6,
+     -9173.4
+    ]
+   ],
+   "nombre": "Calle 180",
+   "retiro": 1,
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1525.5,
+     -8779.0
+    ],
+    [
+     -1420.5,
+     -8819.5
+    ],
+    [
+     -1306.9,
+     -8865.6
+    ],
+    [
+     -1192.0,
+     -8914.3
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -1717.3,
+     -8711.9
+    ],
+    [
+     -1671.1,
+     -8570.8
+    ]
+   ],
+   "nombre": "Carrera 8H",
+   "dentro": [
+    -1740.3,
+    -8650.6
+   ],
+   "retiro": 2,
+   "color": "#5f7f6c"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -1198.9,
+   "z": -9101.3,
+   "ancho": 7,
+   "color": "#33383a",
+   "hojas": "batientes",
+   "colorPilar": "#a4553d"
+  },
+  {
+   "x": -1188.8,
+   "z": -9087.3,
+   "ancho": 6,
+   "color": "#33383a",
+   "hojas": "batientes",
+   "colorPilar": "#a4553d"
+  },
+  {
+   "x": -1681.4,
+   "z": -8602.9,
+   "ancho": 6,
+   "color": "#33383a"
+  },
+  {
+   "x": -1411.8,
+   "z": -8823.0,
+   "ancho": 8,
+   "color": "#33383a"
+  }
+ ]
+}

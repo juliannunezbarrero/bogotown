@@ -1,0 +1,49 @@
+{
+"ancho": 9.9,
+"fondo": 23.6,
+"pisos": 2,
+"marco": {
+"origen": [
+103.2,
+1778.6
+],
+"derecha": [
+-0.11881,
+0.99292
+],
+"fondo": [
+0.99292,
+0.11881
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 9.85,
+"y0": 2.7,
+"y1": 3.62,
+"p": -0.27,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 845 92\"><rect width=\"845\" height=\"92\" fill=\"#c4202b\"/><rect x=\"196\" width=\"218\" height=\"92\" fill=\"#d9202c\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"15\"><rect x=\"213.5\" y=\"21.5\" width=\"37\" height=\"49\" rx=\"17\"/><rect x=\"359.5\" y=\"21.5\" width=\"37\" height=\"49\" rx=\"17\"/></g><g fill=\"#ffffff\"><path d=\"M259 14h18l12 20 12-20h18l-21 32 21 32h-18l-12-20-12 20h-18l21-32z\"/><path d=\"M305 14h18l8 14 8-14h16l-17 32 17 32h-16l-8-14-8 14h-18l19-32z\"/></g><text x=\"772\" y=\"53\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"772\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.68,
+"a1": 9.54,
+"y0": 0.35,
+"y1": 2.25,
+"p": -0.07,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 190\"><rect width=\"186\" height=\"190\" fill=\"#1d4f9e\"/><path d=\"M0 190V128L186 96V190z\" fill=\"#2a69bd\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"93\" y=\"29\" font-size=\"27\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">LLEVA</text><text x=\"93\" y=\"54\" font-size=\"27\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">TU CERVEZA</text><rect x=\"24\" y=\"59\" width=\"138\" height=\"20\" fill=\"#c4202b\"/><text x=\"93\" y=\"75\" font-size=\"16\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">SIEMPRE FRÍA</text></g><g transform=\"rotate(-6 40 132)\"><path d=\"M20 92h40l6 9v65l-6 8H20l-6-8v-65z\" fill=\"#e3b63c\"/><path d=\"M20 92h40l3 5H17z\" fill=\"#d5d9dd\"/><ellipse cx=\"40\" cy=\"133\" rx=\"21\" ry=\"17\" fill=\"#f5e9bd\"/><path d=\"M14 154h52v6H14z\" fill=\"#b98a1e\"/></g><g transform=\"rotate(3 93 134)\"><path d=\"M73 94h40l6 9v65l-6 8H73l-6-8v-65z\" fill=\"#ecd58a\"/><path d=\"M73 94h40l3 5H70z\" fill=\"#d5d9dd\"/><path d=\"M67 120h52v28H67z\" fill=\"#f7f3e4\"/><path d=\"M67 154h52v6H67z\" fill=\"#c79a2c\"/></g><g transform=\"rotate(6 146 134)\"><path d=\"M126 92h40l6 9v65l-6 8h-40l-6-8v-65z\" fill=\"#f3f4f2\"/><path d=\"M126 92h40l3 5h-46z\" fill=\"#c9ced3\"/><path d=\"M120 122h52v25h-52z\" fill=\"#173f86\"/><path d=\"M130 107l16 6 16-6-9 11h-14z\" fill=\"#d9a92e\"/><text x=\"146\" y=\"140\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"14\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">ÁGUILA</text><path d=\"M120 154h52v5h-52z\" fill=\"#c4202b\"/></g></svg>"
+}
+]
+}

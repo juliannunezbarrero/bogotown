@@ -1,0 +1,87 @@
+{
+"ancho": 10.8,
+"fondo": 10.8,
+"pisos": 2,
+"marco": {
+"origen": [
+150.6,
+1102.2
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 10.12,
+"y0": 0.12,
+"y1": 0.75,
+"p": -0.66,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 387 63'><rect width='387' height='63' fill='#a83a2e'/><path d='M0 2H387M0 61H387' stroke='#7c281f' stroke-width='3'/><path d='M126.500 0V63M260 0V63' stroke='#2a1a18' stroke-width='4'/><g fill='#d9a79c'><circle cx='6' cy='8' r='1.500'/><circle cx='120' cy='8' r='1.500'/><circle cx='133' cy='8' r='1.500'/><circle cx='253' cy='8' r='1.500'/><circle cx='267' cy='8' r='1.500'/><circle cx='381' cy='8' r='1.500'/></g><g font-family='Arial, sans-serif' font-weight='bold' font-size='44' text-anchor='middle' fill='#f4f0e8' stroke='#2b2524' stroke-width='4' paint-order='stroke' stroke-linejoin='round'><text x='61' y='47' textLength='84'>お箸</text><text x='193' y='47' textLength='80'>ビュ</text><text x='327' y='47' textLength='104' lengthAdjust='spacingAndGlyphs'>ッフェ</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": -0.5,
+"a1": 10.66,
+"y0": 0.12,
+"y1": 0.75,
+"p": 10.26,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1116 63'><rect width='1116' height='63' fill='#a83a2e'/><path d='M0 2H1116M0 61H1116' stroke='#7c281f' stroke-width='3'/><path d='M119 0V63M244.500 0V63M370 0V63M495 0V63M621 0V63M746 0V63M872 0V63M997 0V63' stroke='#2a1a18' stroke-width='4'/><g font-family='Arial, sans-serif' font-weight='bold' font-size='44' text-anchor='middle' fill='#f4f0e8' stroke='#2b2524' stroke-width='4' paint-order='stroke' stroke-linejoin='round'><text x='57' y='47' textLength='84'>食べ</text><text x='182' y='47' textLength='84'>美味</text><text x='307' y='47' textLength='84'>しい</text><text x='432' y='47' textLength='84'>すし</text><text x='558' y='47' textLength='84'>食い</text><text x='683' y='47' textLength='84'>倒れ</text><text x='809' y='47' textLength='84'>わび</text><text x='934' y='47' textLength='84'>ボゴ</text><text x='1056' y='47' textLength='84'>タの</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 1.75,
+"y0": 2.6,
+"y1": 3.4,
+"p": -1.5,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><path d='M8 36H17Q22 4 50 4T83 36H92Q97 36 97 41V70Q97 76 91 76H9Q3 76 3 70V41Q3 36 8 36Z' fill='#b52f2d' stroke='#f4efe6' stroke-width='3'/><path d='M26 36Q29 13 50 13T74 36Z' fill='#f4efe6'/><path d='M34 36Q36 20 50 20T66 36Z' fill='#b52f2d'/><path d='M50 14V34M40 18L46 34M60 18L54 34' stroke='#f4efe6' stroke-width='3'/><text x='50' y='64' text-anchor='middle' font-family='Impact, sans-serif' font-size='25' fill='#f4efe6' textLength='84' lengthAdjust='spacingAndGlyphs'>CHIBCHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 6.7,
+"y0": 4.4,
+"y1": 5.6,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65 120'><path d='M17 48H8Q3 48 3 55V88Q3 95 9 95H18' fill='none' stroke='#c93430' stroke-width='6'/><path d='M15 34H60L57 112Q37 119 17 112Z' fill='#c4302b' stroke='#3a1715' stroke-width='3'/><path d='M26 48V104M37 48V106M48 48V104' stroke='#8c201e' stroke-width='5' stroke-linecap='round'/><path d='M22 48V102' stroke='#ec7466' stroke-width='2'/><path d='M12 46Q3 42 7 32Q2 20 14 17Q17 4 30 7Q42 2 47 14Q60 14 60 26Q66 38 55 41Q48 46 42 39Q35 48 28 40Q24 60 17 58Q12 56 12 46Z' fill='#86c5e3' stroke='#28536f' stroke-width='3'/><path d='M15 28Q16 19 25 20M29 15Q37 11 41 19M44 27Q51 21 55 29' fill='none' stroke='#f3fafc' stroke-width='4' stroke-linecap='round'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 10.1,
+"y0": 1.45,
+"y1": 2.25,
+"p": -0.68,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 80'><g fill='none' stroke='#d5d8d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12L72 31M2 16L70 36M3 45L68 45M3 49L68 50'/><path d='M112 24L88 20Q79 17 72 23L48 21Q41 22 43 28Q45 32 52 32L70 34'/><path d='M70 34L52 38Q46 41 50 46Q53 49 60 47L75 44'/><path d='M63 48L55 53Q51 58 57 61Q61 63 68 58L78 53'/><path d='M68 59Q63 65 69 69Q74 71 82 64L94 61L112 66'/><path d='M76 29Q87 30 91 39M82 45Q88 48 86 55'/></g></svg>"
+}
+]
+}

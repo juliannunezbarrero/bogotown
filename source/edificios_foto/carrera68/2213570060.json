@@ -1,0 +1,46 @@
+{
+"ancho": 4.1,
+"fondo": 7.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3261.97,
+1737.15
+],
+"derecha": [
+-0.47709,
+0.87885
+],
+"fondo": [
+0.87885,
+0.47709
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.95,
+"y0": 3.7,
+"y1": 5.15,
+"p": -0.13,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 145\"><rect width=\"375\" height=\"145\" fill=\"#2f3950\"/><text x=\"76\" y=\"84\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"66\" fill=\"#f4f3ef\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">vanti</text><path d=\"M262 54 L279 49 L289 66 Q301 40 327 27 L322 44 Q306 57 296 85 L279 85 Z\" fill=\"#e2ad35\"/><text x=\"172\" y=\"123\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"27\" fill=\"#e2ad35\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Gas Natural</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.76,
+"a1": 3.34,
+"y0": 2.78,
+"y1": 3.16,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 258 38\"><rect width=\"258\" height=\"38\" fill=\"#b5342c\"/><text x=\"22\" y=\"28\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#f3efe8\" font-size=\"26\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"45\" y=\"28\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#f3efe8\" font-size=\"21\" textLength=\"151\" lengthAdjust=\"spacingAndGlyphs\">ONTALLANTAS</text></svg>"
+}
+]
+}

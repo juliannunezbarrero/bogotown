@@ -1,0 +1,89 @@
+{
+"ancho": 23.3,
+"fondo": 24.7,
+"pisos": 5,
+"marco": {
+"origen": [
+88.49,
+1412.69
+],
+"derecha": [
+0.02965,
+-0.99956
+],
+"fondo": [
+-0.99956,
+-0.02965
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.0,
+"a1": 14.5,
+"y0": 2.68,
+"y1": 3.05,
+"p": 1.42,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 37\"><rect width=\"250\" height=\"37\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5.5\"><path d=\"M13 12Q24 11 34 5\"/><path d=\"M8 22Q24 20 38 12\"/><path d=\"M14 31Q26 29 36 22\"/></g><text x=\"48\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#f2f2f2\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 0.8,
+"y0": 2.68,
+"y1": 3.05,
+"p": 1.42,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 37\"><rect width=\"45\" height=\"37\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5.5\"><path d=\"M12 12Q23 11 33 5\"/><path d=\"M7 22Q23 20 37 12\"/><path d=\"M13 31Q25 29 35 22\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.0,
+"a1": 8.5,
+"y0": 2.68,
+"y1": 3.05,
+"p": 0.27,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 37\"><rect width=\"250\" height=\"37\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5.5\"><path d=\"M13 12Q24 11 34 5\"/><path d=\"M8 22Q24 20 38 12\"/><path d=\"M14 31Q26 29 36 22\"/></g><text x=\"48\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#f2f2f2\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.2,
+"a1": 23.2,
+"y0": 2.5,
+"y1": 3.1,
+"p": 1.37,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 60\"><rect width=\"600\" height=\"60\" fill=\"#2f9e58\"/><text x=\"245\" y=\"42\" font-family=\"Arial\" font-size=\"44\" fill=\"#ffffff\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Servientrega</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 10.6,
+"y0": 0.15,
+"y1": 2.4,
+"p": 2.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 225\"><rect width=\"980\" height=\"225\" fill=\"#4c5659\"/><rect x=\"612\" width=\"368\" height=\"225\" fill=\"#343b3b\"/><g fill=\"none\" stroke-linecap=\"round\" stroke-width=\"28\"><path d=\"M24 74Q80 44 145 38\" stroke=\"#e3c73f\" stroke-width=\"11\"/><path d=\"M174 112Q225 116 268 103\" stroke=\"#9cc9ea\"/><path d=\"M62 84Q135 60 210 67\" stroke=\"#ee7d45\"/><path d=\"M34 122Q75 100 122 97\" stroke=\"#8054b8\"/><path d=\"M297 90Q320 96 340 112\" stroke=\"#e8d050\" stroke-width=\"26\"/><path d=\"M400 86Q460 104 520 98\" stroke=\"#ee7d45\" stroke-width=\"22\"/><path d=\"M314 54Q380 62 445 86\" stroke=\"#3fb876\" stroke-width=\"20\"/><path d=\"M474 112Q535 108 592 82\" stroke=\"#8054b8\" stroke-width=\"22\"/><path d=\"M297 136Q345 136 398 153\" stroke=\"#efb3d3\" stroke-width=\"22\"/><path d=\"M380 122Q485 154 588 126\" stroke=\"#e8d050\" stroke-width=\"20\"/><path d=\"M438 157Q505 172 568 159\" stroke=\"#3fb876\" stroke-width=\"13\"/><path d=\"M642 63Q695 40 765 38\" stroke=\"#e3c73f\" stroke-width=\"11\"/><path d=\"M682 82Q750 61 818 70\" stroke=\"#ee7d45\"/><path d=\"M654 122Q695 100 742 97\" stroke=\"#8054b8\"/><path d=\"M798 97Q860 101 918 126\" stroke=\"#9cc9ea\"/><path d=\"M854 82Q905 87 953 111\" stroke=\"#e8d050\" stroke-width=\"26\"/><path d=\"M915 50Q945 52 967 64\" stroke=\"#3fb876\" stroke-width=\"17\"/></g><g fill=\"#17191a\"><rect x=\"82\" width=\"8\" height=\"225\"/><rect x=\"279\" width=\"8\" height=\"225\"/><rect x=\"608\" width=\"8\" height=\"225\"/><rect x=\"787\" width=\"6\" height=\"225\"/><rect width=\"980\" height=\"5\"/><rect y=\"217\" width=\"980\" height=\"8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 11.85,
+"y0": 1.85,
+"y1": 2.4,
+"p": 2.08,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 55\"><g font-family=\"Arial\" font-size=\"25\" fill=\"#f5f2e6\"><text x=\"8\" y=\"23\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Crr. 15</text><text x=\"8\" y=\"49\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">79-05</text></g></svg>"
+}
+]
+}

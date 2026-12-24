@@ -1,0 +1,46 @@
+{
+"ancho": 7.1,
+"fondo": 21.0,
+"pisos": 2,
+"marco": {
+"origen": [
+599.1,
+959.1
+],
+"derecha": [
+-0.16672,
+0.986
+],
+"fondo": [
+0.986,
+0.16672
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.61,
+"a1": 4.35,
+"y0": 4.64,
+"y1": 6.0,
+"p": -0.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 374 136\"><rect width=\"374\" height=\"136\" fill=\"#123a94\"/><path d=\"M57 27H339V112H57Z\" fill=\"#0b2768\"/><path d=\"M57 27H335V106H57Z\" fill=\"#b9bdc3\"/><rect x=\"53\" y=\"57\" width=\"271\" height=\"51\" fill=\"#3f9bc9\"/><rect x=\"31\" y=\"56\" width=\"147\" height=\"8\" fill=\"#8e2a1e\"/><rect x=\"31\" y=\"53\" width=\"147\" height=\"8\" fill=\"#e2492f\"/><text x=\"60\" y=\"95\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">LABORATORIO</text><text x=\"208\" y=\"95\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">VEJARANO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.61,
+"a1": 4.35,
+"y0": 3.76,
+"y1": 4.5,
+"p": -0.34,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 374 74\"><rect width=\"374\" height=\"74\" fill=\"#123a94\"/><rect x=\"49\" y=\"3\" width=\"290\" height=\"65\" fill=\"#b4b8be\"/><rect x=\"47\" y=\"26\" width=\"277\" height=\"44\" fill=\"#3f9bc9\"/><rect x=\"29\" y=\"23\" width=\"149\" height=\"6\" fill=\"#3f7d22\"/><rect x=\"29\" y=\"20\" width=\"149\" height=\"6\" fill=\"#6cc03a\"/><text x=\"163\" y=\"18\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#4a4f57\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">SALUD OCUPACIONAL</text><text x=\"53\" y=\"58\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">LABORATORIO</text><text x=\"202\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">VEJARANO</text></svg>"
+}
+]
+}

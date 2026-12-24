@@ -1,0 +1,70 @@
+{
+"ancho": 26.3,
+"fondo": 17.4,
+"pisos": 12,
+"marco": {
+"origen": [
+1094.57,
+1159.82
+],
+"derecha": [
+0.32852,
+-0.9445
+],
+"fondo": [
+-0.9445,
+-0.32852
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 7.2,
+"y0": 3.0,
+"y1": 3.6,
+"p": 1.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 60\"><rect width=\"550\" height=\"60\" fill=\"#20242c\"/><text x=\"14\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#f4f4f4\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CYCLA</text><path d=\"M180 30H196M188 22V38\" stroke=\"#f0f0f0\" stroke-width=\"4\"/><text x=\"208\" y=\"39\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#f0f0f0\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">BIKAN</text><g><rect x=\"325\" width=\"90\" height=\"60\" fill=\"#e8743b\"/><path d=\"M325 0H355L325 30Z\" fill=\"#e9b9a6\"/><path d=\"M355 0L385 30L355 60L325 30Z\" fill=\"#d9483b\"/><path d=\"M385 0H415V30Z\" fill=\"#6d7fb3\"/><path d=\"M385 30L415 0V60H385Z\" fill=\"#f0a63c\"/><path d=\"M325 30L355 60H325Z\" fill=\"#6d7fb3\"/><path d=\"M355 60L385 30V60Z\" fill=\"#e9b9a6\"/></g><text x=\"428\" y=\"45\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"46\" fill=\"#ffffff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">colo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 6.4,
+"y0": 1.8,
+"y1": 2.35,
+"p": 1.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 55\"><rect width=\"145\" height=\"55\" fill=\"#e0b92c\"/><text x=\"16\" y=\"42\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"48\" fill=\"#2b2b2b\" textLength=\"113\" lengthAdjust=\"spacingAndGlyphs\">colo</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.4,
+"a1": 4.4,
+"y0": 3.1,
+"y1": 3.6,
+"p": 1.44,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 50\"><rect width=\"300\" height=\"50\" fill=\"#20242c\"/><text x=\"60\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#f4f4f4\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">CYCLA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.6,
+"a1": 12.2,
+"y0": 36.65,
+"y1": 39.35,
+"p": 0.07,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 270\"><g fill=\"none\" stroke=\"#e3c88c\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M112 132C108 88 128 48 158 24C150 62 152 98 166 132\"/><path d=\"M166 132C164 92 178 62 204 44C198 76 202 106 214 132\"/><path d=\"M214 132C216 108 228 90 248 80C244 100 246 118 252 132\"/><path d=\"M100 146H260\"/></g><text x=\"16\" y=\"242\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"700\" font-size=\"118\" fill=\"#e3c88c\" stroke=\"#e3c88c\" stroke-width=\"3\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\">emelu</text></svg>"
+}
+]
+}

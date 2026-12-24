@@ -1,0 +1,57 @@
+{
+"ancho": 13.2,
+"fondo": 22.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3822.99,
+-2225.55
+],
+"derecha": [
+0.81467,
+-0.57993
+],
+"fondo": [
+-0.57993,
+-0.81467
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 13.08,
+"y0": 2.76,
+"y1": 3.9,
+"p": 0.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 598 114\"><rect width=\"598\" height=\"114\" fill=\"#25348f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"120\"><text x=\"23\" y=\"103\" textLength=\"546\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141d5c\">CARMAX</text><text x=\"20\" y=\"101\" textLength=\"546\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b87a1c\">CARMAX</text><text x=\"17\" y=\"99\" textLength=\"546\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0ae35\">CARMAX</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.65,
+"a1": 5.6,
+"y0": 2.76,
+"y1": 3.9,
+"p": 13.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 114\"><rect width=\"495\" height=\"114\" fill=\"#25348f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"116\"><text x=\"23\" y=\"102\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#141d5c\">CARMAX</text><text x=\"20\" y=\"100\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b87a1c\">CARMAX</text><text x=\"17\" y=\"98\" textLength=\"455\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0ae35\">CARMAX</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 6.6,
+"a1": 15.6,
+"y0": 2.8,
+"y1": 3.86,
+"p": 13.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 106\"><rect width=\"900\" height=\"106\" fill=\"#25348f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\"><g fill=\"#b87a1c\"><text x=\"53\" y=\"77\" font-size=\"88\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Compra</text><text x=\"492\" y=\"76\" font-size=\"50\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">su</text><text x=\"592\" y=\"76\" font-size=\"52\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">Vehiculo</text></g><g fill=\"#f0ae35\"><text x=\"50\" y=\"75\" font-size=\"88\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Compra</text><text x=\"490\" y=\"75\" font-size=\"50\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">su</text><text x=\"590\" y=\"75\" font-size=\"52\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">Vehiculo</text></g></g></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 7.4,
+"fondo": 14.8,
+"pisos": 2,
+"marco": {
+"origen": [
+284.3,
+1329.52
+],
+"derecha": [
+0.09481,
+-0.9955
+],
+"fondo": [
+-0.9955,
+-0.09481
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 2.25,
+"y0": 2.88,
+"y1": 3.58,
+"p": -0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 70\"><rect width=\"190\" height=\"70\" fill=\"#b8aca6\"/><g fill=\"none\" stroke=\"#2a2426\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 48 Q34 51 36 41 L40 20\" stroke-width=\"2.2\"/><path d=\"M40 20 L52 45\" stroke-width=\"4.6\"/><path d=\"M52 45 L65 20\" stroke-width=\"2\"/><path d=\"M65 20 L69 50\" stroke-width=\"4.6\"/><path d=\"M65 50 H74 M35 20 H41 M64 20 H70\" stroke-width=\"1.8\"/><path d=\"M133 50 Q139 49 142 41 L151 19\" stroke-width=\"2.2\"/><path d=\"M151 19 L162 50\" stroke-width=\"4.6\"/><path d=\"M157 50 H167\" stroke-width=\"1.8\"/><path d=\"M141 41 Q149 34 156 40\" stroke-width=\"1.8\"/></g><text x=\"77\" y=\"50.5\" font-family=\"Georgia, serif\" font-size=\"42\" fill=\"#2a2426\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">O</text><text x=\"110\" y=\"50.5\" font-family=\"Georgia, serif\" font-size=\"42\" fill=\"#2a2426\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">L</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 6.0,
+"y0": 6.23,
+"y1": 6.89,
+"p": -0.15,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 66\"><rect width=\"360\" height=\"66\" fill=\"#e6e4e2\"/><text x=\"12\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#b8322e\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO LOCAL</text><text x=\"243\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#3c3c46\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">1er. Piso</text><g font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#4a4a55\"><text x=\"15\" y=\"55\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">315 3424415</text><text x=\"135\" y=\"55\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">310 3723064</text><text x=\"260\" y=\"55\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">315 2152727</text></g><circle cx=\"120\" cy=\"49\" r=\"9\" fill=\"#34509a\"/><path d=\"M116 44 Q115 52 124 54\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><rect x=\"236\" y=\"40\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#3fa652\"/><path d=\"M239 55 L240.5 51 A6 6 0 1 1 243 53.7 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><path d=\"M243 46 Q243 50 248 51\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

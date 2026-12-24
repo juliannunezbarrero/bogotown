@@ -1,0 +1,128 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visor de autos</title>
+<style>html,body{margin:0;background:#8f979c;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Visor de revisión de las mallas convertidas, fuera del juego.
+// ?m=duster1            clave del modelo (lee source/autos/meta/<clave>.json)
+// &vista=angulos|fila   cuatro ángulos de un color, o una fila de colores
+// &color=8c1720         pintura en la vista de ángulos
+// &vista=detalle        acercamientos a faros, stops, rueda y cabina
+// &vista=costados       los dos costados, el frente y el techo (buses, con sus rótulos)
+// &lod=0|1              nivel cercano o lejano
+// Servir la raíz del repo: python3 -m http.server 8770 y abrir /source/autos/visor.html
+import * as T from '/dist/three.module.min.js'
+const q=new URLSearchParams(location.search),clave=q.get('m')||'duster1',lod=+(q.get('lod')||0),vista=q.get('vista')||'angulos'
+const colores=(q.get('colores')||'d8d7d1,8c1720,1e3040,a4a5a9,31343a,496056').split(',').map(c=>parseInt(c,16))
+const meta=await (await fetch('/source/autos/meta/'+clave+'.json')).json()
+const datos=await (await fetch(lod?'/source/autos/lejos/'+clave+'.bin':'/dist/autos/'+clave+'.bin')).arrayBuffer(),base=0
+const lineal=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)
+function geometria([desde,nv,ni]){
+ const inicio=base+desde,dv=new DataView(datos),p=new Float32Array(nv*3),n=new Float32Array(nv*3),c=new Float32Array(nv*3),uv=new Float32Array(nv*2)
+ for(let i=0,o=inicio;i<nv;i++,o+=16){
+  for(let j=0;j<3;j++){
+   p[i*3+j]=dv.getInt16(o+2*j,true)/meta.escala
+   n[i*3+j]=dv.getInt8(o+6+j)/127
+   c[i*3+j]=lineal(dv.getUint8(o+10+j)/255)
+  }
+  uv[i*2]=dv.getUint8(o+13)/32;uv[i*2+1]=dv.getUint8(o+14)/32
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,3))
+ g.setAttribute('color',new T.BufferAttribute(c,3));g.setAttribute('uv',new T.BufferAttribute(uv,2))
+ g.setIndex(new T.BufferAttribute(new Uint16Array(datos.slice(inicio+nv*16,inicio+nv*16+ni*2)),1))
+ return g
+}
+// Cielo sencillo para que la pintura y los vidrios tengan algo que reflejar.
+function cielo(){
+ const caras=[]
+ for(let i=0;i<6;i++){
+  const k=document.createElement('canvas');k.width=k.height=64
+  const g=k.getContext('2d'),d=g.createLinearGradient(0,0,0,64)
+  if(i===2){g.fillStyle='#c9d9e8';g.fillRect(0,0,64,64)}
+  else if(i===3){g.fillStyle='#4a4d4f';g.fillRect(0,0,64,64)}
+  else{d.addColorStop(0,'#c9d9e8');d.addColorStop(.47,'#eef1f2');d.addColorStop(.5,'#70767a');d.addColorStop(1,'#4a4d4f');g.fillStyle=d;g.fillRect(0,0,64,64)}
+  caras.push(k)
+ }
+ const t=new T.CubeTexture(caras);t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t
+}
+const env=cielo()
+const comun={vertexColors:true,side:T.DoubleSide}
+const mats={
+ moldura:new T.MeshPhongMaterial({...comun,shininess:36,specular:0x171717}),
+ luna:new T.MeshPhongMaterial({...comun,envMap:env,combine:T.MixOperation,reflectivity:.3,transparent:true,opacity:.72,depthWrite:false,specular:0x29323b,shininess:100}),
+ rin:new T.MeshPhongMaterial({...comun,specular:0x202226,shininess:61}),
+ faro:new T.MeshBasicMaterial({...comun})
+}
+const pintura=c=>new T.MeshPhongMaterial({...comun,color:c,envMap:env,combine:T.MixOperation,reflectivity:.07,shininess:103,specular:0x777879})
+// Rótulos del bus (meta.rotulo de dist/autos/indice.json) con la textura de
+// rotulosBus.js; la banda de la placa queda en blanco.
+let rotulo=null
+if(meta.bus&&!lod){
+ const r=(await (await fetch('/dist/autos/indice.json')).json())[clave]?.rotulo,{pintarBus}=await import('/dist/rotulosBus.js')
+ const {texturaBus}=await import('/dist/autosReales.js')
+ if(r?.uv){
+  const k=document.createElement('canvas');k.width=256;k.height=Math.round(256*texturaBus.alto)
+  const g=k.getContext('2d')
+  g.fillStyle='#ebede5';g.fillRect(0,0,256,119)
+  pintarBus(g,k.width,k.height,{servicio:clave==='dual'?'dual':'zonal',ruta:clave==='dual'?'M86':'C36',destino:'Calle 72',numero:'Z70-4984'})
+  const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  rotulo=new T.BufferGeometry()
+  rotulo.setAttribute('position',new T.Float32BufferAttribute(r.p,3));rotulo.setAttribute('normal',new T.Float32BufferAttribute(r.n,3))
+  rotulo.setAttribute('uv',new T.Float32BufferAttribute(r.uv,2));rotulo.setIndex(r.i)
+  rotulo.material=new T.MeshLambertMaterial({map:t,emissiveMap:t,emissive:0x424242,alphaTest:.5})
+ }
+}
+const geos=Object.fromEntries(Object.entries(lod?meta.lejos:meta.cerca).map(([k,v])=>[k,geometria(v)]))
+function carro(color){
+ const g=new T.Group()
+ for(const [k,geo] of Object.entries(geos)){
+  const m=new T.Mesh(geo,k==='chapa'?pintura(color):mats[k]);m.renderOrder=k==='luna'?2:0;g.add(m)
+ }
+ if(!lod)for(const [x,y,z,w,h,giro] of meta.placas){
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:0xf3d21b}));m.position.set(x,y,z);m.rotation.y=giro;g.add(m)
+ }
+ if(rotulo)g.add(new T.Mesh(rotulo,rotulo.material))
+ return g
+}
+const escena=new T.Scene();escena.background=new T.Color(0x8f979c)
+escena.add(new T.HemisphereLight(0xdfe9f2,0x5a5c58,.95))
+const sol=new T.DirectionalLight(0xfff4e0,2.1);sol.position.set(-4,7,-5);escena.add(sol)
+const piso=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshLambertMaterial({color:0x6c7073}));piso.rotation.x=-Math.PI/2;escena.add(piso)
+const lienzo=document.querySelector('#c'),r=new T.WebGLRenderer({canvas:lienzo,antialias:true,preserveDrawingBuffer:true})
+const W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);r.setPixelRatio(1);r.setSize(W,H);r.setScissorTest(true)
+const cam=new T.PerspectiveCamera(28,1,.1,200)
+function toma(x,y,w,h,pos,mira){
+ cam.aspect=w/h;cam.position.set(...pos);cam.lookAt(...mira);cam.updateProjectionMatrix()
+ r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(escena,cam)
+}
+// Las cámaras se alejan en proporción al largo; 4,3 m es la referencia.
+const largo=meta.caja[1][2]-meta.caja[0][2],f=Math.max(largo,2*meta.caja[1][1])/4.3,zf=meta.caja[0][2],zt=meta.caja[1][2],alto=meta.caja[1][1]
+if(vista==='fila'){
+ colores.forEach((c,i)=>{const g=carro(c);g.position.x=(i-(colores.length-1)/2)*2.6*f;g.rotation.y=.5;escena.add(g)})
+ toma(0,0,W,H,[1.5*f,4.2*f,-17.5*f],[0,.6*f,0])
+}else if(vista==='detalle'){
+ escena.add(carro(parseInt(q.get('color')||'8c1720',16)))
+ const w=W/2,h=H/2
+ toma(0,h,w,h,[-1.9,alto*.75,zf-2.45],[-.45,alto*.43,zf+.05])       // faro y parrilla
+ toma(w,h,w,h,[1.9,alto*.8,zt+2.45],[.45,alto*.56,zt-.05])           // stop y portón
+ toma(0,0,w,h,[-3.4,.75,meta.ejes[2]-1.25],[-.8,.4,meta.ejes[2]])    // rueda delantera
+ toma(w,0,w,h,[-3.2,alto+.07,.3],[0,alto*.63,-.2])                   // cabina por la ventana
+}else if(vista==='costados'){
+ escena.add(carro(parseInt(q.get('color')||'8c1720',16)))
+ const h=H/3,m=[0,alto*.5,(zf+zt)/2],d=Math.max(largo*.5,alto*2.5)
+ toma(0,2*h,W,h,[d,alto*.6,m[2]],m)      // costado derecho (puertas de andén)
+ toma(0,h,W,h,[-d,alto*.6,m[2]],m)       // costado izquierdo (conductor)
+ toma(0,0,W/2,h,[-1.4,alto*.8,zf-6],[0,alto*.72,zf])            // frente (rutero)
+ cam.up.set(1,0,0);toma(W/2,0,W/2,h,[0,2*d+alto,m[2]],[0,0,m[2]]);cam.up.set(0,1,0)  // techo
+}else{
+ escena.add(carro(parseInt(q.get('color')||'8c1720',16)))
+ const w=W/2,h=H/2,m=[0,.72*f,0]
+ toma(0,h,w,h,[-5.2*f,2.1*f,-7.4*f],m)   // tres cuartos delantero
+ toma(w,h,w,h,[-9.6*f,1.05*f,0],m)     // costado
+ toma(0,0,w,h,[5.2*f,2.1*f,7.4*f],m)     // tres cuartos trasero
+ toma(w,0,w,h,[0,1.15*f,-9.6*f],m)     // frente
+}
+document.title='listo '+meta.tris[lod]+' triángulos'
+</script>

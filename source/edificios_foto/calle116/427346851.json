@@ -1,0 +1,47 @@
+{
+"ancho": 14.6,
+"fondo": 21.8,
+"pisos": 6,
+"marco": {
+"origen": [
+362.34,
+-2447.45
+],
+"derecha": [
+-0.96828,
+0.24988
+],
+"fondo": [
+0.24988,
+0.96828
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 7.05,
+"y0": 2.44,
+"y1": 3.48,
+"p": 0.28,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 104\"><g fill=\"#1d1e22\" font-family=\"Arial, sans-serif\" font-style=\"italic\" font-weight=\"400\" font-size=\"29\" text-anchor=\"middle\" stroke=\"#1d1e22\" stroke-width=\"0.6\"><text x=\"165\" y=\"26\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"155\" y=\"61\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">AVENIDA PEPE SIERRA</text><text x=\"155\" y=\"97\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">AV 116 N 12 49</text></g><g fill=\"#1d1e22\"><rect x=\"103\" y=\"29\" width=\"124\" height=\"2\"/><rect x=\"3\" y=\"64\" width=\"304\" height=\"2\"/><rect x=\"46\" y=\"100\" width=\"218\" height=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.75,
+"a1": 13.3,
+"y0": 3.1,
+"y1": 3.4,
+"p": 0.28,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect width=\"55\" height=\"30\" fill=\"#1f5a4a\"/><rect x=\"1.2\" y=\"1.2\" width=\"52.6\" height=\"27.6\" fill=\"none\" stroke=\"#dfe9e4\" stroke-width=\"0.7\"/><text x=\"21\" y=\"18.5\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"10\" fill=\"#f0f0f0\" text-anchor=\"middle\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">AC 116</text><rect x=\"41\" y=\"4\" width=\"0.7\" height=\"22\" fill=\"#dfe9e4\"/><path d=\"M47.5 7L51 12H48.6V23H46.4V12H44Z\" fill=\"#f0f0f0\"/></svg>"
+}
+]
+}

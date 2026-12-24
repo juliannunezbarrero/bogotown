@@ -1,0 +1,59 @@
+{
+"ancho": 10.0,
+"fondo": 23.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2899.54,
+-1316.85
+],
+"derecha": [
+-0.74624,
+0.66568
+],
+"fondo": [
+0.66568,
+0.74624
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 4.45,
+"y0": 6.93,
+"y1": 7.81,
+"p": -0.23,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 88\"><circle cx=\"44\" cy=\"44\" r=\"42\" fill=\"#d8232f\"/><circle cx=\"44\" cy=\"44\" r=\"36\" fill=\"none\" stroke=\"#f3eeee\" stroke-width=\"4\"/><g fill=\"#f3eeee\"><g id=\"f\"><path d=\"M41.500 44V25H37L44 10L51 25H46.500V44Z\"/><path d=\"M34 23L41 31V36L32 27ZM54 23L47 31V36L56 27Z\"/></g><g transform=\"rotate(120 44 44)\"><path d=\"M41.500 44V25H37L44 10L51 25H46.500V44Z\"/><path d=\"M34 23L41 31V36L32 27ZM54 23L47 31V36L56 27Z\"/></g><g transform=\"rotate(240 44 44)\"><path d=\"M41.500 44V25H37L44 10L51 25H46.500V44Z\"/><path d=\"M34 23L41 31V36L32 27ZM54 23L47 31V36L56 27Z\"/></g><circle cx=\"44\" cy=\"44\" r=\"5\"/></g><text x=\"97\" y=\"73\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"80\" fill=\"#8e1820\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text><text x=\"95\" y=\"71\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"80\" fill=\"#d8232f\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 9.9,
+"y0": 3.95,
+"y1": 4.51,
+"p": -0.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 56\"><rect width=\"960\" height=\"56\" fill=\"#c4303a\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#ffffff\"><text x=\"15\" y=\"42\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS</text><text x=\"248\" y=\"42\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">SALA DE VENTAS</text><text x=\"564\" y=\"42\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TÉCNICO</text></g><g stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M210 34L238 24M212 25L225 20M224 38L238 33\"/><path d=\"M526 34L554 24M528 25L541 20M540 38L554 33\"/></g><circle cx=\"885\" cy=\"28\" r=\"18\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><path d=\"M885 28V13M885 28L898 35.500M885 28L872 35.500\" stroke=\"#ffffff\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"885\" cy=\"28\" r=\"4\" fill=\"#ffffff\"/><rect x=\"922\" y=\"15\" width=\"30\" height=\"26\" fill=\"#e9e6e4\"/><path d=\"M927 23H947M927 32H947\" stroke=\"#555555\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 4.4,
+"y0": 6.43,
+"y1": 6.77,
+"p": -0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 34\"><rect width=\"410\" height=\"34\" fill=\"#dedfdc\"/><text x=\"22\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#222428\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">ACEITAR MOTOS</text></svg>"
+}
+]
+}

@@ -1,0 +1,110 @@
+{
+"ancho": 17.2,
+"fondo": 34.9,
+"pisos": 10,
+"marco": {
+"origen": [
+741.9,
+2291.0
+],
+"derecha": [
+0.99186,
+0.12733
+],
+"fondo": [
+0.12733,
+-0.99186
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.45,
+"a1": 7.95,
+"y0": 5.84,
+"y1": 6.54,
+"p": -0.52,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 70\"><rect width=\"550\" height=\"70\" fill=\"#d9ccb2\"/><circle cx=\"32\" cy=\"35\" r=\"27\" fill=\"#5d625f\"/><circle cx=\"32\" cy=\"35\" r=\"24.5\" fill=\"#e9e4d6\"/><circle cx=\"32\" cy=\"35\" r=\"21\" fill=\"none\" stroke=\"#5d625f\" stroke-width=\"3\" stroke-dasharray=\"2 1.6\"/><circle cx=\"32\" cy=\"35\" r=\"17\" fill=\"#7b807a\"/><path d=\"M32 22V46M22 27H42M26 47H38\" stroke=\"#f0ebdd\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M17.500 37L22 27L26.500 37ZM37.500 37L42 27L46.500 37Z\" fill=\"none\" stroke=\"#f0ebdd\" stroke-width=\"1.2\"/><path d=\"M17 37H27Q22 43 17 37ZM37 37H47Q42 43 37 37Z\" fill=\"#f0ebdd\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#24211d\"><text x=\"68\" y=\"30\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">Consejo Seccional de la Judicatura de Bogotá</text><text x=\"68\" y=\"58\" textLength=\"474\" lengthAdjust=\"spacingAndGlyphs\">Comisión Seccional de Disciplina Judicial de Bogotá</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.75,
+"a1": 10.25,
+"y0": 5.88,
+"y1": 6.53,
+"p": 0.38,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 65\"><path d=\"M25 3Q29 3 29 8Q38 4 47 11Q43 14 40 19L33 17L25 21L17 17L10 19Q7 14 3 11Q12 4 21 8Q21 3 25 3Z\" fill=\"#4a3d25\"/><path d=\"M5 20L12 25L9 50L2 42ZM45 20L38 25L41 50L48 42Z\" fill=\"#6d5730\"/><path d=\"M11 21H39V42Q38 54 25 61Q12 54 11 42Z\" fill=\"#8a7142\" stroke=\"#3d321f\" stroke-width=\"2\"/><path d=\"M11 33H39M12 44H38\" stroke=\"#3d321f\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"27\" r=\"3.500\" fill=\"#3d321f\"/><path d=\"M16 24L20 30M34 24L30 30\" stroke=\"#3d321f\" stroke-width=\"2\"/><path d=\"M20 41Q20 35 25 35Q30 35 30 41Z\" fill=\"#3d321f\"/><path d=\"M18 51L25 47L32 51L25 55Z\" fill=\"#3d321f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 12.8,
+"y0": 5.84,
+"y1": 6.6,
+"p": 0.38,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 76\"><rect width=\"150\" height=\"76\" fill=\"#d9ccb2\"/><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" fill=\"#24211d\" text-anchor=\"middle\"><text x=\"73\" y=\"25\" font-size=\"30\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">Republica</text><text x=\"76\" y=\"45\" font-size=\"24\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">de</text><text x=\"78\" y=\"68\" font-size=\"30\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Colombia</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.5,
+"y0": 0.4,
+"y1": 2.85,
+"p": 0.3,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 245\"><rect width=\"320\" height=\"245\" fill=\"#b9935f\"/><path d=\"M125 0H222V150H125Z\" fill=\"#d2b07a\"/><path d=\"M135 150V60Q155 15 175 60V150ZM182 150V60Q200 15 218 60V150Z\" fill=\"#8b6538\"/><path d=\"M0 215H222V245H0Z\" fill=\"#a9a096\"/><g fill=\"#1c1d28\"><path d=\"M8 225L14 160H36L42 225ZM42 225L48 155H70L76 225ZM76 225L82 160H104L110 225ZM110 225L116 154H138L144 225ZM144 225L150 160H172L178 225ZM178 225L184 156H206L212 225Z\"/><path d=\"M12 139L25 133L38 139L25 145ZM46 134L59 128L72 134L59 140ZM80 139L93 133L106 139L93 145ZM114 133L127 127L140 133L127 139ZM148 139L161 133L174 139L161 145ZM182 135L195 129L208 135L195 141Z\"/></g><g fill=\"#c98f6c\"><circle cx=\"25\" cy=\"151\" r=\"7\"/><circle cx=\"59\" cy=\"146\" r=\"7\"/><circle cx=\"93\" cy=\"151\" r=\"7\"/><circle cx=\"127\" cy=\"145\" r=\"7\"/><circle cx=\"161\" cy=\"151\" r=\"7\"/><circle cx=\"195\" cy=\"147\" r=\"7\"/></g><rect x=\"8\" y=\"28\" width=\"118\" height=\"92\" fill=\"#1f5fae\"/><text x=\"10\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\">unir</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#fff\"><text x=\"16\" y=\"50\" textLength=\"92\">MAESTRÍAS</text><text x=\"16\" y=\"70\" textLength=\"92\">OFICIALES EN</text><text x=\"16\" y=\"90\" textLength=\"100\">LA FACULTAD</text><text x=\"16\" y=\"110\" textLength=\"98\">DE DERECHO</text></g><rect x=\"222\" width=\"6\" height=\"245\" fill=\"#24201d\"/><rect x=\"228\" width=\"92\" height=\"245\" fill=\"#2a78bd\"/><path d=\"M236 115Q240 82 274 82Q310 82 314 115Z\" fill=\"#e6e9ec\"/><circle cx=\"274\" cy=\"58\" r=\"19\" fill=\"#c98f6c\"/><path d=\"M242 34L274 20L306 34L274 48Z\" fill=\"#1c1d28\"/><g fill=\"#fff\"><rect x=\"240\" y=\"135\" width=\"66\" height=\"8\"/><rect x=\"240\" y=\"150\" width=\"54\" height=\"8\"/><rect x=\"240\" y=\"165\" width=\"62\" height=\"8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 9.95,
+"y0": 0.4,
+"y1": 2.85,
+"p": 0.3,
+"reemplaza": [
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 245\"><rect width=\"420\" height=\"245\" fill=\"#2869ae\"/><rect x=\"158\" width=\"262\" height=\"245\" fill=\"#253954\"/><path d=\"M158 150L420 95V245H158Z\" fill=\"#1b2a40\"/><path d=\"M228 245Q226 150 262 128L292 126Q322 145 326 245Z\" fill=\"#d9a83c\"/><path d=\"M318 245Q316 140 350 118L380 118Q414 140 416 245Z\" fill=\"#b32f35\"/><path d=\"M264 126L278 165L292 126ZM352 118L366 155L380 118Z\" fill=\"#efe6d8\"/><ellipse cx=\"278\" cy=\"95\" rx=\"21\" ry=\"28\" fill=\"#8a5a40\"/><ellipse cx=\"364\" cy=\"82\" rx=\"21\" ry=\"28\" fill=\"#c48c6c\"/><path d=\"M255 88V64Q278 50 301 64V88Q278 72 255 88Z\" fill=\"#d9a83c\"/><path d=\"M341 74V48Q364 34 387 48V74Q364 58 341 74Z\" fill=\"#b32f35\"/><path d=\"M269 106Q278 114 287 106M355 94Q364 102 373 94\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\"/><rect x=\"166\" y=\"18\" width=\"92\" height=\"84\" fill=\"#1f5fae\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\"><text x=\"173\" y=\"37\" textLength=\"72\">MAESTRÍAS</text><text x=\"173\" y=\"55\" textLength=\"78\">OFICIALES EN</text><text x=\"173\" y=\"73\" textLength=\"78\">LA FACULTAD</text><text x=\"173\" y=\"91\" textLength=\"76\">DE DERECHO</text></g><g fill=\"#fff\" font-family=\"Arial\"><text x=\"20\" y=\"56\" font-size=\"62\" font-weight=\"bold\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">unir</text><text x=\"21\" y=\"71\" font-size=\"12\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">LA UNIVERSIDAD</text><text x=\"21\" y=\"84\" font-size=\"12\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">EN INTERNET</text><text x=\"18\" y=\"135\" font-size=\"36\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">LA</text><text x=\"18\" y=\"170\" font-size=\"38\" font-weight=\"bold\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">FUERZA</text><text x=\"18\" y=\"201\" font-size=\"33\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">QUE</text><text x=\"18\" y=\"231\" font-size=\"32\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">NECESITAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.7,
+"a1": 12.1,
+"y0": 3.05,
+"y1": 3.5,
+"p": 2.83,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 45\"><rect width=\"140\" height=\"45\" fill=\"#2a2220\"/><text x=\"12\" y=\"38\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#c9b48a\" textLength=\"116\" lengthAdjust=\"spacing\">796</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.23,
+"a1": 13.62,
+"y0": 3.05,
+"y1": 3.3,
+"p": 0.6,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 39 25\"><text x=\"1\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#2a2622\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">796</text></svg>"
+}
+]
+}

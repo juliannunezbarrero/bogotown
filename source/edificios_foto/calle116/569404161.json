@@ -1,0 +1,53 @@
+{
+"ancho": 10.5,
+"fondo": 15.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-437.37,
+-2337.59
+],
+"derecha": [
+0.95196,
+-0.30622
+],
+"fondo": [
+-0.30622,
+-0.95196
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 7.3,
+"y0": 3.0,
+"y1": 4.2,
+"p": -0.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 120\"><rect width=\"420\" height=\"120\" fill=\"#2a2c33\"/><g font-family=\"Georgia\" font-weight=\"bold\" stroke-linejoin=\"round\"><g fill=\"#f3eedf\" stroke=\"#f3eedf\" stroke-width=\"13\"><text x=\"14\" y=\"77\" font-size=\"72\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"52\" y=\"74\" font-size=\"41\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">UATRO</text><text x=\"178\" y=\"77\" font-size=\"76\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"218\" y=\"77\" font-size=\"41\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">UERVO</text></g><g fill=\"#8d7a48\" stroke=\"#4a4330\" stroke-width=\"1\"><text x=\"14\" y=\"77\" font-size=\"72\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"52\" y=\"74\" font-size=\"41\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">UATRO</text><text x=\"178\" y=\"77\" font-size=\"76\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">C</text><text x=\"218\" y=\"77\" font-size=\"41\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">UERVO</text></g></g><path d=\"M322 27Q324 12 340 14Q350 16 350 28Q368 34 370 54Q372 76 350 80Q334 80 332 70Q350 70 350 60Q348 48 336 42Q328 36 330 28Z\" fill=\"#8d7a48\" stroke=\"#f3eedf\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"338\" cy=\"23\" r=\"2.5\" fill=\"#22232a\"/><g stroke-linecap=\"round\" fill=\"none\"><path d=\"M352 54L372 72\" stroke=\"#6b4a2a\" stroke-width=\"6\"/><path d=\"M370 68L412 88M369 70L408 97M367 72L400 106M364 73L388 109M361 74L376 104\" stroke=\"#a48652\" stroke-width=\"4\"/><path d=\"M371 69L411 92M368 71L404 102M363 74L382 107\" stroke=\"#66502f\" stroke-width=\"2\"/></g><g fill=\"#c8692f\"><circle cx=\"352\" cy=\"58\" r=\"6\"/><circle cx=\"362\" cy=\"64\" r=\"6\"/><circle cx=\"354\" cy=\"70\" r=\"5\"/></g><circle cx=\"358\" cy=\"58\" r=\"3\" fill=\"#e6a24a\"/><path d=\"M14 107H330\" stroke=\"#8a743c\" stroke-width=\"5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 1.3,
+"y0": 3.0,
+"y1": 4.2,
+"p": -0.37,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"#2a2c33\"/><path d=\"M24 22Q44 10 70 12L73 42Q52 52 32 46Z\" fill=\"#b89a50\"/><path d=\"M30 40Q52 46 73 34L74 43Q52 53 32 48Z\" fill=\"#5c4c25\"/><path d=\"M4 48Q20 52 50 46Q80 38 102 32Q106 38 88 48Q62 60 32 60Q6 58 4 48Z\" fill=\"#c9ab5e\"/><path d=\"M34 60Q56 60 72 54Q80 66 72 76Q92 78 113 96Q90 90 68 94Q74 102 78 108Q54 114 34 106Q46 94 42 80Q34 72 34 60Z\" fill=\"#b89a50\"/><path d=\"M76 58Q108 66 115 97Q98 74 74 72Z\" fill=\"#2a2c33\" stroke=\"#c9ab5e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M68 88Q88 82 108 93\" fill=\"none\" stroke=\"#2a2c33\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"66\" r=\"9\" fill=\"#2a2c33\" stroke=\"#e0c67c\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"66\" r=\"3\" fill=\"#e0c67c\"/><path d=\"M36 66L53 66M44 84L62 88M44 96L64 99\" stroke=\"#5c4c25\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 10.3,
+"y0": 3.0,
+"y1": 4.2,
+"p": -0.37,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"#2a2c33\"/><path d=\"M24 22Q44 10 70 12L73 42Q52 52 32 46Z\" fill=\"#8f783c\"/><path d=\"M30 40Q52 46 73 34L74 43Q52 53 32 48Z\" fill=\"#4d4020\"/><path d=\"M4 48Q20 52 50 46Q80 38 102 32Q106 38 88 48Q62 60 32 60Q6 58 4 48Z\" fill=\"#a58a48\"/><path d=\"M34 60Q56 60 72 54Q80 66 72 76Q92 78 113 96Q90 90 68 94Q74 102 78 108Q54 114 34 106Q46 94 42 80Q34 72 34 60Z\" fill=\"#8f783c\"/><path d=\"M76 58Q108 66 115 97Q98 74 74 72Z\" fill=\"#2a2c33\" stroke=\"#a58a48\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M68 88Q88 82 108 93\" fill=\"none\" stroke=\"#2a2c33\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"66\" r=\"9\" fill=\"#2a2c33\" stroke=\"#bfa45e\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"66\" r=\"3\" fill=\"#bfa45e\"/><path d=\"M36 66L53 66M44 84L62 88M44 96L64 99\" stroke=\"#4d4020\" stroke-width=\"3\"/></svg>"
+}
+]
+}

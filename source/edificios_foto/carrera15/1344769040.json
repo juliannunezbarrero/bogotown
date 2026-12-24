@@ -1,0 +1,106 @@
+{
+"ancho": 19.0,
+"fondo": 32.9,
+"pisos": 1,
+"marco": {
+"origen": [
+78.3,
+356.8
+],
+"derecha": [
+0.01172,
+-0.99993
+],
+"fondo": [
+-0.99993,
+-0.01172
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.45,
+"a1": 11.2,
+"y0": 4.18,
+"y1": 5.45,
+"p": 4.63,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 127\"><rect width=\"375\" height=\"127\" fill=\"#24252a\"/><text x=\"6\" y=\"80\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"104\" fill=\"#f0f0ee\" stroke=\"#f0f0ee\" stroke-width=\"2\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">tang</text><ellipse cx=\"328\" cy=\"52\" rx=\"37\" ry=\"31\" fill=\"#f0f0ee\"/><path d=\"M317 34L346 52L317 70Z\" fill=\"#24252a\"/><text x=\"284\" y=\"119\" font-family=\"Arial, sans-serif\" font-size=\"19\" fill=\"#d8d8d6\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Est. 1991</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.45,
+"a1": 11.05,
+"y0": 3.05,
+"y1": 3.5,
+"p": 4.63,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 45\"><rect width=\"360\" height=\"45\" fill=\"#24252a\"/><text x=\"4\" y=\"37\" font-family=\"Arial, sans-serif\" font-size=\"42\" fill=\"#eeeeec\" stroke=\"#eeeeec\" stroke-width=\"0.8\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">DISCOS Y LIBROS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 13.7,
+"y0": 3.82,
+"y1": 4.4,
+"p": 4.63,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 58\"><rect width=\"210\" height=\"58\" fill=\"#e9b23c\"/><path d=\"M0 0H48L30 24L0 32Z\" fill=\"#f3cf6a\"/><path d=\"M22 58L40 26L66 34L74 58Z\" fill=\"#dc8a2c\"/><path d=\"M58 0H104L92 22L66 18Z\" fill=\"#e39a30\"/><path d=\"M84 58L96 28L128 20L138 58Z\" fill=\"#f5d98a\"/><path d=\"M120 0H168L156 26L130 16Z\" fill=\"#f0c04a\"/><path d=\"M146 58L160 30L188 36L196 58Z\" fill=\"#d97f2a\"/><path d=\"M178 0H210V30L186 22Z\" fill=\"#f4d378\"/><circle cx=\"52\" cy=\"20\" r=\"7\" fill=\"#f8e6ae\"/><circle cx=\"142\" cy=\"36\" r=\"6\" fill=\"#c96d28\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 6.45,
+"y0": 2.72,
+"y1": 3.42,
+"p": -0.23,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 70\"><rect width=\"640\" height=\"70\" fill=\"#11603a\"/><path d=\"M482 60L548 0H640V60Z\" fill=\"#e9efea\"/><path d=\"M596 60L640 18V60Z\" fill=\"#11603a\"/><path d=\"M552 5H574V20H596V40H574V56H552V40H530V20H552Z\" fill=\"#11603a\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect y=\"60\" width=\"640\" height=\"10\" fill=\"#e5a92f\"/><text x=\"35\" y=\"45\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#ffffff\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"302\" y=\"14\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"280\" y=\"49\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"43\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde.</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.2,
+"a1": 4.75,
+"y0": 2.75,
+"y1": 3.38,
+"p": 6.51,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 63\"><rect width=\"355\" height=\"63\" fill=\"#11603a\"/><path d=\"M266 54L312 0H355V54Z\" fill=\"#e9efea\"/><path d=\"M334 54L355 28V54Z\" fill=\"#11603a\"/><path d=\"M309 8H323V21H336V36H323V49H309V36H296V21H309Z\" fill=\"#11603a\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><rect y=\"54\" width=\"355\" height=\"9\" fill=\"#e5a92f\"/><text x=\"22\" y=\"39\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#ffffff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"152\" y=\"13\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"138\" y=\"43\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.8,
+"a1": 18.15,
+"y0": 3.6,
+"y1": 4.15,
+"p": 0.23,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 55\"><rect width=\"335\" height=\"55\" fill=\"#a9adb0\"/><rect x=\"1\" y=\"1\" width=\"333\" height=\"53\" fill=\"none\" stroke=\"#c6cacc\" stroke-width=\"2\"/><text x=\"10\" y=\"41\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"40\" fill=\"#2f5fa8\" textLength=\"315\" lengthAdjust=\"spacing\">carlos nieto</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.6,
+"a1": 3.0,
+"y0": 2.85,
+"y1": 3.55,
+"p": 13.85,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 70\"><rect width=\"140\" height=\"70\" fill=\"#1b2140\"/><path d=\"M66 12C48 6 30 16 30 27C30 40 50 43 68 36M66 38V14L102 38V12\" fill=\"none\" stroke=\"#3f6fd0\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"15\" y=\"60\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"16\" fill=\"#4f7fd0\" textLength=\"110\" lengthAdjust=\"spacing\">carlos nieto</text></svg>"
+}
+]
+}

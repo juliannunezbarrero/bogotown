@@ -1,0 +1,47 @@
+{
+"ancho": 13.0,
+"fondo": 24.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1450.38,
+-1479.14
+],
+"derecha": [
+-0.30224,
+-0.95323
+],
+"fondo": [
+-0.95323,
+0.30224
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 7.95,
+"y0": 4.08,
+"y1": 4.7,
+"p": 0.33,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 62\"><rect width=\"75\" height=\"62\" fill=\"#e6dcd2\"/><text x=\"37.5\" y=\"27\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" fill=\"#c3282d\" text-anchor=\"middle\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><rect x=\"2\" y=\"33\" width=\"71\" height=\"27\" fill=\"#c3392f\"/><text x=\"37.5\" y=\"54.5\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#f2eee6\" text-anchor=\"middle\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">OFICINAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.65,
+"a1": 11.4,
+"y0": 4.08,
+"y1": 4.7,
+"p": 0.33,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 62\"><rect width=\"75\" height=\"62\" fill=\"#e6dcd2\"/><text x=\"37.5\" y=\"27\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" fill=\"#c3282d\" text-anchor=\"middle\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><rect x=\"2\" y=\"33\" width=\"71\" height=\"27\" fill=\"#c3392f\"/><text x=\"37.5\" y=\"54.5\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#f2eee6\" text-anchor=\"middle\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">OFICINAS</text></svg>"
+}
+]
+}

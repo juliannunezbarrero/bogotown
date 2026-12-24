@@ -1,0 +1,98 @@
+{
+"ancho": 16.7,
+"fondo": 13.8,
+"pisos": 3,
+"marco": {
+"origen": [
+104.65,
+1752.27
+],
+"derecha": [
+-0.1113,
+0.99379
+],
+"fondo": [
+0.99379,
+0.1113
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 1.5,
+"y0": 3.0,
+"y1": 3.9,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 90\"><rect width=\"75\" height=\"90\" fill=\"#2547a8\"/><ellipse cx=\"37.5\" cy=\"45\" rx=\"30\" ry=\"25\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M20 58L27 32H33L38 47L46 32H52L56 58H48L46 44L39 57H35L30 44L27 58Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 4.7,
+"y0": 3.0,
+"y1": 3.9,
+"p": -0.18,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\"><rect width=\"320\" height=\"90\" fill=\"#d8432b\"/><text x=\"160\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"160\" y=\"76\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">MEDICARY MINIMARKET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 7.7,
+"y0": 3.0,
+"y1": 4.05,
+"p": -0.16,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 105\"><rect width=\"285\" height=\"105\" fill=\"#c22b35\"/><path d=\"M0 0H58L30 38L0 52Z\" fill=\"#a51f2d\"/><path d=\"M285 105H215L240 78L285 66Z\" fill=\"#2f4ba0\"/><g transform=\"rotate(-5 142 52)\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"138\" y=\"48\" font-size=\"38\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Aquí &amp;</text><text x=\"142\" y=\"82\" font-size=\"36\" fill=\"#ffd9a0\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Compras</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.9,
+"a1": 15.7,
+"y0": 3.2,
+"y1": 4.55,
+"p": 0.88,
+"reemplaza": [
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 135\"><rect width=\"180\" height=\"135\" fill=\"#1d1c1d\"/><text x=\"22\" y=\"24\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#f2f0ea\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">LA</text><path d=\"M66 25C56 17 63 11 67 3C69 9 75 11 74 17L79 12C82 19 78 24 73 26Z\" fill=\"#d52f35\"/><text x=\"8\" y=\"64\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#f2f0ea\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">CHISPA</text><text x=\"8\" y=\"111\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"59\" fill=\"#d52f35\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">ROJA</text><path d=\"M20 124H46M134 124H160\" stroke=\"#d8d5cc\" stroke-width=\"2\"/><text x=\"90\" y=\"128\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#d8d5cc\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">DESDE 1998</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.5,
+"a1": 7.6,
+"y0": 3.0,
+"y1": 3.9,
+"p": 0.62,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 90\"><rect width=\"110\" height=\"90\" fill=\"#2547a8\"/><ellipse cx=\"55\" cy=\"45\" rx=\"39\" ry=\"29\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M32 60L41 30H49L56 47L66 30H74L79 60H69L66 44L58 59H53L46 44L42 60Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.6,
+"a1": 6.5,
+"y0": 3.0,
+"y1": 3.9,
+"p": 0.62,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 90\"><rect width=\"390\" height=\"90\" fill=\"#d8432b\"/><text x=\"195\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#ffffff\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><text x=\"195\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">MEDICARY MINIMARKET</text></svg>"
+}
+]
+}

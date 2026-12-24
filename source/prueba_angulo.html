@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Ángulo de reflexión de los vidrios</title>
+<pre id="resultado">Comprobando los reflejos en la GPU…</pre>
+<script type="module">
+// Servir source/ y dist/ desde la raíz del proyecto. El cristal es una malla
+// real. Las tres paredes sólo se ven a través de la cámara virtual.
+import * as T from '../dist/three.module.min.js'
+import {camaraEspejo} from '../dist/camaraEspejo.js'
+import {conectar,vidrioGLSL} from '../dist/optica.js'
+
+const salida=document.querySelector('#resultado')
+const renderer=new T.WebGLRenderer({antialias:false})
+const w=321,h=181,centro=(w-1)/2,fila=(h-1)/2
+const cam=new T.PerspectiveCamera(57,w/h,.085,17000)
+const pantalla=new T.WebGLRenderTarget(w,h)
+const escena=new T.Scene(),fondo=new T.Scene(),paredes=new T.Group()
+fondo.add(paredes)
+const maximo=448,imagen=new T.WebGLRenderTarget(maximo,maximo)
+const pintar=camaraEspejo(T,cam,renderer,fondo)
+const marco={l:-6.5,r:6.5,b:-1.5,h:5.5}
+const punto=new T.Vector3(0,2,0),normal=new T.Vector3(),arriba=new T.Vector3(0,1,0)
+
+// La pared detrás del jugador ocupa z=9. Las paredes de los extremos
+// ocupan x=±12. Rojo identifica la pared, verde su abscisa y azul la altura.
+function pared(lado){
+ const g=new T.PlaneGeometry(lado?9:24,12)
+ g.rotateY(-lado*Math.PI/2).translate(12*lado,2,lado?4.5:9)
+ const m=new T.ShaderMaterial({
+  uniforms:{lado:{value:lado}},side:T.DoubleSide,
+  vertexShader:`varying vec3 local;
+   void main(){
+    local=position;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
+  fragmentShader:`varying vec3 local;
+   uniform float lado;
+   void main(){
+    float u=lado==0.?.5+local.x/24.:local.z/9.;
+    gl_FragColor=vec4(.5+.4*lado,u,(local.y+4.)/12.,1.);
+   }`
+ })
+ paredes.add(new T.Mesh(g,m))
+}
+for(const lado of [-1,0,1])pared(lado)
+
+// El magenta revela una consulta al cubo por falta de cobertura del espejo.
+const cubo=new T.WebGLCubeRenderTarget(4)
+const testigo=new T.Scene()
+testigo.background=new T.Color(1,0,1)
+new T.CubeCamera(.1,100,cubo).update(renderer,testigo)
+const sonda={
+ value:cubo.texture,imagen:{value:imagen.texture},peso:{value:1},suelo:{value:0},
+ plano:{value:new T.Vector4()},vista:{value:new T.Matrix4()},escala:{value:new T.Vector2()}
+}
+const uniforms={}
+conectar({uniforms},sonda)
+const vidrio=new T.ShaderMaterial({
+ uniforms,
+ vertexShader:`varying vec3 punto,frente;
+  void main(){
+   punto=(modelMatrix*vec4(position,1.)).xyz;
+   frente=mat3(modelMatrix)*normal;
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }`,
+ fragmentShader:vidrioGLSL+`
+  varying vec3 punto,frente;
+  void main(){
+   vec3 n=normalize(frente);
+   vec3 r=reflect(normalize(punto-cameraPosition),n);
+   gl_FragColor=vec4(reflejarCalle(punto,n,r),1.);
+  }`
+})
+const cristal=new T.Mesh(new T.PlaneGeometry(13,7),vidrio)
+cristal.position.copy(punto)
+escena.add(cristal)
+
+// Referencia analítica sin matrices de Three, trazado inverso ni reflect().
+// La normal cambia de signo y la componente tangencial se conserva.
+// Avanzar hasta la primera pared que alcance el rayo reflejado.
+const radio=8.5
+function referencia(a,desnivel){
+ const x=Math.sin(a),z=Math.cos(a)
+ const t=Math.min(12/Math.abs(x),9/z)
+ const lado=t*z<9-1e-8?Math.sign(x):0
+ const y=2-desnivel*t/radio
+ const rgb=[.5+.4*lado,lado?t*z/9:.5+t*x/24,(y+4)/12]
+ return {lado,rgb:rgb.map(v=>Math.round(255*v))}
+}
+
+const pixel=new Uint8Array(4),grados=[-82,-75,-60,-45,-30,0,30,45,60,75,82]
+const resumen={},errores=[]
+let pruebas=0,fallos=0,errorMaximo=0,cambioMaximo=0
+for(const angulo of grados){
+ const a=angulo*Math.PI/180
+ const grupo=resumen[angulo]={aciertos:0,fallos:0,errorRGB:0,giroRGB:0}
+ for(const orientacion of [0,.647])for(const desnivel of [0,.65,-.65]){
+  const ref=referencia(a,desnivel)
+  grupo.pared=['izquierda','fondo','derecha'][ref.lado+1]
+  cristal.rotation.y=paredes.rotation.y=orientacion
+  normal.set(0,0,1).applyAxisAngle(arriba,orientacion)
+  sonda.plano.value.set(normal.x,0,normal.z,0)
+  cam.position.set(-radio*Math.sin(a),2+desnivel,radio*Math.cos(a)).applyAxisAngle(arriba,orientacion)
+  const d=radio*Math.cos(a),u=-radio*Math.sin(a)
+  const cerca=Math.hypot(d,Math.max(0,marco.l-u,u-marco.r))
+  const ancho=maximo*Math.min(1,.14+.84*(Math.atan2(marco.r-u,d)-Math.atan2(marco.l-u,d)))
+  const alto=maximo*Math.min(1,.14+.84*(Math.atan2(marco.h-cam.position.y,cerca)-Math.atan2(marco.b-cam.position.y,cerca)))
+  const nx=Math.ceil(ancho),ny=Math.ceil(alto)
+  imagen.viewport.set(0,0,nx,ny)
+  imagen.scissor.set(0,0,nx,ny)
+  imagen.scissorTest=true
+  sonda.escala.value.set(nx/maximo,ny/maximo)
+  let inicial
+  for(const desplazamiento of [0,-80,80,-151,151]){
+   // Girar sobre el mismo ojo para que el punto de prueba quede exactamente
+   // en el centro del píxel elegido, incluso a nueve píxeles del borde.
+   cam.lookAt(punto)
+   cam.rotateY(Math.atan(2*desplazamiento/(w*cam.projectionMatrix.elements[0])))
+   cam.updateMatrixWorld()
+   const ndc=punto.clone().project(cam)
+   if(Math.abs(ndc.x*w/2-desplazamiento)>1e-6||Math.abs(ndc.y)>1e-6)throw Error('Píxel de control descentrado')
+   pintar(normal,0,imagen,sonda.vista.value,true,ancho/nx,alto/ny,marco)
+   renderer.setRenderTarget(pantalla)
+   renderer.render(escena,cam)
+   renderer.readRenderTargetPixels(pantalla,centro+desplazamiento,fila,1,1,pixel)
+   inicial??=pixel.slice()
+   const error=Math.max(...ref.rgb.map((v,i)=>Math.abs(pixel[i]-v)))
+   const cambio=Math.max(...ref.rgb.map((_,i)=>Math.abs(pixel[i]-inicial[i])))
+   grupo.errorRGB=Math.max(grupo.errorRGB,error)
+   grupo.giroRGB=Math.max(grupo.giroRGB,cambio)
+   errorMaximo=Math.max(errorMaximo,error)
+   cambioMaximo=Math.max(cambioMaximo,cambio)
+   pruebas++
+   // El mapa de reflexión y la salida son RGBA8. Cada paso redondea.
+   if(error<=2&&cambio<=1)grupo.aciertos++
+   else{
+    grupo.fallos++;fallos++
+    if(errores.length<6)errores.push({angulo,orientacion,desnivel,desplazamiento,esperado:ref.rgb,real:Array.from(pixel.slice(0,3))})
+   }
+  }
+ }
+}
+salida.textContent=(fallos?'Error en '+fallos+' muestras':'Prueba correcta')+'\n'+
+ JSON.stringify({aciertos:pruebas-fallos,pruebas,fallos,errorMaximo,cambioMaximo,errores})+'\n'+
+ grados.map(a=>a+'° '+JSON.stringify(resumen[a])).join('\n')
+for(const m of [cristal,...paredes.children]){m.geometry.dispose();m.material.dispose()}
+for(const t of [pantalla,imagen,cubo,renderer])t.dispose()
+if(fallos)throw Error(salida.textContent)
+</script>
+</html>

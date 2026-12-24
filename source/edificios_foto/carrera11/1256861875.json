@@ -1,0 +1,45 @@
+{
+"ancho": 17.1,
+"fondo": 22.0,
+"pisos": 2,
+"marco": {
+"origen": [
+615.55,
+825.84
+],
+"derecha": [
+-0.10873,
+0.99407
+],
+"fondo": [
+0.99407,
+0.10873
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 14.5,
+"y0": 3.4,
+"y1": 4.0,
+"p": 0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 60\"><rect width=\"440\" height=\"60\" fill=\"#1b1d23\"/><text x=\"16\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"37\" font-weight=\"400\" fill=\"#f2f2f2\" textLength=\"408\" lengthAdjust=\"spacing\">MAYGEL CORONEL</text></svg>"
+},
+{
+"cara": "der",
+"a0": 13.7,
+"a1": 16.7,
+"y0": 3.25,
+"y1": 3.8,
+"p": 16.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 55\"><rect width=\"300\" height=\"55\" fill=\"#24211f\"/><g transform=\"translate(34 27.5)\" fill=\"none\" stroke=\"#c9a24a\" stroke-width=\"2.2\"><circle r=\"22\"/><circle r=\"5\" fill=\"#c9a24a\"/><g fill=\"#c9a24a\" stroke=\"none\"><path id=\"a\" d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(45)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(90)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(135)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(180)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(225)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(270)\"/><path d=\"M0-7Q6-13 0-20Q-6-13 0-7Z\" transform=\"rotate(315)\"/></g></g><text x=\"72\" y=\"41\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#c9a24a\" textLength=\"214\" lengthAdjust=\"spacing\">MJALTIN</text></svg>"
+}
+]
+}

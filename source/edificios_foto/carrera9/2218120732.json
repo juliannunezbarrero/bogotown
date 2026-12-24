@@ -1,0 +1,61 @@
+{
+"ancho": 39.8,
+"fondo": 26.1,
+"pisos": 7,
+"marco": {
+"origen": [
+-344.8,
+-5677.32
+],
+"derecha": [
+0.05562,
+0.99845
+],
+"fondo": [
+0.99845,
+-0.05562
+]
+},
+"logos": [
+{
+"y0": 3.1,
+"y1": 3.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 55\"><g fill=\"#1c1815\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"170\" y=\"24\" font-size=\"23\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">SANTA CRUZ DE LA ALAMEDA</text><text x=\"170\" y=\"49\" font-size=\"21\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">Ak 9 Nº</text></g></svg>",
+"perfil": [
+[
+7.3136,
+14.9
+],
+[
+10.6864,
+14.9
+]
+]
+},
+{
+"cara": "der",
+"a0": 21.9,
+"a1": 22.5,
+"y0": 1.55,
+"y1": 1.8,
+"p": 38.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 25\"><rect width=\"60\" height=\"25\" fill=\"#d9622b\"/><rect x=\"1.5\" y=\"1.5\" width=\"57\" height=\"22\" fill=\"none\" stroke=\"#1d1d1d\" stroke-width=\"1\"/><text x=\"30\" y=\"17.5\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"13\" fill=\"#1d1d1d\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text></svg>"
+},
+{
+"cara": "der",
+"a0": 23.85,
+"a1": 24.4,
+"y0": 1.1,
+"y1": 1.75,
+"p": 38.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 65\"><rect width=\"55\" height=\"65\" fill=\"#f0eeea\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#c0302a\" text-anchor=\"middle\"><text x=\"27.5\" y=\"12\" font-size=\"12\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">NO</text><text x=\"27.5\" y=\"23\" font-size=\"10\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></g><text x=\"27.5\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#1d1d1d\" text-anchor=\"middle\">P</text><circle cx=\"27.5\" cy=\"43.5\" r=\"16\" fill=\"none\" stroke=\"#c0302a\" stroke-width=\"4\"/><path d=\"M16.2 32.2L38.8 54.8\" stroke=\"#c0302a\" stroke-width=\"4\"/></svg>"
+}
+]
+}

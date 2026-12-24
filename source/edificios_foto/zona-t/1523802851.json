@@ -1,0 +1,36 @@
+{
+"ancho": 6.1,
+"fondo": 16.2,
+"pisos": 3,
+"marco": {
+"origen": [
+236.6,
+1041.4
+],
+"derecha": [
+0.02468,
+0.9997
+],
+"fondo": [
+0.9997,
+-0.02468
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 3.4,
+"y0": 3.65,
+"y1": 4.55,
+"p": 4.53,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 90\"><rect width=\"310\" height=\"90\" fill=\"#6b6d72\"/><rect x=\"0\" y=\"0\" width=\"58\" height=\"90\" fill=\"#1d2566\"/><rect x=\"2.5\" y=\"2.5\" width=\"53\" height=\"85\" fill=\"none\" stroke=\"#e9eaf0\" stroke-width=\"1.5\"/><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M14 9H31C42 9 48 15 48 25C48 35 42 41 31 41H25V58H14ZM25 18V32H30C35 32 37 29.500 37 25C37 20.500 35 18 30 18Z\"/><path fill=\"#ffffff\" d=\"M11 70H36V63L49 73L36 83V76H11Z\"/><text x=\"68\" y=\"39\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#f0eee6\" textLength=\"239\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"68\" y=\"86\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#f0eee6\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text></svg>"
+}
+]
+}

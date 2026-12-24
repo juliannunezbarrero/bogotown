@@ -1,0 +1,41 @@
+{
+"ancho": 12.1,
+"fondo": 28.7,
+"pisos": 5,
+"marco": {
+"origen": [
+-1609.96,
+-1141.58
+],
+"derecha": [
+0.31098,
+0.95042
+],
+"fondo": [
+0.95042,
+-0.31098
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 6.25,
+"y0": 3.25,
+"y1": 4.35,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 110\"><g fill=\"none\" stroke=\"#2b211f\" stroke-width=\"5\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"><path d=\"M46 36 L64 31 L77 10 L80 36\"/><path d=\"M62 36 L82 31\"/><path d=\"M84 36 L88 12 L98 27 L106 8 L109 36 L118 36\"/></g><text x=\"3\" y=\"70\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#2b211f\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">COUNTRY 108</text><path d=\"M66 78 L76 78 L82 94 L88 78 L98 78 L82 108 Z\" fill=\"#2b211f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.72,
+"a1": 10.17,
+"y0": 0.95,
+"y1": 1.55,
+"p": 1.0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 60\"><rect width=\"45\" height=\"60\" fill=\"#f2a81d\"/><path d=\"M22.5 6 L39 34 L6 34 Z\" fill=\"#f2a81d\" stroke=\"#1d1a16\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M22.5 15 L29 21 L27 21 L27 30 L18 30 L18 21 L16 21 Z\" fill=\"#1d1a16\"/><g fill=\"#1d1a16\"><rect x=\"6\" y=\"40\" width=\"33\" height=\"3\"/><rect x=\"9\" y=\"46\" width=\"27\" height=\"3\"/><rect x=\"7\" y=\"52\" width=\"31\" height=\"2.5\"/></g></svg>"
+}
+]
+}

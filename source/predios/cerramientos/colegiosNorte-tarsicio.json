@@ -1,0 +1,105 @@
+{
+ "predio": "Colegio San Tarsicio",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 169B: fotos de calle de ene-2025 y nov-2023.",
+ "dentro": [
+  -4536.5,
+  -7270.6
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4768.0,
+     -7187.2
+    ],
+    [
+     -4641.7,
+     -7220.2
+    ]
+   ],
+   "nombre": "Calle 169B",
+   "seto": {
+    "alto": 2.1,
+    "fondo": 0.6
+   },
+   "color": "#33413a",
+   "colorPoste": "#2f5f9a",
+   "zocalo": "#a8573d",
+   "altoZocalo": 0.6,
+   "alto": 2.4,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4582.9,
+     -7235.7
+    ],
+    [
+     -4435.0,
+     -7274.6
+    ],
+    [
+     -4424.8,
+     -7277.4
+    ]
+   ],
+   "nombre": "Calle 169B, oriente",
+   "seto": {
+    "alto": 2.1,
+    "fondo": 0.6
+   },
+   "color": "#33413a",
+   "colorPoste": "#2f5f9a",
+   "zocalo": "#a8573d",
+   "altoZocalo": 0.6,
+   "alto": 2.4,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4741.0,
+     -7367.7
+    ],
+    [
+     -4425.0,
+     -7286.3
+    ],
+    [
+     -4424.8,
+     -7277.4
+    ]
+   ],
+   "nombre": "Calle 170",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.4,
+    "fondo": 1
+   },
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4654.9,
+   "z": -7216.8,
+   "ancho": 6.5,
+   "color": "#2f5f9a",
+   "colorPilar": "#a8573d",
+   "hojas": "batientes"
+  },
+  {
+   "x": -4578.1,
+   "z": -7237.0,
+   "ancho": 3.4,
+   "color": "#2f5f9a",
+   "colorPilar": "#a8573d",
+   "caseta": "derecha",
+   "colorCaseta": "#a8573d"
+  }
+ ]
+}

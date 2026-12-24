@@ -1,0 +1,57 @@
+{
+"ancho": 9.6,
+"fondo": 11.3,
+"pisos": 5,
+"marco": {
+"origen": [
+-200.48,
+6335.86
+],
+"derecha": [
+0.38388,
+0.92338
+],
+"fondo": [
+0.92338,
+-0.38388
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 9.4,
+"y0": 1.4,
+"y1": 2.4,
+"p": -1.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 100\"><rect width=\"310\" height=\"100\" fill=\"#20251f\"/><rect x=\"3\" y=\"3\" width=\"304\" height=\"94\" fill=\"none\" stroke=\"#3a4038\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#c9b23c\" stroke-width=\"5\"><path d=\"M46 30H78V76H46Z\"/><path d=\"M78 40H90V64H78\"/></g><path d=\"M42 32Q44 18 56 22Q64 12 72 21Q84 19 82 32Z\" fill=\"#e9e4d0\"/><path d=\"M55 40V68M66 40V68\" stroke=\"#c9b23c\" stroke-width=\"4\"/><text x=\"108\" y=\"72\" font-family=\"Brush Script MT, cursive\" font-size=\"66\" font-style=\"italic\" font-weight=\"bold\" fill=\"#e9e4d0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Pola's</text><path d=\"M112 84Q180 76 254 83\" fill=\"none\" stroke=\"#c9b23c\" stroke-width=\"3\"/></svg>"
+},
+{
+"y0": 18.3,
+"y1": 21.6,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 330\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#07131f\"/><stop offset=\".45\" stop-color=\"#17618c\"/><stop offset=\"1\" stop-color=\"#050c14\"/></linearGradient></defs><rect width=\"940\" height=\"330\" fill=\"url(#b)\"/><path d=\"M60 140H720\" stroke=\"#a9e4ff\" stroke-width=\"9\" stroke-dasharray=\"9 24\" stroke-linecap=\"round\"/><path d=\"M130 240L150 165L185 120L200 85L222 110L245 120L238 142L215 140L225 165L285 175L310 240L280 205L225 210L205 245L190 205L160 210Z\" fill=\"#07202f\"/><text x=\"55\" y=\"55\" font-family=\"Brush Script MT, cursive\" font-size=\"38\" fill=\"#fff\" textLength=\"85\">Simple</text><path d=\"M440 190Q450 130 490 115H550Q590 130 600 190Z\" fill=\"#0a0f16\"/><path d=\"M492 85H552V125Q540 160 520 160Q500 155 492 125Z\" fill=\"#c98f70\"/><path d=\"M430 82Q470 88 484 68Q488 32 520 40Q554 30 560 68Q580 88 618 78Q570 108 520 100Q470 106 430 82Z\" fill=\"#0b0b0e\"/><g fill=\"#fff\" font-family=\"Georgia, serif\"><text x=\"425\" y=\"182\" font-size=\"44\" textLength=\"65\">MI</text><text x=\"400\" y=\"236\" font-size=\"62\" font-weight=\"bold\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">PROMESA</text><text x=\"350\" y=\"295\" font-size=\"42\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">YEISON JIMÉNEZ</text></g><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"35\" y=\"302\" font-size=\"42\" textLength=\"275\">321 383 6621</text><text x=\"735\" y=\"42\" font-size=\"36\" textLength=\"150\">JULIO 26</text><text x=\"710\" y=\"64\" font-size=\"18\" textLength=\"200\">ESTADIO EL CAMPÍN</text><text x=\"735\" y=\"300\" font-size=\"38\" textLength=\"150\">Tuboleta</text></g><rect x=\"25\" y=\"262\" width=\"295\" height=\"52\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"720\" y=\"74\" width=\"180\" height=\"190\" fill=\"#fff\"/><path d=\"M790 92V250M812 88V255M834 92V250M780 150H890M735 170H890M780 192H890M780 214H890M780 236H890\" stroke=\"#111\" stroke-width=\"11\" stroke-dasharray=\"11 7 20 9\"/><g fill=\"#fff\" stroke=\"#111\" stroke-width=\"9\"><rect x=\"735\" y=\"89\" width=\"40\" height=\"40\"/><rect x=\"845\" y=\"89\" width=\"40\" height=\"40\"/><rect x=\"735\" y=\"209\" width=\"40\" height=\"40\"/></g></svg>",
+"perfil": [
+[
+1.7649,
+0.6376
+],
+[
+4.9243,
+8.0197
+],
+[
+5.4775,
+9.1853
+],
+[
+5.7339,
+9.9624
+]
+]
+}
+]
+}

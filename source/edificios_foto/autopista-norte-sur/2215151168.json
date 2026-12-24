@@ -1,0 +1,33 @@
+{
+"ancho": 7.8,
+"fondo": 15.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-2351.3,
+-4988.5
+],
+"derecha": [
+-0.17079,
+-0.98531
+],
+"fondo": [
+-0.98531,
+0.17079
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 5.95,
+"y0": 3.27,
+"y1": 3.93,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 66\"><rect width=\"145\" height=\"66\" fill=\"#1b1a1b\"/><rect x=\"1\" y=\"1\" width=\"143\" height=\"64\" fill=\"none\" stroke=\"#34302f\" stroke-width=\"1\"/><g><ellipse cx=\"25\" cy=\"27\" rx=\"12\" ry=\"15\" fill=\"#e6d3b3\"/><path d=\"M12 23C10 9 19 5 27 6C36 6 40 13 38 23L35 18C28 19 21 17 16 16Z\" fill=\"#f3ead9\"/><path d=\"M13 28C16 33 20 31 25 31C30 31 34 33 37 28C39 43 33 53 25 57C17 53 11 43 13 28Z\" fill=\"#8b5a35\"/><path d=\"M16 34C19 29 23 30 25 32C27 30 31 29 34 34C30 36 27 35 25 34C23 35 20 36 16 34Z\" fill=\"#2a1c14\"/><path d=\"M17 24H23M27 24H33\" stroke=\"#1b1a1b\" stroke-width=\"2.4\"/><path d=\"M22 38H28\" stroke=\"#e6d3b3\" stroke-width=\"1.5\"/></g><text x=\"45\" y=\"28\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"21\" fill=\"#e0c08a\" stroke=\"#7d5a30\" stroke-width=\"0.5\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">BARBER</text><path d=\"M45 40H55M105 40H115\" stroke=\"#b5402f\" stroke-width=\"2\"/><text x=\"59\" y=\"47\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"18\" fill=\"#e0c08a\" stroke=\"#7d5a30\" stroke-width=\"0.5\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">SHOP</text><path d=\"M48 55H112\" stroke=\"#a89a86\" stroke-width=\"1.5\" stroke-dasharray=\"5 1.5\"/><g><rect x=\"124\" y=\"13\" width=\"11\" height=\"38\" fill=\"#f4f1ec\"/><path d=\"M124 21L135 13V18L124 26ZM124 37L135 29V34L124 42Z\" fill=\"#c5302c\"/><path d=\"M124 29L135 21V26L124 34ZM124 45L135 37V42L124 50Z\" fill=\"#2d4f91\"/><rect x=\"122\" y=\"10\" width=\"15\" height=\"4\" rx=\"1\" fill=\"#d5d2cd\"/><rect x=\"122\" y=\"50\" width=\"15\" height=\"4\" rx=\"1\" fill=\"#d5d2cd\"/><circle cx=\"129.5\" cy=\"7\" r=\"3.5\" fill=\"#eeeae4\"/><path d=\"M125 54H134L131 59H128Z\" fill=\"#d5d2cd\"/></g></svg>"
+}
+]
+}

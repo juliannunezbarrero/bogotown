@@ -1,0 +1,33 @@
+{
+"ancho": 15.0,
+"fondo": 30.0,
+"pisos": 2,
+"marco": {
+"origen": [
+253.2,
+-144.7
+],
+"derecha": [
+0.99998,
+0.00667
+],
+"fondo": [
+0.00667,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 8.55,
+"y0": 1.82,
+"y1": 2.82,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 100\"><rect width=\"270\" height=\"100\" fill=\"#101113\"/><rect x=\"48\" y=\"8\" width=\"166\" height=\"22\" fill=\"#d9d6cc\"/><rect x=\"48\" y=\"25\" width=\"166\" height=\"5\" fill=\"#a9a59a\"/><text x=\"7\" y=\"88\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" fill=\"#f1f1ec\" font-size=\"60\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">G<tspan font-size=\"52\">LASS</tspan> B<tspan font-size=\"52\">AR</tspan></text></svg>"
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"ancho": 10.2,
+"fondo": 15.9,
+"pisos": 3,
+"marco": {
+"origen": [
+174.19,
+851.37
+],
+"derecha": [
+-0.99992,
+0.01299
+],
+"fondo": [
+0.01299,
+0.99992
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 3.9,
+"y0": 3.08,
+"y1": 5.38,
+"p": -0.57,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 230\"><rect width=\"230\" height=\"230\" fill=\"#17171a\"/><rect x=\"4\" y=\"4\" width=\"222\" height=\"222\" rx=\"9\" fill=\"#f5f4f1\"/><path d=\"M13 4H66L54 164H4V13Q4 4 13 4ZM164 4H217Q226 4 226 13V164H176Z\" fill=\"#c8202f\"/><path d=\"M76 66C68 34 84 13 113 12C146 10 163 34 154 67L151 92C148 112 138 126 126 134L116 141L105 134C91 126 82 112 79 92Z\" fill=\"#17171a\"/><path d=\"M82 62C75 38 90 19 114 18C140 17 155 37 148 63L143 51C137 41 126 43 115 42C103 43 93 41 87 51Z\" fill=\"#f5f4f1\"/><path d=\"M88 58C94 46 104 49 115 49C126 49 137 46 142 58L145 88C142 106 133 119 116 128C98 119 88 106 85 88Z\" fill=\"#f5f4f1\"/><path d=\"M90 32Q108 21 130 27M97 38Q115 29 139 38\" fill=\"none\" stroke=\"#17171a\" stroke-width=\"2.5\"/><path d=\"M88 61Q99 53 110 61M120 61Q131 53 142 61\" fill=\"none\" stroke=\"#17171a\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#17171a\" stroke-width=\"3\"><rect x=\"87\" y=\"65\" width=\"24\" height=\"16\" rx=\"6\"/><rect x=\"119\" y=\"65\" width=\"24\" height=\"16\" rx=\"6\"/><path d=\"M111 70Q115 67 119 70M80 68L87 70M143 70L151 68M111 81Q106 92 112 93Q116 96 120 93Q125 91 120 81M92 88Q90 97 96 104M138 88Q140 97 134 104\"/></g><path d=\"M93 73Q99 69 105 73Q99 78 93 73ZM125 73Q131 69 137 73Q131 78 125 73Z\" fill=\"#17171a\"/><path d=\"M95 101Q106 94 115 98Q125 94 136 101Q126 104 115 102Q105 104 95 101ZM101 106Q115 115 130 106Q115 121 101 106ZM111 117H120L116 134Z\" fill=\"#17171a\"/><path d=\"M115 145L91 137L94 154L112 150L99 171L107 173L116 154L125 173L133 171L120 150L138 154L140 137Z\" fill=\"#17171a\"/><text x=\"115\" y=\"218\" text-anchor=\"middle\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Georgia,serif\" font-size=\"60\" font-weight=\"bold\" font-style=\"italic\" fill=\"#17171a\" stroke=\"#17171a\" stroke-width=\"2.5\">KFC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 8.4,
+"y0": 3.06,
+"y1": 3.83,
+"p": -0.07,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 77\"><g font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"23\" fill=\"#55585c\" text-anchor=\"middle\"><text x=\"102.5\" y=\"20\" textLength=\"199\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"102.5\" y=\"47\" textLength=\"153\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"102.5\" y=\"74\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 6.55,
+"y0": 2.15,
+"y1": 2.5,
+"p": 3.38,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 35\"><rect width=\"60\" height=\"35\" fill=\"#2c2c2e\"/><text x=\"30\" y=\"28\" text-anchor=\"middle\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Georgia,serif\" font-size=\"30\" font-weight=\"bold\" font-style=\"italic\" fill=\"#d8242f\" stroke=\"#d8242f\" stroke-width=\"1\">KFC</text></svg>"
+}
+]
+}

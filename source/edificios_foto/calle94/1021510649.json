@@ -1,0 +1,33 @@
+{
+"ancho": 18.1,
+"fondo": 35.1,
+"pisos": 3,
+"marco": {
+"origen": [
+1141.42,
+-347.36
+],
+"derecha": [
+1.0,
+-0.00309
+],
+"fondo": [
+-0.00309,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.45,
+"a1": 12.15,
+"y0": 2.55,
+"y1": 2.88,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 33\"><rect width=\"70\" height=\"33\" fill=\"#1f6b43\"/><rect x=\"1.5\" y=\"1.5\" width=\"67\" height=\"30\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><circle cx=\"17\" cy=\"6.8\" r=\"2.3\" fill=\"#ffffff\"/><path d=\"M15.5 10 L13 17 L8 20 M15 10.5 L10 11.5 L7.5 15 M16 10.5 L19 14.5 L23 14 M13 17 L17.5 20.5 L16.5 27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 9 H53 V5.5 L62 11 L53 16.5 V13 H32 Z\" fill=\"#ffffff\"/><text x=\"29\" y=\"27.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text></svg>"
+}
+]
+}

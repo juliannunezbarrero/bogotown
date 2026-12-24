@@ -1,0 +1,83 @@
+{
+"ancho": 18.8,
+"fondo": 33.8,
+"pisos": 8,
+"marco": {
+"origen": [
+-868.65,
+-681.7
+],
+"derecha": [
+0.29757,
+0.9547
+],
+"fondo": [
+0.9547,
+-0.29757
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 13.6,
+"y0": 28.65,
+"y1": 29.75,
+"p": 0.11,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 110\"><rect width=\"1100\" height=\"110\" fill=\"#5877ad\"/><path d=\"M40 55L84 20H118L78 55L118 90H84Z\" fill=\"#f6c21c\"/><path d=\"M78 55L100 36L112 48L104 55L112 62L100 74Z\" fill=\"#e09a1a\"/><text x=\"120\" y=\"76\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#ffffff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">saluD</text><text x=\"344\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#ffffff\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text><text x=\"550\" y=\"76\" font-family=\"Verdana, Arial\" font-size=\"46\" fill=\"#ffffff\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">Clínica Cardiovascular</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.2,
+"a1": 13.2,
+"y0": 28.67,
+"y1": 29.5,
+"p": 0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 83\"><rect width=\"1000\" height=\"83\" fill=\"#8791a0\"/><text x=\"20\" y=\"63\" font-family=\"Verdana, Arial\" font-size=\"68\" fill=\"#f4f6f8\" textLength=\"960\" lengthAdjust=\"spacingAndGlyphs\">Clínica Cardiovascular</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 21.2,
+"a1": 26.6,
+"y0": 28.67,
+"y1": 29.5,
+"p": 0.1,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 83\"><rect width=\"540\" height=\"83\" fill=\"#8791a0\"/><path d=\"M10 42L48 10H78L43 42L78 74H48Z\" fill=\"#f6c21c\"/><path d=\"M43 42L62 25L73 36L66 42L73 48L62 59Z\" fill=\"#e09a1a\"/><text x=\"82\" y=\"64\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#f4f6f8\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">saluD</text><text x=\"340\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#f4f6f8\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.6,
+"a1": 8.6,
+"y0": 3.6,
+"y1": 4.15,
+"p": 0.3,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 55\"><rect width=\"500\" height=\"55\" fill=\"#4b2b4c\"/><path d=\"M22 27L46 7H64L42 27L64 47H46Z\" fill=\"#f6c21c\"/><text x=\"68\" y=\"40\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#ffffff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">droguería</text><text x=\"326\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 11.0,
+"y0": 3.62,
+"y1": 4.22,
+"p": 1.18,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 60\"><rect width=\"720\" height=\"60\" fill=\"#4b2b4c\"/><path d=\"M0 0H92L122 30L92 60H0Z\" fill=\"#d9a52b\"/><path d=\"M26 30L52 9H72L98 30L72 51H52Z\" fill=\"#f7e3a0\"/><circle cx=\"62\" cy=\"30\" r=\"12\" fill=\"#4b2b4c\"/><path d=\"M598 30L632 0H720V60H632Z\" fill=\"#d9a52b\"/><path d=\"M650 30L682 0H720V60H682Z\" fill=\"#b9812a\"/><path d=\"M252 30L276 10H294L272 30L294 50H276Z\" fill=\"#f6c21c\"/><text x=\"296\" y=\"43\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#ffffff\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">droguería</text><text x=\"482\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+}
+]
+}

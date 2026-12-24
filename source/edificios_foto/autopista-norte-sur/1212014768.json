@@ -1,0 +1,34 @@
+{
+"ancho": 10.0,
+"fondo": 24.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1184.7,
+-1311.8
+],
+"derecha": [
+-0.30349,
+-0.95283
+],
+"fondo": [
+-0.95283,
+0.30349
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 3.4,
+"y0": 2.72,
+"y1": 3.82,
+"p": -0.13,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 110\"><path d=\"M60 31 C40 28 18 34 18 48 C18 62 47 62 47 74 C47 88 24 95 2 103 C28 107 62 96 62 74 C62 57 35 57 35 47 C35 39 47 36 60 36 Z\" fill=\"#f0a02c\"/><circle cx=\"65\" cy=\"13\" r=\"11\" fill=\"#2a2f9a\"/><path d=\"M40 43 C47 31 58 25 66 28 C73 31 73 43 75 54 C78 43 82 31 91 28 C95 47 97 70 100 95 L88 98 C87 82 86 68 84 56 C81 65 79 74 76 82 L70 82 C67 67 65 52 59 42 C54 38 47 39 40 43 Z\" fill=\"#2a2f9a\"/><text x=\"104\" y=\"78\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#2a2f86\" stroke=\"#2a2f86\" stroke-width=\"0.8\" textLength=\"229\" lengthAdjust=\"spacingAndGlyphs\">SERVIMED</text><text x=\"232\" y=\"106\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#f0a02c\" stroke=\"#f0a02c\" stroke-width=\"0.6\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">IPS-SA</text></svg>"
+}
+]
+}

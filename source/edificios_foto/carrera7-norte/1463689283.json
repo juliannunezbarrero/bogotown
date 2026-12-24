@@ -1,0 +1,44 @@
+{
+"ancho": 20.2,
+"fondo": 12.2,
+"pisos": 5,
+"marco": {
+"origen": [
+1174.2,
+-2349.9
+],
+"derecha": [
+0.17976,
+0.98371
+],
+"fondo": [
+0.98371,
+-0.17976
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.05,
+"a1": 10.75,
+"y0": 3.48,
+"y1": 4.02,
+"p": -0.02,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 54\"><g fill=\"#3a3b3e\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\"><text x=\"2\" y=\"19\" font-size=\"20\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">EL MIRADOR DE LAS LOMAS</text><text x=\"58\" y=\"50\" font-size=\"20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">62 36</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.58,
+"a1": 9.12,
+"y0": 1.58,
+"y1": 2.12,
+"p": 1.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 54\"><g fill=\"none\" stroke=\"#e6eae8\" stroke-linecap=\"round\"><path d=\"M36 7 A22 22 0 1 0 48 34\" stroke-width=\"4\"/><path d=\"M22 16 A14 14 0 1 1 20 38\" stroke-width=\"5\"/><path d=\"M22 27 A6 6 0 1 1 28 33\" stroke-width=\"4\"/></g></svg>"
+}
+]
+}

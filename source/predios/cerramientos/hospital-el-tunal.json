@@ -1,0 +1,162 @@
+{
+ "predio": "Hospital El Tunal",
+ "fuente": "Fotos de calle de nov-2023 y feb-2020; límite 230361682 de OpenStreetMap (ODbL)",
+ "dentro": [
+  -2111.4963008737104,
+  14249.900205697653
+ ],
+ "tramos": [
+  {
+   "nombre": "Diagonal 48 Sur y Carrera 20",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#e4e5e1",
+   "altoZocalo": 1.55,
+   "zocalo": "#a9603f",
+   "puntos": [
+    [
+     -2101.36,
+     14309.27
+    ],
+    [
+     -2131.7,
+     14309.39
+    ],
+    [
+     -2147.69,
+     14304.3
+    ],
+    [
+     -2161.22,
+     14295.91
+    ],
+    [
+     -2195.27,
+     14260.38
+    ],
+    [
+     -2192.57,
+     14254.14
+    ],
+    [
+     -2190.72,
+     14250.38
+    ],
+    [
+     -2178.76,
+     14239.16
+    ],
+    [
+     -2161.88,
+     14223.87
+    ],
+    [
+     -2154.21,
+     14216.8
+    ],
+    [
+     -2142.15,
+     14205.75
+    ],
+    [
+     -2130.75,
+     14195.55
+    ]
+   ],
+   "concertina": true
+  },
+  {
+   "nombre": "Obra de la torre nueva",
+   "tipo": "polisombra",
+   "alto": 2.6,
+   "color": "#26282a",
+   "puntos": [
+    [
+     -2130.75,
+     14195.55
+    ],
+    [
+     -2104.47,
+     14173.57
+    ],
+    [
+     -2064.43,
+     14135.94
+    ]
+   ]
+  },
+  {
+   "nombre": "Costado del parque",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#e4e5e1",
+   "altoZocalo": 1.55,
+   "zocalo": "#a9603f",
+   "puntos": [
+    [
+     -2064.43,
+     14135.94
+    ],
+    [
+     -2034.49,
+     14169.02
+    ],
+    [
+     -2024.33,
+     14179.97
+    ]
+   ],
+   "concertina": true
+  },
+  {
+   "nombre": "Costado suroriental",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#e4e5e1",
+   "altoZocalo": 1.55,
+   "zocalo": "#a9603f",
+   "puntos": [
+    [
+     -2015.14,
+     14214.49
+    ],
+    [
+     -2101.36,
+     14309.27
+    ]
+   ],
+   "concertina": true
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Urgencias",
+   "x": -2165.47,
+   "z": 14228.42,
+   "ancho": 9,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e4e5e1",
+   "abierta": true
+  },
+  {
+   "nombre": "Consulta externa",
+   "x": -2173.25,
+   "z": 14234.52,
+   "ancho": 3,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e4e5e1",
+   "abierta": true
+  },
+  {
+   "nombre": "Obra",
+   "x": -2114.38,
+   "z": 14181.96,
+   "ancho": 7,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#3a3d40"
+  }
+ ]
+}

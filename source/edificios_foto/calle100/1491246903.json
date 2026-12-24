@@ -1,0 +1,58 @@
+{
+"ancho": 13.0,
+"fondo": 35.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-1512.65,
+-634.17
+],
+"derecha": [
+0.95031,
+-0.31131
+],
+"fondo": [
+-0.31131,
+-0.95031
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 9.1,
+"y0": 3.3,
+"y1": 4.2,
+"p": 0.04,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 90\"><rect width=\"900\" height=\"90\" fill=\"#c4202a\"/><rect y=\"55\" width=\"900\" height=\"35\" fill=\"#e8c23a\"/><text x=\"25\" y=\"36\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0c060\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">Bueno para comer, bueno para gozar</text><g stroke=\"#fff2c0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M312 72 Q325 58 338 62 L372 62 Q382 50 378 36 Q388 28 394 38 Q398 62 380 76 Q348 86 312 72Z\" fill=\"#d9302c\"/><path d=\"M382 34 L378 16 M388 33 L394 16\" fill=\"none\"/><circle cx=\"350\" cy=\"42\" r=\"28\" fill=\"#d9302c\"/><path d=\"M350 42 Q356 34 361 42 Q363 55 349 56 Q334 54 336 39 Q341 24 356 25 Q368 29 370 42\" fill=\"none\"/></g><circle cx=\"378\" cy=\"15\" r=\"3.5\" fill=\"#fff2c0\"/><circle cx=\"394\" cy=\"15\" r=\"3.5\" fill=\"#fff2c0\"/><text x=\"410\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#fff2c0\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">CARACOL ROJO</text><text x=\"460\" y=\"81\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#3a1a10\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">COMIDA DE MAR</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 7.4,
+"y0": 3.3,
+"y1": 4.2,
+"p": 9.23,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 90\"><rect width=\"730\" height=\"90\" fill=\"#c4202a\"/><rect y=\"55\" width=\"730\" height=\"35\" fill=\"#e8c23a\"/><g transform=\"translate(-215 0)\"><g stroke=\"#fff2c0\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M312 72 Q325 58 338 62 L372 62 Q382 50 378 36 Q388 28 394 38 Q398 62 380 76 Q348 86 312 72Z\" fill=\"#d9302c\"/><path d=\"M382 34 L378 16 M388 33 L394 16\" fill=\"none\"/><circle cx=\"350\" cy=\"42\" r=\"28\" fill=\"#d9302c\"/><path d=\"M350 42 Q356 34 361 42 Q363 55 349 56 Q334 54 336 39 Q341 24 356 25 Q368 29 370 42\" fill=\"none\"/></g><circle cx=\"378\" cy=\"15\" r=\"3.5\" fill=\"#fff2c0\"/><circle cx=\"394\" cy=\"15\" r=\"3.5\" fill=\"#fff2c0\"/></g><text x=\"205\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#fff2c0\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">CARACOL ROJO</text><text x=\"270\" y=\"81\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#3a1a10\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">COMIDA DE MAR</text></svg>"
+},
+{
+"cara": "der",
+"a0": 8.0,
+"a1": 12.8,
+"y0": 3.3,
+"y1": 4.2,
+"p": 9.23,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 90\"><rect width=\"480\" height=\"90\" fill=\"#1c1a1a\"/><text x=\"24\" y=\"62\" font-family=\"Impact, Arial Black\" font-size=\"50\" fill=\"#f4efe4\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">GRATIN</text><text x=\"236\" y=\"62\" font-family=\"Impact, Arial Black\" font-size=\"50\" fill=\"#f4efe4\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">BURGER</text></svg>"
+}
+]
+}

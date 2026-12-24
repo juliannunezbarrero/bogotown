@@ -1,0 +1,159 @@
+{
+ "predio": "SENA, Complejo del Sur",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Carrera 30: fotos de calle de mar-2025; costado norte, dic-2023.",
+ "dentro": [
+  -1736.4,
+  11021.8
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -1720.9,
+     11129.6
+    ],
+    [
+     -1693.6,
+     11079.1
+    ],
+    [
+     -1689.7,
+     11071.9
+    ],
+    [
+     -1632.5,
+     10965.7
+    ],
+    [
+     -1626.7,
+     10954.4
+    ],
+    [
+     -1612.1,
+     10924.6
+    ]
+   ],
+   "nombre": "Avenida Carrera 30, oriente",
+   "retiro": 0.5,
+   "color": "#e4e6e4",
+   "alto": 2.4,
+   "zocalo": "#b0664c",
+   "altoZocalo": 1.1,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -1720.9,
+     11129.6
+    ],
+    [
+     -1725.3,
+     11137.8
+    ],
+    [
+     -1729.0,
+     11139.2
+    ],
+    [
+     -1783.9,
+     11102.4
+    ],
+    [
+     -1784.7,
+     11094.4
+    ],
+    [
+     -1798.6,
+     11080.5
+    ]
+   ],
+   "nombre": "Calle 22 Sur y Avenida Ciudad de Quito",
+   "retiro": 0.4,
+   "color": "#d5d2cb",
+   "alto": 1.6,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -1798.6,
+     11080.5
+    ],
+    [
+     -1807.5,
+     11067.5
+    ],
+    [
+     -1811.1,
+     11050.0
+    ],
+    [
+     -1810.5,
+     11022.3
+    ],
+    [
+     -1802.2,
+     11001.4
+    ],
+    [
+     -1757.0,
+     10941.8
+    ],
+    [
+     -1705.5,
+     10877.4
+    ]
+   ],
+   "nombre": "costado noroccidental",
+   "retiro": 0.4,
+   "color": "#d5d2cb",
+   "alto": 1.6,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -1705.5,
+     10877.4
+    ],
+    [
+     -1696.2,
+     10882.5
+    ],
+    [
+     -1663.2,
+     10898.9
+    ],
+    [
+     -1612.1,
+     10924.6
+    ]
+   ],
+   "nombre": "costado nororiental",
+   "retiro": 0.5,
+   "color": "#a9583f",
+   "alto": 2.4,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -1751.8,
+   "z": 10935.4,
+   "ancho": 9,
+   "color": "#8f9692",
+   "pilares": false
+  },
+  {
+   "x": -1788.3,
+   "z": 11090.8,
+   "ancho": 4,
+   "color": "#8f9692"
+  }
+ ]
+}

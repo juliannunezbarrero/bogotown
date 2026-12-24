@@ -1,0 +1,34 @@
+{
+"ancho": 27.2,
+"fondo": 22.8,
+"pisos": 10,
+"marco": {
+"origen": [
+995.33,
+-3978.08
+],
+"derecha": [
+0.40041,
+0.91633
+],
+"fondo": [
+0.91633,
+-0.40041
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 2.25,
+"a1": 3.85,
+"y0": 4.0,
+"y1": 6.2,
+"p": 26.98,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 220\"><path d=\"M10 8H34V20H50V8H68V20H92V8H110V20H126V8H150V72H10Z\" fill=\"#241815\"/><path d=\"M38 72V48Q38 36 47 36Q56 36 56 48V72ZM71 72V44Q71 32 80 32Q89 32 89 44V72ZM104 72V48Q104 36 113 36Q122 36 122 48V72Z\" fill=\"#a8624a\"/><path d=\"M13 70V161H147V70\" fill=\"none\" stroke=\"#241815\" stroke-width=\"6\"/><g fill=\"#241815\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"80\" y=\"111\" font-size=\"42\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Torre</text><text x=\"80\" y=\"152\" font-size=\"42\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Real</text></g><g fill=\"#241815\"><path d=\"M24 176H52V187H24ZM58 176H92V187H58ZM98 176H136V187H98Z\"/><path d=\"M36 198H58V209H36ZM64 198H96V209H64ZM102 198H124V209H102Z\"/></g></svg>"
+}
+]
+}

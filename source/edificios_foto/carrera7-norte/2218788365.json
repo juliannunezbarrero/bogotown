@@ -1,0 +1,45 @@
+{
+"ancho": 19.5,
+"fondo": 37.5,
+"pisos": 7,
+"marco": {
+"origen": [
+329.9,
+-5734.6
+],
+"derecha": [
+-0.05661,
+-0.9984
+],
+"fondo": [
+-0.9984,
+0.05661
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 11.7,
+"a1": 20.9,
+"y0": 23.2,
+"y1": 25.4,
+"p": 19.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 220\"><path d=\"M92 104 C60 100 22 78 14 42 C10 22 30 16 48 30 C74 50 90 76 92 104 Z\" fill=\"#3f74c4\"/><path d=\"M98 102 C84 66 100 26 138 12 C166 4 182 22 176 48 C168 80 134 100 98 102 Z\" fill=\"#5b9be0\"/><path d=\"M90 110 C92 142 74 176 44 184 C22 188 12 170 22 150 C34 126 62 112 90 110 Z\" fill=\"#4a86d0\"/><path d=\"M98 110 C134 112 172 138 182 174 C188 200 166 212 142 200 C110 184 94 148 98 110 Z\" fill=\"#6fb04a\"/><text x=\"205\" y=\"186\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"118\" fill=\"#343c86\" textLength=\"705\" lengthAdjust=\"spacingAndGlyphs\">Clínica Eirén</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 13.2,
+"y0": 3.74,
+"y1": 4.27,
+"p": 5.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 53\"><text x=\"8\" y=\"45\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#2f3b86\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">Clínica Eirén</text></svg>"
+}
+]
+}

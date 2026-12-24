@@ -1,0 +1,18 @@
+{
+  // Medición anónima de Bogotown: recibe un resumen por partida y lo guarda en D1.
+  // La base ya existe (creada el 24-dic-2026).
+  // Migrar:    cd servidor-datos && npx wrangler d1 migrations apply bogotown-datos --remote
+  // Desplegar: cd servidor-datos && npx wrangler deploy
+  "name": "bogotown-datos",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "datos.bogo.town", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "d1_databases": [{ "binding": "DATOS", "database_name": "bogotown-datos", "database_id": "d958e6b5-f9a2-4155-ba99-08b88eeccf89" }],
+  // Freno de abuso: 60 avisos por minuto desde una misma conexión. Una partida manda 12 como mucho.
+  "ratelimits": [{ "name": "FRENO", "namespace_id": "2601", "simple": { "limit": 60, "period": 60 } }],
+  // 3:17 a. m. en Bogotá.
+  "triggers": { "crons": ["17 8 * * *"] }
+}

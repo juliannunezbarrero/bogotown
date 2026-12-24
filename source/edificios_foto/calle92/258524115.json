@@ -1,0 +1,45 @@
+{
+"ancho": 23.2,
+"fondo": 28.2,
+"pisos": 11,
+"marco": {
+"origen": [
+-65.4,
+91.0
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.7,
+"a1": 22.9,
+"y0": 3.0,
+"y1": 3.35,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 35\"><rect width=\"120\" height=\"35\" fill=\"#1d4640\"/><rect x=\"1.5\" y=\"1.5\" width=\"117\" height=\"32\" rx=\"1.5\" fill=\"none\" stroke=\"#dfe8e4\" stroke-width=\"0.7\"/><text x=\"60\" y=\"13\" font-family=\"Arial\" font-size=\"9\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Av. Alejandro Obregón</text><text x=\"60\" y=\"28.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Calle 92</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.05,
+"y0": 2.5,
+"y1": 2.85,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 35\"><text x=\"25\" y=\"24.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#2a2522\" text-anchor=\"middle\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">16-30</text></svg>"
+}
+]
+}

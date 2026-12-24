@@ -1,0 +1,47 @@
+{
+"ancho": 18.0,
+"fondo": 32.6,
+"pisos": 7,
+"marco": {
+"origen": [
+127.6,
+-353.4
+],
+"derecha": [
+0.99998,
+0.00613
+],
+"fondo": [
+0.00613,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 10.8,
+"y0": 2.5,
+"y1": 2.92,
+"p": 0.5,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 790 42\"><rect width=\"790\" height=\"42\" fill=\"#171519\"/><text x=\"8\" y=\"31\" font-family=\"Arial\" font-size=\"27\" fill=\"#e9e6e8\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">BOUTIQUE</text><text x=\"150\" y=\"31\" font-family=\"Arial\" font-size=\"27\" fill=\"#d8405a\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">SENSUAL</text><text x=\"304\" y=\"31\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#f5f3f4\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">guia</text><text x=\"376\" y=\"31\" font-family=\"Arial\" font-weight=\"700\" font-size=\"31\" fill=\"#d92c55\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">sensual.com</text><text x=\"592\" y=\"31\" font-family=\"Arial\" font-weight=\"700\" font-size=\"28\" fill=\"#f2f2f2\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">304 2710649</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.9,
+"y0": 3.45,
+"y1": 4.05,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 60\"><text x=\"8\" y=\"37\" font-family=\"Georgia, serif\" font-size=\"42\" fill=\"#5f3526\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">Cavalieri</text><text x=\"6\" y=\"35\" font-family=\"Georgia, serif\" font-size=\"42\" fill=\"#e2d3c2\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">Cavalieri</text><path d=\"M10 51H206\" stroke=\"#e2d3c2\" stroke-width=\"8\" stroke-dasharray=\"6 4 7 4 5 4 6 10\" fill=\"none\"/></svg>"
+}
+]
+}

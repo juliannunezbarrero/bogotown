@@ -1,0 +1,70 @@
+{
+"ancho": 10.0,
+"fondo": 27.0,
+"pisos": 2,
+"marco": {
+"origen": [
+309.6,
+952.37
+],
+"derecha": [
+-0.03814,
+0.99927
+],
+"fondo": [
+0.99927,
+0.03814
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 6.1,
+"y0": 5.2,
+"y1": 6.34,
+"p": 2.42,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 114\"><rect width=\"210\" height=\"114\" fill=\"#7a1f2e\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#4a0f1a\"><text x=\"108\" y=\"46\" font-size=\"50\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">VIA DEL</text><text x=\"108\" y=\"108\" font-size=\"74\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">CUORE</text></g><g fill=\"#f0e4cc\"><text x=\"105\" y=\"43\" font-size=\"50\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">VIA DEL</text><text x=\"105\" y=\"105\" font-size=\"74\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">CUORE</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 8.5,
+"y0": 2.39,
+"y1": 2.65,
+"p": 0.64,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 26\"><rect width=\"220\" height=\"26\" fill=\"#7a1f2e\"/><rect y=\"24\" width=\"220\" height=\"2\" fill=\"#4a0f1a\"/><text x=\"110\" y=\"19\" font-family=\"Georgia, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"22\" text-anchor=\"middle\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4ece0\">Pasta Fresca</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.8,
+"y0": 3.12,
+"y1": 3.48,
+"p": -0.42,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 36\"><rect width=\"195\" height=\"36\" fill=\"#7a1f2e\"/><text x=\"97.5\" y=\"29\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" text-anchor=\"middle\" textLength=\"187\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0e4cc\">VIA DEL CUORE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.8,
+"y0": 3.12,
+"y1": 3.48,
+"p": -0.42,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 36\"><rect width=\"160\" height=\"36\" fill=\"#7a1f2e\"/><text x=\"80\" y=\"27\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"25\" text-anchor=\"middle\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0e4cc\">PIZZA BAR</text></svg>"
+}
+]
+}

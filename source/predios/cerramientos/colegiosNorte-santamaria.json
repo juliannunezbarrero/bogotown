@@ -1,0 +1,147 @@
+{
+ "predio": "Colegio Santa María",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 11: fotos de calle de feb-2025.",
+ "dentro": [
+  -2529.3,
+  -9337.3
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -2407.2,
+     -9526.5
+    ],
+    [
+     -2393.7,
+     -9480.6
+    ],
+    [
+     -2380.9,
+     -9433.8
+    ],
+    [
+     -2375.7,
+     -9415.1
+    ]
+   ],
+   "nombre": "Carrera 11",
+   "color": "#a9583f",
+   "alto": 2.5,
+   "columnas": {
+    "cada": 4.2,
+    "color": "#9b968c"
+   }
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -2375.7,
+     -9415.1
+    ],
+    [
+     -2373.3,
+     -9408.2
+    ],
+    [
+     -2376.0,
+     -9402.0
+    ],
+    [
+     -2367.2,
+     -9373.4
+    ],
+    [
+     -2356.0,
+     -9339.8
+    ]
+   ],
+   "nombre": "Carrera 11, frente al parqueadero",
+   "color": "#1b1d1f",
+   "alto": 2.4,
+   "altoZocalo": 0.25,
+   "zocalo": "#a49f93",
+   "seto": {
+    "alto": 1.9,
+    "fondo": 0.8
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2356.0,
+     -9339.8
+    ],
+    [
+     -2396.8,
+     -9322.7
+    ],
+    [
+     -2515.4,
+     -9280.1
+    ],
+    [
+     -2657.7,
+     -9228.8
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.6,
+    "fondo": 1
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2657.7,
+     -9228.8
+    ],
+    [
+     -2660.7,
+     -9234.6
+    ],
+    [
+     -2642.8,
+     -9437.3
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -2642.8,
+     -9437.3
+    ],
+    [
+     -2533.5,
+     -9479.0
+    ],
+    [
+     -2407.2,
+     -9526.5
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#a9583f",
+   "alto": 2.6
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2374.6,
+   "z": -9405.3,
+   "ancho": 6.5,
+   "color": "#1b1d1f",
+   "hojas": "batientes"
+  }
+ ]
+}

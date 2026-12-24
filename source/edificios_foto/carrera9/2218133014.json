@@ -1,0 +1,45 @@
+{
+"ancho": 26.1,
+"fondo": 32.6,
+"pisos": 7,
+"marco": {
+"origen": [
+-112.0,
+-5065.3
+],
+"derecha": [
+-0.0861,
+-0.99629
+],
+"fondo": [
+-0.99629,
+0.0861
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 12.5,
+"y0": 2.5,
+"y1": 2.85,
+"p": 4.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 35\"><text x=\"4\" y=\"28\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#2a1d18\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO SANTA SOFIA 140</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 11.8,
+"y0": 2.2,
+"y1": 2.42,
+"p": 4.87,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 22\"><text x=\"3\" y=\"18\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#2a1d18\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">CRA. 9ª Nº 140-69</text></svg>"
+}
+]
+}

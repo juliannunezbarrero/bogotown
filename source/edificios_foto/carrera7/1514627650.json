@@ -1,0 +1,57 @@
+{
+"ancho": 20.4,
+"fondo": 25.2,
+"pisos": 9,
+"marco": {
+"origen": [
+921.39,
+1866.82
+],
+"derecha": [
+-0.21736,
+0.97609
+],
+"fondo": [
+0.97609,
+0.21736
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 4.6,
+"y0": 4.0,
+"y1": 4.72,
+"p": 0.42,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 72\"><rect width=\"325\" height=\"72\" fill=\"#545a60\"/><g font-family=\"Futura, 'Century Gothic', Arial, sans-serif\" font-weight=\"bold\" font-size=\"58\"><text x=\"13\" y=\"54\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f3338\">ChevyPlan</text><text x=\"10\" y=\"51\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\">ChevyPlan</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 7.2,
+"y0": 1.25,
+"y1": 3.45,
+"p": 0.92,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 220\"><rect width=\"175\" height=\"220\" fill=\"#1f55b0\"/><rect y=\"150\" width=\"175\" height=\"70\" fill=\"#1a489a\"/><g font-family=\"Arial, sans-serif\" fill=\"#cfe0ff\"><g font-weight=\"bold\" font-size=\"22\"><text x=\"12\" y=\"48\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">No necesitas</text><text x=\"12\" y=\"76\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">endeudarte para</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 6.0,
+"y0": 3.82,
+"y1": 4.1,
+"p": 0.97,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 28\"><text x=\"5\" y=\"22\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#24262a\">75-26</text></svg>"
+}
+]
+}

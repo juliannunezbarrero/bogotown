@@ -1,0 +1,59 @@
+{
+"ancho": 11.3,
+"fondo": 6.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-3166.23,
+-7832.47
+],
+"derecha": [
+0.27356,
+0.96186
+],
+"fondo": [
+0.96186,
+-0.27356
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 9.3,
+"y0": 3.45,
+"y1": 6.2,
+"p": -0.16,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 630 275'><rect width='630' height='275' fill='#c23a35'/><rect x='8' y='74' width='614' height='145' fill='#d9dfdf'/><text x='34' y='56' font-family='Arial Black, Arial' font-weight='900' font-size='46' fill='#f5e9a8' textLength='562' lengthAdjust='spacingAndGlyphs'>REVISIÓN TÉCNICO MECÁNICA</text><path d='M8 150q50-46 130-30l100 90H8z' fill='#aebbb6'/><path d='M14 190v-30l22-32h70l26 30v32z' fill='#f3f5f5' stroke='#59605f' stroke-width='2'/><path d='M34 156l12-20h54l16 20z' fill='#3c4647'/><path d='M112 200v-24l28-10 26-24h62l28 24 14 10v24z' fill='#fbfcfc' stroke='#59605f' stroke-width='2'/><path d='M150 166l20-18h54l18 18z' fill='#3c4647'/><g fill='#262a2b' stroke='#99a1a1' stroke-width='4'><circle cx='38' cy='192' r='13'/><circle cx='92' cy='192' r='13'/><circle cx='142' cy='201' r='14'/><circle cx='240' cy='201' r='14'/><circle cx='284' cy='200' r='13'/><circle cx='336' cy='200' r='13'/></g><path d='M282 196l18-30 24 6 20-10-8 34-30 6z' fill='#4a4f52'/><path d='M296 166l-8-14' stroke='#262a2b' stroke-width='4'/><text x='378' y='166' font-family='Arial' font-weight='bold' font-size='36' fill='#7c2d35' textLength='150' lengthAdjust='spacingAndGlyphs'>Diagnosti</text><path d='M530 112h18l14 28 16-28h18l-34 72h-18l10-22z' fill='#c8322f'/><path d='M574 184l22-54 16 54h-13l-4-14-10 14z' fill='#d9a93a'/><text x='420' y='198' font-family='Arial' font-size='18' fill='#6b6f70' textLength='92'>C.D.A.</text><text x='22' y='257' font-family='Arial' font-weight='bold' font-size='29' fill='#ffffff' textLength='402' lengthAdjust='spacingAndGlyphs'>PARQUEADERO DEL SÓTANO DEL</text><ellipse cx='471' cy='245' rx='40' ry='25' fill='#f6e11d'/><text x='439' y='253' font-family='Arial' font-weight='bold' font-size='26' fill='#1d1d1b' textLength='64' lengthAdjust='spacingAndGlyphs'>éxito</text><text x='520' y='257' font-family='Arial' font-weight='bold' font-size='29' fill='#ffffff' textLength='92' lengthAdjust='spacingAndGlyphs'>NORTE</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.1,
+"a1": 2.35,
+"y0": 3.0,
+"y1": 3.75,
+"p": 0.05,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 225 75'><rect width='225' height='75' fill='#9f2a2c'/><rect x='2' y='2' width='221' height='71' fill='none' stroke='#6f1b1e' stroke-width='3'/><text x='10' y='27' font-family='Arial' font-weight='bold' font-size='19' fill='#ffffff' textLength='205' lengthAdjust='spacingAndGlyphs'>CAFETERÍA Y PANADERÍA</text><text x='14' y='62' font-family='Brush Script MT, Georgia' font-style='italic' font-weight='bold' font-size='34' fill='#ffffff' textLength='140' lengthAdjust='spacingAndGlyphs'>Vip &amp; Aroma</text><rect x='168' y='38' width='44' height='26' rx='3' fill='#f1e6d8'/><path d='M178 44h18v8q0 8-9 8t-9-8zM196 46h7v7h-7' fill='#6f1b1e'/></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.45,
+"a1": 4.1,
+"y0": 3.0,
+"y1": 3.75,
+"p": 0.05,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 75'><rect width='165' height='75' fill='#9f2a2c'/><rect x='2' y='2' width='161' height='71' fill='none' stroke='#6f1b1e' stroke-width='3'/><text x='12' y='28' font-family='Arial' font-weight='bold' font-size='21' fill='#ffffff' textLength='141' lengthAdjust='spacingAndGlyphs'>CAFETERÍA</text><text x='16' y='62' font-family='Brush Script MT, Georgia' font-style='italic' font-weight='bold' font-size='33' fill='#ffffff' textLength='132' lengthAdjust='spacingAndGlyphs'>Vip &amp; Aroma</text></svg>"
+}
+]
+}

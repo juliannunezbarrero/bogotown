@@ -1,0 +1,86 @@
+{
+"ancho": 16.5,
+"fondo": 19.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-2120.72,
+-4613.99
+],
+"derecha": [
+0.31147,
+0.95026
+],
+"fondo": [
+0.95026,
+-0.31147
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 3.75,
+"y0": 4.95,
+"y1": 7.95,
+"p": 0.58,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 300\"><rect width=\"310\" height=\"300\" fill=\"#b8402f\"/><rect x=\"6\" y=\"6\" width=\"298\" height=\"288\" fill=\"none\" stroke=\"#e4e4e2\" stroke-width=\"12\"/><g fill=\"none\" stroke=\"#f6f6f4\"><ellipse cx=\"138\" cy=\"114\" rx=\"41\" ry=\"48\" stroke-width=\"29\"/><path d=\"M203 52 C198 88 188 112 184 130 C181 150 192 162 216 161\" stroke-width=\"29\"/><g stroke-width=\"11\"><ellipse cx=\"84\" cy=\"229\" rx=\"15\" ry=\"19\"/><path d=\"M108 204 C105 220 101 228 101 236 C101 246 106 249 114 248\"/><path d=\"M130 204 V248 H155\"/><path d=\"M173 254 V210 H200 M173 231 H196\"/><ellipse cx=\"220\" cy=\"229\" rx=\"15\" ry=\"19\"/><path d=\"M244 204 C241 220 237 228 237 236 C237 246 242 249 250 248\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 5.85,
+"y0": 2.4,
+"y1": 3.85,
+"p": 1.98,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 535 145\"><rect width=\"535\" height=\"145\" fill=\"#1d2230\"/><path d=\"M178 62 C205 58 220 32 242 32 C260 32 268 47 284 48 C299 48 306 39 321 40 C344 42 354 58 382 62 C352 62 339 49 321 47 C307 46 300 55 284 55 C265 54 257 39 242 39 C224 39 208 63 178 62 Z\" fill=\"#f4f4f4\"/><text x=\"67\" y=\"114\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"53\" fill=\"#f4f4f4\" stroke=\"#f4f4f4\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\">COMODISIMOS</text><circle cx=\"485\" cy=\"79\" r=\"5\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"1.3\"/><text x=\"485\" y=\"82\" font-family=\"Arial\" font-weight=\"700\" font-size=\"7\" text-anchor=\"middle\" fill=\"#f4f4f4\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 10.0,
+"y0": 2.6,
+"y1": 3.85,
+"p": 1.98,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 125\"><rect width=\"405\" height=\"125\" fill=\"#dcdcd8\"/><text x=\"32\" y=\"74\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"55\" fill=\"#d9552f\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">¡Bien</text><text x=\"165\" y=\"74\" font-family=\"Arial, sans-serif\" font-size=\"53\" fill=\"#33363a\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">venidos!</text><text x=\"48\" y=\"107\" font-family=\"Arial, sans-serif\" font-size=\"28\" fill=\"#33363a\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\">Un <tspan font-weight=\"700\">gusto</tspan> que nos <tspan font-weight=\"700\">visites.</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 8.3,
+"y0": 6.05,
+"y1": 6.7,
+"p": 0.53,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 65\"><rect width=\"295\" height=\"65\" rx=\"30\" fill=\"#9a7fd1\"/><text x=\"25\" y=\"47\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"41\" fill=\"#1d1830\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">Hazlo fácil</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 11.9,
+"y0": 5.82,
+"y1": 6.92,
+"p": 0.53,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 110\"><rect x=\"165\" y=\"0\" width=\"45\" height=\"35\" fill=\"#d9573f\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\"><ellipse cx=\"184\" cy=\"18\" rx=\"7\" ry=\"8.5\"/><path d=\"M196 7 C195 14 192 18 192 21 C192 25 194 27 199 26.5\"/></g><rect x=\"0\" y=\"38\" width=\"230\" height=\"22\" rx=\"4\" fill=\"#353a48\"/><rect x=\"30\" y=\"62\" width=\"200\" height=\"24\" rx=\"4\" fill=\"#8d74c6\"/><rect x=\"50\" y=\"88\" width=\"180\" height=\"22\" rx=\"4\" fill=\"#8d74c6\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" fill=\"#ffffff\"><text x=\"7\" y=\"54\" font-size=\"16\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">Productos únicos y vigentes</text><text x=\"40\" y=\"80\" font-size=\"17\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Pregunta por nuestro</text><text x=\"82\" y=\"105\" font-size=\"17\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">Diseño gratis</text></g></svg>"
+}
+]
+}

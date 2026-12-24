@@ -1,0 +1,43 @@
+{
+"ancho": 6.5,
+"fondo": 22.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-4190.4,
+-1958.6
+],
+"derecha": [
+0.81339,
+-0.58173
+],
+"fondo": [
+-0.58173,
+-0.81339
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 5.88,
+"y0": 2.59,
+"y1": 3.04,
+"p": -0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 45\"><rect width=\"218\" height=\"45\" fill=\"#d5dac8\"/><g fill=\"#a9bd3a\"><path d=\"M14 0H26L20 7H8Z\"/><path d=\"M62 0H74L68 7H56Z\"/><path d=\"M110 0H122L116 7H104Z\"/><path d=\"M158 0H170L176 7H164Z\"/><path d=\"M204 0H214L218 5V7H210Z\"/></g><g fill=\"#d3c95a\"><path d=\"M38 0H50L44 7H32Z\"/><path d=\"M86 0H98L92 7H80Z\"/><path d=\"M134 0H146L150 7H138Z\"/><path d=\"M182 0H194L200 7H188Z\"/></g><text x=\"9\" y=\"23\" font-family=\"Verdana\" font-weight=\"900\" font-size=\"17\" fill=\"#8fae22\" stroke=\"#8fae22\" stroke-width=\".5\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Tienda y Viveres</text><text x=\"47\" y=\"37\" font-family=\"Verdana\" font-weight=\"900\" font-size=\"15\" fill=\"#b9c02c\" stroke=\"#b9c02c\" stroke-width=\".5\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">donde Javi</text><path d=\"M4 41L6 36L9 38L12 36L13 41Z\" fill=\"#4d544c\"/><path d=\"M16 40H44\" stroke=\"#8b9488\" stroke-width=\"2\" stroke-dasharray=\"5 1\"/><rect x=\"180\" y=\"14\" width=\"32\" height=\"25\" fill=\"#b4bcab\"/><path d=\"M183 28H209L205 37H187Z\" fill=\"#69735f\"/><path d=\"M186 28Q196 12 206 28\" fill=\"none\" stroke=\"#555e50\" stroke-width=\"1.5\"/><g fill=\"#7f8b70\"><circle cx=\"188\" cy=\"26\" r=\"3.5\"/><circle cx=\"195\" cy=\"24\" r=\"4\"/><circle cx=\"203\" cy=\"26\" r=\"3.5\"/></g><path d=\"M185 32H207M191 29V36M196 29V36M201 29V36\" stroke=\"#c5ccbb\" stroke-width=\".8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 3.68,
+"y0": 2.4,
+"y1": 2.76,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 36\"><ellipse cx=\"14\" cy=\"18\" rx=\"13.5\" ry=\"17.5\" fill=\"#c9252d\"/><path d=\"M4 21Q9 11 14 17T24 13\" fill=\"none\" stroke=\"#f2ecea\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M6 26Q12 21 16 24T23 21\" fill=\"none\" stroke=\"#f2ecea\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

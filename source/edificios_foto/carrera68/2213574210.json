@@ -1,0 +1,47 @@
+{
+"ancho": 9.0,
+"fondo": 16.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-3289.8,
+2026.7
+],
+"derecha": [
+-0.04728,
+0.99888
+],
+"fondo": [
+0.99888,
+0.04728
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.1,
+"a1": 4.15,
+"y0": 0.36,
+"y1": 2.8,
+"p": 0.52,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 244\"><rect width=\"205\" height=\"244\" fill=\"#eeeceb\"/><rect x=\"1.5\" y=\"1.5\" width=\"202\" height=\"241\" fill=\"none\" stroke=\"#2a2a2c\" stroke-width=\"3\"/><text x=\"9\" y=\"73\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"60\" fill=\"#c4222d\" stroke=\"#c4222d\" stroke-width=\"1\" textLength=\"187\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"8\" y=\"151\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"74\" fill=\"#17171a\" stroke=\"#17171a\" stroke-width=\"1.5\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">LOCAL 200 M</text><text x=\"184\" y=\"116\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#17171a\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">2</text><text x=\"8\" y=\"225\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#c4222d\" stroke=\"#c4222d\" stroke-width=\"1.5\" textLength=\"189\" lengthAdjust=\"spacingAndGlyphs\">315 604 5284</text><rect x=\"3\" y=\"234\" width=\"199\" height=\"7\" fill=\"#2a2a2c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 7.17,
+"y0": 1.86,
+"y1": 2.38,
+"p": 0.68,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 52\"><rect width=\"42\" height=\"52\" fill=\"#f0eeee\"/><rect x=\"3\" y=\"3\" width=\"36\" height=\"3\" fill=\"#c81f2c\"/><rect x=\"7\" y=\"8\" width=\"28\" height=\"2\" fill=\"#c81f2c\"/><text x=\"15\" y=\"34\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#17171a\" textLength=\"12\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"21\" cy=\"27\" r=\"12.5\" fill=\"none\" stroke=\"#c81f2c\" stroke-width=\"3.5\"/><path d=\"M12.2 18.2L29.8 35.8\" stroke=\"#c81f2c\" stroke-width=\"3\"/><rect x=\"5\" y=\"43\" width=\"32\" height=\"2.5\" fill=\"#c81f2c\"/><rect x=\"9\" y=\"47\" width=\"24\" height=\"2\" fill=\"#c81f2c\"/></svg>"
+}
+]
+}

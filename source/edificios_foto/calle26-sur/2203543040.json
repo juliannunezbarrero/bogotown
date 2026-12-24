@@ -1,0 +1,46 @@
+{
+"ancho": 18.6,
+"fondo": 28.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-9246.9,
+2761.2
+],
+"derecha": [
+-0.98565,
+-0.16881
+],
+"fondo": [
+-0.16881,
+0.98565
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 11.4,
+"y0": 7.4,
+"y1": 8.95,
+"p": -0.27,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 155\"><g fill=\"#c8232c\"><text x=\"4\" y=\"83\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"82\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">Avianca</text><path d=\"M304 14 C322 15 337 23 346 37 L359 58 C364 66 371 70 381 73 L414 86 C391 88 367 86 352 77 C340 70 335 60 330 48 C325 34 317 22 304 14 Z\"/><path d=\"M304 83 C314 67 325 61 335 62 C340 72 347 79 357 84 C338 77 321 77 304 83 Z\"/><text x=\"132\" y=\"140\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"60\" stroke=\"#c8232c\" stroke-width=\"1.5\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Cargo</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 10.7,
+"y0": 3.75,
+"y1": 4.5,
+"p": -0.27,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 75\"><g fill=\"none\" stroke=\"#24272b\" stroke-width=\"13\" stroke-linejoin=\"round\"><path d=\"M68 17 H22 Q11 17 11 28 V47 Q11 58 22 58 H68\"/><path d=\"M136 17 H92 Q83 17 83 27 Q83 37 92 37 H127 Q136 37 136 47 Q136 58 127 58 H82\"/><path d=\"M155 11 V47 Q155 58 166 58 H195 Q206 58 206 47 V11\"/><path d=\"M341 17 H295 Q284 17 284 28 V47 Q284 58 295 58 H341\"/></g><path fill=\"#24272b\" d=\"M225 33 H239 L235 15 H242 L253 33 H264 Q271 37 264 42 H253 L242 60 H235 L239 42 H225 Z\"/></svg>"
+}
+]
+}

@@ -1,0 +1,169 @@
+{
+ "predio": "Colegio Marymount",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Boyacá: fotos de calle de may-2026. Calle 169B: ene-2025.",
+ "dentro": [
+  -5398.3,
+  -7104.8
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -5294.8,
+     -7038.5
+    ],
+    [
+     -5292.6,
+     -7044.6
+    ],
+    [
+     -5294.0,
+     -7052.2
+    ],
+    [
+     -5317.3,
+     -7093.5
+    ],
+    [
+     -5354.5,
+     -7149.0
+    ],
+    [
+     -5402.1,
+     -7197.4
+    ],
+    [
+     -5411.2,
+     -7193.6
+    ],
+    [
+     -5420.2,
+     -7203.6
+    ],
+    [
+     -5426.9,
+     -7211.0
+    ],
+    [
+     -5442.4,
+     -7196.5
+    ]
+   ],
+   "nombre": "Avenida Boyacá",
+   "color": "#e9eae8",
+   "zocalo": "#d9d9d5",
+   "altoZocalo": 0.15,
+   "alto": 2.3,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5490.2,
+     -6964.4
+    ],
+    [
+     -5457.3,
+     -6985.2
+    ],
+    [
+     -5386.1,
+     -7006.1
+    ],
+    [
+     -5345.9,
+     -7017.8
+    ],
+    [
+     -5331.4,
+     -7026.8
+    ],
+    [
+     -5310.5,
+     -7033.5
+    ],
+    [
+     -5294.8,
+     -7038.5
+    ]
+   ],
+   "nombre": "Calle 169B",
+   "color": "#4a5a72",
+   "colorPoste": "#31558a",
+   "zocalo": "#a3553c",
+   "altoZocalo": 0.35,
+   "alto": 2.2,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5438.9,
+     -7239.2
+    ],
+    [
+     -5584.1,
+     -7148.0
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5584.1,
+     -7148.0
+    ],
+    [
+     -5564.7,
+     -7112.5
+    ],
+    [
+     -5524.9,
+     -7033.8
+    ],
+    [
+     -5490.2,
+     -6964.4
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -5415.7,
+   "z": -7198.7,
+   "ancho": 7,
+   "color": "#e9eae8",
+   "colorPilar": "#e9eae8",
+   "caseta": "izquierda",
+   "colorCaseta": "#e4e2d8"
+  },
+  {
+   "x": -5331.6,
+   "z": -7026.8,
+   "ancho": 6.5,
+   "color": "#31558a",
+   "colorPilar": "#a3553c",
+   "hojas": "batientes"
+  },
+  {
+   "x": -5457.8,
+   "z": -6984.8,
+   "ancho": 5,
+   "color": "#31558a",
+   "colorPilar": "#a3553c"
+  }
+ ]
+}

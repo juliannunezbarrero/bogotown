@@ -1,0 +1,83 @@
+{
+"ancho": 13.5,
+"fondo": 30.2,
+"pisos": 6,
+"marco": {
+"origen": [
+117.91,
+-730.82
+],
+"derecha": [
+0.00664,
+0.99998
+],
+"fondo": [
+0.99998,
+-0.00664
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.15,
+"a1": 5.25,
+"y0": 2.9,
+"y1": 3.7,
+"p": 0.26,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 80\"><rect width=\"210\" height=\"80\" fill=\"#111214\"/><path d=\"M6 52 L50 14 L50 52 Z\" fill=\"#d92b25\"/><path d=\"M15 44.5 L50 38 L50 40.5 L12 47 Z\" fill=\"#111214\"/><text x=\"54\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" textLength=\"79\" lengthAdjust=\"spacingAndGlyphs\">elem</text><g fill=\"#d92b25\"><rect x=\"136\" y=\"21\" width=\"17\" height=\"4.2\"/><rect x=\"136\" y=\"28\" width=\"17\" height=\"4.2\"/><rect x=\"136\" y=\"35\" width=\"17\" height=\"4.2\"/></g><text x=\"156\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">nto</text><text x=\"56\" y=\"58\" font-family=\"Arial\" font-size=\"20\" fill=\"#e4e4e4\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">arquitectónico</text><path d=\"M8 71 H204\" stroke=\"#c9c9c9\" stroke-width=\"2.4\" stroke-dasharray=\"13 2 7 2 17 2 4 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 2.4,
+"y0": 2.3,
+"y1": 2.88,
+"p": 0.33,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 58\"><rect width=\"165\" height=\"58\" fill=\"#d3cfc4\"/><g fill=\"#2a2a2a\" font-family=\"Verdana, Arial\" font-weight=\"700\"><text x=\"34\" y=\"15\" font-size=\"15\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"13\" y=\"36\" font-size=\"21\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">Confecoop</text><text x=\"17\" y=\"53\" font-size=\"14\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">CRA 15 97-40</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 11.05,
+"y0": 3.6,
+"y1": 4.3,
+"p": 0.4,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 70\"><rect width=\"95\" height=\"70\" fill=\"#e6cf2e\"/><rect x=\"4\" y=\"4\" width=\"87\" height=\"62\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><path d=\"M14 15 H81\" stroke=\"#1a1a1a\" stroke-width=\"3\" stroke-dasharray=\"9 2 14 2\"/><text x=\"9\" y=\"43\" font-family=\"Impact, Arial Black\" font-size=\"26\" fill=\"#1a1a1a\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><path d=\"M12 54 H83\" stroke=\"#1a1a1a\" stroke-width=\"6\" stroke-dasharray=\"5 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 10.85,
+"y0": 2.42,
+"y1": 2.72,
+"p": 0.28,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 30\"><rect width=\"85\" height=\"30\" fill=\"#d3cfc4\"/><text x=\"5\" y=\"23\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#2a2a2a\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">97 34</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 11.25,
+"y0": 2.4,
+"y1": 2.74,
+"p": 0.28,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 25 34\"><rect width=\"25\" height=\"34\" fill=\"#e6dfc0\"/><text x=\"6\" y=\"21\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#2a2a2a\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">P</text><rect x=\"3\" y=\"26\" width=\"19\" height=\"4\" fill=\"#2a2a2a\"/></svg>"
+}
+]
+}

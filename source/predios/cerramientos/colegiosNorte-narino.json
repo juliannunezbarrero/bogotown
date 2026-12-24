@@ -1,0 +1,105 @@
+{
+ "predio": "Liceo Femenino Mercedes Nariño",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Caracas: fotos de calle de may-2025.",
+ "dentro": [
+  -20.4,
+  12142.5
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -175.0,
+     12156.0
+    ],
+    [
+     -128.1,
+     12096.3
+    ],
+    [
+     -92.7,
+     12050.9
+    ],
+    [
+     -78.5,
+     12032.9
+    ]
+   ],
+   "nombre": "Avenida Caracas",
+   "color": "#3a3843",
+   "alto": 2.6,
+   "grafiti": true,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -175.0,
+     12156.0
+    ],
+    [
+     9.2,
+     12197.3
+    ],
+    [
+     66.6,
+     12210.6
+    ]
+   ],
+   "nombre": "Calle 24 Sur",
+   "color": "#a9674c",
+   "alto": 2.6,
+   "grafiti": true,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     66.6,
+     12210.6
+    ],
+    [
+     97.9,
+     12072.8
+    ]
+   ],
+   "nombre": "Carrera 12H",
+   "color": "#a9674c",
+   "alto": 2.6,
+   "grafiti": true,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -78.5,
+     12032.9
+    ],
+    [
+     97.9,
+     12072.8
+    ]
+   ],
+   "nombre": "costado de las casas",
+   "color": "#a9674c",
+   "alto": 2.5,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -124.5,
+   "z": 12091.7,
+   "ancho": 6,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#c9c3b5",
+   "caseta": "izquierda",
+   "colorCaseta": "#c9c3b5"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+"ancho": 8.8,
+"fondo": 19.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-3286.64,
+1894.0
+],
+"derecha": [
+-0.05201,
+0.99865
+],
+"fondo": [
+0.99865,
+0.05201
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 8.8,
+"y0": 6.85,
+"y1": 8.6,
+"p": -0.14,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 175\"><rect width=\"750\" height=\"175\" fill=\"#202126\"/><path d=\"M78 13 C130 6 190 6 244 9 L242 164 C238 128 226 96 194 90 C160 100 122 128 86 158 C104 118 132 82 166 52 C152 30 118 17 78 13 Z\" fill=\"#f2f2f2\"/><g fill=\"#f2f2f2\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"252\" y=\"62\" font-size=\"74\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">CM</text><text x=\"367\" y=\"62\" font-size=\"22\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">®</text><text x=\"252\" y=\"101\" font-size=\"47\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">CARPAS</text><text x=\"252\" y=\"143\" font-size=\"51\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">MIAMI</text><text x=\"545\" y=\"142\" font-size=\"27\" font-style=\"italic\" textLength=\"193\" lengthAdjust=\"spacingAndGlyphs\">MÁS QUE CARPAS</text></g><path d=\"M250 84 H417\" stroke=\"#202126\" stroke-width=\"3\"/><path d=\"M252 151 H738\" stroke=\"#d8d8d8\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

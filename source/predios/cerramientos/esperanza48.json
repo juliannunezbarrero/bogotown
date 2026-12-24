@@ -1,0 +1,12 @@
+{
+ "predio": "esperanza48",
+ "fuente": "Colegio de la Calle 24 con Carrera 48, costado sur. Fotos de calle de jul-2023 y mar-2025: muro blanco, portería azul y malla verde sobre zócalo azul con cipreses detrás. El trazo sale del bordillo del juego más 4,4 m de andén.",
+ "dentro": [-2380,6225],
+ "tramos": [
+  {"tipo":"muro-concreto","puntos":[[-2326,6232.2],[-2368,6210.5]],"alto":2.6,"color":"#d9d8d2"},
+  {"tipo":"malla-eslabonada","puntos":[[-2371,6208.9],[-2408,6189.8]],"alto":2.4,"zocalo":"#3f8fce","altoZocalo":0.75,"colorPoste":"#2f5b45","color":"#46614f","seto":{"alto":3.8,"fondo":1.6}}
+ ],
+ "porterias": [
+  {"x":-2369.5,"z":6209.7,"ancho":2.8,"tipo":"porton","color":"#2f6fb0","abierta":false}
+ ]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 12.3,
+"fondo": 17.8,
+"pisos": 3,
+"marco": {
+"origen": [
+1156.2,
+928.8
+],
+"derecha": [
+0.13485,
+-0.99087
+],
+"fondo": [
+-0.99087,
+-0.13485
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 8.15,
+"y0": 1.7,
+"y1": 2.3,
+"p": 0.98,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 60\"><rect width=\"180\" height=\"60\" fill=\"#25282c\"/><path d=\"M90 5C96 13 100 17 100 22A10 10 0 0 1 80 22C80 17 84 13 90 5Z\" fill=\"#f2f2f2\"/><path d=\"M85 22A5 5 0 0 0 90 27\" fill=\"none\" stroke=\"#25282c\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"90\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#f2f2f2\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">LUBRICANTES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 11.8,
+"y0": 3.15,
+"y1": 3.75,
+"p": 0.98,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 60\"><rect width=\"310\" height=\"60\" fill=\"#f0b51e\"/><text x=\"155\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#5a2a1c\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">altoque</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 10.1,
+"y0": 4.55,
+"y1": 5.25,
+"p": -0.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 70\"><rect width=\"140\" height=\"70\" fill=\"#5a3426\"/><text x=\"70\" y=\"45\" text-anchor=\"middle\" transform=\"rotate(-4 70 35)\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#f08a2a\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">altoque</text></svg>"
+}
+]
+}

@@ -1,0 +1,92 @@
+{
+"ancho": 32.2,
+"fondo": 20.4,
+"pisos": 7,
+"marco": {
+"origen": [
+-1207.76,
+-2146.82
+],
+"derecha": [
+0.95473,
+-0.29749
+],
+"fondo": [
+-0.29749,
+-0.95473
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 13.2,
+"y0": 2.33,
+"y1": 2.77,
+"p": 0.68,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 44\"><rect width=\"610\" height=\"44\" fill=\"#1b2150\"/><text x=\"48\" y=\"35\" font-family=\"Verdana, Arial Black, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#f2e02a\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\">El farma</text><text x=\"368\" y=\"33\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"28\" fill=\"#ffffff\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.7,
+"a1": 23.8,
+"y0": 2.33,
+"y1": 2.73,
+"p": 0.6,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 40\"><rect width=\"110\" height=\"40\" fill=\"#d8141f\"/><rect x=\"0\" y=\"2\" width=\"110\" height=\"3\" fill=\"#f6c667\"/><rect x=\"0\" y=\"35\" width=\"110\" height=\"3\" fill=\"#f6c667\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\"><ellipse cx=\"18\" cy=\"20\" rx=\"11\" ry=\"8.5\"/><ellipse cx=\"92\" cy=\"20\" rx=\"11\" ry=\"8.5\"/><path d=\"M32 9L54 31M54 9L32 31M56 9L78 31M78 9L56 31\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.0,
+"a1": 16.5,
+"y0": 0.45,
+"y1": 2.2,
+"p": 0.82,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 175\"><rect width=\"250\" height=\"175\" fill=\"#2f5f66\"/><path d=\"M0 60Q60 80 70 175H0Z\" fill=\"#24494c\"/><path d=\"M165 0H250V175H205Q165 110 175 60Z\" fill=\"#5b93bd\"/><path d=\"M180 0H215L200 45Z\" fill=\"#d9a583\"/><path d=\"M55 175Q75 120 110 95L150 70Q172 72 168 95L160 140Q135 165 120 175Z\" fill=\"#d39b78\"/><g transform=\"rotate(10 128 112)\"><rect x=\"106\" y=\"78\" width=\"44\" height=\"70\" rx=\"6\" fill=\"#c9202b\"/><rect x=\"109\" y=\"75\" width=\"38\" height=\"6\" rx=\"2\" fill=\"#c9ced1\"/><path d=\"M112 122Q122 98 130 114T146 100\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\"/></g><path d=\"M96 104Q112 98 124 106M92 120Q110 114 123 122M92 136Q108 131 120 138\" fill=\"none\" stroke=\"#e0ad8b\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"26\" r=\"14\" fill=\"#2277c4\" stroke=\"#ffffff\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"19\" r=\"2.5\" fill=\"#ffffff\"/><rect x=\"20\" y=\"23\" width=\"4\" height=\"11\" fill=\"#ffffff\"/><text x=\"44\" y=\"16\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#ffffff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">¡PARA CALMAR</text><text x=\"42\" y=\"44\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">LA SED!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.8,
+"a1": 21.8,
+"y0": 0.45,
+"y1": 2.2,
+"p": 0.82,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 175\"><rect width=\"200\" height=\"175\" fill=\"#4a2c35\"/><rect y=\"145\" width=\"200\" height=\"30\" fill=\"#2b1a20\"/><circle cx=\"19\" cy=\"24\" r=\"12\" fill=\"#2277c4\" stroke=\"#ffffff\" stroke-width=\"2\"/><rect x=\"17\" y=\"22\" width=\"4\" height=\"9\" fill=\"#ffffff\"/><circle cx=\"19\" cy=\"18\" r=\"2\" fill=\"#ffffff\"/><text x=\"38\" y=\"40\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"44\" fill=\"#ffffff\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Celebrar</text><text x=\"60\" y=\"58\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#ffffff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#e8323c\">MOMENTOS</tspan> EN TU CASA</text><g><path d=\"M22 160V100L28 88V72H36V88L42 100V160Z\" fill=\"#17201c\"/><path d=\"M50 160V96L56 84V68H64V84L70 96V160Z\" fill=\"#7d1b26\"/><path d=\"M78 160V100L84 88V72H92V88L98 100V160Z\" fill=\"#1b1719\"/><path d=\"M106 160V104L112 92V76H120V92L126 104V160Z\" fill=\"#a9672c\"/></g><g fill=\"#e9dfd0\"><rect x=\"22\" y=\"112\" width=\"20\" height=\"24\"/><rect x=\"50\" y=\"110\" width=\"20\" height=\"24\"/><rect x=\"78\" y=\"112\" width=\"20\" height=\"24\"/><rect x=\"106\" y=\"116\" width=\"20\" height=\"22\"/></g><path d=\"M136 104H184L178 162H142Z\" fill=\"#c9202b\"/><ellipse cx=\"160\" cy=\"104\" rx=\"24\" ry=\"6\" fill=\"#e8d9d4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 6.55,
+"y0": 2.82,
+"y1": 3.42,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><path d=\"M20 2H40V20H58V40H40V58H20V40H2V20H20Z\" fill=\"#27332c\"/><path d=\"M23 5H37V23H55V37H37V55H23V37H5V23H23Z\" fill=\"#3f7d57\"/><path d=\"M27 10H33V27H50V33H33V50H27V33H10V27H27Z\" fill=\"#86b898\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 3.1,
+"a1": 4.9,
+"y0": 2.1,
+"y1": 2.5,
+"p": 31.22,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 40\"><text x=\"6\" y=\"33\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"36\" fill=\"#2a201c\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">PLAZA</text></svg>"
+}
+]
+}

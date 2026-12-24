@@ -1,0 +1,108 @@
+{
+"ancho": 108.3,
+"fondo": 145.6,
+"pisos": 14,
+"marco": {
+"origen": [
+-1288.2,
+-1619.5
+],
+"derecha": [
+-0.3129,
+-0.94979
+],
+"fondo": [
+-0.94979,
+0.3129
+]
+},
+"logos": [
+{
+"y0": 1.7,
+"y1": 4.5,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 990 280\"><g fill=\"#d8d8d2\"><path d=\"M128 30L206 8V34L128 56Z\"/><path d=\"M100 68L172 48V70L100 88Z\"/><path d=\"M60 104L172 78V100L60 122Z\"/><path d=\"M20 136L172 108V130L20 152Z\"/><path d=\"M20 164L172 140V162L20 178Z\"/><path d=\"M34 190L172 172V194L46 204Z\"/><path d=\"M58 216L172 204V228H72Z\"/><path d=\"M182 46L206 40V206L182 228Z\"/><rect x=\"10\" y=\"250\" width=\"970\" height=\"9\"/></g><text x=\"236\" y=\"142\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"104\" fill=\"#d8d8d2\" textLength=\"730\" lengthAdjust=\"spacingAndGlyphs\">PARALELO 108</text><text x=\"238\" y=\"212\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#c8c8c2\" textLength=\"726\" lengthAdjust=\"spacingAndGlyphs\">AV. CRA 45 No. 108 - 27</text></svg>",
+"perfil": [
+[
+44.6396,
+1.1
+],
+[
+45.0488,
+1.1
+],
+[
+45.458,
+1.0
+],
+[
+46.2764,
+1.0
+],
+[
+46.6856,
+1.1
+],
+[
+47.0948,
+1.0
+],
+[
+54.4604,
+1.0
+]
+]
+},
+{
+"cara": "frente",
+"a0": 93.0,
+"a1": 97.3,
+"y0": 7.8,
+"y1": 9.1,
+"p": 9.42,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 130\"><rect width=\"430\" height=\"130\" fill=\"#8b9a9a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"17\" stroke-linejoin=\"miter\"><path d=\"M43 32H88Q108 32 108 47T88 63H43M88 63Q113 63 113 82T88 101H43V32\"/><path d=\"M143 32H188Q208 32 208 47T188 63H143M188 63Q213 63 213 82T188 101H143V32\"/></g><path d=\"M222 24H242L271 84L300 24H320L280 109H262Z\" fill=\"#ffffff\"/><path d=\"M322 24H340L381 109H361L331 47L301 109H281Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 10.4,
+"a1": 14.2,
+"y0": 7.85,
+"y1": 9.1,
+"p": 97.6,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 125\"><rect width=\"380\" height=\"125\" fill=\"#8b9a9a\"/><g transform=\"translate(-3 5) scale(.9)\"><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"17\"><path d=\"M43 32H88Q108 32 108 47T88 63H43M88 63Q113 63 113 82T88 101H43V32\"/><path d=\"M143 32H188Q208 32 208 47T188 63H143M188 63Q213 63 213 82T188 101H143V32\"/></g><path d=\"M222 24H242L271 84L300 24H320L280 109H262Z\" fill=\"#ffffff\"/><path d=\"M322 24H340L381 109H361L331 47L301 109H281Z\" fill=\"#ffffff\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 16.4,
+"a1": 20.0,
+"y0": 7.85,
+"y1": 9.1,
+"p": 97.6,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 125\"><rect width=\"360\" height=\"125\" fill=\"#8b9a9a\"/><g transform=\"translate(-6 7) scale(.87)\"><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"17\"><path d=\"M43 32H88Q108 32 108 47T88 63H43M88 63Q113 63 113 82T88 101H43V32\"/><path d=\"M143 32H188Q208 32 208 47T188 63H143M188 63Q213 63 213 82T188 101H143V32\"/></g><path d=\"M222 24H242L271 84L300 24H320L280 109H262Z\" fill=\"#ffffff\"/><path d=\"M322 24H340L381 109H361L331 47L301 109H281Z\" fill=\"#ffffff\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 10.0,
+"a1": 14.4,
+"y0": 7.9,
+"y1": 9.0,
+"p": 58.4,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 110\"><rect width=\"440\" height=\"110\" fill=\"#8f9d94\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\" stroke-linecap=\"round\"><path d=\"M29 38Q48 35 65 27\"/><path d=\"M22 60Q50 56 74 43\"/><path d=\"M36 80Q56 76 73 66\"/></g><text x=\"92\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#ffffff\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+}
+]
+}

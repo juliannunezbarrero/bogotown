@@ -1,0 +1,60 @@
+{
+"ancho": 20.0,
+"fondo": 33.3,
+"pisos": 8,
+"marco": {
+"origen": [
+-1042.41,
+-8928.27
+],
+"derecha": [
+0.48699,
+0.87341
+],
+"fondo": [
+0.87341,
+-0.48699
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 12.6,
+"y0": 6.3,
+"y1": 7.4,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\"><g fill=\"#2a2523\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"32\"><text x=\"37\" y=\"30\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">TORRES</text><text x=\"110\" y=\"65\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">DE</text><text x=\"4\" y=\"100\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">ABBA</text><text x=\"172\" y=\"100\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">TA</text></g><g fill=\"#2a2523\"><rect x=\"252\" y=\"72\" width=\"7\" height=\"35\"/><rect x=\"268\" y=\"72\" width=\"7\" height=\"35\"/><rect x=\"284\" y=\"72\" width=\"7\" height=\"35\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 7.6,
+"y0": 1.55,
+"y1": 2.0,
+"p": 0.53,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 45\"><rect width=\"75\" height=\"45\" fill=\"#e6d92e\"/><rect x=\"1.5\" y=\"1.5\" width=\"72\" height=\"42\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1\"/><path d=\"M17 8L30 31H4Z\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"15.8\" y=\"15\" width=\"2.4\" height=\"8\" fill=\"#1a1a1a\"/><circle cx=\"17\" cy=\"26.5\" r=\"1.5\" fill=\"#1a1a1a\"/><g fill=\"#1a1a1a\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"8\"><text x=\"32\" y=\"13\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">PRECAUCION</text><text x=\"38\" y=\"22\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"32\" y=\"31\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">AUTOMATICA</text></g><rect x=\"5\" y=\"36\" width=\"65\" height=\"3\" fill=\"#1a1a1a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.6,
+"a1": 16.35,
+"y0": 4.3,
+"y1": 5.1,
+"p": 0.09,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 80\"><g fill=\"#222222\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"30\"><text x=\"5\" y=\"32\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">AK 7 #</text><text x=\"5\" y=\"70\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">174-60</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,75 @@
+{
+"ancho": 50.6,
+"fondo": 119.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-5001.77,
+-13576.06
+],
+"derecha": [
+0.35785,
+0.93378
+],
+"fondo": [
+0.93378,
+-0.35785
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.8,
+"a1": 26.8,
+"y0": 5.2,
+"y1": 7.15,
+"p": 40.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 195\"><rect width=\"900\" height=\"195\" fill=\"#75604e\"/><g stroke=\"#66523f\" stroke-width=\"2\"><path d=\"M0 28H900M0 56H900M0 84H900M0 112H900M0 140H900M0 168H900\"/></g><g fill=\"#f2f4f5\" font-family=\"Arial, sans-serif\"><text x=\"20\" y=\"100\" font-size=\"98\" textLength=\"372\" lengthAdjust=\"spacingAndGlyphs\">LAGOS DE</text><text x=\"402\" y=\"100\" font-size=\"98\" font-weight=\"bold\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">TORCA</text><text x=\"20\" y=\"172\" font-size=\"60\" textLength=\"690\" lengthAdjust=\"spacingAndGlyphs\">ATENCIÓN AL CIUDADANO</text></g><g fill=\"#f2f4f5\"><path d=\"M882 38L856 44L838 66L812 78L784 108L768 138L802 128L836 116L858 88L864 58Z\"/><path d=\"M730 64L812 72L796 92L762 84Z\"/><path d=\"M822 116L846 108L852 166L832 146Z\"/><path d=\"M776 132L738 172L790 144Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 2.85,
+"y0": 0.4,
+"y1": 10.2,
+"p": 0.43,
+"reemplaza": [
+4,
+5,
+6,
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 980\"><rect width=\"260\" height=\"980\" fill=\"#1d4a8c\"/><g fill=\"#4fa3c7\"><path d=\"M0 0H58L0 56Z\"/><path d=\"M150 0H210L180 34Z\"/><path d=\"M0 880L62 940L0 980Z\"/><path d=\"M130 980L190 900L240 980Z\"/><path d=\"M260 800V880L205 850Z\"/></g><g fill=\"#a9d5e4\"><path d=\"M66 0H120L92 30Z\"/><path d=\"M260 14V70L222 36Z\"/><path d=\"M0 800L44 842L0 868Z\"/><path d=\"M66 930L112 980H28Z\"/></g><g fill=\"#2f78b0\"><path d=\"M0 70L36 100L0 130Z\"/><path d=\"M70 870L126 910L76 924Z\"/><path d=\"M200 890L260 896V970Z\"/></g><g fill=\"#f2f4f5\"><path d=\"M166 76L146 80L132 96L112 106L92 128L80 150L106 143L132 134L148 114L152 92Z\"/><path d=\"M52 96L112 102L100 116L76 111Z\"/><path d=\"M122 134L140 128L144 154L130 148Z\"/><path d=\"M86 144L56 164L96 153Z\"/><g font-family=\"Arial, sans-serif\"><text x=\"82\" y=\"204\" font-size=\"48\" font-weight=\"bold\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">TORCA</text><text transform=\"translate(72 800) rotate(-90)\" font-size=\"38\" textLength=\"535\" lengthAdjust=\"spacingAndGlyphs\">VIVE LA EXPERIENCIA DE LA</text><text transform=\"translate(118 672) rotate(-90)\" font-size=\"38\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">NUEVA BOGOTÁ</text><text transform=\"translate(190 680) rotate(-90)\" font-size=\"48\" font-weight=\"bold\" textLength=\"305\" lengthAdjust=\"spacingAndGlyphs\">BIENVENIDOS</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 8.1,
+"y0": 4.25,
+"y1": 5.1,
+"p": 0.77,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 85\"><rect width=\"430\" height=\"85\" fill=\"#f2f4f5\"/><path d=\"M0 0H24L0 30Z\" fill=\"#4fa3c7\"/><path d=\"M0 85V48L30 85Z\" fill=\"#1d4a8c\"/><g fill=\"#1d4a8c\"><path d=\"M88 20L76 23L68 32L56 38L44 52L38 64L54 60L68 54L77 43L80 29Z\"/><path d=\"M24 32L56 35L50 44L37 41Z\"/><path d=\"M62 55L73 51L76 72L67 65Z\"/></g><g fill=\"#2389a8\" font-family=\"Arial, sans-serif\" font-size=\"38\"><text x=\"104\" y=\"56\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">LAGOS DE</text><text x=\"282\" y=\"56\" font-weight=\"bold\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">TORCA</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 27.0,
+"a1": 34.6,
+"y0": 4.25,
+"y1": 5.1,
+"p": 8.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 85\"><rect width=\"760\" height=\"85\" fill=\"#f2f4f5\"/><path d=\"M0 0H24L0 30Z\" fill=\"#4fa3c7\"/><path d=\"M0 85V48L30 85Z\" fill=\"#1d4a8c\"/><g fill=\"#1d4a8c\"><path d=\"M88 20L76 23L68 32L56 38L44 52L38 64L54 60L68 54L77 43L80 29Z\"/><path d=\"M24 32L56 35L50 44L37 41Z\"/><path d=\"M62 55L73 51L76 72L67 65Z\"/></g><g fill=\"#2389a8\" font-family=\"Arial, sans-serif\" font-size=\"40\"><text x=\"110\" y=\"57\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">LAGOS DE</text><text x=\"300\" y=\"57\" font-weight=\"bold\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">TORCA</text></g><path d=\"M482 26L500 44L482 62L464 44Z\" fill=\"#3f9b48\"/><rect x=\"520\" y=\"32\" width=\"50\" height=\"24\" rx=\"3\" fill=\"#d9402f\"/><rect x=\"590\" y=\"26\" width=\"34\" height=\"36\" fill=\"#1d4a8c\"/><path d=\"M644 60L662 26L680 60Z\" fill=\"#e8772e\"/><rect x=\"700\" y=\"32\" width=\"40\" height=\"24\" rx=\"3\" fill=\"#c93a35\"/></svg>"
+}
+]
+}

@@ -1,0 +1,83 @@
+{
+"ancho": 17.0,
+"fondo": 22.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-152.46,
+-2319.87
+],
+"derecha": [
+-0.99394,
+0.10995
+],
+"fondo": [
+0.10995,
+0.99394
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 12.1,
+"y0": 15.55,
+"y1": 16.5,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 95\"><g id=\"s\" fill=\"#55534f\" transform=\"translate(3 3)\"><path d=\"M98 6C40 -4 4 18 4 46C4 76 42 96 98 84L98 77C62 82 38 68 38 46C38 23 62 9 98 14Z\"/><path d=\"M96 86L152 5L172 5L216 86L178 86L147 27L107 86Z\"/><path d=\"M222 5H246V86H222ZM256 5H280V86H256ZM290 5H314V86H290Z\"/><path fill-rule=\"evenodd\" d=\"M368 4C338 4 322 22 322 46C322 70 338 87 368 87C398 87 414 70 414 46C414 22 398 4 368 4ZM374 11C396 13 406 27 406 46C406 65 396 78 374 80C358 76 350 64 350 46C350 28 358 15 374 11Z\"/><path d=\"M396 86L452 5L472 5L515 86L477 86L447 27L407 86Z\"/></g><g fill=\"#d3d2ce\"><path d=\"M98 6C40 -4 4 18 4 46C4 76 42 96 98 84L98 77C62 82 38 68 38 46C38 23 62 9 98 14Z\"/><path d=\"M96 86L152 5L172 5L216 86L178 86L147 27L107 86Z\"/><path d=\"M222 5H246V86H222ZM256 5H280V86H256ZM290 5H314V86H290Z\"/><path fill-rule=\"evenodd\" d=\"M368 4C338 4 322 22 322 46C322 70 338 87 368 87C398 87 414 70 414 46C414 22 398 4 368 4ZM374 11C396 13 406 27 406 46C406 65 396 78 374 80C358 76 350 64 350 46C350 28 358 15 374 11Z\"/><path d=\"M396 86L452 5L472 5L515 86L477 86L447 27L407 86Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 13.0,
+"y0": 10.02,
+"y1": 10.9,
+"p": 0.04,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 88\"><rect width=\"850\" height=\"88\" fill=\"#17181b\"/><g fill=\"#e9e4d6\"><circle cx=\"348\" cy=\"40\" r=\"27\"/><circle cx=\"348\" cy=\"13\" r=\"9\"/><circle cx=\"367\" cy=\"20\" r=\"9\"/><circle cx=\"375\" cy=\"40\" r=\"9\"/><circle cx=\"367\" cy=\"59\" r=\"9\"/><circle cx=\"329\" cy=\"59\" r=\"9\"/><circle cx=\"321\" cy=\"40\" r=\"9\"/><circle cx=\"329\" cy=\"20\" r=\"9\"/><path d=\"M316 62Q348 82 380 62L376 75Q348 90 320 75Z\"/></g><g fill=\"none\" stroke=\"#77715f\" stroke-width=\"2\"><circle cx=\"348\" cy=\"40\" r=\"22\"/><path d=\"M340 54V46Q334 40 338 31Q346 22 356 30L361 40L356 42V48L349 49V55M337 34L357 32M323 69Q348 81 373 69\"/></g><g font-family=\"Arial Narrow, Arial\" fill=\"#e9e4d6\"><text x=\"398\" y=\"46\" font-size=\"44\" font-weight=\"bold\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">TRATTORIA</text><text x=\"398\" y=\"76\" font-size=\"27\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">LA DIVINA COMEDIA</text></g><g font-family=\"Arial\" fill=\"#bdb9ae\"><path d=\"M42 31H142M690 31H800\" stroke=\"#bdb9ae\" stroke-width=\"3\" stroke-dasharray=\"9 3\"/><text x=\"25\" y=\"61\" font-size=\"17\" font-weight=\"bold\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ - ARMENIA</text><text x=\"680\" y=\"61\" font-size=\"17\" font-weight=\"bold\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">COCINA ITALIANA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 11.7,
+"y0": 4.88,
+"y1": 5.86,
+"p": -0.43,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 98\"><rect width=\"610\" height=\"98\" fill=\"#17181b\"/><g fill=\"#4a1c10\" stroke=\"#d98a3a\" stroke-width=\"4\"><path d=\"M22 24Q10 10 28 7Q42 6 48 15Q80 0 112 15Q118 6 132 7Q150 10 138 24Q156 34 148 49Q156 64 138 74Q150 88 132 91Q118 92 112 83Q80 98 48 83Q42 92 28 91Q10 88 22 74Q4 64 12 49Q4 34 22 24Z\"/><path fill=\"none\" stroke-width=\"3\" d=\"M30 22Q22 15 32 14M130 22Q138 15 128 14M30 76Q22 83 32 84M130 76Q138 83 128 84M56 20Q80 10 104 20\"/></g><rect x=\"8\" y=\"30\" width=\"144\" height=\"34\" rx=\"4\" fill=\"#b5441f\" stroke=\"#f0c67a\" stroke-width=\"2\"/><text x=\"15\" y=\"57\" font-family=\"Georgia\" font-weight=\"900\" font-size=\"27\" fill=\"#fbe6b4\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"52\" y=\"80\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"18\" fill=\"#fbe6b4\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Gourmet</text><g font-family=\"Georgia\" font-weight=\"900\" font-size=\"53\"><text x=\"183\" y=\"70\" fill=\"#a5542a\" stroke=\"#a5542a\" stroke-width=\"4\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><text x=\"180\" y=\"67\" fill=\"#f4dfb6\" stroke=\"#f4dfb6\" stroke-width=\"2\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text></g><text x=\"452\" y=\"66\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"52\" fill=\"#f2f2f2\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Gourmet</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.2,
+"a1": 16.7,
+"y0": 4.85,
+"y1": 5.55,
+"p": 0.28,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 70\"><rect width=\"250\" height=\"70\" fill=\"#17181b\"/><text x=\"20\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#f4f4f4\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">VORE</text><rect x=\"186\" y=\"8\" width=\"43\" height=\"6\" fill=\"#f4f4f4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.1,
+"y0": 7.42,
+"y1": 8.16,
+"p": 1.82,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 74\"><rect width=\"250\" height=\"74\" fill=\"#b9b5aa\"/><g fill=\"#3a3833\"><circle cx=\"48\" cy=\"36\" r=\"16\"/><circle cx=\"48\" cy=\"19\" r=\"6\"/><circle cx=\"63\" cy=\"27\" r=\"6\"/><circle cx=\"63\" cy=\"45\" r=\"6\"/><circle cx=\"33\" cy=\"45\" r=\"6\"/><circle cx=\"33\" cy=\"27\" r=\"6\"/><path d=\"M27 49Q48 61 69 49L66 58Q48 67 30 58Z\"/></g><path d=\"M43 45V39Q38 32 45 27Q53 25 55 35L52 37V41L48 42V46\" fill=\"none\" stroke=\"#b9b5aa\" stroke-width=\"2\"/><g font-family=\"Arial Narrow, Arial\" fill=\"#3a3833\"><text x=\"82\" y=\"39\" font-size=\"28\" font-weight=\"bold\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">TRATTORIA</text><text x=\"82\" y=\"56\" font-size=\"15\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">LA DIVINA COMEDIA</text></g></svg>"
+}
+]
+}

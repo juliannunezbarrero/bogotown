@@ -1,0 +1,79 @@
+{
+"ancho": 12.0,
+"fondo": 27.1,
+"pisos": 6,
+"marco": {
+"origen": [
+125.73,
+1219.69
+],
+"derecha": [
+-0.0446,
+0.999
+],
+"fondo": [
+0.999,
+0.0446
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 4.66,
+"y0": 5.22,
+"y1": 5.9,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 436 68\"><rect width=\"436\" height=\"68\" fill=\"#1d7a45\"/><rect y=\"64\" width=\"436\" height=\"4\" fill=\"#145c33\"/><circle cx=\"124\" cy=\"34\" r=\"15\" fill=\"none\" stroke=\"#e8f3ea\" stroke-width=\"2.6\"/><path d=\"M132 27 H121 Q116 27 116 30.500 Q116 34 121 34 H127 Q132 34 132 37.500 Q132 41 127 41 H116\" fill=\"none\" stroke=\"#e8f3ea\" stroke-width=\"3.200\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"146\" y=\"43\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"26\" fill=\"#e8f3ea\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">servientrega</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 8.15,
+"y0": 1.97,
+"y1": 2.44,
+"p": 0.1,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 47\"><rect width=\"310\" height=\"47\" fill=\"#101014\"/><text x=\"6\" y=\"34\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"28\" fill=\"#f5f5f5\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">TOO</text><text x=\"57\" y=\"34\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#35a7e6\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">GEEK</text><path d=\"M190 47 V34 H199 V27 H207 V35 H215 V22 H224 V31 H232 V25 H241 V36 H249 V20 H257 V30 H266 V26 H275 V35 H284 V24 H293 V32 H302 V28 H310 V47 Z\" fill=\"#2b9fe0\"/><circle cx=\"139\" cy=\"9\" r=\"7\" fill=\"#08080a\" stroke=\"#f5f5f5\" stroke-width=\"1.500\"/><circle cx=\"171\" cy=\"9\" r=\"7\" fill=\"#08080a\" stroke=\"#f5f5f5\" stroke-width=\"1.500\"/><ellipse cx=\"155\" cy=\"25\" rx=\"25\" ry=\"20\" fill=\"#f5f5f5\"/><ellipse cx=\"145\" cy=\"23\" rx=\"6\" ry=\"7\" fill=\"#111\"/><ellipse cx=\"165\" cy=\"23\" rx=\"6\" ry=\"7\" fill=\"#111\"/><circle cx=\"147\" cy=\"21\" r=\"2\" fill=\"#fff\"/><circle cx=\"163\" cy=\"21\" r=\"2\" fill=\"#fff\"/><ellipse cx=\"155\" cy=\"32\" rx=\"3.500\" ry=\"2.300\" fill=\"#111\"/><path d=\"M149 37 Q155 41 161 37\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.500\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 6.7,
+"y0": 5.25,
+"y1": 5.8,
+"p": 2.15,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 55\"><rect width=\"160\" height=\"55\" fill=\"#151517\"/><path d=\"M5 14 Q40 2 84 6 Q130 9 155 23\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"2\"/><path d=\"M8 34 Q45 45 82 34 Q118 25 154 31 Q130 53 78 51 Q34 50 8 34 Z\" fill=\"#f0f0f0\"/><text x=\"42\" y=\"30\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"24\" fill=\"#f0f0f0\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">L &amp; J</text><text x=\"52\" y=\"47\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#151517\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERÍA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.5,
+"a1": 1.9,
+"y0": 5.2,
+"y1": 5.7,
+"p": 5.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 50\"><rect width=\"140\" height=\"50\" fill=\"#17171a\"/><path d=\"M5 13 Q36 2 74 5 Q114 8 135 21\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"2\"/><path d=\"M7 31 Q40 41 72 31 Q104 23 135 28 Q114 48 68 46 Q30 45 7 31 Z\" fill=\"#f0f0f0\"/><text x=\"37\" y=\"27\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"22\" fill=\"#f0f0f0\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">L &amp; J</text><text x=\"45\" y=\"42\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#17171a\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 5.04,
+"y0": 0.45,
+"y1": 1.7,
+"p": 0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 125\"><path d=\"M20 124 L17 92 L31 78 H54 L68 92 L65 124 Z\" fill=\"#e07b28\" stroke=\"#16161a\" stroke-width=\"2\"/><path d=\"M32 79 L43 101 L54 79 Z\" fill=\"#2c5fa8\" stroke=\"#16161a\" stroke-width=\"1.500\"/><path d=\"M36 72 H50 V82 L43 91 L36 82 Z\" fill=\"#dcae8c\"/><path d=\"M18 92 L9 110 L18 122 L25 104 Z M67 92 L76 110 L67 122 L60 104 Z\" fill=\"#dcae8c\" stroke=\"#16161a\" stroke-width=\"1.500\"/><path d=\"M25 44 L27 65 L43 80 L59 65 L61 44 Z\" fill=\"#e9c0a0\" stroke=\"#16161a\" stroke-width=\"1.500\"/><path d=\"M24 58 L10 60 L17 50 L2 43 L15 38 L3 21 L20 25 L17 5 L33 17 L42 1 L50 16 L68 4 L65 23 L82 20 L70 37 L83 44 L68 50 L75 61 L61 58 L58 43 L51 50 L46 39 L38 51 L34 41 L27 47 Z\" fill=\"#e4e6ea\" stroke=\"#16161a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M20 25 L31 36 M33 17 L38 33 M50 16 L47 33 M65 23 L54 36\" stroke=\"#8d939d\" stroke-width=\"2\"/><path d=\"M29 53 L40 57 M57 53 L46 57\" stroke=\"#16161a\" stroke-width=\"2.500\"/><path d=\"M31 57 H39 L37 61 H33 Z M55 57 H47 L49 61 H53 Z\" fill=\"#fff\" stroke=\"#16161a\"/><path d=\"M38 71 H48\" stroke=\"#16161a\" stroke-width=\"1.500\"/><rect x=\"20\" y=\"114\" width=\"45\" height=\"7\" fill=\"#2c5fa8\"/></svg>"
+}
+]
+}

@@ -1,0 +1,55 @@
+{
+"ancho": 11.9,
+"fondo": 23.4,
+"pisos": 2,
+"marco": {
+"origen": [
+1126.3,
+-3204.7
+],
+"derecha": [
+0.42012,
+-0.90747
+],
+"fondo": [
+-0.90747,
+-0.42012
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 10.3,
+"y0": 6.35,
+"y1": 7.85,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 150\"><g fill=\"none\" stroke-linejoin=\"round\"><g stroke=\"#b9b2d6\" stroke-width=\"40\" stroke-linecap=\"round\"><path d=\"M110 26H73A49 49 0 0 0 73 124H110\"/><path d=\"M222 26H190A49 49 0 0 0 190 124H222M150 75H218\"/><path d=\"M262 26H308A24 24 0 0 1 308 75H272M308 75A24 24 0 0 1 308 124H262V80\"/><path d=\"M452 124V26H410A34 34 0 0 0 410 94H446\"/></g><g stroke=\"#f3effc\" stroke-width=\"32\" stroke-linecap=\"round\"><path d=\"M110 26H73A49 49 0 0 0 73 124H110\"/><path d=\"M222 26H190A49 49 0 0 0 190 124H222M150 75H218\"/><path d=\"M262 26H308A24 24 0 0 1 308 75H272M308 75A24 24 0 0 1 308 124H262V80\"/><path d=\"M452 124V26H410A34 34 0 0 0 410 94H446\"/></g><g stroke=\"#dcecec\" stroke-width=\"40\" stroke-linecap=\"round\"><path d=\"M500 124V26H545A33 33 0 0 1 545 92H532\"/><path d=\"M680 26H655A49 49 0 0 0 655 124H680M615 75H676\"/><path d=\"M716 26H794M755 26V124\"/><path d=\"M896 26H857A24 24 0 0 0 857 75H872A24 24 0 0 1 872 124H828\"/></g><g stroke=\"#3b929c\" stroke-width=\"30\" stroke-linecap=\"round\"><path d=\"M500 124V26H545A33 33 0 0 1 545 92H532\"/><path d=\"M680 26H655A49 49 0 0 0 655 124H680M615 75H676\"/><path d=\"M716 26H794M755 26V124\"/><path d=\"M896 26H857A24 24 0 0 0 857 75H872A24 24 0 0 1 872 124H828\"/></g></g><circle cx=\"928\" cy=\"16\" r=\"8\" fill=\"none\" stroke=\"#f3effc\" stroke-width=\"2\"/><text x=\"928\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" text-anchor=\"middle\" fill=\"#f3effc\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 3.0,
+"y0": 2.3,
+"y1": 2.65,
+"p": 0.69,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 35\"><rect width=\"135\" height=\"35\" fill=\"#f2efec\"/><text x=\"10\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8402a\">CEBA PETS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 10.2,
+"y0": 2.1,
+"y1": 2.65,
+"p": 0.69,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 55\"><rect width=\"50\" height=\"55\" fill=\"#f4f4f4\"/><rect x=\"4\" y=\"4\" width=\"42\" height=\"47\" fill=\"#1c3f94\"/><rect x=\"4\" y=\"4\" width=\"42\" height=\"9\" fill=\"#d6202f\"/><text x=\"7\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Hill's</text></svg>"
+}
+]
+}

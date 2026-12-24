@@ -1,0 +1,122 @@
+{
+ "predio": "Universidad Católica Luis Amigó",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Suba: fotos de calle de may-2026.",
+ "dentro": [
+  -4134.9,
+  -2792.5
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4088.5,
+     -2849.4
+    ],
+    [
+     -4052.6,
+     -2806.7
+    ],
+    [
+     -4011.0,
+     -2759.2
+    ]
+   ],
+   "nombre": "Avenida Suba",
+   "retiro": 0.5,
+   "color": "#e9e9e5",
+   "alto": 1.8,
+   "altoZocalo": 0.12,
+   "columnas": {
+    "cada": 2.6,
+    "ancho": 0.12,
+    "color": "#26282a",
+    "material": "cement"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4286.7,
+     -2843.1
+    ],
+    [
+     -4101.7,
+     -2848.9
+    ],
+    [
+     -4088.6,
+     -2849.5
+    ]
+   ],
+   "nombre": "costado norte",
+   "retiro": 0.8,
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4011.0,
+     -2759.1
+    ],
+    [
+     -4053.0,
+     -2753.8
+    ],
+    [
+     -4052.4,
+     -2744.3
+    ],
+    [
+     -4125.3,
+     -2739.1
+    ],
+    [
+     -4263.8,
+     -2728.0
+    ]
+   ],
+   "nombre": "costado sur",
+   "retiro": 0.8,
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4264.0,
+     -2728.4
+    ],
+    [
+     -4272.3,
+     -2789.1
+    ],
+    [
+     -4286.7,
+     -2842.7
+    ]
+   ],
+   "nombre": "Avenida Boyacá",
+   "retiro": 0.8,
+   "color": "#5f7f6c"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4051.5,
+   "z": -2805.4,
+   "ancho": 8,
+   "color": "#e9e9e5",
+   "pilares": false
+  },
+  {
+   "x": -4085.2,
+   "z": -2845.7,
+   "ancho": 6,
+   "color": "#e9e9e5",
+   "pilares": false
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+"ancho": 24.1,
+"fondo": 21.9,
+"pisos": 4,
+"marco": {
+"origen": [
+418.31,
+2109.84
+],
+"derecha": [
+0.08885,
+-0.99605
+],
+"fondo": [
+-0.99605,
+-0.08885
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 5.62,
+"y0": 3.46,
+"y1": 4.34,
+"p": 0.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 457 88\"><rect width=\"457\" height=\"88\" fill=\"#1c3a85\"/><rect x=\"352\" width=\"105\" height=\"88\" fill=\"#2050c0\"/><rect x=\"10\" y=\"14\" width=\"56\" height=\"60\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M36 45C21 45 14 36 14 19C29 19 37 28 36 45Z\" fill=\"#1c3a85\"/><path d=\"M40 45C39 28 47 19 62 19C62 36 55 45 40 45Z\" fill=\"#1c3a85\"/><path d=\"M35 49C35 62 28 70 14 70C14 57 21 49 35 49Z\" fill=\"#1c3a85\"/><path d=\"M41 49C55 49 62 57 62 70C48 70 41 62 41 49Z\" fill=\"#1c3a85\"/><path d=\"M19 24L36 43M57 24L40 43\" stroke=\"#ffffff\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"72\" y=\"63\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"53\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.8\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text><text x=\"361\" y=\"47\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" fill=\"#e0344a\" textLength=\"87\" lengthAdjust=\"spacingAndGlyphs\">24 horas</text><text x=\"402\" y=\"64\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">Súper tienda</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.1,
+"a1": 4.6,
+"y0": 3.46,
+"y1": 4.34,
+"p": 0.04,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 88\"><rect width=\"450\" height=\"88\" fill=\"#1c3a85\"/><rect x=\"347\" width=\"103\" height=\"88\" fill=\"#2050c0\"/><rect x=\"10\" y=\"14\" width=\"56\" height=\"60\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M36 45C21 45 14 36 14 19C29 19 37 28 36 45Z\" fill=\"#1c3a85\"/><path d=\"M40 45C39 28 47 19 62 19C62 36 55 45 40 45Z\" fill=\"#1c3a85\"/><path d=\"M35 49C35 62 28 70 14 70C14 57 21 49 35 49Z\" fill=\"#1c3a85\"/><path d=\"M41 49C55 49 62 57 62 70C48 70 41 62 41 49Z\" fill=\"#1c3a85\"/><path d=\"M19 24L36 43M57 24L40 43\" stroke=\"#ffffff\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"72\" y=\"63\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"53\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.8\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text><text x=\"356\" y=\"47\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"25\" fill=\"#e0344a\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">24 horas</text><text x=\"395\" y=\"64\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">Súper tienda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.15,
+"y0": 6.02,
+"y1": 7.45,
+"p": 0.1,
+"reemplaza": [
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 143\"><rect width=\"285\" height=\"143\" fill=\"#e6d655\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#2a2a26\"><text x=\"12\" y=\"47\" font-size=\"54\" stroke=\"#2a2a26\" stroke-width=\"1.5\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"12\" y=\"75\" font-size=\"29\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO OFICINAS</text><text x=\"58\" y=\"104\" font-size=\"32\" textLength=\"197\" lengthAdjust=\"spacingAndGlyphs\">310 346 8092</text><text x=\"58\" y=\"134\" font-size=\"32\" textLength=\"197\" lengthAdjust=\"spacingAndGlyphs\">316 241 6444</text></g><path d=\"M37 83L42 82L45 89L41 92Q43 97 47 99L50 96L55 100L53 105Q46 107 40 99Q34 91 37 83Z\" fill=\"#2a2a26\"/><path d=\"M33 135L36 127A11 11 0 1 1 41 132Z\" fill=\"none\" stroke=\"#2a2a26\" stroke-width=\"2.5\"/><path d=\"M41 117L44 117L45 121L43 122Q45 125 48 126L50 124L53 126Q52 130 48 129Q41 126 41 117Z\" fill=\"#2a2a26\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 3.15,
+"y0": 6.02,
+"y1": 7.45,
+"p": 0.1,
+"reemplaza": [
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 143\"><rect width=\"285\" height=\"143\" fill=\"#e6d655\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#2a2a26\"><text x=\"12\" y=\"47\" font-size=\"54\" stroke=\"#2a2a26\" stroke-width=\"1.5\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"12\" y=\"75\" font-size=\"29\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO OFICINAS</text><text x=\"58\" y=\"104\" font-size=\"32\" textLength=\"197\" lengthAdjust=\"spacingAndGlyphs\">310 346 8092</text><text x=\"58\" y=\"134\" font-size=\"32\" textLength=\"197\" lengthAdjust=\"spacingAndGlyphs\">316 241 6444</text></g><path d=\"M37 83L42 82L45 89L41 92Q43 97 47 99L50 96L55 100L53 105Q46 107 40 99Q34 91 37 83Z\" fill=\"#2a2a26\"/><path d=\"M33 135L36 127A11 11 0 1 1 41 132Z\" fill=\"none\" stroke=\"#2a2a26\" stroke-width=\"2.5\"/><path d=\"M41 117L44 117L45 121L43 122Q45 125 48 126L50 124L53 126Q52 130 48 129Q41 126 41 117Z\" fill=\"#2a2a26\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 16.5,
+"y0": 9.65,
+"y1": 10.7,
+"p": 0.27,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 105\"><rect width=\"290\" height=\"105\" fill=\"#e0d276\"/><text x=\"12\" y=\"43\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"40\" fill=\"#2a2a26\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><path d=\"M162 14L190 8L214 13L246 5L282 9L279 24L286 36L262 44L240 36L216 41L196 33L170 35Z\" fill=\"#25262a\"/><path d=\"M176 20L210 24L238 17L270 22M202 31L236 29L260 36\" stroke=\"#55575c\" stroke-width=\"2\" fill=\"none\"/><text x=\"8\" y=\"96\" font-family=\"Impact, Arial Black, sans-serif\" font-size=\"54\" fill=\"#2a2a26\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">310 346 80 92</text></svg>"
+}
+]
+}

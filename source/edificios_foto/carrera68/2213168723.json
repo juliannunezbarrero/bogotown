@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 18.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-3703.41,
+4503.13
+],
+"derecha": [
+-0.12886,
+0.99166
+],
+"fondo": [
+0.99166,
+0.12886
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.83,
+"a1": 4.17,
+"y0": 2.98,
+"y1": 3.52,
+"p": -0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 234 54\"><rect width=\"234\" height=\"54\" fill=\"#e0a01e\"/><rect x=\"1.5\" y=\"1.5\" width=\"231\" height=\"51\" fill=\"none\" stroke=\"#b87c14\" stroke-width=\"2\"/><text x=\"117\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#18160f\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.58,
+"a1": 9.27,
+"y0": 3.0,
+"y1": 3.72,
+"p": -0.21,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 269 72\"><rect width=\"269\" height=\"72\" fill=\"#8fcb2a\"/><rect y=\"62\" width=\"269\" height=\"10\" fill=\"#6fae22\"/><text x=\"10\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#1c4a1a\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Pollo Dorado</text><text x=\"183\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#1c4a1a\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Pollo Dorado</text><path d=\"M112 24 Q114 7 134 5 Q154 7 157 24 Z\" fill=\"#f3e27a\"/><path d=\"M120 24 Q123 12 135 11 Q147 12 150 24 Z\" fill=\"#fffbe2\"/><text x=\"134.5\" y=\"52\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#b3201c\" stroke=\"#f6efb0\" stroke-width=\"2\" paint-order=\"stroke\" textLength=\"251\" lengthAdjust=\"spacingAndGlyphs\">Surtidora de Aves la 26</text></svg>"
+}
+]
+}

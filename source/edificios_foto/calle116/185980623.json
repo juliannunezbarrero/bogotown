@@ -1,0 +1,33 @@
+{
+"ancho": 20.0,
+"fondo": 34.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-2085.39,
+-1868.55
+],
+"derecha": [
+0.94987,
+-0.31265
+],
+"fondo": [
+-0.31265,
+-0.94987
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 12.3,
+"y0": 2.84,
+"y1": 3.2,
+"p": -0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 36\"><g fill=\"none\" stroke=\"#b79a5c\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><path d=\"M5 8L28 28M28 8L5 28\"/><path d=\"M37 7V29\"/><path d=\"M47 29V9H66Q69 9 69 12V16Q69 19 66 19H47M59 19L69 29\"/><path d=\"M79 7V29M101 7V29M79 18H101\"/><path d=\"M114 9H130Q133 9 133 12V24Q133 27 130 27H114Q111 27 111 24V12Q111 9 114 9Z\"/><path d=\"M165 9H146Q143 9 143 12V15Q143 18 146 18H162Q165 18 165 21V24Q165 27 162 27H143\"/></g><g fill=\"#b79a5c\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\"><text x=\"196\" y=\"28\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">AC.</text><text x=\"250\" y=\"28\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">116</text><text x=\"313\" y=\"28\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">No.</text><text x=\"354\" y=\"28\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">52-30</text></g></svg>"
+}
+]
+}

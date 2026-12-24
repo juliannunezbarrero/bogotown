@@ -1,0 +1,57 @@
+{
+"ancho": 12.6,
+"fondo": 24.6,
+"pisos": 2,
+"marco": {
+"origen": [
+187.57,
+1416.17
+],
+"derecha": [
+0.04222,
+-0.99911
+],
+"fondo": [
+-0.99911,
+-0.04222
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 4.2,
+"y0": 3.3,
+"y1": 3.88,
+"p": 4.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 58\"><rect width=\"220\" height=\"58\" fill=\"#1e1f23\"/><text x=\"9\" y=\"49\" font-family=\"Futura, Arial, sans-serif\" font-weight=\"bold\" font-size=\"55\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#85878d\">CASTEL</text><text x=\"7\" y=\"48\" font-family=\"Futura, Arial, sans-serif\" font-weight=\"bold\" font-size=\"55\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f6\">CASTEL</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.12,
+"a1": 5.9,
+"y0": 3.2,
+"y1": 3.78,
+"p": 0.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 178 58\"><rect width=\"178\" height=\"58\" fill=\"#1e1f23\"/><text x=\"5\" y=\"48\" font-family=\"Futura, Arial, sans-serif\" font-weight=\"bold\" font-size=\"53\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#85878d\">CASTEL</text><text x=\"4\" y=\"47\" font-family=\"Futura, Arial, sans-serif\" font-weight=\"bold\" font-size=\"53\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f6\">CASTEL</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 19.6,
+"a1": 22.6,
+"y0": 3.45,
+"y1": 4.1,
+"p": 1.76,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 65\"><rect width=\"300\" height=\"65\" fill=\"#e3dc58\"/><path d=\"M0 40 C70 26 130 52 190 36 S270 26 300 32 V65 H0 Z\" fill=\"#8fcbd6\"/><path d=\"M0 52 C80 40 150 62 220 48 S280 44 300 46 V65 H0 Z\" fill=\"#d9e8dc\"/><text x=\"10\" y=\"22\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f6a5a\">ELECTRONICO TECNOLOGICO</text><rect x=\"14\" y=\"31\" width=\"190\" height=\"5\" fill=\"#2b7f8c\"/><rect x=\"14\" y=\"41\" width=\"160\" height=\"5\" fill=\"#2b7f8c\"/><rect x=\"14\" y=\"51\" width=\"205\" height=\"5\" fill=\"#2b7f8c\"/><rect x=\"234\" y=\"30\" width=\"52\" height=\"28\" rx=\"3\" fill=\"#3a9db5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,65 @@
+{
+"ancho": 17.0,
+"fondo": 24.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-229.11,
+-2309.06
+],
+"derecha": [
+-0.99266,
+0.12095
+],
+"fondo": [
+0.12095,
+0.99266
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 14.4,
+"y0": 5.5,
+"y1": 8.95,
+"p": -0.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1410 345\"><rect width=\"1410\" height=\"345\" fill=\"#c3c565\"/><g font-family=\"Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"120\" fill=\"#25281d\"><text x=\"70\" y=\"108\" textLength=\"490\" lengthAdjust=\"spacingAndGlyphs\">LIMPIEZA,</text><text x=\"55\" y=\"215\" textLength=\"480\" lengthAdjust=\"spacingAndGlyphs\">EL NUEVO</text><text x=\"40\" y=\"322\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">WOW.</text></g><g fill=\"none\" stroke=\"#25281d\" stroke-linecap=\"round\"><path d=\"M450 305L665 130Q750 40 765 150Q770 210 735 250\" stroke-width=\"11\"/><path d=\"M410 312L500 306\" stroke-width=\"17\"/><path d=\"M820 180L835 25H895L890 180\" stroke-width=\"13\"/><path d=\"M800 230Q770 130 825 95\" stroke-width=\"6\"/></g><path d=\"M560 295Q590 225 680 225L750 240L770 300Z\" fill=\"#25281d\"/><path d=\"M615 250L690 238L705 268L625 280Z\" fill=\"#e3d62c\"/><circle cx=\"735\" cy=\"278\" r=\"34\" fill=\"#25281d\"/><circle cx=\"735\" cy=\"278\" r=\"15\" fill=\"#b9bb70\"/><circle cx=\"590\" cy=\"298\" r=\"15\" fill=\"#25281d\"/><path d=\"M812 140H895L905 310H800Z\" fill=\"#e3d62c\"/><path d=\"M822 110H888V170H822ZM805 260H905V318H805Z\" fill=\"#25281d\"/><rect x=\"925\" width=\"485\" height=\"345\" fill=\"#d5d8cf\"/><path d=\"M1010 60Q1070 30 1120 55Q1190 15 1260 50Q1340 20 1410 50V265H1010Z\" fill=\"#66765a\"/><path d=\"M1030 110l40-20 30 30 50-35 30 40M1290 100l40-25 30 35 40-20M1030 190l50-25 40 30M1290 190l40-30 60 35\" stroke=\"#94a084\" stroke-width=\"12\" fill=\"none\"/><path d=\"M925 262H1410V345H925Z\" fill=\"#b9bdb5\"/><path d=\"M925 290H1410M925 318H1410M990 262L950 345M1100 262L1080 345M1320 262L1350 345\" stroke=\"#969b93\" stroke-width=\"3\"/><path d=\"M1185 45Q1210 0 1238 45L1250 125H1178Z\" fill=\"#35372f\"/><circle cx=\"1212\" cy=\"52\" r=\"19\" fill=\"#d9d5cc\"/><path d=\"M1180 42Q1212 -10 1244 42Z\" fill=\"#35372f\"/><path d=\"M1180 85H1246L1265 200H1168Z\" fill=\"#eceae4\"/><path d=\"M1190 195V300M1238 195V300\" stroke=\"#e8e5dd\" stroke-width=\"22\"/><path d=\"M1179 235h22M1179 255h22M1227 235h22M1227 255h22M1170 305h36M1224 305h36\" stroke=\"#35372f\" stroke-width=\"9\"/><path d=\"M1265 140L1030 285\" stroke=\"#35372f\" stroke-width=\"8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0,
+"a1": 17,
+"y0": 4.4,
+"y1": 5.4,
+"p": -0.32,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1700 100\"><rect width=\"1700\" height=\"100\" fill=\"#f2dc1e\"/><rect x=\"515\" width=\"670\" height=\"100\" fill=\"#e4e5e8\"/><g fill=\"#24230f\" font-family=\"Arial\" font-size=\"36\"><text x=\"25\" y=\"84\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">KÄRCHER CENTER</text><text x=\"250\" y=\"84\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text><text x=\"1345\" y=\"84\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">KÄRCHER CENTER</text><text x=\"1570\" y=\"84\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text></g><text x=\"733\" y=\"58\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"56\" fill=\"#111111\" textLength=\"234\" lengthAdjust=\"spacingAndGlyphs\">KÄRCHER</text><rect x=\"735\" y=\"66\" width=\"230\" height=\"9\" fill=\"#ffed00\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 4.3,
+"y0": 2.7,
+"y1": 4.3,
+"p": -0.04,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 160\"><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\"><text x=\"12\" y=\"48\" font-size=\"50\" font-weight=\"900\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">¡COMPRA</text><text x=\"255\" y=\"48\" font-size=\"50\" font-weight=\"900\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ!</text><g font-size=\"23\"><text x=\"5\" y=\"88\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">· Descuentos exclusivos</text><text x=\"5\" y=\"118\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">· Servicio Técnico Directo</text><text x=\"5\" y=\"148\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">· Parqueadero Gratis</text></g></g></svg>"
+}
+]
+}

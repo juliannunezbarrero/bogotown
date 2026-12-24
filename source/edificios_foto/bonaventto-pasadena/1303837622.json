@@ -1,0 +1,31 @@
+{
+"ancho": 10.3,
+"fondo": 24.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1186.6,
+-1159.97
+],
+"derecha": [
+0.31124,
+0.95033
+],
+"fondo": [
+0.95033,
+-0.31124
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 3.85,
+"y0": 4.55,
+"y1": 5.45,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 90\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#d6457f\"/><stop offset=\"0.5\" stop-color=\"#c93a78\"/><stop offset=\"1\" stop-color=\"#8d4a94\"/></linearGradient></defs><path d=\"M4 46 C28 24 62 18 98 36 C128 10 180 2 226 14 C182 14 146 28 112 56 C80 34 42 32 4 46 Z\" fill=\"url(#g)\"/><path d=\"M30 60 C54 46 82 46 106 60 C80 54 56 54 30 60 Z\" fill=\"#e0709c\"/><g fill=\"#2b2830\"><rect x=\"58\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"77\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"96\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"115\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"134\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"153\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"172\" y=\"72\" width=\"14\" height=\"16\"/><rect x=\"191\" y=\"72\" width=\"14\" height=\"16\"/></g></svg>"
+}
+]
+}

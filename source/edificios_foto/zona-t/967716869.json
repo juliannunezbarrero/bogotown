@@ -1,0 +1,36 @@
+{
+"ancho": 13.4,
+"fondo": 53.9,
+"pisos": 6,
+"marco": {
+"origen": [
+57.6,
+933.58
+],
+"derecha": [
+-0.9995,
+0.03158
+],
+"fondo": [
+0.03158,
+0.9995
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 6.3,
+"a1": 10.15,
+"y0": 2.12,
+"y1": 3.2,
+"p": 1.37,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 385 108\"><path d=\"M74 3H36C14 3 3 16 3 39C3 62 14 75 36 75H74V53H42C32 53 28 49 28 39C28 29 32 25 42 25H74Z\" fill=\"#1261a8\"/><path d=\"M36 3C14 3 3 16 3 39C3 62 14 75 36 75L42 53C32 53 28 49 28 39C28 29 32 25 42 25Z\" fill=\"#0d4b88\"/><text x=\"86\" y=\"39\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"42\" fill=\"#24272c\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">Clínica del Country</text><text x=\"86\" y=\"72\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"#c22431\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Urgencias Pediátricas</text><text x=\"86\" y=\"101\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"#c22431\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Urgencias Obstétricas</text></svg>"
+}
+]
+}

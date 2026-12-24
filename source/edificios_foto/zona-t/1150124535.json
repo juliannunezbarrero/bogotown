@@ -1,0 +1,57 @@
+{
+"ancho": 26.2,
+"fondo": 17.8,
+"pisos": 13,
+"marco": {
+"origen": [
+394.58,
+1555.08
+],
+"derecha": [
+0.19201,
+-0.98139
+],
+"fondo": [
+-0.98139,
+-0.19201
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 5.7,
+"a1": 10.7,
+"y0": 2.5,
+"y1": 2.95,
+"p": 26.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 45\"><rect width=\"500\" height=\"45\" fill=\"#24211f\"/><rect x=\"3\" y=\"3\" width=\"494\" height=\"39\" fill=\"none\" stroke=\"#4a443e\" stroke-width=\"1\"/><text x=\"250\" y=\"33\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#f1ede2\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.3,
+"a1": 4.1,
+"y0": 2.5,
+"y1": 2.95,
+"p": 26.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 45\"><rect width=\"280\" height=\"45\" fill=\"#24211f\"/><rect x=\"3\" y=\"3\" width=\"274\" height=\"39\" fill=\"none\" stroke=\"#4a443e\" stroke-width=\"1\"/><text x=\"140\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#f1ede2\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.3,
+"a1": 23.5,
+"y0": 2.5,
+"y1": 2.95,
+"p": -0.73,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 45\"><rect width=\"520\" height=\"45\" fill=\"#24211f\"/><rect x=\"3\" y=\"3\" width=\"514\" height=\"39\" fill=\"none\" stroke=\"#4a443e\" stroke-width=\"1\"/><text x=\"260\" y=\"33\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#f1ede2\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+}
+]
+}

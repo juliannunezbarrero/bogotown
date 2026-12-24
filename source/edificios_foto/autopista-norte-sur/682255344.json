@@ -1,0 +1,50 @@
+{
+"ancho": 13.0,
+"fondo": 25.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1520.75,
+-2372.02
+],
+"derecha": [
+-0.30419,
+-0.95261
+],
+"fondo": [
+-0.95261,
+0.30419
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 12.9,
+"y0": 6.85,
+"y1": 8.2,
+"p": -0.17,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 135\"><rect width=\"1280\" height=\"135\" fill=\"#2c3a78\"/><rect x=\"139\" y=\"14\" width=\"3\" height=\"90\" fill=\"#f2f3f7\"/><g fill=\"#f2f3f7\" font-family=\"Verdana, Arial, sans-serif\"><text x=\"155\" y=\"61\" font-size=\"34\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Atención</text><text x=\"155\" y=\"98\" font-size=\"34\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">al Afiliado</text><text x=\"910\" y=\"82\" font-size=\"32\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">gente cuidando gente</text></g><g fill=\"none\" stroke=\"#f2f3f7\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M467 83V43M467 62Q467 43 488 43T509 62V83\"/><path d=\"M530 43V64Q530 83 551 83T572 64V43\"/><path d=\"M594 63H636A21 20 0 1 0 629 78\"/><circle cx=\"741\" cy=\"63\" r=\"20\"/><path d=\"M762 43V83\"/><path d=\"M656 45L678 82L700 45\" stroke=\"#e8434f\" stroke-width=\"15\"/></g><circle cx=\"678\" cy=\"32\" r=\"9\" fill=\"#e8434f\"/><text x=\"706\" y=\"119\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#f2f3f7\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">eps</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 9.55,
+"y0": 3.15,
+"y1": 4.2,
+"p": 0.1,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 105\"><rect width=\"495\" height=\"105\" fill=\"#2c3a78\"/><rect x=\"31\" y=\"14\" width=\"2\" height=\"70\" fill=\"#f2f3f7\"/><g fill=\"#f2f3f7\" font-family=\"Verdana, Arial, sans-serif\"><text x=\"42\" y=\"49\" font-size=\"27\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">Atención</text><text x=\"42\" y=\"78\" font-size=\"27\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">al Afiliado</text></g><g transform=\"translate(-55 6) scale(0.69)\"><g fill=\"none\" stroke=\"#f2f3f7\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M467 83V43M467 62Q467 43 488 43T509 62V83\"/><path d=\"M530 43V64Q530 83 551 83T572 64V43\"/><path d=\"M594 63H636A21 20 0 1 0 629 78\"/><circle cx=\"741\" cy=\"63\" r=\"20\"/><path d=\"M762 43V83\"/><path d=\"M656 45L678 82L700 45\" stroke=\"#e8434f\" stroke-width=\"15\"/></g><circle cx=\"678\" cy=\"32\" r=\"9\" fill=\"#e8434f\"/><text x=\"706\" y=\"119\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#f2f3f7\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">eps</text></g></svg>"
+}
+]
+}

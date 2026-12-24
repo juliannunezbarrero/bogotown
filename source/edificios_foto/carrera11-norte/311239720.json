@@ -1,0 +1,45 @@
+{
+"ancho": 35.7,
+"fondo": 30.9,
+"pisos": 3,
+"marco": {
+"origen": [
+610.5,
+-2903.01
+],
+"derecha": [
+-0.01966,
+-0.99981
+],
+"fondo": [
+-0.99981,
+0.01966
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 3.75,
+"y0": 0.75,
+"y1": 2.05,
+"p": 0.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 130\"><rect width=\"140\" height=\"130\" fill=\"#515e66\"/><path d=\"M0 0H52L18 130H0Z\" fill=\"#5d6b73\"/><g fill=\"none\" stroke=\"#c9b26a\" stroke-width=\"11\"><path d=\"M26 40V92M60 40V92M26 66H60\"/><path d=\"M66 34A25 25 0 1 1 88 68A15 15 0 0 1 88 38\"/><path d=\"M72 85C74 71 104 71 102 88C101 98 84 105 75 115H108\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 12.9,
+"y0": 3.22,
+"y1": 3.54,
+"p": -0.48,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 32\"><text x=\"5\" y=\"25\" font-family=\"Arial, sans-serif\" font-size=\"25\" fill=\"#6b4a30\" textLength=\"271\" lengthAdjust=\"spacingAndGlyphs\">Carrera 11 No. 119 - 31</text><text x=\"4\" y=\"24\" font-family=\"Arial, sans-serif\" font-size=\"25\" fill=\"#e6e2d8\" textLength=\"271\" lengthAdjust=\"spacingAndGlyphs\">Carrera 11 No. 119 - 31</text></svg>"
+}
+]
+}

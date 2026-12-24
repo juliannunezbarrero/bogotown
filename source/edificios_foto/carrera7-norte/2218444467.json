@@ -1,0 +1,55 @@
+{
+"ancho": 11.9,
+"fondo": 18.2,
+"pisos": 1,
+"marco": {
+"origen": [
+70.54,
+-6787.26
+],
+"derecha": [
+-0.30478,
+-0.95242
+],
+"fondo": [
+-0.95242,
+0.30478
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 11.97,
+"a1": 12.73,
+"y0": 2.62,
+"y1": 3.2,
+"p": 11.51,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 58\"><ellipse cx=\"38\" cy=\"29\" rx=\"37.5\" ry=\"28.5\" fill=\"#8f2f55\"/><ellipse cx=\"38\" cy=\"29\" rx=\"35.5\" ry=\"26.5\" fill=\"#c4487a\"/><path d=\"M31 15 Q29 12 31 10 Q33 8 31 5 M38 15 Q36 12 38 10 Q40 8 38 5 M45 15 Q43 12 45 10 Q47 8 45 5\" fill=\"none\" stroke=\"#f3c3d5\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text x=\"38\" y=\"33\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"19\" fill=\"#4a1230\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Cafetería</text><path d=\"M13 39 Q38 45 63 37\" fill=\"none\" stroke=\"#4a1230\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M22 45 Q38 49 54 44\" fill=\"none\" stroke=\"#f3c3d5\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 13.75,
+"a1": 15.3,
+"y0": 2.5,
+"y1": 2.66,
+"p": 11.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 16\"><rect width=\"155\" height=\"16\" fill=\"#6b2a30\"/><rect y=\"0\" width=\"155\" height=\"1\" fill=\"#84404a\"/><rect y=\"15\" width=\"155\" height=\"1\" fill=\"#4c1b21\"/><text x=\"77.5\" y=\"12\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"12.5\" fill=\"#f0e2d8\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Café &amp; Comidas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 1.25,
+"y0": 2.65,
+"y1": 3.5,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 85\"><path fill-rule=\"evenodd\" d=\"M20 2 C25 2 27 5 28 8 C34 7 38 11 38 17 C38 23 34 27 28 27 L26 32 L26 78 L20 84 L14 78 L14 73 L9 70 L14 66 L14 61 L9 58 L14 54 L14 32 L12 27 C6 27 2 23 2 17 C2 11 6 7 12 8 C13 5 15 2 20 2 Z M20 7 A4 4 0 1 0 20 15 A4 4 0 1 0 20 7 Z\" fill=\"#d9b52a\" stroke=\"#8a6d12\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M21 34 L21 77\" stroke=\"#9c7d18\" stroke-width=\"2\"/><path d=\"M8 20 Q20 26 32 20\" fill=\"none\" stroke=\"#9c7d18\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

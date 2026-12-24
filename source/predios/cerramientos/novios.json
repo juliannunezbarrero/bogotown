@@ -1,0 +1,330 @@
+{
+ "predio": "Parque de los Novios (Parque Metropolitano El Lago)",
+ "fuente": "Trazado: OpenStreetMap, vías 573298264 y 573298270 (ODbL), cotejado con la aérea de Esri. Calle 63: malla verde con zócalo y machones de ladrillo (fotos de calle, nov-2025 y jul-2012). Carrera 36A: malla verde con parales oscuros sobre bordillo de concreto (feb-2025). Supuestos: los costados del Complejo Acuático y del ferrocarril, sin foto de calle.",
+ "dentro": [-1700,3650],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Junto a la portería",
+   "puntos": [
+    [-1718.4,3871.2],
+    [-1721,3873.8]
+   ],
+   "alto": 2.1,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.28
+  },
+  {
+   "tipo": "muro-concreto",
+   "nombre": "Tapia blanca de la entrada; la teja la pone dist/parqueNovios.js",
+   "puntos": [
+    [-1721,3873.8],
+    [-1731,3875.4]
+   ],
+   "alto": 1.9,
+   "color": "#e4dfd3"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1731,3875.4],
+    [-1733.99,3875.59]
+   ],
+   "alto": 2.3,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1733.99,3875.59],
+    [-1742.69,3876.15]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1742.69,3876.15],
+    [-1745.69,3876.35]
+   ],
+   "alto": 2.3,
+   "grafiti": false
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1745.69,3876.35],
+    [-1749.59,3876.6],
+    [-1754.31,3875.71]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1754.31,3875.71],
+    [-1757.26,3875.16]
+   ],
+   "alto": 2.3,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1757.26,3875.16],
+    [-1765.83,3873.55]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1765.83,3873.55],
+    [-1767.7,3873.2],
+    [-1768.71,3872.78]
+   ],
+   "alto": 2.3,
+   "grafiti": false
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1768.71,3872.78],
+    [-1776.75,3869.41]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1776.75,3869.41],
+    [-1779.52,3868.26]
+   ],
+   "alto": 2.3,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1779.52,3868.26],
+    [-1785.4,3865.8],
+    [-1787.39,3864.55]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1787.39,3864.55],
+    [-1789.92,3862.95]
+   ],
+   "alto": 2.3,
+   "grafiti": false
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1789.92,3862.95],
+    [-1797.3,3858.31]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1797.3,3858.31],
+    [-1798.35,3857.65],
+    [-1799.86,3856.74]
+   ],
+   "alto": 2.3,
+   "grafiti": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [-1799.86,3856.74],
+    [-1807.33,3852.25]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [-1807.33,3852.25],
+    [-1809.9,3850.7]
+   ],
+   "alto": 2.3,
+   "grafiti": false
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Costado del Complejo Acuático",
+   "puntos": [
+    [-1809.9,3850.7],
+    [-1819.87,3829.9],
+    [-1828.84,3801.1],
+    [-1832.47,3776.3],
+    [-1837.79,3719.2],
+    [-1838.37,3671.3],
+    [-1847.74,3564.8],
+    [-1833.18,3551.01],
+    [-1815.36,3534.58],
+    [-1819.32,3522.99],
+    [-1850.4,3490]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#1f3a2c",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.28
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Costado del ferrocarril",
+   "puntos": [
+    [-1850.4,3490],
+    [-1601.2,3182.5],
+    [-1584.6,3186.5]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#1f3a2c",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.28
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Carrera 36A, lote técnico",
+   "puntos": [
+    [-1584.6,3186.5],
+    [-1582.46,3208.7],
+    [-1576.16,3262.56],
+    [-1574.85,3273.83]
+   ],
+   "alto": 2.5,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.28
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Lindero interior del lote técnico",
+   "puntos": [
+    [-1582.46,3208.7],
+    [-1604.12,3209.01],
+    [-1605.6,3240],
+    [-1605.4,3279.6],
+    [-1575.3,3279.4]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#1f3a2c",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.28,
+   "dentro": [-1640,3245]
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Carrera 36A",
+   "puntos": [
+    [-1574.85,3273.83],
+    [-1550.83,3550.79],
+    [-1541.7,3798.9],
+    [-1570.6,3830.3],
+    [-1609.94,3840.4]
+   ],
+   "alto": 2.5,
+   "color": "#2f6244",
+   "colorPoste": "#1f3a2c",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.28
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Calle 63, parqueadero",
+   "puntos": [
+    [-1609.94,3840.4],
+    [-1607.5,3852.1],
+    [-1697.2,3872.8],
+    [-1702.9,3871.3]
+   ],
+   "alto": 2.3,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.42
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Entre el parqueadero y el parque",
+   "puntos": [
+    [-1609.94,3840.4],
+    [-1692.5,3860.7]
+   ],
+   "alto": 1.6,
+   "color": "#2f6244",
+   "colorPoste": "#2f6244",
+   "zocalo": "#96503c",
+   "altoZocalo": 0.2
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Vehicular de la Calle 63",
+   "x": -1699.9,
+   "z": 3872.1,
+   "ancho": 4.6,
+   "hojas": "batientes",
+   "color": "#2f6244",
+   "colorPilar": "#e4dfd3"
+  },
+  {
+   "nombre": "Peatonal al Complejo Acuático",
+   "x": -1833.18,
+   "z": 3551.01,
+   "ancho": 3,
+   "hojas": "batientes",
+   "color": "#2f6244"
+  },
+  {
+   "nombre": "Lote técnico de la 36A",
+   "x": -1576.16,
+   "z": 3262.56,
+   "ancho": 4.5,
+   "hojas": "batientes",
+   "color": "#2f6244",
+   "abierta": false
+  }
+ ]
+}

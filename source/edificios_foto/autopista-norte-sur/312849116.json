@@ -1,0 +1,47 @@
+{
+"ancho": 12.0,
+"fondo": 21.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-800.31,
+-114.0
+],
+"derecha": [
+-0.30782,
+-0.95144
+],
+"fondo": [
+-0.95144,
+0.30782
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 6.1,
+"y0": 2.76,
+"y1": 4.28,
+"p": -0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 152\"><rect width=\"410\" height=\"152\" fill=\"#c6cacc\"/><rect x=\"408\" y=\"0\" width=\"2\" height=\"152\" fill=\"#a9aeb1\"/><text x=\"40\" y=\"82\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"37\" fill=\"#1d2f86\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">VIRREY SOLIS</text><rect x=\"40\" y=\"87\" width=\"190\" height=\"6\" fill=\"#1d2f86\"/><text x=\"238\" y=\"99\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#1d2f86\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">I.P.S.</text><path d=\"M331 112 L374 77 L366 70 L331 99 Z\" fill=\"#4f9a3c\"/><path d=\"M286 73 L304 58 Q310 82 331 82 Q352 82 358 58 L370 69 L331 104 Z\" fill=\"#1d2f86\"/><ellipse cx=\"331\" cy=\"57\" rx=\"22\" ry=\"18\" fill=\"#1d2f86\"/><path d=\"M286 73 L331 112 L331 104 L292 69 Z\" fill=\"#1d2f86\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 10.2,
+"y0": 2.76,
+"y1": 4.28,
+"p": -0.14,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 152\"><rect width=\"410\" height=\"152\" fill=\"#c6cacc\"/><text x=\"42\" y=\"85\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"61\" fill=\"#1d2f86\" stroke=\"#1d2f86\" stroke-width=\"1\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">SaludTotal</text><text x=\"327\" y=\"85\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"16\" fill=\"#1d2f86\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">EPS-S</text><path d=\"M46 94 L352 92 Q366 93 376 105 Q360 99 340 99 L170 101 Q90 102 38 107 Z\" fill=\"#efb51e\"/></svg>"
+}
+]
+}

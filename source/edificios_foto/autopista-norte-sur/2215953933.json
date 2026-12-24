@@ -1,0 +1,62 @@
+{
+"ancho": 13.0,
+"fondo": 60.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-1882.41,
+-3516.99
+],
+"derecha": [
+-0.36099,
+-0.93257
+],
+"fondo": [
+-0.93257,
+0.36099
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 3.5,
+"y0": 5.2,
+"y1": 8.2,
+"p": -0.56,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 300\"><rect width=\"300\" height=\"300\" fill=\"#cf2030\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 82C66 108 58 122 63 137C67 148 78 150 86 146M88 82C97 98 107 112 106 128\"/><path d=\"M76 158C92 138 100 132 116 131Q160 126 204 131C220 133 230 142 244 158\"/><path d=\"M92 158Q160 149 228 158\"/><path d=\"M76 158C58 164 50 176 52 194Q56 207 78 209L236 209Q262 207 266 192C267 176 260 164 244 158\"/><path d=\"M60 174L98 183Q88 194 62 189M258 174L222 183Q232 194 256 189\"/><path d=\"M106 196H214\"/><path d=\"M70 150L54 146Q48 154 66 158M250 150L266 146Q272 154 254 158\"/><path d=\"M44 190C22 184 10 204 25 215C40 205 58 214 56 228C74 230 80 250 66 260C56 266 46 258 48 250\"/><path d=\"M206 122C214 104 238 108 238 124C254 120 264 136 256 148\"/><circle cx=\"150\" cy=\"52\" r=\"20\"/><circle cx=\"194\" cy=\"28\" r=\"17\"/><circle cx=\"216\" cy=\"62\" r=\"18\"/><circle cx=\"180\" cy=\"84\" r=\"13\"/><circle cx=\"136\" cy=\"100\" r=\"11\"/><circle cx=\"218\" cy=\"30\" r=\"9\"/><circle cx=\"276\" cy=\"168\" r=\"7\"/><circle cx=\"288\" cy=\"146\" r=\"4\"/><path d=\"M139 50Q141 42 149 41M185 26Q187 20 193 19M206 60Q208 53 215 52\" stroke-width=\"4\"/></g><g fill=\"#fff\"><circle cx=\"122\" cy=\"76\" r=\"6\"/><circle cx=\"160\" cy=\"108\" r=\"6\"/><circle cx=\"200\" cy=\"104\" r=\"5\"/></g><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\"><text x=\"86\" y=\"257\" font-size=\"44\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">LAVADO</text><text x=\"86\" y=\"292\" font-size=\"35\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">A PRESIÓN</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 10.55,
+"y0": 5.45,
+"y1": 8.55,
+"p": -0.56,
+"reemplaza": [
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 615 310\"><rect width=\"615\" height=\"310\" fill=\"#cf2030\"/><path d=\"M150 112C200 42 285 5 360 6C430 8 468 55 468 118L444 118C442 66 414 29 355 23C290 18 215 50 150 112Z\" fill=\"#fff\"/><path d=\"M180 112C225 65 290 36 350 38C402 41 430 72 432 118\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M212 86L222 98M250 61L258 75M294 44L299 60M345 38L344 55M391 51L382 66M420 80L404 88\" stroke=\"#fff\" stroke-width=\"7\"/><path d=\"M308 112L374 52L322 116Z\" fill=\"#24264a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\"><g font-size=\"176\"><text x=\"4\" y=\"247\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"3\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\">MOTOR</text><text x=\"11\" y=\"242\" fill=\"#24264a\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\">MOTOR</text></g><text x=\"475\" y=\"246\" font-size=\"98\" fill=\"#24264a\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">INC</text><text x=\"472\" y=\"243\" font-size=\"98\" fill=\"#fff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">INC</text><text x=\"6\" y=\"296\" font-size=\"42\" fill=\"#fff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">DETAILING,</text></g><text x=\"201\" y=\"296\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"38\" fill=\"#24264a\" textLength=\"404\" lengthAdjust=\"spacingAndGlyphs\">LÁMINA Y PINTURA EXPRESS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.98,
+"a1": 7.52,
+"y0": 3.16,
+"y1": 3.76,
+"p": -0.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 154 60\"><rect width=\"154\" height=\"60\" fill=\"#c92a35\"/><rect x=\"1.5\" y=\"1.5\" width=\"151\" height=\"57\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"15\" y=\"20\" font-size=\"17\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">AUTOPISTA NORTE</text><text x=\"8\" y=\"53\" font-size=\"38\" font-family=\"Arial Black, Arial\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">128 A-21</text></g></svg>"
+}
+]
+}

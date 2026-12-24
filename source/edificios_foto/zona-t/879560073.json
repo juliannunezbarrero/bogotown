@@ -1,0 +1,106 @@
+{
+"ancho": 14.3,
+"fondo": 14.4,
+"pisos": 3,
+"marco": {
+"origen": [
+161.6,
+929.8
+],
+"derecha": [
+-0.02097,
+-0.99978
+],
+"fondo": [
+-0.99978,
+0.02097
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 5.6,
+"a1": 9.75,
+"y0": 10.3,
+"y1": 12.2,
+"p": 11.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 415 190\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3e3b8\"/><stop offset=\"0.55\" stop-color=\"#dcc08a\"/><stop offset=\"1\" stop-color=\"#b8975c\"/></linearGradient></defs><g fill=\"none\" stroke=\"#e0c48e\" stroke-linecap=\"round\"><path d=\"M92 14C50 20 6 42 4 62C3 82 44 80 72 56C96 36 112 10 134 6C152 4 150 24 128 36\" stroke-width=\"5\"/><path d=\"M20 60C30 42 56 30 80 28\" stroke-width=\"3\"/><path d=\"M118 122C104 114 116 96 142 92C160 90 170 84 178 70\" stroke-width=\"5\"/><path d=\"M374 124C396 122 408 104 410 84C408 130 360 168 290 178C220 188 112 186 110 164C110 148 160 152 206 160C250 168 300 172 340 158\" stroke-width=\"5\"/><path d=\"M272 124C268 146 250 162 232 163\" stroke-width=\"4\"/></g><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" fill=\"url(#g)\" stroke=\"#e0c48e\" stroke-width=\"1.5\"><text x=\"70\" y=\"80\" font-size=\"92\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Rosa</text><text x=\"150\" y=\"128\" font-size=\"88\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">Negra</text></g><text x=\"282\" y=\"73\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#ead5a4\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">ROOFTOP</text></svg>"
+},
+{
+"cara": "der",
+"a0": 5.42,
+"a1": 10.03,
+"y0": 8.3,
+"y1": 9.2,
+"p": 11.26,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 461 90\"><defs><linearGradient id=\"v\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6c583\"/><stop offset=\"1\" stop-color=\"#a87f45\"/></linearGradient></defs><rect width=\"461\" height=\"90\" fill=\"#3a342c\"/><rect x=\"2\" y=\"2\" width=\"457\" height=\"86\" fill=\"none\" stroke=\"#6b5d48\" stroke-width=\"3\"/><path d=\"M9 9H453M9 81H453\" stroke=\"#a89674\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"0 24.6\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"64\" text-anchor=\"middle\" fill=\"url(#v)\" stroke=\"#1d1914\" stroke-width=\"1\"><text x=\"59\" y=\"76\">V</text><text x=\"110\" y=\"76\">I</text><text x=\"161\" y=\"76\">T</text><text x=\"229\" y=\"76\">O</text><text x=\"294\" y=\"76\">R</text><text x=\"341\" y=\"76\">I</text><text x=\"393\" y=\"76\">A</text></g><path d=\"M210 25L204 9L216 16L220 6L229 14L238 6L242 16L254 9L248 25Z\" fill=\"#d9b572\"/><g fill=\"#e6c583\"><circle cx=\"204\" cy=\"8\" r=\"2.5\"/><circle cx=\"220\" cy=\"5\" r=\"2.5\"/><circle cx=\"238\" cy=\"5\" r=\"2.5\"/><circle cx=\"254\" cy=\"8\" r=\"2.5\"/></g><circle cx=\"428\" cy=\"34\" r=\"3\" fill=\"none\" stroke=\"#d0ab68\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.47,
+"a1": 10.88,
+"y0": 8.35,
+"y1": 9.08,
+"p": -0.29,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 141 73\"><rect width=\"141\" height=\"73\" fill=\"#3a342c\"/><rect x=\"1.5\" y=\"1.5\" width=\"138\" height=\"70\" fill=\"none\" stroke=\"#6b5d48\" stroke-width=\"2\"/><path d=\"M7 7H134M7 66H134\" stroke=\"#a89674\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"0 12.7\"/><text x=\"12\" y=\"54\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#d0ab68\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">VITORIA</text><path d=\"M59 26L56 15L62 20L67 13L72 20L78 15L75 26Z\" fill=\"#d9b572\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.68,
+"a1": 10.82,
+"y0": 11.63,
+"y1": 12.17,
+"p": -0.01,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 54\"><path d=\"M4 20C0 8 14 2 28 4C42 0 58 2 64 7C78 4 90 7 96 11C110 9 115 20 110 31C108 45 92 53 70 52C50 54 34 48 36 38C18 38 5 32 4 20Z\" fill=\"#d8d2c2\" stroke=\"#a99f88\" stroke-width=\"1.5\"/><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" fill=\"#9a7a38\" stroke=\"#9a7a38\" stroke-width=\"0.5\"><text x=\"14\" y=\"25\" font-size=\"27\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">Rosa</text><text x=\"40\" y=\"39\" font-size=\"26\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Negra</text></g><path d=\"M22 7C8 10 4 22 14 21C22 20 26 10 34 7M103 28C104 42 76 49 52 46C42 44 46 40 58 43\" fill=\"none\" stroke=\"#9a7a38\" stroke-width=\"1.5\"/><text x=\"70\" y=\"20\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"7\" fill=\"#9a7a38\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">ROOFTOP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 4.7,
+"y0": 2.95,
+"y1": 3.33,
+"p": 0.16,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 38\"><g font-family=\"Georgia, serif\" font-size=\"36\"><text x=\"5\" y=\"33\" fill=\"#0e0e10\" textLength=\"222\" lengthAdjust=\"spacing\">VITORIA</text><text x=\"3\" y=\"31\" fill=\"#b7a37c\" stroke=\"#d3c29c\" stroke-width=\"0.6\" textLength=\"222\" lengthAdjust=\"spacing\">VITORIA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 0.71,
+"y0": 2.93,
+"y1": 3.42,
+"p": -0.11,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 49\"><rect width=\"65\" height=\"49\" fill=\"#141416\"/><rect x=\"1\" y=\"1\" width=\"63\" height=\"47\" fill=\"none\" stroke=\"#2c2c30\" stroke-width=\"2\"/><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" fill=\"#d8b46a\"><text x=\"11\" y=\"23\" font-size=\"21\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Rosa</text><text x=\"20\" y=\"35\" font-size=\"20\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Negra</text></g><path d=\"M18 9C7 11 3 20 10 20C16 19 19 11 25 9M58 27C59 37 42 43 26 41C18 40 22 36 32 39\" fill=\"none\" stroke=\"#d8b46a\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 5.72,
+"y0": 2.95,
+"y1": 3.4,
+"p": -0.01,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 27 45\"><rect width=\"27\" height=\"45\" fill=\"#141416\"/><rect x=\"0.7\" y=\"0.7\" width=\"25.6\" height=\"43.6\" fill=\"none\" stroke=\"#34343a\" stroke-width=\"1.4\"/><path d=\"M8 20L5 9L10 13L13.5 7L17 13L22 9L19 20Z\" fill=\"#d8b46a\"/><path d=\"M8 22.5H19\" stroke=\"#d8b46a\" stroke-width=\"1.5\"/><text x=\"3\" y=\"35\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#d8b46a\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">VITORIA</text></svg>"
+}
+]
+}

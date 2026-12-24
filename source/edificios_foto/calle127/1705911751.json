@@ -1,0 +1,142 @@
+{
+"ancho": 11.1,
+"fondo": 20.9,
+"pisos": 2,
+"marco": {
+"origen": [
+757.56,
+-3581.23
+],
+"derecha": [
+-0.98639,
+0.1644
+],
+"fondo": [
+0.1644,
+0.98639
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.43,
+"a1": 1.44,
+"y0": 6.9,
+"y1": 7.7,
+"p": -0.07,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 80\"><rect width=\"101\" height=\"80\" fill=\"#2f86b5\"/><path d=\"M12 31H26V40Q26 47 19 51Q12 47 12 40Z\" fill=\"#fff\"/><path d=\"M16 34H20Q24 34 24 38Q24 42 19 42V47L16 45Z\" fill=\"#2f86b5\"/><text x=\"30\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#fff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">PIAGGIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.56,
+"y0": 6.9,
+"y1": 7.7,
+"p": -0.07,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 80\"><rect width=\"101\" height=\"80\" fill=\"#3fa088\"/><g transform=\"rotate(-6 50 40)\"><text x=\"19\" y=\"47\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Vespa</text><path d=\"M32 53L80 51\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.67,
+"a1": 3.68,
+"y0": 6.9,
+"y1": 7.7,
+"p": -0.07,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 80\"><rect width=\"101\" height=\"80\" fill=\"#b52a35\"/><text x=\"19\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">aprilia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.79,
+"a1": 4.8,
+"y0": 6.9,
+"y1": 7.7,
+"p": -0.07,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 101 80\"><rect width=\"101\" height=\"80\" fill=\"#17181b\"/><path d=\"M30 27Q42 20 51 25Q60 20 72 22Q65 25 60 29Q55 33 49 31Q42 27 30 27Z\" fill=\"#d5d7d8\"/><text x=\"13\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#fff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">MOTO GUZZI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 10.45,
+"y0": 6.86,
+"y1": 7.74,
+"p": -0.09,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 88\"><rect width=\"360\" height=\"88\" fill=\"#24262a\"/><circle cx=\"44\" cy=\"44\" r=\"35\" fill=\"#e8e8e5\"/><circle cx=\"44\" cy=\"44\" r=\"31\" fill=\"#1b1c1f\"/><path d=\"M21 45L38 24L64 31L56 39L67 44L52 62L27 59L35 50Z\" fill=\"#e8e8e5\"/><path d=\"M36 41L43 33L52 35L46 42ZM38 53L44 46L54 47L48 55Z\" fill=\"#1b1c1f\"/><rect x=\"90\" width=\"270\" height=\"88\" fill=\"#f0c21c\"/><text x=\"111\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"52\" fill=\"#111\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">can-am</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 11.0,
+"y0": 8.27,
+"y1": 9.15,
+"p": 0.09,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 88\"><rect width=\"305\" height=\"88\" fill=\"#eeeeec\"/><path d=\"M14 16H39L82 72H57Z\" fill=\"#25282c\"/><path d=\"M64 16H84L58 43L49 32ZM12 72H32L46 56L37 45Z\" fill=\"#23405c\"/><path d=\"M98 13V75\" stroke=\"#777c80\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#25282c\"><text x=\"110\" y=\"40\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Xtreme</text><text x=\"110\" y=\"74\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Machines</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 6.95,
+"y0": 5.45,
+"y1": 6.15,
+"p": 0.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 70\"><g transform=\"rotate(-4 97 35)\"><text x=\"16\" y=\"47\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"57\" fill=\"#fff\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Vespa</text><path d=\"M48 59L174 56\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 3.95,
+"y0": 3.0,
+"y1": 3.4,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 40\"><rect width=\"160\" height=\"40\" fill=\"#c9d3cf\"/><path d=\"M8 8H19L39 32H28Z\" fill=\"#2b3a42\"/><path d=\"M31 8H40L28 20L24 15ZM7 32H16L23 25L19 20Z\" fill=\"#23405c\"/><path d=\"M46 6V34\" stroke=\"#66747a\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#2b3a42\"><text x=\"52\" y=\"18\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">Xtreme</text><text x=\"52\" y=\"34\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Machines</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.22,
+"a1": 10.93,
+"y0": 4.98,
+"y1": 5.48,
+"p": 0.01,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 50\"><rect width=\"71\" height=\"50\" fill=\"#e9e9e6\"/><text x=\"6\" y=\"31\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#222\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">KYMCO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.22,
+"a1": 10.93,
+"y0": 3.54,
+"y1": 4.04,
+"p": 0.01,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 50\"><rect width=\"71\" height=\"50\" fill=\"#e9e9e6\"/><text x=\"5\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2a6b46\" textLength=\"61\" lengthAdjust=\"spacingAndGlyphs\">SEGWAY</text></svg>"
+}
+]
+}

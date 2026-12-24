@@ -1,0 +1,55 @@
+{
+"ancho": 13.9,
+"fondo": 15.7,
+"pisos": 2,
+"marco": {
+"origen": [
+328.0,
+859.0
+],
+"derecha": [
+-0.99927,
+-0.03819
+],
+"fondo": [
+-0.03819,
+0.99927
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.62,
+"a1": 12.08,
+"y0": 4.33,
+"y1": 4.79,
+"p": 2.14,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 346 46\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\"><text x=\"5\" y=\"43\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#77797a\">CHORREO</text><text x=\"2\" y=\"41\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f2\">CHORREO</text></g><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M305 17H341L336 41H310Z\"/><path d=\"M309 10V5M318 10V4M327 10V4M336 10V5\"/><path d=\"M314 26Q323 34 332 26\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.4,
+"y0": 6.2,
+"y1": 6.7,
+"p": 2.66,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 50\"><g font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"58\"><text x=\"6\" y=\"47\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#7d1a1e\">BICONO</text><text x=\"4\" y=\"45\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8252b\">BICONO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 10.25,
+"y0": 6.15,
+"y1": 7.1,
+"p": 2.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 95\"><g fill=\"#85898b\"><path d=\"M46 34Q53 60 48 94H55Q59 60 51 33Z\"/><path d=\"M49 34Q34 12 9 23L15 25L6 31L16 30L11 37L22 32L20 38Q34 30 49 34Z\"/><path d=\"M49 34Q62 10 88 22L81 24L91 31L80 30L86 38L74 32L76 38Q62 29 49 34Z\"/><path d=\"M49 34Q24 30 9 56L17 52L15 62L24 52L25 59Q32 42 49 34Z\"/><path d=\"M49 34Q76 30 88 56L80 52L82 62L73 52L72 59Q65 42 49 34Z\"/><path d=\"M49 34Q30 17 32 3L37 8L41 2L45 10L49 4Q54 18 49 34Z\"/><path d=\"M49 34Q51 14 67 4L66 11L74 9L68 17L74 19Q62 25 49 34Z\"/><path d=\"M49 34Q33 46 33 68L37 62L41 67Q41 48 49 34Z\"/><path d=\"M49 34Q65 46 66 67L62 62L58 66Q57 48 49 34Z\"/></g><g stroke=\"#c3c7c8\" stroke-width=\"1\" fill=\"none\"><path d=\"M49 34Q32 20 13 25M49 34Q66 20 85 25M49 34Q28 35 15 55M49 34Q72 35 83 55M49 34Q42 18 40 7M49 34Q56 18 68 10\"/><path d=\"M49 52H54M50 62H55M50 72H55M49 82H54\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 7.9,
+"fondo": 14.7,
+"pisos": 4,
+"marco": {
+"origen": [
+-79.56,
+-7425.2
+],
+"derecha": [
+0.09585,
+0.9954
+],
+"fondo": [
+0.9954,
+-0.09585
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 4.15,
+"y0": 3.6,
+"y1": 4.35,
+"p": -0.36,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 75\"><rect width=\"410\" height=\"75\" fill=\"#b99da1\"/><rect width=\"410\" height=\"5\" fill=\"#cbb5b7\"/><rect y=\"69\" width=\"410\" height=\"6\" fill=\"#a18589\"/><text x=\"205\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"40\" fill=\"#8f6f76\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\" transform=\"translate(2 2)\">EXPO FRUVER</text><text x=\"205\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"40\" fill=\"#efe5e3\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">EXPO FRUVER</text><rect x=\"85\" y=\"57\" width=\"240\" height=\"3\" fill=\"#d9c8c8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.28,
+"a1": 5.47,
+"y0": 3.34,
+"y1": 4.01,
+"p": -0.23,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 119 67\"><rect width=\"119\" height=\"67\" fill=\"#b52d2e\"/><rect x=\"1.5\" y=\"1.5\" width=\"116\" height=\"64\" fill=\"none\" stroke=\"#9a2426\" stroke-width=\"3\"/><path d=\"M30 17Q60 7 91 15\" fill=\"none\" stroke=\"#f3e7df\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"60\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"29\" fill=\"#f3e7df\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">ROGO</text><rect x=\"28\" y=\"53\" width=\"64\" height=\"3\" fill=\"#e5bdb5\"/></svg>"
+}
+]
+}

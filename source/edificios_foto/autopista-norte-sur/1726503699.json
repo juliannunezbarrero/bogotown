@@ -1,0 +1,49 @@
+{
+"ancho": 12.6,
+"fondo": 23.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-1071.36,
+-955.69
+],
+"derecha": [
+-0.30653,
+-0.95186
+],
+"fondo": [
+-0.95186,
+0.30653
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 4.5,
+"y0": 6.6,
+"y1": 7.95,
+"p": -0.47,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 135\"><g font-family=\"Georgia, serif\" font-weight=\"bold\"><g fill=\"#5f6167\"><text x=\"12\" y=\"74\" font-size=\"66\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Cero</text><text x=\"199\" y=\"74\" font-size=\"66\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Dolor</text></g><g fill=\"#9b9da2\"><text x=\"10\" y=\"72\" font-size=\"66\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Cero</text><text x=\"197\" y=\"72\" font-size=\"66\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Dolor</text></g><text x=\"10\" y=\"125\" font-size=\"25\" fill=\"#a6a8ad\" stroke=\"#85878c\" stroke-width=\"0.5\" textLength=\"375\" lengthAdjust=\"spacingAndGlyphs\">CLINICA DE CIRUGIA PLASTICA</text></g><ellipse cx=\"169\" cy=\"52\" rx=\"21\" ry=\"38\" fill=\"none\" stroke=\"#6c6e74\" stroke-width=\"8\"/><ellipse cx=\"168\" cy=\"51\" rx=\"21\" ry=\"38\" fill=\"none\" stroke=\"#a3a5aa\" stroke-width=\"5\"/><circle cx=\"171\" cy=\"31\" r=\"6\" fill=\"#7b7d83\"/><path d=\"M182 39 Q165 38 156 54 Q168 48 171 55 Q174 64 160 77 Q181 71 181 56 Q181 47 174 45 Z\" fill=\"#7b7d83\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.0,
+"a1": 15.2,
+"y0": 5.75,
+"y1": 7.95,
+"p": 0.08,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1120 220\"><g font-family=\"Georgia, serif\" font-weight=\"bold\"><g font-size=\"180\"><text x=\"10\" y=\"143\" fill=\"#4b6b40\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">Cero</text><text x=\"4\" y=\"139\" fill=\"#74a65c\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">Cero</text><text x=\"596\" y=\"143\" fill=\"#232c5c\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">Dolor</text><text x=\"590\" y=\"139\" fill=\"#40509a\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">Dolor</text></g><text x=\"60\" y=\"211\" font-size=\"42\" fill=\"#4a5488\" textLength=\"1000\" lengthAdjust=\"spacingAndGlyphs\">CLINICA DE CIRUGIA PLASTICA</text></g><ellipse cx=\"504\" cy=\"87\" rx=\"66\" ry=\"76\" fill=\"none\" stroke=\"#5d6068\" stroke-width=\"16\"/><ellipse cx=\"501\" cy=\"85\" rx=\"66\" ry=\"76\" fill=\"none\" stroke=\"#8d929c\" stroke-width=\"11\"/><circle cx=\"510\" cy=\"43\" r=\"14\" fill=\"#33438c\"/><path d=\"M548 60 Q492 58 460 94 Q500 78 511 92 Q520 112 474 140 Q544 128 545 95 Q545 78 520 72 Z\" fill=\"#33438c\"/></svg>"
+}
+]
+}

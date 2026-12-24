@@ -1,0 +1,63 @@
+{
+"ancho": 93.5,
+"fondo": 60.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2120.88,
+-9406.49
+],
+"derecha": [
+0.41318,
+0.91065
+],
+"fondo": [
+0.91065,
+-0.41318
+]
+},
+"logos": [
+{
+"y0": 0,
+"y1": 2.8,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 280\"><rect width=\"390\" height=\"280\" fill=\"#e8963a\"/><path d=\"M0 190Q60 170 120 195T260 185T390 170V280H0Z\" fill=\"#3f7fa6\"/><path d=\"M0 60Q30 50 40 90T20 160L0 170Z\" fill=\"#f4c078\"/><path d=\"M95 255Q160 205 230 225Q300 205 350 215Q290 235 265 265Q220 245 180 270Q150 250 95 255Z\" fill=\"#e9eef0\"/><path d=\"M130 65L150 40L170 55L195 30L215 52L245 38L255 65Z\" fill=\"#b8324a\" stroke=\"#5a1a2c\" stroke-width=\"5\"/><path d=\"M35 85Q60 45 110 65Q190 40 260 62Q320 35 350 75Q385 110 365 165Q385 200 335 195Q280 215 230 195Q160 220 110 200Q50 215 40 170Q15 130 35 85Z\" fill=\"#8e2440\" stroke=\"#f3e6e0\" stroke-width=\"6\"/><text x=\"48\" y=\"172\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"118\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#efe3e4\" stroke=\"#4a1526\" stroke-width=\"7\" paint-order=\"stroke\">SEKINE</text><path d=\"M65 105Q80 90 95 96M150 95L175 93M285 98L300 95\" stroke=\"#fff\" stroke-width=\"6\" fill=\"none\"/><text x=\"62\" y=\"196\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#222\">26</text></svg>",
+"perfil": [
+[
+88.4,
+8.0156
+],
+[
+88.4,
+11.8844
+]
+]
+},
+{
+"y0": 0,
+"y1": 2.8,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 280\"><rect width=\"180\" height=\"280\" fill=\"#40586a\"/><path d=\"M0 0H180V45Q110 65 60 40T0 55Z\" fill=\"#334654\"/><path d=\"M35 95L75 65L85 100L120 50L130 90L172 55L160 125L176 150L150 175L170 235L125 205L105 255L85 205L30 225L55 175L22 160L58 135Z\" fill=\"#b5bcc0\" stroke=\"#20282e\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M60 105L95 125L70 155L115 165M120 80L112 130L145 110L130 160L150 200M80 180L105 215\" fill=\"none\" stroke=\"#20282e\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M68 88L74 104M122 68L118 88M152 82L148 98\" stroke=\"#fff\" stroke-width=\"5\"/></svg>",
+"perfil": [
+[
+88.4,
+6.2072
+],
+[
+88.4,
+7.9928
+]
+]
+},
+{
+"cara": "frente",
+"a0": 47,
+"a1": 52.5,
+"y0": 0.5,
+"y1": 2.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 170\"><path d=\"M20 90Q30 45 75 50Q120 50 125 90Z\" fill=\"#7c7fb4\" stroke=\"#56608f\" stroke-width=\"5\"/><path d=\"M95 135Q110 95 150 100Q185 105 185 140Z\" fill=\"#b58aa8\" stroke=\"#6c5a86\" stroke-width=\"5\"/><text x=\"225\" y=\"72\" font-family=\"Brush Script MT,cursive\" font-style=\"italic\" font-size=\"82\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4d6c94\">La ley</text><text x=\"190\" y=\"145\" font-family=\"Brush Script MT,cursive\" font-style=\"italic\" font-size=\"82\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4d6c94\">Convention</text></svg>"
+}
+]
+}

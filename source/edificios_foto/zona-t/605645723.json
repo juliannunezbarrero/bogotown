@@ -1,0 +1,69 @@
+{
+"ancho": 59.9,
+"fondo": 36.1,
+"pisos": 9,
+"marco": {
+"origen": [
+628.9,
+991.35
+],
+"derecha": [
+0.92892,
+0.37027
+],
+"fondo": [
+0.37027,
+-0.92892
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 22.4,
+"a1": 25.6,
+"y0": 1.15,
+"y1": 1.5,
+"p": -1.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 35\"><text x=\"6\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#d8d8d4\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">CALLE 84A N° 10-50</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.4,
+"a1": 29.4,
+"y0": 4.6,
+"y1": 5.25,
+"p": 2.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 65\"><rect width=\"300\" height=\"65\" fill=\"#4a4644\"/><text x=\"42\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#24211f\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Protección</text><text x=\"40\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#c9c6c0\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Protección</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 43.6,
+"a1": 46.4,
+"y0": 4.62,
+"y1": 5.3,
+"p": 2.39,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 68\"><rect width=\"280\" height=\"68\" fill=\"#8b8680\"/><text x=\"14\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#5d5853\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">JUVENIA</text><text x=\"12\" y=\"48\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f4f0ec\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">JUVENIA</text><path d=\"M230 10h16v16h16v16h-16v16h-16v-16h-16v-16h16z\" fill=\"#f4f0ec\"/><path d=\"M233 13h10v16h16v10h-16v16h-10v-16h-16v-10h16z\" fill=\"#b5322f\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.6,
+"a1": 15.0,
+"y0": 35.3,
+"y1": 36.9,
+"p": 1.31,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 160\"><text x=\"20\" y=\"118\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"142\" fill=\"#f2f0ec\" textLength=\"800\" lengthAdjust=\"spacingAndGlyphs\">Protección</text></svg>"
+}
+]
+}

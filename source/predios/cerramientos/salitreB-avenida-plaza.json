@@ -1,0 +1,58 @@
+{
+ "predio": "Avenida Plaza (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 674149303 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4719.91,
+  4646.64
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#8d8d88",
+   "altoZocalo": 0.1,
+   "alto": 2.3,
+   "columnas": {
+    "cada": 3.2,
+    "color": "#8d8d88",
+    "ancho": 0.42,
+    "material": "cement"
+   },
+   "puntos": [
+    [
+     -4726.8,
+     4619.76
+    ],
+    [
+     -4692.6,
+     4640.33
+    ],
+    [
+     -4712.49,
+     4674.04
+    ],
+    [
+     -4747.75,
+     4652.44
+    ],
+    [
+     -4726.8,
+     4619.76
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4718.46,
+   "z": 4670.38,
+   "ancho": 6,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

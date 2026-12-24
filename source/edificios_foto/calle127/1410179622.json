@@ -1,0 +1,58 @@
+{
+"ancho": 11.1,
+"fondo": 21.6,
+"pisos": 2,
+"marco": {
+"origen": [
+746.53,
+-3580.14
+],
+"derecha": [
+-0.9875,
+0.15763
+],
+"fondo": [
+0.15763,
+0.9875
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.98,
+"a1": 4.62,
+"y0": 6.05,
+"y1": 7.17,
+"p": -0.04,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 364 112\"><rect width=\"364\" height=\"112\" fill=\"#eeeeec\"/><g fill=\"#15171a\"><path fill-rule=\"evenodd\" d=\"M62 12 H98 L112 26 V58 L98 72 H62 L48 58 V26 Z M66 20 L56 30 V54 L66 64 H94 L104 54 V30 L94 20 Z\"/><path d=\"M64 28 H76 L80 38 L84 28 H96 L86 56 H74 Z\"/><text x=\"124\" y=\"72\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"74\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">Beta</text><text x=\"48\" y=\"100\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"27\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">motorcycles</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.23,
+"a1": 10.07,
+"y0": 6.05,
+"y1": 7.17,
+"p": -0.04,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 384 112\"><rect width=\"384\" height=\"112\" fill=\"#e9d23c\"/><g fill=\"#111214\"><text x=\"30\" y=\"78\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"62\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">ACERBIS</text><path d=\"M28 86 H346 L343 93 H25 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.13,
+"a1": 10.17,
+"y0": 0.98,
+"y1": 2.02,
+"p": 0.42,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><rect width=\"104\" height=\"104\" fill=\"#c3262c\"/><g fill=\"#ffffff\"><path d=\"M10 68 V20 H24 L34 42 L44 20 H57 V68 H45 V42 L37 59 H30 L22 42 V68 Z\"/><path fill-rule=\"evenodd\" d=\"M61 20 H85 L95 29 V42 L87 49 L97 68 H83 L75 51 H73 V68 H61 Z M73 30 V41 H81 L84 38 V33 L81 30 Z\"/><text x=\"11\" y=\"87\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"13\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">MOTO RACING</text></g></svg>"
+}
+]
+}

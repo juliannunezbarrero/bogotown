@@ -1,0 +1,94 @@
+{
+"ancho": 19.0,
+"fondo": 26.0,
+"pisos": 6,
+"marco": {
+"origen": [
+545.56,
+97.9
+],
+"derecha": [
+0.99998,
+0.00649
+],
+"fondo": [
+0.00649,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.92,
+"a1": 9.68,
+"y0": 2.87,
+"y1": 3.4,
+"p": 0.0,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 53\"><rect width=\"276\" height=\"53\" fill=\"#dedbd6\"/><rect x=\"1\" y=\"1\" width=\"274\" height=\"51\" fill=\"none\" stroke=\"#b9b5b0\" stroke-width=\"1\"/><text x=\"138\" y=\"8\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"4.5\" fill=\"#3a3c55\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">ESPECIALISTAS EN COLOR · CORTE · PEINADO · MANICURE · TRATAMIENTOS</text><text x=\"138\" y=\"33\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-size=\"28\" fill=\"#2c2f55\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Mechas y Color Peluquería</text><path d=\"M22 40H88M188 40H254\" stroke=\"#2c2f55\" stroke-width=\"0.8\"/><path d=\"M96 41Q117 36 138 41T180 41\" fill=\"none\" stroke=\"#2c2f55\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.02,
+"a1": 13.58,
+"y0": 2.87,
+"y1": 3.43,
+"p": 0.0,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 56\"><rect width=\"256\" height=\"56\" fill=\"#e2dfdc\"/><rect x=\"1\" y=\"1\" width=\"254\" height=\"54\" fill=\"none\" stroke=\"#aaa6ad\" stroke-width=\"2\"/><text x=\"11\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#2f4f9a\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">La Classe</text><path d=\"M43 39Q48 47 56 45\" fill=\"none\" stroke=\"#2f4f9a\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"128\" y=\"25\" text-anchor=\"middle\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#222222\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">TIEMPOS</text><text x=\"128\" y=\"45\" text-anchor=\"middle\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#222222\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">FUTUROS</text><text x=\"190\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#d0573f\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">La Librairie</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.15,
+"a1": 12.35,
+"y0": 1.75,
+"y1": 2.35,
+"p": 1.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 60\"><g fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6V29M6 6Q20 5 17 13Q15 17 7 17Q22 17 20 25Q18 30 6 29\" stroke=\"#e3c23c\"/><path d=\"M30 10V20Q31 28 37 27Q43 26 43 10\" stroke=\"#e07a3c\"/><path d=\"M53 8V18Q54 26 60 25Q66 24 66 8\" stroke=\"#6fae5a\"/><path d=\"M74 27V12L81 20L88 12V27\" stroke=\"#d9688a\"/><path d=\"M97 27V11L108 27V11\" stroke=\"#e3c23c\"/><path d=\"M113 37Q101 32 100 39Q100 44 107 45Q115 48 110 54Q105 57 98 53\" stroke=\"#e08a3c\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.45,
+"a1": 13.0,
+"y0": 1.7,
+"y1": 1.9,
+"p": 1.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 20\"><text x=\"27.5\" y=\"13\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#e8e4dc\" textLength=\"51\" lengthAdjust=\"spacingAndGlyphs\">La Classe</text><path d=\"M30 16Q36 20 43 17\" fill=\"none\" stroke=\"#4a6bb5\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.35,
+"a1": 10.3,
+"y0": 0.72,
+"y1": 1.25,
+"p": 1.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 53\"><g font-family=\"Impact, Arial Narrow\" font-size=\"21\" fill=\"#ffffff\"><text x=\"2\" y=\"22\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">CEPILLADO $15.000</text><text x=\"2\" y=\"48\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">MANICURE $15.000</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.8,
+"a1": 14.3,
+"y0": 3.0,
+"y1": 3.25,
+"p": 0.06,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 25\"><rect width=\"50\" height=\"25\" fill=\"#1f7a4a\"/><rect x=\"1\" y=\"1\" width=\"48\" height=\"23\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\"/><circle cx=\"13\" cy=\"5\" r=\"1.9\" fill=\"#ffffff\"/><path d=\"M12 8L9 14L4 15M9 14L13 17L12 21M6 10L11 8L15 12\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"4\" width=\"6\" height=\"17\" fill=\"#ffffff\"/><path d=\"M28 8H39V5L46 10L39 15V12H28Z\" fill=\"#ffffff\"/><text x=\"37\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#ffffff\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text></svg>"
+}
+]
+}

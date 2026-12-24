@@ -1,0 +1,56 @@
+{
+ "predio": "Zona Franca de Bogotá",
+ "fuente": "Lindero: OpenStreetMap, vía 394471542 (ODbL). Reja oscura de barrotes sobre el prado de la avenida: fotos de calle, mar y abr-2025. Sólo se dibuja el costado de la Avenida Centenario; el del río y los barrios, que no se vieron, quedan sin cerrar.",
+ "dentro": [
+  -10100,
+  5500
+ ],
+ "tramos": [
+  {
+   "nombre": "Avenida Centenario",
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#26332e",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.2,
+   "retiro": 0.6,
+   "puntos": [
+    [
+     -9917,
+     5262.2
+    ],
+    [
+     -9750,
+     5438.3
+    ],
+    [
+     -9799.3,
+     5583.7
+    ]
+   ]
+  },
+  {
+   "nombre": "Lote de la portería norte",
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#26332e",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.2,
+   "puntos": [
+    [
+     -9998.5,
+     5237
+    ],
+    [
+     -9983.5,
+     5192.5
+    ],
+    [
+     -9999,
+     5175.5
+    ]
+   ]
+  }
+ ],
+ "porterias": []
+}

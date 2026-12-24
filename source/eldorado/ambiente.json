@@ -1,0 +1,48 @@
+{
+ "tope": 3000,
+ "voz": "eleven_v4",
+ "charlas": {
+  "claudia": [
+   "[casually] No, pues mira, llegamos como a las seis y todavía no nos han dicho nada, ¿tú crees? [laughs] Yo le dije a mi hermana que saliera temprano, pero nunca hace caso.",
+   "[excited] ¡No te puedo creer! ¿Y entonces qué le dijiste? [laughs] Ay, no, qué pena. Pero bueno, al final sí consiguieron asientos juntos, ¿cierto? Menos mal, porque con el niño es imposible."
+  ],
+  "daniel": [
+   "[casually] Sí, sí, yo ya hice el registro, lo que falta es entregar la maleta grande. ¿Trajiste el cargador? Es que me quedé sin pila desde el taxi.",
+   "[relaxed] A mí me gusta más la ventana, la verdad. Uno se duerme y ya. Oye, ¿tú crees que alcanzamos a comer algo? Tengo un hambre terrible, y allá adentro todo es carísimo."
+  ],
+  "pilar": [
+   "[warmly] ¡Ay, mi amor, qué alegría verte! ¿Cómo te fue? Ven, cuéntame todo. ¿Y los niños? [laughs] Están grandísimos, de verdad, no lo puedo creer.",
+   "[worried] Yo creo que se nos quedó en la casa. Mira bien en el bolsillo de afuera, por favor. ¿No está? Ay, Dios mío, llama a tu papá, que de pronto él lo tiene en el carro."
+  ],
+  "charlee": [
+   "[casually] Oh yeah, we landed like an hour ago, but the bags took forever. Anyway, how far is the hotel from here? I'm honestly starving.",
+   "[laughing] No way, that is so funny. Okay, wait, let me text her real quick. She said she's by the second door, next to the coffee place, but I don't see her anywhere."
+  ],
+  "dipemo": [
+   "[casually] Oiga, ¿usted sabe dónde queda el cajero? Me dijeron que por allá, al fondo, pero ya di toda la vuelta. Bueno, gracias, muy amable.",
+   "[friendly] Hermano, ¡tanto tiempo! ¿Qué más, cómo va todo? Yo aquí esperando a mi suegra, que venía de Cali, pero el avión salió tarde. Como siempre, ¿no? [laughs]"
+  ],
+  "hernan": [
+   "[on the phone] Aló, sí, ya estoy adentro. Quedamos al lado del café, ¿no? Listo, listo, ya voy para allá, espérenme ahí. No, no se muevan.",
+   "[tired] Llevamos dos horas en esta fila y no avanza nada. Yo creo que deberían abrir otra caja. En fin, paciencia. ¿Quieres que te traiga un tinto o algo de tomar?"
+  ],
+  "terminal": [
+   "[casually] El sábado nos vamos para la finca, si no llueve. Mi mamá quiere llevar a todo el mundo, imagínate, como quince personas en dos carros. Yo le dije que mejor alquiláramos una buseta.",
+   "[whispering, amused] Mira, mira, ¿ese no es el de la televisión? El de la chaqueta azul. [giggles] Yo creo que sí es. Anda, dile que se tome una foto con nosotras."
+  ]
+ },
+ "cortas": {
+  "siguiente1": ["claudia", "¡Siguiente, por favor!"],
+  "siguiente2": ["dipemo", "Siguiente."],
+  "tos1": ["hernan", "[coughs] [coughs] Mm."],
+  "tos2": ["pilar", "[coughs] [clears throat] Mm."],
+  "risa1": ["claudia", "[laughs] ¡Ja, ja, ja! [laughs]"],
+  "risa2": ["daniel", "[laughs heartily] ¡Ja, ja, ja, ja!"],
+  "nino": ["pilar", "[excited, like a small child] ¡Mami, mami, mira el avión!"],
+  "llanto": ["claudia", "[crying like a baby] ¡Aaah! ¡Uaaah! ¡Uaaah! [sobbing]"],
+  "susto1": ["pilar", "[screams] ¡Aaah! ¡Ay, no!"],
+  "susto2": ["dipemo", "[shouting] ¡Al piso! ¡Al piso!"],
+  "susto3": ["claudia", "[screaming in fear] ¡Aaaaah! ¡Corran!"],
+  "susto4": ["daniel", "[panicked shouting] ¡Corre, corre! ¡Por acá!"]
+ }
+}

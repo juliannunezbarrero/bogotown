@@ -1,0 +1,108 @@
+{
+"ancho": 10.5,
+"fondo": 25.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1281.0,
+-2903.9
+],
+"derecha": [
+-0.95224,
+0.30536
+],
+"fondo": [
+0.30536,
+0.95224
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 4.43,
+"y0": 7.42,
+"y1": 7.98,
+"p": -0.05,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 383 56\"><rect width=\"383\" height=\"56\" fill=\"#eeeeee\"/><g fill=\"#4a4078\"><path d=\"M37 5L58 15L37 25L16 15Z\"/><path d=\"M15 18L35 28V33L15 23Z\"/><path d=\"M15 26L35 36V41L15 31Z\"/><path d=\"M15 34L35 44V50L15 40Z\"/><path d=\"M59 18L39 28V33L59 23Z\"/><path d=\"M59 26L39 36V41L59 31Z\"/><path d=\"M59 34L39 44V50L59 40Z\"/></g><path d=\"M27 15L37 10L47 15M32 17.500L42 12.500\" fill=\"none\" stroke=\"#eeeeee\" stroke-width=\"1.500\"/><text x=\"70\" y=\"37\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"37\" fill=\"#35304f\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">INMOBILIARE</text><path d=\"M165 46H368\" stroke=\"#8a86a0\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 4.43,
+"y0": 6.72,
+"y1": 7.38,
+"p": -0.08,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 383 66\"><rect width=\"383\" height=\"66\" fill=\"#4a3580\"/><text x=\"7\" y=\"54\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"58\" fill=\"#ffffff\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\"><text x=\"243\" y=\"20\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">LOCAL</text><text x=\"243\" y=\"41\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">2</text><text x=\"278\" y=\"41\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">PISO</text><text x=\"243\" y=\"62\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">3</text><text x=\"278\" y=\"62\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">PISO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 6.35,
+"y0": 3.88,
+"y1": 4.54,
+"p": -0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 66\"><rect width=\"215\" height=\"66\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linejoin=\"round\"><path d=\"M31 8C15 10 7 20 13 29C18 36 29 37 28 45C27 51 20 55 10 58\"/><path d=\"M43 17C34 16 27 20 30 26C34 33 44 37 40 47C38 52 33 56 27 58\"/></g><text x=\"54\" y=\"50\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"44\" fill=\"#ffffff\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">SCOTT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 8.45,
+"y0": 3.93,
+"y1": 4.42,
+"p": -0.03,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 49\"><rect width=\"150\" height=\"49\" fill=\"#17171a\"/><text x=\"5\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"35\" fill=\"#ffffff\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">GIANT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 10.0,
+"y0": 3.93,
+"y1": 4.47,
+"p": -0.03,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 54\"><rect width=\"105\" height=\"54\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 9L12 36Q10 44 19 44H34\"/><path d=\"M51 23L45 44\"/><path d=\"M65 23L68 44Q84 38 94 20\"/></g><circle cx=\"54\" cy=\"10\" r=\"5.500\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 10.1,
+"y0": 3.06,
+"y1": 3.72,
+"p": -0.07,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 66\"><rect width=\"540\" height=\"66\" fill=\"#232326\"/><path d=\"M10 11H120L116 25H10Z\" fill=\"#d9482b\"/><path d=\"M10 26H116L112 40H10Z\" fill=\"#e5bd2e\"/><path d=\"M10 41H112L108 55H10Z\" fill=\"#3f9b4b\"/><text x=\"128\" y=\"53\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"55\" fill=\"#e5bd2e\" textLength=\"402\" lengthAdjust=\"spacingAndGlyphs\">TRIATHLON</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 5.5,
+"y0": 2.52,
+"y1": 2.74,
+"p": 0.15,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 22\"><rect width=\"85\" height=\"22\" fill=\"#111111\"/><text x=\"8\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">TREK</text></svg>"
+}
+]
+}

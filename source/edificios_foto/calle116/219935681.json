@@ -1,0 +1,61 @@
+{
+"ancho": 9.6,
+"fondo": 17.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3601.4,
+-905.8
+],
+"derecha": [
+-0.99993,
+-0.01176
+],
+"fondo": [
+-0.01176,
+0.99993
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.68,
+"a1": 9.55,
+"y0": 2.61,
+"y1": 3.11,
+"p": 2.87,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 187 50'><rect width='187' height='50' fill='#d8c24a'/><rect x='1.5' y='1.5' width='184' height='47' fill='none' stroke='#4a3d18' stroke-width='1.5'/><g fill='#1c1a16' font-family='Verdana' font-weight='400'><text x='8' y='22' font-size='19' textLength='118' lengthAdjust='spacingAndGlyphs'>GIMNASIO</text><text x='8' y='43' font-size='19' textLength='171' lengthAdjust='spacingAndGlyphs'>LOMAS DEL VALLE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 5.9,
+"y0": 4.7,
+"y1": 5.95,
+"p": 0.58,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 125'><rect width='480' height='125' fill='#a9cfd6'/><path d='M0 78Q90 58 190 80T370 78T480 74V125H0Z' fill='#c3dc9a'/><circle cx='280' cy='88' r='19' fill='#f0b94a'/><path d='M0 100Q80 84 170 100T330 98T480 96V125H0Z' fill='#8fc04c'/><path d='M230 125Q300 92 380 125Z' fill='#6fa83a'/><g fill='#7dbb4a'><circle cx='338' cy='54' r='9'/><circle cx='328' cy='61' r='7'/><circle cx='347' cy='62' r='7'/></g><g fill='#d873a8'><circle cx='318' cy='101' r='6'/><circle cx='327' cy='101' r='6'/><circle cx='322' cy='94' r='6'/><circle cx='14' cy='108' r='5'/><circle cx='22' cy='108' r='5'/><circle cx='18' cy='102' r='5'/></g><circle cx='322' cy='99' r='3' fill='#f6dc4e'/><circle cx='18' cy='106' r='3' fill='#f6dc4e'/><g font-family='Impact' fill='#c0202c' stroke='#f3e6e0' stroke-width='1.2' paint-order='stroke'><text x='68' y='29' font-size='29' textLength='132' lengthAdjust='spacingAndGlyphs'>Gimnasio</text><text x='15' y='59' font-size='32' textLength='232' lengthAdjust='spacingAndGlyphs'>Lomas Del Valle</text></g><text x='52' y='75' font-family='Arial Black' font-size='14' fill='#c9a516' textLength='166' lengthAdjust='spacingAndGlyphs'>Preescolar y Primaria</text><g font-family='Impact' fill='#24303a' font-size='15'><text x='56' y='91' textLength='176' lengthAdjust='spacingAndGlyphs'>780 7814151 - 315 392 4891</text><text x='84' y='107' textLength='92' lengthAdjust='spacingAndGlyphs'>(601) 253 4687</text></g><circle cx='405' cy='38' r='31' fill='#2b3a4a'/><circle cx='405' cy='38' r='27' fill='none' stroke='#d8c24a' stroke-width='3'/><circle cx='405' cy='38' r='21' fill='#7fb6d0'/><path d='M385 44Q405 32 425 44Q419 59 405 59Q391 59 385 44Z' fill='#4f9440'/><circle cx='405' cy='36' r='9' fill='#e2a56e'/><path d='M391 27L405 20L419 27L405 33Z' fill='#7a2430'/><g font-family='Arial' font-weight='700' font-size='11' fill='#25506a' text-anchor='middle'><text x='405' y='82' textLength='134' lengthAdjust='spacingAndGlyphs'>Educación Personalizada</text><text x='405' y='94' textLength='92' lengthAdjust='spacingAndGlyphs'>Inglés Intensivo</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.72,
+"a1": 8.77,
+"y0": 0.4,
+"y1": 2.55,
+"p": 2.87,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 215'><rect width='105' height='215' fill='#e0a92c'/><path d='M0 0H38V22A10 10 0 1 1 22 40H0Z' fill='#2f6b35'/><path d='M28 48H105V125H82A10 10 0 1 1 62 125H28V96A10 10 0 1 1 28 76Z' fill='#2c68b0'/><path d='M0 150H22A9 9 0 1 1 38 150H50V215H0Z' fill='#c84a26'/><path d='M72 160H105V215H62V190A9 9 0 1 1 72 174Z' fill='#3c7a38'/><g stroke='#3a2410' stroke-width='1.8' stroke-linejoin='round'><path d='M38 92Q28 130 20 160Q8 182 14 194Q34 204 52 194Q72 204 94 194Q100 180 86 160Q80 126 68 92Z' fill='#dd9a2c'/><path d='M36 128Q34 160 30 184M70 128Q74 160 78 184M52 140V192' fill='none'/><path d='M6 188Q20 176 42 188Q48 200 36 204H12Q2 200 6 188ZM62 188Q82 176 98 188Q104 200 92 204H68Q58 200 62 188Z' fill='#e8ad45'/><path d='M36 88Q53 98 71 88L70 98Q53 107 37 98Z' fill='#3f8a3c'/><path d='M38 28Q53 10 68 28Q74 50 70 66Q76 88 54 91Q32 88 37 66Q32 48 38 28Z' fill='#e3a236'/><path d='M39 28Q22 8 16 24Q14 42 25 50Q34 44 39 28ZM67 28Q84 24 87 46Q90 76 80 84Q70 76 71 54Z' fill='#211b18'/><ellipse cx='47' cy='38' rx='7' ry='12' fill='#fff'/><ellipse cx='60' cy='38' rx='7' ry='12' fill='#fff'/><path d='M40 68Q54 78 68 68Q66 86 54 87Q42 86 40 68Z' fill='#6e1f22'/><path d='M48 76Q54 72 61 76Q62 92 54 93Q47 90 48 76Z' fill='#d9606a'/></g><ellipse cx='49' cy='42' rx='3' ry='6' fill='#111'/><ellipse cx='58' cy='42' rx='3' ry='6' fill='#111'/><ellipse cx='54' cy='58' rx='10' ry='7' fill='#15110f'/><ellipse cx='51' cy='55' rx='3' ry='1.6' fill='#fff'/><path d='M12 192V202M20 193V203M30 193V203M72 193V203M82 193V203M91 192V202' stroke='#3a2410' stroke-width='1.4'/></svg>"
+}
+]
+}

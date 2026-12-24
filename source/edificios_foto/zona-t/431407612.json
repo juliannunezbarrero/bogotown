@@ -1,0 +1,66 @@
+{
+"ancho": 19.1,
+"fondo": 19.6,
+"pisos": 2,
+"marco": {
+"origen": [
+595.45,
+1134.6
+],
+"derecha": [
+0.9962,
+0.08705
+],
+"fondo": [
+0.08705,
+-0.9962
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.8,
+"a1": 12.3,
+"y0": 1.98,
+"y1": 2.92,
+"p": 0,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 94\"><g font-family=\"Georgia\" fill=\"#80583f\"><text x=\"4\" y=\"40\" font-size=\"43\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Morena</text><text x=\"18\" y=\"84\" font-size=\"43\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Clara</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 5.95,
+"y0": 2.8,
+"y1": 3.18,
+"p": 14.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 38\"><rect width=\"445\" height=\"38\" fill=\"#e4dccb\"/><text x=\"20\" y=\"29\" font-family=\"Georgia\" font-size=\"29\" fill=\"#3a332e\" textLength=\"290\" lengthAdjust=\"spacing\">PAJAROLIMÓN</text><text x=\"347\" y=\"27\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"29\" fill=\"#3a332e\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">café</text></svg>"
+},
+{
+"y0": 4.1,
+"y1": 5.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 100\"><rect width=\"90\" height=\"100\" fill=\"#1b1c1f\"/><path d=\"M10 0V100M25 0V100M40 0V100M55 0V100M70 0V100M85 0V100\" stroke=\"#26282b\" stroke-width=\"2\"/><path d=\"M35 33A32 32 0 1 0 55 33\" fill=\"none\" stroke=\"#d6d0c2\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M46 6C52 22 36 28 42 42C46 51 61 53 59 67C57 80 34 81 31 67C29 57 37 53 36 43C34 29 47 23 46 6Z\" fill=\"#d6d0c2\"/><path d=\"M44 55C51 61 53 65 50 70C47 75 40 74 39 68C38 63 43 61 44 55Z\" fill=\"#1b1c1f\"/></svg>",
+"perfil": [
+[
+0.3536,
+17.3
+],
+[
+0.6512,
+17.235
+],
+[
+1.2464,
+17.26
+]
+]
+}
+]
+}

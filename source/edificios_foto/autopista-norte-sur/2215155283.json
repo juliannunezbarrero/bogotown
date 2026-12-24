@@ -1,0 +1,46 @@
+{
+"ancho": 15.0,
+"fondo": 40.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-2259.9,
+-4688.6
+],
+"derecha": [
+-0.31398,
+-0.94943
+],
+"fondo": [
+-0.94943,
+0.31398
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 8.45,
+"y0": 3.4,
+"y1": 4.95,
+"p": -0.08,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 155\"><rect width=\"420\" height=\"155\" fill=\"#d3d8da\"/><path d=\"M0 118L60 96L130 155M250 0L310 40L420 62M330 155L380 120L420 112\" fill=\"none\" stroke=\"#bcc3c6\" stroke-width=\"2\"/><rect x=\"6\" y=\"12\" width=\"60\" height=\"66\" rx=\"13\" fill=\"#f5a42a\"/><rect x=\"69\" y=\"12\" width=\"60\" height=\"66\" rx=\"13\" fill=\"#111111\"/><rect x=\"6\" y=\"81\" width=\"60\" height=\"66\" rx=\"13\" fill=\"#111111\"/><rect x=\"69\" y=\"81\" width=\"60\" height=\"66\" rx=\"13\" fill=\"#f5a42a\"/><text x=\"74\" y=\"76\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"86\" fill=\"#111111\" stroke=\"#d3d8da\" stroke-width=\"3\" paint-order=\"stroke\" textLength=\"334\" lengthAdjust=\"spacingAndGlyphs\">QUALITY</text><text x=\"137\" y=\"136\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"66\" fill=\"#111111\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">FLOORS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 4.0,
+"y0": 2.9,
+"y1": 3.31,
+"p": 0.26,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 41\"><rect width=\"260\" height=\"41\" fill=\"#292a2b\"/><rect x=\"8\" y=\"6\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#f5a42a\"/><rect x=\"23\" y=\"6\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#0c0c0c\"/><rect x=\"8\" y=\"21\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#0c0c0c\"/><rect x=\"23\" y=\"21\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#f5a42a\"/><text x=\"46\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"24\" fill=\"#d9b26a\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">QUALITY FLOORS</text></svg>"
+}
+]
+}

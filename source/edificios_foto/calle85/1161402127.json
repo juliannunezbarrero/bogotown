@@ -1,0 +1,65 @@
+{
+"ancho": 11.1,
+"fondo": 11.8,
+"pisos": 2,
+"marco": {
+"origen": [
+457.88,
+864.82
+],
+"derecha": [
+-0.99846,
+-0.05547
+],
+"fondo": [
+-0.05547,
+0.99846
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.53,
+"a1": 10.29,
+"y0": 2.79,
+"y1": 3.09,
+"p": -0.78,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 30\"><rect width=\"76\" height=\"30\" fill=\"#111214\"/><rect x=\"1.5\" y=\"1.5\" width=\"73\" height=\"27\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"7\" y=\"20\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">Studio</text><path d=\"M61 9H54V15H60V21H54M70 9H63V21M63 15H69\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/></svg>"
+},
+{
+"y0": 6.7,
+"y1": 9.75,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 280\"><g fill=\"none\" stroke=\"#17181a\" stroke-width=\"5\"><path d=\"M45 4H106V276H45Z\"/><path d=\"M75 4V276M45 50H106M45 95H106M45 140H106M45 185H106M45 230H106\"/><path d=\"M45 50L106 4M45 95L106 50M45 140L106 95M45 185L106 140M45 230L106 185M45 276L106 230\" stroke-width=\"3\"/></g><g fill=\"#141517\" stroke=\"#3a3c3f\" stroke-width=\"3\"><circle cx=\"27\" cy=\"38\" r=\"23\"/><circle cx=\"27\" cy=\"89\" r=\"23\"/><circle cx=\"27\" cy=\"140\" r=\"23\"/><circle cx=\"27\" cy=\"191\" r=\"23\"/><circle cx=\"27\" cy=\"242\" r=\"23\"/></g></svg>",
+"perfil": [
+[
+1.84,
+-0.98
+],
+[
+1.84,
+0.01
+]
+]
+},
+{
+"y0": 6.7,
+"y1": 9.75,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 280\"><g fill=\"none\" stroke=\"#17181a\" stroke-width=\"5\"><path d=\"M4 4H65V276H4Z\"/><path d=\"M35 4V276M4 50H65M4 95H65M4 140H65M4 185H65M4 230H65\"/><path d=\"M65 50L4 4M65 95L4 50M65 140L4 95M65 185L4 140M65 230L4 185M65 276L4 230\" stroke-width=\"3\"/></g><g fill=\"#141517\" stroke=\"#3a3c3f\" stroke-width=\"3\"><circle cx=\"83\" cy=\"38\" r=\"23\"/><circle cx=\"83\" cy=\"89\" r=\"23\"/><circle cx=\"83\" cy=\"140\" r=\"23\"/><circle cx=\"83\" cy=\"191\" r=\"23\"/><circle cx=\"83\" cy=\"242\" r=\"23\"/></g></svg>",
+"perfil": [
+[
+1.66,
+0.01
+],
+[
+1.66,
+-0.98
+]
+]
+}
+]
+}

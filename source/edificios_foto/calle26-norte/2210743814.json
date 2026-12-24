@@ -1,0 +1,45 @@
+{
+"ancho": 40.2,
+"fondo": 10.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-4945.2,
+4173.6
+],
+"derecha": [
+0.86405,
+0.5034
+],
+"fondo": [
+0.5034,
+-0.86405
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.4,
+"a1": 29.2,
+"y0": 3.22,
+"y1": 4.08,
+"p": 8.24,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1180 86\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2f7f78\"/><stop offset=\"0.17\" stop-color=\"#4b8a72\"/><stop offset=\"0.3\" stop-color=\"#8a6a3c\"/><stop offset=\"0.55\" stop-color=\"#b0713a\"/><stop offset=\"1\" stop-color=\"#c58a35\"/></linearGradient></defs><rect width=\"1180\" height=\"86\" fill=\"url(#g)\"/><path d=\"M0 60Q50 38 100 58T200 56L230 86H0Z\" fill=\"#5fae54\"/><path d=\"M0 74Q60 56 120 74T240 76V86H0Z\" fill=\"#2a6f8c\"/><circle cx=\"46\" cy=\"26\" r=\"13\" fill=\"#a9dce4\"/><circle cx=\"78\" cy=\"18\" r=\"7\" fill=\"#cdebf0\"/><circle cx=\"112\" cy=\"32\" r=\"10\" fill=\"#8fcbd6\"/><circle cx=\"150\" cy=\"20\" r=\"6\" fill=\"#d9f0f3\"/><path d=\"M930 86Q1000 20 1180 14V40Q1040 44 980 86Z\" fill=\"#e0b04a\"/><path d=\"M1010 86Q1070 52 1180 50V86Z\" fill=\"#6f9a56\"/><text x=\"219\" y=\"70\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"78\" textLength=\"680\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3a30\">Autolavado</text><text x=\"214\" y=\"67\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"78\" textLength=\"680\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#9fd6e2\" stroke=\"#e9f6f8\" stroke-width=\"2\">Autolavado</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.28,
+"a1": 4.22,
+"y0": 1.05,
+"y1": 1.85,
+"p": 37.44,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 94 80\"><rect width=\"94\" height=\"80\" fill=\"#f0f0ee\"/><text x=\"8\" y=\"53\" font-family=\"Arial\" font-weight=\"700\" font-size=\"50\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c5303a\">12</text><circle cx=\"70\" cy=\"35\" r=\"15\" fill=\"none\" stroke=\"#c5303a\" stroke-width=\"6\"/><path d=\"M70 25L72.4 31.8L79.5 31.9L73.8 36.2L75.9 43.1L70 39L64.1 43.1L66.2 36.2L60.5 31.9L67.6 31.8Z\" fill=\"#c5303a\"/><rect x=\"12\" y=\"63\" width=\"70\" height=\"3\" fill=\"#c5303a\"/><rect x=\"22\" y=\"70\" width=\"50\" height=\"3\" fill=\"#8a8a88\"/></svg>"
+}
+]
+}

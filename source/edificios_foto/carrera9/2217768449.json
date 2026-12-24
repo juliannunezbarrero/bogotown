@@ -1,0 +1,45 @@
+{
+"ancho": 8.0,
+"fondo": 22.8,
+"pisos": 5,
+"marco": {
+"origen": [
+-418.0,
+-5808.3
+],
+"derecha": [
+0.05718,
+0.99836
+],
+"fondo": [
+0.99836,
+-0.05718
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 7.91,
+"a1": 12.16,
+"y0": 11.72,
+"y1": 12.3,
+"p": 7.96,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 58\"><rect width=\"425\" height=\"58\" fill=\"#d9dcdd\"/><rect x=\"1\" y=\"1\" width=\"423\" height=\"56\" fill=\"none\" stroke=\"#c3c8cb\" stroke-width=\"1.5\"/><text x=\"10\" y=\"31\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#56698c\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\">CONTADORES EXPRESS NYR</text><text x=\"62\" y=\"51\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#b5524f\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">TEL.</text><path d=\"M110 45H365\" stroke=\"#b5524f\" stroke-width=\"11\" stroke-dasharray=\"7 4 7 4 7 11\" fill=\"none\" opacity=\"0.65\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 10.46,
+"a1": 12.36,
+"y0": 4.42,
+"y1": 4.66,
+"p": 7.92,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 24\"><text x=\"5\" y=\"21\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#6b4032\" textLength=\"118\" lengthAdjust=\"spacing\">CALLE</text><text x=\"3\" y=\"20\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#e2ddd4\" textLength=\"118\" lengthAdjust=\"spacing\">CALLE</text></svg>"
+}
+]
+}

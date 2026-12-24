@@ -1,0 +1,45 @@
+{
+"ancho": 23.9,
+"fondo": 25.6,
+"pisos": 5,
+"marco": {
+"origen": [
+28.18,
+-2111.92
+],
+"derecha": [
+-0.02844,
+0.9996
+],
+"fondo": [
+0.9996,
+0.02844
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 7.75,
+"y0": 6.55,
+"y1": 7.1,
+"p": 0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 55\"><rect width=\"90\" height=\"55\" fill=\"#e8d51e\"/><text x=\"5\" y=\"21\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#b02a20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><path d=\"M64 14 L74 5 L84 14 V23 H64 Z\" fill=\"#3f8a3a\"/><rect x=\"71\" y=\"15\" width=\"6\" height=\"8\" fill=\"#e8d51e\"/><g fill=\"#2b3a24\"><rect x=\"6\" y=\"29\" width=\"16\" height=\"10\"/><rect x=\"25\" y=\"29\" width=\"16\" height=\"10\"/><rect x=\"44\" y=\"29\" width=\"16\" height=\"10\"/><rect x=\"63\" y=\"29\" width=\"20\" height=\"10\"/><rect x=\"6\" y=\"45\" width=\"46\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 9.8,
+"y0": 4.6,
+"y1": 4.92,
+"p": 0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 32\"><text x=\"4\" y=\"27\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" fill=\"#222222\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">110-60</text></svg>"
+}
+]
+}

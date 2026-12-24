@@ -1,0 +1,62 @@
+{
+"ancho": 21.2,
+"fondo": 24.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-492.5,
+-2287.49
+],
+"derecha": [
+-0.95023,
+0.31155
+],
+"fondo": [
+0.31155,
+0.95023
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 10.15,
+"y0": 6.28,
+"y1": 7.12,
+"p": 4.97,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 84\"><rect width=\"335\" height=\"84\" fill=\"#222f66\"/><rect x=\"1.5\" y=\"1.5\" width=\"332\" height=\"81\" fill=\"none\" stroke=\"#1a2450\" stroke-width=\"3\"/><path d=\"M12 66 C10 50 14 34 24 22 L27 15 L31 22 C37 27 41 36 43 44 L38 49 L31 44 C29 52 32 59 35 66 Z\" fill=\"#1a2550\"/><g font-family=\"Georgia, serif\" font-weight=\"900\" font-size=\"77\"><text x=\"49\" y=\"71\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#10183a\" stroke=\"#10183a\" stroke-width=\"4\">TROYA</text><text x=\"45\" y=\"68\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1efe6\" stroke=\"#f1efe6\" stroke-width=\"3\">TROYA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.65,
+"a1": 12.35,
+"y0": 2.6,
+"y1": 4.4,
+"p": 5.53,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 180\"><rect width=\"70\" height=\"180\" fill=\"#24403f\"/><rect x=\"1\" y=\"1\" width=\"68\" height=\"178\" fill=\"none\" stroke=\"#1a2f2f\" stroke-width=\"2\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"43\" fill=\"#e2e4dc\" stroke=\"#e2e4dc\" stroke-width=\"0.8\"><text x=\"18\" y=\"36\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"17\" y=\"70\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"17\" y=\"104\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">O</text><text x=\"17\" y=\"138\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Y</text><text x=\"16\" y=\"172\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.9,
+"a1": 15.75,
+"y0": 3.1,
+"y1": 4.1,
+"p": 6.17,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 100\"><rect width=\"185\" height=\"100\" fill=\"#2d3331\"/><g fill=\"none\" stroke=\"#e0d9bd\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M62 20 C70 8 82 10 92 18 C102 10 114 8 122 20\"/><path d=\"M76 22 C82 17 88 18 92 23 C96 18 102 17 108 22\"/><path d=\"M28 62 C55 54 75 66 92 59 C110 66 130 54 157 62\"/></g><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#e0d9bd\" text-anchor=\"middle\"><text x=\"92.5\" y=\"51\" font-size=\"29\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">CANTARES</text><text x=\"92.5\" y=\"86\" font-size=\"16\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">BAR RESTAURANTE</text></g><g stroke=\"#8e2a2c\" stroke-width=\"3\"><path d=\"M46 0V100M92.5 0V100M139 0V100\" opacity=\"0.55\"/></g></svg>"
+}
+]
+}

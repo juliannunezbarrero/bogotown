@@ -1,0 +1,57 @@
+{
+"ancho": 6.1,
+"fondo": 16.2,
+"pisos": 4,
+"marco": {
+"origen": [
+-3435.0,
+-8276.3
+],
+"derecha": [
+-0.16711,
+-0.98594
+],
+"fondo": [
+-0.98594,
+0.16711
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 5.85,
+"y0": 2.46,
+"y1": 3.36,
+"p": -0.1,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 90\"><rect width=\"450\" height=\"90\" fill=\"#f3efe2\"/><path d=\"M0 0H42L22 90H0Z\" fill=\"#f2c21c\"/><circle cx=\"98\" cy=\"45\" r=\"35\" fill=\"#f2c21c\"/><circle cx=\"98\" cy=\"45\" r=\"26\" fill=\"#3b5fa8\"/><path d=\"M80 58L104 34L112 42L88 66Z\" fill=\"#f3efe2\"/><path d=\"M100 30L112 22L124 34L116 46Z\" fill=\"#d8402b\"/><text x=\"235\" y=\"39\" text-anchor=\"middle\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#e2a91a\" stroke=\"#4a2c20\" stroke-width=\"1.5\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">LA</text><text x=\"235\" y=\"80\" text-anchor=\"middle\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#c8402d\" stroke=\"#4a2c20\" stroke-width=\"1.5\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CAJA</text><path d=\"M340 36L375 46V82L340 70Z\" fill=\"#d8402b\"/><path d=\"M375 46L412 36V70L375 82Z\" fill=\"#ee9d1e\"/><path d=\"M340 36L326 24L360 32L375 46Z\" fill=\"#f2c21c\"/><path d=\"M412 36L428 24L392 32L375 46Z\" fill=\"#f2c21c\"/><path d=\"M352 32L360 10L370 14L366 38Z\" fill=\"#3b5fa8\"/><path d=\"M380 38L384 8H394L392 34Z\" fill=\"#c8402d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.82,
+"a1": 5.82,
+"y0": 0.1,
+"y1": 2.4,
+"p": -0.05,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 230\"><rect width=\"100\" height=\"230\" fill=\"#f0ede2\"/><path d=\"M0 0H34Q18 60 30 115Q40 175 16 230H0Z\" fill=\"#e9d23a\"/><path d=\"M0 150Q24 170 20 230H0Z\" fill=\"#6fa03a\"/><text transform=\"translate(80 172) rotate(-90)\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#262626\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Ferretería</text><g fill=\"none\" stroke=\"#4b6f9a\" stroke-width=\"5\"><path d=\"M44 212L70 186\"/><circle cx=\"76\" cy=\"190\" r=\"7\"/></g><path d=\"M66 218L86 204L90 210L70 224Z\" fill=\"#c8402d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 3.7,
+"y0": 0.1,
+"y1": 0.95,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 85\"><rect width=\"70\" height=\"85\" fill=\"#e8b820\"/><rect x=\"5\" y=\"5\" width=\"60\" height=\"75\" fill=\"#244f9b\"/><rect x=\"5\" y=\"37\" width=\"60\" height=\"4\" fill=\"#e8b820\"/><path d=\"M12 14Q35 4 58 14V18Q35 9 12 18Z\" fill=\"#e8b820\"/><text x=\"35\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#ffffff\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text></svg>"
+}
+]
+}

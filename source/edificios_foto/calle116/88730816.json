@@ -1,0 +1,45 @@
+{
+"ancho": 5.9,
+"fondo": 15.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-946.0,
+-2225.41
+],
+"derecha": [
+0.95258,
+-0.3043
+],
+"fondo": [
+-0.3043,
+-0.95258
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.73,
+"a1": 4.5,
+"y0": 2.64,
+"y1": 3.06,
+"p": -1.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 177 42\"><rect width=\"177\" height=\"42\" fill=\"#173f86\"/><g fill=\"#ffffff\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"88.5\" y=\"12\" font-size=\"11\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Se Lavan</text><text x=\"88.5\" y=\"24.5\" font-size=\"11\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Tapetes a</text><text x=\"88.5\" y=\"37\" font-size=\"11\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Domicilio</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 5.77,
+"y0": 2.64,
+"y1": 3.06,
+"p": -1.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 42\"><rect width=\"117\" height=\"42\" fill=\"#173f86\"/><g fill=\"#ffffff\"><path d=\"M50 14 L47.5 6.5 L53 9.5 L55 4.5 L58.5 8.5 L62 4.5 L64 9.5 L69.5 6.5 L67 14 Z\"/><circle cx=\"47.3\" cy=\"5.6\" r=\"1.2\"/><circle cx=\"54.8\" cy=\"3.6\" r=\"1.2\"/><circle cx=\"62.2\" cy=\"3.6\" r=\"1.2\"/><circle cx=\"69.7\" cy=\"5.6\" r=\"1.2\"/><path d=\"M58.5 0.8 V4.6 M57 2.2 H60\" stroke=\"#ffffff\" stroke-width=\"1\" fill=\"none\"/><rect x=\"50\" y=\"15\" width=\"17\" height=\"1.6\"/><text x=\"58.5\" y=\"32\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"18\" text-anchor=\"middle\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Corona</text><rect x=\"40\" y=\"36\" width=\"37\" height=\"1.4\"/></g></svg>"
+}
+]
+}

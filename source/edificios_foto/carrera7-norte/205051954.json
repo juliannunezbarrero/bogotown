@@ -1,0 +1,33 @@
+{
+"ancho": 17.0,
+"fondo": 35.2,
+"pisos": 5,
+"marco": {
+"origen": [
+1180.96,
+-2310.75
+],
+"derecha": [
+0.15064,
+0.98859
+],
+"fondo": [
+0.98859,
+-0.15064
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 9.5,
+"y0": 3.92,
+"y1": 4.52,
+"p": 0.7,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 60\"><rect width=\"370\" height=\"60\" fill=\"#14245c\"/><text x=\"10\" y=\"42\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"37\" fill=\"#ffffff\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">Banco de Bogotá</text><g transform=\"translate(335 30)\"><path d=\"M-20 -13 A24 24 0 0 1 24 0 C24 5 22 10 19 14 C19 4 13 -3 4 -4 C10 -8 7 -14 0 -14 C-7 -15 -14 -15 -20 -13 Z\" fill=\"#d9232e\"/><path d=\"M4 -4 C13 -3 19 4 19 14 A24 24 0 0 1 -16 18 C-6 20 5 17 7 9 C8 3 3 -1 -5 -1 C-2 -3 1 -4 4 -4 Z\" fill=\"#f6b221\"/><path d=\"M-22 -9 C-14 -12 -5 -12 0 -10 C-10 -8 -16 0 -14 10 C-13 14 -11 16 -8 18 C-20 15 -27 3 -22 -9 Z\" fill=\"#e9672b\"/></g></svg>"
+}
+]
+}

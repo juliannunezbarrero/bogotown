@@ -1,0 +1,34 @@
+{
+"ancho": 37.8,
+"fondo": 25.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-1834.87,
+-3324.6
+],
+"derecha": [
+-0.30732,
+-0.95161
+],
+"fondo": [
+-0.95161,
+0.30732
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 27.0,
+"a1": 32.6,
+"y0": 4.2,
+"y1": 10.25,
+"p": 0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 605\"><rect width=\"560\" height=\"605\" fill=\"#91a5a3\"/><text x=\"40\" y=\"61\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"62\" fill=\"#f0f4f2\" textLength=\"480\" lengthAdjust=\"spacing\">HOME</text><rect x=\"34\" y=\"84\" width=\"492\" height=\"376\" fill=\"#d5dfdc\"/><g fill=\"#7f9492\"><path d=\"M376 206H526V238H380Z\"/><path d=\"M390 270H526V302H400Z\"/><path d=\"M398 334H526V366H390Z\"/><path d=\"M400 398H526V430H420Z\"/><path d=\"M34 84H92L150 270L120 460H34Z\"/></g><path d=\"M92 122C150 146 220 142 270 116C318 92 382 98 400 140C414 176 382 204 354 190C338 182 340 160 356 158C340 142 318 156 316 184L330 244L352 256L350 286L378 334L356 344L360 362L350 370L354 392L338 412L298 408L292 460H128L164 390L142 270Z\" fill=\"#f5f8f6\" stroke=\"#6f8583\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M126 154C180 168 236 162 288 136L302 232C260 226 218 234 176 256Z\" fill=\"#7f9492\"/><path d=\"M174 274C226 248 282 240 344 258L342 274C290 264 250 270 214 286L226 348L276 404L262 416L204 360Z\" fill=\"#6f8583\"/><path d=\"M294 292L336 288L330 302L304 304Z\" fill=\"#6f8583\"/><path d=\"M322 366L354 362L350 372L324 376Z\" fill=\"#6f8583\"/><path d=\"M98 338L114 384H162L124 412L138 458L98 430L58 458L72 412L36 384H82Z\" fill=\"#f5f8f6\"/><rect x=\"34\" y=\"84\" width=\"492\" height=\"376\" fill=\"none\" stroke=\"#f0f4f2\" stroke-width=\"10\"/><rect x=\"12\" y=\"474\" width=\"536\" height=\"122\" fill=\"#71878a\" stroke=\"#ffffff\" stroke-width=\"10\"/><text x=\"32\" y=\"573\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"106\" fill=\"#ffffff\" textLength=\"496\" lengthAdjust=\"spacingAndGlyphs\">SENTRY</text></svg>"
+}
+]
+}

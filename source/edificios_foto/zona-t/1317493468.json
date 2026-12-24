@@ -1,0 +1,85 @@
+{
+"ancho": 10.0,
+"fondo": 10.4,
+"pisos": 3,
+"marco": {
+"origen": [
+280.72,
+1356.81
+],
+"derecha": [
+0.08789,
+-0.99613
+],
+"fondo": [
+-0.99613,
+-0.08789
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 5.95,
+"y0": 5.28,
+"y1": 5.8,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 52\"><g fill=\"none\" stroke=\"#f2f2f2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9 C14 6 32 5 40 14 C48 24 43 39 30 42 C19 44 11 36 14 27 C17 19 28 18 32 24 C35 30 29 35 24 32\" stroke-width=\"5\"/><path d=\"M4 9 C8 15 14 16 20 14\" stroke-width=\"3\"/><path d=\"M10 39 C15 46 24 48 32 46\" stroke-width=\"2.5\"/></g><text x=\"50\" y=\"28\" font-family=\"Arial, sans-serif\" font-size=\"29\" fill=\"#f2f2f2\" stroke=\"#f2f2f2\" stroke-width=\"0.5\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">TANNING CLUB</text><text x=\"77\" y=\"46\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#e8e8e8\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE BRONCEO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.78,
+"a1": 2.17,
+"y0": 2.72,
+"y1": 3.72,
+"p": -0.09,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 139 100\"><rect width=\"139\" height=\"100\" fill=\"#17130f\"/><rect x=\"1\" y=\"1\" width=\"137\" height=\"98\" fill=\"none\" stroke=\"#2c2620\" stroke-width=\"1\"/><g fill=\"none\" stroke=\"#c9a877\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M48 43 H91 V39 H48 Z\"/><path d=\"M82 39 V25 H61 C58 25 58 28 58 31 H53 V22 C53 19 55 18 58 18 H84 C88 18 89 21 89 25 V39\"/><path d=\"M55.500 31 V39 M55.500 18 V14 M65 18 V14 H70 V18\"/><circle cx=\"91\" cy=\"25\" r=\"4\"/><path d=\"M36 43 C42 36 44 47 48 41 M91 41 C96 47 98 36 104 43\"/></g><text x=\"6\" y=\"60\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#d2b78c\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">ALIRIO SÁENZ SUIT DESIGNER</text><text x=\"23\" y=\"75\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#e5dccb\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">Confección - Alta Costura</text><text x=\"10\" y=\"88\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#e5dccb\" textLength=\"119\" lengthAdjust=\"spacingAndGlyphs\">Refacciones - Arreglos en general</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.02,
+"a1": 0.62,
+"y0": 1.15,
+"y1": 3.95,
+"p": -0.11,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 280\"><rect width=\"60\" height=\"280\" fill=\"#e4e5e3\"/><path d=\"M0 3 H60 M0 277 H60\" stroke=\"#c3c5c4\" stroke-width=\"2\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#20242a\" text-anchor=\"middle\"><g font-size=\"34\"><text x=\"16\" y=\"43\">A</text><text x=\"16\" y=\"73\">R</text><text x=\"16\" y=\"103\">R</text><text x=\"16\" y=\"133\">E</text><text x=\"16\" y=\"163\">G</text><text x=\"16\" y=\"193\">L</text><text x=\"16\" y=\"223\">O</text><text x=\"16\" y=\"253\">S</text></g><g font-size=\"31\"><text x=\"45\" y=\"55\">D</text><text x=\"45\" y=\"82\">E</text><text x=\"45\" y=\"136\">R</text><text x=\"45\" y=\"163\">O</text><text x=\"45\" y=\"190\">P</text><text x=\"45\" y=\"217\">A</text></g></g><path d=\"M42 228 H48 V246 H56 L45 263 L34 246 H42 Z\" fill=\"#20242a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 9.55,
+"y0": 2.7,
+"y1": 3.02,
+"p": -0.02,
+"reemplaza": [
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 32\"><rect width=\"310\" height=\"32\" fill=\"#1b1d20\"/><text x=\"5\" y=\"24\" font-family=\"Arial, sans-serif\" font-size=\"23\" fill=\"#eeeeee\" stroke=\"#eeeeee\" stroke-width=\"0.4\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">CAMILO DIAZ &amp; LOBO</text></svg>"
+}
+]
+}

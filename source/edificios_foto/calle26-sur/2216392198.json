@@ -1,0 +1,46 @@
+{
+"ancho": 10.0,
+"fondo": 23.4,
+"pisos": 5,
+"marco": {
+"origen": [
+-1589.62,
+6140.55
+],
+"derecha": [
+-0.99325,
+0.11603
+],
+"fondo": [
+0.11603,
+0.99325
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.12,
+"a1": 1.75,
+"y0": 3.58,
+"y1": 4.23,
+"p": 1.98,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 163 65\"><g fill=\"#25262a\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"21\"><text x=\"4\" y=\"24\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">AV. CALLE 26</text><text x=\"26\" y=\"56\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Nº 43-37</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 6.9,
+"y0": 0.18,
+"y1": 0.6,
+"p": 1.13,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 42\"><rect width=\"120\" height=\"42\" fill=\"#2c2624\"/><rect x=\"2\" y=\"2\" width=\"116\" height=\"38\" fill=\"none\" stroke=\"#57483f\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#7d6a5a\" stroke-width=\"2.5\"><path d=\"M12 8V20M12 8H22M12 14H20M28 8V20H38M44 20V8H54V20M44 14H54M60 8V20M60 8L70 20V8M76 8H86M81 8V20M92 8H102V20H92Z\"/></g><text x=\"25\" y=\"35\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#b9a78f\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">43-37</text></svg>"
+}
+]
+}

@@ -1,0 +1,96 @@
+{
+"ancho": 19.4,
+"fondo": 47.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-2501.4,
+-123.2
+],
+"derecha": [
+-0.97771,
+0.20998
+],
+"fondo": [
+0.20998,
+0.97771
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 5.3,
+"y0": 3.22,
+"y1": 4.08,
+"p": 0.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 86\"><rect width=\"480\" height=\"86\" fill=\"#1673b8\"/><rect width=\"480\" height=\"10\" fill=\"#2b8ad0\"/><rect y=\"78\" width=\"480\" height=\"8\" fill=\"#0f5a96\"/><text x=\"62\" y=\"65\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"58\" fill=\"#0c3f6c\" textLength=\"360\" lengthAdjust=\"spacingAndGlyphs\">DETAILING</text><text x=\"59\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"58\" fill=\"#ffffff\" textLength=\"360\" lengthAdjust=\"spacingAndGlyphs\">DETAILING</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.98,
+"a1": 5.95,
+"y0": 1.8,
+"y1": 2.9,
+"p": 0.43,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 97 110\"><rect width=\"97\" height=\"110\" fill=\"#1673b8\"/><path d=\"M0 60L97 50V54L0 64Z\" fill=\"#4aa3dc\"/><g font-family=\"Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"12\" y=\"25\" font-size=\"18\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">LAVADO</text><text x=\"8\" y=\"44\" font-size=\"18\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">EXTERIOR</text><text x=\"13\" y=\"87\" font-family=\"Arial Black, Arial\" font-size=\"23\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">MICRO</text></g><path d=\"M14 93H80L77 97H11Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.2,
+"y0": 0.35,
+"y1": 1.5,
+"p": 0.43,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 115\"><rect width=\"90\" height=\"115\" fill=\"#1673b8\"/><path d=\"M0 63L90 53V57L0 67Z\" fill=\"#4aa3dc\"/><g font-family=\"Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"7\" y=\"27\" font-size=\"16\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">LAVADO DE</text><text x=\"14\" y=\"46\" font-size=\"18\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">MOTOR</text><text x=\"11\" y=\"91\" font-family=\"Arial Black, Arial\" font-size=\"23\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">MICRO</text></g><path d=\"M12 97H75L72 101H9Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 1.7,
+"y0": 2.35,
+"y1": 2.7,
+"p": 0.43,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 35\"><rect width=\"80\" height=\"35\" fill=\"#15191c\"/><text x=\"10\" y=\"23\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">MICRO</text><path d=\"M11 27H66L64 30H9Z\" fill=\"#2b8ad0\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 11.4,
+"a1": 16,
+"y0": 2.97,
+"y1": 3.58,
+"p": 7.16,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 61\"><rect width=\"460\" height=\"61\" fill=\"#2c3150\"/><rect y=\"55\" width=\"460\" height=\"6\" fill=\"#1d2138\"/><text x=\"60\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#e6e8ee\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">LUBRICANTES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 13.2,
+"y0": 3.05,
+"y1": 4.1,
+"p": 40.73,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 105\"><rect width=\"580\" height=\"105\" fill=\"#1673b8\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"130\" y=\"47\" font-size=\"40\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">ALINEACIÓN</text><text x=\"45\" y=\"91\" font-size=\"38\" textLength=\"490\" lengthAdjust=\"spacingAndGlyphs\">BALANCEO - FRENOS</text></g></svg>"
+}
+]
+}

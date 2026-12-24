@@ -1,0 +1,85 @@
+{
+"ancho": 18.0,
+"fondo": 26.5,
+"pisos": 2,
+"marco": {
+"origen": [
+467.7,
+-76.0
+],
+"derecha": [
+-0.00755,
+0.99997
+],
+"fondo": [
+0.99997,
+0.00755
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 17.4,
+"y0": 4.1,
+"y1": 6.6,
+"p": -0.34,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 250\"><rect width=\"820\" height=\"250\" fill=\"#bb5a83\"/><rect x=\"4\" y=\"4\" width=\"812\" height=\"242\" fill=\"none\" stroke=\"#1a1518\" stroke-width=\"8\"/><g stroke=\"#f3c9cb\" stroke-width=\"3\"><path d=\"M36 112C32 72 62 46 98 50C134 54 150 84 144 118C138 152 112 166 82 162C54 158 38 140 36 112Z\" fill=\"#d8383f\"/><path d=\"M80 110C78 72 104 48 138 51C172 54 188 86 182 120C176 152 150 166 122 162C96 158 82 140 80 110Z\" fill=\"#e0444a\"/><path d=\"M126 112C126 74 150 50 184 53C212 56 226 70 246 74C236 96 232 126 212 148C196 164 172 168 154 160C136 152 126 136 126 112Z\" fill=\"#e24a4e\"/></g><path d=\"M150 70C170 54 204 58 238 76C206 68 174 68 150 70Z\" fill=\"#f7dcdc\"/><path d=\"M62 84C54 104 58 128 70 142M104 82C96 104 100 130 112 144M160 90C148 110 152 134 166 146\" fill=\"none\" stroke=\"#b3262f\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M26 180L244 200L244 206L26 187ZM26 197L238 184L238 190L26 203Z\" fill=\"#18151a\"/><text x=\"254\" y=\"144\" font-family=\"Brush Script MT, cursive\" font-size=\"122\" font-weight=\"bold\" font-style=\"italic\" fill=\"#18151a\" stroke=\"#18151a\" stroke-width=\"2\" textLength=\"474\" lengthAdjust=\"spacing\">hanashı</text><path d=\"M720 78C718 62 728 52 742 50C744 66 736 78 720 78Z\" fill=\"#d8283a\"/><rect x=\"448\" y=\"171\" width=\"302\" height=\"36\" rx=\"5\" fill=\"#17171a\"/><text x=\"460\" y=\"198\" font-family=\"Verdana, Arial Black\" font-size=\"25\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f4f4f4\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">SUSHI TEPPAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.85,
+"y0": 5.8,
+"y1": 6.7,
+"p": -0.03,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 90\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#c3202e\" stroke=\"#8e1520\" stroke-width=\"1\"><text x=\"3\" y=\"46\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">PICCOLA</text><text x=\"212\" y=\"46\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">ITALIA</text></g><path d=\"M156 16L166 8L178 7L186 12L182 20L186 30L198 40L210 48L207 53L200 51L203 60L197 70L192 67L194 58L186 48L174 38L168 27L159 26Z\" fill=\"#3f9a4c\" stroke=\"#28703a\" stroke-width=\"1.5\"/><path d=\"M176 70L190 70L186 77ZM162 46L169 45L168 60L162 60Z\" fill=\"#3f9a4c\"/><circle cx=\"335\" cy=\"16\" r=\"7\" fill=\"#c3202e\"/><path d=\"M329 9L335 12L341 7L338 14L332 14Z\" fill=\"#3f9a4c\"/><text x=\"236\" y=\"78\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"36\" fill=\"#253a78\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Pizzeria</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 8.0,
+"y0": 5.65,
+"y1": 7.15,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 150\"><g fill=\"#1c1a19\"><path d=\"M127 52C126 40 136 34 140 28C146 16 160 14 168 9C182 3 206 3 220 9C232 12 242 20 248 29C256 34 265 42 263 52C254 56 246 50 238 53C228 57 220 51 210 54L180 54C170 51 162 57 152 53C144 50 136 56 127 52Z\"/><path d=\"M160 50L174 50L190 61L192 50L200 50L202 61L218 50L232 50L206 66C205 71 210 74 220 77L172 77C182 74 187 71 186 66Z\"/></g><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" fill=\"#1c1a19\" stroke=\"#1c1a19\" stroke-width=\"0.8\"><text x=\"5\" y=\"130\" font-size=\"50\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">La Bonga</text><text x=\"217\" y=\"118\" font-size=\"27\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">del</text><text x=\"258\" y=\"130\" font-size=\"50\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Sinú</text></g><path d=\"M217 126H248\" stroke=\"#1c1a19\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 17.2,
+"y0": 3.0,
+"y1": 3.75,
+"p": 1.15,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 75\"><rect width=\"760\" height=\"75\" fill=\"#1b1a1a\"/><g fill=\"#d9d2bd\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\"><text x=\"12\" y=\"33\" font-size=\"30\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Sushi Rolls</text><text x=\"60\" y=\"66\" font-size=\"27\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Gyosas</text><text transform=\"translate(190 69) rotate(-90)\" font-size=\"24\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Mochi</text><text x=\"202\" y=\"31\" font-size=\"27\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Amor</text><text x=\"202\" y=\"68\" font-size=\"38\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Langostinos</text><text x=\"462\" y=\"31\" font-size=\"25\" font-weight=\"normal\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Felicidad</text><text x=\"424\" y=\"66\" font-size=\"31\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Sushiadictos</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.55,
+"a1": 14.35,
+"y0": 1.63,
+"y1": 2.43,
+"p": -1.41,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"39\" fill=\"#f1ebdd\"/><circle cx=\"40\" cy=\"40\" r=\"37.5\" fill=\"#b8322d\"/><circle cx=\"40\" cy=\"40\" r=\"26\" fill=\"#f1ebdd\"/><g fill=\"#f1ebdd\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7.5\" text-anchor=\"middle\"><text transform=\"rotate(-105 40 40)\" x=\"40\" y=\"11\">P</text><text transform=\"rotate(-94 40 40)\" x=\"40\" y=\"11\">A</text><text transform=\"rotate(-83 40 40)\" x=\"40\" y=\"11\">R</text><text transform=\"rotate(-72 40 40)\" x=\"40\" y=\"11\">T</text><text transform=\"rotate(-63 40 40)\" x=\"40\" y=\"11\">I</text><text transform=\"rotate(-54 40 40)\" x=\"40\" y=\"11\">C</text><text transform=\"rotate(-45 40 40)\" x=\"40\" y=\"11\">I</text><text transform=\"rotate(-36 40 40)\" x=\"40\" y=\"11\">P</text><text transform=\"rotate(-25 40 40)\" x=\"40\" y=\"11\">A</text><text transform=\"rotate(-13 40 40)\" x=\"40\" y=\"11\">N</text><text transform=\"rotate(-2 40 40)\" x=\"40\" y=\"11\">T</text><text transform=\"rotate(9 40 40)\" x=\"40\" y=\"11\">E</text><text transform=\"rotate(28 40 40)\" x=\"40\" y=\"11\">O</text><text transform=\"rotate(40 40 40)\" x=\"40\" y=\"11\">F</text><text transform=\"rotate(49 40 40)\" x=\"40\" y=\"11\">I</text><text transform=\"rotate(59 40 40)\" x=\"40\" y=\"11\">C</text><text transform=\"rotate(69 40 40)\" x=\"40\" y=\"11\">I</text><text transform=\"rotate(79 40 40)\" x=\"40\" y=\"11\">A</text><text transform=\"rotate(90 40 40)\" x=\"40\" y=\"11\">L</text></g><path d=\"M29 18L39 32M51 18L41 32\" stroke=\"#2a2424\" stroke-width=\"1.8\"/><circle cx=\"40\" cy=\"26\" r=\"4\" fill=\"#b8322d\"/><g font-family=\"Arial Black, Arial\" font-weight=\"bold\"><text x=\"22\" y=\"44\" font-size=\"12\" fill=\"#b8322d\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">SUSHI</text><text x=\"25\" y=\"52\" font-size=\"7\" fill=\"#2a2424\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">MASTER</text></g><path d=\"M31 55H49C48 61 44 63 40 63C36 63 32 61 31 55Z\" fill=\"#b8322d\"/></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 10.0,
+"fondo": 18.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-3258.0,
+-1040.4
+],
+"derecha": [
+0.7413,
+-0.67118
+],
+"fondo": [
+-0.67118,
+-0.7413
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.12,
+"a1": 4.78,
+"y0": 1.5,
+"y1": 1.95,
+"p": 0.54,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 66 45\"><rect width=\"66\" height=\"45\" fill=\"#2a2220\"/><g fill=\"#b5503f\" font-family=\"Arial\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"33\" y=\"19\" font-size=\"13\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CALLE 116</text><text x=\"33\" y=\"37\" font-size=\"13\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">No. 70D - 46</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 4.2,
+"y0": 6.1,
+"y1": 6.3,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\"><circle cx=\"10\" cy=\"10\" r=\"9.8\" fill=\"#dfe6ef\"/><circle cx=\"10\" cy=\"10\" r=\"8.6\" fill=\"#5f86b8\"/><path d=\"M10 4 L15 11 H5 Z\" fill=\"#f2f5f9\"/><rect x=\"4.5\" y=\"12.2\" width=\"11\" height=\"2\" fill=\"#f2f5f9\"/></svg>"
+}
+]
+}

@@ -1,0 +1,147 @@
+{
+"ancho": 9.7,
+"fondo": 21.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-1958.94,
+-3742.36
+],
+"derecha": [
+-0.34549,
+-0.93842
+],
+"fondo": [
+-0.93842,
+0.34549
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 9.1,
+"y0": 6.47,
+"y1": 8.36,
+"p": 0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 189\"><rect width=\"550\" height=\"189\" fill=\"#b3cdc4\"/><path d=\"M130 120Q300 60 540 95L540 112Q320 85 150 138Z\" fill=\"#9fc4a8\"/><path d=\"M210 146Q350 122 500 134Q360 134 225 153Z\" fill=\"#d6c45a\"/><path d=\"M137 0V189M275 0V189M412 0V189\" stroke=\"#8fa9a2\" stroke-width=\"1.5\"/><text x=\"40\" y=\"138\" font-family=\"Georgia,serif\" fill=\"#1c2426\" font-size=\"172\" textLength=\"470\" lengthAdjust=\"spacingAndGlyphs\">M<tspan font-size=\"132\">onaco</tspan></text><text x=\"40\" y=\"176\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#1c2426\" textLength=\"470\">Centro de Enseñanza Automovilística</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.36,
+"a1": 3.08,
+"y0": 0.05,
+"y1": 3.15,
+"p": 0.0,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 272 310\"><rect width=\"272\" height=\"310\" fill=\"#1c2a9c\"/><path d=\"M0 0H217L0 231Z\" fill=\"#e6e8ea\"/><path d=\"M272 208V310H177Z\" fill=\"#e6e8ea\"/><path d=\"M34 0V310M68 0V310M102 0V310M136 0V310M170 0V310M204 0V310M238 0V310\" stroke=\"#0b1550\" stroke-opacity=\".18\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"5\" width=\"52\" height=\"44\" fill=\"#d8d3c4\"/><path d=\"M10 5h8l-8 8zM26 5h9l-8 8h-9zM43 5h9l-8 8h-9zM10 41h8l-8 8zM26 41h9l-8 8h-9zM43 41h9l-8 8h-9z\" fill=\"#222\"/><text x=\"13\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#6b2320\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">EXCLUSIVO</text><text x=\"13\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#6b2320\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">CLIENTES</text><path d=\"M48 103H112L120 92H227V200H48Z\" fill=\"#f2f3f4\"/><path d=\"M54 108H112L104 118H212V176H54Z\" fill=\"#1c2a9c\"/><path d=\"M54 108H112L54 172Z\" fill=\"#d0303a\"/><text x=\"121\" y=\"113\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#1c2a9c\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"72\" y=\"168\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"57\" fill=\"#fff\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">BLER</text><text x=\"54\" y=\"192\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#1c2a2e\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">La Marca de Pinturas en Colombia</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 9.2,
+"y0": 2.7,
+"y1": 3.32,
+"p": -0.14,
+"reemplaza": [
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 62\"><rect width=\"580\" height=\"62\" fill=\"#e9ebec\"/><path d=\"M4 16H28L34 4H78V58H4Z\" fill=\"#1c3f9c\"/><path d=\"M8 19H31L36 8H74V54H8Z\" fill=\"#f4f5f6\"/><path d=\"M10 21H70V50H10Z\" fill=\"#1c3f9c\"/><path d=\"M10 21H34L10 47Z\" fill=\"#d0303a\"/><text x=\"36\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#1c3f9c\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"15\" y=\"44\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#fff\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">BLER</text><text x=\"96\" y=\"47\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"44\" fill=\"#1c3f9c\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"404\" y=\"47\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"44\" fill=\"#d0303a\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">BLER</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.5,
+"a1": 7.2,
+"y0": 6.5,
+"y1": 8.36,
+"p": 9.23,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 670 186\"><rect width=\"670\" height=\"186\" fill=\"#a9cbbf\"/><ellipse cx=\"345\" cy=\"170\" rx=\"235\" ry=\"10\" fill=\"#6f9186\"/><path d=\"M125 160V98Q130 78 175 70L225 22Q240 10 290 10H410Q450 10 475 28L525 72Q565 82 568 105V160Z\" fill=\"#dfe6e4\"/><path d=\"M195 70L238 28Q245 20 290 20H400Q435 20 455 34L492 70Z\" fill=\"#3d5450\"/><path d=\"M175 72H520L540 88H155Z\" fill=\"#f1f4f3\"/><path d=\"M135 92L215 100L205 118H140ZM558 94L475 100L486 118H556Z\" fill=\"#f8faf9\" stroke=\"#58706a\" stroke-width=\"4\"/><path d=\"M235 100H455L445 118H246Z\" fill=\"#4a605a\"/><rect x=\"290\" y=\"124\" width=\"112\" height=\"20\" fill=\"#f4f5f2\" stroke=\"#58706a\" stroke-width=\"2\"/><path d=\"M215 148H480L465 162H230Z\" fill=\"#465a55\"/><path d=\"M135 155H190V174H140ZM503 155H560V174H508Z\" fill=\"#26302e\"/><path d=\"M168 0V186M335 0V186M502 0V186\" stroke=\"#86a79c\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 7.6,
+"a1": 15.6,
+"y0": 6.5,
+"y1": 8.36,
+"p": 9.23,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 186\"><rect width=\"800\" height=\"186\" fill=\"#b3cdc4\"/><path d=\"M250 146Q480 118 720 134Q490 134 270 153Z\" fill=\"#d6c45a\"/><path d=\"M160 0V186M320 0V186M480 0V186M640 0V186\" stroke=\"#8fa9a2\" stroke-width=\"1.5\"/><text x=\"110\" y=\"136\" font-family=\"Georgia,serif\" fill=\"#1c2426\" font-size=\"170\" textLength=\"590\" lengthAdjust=\"spacingAndGlyphs\">M<tspan font-size=\"130\">onaco</tspan></text><text x=\"110\" y=\"173\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#1c2426\" textLength=\"590\">Centro de Enseñanza Automovilística</text></svg>"
+},
+{
+"cara": "der",
+"a0": 16.3,
+"a1": 20.8,
+"y0": 6.5,
+"y1": 8.36,
+"p": 9.23,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 186\"><rect width=\"450\" height=\"186\" fill=\"#a9cbbf\"/><ellipse cx=\"225\" cy=\"170\" rx=\"165\" ry=\"9\" fill=\"#6f9186\"/><path d=\"M70 160V98Q74 80 108 70L142 26Q152 14 185 14H265Q298 14 308 26L342 70Q376 80 380 98V160Z\" fill=\"#dfe6e4\"/><path d=\"M122 70L153 32Q158 24 185 24H265Q292 24 297 32L328 70Z\" fill=\"#3d5450\"/><path d=\"M78 94L138 101L130 118H80ZM372 94L312 101L320 118H370Z\" fill=\"#f8faf9\" stroke=\"#58706a\" stroke-width=\"4\"/><path d=\"M152 101H298L290 118H160Z\" fill=\"#4a605a\"/><rect x=\"185\" y=\"124\" width=\"80\" height=\"18\" fill=\"#f4f5f2\" stroke=\"#58706a\" stroke-width=\"2\"/><path d=\"M135 148H315L305 162H145Z\" fill=\"#465a55\"/><path d=\"M78 155H118V174H82ZM332 155H372V174H336Z\" fill=\"#26302e\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 12.2,
+"a1": 16.8,
+"y0": 4.02,
+"y1": 5.85,
+"p": 9.23,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 183\"><rect width=\"460\" height=\"183\" fill=\"#b3cdc4\"/><path d=\"M150 142Q290 120 425 132Q300 132 165 149Z\" fill=\"#d6c45a\"/><path d=\"M153 0V183M306 0V183\" stroke=\"#8fa9a2\" stroke-width=\"1.5\"/><text x=\"30\" y=\"132\" font-family=\"Georgia,serif\" fill=\"#1c2426\" font-size=\"155\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">M<tspan font-size=\"119\">onaco</tspan></text><text x=\"30\" y=\"168\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#1c2426\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Centro de Enseñanza Automovilística</text></svg>"
+},
+{
+"cara": "der",
+"a0": 17.2,
+"a1": 20.9,
+"y0": 4.02,
+"y1": 5.85,
+"p": 9.23,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 183\"><rect width=\"370\" height=\"183\" fill=\"#a9cbbf\"/><ellipse cx=\"185\" cy=\"168\" rx=\"150\" ry=\"9\" fill=\"#6f9186\"/><path d=\"M40 158V98Q44 80 74 70L106 28Q115 16 145 16H225Q255 16 264 28L296 70Q326 80 330 98V158Z\" fill=\"#dfe6e4\"/><path d=\"M88 70L116 34Q121 26 145 26H225Q249 26 254 34L282 70Z\" fill=\"#3d5450\"/><path d=\"M48 94L104 101L97 117H50ZM322 94L266 101L273 117H320Z\" fill=\"#f8faf9\" stroke=\"#58706a\" stroke-width=\"4\"/><path d=\"M118 101H252L245 117H125Z\" fill=\"#4a605a\"/><rect x=\"148\" y=\"123\" width=\"74\" height=\"17\" fill=\"#f4f5f2\" stroke=\"#58706a\" stroke-width=\"2\"/><path d=\"M102 146H268L259 160H111Z\" fill=\"#465a55\"/><path d=\"M48 153H86V172H52ZM284 153H322V172H288Z\" fill=\"#26302e\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 9.95,
+"y0": 2.7,
+"y1": 3.32,
+"p": 9.42,
+"reemplaza": [
+17,
+18,
+19,
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 905 62\"><rect width=\"905\" height=\"62\" fill=\"#e9ebec\"/><path d=\"M5 16H36L43 4H100V58H5Z\" fill=\"#1c3f9c\"/><path d=\"M9 19H39L45 8H96V54H9Z\" fill=\"#f4f5f6\"/><path d=\"M12 21H92V50H12Z\" fill=\"#1c3f9c\"/><path d=\"M12 21H42L12 47Z\" fill=\"#d0303a\"/><text x=\"47\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#1c3f9c\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"20\" y=\"44\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#fff\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">BLER</text><text x=\"120\" y=\"47\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"44\" fill=\"#1c3f9c\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"535\" y=\"47\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"44\" fill=\"#d0303a\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">BLER</text><path d=\"M790 16H821L828 4H898V58H790Z\" fill=\"#1c3f9c\"/><path d=\"M794 19H824L830 8H894V54H794Z\" fill=\"#f4f5f6\"/><path d=\"M797 21H890V50H797Z\" fill=\"#1c3f9c\"/><path d=\"M797 21H829L797 47Z\" fill=\"#d0303a\"/><text x=\"834\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#1c3f9c\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS</text><text x=\"807\" y=\"44\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#fff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">BLER</text></svg>"
+},
+{
+"cara": "der",
+"a0": 17.7,
+"a1": 21.0,
+"y0": 2.68,
+"y1": 3.25,
+"p": 8.42,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 57\"><rect width=\"330\" height=\"57\" fill=\"#1d2022\"/><text x=\"15\" y=\"47\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#f2f2ee\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">LUX LED</text></svg>"
+}
+]
+}

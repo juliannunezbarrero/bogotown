@@ -1,0 +1,45 @@
+{
+"ancho": 10.0,
+"fondo": 14.2,
+"pisos": 3,
+"marco": {
+"origen": [
+203.04,
+1407.19
+],
+"derecha": [
+-0.06415,
+0.99794
+],
+"fondo": [
+0.99794,
+0.06415
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 8.85,
+"y0": 2.83,
+"y1": 3.33,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 50\"><rect width=\"770\" height=\"50\" fill=\"#2b2a2e\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\"><text x=\"7\" y=\"43\" textLength=\"758\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#111013\">WWW.TAURETCOMPUTADORES.COM</text><text x=\"5\" y=\"41\" textLength=\"758\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">WWW.TAURETCOMPUTADORES.COM</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 2.8,
+"y0": 2.45,
+"y1": 2.7,
+"p": 0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 25\"><rect width=\"235\" height=\"25\" fill=\"#1d1c20\"/><text x=\"10\" y=\"20\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" word-spacing=\"5\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8d8d8\">ATENCIÓN A CLIENTES</text></svg>"
+}
+]
+}

@@ -1,0 +1,126 @@
+{
+ "predio": "UniAgustiniana, campus Tagaste",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 11A: fotos de calle de mar-2025.",
+ "dentro": [
+  -7848.4,
+  7057.2
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -8017.3,
+     7092.7
+    ],
+    [
+     -7934.9,
+     7116.5
+    ],
+    [
+     -7851.8,
+     7140.2
+    ],
+    [
+     -7795.1,
+     7156.0
+    ]
+   ],
+   "nombre": "Calle 11A",
+   "retiro": 0.6,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.24,
+    "color": "#8f8c86",
+    "material": "cement"
+   },
+   "color": "#1b1d1f",
+   "alto": 2.2,
+   "zocalo": "#b05f43",
+   "altoZocalo": 0.35,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -8017.3,
+     7092.7
+    ],
+    [
+     -7991.9,
+     7011.1
+    ],
+    [
+     -7972.1,
+     6946.3
+    ]
+   ],
+   "nombre": "Carrera 87A",
+   "retiro": 0.6,
+   "color": "#1b1d1f",
+   "alto": 2.2,
+   "zocalo": "#b05f43",
+   "altoZocalo": 0.35,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -7795.1,
+     7156.0
+    ],
+    [
+     -7754.8,
+     7042.5
+    ],
+    [
+     -7723.3,
+     6953.8
+    ]
+   ],
+   "nombre": "Avenida Carrera 86",
+   "retiro": 0.6,
+   "color": "#1b1d1f",
+   "alto": 2.2,
+   "zocalo": "#b05f43",
+   "altoZocalo": 0.35,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7972.1,
+     6946.3
+    ],
+    [
+     -7723.3,
+     6953.8
+    ]
+   ],
+   "nombre": "canal",
+   "retiro": 0.8,
+   "color": "#5f7f6c",
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -8004.8,
+   "z": 7096.3,
+   "ancho": 4,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "colorPilar": "#8f8c86"
+  },
+  {
+   "x": -7754.8,
+   "z": 7042.5,
+   "ancho": 7,
+   "color": "#1b1d1f",
+   "colorPilar": "#8f8c86"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "nota": "Qué área de OpenStreetMap se pinta y con qué tipo de zona. La leen sectores.py (celdas nuevas) y completar_zonas.mjs (celdas existentes). Primero manda 'areas' (por id: w vía, r relación; 0 = no pintar) y luego la primera regla que coincida. Tipos: 1 pasto, 2 bosque o vegetación densa, 3 agua, 4 cancha, 5 plaza. Una etiqueta nueva se aprueba sólo después de mirar sus polígonos mayores en imagen aérea.",
+ "areas": {
+  "r8417686": [2, "Humedal de Tibabuyes o Juan Amarillo: OSM dice lago, pero está cubierto de vegetación acuática"],
+  "w60854904": [2, "Humedal Juan Amarillo, sector oriental: vegetación acuática, no lago"],
+  "r8694260": [2, "Humedal de Techo: OSM dice agua, pero es junco cerrado"],
+  "r8695507": [0, "El Burro: OSM dibuja de más; el agua abierta va en datos/cobertura_trazos.json"],
+  "r13780896": [2, "Reserva Forestal Bosque Oriental: es monte, no pradera"],
+  "w409149664": [1, "Humedal La Isla: hoy es potrero"],
+  "r5485996": [0, "Franja de pasto pegada a la pista sur de El Dorado: no se toca el aeropuerto"],
+  "r18102380": [0, "Lago de Los Lagartos: lo dibuja dist/lagartos.js"],
+  "r4000415": [0, "Lago del Simón Bolívar: lo dibuja dist/simonBolivar.js"],
+  "r19318861": [0, "Lago de Los Novios: lo dibuja dist/parquesSalitre.js"],
+  "r13663349": [0, "Plaza de Bolívar: ya está hecha a mano"],
+  "w892402117": [1, "Campos Deportivos La Morena: prados con canchas"],
+  "w892402118": [1, "Canchas al norte de La Morena"],
+  "w892402120": [1, "Grada Norte: prados con canchas"],
+  "w430667800": [1, "Sede de la Federación Colombiana de Fútbol: césped arbolado"],
+  "w548419963": [1, "Tanques del Acueducto en Cazucá: ladera de pasto"],
+  "w117528592": [1, "Lote de pasto en la Avenida El Dorado"],
+  "w964088937": [1, "Lote de pasto en Ciudad Salitre"],
+  "w664528657": [1, "Campo de Paradas CESPO"],
+  "w42645848": [1, "Finca de los Padres Salesianos: potrero arbolado"],
+  "w544711864": [1, "Monasterio La Concepción: potrero arbolado"]
+ },
+ "campus": {
+  "w632013280": {"nombre": "cantonsur", "copa": 1, "seco": true},
+  "r10307846": {"nombre": "nacional", "copa": 1},
+  "w741948976": {"nombre": "picota", "copa": 1, "seco": true},
+  "w818945906": {"nombre": "arcana", "copa": 2, "seco": true},
+  "w570382655": {"nombre": "logistica", "copa": 2, "seco": true},
+  "w29723910": {"nombre": "cadetes", "copa": 1},
+  "r12835669": {"nombre": "udca", "copa": 1},
+  "w881770231": {"nombre": "chilena", "copa": 1}
+ },
+ "reglas": [
+  {"tipo": 3, "si": {"natural": ["water"], "waterway": ["riverbank"], "landuse": ["reservoir", "basin"]}},
+  {"tipo": 4, "si": {"leisure": ["pitch", "stadium", "track"]}},
+  {"tipo": 5, "si": {"place": ["square"]}},
+  {"tipo": 2, "si": {"natural": ["wood"], "landuse": ["forest"]}},
+  {"tipo": 1, "si": {"leisure": ["park", "garden", "playground", "recreation_ground", "nature_reserve", "dog_park", "golf_course"], "landuse": ["grass", "recreation_ground", "meadow", "village_green", "cemetery"], "natural": ["grassland", "scrub"]}},
+  {"tipo": 2, "arboles": false, "si": {"natural": ["wetland"]}},
+  {"tipo": 2, "si": {"natural": ["tree_group"]}},
+  {"tipo": 1, "arboles": false, "si": {"landuse": ["farmland", "orchard"]}}
+ ],
+ "fuera": {
+  "leisure=sports_centre": "mezcla prados con plazoletas, coliseos y parqueaderos (la explanada de El Campín es adoquín): sólo por id",
+  "landuse=greenfield": "de seis vistos, cuatro son pasto, uno parqueadero y uno la franja de una vía: sólo por id",
+  "landuse=religious": "conventos con potrero e iglesias con patio duro: sólo por id",
+  "landuse=greenhouse_horticulture": "invernaderos: techo de plástico, no pasto",
+  "landuse=plant_nursery": "tierra, techos y parqueo",
+  "natural=heath": "en la ciudad marca un lote con placas de concreto",
+  "landuse=military, education; amenity=university, school, prison": "campus mixtos: los aprobados van en campus.mjs, con la forma del verde sacada de la imagen",
+  "landuse=quarry, construction, brownfield; natural=desert, bare_rock": "suelo desnudo",
+  "landuse=proposed, leisure=proposed": "todavía no existe"
+ }
+}

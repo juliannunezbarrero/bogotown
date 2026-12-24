@@ -1,0 +1,59 @@
+{
+"ancho": 21.5,
+"fondo": 25.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-240.07,
+-2377.94
+],
+"derecha": [
+0.99977,
+-0.02162
+],
+"fondo": [
+-0.02162,
+-0.99977
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.75,
+"a1": 12.1,
+"y0": 2.4,
+"y1": 3.28,
+"p": 0.03,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 835 88\"><rect width=\"835\" height=\"88\" fill=\"#eeeeec\"/><text x=\"12\" y=\"45\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"51\" fill=\"#d02a2c\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"12\" y=\"80\" font-family=\"Impact, Arial Narrow\" font-size=\"37\" fill=\"#17171a\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">FRENTE 36 MTS</text><text x=\"246\" y=\"67\" font-family=\"Impact, Arial Narrow\" font-size=\"58\" fill=\"#17171a\" textLength=\"574\" lengthAdjust=\"spacingAndGlyphs\">310 6791743 - 313 2114812</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.55,
+"a1": 21.05,
+"y0": 3.42,
+"y1": 4.45,
+"p": -0.08,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 103\"><rect width=\"850\" height=\"103\" fill=\"#eeeeec\"/><text x=\"12\" y=\"52\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#d02a2c\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"12\" y=\"93\" font-family=\"Impact, Arial Narrow\" font-size=\"43\" fill=\"#17171a\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">FRENTE 36 MTS</text><text x=\"254\" y=\"78\" font-family=\"Impact, Arial Narrow\" font-size=\"66\" fill=\"#17171a\" textLength=\"582\" lengthAdjust=\"spacingAndGlyphs\">310 6791743 - 313 2114812</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 1.2,
+"y0": 3.4,
+"y1": 4.4,
+"p": 21.55,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 100\"><rect width=\"110\" height=\"100\" fill=\"#c9b92c\"/><rect x=\"1.5\" y=\"1.5\" width=\"107\" height=\"97\" fill=\"none\" stroke=\"#8f8420\" stroke-width=\"3\"/></svg>"
+}
+]
+}

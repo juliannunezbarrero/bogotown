@@ -1,0 +1,46 @@
+{
+"ancho": 8.7,
+"fondo": 13.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-3784.2,
+-9849.59
+],
+"derecha": [
+0.33441,
+0.94243
+],
+"fondo": [
+0.94243,
+-0.33441
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 5.2,
+"y0": 3.97,
+"y1": 4.63,
+"p": -0.22,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 66\"><rect width=\"375\" height=\"66\" fill=\"#94836a\"/><rect x=\"0\" y=\"0\" width=\"70\" height=\"66\" fill=\"#c4161c\"/><g fill=\"none\" stroke=\"#ffffff\"><circle cx=\"35\" cy=\"33\" r=\"24\" stroke-width=\"3.5\"/><path d=\"M27 17.5A17.5 17.5 0 0 0 27 48.5M43 17.5A17.5 17.5 0 0 1 43 48.5\" stroke-width=\"4\"/><path d=\"M27 16V50M43 16V50M27 33H43\" stroke-width=\"4\"/></g><text x=\"88\" y=\"51\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">BOSCH</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 5.3,
+"y0": 3.15,
+"y1": 3.5,
+"p": -0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 35\"><rect width=\"100\" height=\"35\" fill=\"#2f8a58\"/><rect x=\"1.5\" y=\"1.5\" width=\"97\" height=\"32\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"6\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Salida</text><path d=\"M68 17.5H91M83 9.5L91 17.5L83 25.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\"/></svg>"
+}
+]
+}

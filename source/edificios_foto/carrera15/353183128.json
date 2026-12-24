@@ -1,0 +1,94 @@
+{
+"ancho": 19.0,
+"fondo": 33.1,
+"pisos": 1,
+"marco": {
+"origen": [
+82.5,
+-713.6
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 9.5,
+"y0": 5.05,
+"y1": 6.1,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 105\"><path d=\"M52 2 C82 10 104 24 112 42 C122 40 134 48 136 60 C138 84 108 101 70 101 C32 101 4 88 4 68 C4 50 24 42 42 34 C56 27 60 15 52 2 Z\" fill=\"#ffffff\"/><path d=\"M66 14 C92 24 110 42 108 64 C106 84 90 94 70 94 C46 94 32 84 34 68 C36 54 52 48 62 38 C69 31 70 22 66 14 Z\" fill=\"#1f3f94\"/><path d=\"M74 42 C90 52 97 63 94 75 C91 87 81 92 70 92 C57 92 49 85 51 75 C53 66 63 63 70 56 C74 52 75 47 74 42 Z\" fill=\"#d8202c\"/><text x=\"153\" y=\"86\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"96\" fill=\"#8b8d92\" textLength=\"655\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text><text x=\"149\" y=\"83\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"96\" fill=\"#ffffff\" textLength=\"655\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.65,
+"a1": 12.55,
+"y0": 3.05,
+"y1": 4.05,
+"p": -0.14,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\"><rect width=\"190\" height=\"100\" fill=\"#e5a91c\"/><text x=\"46\" y=\"39\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"22\" fill=\"#fff3d0\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">SR</text><text x=\"44\" y=\"72\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"32\" fill=\"#1d1e20\" stroke=\"#1d1e20\" stroke-width=\"1\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">BUÑUELO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.1,
+"a1": 15.7,
+"y0": 3.62,
+"y1": 4.2,
+"p": 0.07,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 58\"><rect width=\"160\" height=\"58\" fill=\"#b5261f\"/><g transform=\"rotate(-5 80 29)\"><text x=\"12\" y=\"40\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"42\" fill=\"#f4ece4\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Salvador's</text><path d=\"M26 49 Q80 43 138 47\" fill=\"none\" stroke=\"#f4ece4\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.05,
+"a1": 17.45,
+"y0": 2.18,
+"y1": 2.45,
+"p": -1.4,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 27\"><rect width=\"340\" height=\"27\" fill=\"#1d1e20\"/><text x=\"8\" y=\"21\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"21\" fill=\"#e8d63a\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">DESAYUNOS Y ALMUERZOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.75,
+"a1": 18.65,
+"y0": 3.71,
+"y1": 4.09,
+"p": -0.34,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 38\"><rect width=\"190\" height=\"38\" fill=\"#f2efe6\"/><g stroke=\"#1c1a18\" stroke-width=\"5\" stroke-dasharray=\"5 5\"><path d=\"M0 2.5H190M0 12.5H190M0 22.5H190M0 32.5H190\"/><path d=\"M5 7.5H190M5 17.5H190M5 27.5H190M5 37.5H190\"/></g><path d=\"M10 5 H158 L180 33 H32 Z\" fill=\"#e9b92c\"/><rect x=\"12\" y=\"1\" width=\"72\" height=\"6\" fill=\"#b5261f\"/><text x=\"43\" y=\"29\" font-family=\"Georgia, serif\" font-weight=\"700\" font-style=\"italic\" font-size=\"25\" fill=\"#1c1a18\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">La Casona</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.9,
+"a1": 18.6,
+"y0": 2.96,
+"y1": 3.24,
+"p": -0.12,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 28\"><rect width=\"170\" height=\"28\" fill=\"#f2efe6\"/><g stroke=\"#1c1a18\" stroke-width=\"4\" stroke-dasharray=\"4 4\"><path d=\"M0 2H170M0 10H170M0 18H170M0 26H170\"/><path d=\"M4 6H170M4 14H170M4 22H170\"/></g><path d=\"M26 3 H132 L146 25 H40 Z\" fill=\"#e9b92c\"/><text x=\"45\" y=\"20\" font-family=\"Georgia, serif\" font-weight=\"700\" font-style=\"italic\" font-size=\"18\" fill=\"#1c1a18\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">La Casona</text></svg>"
+}
+]
+}

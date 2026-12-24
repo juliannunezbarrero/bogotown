@@ -1,0 +1,45 @@
+{
+"ancho": 15.0,
+"fondo": 27.0,
+"pisos": 5,
+"marco": {
+"origen": [
+-2203.0,
+-458.1
+],
+"derecha": [
+1.0,
+-0.0
+],
+"fondo": [
+-0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 14.9,
+"a1": 16.9,
+"y0": 3.0,
+"y1": 3.6,
+"p": 14.83,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 60\"><g fill=\"#2a1d1a\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"100\" y=\"12\" font-size=\"12\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"100\" y=\"43\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"34\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">KALAMA</text></g><path d=\"M42 53H158\" stroke=\"#2a1d1a\" stroke-width=\"7\" stroke-dasharray=\"5 3\" fill=\"none\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 7.6,
+"a1": 8.3,
+"y0": 3.15,
+"y1": 3.55,
+"p": 14.83,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 40\"><rect width=\"70\" height=\"40\" fill=\"#4a4c4c\"/><rect x=\"2\" y=\"2\" width=\"66\" height=\"36\" fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"1.5\"/><text x=\"35\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" text-anchor=\"middle\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8e8e8\">83</text></svg>"
+}
+]
+}

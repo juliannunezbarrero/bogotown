@@ -1,0 +1,46 @@
+{
+"ancho": 14.5,
+"fondo": 16.0,
+"pisos": 2,
+"marco": {
+"origen": [
+79.0,
+-591.53
+],
+"derecha": [
+0.01282,
+-0.99992
+],
+"fondo": [
+-0.99992,
+-0.01282
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 6.35,
+"y0": 3.78,
+"y1": 4.54,
+"p": 0.34,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 76\"><rect width=\"590\" height=\"76\" fill=\"#e9e9e5\"/><path d=\"M52 76L96 0H112L68 76Z\" fill=\"#d9a441\"/><path d=\"M74 76L118 0H146L102 76Z\" fill=\"#1c1c1c\"/><path d=\"M108 76L152 0H158L114 76Z\" fill=\"#b9b6ae\"/><path d=\"M196 16H203V63H238V70H196Z\" fill=\"#d9992e\"/><path d=\"M296 6H342V40H335V13H296Z\" fill=\"#1c1c1c\"/><text x=\"207\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#1c1c1c\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">N</text><text x=\"249\" y=\"36\" font-family=\"Arial\" font-size=\"30\" fill=\"#1c1c1c\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">otaría</text><text x=\"250\" y=\"57\" font-family=\"Arial\" font-size=\"22\" fill=\"#1c1c1c\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Tercera</text><text x=\"268\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#222222\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">https://notaria3.co</text><path d=\"M402 76L446 0H452L408 76Z\" fill=\"#d9a441\"/><path d=\"M414 76L458 0H466L422 76Z\" fill=\"#1c1c1c\"/><path d=\"M428 76L472 0H510L466 76Z\" fill=\"#1c1c1c\"/><path d=\"M470 76L514 0H526L482 76Z\" fill=\"#d9a441\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 2.65,
+"y0": 1.03,
+"y1": 1.45,
+"p": 0.08,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 42\"><rect width=\"260\" height=\"42\" fill=\"#dedfdc\"/><text x=\"62\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#222222\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Registro</text><text x=\"62\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#222222\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Civil</text><path d=\"M126 42L150 0H160L136 42Z\" fill=\"#d9a441\"/><path d=\"M140 42L164 0H182L158 42Z\" fill=\"#1c1c1c\"/><path d=\"M164 42L188 0H194L170 42Z\" fill=\"#b9b6ae\"/><path d=\"M184 42L208 0H214L190 42Z\" fill=\"#d9a441\"/><path d=\"M194 42L218 0H238L214 42Z\" fill=\"#1c1c1c\"/><path d=\"M218 42L242 0H250L226 42Z\" fill=\"#d9a441\"/></svg>"
+}
+]
+}

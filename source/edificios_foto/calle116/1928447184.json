@@ -1,0 +1,69 @@
+{
+"ancho": 8.9,
+"fondo": 13.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3356.6,
+-910.2
+],
+"derecha": [
+-0.92647,
+-0.37638
+],
+"fondo": [
+-0.37638,
+0.92647
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.33,
+"a1": 6.72,
+"y0": 2.58,
+"y1": 3.25,
+"p": 2.3,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 139 67\"><rect width=\"139\" height=\"67\" fill=\"#1d1715\"/><rect x=\"1.5\" y=\"1.5\" width=\"136\" height=\"64\" fill=\"none\" stroke=\"#4a3528\" stroke-width=\"1\"/><path d=\"M42 9H97\" stroke=\"#c9793a\" stroke-width=\"2\"/><text x=\"16\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" fill=\"#e58b3f\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">ELITE</text><text x=\"27\" y=\"49\" font-family=\"Arial\" font-weight=\"700\" font-size=\"8.5\" fill=\"#efe3d2\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">ALTA COSTURA</text><path d=\"M20 58H119\" stroke=\"#d8452c\" stroke-width=\"6\" stroke-dasharray=\"27 5 27 5 35\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.88,
+"a1": 8.67,
+"y0": 2.58,
+"y1": 3.37,
+"p": 3.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 179 79\"><rect width=\"179\" height=\"79\" fill=\"#2f7f86\"/><rect x=\"2\" y=\"2\" width=\"175\" height=\"75\" fill=\"none\" stroke=\"#1f5d66\" stroke-width=\"2\"/><text x=\"13\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#1c4f57\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">SAN NICOLAS</text><text x=\"12\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#e6d77a\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">SAN NICOLAS</text><path d=\"M22 51H157\" stroke=\"#d5e3cf\" stroke-width=\"6\" stroke-dasharray=\"34 5 18 5 42 5 26\"/><path d=\"M40 65H139\" stroke=\"#a9cfc8\" stroke-width=\"4\" stroke-dasharray=\"28 5 38 5 23\"/></svg>"
+},
+{
+"y0": 3.4,
+"y1": 4.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 75\"><rect width=\"330\" height=\"75\" fill=\"#6f93b5\"/><path d=\"M0 40L35 18L65 34L105 12L150 36L190 16L235 35L280 14L330 36V75H0Z\" fill=\"#4d6170\"/><path d=\"M0 52Q60 38 130 50T260 48T330 50V75H0Z\" fill=\"#7a4a35\"/><path d=\"M78 27H250\" stroke=\"#f1e6d0\" stroke-width=\"11\" stroke-dasharray=\"48 6 30 6 82\"/><path d=\"M100 43H228\" stroke=\"#e3b04c\" stroke-width=\"6\" stroke-dasharray=\"36 5 50 5 32\"/><g stroke=\"#efe9df\" stroke-width=\"3\"><ellipse cx=\"36\" cy=\"52\" rx=\"25\" ry=\"14\" fill=\"#a8502c\"/><ellipse cx=\"294\" cy=\"52\" rx=\"25\" ry=\"14\" fill=\"#b5632f\"/></g><path d=\"M22 52Q34 41 48 50Q40 60 22 52Z\" fill=\"#d99a4a\"/><path d=\"M280 52Q292 41 308 51Q298 61 280 52Z\" fill=\"#d8b05a\"/><circle cx=\"47\" cy=\"56\" r=\"4\" fill=\"#5d8a3c\"/><circle cx=\"283\" cy=\"57\" r=\"4\" fill=\"#5d8a3c\"/><rect y=\"68\" width=\"330\" height=\"7\" fill=\"#8e2f2c\"/></svg>",
+"perfil": [
+[
+2.8132,
+1.1859
+],
+[
+5.5832,
+2.4619
+],
+[
+5.835,
+2.688
+],
+[
+6.0868,
+2.804
+]
+]
+}
+]
+}

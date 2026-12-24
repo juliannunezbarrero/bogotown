@@ -1,0 +1,114 @@
+{
+"ancho": 10.0,
+"fondo": 43.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3049.8,
+-7172.9
+],
+"derecha": [
+-0.28735,
+-0.95783
+],
+"fondo": [
+-0.95783,
+0.28735
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.03,
+"a1": 1.95,
+"y0": 2.53,
+"y1": 3.45,
+"p": -0.48,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 92\"><rect width=\"192\" height=\"92\" fill=\"#15171a\"/><path d=\"M0 74L14 92M0 82L8 92M172 0L192 24M180 0L192 14\" stroke=\"#6fae3a\" stroke-width=\"1.5\" fill=\"none\"/><circle cx=\"36\" cy=\"45\" r=\"31\" fill=\"#0c0f0d\" stroke=\"#7fae52\" stroke-width=\"1.5\"/><path d=\"M14 58Q3 36 20 21M58 58Q69 36 52 21\" fill=\"none\" stroke=\"#5f9a35\" stroke-width=\"3\" stroke-dasharray=\"4 2\"/><g fill=\"#7cc242\"><ellipse cx=\"36\" cy=\"43\" rx=\"10\" ry=\"9\"/><ellipse cx=\"36\" cy=\"31\" rx=\"12\" ry=\"8\"/><circle cx=\"29\" cy=\"24\" r=\"5\"/><circle cx=\"43\" cy=\"24\" r=\"5\"/><path d=\"M27 42L18 50L30 52ZM45 42L54 50L42 52Z\"/></g><ellipse cx=\"36\" cy=\"44\" rx=\"6\" ry=\"6\" fill=\"#d9e8a0\"/><g fill=\"#fff\"><circle cx=\"29\" cy=\"24\" r=\"3\"/><circle cx=\"43\" cy=\"24\" r=\"3\"/></g><circle cx=\"30\" cy=\"24\" r=\"1.6\"/><circle cx=\"42\" cy=\"24\" r=\"1.6\"/><path d=\"M28 32Q36 39 44 32\" fill=\"none\" stroke=\"#1d3a12\" stroke-width=\"1.4\"/><path d=\"M14 41h6v8h-6zM52 41h6v8h-6z\" fill=\"#d98a2b\"/><path d=\"M13 39h8v3h-8zM51 39h8v3h-8z\" fill=\"#f4efdc\"/><rect x=\"12\" y=\"51\" width=\"48\" height=\"12\" fill=\"#0c0f0d\"/><text x=\"36\" y=\"61\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"11\" fill=\"#f0f0e8\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">KIKKER</text><text x=\"36\" y=\"70\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"8\" fill=\"#8fd050\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">Bohemia Club</text><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#c9c9c4\" stroke=\"#c9c9c4\" stroke-width=\"1\" text-anchor=\"middle\"><text x=\"128\" y=\"42\" font-size=\"30\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">BAR</text><text x=\"129\" y=\"73\" font-size=\"29\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">BOLIVANA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.22,
+"a1": 1.92,
+"y0": 3.72,
+"y1": 4.42,
+"p": -0.27,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><rect width=\"70\" height=\"70\" fill=\"#0c0f0d\"/><path d=\"M13 54Q-1 32 15 13M57 54Q71 32 55 13\" fill=\"none\" stroke=\"#5f9a35\" stroke-width=\"4\" stroke-dasharray=\"5 2\"/><g fill=\"#7cc242\"><ellipse cx=\"35\" cy=\"34\" rx=\"11\" ry=\"10\"/><ellipse cx=\"35\" cy=\"21\" rx=\"13\" ry=\"9\"/><circle cx=\"27\" cy=\"13\" r=\"5.5\"/><circle cx=\"43\" cy=\"13\" r=\"5.5\"/><path d=\"M25 33L15 42L29 44ZM45 33L55 42L41 44Z\"/></g><ellipse cx=\"35\" cy=\"36\" rx=\"6.5\" ry=\"7\" fill=\"#d9e8a0\"/><g fill=\"#fff\"><circle cx=\"27\" cy=\"13\" r=\"3.5\"/><circle cx=\"43\" cy=\"13\" r=\"3.5\"/></g><circle cx=\"28\" cy=\"13\" r=\"1.8\"/><circle cx=\"42\" cy=\"13\" r=\"1.8\"/><path d=\"M26 22Q35 30 44 22\" fill=\"none\" stroke=\"#1d3a12\" stroke-width=\"1.5\"/><path d=\"M11 32h7v10h-7zM52 32h7v10h-7z\" fill=\"#d98a2b\"/><path d=\"M10 29h9v4h-9zM51 29h9v4h-9z\" fill=\"#f4efdc\"/><rect x=\"9\" y=\"43\" width=\"52\" height=\"13\" fill=\"#0c0f0d\"/><text x=\"35\" y=\"54\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"12\" fill=\"#f0f0e8\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">KIKKER</text><text x=\"35\" y=\"64\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"9\" fill=\"#8fd050\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Bohemia Club</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.26,
+"a1": 3.96,
+"y0": 3.72,
+"y1": 4.42,
+"p": -0.27,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><rect width=\"70\" height=\"70\" fill=\"#0c0f0d\"/><path d=\"M13 54Q-1 32 15 13M57 54Q71 32 55 13\" fill=\"none\" stroke=\"#5f9a35\" stroke-width=\"4\" stroke-dasharray=\"5 2\"/><g fill=\"#7cc242\"><ellipse cx=\"35\" cy=\"34\" rx=\"11\" ry=\"10\"/><ellipse cx=\"35\" cy=\"21\" rx=\"13\" ry=\"9\"/><circle cx=\"27\" cy=\"13\" r=\"5.5\"/><circle cx=\"43\" cy=\"13\" r=\"5.5\"/><path d=\"M25 33L15 42L29 44ZM45 33L55 42L41 44Z\"/></g><ellipse cx=\"35\" cy=\"36\" rx=\"6.5\" ry=\"7\" fill=\"#d9e8a0\"/><g fill=\"#fff\"><circle cx=\"27\" cy=\"13\" r=\"3.5\"/><circle cx=\"43\" cy=\"13\" r=\"3.5\"/></g><circle cx=\"28\" cy=\"13\" r=\"1.8\"/><circle cx=\"42\" cy=\"13\" r=\"1.8\"/><path d=\"M26 22Q35 30 44 22\" fill=\"none\" stroke=\"#1d3a12\" stroke-width=\"1.5\"/><path d=\"M11 32h7v10h-7zM52 32h7v10h-7z\" fill=\"#d98a2b\"/><path d=\"M10 29h9v4h-9zM51 29h9v4h-9z\" fill=\"#f4efdc\"/><rect x=\"9\" y=\"43\" width=\"52\" height=\"13\" fill=\"#0c0f0d\"/><text x=\"35\" y=\"54\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"12\" fill=\"#f0f0e8\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">KIKKER</text><text x=\"35\" y=\"64\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"9\" fill=\"#8fd050\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Bohemia Club</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 7.56,
+"y0": 3.3,
+"y1": 4.66,
+"p": -0.07,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 136 136\"><rect width=\"136\" height=\"136\" fill=\"#121517\"/><circle cx=\"68\" cy=\"68\" r=\"58\" fill=\"#101315\" stroke=\"#4fb5b5\" stroke-width=\"9\"/><circle cx=\"68\" cy=\"68\" r=\"51\" fill=\"none\" stroke=\"#bfe6e2\" stroke-width=\"1.5\"/><path d=\"M36 28L64 42L68 52L72 42L100 28L86 46L68 58L50 46Z\" fill=\"#d8efec\"/><text x=\"68\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f2f2\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">SANTS</text><text x=\"68\" y=\"101\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#bfd8d6\" textLength=\"58\">TATTOO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.28,
+"a1": 7.48,
+"y0": 4.85,
+"y1": 5.75,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 90\"><rect width=\"120\" height=\"90\" fill=\"#121517\"/><path d=\"M6 8L48 30L60 54L72 30L114 8L92 48L60 84L28 48Z\" fill=\"#d5eeeb\"/><path d=\"M22 24L48 40L60 66L72 40L98 24L86 46L60 76L34 46Z\" fill=\"#62bdbb\"/><path d=\"M60 14L66 28L60 42L54 28Z\" fill=\"#d5eeeb\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 7.9,
+"y0": 6.0,
+"y1": 6.95,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 95\"><rect width=\"200\" height=\"95\" fill=\"#121517\"/><path d=\"M4 18Q36 64 92 62Q152 58 196 6Q184 72 118 88Q38 96 4 18Z\" fill=\"#2f9a9c\"/><path d=\"M18 38Q52 74 102 70Q152 66 184 32Q162 72 112 78Q50 82 18 38Z\" fill=\"#9fe0da\"/><path d=\"M40 18Q74 48 112 42Q146 36 164 12Q148 52 108 54Q64 54 40 18Z\" fill=\"#4db9b8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 8.5,
+"y0": 0.1,
+"y1": 3.2,
+"p": -0.06,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 310\"><rect width=\"320\" height=\"310\" fill=\"#16282c\"/><path d=\"M0 0H48Q66 58 130 82L104 112Q30 80 0 34ZM320 10Q258 24 236 82L262 108Q290 62 320 58ZM0 130Q34 142 48 186Q56 246 20 310H0ZM320 120Q282 150 278 200Q276 260 304 310H320Z\" fill=\"#277f88\"/><path d=\"M12 0Q38 60 116 94M320 34Q268 48 250 94M4 150Q38 200 8 292M316 146Q284 210 312 292\" fill=\"none\" stroke=\"#8fdad6\" stroke-width=\"5\"/><path d=\"M160 66Q254 66 264 154Q264 220 222 266Q160 304 98 266Q56 220 56 154Q66 66 160 66Z\" fill=\"#3aa3a8\"/><path d=\"M88 112Q118 78 160 78Q206 78 234 112Q196 96 160 98Q122 96 88 112Z\" fill=\"#a5e6df\"/><path d=\"M58 126Q108 108 160 134Q212 108 262 126L254 176Q206 204 160 164Q114 204 66 176Z\" fill=\"#0b1a26\" stroke=\"#7fd0d2\" stroke-width=\"5\"/><path d=\"M78 138Q108 126 138 146L126 166Q98 178 80 162ZM242 138Q212 126 182 146L194 166Q222 178 240 162Z\" fill=\"#245f8c\"/><path d=\"M88 144L112 140L94 164ZM196 146L222 140L204 166Z\" fill=\"#b9e8ee\"/><ellipse cx=\"160\" cy=\"222\" rx=\"58\" ry=\"36\" fill=\"#1b5f69\"/><path d=\"M112 218Q160 188 208 218Q160 208 112 218Z\" fill=\"#8fdad6\"/><path d=\"M118 228Q160 264 202 228Q160 242 118 228Z\" fill=\"#0b1a1e\"/><path d=\"M84 206Q92 246 130 266M236 206Q228 246 190 266\" fill=\"none\" stroke=\"#8fdad6\" stroke-width=\"4\"/><text x=\"158\" y=\"301\" text-anchor=\"middle\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"34\" fill=\"#c8f2ec\" stroke=\"#0b1a1e\" stroke-width=\"1\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">SANTS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 5.0,
+"y0": 4.7,
+"y1": 6.3,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 160\"><rect width=\"490\" height=\"160\" fill=\"#15181b\"/><path d=\"M0 0H42Q24 34 0 48ZM0 104Q28 108 44 160H0Z\" fill=\"#3aa3a8\"/><path d=\"M0 14L26 4M0 30L18 24M4 118L28 154\" stroke=\"#a5e6df\" stroke-width=\"4\"/><path d=\"M112 160Q138 78 226 54Q306 38 360 96L398 126Q356 134 330 122Q356 148 352 160H290Q256 118 204 126Q168 134 156 160Z\" fill=\"#2f929b\"/><path d=\"M132 142Q164 76 234 66Q300 58 342 98Q290 78 238 86Q174 94 132 142Z\" fill=\"#8fdad6\"/><path d=\"M206 124Q264 100 330 122Q352 144 344 160H300Q264 116 206 124Z\" fill=\"#d5eeeb\"/><path d=\"M250 116Q300 124 316 160M276 112Q322 126 332 160\" fill=\"none\" stroke=\"#277f88\" stroke-width=\"3\"/><circle cx=\"310\" cy=\"98\" r=\"7\" fill=\"#0b1a1e\"/><circle cx=\"312\" cy=\"96\" r=\"2\" fill=\"#fff\"/><path d=\"M218 58Q214 26 252 10Q250 38 268 54Z\" fill=\"#277f88\"/><path d=\"M490 0Q462 30 466 76Q440 82 424 112Q440 108 446 120Q428 128 420 154Q454 134 490 144Z\" fill=\"#3aa3a8\"/><path d=\"M486 14Q470 42 476 78M480 92Q452 96 438 112M484 108Q456 118 442 138M486 124L460 134\" fill=\"none\" stroke=\"#a5e6df\" stroke-width=\"4\"/></svg>"
+}
+]
+}

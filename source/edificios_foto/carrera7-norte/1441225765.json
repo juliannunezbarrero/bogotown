@@ -1,0 +1,33 @@
+{
+"ancho": 24.2,
+"fondo": 12.8,
+"pisos": 5,
+"marco": {
+"origen": [
+1220.8,
+-1795.6
+],
+"derecha": [
+-0.1508,
+-0.98856
+],
+"fondo": [
+-0.98856,
+0.1508
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 13.6,
+"y0": 2.58,
+"y1": 2.97,
+"p": 0.98,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 39\"><rect width=\"360\" height=\"39\" fill=\"#2b3039\"/><path d=\"M0 13H360M0 26H360\" stroke=\"#20242b\" stroke-width=\"1\" fill=\"none\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"32\"><g fill=\"#14171c\"><text x=\"13.5\" y=\"32\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"188.5\" y=\"32\" textLength=\"161\" lengthAdjust=\"spacingAndGlyphs\">FONTANA</text></g><g fill=\"#b5aa8c\"><text x=\"12\" y=\"30.5\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"187\" y=\"30.5\" textLength=\"161\" lengthAdjust=\"spacingAndGlyphs\">FONTANA</text></g></g></svg>"
+}
+]
+}

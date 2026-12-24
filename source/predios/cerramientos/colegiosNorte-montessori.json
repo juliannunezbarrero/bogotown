@@ -1,0 +1,109 @@
+{
+ "predio": "Montessori British School",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 128: fotos de calle de ago-2012 (no salió uno más reciente).",
+ "dentro": [
+  -4492.9,
+  -2651.7
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -4580.3,
+     -2467.7
+    ],
+    [
+     -4373.0,
+     -2504.4
+    ]
+   ],
+   "nombre": "Calle 128",
+   "color": "#e6e3d8",
+   "alto": 2.3,
+   "seto": {
+    "alto": 2.6,
+    "fondo": 1
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4373.0,
+     -2504.4
+    ],
+    [
+     -4387.2,
+     -2693.2
+    ],
+    [
+     -4425.9,
+     -2692.6
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.5,
+    "fondo": 1.2
+   },
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4580.3,
+     -2467.7
+    ],
+    [
+     -4571.4,
+     -2681.1
+    ],
+    [
+     -4553.4,
+     -2683.0
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4537.3,
+     -2692.2
+    ],
+    [
+     -4464.0,
+     -2692.6
+    ],
+    [
+     -4446.4,
+     -2692.7
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4396.1,
+   "z": -2500.3,
+   "ancho": 6.5,
+   "color": "#26282a",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#e6e3d8"
+  }
+ ]
+}

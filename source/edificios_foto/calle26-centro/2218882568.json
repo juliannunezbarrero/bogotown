@@ -1,0 +1,43 @@
+{
+"ancho": 7.9,
+"fondo": 28.8,
+"pisos": 3,
+"marco": {
+"origen": [
+292.7,
+6712.6
+],
+"derecha": [
+-0.87856,
+-0.47763
+],
+"fondo": [
+-0.47763,
+0.87856
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 7.2,
+"y0": 2.82,
+"y1": 3.24,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 42\"><rect width=\"470\" height=\"42\" fill=\"#7299aa\"/><path d=\"M0 5H470M0 38H470\" stroke=\"#86abb9\" stroke-width=\"3\" opacity=\".6\"/><text x=\"8\" y=\"33\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#1d2b38\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">JAIME GARZON</text><text x=\"296\" y=\"31\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#1d2b38\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">(1960-1999)</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0,
+"a1": 7.9,
+"y0": 0.05,
+"y1": 2.78,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 790 273\"><rect width=\"790\" height=\"273\" fill=\"#5a1f28\"/><path d=\"M0 0H790V95Q720 125 650 100T500 108T350 98T190 112T0 100Z\" fill=\"#7d2430\"/><path d=\"M0 150Q100 125 200 150T400 145T600 152T790 140V273H0Z\" fill=\"#43202a\"/><g fill=\"none\" stroke=\"#b04a42\" stroke-width=\"38\" stroke-linecap=\"round\"><path d=\"M40 273Q35 175 85 165\"/><path d=\"M150 160V215Q155 250 190 245Q220 240 218 165\"/><path d=\"M290 273Q290 185 345 172\"/><path d=\"M400 273Q415 195 465 175\"/></g><g fill=\"none\" stroke=\"#d9c9cc\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M0 28Q40 8 80 30T160 26T240 34T320 22T400 34T480 24T560 32T640 20T720 32T790 22\"/><path d=\"M0 62Q50 85 95 58T190 66T285 56T380 70T470 58\"/><path d=\"M20 98Q70 78 120 100T230 92T330 102T440 90\"/><path d=\"M730 70Q760 50 790 72\"/></g><g fill=\"none\" stroke=\"#2c1219\" stroke-width=\"5\"><path d=\"M0 44Q60 24 110 46T220 44T330 42T440 48T550 40T670 46T790 40\"/><path d=\"M0 82Q60 104 130 78T270 82T410 80T490 84\"/><path d=\"M0 122Q80 102 160 126T320 116T480 124\"/></g><g stroke=\"#17171b\" stroke-width=\"9\" stroke-linejoin=\"round\" fill=\"#d3d4d2\"><path d=\"M500 62L578 45L574 80L540 88L542 108L572 102L568 134L544 140L550 196L514 206Z\"/><path d=\"M582 50L640 42L652 98L632 118L660 178L628 190L608 136L612 194L582 200Z\"/><path d=\"M654 48L708 38L710 68L684 76L686 94L710 90L712 118L688 124L692 150L718 144L720 176L664 188Z\"/><path d=\"M716 42L770 30L774 62L748 70L750 88L774 84L776 112L752 118L756 142L782 136L784 170L728 182Z\"/></g><path d=\"M604 74L620 70L624 92L606 98Z\" fill=\"#17171b\"/><path d=\"M518 76L558 66M524 116V186M592 70V180M670 62V172M732 54V166\" stroke=\"#85888a\" stroke-width=\"5\" fill=\"none\"/></svg>"
+}
+]
+}

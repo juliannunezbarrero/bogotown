@@ -1,0 +1,44 @@
+{
+"ancho": 28.7,
+"fondo": 16.0,
+"pisos": 5,
+"marco": {
+"origen": [
+371.6,
+-23.31
+],
+"derecha": [
+-0.00699,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00699
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.95,
+"a1": 24.05,
+"y0": 2.64,
+"y1": 3.17,
+"p": 2.22,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 53\"><rect width=\"210\" height=\"53\" fill=\"#b9b7b0\"/><path d=\"M6 0V53M18 0V53M30 0V53M42 0V53M54 0V53M66 0V53M78 0V53M90 0V53M102 0V53M114 0V53M126 0V53M138 0V53M150 0V53M162 0V53M174 0V53M186 0V53M198 0V53\" stroke=\"#a5a39c\" stroke-width=\"1.5\"/><g fill=\"#1d1a18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"43\"><text x=\"5\" y=\"35\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"69\" y=\"35\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"97\" y=\"35\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"123\" y=\"35\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">A</text></g><g id=\"a\"><circle cx=\"50\" cy=\"19.5\" r=\"16.5\" fill=\"#1d1a18\"/><circle cx=\"50\" cy=\"19.5\" r=\"12\" fill=\"#b98a45\"/><path d=\"M41 12L57 29M46 8L61 24M39 19L50 31M59 12L43 29M54 8L39 24M61 19L50 31\" stroke=\"#1d1a18\" stroke-width=\"1.8\" fill=\"none\"/></g><g><circle cx=\"172\" cy=\"19.5\" r=\"16.5\" fill=\"#1d1a18\"/><circle cx=\"172\" cy=\"19.5\" r=\"12\" fill=\"#b98a45\"/><path d=\"M163 12L179 29M168 8L183 24M161 19L172 31M181 12L165 29M176 8L161 24M183 19L172 31\" stroke=\"#1d1a18\" stroke-width=\"1.8\" fill=\"none\"/></g><path d=\"M195 3H204L198 16H192Z\" fill=\"#1d1a18\"/><text x=\"76\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#1d1a18\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Café &amp; Pan</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 1.85,
+"y0": 6.6,
+"y1": 7.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 60\"><rect width=\"150\" height=\"60\" fill=\"#bcc5cb\"/><path d=\"M23 19C17 9 5 11 5 23C5 33 10 36 12 45C14 52 19 50 20 43L23 33L27 43C29 50 34 50 35 43C37 35 42 31 41 21C40 10 28 10 23 19C20 24 23 29 28 27\" fill=\"none\" stroke=\"#2b4590\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"44\" y=\"43\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"27\" fill=\"#2b4590\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">WeDent</text></svg>"
+}
+]
+}

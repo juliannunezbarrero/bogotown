@@ -1,0 +1,58 @@
+{
+"ancho": 3.0,
+"fondo": 13.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3813.01,
+-9917.03
+],
+"derecha": [
+0.33682,
+0.94157
+],
+"fondo": [
+0.94157,
+-0.33682
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.88,
+"a1": 2.78,
+"y0": 3.76,
+"y1": 4.28,
+"p": -0.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 52\"><rect width=\"190\" height=\"52\" fill=\"#48484b\"/><circle cx=\"20\" cy=\"26\" r=\"12\" fill=\"#f4b21b\"/><path d=\"M13.5 32C13.5 24 14.8 19.5 16.8 19.5C18.8 19.5 20 24 20 31C20 24 21.2 19.5 23.2 19.5C25.2 19.5 26.5 24 26.5 32\" fill=\"none\" stroke=\"#2f2f32\" stroke-width=\"2.4\"/><text x=\"42\" y=\"36\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#f2f2f0\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">24 Horas</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.25,
+"a1": 5.4,
+"y0": 3.56,
+"y1": 4.5,
+"p": 2.97,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 515 94\"><rect width=\"515\" height=\"94\" fill=\"#2f2f32\"/><text x=\"18\" y=\"73\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"478\" lengthAdjust=\"spacingAndGlyphs\">McDonald's</text></svg>"
+},
+{
+"cara": "der",
+"a0": 10.4,
+"a1": 10.9,
+"y0": 1.5,
+"y1": 2.1,
+"p": 2.88,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 60\"><rect width=\"50\" height=\"60\" fill=\"#c4262e\"/><path d=\"M8 47C8 27 11.5 14 16.5 14C21.5 14 25 26 25 44C25 26 28.5 14 33.5 14C38.5 14 42 27 42 47\" fill=\"none\" stroke=\"#f4b21b\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

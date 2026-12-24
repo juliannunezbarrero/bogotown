@@ -1,0 +1,58 @@
+{
+"ancho": 18.4,
+"fondo": 32.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-1488.42,
+-2630.06
+],
+"derecha": [
+0.31422,
+0.94935
+],
+"fondo": [
+0.94935,
+-0.31422
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 8.2,
+"y0": 3.4,
+"y1": 5.35,
+"p": -0.1,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 685 195\"><text x=\"62\" y=\"54\" font-family=\"Arial\" font-weight=\"700\" font-size=\"22\" fill=\"#ffffff\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"102\"><text x=\"9\" y=\"143\" fill=\"#8d9496\" stroke=\"#8d9496\" stroke-width=\"4\" textLength=\"434\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text><text x=\"5\" y=\"139\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"434\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text></g><rect x=\"0\" y=\"163\" width=\"446\" height=\"28\" fill=\"#c67f1c\"/><rect x=\"0\" y=\"161\" width=\"446\" height=\"25\" fill=\"#f2a02c\"/><path d=\"M556 10H628V66H683V134H628V191H556V134H500V66H556Z\" fill=\"#0c4a26\"/><path d=\"M548 5H618V62H674V129H618V186H548V129H491V62H548Z\" fill=\"#1b7a3d\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 3.4,
+"a1": 7.6,
+"y0": 3.05,
+"y1": 4.35,
+"p": 12.78,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 130\"><text x=\"40\" y=\"32\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#ffffff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"68\"><text x=\"6\" y=\"92\" fill=\"#8d9496\" stroke=\"#8d9496\" stroke-width=\"3\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text><text x=\"3\" y=\"89\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linejoin=\"round\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text></g><rect x=\"0\" y=\"106\" width=\"294\" height=\"18\" fill=\"#f2a02c\"/><path d=\"M343 7H389V44H419V88H389V127H343V88H306V44H343Z\" fill=\"#0c4a26\"/><path d=\"M338 4H383V41H414V84H383V123H338V84H302V41H338Z\" fill=\"#1b7a3d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 12.18,
+"y0": 2.63,
+"y1": 3.32,
+"p": 0.79,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 218 69\"><rect width=\"218\" height=\"69\" fill=\"#a9cbc6\"/><path d=\"M0 69V52Q30 58 52 69ZM218 69V46Q186 54 166 69Z\" fill=\"#8dbbb2\"/><text x=\"16\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"28\" fill=\"#1c5a4a\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">BIENVENIDOS</text><rect x=\"66\" y=\"45\" width=\"86\" height=\"14\" rx=\"2\" fill=\"#2f8a55\"/></svg>"
+}
+]
+}

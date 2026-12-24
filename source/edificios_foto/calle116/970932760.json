@@ -1,0 +1,35 @@
+{
+"ancho": 16.3,
+"fondo": 39.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-2823.13,
+-1376.44
+],
+"derecha": [
+-0.71699,
+0.69708
+],
+"fondo": [
+0.69708,
+0.71699
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 10.9,
+"y0": 2.98,
+"y1": 4.6,
+"p": 1.17,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 162\"><g fill=\"none\" stroke=\"#2a1d18\" stroke-width=\"8.5\" stroke-linejoin=\"round\"><path d=\"M10 6V60\"/><path d=\"M28 6V56H52\"/><path d=\"M64 60V24Q64 10 79 10Q94 10 94 24V60M64 38H94\"/><path d=\"M108 60V10H124Q138 10 138 23Q138 36 124 36H108M122 36L138 60\"/><path d=\"M182 10H168Q152 10 152 26V40Q152 56 168 56H182\"/><rect x=\"196\" y=\"10\" width=\"32\" height=\"46\" rx=\"14\"/><path d=\"M272 60V10L250 43H284\"/></g><g fill=\"#2a1d18\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"20\" y=\"109\" font-size=\"42\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">AVE CALLE 116</text><text x=\"60\" y=\"157\" font-size=\"42\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Nº 59-21</text></g></svg>"
+}
+]
+}

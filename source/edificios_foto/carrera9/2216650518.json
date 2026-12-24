@@ -1,0 +1,131 @@
+{
+"ancho": 12.0,
+"fondo": 12.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-1153.6,
+-7228.5
+],
+"derecha": [
+-0.28436,
+-0.95872
+],
+"fondo": [
+-0.95872,
+0.28436
+]
+},
+"logos": [
+{
+"y0": 2.95,
+"y1": 3.86,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 91\"><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8cc8ea\"/><stop offset=\".5\" stop-color=\"#e6f3f6\"/><stop offset=\"1\" stop-color=\"#8fcbb2\"/></linearGradient></defs><rect width=\"256\" height=\"91\" fill=\"url(#g)\"/><path d=\"M150 91Q185 40 256 28V91Z\" fill=\"#5fae92\" opacity=\".5\"/><text x=\"6\" y=\"22\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"21\" fill=\"#15181c\" textLength=\"243\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TÉCNICO</text><g font-family=\"Verdana\" font-weight=\"bold\" font-size=\"9\" fill=\"#20303c\"><text x=\"8\" y=\"35\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Reparación de lavadoras, neveras,</text><text x=\"8\" y=\"45\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">nevecones, calentador de agua,</text><text x=\"8\" y=\"55\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">secadoras.</text></g><rect x=\"3\" y=\"61\" width=\"150\" height=\"13\" fill=\"#e8f4f8\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\"><circle cx=\"11\" cy=\"67\" r=\"4\" fill=\"#2b8fd0\"/><ellipse cx=\"49\" cy=\"67\" rx=\"17\" ry=\"5\" fill=\"#1c4fa8\"/><text x=\"36\" y=\"69\" font-size=\"6\" fill=\"#fff\" textLength=\"26\">SAMSUNG</text><text x=\"71\" y=\"70\" fill=\"#35506a\" textLength=\"30\">Whirlpool</text><text x=\"106\" y=\"70\" fill=\"#2b8fd0\" textLength=\"24\">mabe</text><circle cx=\"137\" cy=\"67\" r=\"4\" fill=\"#c2185b\"/><text x=\"142\" y=\"70\" fill=\"#666\" textLength=\"10\">LG</text></g><rect y=\"76\" width=\"158\" height=\"15\" fill=\"#2456a4\"/><circle cx=\"9\" cy=\"83.500\" r=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.500\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#fff\"><text x=\"17\" y=\"88\" textLength=\"58\">3208448876</text><text x=\"88\" y=\"88\" textLength=\"58\">3209603199</text></g><rect x=\"186\" y=\"37\" width=\"28\" height=\"46\" rx=\"2\" fill=\"#edf3f0\" stroke=\"#6f8f84\"/><rect x=\"189\" y=\"40\" width=\"22\" height=\"5\" fill=\"#8aa39a\"/><circle cx=\"200\" cy=\"62\" r=\"10\" fill=\"#2f5a55\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"217\" y=\"29\" width=\"33\" height=\"57\" rx=\"2\" fill=\"#4c8a72\" stroke=\"#c8e0d4\"/><path d=\"M217 48H250M222 34V44M222 52V68\" stroke=\"#e2f0e9\" stroke-width=\"2\"/></svg>",
+"perfil": [
+[
+0.0502,
+-0.0852
+],
+[
+1.066,
+-0.0852
+],
+[
+1.32,
+0.0696
+],
+[
+2.5898,
+0.0696
+]
+]
+},
+{
+"cara": "frente",
+"a0": 3.97,
+"a1": 7.25,
+"y0": 2.85,
+"y1": 3.92,
+"p": 0.39,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 107\"><rect width=\"328\" height=\"107\" fill=\"#c4282c\"/><rect x=\"3\" y=\"4\" width=\"59\" height=\"86\" fill=\"#c9282d\"/><path d=\"M13 11H53V18H42V77H53V84H13V77H24V18H13Z\" fill=\"#f4e6e2\"/><path d=\"M29 18V77M33 18V77M37 18V77\" stroke=\"#c9282d\" stroke-width=\"1.500\"/><rect x=\"62\" y=\"4\" width=\"139\" height=\"86\" fill=\"#ececea\"/><g font-family=\"Arial Narrow, Arial\" font-size=\"42\" fill=\"#2a2a2c\" stroke=\"#2a2a2c\" stroke-width=\".7\"><text x=\"70\" y=\"43\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">IDEARTE</text><text x=\"70\" y=\"83\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">CORTINAS</text></g><rect x=\"209\" y=\"4\" width=\"116\" height=\"86\" fill=\"#232325\"/><g font-family=\"Verdana\" font-weight=\"bold\" font-size=\"8.500\" fill=\"#f2f2f2\"><text x=\"224\" y=\"14\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Sheer en screen</text><text x=\"224\" y=\"24\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Panel japonés</text><text x=\"224\" y=\"34\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">Romanas</text><text x=\"224\" y=\"44\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Black outs</text><text x=\"224\" y=\"54\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">Enrollable</text><text x=\"224\" y=\"64\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Persianas</text><text x=\"224\" y=\"74\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Motorizadas</text><text x=\"224\" y=\"84\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Divisiones de baño</text></g><rect x=\"3\" y=\"90\" width=\"322\" height=\"14\" fill=\"#f0f0ee\"/><g fill=\"#222\"><circle cx=\"11\" cy=\"97\" r=\"4\"/><circle cx=\"215\" cy=\"97\" r=\"4\"/><circle cx=\"312\" cy=\"97\" r=\"4\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#222\"><text x=\"18\" y=\"100.500\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">Av 9 # 162 A -27</text><text x=\"92\" y=\"100.500\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">312 320 5315 - 310 286 5596</text><text x=\"223\" y=\"100.500\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">ideartescortinas</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.54,
+"a1": 10.67,
+"y0": 2.9,
+"y1": 3.86,
+"p": 0.95,
+"reemplaza": [
+17,
+18,
+19,
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 213 96\"><defs><linearGradient id=\"m\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1f4a3a\"/><stop offset=\"1\" stop-color=\"#3f9278\"/></linearGradient></defs><rect width=\"213\" height=\"96\" fill=\"url(#m)\"/><path d=\"M0 60L90 20L100 32L0 82Z\" fill=\"#5fae8c\" opacity=\".35\"/><text x=\"6\" y=\"20\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#f0f4ff\" stroke=\"#2a4fa0\" stroke-width=\".8\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">TALLER</text><g fill=\"none\" stroke=\"#111a14\" stroke-width=\"6\"><circle cx=\"25\" cy=\"50\" r=\"13\"/><circle cx=\"75\" cy=\"75\" r=\"13\"/></g><g fill=\"none\" stroke=\"#c9d63c\" stroke-width=\"1.500\"><circle cx=\"25\" cy=\"50\" r=\"9\"/><circle cx=\"75\" cy=\"75\" r=\"9\"/></g><path d=\"M25 50L37 31L46 28\" fill=\"none\" stroke=\"#d8dcd0\" stroke-width=\"3\"/><path d=\"M33 33L46 30L62 39L82 42L90 50L74 54L68 66L48 65L38 50Z\" fill=\"#c9d63c\" stroke=\"#1a2416\"/><path d=\"M42 50L63 52L64 64L49 63Z\" fill=\"#222b25\"/><path d=\"M59 39L82 42L76 47L61 45Z\" fill=\"#151a17\"/><path d=\"M55 65L75 75\" stroke=\"#a8b0a4\" stroke-width=\"4\"/><text x=\"104\" y=\"23\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#101414\" stroke=\"#d8e8dc\" stroke-width=\".5\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">CLUTCH</text><text x=\"104\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#e08a35\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">MOTOS</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#f0f0e0\"><text x=\"104\" y=\"52\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">REPARACIÓN Y MANTENIMIENTO</text><text x=\"112\" y=\"62\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">VENTA DE ACCESORIOS</text><text x=\"120\" y=\"72\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Y REPUESTOS</text></g><rect x=\"98\" y=\"78\" width=\"115\" height=\"18\" fill=\"#e4e4d8\"/><text x=\"110\" y=\"92\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#1a4030\">310</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 1.77,
+"y0": 8.55,
+"y1": 9.12,
+"p": -0.02,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 57\"><rect width=\"117\" height=\"57\" fill=\"#d9a45c\"/><rect x=\"1.500\" y=\"1.500\" width=\"114\" height=\"54\" fill=\"none\" stroke=\"#e8cfa4\" stroke-width=\"2\"/><text x=\"7\" y=\"43\" font-family=\"Impact, Arial Narrow\" font-size=\"37\" fill=\"#f6f0e4\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">BORDADOS</text></svg>"
+},
+{
+"y0": 8.47,
+"y1": 9.42,
+"reemplaza": [
+23,
+24,
+25,
+26,
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 333 95\"><rect width=\"333\" height=\"95\" fill=\"#b79a80\"/><rect x=\"1\" y=\"1\" width=\"331\" height=\"93\" fill=\"none\" stroke=\"#cdb59c\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#f4ece0\" stroke-width=\"2.200\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path id=\"h\" d=\"M62 68Q60 57 50 50L34 37Q29 32 34 31L47 40L31 20Q29 14 35 17L51 34L40 11Q41 5 46 10L59 31L54 11Q57 5 61 12L69 38Q75 50 74 68\"/><path d=\"M112 68Q114 57 124 50L140 37Q145 32 140 31L127 40L143 20Q145 14 139 17L123 34L134 11Q133 5 128 10L115 31L120 11Q117 5 113 12L105 38Q99 50 100 68\"/></g><text x=\"87\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"17\" fill=\"#f4ece0\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">RGB</text><text x=\"16\" y=\"87\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"22\" fill=\"#f4ece0\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Confecciones</text><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"13\" fill=\"#f4ece0\"><text x=\"170\" y=\"19\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">• Confección  • Uniformes</text><text x=\"170\" y=\"38\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">• Bordados</text><text x=\"170\" y=\"57\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">• Dotaciones</text></g><text x=\"170\" y=\"84\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#f4ece0\">310 287</text></svg>",
+"perfil": [
+[
+7.5533,
+0.8286
+],
+[
+9.0779,
+0.8286
+],
+[
+9.3321,
+1.0281
+],
+[
+10.8567,
+1.0281
+]
+]
+}
+]
+}

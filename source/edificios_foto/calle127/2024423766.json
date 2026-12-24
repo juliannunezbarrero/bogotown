@@ -1,0 +1,61 @@
+{
+"ancho": 10.6,
+"fondo": 17.6,
+"pisos": 2,
+"marco": {
+"origen": [
+695.05,
+-3571.27
+],
+"derecha": [
+-0.98058,
+0.19612
+],
+"fondo": [
+0.19612,
+0.98058
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.22,
+"a1": 6.43,
+"y0": 3.98,
+"y1": 4.97,
+"p": 0.01,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 121 99\"><rect width=\"121\" height=\"99\" fill=\"#e9e9e6\"/><rect x=\"1\" y=\"1\" width=\"119\" height=\"97\" fill=\"none\" stroke=\"#c4c5c4\" stroke-width=\"1\"/><text x=\"60.5\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#55595e\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">INMOBILIARIA</text><text x=\"60.5\" y=\"54\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#b5382f\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"60.5\" y=\"87\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"23\" fill=\"#25282c\" textLength=\"111\" lengthAdjust=\"spacingAndGlyphs\">321 347 57 22</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 2.33,
+"y0": 7.52,
+"y1": 8.33,
+"p": 3.28,
+"reemplaza": [
+3,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 113 81\"><rect width=\"113\" height=\"81\" fill=\"#e6d9b0\"/><rect y=\"40\" width=\"113\" height=\"41\" fill=\"#d9cc2e\"/><text x=\"56.5\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#d0342a\" textLength=\"105\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><text x=\"56.5\" y=\"71\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#1c1c1c\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">321 347 5722</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.42,
+"a1": 3.55,
+"y0": 7.52,
+"y1": 8.33,
+"p": 3.28,
+"reemplaza": [
+4,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 113 81\"><rect width=\"113\" height=\"81\" fill=\"#e6d9b0\"/><rect y=\"40\" width=\"113\" height=\"41\" fill=\"#d9cc2e\"/><text x=\"56.5\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#d0342a\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"56.5\" y=\"71\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#1c1c1c\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">321 347 5722</text></svg>"
+}
+]
+}

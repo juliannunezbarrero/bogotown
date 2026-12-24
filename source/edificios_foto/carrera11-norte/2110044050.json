@@ -1,0 +1,65 @@
+{
+"ancho": 10.0,
+"fondo": 21.6,
+"pisos": 1,
+"marco": {
+"origen": [
+609.8,
+-2065.0
+],
+"derecha": [
+-0.5056,
+-0.86277
+],
+"fondo": [
+-0.86277,
+0.5056
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 0.95,
+"y0": 1.0,
+"y1": 2.3,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 130\"><g stroke=\"#1c2f45\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M4 30L30 18L34 48L50 44L52 16L84 10L86 38L72 42L76 84L88 88L84 116L54 120L50 78L36 80L38 118L8 122L12 84L2 78Z\" fill=\"#3f86b5\"/><path d=\"M14 40L24 35L27 60L58 55L61 26L74 23\" fill=\"none\" stroke=\"#a9d3e6\" stroke-width=\"5\"/><path d=\"M20 92L28 90M62 90L68 108\" fill=\"none\" stroke=\"#a9d3e6\" stroke-width=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 4.2,
+"y0": 1.0,
+"y1": 2.2,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 120\"><g fill=\"#aaa59d\" stroke=\"#25231f\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M44 18C16 14 4 40 6 68C8 98 28 110 50 102L48 64L30 66L32 78L36 88C22 86 20 42 46 40Z\"/><path d=\"M54 104L58 34C62 14 90 12 94 34L98 102L82 104L80 78L70 78L70 104Z\"/><path d=\"M104 102L102 24L118 18L134 56L142 18L162 22L160 104L144 104L144 72L134 86L120 66L120 104Z\"/></g><path d=\"M72 60L72 42Q77 32 80 44L80 60Z\" fill=\"#25231f\"/><path d=\"M14 50Q18 30 34 26M64 38Q68 24 80 24M110 32L111 60\" fill=\"none\" stroke=\"#e2ded5\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"y0": 0.9,
+"y1": 2.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 150\"><g fill=\"#b9aea2\" stroke=\"#1d1a18\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M48 16C16 14 4 44 8 76C12 116 34 136 58 130C86 122 92 90 86 58C82 32 70 18 48 16Z\"/><path d=\"M46 44C30 48 30 98 48 104C66 100 64 50 46 44Z\" fill=\"#6d5145\"/><path d=\"M60 100L92 136\" fill=\"none\" stroke-width=\"10\"/><path d=\"M98 24L122 18L124 84C126 104 142 102 142 84L138 20L162 16L166 88C166 140 104 142 102 90Z\"/><path d=\"M176 22L238 12L242 36L200 44L202 62L232 58L234 80L204 84L206 106L244 100L246 124L182 134Z\"/></g><path d=\"M20 62Q22 34 44 28M108 34L110 78M186 34L226 26M188 50L192 114\" fill=\"none\" stroke=\"#eee8df\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+"perfil": [
+[
+4.61,
+1.65
+],
+[
+6.098,
+1.65
+],
+[
+6.346,
+1.57
+],
+[
+7.09,
+1.6
+]
+]
+}
+]
+}

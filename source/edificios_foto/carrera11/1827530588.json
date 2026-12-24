@@ -1,0 +1,56 @@
+{
+"ancho": 16.0,
+"fondo": 29.1,
+"pisos": 5,
+"marco": {
+"origen": [
+625.52,
+-736.8
+],
+"derecha": [
+-0.00746,
+-0.99997
+],
+"fondo": [
+-0.99997,
+0.00746
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 12.9,
+"y0": 2.42,
+"y1": 3.28,
+"p": 0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 86\"><path d=\"M8 40 L20 36 L20 78 L8 82 Z\" fill=\"#202124\"/><text x=\"158\" y=\"36\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"34\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#202124\">SURCHÉ</text><text x=\"32\" y=\"74\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#202124\">Cra. 11 No 87-59</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 6.7,
+"y0": 2.65,
+"y1": 2.98,
+"p": 0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 33\"><text x=\"100\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"21\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#33484c\">LA TIENDA</text><path d=\"M30 27 H170\" stroke=\"#33484c\" stroke-width=\"3\" stroke-dasharray=\"14 4 8 4 20 5\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 9.1,
+"y0": 2.6,
+"y1": 3.15,
+"p": 0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 55\"><text x=\"4\" y=\"26\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"28\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#17181a\">BI</text><text x=\"4\" y=\"51\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"28\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#17181a\">GM</text><path d=\"M64 6 V51\" stroke=\"#55585b\" stroke-width=\"2\"/><path d=\"M74 28 H88 M81 21 V35\" stroke=\"#55585b\" stroke-width=\"3\"/><path d=\"M112 18 H97 V38 H112 M97 28 H109\" stroke=\"#55585b\" stroke-width=\"3\" fill=\"none\"/></svg>"
+}
+]
+}

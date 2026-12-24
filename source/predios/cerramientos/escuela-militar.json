@@ -1,0 +1,240 @@
+{
+ "predio": "Escuela Militar de Cadetes General José María Córdova",
+ "fuente": "Lindero: OpenStreetMap, vía 29723910 (ODbL), cotejado con la aérea. Muro bajo de ladrillo con machones: con malla de marco claro y seto en la Avenida Calle 80 (fotos de calle, oct-2025) y la Carrera 50 (oct-2025 y feb-2026); con malla verde y sin seto en el costado del canal (sep-2025). Supuesto: malla sencilla en el costado occidental, que no se vio.",
+ "dentro": [
+  -1700,
+  800
+ ],
+ "tramos": [
+  {
+   "nombre": "Carrera 50",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#2b3230",
+   "zocalo": "#a9573c",
+   "altoZocalo": 0.95,
+   "seto": true,
+   "columnas": {
+    "cada": 5.2,
+    "ancho": 0.75,
+    "material": "brick",
+    "color": "#a9573c"
+   },
+   "retiro": 0.4,
+   "puntos": [
+    [
+     -1391.0,
+     525.7
+    ],
+    [
+     -1394.4,
+     575.8
+    ],
+    [
+     -1421.2,
+     911.7
+    ],
+    [
+     -1424.2,
+     942.2
+    ]
+   ]
+  },
+  {
+   "nombre": "Muro de la garita",
+   "tipo": "muro-ladrillo",
+   "alto": 2.4,
+   "color": "#a9573c",
+   "puntos": [
+    [
+     -1424.6,
+     943.4
+    ],
+    [
+     -1431,
+     944.4
+    ]
+   ]
+  },
+  {
+   "nombre": "Entre los pabellones de la portada, oriente",
+   "tipo": "muro-ladrillo",
+   "alto": 2.4,
+   "color": "#a9573c",
+   "puntos": [
+    [
+     -1455.8,
+     949.8
+    ],
+    [
+     -1458,
+     953.6
+    ]
+   ]
+  },
+  {
+   "nombre": "Entre los pabellones de la portada, occidente",
+   "tipo": "muro-ladrillo",
+   "alto": 2.4,
+   "color": "#a9573c",
+   "puntos": [
+    [
+     -1494,
+     983.8
+    ],
+    [
+     -1498,
+     986
+    ]
+   ]
+  },
+  {
+   "nombre": "Avenida Calle 80",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#2b3230",
+   "zocalo": "#a9573c",
+   "altoZocalo": 0.95,
+   "seto": true,
+   "columnas": {
+    "cada": 5.2,
+    "ancho": 0.75,
+    "material": "brick",
+    "color": "#a9573c"
+   },
+   "retiro": 0.4,
+   "puntos": [
+    [
+     -1503.4,
+     1006.8
+    ],
+    [
+     -1503.2,
+     1010.6
+    ],
+    [
+     -1635.1,
+     999.5
+    ],
+    [
+     -1807.7,
+     983.6
+    ],
+    [
+     -2160,
+     950.6
+    ]
+   ]
+  },
+  {
+   "nombre": "Costado occidental",
+   "tipo": "malla-eslabonada",
+   "alto": 2.6,
+   "retiro": 0,
+   "puntos": [
+    [
+     -2160,
+     950.6
+    ],
+    [
+     -2163.6,
+     943
+    ],
+    [
+     -2165,
+     876
+    ],
+    [
+     -2167.6,
+     728
+    ],
+    [
+     -2168.6,
+     602.5
+    ],
+    [
+     -2172,
+     520
+    ]
+   ]
+  },
+  {
+   "nombre": "Costado del canal",
+   "tipo": "malla-eslabonada",
+   "alto": 2.1,
+   "retiro": 0.6,
+   "puntos": [
+    [
+     -2184.3,
+     340.7
+    ],
+    [
+     -2067.3,
+     358.1
+    ],
+    [
+     -1773.9,
+     434.9
+    ],
+    [
+     -1702.0,
+     454.2
+    ],
+    [
+     -1625.4,
+     479.4
+    ],
+    [
+     -1553.3,
+     506.2
+    ],
+    [
+     -1510.4,
+     521.1
+    ],
+    [
+     -1446.0,
+     520.9
+    ],
+    [
+     -1428.6,
+     517.8
+    ],
+    [
+     -1410.1,
+     517.3
+    ],
+    [
+     -1398.5,
+     525.1
+    ],
+    [
+     -1391.0,
+     525.7
+    ]
+   ],
+   "color": "#2f6b55",
+   "colorPoste": "#2f6b55",
+   "zocalo": "#a9573c",
+   "altoZocalo": 0.75,
+   "columnas": {
+    "cada": 5.2,
+    "ancho": 0.75,
+    "material": "brick",
+    "color": "#a9573c"
+   }
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada de servicio de la Avenida Calle 80",
+   "x": -1807.7,
+   "z": 983.6,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#2b3230",
+   "colorPilar": "#a9573c",
+   "abierta": false
+  }
+ ]
+}

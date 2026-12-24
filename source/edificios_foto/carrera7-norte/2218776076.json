@@ -1,0 +1,33 @@
+{
+"ancho": 12.4,
+"fondo": 10.3,
+"pisos": 3,
+"marco": {
+"origen": [
+169.56,
+-6502.32
+],
+"derecha": [
+-0.16711,
+-0.98594
+],
+"fondo": [
+-0.98594,
+0.16711
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 3.8,
+"y0": 3.08,
+"y1": 3.53,
+"p": -0.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 45\"><rect width=\"275\" height=\"45\" fill=\"#2450a0\"/><path d=\"M63 0H235C190 3 150 9 120 13C98 16 80 16 63 15Z\" fill=\"#2a9db0\"/><path d=\"M63 15C80 16 98 16 120 13C150 9 190 3 235 0H241C195 5 152 11 121 15C98 18 80 18 63 17Z\" fill=\"#dfeaf0\"/><rect width=\"63\" height=\"45\" fill=\"#d3d8d9\"/><path d=\"M31.5 5C22 5 17 12 17 19C17 25 20 29 24 31L28 25C25 23 24 21 24 18C24 14 27 11 31.5 11C36 11 39 14 39 18C39 21 38 23 35 25L39 31C43 29 46 25 46 19C46 12 41 5 31.5 5Z\" fill=\"#23899c\"/><circle cx=\"31.5\" cy=\"17\" r=\"4.6\" fill=\"#23899c\"/><path d=\"M22 31C25 25 28 23 31.5 23C35 23 38 25 41 31C37 29 34 28 31.5 28C29 28 26 29 22 31Z\" fill=\"#35a6b4\"/><text x=\"31.5\" y=\"40\" font-family=\"Arial\" font-size=\"7\" font-weight=\"bold\" fill=\"#3b6673\" text-anchor=\"middle\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">acueducto</text><rect x=\"246\" y=\"4\" width=\"17\" height=\"17\" fill=\"#e8edf0\"/><path d=\"M250 6H259V11C259 14 257 15.500 254.500 16.500C252 15.500 250 14 250 11Z\" fill=\"#33476b\"/><path d=\"M252 8H257V11L254.500 14L252 11Z\" fill=\"#d8b64a\"/><rect x=\"248\" y=\"18\" width=\"13\" height=\"1.500\" fill=\"#33476b\"/><text x=\"158\" y=\"40\" font-family=\"Arial\" font-size=\"21\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">USAQUEN</text></svg>"
+}
+]
+}

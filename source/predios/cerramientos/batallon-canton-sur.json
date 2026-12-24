@@ -1,0 +1,168 @@
+{
+ "predio": "Cantón Sur",
+ "fuente": "Lindero: OpenStreetMap (ODbL). Muro bajo con tramos de ladrillo rojo y malla hacia la Avenida Calle 51 Sur (fotos de calle, may-2025). El resto del lindero no se vio desde la calle y queda sin reja.",
+ "dentro": [
+  -420,
+  16150
+ ],
+ "tramos": [
+  {
+   "nombre": "Avenida Calle 51 Sur",
+   "tipo": "malla-eslabonada",
+   "alto": 2,
+   "color": "#c3c7c5",
+   "zocalo": "#d3ccbb",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 6.4,
+    "ancho": 2.2,
+    "material": "brick",
+    "color": "#9c4a3a"
+   },
+   "dentro": [
+    -420,
+    16150
+   ],
+   "puntos": [
+    [
+     -93.71,
+     16421.37
+    ],
+    [
+     -98.5,
+     16415.98
+    ],
+    [
+     -100.35,
+     16412.44
+    ],
+    [
+     -101.5,
+     16405.15
+    ],
+    [
+     -102.29,
+     16403.31
+    ],
+    [
+     -137.44,
+     16336.02
+    ],
+    [
+     -187.44,
+     16243.02
+    ],
+    [
+     -241.15,
+     16142.59
+    ],
+    [
+     -242.37,
+     16140.98
+    ],
+    [
+     -246.02,
+     16138.4
+    ],
+    [
+     -246.39,
+     16138.47
+    ],
+    [
+     -248.29,
+     16137.59
+    ],
+    [
+     -251.14,
+     16134.85
+    ],
+    [
+     -255.28,
+     16129.14
+    ],
+    [
+     -257.42,
+     16127.09
+    ],
+    [
+     -260.48,
+     16124.55
+    ]
+   ],
+   "vanoLejos": 18
+  },
+  {
+   "nombre": "Avenida Calle 51 Sur",
+   "tipo": "malla-eslabonada",
+   "alto": 2,
+   "color": "#c3c7c5",
+   "zocalo": "#d3ccbb",
+   "altoZocalo": 0.8,
+   "columnas": {
+    "cada": 6.4,
+    "ancho": 2.2,
+    "material": "brick",
+    "color": "#9c4a3a"
+   },
+   "dentro": [
+    -420,
+    16150
+   ],
+   "puntos": [
+    [
+     -260.75,
+     16119.44
+    ],
+    [
+     -257.52,
+     16115.82
+    ],
+    [
+     -257.16,
+     16118.37
+    ],
+    [
+     -257.57,
+     16117.46
+    ],
+    [
+     -258.85,
+     16110.15
+    ],
+    [
+     -329.44,
+     15989.03
+    ],
+    [
+     -410.44,
+     15851.03
+    ],
+    [
+     -468.44,
+     15755.02
+    ],
+    [
+     -597.04,
+     15527.02
+    ]
+   ],
+   "vanoLejos": 18
+  }
+ ],
+ "porterias": [
+  {
+   "x": -251,
+   "z": 16129,
+   "ancho": 10,
+   "abierta": false,
+   "color": "#8f9694"
+  },
+  {
+   "x": -97.1,
+   "z": 16417.5,
+   "ancho": 7,
+   "abierta": false,
+   "nota": "donde el mapa trae una vía"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 54.0,
+"fondo": 15.0,
+"pisos": 5,
+"marco": {
+"origen": [
+-1663.28,
+-9646.57
+],
+"derecha": [
+0.66679,
+0.74524
+],
+"fondo": [
+0.74524,
+-0.66679
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 5.2,
+"a1": 9.9,
+"y0": 2.45,
+"y1": 3.45,
+"p": 0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 100\"><rect width=\"470\" height=\"100\" fill=\"#f0f1ec\"/><rect x=\"2\" y=\"2\" width=\"466\" height=\"96\" fill=\"none\" stroke=\"#8d9896\" stroke-width=\"3\"/><rect x=\"14\" y=\"12\" width=\"116\" height=\"68\" fill=\"#a9cfdc\"/><path d=\"M14 56 Q42 28 72 48 Q100 30 130 50 V80 H14Z\" fill=\"#4f8a78\"/><path d=\"M14 70 Q60 50 130 68 V80 H14Z\" fill=\"#2f6b4c\"/><path d=\"M58 66 V38 L74 28 L90 38 V66Z\" fill=\"#2f5a68\"/><path d=\"M64 42h7v7h-7zM77 42h7v7h-7zM64 53h7v7h-7zM77 53h7v7h-7z\" fill=\"#f0f1ec\"/><circle cx=\"36\" cy=\"46\" r=\"11\" fill=\"#2f6b4c\"/><rect x=\"34\" y=\"54\" width=\"4\" height=\"15\" fill=\"#5b4a38\"/><text x=\"146\" y=\"44\" font-family=\"Georgia\" font-size=\"44\" font-weight=\"bold\" fill=\"#2f5a68\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Colina</text><text x=\"146\" y=\"80\" font-family=\"Georgia\" font-size=\"36\" font-weight=\"bold\" fill=\"#2f5a68\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\">del Norte</text><rect x=\"14\" y=\"87\" width=\"438\" height=\"4\" fill=\"#a8483c\"/></svg>"
+}
+]
+}

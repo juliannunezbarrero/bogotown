@@ -1,0 +1,57 @@
+{
+"ancho": 17.4,
+"fondo": 28.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-1150.5,
+-1572.6
+],
+"derecha": [
+0.28566,
+0.95833
+],
+"fondo": [
+0.95833,
+-0.28566
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.6,
+"y0": 3.75,
+"y1": 4.6,
+"p": 0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 85\"><rect width=\"320\" height=\"85\" fill=\"#8c1c2c\"/><path d=\"M0 7H320M0 78H320\" stroke=\"#c98a8c\" stroke-width=\"1.2\" fill=\"none\"/><g fill=\"#f4f0ea\" stroke=\"#f4f0ea\" stroke-width=\"1.6\" stroke-linejoin=\"round\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"56\"><text x=\"16\" y=\"62\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Pan</text><text x=\"142\" y=\"62\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Pa'</text><text x=\"230\" y=\"62\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Ya!</text></g><circle cx=\"307\" cy=\"23\" r=\"3.6\" fill=\"none\" stroke=\"#f4f0ea\" stroke-width=\"0.8\"/><text x=\"307\" y=\"25\" font-family=\"Arial\" font-size=\"5\" text-anchor=\"middle\" fill=\"#f4f0ea\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 8.35,
+"y0": 3.1,
+"y1": 4.1,
+"p": -0.02,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 100\"><rect width=\"95\" height=\"100\" rx=\"9\" fill=\"#d99a1e\"/><rect x=\"2.5\" y=\"2.5\" width=\"90\" height=\"95\" rx=\"7\" fill=\"none\" stroke=\"#b87a14\" stroke-width=\"1.5\"/><circle cx=\"47.5\" cy=\"46\" r=\"38\" fill=\"#8a5a1c\"/><circle cx=\"47.5\" cy=\"46\" r=\"35\" fill=\"#f3dfa4\"/><path d=\"M47.5 46L30 15.700A35 35 0 0 1 62 14.200Z\" fill=\"#e8b945\"/><path d=\"M47.5 46L30 15.700M47.5 46L62 14.200M47.5 46L80 33M47.5 46L15 33\" stroke=\"#a8691c\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"47\" y=\"59\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"42\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a3201f\" stroke=\"#f8ecc8\" stroke-width=\"3\" paint-order=\"stroke\">Pizza</text><rect x=\"20\" y=\"68\" width=\"55\" height=\"17\" rx=\"4\" fill=\"#a3201f\"/><path d=\"M27 76.500H68\" stroke=\"#f3dfa4\" stroke-width=\"5\" stroke-dasharray=\"5 2\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.83,
+"a1": 12.77,
+"y0": 2.71,
+"y1": 3.12,
+"p": 0.4,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 194 41\"><rect width=\"194\" height=\"41\" fill=\"#a02a2c\"/><path d=\"M0 10H194M0 21H194M0 32H194\" stroke=\"#7f1f22\" stroke-width=\"1\"/><path d=\"M3 13Q50 7 97 5Q144 3 191 1L188 15L191 29Q144 29 97 33Q50 37 3 40L7 26Z\" fill=\"#e9e6dd\" stroke=\"#3a3634\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#2c2a2a\"><text x=\"12\" y=\"32\" transform=\"rotate(-4 12 32)\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">SANTA</text><text x=\"115\" y=\"25\" transform=\"rotate(-2 115 25)\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">REYES</text></g><ellipse cx=\"97\" cy=\"19\" rx=\"13\" ry=\"11\" fill=\"#a02a2c\" stroke=\"#2c2a2a\" stroke-width=\"1\"/><path d=\"M89 23L88 14L93 18L97 11L101 18L106 14L105 23Z\" fill=\"#e9e6dd\"/></svg>"
+}
+]
+}

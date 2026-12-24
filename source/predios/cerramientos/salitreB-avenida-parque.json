@@ -1,0 +1,60 @@
+{
+ "predio": "Avenida Parque (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 674149301 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4699.29,
+  4612.82
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#8d8d88",
+   "altoZocalo": 0.05,
+   "alto": 2.2,
+   "columnas": {
+    "cada": 3.1,
+    "color": "#8d8d88",
+    "ancho": 0.42,
+    "material": "cement"
+   },
+   "ligero": true,
+   "amplio": 2,
+   "puntos": [
+    [
+     -4705.97,
+     4586.13
+    ],
+    [
+     -4672.32,
+     4605.91
+    ],
+    [
+     -4692.34,
+     4639.9
+    ],
+    [
+     -4726.54,
+     4619.33
+    ],
+    [
+     -4705.97,
+     4586.13
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4685.2,
+   "z": 4598.34,
+   "ancho": 5,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

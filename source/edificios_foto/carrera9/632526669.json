@@ -1,0 +1,45 @@
+{
+"ancho": 13.1,
+"fondo": 12.3,
+"pisos": 7,
+"marco": {
+"origen": [
+763.1,
+-3354.7
+],
+"derecha": [
+0.45032,
+0.89287
+],
+"fondo": [
+0.89287,
+-0.45032
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 10.25,
+"y0": 3.06,
+"y1": 3.4,
+"p": 0.86,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 34\"><text x=\"4\" y=\"24.5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"21\" font-weight=\"400\" fill=\"#e6e6e2\" stroke=\"#e6e6e2\" stroke-width=\"0.4\" textLength=\"207\" lengthAdjust=\"spacingAndGlyphs\">AV. CRA. 9 No. 124 - 20</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.42,
+"a1": 1.74,
+"y0": 1.95,
+"y1": 2.38,
+"p": 0.85,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 43\"><rect width=\"32\" height=\"43\" fill=\"#e8e8e6\"/><text x=\"11.3\" y=\"22.5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#1c1c1c\">P</text><circle cx=\"16\" cy=\"16\" r=\"11.5\" fill=\"none\" stroke=\"#1c1c1c\" stroke-width=\"2.4\"/><path d=\"M7.9 7.9L24.1 24.1\" stroke=\"#1c1c1c\" stroke-width=\"2.2\"/><text x=\"4\" y=\"35.5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"4.5\" font-weight=\"700\" fill=\"#1c1c1c\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"4\" y=\"40.2\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"4.5\" font-weight=\"700\" fill=\"#1c1c1c\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+}
+]
+}

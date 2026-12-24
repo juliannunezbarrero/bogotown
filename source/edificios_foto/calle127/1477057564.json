@@ -1,0 +1,61 @@
+{
+"ancho": 12.0,
+"fondo": 20.8,
+"pisos": 3,
+"marco": {
+"origen": [
+1078.79,
+-3631.36
+],
+"derecha": [
+-0.98803,
+0.15423
+],
+"fondo": [
+0.15423,
+0.98803
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 3.2,
+"y0": 3.46,
+"y1": 4.2,
+"p": 1.01,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 74\"><rect width=\"295\" height=\"74\" fill=\"#f0eeea\"/><text x=\"6\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"32\" fill=\"#8c2230\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERIA</text><text x=\"26\" y=\"64\" font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"20\" fill=\"#403a3a\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Tel: 311 536 46 17</text><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"12\" fill=\"#8c2230\"><text x=\"209\" y=\"18\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">CEPILLADO</text><text x=\"209\" y=\"34\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">CORTE DAMA</text><text x=\"209\" y=\"50\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">CORTE CABALLERO</text><text x=\"209\" y=\"66\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">MANICURE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 1.9,
+"y0": 1.85,
+"y1": 2.25,
+"p": 1.22,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 40\"><rect width=\"90\" height=\"40\" fill=\"#1a1a1c\"/><text x=\"45\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#d8352f\" text-anchor=\"middle\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">BRAIDS HC</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 7.25,
+"y0": 1.4,
+"y1": 2.05,
+"p": 1.28,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 65\"><rect width=\"105\" height=\"65\" fill=\"#dedcd6\"/><text x=\"52.5\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"18\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">Black &amp; White</text><text x=\"52.5\" y=\"53\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"15\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">MENÚMONOS</text></svg>"
+}
+]
+}

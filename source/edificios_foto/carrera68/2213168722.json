@@ -1,0 +1,35 @@
+{
+"ancho": 10.0,
+"fondo": 22.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-3704.6,
+4513.1
+],
+"derecha": [
+-0.12996,
+0.99152
+],
+"fondo": [
+0.99152,
+0.12996
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.25,
+"a1": 9.75,
+"y0": 3.15,
+"y1": 4.28,
+"p": 1.28,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 113\"><rect width=\"450\" height=\"113\" fill=\"#143f36\"/><rect width=\"98\" height=\"113\" fill=\"#e9edea\"/><circle cx=\"49\" cy=\"56\" r=\"41\" fill=\"#1f6a55\"/><circle cx=\"49\" cy=\"56\" r=\"35\" fill=\"#f4f7f5\"/><circle cx=\"49\" cy=\"56\" r=\"30\" fill=\"none\" stroke=\"#1f6a55\" stroke-width=\"2\"/><path d=\"M41 34h16v14h14v16H57v14H41V64H27V48h14z\" fill=\"#1f6a55\"/><text x=\"112\" y=\"53\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"34\" fill=\"#f2f5f2\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">EXÁMENES MÉDICOS</text><rect x=\"112\" y=\"66\" width=\"324\" height=\"2\" fill=\"#8fb5a6\"/><text x=\"112\" y=\"95\" font-family=\"Arial, sans-serif\" font-weight=\"400\" font-size=\"24\" fill=\"#c9d8d0\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">SALUD OCUPACIONAL</text></svg>"
+}
+]
+}

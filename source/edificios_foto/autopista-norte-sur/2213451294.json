@@ -1,0 +1,141 @@
+{
+"ancho": 40.2,
+"fondo": 35.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-3180.8,
+-7471.88
+],
+"derecha": [
+-0.17086,
+-0.9853
+],
+"fondo": [
+-0.9853,
+0.17086
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.7,
+"y0": 2.9,
+"y1": 3.9,
+"p": -0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 100\"><rect width=\"370\" height=\"100\" fill=\"#1f5fa8\"/><g transform=\"translate(58 50) skewX(-12)\"><ellipse rx=\"42\" ry=\"26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/><path d=\"M-20 -20 L-10 -22 Q-14 -4 0 -4 Q12 -4 14 -21 L23 -18 Q18 0 20 20 L10 22 Q14 5 0 5 Q-12 5 -14 21 L-23 18 Q-18 0 -20 -20Z\" fill=\"#fff\"/></g><text x=\"116\" y=\"67\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#fff\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 8.0,
+"y0": 2.8,
+"y1": 4.0,
+"p": -0.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 120\"><rect width=\"170\" height=\"120\" fill=\"#f0c419\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#1b1b1b\"><text x=\"10\" y=\"54\" font-size=\"34\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL</text><text x=\"10\" y=\"96\" font-size=\"34\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">ELECTRIC</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.05,
+"a1": 9.5,
+"y0": 2.8,
+"y1": 4.0,
+"p": -0.16,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 120\"><rect width=\"145\" height=\"120\" fill=\"#c3262e\"/><text x=\"18\" y=\"90\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"84\" fill=\"#fff\" textLength=\"109\" lengthAdjust=\"spacingAndGlyphs\">3M</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.9,
+"a1": 14.2,
+"y0": 2.8,
+"y1": 4.0,
+"p": -0.16,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 120\"><rect width=\"330\" height=\"120\" fill=\"#f0c419\"/><rect x=\"12\" y=\"24\" width=\"78\" height=\"72\" fill=\"#1b1b1b\"/><path d=\"M22 84V36H34L50 62V36H61V84H50L33 57V84Z\" fill=\"#f0c419\"/><path d=\"M76 34L64 62H72L66 86L84 54H75L82 34Z\" fill=\"#f0c419\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#1b1b1b\"><text x=\"102\" y=\"55\" font-size=\"34\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL DE</text><text x=\"102\" y=\"95\" font-size=\"34\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.75,
+"a1": 16.4,
+"y0": 2.8,
+"y1": 3.8,
+"p": -0.16,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 100\"><rect width=\"165\" height=\"100\" fill=\"#c3262e\"/><path d=\"M20 28H11V70H20M23 28H27V70H23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><text x=\"35\" y=\"61\" font-family=\"Arial\" font-weight=\"700\" font-size=\"36\" fill=\"#fff\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">legrand</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.6,
+"a1": 5.1,
+"y0": 2.9,
+"y1": 3.95,
+"p": 17.16,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 105\"><rect width=\"450\" height=\"105\" fill=\"#f0c419\"/><rect x=\"16\" y=\"16\" width=\"88\" height=\"73\" fill=\"#1b1b1b\"/><path d=\"M27 78V28H40L57 55V28H69V78H57L39 50V78Z\" fill=\"#f0c419\"/><path d=\"M87 26L73 56H82L75 82L97 47H86L94 26Z\" fill=\"#f0c419\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#1b1b1b\"><text x=\"120\" y=\"48\" font-size=\"36\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\">NACIONAL DE</text><text x=\"120\" y=\"88\" font-size=\"36\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICOS</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 5.75,
+"a1": 10.35,
+"y0": 4.2,
+"y1": 6.7,
+"p": 17.16,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 250\"><rect width=\"460\" height=\"250\" fill=\"#24262a\"/><circle cx=\"85\" cy=\"100\" r=\"78\" fill=\"#8d9298\"/><circle cx=\"85\" cy=\"100\" r=\"56\" fill=\"#51565c\"/><circle cx=\"85\" cy=\"100\" r=\"25\" fill=\"#b9bdc1\"/><path d=\"M85 44V156M29 100H141M45 60L125 140M125 60L45 140\" stroke=\"#b9bdc1\" stroke-width=\"6\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#fff\"><text x=\"180\" y=\"125\" font-size=\"62\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">CUM</text><text x=\"100\" y=\"208\" font-size=\"66\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">CUMMINS</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 5.8,
+"a1": 10.3,
+"y0": 2.9,
+"y1": 3.95,
+"p": 17.16,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 105\"><rect width=\"450\" height=\"105\" fill=\"#24262a\"/><text x=\"65\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"60\" fill=\"#fff\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">POWER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.2,
+"a1": 35.0,
+"y0": 2.95,
+"y1": 4.0,
+"p": 26.84,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 105\"><rect width=\"380\" height=\"105\" fill=\"#3a2a30\"/><text x=\"14\" y=\"71\" font-family=\"Arial\" font-weight=\"700\" font-size=\"52\" fill=\"#e2454c\" stroke=\"#f4dcdc\" stroke-width=\"1.5\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">ILUMINACIONES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.8,
+"a1": 39.3,
+"y0": 2.95,
+"y1": 4.0,
+"p": 26.84,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 105\"><rect width=\"350\" height=\"105\" fill=\"#e8e6df\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#2b2b2b\"><text x=\"16\" y=\"46\" font-size=\"36\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICOS E</text><text x=\"16\" y=\"87\" font-size=\"36\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">ILUMINACION LED</text></g></svg>"
+}
+]
+}

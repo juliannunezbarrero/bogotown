@@ -1,0 +1,73 @@
+{
+"ancho": 32.2,
+"fondo": 39.0,
+"pisos": 6,
+"marco": {
+"origen": [
+656.18,
+-9.24
+],
+"derecha": [
+-0.00606,
+0.99998
+],
+"fondo": [
+0.99998,
+0.00606
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.98,
+"a1": 2.86,
+"y0": 1.25,
+"y1": 1.85,
+"p": 31.78,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 88 60\"><rect width=\"88\" height=\"60\" fill=\"#7f8083\"/><rect x=\"1\" y=\"1\" width=\"86\" height=\"58\" fill=\"none\" stroke=\"#6a6b6e\" stroke-width=\"1\"/><g fill=\"#17181a\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"44\" y=\"14\" font-size=\"11\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">SALA DE</text><text x=\"44\" y=\"25\" font-size=\"11\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">ESPERA</text><text x=\"44\" y=\"44\" font-size=\"20\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">VISAS</text></g><path d=\"M14 50H64V47L75 51.5L64 56V53H14Z\" fill=\"#17181a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.75,
+"a1": 31.35,
+"y0": 3.06,
+"y1": 3.58,
+"p": -0.62,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 52\"><rect width=\"160\" height=\"52\" fill=\"#9b8c62\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#3d331d\"><text x=\"80\" y=\"18\" font-size=\"18\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">AMBASSADE</text><text x=\"80\" y=\"30\" font-size=\"11\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">DE</text><text x=\"80\" y=\"47\" font-size=\"18\" textLength=\"138\" lengthAdjust=\"spacing\">FRANCE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.0,
+"a1": 29.7,
+"y0": 3.06,
+"y1": 3.58,
+"p": -0.62,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 52\"><rect width=\"70\" height=\"52\" fill=\"#9b8c62\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#5d5030\"><text x=\"35\" y=\"22\" font-size=\"17\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CRA 11</text><text x=\"35\" y=\"43\" font-size=\"17\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">N 93-12</text></g></svg>"
+},
+{
+"y0": 1.3,
+"y1": 1.8,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 50\"><path d=\"M2 2H40V24C40 37 32 44 21 49C10 44 2 37 2 24Z\" fill=\"#f2f2f0\"/><path d=\"M3 14H15V45C7 40 3 34 3 24Z\" fill=\"#20386f\"/><path d=\"M27 14H39V24C39 34 35 40 27 45Z\" fill=\"#c8313a\"/><path d=\"M2 2H40V24C40 37 32 44 21 49C10 44 2 37 2 24Z\" fill=\"none\" stroke=\"#c9c9c6\" stroke-width=\"1\"/><text x=\"21\" y=\"11.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"9\" text-anchor=\"middle\" fill=\"#1c2340\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">FRANCE</text></svg>",
+"perfil": [
+[
+29.7799,
+0.2115
+],
+[
+30.1999,
+0.3103
+]
+]
+}
+]
+}

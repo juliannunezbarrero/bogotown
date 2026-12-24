@@ -1,0 +1,113 @@
+{
+ "predio": "Universidad El Bosque y Clínica El Bosque",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 7B Bis y Calle 134: fotos de calle de feb-2025.",
+ "dentro": [
+  413.0,
+  -4347.6
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     500.5,
+     -4447.9
+    ],
+    [
+     521.2,
+     -4409.4
+    ]
+   ],
+   "nombre": "Carrera 7B Bis, universidad",
+   "retiro": 0.4,
+   "color": "#6f665f",
+   "alto": 2.6
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     529.0,
+     -4395.8
+    ],
+    [
+     544.0,
+     -4368.8
+    ]
+   ],
+   "nombre": "Carrera 7B Bis, sur de la entrada",
+   "retiro": 0.4,
+   "color": "#6f665f",
+   "alto": 2.6
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     449.7,
+     -4538.7
+    ],
+    [
+     468.0,
+     -4505.9
+    ],
+    [
+     500.5,
+     -4447.9
+    ]
+   ],
+   "nombre": "Carrera 7B Bis, clínica",
+   "retiro": 0.4,
+   "color": "#a9583f",
+   "alto": 1.5
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     286.8,
+     -4516.3
+    ],
+    [
+     351.3,
+     -4528.1
+    ],
+    [
+     447.3,
+     -4543.4
+    ]
+   ],
+   "nombre": "Calle 134",
+   "retiro": 1,
+   "color": "#8c4a35",
+   "alto": 2,
+   "zocalo": "#a9583f",
+   "altoZocalo": 0.6,
+   "seto": {
+    "alto": 1.3,
+    "fondo": 0.8
+   }
+  }
+ ],
+ "porterias": [
+  {
+   "x": 456.5,
+   "z": -4526.7,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "color": "#c8cccc"
+  },
+  {
+   "x": 417.4,
+   "z": -4538.7,
+   "ancho": 7,
+   "color": "#8c4a35"
+  },
+  {
+   "x": 313.5,
+   "z": -4521.2,
+   "ancho": 7,
+   "color": "#8c4a35"
+  }
+ ]
+}

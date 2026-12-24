@@ -1,0 +1,33 @@
+{
+"ancho": 14.0,
+"fondo": 28.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-3858.19,
+-10042.27
+],
+"derecha": [
+0.31404,
+0.94941
+],
+"fondo": [
+0.94941,
+-0.31404
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 4.55,
+"y0": 4.95,
+"y1": 6.0,
+"p": -1.19,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 105\"><rect width=\"360\" height=\"105\" fill=\"#2b2727\"/><g fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"7.5\" stroke-linejoin=\"miter\"><path d=\"M16 99L59 10L91 84\"/><path d=\"M48 65H80\" stroke-width=\"6.5\"/><path d=\"M152 49V84\"/><path d=\"M252 84L274 37L296 84\"/></g><circle cx=\"152\" cy=\"37\" r=\"5\" fill=\"#f4f4f2\"/><g fill=\"#f4f4f2\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"71\" font-weight=\"400\"><text x=\"99\" y=\"84\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"163\" y=\"84\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"206\" y=\"84\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"303\" y=\"84\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">S</text></g></svg>"
+}
+]
+}

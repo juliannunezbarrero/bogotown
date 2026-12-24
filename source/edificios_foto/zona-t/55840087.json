@@ -1,0 +1,81 @@
+{
+"ancho": 11.8,
+"fondo": 35.5,
+"pisos": 2,
+"marco": {
+"origen": [
+306.4,
+1059.8
+],
+"derecha": [
+-0.07325,
+0.99731
+],
+"fondo": [
+0.99731,
+0.07325
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.02,
+"a1": 6.98,
+"y0": 4.02,
+"y1": 5.6,
+"p": -0.18,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 396 158\"><g transform=\"translate(173 2)\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g fill=\"#5d93b3\" stroke=\"#f1f3ee\" stroke-width=\"4\"><path d=\"M4 48C28 58 56 58 74 58C88 70 70 90 50 87C32 98 10 80 4 48Z\"/><path d=\"M-4 48C-28 58 -56 58 -74 58C-88 70 -70 90 -50 87C-32 98 -10 80 -4 48Z\"/><path d=\"M2 38C22 8 72 0 115 8C119 28 101 50 76 58C48 63 18 58 2 47Z\"/><path d=\"M-2 38C-22 8 -72 0 -115 8C-119 28 -101 50 -76 58C-48 63 -18 58 -2 47Z\"/></g><g fill=\"none\" stroke=\"#18303f\" stroke-width=\"5\"><path d=\"M7 38C27 14 72 6 110 12C111 28 97 45 74 53C48 58 22 54 7 45\"/><path d=\"M-7 38C-27 14 -72 6 -110 12C-111 28 -97 45 -74 53C-48 58 -22 54 -7 45\"/><path d=\"M10 55C15 76 30 90 48 82C64 84 78 74 72 63\"/><path d=\"M-10 55C-15 76 -30 90 -48 82C-64 84 -78 74 -72 63\"/></g><g fill=\"none\" stroke=\"#e6f0ef\" stroke-width=\"2\"><path d=\"M5 42L48 22L104 15M48 22L72 12M48 22L98 32M48 22L62 40L84 46M5 42L62 40M62 40L60 54M8 54L34 66L64 76M34 66L46 82M34 66L70 64M8 54L26 82\"/><path d=\"M-5 42L-48 22L-104 15M-48 22L-72 12M-48 22L-98 32M-48 22L-62 40L-84 46M-5 42L-62 40M-62 40L-60 54M-8 54L-34 66L-64 76M-34 66L-46 82M-34 66L-70 64M-8 54L-26 82\"/></g><path d=\"M-2 30C-6 18 -12 10 -20 6M2 30C6 18 12 10 20 6\" fill=\"none\" stroke=\"#f1f3ee\" stroke-width=\"2\"/><ellipse cx=\"0\" cy=\"50\" rx=\"5\" ry=\"24\" fill=\"#18242c\" stroke=\"#f1f3ee\" stroke-width=\"2\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\"><text x=\"6\" y=\"156\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#101214\">MONARCA</text><text x=\"3\" y=\"153\" textLength=\"386\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f3ee\">MONARCA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 2.55,
+"y0": 4.15,
+"y1": 4.55,
+"p": -0.2,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 40\"><rect width=\"250\" height=\"40\" fill=\"#1c1d20\"/><path d=\"M0 2H250M0 38H250\" stroke=\"#a98a4c\" stroke-width=\"2\"/><text x=\"4\" y=\"29\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"24\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2efe6\">MARIACHIS</text><path d=\"M150 31V9H172V25H158V17H165M150 31H179V9H201V25H187V17H194M179 31H208V9H230V25H216V17H223M208 31H244V9H237V25\" fill=\"none\" stroke=\"#b89a5a\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.51,
+"a1": 3.89,
+"y0": 2.82,
+"y1": 3.1,
+"p": -0.32,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 28\"><rect width=\"38\" height=\"28\" fill=\"#17181a\"/><rect x=\"1\" y=\"1\" width=\"36\" height=\"26\" fill=\"none\" stroke=\"#3a3a3a\" stroke-width=\"1\"/><text x=\"3\" y=\"18\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"13\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0ebdd\">La Chula</text><path d=\"M7 22Q19 19 31 22\" fill=\"none\" stroke=\"#f0ebdd\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 7.55,
+"y0": 6.1,
+"y1": 6.42,
+"p": 1.92,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 32\"><rect width=\"45\" height=\"32\" fill=\"#26231f\"/><ellipse cx=\"22.5\" cy=\"16\" rx=\"20\" ry=\"14\" fill=\"#e8dcc0\"/><path d=\"M22.5 12C27 6 34 6 38 9C38 14 33 17 29 17C32 21 26 24 22.5 18C19 24 13 21 16 17C12 17 7 14 7 9C11 6 18 6 22.5 12Z\" fill=\"#3a3028\"/><text x=\"12\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3028\">MONARCA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 8.75,
+"y0": 6.1,
+"y1": 6.42,
+"p": 1.92,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 32\"><rect width=\"45\" height=\"32\" fill=\"#26231f\"/><ellipse cx=\"22.5\" cy=\"16\" rx=\"20\" ry=\"14\" fill=\"#e8dcc0\"/><path d=\"M22.5 12C27 6 34 6 38 9C38 14 33 17 29 17C32 21 26 24 22.5 18C19 24 13 21 16 17C12 17 7 14 7 9C11 6 18 6 22.5 12Z\" fill=\"#3a3028\"/><text x=\"12\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3028\">MONARCA</text></svg>"
+}
+]
+}

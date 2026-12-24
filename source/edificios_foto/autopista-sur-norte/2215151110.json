@@ -1,0 +1,76 @@
+{
+"ancho": 13.8,
+"fondo": 22.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-2233.02,
+-4957.92
+],
+"derecha": [
+0.4182,
+0.90835
+],
+"fondo": [
+0.90835,
+-0.4182
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 8.3,
+"y0": 4.4,
+"y1": 6.8,
+"p": -0.98,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 240\"><defs><linearGradient id=\"ga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1f5fa8\"/><stop offset=\"1\" stop-color=\"#4a92d4\"/></linearGradient></defs><rect width=\"510\" height=\"240\" fill=\"url(#ga)\"/><rect x=\"20\" y=\"34\" width=\"80\" height=\"176\" rx=\"40\" fill=\"#f4f5f5\"/><path d=\"M57 42C38 43 29 58 29 75C29 92 40 105 57 107Z\" fill=\"#1c3f86\"/><path d=\"M63 42C82 43 91 58 91 75C91 92 80 105 63 107Z\" fill=\"#2f6fc0\"/><text x=\"60\" y=\"146\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"42\" fill=\"#1c2430\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">DOS</text><text x=\"60\" y=\"159\" font-family=\"Arial\" font-size=\"10\" fill=\"#1c2430\" text-anchor=\"middle\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">HEMISFERIOS</text><path d=\"M32 167H88M36 174H84\" stroke=\"#7b8794\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\"><text x=\"306\" y=\"51\" font-size=\"33\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">DOS HEMISFERIOS PIENSAN</text><text x=\"306\" y=\"86\" font-size=\"33\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">MEJOR QUE UNO</text></g><path d=\"M126 104H222M126 116H206M126 128H214M252 104H350M252 116H334M252 128H342M384 104H484M384 116H470M384 128H476\" stroke=\"#dbe8f5\" stroke-width=\"4\" stroke-dasharray=\"22 3 14 3\"/><text x=\"306\" y=\"164\" font-family=\"Arial\" font-weight=\"700\" font-size=\"25\" fill=\"#14233c\" text-anchor=\"middle\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">Niños, Adolescentes y Adultos</text><g font-family=\"Arial\" font-weight=\"700\" fill=\"#fff\"><text x=\"118\" y=\"212\" font-size=\"27\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">SOLUCIÓNELAS YA!!!</text><text x=\"336\" y=\"189\" font-size=\"14\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">www.doshemisferiospiensan.com</text><text x=\"340\" y=\"219\" font-size=\"28\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">310 4888638</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.85,
+"a1": 6.8,
+"y0": 2.95,
+"y1": 3.85,
+"p": 13.68,
+"reemplaza": [
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 90\"><defs><linearGradient id=\"gb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1f5fa8\"/><stop offset=\"1\" stop-color=\"#3f86cb\"/></linearGradient></defs><rect width=\"595\" height=\"90\" fill=\"url(#gb)\"/><rect x=\"18\" y=\"5\" width=\"40\" height=\"80\" rx=\"20\" fill=\"#f4f5f5\"/><path d=\"M36.500 9C27 10 23 17 23 25C23 33 28 39 36.500 40Z\" fill=\"#1c3f86\"/><path d=\"M39.500 9C49 10 53 17 53 25C53 33 48 39 39.500 40Z\" fill=\"#2f6fc0\"/><text x=\"38\" y=\"59\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#1c2430\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">DOS</text><path d=\"M22 65H54M26 70H50\" stroke=\"#5b6776\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#fff\"><text x=\"76\" y=\"29\" font-size=\"23\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">DOS HEMISFERIOS PIENSAN</text><text x=\"76\" y=\"54\" font-size=\"23\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">MEJOR QUE UNO</text><text x=\"370\" y=\"30\" font-size=\"23\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">SOLUCIÓNELAS YA!!!</text><text x=\"370\" y=\"50\" font-size=\"13\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">www.doshemisferiospiensan.com</text><text x=\"400\" y=\"78\" font-size=\"26\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">310 4888638</text></g><path d=\"M76 66H166M76 77H150M190 66H270M190 77H256M290 66H350M290 77H342\" stroke=\"#dbe8f5\" stroke-width=\"3\" stroke-dasharray=\"18 3 11 3\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.4,
+"a1": 1.35,
+"y0": 1.0,
+"y1": 1.5,
+"p": 13.55,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 50\"><rect width=\"95\" height=\"50\" fill=\"#b4c3cc\"/><text x=\"47.5\" y=\"40\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"42\" fill=\"#2468ae\" text-anchor=\"middle\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">DOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.2,
+"a1": 4.3,
+"y0": 1.25,
+"y1": 1.55,
+"p": 13.55,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 30\"><rect width=\"110\" height=\"30\" fill=\"#b4c3cc\"/><text x=\"55\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#2468ae\" text-anchor=\"middle\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Dos Hemisferios</text></svg>"
+}
+]
+}

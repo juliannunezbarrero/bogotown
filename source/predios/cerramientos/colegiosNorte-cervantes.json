@@ -1,0 +1,116 @@
+{
+ "predio": "Liceo de Cervantes Norte",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 153: fotos de calle de ene-2025.",
+ "dentro": [
+  -2394.7,
+  -6157.9
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -2508.1,
+     -6165.2
+    ],
+    [
+     -2495.7,
+     -6173.0
+    ],
+    [
+     -2485.7,
+     -6177.0
+    ],
+    [
+     -2412.6,
+     -6196.1
+    ],
+    [
+     -2295.2,
+     -6225.8
+    ],
+    [
+     -2250.4,
+     -6237.6
+    ],
+    [
+     -2144.2,
+     -6262.7
+    ]
+   ],
+   "nombre": "Calle 153",
+   "color": "#2c6b48",
+   "alto": 2.5,
+   "zocalo": "#a35a40",
+   "altoZocalo": 0.35
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2144.2,
+     -6262.7
+    ],
+    [
+     -2099.3,
+     -6087.6
+    ]
+   ],
+   "nombre": "Avenida Carrera 19",
+   "color": "#2c6b48",
+   "seto": {
+    "alto": 2.4,
+    "fondo": 1
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2099.3,
+     -6087.6
+    ],
+    [
+     -2553.2,
+     -5958.1
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2553.2,
+     -5958.1
+    ],
+    [
+     -2595.4,
+     -6083.3
+    ],
+    [
+     -2508.1,
+     -6165.2
+    ]
+   ],
+   "nombre": "Autopista Norte",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.6,
+    "fondo": 1.1
+   }
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2304.0,
+   "z": -6223.9,
+   "ancho": 7,
+   "colorPilar": "#a35a40",
+   "color": "#2c6b48",
+   "hojas": "batientes"
+  }
+ ]
+}

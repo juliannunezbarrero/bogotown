@@ -1,0 +1,67 @@
+{
+"ancho": 103.5,
+"fondo": 60.1,
+"pisos": 18,
+"marco": {
+"origen": [
+1241.67,
+-964.92
+],
+"derecha": [
+-0.9998,
+0.02
+],
+"fondo": [
+0.02,
+0.9998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 29.5,
+"a1": 41,
+"y0": 14.3,
+"y1": 16.1,
+"p": 34.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1150 180\"><path d=\"M0 85L560 0L960 0L1150 70L1150 180L0 180Z\" fill=\"#c4202b\"/><path d=\"M0 85L560 0L960 0L1150 70L960 52L560 52Z\" fill=\"#d93a40\"/><path d=\"M0 85L560 52L960 52L1150 70\" fill=\"none\" stroke=\"#8f141d\" stroke-width=\"5\"/><path d=\"M560 0V52M960 0V52\" stroke=\"#8f141d\" stroke-width=\"4\"/><text x=\"330\" y=\"172\" font-family=\"Brush Script MT, Arial\" font-size=\"140\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">Cra</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19,
+"a1": 22,
+"y0": 5.05,
+"y1": 5.6,
+"p": 34.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 55\"><rect width=\"300\" height=\"55\" fill=\"#151515\"/><text x=\"14\" y=\"42\" font-family=\"Arial\" font-size=\"40\" font-weight=\"bold\" fill=\"#e9d9a0\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><rect x=\"244\" y=\"8\" width=\"40\" height=\"39\" fill=\"none\" stroke=\"#e9d9a0\" stroke-width=\"3\"/><path d=\"M261 13H267V29H275L264 42L253 29H261Z\" fill=\"#e9d9a0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 25,
+"a1": 28,
+"y0": 5.05,
+"y1": 5.6,
+"p": 34.35,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 55\"><rect width=\"300\" height=\"55\" fill=\"#151515\"/><text x=\"14\" y=\"42\" font-family=\"Arial\" font-size=\"40\" font-weight=\"bold\" fill=\"#e9d9a0\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><rect x=\"244\" y=\"8\" width=\"40\" height=\"39\" fill=\"none\" stroke=\"#e9d9a0\" stroke-width=\"3\"/><path d=\"M261 13H267V29H275L264 42L253 29H261Z\" fill=\"#e9d9a0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 36.5,
+"a1": 41,
+"y0": 5.05,
+"y1": 5.6,
+"p": 34.35,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 55\"><rect width=\"450\" height=\"55\" fill=\"#151515\"/><text x=\"225\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"40\" font-weight=\"bold\" fill=\"#e9d9a0\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text></svg>"
+}
+]
+}

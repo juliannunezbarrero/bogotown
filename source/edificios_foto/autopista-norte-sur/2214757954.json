@@ -1,0 +1,65 @@
+{
+"ancho": 18.4,
+"fondo": 32.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2482.82,
+-5385.62
+],
+"derecha": [
+-0.27047,
+-0.96273
+],
+"fondo": [
+-0.96273,
+0.27047
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 16.3,
+"a1": 18.4,
+"y0": 4.05,
+"y1": 8.35,
+"p": 0.09,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 430\"><path d=\"M210 12L0 85V420H176Q184 420 184 404Q184 388 176 388H29V106L210 43Z\" fill=\"#a39c22\"/><path d=\"M210 18L8 90V412H172\" fill=\"none\" stroke=\"#7d7818\" stroke-width=\"4\"/><path d=\"M29 106L210 43\" fill=\"none\" stroke=\"#827c1a\" stroke-width=\"3\"/><path d=\"M60 72l34 -10l-12 16zM130 50l40 -12l-16 16zM6 200l16 30l-8 40zM60 396l50 4l-30 10z\" fill=\"#6f6a18\" opacity=\".6\"/><path d=\"M88 329V151H128L205 256V151H210V329H204L126 224V329Z\" fill=\"#aaa327\"/><path d=\"M88 151H128L205 256M126 224L204 329\" fill=\"none\" stroke=\"#8a841d\" stroke-width=\"3\"/><path d=\"M0 178H210M0 304H210\" stroke=\"#8f9445\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.25,
+"a1": 10.85,
+"y0": 1.3,
+"y1": 2.2,
+"p": 0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#24398c\"/><g fill=\"none\" stroke=\"#dde0ea\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 32Q6 30 6 48Q8 66 26 62Q40 56 36 38Q34 32 24 32M24 52L42 70\"/><path d=\"M66 28L44 34L48 68L70 62M46 50L64 46\"/><path d=\"M74 70L72 28L92 62L94 26\"/><path d=\"M100 30L122 26L102 64L126 60\"/><path d=\"M148 28L130 32L132 70L154 64M132 50L148 46\"/><ellipse cx=\"82\" cy=\"11\" rx=\"15\" ry=\"5\" stroke-width=\"3\"/><path d=\"M82 16V24M152 14L150 22M158 14L156 22\" stroke-width=\"3\"/><path d=\"M14 66L10 78M58 70V84M110 66L106 82M138 72V84\" stroke-width=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.5,
+"a1": 16.2,
+"y0": 0.95,
+"y1": 1.85,
+"p": 0.09,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 90\"><rect width=\"70\" height=\"90\" fill=\"#24398c\"/><path d=\"M12 6Q34 -2 58 6L62 26H8Z\" fill=\"#1b2a6c\"/><g fill=\"none\" stroke=\"#10152e\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 48V28L15 46V26\"/><ellipse cx=\"24\" cy=\"38\" rx=\"6\" ry=\"8\"/><path d=\"M35 26V47H43\"/><path d=\"M55 28Q45 27 46 34Q56 38 54 44Q52 49 45 46\"/><path d=\"M58 27L62 37L67 25M62 37L59 52\"/><path d=\"M18 56L35 86L52 56M26 56L35 72L44 56M35 54V86\" stroke-width=\"3\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 10,
+"y0": 0.2,
+"y1": 3.8,
+"p": -0.09,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 970 360\"><rect width=\"970\" height=\"360\" fill=\"#4b5257\"/><path d=\"M0 150Q60 90 130 120Q180 60 260 100Q330 70 400 120Q480 90 540 130Q600 100 650 120Q760 90 820 130Q900 100 970 140V360H0Z\" fill=\"#87979c\"/><g fill=\"#b9c4c2\" stroke=\"#30383d\" stroke-width=\"6\"><path d=\"M620 170Q590 70 650 30Q690 0 730 40Q790 80 750 170Q690 210 620 170Z\"/><path d=\"M20 200Q50 130 110 170Q160 210 110 260Q40 280 20 200Z\"/><path d=\"M430 170Q490 110 540 170Q560 240 490 250Q420 240 430 170Z\"/><path d=\"M800 330Q770 220 830 190Q890 170 910 240Q930 310 890 340Z\"/><path d=\"M560 340Q540 260 610 230Q680 230 690 340Z\"/></g><g fill=\"#b5434a\" stroke=\"#2c3236\" stroke-width=\"5\"><path d=\"M190 170L230 120L260 150L310 130L300 190L340 220L270 250L200 230Z\"/><path d=\"M180 290Q290 230 410 300Q330 350 200 335Z\"/></g><path d=\"M210 298Q290 262 370 300Q300 326 220 318Z\" fill=\"#d5d8d2\"/><g fill=\"#dfe3de\" stroke=\"#30383d\" stroke-width=\"4\"><circle cx=\"245\" cy=\"175\" r=\"14\"/><circle cx=\"285\" cy=\"172\" r=\"14\"/><circle cx=\"665\" cy=\"90\" r=\"15\"/><circle cx=\"712\" cy=\"90\" r=\"15\"/><circle cx=\"70\" cy=\"205\" r=\"15\"/><circle cx=\"490\" cy=\"180\" r=\"16\"/></g><g fill=\"none\" stroke=\"#2b3338\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M20 330Q60 280 100 330T170 320M360 180Q400 210 380 260T440 330M740 220Q780 250 750 300T790 340M920 190Q960 230 930 280T960 340M650 140Q690 165 730 138\"/></g><g fill=\"none\" stroke=\"#6fa3ad\" stroke-width=\"10\"><path d=\"M130 150Q170 190 150 250M560 160Q590 190 575 220M780 160L800 200M470 280L530 330\"/></g></svg>"
+}
+]
+}

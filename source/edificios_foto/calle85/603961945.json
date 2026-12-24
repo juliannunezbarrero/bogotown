@@ -1,0 +1,47 @@
+{
+"ancho": 15.7,
+"fondo": 24.3,
+"pisos": 6,
+"marco": {
+"origen": [
+-254.0,
+818.0
+],
+"derecha": [
+0.99954,
+-0.03029
+],
+"fondo": [
+-0.03029,
+-0.99954
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 13.4,
+"y0": 2.5,
+"y1": 3.25,
+"p": 0.93,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1150 75\"><rect width=\"1150\" height=\"75\" fill=\"#08793f\"/><rect x=\"690\" width=\"460\" height=\"75\" fill=\"#076b38\"/><path d=\"M478 75L540 0H572L510 75Z\" fill=\"#f3c623\"/><path d=\"M510 75L572 0H690L628 75Z\" fill=\"#0b8a48\"/><path d=\"M628 75L690 0H712L650 75Z\" fill=\"#8cc63f\"/><path d=\"M590 6H612V27H634V48H612V69H590V48H568V27H590Z\" fill=\"#ffffff\"/><text x=\"190\" y=\"56\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"56\" fill=\"#ffffff\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 13.4,
+"y0": 0.3,
+"y1": 2.4,
+"p": 1.09,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 210\"><rect width=\"430\" height=\"210\" fill=\"#e6e2e8\"/><rect width=\"265\" height=\"64\" fill=\"#4d2a78\"/><rect y=\"64\" width=\"265\" height=\"62\" fill=\"#60368d\"/><path d=\"M23 26H31V34H39V42H31V50H23V42H15V34H23Z\" fill=\"#7ac143\"/><text x=\"43\" y=\"47\" font-family=\"Arial, sans-serif\" font-size=\"25\" fill=\"#ffffff\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"bold\">DERMO</tspan>COSMÉTICA</text><text x=\"16\" y=\"88\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#ffffff\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">NO TE PIERDAS DE NUESTROS DESCUENTOS</text><text x=\"16\" y=\"111\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">LOS DÍAS VIERNES Y SÁBADO</text><g font-family=\"Arial, sans-serif\" font-size=\"24\" fill=\"#4d2a78\"><text x=\"28\" y=\"160\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-weight=\"bold\">CON</tspan>CIENCIA EN</text><text x=\"28\" y=\"188\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">SALUD DE TU PIEL</text></g><path d=\"M310 95C302 40 312 8 339 8S378 42 370 98Z\" fill=\"#3a251e\"/><path d=\"M262 210C266 150 285 112 318 104H362C398 112 414 150 418 210Z\" fill=\"#f7f9fa\"/><path d=\"M327 78H353V106L340 126L327 106Z\" fill=\"#d59f82\"/><ellipse cx=\"340\" cy=\"56\" rx=\"21\" ry=\"30\" fill=\"#e5b498\"/><path d=\"M318 52C320 26 332 20 344 22C356 24 361 36 362 52C354 44 348 36 342 30C336 40 328 46 318 52Z\" fill=\"#3a251e\"/><path d=\"M330 69Q340 80 350 69Z\" fill=\"#ffffff\"/><path d=\"M327 104L340 210M353 104L340 210\" stroke=\"#c5d2d8\" stroke-width=\"3\" fill=\"none\"/><path d=\"M374 142H380V149H387V155H380V162H374V155H367V149H374Z\" fill=\"#08793f\"/></svg>"
+}
+]
+}

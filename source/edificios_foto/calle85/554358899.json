@@ -1,0 +1,70 @@
+{
+"ancho": 15.1,
+"fondo": 23.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-269.0,
+817.4
+],
+"derecha": [
+0.99948,
+-0.03209
+],
+"fondo": [
+-0.03209,
+-0.99948
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 4.45,
+"y0": 2.77,
+"y1": 3.62,
+"p": 1.1,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 85\"><rect width=\"400\" height=\"85\" fill=\"#1a1a1c\"/><circle cx=\"52\" cy=\"40\" r=\"31\" fill=\"#f0dfa8\"/><path d=\"M52 13C60 22 64 30 61 40H43C40 30 44 22 52 13Z\" fill=\"#1a1a1c\"/><path d=\"M52 20C57 27 58 33 56 40H48C46 33 47 27 52 20Z\" fill=\"#f0dfa8\"/><g fill=\"#f0dfa8\" stroke=\"#1a1a1c\" stroke-width=\"2\"><path d=\"M52 66C33 70 19 61 14 46C31 45 44 52 52 66Z\"/><path d=\"M52 66C71 70 85 61 90 46C73 45 60 52 52 66Z\"/><path d=\"M52 67C36 60 29 49 30 36C43 41 51 51 52 67Z\"/><path d=\"M52 67C68 60 75 49 74 36C61 41 53 51 52 67Z\"/><path d=\"M52 68C40 57 40 45 52 34C64 45 64 57 52 68Z\"/></g><text x=\"245\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"16\" fill=\"#d8b25a\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Indian Restaurant</text><text x=\"104\" y=\"58\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"43\" fill=\"#f0e6c8\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">flor de loto</text><path d=\"M104 24H132M226 24H252M306 24H330\" stroke=\"#f0e6c8\" stroke-width=\"3\"/><text x=\"245\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#e0d8c0\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">la India en tu paladar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 10.35,
+"y0": 2.84,
+"y1": 3.42,
+"p": 1.05,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 58\"><rect width=\"345\" height=\"58\" fill=\"#d42a68\"/><path d=\"M0 0H48L34 58H0Z\" fill=\"#5b2a86\"/><circle cx=\"42\" cy=\"29\" r=\"27\" fill=\"#ffffff\"/><circle cx=\"42\" cy=\"29\" r=\"24.5\" fill=\"#e0245e\"/><text x=\"42\" y=\"36\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#ffffff\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">SPID</text><text x=\"88\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"37\" fill=\"#ffffff\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">Súper rápido!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 14.9,
+"y0": 2.85,
+"y1": 3.4,
+"p": 1.08,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 55\"><rect width=\"430\" height=\"55\" fill=\"#1b1c1e\"/><text x=\"215\" y=\"37\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"36\" fill=\"#f4f4f0\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">Saludablemente Natural!</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 14.9,
+"y0": 5.7,
+"y1": 6.75,
+"p": 1.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 105\"><rect width=\"190\" height=\"105\" fill=\"#f4f2ea\"/><rect width=\"190\" height=\"35\" fill=\"#e8954a\"/><rect y=\"70\" width=\"190\" height=\"35\" fill=\"#2f8a3c\"/><circle cx=\"95\" cy=\"52.5\" r=\"14\" fill=\"none\" stroke=\"#26337e\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"52.5\" r=\"7\" fill=\"none\" stroke=\"#26337e\" stroke-width=\"13\" stroke-dasharray=\"0.5 1.3326\"/><circle cx=\"95\" cy=\"52.5\" r=\"2.5\" fill=\"#26337e\"/></svg>"
+}
+]
+}

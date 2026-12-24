@@ -1,0 +1,85 @@
+{
+"ancho": 11.0,
+"fondo": 13.8,
+"pisos": 2,
+"marco": {
+"origen": [
+206.8,
+1364.4
+],
+"derecha": [
+-0.05787,
+0.99832
+],
+"fondo": [
+0.99832,
+0.05787
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.55,
+"a1": 4.55,
+"y0": 3.74,
+"y1": 4.74,
+"p": -0.09,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"49.5\" fill=\"#17191d\"/><circle cx=\"50\" cy=\"50\" r=\"43\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\"/><path d=\"M14 27A43 43 0 0 1 34 10M86 73A43 43 0 0 1 66 90\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.2\"/><rect x=\"3\" y=\"33\" width=\"94\" height=\"29\" fill=\"#17191d\"/><text x=\"50\" y=\"57\" font-family=\"Verdana, Arial\" font-size=\"29\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">amélie</text><text x=\"50\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"56\">HAIRTHERAPY</text><path d=\"M47 80Q50 75 53 80Q50 85 47 80Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.87,
+"a1": 7.35,
+"y0": 3.95,
+"y1": 5.05,
+"p": 0.06,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 110\"><rect width=\"248\" height=\"110\" fill=\"#1d4480\"/><path d=\"M0 0H70Q30 50 60 110H0Z\" fill=\"#17386d\"/><path d=\"M150 110Q200 78 248 84V110Z\" fill=\"#2a62a6\"/><path d=\"M36 8C18 8 12 24 15 40C17 56 4 66 9 84C13 98 28 103 38 98C52 92 53 76 49 62C46 50 55 40 52 25C50 14 45 8 36 8Z\" fill=\"#d8bd78\"/><path d=\"M24 18C16 40 28 52 18 76M33 14C24 38 38 54 27 92M42 16C34 38 46 58 38 92\" fill=\"none\" stroke=\"#a88645\" stroke-width=\"2.5\"/><path d=\"M29 13C21 36 34 52 23 86M46 24C41 42 50 60 45 84\" fill=\"none\" stroke=\"#f2e2ae\" stroke-width=\"2\"/><path d=\"M49 20Q57 26 56 32L59 37L55 39Q55 46 49 45Z\" fill=\"#d9a488\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\"><text x=\"68\" y=\"18\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">➔ RITUALES CAPILARES</text><text x=\"68\" y=\"29\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">➔ CORTES DE HIDRATACION CAPILAR</text><text x=\"68\" y=\"40\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">➔ MANICURE - PEDICURE (TRADICIONAL Y SEMIPERMANENTE)</text><text x=\"68\" y=\"51\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">➔ BAÑO DE ACRILICO</text><text x=\"68\" y=\"62\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">➔ DISEÑO DE CEJAS (CON PIGMENTACION)</text><text x=\"68\" y=\"73\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">➔ COLORIMETRIA (CON Y SIN DECOLORACION)</text><text x=\"68\" y=\"84\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">➔ ALISADO PHOTOLISS</text><text x=\"68\" y=\"95\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">➔ REPOSICION DE AMINOACIDOS</text></g><circle cx=\"233\" cy=\"95\" r=\"9\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"/><text x=\"233\" y=\"97\" font-family=\"Verdana, Arial\" font-size=\"5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">amélie</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 9.95,
+"y0": 2.82,
+"y1": 3.1,
+"p": -0.62,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 28\"><rect width=\"135\" height=\"28\" fill=\"#29282b\"/><g transform=\"rotate(-3 67 14)\"><text x=\"67\" y=\"19\" font-family=\"Impact, Arial Black\" font-style=\"italic\" font-size=\"19\" fill=\"#d9d5cc\" text-anchor=\"middle\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">SOPRANOS</text><path d=\"M10 22.5L70 21.5L70 23L10 24Z\" fill=\"#d9d5cc\"/><text x=\"74\" y=\"26\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"8\" fill=\"#b9785a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Barbershop</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 10.85,
+"y0": 2.35,
+"y1": 2.54,
+"p": -0.93,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 19\"><rect width=\"135\" height=\"19\" fill=\"#1d1c1f\"/><text x=\"67.5\" y=\"14.5\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"125\" lengthAdjust=\"spacingAndGlyphs\">Corte &amp; Barba</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 8.08,
+"y0": 1.43,
+"y1": 2.15,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 18 72\"><rect width=\"18\" height=\"72\" fill=\"#f2f2f0\"/><path d=\"M0 18L18 6V13L0 25ZM0 42L18 30V37L0 49ZM0 66L18 54V61L0 72Z\" fill=\"#c8283a\"/><path d=\"M0 30L18 18V25L0 37ZM0 54L18 42V49L0 61Z\" fill=\"#234a8c\"/><rect width=\"18\" height=\"7\" fill=\"#3a3b40\"/><rect y=\"65\" width=\"18\" height=\"7\" fill=\"#3a3b40\"/></svg>"
+}
+]
+}

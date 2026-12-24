@@ -1,0 +1,33 @@
+{
+"ancho": 21.8,
+"fondo": 37.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-1229.51,
+-2094.07
+],
+"derecha": [
+-0.95219,
+0.3055
+],
+"fondo": [
+0.3055,
+0.95219
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.28,
+"a1": 4.85,
+"y0": 2.5,
+"y1": 2.95,
+"p": 1.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 157 45\"><rect x=\"2\" y=\"4\" width=\"34\" height=\"37\" fill=\"#1f5f8f\"/><rect x=\"2\" y=\"4\" width=\"34\" height=\"9\" fill=\"#2f7fb0\"/><text x=\"42\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#26323c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Juan Bustos</text><g fill=\"#3c4c58\"><rect x=\"42\" y=\"32\" width=\"34\" height=\"6\"/><rect x=\"80\" y=\"32\" width=\"26\" height=\"6\"/><rect x=\"110\" y=\"32\" width=\"30\" height=\"6\"/></g></svg>"
+}
+]
+}

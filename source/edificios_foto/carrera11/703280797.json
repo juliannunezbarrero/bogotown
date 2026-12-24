@@ -1,0 +1,60 @@
+{
+"ancho": 11.9,
+"fondo": 7.3,
+"pisos": 2,
+"marco": {
+"origen": [
+596.66,
+972.94
+],
+"derecha": [
+-0.2137,
+0.9769
+],
+"fondo": [
+0.9769,
+0.2137
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 11.8,
+"y0": 4.42,
+"y1": 5.52,
+"p": -0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 110\"><rect width=\"400\" height=\"110\" fill=\"#1f5cc0\"/><path d=\"M14 12Q5 13 5 23V94Q5 104 15 104H88Q98 104 98 94V23Q98 13 89 12\" fill=\"none\" stroke=\"#f3ecc4\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g fill=\"#f6d64a\"><path d=\"M23 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M37 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M51 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M65 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M79 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/></g><g fill=\"#f3f5f7\"><path d=\"M12 95L33 28H42L23 95Z\"/><path d=\"M37 50L41 37L58 95H47L35 57Z\"/><path d=\"M45 28H53L73 95H62Z\"/><path d=\"M57 28H67L91 95H78Z\"/><path d=\"M27 95L33 73L40 95Z\"/></g><g fill=\"#f3f5f7\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"107\" y=\"55\" font-size=\"53\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">AMERICANA</text><text x=\"107\" y=\"97\" font-size=\"50\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">DE COLCHONES</text></g><circle cx=\"387\" cy=\"90\" r=\"6.5\" fill=\"none\" stroke=\"#f3f5f7\" stroke-width=\"1.4\"/><text x=\"387\" y=\"93.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#f3f5f7\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.4,
+"a1": 7.2,
+"y0": 4.42,
+"y1": 5.52,
+"p": 11.86,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 110\"><rect width=\"480\" height=\"110\" fill=\"#1f5cc0\"/><g transform=\"translate(4 0) scale(1.18 1)\"><path d=\"M14 12Q5 13 5 23V94Q5 104 15 104H88Q98 104 98 94V23Q98 13 89 12\" fill=\"none\" stroke=\"#f3ecc4\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g fill=\"#f6d64a\"><path d=\"M23 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M37 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M51 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M65 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/><path d=\"M79 5l1.6 4.4h4.6l-3.7 2.8 1.4 4.5-3.9-2.7-3.9 2.7 1.4-4.5-3.7-2.8h4.6z\"/></g><g fill=\"#f3f5f7\"><path d=\"M12 95L33 28H42L23 95Z\"/><path d=\"M37 50L41 37L58 95H47L35 57Z\"/><path d=\"M45 28H53L73 95H62Z\"/><path d=\"M57 28H67L91 95H78Z\"/><path d=\"M27 95L33 73L40 95Z\"/></g></g><g fill=\"#f3f5f7\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"130\" y=\"55\" font-size=\"53\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">AMERICANA</text><text x=\"130\" y=\"97\" font-size=\"50\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">DE COLCHONES</text></g><circle cx=\"467\" cy=\"90\" r=\"6.5\" fill=\"none\" stroke=\"#f3f5f7\" stroke-width=\"1.4\"/><text x=\"467\" y=\"93.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#f3f5f7\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 9.6,
+"y0": 1.66,
+"y1": 2.38,
+"p": 0.04,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 72\"><rect x=\"115\" y=\"0\" width=\"145\" height=\"66\" fill=\"#1c2b6b\"/><path d=\"M10 62Q-2 56 8 47Q12 36 26 39Q30 24 45 27Q54 8 72 14Q88 6 95 22Q112 22 111 38Q122 46 112 56Q102 66 88 60Q76 70 62 62Q48 70 36 62Q22 68 10 62Z\" fill=\"#e4ecf0\"/><path d=\"M20 60Q34 52 48 58Q62 50 76 57Q92 50 108 56Q100 65 88 60Q76 70 62 62Q48 70 36 62Q28 66 20 60Z\" fill=\"#b9c8d0\"/><path d=\"M262 58Q250 50 260 40Q256 24 272 22Q278 6 296 11Q312 4 320 20Q336 16 342 30Q358 26 362 39Q380 42 374 55Q366 66 350 60Q336 70 322 62Q306 70 294 62Q276 68 262 58Z\" fill=\"#e4ecf0\"/><path d=\"M268 60Q284 50 298 57Q314 50 328 57Q346 50 370 57Q362 65 350 60Q336 70 322 62Q306 70 294 62Q280 67 268 60Z\" fill=\"#b9c8d0\"/><g fill=\"#ffffff\" font-family=\"Arial, sans-serif\"><text x=\"120\" y=\"17\" font-size=\"13\" font-weight=\"700\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">LA CONEXIÓN HACIA TUS</text><text x=\"119\" y=\"59\" font-size=\"41\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">SUEÑOS</text></g></svg>"
+}
+]
+}

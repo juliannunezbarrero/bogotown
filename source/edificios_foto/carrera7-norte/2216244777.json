@@ -1,0 +1,58 @@
+{
+"ancho": 10.7,
+"fondo": 18.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-1545.47,
+-9397.41
+],
+"derecha": [
+-0.47923,
+-0.87769
+],
+"fondo": [
+-0.87769,
+0.47923
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 6.25,
+"y0": 3.06,
+"y1": 4.5,
+"p": -0.21,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 605 144\"><rect width=\"605\" height=\"144\" fill=\"#e6ebdc\"/><path d=\"M0 0H112L122 144H0Z\" fill=\"#b9cfa6\"/><path d=\"M462 0H605V144H446Z\" fill=\"#8fbfa0\"/><path d=\"M500 0H605V60Z\" fill=\"#b5d6bd\"/><path d=\"M38 36V22H92V36\" fill=\"none\" stroke=\"#1f3325\" stroke-width=\"7\"/><path d=\"M14 40H112V58H108V126H18V58H14Z\" fill=\"#1f3325\"/><rect x=\"24\" y=\"32\" width=\"14\" height=\"9\" fill=\"#1f3325\"/><rect x=\"90\" y=\"32\" width=\"14\" height=\"9\" fill=\"#1f3325\"/><rect x=\"30\" y=\"62\" width=\"66\" height=\"52\" fill=\"#a9c77c\"/><path d=\"M36 70H58V84H36ZM66 68H90V78H66ZM38 92H50V108H38ZM58 90H88V106H58Z\" fill=\"#1f3325\"/><path d=\"M62 74V98M46 84V92M78 78V90\" stroke=\"#1f3325\" stroke-width=\"4\"/><text x=\"130\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"49\" fill=\"#24302a\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS CAR 1</text><text x=\"134\" y=\"93\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#2c7a80\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICIDAD AUTOMOTRIZ</text><text x=\"146\" y=\"129\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#25402c\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS:</text><circle cx=\"283\" cy=\"120\" r=\"8\" fill=\"#58ad62\"/><text x=\"298\" y=\"129\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#25402c\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">310 272 7832</text><path d=\"M476 46Q524 8 580 40\" fill=\"none\" stroke=\"#1c5f9e\" stroke-width=\"6\"/><path d=\"M470 42H588V60H470Z\" fill=\"#2477b8\"/><path d=\"M474 60H584V126H474Z\" fill=\"#eef1f1\"/><path d=\"M474 104H584V126H474Z\" fill=\"#26352e\"/><path d=\"M482 72H502L492 90Z\" fill=\"#f3cb22\" stroke=\"#1d4f8c\" stroke-width=\"3\"/><text x=\"506\" y=\"90\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#1d4f8c\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">VARTA</text><path d=\"M484 115H554\" stroke=\"#c5d94c\" stroke-width=\"7\" stroke-dasharray=\"9 4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.95,
+"y0": 2.45,
+"y1": 2.9,
+"p": 0.47,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 45\"><rect width=\"165\" height=\"45\" fill=\"#e2a92e\"/><text x=\"10\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#3a2a18\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.4,
+"a1": 4.4,
+"y0": 0.2,
+"y1": 2.2,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\"><g fill=\"#dfe1df\" stroke=\"#34383b\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M38 50Q8 65 12 115Q18 165 45 155Q72 135 66 85Q60 48 38 50ZM38 82Q48 100 40 126Q28 110 38 82Z\"/><path d=\"M88 48L150 28L158 60L128 70L132 96L160 90L164 122L136 130L142 172L104 182Z\"/><path d=\"M158 34L246 18L250 52L220 58L230 168L194 176L186 66L160 70Z\"/><path d=\"M252 28L284 22L288 74L306 70L300 20L332 16L346 160L314 168L308 106L290 110L296 172L264 176Z\"/><path d=\"M340 34L386 22L378 58L392 92L372 112L390 158L356 168L346 100Z\"/></g><g fill=\"none\" stroke=\"#6b7174\" stroke-width=\"4\"><path d=\"M104 62L118 162M206 50L212 160M272 44L280 160M320 36L330 150M80 188Q220 170 392 180\"/><path d=\"M112 24L150 8M330 8L376 6\"/></g></svg>"
+}
+]
+}

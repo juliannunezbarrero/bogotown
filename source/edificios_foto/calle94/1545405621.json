@@ -1,0 +1,47 @@
+{
+"ancho": 19.0,
+"fondo": 29.1,
+"pisos": 7,
+"marco": {
+"origen": [
+-62.3,
+-310.68
+],
+"derecha": [
+-0.99999,
+-0.00361
+],
+"fondo": [
+-0.00361,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 7.25,
+"y0": 1.0,
+"y1": 2.75,
+"p": 2.37,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 175\"><g fill=\"none\" stroke=\"#17191b\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M90 36 C82 18 62 5 45 7 C38 8 39 18 44 25 C51 35 70 39 90 36 Z\"/><path d=\"M90 36 C98 18 118 5 135 7 C142 8 141 18 136 25 C129 35 110 39 90 36 Z\"/><path d=\"M90 36 C76 37 60 45 60 55 C60 64 71 66 78 60 C85 54 89 46 90 36 Z\"/><path d=\"M90 36 C104 37 120 45 120 55 C120 64 109 66 102 60 C95 54 91 46 90 36 Z\"/><path d=\"M90 36 C82 45 82 55 90 63 C98 55 98 45 90 36 Z\"/><path d=\"M90 36 C90 24 86 15 78 9\"/><path d=\"M90 36 C90 24 94 15 102 9\"/></g><g fill=\"#17191b\" text-anchor=\"middle\" font-weight=\"bold\"><text x=\"90\" y=\"105\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"46\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ORUGA</text><text x=\"90\" y=\"146\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"50\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">94</text><text x=\"90\" y=\"170\" font-family=\"Arial, sans-serif\" font-size=\"19\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Cl. 94 No. 16-57</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 4.1,
+"y0": 2.93,
+"y1": 3.2,
+"p": 1.78,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 27\"><rect width=\"250\" height=\"27\" fill=\"#17191b\"/><g fill=\"#e8e8e8\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\"><text x=\"12\" y=\"20\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><text x=\"142\" y=\"20\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text></g></svg>"
+}
+]
+}

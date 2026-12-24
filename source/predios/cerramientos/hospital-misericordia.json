@@ -1,0 +1,18 @@
+{
+ "predio":"Hospital La Misericordia (HOMI)",
+ "fuente":"Lindero: OpenStreetMap, vía 540487107 (ODbL), cotejado con la ortoimagen 2025 de IDECA. Reja negra con seto sobre zócalo y machones de ladrillo: Avenida Caracas (fotos de calle, sep-2024) y Calle 2 (nov-2025). La portada antigua la dibuja dist/hospitalesCentro.js. Supuesto: la malla del costado sur, sólo vista en la aérea.",
+ "dentro":[700,10040],
+ "tramos":[
+  {"nombre":"Calle 2","tipo":"reja-zocalo","alto":2.8,"color":"#191b1c","zocalo":"#a9583f","altoZocalo":0.6,"seto":{"alto":1.7,"fondo":0.7},"columnas":{"cada":8,"ancho":0.7,"material":"brick","color":"#a9583f"},
+   "puntos":[[608,9942.6],[640,9947.4],[678,9954.4],[784,9970.4]]},
+  {"nombre":"Avenida Caracas, al norte de la portada","tipo":"reja-zocalo","alto":2.8,"color":"#191b1c","zocalo":"#a9583f","altoZocalo":0.6,"seto":{"alto":1.7,"fondo":0.7},"columnas":{"cada":8,"ancho":0.7,"material":"brick","color":"#a9583f"},
+   "puntos":[[784,9970.4],[779.4,9997],[774,10018],[764.2,10063.8]]},
+  {"nombre":"Avenida Caracas, al sur de la portada","tipo":"reja-zocalo","alto":2.8,"color":"#191b1c","zocalo":"#a9583f","altoZocalo":0.6,"seto":{"alto":1.7,"fondo":0.7},"columnas":{"cada":8,"ancho":0.7,"material":"brick","color":"#a9583f"},
+   "puntos":[[759,10086.2],[752,10112],[742.6,10150]]},
+  {"nombre":"Costado sur","tipo":"malla-eslabonada","alto":2.4,"seto":true,"puntos":[[742.6,10150],[690,10138.6],[602,10117]]}
+ ],
+ "porterias":[
+  {"nombre":"Urgencias, Calle 2","x":653,"z":9949.8,"ancho":8,"tipo":"porton","color":"#191b1c","colorPilar":"#a9583f"},
+  {"nombre":"Parqueadero, Avenida Caracas","x":774.4,"z":10016.4,"ancho":7,"tipo":"talanquera","color":"#2f6fbe","colorPilar":"#a9583f"}
+ ]
+}

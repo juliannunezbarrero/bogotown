@@ -1,0 +1,47 @@
+{
+"ancho": 23.8,
+"fondo": 44.3,
+"pisos": 19,
+"marco": {
+"origen": [
+906.68,
+1974.25
+],
+"derecha": [
+-0.09274,
+0.99569
+],
+"fondo": [
+0.99569,
+0.09274
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.0,
+"a1": 16.0,
+"y0": 2.86,
+"y1": 3.84,
+"p": 1.55,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 98\"><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#f0eee8\" opacity=\"0.6\"><text x=\"201\" y=\"18\" font-size=\"17\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"201\" y=\"45\" font-size=\"18\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\">CORPORACION FINANCIERA DE CALDAS S.A.</text><text x=\"201\" y=\"89\" font-size=\"39\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\" word-spacing=\"8\">CORFICALDAS S.A.</text></g><g fill=\"#3a3632\"><text x=\"200\" y=\"17\" font-size=\"17\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"200\" y=\"44\" font-size=\"18\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\">CORPORACION FINANCIERA DE CALDAS S.A.</text><text x=\"200\" y=\"88\" font-size=\"39\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\" word-spacing=\"8\">CORFICALDAS S.A.</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 3.5,
+"y0": 2.75,
+"y1": 3.05,
+"p": 1.55,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 30\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\"><text x=\"5\" y=\"25\" fill=\"#f0eee8\" opacity=\"0.6\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 7 Nº 74B-56/64</text><text x=\"4\" y=\"24\" fill=\"#3a3632\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 7 Nº 74B-56/64</text></g></svg>"
+}
+]
+}

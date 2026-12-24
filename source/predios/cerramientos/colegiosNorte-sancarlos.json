@@ -1,0 +1,129 @@
+{
+ "predio": "Colegio San Carlos",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 192: fotos de calle de mar-2026.",
+ "dentro": [
+  -3014.8,
+  -9851.1
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2928.6,
+     -10090.8
+    ],
+    [
+     -3007.8,
+     -10051.3
+    ],
+    [
+     -3066.1,
+     -10022.1
+    ],
+    [
+     -3129.0,
+     -9991.8
+    ],
+    [
+     -3196.7,
+     -9959.5
+    ]
+   ],
+   "nombre": "Calle 192",
+   "color": "#2f5d4c",
+   "alto": 2.4,
+   "zocalo": "#a8654a",
+   "altoZocalo": 0.5,
+   "seto": {
+    "alto": 3,
+    "fondo": 1.2
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2928.6,
+     -10090.8
+    ],
+    [
+     -2841.5,
+     -9929.9
+    ],
+    [
+     -2790.0,
+     -9829.8
+    ],
+    [
+     -2746.9,
+     -9738.1
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#2f5d4c"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2746.9,
+     -9738.1
+    ],
+    [
+     -2817.4,
+     -9681.6
+    ],
+    [
+     -2911.5,
+     -9618.7
+    ],
+    [
+     -3008.3,
+     -9547.8
+    ]
+   ],
+   "nombre": "canal",
+   "color": "#8f9694",
+   "maleza": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3008.3,
+     -9547.8
+    ],
+    [
+     -3056.9,
+     -9658.6
+    ],
+    [
+     -3098.3,
+     -9755.4
+    ],
+    [
+     -3148.5,
+     -9856.1
+    ],
+    [
+     -3196.7,
+     -9959.5
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#8f9694"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3066.1,
+   "z": -10022.1,
+   "ancho": 8,
+   "color": "#2b62ab",
+   "hojas": "batientes",
+   "caseta": "derecha",
+   "colorCaseta": "#a8654a"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+"ancho": 13.5,
+"fondo": 22.0,
+"pisos": 4,
+"marco": {
+"origen": [
+108.4,
+1697.6
+],
+"derecha": [
+-0.01818,
+0.99983
+],
+"fondo": [
+0.99983,
+0.01818
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.65,
+"a1": 8.2,
+"y0": 2.32,
+"y1": 2.81,
+"p": -0.41,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 49\"><rect width=\"255\" height=\"49\" fill=\"#f0efec\"/><text x=\"127.5\" y=\"35\" font-family=\"Georgia, serif\" font-size=\"32\" fill=\"#8b8d88\" text-anchor=\"middle\" textLength=\"237\" lengthAdjust=\"spacingAndGlyphs\">Joyería Esterlina</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.22,
+"a1": 6.53,
+"y0": 2.92,
+"y1": 3.48,
+"p": -0.52,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 131 56\"><rect width=\"131\" height=\"56\" fill=\"#1d1e21\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#dff0df\" text-anchor=\"middle\"><text x=\"65.5\" y=\"25\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">JOYERÍA</text><text x=\"65.5\" y=\"49\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">RELOJERÍA</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.48,
+"a1": -0.03,
+"y0": 2.95,
+"y1": 3.45,
+"p": 5.18,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 50\"><rect width=\"45\" height=\"50\" fill=\"#1d1e21\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#dff0df\" text-anchor=\"middle\"><text x=\"22.5\" y=\"22\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">JOYERÍA</text><text x=\"22.5\" y=\"41\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">RELOJERÍA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 10.9,
+"y0": 1.08,
+"y1": 1.95,
+"p": 0.18,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 87\"><rect width=\"120\" height=\"87\" fill=\"#25272b\"/><g fill=\"none\" stroke=\"#e9e9e6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M69 14C65 4 51 8 43 22C34 38 36 53 48 53C56 53 63 46 68 39\" stroke-width=\"3.2\"/><path d=\"M62 42C72 41 80 35 78 29C75 23 64 32 63 43C62 54 74 55 85 44\" stroke-width=\"2.8\"/></g><text x=\"60\" y=\"73\" font-family=\"Arial, sans-serif\" font-size=\"13\" fill=\"#e9e9e6\" text-anchor=\"middle\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">CIELOCANTO</text><path d=\"M32 80H88\" stroke=\"#a9aaa8\" stroke-width=\"1.2\" stroke-dasharray=\"3 1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.33,
+"a1": 12.17,
+"y0": 2.8,
+"y1": 3.23,
+"p": -0.59,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 43\"><rect width=\"84\" height=\"43\" fill=\"#f6f3ee\"/><ellipse cx=\"42\" cy=\"28\" rx=\"40\" ry=\"14\" fill=\"#3f78bd\"/><ellipse cx=\"42\" cy=\"28\" rx=\"37.5\" ry=\"12\" fill=\"#ffffff\"/><path d=\"M6 25Q42 19 78 25V34Q42 41 6 34Z\" fill=\"#d0242b\"/><text x=\"42\" y=\"19\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#d0242b\" stroke=\"#ffffff\" stroke-width=\"3\" paint-order=\"stroke\" stroke-linejoin=\"round\" text-anchor=\"middle\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Dulce</text><text x=\"42\" y=\"34\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Leana mía</text></svg>"
+}
+]
+}

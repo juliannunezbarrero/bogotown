@@ -1,0 +1,83 @@
+{
+"ancho": 21.7,
+"fondo": 19.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-3017.7,
+-7393.3
+],
+"derecha": [
+0.30064,
+0.95374
+],
+"fondo": [
+0.95374,
+-0.30064
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.25,
+"a1": 12.5,
+"y0": 3.3,
+"y1": 4.2,
+"p": 0.14,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 90\"><rect width=\"325\" height=\"90\" fill=\"#d3d6e0\"/><path d=\"M186 90 C188 72 200 62 214 62 C226 64 230 78 229 90 Z\" fill=\"#6fae3a\"/><path d=\"M0 0 H184 C197 22 201 56 191 90 H0 Z\" fill=\"#233f94\"/><text x=\"16\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#ffffff\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">ENTREGA DE MEDICAMENTOS</text><text x=\"16\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">DISPENSARIO</text><path d=\"M272 46 C260 46 254 39 255 31 C266 29 273 36 272 46 Z\" fill=\"#4f8f35\"/><path d=\"M274 46 C272 32 281 25 294 27 C295 39 287 47 274 46 Z\" fill=\"#8cc63f\"/><text x=\"240\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#4f7f35\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">evedisa</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 13.7,
+"y0": 2.32,
+"y1": 2.78,
+"p": 1.69,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 46\"><rect width=\"460\" height=\"46\" fill=\"#a39b8e\"/><path d=\"M4 21 L13 5 H39 L49 21 L45 24 H8 Z\" fill=\"#b5202b\"/><path d=\"M9 26 H44 V42 H32 V31 H21 V42 H9 Z\" fill=\"#a3202a\"/><path d=\"M8 23 H45\" stroke=\"#d8b0a8\" stroke-width=\"1.5\"/><text x=\"74\" y=\"37\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"37\" fill=\"#a3202a\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.4,
+"a1": 5.6,
+"y0": 2.32,
+"y1": 2.78,
+"p": 1.31,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 46\"><rect width=\"320\" height=\"46\" fill=\"#a39b8e\"/><path d=\"M4 21 L11 7 H33 L41 21 L38 24 H7 Z\" fill=\"#b5202b\"/><path d=\"M8 26 H37 V40 H27 V30 H18 V40 H8 Z\" fill=\"#a3202a\"/><path d=\"M7 23 H38\" stroke=\"#d8b0a8\" stroke-width=\"1.5\"/><text x=\"54\" y=\"35\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"32\" fill=\"#a3202a\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.2,
+"a1": 4.0,
+"y0": 2.35,
+"y1": 2.75,
+"p": 1.69,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 40\"><rect width=\"180\" height=\"40\" fill=\"#a39b8e\"/><path d=\"M10 28 H7 C4 22 6 17 13 16 C18 8 32 7 38 16 C46 17 50 21 49 28 H45 M20 28 H35\" fill=\"none\" stroke=\"#a3202a\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"28\" r=\"4\" fill=\"none\" stroke=\"#a3202a\" stroke-width=\"2.5\"/><circle cx=\"40\" cy=\"28\" r=\"4\" fill=\"none\" stroke=\"#a3202a\" stroke-width=\"2.5\"/><text x=\"58\" y=\"30\" font-family=\"Arial\" font-size=\"25\" fill=\"#a3202a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Davi</text><text x=\"103\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#a3202a\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Movil</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 6.7,
+"y0": 10.9,
+"y1": 12.1,
+"p": 0.11,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 120\"><rect width=\"440\" height=\"120\" fill=\"#cfccc6\"/><path d=\"M150 120 C260 116 370 104 440 80 V120 Z\" fill=\"#7fa832\"/><path d=\"M220 120 C310 117 385 108 440 91 V120 Z\" fill=\"#55585a\"/><text x=\"8\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#b8322a\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"304\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#b8322a\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">ÁREA: 1194 M2</text><path d=\"M304 33 H430 M304 43 H420\" stroke=\"#a8685f\" stroke-width=\"4\" stroke-dasharray=\"14 3 22 3\"/><g fill=\"none\" stroke=\"#6fa03a\" stroke-width=\"3\"><circle cx=\"17\" cy=\"71\" r=\"9\"/><circle cx=\"229\" cy=\"71\" r=\"9\"/></g><text x=\"30\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#444444\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">301 562 3402</text><text x=\"242\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#444444\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">350 318 9980</text><path d=\"M10 114 V102 L20 92 L30 102 V114 Z\" fill=\"none\" stroke=\"#5f8f2e\" stroke-width=\"3\"/><path d=\"M36 103 H84 M36 111 H70\" stroke=\"#5f6f45\" stroke-width=\"4\"/></svg>"
+}
+]
+}

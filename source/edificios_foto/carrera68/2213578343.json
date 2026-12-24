@@ -1,0 +1,43 @@
+{
+"ancho": 22.3,
+"fondo": 14.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3364.52,
+2325.9
+],
+"derecha": [
+0.04757,
+-0.99887
+],
+"fondo": [
+-0.99887,
+-0.04757
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 11.91,
+"y0": 2.8,
+"y1": 3.43,
+"p": -1.46,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 291 63\"><rect width=\"291\" height=\"63\" fill=\"#dfe1e1\"/><rect x=\"1\" y=\"1\" width=\"289\" height=\"61\" fill=\"none\" stroke=\"#b9bcbd\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"23\" r=\"14\" fill=\"#f4f4f3\"/><path d=\"M52 13h8v6h6v8h-6v6h-8v-6h-6v-8h6z\" fill=\"#d0282e\"/><text x=\"56\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#35383b\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">Cruz Roja</text><text x=\"56\" y=\"54\" font-family=\"Arial\" font-size=\"6.5\" fill=\"#35383b\" text-anchor=\"middle\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Colombiana</text><rect x=\"106\" y=\"8\" width=\"2\" height=\"47\" fill=\"#35383b\"/><text x=\"118\" y=\"40\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"39\" fill=\"#35383b\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">S.A.M.U.</text><text x=\"268\" y=\"19\" font-family=\"Arial\" font-size=\"10\" fill=\"#35383b\">®</text><text x=\"118\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#35383b\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Servicio de Atención Médica de Urgencias</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 10.6,
+"a1": 13.2,
+"y0": 2.4,
+"y1": 5.0,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 260\"><path d=\"M87 0h86v87h87v86h-87v87h-86v-87h-87v-86h87z\" fill=\"#c9514c\"/></svg>"
+}
+]
+}

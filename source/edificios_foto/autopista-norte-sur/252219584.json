@@ -1,0 +1,64 @@
+{
+"ancho": 13.0,
+"fondo": 30.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-1504.16,
+-2336.41
+],
+"derecha": [
+-0.3032,
+-0.95293
+],
+"fondo": [
+-0.95293,
+0.3032
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 5.35,
+"y0": 2.72,
+"y1": 4.45,
+"p": -0.28,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 173\"><rect width=\"500\" height=\"173\" fill=\"#25262a\"/><g transform=\"translate(95 33)\"><path fill=\"#f4f4f4\" d=\"M0 0H56V24H49L46 17H39V82H15V17H9L6 24H0ZM60 0H84V31H96V0H120V82H96V50H84V82H60ZM125 0H149V56Q149 65 156 65Q163 65 163 56V0H187V54Q187 82 156 82Q125 82 125 54ZM192 0H216V56H240V0H296V22H290L286 16H264V29H285V44H264V56H300V82H192Z\"/><text x=\"214\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#1d1d1f\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">SWEDEN</text></g><circle cx=\"411\" cy=\"38\" r=\"9\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"1.8\"/><text x=\"411\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#f0f0f0\">R</text><text x=\"66\" y=\"145\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#eeeeee\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Av. Cra. 45 No. 120-25 - Tels: 6375774 - 7561839</text><rect y=\"153\" width=\"500\" height=\"20\" fill=\"#1b1b1b\"/><path d=\"M-10 163H510\" stroke=\"#d9b04a\" stroke-width=\"20\" stroke-dasharray=\"13 13\" transform=\"translate(163 0) skewX(-45)\"/><path d=\"M-190 163H-10M510 163H700\" stroke=\"#d9b04a\" stroke-width=\"20\" stroke-dasharray=\"13 13\" transform=\"translate(163 0) skewX(-45)\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.53,
+"a1": 8.08,
+"y0": 5.35,
+"y1": 6.6,
+"p": 1.59,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 125\"><rect width=\"355\" height=\"125\" fill=\"#25262a\"/><g transform=\"translate(49 26) scale(.877)\"><path fill=\"#f4f4f4\" d=\"M0 0H56V24H49L46 17H39V82H15V17H9L6 24H0ZM60 0H84V31H96V0H120V82H96V50H84V82H60ZM125 0H149V56Q149 65 156 65Q163 65 163 56V0H187V54Q187 82 156 82Q125 82 125 54ZM192 0H216V56H240V0H296V22H290L286 16H264V29H285V44H264V56H300V82H192Z\"/><text x=\"214\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#1d1d1f\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">SWEDEN</text></g><circle cx=\"322\" cy=\"20\" r=\"7.5\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"1.5\"/><text x=\"322\" y=\"24\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#f0f0f0\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.44,
+"a1": 12.84,
+"y0": 2.8,
+"y1": 4.36,
+"p": -0.06,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 156\"><rect width=\"740\" height=\"156\" fill=\"#9cad9a\"/><path d=\"M90 0H480V70H90Z\" fill=\"#c3d0c2\"/><path d=\"M0 85Q60 60 130 82T300 75T480 78T740 72V120H0Z\" fill=\"#71866c\"/><path d=\"M300 0H455Q470 25 440 42Q425 65 395 58Q365 80 340 60Q305 60 300 0Z\" fill=\"#4f6848\"/><path d=\"M382 130L388 50L365 20M388 60L415 22\" stroke=\"#33402f\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 118H740V156H0Z\" fill=\"#a9b3a6\"/><path d=\"M440 88H740M440 100H740\" stroke=\"#dfe5dc\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#30383a\" stroke-width=\"2.5\"><circle cx=\"499\" cy=\"45\" r=\"17\"/><circle cx=\"545\" cy=\"45\" r=\"17\"/><circle cx=\"585\" cy=\"43\" r=\"17\"/><path d=\"M499 45L510 20H535L545 45M510 20L520 45L535 20M499 45H520M545 43L555 18H576L585 43M555 18L566 43L576 18M530 14H540M570 12H582M482 66H605\"/></g><path d=\"M396 128Q396 108 418 103L470 96Q500 72 535 70H585Q612 73 625 94L636 102V130L622 138H410Z\" fill=\"#8fa3ad\"/><path d=\"M482 97Q505 78 537 77V96ZM543 77H582Q600 80 608 93L543 96Z\" fill=\"#34434a\"/><path d=\"M425 114L620 106\" stroke=\"#c6d3d8\" stroke-width=\"2\"/><path d=\"M398 116L422 110L418 121L400 125Z\" fill=\"#e8eef0\"/><g fill=\"#22282b\" stroke=\"#b9c2c5\" stroke-width=\"4\"><circle cx=\"464\" cy=\"134\" r=\"16\"/><circle cx=\"613\" cy=\"128\" r=\"16\"/></g><circle cx=\"676\" cy=\"88\" r=\"6\" fill=\"#5a4a3c\"/><path d=\"M667 95H684L692 125H664Z\" fill=\"#e6e8e2\"/><path d=\"M650 127L664 118L700 128V141H650Z\" fill=\"#cdbb55\"/><rect x=\"616\" y=\"12\" width=\"92\" height=\"54\" fill=\"#2a2b2e\"/><path transform=\"translate(626 28) scale(.24)\" fill=\"#fff\" d=\"M0 0H56V24H49L46 17H39V82H15V17H9L6 24H0ZM60 0H84V31H96V0H120V82H96V50H84V82H60ZM125 0H149V56Q149 65 156 65Q163 65 163 56V0H187V54Q187 82 156 82Q125 82 125 54ZM192 0H216V56H240V0H296V22H264V29H285V44H264V56H300V82H192Z\"/><g font-family=\"Arial\" fill=\"#f1f4ee\"><text x=\"4\" y=\"134\" font-size=\"22\" textLength=\"78\">ENJOY</text><text x=\"12\" y=\"150\" font-size=\"15\" textLength=\"70\">THE RIDE</text></g></svg>"
+}
+]
+}

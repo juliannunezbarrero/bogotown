@@ -1,0 +1,46 @@
+{
+"ancho": 10.3,
+"fondo": 28.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2540.7,
+-5561.6
+],
+"derecha": [
+-0.30113,
+-0.95358
+],
+"fondo": [
+-0.95358,
+0.30113
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 4.65,
+"y0": 5.55,
+"y1": 6.4,
+"p": -0.02,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 85\"><circle cx=\"42\" cy=\"42.5\" r=\"41\" fill=\"#3f7fae\"/><circle cx=\"42\" cy=\"42.5\" r=\"38\" fill=\"#4a8fc0\"/><circle cx=\"42\" cy=\"42.5\" r=\"32\" fill=\"none\" stroke=\"#dcebf4\" stroke-width=\"2\"/><path d=\"M40 28 L31 66\" fill=\"none\" stroke=\"#f4f8fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M24 36 C25 23 40 18 51 21 C65 25 63 43 51 48 C46 50 41 50 38 48\" fill=\"none\" stroke=\"#f4f8fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"97\" y=\"40\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#2f3336\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\">Plenitud de vida</text><text x=\"95\" y=\"38\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#f0f1f1\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\">Plenitud de vida</text><text x=\"125\" y=\"70\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"23\" fill=\"#d4d7d8\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">Una Iglesia Saludable</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.92,
+"a1": 6.07,
+"y0": 5.5,
+"y1": 6.4,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 90\"><rect x=\"6\" y=\"2\" width=\"3\" height=\"86\" fill=\"#1d1f20\"/><path d=\"M36 58 L56 18 H68 V58 H57 V34 L46 58 Z\" fill=\"#151617\"/><path d=\"M49 58 L55 45 V58 Z\" fill=\"#b3262b\"/><path fill-rule=\"evenodd\" d=\"M71 18 H84 C98 18 106 26 106 38 C106 50 98 58 84 58 H71 Z M81 27 V49 H85 C92 49 96 45 96 38 C96 31 92 27 85 27 Z\" fill=\"#151617\"/><text x=\"28\" y=\"74\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#151617\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ASAMBLEAS DE DIOS</text></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 3.5,
+"fondo": 28.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-3698.9,
+-940.9
+],
+"derecha": [
+0.99951,
+0.03145
+],
+"fondo": [
+0.03145,
+-0.99951
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 3.49,
+"y0": 2.78,
+"y1": 3.42,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 64\"><rect width=\"254\" height=\"64\" fill=\"#e9d92b\"/><path d=\"M50 9H249V55H50L60 32Z\" fill=\"#17181a\"/><path d=\"M18 5H46L60 32L46 59H18L4 32Z\" fill=\"#17181a\" stroke=\"#e9d92b\" stroke-width=\"2\"/><path d=\"M20 10H44L55 32L44 54H20L9 32Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><path d=\"M20 24L24 16H40L44 24Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M22 43H42L39 49H25Z\" fill=\"#ffffff\"/><rect x=\"12\" y=\"26\" width=\"40\" height=\"13\" fill=\"#ffffff\"/><text x=\"32\" y=\"35.5\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"8.5\" fill=\"#17181a\" text-anchor=\"middle\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text><text x=\"64\" y=\"46\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"39\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.14,
+"a1": 1.76,
+"y0": 0.3,
+"y1": 1.1,
+"p": -0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 62 80\"><rect width=\"62\" height=\"80\" fill=\"#e9d92b\"/><path d=\"M18 5H44L57 30L44 55H18L5 30Z\" fill=\"#17181a\"/><path d=\"M20 9H42L53 30L42 51H20L9 30Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.4\"/><path d=\"M20 22L24 14H38L42 22Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\"/><path d=\"M22 40H40L37 46H25Z\" fill=\"#ffffff\"/><rect x=\"12\" y=\"24\" width=\"38\" height=\"12\" fill=\"#ffffff\"/><text x=\"31\" y=\"33\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"8\" fill=\"#17181a\" text-anchor=\"middle\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text><text x=\"31\" y=\"73\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#17181a\" text-anchor=\"middle\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+}
+]
+}

@@ -1,0 +1,31 @@
+{
+"ancho": 8.5,
+"fondo": 4.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-5442.88348,
+-14445.15829
+],
+"derecha": [
+-0.57549,
+-0.81781
+],
+"fondo": [
+-0.73194,
+0.5150635
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 8.1,
+"y0": 4.8,
+"y1": 6.9,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 210\"><rect width=\"440\" height=\"210\" fill=\"#3f62b5\"/><path d=\"M88 14H372L436 118H24Z\" fill=\"#f3f5fa\"/><path d=\"M0 0H84L0 128Z\" fill=\"#5577c4\"/><path d=\"M0 150L24 118H436L440 124V136H12L0 154Z\" fill=\"#2f4f9f\"/><path d=\"M350 0H440V120Z\" fill=\"#34509c\"/><path d=\"M384 0H440V72Z\" fill=\"#d8434e\"/><path d=\"M0 0H440V8H0Z\" fill=\"#e9edf6\"/><text x=\"220\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#8a9cc9\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">PLANTA</text><rect x=\"165\" y=\"78\" width=\"110\" height=\"16\" rx=\"3\" fill=\"#a9b6d8\"/><g fill=\"#ffffff\"><rect x=\"136\" y=\"156\" width=\"62\" height=\"17\" rx=\"3\"/><rect x=\"205\" y=\"156\" width=\"46\" height=\"17\" rx=\"3\"/><rect x=\"258\" y=\"156\" width=\"56\" height=\"17\" rx=\"3\"/></g><g fill=\"#dfe6f5\"><rect x=\"18\" y=\"180\" width=\"52\" height=\"9\" rx=\"2\"/><rect x=\"18\" y=\"193\" width=\"36\" height=\"6\" rx=\"2\"/></g></svg>"
+}
+]
+}

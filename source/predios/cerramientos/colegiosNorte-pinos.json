@@ -1,0 +1,117 @@
+{
+ "predio": "Gimnasio Los Pinos",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 192: fotos de calle de mar-2026.",
+ "dentro": [
+  -2817.7,
+  -10217.1
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -2921.1,
+     -10107.3
+    ],
+    [
+     -2899.7,
+     -10111.5
+    ],
+    [
+     -2820.5,
+     -10127.2
+    ],
+    [
+     -2805.0,
+     -10130.3
+    ],
+    [
+     -2786.0,
+     -10134.0
+    ],
+    [
+     -2751.5,
+     -10140.7
+    ],
+    [
+     -2693.4,
+     -10153.2
+    ],
+    [
+     -2588.3,
+     -10173.9
+    ],
+    [
+     -2561.8,
+     -10179.2
+    ]
+   ],
+   "nombre": "Calle 192",
+   "color": "#d2bfa9",
+   "alto": 2.4,
+   "seto": {
+    "alto": 3.1,
+    "fondo": 1
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2561.8,
+     -10179.2
+    ],
+    [
+     -2601.8,
+     -10267.2
+    ],
+    [
+     -2644.9,
+     -10358.9
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#8f9694"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2999.0,
+     -10208.4
+    ],
+    [
+     -2976.4,
+     -10210.2
+    ],
+    [
+     -2951.3,
+     -10163.1
+    ],
+    [
+     -2921.1,
+     -10107.3
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#8f9694"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2795.7,
+   "z": -10132.1,
+   "ancho": 6,
+   "relleno": "lamina",
+   "color": "#2f7a4c",
+   "colorPilar": "#e3ddd2",
+   "alto": 2.6
+  },
+  {
+   "x": -2571.1,
+   "z": -10177.5,
+   "ancho": 7,
+   "color": "#33363a"
+  }
+ ]
+}

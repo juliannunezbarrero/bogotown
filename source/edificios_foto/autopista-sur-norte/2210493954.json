@@ -1,0 +1,57 @@
+{
+"ancho": 16.7,
+"fondo": 10.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-4935.07,
+-13396.82
+],
+"derecha": [
+0.33596,
+0.94188
+],
+"fondo": [
+0.94188,
+-0.33596
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 9.9,
+"y0": 3.24,
+"y1": 4.21,
+"p": 2.61,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 97\"><rect width=\"400\" height=\"97\" fill=\"#67408f\"/><path d=\"M0 0H70L20 97H0ZM300 97L345 0H400V97Z\" fill=\"#5a3580\"/><g fill=\"none\" stroke=\"#f2eff5\" stroke-width=\"14\"><path d=\"M31 76V27H62Q69 27 69 34V46Q69 53 62 53H31\"/><path d=\"M94 27H122Q129 27 129 34V62Q129 69 122 69H94Q87 69 87 62V34Q87 27 94 27Z\"/><path d=\"M147 20V62Q147 69 154 69H184\"/><path d=\"M195 76V34Q195 27 202 27H230Q237 27 237 34V76M195 55H237\"/><path d=\"M255 76V27H288Q295 27 295 34V44Q295 51 288 51H255M276 51L294 76\"/><path d=\"M313 20V76\"/><path d=\"M376 27H338Q331 27 331 34V41Q331 48 338 48H362Q369 48 369 55V62Q369 69 362 69H324\"/></g><path d=\"M108 30L112 44L126 48L112 52L108 66L104 52L90 48L104 44Z\" fill=\"#f2eff5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.12,
+"a1": 5.68,
+"y0": 1.87,
+"y1": 2.33,
+"p": 2.84,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 46\"><rect width=\"56\" height=\"46\" fill=\"#2674ad\"/><g transform=\"translate(0 16.3) scale(0.14)\"><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\"><path d=\"M31 76V27H62Q69 27 69 34V46Q69 53 62 53H31\"/><path d=\"M94 27H122Q129 27 129 34V62Q129 69 122 69H94Q87 69 87 62V34Q87 27 94 27Z\"/><path d=\"M147 20V62Q147 69 154 69H184\"/><path d=\"M195 76V34Q195 27 202 27H230Q237 27 237 34V76M195 55H237\"/><path d=\"M255 76V27H288Q295 27 295 34V44Q295 51 288 51H255M276 51L294 76\"/><path d=\"M313 20V76\"/><path d=\"M376 27H338Q331 27 331 34V41Q331 48 338 48H362Q369 48 369 55V62Q369 69 362 69H324\"/></g><path d=\"M108 30L112 44L126 48L112 52L108 66L104 52L90 48L104 44Z\" fill=\"#ffffff\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.33,
+"a1": 2.37,
+"y0": 0.28,
+"y1": 1.07,
+"p": 1.22,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 204 79\"><rect width=\"204\" height=\"79\" fill=\"#c9473f\"/><text x=\"46\" y=\"54\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#2a1c1c\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">KTM</text></svg>"
+}
+]
+}

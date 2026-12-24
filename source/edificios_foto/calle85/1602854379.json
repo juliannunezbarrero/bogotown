@@ -1,0 +1,107 @@
+{
+"ancho": 16.2,
+"fondo": 22.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-58.65,
+812.1
+],
+"derecha": [
+0.99914,
+-0.04142
+],
+"fondo": [
+-0.04142,
+-0.99914
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 5.03,
+"y0": 2.45,
+"y1": 2.95,
+"p": 0.46,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 241 50\"><rect width=\"241\" height=\"50\" fill=\"#dfb63a\"/><rect y=\"35\" width=\"241\" height=\"15\" fill=\"#a82a22\"/><rect x=\"4\" y=\"5\" width=\"23\" height=\"25\" fill=\"#3a3220\"/><circle cx=\"15.500\" cy=\"13\" r=\"5\" fill=\"none\" stroke=\"#e6c65a\" stroke-width=\"3\"/><path d=\"M14 18h3v9h-3zM17 22h4v3h-4z\" fill=\"#e6c65a\"/><text x=\"32\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#a31f1f\" stroke=\"#6e1414\" stroke-width=\"0.6\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text><path d=\"M208 9h20v7h-8v14h-5V16h-7z\" fill=\"#3a3220\"/><text x=\"8\" y=\"46.500\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11.500\" fill=\"#f3e3a0\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.33,
+"a1": 7.85,
+"y0": 0.95,
+"y1": 2.1,
+"p": 0.5,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 115\"><rect width=\"52\" height=\"115\" fill=\"#d9a63a\"/><rect x=\"1\" y=\"1\" width=\"50\" height=\"113\" fill=\"none\" stroke=\"#a8741f\" stroke-width=\"1\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#7a2418\"><text x=\"4\" y=\"15\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">VENTA DE</text><text x=\"4\" y=\"30\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">CHAPAS</text><text x=\"4\" y=\"45\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">GUARDAS</text><text x=\"4\" y=\"60\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">CANDADOS</text><text x=\"4\" y=\"75\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">LLAVES</text><text x=\"4\" y=\"90\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">PLASTICO</text><text x=\"4\" y=\"105\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">PINTURA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.94,
+"a1": 10.36,
+"y0": 2.4,
+"y1": 2.95,
+"p": 0.46,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 242 55\"><rect width=\"242\" height=\"55\" fill=\"#dcb93f\"/><rect y=\"40\" width=\"242\" height=\"15\" fill=\"#a82a22\"/><g fill=\"#2a2a20\"><path fill-rule=\"evenodd\" d=\"M18 8a12 12 0 1 0 0 24a12 12 0 1 0 0-24zM14 15a5 5 0 1 1 0 10a5 5 0 1 1 0-10z\"/><path d=\"M28 17h54l5 3-5 4h-4v7h-5v-4h-4v6h-6v-9H28z\"/></g><text x=\"94\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#2a2a20\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Cerrajeria</text><text x=\"150\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#2a2a20\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">85</text><text x=\"8\" y=\"51.500\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11.500\" fill=\"#f3e3a0\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">DUPLICADO DE LLAVES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.05,
+"a1": 12.5,
+"y0": 2.5,
+"y1": 2.9,
+"p": 0.46,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 40\"><rect width=\"145\" height=\"40\" fill=\"#59664f\"/><ellipse cx=\"72.500\" cy=\"20\" rx=\"69\" ry=\"17.500\" fill=\"#2f2e24\" stroke=\"#e6cf6a\" stroke-width=\"2\"/><text x=\"18\" y=\"27\" font-family=\"Arial\" font-weight=\"700\" font-size=\"21\" fill=\"#e6cf6a\" textLength=\"109\" lengthAdjust=\"spacingAndGlyphs\">Cambio 10</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.7,
+"a1": 15.55,
+"y0": 2.5,
+"y1": 2.9,
+"p": 0.46,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 40\"><rect width=\"285\" height=\"40\" fill=\"#59664f\"/><path d=\"M0 1h285M0 39h285\" stroke=\"#3d4738\" stroke-width=\"2\"/><text x=\"20\" y=\"28\" font-family=\"Arial\" font-weight=\"700\" font-size=\"23\" fill=\"#d9d6b8\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\">Cambios - Exchange</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.35,
+"a1": 13.4,
+"y0": 1.95,
+"y1": 2.3,
+"p": 0.52,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 35\"><rect width=\"105\" height=\"35\" fill=\"#1c2a2a\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#dfe8dc\"><text x=\"5\" y=\"15\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">CURRENCY</text><text x=\"5\" y=\"31\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">EXCHANGE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.6,
+"a1": 15.45,
+"y0": 1.6,
+"y1": 2.2,
+"p": 0.52,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 60\"><rect width=\"85\" height=\"60\" fill=\"#1e2b45\"/><text x=\"6\" y=\"18\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#f0eee0\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">CAMBIO</text><g><rect x=\"6\" y=\"25\" width=\"21\" height=\"13\" fill=\"#f0eee0\"/><path d=\"M6 27h21M6 31h21M6 35h21\" stroke=\"#b5282c\" stroke-width=\"2\"/><rect x=\"6\" y=\"25\" width=\"9\" height=\"7\" fill=\"#28448c\"/><rect x=\"32\" y=\"25\" width=\"21\" height=\"13\" fill=\"#2446a0\"/><circle cx=\"42.500\" cy=\"31.500\" r=\"4\" fill=\"none\" stroke=\"#f2cf3a\" stroke-width=\"1.500\" stroke-dasharray=\"1.200 1\"/><rect x=\"58\" y=\"25\" width=\"21\" height=\"13\" fill=\"#28448c\"/><path d=\"M58 25l21 13M79 25L58 38M68.500 25v13M58 31.500h21\" stroke=\"#f0eee0\" stroke-width=\"3\"/><path d=\"M68.500 25v13M58 31.500h21\" stroke=\"#b5282c\" stroke-width=\"1.500\"/><rect x=\"6\" y=\"43\" width=\"21\" height=\"12\" fill=\"#f0eee0\"/><path d=\"M6 43h6v12H6zM21 43h6v12h-6z\" fill=\"#c22f2f\"/><rect x=\"14\" y=\"46\" width=\"5\" height=\"6\" fill=\"#c22f2f\"/><rect x=\"32\" y=\"43\" width=\"21\" height=\"12\" fill=\"#c22f2f\"/><path d=\"M40.500 45h4v8h-4zM38.500 47h8v4h-8z\" fill=\"#f0eee0\"/><rect x=\"58\" y=\"43\" width=\"21\" height=\"12\" fill=\"#f0eee0\"/><circle cx=\"68.500\" cy=\"49\" r=\"3.500\" fill=\"#c22f2f\"/></g></svg>"
+}
+]
+}

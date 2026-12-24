@@ -1,0 +1,35 @@
+{
+"ancho": 9.0,
+"fondo": 9.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3289.4,
+2017.8
+],
+"derecha": [
+-0.0444,
+0.99901
+],
+"fondo": [
+0.99901,
+0.0444
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 3.1,
+"y0": 3.08,
+"y1": 3.74,
+"p": 0.29,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 66\"><rect width=\"248\" height=\"66\" fill=\"#e6e8ea\"/><path d=\"M0 0H150Q163 0 160 13L153 42Q150 52 138 52H0Z\" fill=\"#213f78\"/><path d=\"M0 52H138Q150 52 153 42L154 38Q153 57 138 57H0Z\" fill=\"#8fa6c8\"/><text x=\"10\" y=\"36\" font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#ffffff\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">Ser</text><path d=\"M50 20L57 35L68 11\" fill=\"none\" stroke=\"#f2b632\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"65\" y=\"36\" font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#ffffff\" textLength=\"7\" lengthAdjust=\"spacingAndGlyphs\">i</text><text x=\"74\" y=\"36\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"29\" fill=\"#ffffff\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Kalley</text><text x=\"170\" y=\"12\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" fill=\"#1d355f\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Centro de servicio</text><text x=\"177\" y=\"54\" font-family=\"Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#1d355f\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">68</text></svg>"
+}
+]
+}

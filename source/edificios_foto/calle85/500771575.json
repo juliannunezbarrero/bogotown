@@ -1,0 +1,55 @@
+{
+"ancho": 10.0,
+"fondo": 20.2,
+"pisos": 2,
+"marco": {
+"origen": [
+213.4,
+854.75
+],
+"derecha": [
+-0.99999,
+-0.00495
+],
+"fondo": [
+-0.00495,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 8.6,
+"y0": 3.5,
+"y1": 4.4,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 90\"><rect width=\"520\" height=\"90\" fill=\"#9db9d8\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"92\"><text x=\"10\" y=\"78\" textLength=\"500\" lengthAdjust=\"spacing\" fill=\"#93b1cf\" stroke=\"#7f9fbf\" stroke-width=\"2.5\" stroke-dasharray=\"16 4 7 3\">BURGER</text></g><g fill=\"#a6c1de\" opacity=\"0.7\"><path d=\"M20 30l26 -4 4 6 -28 5zM108 52l30 -5 3 7 -31 4zM196 24l22 3 -2 7 -21 -2zM284 60l32 -6 2 6 -32 7zM372 34l27 -3 1 7 -27 3zM452 55l30 -5 3 6 -31 6z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 5.05,
+"y0": 1.05,
+"y1": 2.45,
+"p": 0.26,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 140\"><g fill=\"none\" stroke=\"#1d1a18\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 30H17M139 27H152\"/><path d=\"M45 90L58 78 72 84 66 97 50 99ZM58 78L60 97M45 90L72 84\"/><path d=\"M84 96L94 80 98 92 111 76 108 95M84 96L111 88\"/><path d=\"M44 126L51 112 55 124 62 111 65 125M43 120H66\"/></g><text x=\"22\" y=\"42\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"46\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1a18\" stroke=\"#1d1a18\" stroke-width=\"1\">Rapcity</text><path d=\"M32 53Q80 47 126 52\" fill=\"none\" stroke=\"#1d1a18\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 6.45,
+"y0": 0.9,
+"y1": 2.6,
+"p": 0.26,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 170\"><g fill=\"none\" stroke=\"#d2453f\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8L34 5 12 22 38 20 10 36 35 35\"/><path d=\"M12 48Q36 40 32 54T10 62Q24 58 37 66\"/><path d=\"M9 78L35 72 14 90 36 88\"/><path d=\"M30 100Q8 98 12 110T32 112Q34 122 12 124\"/><path d=\"M10 136L22 132 18 146 34 138\"/><path d=\"M12 158Q22 166 34 154\"/></g></svg>"
+}
+]
+}

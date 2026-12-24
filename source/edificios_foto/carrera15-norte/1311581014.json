@@ -1,0 +1,105 @@
+{
+"ancho": 18.0,
+"fondo": 18.3,
+"pisos": 1,
+"marco": {
+"origen": [
+25.1,
+-1798.5
+],
+"derecha": [
+-0.01648,
+0.99986
+],
+"fondo": [
+0.99986,
+0.01648
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 13.5,
+"y0": 4.95,
+"y1": 6.15,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 120\"><text x=\"9\" y=\"116\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"146\" textLength=\"966\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#0f0e0e\">Tullanta.com</text><text x=\"5\" y=\"112\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"146\" textLength=\"966\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#302e2d\">Tullanta.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.05,
+"a1": 3.05,
+"y0": 3.45,
+"y1": 4.05,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\"><rect width=\"100\" height=\"60\" fill=\"#1b1c20\"/><g fill=\"#e5ad55\"><path d=\"M24 24H58L68 31L90 16L94 21L68 50H24Z\"/><rect x=\"34\" y=\"15\" width=\"14\" height=\"7\"/><rect x=\"28\" y=\"9\" width=\"26\" height=\"5\" rx=\"2\"/><path d=\"M93 27q6 9 0 12q-6-3 0-12\"/></g><path d=\"M24 28L8 22V34L24 43\" fill=\"none\" stroke=\"#e5ad55\" stroke-width=\"5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 5.9,
+"y0": 3.35,
+"y1": 4.15,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#1b1c20\"/><circle cx=\"37\" cy=\"37\" r=\"29\" fill=\"#e5ad55\"/><circle cx=\"37\" cy=\"37\" r=\"19\" fill=\"none\" stroke=\"#1b1c20\" stroke-width=\"4\"/><circle cx=\"37\" cy=\"37\" r=\"6\" fill=\"#1b1c20\"/><path d=\"M28 43H76V73H28Z\" fill=\"#1b1c20\"/><g fill=\"#e5ad55\"><rect x=\"32\" y=\"46\" width=\"40\" height=\"6\" rx=\"3\"/><rect x=\"32\" y=\"55\" width=\"40\" height=\"6\" rx=\"3\"/><rect x=\"32\" y=\"64\" width=\"40\" height=\"6\" rx=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 8.8,
+"y0": 3.35,
+"y1": 4.15,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#1b1c20\"/><g fill=\"#e5ad55\"><rect x=\"7\" y=\"34\" width=\"66\" height=\"8\"/><rect x=\"11\" y=\"44\" width=\"58\" height=\"30\"/><rect x=\"13\" y=\"26\" width=\"13\" height=\"8\"/><rect x=\"54\" y=\"26\" width=\"13\" height=\"8\"/><path d=\"M43 3L29 20H38L34 32L51 14H42L48 3Z\"/></g><path d=\"M18 58H30M50 58H62M56 52V64\" stroke=\"#1b1c20\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.85,
+"a1": 11.75,
+"y0": 3.35,
+"y1": 4.15,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 80\"><rect width=\"90\" height=\"80\" fill=\"#1b1c20\"/><g transform=\"rotate(-40 45 40)\"><rect x=\"37\" y=\"22\" width=\"46\" height=\"32\" rx=\"3\" fill=\"#e5ad55\"/><path d=\"M44 30H76M44 38H76\" stroke=\"#b98236\" stroke-width=\"2\"/><path d=\"M32 22V54M24 26V50\" stroke=\"#e5ad55\" stroke-width=\"5\"/><path d=\"M20 34H8V44H20\" fill=\"#e5ad55\"/></g><path d=\"M10 40L28 62L50 68L46 75L22 70L5 46Z\" fill=\"#e5ad55\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 15.2,
+"y0": 3.35,
+"y1": 4.15,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#1b1c20\"/><rect x=\"23\" y=\"7\" width=\"34\" height=\"66\" rx=\"7\" fill=\"#e5ad55\"/><path d=\"M32 11V69M40 11V69M48 11V69\" stroke=\"#1b1c20\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#e5ad55\" stroke-width=\"5\"><path d=\"M18 15Q3 38 15 60\"/><path d=\"M62 65Q77 42 65 20\"/></g><path d=\"M7 60L20 56L20 70ZM73 20L60 24L60 10Z\" fill=\"#e5ad55\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 0.62,
+"y0": 0.9,
+"y1": 3.0,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 210\"><rect width=\"42\" height=\"210\" fill=\"#1b1c20\"/><text transform=\"translate(33 198) rotate(-90)\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0a033\">LLAMA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 7.2,
+"y0": 2.5,
+"y1": 3.0,
+"p": 3.28,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 50\"><rect width=\"240\" height=\"50\" fill=\"#14161f\"/><text x=\"12\" y=\"38\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#9fb4ff\">Baterías</text></svg>"
+}
+]
+}

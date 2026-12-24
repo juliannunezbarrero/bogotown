@@ -1,0 +1,55 @@
+{
+"ancho": 21.2,
+"fondo": 26.0,
+"pisos": 3,
+"marco": {
+"origen": [
+870.0,
+2240.87
+],
+"derecha": [
+-0.02083,
+0.99978
+],
+"fondo": [
+0.99978,
+0.02083
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.65,
+"a1": 5.3,
+"y0": 2.98,
+"y1": 3.52,
+"p": -0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 54\"><rect width=\"265\" height=\"54\" fill=\"#1d1d1f\"/><rect x=\"3\" y=\"3\" width=\"259\" height=\"48\" fill=\"none\" stroke=\"#4a4a4c\" stroke-width=\"1\"/><text x=\"132.5\" y=\"39\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"34\" fill=\"#e8e6df\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">BARBERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.63,
+"a1": 18.47,
+"y0": 2.83,
+"y1": 3.62,
+"p": -0.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 184 79\"><rect width=\"184\" height=\"79\" fill=\"#1a1613\"/><path d=\"M16 5H168Q168 16 179 16V63Q168 63 168 74H16Q16 63 5 63V16Q16 16 16 5Z\" fill=\"none\" stroke=\"#e0a62f\" stroke-width=\"3\"/><text x=\"92\" y=\"48\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"38\" fill=\"#e0a62f\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">KANFE</text><path d=\"M30 60H72M112 60H154\" stroke=\"#c9502b\" stroke-width=\"3\"/><path d=\"M92 53L99 60L92 67L85 60Z\" fill=\"#e0a62f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.25,
+"y0": 1.0,
+"y1": 2.5,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 150\"><rect width=\"70\" height=\"150\" fill=\"#23272a\"/><path d=\"M8 150L12 82Q14 66 27 62L43 62Q58 66 61 84L64 150Z\" fill=\"#f1f1ee\"/><path d=\"M20 68L35 96L50 68L55 150H16Z\" fill=\"#111\"/><path d=\"M27 62L35 92L43 62Z\" fill=\"#f1f1ee\"/><path d=\"M35 69L27 64V75ZM35 69L43 64V75Z\" fill=\"#111\"/><path d=\"M22 28Q22 16 35 16Q49 16 49 28V44Q47 60 35 62Q24 60 22 44Z\" fill=\"#f1f1ee\"/><path d=\"M20 34Q15 12 32 10Q52 5 52 34L48 25Q35 27 25 22Z\" fill=\"#111\"/><path d=\"M25 33H33M38 33H46\" stroke=\"#111\" stroke-width=\"2.5\"/><circle cx=\"29\" cy=\"37\" r=\"1.8\" fill=\"#111\"/><circle cx=\"42\" cy=\"37\" r=\"1.8\" fill=\"#111\"/><path d=\"M35 46Q29 44 24 49Q30 53 35 49Q41 53 47 49Q41 44 35 46Z\" fill=\"#111\"/><path d=\"M12 92L28 116L45 108\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M60 92L52 122L38 128\" fill=\"none\" stroke=\"#f1f1ee\" stroke-width=\"7\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

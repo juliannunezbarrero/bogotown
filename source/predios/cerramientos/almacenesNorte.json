@@ -1,0 +1,147 @@
+{
+ "predio": "Grandes almacenes del norte",
+ "fuente": "Fotos de calle: Jumbo 170 (ene-2025), Makro (feb-2025), Éxito 170 (nov-2025 y sep-2023). Trazado sobre la aérea.",
+ "dentro": [
+  -5230,
+  -7330
+ ],
+ "tramos": [
+  {
+   "nombre": "Jumbo, Carrera 68 sur",
+   "puntos": [
+    [
+     -5139.4,
+     -7289.4
+    ],
+    [
+     -5145.5,
+     -7318.8
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#23282a",
+   "zocalo": "#8f8a80",
+   "altoZocalo": 0.25,
+   "dentro": [
+    -5167.4,
+    -7299.9
+   ]
+  },
+  {
+   "nombre": "Jumbo, Carrera 68 centro",
+   "puntos": [
+    [
+     -5147.3,
+     -7330.2
+    ],
+    [
+     -5155.2,
+     -7371.4
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#23282a",
+   "zocalo": "#8f8a80",
+   "altoZocalo": 0.25,
+   "dentro": [
+    -5175.0,
+    -7339.1
+   ]
+  },
+  {
+   "nombre": "Jumbo, patio de carga",
+   "puntos": [
+    [
+     -5204.0,
+     -7134
+    ],
+    [
+     -5198,
+     -7107.8
+    ],
+    [
+     -5108.4,
+     -7125.2
+    ]
+   ],
+   "tipo": "muro-concreto",
+   "alto": 3,
+   "color": "#b9b4ab",
+   "dentro": [
+    -5170,
+    -7135
+   ]
+  },
+  {
+   "nombre": "Makro, Calle 192",
+   "puntos": [
+    [
+     -3664,
+     -9774
+    ],
+    [
+     -3597.7,
+     -9796.3
+    ],
+    [
+     -3522.7,
+     -9821.3
+    ],
+    [
+     -3508.5,
+     -9827.6
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#b8252b",
+   "zocalo": "#a4604f",
+   "altoZocalo": 0.6,
+   "dentro": [
+    -3580,
+    -9850
+   ]
+  },
+  {
+   "nombre": "Éxito 170, Carrera 22",
+   "puntos": [
+    [
+     -3206.8,
+     -8048.3
+    ],
+    [
+     -3167.8,
+     -7958.2
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#d9dcdb",
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.15,
+   "dentro": [
+    -3170,
+    -8010
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3612,
+   "z": -9791.5,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#b8252b"
+  },
+  {
+   "x": -3182.2,
+   "z": -7991.4,
+   "ancho": 6.5,
+   "tipo": "porton",
+   "color": "#d9dcdb",
+   "pilares": false
+  }
+ ]
+}

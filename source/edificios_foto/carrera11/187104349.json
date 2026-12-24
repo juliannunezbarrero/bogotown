@@ -1,0 +1,82 @@
+{
+"ancho": 32.0,
+"fondo": 17.7,
+"pisos": 8,
+"marco": {
+"origen": [
+660.5,
+-124.0
+],
+"derecha": [
+-0.0,
+1.0
+],
+"fondo": [
+1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.28,
+"a1": 2.92,
+"y0": 4.24,
+"y1": 5.56,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 164 132\"><ellipse cx=\"82\" cy=\"66\" rx=\"81\" ry=\"65\" fill=\"#8a6a24\"/><ellipse cx=\"81\" cy=\"65\" rx=\"79\" ry=\"63\" fill=\"#e3bd55\"/><path d=\"M81 2A79 63 0 0 0 81 128A72 60 0 0 1 81 2Z\" fill=\"#f3d984\"/><ellipse cx=\"86\" cy=\"64\" rx=\"69\" ry=\"54\" fill=\"#8a6a24\"/><ellipse cx=\"87\" cy=\"65\" rx=\"67\" ry=\"52\" fill=\"#a08a6c\"/><g font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"62\" transform=\"rotate(-4 84 66)\"><text x=\"37\" y=\"90\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a3b2c\" stroke=\"#4a3b2c\" stroke-width=\"3\">Serta</text><text x=\"34\" y=\"87\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Serta</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.56,
+"a1": 6.84,
+"y0": 3.04,
+"y1": 4.06,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 102\"><ellipse cx=\"64\" cy=\"51\" rx=\"63\" ry=\"50\" fill=\"#8a6f38\"/><ellipse cx=\"63\" cy=\"50\" rx=\"61\" ry=\"48\" fill=\"#dfbd62\"/><path d=\"M63 2A61 48 0 0 0 63 98A55 46 0 0 1 63 2Z\" fill=\"#f1dc98\"/><ellipse cx=\"67\" cy=\"49\" rx=\"53\" ry=\"41\" fill=\"#8a6f38\"/><ellipse cx=\"68\" cy=\"50\" rx=\"51\" ry=\"39\" fill=\"#c9b78f\"/><g font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"48\" transform=\"rotate(-4 65 51)\"><text x=\"29\" y=\"70\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5a4a34\" stroke=\"#5a4a34\" stroke-width=\"2.5\">Serta</text><text x=\"27\" y=\"68\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Serta</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 5.95,
+"y0": 1.7,
+"y1": 2.3,
+"p": 0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 60\"><rect width=\"75\" height=\"60\" fill=\"#1b2226\"/><ellipse cx=\"37\" cy=\"30\" rx=\"35\" ry=\"27\" fill=\"#f2c832\"/><ellipse cx=\"40\" cy=\"29\" rx=\"31\" ry=\"23.5\" fill=\"#1d2a6b\"/><text x=\"17\" y=\"40\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"29\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" transform=\"rotate(-4 39 30)\">Serta</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 6.6,
+"y0": 0.1,
+"y1": 0.55,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 45\"><rect width=\"200\" height=\"45\" fill=\"#2e5a86\"/><path d=\"M0 0H200V10Q100 20 0 8Z\" fill=\"#3f7199\"/><text x=\"40\" y=\"29\" font-family=\"Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\" font-style=\"italic\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Oasis de confort.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.62,
+"a1": 9.58,
+"y0": 2.72,
+"y1": 3.25,
+"p": 0.08,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 53\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#1a1512\"><text x=\"3\" y=\"22\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">CRA 11</text><text x=\"3\" y=\"49\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">N° 93.92</text></g></svg>"
+}
+]
+}

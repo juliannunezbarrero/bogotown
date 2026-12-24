@@ -1,0 +1,53 @@
+{
+"ancho": 15.3,
+"fondo": 23.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-107.77,
+862.57
+],
+"derecha": [
+-0.99936,
+0.03569
+],
+"fondo": [
+0.03569,
+0.99936
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 15.75,
+"a1": 18.6,
+"y0": 2.24,
+"y1": 2.81,
+"p": 0.54,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 57\"><rect width=\"285\" height=\"57\" fill=\"#d9532c\"/><rect width=\"62\" height=\"57\" fill=\"#1f4f9c\"/><path d=\"M25 7h12v9h9v12h-9v9H25v-9h-9V16h9z\" fill=\"#ffffff\"/><rect x=\"10\" y=\"43\" width=\"42\" height=\"5\" fill=\"#ffffff\"/><text x=\"173\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text><rect x=\"128\" y=\"42\" width=\"90\" height=\"5\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 15.75,
+"a1": 16.25,
+"y0": 0.55,
+"y1": 2.2,
+"p": 0.54,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 165\"><rect width=\"50\" height=\"165\" fill=\"#d9472b\"/><text transform=\"translate(36 155) rotate(-90)\" x=\"0\" y=\"0\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#ffffff\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 17.2,
+"a1": 17.8,
+"y0": 1.6,
+"y1": 2.2,
+"p": 0.54,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 60\"><rect width=\"60\" height=\"60\" fill=\"#10201a\"/><path d=\"M21 5h18v16h16v18H39v16H21V39H5V21h16z\" fill=\"#19d64b\"/><path d=\"M26 11h8v15h15v8H34v15h-8V34H11v-8h15z\" fill=\"#b6ffc4\"/></svg>"
+}
+]
+}

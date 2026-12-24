@@ -1,0 +1,81 @@
+{
+"ancho": 19.3,
+"fondo": 21.2,
+"pisos": 5,
+"marco": {
+"origen": [
+1182.6,
+1012.5
+],
+"derecha": [
+-0.39873,
+0.91707
+],
+"fondo": [
+0.91707,
+0.39873
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 0.48,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 45\"><rect width=\"28\" height=\"45\" fill=\"#e8e8e4\"/><rect x=\"0.6\" y=\"0.6\" width=\"26.8\" height=\"43.8\" fill=\"none\" stroke=\"#55524e\" stroke-width=\"0.4\"/><text x=\"3\" y=\"7.6\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"6\" fill=\"#1c1c1c\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"14\" y=\"25.6\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#1c1c1c\">P</text><circle cx=\"14\" cy=\"20\" r=\"9.6\" fill=\"none\" stroke=\"#b3262a\" stroke-width=\"2\"/><path d=\"M7.2 13.2L20.8 26.8\" stroke=\"#b3262a\" stroke-width=\"2\"/><text x=\"3\" y=\"36.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4.8\" fill=\"#1c1c1c\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"3\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4.8\" fill=\"#1c1c1c\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 4.4,
+"y0": 2.5,
+"y1": 2.78,
+"p": 5.97,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 28\"><rect width=\"45\" height=\"28\" fill=\"#e4e4e0\"/><path d=\"M22.5 0V28\" stroke=\"#77736e\" stroke-width=\"0.8\"/><g fill=\"none\" stroke=\"#a8433f\" stroke-width=\"1.5\"><circle cx=\"11\" cy=\"11.5\" r=\"7.5\"/><path d=\"M5.7 6.2L16.3 16.8\"/><circle cx=\"34\" cy=\"11.5\" r=\"7.5\"/></g><text x=\"34\" y=\"15.8\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#2a2a2a\">P</text><path d=\"M28.7 6.2L39.3 16.8\" stroke=\"#a8433f\" stroke-width=\"1.5\"/><path d=\"M4 22.5H18M6 25H16M27 22.5H41M29 25H39\" stroke=\"#4a4a4a\" stroke-width=\"1.1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 6.5,
+"y0": 2.25,
+"y1": 2.6,
+"p": 5.57,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 35\"><rect width=\"45\" height=\"35\" fill=\"#18181a\"/><g fill=\"#f0f0f0\"><rect x=\"4\" y=\"4\" width=\"5\" height=\"6.5\"/><rect x=\"10\" y=\"4\" width=\"5\" height=\"6.5\"/><rect x=\"4\" y=\"11.5\" width=\"5\" height=\"6.5\"/><rect x=\"10\" y=\"11.5\" width=\"5\" height=\"6.5\"/></g><path d=\"M20 8H34M20 14.5H40\" stroke=\"#d8d8d8\" stroke-width=\"2\" stroke-dasharray=\"2.4 0.7\"/><path d=\"M0 22H45\" stroke=\"#5a5a5c\" stroke-width=\"0.7\"/><text x=\"12\" y=\"31.3\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#f0f0f0\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">Cra 7</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.2,
+"a1": 18.1,
+"y0": 2.85,
+"y1": 3.2,
+"p": 0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 35\"><rect width=\"90\" height=\"35\" fill=\"#26343f\"/><rect x=\"1.2\" y=\"1.2\" width=\"87.6\" height=\"32.6\" fill=\"none\" stroke=\"#8d989f\" stroke-width=\"0.6\"/><text x=\"13\" y=\"11.5\" font-family=\"Arial\" font-size=\"7\" fill=\"#f2f2f2\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Av. Alberto Lleras Camargo</text><text x=\"15\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#f2f2f2\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Carrera 7</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.8,
+"a1": 4.6,
+"y0": 1.6,
+"y1": 2.15,
+"p": 19.1,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 55\"><rect width=\"80\" height=\"55\" fill=\"#e9e9e6\"/><rect x=\"1\" y=\"1\" width=\"78\" height=\"53\" fill=\"none\" stroke=\"#4b4b4b\" stroke-width=\"1\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#3a3a3a\"><text x=\"12\" y=\"14\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA PRIVADA</text></g><path d=\"M20 23H60M9 34H71M7 45H73\" stroke=\"#4a4a4a\" stroke-width=\"4\" stroke-dasharray=\"3 1\"/></svg>"
+}
+]
+}

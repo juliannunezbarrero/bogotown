@@ -1,0 +1,112 @@
+{
+"ancho": 62.9,
+"fondo": 59.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-4897.44,
+-12870.72
+],
+"derecha": [
+-0.32536,
+-0.94559
+],
+"fondo": [
+-0.94559,
+0.32536
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 5.85,
+"y0": 4.92,
+"y1": 5.7,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 415 78\"><text x=\"6\" y=\"69\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"84\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#163a86\">AUTONIZA</text><text x=\"3\" y=\"67\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"84\" textLength=\"405\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f55c0\">AUTONIZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 14.4,
+"y0": 4.25,
+"y1": 5.2,
+"p": -0.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 95\"><defs><linearGradient id=\"chevGold\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f0c558\"/><stop offset=\"0.5\" stop-color=\"#cf8f2c\"/><stop offset=\"1\" stop-color=\"#8f5518\"/></linearGradient></defs><rect width=\"700\" height=\"95\" fill=\"#1450c4\"/><path d=\"M22 32H48L51 20H105L102 32H140L122 63H95L92 75H38L41 63H5Z\" fill=\"url(#chevGold)\" stroke=\"#e3e6ea\" stroke-width=\"4\" stroke-linejoin=\"miter\"/><text x=\"157\" y=\"79\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"87\" textLength=\"535\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#0c3488\">CHEVROLET</text><text x=\"154\" y=\"77\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"87\" textLength=\"535\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f4f6\">CHEVROLET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.0,
+"a1": 27.68,
+"y0": 5.08,
+"y1": 6.26,
+"p": -0.19,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 568 118\"><rect width=\"568\" height=\"118\" fill=\"#d9dbdd\"/><rect x=\"1.5\" y=\"1.5\" width=\"565\" height=\"115\" fill=\"none\" stroke=\"#b4b7ba\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#54585c\" stroke-width=\"10\"><ellipse cx=\"93\" cy=\"59\" rx=\"61\" ry=\"40\"/><ellipse cx=\"93\" cy=\"41\" rx=\"41\" ry=\"18\"/><ellipse cx=\"93\" cy=\"59\" rx=\"18\" ry=\"37\"/></g><g fill=\"none\" stroke=\"#a9adb1\" stroke-width=\"3\"><ellipse cx=\"93\" cy=\"58\" rx=\"61\" ry=\"40\"/><ellipse cx=\"93\" cy=\"40\" rx=\"41\" ry=\"18\"/><ellipse cx=\"93\" cy=\"58\" rx=\"18\" ry=\"37\"/></g><text x=\"180\" y=\"91\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"88\" textLength=\"365\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c41f2c\" stroke=\"#c41f2c\" stroke-width=\"2\">TOYOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.8,
+"a1": 41.1,
+"y0": 5.12,
+"y1": 6.32,
+"p": -0.19,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 120\"><defs><linearGradient id=\"cviBg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d6d9db\"/><stop offset=\"0.5\" stop-color=\"#c3c7ca\"/><stop offset=\"1\" stop-color=\"#adb2b6\"/></linearGradient></defs><rect width=\"630\" height=\"120\" fill=\"url(#cviBg)\"/><text x=\"278\" y=\"83\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"64\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#33373a\">CVI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.15,
+"a1": 34.45,
+"y0": 2.92,
+"y1": 5.28,
+"p": -0.57,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 236\"><rect width=\"330\" height=\"236\" fill=\"#dfe0e2\"/><g fill=\"none\" stroke=\"#54585c\" stroke-width=\"12\"><ellipse cx=\"165\" cy=\"93\" rx=\"69\" ry=\"46\"/><ellipse cx=\"165\" cy=\"72\" rx=\"47\" ry=\"20\"/><ellipse cx=\"165\" cy=\"93\" rx=\"20\" ry=\"42\"/></g><g fill=\"none\" stroke=\"#b0b4b8\" stroke-width=\"4\"><ellipse cx=\"165\" cy=\"92\" rx=\"69\" ry=\"46\"/><ellipse cx=\"165\" cy=\"71\" rx=\"47\" ry=\"20\"/><ellipse cx=\"165\" cy=\"92\" rx=\"20\" ry=\"42\"/></g><text x=\"66\" y=\"193\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"52\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c41f2c\" stroke=\"#c41f2c\" stroke-width=\"1.5\">TOYOTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.3,
+"a1": 41.7,
+"y0": 2.4,
+"y1": 4.45,
+"p": -0.05,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 205\"><rect width=\"640\" height=\"205\" fill=\"#c9c9ca\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"18\" y=\"95\" font-size=\"38\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a2a2a5\">RE</text><text x=\"63\" y=\"95\" font-size=\"38\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3a3c\">NUEVA</text><rect x=\"18\" y=\"101\" width=\"167\" height=\"25\" fill=\"#2b2b2d\"/><text x=\"25\" y=\"121\" font-size=\"20\" textLength=\"153\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0f0\">TUS AVENTURAS</text><rect x=\"208\" y=\"30\" width=\"57\" height=\"52\" fill=\"#d8433f\"/><rect x=\"268\" y=\"24\" width=\"57\" height=\"52\" fill=\"#e6e6e8\"/><rect x=\"328\" y=\"16\" width=\"60\" height=\"64\" fill=\"#2c2c2e\"/><g font-size=\"23\"><text x=\"215\" y=\"54\" textLength=\"43\" fill=\"#fff\">50%</text><text x=\"275\" y=\"46\" textLength=\"43\" fill=\"#666\">20%</text><text x=\"336\" y=\"42\" textLength=\"43\" fill=\"#fff\">30%</text></g><g fill=\"#3a3a3c\"><text x=\"425\" y=\"102\" font-size=\"13\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">FINANCIACIÓN SIMPLE, RÁPIDA</text><text x=\"455\" y=\"119\" font-size=\"13\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">Y PERSONALIZADA</text><text x=\"554\" y=\"180\" font-size=\"17\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">TOYOTA</text></g></g><path d=\"M215 162V112L235 78H330L354 108L402 116L410 132V166H215Z\" fill=\"#eeeeec\" stroke=\"#55585a\" stroke-width=\"2\"/><path d=\"M225 109L241 85H278V109ZM284 85H325L342 109H284ZM330 121H404V142H330ZM215 158H410V170H215Z\" fill=\"#28292b\"/><g fill=\"#1d1e20\" stroke=\"#8d9093\" stroke-width=\"5\"><circle cx=\"250\" cy=\"165\" r=\"18\"/><circle cx=\"350\" cy=\"167\" r=\"18\"/></g><circle cx=\"18\" cy=\"176\" r=\"11\" fill=\"#d8433f\"/><g fill=\"none\" stroke=\"#55585c\" stroke-width=\"2.5\"><ellipse cx=\"590\" cy=\"25\" rx=\"17\" ry=\"11\"/><ellipse cx=\"590\" cy=\"20\" rx=\"11\" ry=\"5\"/><ellipse cx=\"590\" cy=\"25\" rx=\"5\" ry=\"10\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.35,
+"a1": 7.08,
+"y0": 5.1,
+"y1": 6.28,
+"p": 42.26,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 573 118\"><rect width=\"573\" height=\"118\" fill=\"#d9dbdd\"/><rect x=\"1.5\" y=\"1.5\" width=\"570\" height=\"115\" fill=\"none\" stroke=\"#b4b7ba\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#54585c\" stroke-width=\"10\"><ellipse cx=\"93\" cy=\"59\" rx=\"61\" ry=\"40\"/><ellipse cx=\"93\" cy=\"41\" rx=\"41\" ry=\"18\"/><ellipse cx=\"93\" cy=\"59\" rx=\"18\" ry=\"37\"/></g><g fill=\"none\" stroke=\"#a9adb1\" stroke-width=\"3\"><ellipse cx=\"93\" cy=\"58\" rx=\"61\" ry=\"40\"/><ellipse cx=\"93\" cy=\"40\" rx=\"41\" ry=\"18\"/><ellipse cx=\"93\" cy=\"58\" rx=\"18\" ry=\"37\"/></g><text x=\"180\" y=\"91\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"88\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c41f2c\" stroke=\"#c41f2c\" stroke-width=\"2\">TOYOTA</text></svg>"
+}
+]
+}

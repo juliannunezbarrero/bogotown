@@ -1,0 +1,33 @@
+{
+"ancho": 9.1,
+"fondo": 17.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3735.33,
+4679.09
+],
+"derecha": [
+-0.17182,
+0.98513
+],
+"fondo": [
+0.98513,
+0.17182
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 6.4,
+"a1": 8.8,
+"y0": 2.75,
+"y1": 3.85,
+"p": 0.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 110\"><rect width=\"240\" height=\"110\" fill=\"#e9edf2\"/><rect x=\"1.5\" y=\"1.5\" width=\"237\" height=\"107\" fill=\"none\" stroke=\"#c3cad3\" stroke-width=\"3\"/><g fill=\"#1d50a8\"><path d=\"M14 16H40L52 40L64 16H90L64 60V82H40V60Z\"/><path fill-rule=\"evenodd\" d=\"M84 82V34L94 16H128Q148 16 148 37Q148 51 136 56L150 82H124L112 59H107V82ZM107 32V45H118Q125 45 125 38.500Q125 32 118 32Z\"/><path d=\"M156 82V16H180L191 44L202 16H226V82H204V50L195 74H187L178 50V82Z\"/><rect x=\"14\" y=\"90\" width=\"212\" height=\"6\"/></g></svg>"
+}
+]
+}

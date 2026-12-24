@@ -1,0 +1,57 @@
+{
+"ancho": 15.7,
+"fondo": 28.7,
+"pisos": 5,
+"marco": {
+"origen": [
+624.29,
+-520.21
+],
+"derecha": [
+-0.00725,
+-0.99997
+],
+"fondo": [
+-0.99997,
+0.00725
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 4.65,
+"y0": 2.77,
+"y1": 3.27,
+"p": 0.92,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 50\"><rect width=\"335\" height=\"50\" fill=\"#14703c\"/><path d=\"M262 50L280 0H287L269 50Z\" fill=\"#c9d42f\"/><path d=\"M269 50L287 0H335V50Z\" fill=\"#0f6135\"/><text x=\"74\" y=\"37\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\" fill=\"#ffffff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><path d=\"M304 8H316V19H327V31H316V42H304V31H293V19H304Z\" fill=\"#ffffff\"/><path d=\"M307 11H313V22H324V28H313V39H307V28H296V22H307Z\" fill=\"#35a04a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.55,
+"a1": 9.0,
+"y0": 2.75,
+"y1": 3.3,
+"p": -0.11,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 55\"><rect width=\"345\" height=\"55\" fill=\"#f1f1ef\"/><path d=\"M0 0H318Q345 0 345 27.5Q345 55 318 55H0Z\" fill=\"#d2323a\"/><text x=\"14\" y=\"40\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Mis Envíos</text><g fill=\"#ffffff\" opacity=\"0.85\"><rect x=\"222\" y=\"17\" width=\"94\" height=\"5\"/><rect x=\"222\" y=\"27\" width=\"82\" height=\"4\"/><rect x=\"222\" y=\"36\" width=\"90\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.45,
+"a1": 15.55,
+"y0": 2.8,
+"y1": 3.22,
+"p": 0.9,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 42\"><rect width=\"410\" height=\"42\" fill=\"#f0c22e\"/><g fill=\"#b3231f\"><path d=\"M0 0H12L30 42H0Z\"/><path d=\"M32 0H52L70 42H50Z\"/><path d=\"M72 0H92L110 42H90Z\"/><path d=\"M112 0H132L150 42H130Z\"/><path d=\"M308 0H328L310 42H290Z\"/><path d=\"M348 0H368L350 42H330Z\"/><path d=\"M388 0H408L390 42H370Z\"/></g><text x=\"164\" y=\"32\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" fill=\"#b3231f\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">Tienda</text></svg>"
+}
+]
+}

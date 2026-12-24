@@ -1,0 +1,456 @@
+{
+ "predio": "Compensar, sede de la Avenida 68 y Centro Urbano de Recreación",
+ "fuente": "Lindero: OpenStreetMap, vía 239371922 (ODbL), cotejado con la ortoimagen 2025 de IDECA. Malla beige sobre zócalo de tolete con seto (Carrera 69 y Calle 52, fotos de calle mar-2025); muro de ladrillo con malla y púas (Calle 49A, mar-2025, y costado de la Unidad Deportiva, dic-2022); malla de los campos (Avenida 68, feb-2015). Supuestos: los costados del CUR hacia el colegio y el potrero, sin foto de calle.",
+ "dentro": [
+  -3950,
+  3980
+ ],
+ "tramos": [
+  {
+   "nombre": "Avenida 68: del cubo de la sede a la entrada y los campos",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "puntos": [
+    [
+     -3698.2,
+     4031.4
+    ],
+    [
+     -3686.5,
+     4019
+    ],
+    [
+     -3681.4,
+     4004
+    ],
+    [
+     -3680.6,
+     3990.5
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Avenida 68: campos de grama",
+   "tipo": "malla-eslabonada",
+   "alto": 2.3,
+   "color": "#8b918d",
+   "altoZocalo": 0.15,
+   "maleza": true,
+   "puntos": [
+    [
+     -3680.6,
+     3990.5
+    ],
+    [
+     -3673,
+     3989
+    ],
+    [
+     -3643,
+     3850.5
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Con la Unidad Deportiva El Salitre",
+   "tipo": "muro-ladrillo",
+   "alto": 2.1,
+   "color": "#b06a50",
+   "concertina": true,
+   "puntos": [
+    [
+     -3643,
+     3850.5
+    ],
+    [
+     -3700,
+     3834
+    ],
+    [
+     -3786,
+     3825
+    ],
+    [
+     -3850,
+     3811
+    ],
+    [
+     -3868,
+     3804
+    ],
+    [
+     -3905,
+     3801
+    ],
+    [
+     -4015.4,
+     3785
+    ],
+    [
+     -4017.6,
+     3798.6
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Calle 52 y Carrera 69, hasta el puente",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "seto": true,
+   "puntos": [
+    [
+     -4017.6,
+     3798.6
+    ],
+    [
+     -4074,
+     3811.8
+    ],
+    [
+     -4082,
+     3831.6
+    ],
+    [
+     -4113.8,
+     3851.8
+    ],
+    [
+     -4138.6,
+     3951
+    ],
+    [
+     -4147,
+     3999
+    ],
+    [
+     -4146.4,
+     4007
+    ],
+    [
+     -4124.6,
+     4038.4
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Entrada de la Calle 49A",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "puntos": [
+    [
+     -4165.2,
+     4072.8
+    ],
+    [
+     -4157,
+     4081
+    ],
+    [
+     -4151.4,
+     4082.4
+    ],
+    [
+     -4149.2,
+     4094
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Calle 49A",
+   "tipo": "muro-ladrillo",
+   "alto": 2.1,
+   "color": "#b06a50",
+   "concertina": true,
+   "grafiti": true,
+   "puntos": [
+    [
+     -4149.2,
+     4094
+    ],
+    [
+     -3833.9,
+     4164.8
+    ],
+    [
+     -3712.6,
+     4186.6
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "Avenida 68: parqueadero",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "puntos": [
+    [
+     -3712.6,
+     4186.6
+    ],
+    [
+     -3704,
+     4188.4
+    ],
+    [
+     -3702.8,
+     4178
+    ],
+    [
+     -3692.6,
+     4112
+    ],
+    [
+     -3697.4,
+     4093
+    ],
+    [
+     -3705.4,
+     4085.4
+    ],
+    [
+     -3705.4,
+     4074
+    ],
+    [
+     -3714.4,
+     4066
+    ]
+   ],
+   "dentro": [
+    -3950,
+    3980
+   ]
+  },
+  {
+   "nombre": "CUR: colegio, potrero y Calle 49A",
+   "tipo": "muro-ladrillo",
+   "alto": 2.3,
+   "color": "#b06a50",
+   "concertina": true,
+   "puntos": [
+    [
+     -4167.6,
+     3948.4
+    ],
+    [
+     -4368,
+     3899.8
+    ],
+    [
+     -4375.4,
+     3938
+    ],
+    [
+     -4398.8,
+     4041.4
+    ],
+    [
+     -4240,
+     4076.8
+    ],
+    [
+     -4206.6,
+     4084
+    ]
+   ],
+   "dentro": [
+    -4290,
+    4000
+   ]
+  },
+  {
+   "nombre": "CUR: prado de la Carrera 69, al sur",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "seto": true,
+   "puntos": [
+    [
+     -4206.6,
+     4084
+    ],
+    [
+     -4211,
+     4065.6
+    ]
+   ],
+   "dentro": [
+    -4290,
+    4000
+   ]
+  },
+  {
+   "nombre": "CUR: del gimnasio al vestíbulo",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "puntos": [
+    [
+     -4220,
+     4051.6
+    ],
+    [
+     -4212.4,
+     4036
+    ],
+    [
+     -4212.4,
+     4010
+    ],
+    [
+     -4209.6,
+     3996.2
+    ]
+   ],
+   "dentro": [
+    -4290,
+    4000
+   ]
+  },
+  {
+   "nombre": "CUR: entrada de vehículos",
+   "tipo": "malla-eslabonada",
+   "alto": 2.5,
+   "color": "#a4977c",
+   "colorPoste": "#a4977c",
+   "zocalo": "#a8644a",
+   "altoZocalo": 0.85,
+   "puntos": [
+    [
+     -4167.6,
+     3948.4
+    ],
+    [
+     -4166.6,
+     3967.6
+    ],
+    [
+     -4172,
+     3969.4
+    ]
+   ],
+   "dentro": [
+    -4290,
+    4000
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada de la Avenida 68",
+   "x": -3681.1,
+   "z": 3996.4,
+   "ancho": 7.4,
+   "tipo": "talanquera",
+   "color": "#e8e6df"
+  },
+  {
+   "nombre": "Entrada 6, Calle 52",
+   "x": -4016.4,
+   "z": 3791.6,
+   "ancho": 8,
+   "tipo": "talanquera",
+   "color": "#e8e6df",
+   "caseta": "derecha",
+   "colorCaseta": "#a8644a"
+  },
+  {
+   "nombre": "Parqueadero de tenis, glorieta",
+   "x": -4079.2,
+   "z": 3825,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#a4977c",
+   "colorPilar": "#a8644a"
+  },
+  {
+   "nombre": "Calle 49A con 69",
+   "x": -4150.2,
+   "z": 4088.6,
+   "ancho": 7.2,
+   "tipo": "talanquera",
+   "color": "#e8e6df"
+  },
+  {
+   "nombre": "Parqueadero principal, Calle 49A",
+   "x": -3703.6,
+   "z": 4183.4,
+   "ancho": 7.2,
+   "tipo": "talanquera",
+   "color": "#e8e6df"
+  },
+  {
+   "nombre": "Peatonal del parqueadero, Avenida 68",
+   "x": -3705.4,
+   "z": 4079,
+   "ancho": 3.2,
+   "tipo": "porton",
+   "color": "#a4977c",
+   "colorPilar": "#a8644a",
+   "hojas": "batientes"
+  },
+  {
+   "nombre": "CUR peatonal",
+   "x": -4212.4,
+   "z": 4016,
+   "ancho": 3,
+   "tipo": "porton",
+   "color": "#a4977c",
+   "colorPilar": "#a8644a",
+   "hojas": "batientes"
+  },
+  {
+   "nombre": "CUR vehículos",
+   "x": -4167.1,
+   "z": 3957,
+   "ancho": 7,
+   "tipo": "talanquera",
+   "color": "#e8e6df"
+  }
+ ]
+}

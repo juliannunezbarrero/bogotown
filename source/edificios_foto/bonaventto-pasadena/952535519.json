@@ -1,0 +1,67 @@
+{
+"ancho": 12.2,
+"fondo": 20.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-1590.71,
+-1477.22
+],
+"derecha": [
+-0.95448,
+0.29827
+],
+"fondo": [
+0.29827,
+0.95448
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.25,
+"y0": 2.88,
+"y1": 3.98,
+"p": 7.43,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 110\"><rect width=\"290\" height=\"110\" fill=\"#1f3f8f\"/><path d=\"M94 0C92 14 102 25 116 24C120 38 140 42 150 32C164 36 178 28 178 16C186 12 188 6 187 0Z\" fill=\"#d9c63a\"/><path d=\"M187 0H290V110H282C278 72 252 36 204 22C194 18 188 10 187 0Z\" fill=\"#d9c63a\"/><path d=\"M206 0C240 8 268 28 290 58\" fill=\"none\" stroke=\"#1f3f8f\" stroke-width=\"7\"/><path d=\"M240 13C256 10 272 12 290 20\" fill=\"none\" stroke=\"#1f3f8f\" stroke-width=\"5\"/><path d=\"M232 34V68\" stroke=\"#e9e3b0\" stroke-width=\"2.5\"/><circle cx=\"232\" cy=\"81\" r=\"12\" fill=\"none\" stroke=\"#e6d75a\" stroke-width=\"8\"/><text x=\"17\" y=\"91\" font-family=\"Georgia, serif\" font-size=\"47\" fill=\"#d9c63a\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">treedu</text><path d=\"M48 101H157\" stroke=\"#d9c63a\" stroke-width=\"3\" stroke-dasharray=\"5 2 8 2 3 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.3,
+"a1": 10.2,
+"y0": 2.62,
+"y1": 3.62,
+"p": 3.38,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 100\"><path d=\"M31 70H67L65 91H51L49 80L46 91H31Z\" fill=\"#263c78\"/><ellipse cx=\"34\" cy=\"93\" rx=\"12\" ry=\"5\" fill=\"#8e2530\"/><ellipse cx=\"63\" cy=\"93\" rx=\"12\" ry=\"5\" fill=\"#8e2530\"/><path d=\"M31 47L12 61M66 47L85 61\" stroke=\"#d99a78\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M34 40H64L78 51L70 60L66 56V75H31V56L26 60L19 51Z\" fill=\"#2f62b5\"/><path d=\"M39 40H59V73H39Z\" fill=\"#3f9a55\"/><circle cx=\"49\" cy=\"25\" r=\"18\" fill=\"#e0a582\"/><path d=\"M29 25C24 6 38 1 50 3C64 0 75 10 69 26L64 17L55 19L46 14L35 19Z\" fill=\"#20242c\"/><circle cx=\"43\" cy=\"26\" r=\"2\" fill=\"#222\"/><circle cx=\"56\" cy=\"26\" r=\"2\" fill=\"#222\"/><path d=\"M43 34Q49 39 56 34\" fill=\"none\" stroke=\"#a33\" stroke-width=\"2\"/><text x=\"108\" y=\"76\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"54\" textLength=\"374\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#c8323c\">K</tspan><tspan fill=\"#2f62b5\">i</tspan><tspan fill=\"#3f9a55\">d</tspan><tspan fill=\"#e08a2c\">s</tspan><tspan fill=\"#2f62b5\"> A</tspan><tspan fill=\"#c8323c\">c</tspan><tspan fill=\"#2f62b5\">a</tspan><tspan fill=\"#c8323c\">d</tspan><tspan fill=\"#3f9a55\">e</tspan><tspan fill=\"#e08a2c\">m</tspan><tspan fill=\"#2f62b5\">y</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.12,
+"a1": 4.62,
+"y0": 2.02,
+"y1": 2.27,
+"p": 4.88,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 25\"><rect width=\"50\" height=\"25\" fill=\"#24406f\"/><rect x=\"1\" y=\"1\" width=\"48\" height=\"23\" fill=\"none\" stroke=\"#c9d3e2\" stroke-width=\"0.6\"/><text x=\"11\" y=\"8.5\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"6\" fill=\"#ffffff\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">CALLE 108</text><text x=\"4\" y=\"21\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#ffffff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">48-65</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.75,
+"a1": 5.09,
+"y0": 1.3,
+"y1": 1.64,
+"p": 4.88,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\"><g stroke=\"#a8283f\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M17 17L16 4M17 17L27 6M17 17L31 16M17 17L28 27M17 17L18 31M17 17L7 28M17 17L3 19M17 17L6 7\"/></g><circle cx=\"17\" cy=\"17\" r=\"8.5\" fill=\"#a8283f\"/><g fill=\"#a8283f\"><circle cx=\"16\" cy=\"4\" r=\"2.6\"/><circle cx=\"27\" cy=\"6\" r=\"2.8\"/><circle cx=\"30\" cy=\"16\" r=\"2.5\"/><circle cx=\"28\" cy=\"27\" r=\"3\"/><circle cx=\"18\" cy=\"30\" r=\"2.6\"/><circle cx=\"7\" cy=\"28\" r=\"2.8\"/><circle cx=\"4\" cy=\"19\" r=\"2.4\"/><circle cx=\"6\" cy=\"7\" r=\"3\"/></g><circle cx=\"17\" cy=\"17\" r=\"3.5\" fill=\"#3b3566\"/></svg>"
+}
+]
+}

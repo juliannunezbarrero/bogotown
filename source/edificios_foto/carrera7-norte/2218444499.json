@@ -1,0 +1,76 @@
+{
+"ancho": 8.8,
+"fondo": 28.9,
+"pisos": 5,
+"marco": {
+"origen": [
+123.4,
+-6650.7
+],
+"derecha": [
+-0.24254,
+-0.97014
+],
+"fondo": [
+-0.97014,
+0.24254
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 3.85,
+"y0": 11.5,
+"y1": 13.3,
+"p": -0.05,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 180\"><path d=\"M4 134V42L138 2L286 62V80L262 72V134Z\" fill=\"#1d1d20\"/><path d=\"M4 134V54L138 15L272 70V134Z\" fill=\"#f0c020\"/><text x=\"145\" y=\"73\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">OIKOS</text><text x=\"5\" y=\"121\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"67\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\" stroke=\"#f0c020\" stroke-width=\"4\" paint-order=\"stroke\">storage</text><rect x=\"0\" y=\"139\" width=\"290\" height=\"41\" fill=\"#1d1d20\"/><text x=\"145\" y=\"170\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">MINIBODEGAS</text><circle cx=\"274\" cy=\"32\" r=\"8\" fill=\"none\" stroke=\"#1d1d20\" stroke-width=\"2\"/><text x=\"274\" y=\"36\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#1d1d20\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.2,
+"a1": 5.9,
+"y0": 11.58,
+"y1": 13.33,
+"p": 8.75,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 175\"><path d=\"M4 130V41L128 2L266 60V78L244 70V130Z\" fill=\"#1d1d20\"/><path d=\"M4 130V53L128 15L253 68V130Z\" fill=\"#f0c020\"/><text x=\"135\" y=\"71\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">OIKOS</text><text x=\"5\" y=\"117\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"64\" textLength=\"259\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\" stroke=\"#f0c020\" stroke-width=\"4\" paint-order=\"stroke\">storage</text><rect x=\"0\" y=\"135\" width=\"270\" height=\"40\" fill=\"#1d1d20\"/><text x=\"135\" y=\"165\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"28\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">MINIBODEGAS</text><circle cx=\"255\" cy=\"31\" r=\"8\" fill=\"none\" stroke=\"#1d1d20\" stroke-width=\"2\"/><text x=\"255\" y=\"35\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#1d1d20\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.5,
+"a1": 5.0,
+"y0": 2.0,
+"y1": 3.15,
+"p": 8.24,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 115\"><rect width=\"150\" height=\"115\" fill=\"#f0d822\"/><text x=\"80\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">INGRESO</text><path d=\"M7 43L37 27L72 43V49L37 33L7 49Z\" fill=\"#1d1d20\"/><text x=\"41\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"9\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">OIKOS</text><text x=\"6\" y=\"65\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">storage</text><rect x=\"6\" y=\"71\" width=\"67\" height=\"11\" fill=\"#1d1d20\"/><text x=\"39.5\" y=\"79.500\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"8\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">MINIBODEGAS</text><path d=\"M82 48H118V36L144 54L118 72V60H82Z\" fill=\"#1d1d20\"/><text x=\"112\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">OIKOS</text><text x=\"112\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">STORAGE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.18,
+"a1": 6.92,
+"y0": 4.4,
+"y1": 5.55,
+"p": 2.82,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 115\"><rect width=\"174\" height=\"115\" fill=\"#e0d23c\"/><path d=\"M0 115V108L174 76V115Z\" fill=\"#a9c4b4\"/><path d=\"M0 101L174 69V78L0 110Z\" fill=\"#1d1d20\"/><text x=\"87\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">EL ESPACIO QUE</text><text x=\"87\" y=\"66\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1d20\">NECESITAS</text></svg>"
+}
+]
+}

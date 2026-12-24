@@ -1,0 +1,43 @@
+{
+"ancho": 8.6,
+"fondo": 19.5,
+"pisos": 3,
+"marco": {
+"origen": [
+495.4,
+1208.7
+],
+"derecha": [
+0.99916,
+0.04099
+],
+"fondo": [
+0.04099,
+-0.99916
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 8.15,
+"y0": 7.9,
+"y1": 9.2,
+"p": -0.67,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 130\"><rect width=\"240\" height=\"130\" fill=\"#45484c\"/><g stroke=\"#3b3e42\" stroke-width=\"1\"><path d=\"M40 0V130M80 0V130M120 0V130M160 0V130M200 0V130\"/></g><path d=\"M42 56C62 6 178 6 200 56C172 28 70 28 42 56Z\" fill=\"#34373b\"/><text x=\"10\" y=\"105\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#303338\" stroke=\"#55585c\" stroke-width=\"1\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Rosalito</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 5.4,
+"y0": 2.6,
+"y1": 3.8,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 120\"><rect width=\"420\" height=\"120\" fill=\"#1d1d1f\"/><circle cx=\"68\" cy=\"60\" r=\"40\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"7\"/><path d=\"M56 88V38H70A15 15 0 0 1 70 68H57\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"10\" stroke-linejoin=\"round\"/><text x=\"130\" y=\"80\" font-family=\"Arial\" font-weight=\"700\" font-size=\"70\" fill=\"#f4f4f4\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">parking</text></svg>"
+}
+]
+}

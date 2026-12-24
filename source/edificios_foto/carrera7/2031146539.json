@@ -1,0 +1,41 @@
+{
+"ancho": 13.3,
+"fondo": 5.0,
+"pisos": 1,
+"marco": {
+"origen": [
+1225.16,
+-215.87
+],
+"derecha": [
+-0.81068,
+0.58549
+],
+"fondo": [
+0.58549,
+0.81068
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 13.2,
+"y0": 2.5,
+"y1": 3.7,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 120\"><rect width=\"400\" height=\"120\" fill=\"#cbc6ba\"/><rect x=\"2\" y=\"2\" width=\"396\" height=\"116\" fill=\"none\" stroke=\"#aaa598\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#45433f\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M60 12V30M53 18H67\"/><path d=\"M42 34Q60 22 78 34\"/><path d=\"M40 38H80V66Q80 84 60 92Q40 84 40 66Z\" fill=\"#8d897e\"/><path d=\"M60 40V88M42 60H78\"/><path d=\"M34 40Q20 58 32 80Q42 96 60 98Q78 96 88 80Q100 58 86 40\"/><path d=\"M30 92Q45 108 60 102Q75 108 90 92\"/></g><g fill=\"#45433f\"><circle cx=\"50\" cy=\"50\" r=\"4\"/><circle cx=\"70\" cy=\"50\" r=\"4\"/><path d=\"M46 68H56V78H50ZM64 68H74L70 78H64Z\"/></g><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#3f3d39\" text-anchor=\"middle\"><text x=\"250\" y=\"42\" font-size=\"25\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">SEMINARIO CONCILIAR</text><text x=\"250\" y=\"74\" font-size=\"25\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">DE BOGOTÁ</text><text x=\"250\" y=\"105\" font-size=\"22\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">Cra: 7 No. 94-80</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.8,
+"a1": 12.7,
+"y0": 4.3,
+"y1": 5.45,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 115\"><rect width=\"190\" height=\"115\" fill=\"#e6e4df\"/><rect x=\"1.5\" y=\"1.5\" width=\"187\" height=\"112\" fill=\"none\" stroke=\"#8b8078\" stroke-width=\"3\"/><g font-family=\"Arial, sans-serif\" fill=\"#3c3532\" text-anchor=\"middle\"><text x=\"95\" y=\"33\" font-size=\"23\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">seminario mayor</text><text x=\"95\" y=\"61\" font-size=\"23\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">arquidiocesano</text><text x=\"95\" y=\"100\" font-size=\"37\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">94-80</text></g></svg>"
+}
+]
+}

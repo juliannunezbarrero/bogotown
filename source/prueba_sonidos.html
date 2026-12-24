@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<title>Tráfico y sonido de Bogotá</title>
+<pre id="resultado">Calculando la mezcla estéreo…</pre>
+<script type="module">
+import {sonidos} from '../dist/sonidos.js'
+import {cargarPaisaje,corriente} from '../dist/paisajeSonoro.js'
+const resultado=document.querySelector('#resultado')
+function verificar(ok,mensaje){if(!ok)throw Error(mensaje)}
+async function medir(mobile,conBanco){
+ const hz=48000, c=new OfflineAudioContext(2,hz*8,hz)
+ // Programar los cuadros del juego antes de que Web Audio calcule la mezcla.
+ let t=0,bucles=0
+ const reloj=new Proxy(c,{get(obj,key){
+  if(key==='currentTime')return t
+  if(key==='state')return 'running'
+  if(key==='createBufferSource')return ()=>{
+   const fuente=c.createBufferSource(),iniciar=fuente.start.bind(fuente)
+   fuente.start=(...args)=>{if(fuente.loop)bucles++;iniciar(...args)}
+   return fuente
+  }
+  const v=obj[key]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const p={x:0,z:0,a:0,nivel:0,steer:0,v:0,seat:null}
+ const s=sonidos({contexto:()=>reloj,oyente:()=>p,mobile})
+ if(conBanco)verificar(await s.cargar(),'Decodificar banco de audio')
+ const autos=Array.from({length:32},(_,i)=>({x:-10,z:-2-i,obj:{visible:true},marcha:10}))
+ const bus={disponible:true,x:5,z:-1,v:7}
+ for(let n=0;n<240;n++){
+  t=n/30
+  autos[0].x=(t-2)*10
+  if(t>=4.5)bus.v=0
+  if(t===6){p.seat={};s.puerta(p.seat,true)}
+  if(t>=6)p.v=(t-6)*8
+  if(t===7)s.pito(p.seat)
+  s.actualizar(1/30,p,{velocidad:0,salto:0},1,false,
+   t>=6?autos:t>=1&&t<3?[autos[0]]:[],false,t>=3.5&&t<5.5?[bus]:[])
+ }
+ const mezcla=await c.startRendering()
+ const canales=[mezcla.getChannelData(0),mezcla.getChannelData(1)]
+ function rms(canal,inicio,fin){
+  const a=canales[canal].subarray(inicio*hz,fin*hz)
+  return Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length)
+ }
+ const fondo=rms(0,.4,.9)
+ verificar(fondo>0&&fondo<.006,'Nivel de fondo')
+ verificar(rms(0,1.3,1.8)>2*rms(1,1.3,1.8),'Carro a la izquierda')
+ verificar(rms(1,2.3,2.8)>2*rms(0,2.3,2.8),'Carro a la derecha')
+ verificar(rms(1,3.9,4.4)>3*fondo,'Motor del articulado')
+ verificar(rms(1,4.55,4.7)>rms(1,5.1,5.4),'Freno neumático')
+ verificar(rms(0,6.4,7)>3*fondo,'Conducción')
+ verificar(bucles===5+2*(mobile?3:6),'Límite de fuentes continuas')
+ verificar(canales.every(a=>a.every(x=>Math.abs(x)<1)),'Saturación o muestra inválida')
+ return {mobile,conBanco,fondo,bucles}
+}
+async function pisadas(){
+ const c=new OfflineAudioContext(2,48000*3,48000)
+ let t=0
+ const contactos=[]
+ const reloj=new Proxy(c,{get(obj,key){
+  if(key==='currentTime')return t
+  if(key==='state')return 'running'
+  if(key==='createBufferSource')return ()=>{
+   const f=c.createBufferSource(),iniciar=f.start.bind(f)
+   f.start=(cuando,inicio,duracion)=>{
+    if(!f.loop&&duracion===.28)contactos.push(Math.round((inicio-.2)/.32))
+    iniciar(cuando,inicio,duracion)
+   }
+   return f
+  }
+  const v=obj[key]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const p={x:0,z:0,a:0,nivel:0,seat:null}
+ const s=sonidos({contexto:()=>reloj,oyente:()=>p,distanciaCalle:x=>x>6?-1:4})
+ verificar(await s.cargar(),'Falta el banco de pasos')
+ const sector=[[null,null,[[1,[[3,-1],[6,-1],[6,1],[3,1]]]]]]
+ function cuadro(reloj,x,fasePaso,salto=0,velocidad=1.7){
+  t=reloj;p.x=x
+  s.actualizar(.05,p,{velocidad,salto,fasePaso},0,false,[],false,[],sector)
+ }
+ cuadro(0,0,.21)
+ cuadro(.05,0,.27)
+ cuadro(.1,0,.28)
+ cuadro(.55,4,.76)
+ cuadro(.8,5,.02)
+ cuadro(1.1,8,.29)
+ verificar(contactos.length===3&&contactos.every((i,j)=>Math.floor(i/3)===[0,3,4][j]),'Pie y material en cada apoyo')
+ cuadro(1.45,9,.77,.4)
+ verificar(contactos.length===3,'Paso en el aire')
+ cuadro(1.75,9,.23)
+ cuadro(1.8,9,.26)
+ cuadro(2.25,9,.76,0,0)
+ verificar(contactos.length===5,'Doble paso al aterrizar o en reposo')
+ const b=await c.startRendering()
+ verificar(b.getChannelData(0).every(x=>Math.abs(x)<.075),'Volumen de pisadas')
+}
+async function impactos(){
+ const hz=48000,c=new OfflineAudioContext(2,hz*3,hz)
+ let t=0
+ const reloj=new Proxy(c,{get(obj,key){
+  if(key==='currentTime')return t
+  if(key==='state')return 'running'
+  const v=obj[key]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const s=sonidos({contexto:()=>reloj,oyente:()=>({x:0,z:0,a:0})})
+ const tipos=['moto','bike','peaton']
+ for(const tipo of tipos){s.choque(6,{tipo,caida:true});t++}
+ const a=(await c.startRendering()).getChannelData(0)
+ verificar(a.every(x=>Math.abs(x)<1),'Saturación o muestra inválida en choque')
+ for(const [i,tipo] of tipos.entries()){
+  const señal=a.subarray(hz*i,hz*(i+.21))
+  verificar(señal.some(x=>Math.abs(x)>.01),'Impacto inaudible de '+tipo)
+ }
+}
+async function deportivo(conBanco){
+ const hz=24000,c=new OfflineAudioContext(1,hz*6,hz)
+ let t=0,altas=0,bajas=0
+ const reloj=new Proxy(c,{get(obj,k){
+  if(k==='state')return 'running'
+  if(k==='currentTime')return t
+  if(k==='createBufferSource')return ()=>{
+   const f=c.createBufferSource(),iniciar=f.start.bind(f),parar=f.stop.bind(f)
+   f.start=(...args)=>{if(f.loop)altas++;iniciar(...args)}
+   f.stop=(...args)=>{if(f.loop)bajas++;parar(...args)}
+   return f
+  }
+  const v=obj[k]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const coche={sport:true,salud:100},p={seat:coche,x:0,z:0,a:0,steer:0,v:0}
+ const s=sonidos({contexto:()=>reloj,oyente:()=>p})
+ if(conBanco)await s.cargar()
+ for(let i=0;i<360;i++){
+  t=i/60
+  if(i===240)p.seat=null
+  p.v=t<4?Math.min(28,t*10):0
+  s.actualizar(1/60,p,{salto:0,velocidad:0},t<3?1:0,false,[],false)
+ }
+ verificar(altas===17+(conBanco?2:0)&&altas-bajas===17,'Voces del deportivo al entrar y salir')
+ const datos=(await c.startRendering()).getChannelData(0)
+ verificar(datos.every(n=>Math.abs(n)<1),'Saturación del deportivo')
+ const rms=i=>Math.sqrt(datos.subarray(i*hz,(i+.5)*hz).reduce((s,v)=>s+v*v,0)/(.5*hz))
+ verificar(rms(2)>5*rms(4.5),'El motor debe silenciarse al salir')
+}
+// Medir el audio renderizado, no solo el valor de playbackRate. El fallo
+// original repetía una aceleración incluso con playbackRate constante.
+async function regimen(auto,tope,mobile,tardio){
+ const hz=24000,c=new OfflineAudioContext(1,12*hz,hz)
+ let t=0
+ const reloj=new Proxy(c,{get(obj,k){
+  if(k==='state')return 'running'
+  if(k==='currentTime')return t
+  const v=obj[k]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const p={seat:auto,v:0,x:0,z:0,a:0,steer:0,nivel:0}
+ const s=sonidos({contexto:()=>reloj,oyente:()=>p,mobile})
+ if(!tardio)verificar(await s.cargar(),'Falta el banco para la prueba de régimen')
+ for(let i=0;i<720;i++){
+  t=i/60
+  if(tardio&&i===90)verificar(await s.cargar(),'Carga durante la aceleración')
+  if(i===660)p.seat=null
+  p.v=Math.min(t*5,tope)
+  s.actualizar(1/60,p,{velocidad:0,salto:0},t<9||t>=10?1:0,false,[],false)
+ }
+ const x=(await c.startRendering()).getChannelData(0)
+ // Buscar la frecuencia dominante en ventanas de 100 ms. A velocidad
+ // sostenida el motor debe mantener la nota durante varias vueltas.
+ function tono(segundo){
+  let pico=0,nota=0
+  for(let f=80;f<=460;f+=5){
+   const k=2*Math.cos(2*Math.PI*f/(hz/4))
+   let a=0,b=0
+   for(let j=0,i=Math.round(segundo*hz);j<hz/10;j+=4){
+    const y=x[i+j]+k*a-b
+    b=a;a=y
+   }
+   const energia=a*a+b*b-k*a*b
+   if(energia>pico){pico=energia;nota=f}
+  }
+  return nota
+ }
+ const notas=Array.from({length:40},(_,i)=>tono(5+i/10)).sort((a,b)=>a-b)
+ const centro=notas[20]
+ verificar(centro>100&&notas[35]-notas[4]<centro*.1,auto.real+' repite una aceleración a velocidad fija')
+ verificar(tono(9.6)<centro*.95&&Math.abs(tono(10.7)-centro)<centro*.07,'Soltar y retomar el acelerador')
+ const rms=t=>Math.sqrt(x.subarray(t*hz,(t+.3)*hz).reduce((a,b)=>a+b*b,0)/(.3*hz))
+ verificar(rms(8)>.01&&rms(11.6)<rms(8)*.25,'Motor audible en marcha y apagado al bajar')
+}
+async function paisaje(mobile,dos=false){
+ const datos=await cargarPaisaje()
+ verificar(datos&&datos.buffer.numberOfChannels===1,'Decodificar el paisaje mono')
+ verificar(corriente(132,461).dz>0&&corriente(132,475).dz<0,'Dos orillas del Virrey')
+ verificar(corriente(1509,8572).peso>.8&&!corriente(0,0).peso,'Canal del Eje y calle seca')
+ const c=new OfflineAudioContext(2,24000*9,24000),eventos=[],capas=[]
+ let t=0
+ let simultaneos=0,maximo=0
+ const reloj=new Proxy(c,{get(obj,key){
+  if(key==='currentTime')return t
+  if(key==='state')return 'running'
+  if(key==='createBufferSource')return ()=>{
+   const f=c.createBufferSource(),inicio=f.start.bind(f),parar=f.stop.bind(f)
+   let salida,activo=false
+   const conectar=f.connect.bind(f)
+   f.connect=destino=>{salida=destino;return conectar(destino)}
+   f.start=(cuando,desde,largo)=>{
+    if(f.buffer===datos.buffer){
+     if(f.loop)capas.push(f)
+     else{
+      activo=true;maximo=Math.max(maximo,++simultaneos)
+      eventos.push({t:cuando,pista:+(desde-datos.ajuste).toFixed(2),nivel:salida.gain.value})
+     }
+    }
+    inicio(cuando,desde,largo)
+   }
+   f.stop=cuando=>{if(activo){activo=false;simultaneos--}f.retirada=true;parar(cuando)}
+   return f
+  }
+  const v=obj[key]
+  return typeof v==='function'?v.bind(obj):v
+ }})
+ const p={x:132,z:461,a:1.57,seat:null,nivel:0,v:0},piso={}
+ const sector=[[[],[],[],[[133,461],[131,460],[137,468]]]]
+ const bus={x:135,z:461,a:0,v:0,disponible:true,apertura:1,p:3,indice:0,r:{paradas:[]}}
+ const vecino={...bus,x:142}
+ const buses=dos?[vecino,bus]:[bus]
+ const s=sonidos({mobile,piso,contexto:()=>reloj,oyente:()=>p})
+ await s.cargar()
+ const tm={get bus(){return piso.enBus},detenidos:buses.map(bus=>({bus})),estacion:null,tarjetas:[],personas:0}
+ const paso=()=>s.actualizar(.1,p,{velocidad:0,salto:0},0,false,[],false,buses,sector,tm)
+ paso()
+ verificar(capas.length===2&&!eventos.length,'Hojas y agua, sin llegada falsa')
+ for(let i=1;i<65;i++){
+  t=i*.1
+  if(i===5){for(const q of buses){q.v=4;q.p=q.apertura=0}}
+  // Cuando viajo a bordo, el vecino frena y mueve sus puertas 200 ms antes.
+  if(dos){
+   if(i===8)piso.enBus=bus
+   if(i===13){vecino.v=0;vecino.p=4}
+   if(i===16)vecino.apertura=.35
+   if(i===19)vecino.apertura=1
+   if(i===40)vecino.apertura=.8
+   if(i===46)vecino.apertura=0
+  }
+  if(i===15){bus.v=0;bus.p=4}
+  if(i===18)bus.apertura=.35
+  if(i===21)bus.apertura=1
+  if(i===26)piso.enBus=bus
+  if(i===35)tm.personas=12
+  if(i===42)bus.apertura=.8
+  if(i===48)bus.apertura=0
+  paso()
+  const rumor=capas.some(f=>f.loopStart>33&&f.loopStart<34&&!f.retirada)
+  if(piso.enBus&&i===32)verificar(!rumor,'Salón vacío')
+  if(i===41)verificar(rumor,'Se oye a los pasajeros del salón')
+  verificar(capas.filter(f=>!f.retirada).length<=2,'Presupuesto local')
+ }
+ verificar(maximo<=(mobile?3:5),'Presupuesto de efectos puntuales')
+ if(dos){
+  for(const [pista,t,nivel] of [[.2,1.5,.235],[40.1,1.8,.105],[1.8,4.2,.216]]){
+   const propios=eventos.filter(e=>e.pista===pista&&Math.abs(e.t-t)<.18&&e.nivel>=nivel*.95)
+   verificar(propios.length===1,'El vecino interfiere con el bus abordado, pista '+pista)
+  }
+ }else verificar(eventos.map(e=>e.pista).join(',')==='0.2,40.1,1.8','Un freno, apertura y cierre por parada')
+ verificar(capas.some(f=>f.loopStart>14&&f.loopStart<16),'Motor interior al abordar')
+ s.detenerAviso()
+ verificar(capas.every(f=>f.retirada),'Silencio al pausar')
+ const b=await c.startRendering()
+ verificar(b.getChannelData(0).every(x=>Math.abs(x)<1),'Salida válida del paisaje')
+}
+try{
+ await paisaje(false)
+ await paisaje(true)
+ await paisaje(false,true)
+ await paisaje(true,true)
+ await regimen({real:'picanto3',salud:100},19,false,false)
+ await regimen({real:'sportage4',salud:100,suv:true},20,true,true)
+ await deportivo(false)
+ await deportivo(true)
+ await impactos()
+ await pisadas()
+ const datos=[]
+ for(const banco of [false,true])for(const movil of [false,true])datos.push(await medir(movil,banco))
+ resultado.textContent='OK\n'+JSON.stringify(datos,null,2)
+}catch(e){resultado.textContent=e.stack;throw e}
+</script></html>

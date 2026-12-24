@@ -1,0 +1,56 @@
+{
+ "predio": "Santa Cruz del Salitre (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 645848158 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4655.63,
+  4661.35
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#6f7379",
+   "altoZocalo": 0.3,
+   "alto": 2.2,
+   "puntos": [
+    [
+     -4695.18,
+     4684.1
+    ],
+    [
+     -4655.02,
+     4615.96
+    ],
+    [
+     -4623.89,
+     4634.81
+    ],
+    [
+     -4642.48,
+     4669.7
+    ],
+    [
+     -4661.6,
+     4702.19
+    ],
+    [
+     -4695.18,
+     4684.1
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4666.28,
+   "z": 4699.67,
+   "ancho": 7,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

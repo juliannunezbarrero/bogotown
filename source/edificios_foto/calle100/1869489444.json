@@ -1,0 +1,45 @@
+{
+"ancho": 13.4,
+"fondo": 26.1,
+"pisos": 6,
+"marco": {
+"origen": [
+773.4,
+-971.6
+],
+"derecha": [
+-0.99997,
+-0.00766
+],
+"fondo": [
+-0.00766,
+0.99997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 5.0,
+"y0": 4.78,
+"y1": 5.0,
+"p": 0.48,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 22\"><text x=\"3.2\" y=\"18.2\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#8f8468\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">FUENTERRE</text><text x=\"2\" y=\"17\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#3a342e\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">FUENTERRE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.15,
+"a1": 4.4,
+"y0": 10.95,
+"y1": 11.8,
+"p": 0.72,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 85\"><rect width=\"125\" height=\"85\" fill=\"#f0f0ec\"/><rect x=\"1\" y=\"1\" width=\"123\" height=\"83\" fill=\"none\" stroke=\"#c9cac6\" stroke-width=\"1.5\"/><text x=\"62.5\" y=\"17\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#8a8c8e\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ÁREA + ESPACIO</text><text x=\"62.5\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"16\" fill=\"#6a6466\" textLength=\"56\" lengthAdjust=\"spacing\">VENTA</text><text x=\"62.5\" y=\"73\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#55585c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">321 547 57 22</text></svg>"
+}
+]
+}

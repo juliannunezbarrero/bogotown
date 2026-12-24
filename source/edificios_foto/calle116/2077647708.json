@@ -1,0 +1,62 @@
+{
+"ancho": 5.8,
+"fondo": 7.1,
+"pisos": 1,
+"marco": {
+"origen": [
+298.78,
+-2431.68
+],
+"derecha": [
+-0.96671,
+0.25589
+],
+"fondo": [
+0.25589,
+0.96671
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.56,
+"a1": 5.66,
+"y0": 3.34,
+"y1": 4.36,
+"p": -0.21,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 102\"><rect width=\"210\" height=\"102\" fill=\"#17191d\"/><rect x=\"1.5\" y=\"1.5\" width=\"207\" height=\"99\" fill=\"none\" stroke=\"#2a2d33\" stroke-width=\"2\"/><text x=\"105\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" fill=\"#2f7fe0\" stroke=\"#1b4fa8\" stroke-width=\"0.8\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">WASH STATION</text><text x=\"107\" y=\"67\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"700\" font-size=\"34\" fill=\"#f0ead8\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Car Wash</text><text x=\"105\" y=\"94\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"21\" fill=\"#f09a2c\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">PREMIUM SERVICE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.66,
+"a1": 5.64,
+"y0": 2.9,
+"y1": 3.19,
+"p": -0.14,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 198 29\"><rect width=\"198\" height=\"29\" fill=\"#e5d98f\"/><rect x=\"1\" y=\"1\" width=\"196\" height=\"27\" fill=\"none\" stroke=\"#25251f\" stroke-width=\"1\"/><text x=\"6\" y=\"21\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#25251f\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">LAVADO EN</text><text x=\"90\" y=\"24.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"27\" fill=\"#25251f\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">20</text><text x=\"124\" y=\"21\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#25251f\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">MINUTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.03,
+"a1": 2.29,
+"y0": 1.44,
+"y1": 2.7,
+"p": -0.1,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 126\"><rect width=\"126\" height=\"126\" fill=\"#e9ebe8\"/><g fill=\"#35a34a\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\"><text x=\"63\" y=\"15\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#4a8f58\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">WATERLESS</text><text x=\"63\" y=\"44\" font-size=\"35\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">AUTO</text><text x=\"63\" y=\"73\" font-size=\"34\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">LAVADO</text><text x=\"63\" y=\"105\" font-size=\"39\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ECO</text></g><g fill=\"#5fae6e\"><rect x=\"30\" y=\"111\" width=\"66\" height=\"3\"/><rect x=\"38\" y=\"117\" width=\"50\" height=\"3\"/></g></svg>"
+}
+]
+}

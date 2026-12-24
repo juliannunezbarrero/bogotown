@@ -1,0 +1,69 @@
+{
+"ancho": 20.0,
+"fondo": 38.6,
+"pisos": 2,
+"marco": {
+"origen": [
+352.0,
+-183.0
+],
+"derecha": [
+0.005,
+-0.99999
+],
+"fondo": [
+-0.99999,
+-0.005
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.78,
+"a1": 11.98,
+"y0": 7.95,
+"y1": 9.1,
+"p": -0.42,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 115\"><rect width=\"520\" height=\"115\" fill=\"#3b3c41\"/><path d=\"M137 9L77 34L65 53L111 53L121 43L88 43L93 38L128 23Z\" fill=\"#c9cbd0\"/><path d=\"M133 28L98 42L128 42L112 66L123 62L139 34L122 34Z\" fill=\"#f1f2f4\"/><path d=\"M66 59L112 59L123 64L112 77L53 101L62 80L77 73L72 87L103 74L108 69L60 69Z\" fill=\"#e5cf45\"/><path d=\"M53 101L112 77L109 83L56 105Z\" fill=\"#a8942a\"/><text x=\"143\" y=\"49\" font-family=\"Arial, sans-serif\" font-size=\"35\" fill=\"#c9cbd0\" textLength=\"169\" lengthAdjust=\"spacingAndGlyphs\">SPINNING</text><text x=\"143\" y=\"84\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#f4f4f4\" stroke=\"#f4f4f4\" stroke-width=\"1\" textLength=\"171\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text><text x=\"325\" y=\"86\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#a8942a\" stroke=\"#a8942a\" stroke-width=\"2\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">GYM</text><text x=\"323\" y=\"83\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" fill=\"#e5cf45\" stroke=\"#e5cf45\" stroke-width=\"2\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">GYM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.6,
+"a1": 17.2,
+"y0": 4.3,
+"y1": 5.2,
+"p": -1.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 90\"><g font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"80\"><text x=\"13\" y=\"63\" fill=\"#55595a\" stroke=\"#55595a\" stroke-width=\"3\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Bagatelle</text><text x=\"10\" y=\"60\" fill=\"#d3d8d5\" stroke=\"#d3d8d5\" stroke-width=\"2\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Bagatelle</text></g><path d=\"M7 20Q28 9 51 14M4 57Q17 65 34 60\" fill=\"none\" stroke=\"#d3d8d5\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 2.05,
+"y0": 1.15,
+"y1": 1.95,
+"p": 1.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 80\"><rect width=\"170\" height=\"80\" fill=\"#c3cace\"/><text x=\"12\" y=\"53\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"54\" fill=\"#25282a\" stroke=\"#25282a\" stroke-width=\"1\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Bagatelle</text><path d=\"M10 23Q22 15 37 18\" fill=\"none\" stroke=\"#25282a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 1.4,
+"y0": 2.2,
+"y1": 2.6,
+"p": 1.1,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 40\"><rect width=\"60\" height=\"40\" fill=\"#25241c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#f0d23c\" text-anchor=\"middle\"><text x=\"30\" y=\"9\" font-size=\"8\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Carrera 13</text><text x=\"30\" y=\"28\" font-size=\"20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">93A-45</text><text x=\"30\" y=\"37\" font-size=\"8\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Local 101</text></g></svg>"
+}
+]
+}

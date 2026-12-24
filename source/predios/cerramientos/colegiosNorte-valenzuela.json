@@ -1,0 +1,133 @@
+{
+ "predio": "Colegio Emilio Valenzuela",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 68: fotos de calle de ene-2025.",
+ "dentro": [
+  -5041.7,
+  -8478.1
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4968.7,
+     -8562.5
+    ],
+    [
+     -4970.5,
+     -8550.9
+    ],
+    [
+     -4975.0,
+     -8523.7
+    ],
+    [
+     -4981.9,
+     -8478.0
+    ],
+    [
+     -4983.7,
+     -8467.4
+    ],
+    [
+     -4984.3,
+     -8463.5
+    ],
+    [
+     -5003.3,
+     -8362.1
+    ]
+   ],
+   "nombre": "Carrera 68",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.5,
+    "fondo": 1.2
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5159.6,
+     -8388.2
+    ],
+    [
+     -5157.0,
+     -8402.3
+    ],
+    [
+     -5126.2,
+     -8589.1
+    ]
+   ],
+   "nombre": "Carrera 70",
+   "color": "#5f7f6c",
+   "colorPoste": "#8f9694",
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5126.2,
+     -8589.1
+    ],
+    [
+     -5049.3,
+     -8575.1
+    ],
+    [
+     -5002.4,
+     -8567.8
+    ],
+    [
+     -4968.7,
+     -8562.5
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5003.3,
+     -8362.1
+    ],
+    [
+     -5080.1,
+     -8375.3
+    ],
+    [
+     -5141.8,
+     -8386.0
+    ],
+    [
+     -5159.6,
+     -8388.2
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4985.6,
+   "z": -8456.0,
+   "ancho": 7,
+   "color": "#9a9da0",
+   "hojas": "batientes",
+   "colorPilar": "#d8cba6",
+   "caseta": "derecha",
+   "colorCaseta": "#d8cba6"
+  }
+ ]
+}

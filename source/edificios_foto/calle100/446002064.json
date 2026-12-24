@@ -1,0 +1,45 @@
+{
+"ancho": 20.0,
+"fondo": 25.4,
+"pisos": 5,
+"marco": {
+"origen": [
+-285.6,
+-954.8
+],
+"derecha": [
+0.95178,
+-0.30677
+],
+"fondo": [
+-0.30677,
+-0.95178
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.94,
+"a1": 10.26,
+"y0": 3.76,
+"y1": 4.58,
+"p": 0.12,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 232 82\"><rect width=\"232\" height=\"82\" fill=\"#14202c\"/><text x=\"18\" y=\"52\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"52\" fill=\"#55b9e6\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">barquín</text><g fill=\"#dfeaf0\"><rect x=\"20\" y=\"68\" width=\"30\" height=\"4\"/><rect x=\"55\" y=\"68\" width=\"20\" height=\"4\"/><rect x=\"80\" y=\"68\" width=\"38\" height=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.64,
+"a1": 12.96,
+"y0": 3.76,
+"y1": 4.58,
+"p": 0.12,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 232 82\"><rect width=\"232\" height=\"82\" fill=\"#174a78\"/><text x=\"18\" y=\"62\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"62\" fill=\"#7fd0f2\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">ins</text></svg>"
+}
+]
+}

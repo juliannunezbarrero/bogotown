@@ -1,0 +1,31 @@
+{
+"ancho": 10.2,
+"fondo": 32.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-2505.91,
+-5461.39
+],
+"derecha": [
+-0.28505,
+-0.95851
+],
+"fondo": [
+-0.95851,
+0.28505
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.36,
+"a1": 5.82,
+"y0": 4.48,
+"y1": 5.88,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 140\"><rect width=\"146\" height=\"140\" fill=\"#ffffff\"/><rect x=\"5\" y=\"5\" width=\"136\" height=\"130\" fill=\"#d3202c\"/><g transform=\"rotate(-10 60 74)\"><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M24 24 H58 C88 24 104 44 104 73 C104 103 87 123 57 123 H24 Z M48 47 V100 H56 C71 100 79 90 79 73 C79 57 71 47 56 47 Z\"/></g><circle cx=\"104\" cy=\"43\" r=\"29\" fill=\"#d3202c\"/><circle cx=\"104\" cy=\"43\" r=\"25\" fill=\"#f6b51e\"/><path fill=\"#ffffff\" d=\"M94 35 L105 26 H112 V60 H102 V39 L96 43 Z\"/></svg>"
+}
+]
+}

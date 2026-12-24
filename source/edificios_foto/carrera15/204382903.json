@@ -1,0 +1,45 @@
+{
+"ancho": 20.0,
+"fondo": 27.0,
+"pisos": 1,
+"marco": {
+"origen": [
+113.3,
+-426.1
+],
+"derecha": [
+-0.00741,
+0.99997
+],
+"fondo": [
+0.99997,
+0.00741
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.5,
+"a1": 10.1,
+"y0": 3.6,
+"y1": 4.7,
+"p": -0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 110\"><rect width=\"260\" height=\"110\" fill=\"#d9272e\"/><text x=\"5\" y=\"101\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"92\" fill=\"#ffffff\" textLength=\"217\" lengthAdjust=\"spacingAndGlyphs\">Claro</text><g stroke=\"#ffffff\" stroke-width=\"9\" stroke-linecap=\"butt\" fill=\"none\"><path d=\"M199 40L193 7\"/><path d=\"M216 47L244 17\"/><path d=\"M226 68L256 68\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.65,
+"a1": 17.9,
+"y0": 3.73,
+"y1": 4.13,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 40\"><rect width=\"225\" height=\"40\" fill=\"#d9272e\"/><text x=\"4\" y=\"30\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"normal\" font-size=\"32\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"217\" lengthAdjust=\"spacingAndGlyphs\">claro.com.co</text></svg>"
+}
+]
+}

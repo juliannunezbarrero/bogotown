@@ -1,0 +1,47 @@
+{
+"ancho": 13.0,
+"fondo": 26.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-1996.64,
+-2687.97
+],
+"derecha": [
+-0.95234,
+0.30505
+],
+"fondo": [
+0.30505,
+0.95234
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 12.5,
+"y0": 2.6,
+"y1": 4.25,
+"p": -0.18,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 165\"><rect width=\"600\" height=\"165\" fill=\"#15161a\"/><rect x=\"42\" y=\"75\" width=\"202\" height=\"4\" fill=\"#b89b6a\"/><rect x=\"356\" y=\"75\" width=\"202\" height=\"4\" fill=\"#b89b6a\"/><g fill=\"#f2f2f2\" font-family=\"Georgia, serif\"><text x=\"0\" y=\"0\" font-size=\"88\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\" transform=\"translate(302 82) scale(-1 1)\">R</text><text x=\"298\" y=\"82\" font-size=\"88\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"30\" y=\"147\" font-size=\"52\" font-weight=\"bold\" textLength=\"540\" lengthAdjust=\"spacingAndGlyphs\">AUTOS ROBERTO RUBIO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 4.8,
+"y0": 7.6,
+"y1": 9.0,
+"p": 12.97,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 140\"><rect width=\"390\" height=\"140\" fill=\"#2a2c31\"/><rect x=\"24\" y=\"67\" width=\"130\" height=\"3\" fill=\"#a08a62\"/><rect x=\"236\" y=\"67\" width=\"130\" height=\"3\" fill=\"#a08a62\"/><g fill=\"#d8d8d8\" font-family=\"Georgia, serif\"><text x=\"0\" y=\"0\" font-size=\"74\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\" transform=\"translate(197 73) scale(-1 1)\">R</text><text x=\"193\" y=\"73\" font-size=\"74\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"16\" y=\"118\" font-size=\"37\" font-weight=\"bold\" textLength=\"358\" lengthAdjust=\"spacingAndGlyphs\">AUTOS ROBERTO RUBIO</text></g></svg>"
+}
+]
+}

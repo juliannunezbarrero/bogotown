@@ -1,0 +1,45 @@
+{
+"ancho": 17.4,
+"fondo": 27.6,
+"pisos": 7,
+"marco": {
+"origen": [
+1189.22,
+59.53
+],
+"derecha": [
+0.05547,
+0.99846
+],
+"fondo": [
+0.99846,
+-0.05547
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 3.1,
+"y0": 2.35,
+"y1": 3.25,
+"p": 2.26,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><g fill=\"none\" stroke-linejoin=\"round\"><g stroke=\"#3a2722\" stroke-width=\"10\"><path d=\"M31 43H9V9H31V81H9\"/><path d=\"M43 9H65V43H43V81H65\"/><path d=\"M95 9H117V43H95V81H117\"/><path d=\"M129 9H151V81H129ZM129 43H151\"/></g><g stroke=\"#a8614a\" stroke-width=\"5\"><path d=\"M31 43H9V9H31V81H9\"/><path d=\"M43 9H65V43H43V81H65\"/><path d=\"M95 9H117V43H95V81H117\"/><path d=\"M129 9H151V81H129ZM129 43H151\"/></g><g stroke=\"#3a2722\" stroke-width=\"2.5\"><path d=\"M72 44L80 18L88 44M75 35H85\"/><path d=\"M72 53H88\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 5.6,
+"y0": 4.0,
+"y1": 4.45,
+"p": 2.75,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 45\"><rect width=\"60\" height=\"45\" fill=\"#b3262b\"/><text x=\"30\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#ffffff\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><rect x=\"6\" y=\"32\" width=\"48\" height=\"5\" fill=\"#ffffff\" opacity=\"0.65\"/></svg>"
+}
+]
+}

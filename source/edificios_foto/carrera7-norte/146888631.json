@@ -1,0 +1,81 @@
+{
+"ancho": 12.0,
+"fondo": 28.0,
+"pisos": 2,
+"marco": {
+"origen": [
+1119.84,
+-2976.77
+],
+"derecha": [
+0.10468,
+0.99451
+],
+"fondo": [
+0.99451,
+-0.10468
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.15,
+"y0": 7.4,
+"y1": 8.5,
+"p": 0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 110\"><rect width=\"285\" height=\"110\" fill=\"#f0622d\"/><g transform=\"translate(71,35) skewX(-12)\" fill=\"#17171a\"><path d=\"M0 0H14V14L30 0H50L28 19L50 40H30L14 26V40H0Z\"/><path d=\"M53 0H94V12H81V40H66V12H53Z\"/><path d=\"M98 40V0H114L125 16L136 0H152V40H138V20L125 36L112 20V40Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.15,
+"a1": 6.05,
+"y0": 7.4,
+"y1": 8.5,
+"p": 0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 110\"><rect width=\"290\" height=\"110\" fill=\"#2d3558\"/><g fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"5\"><path d=\"M45 33H35V75H75V33H65\"/><path d=\"M47 75V57H63V75\"/><circle cx=\"55\" cy=\"39\" r=\"10\"/></g><path d=\"M52.5 24H57.5V34H52.5Z\" fill=\"#f4f4f4\"/><text x=\"86\" y=\"65\" font-family=\"Arial\" font-size=\"35\" font-weight=\"bold\" fill=\"#f4f4f4\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Husqvarna</text><text x=\"166\" y=\"83\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#f4f4f4\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">MOTORCYCLES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 8.95,
+"y0": 7.4,
+"y1": 8.5,
+"p": 0.14,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 110\"><rect width=\"290\" height=\"110\" fill=\"#d02a3c\"/><text x=\"40\" y=\"73\" font-family=\"Arial Black, Arial\" font-size=\"49\" font-weight=\"900\" fill=\"#ffffff\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">GASGAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 11.8,
+"y0": 7.4,
+"y1": 8.5,
+"p": 0.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 110\"><rect width=\"285\" height=\"110\" fill=\"#1d1e21\"/><path d=\"M0 110L70 0H105L35 110Z\" fill=\"#292b30\"/><g fill=\"#dcdee0\"><path d=\"M22 30H66L62 38H26Z\"/><path d=\"M26 41H62L59 47H29Z\"/><path d=\"M31 50H57V68Q55 80 44 86Q33 80 31 68Z\"/></g><text x=\"34\" y=\"67\" font-family=\"Arial Narrow, Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d1e21\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">MV</text><g fill=\"#e6e6e6\"><path d=\"M85 39H89V71H85Z\"/><path d=\"M262 39H266V71H262Z\"/></g><text x=\"98\" y=\"65\" font-family=\"Arial\" font-size=\"28\" font-weight=\"bold\" font-style=\"italic\" fill=\"#e6e6e6\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">MV AGUSTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.48,
+"a1": 4.22,
+"y0": 3.98,
+"y1": 4.67,
+"p": 0.16,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 274 69\"><rect width=\"274\" height=\"69\" fill=\"#d9dcda\"/><rect width=\"20\" height=\"69\" fill=\"#ea6a35\"/><rect x=\"261\" width=\"13\" height=\"69\" fill=\"#ea6a35\"/><text x=\"36\" y=\"46\" font-family=\"Arial Narrow, Arial\" font-size=\"32\" font-weight=\"bold\" fill=\"#2c2d30\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">AUTOCOLOMBIANA</text></svg>"
+}
+]
+}

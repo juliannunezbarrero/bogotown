@@ -1,0 +1,79 @@
+{
+"ancho": 9.8,
+"fondo": 20.8,
+"pisos": 3,
+"marco": {
+"origen": [
+754.8,
+-3374.8
+],
+"derecha": [
+0.42993,
+0.90286
+],
+"fondo": [
+0.90286,
+-0.42993
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 7.3,
+"y0": 5.72,
+"y1": 6.72,
+"p": -0.93,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 100\"><rect width=\"700\" height=\"100\" fill=\"#1b1c20\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"104\" fill=\"#8f90a0\" transform=\"translate(-2 3)\"><text x=\"8\" y=\"88\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">SER</text><text x=\"209\" y=\"88\" textLength=\"233\" lengthAdjust=\"spacingAndGlyphs\">PILA</text><text x=\"542\" y=\"88\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">TES</text></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"104\" fill=\"#f1f1f6\"><text x=\"8\" y=\"88\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">SER</text><text x=\"209\" y=\"88\" textLength=\"233\" lengthAdjust=\"spacingAndGlyphs\">PILA</text><text x=\"542\" y=\"88\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">TES</text></g><path d=\"M446 90 C454 82 463 80 470 73 C476 63 484 59 491 51 L508 14 L531 14 L560 88 L538 88 L529 66 C516 63 506 66 496 74 C486 82 474 81 464 87 C458 90 452 91 446 90 Z M507 53 C513 50 519 50 524 52 L517 32 Z\" fill=\"#f1f1f6\" fill-rule=\"evenodd\" stroke=\"#1b1c20\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.31,
+"a1": 1.03,
+"y0": 5.1,
+"y1": 5.36,
+"p": -0.96,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 26\"><rect width=\"72\" height=\"26\" fill=\"#30383b\"/><g font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#f2f2f2\"><text x=\"3\" y=\"12\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">SER</text><text x=\"3\" y=\"24\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">PILA</text><text x=\"47\" y=\"24\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">TES</text></g><path d=\"M33 24.3 C36 22 38 21 40 18.5 L42.5 14 L45.5 14 L49 24 L46 24 L45 21 C42 20.5 40 23 37 23.5 Z\" fill=\"#f2f2f2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.56,
+"a1": 0.78,
+"y0": 4.6,
+"y1": 4.82,
+"p": -0.96,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 22 22\"><rect width=\"22\" height=\"22\" fill=\"#30383b\"/><path d=\"M1.5 20.5 L3 15.6 A9.3 9.3 0 1 1 6.6 19.2 Z\" fill=\"#ffffff\"/><path d=\"M3.6 18.4 L4.6 15.2 A7.7 7.7 0 1 1 7 17.5 Z\" fill=\"#25b65a\"/><path d=\"M7.6 7 C8.3 6.2 9 6.3 9.3 7 L10 8.7 C10.1 9.2 9.4 9.7 9.2 10 C10 11.5 11 12.3 12.5 12.9 C12.9 12.6 13.3 11.8 13.8 12 L15.5 12.9 C15.9 13.2 15.4 14.5 14.6 14.9 C11.5 16 6.2 11 7.6 7 Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.31,
+"a1": 1.03,
+"y0": 4.18,
+"y1": 4.34,
+"p": -0.96,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 16\"><rect width=\"72\" height=\"16\" fill=\"#30383b\"/><rect x=\"2\" y=\"2.5\" width=\"11\" height=\"11\" rx=\"2\" fill=\"#1877f2\"/><path d=\"M7.2 13.5 V9 H5.5 V7 H7.2 V5.8 C7.2 4.2 8.2 3.5 9.6 3.5 H11 V5.4 H10 C9.4 5.4 9.2 5.7 9.2 6.2 V7 H11 L10.7 9 H9.2 V13.5 Z\" fill=\"#ffffff\"/><text x=\"15\" y=\"12\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#f2f2f2\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">Ser.Pilaates</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.31,
+"a1": 1.03,
+"y0": 3.97,
+"y1": 4.13,
+"p": -0.96,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 16\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f9a03c\"/><stop offset=\"0.5\" stop-color=\"#e1306c\"/><stop offset=\"1\" stop-color=\"#8a3ab9\"/></linearGradient></defs><rect width=\"72\" height=\"16\" fill=\"#30383b\"/><rect x=\"2\" y=\"2.5\" width=\"11\" height=\"11\" rx=\"3\" fill=\"url(#g)\"/><rect x=\"3.8\" y=\"4.3\" width=\"7.4\" height=\"7.4\" rx=\"2\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.9\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.9\"/><circle cx=\"9.7\" cy=\"5.8\" r=\"0.5\" fill=\"#ffffff\"/><text x=\"15\" y=\"12\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#f2f2f2\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">ser.pilaates</text></svg>"
+}
+]
+}

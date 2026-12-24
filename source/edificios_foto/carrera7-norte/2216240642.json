@@ -1,0 +1,71 @@
+{
+"ancho": 14.9,
+"fondo": 5.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-1632.2,
+-9469.2
+],
+"derecha": [
+-0.54689,
+-0.83721
+],
+"fondo": [
+-0.83721,
+0.54689
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 8.8,
+"y0": 3.0,
+"y1": 4.65,
+"p": -0.07,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 165\"><rect width=\"560\" height=\"165\" fill=\"#2a2b2e\"/><path d=\"M0 0H250L205 60L0 75Z\" fill=\"#54393a\"/><path d=\"M0 75L205 60L250 165H0Z\" fill=\"#34403c\"/><path d=\"M12 78L45 38L88 28L112 12L158 22L196 18L222 50L212 88L228 118L190 146L138 140L98 156L42 148L18 122Z\" fill=\"#8d9694\"/><path d=\"M45 38L88 28L104 62L62 82ZM112 12L158 22L150 52L118 56Z\" fill=\"#c9cfcc\"/><path d=\"M40 96L98 82L122 112L92 142L48 134Z\" fill=\"#59625f\"/><circle cx=\"162\" cy=\"94\" r=\"36\" fill=\"#d5d9d6\"/><circle cx=\"162\" cy=\"94\" r=\"25\" fill=\"#5c6562\"/><circle cx=\"162\" cy=\"94\" r=\"11\" fill=\"#b9c0bd\"/><path d=\"M52 100L98 90M54 112L106 101M58 124L104 114M168 30L212 40M166 42L210 52\" stroke=\"#dfe3e0\" stroke-width=\"5\" fill=\"none\"/><g transform=\"translate(482 9) skewX(-12)\"><path d=\"M0 0H10V10H20V0H30V29H20V19H10V29H0Z\" fill=\"#d8392f\"/><path fill-rule=\"evenodd\" d=\"M33 0H59L64 5V11L61 14L64 18V24L59 29H33ZM43 7H54V11H43ZM43 18H54V22H43Z\" fill=\"#d8392f\"/></g><text x=\"445\" y=\"87\" font-family=\"Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#f0f0f0\" text-anchor=\"middle\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">SPA</text><text x=\"445\" y=\"131\" font-family=\"Arial\" font-weight=\"700\" font-size=\"44\" fill=\"#f0f0f0\" text-anchor=\"middle\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">DE MOTOS</text><path d=\"M342 146H548\" stroke=\"#b9babb\" stroke-width=\"5\" stroke-dasharray=\"22 5 34 5 14 5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.12,
+"a1": 1.18,
+"y0": 2.35,
+"y1": 3.05,
+"p": 8.93,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 70\"><rect width=\"106\" height=\"70\" fill=\"#202124\"/><g transform=\"translate(16 9) scale(.24) skewX(-12)\"><path d=\"M0 0H55V55H110V0H165V165H110V105H55V165H0Z\" fill=\"#f4f4f2\"/><path fill-rule=\"evenodd\" d=\"M175 0H320L345 25V65L328 82L345 100V140L320 165H175ZM230 40H290V65H230ZM230 102H290V127H230Z\" fill=\"#e0463b\"/></g><path d=\"M14 58H90\" stroke=\"#d8d8d6\" stroke-width=\"4\" stroke-dasharray=\"12 2 18 2 9 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.2,
+"a1": 14.6,
+"y0": 0.1,
+"y1": 1.95,
+"p": 1.28,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 185\"><rect width=\"540\" height=\"185\" fill=\"#28282b\"/><g transform=\"translate(60 14) skewX(-12)\"><path d=\"M0 0H55V55H110V0H165V165H110V105H55V165H0Z\" fill=\"#f4f3f0\"/><path fill-rule=\"evenodd\" d=\"M175 0H320L345 25V65L328 82L345 100V140L320 165H175ZM230 40H290V65H230ZM230 102H290V127H230Z\" fill=\"#cf3f42\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.6,
+"a1": 3.65,
+"y0": 4.05,
+"y1": 5.95,
+"p": 14.83,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 190\"><rect width=\"205\" height=\"190\" fill=\"#303236\"/><text x=\"20\" y=\"78\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"62\" fill=\"#f2f2ef\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">P&amp;</text><path d=\"M116 80C108 42 126 18 154 18C178 18 192 36 190 58L188 80H164L160 66H186V48H146L140 80Z\" fill=\"#e8b021\"/><text x=\"102\" y=\"128\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#e8b021\" text-anchor=\"middle\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">MOTOS</text><text x=\"102\" y=\"166\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" fill=\"#e8b021\" text-anchor=\"middle\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text></svg>"
+}
+]
+}

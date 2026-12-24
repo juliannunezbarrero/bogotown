@@ -1,0 +1,46 @@
+{
+"ancho": 8.0,
+"fondo": 28.0,
+"pisos": 1,
+"marco": {
+"origen": [
+113.4,
+-466.2
+],
+"derecha": [
+0.0,
+1.0
+],
+"fondo": [
+1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 4.25,
+"y0": 3.0,
+"y1": 3.65,
+"p": -0.23,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 65\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1c2c62\"/><stop offset=\"1\" stop-color=\"#24479f\"/></linearGradient></defs><rect width=\"390\" height=\"65\" fill=\"#1c2c62\"/><rect x=\"286\" width=\"104\" height=\"65\" fill=\"url(#g)\"/><g transform=\"translate(4 13)\"><rect width=\"35\" height=\"40\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M17 19C9 18 4 13 4 5C12 5 17 10 17 19Z\" fill=\"#1c2c62\"/><path d=\"M19 19C16 12 18 5 23 5C25 5 26 6 26 8C28 6 32 7 32 11C32 16 26 19 19 19Z\" fill=\"#1c2c62\"/><path d=\"M16 21C8 21 5 26 7 31C9 36 15 37 17 33Z\" fill=\"#1c2c62\"/><path d=\"M19 21C27 21 30 26 28 31C26 36 20 37 19 33Z\" fill=\"#1c2c62\"/></g><text x=\"43\" y=\"46\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"36\" fill=\"#ffffff\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text><text x=\"298\" y=\"38\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#e0405a\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">24 horas</text></svg>"
+},
+{
+"cara": "der",
+"a0": 4.8,
+"a1": 9.1,
+"y0": 4.8,
+"y1": 6.05,
+"p": 7.92,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 125\"><defs><linearGradient id=\"h\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1c2c62\"/><stop offset=\"1\" stop-color=\"#24479f\"/></linearGradient></defs><rect width=\"430\" height=\"125\" fill=\"#1c2c62\"/><rect x=\"364\" width=\"66\" height=\"125\" fill=\"url(#h)\"/><g transform=\"translate(9 18) scale(1.8 2.2)\"><rect width=\"35\" height=\"40\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M17 19C9 18 4 13 4 5C12 5 17 10 17 19Z\" fill=\"#1c2c62\"/><path d=\"M19 19C16 12 18 5 23 5C25 5 26 6 26 8C28 6 32 7 32 11C32 16 26 19 19 19Z\" fill=\"#1c2c62\"/><path d=\"M16 21C8 21 5 26 7 31C9 36 15 37 17 33Z\" fill=\"#1c2c62\"/><path d=\"M19 21C27 21 30 26 28 31C26 36 20 37 19 33Z\" fill=\"#1c2c62\"/></g><text x=\"79\" y=\"86\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"58\" fill=\"#ffffff\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text></svg>"
+}
+]
+}

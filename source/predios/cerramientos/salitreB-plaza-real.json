@@ -1,0 +1,88 @@
+{
+ "predio": "Plaza Real Salitre (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 641368364 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4181.24,
+  4910.76
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#c4693f",
+   "altoZocalo": 0.5,
+   "alto": 2,
+   "seto": {
+    "alto": 1,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     -4198.34,
+     4970.57
+    ],
+    [
+     -4268.59,
+     4931.07
+    ],
+    [
+     -4228.41,
+     4863.12
+    ],
+    [
+     -4167.56,
+     4897.37
+    ],
+    [
+     -4165.01,
+     4899.06
+    ],
+    [
+     -4163.07,
+     4901.84
+    ],
+    [
+     -4160.4,
+     4903.32
+    ],
+    [
+     -4158.98,
+     4903.21
+    ],
+    [
+     -4160.25,
+     4903.69
+    ],
+    [
+     -4161.79,
+     4906.22
+    ],
+    [
+     -4164.03,
+     4911.81
+    ],
+    [
+     -4178.44,
+     4937.79
+    ],
+    [
+     -4198.34,
+     4970.57
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4185.81,
+   "z": 4887.1,
+   "ancho": 3.2,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

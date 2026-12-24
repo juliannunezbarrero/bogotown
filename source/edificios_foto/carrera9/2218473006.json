@@ -1,0 +1,83 @@
+{
+"ancho": 36.1,
+"fondo": 26.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-63.0,
+-4960.1
+],
+"derecha": [
+-0.10573,
+-0.9944
+],
+"fondo": [
+-0.9944,
+0.10573
+]
+},
+"logos": [
+{
+"y0": 5.7,
+"y1": 8.2,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 250\"><rect width=\"750\" height=\"250\" fill=\"#2c8a52\"/><path d=\"M22 158C-8 92 58 14 138 10C202 8 218 62 184 112C152 158 82 186 22 158Z\" fill=\"#8fae9a\" stroke=\"#f6f8f6\" stroke-width=\"8\"/><path d=\"M34 150C18 92 74 32 134 30C100 50 84 82 92 116C98 138 116 146 134 142C100 164 62 168 34 150Z\" fill=\"#2c8a52\"/><path d=\"M134 30C176 30 184 66 160 98C142 122 112 124 108 102C104 74 120 48 134 30Z\" fill=\"#d5dfd6\"/><path d=\"M66 160C100 164 142 146 172 122C160 156 112 184 66 160Z\" fill=\"#a99a55\"/><text x=\"214\" y=\"178\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"166\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f6f8f6\" textLength=\"522\" lengthAdjust=\"spacingAndGlyphs\">Locatel</text><text x=\"300\" y=\"230\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"36\" font-style=\"italic\" fill=\"#f6f8f6\" textLength=\"425\" lengthAdjust=\"spacingAndGlyphs\">Todo en Salud y Bienestar</text></svg>",
+"perfil": [
+[
+35.56,
+18.03
+],
+[
+35.56,
+25.47
+]
+]
+},
+{
+"cara": "der",
+"a0": 22.12,
+"a1": 24.08,
+"y0": 3.37,
+"y1": 3.88,
+"p": 35.38,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 51\"><rect width=\"196\" height=\"51\" fill=\"#f4f4f4\"/><text x=\"14\" y=\"35\" font-family=\"Arial, sans-serif\" font-size=\"26\" font-weight=\"bold\" fill=\"#3a4148\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA</text></svg>"
+},
+{
+"y0": 6.45,
+"y1": 8.4,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 195\"><rect width=\"740\" height=\"195\" fill=\"#2c8a52\"/><path d=\"M22 160C-8 94 58 16 138 12C202 10 218 64 184 114C152 160 82 188 22 160Z\" fill=\"#8fae9a\" stroke=\"#f6f8f6\" stroke-width=\"8\"/><path d=\"M34 152C18 94 74 34 134 32C100 52 84 84 92 118C98 140 116 148 134 144C100 166 62 170 34 152Z\" fill=\"#2c8a52\"/><path d=\"M134 32C176 32 184 68 160 100C142 124 112 126 108 104C104 76 120 50 134 32Z\" fill=\"#d5dfd6\"/><path d=\"M66 162C100 166 142 148 172 124C160 158 112 186 66 162Z\" fill=\"#a99a55\"/><text x=\"212\" y=\"166\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"166\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f6f8f6\" textLength=\"514\" lengthAdjust=\"spacingAndGlyphs\">Locatel</text></svg>",
+"perfil": [
+[
+14.1296,
+6.4184
+],
+[
+21.4704,
+9.2846
+]
+]
+},
+{
+"y0": 6.1,
+"y1": 7.5,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 140\"><rect width=\"660\" height=\"140\" fill=\"#2c8a52\"/><text x=\"16\" y=\"104\" font-family=\"Arial, sans-serif\" font-size=\"122\" font-weight=\"bold\" fill=\"#f6f8f6\" textLength=\"628\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text></svg>",
+"perfil": [
+[
+23.8264,
+10.2046
+],
+[
+30.3736,
+12.7609
+]
+]
+}
+]
+}

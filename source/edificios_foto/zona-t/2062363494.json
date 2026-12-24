@@ -1,0 +1,33 @@
+{
+"ancho": 10.1,
+"fondo": 17.3,
+"pisos": 2,
+"marco": {
+"origen": [
+244.4,
+1413.8
+],
+"derecha": [
+-0.09262,
+0.9957
+],
+"fondo": [
+0.9957,
+0.09262
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.8,
+"a1": 4.2,
+"y0": 1.75,
+"y1": 2.15,
+"p": 3.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect x=\"0\" y=\"0\" width=\"40\" height=\"40\" fill=\"#e2bd2b\"/><rect x=\"1.2\" y=\"1.2\" width=\"37.6\" height=\"37.6\" fill=\"none\" stroke=\"#222222\" stroke-width=\"0.8\"/><path d=\"M9 7 H26 Q32 7 32 13 V17 Q32 22 26 22 H15 V17 H25 Q27 17 27 15 V14 Q27 12 25 12 H9 Z\" fill=\"#222222\"/><rect x=\"5\" y=\"26\" width=\"30\" height=\"8\" fill=\"#222222\"/><text x=\"20\" y=\"32.2\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#e2bd2b\" text-anchor=\"middle\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">AVISO</text></svg>"
+}
+]
+}

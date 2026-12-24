@@ -1,0 +1,41 @@
+{
+"ancho": 6.0,
+"fondo": 12.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-2280.89,
+-9668.21
+],
+"derecha": [
+0.41137,
+0.91147
+],
+"fondo": [
+0.91147,
+-0.41137
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 1.25,
+"y0": 2.8,
+"y1": 4.4,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 160\"><rect width=\"105\" height=\"160\" fill=\"#ecd52b\"/><rect x=\"3\" y=\"3\" width=\"99\" height=\"154\" fill=\"none\" stroke=\"#2a2a1c\" stroke-width=\"4\"/><path d=\"M15 20H90M22 34H83\" stroke=\"#25251c\" stroke-width=\"8\" stroke-dasharray=\"15 4 9 4\"/><rect x=\"13\" y=\"49\" width=\"79\" height=\"58\" rx=\"5\" fill=\"#27281f\"/><path d=\"M22 86Q35 58 52 76T84 66\" fill=\"none\" stroke=\"#f1dc38\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M25 98H80\" stroke=\"#f3efda\" stroke-width=\"4\"/><path d=\"M15 123H90M20 140H85\" stroke=\"#25251c\" stroke-width=\"8\" stroke-dasharray=\"11 4 18 4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 5.4,
+"y0": 2.75,
+"y1": 3.9,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 115\"><rect width=\"395\" height=\"115\" fill=\"#a9bdb5\"/><path d=\"M0 0H120L92 115H0Z\" fill=\"#55796a\"/><path d=\"M295 0H395V115H270Z\" fill=\"#7f9c62\"/><path d=\"M0 92Q190 70 395 98V115H0Z\" fill=\"#3f6656\"/><circle cx=\"47\" cy=\"47\" r=\"30\" fill=\"#dfe6d8\"/><circle cx=\"47\" cy=\"47\" r=\"19\" fill=\"#39483f\"/><circle cx=\"47\" cy=\"47\" r=\"8\" fill=\"#d8c94a\"/><path d=\"M122 36H268\" stroke=\"#f6f7ee\" stroke-width=\"25\" stroke-dasharray=\"20 5 16 5\"/><path d=\"M126 38H266\" stroke=\"#2d4f45\" stroke-width=\"13\" stroke-dasharray=\"12 13 10 11\"/><path d=\"M125 66H262\" stroke=\"#34473f\" stroke-width=\"8\" stroke-dasharray=\"24 6 13 6\"/><path d=\"M302 66L318 36H350L370 66Z\" fill=\"#e8ebdf\"/><rect x=\"294\" y=\"58\" width=\"86\" height=\"20\" rx=\"7\" fill=\"#e8ebdf\"/><circle cx=\"314\" cy=\"78\" r=\"9\" fill=\"#29332e\"/><circle cx=\"360\" cy=\"78\" r=\"9\" fill=\"#29332e\"/></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 10.0,
+"fondo": 14.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-57.68,
+-6947.61
+],
+"derecha": [
+-0.2589,
+-0.9659
+],
+"fondo": [
+-0.9659,
+0.2589
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 9.6,
+"y0": 3.04,
+"y1": 4.5,
+"p": -0.15,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 146\"><rect width=\"300\" height=\"146\" fill=\"#1b1c20\"/><rect x=\"1\" y=\"1\" width=\"298\" height=\"144\" fill=\"none\" stroke=\"#2b2c31\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#86d8bb\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 50C24 38 36 36 33 50L25 82C21 102 38 104 48 86L60 42M60 42L50 84C46 100 56 104 66 92\"/><path d=\"M66 92L76 64L70 86C67 102 80 102 89 86L96 64L90 88C88 100 96 102 104 92\"/><path d=\"M104 92C118 76 134 48 128 38C120 32 112 66 109 86C107 100 114 102 122 94\"/><path d=\"M151 68C141 60 126 74 124 88C122 102 135 102 143 90L153 66L146 88C143 100 151 102 158 92\"/><path d=\"M158 92C172 76 188 48 182 38C174 32 166 66 163 86C161 100 168 102 178 92\"/><path d=\"M210 66C200 58 183 72 180 87C178 102 192 102 202 88L214 62L206 86C202 101 214 100 222 86C230 72 236 55 225 49C214 44 202 52 194 45\"/></g><path d=\"M253 48Q260 43 265 49L243 93Q239 97 236 93Z\" fill=\"#86d8bb\"/><circle cx=\"233\" cy=\"107\" r=\"6\" fill=\"#86d8bb\"/><text x=\"112\" y=\"130\" font-family=\"Arial\" font-size=\"18\" fill=\"#e8e8e8\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">Uñas</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.36,
+"a1": 3.64,
+"y0": 2.81,
+"y1": 4.44,
+"p": 9.79,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 328 163\"><rect width=\"328\" height=\"163\" fill=\"#d9d5cc\"/><rect x=\"2\" y=\"2\" width=\"324\" height=\"159\" fill=\"none\" stroke=\"#b5b0a6\" stroke-width=\"3\"/><g stroke=\"#8d8982\" stroke-width=\"2\"><path d=\"M16 22H84M16 31H76M16 40H80\"/></g><circle cx=\"174\" cy=\"46\" r=\"25\" fill=\"none\" stroke=\"#a5453f\" stroke-width=\"2.5\"/><g fill=\"none\" stroke=\"#a5453f\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M174 63V40M174 55C164 54 161 47 162 41C170 42 174 48 174 55M174 55C184 54 187 47 186 41C178 42 174 48 174 55\"/><path d=\"M174 41C167 36 169 30 174 27C179 30 181 36 174 41Z\"/></g><text x=\"174\" y=\"113\" text-anchor=\"middle\" font-family=\"Georgia\" font-size=\"38\" fill=\"#a5453f\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Flora Bogotá</text><g stroke=\"#a5453f\" stroke-width=\"2\" opacity=\"0.65\"><path d=\"M104 130H244M124 141H224\"/></g></svg>"
+}
+]
+}

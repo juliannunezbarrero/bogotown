@@ -1,0 +1,45 @@
+{
+"ancho": 16.1,
+"fondo": 15.1,
+"pisos": 5,
+"marco": {
+"origen": [
+784.7,
+6852.01
+],
+"derecha": [
+0.99504,
+0.0995
+],
+"fondo": [
+0.0995,
+-0.99504
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.52,
+"a1": 10.76,
+"y0": 2.22,
+"y1": 2.9,
+"p": 1.28,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 68\"><rect width=\"124\" height=\"68\" fill=\"#f1f1ec\"/><rect x=\"1\" y=\"1\" width=\"122\" height=\"66\" fill=\"none\" stroke=\"#c9c9c2\" stroke-width=\"2\"/><text x=\"62\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1c1c\">EDIFICIO</text><text x=\"62\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1c1c\">PEDRAZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 13.3,
+"y0": 8.6,
+"y1": 9.05,
+"p": 0.82,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 45\"><rect width=\"80\" height=\"45\" fill=\"#f0eeea\"/><text x=\"40\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b02a2a\">SE</text><text x=\"40\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b02a2a\">ARRIENDA</text></svg>"
+}
+]
+}

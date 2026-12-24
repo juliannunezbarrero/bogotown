@@ -1,0 +1,43 @@
+{
+"ancho": 6.7,
+"fondo": 7.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-722.9,
+-8563.0
+],
+"derecha": [
+0.72083,
+0.69311
+],
+"fondo": [
+0.69311,
+-0.72083
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.79,
+"a1": 3.11,
+"y0": 2.66,
+"y1": 3.28,
+"p": -0.63,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 232 62'><rect width='232' height='62' fill='#3f7a58'/><rect x='1.5' y='1.5' width='229' height='59' fill='none' stroke='#2c5940' stroke-width='3'/><text x='120' y='17' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='14' fill='#e9dfb4' textLength='200' lengthAdjust='spacingAndGlyphs'>SALSAMENTARIA</text><text x='134' y='39' text-anchor='middle' font-family='Arial Black, Arial' font-weight='900' font-size='20' fill='#f6f0dc' stroke='#24472f' stroke-width='0.6' textLength='178' lengthAdjust='spacingAndGlyphs'>EL MONO JOSE</text><path d='M48 46H220V57H48Z' fill='#35694b'/><path d='M56 51.5H212' stroke='#d8a59a' stroke-width='5' stroke-dasharray='7 2 4 2 9 3'/><ellipse cx='23' cy='40' rx='16' ry='15' fill='#e8dcc0'/><path d='M11 43Q10 31 21 30Q34 29 35 39Q35 49 24 51Q13 51 11 43Z' fill='#b8473d'/><path d='M15 42Q17 34 24 35Q31 36 30 42Q27 47 21 46Q16 46 15 42Z' fill='#dc8b7c'/><circle cx='24' cy='40' r='3' fill='#f3e6d2'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 3.45,
+"y0": 0.1,
+"y1": 1.9,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'><path d='M2 178V42L14 22L26 40L42 14L56 36L76 20L92 38L112 12L128 34L148 18L164 36L184 16L198 40V178Z' fill='#2b2d33'/><g fill='none' stroke='#c9ccd0' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'><path d='M12 54L24 38L34 58L22 88L40 112L24 150L10 132'/><path d='M46 42Q70 28 74 56Q74 78 52 88Q82 92 78 124Q72 154 44 148L54 120'/><path d='M92 48L108 32L118 54L106 96Q104 124 122 118Q136 110 132 76L140 42L154 54L150 108Q144 154 112 152Q86 148 88 108Z'/><path d='M166 48L184 36L190 62L176 92L192 118L180 154L160 140L170 116L158 90Z'/><path d='M10 166Q50 150 94 166T190 164'/></g><g fill='none' stroke='#777c85' stroke-width='3'><path d='M32 62L44 100M62 52L60 74M100 60L98 130M142 66L140 120M178 60L168 88'/></g><g stroke='#15161a' stroke-width='1' opacity='0.5'><path d='M2 50H198M2 66H198M2 82H198M2 98H198M2 114H198M2 130H198M2 146H198M2 162H198'/></g></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 12.0,
+"fondo": 21.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-793.3,
+-91.1
+],
+"derecha": [
+-0.30769,
+-0.95149
+],
+"fondo": [
+-0.95149,
+0.30769
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 2.06,
+"y0": 3.4,
+"y1": 3.84,
+"p": -0.26,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 44\"><rect width=\"200\" height=\"44\" fill=\"#a9adb2\"/><text x=\"4\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" fill=\"#1c3990\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">VIRREY SOLIS</text><rect x=\"4\" y=\"28.5\" width=\"104\" height=\"4.5\" fill=\"#1c3990\"/><text x=\"111\" y=\"34.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#1c3990\" stroke=\"#1c3990\" stroke-width=\"0.4\" textLength=\"30\">I. P. S.</text><path d=\"M174 41 L196 21 L190 16 L170 35 Z\" fill=\"#3f8a55\"/><path d=\"M146 21 L153 16 L171 30 L188 16 L193 21 L171 41 Z\" fill=\"#1c3990\"/><ellipse cx=\"171\" cy=\"15\" rx=\"15.5\" ry=\"12.5\" fill=\"#1c3990\" stroke=\"#a9adb2\" stroke-width=\"1.5\"/><path d=\"M160 13 Q171 1 182 13 Q178 21 171 22 Q164 21 160 13 Z\" fill=\"#a9adb2\"/><path d=\"M163 13 Q171 5 179 13 Q176 18 171 19 Q166 18 163 13 Z\" fill=\"#1c3990\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 10.3,
+"y0": 3.25,
+"y1": 4.15,
+"p": -0.26,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 90\"><rect width=\"430\" height=\"90\" fill=\"#a9adb2\"/><path d=\"M6 68 Q110 72 210 70 Q330 68 422 76 Q424 80 418 81 Q300 75 190 80 Q90 85 30 81 Q36 78 48 77 Q22 74 6 68 Z\" fill=\"#d9a93a\"/><path d=\"M34 76 Q180 77 400 76\" fill=\"none\" stroke=\"#c08f28\" stroke-width=\"1.2\"/><text x=\"7\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"72\" fill=\"#1c3990\" stroke=\"#1c3990\" stroke-width=\"1\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Salud</text><text x=\"199\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"72\" fill=\"#1c3990\" stroke=\"#1c3990\" stroke-width=\"1\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Total</text><text x=\"363\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#1c3990\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">EPS-S</text></svg>"
+}
+]
+}

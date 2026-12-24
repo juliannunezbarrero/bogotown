@@ -1,0 +1,33 @@
+{
+"ancho": 18.0,
+"fondo": 23.7,
+"pisos": 6,
+"marco": {
+"origen": [
+-71.02,
+-2521.85
+],
+"derecha": [
+0.41129,
+0.91151
+],
+"fondo": [
+0.91151,
+-0.41129
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 3.45,
+"y0": 2.64,
+"y1": 3.3,
+"p": -0.21,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 66\"><rect width=\"330\" height=\"66\" fill=\"#17613a\"/><path d=\"M206 66 L244 0 H262 L224 66 Z\" fill=\"#f2b632\"/><path d=\"M224 66 L262 0 H290 L252 66 Z\" fill=\"#f4f4ee\"/><path d=\"M252 66 L290 0 H330 V66 Z\" fill=\"#1f7a45\"/><text x=\"50\" y=\"19\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><text x=\"48\" y=\"48\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text></svg>"
+}
+]
+}

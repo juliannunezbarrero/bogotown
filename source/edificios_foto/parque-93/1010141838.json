@@ -1,0 +1,57 @@
+{
+"ancho": 19.9,
+"fondo": 35.2,
+"pisos": 2,
+"marco": {
+"origen": [
+273.8,
+-218.8
+],
+"derecha": [
+-0.99994,
+-0.01136
+],
+"fondo": [
+-0.01136,
+0.99994
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.04,
+"a1": 17.46,
+"y0": 3.79,
+"y1": 5.16,
+"p": 32.55,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 442 137\"><g font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"118\"><g fill=\"#17181a\" stroke=\"#17181a\" stroke-width=\"12\" stroke-linejoin=\"round\"><text x=\"12\" y=\"124\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">MUNCHER</text><text x=\"16\" y=\"120\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">MUNCHER</text><text x=\"20\" y=\"116\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">MUNCHER</text></g><text x=\"21\" y=\"115\" fill=\"#ffffff\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\">MUNCHER</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.05,
+"a1": 1.83,
+"y0": 1.25,
+"y1": 1.7,
+"p": 0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 45\"><rect width=\"78\" height=\"45\" fill=\"#1c1f24\"/><text x=\"5\" y=\"33\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#f0f0f0\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">Wi</text><path d=\"M49 6H67Q74 6 74 13V31Q74 39 66 39H41Q46 36 46 30V12Q46 6 52 6Z\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"2\"/><text x=\"50\" y=\"33\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#f0f0f0\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">Fi</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.02,
+"a1": 2.7,
+"y0": 2.14,
+"y1": 2.38,
+"p": 0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 24\"><rect width=\"68\" height=\"24\" fill=\"#1976bd\"/><path d=\"M0 1H68M0 23H68\" stroke=\"#ffffff\" stroke-width=\"1\"/><path d=\"M54 22L66 2H68V6L58 22ZM61 22L68 11V18L65 22Z\" fill=\"#ffffff\"/><text x=\"3\" y=\"16\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#ffffff\" textLength=\"51\" lengthAdjust=\"spacingAndGlyphs\">CONVENIOS</text></svg>"
+}
+]
+}

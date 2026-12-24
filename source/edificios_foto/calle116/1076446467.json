@@ -1,0 +1,45 @@
+{
+"ancho": 79.4,
+"fondo": 36.2,
+"pisos": 16,
+"marco": {
+"origen": [
+1043.69,
+-2586.89
+],
+"derecha": [
+-0.99558,
+0.09388
+],
+"fondo": [
+0.09388,
+0.99558
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 52.7,
+"a1": 59.8,
+"y0": 3.2,
+"y1": 5.0,
+"p": 8.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 180\"><rect width=\"710\" height=\"180\" fill=\"#23211f\"/><path d=\"M22 76 Q24 18 100 18 Q176 18 178 76 Z\" fill=\"#d98a2b\"/><g fill=\"#f3d9a0\"><ellipse cx=\"68\" cy=\"44\" rx=\"7\" ry=\"4\"/><ellipse cx=\"100\" cy=\"34\" rx=\"7\" ry=\"4\"/><ellipse cx=\"132\" cy=\"44\" rx=\"7\" ry=\"4\"/><ellipse cx=\"100\" cy=\"56\" rx=\"7\" ry=\"4\"/></g><path d=\"M16 82 H184 V92 Q170 104 156 92 Q142 104 128 92 Q114 104 100 92 Q86 104 72 92 Q58 104 44 92 Q30 104 16 92 Z\" fill=\"#e8b93a\"/><rect x=\"20\" y=\"104\" width=\"160\" height=\"22\" rx=\"10\" fill=\"#c0392b\"/><path d=\"M24 132 H176 V144 Q176 162 156 162 H44 Q24 162 24 144 Z\" fill=\"#d98a2b\"/><text x=\"206\" y=\"136\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"122\" fill=\"#d23a26\" textLength=\"488\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.6,
+"a1": 8.5,
+"y0": 3.6,
+"y1": 4.4,
+"p": 0.76,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 80\"><text x=\"8\" y=\"68\" font-family=\"Arial\" font-size=\"80\" fill=\"#c9c7bf\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">7-15</text></svg>"
+}
+]
+}

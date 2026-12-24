@@ -1,0 +1,71 @@
+{
+"ancho": 12.2,
+"fondo": 24.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-1780.25,
+-3186.31
+],
+"derecha": [
+-0.29781,
+-0.95463
+],
+"fondo": [
+-0.95463,
+0.29781
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 8.0,
+"y0": 3.9,
+"y1": 5.3,
+"p": -0.07,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 140\"><rect width=\"300\" height=\"140\" fill=\"#c9242f\"/><text x=\"32\" y=\"40\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"31\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffe07a\"><tspan fill=\"#ffffff\">Los</tspan> precios más</text><text x=\"38\" y=\"73\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"31\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffe07a\">bajos <tspan fill=\"#ffffff\">están en</tspan></text><path d=\"M88 93C74 101 74 113 88 115C100 117 112 114 122 111M124 89C140 82 146 90 132 103\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M89 92V84H95V88L106 82L129 95H124V114H88V95H83Z\" fill=\"#ffffff\"/><text x=\"91\" y=\"112\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"22\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9242f\">M</text><text x=\"128\" y=\"113\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"24\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">ansión</text><text x=\"92\" y=\"127\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"12\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Electrodomésticos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 8.25,
+"y0": 6.12,
+"y1": 6.42,
+"p": -0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 30\"><rect width=\"140\" height=\"30\" fill=\"#2f5530\"/><text x=\"8\" y=\"23.5\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"24\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">SΛMSUNG</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 11.25,
+"y0": 3.88,
+"y1": 4.35,
+"p": -0.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 47\"><rect width=\"315\" height=\"47\" fill=\"#17211f\"/><text x=\"10\" y=\"31\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"22\" textLength=\"295\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Tecnología que facilita tu vida</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.35,
+"a1": 8.6,
+"y0": 2.52,
+"y1": 2.8,
+"p": 0.9,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 28\"><rect width=\"125\" height=\"28\" fill=\"#20292b\"/><text x=\"8\" y=\"22\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"22\" textLength=\"109\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">SΛMSUNG</text></svg>"
+}
+]
+}

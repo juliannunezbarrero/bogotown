@@ -1,0 +1,46 @@
+{
+"ancho": 20.0,
+"fondo": 37.7,
+"pisos": 6,
+"marco": {
+"origen": [
+-2326.73,
+-1738.98
+],
+"derecha": [
+-0.94782,
+0.31881
+],
+"fondo": [
+0.31881,
+0.94782
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 10.6,
+"y0": 3.09,
+"y1": 3.72,
+"p": -1.27,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 63\"><rect width=\"430\" height=\"63\" fill=\"#d6d1c3\"/><rect width=\"430\" height=\"2\" fill=\"#b5afa0\"/><rect y=\"61\" width=\"430\" height=\"2\" fill=\"#a8a294\"/><g fill=\"#1f1f1f\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"22\" y=\"27\" font-size=\"25\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"204\" y=\"28\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"29\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">TELEMBI</text><text x=\"40\" y=\"56\" font-size=\"25\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"192\" y=\"56\" font-size=\"25\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">116</text><text x=\"278\" y=\"56\" font-size=\"25\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">54-23</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.5,
+"a1": 12.45,
+"y0": 10.55,
+"y1": 11.1,
+"p": -0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 55\"><rect width=\"95\" height=\"55\" fill=\"#f0eeee\"/><rect x=\"5\" y=\"5\" width=\"26\" height=\"7\" fill=\"#3a4a8c\"/><rect x=\"35\" y=\"7\" width=\"52\" height=\"3\" fill=\"#8a90b4\"/><text x=\"5\" y=\"31\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#c03040\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><rect x=\"5\" y=\"37\" width=\"85\" height=\"11\" fill=\"#c03040\" opacity=\"0.75\"/></svg>"
+}
+]
+}

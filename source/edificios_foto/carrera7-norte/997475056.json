@@ -1,0 +1,64 @@
+{
+"ancho": 37.8,
+"fondo": 23.1,
+"pisos": 2,
+"marco": {
+"origen": [
+990.83,
+-3839.29
+],
+"derecha": [
+-0.39295,
+-0.91956
+],
+"fondo": [
+-0.91956,
+0.39295
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 29.5,
+"a1": 31.5,
+"y0": 6.46,
+"y1": 7.86,
+"p": -0.52,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\"><rect width=\"200\" height=\"140\" fill=\"#e9ebec\"/><circle cx=\"100\" cy=\"70\" r=\"55\" fill=\"#b9bdc1\"/><circle cx=\"100\" cy=\"70\" r=\"53\" fill=\"#15181b\"/><circle cx=\"100\" cy=\"70\" r=\"33\" fill=\"#d5d8da\"/><circle cx=\"100\" cy=\"70\" r=\"31\" fill=\"#ffffff\"/><path d=\"M100 70V39A31 31 0 0 0 69 70Z\" fill=\"#2f7de0\"/><path d=\"M100 70V101A31 31 0 0 0 131 70Z\" fill=\"#2f7de0\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"100\" y=\"33\" transform=\"rotate(-45 100 70)\">B</text><text x=\"100\" y=\"33\">M</text><text x=\"100\" y=\"33\" transform=\"rotate(45 100 70)\">W</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.56,
+"a1": 33.56,
+"y0": 6.46,
+"y1": 7.86,
+"p": -0.52,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\"><rect width=\"200\" height=\"140\" fill=\"#e9ebec\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#777c80\"><text x=\"9\" y=\"38\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">BMW</text><text x=\"9\" y=\"68\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Motorrad</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.62,
+"a1": 35.62,
+"y0": 6.46,
+"y1": 7.86,
+"p": -0.52,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\"><defs><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c3c7ca\"/><stop offset=\"0.45\" stop-color=\"#85898d\"/><stop offset=\"0.55\" stop-color=\"#4d5155\"/><stop offset=\"1\" stop-color=\"#a4a8ac\"/></linearGradient></defs><rect width=\"200\" height=\"140\" fill=\"#e9ebec\"/><path d=\"M24 97L52 42H75L47 97Z\" fill=\"#4a9bdc\"/><path d=\"M47 97L75 42H98L70 97Z\" fill=\"#1d2f6f\"/><path d=\"M70 97L98 42H121L93 97Z\" fill=\"#e0202b\"/><path d=\"M95 97L123 42H142V72L164 42H178V97H160V68L139 97H126V66L108 97Z\" fill=\"url(#c)\"/><text x=\"25\" y=\"119\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#55595d\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Certified</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.68,
+"a1": 37.68,
+"y0": 6.46,
+"y1": 7.86,
+"p": -0.52,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a9cbe3\"/><stop offset=\"1\" stop-color=\"#5f8fb5\"/></linearGradient></defs><rect width=\"200\" height=\"140\" fill=\"#e9ebec\"/><path d=\"M88 24H146L121 112H61Z\" fill=\"url(#b)\" stroke=\"#8b9aa6\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M95 32H136L114 104H72Z\" fill=\"#edf2f5\"/><path d=\"M108 38H124L120 51H104Z\" fill=\"#3478b5\"/><path d=\"M101 58H118L105 99H88Z\" fill=\"#3478b5\"/></svg>"
+}
+]
+}

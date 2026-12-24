@@ -1,0 +1,34 @@
+{
+"ancho": 19.0,
+"fondo": 21.2,
+"pisos": 1,
+"marco": {
+"origen": [
+13.6,
+-308.6
+],
+"derecha": [
+-1.0,
+-0.0
+],
+"fondo": [
+-0.0,
+1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.75,
+"a1": 11.75,
+"y0": 4.22,
+"y1": 5.5,
+"p": -0.17,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 128\"><rect width=\"400\" height=\"128\" fill=\"#e6e9ef\"/><text x=\"5\" y=\"89\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\" fill=\"#18264a\" stroke=\"#18264a\" stroke-width=\"1.5\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">SYN</text><text x=\"164\" y=\"89\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"normal\" font-size=\"76\" fill=\"#18264a\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">LAB</text><path d=\"M318 8 C317 26 322 38 332 50 C341 61 346 74 346 95 C353 78 353 62 345 48 C337 34 323 28 318 8 Z\" fill=\"#18264a\"/><path d=\"M381 4 C383 24 378 38 369 50 C361 61 357 73 358 91 C349 76 349 60 357 46 C365 32 378 25 381 4 Z\" fill=\"#2446a8\"/><text x=\"6\" y=\"123\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#18264a\" textLength=\"388\" lengthAdjust=\"spacingAndGlyphs\">MEDICINA DE LABORATORIO</text></svg>"
+}
+]
+}

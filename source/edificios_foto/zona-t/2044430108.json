@@ -1,0 +1,46 @@
+{
+"ancho": 16.0,
+"fondo": 34.5,
+"pisos": 3,
+"marco": {
+"origen": [
+287.1,
+1054.3
+],
+"derecha": [
+0.01449,
+-0.99989
+],
+"fondo": [
+-0.99989,
+-0.01449
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.55,
+"y0": 0.98,
+"y1": 1.4,
+"p": 0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 42\"><g fill=\"#202020\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"11\"><text x=\"2\" y=\"12\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">LA EDICIÓN DE DENIM</text><text x=\"2\" y=\"25\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">JEANS DESDE</text><text x=\"2\" y=\"38\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">$109.900</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 2.55,
+"y0": 5.3,
+"y1": 5.72,
+"p": 0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 42\"><g fill=\"#202020\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"11\"><text x=\"2\" y=\"12\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">LA EDICIÓN DE DENIM</text><text x=\"2\" y=\"25\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">JEANS DESDE</text><text x=\"2\" y=\"38\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">$109.900</text></g></svg>"
+}
+]
+}

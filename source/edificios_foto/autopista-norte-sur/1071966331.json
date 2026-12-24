@@ -1,0 +1,93 @@
+{
+"ancho": 9.4,
+"fondo": 36.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1642.8,
+-2756.3
+],
+"derecha": [
+-0.27436,
+-0.96163
+],
+"fondo": [
+-0.96163,
+0.27436
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 5.22,
+"y0": 3.42,
+"y1": 4.16,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 407 74\"><rect width=\"407\" height=\"74\" fill=\"#262527\"/><rect y=\"68\" width=\"407\" height=\"6\" fill=\"#c8372f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"56\" stroke-linejoin=\"round\"><text x=\"88\" y=\"56\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8f3420\" stroke=\"#8f3420\" stroke-width=\"4\">DUNKIN</text><text x=\"86\" y=\"54\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e0603a\" stroke=\"#e0603a\" stroke-width=\"4\">DUNKIN</text></g><path d=\"M309 13 Q309 10 312 10 H318 Q321 10 321 13 V18 Q321 27 312 30 Q309 30 310 27 Q313 25 313 22 H312 Q309 22 309 19 Z\" fill=\"#b5257c\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 3.2,
+"a1": 6.1,
+"y0": 3.5,
+"y1": 4.16,
+"p": 5.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 66\"><rect width=\"290\" height=\"66\" fill=\"#262527\"/><rect y=\"61\" width=\"290\" height=\"5\" fill=\"#c8372f\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" stroke-linejoin=\"round\"><text x=\"27\" y=\"53\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8f3420\" stroke=\"#8f3420\" stroke-width=\"4\">DUNKIN</text><text x=\"25\" y=\"51\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e0603a\" stroke=\"#e0603a\" stroke-width=\"4\">DUNKIN</text></g><path d=\"M249 12 Q249 9 252 9 H258 Q261 9 261 12 V17 Q261 26 252 29 Q249 29 250 26 Q253 24 253 21 H252 Q249 21 249 18 Z\" fill=\"#b5257c\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 12.2,
+"a1": 15.3,
+"y0": 3.5,
+"y1": 4.16,
+"p": 5.54,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 66\"><rect width=\"310\" height=\"66\" fill=\"#1f5a38\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"54\"><text x=\"46\" y=\"53\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2c230\">SUB</text><text x=\"153\" y=\"53\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">WAY</text></g><path d=\"M54 43 H37 V37 L22 48 L37 59 V53 H54 Z\" fill=\"#f2c230\"/><path d=\"M251 14 H270 V8 L286 19 L270 30 V24 H247 Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 0.42,
+"y0": 1.24,
+"y1": 1.36,
+"p": -0.57,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 12\"><rect width=\"32\" height=\"12\" fill=\"#f1f2f4\"/><text x=\"2\" y=\"10.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"8\" textLength=\"8\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8692e\">SI</text><text x=\"10.5\" y=\"10.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"8\" textLength=\"19.5\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#26407c\">PARQ</text><circle cx=\"7.6\" cy=\"2.4\" r=\"1.8\" fill=\"#e8692e\"/><circle cx=\"7.6\" cy=\"2.4\" r=\"0.8\" fill=\"#f1f2f4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.7,
+"y0": 3.4,
+"y1": 4.0,
+"p": 30.91,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 60\"><rect width=\"210\" height=\"60\" fill=\"#e0603a\"/><text x=\"18\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">altoque</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 8.45,
+"y0": 3.4,
+"y1": 4.0,
+"p": 30.91,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 60\"><rect width=\"55\" height=\"60\" fill=\"#262527\"/><text x=\"7\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">24</text><rect y=\"52\" width=\"55\" height=\"8\" fill=\"#e0603a\"/></svg>"
+}
+]
+}

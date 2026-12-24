@@ -1,0 +1,45 @@
+{
+"ancho": 15.8,
+"fondo": 29.3,
+"pisos": 7,
+"marco": {
+"origen": [
+618.8,
+1355.0
+],
+"derecha": [
+-0.98853,
+-0.15103
+],
+"fondo": [
+-0.15103,
+0.98853
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.85,
+"a1": 12.35,
+"y0": 3.65,
+"y1": 4.25,
+"p": -0.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 60\"><text x=\"4\" y=\"47\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"50\" font-weight=\"normal\" fill=\"#1c1a1a\" stroke=\"#1c1a1a\" stroke-width=\"1.2\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">10-23</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 2.4,
+"y0": 1.55,
+"y1": 1.95,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 40\"><rect width=\"55\" height=\"40\" fill=\"#181818\"/><rect x=\"1.2\" y=\"1.2\" width=\"52.6\" height=\"37.6\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"0.6\"/><text x=\"4\" y=\"8.5\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"6\" font-weight=\"bold\" fill=\"#f0f0f0\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><circle cx=\"16\" cy=\"21\" r=\"9.5\" fill=\"#f0f0f0\"/><circle cx=\"39\" cy=\"21\" r=\"9.5\" fill=\"#f0f0f0\"/><path d=\"M10 23v-3l2-1 1.5-3h5l1.5 3 2 1v3z\" fill=\"#181818\"/><circle cx=\"12.8\" cy=\"23.5\" r=\"1.5\" fill=\"#181818\"/><circle cx=\"19.2\" cy=\"23.5\" r=\"1.5\" fill=\"#181818\"/><path d=\"M33 23v-3l2-1 1.5-3h5l1.5 3 2 1v3z\" fill=\"#181818\"/><circle cx=\"35.8\" cy=\"23.5\" r=\"1.5\" fill=\"#181818\"/><circle cx=\"42.2\" cy=\"23.5\" r=\"1.5\" fill=\"#181818\"/><rect x=\"8\" y=\"33.5\" width=\"39\" height=\"1.8\" fill=\"#f0f0f0\"/></svg>"
+}
+]
+}

@@ -1,0 +1,105 @@
+{
+"ancho": 48.0,
+"fondo": 16.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-161.14,
+-7685.75
+],
+"derecha": [
+0.29989,
+0.95397
+],
+"fondo": [
+0.95397,
+-0.29989
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 14.6,
+"y0": 3.92,
+"y1": 5.05,
+"p": 8.46,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 113\"><rect width=\"740\" height=\"113\" fill=\"#c9cbc6\"/><rect x=\"3\" y=\"3\" width=\"734\" height=\"107\" fill=\"none\" stroke=\"#8d908c\" stroke-width=\"2\"/><g fill=\"none\"><circle cx=\"58\" cy=\"56\" r=\"36\" stroke=\"#2c3034\" stroke-width=\"14\"/><circle cx=\"58\" cy=\"56\" r=\"24\" stroke=\"#8a8f92\" stroke-width=\"4\"/><path d=\"M58 34V78M37 49L79 63M37 63L79 49\" stroke=\"#6c7175\" stroke-width=\"5\"/><circle cx=\"682\" cy=\"56\" r=\"36\" stroke=\"#2c3034\" stroke-width=\"14\"/><circle cx=\"682\" cy=\"56\" r=\"24\" stroke=\"#8a8f92\" stroke-width=\"4\"/><path d=\"M682 34V78M661 49L703 63M661 63L703 49\" stroke=\"#6c7175\" stroke-width=\"5\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#34383a\" text-anchor=\"middle\"><text x=\"370\" y=\"50\" font-size=\"48\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><text x=\"370\" y=\"100\" font-size=\"52\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.6,
+"y0": 3.98,
+"y1": 4.98,
+"p": 8.46,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" fill=\"#25282b\"/><circle cx=\"48\" cy=\"50\" r=\"29\" fill=\"none\" stroke=\"#b9bcba\" stroke-width=\"9\"/><circle cx=\"48\" cy=\"50\" r=\"9\" fill=\"#b9bcba\"/><path d=\"M66 22A34 34 0 0 1 81 58L68 54A20 20 0 0 0 58 33Z\" fill=\"#a8443a\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#d5d5d0\"><text x=\"96\" y=\"45\" font-size=\"34\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">FRENOS</text><text x=\"96\" y=\"82\" font-size=\"32\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">SUSPENSION</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.75,
+"a1": 7.0,
+"y0": 3.98,
+"y1": 4.98,
+"p": 8.46,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 100\"><rect width=\"325\" height=\"100\" fill=\"#25282b\"/><g fill=\"#b9bcba\"><rect x=\"14\" y=\"24\" width=\"13\" height=\"52\" rx=\"4\"/><rect x=\"65\" y=\"24\" width=\"13\" height=\"52\" rx=\"4\"/><rect x=\"27\" y=\"46\" width=\"38\" height=\"8\"/><circle cx=\"46\" cy=\"50\" r=\"9\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#d5d5d0\"><text x=\"94\" y=\"45\" font-size=\"32\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">ALINEACION</text><text x=\"94\" y=\"82\" font-size=\"32\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">BALANCEO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.8,
+"a1": 18.1,
+"y0": 3.98,
+"y1": 4.98,
+"p": 8.46,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 100\"><rect width=\"330\" height=\"100\" fill=\"#25282b\"/><path d=\"M12 63V46L38 42L54 25H96L116 43L132 48V63Z\" fill=\"#d5d5d0\"/><path d=\"M46 42L58 30H73V42ZM78 30H93L106 42H78Z\" fill=\"#25282b\"/><g fill=\"#25282b\" stroke=\"#d5d5d0\" stroke-width=\"5\"><circle cx=\"38\" cy=\"64\" r=\"11\"/><circle cx=\"106\" cy=\"64\" r=\"11\"/></g><text x=\"146\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#d5d5d0\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">LLANTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.25,
+"a1": 21.8,
+"y0": 3.98,
+"y1": 4.98,
+"p": 8.46,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 100\"><rect width=\"355\" height=\"100\" fill=\"#1f2224\"/><path d=\"M35 43Q80 36 112 17Q175 4 232 20L262 34Q302 36 320 47H292Q278 34 262 47H112Q96 33 80 47H35Z\" fill=\"#b9bcba\"/><path d=\"M112 33L132 21Q155 16 174 17V33ZM182 17Q212 17 236 33H182Z\" fill=\"#1f2224\"/><text x=\"177\" y=\"87\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"38\" fill=\"#c9c64a\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">AUTOS FULL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.6,
+"a1": 17.0,
+"y0": 2.65,
+"y1": 3.25,
+"p": 12.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 60\"><rect width=\"440\" height=\"60\" fill=\"#b9b6ae\"/><text x=\"220\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#7a2f2a\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">LLANTAS Y RINES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.6,
+"a1": 35.3,
+"y0": 2.5,
+"y1": 2.95,
+"p": 8.66,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 45\"><rect width=\"170\" height=\"45\" fill=\"#e2682a\"/><text x=\"85\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">SERVICIOS</text></svg>"
+}
+]
+}

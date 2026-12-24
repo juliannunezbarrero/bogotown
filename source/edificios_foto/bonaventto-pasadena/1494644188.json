@@ -1,0 +1,47 @@
+{
+"ancho": 9.1,
+"fondo": 24.1,
+"pisos": 4,
+"marco": {
+"origen": [
+-1256.89,
+-1315.3
+],
+"derecha": [
+-0.3124,
+-0.94995
+],
+"fondo": [
+-0.94995,
+0.3124
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 3.7,
+"y0": 2.72,
+"y1": 3.06,
+"p": 0.18,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 34\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"32\"><g fill=\"#3f2416\"><text x=\"5\" y=\"30\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">EDIF</text><text x=\"107\" y=\"30\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">GARDA</text></g><g fill=\"#86652f\"><text x=\"3\" y=\"28\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">EDIF</text><text x=\"105\" y=\"28\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">GARDA</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 7.15,
+"y0": 4.2,
+"y1": 4.68,
+"p": 0.17,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 48\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\"><g fill=\"#a58a62\"><text x=\"5\" y=\"22\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">48A</text><text x=\"9\" y=\"46\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">141</text></g><g fill=\"#5a4326\"><text x=\"3\" y=\"21\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">48A</text><text x=\"7\" y=\"45\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">141</text></g></g></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 17.2,
+"fondo": 32.6,
+"pisos": 6,
+"marco": {
+"origen": [
+665.95,
+1456.35
+],
+"derecha": [
+-0.99128,
+-0.13175
+],
+"fondo": [
+-0.13175,
+0.99128
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.7,
+"y0": 2.92,
+"y1": 3.28,
+"p": 5.78,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 36\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#252528\"><text x=\"6\" y=\"28\" textLength=\"150\" lengthAdjust=\"spacing\">EDIFICIO</text><text x=\"188\" y=\"28\" textLength=\"101\" lengthAdjust=\"spacing\">USATA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 5.45,
+"y0": 2.75,
+"y1": 3.05,
+"p": 1.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 30\"><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#252528\"><text x=\"4\" y=\"24\" textLength=\"12\" lengthAdjust=\"spacingAndGlyphs\">9</text><text x=\"29\" y=\"24\" textLength=\"72\" lengthAdjust=\"spacing\">77/83</text></g></svg>"
+}
+]
+}

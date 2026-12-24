@@ -1,0 +1,58 @@
+{
+"ancho": 21.9,
+"fondo": 35.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-1230.2,
+-1817.08
+],
+"derecha": [
+0.3043,
+0.95258
+],
+"fondo": [
+0.95258,
+-0.3043
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 16.85,
+"y0": 3.83,
+"y1": 4.78,
+"p": 0.3,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 95\"><defs><pattern id=\"r\" width=\"10\" height=\"95\" patternUnits=\"userSpaceOnUse\"><rect width=\"10\" height=\"95\" fill=\"#7f9092\"/><rect width=\"3\" height=\"95\" fill=\"#6f8083\"/><rect x=\"6\" width=\"2\" height=\"95\" fill=\"#8fa0a1\"/></pattern></defs><rect width=\"770\" height=\"95\" fill=\"#7f9092\"/><rect width=\"770\" height=\"95\" fill=\"url(#r)\"/><g fill=\"#2a2522\"><path d=\"M247 15H282V25H270V61H259V25H247Z\"/><text x=\"334\" y=\"61\" font-family=\"Arial\" font-weight=\"900\" font-size=\"63\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">S</text><path d=\"M370 15H405V25H393V61H382V25H370Z\"/><path fill-rule=\"evenodd\" d=\"M419 15H431L449 61H437L434 52H416L413 61H401ZM425 27L419 43H431Z\"/><path d=\"M513 12H524L518 29H510Z\"/></g><g id=\"o\"><circle cx=\"308\" cy=\"38\" r=\"24\" fill=\"#2a2522\"/><g stroke=\"#c98a3c\" stroke-width=\"4.5\" stroke-linecap=\"round\"><path d=\"M291 39L310 20\"/><path d=\"M293 49L321 23\"/><path d=\"M300 55L327 31\"/><path d=\"M311 57L327 42\"/></g></g><g><circle cx=\"476\" cy=\"38\" r=\"24\" fill=\"#2a2522\"/><g stroke=\"#c98a3c\" stroke-width=\"4.5\" stroke-linecap=\"round\"><path d=\"M459 39L478 20\"/><path d=\"M461 49L489 23\"/><path d=\"M468 55L495 31\"/><path d=\"M479 57L495 42\"/></g></g><text x=\"385\" y=\"85\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#2a2522\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Café &amp; Pan</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 9.8,
+"y0": 2.75,
+"y1": 3.25,
+"p": 1.88,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 50\"><text x=\"80\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#f0f0f0\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">109-20</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 6.0,
+"y0": 3.05,
+"y1": 3.4,
+"p": 2.38,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 35\"><text x=\"125\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e8e8e8\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">AV. CARRERA 15</text></svg>"
+}
+]
+}

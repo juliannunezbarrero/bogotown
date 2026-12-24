@@ -1,0 +1,82 @@
+{
+"ancho": 12.8,
+"fondo": 12.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-144.22,
+-7584.14
+],
+"derecha": [
+0.43382,
+0.901
+],
+"fondo": [
+0.901,
+-0.43382
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 4.7,
+"y0": 4.12,
+"y1": 4.88,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 76\"><rect width=\"355\" height=\"76\" fill=\"#2c4470\"/><text x=\"12\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#ee7d3b\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Oil</text><text x=\"96\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#f4f4f4\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">Filter's</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.7,
+"y0": 3.98,
+"y1": 4.88,
+"p": -0.02,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 90\"><rect width=\"210\" height=\"90\" fill=\"#2c4470\"/><rect x=\"4\" y=\"4\" width=\"202\" height=\"44\" fill=\"#e8bd2e\"/><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#24375c\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"105\" y=\"77\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f0f0f0\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">CAMBIO DE ACEITE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 10.3,
+"y0": 4.42,
+"y1": 4.82,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 40\"><rect width=\"130\" height=\"40\" fill=\"#2c4470\"/><text x=\"8\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#ffffff\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">M</text><circle cx=\"52\" cy=\"21.5\" r=\"9\" fill=\"none\" stroke=\"#e4262c\" stroke-width=\"5.5\"/><text x=\"67\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#ffffff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">bil</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.7,
+"a1": 12.0,
+"y0": 4.42,
+"y1": 4.82,
+"p": -0.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 40\"><rect width=\"130\" height=\"40\" fill=\"#2c4470\"/><path d=\"M15 35L14 29L6 25C3 14 11 4 23 4C35 4 43 14 40 25L32 29L31 35Z\" fill=\"#fbce07\" stroke=\"#dd1d21\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M20 31L10 18M21.500 31L16 11M23 31V9M24.500 31L30 11M26 31L36 18\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"1.600\"/><text x=\"49\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#ffffff\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 12.0,
+"y0": 3.96,
+"y1": 4.28,
+"p": -0.02,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 32\"><rect width=\"300\" height=\"32\" fill=\"#2c4470\"/><text x=\"8\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#d8dce4\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">FILTROS</text><text x=\"136\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#d8dce4\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">LUBRICANTES</text></svg>"
+}
+]
+}

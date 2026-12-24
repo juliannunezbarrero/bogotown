@@ -1,0 +1,96 @@
+{
+"ancho": 24.1,
+"fondo": 11.5,
+"pisos": 1,
+"marco": {
+"origen": [
+288.4,
+-1405.0
+],
+"derecha": [
+0.29496,
+-0.95551
+],
+"fondo": [
+-0.95551,
+-0.29496
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 3.92,
+"y0": 4.94,
+"y1": 5.6,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 262 66\"><rect width=\"262\" height=\"66\" fill=\"#4f9a3a\"/><g fill=\"#5fb53c\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M10 9H25Q36 9 36 20V31H21Q10 31 10 20Z\"/><path d=\"M41 31V20Q41 9 52 9H67V20Q67 31 56 31Z\"/><path d=\"M36 36V46Q36 57 25 57H10V47Q10 36 21 36Z\"/><path d=\"M41 36H56Q67 36 67 47V57H52Q41 57 41 46Z\"/></g><text x=\"77\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"47\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"9\" stroke-linejoin=\"round\">BIOMAX</text><text x=\"77\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"47\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f7d35\">BIOMAX</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 13.6,
+"y0": 3.72,
+"y1": 4.64,
+"p": 0.43,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 92\"><rect width=\"465\" height=\"92\" fill=\"#17324f\"/><path d=\"M0 0H60L20 92H0Z\" fill=\"#1f4a63\"/><path d=\"M330 92L390 0H465V92Z\" fill=\"#1d4260\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#ffffff\"><text x=\"24\" y=\"32\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"53\" y=\"32\" fill=\"#f2d43c\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">GANARÁS</text><text x=\"16\" y=\"49\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">EN COMBUSTIBLE</text><text x=\"60\" y=\"66\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">HASTA</text><text x=\"140\" y=\"76\" font-size=\"13\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">MENSUALES</text><text x=\"246\" y=\"32\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">CON LA TARJETA</text><text x=\"246\" y=\"49\" fill=\"#f2d43c\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">DE CRÉDITO BIOMAX</text><text x=\"246\" y=\"66\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">BANCO DE BOGOTÁ</text></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f2d43c\"><text x=\"98\" y=\"60\" font-size=\"44\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">$100</text><text x=\"195\" y=\"60\" font-size=\"25\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">MIL</text></g><g transform=\"rotate(-14 370 46)\"><rect x=\"336\" y=\"25\" width=\"70\" height=\"43\" rx=\"4\" fill=\"#75b83f\"/><path d=\"M336 55L406 32V64Q406 68 402 68H340Q336 68 336 64Z\" fill=\"#4a9638\"/><rect x=\"344\" y=\"38\" width=\"10\" height=\"8\" rx=\"1\" fill=\"#e6cf62\"/></g><circle cx=\"437\" cy=\"27\" r=\"8\" fill=\"#d8433a\"/><path d=\"M429 27A8 8 0 0 0 445 27Z\" fill=\"#f2c43c\"/><text x=\"418\" y=\"48\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#ffffff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Banco de</text><text x=\"418\" y=\"59\" font-family=\"Arial\" font-weight=\"700\" font-size=\"11\" fill=\"#ffffff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Bogotá</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 2.45,
+"y0": 2.88,
+"y1": 3.52,
+"p": 8.38,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 64\"><rect width=\"230\" height=\"64\" fill=\"#3c78b4\"/><path d=\"M0 32H230V64H0Z\" fill=\"#d9573a\"/><path d=\"M0 31H230V34H0Z\" fill=\"#e9eef2\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"25\" fill=\"#ffffff\"><text x=\"76\" y=\"25\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text><text x=\"8\" y=\"58\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">ALINEACIÓN</text></g><text x=\"164\" y=\"55\" font-family=\"Brush Script MT, Arial\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Pincar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 5.8,
+"y0": 2.9,
+"y1": 3.5,
+"p": 8.38,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 60\"><rect width=\"320\" height=\"60\" fill=\"#2f6f9f\"/><path d=\"M0 0H320V5H0Z\" fill=\"#4a89b5\"/><path d=\"M0 56H320V60H0Z\" fill=\"#dfe8ec\"/><text x=\"72\" y=\"42\" font-family=\"Arial Narrow, Arial\" font-style=\"italic\" font-size=\"34\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">EDS</text><text x=\"138\" y=\"42\" font-family=\"Arial Narrow, Arial\" font-style=\"italic\" font-weight=\"700\" font-size=\"34\" fill=\"#f5edc4\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">NQS 104</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 18.7,
+"a1": 22.8,
+"y0": 3.82,
+"y1": 4.62,
+"p": 7.96,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 80\"><rect width=\"410\" height=\"80\" fill=\"#b4bcb4\"/><g font-family=\"Arial\" font-weight=\"700\" fill=\"#3f6b4a\"><text x=\"24\" y=\"56\" font-size=\"46\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"186\" y=\"36\" font-size=\"32\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Gas Natural</text><text x=\"186\" y=\"69\" font-size=\"32\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Vehicular</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.76,
+"a1": 4.28,
+"y0": 0.95,
+"y1": 1.25,
+"p": 0.79,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 30\"><rect width=\"52\" height=\"30\" fill=\"#eeb02a\"/><text x=\"6\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"16\" fill=\"#1f2c48\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">vanti</text></svg>"
+}
+]
+}

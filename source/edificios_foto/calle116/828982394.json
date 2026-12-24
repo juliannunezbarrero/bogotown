@@ -1,0 +1,45 @@
+{
+"ancho": 20.0,
+"fondo": 33.7,
+"pisos": 5,
+"marco": {
+"origen": [
+-1721.46,
+-1985.38
+],
+"derecha": [
+0.94969,
+-0.3132
+],
+"fondo": [
+-0.3132,
+-0.94969
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 11.35,
+"y0": 2.88,
+"y1": 3.28,
+"p": -0.97,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 40\"><rect width=\"335\" height=\"40\" fill=\"#b4afa5\"/><rect width=\"335\" height=\"3\" fill=\"#8f8a81\"/><rect y=\"37\" width=\"335\" height=\"3\" fill=\"#9a958b\"/><text x=\"31\" y=\"31\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#8a8379\" textLength=\"250\" lengthAdjust=\"spacing\">La Alhambra</text><text x=\"30\" y=\"30\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#3b332c\" textLength=\"250\" lengthAdjust=\"spacing\">La Alhambra</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.9,
+"a1": 10.95,
+"y0": 2.5,
+"y1": 2.82,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 32\"><rect width=\"205\" height=\"32\" fill=\"#cac6bc\"/><text x=\"7\" y=\"23\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#222222\" textLength=\"191\" lengthAdjust=\"spacingAndGlyphs\">Av. Cll. 116 Nº 47A</text></svg>"
+}
+]
+}

@@ -1,0 +1,86 @@
+{
+"ancho": 12.3,
+"fondo": 10.4,
+"pisos": 5,
+"marco": {
+"origen": [
+76.56,
+2001.6
+],
+"derecha": [
+-0.11915,
+0.99288
+],
+"fondo": [
+0.99288,
+0.11915
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 11.9,
+"y0": 5.06,
+"y1": 5.88,
+"p": -0.15,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 82\"><rect width=\"360\" height=\"82\" fill=\"#25282a\"/><rect width=\"8\" height=\"82\" fill=\"#3f7a35\"/><g fill=\"#5fae3e\" transform=\"translate(163 19)\"><path d=\"M0 6Q-5 -6 0 -16Q5 -6 0 6Z\"/><path d=\"M0 6Q-11 0 -12 -10Q-2 -6 0 6Z\"/><path d=\"M0 6Q11 0 12 -10Q2 -6 0 6Z\"/><path d=\"M0 6Q-10 8 -16 1Q-7 -1 0 6Z\"/><path d=\"M0 6Q10 8 16 1Q7 -1 0 6Z\"/></g><text x=\"24\" y=\"58\" font-family=\"Brush Script MT, cursive\" font-size=\"56\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f4f4ee\" stroke=\"#f4f4ee\" stroke-width=\"1\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Maria Sativa</text><text x=\"232\" y=\"74\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#6fbf4a\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">GROW SHOP</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 6.9,
+"y0": 5.03,
+"y1": 5.93,
+"p": -0.13,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 90\"><rect width=\"220\" height=\"90\" fill=\"#202123\"/><g fill=\"none\" stroke=\"#d8cda6\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M110 26V8M102 26Q92 20 96 10M118 26Q128 20 124 10M88 27Q74 26 74 14M132 27Q146 26 146 14\"/><path d=\"M62 34Q48 30 54 20M158 34Q172 30 166 20\"/><path d=\"M70 66Q84 82 104 70M150 66Q136 82 116 70M110 66V83\"/><path d=\"M56 60Q44 66 52 74M164 60Q176 66 168 74\"/></g><path d=\"M110 3L115 10L110 17L105 10Z\" fill=\"#d8cda6\"/><text x=\"52\" y=\"59\" font-family=\"Georgia, serif\" font-size=\"36\" font-weight=\"bold\" fill=\"#d8cda6\" stroke=\"#d8cda6\" stroke-width=\"1.5\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">TATTOO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.02,
+"a1": 3.43,
+"y0": 2.41,
+"y1": 4.38,
+"p": 1.08,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 41 197\"><rect width=\"41\" height=\"197\" fill=\"#17181a\"/><g font-family=\"Arial Black, Arial\" font-size=\"34\" font-weight=\"900\" fill=\"#ff3b2e\" stroke=\"#ff7a66\" stroke-width=\"0.8\" text-anchor=\"middle\"><text x=\"20.5\" y=\"29\">T</text><text x=\"20.5\" y=\"62\">A</text><text x=\"20.5\" y=\"95\">T</text><text x=\"20.5\" y=\"128\">T</text><text x=\"20.5\" y=\"160\">O</text><text x=\"20.5\" y=\"192\">O</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 9.05,
+"y0": 1.82,
+"y1": 2.27,
+"p": -0.03,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 45\"><rect width=\"70\" height=\"45\" fill=\"#3a2520\"/><ellipse cx=\"35\" cy=\"22.5\" rx=\"32\" ry=\"20\" fill=\"none\" stroke=\"#d9c9a4\" stroke-width=\"1.5\"/><path d=\"M22 11H48M22 34H48\" stroke=\"#d9c9a4\" stroke-width=\"1.5\"/><text x=\"14\" y=\"28.5\" font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"bold\" fill=\"#d9c9a4\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">1988</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.15,
+"a1": 11.7,
+"y0": 3.1,
+"y1": 3.7,
+"p": 0.3,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 60\"><rect width=\"55\" height=\"60\" fill=\"#1d3a2a\"/><rect x=\"3\" y=\"3\" width=\"49\" height=\"54\" rx=\"5\" fill=\"none\" stroke=\"#9be06a\" stroke-width=\"1.5\"/><text x=\"8\" y=\"36\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#9be06a\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">OPEN</text></svg>"
+}
+]
+}

@@ -1,0 +1,43 @@
+{
+"ancho": 20.1,
+"fondo": 38.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-2968.38,
+-7260.66
+],
+"derecha": [
+0.27812,
+0.96055
+],
+"fondo": [
+0.96055,
+-0.27812
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 17.4,
+"a1": 18.65,
+"y0": 2.15,
+"y1": 5.2,
+"p": 0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 305\"><path d=\"M38 0L124 2L124 232L78 238L62 262L50 305L30 268L0 238L14 150L28 70Z\" fill=\"#e4e5ea\"/><path d=\"M38 0L50 0L42 90L30 180L22 254L0 238L14 150L28 70Z\" fill=\"#cfd1d9\"/><path d=\"M78 238L62 262L50 305L44 292L54 250Z\" fill=\"#c3c5ce\"/><path d=\"M84 4L80 120M108 4L110 125\" stroke=\"#d3d5dc\" stroke-width=\"3\" fill=\"none\"/><text x=\"18\" y=\"232\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"118\" fill=\"#2b2632\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">59</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.15,
+"a1": 15.55,
+"y0": 0.95,
+"y1": 2.5,
+"p": 0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 155\"><rect width=\"40\" height=\"155\" fill=\"#8b9297\"/><rect x=\"0\" y=\"0\" width=\"3\" height=\"155\" fill=\"#a9afb3\"/><text transform=\"translate(28 122) rotate(-90)\" x=\"0\" y=\"0\" font-family=\"Arial\" font-weight=\"700\" font-size=\"21\" fill=\"#f1f3f4\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CITROËN</text></svg>"
+}
+]
+}

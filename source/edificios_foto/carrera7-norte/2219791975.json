@@ -1,0 +1,117 @@
+{
+"ancho": 13.0,
+"fondo": 7.0,
+"pisos": 2,
+"marco": {
+"origen": [
+1101.1,
+-3149.1
+],
+"derecha": [
+0.43797,
+-0.89899
+],
+"fondo": [
+-0.89899,
+-0.43797
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.92,
+"y0": 4.49,
+"y1": 5.0,
+"p": -0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 362 51\"><rect width=\"362\" height=\"51\" fill=\"#8fc31f\"/><g stroke=\"#dfe6df\" stroke-width=\"2\"><path d=\"M10 5H22Q33 5 33 16V24H21Q10 24 10 14Z\" fill=\"#2f7d3a\"/><path d=\"M37 24V15Q37 5 48 5H61V14Q61 24 50 24Z\" fill=\"#1f4f3c\"/><path d=\"M10 46V37Q10 28 21 28H33V36Q33 46 22 46Z\" fill=\"#1f4f3c\"/><path d=\"M37 28H50Q61 28 61 38V46H48Q37 46 37 36Z\" fill=\"#2f7d3a\"/></g><path d=\"M82 4H358L340 25L356 47H74Z\" fill=\"#cbd2cd\" stroke=\"#eef2ee\" stroke-width=\"2\"/><text x=\"86\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24483d\">BIOMAX</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 9.13,
+"a1": 12.75,
+"y0": 4.49,
+"y1": 5.0,
+"p": 6.96,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 362 51\"><rect width=\"362\" height=\"51\" fill=\"#8fc31f\"/><g stroke=\"#dfe6df\" stroke-width=\"2\"><path d=\"M10 5H22Q33 5 33 16V24H21Q10 24 10 14Z\" fill=\"#2f7d3a\"/><path d=\"M37 24V15Q37 5 48 5H61V14Q61 24 50 24Z\" fill=\"#1f4f3c\"/><path d=\"M10 46V37Q10 28 21 28H33V36Q33 46 22 46Z\" fill=\"#1f4f3c\"/><path d=\"M37 28H50Q61 28 61 38V46H48Q37 46 37 36Z\" fill=\"#2f7d3a\"/></g><path d=\"M82 4H358L340 25L356 47H74Z\" fill=\"#cbd2cd\" stroke=\"#eef2ee\" stroke-width=\"2\"/><text x=\"86\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24483d\">BIOMAX</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.23,
+"a1": 5.35,
+"y0": 4.49,
+"y1": 5.0,
+"p": 0.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 312 51\"><rect width=\"312\" height=\"51\" fill=\"#8fc31f\"/><g stroke=\"#dfe6df\" stroke-width=\"2\"><path d=\"M6 5H18Q29 5 29 16V24H17Q6 24 6 14Z\" fill=\"#2f7d3a\"/><path d=\"M33 24V15Q33 5 44 5H57V14Q57 24 46 24Z\" fill=\"#1f4f3c\"/><path d=\"M6 46V37Q6 28 17 28H29V36Q29 46 18 46Z\" fill=\"#1f4f3c\"/><path d=\"M33 28H46Q57 28 57 38V46H44Q33 46 33 36Z\" fill=\"#2f7d3a\"/></g><path d=\"M74 4H308L292 25L306 47H67Z\" fill=\"#cbd2cd\" stroke=\"#eef2ee\" stroke-width=\"2\"/><text x=\"78\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"39\" textLength=\"207\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24483d\">BIOMAX</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 2.4,
+"y0": 2.2,
+"y1": 2.85,
+"p": 5.77,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 65\"><rect width=\"120\" height=\"65\" fill=\"#1f5fa8\"/><path d=\"M0 12H120M0 50H120\" stroke=\"#7fb2dc\" stroke-width=\"3\"/><path d=\"M14 2H106V42L60 63L14 42Z\" fill=\"#f4f5f6\"/><text x=\"60\" y=\"25\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d5202c\">BOSCH</text><text x=\"60\" y=\"37\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f7c\">Battery</text><text x=\"60\" y=\"48\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f7c\">Service</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 7.3,
+"y0": 3.1,
+"y1": 4.1,
+"p": 5.83,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 100\"><rect width=\"390\" height=\"100\" fill=\"#123c86\"/><path d=\"M300 0H390V100H345Z\" fill=\"#1b56a8\"/><path d=\"M0 0H50L15 100H0Z\" fill=\"#0c2c69\"/><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#f3dc4a\"><text x=\"38\" y=\"32\" fill=\"#ffffff\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">LAS</text><text x=\"120\" y=\"32\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">MEJORES</text><text x=\"38\" y=\"62\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">ESTACIONES</text><text x=\"38\" y=\"92\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">EN TU</text><text x=\"162\" y=\"92\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">CAMINO.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 11.6,
+"y0": 3.1,
+"y1": 4.1,
+"p": 5.83,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 100\"><rect width=\"365\" height=\"100\" fill=\"#164a9c\"/><path d=\"M0 0H60L25 100H0Z\" fill=\"#103a80\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"><circle cx=\"100\" cy=\"50\" r=\"37\"/><ellipse cx=\"100\" cy=\"50\" rx=\"17\" ry=\"37\" transform=\"rotate(-20 100 50)\"/><ellipse cx=\"100\" cy=\"50\" rx=\"37\" ry=\"14\" transform=\"rotate(-20 100 50)\"/><path d=\"M87 15L113 85M70 29Q96 34 119 18M81 82Q104 66 130 71\"/></g><g fill=\"#ffffff\"><circle cx=\"87\" cy=\"15\" r=\"4\"/><circle cx=\"113\" cy=\"85\" r=\"4\"/><circle cx=\"65\" cy=\"63\" r=\"4\"/><circle cx=\"135\" cy=\"37\" r=\"4\"/><circle cx=\"100\" cy=\"50\" r=\"5\"/></g><text x=\"152\" y=\"78\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">P</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 7.5,
+"y0": 2.68,
+"y1": 3.0,
+"p": 5.89,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 32\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\"><text x=\"6\" y=\"30\" fill=\"#59636e\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS CERRAJERÍA</text><text x=\"4\" y=\"29\" fill=\"#f4f6f6\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS CERRAJERÍA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 12.15,
+"y0": 2.62,
+"y1": 2.98,
+"p": 5.89,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 36\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\"><text x=\"46\" y=\"34\" fill=\"#59636e\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><text x=\"44\" y=\"32\" fill=\"#f4f6f6\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text></g></svg>"
+}
+]
+}

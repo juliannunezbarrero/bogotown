@@ -1,0 +1,35 @@
+{
+"ancho": 20.1,
+"fondo": 38.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-1909.82,
+-1926.15
+],
+"derecha": [
+0.94707,
+-0.32104
+],
+"fondo": [
+-0.32104,
+-0.94707
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 11.35,
+"y0": 3.48,
+"y1": 3.98,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 425 50\"><text x=\"2\" y=\"37\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"27\" fill=\"#2a2a2a\" textLength=\"121\" lengthAdjust=\"spacing\">EDIFICIO</text><text x=\"141\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"50\" fill=\"#1c1c1c\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">ALBA</text><text x=\"336\" y=\"38\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#2a2a2a\" textLength=\"87\" lengthAdjust=\"spacing\">50-50</text></svg>"
+}
+]
+}

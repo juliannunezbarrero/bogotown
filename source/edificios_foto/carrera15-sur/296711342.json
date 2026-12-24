@@ -1,0 +1,56 @@
+{
+"ancho": 10.0,
+"fondo": 16.3,
+"pisos": 5,
+"marco": {
+"origen": [
+124.55,
+940.61
+],
+"derecha": [
+0.02531,
+0.99968
+],
+"fondo": [
+0.99968,
+-0.02531
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 5.9,
+"y0": 2.47,
+"y1": 3.15,
+"p": -0.18,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 68\"><rect width=\"360\" height=\"68\" fill=\"#cfcbbd\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"70\"><text x=\"27\" y=\"61\" fill=\"#8a6d10\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">SUB</text><text x=\"171\" y=\"61\" fill=\"#1f5a22\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">WAY</text><text x=\"25\" y=\"59\" fill=\"#f2b90f\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">SUB</text><text x=\"169\" y=\"59\" fill=\"#3f9a35\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">WAY</text></g><path d=\"M8 52 L25 40 L25 46 L40 46 L38 58 L25 58 L25 64 Z\" fill=\"#f2b90f\"/><path d=\"M352 15 L334 3 L334 9 L316 9 L311 21 L334 21 L334 27 Z\" fill=\"#3f9a35\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.84,
+"a1": 5.71,
+"y0": 1.98,
+"y1": 2.25,
+"p": 1.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 87 27\"><rect width=\"87\" height=\"27\" fill=\"#1a1a1a\"/><ellipse cx=\"43.5\" cy=\"13.5\" rx=\"41\" ry=\"11.8\" fill=\"#141414\" stroke=\"#3f9a55\" stroke-width=\"1.6\"/><text x=\"12\" y=\"18.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#ff5136\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">ABIERTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 1.0,
+"y0": 3.3,
+"y1": 3.64,
+"p": 0.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 34\"><rect width=\"75\" height=\"34\" fill=\"#e2582a\"/><path d=\"M13 25 L25 14 L30 18 L39 7 L48 17 L52 13 L63 25 Z\" fill=\"#231a18\"/><path d=\"M39 7 L34 13 L38 12 L41 15 L45 14 Z\" fill=\"#e2582a\"/><rect x=\"13\" y=\"27\" width=\"50\" height=\"2\" fill=\"#231a18\"/></svg>"
+}
+]
+}

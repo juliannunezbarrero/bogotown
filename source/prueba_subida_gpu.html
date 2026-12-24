@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Subida incremental de rayos · WebGL 2</title>
+<pre id="resultado">Comprobando la subida móvil y los tres intercambios…</pre>
+<script type="module">
+// Servir la raíz de Chicó. Se ejecutan el Worker y el renderizador reales.
+// La lectura síncrona es exclusiva de esta prueba de integridad, no mide FPS.
+import * as T from '../dist/three.module.min.js'
+import {rayos} from '../dist/rayos.js'
+import {construirBVH} from '../dist/bvh.js'
+
+const salida=document.querySelector('#resultado')
+const ancho=1024,bytesFila=ancho*16,limite=256*1024
+function exigir(ok,mensaje){if(!ok)throw Error(mensaje)}
+
+// Malla de entrada de 11 atributos y referencia independiente en el
+// formato compacto del BVH. Las coordenadas y colores son binarios exactos.
+function paredes(version,n){
+ const datos=new Float32Array(33*n),indices=new Uint32Array(3*n)
+ const caras=new Float32Array(12*n)
+ for(let i=0;i<n;i++){
+  const x=(i%128)-64+version/8,y=i%7,z=(i>>7)-48
+  const rojo=version/8
+  datos.set([x,y,z,rojo,.375,.625,0,0,4,0,0,
+             x+.75,y,z,rojo,.375,.625,0,0,4,0,0,
+             x,y+1.5,z,rojo,.375,.625,0,0,4,0,0],33*i)
+  indices.set([3*i,3*i+1,3*i+2],3*i)
+  caras.set([x,y,z,16+rojo,x+.75,y,z,.375,x,y+1.5,z,.625],i*12)
+ }
+ const bvh=construirBVH(caras)
+ return {datos,indices,bvh,n,version,filas:Math.ceil(bvh.byteLength/bytesFila)}
+}
+
+async function probar(){
+ const r=new T.WebGLRenderer({antialias:false}),gl=r.getContext()
+ exigir(gl instanceof WebGL2RenderingContext,'Falta WebGL 2')
+ gl.disable(gl.DITHER)
+ const s={triangulos:{value:null},trazado:{value:new T.Vector4()}}
+ const motor=rayos(T,new T.PerspectiveCamera(),s,true,'1',r)
+ // Cuatro píxeles RGBA8 por texel RGBA32F. Cada píxel conserva los bits
+ // de un flotante. No se necesita EXT_color_buffer_float ni filtrado lineal.
+ const rt=new T.WebGLRenderTarget(ancho*4,64,{depthBuffer:false})
+ const escena=new T.Scene(),cam=new T.Camera()
+ const mat=new T.ShaderMaterial({
+  uniforms:{arbol:{value:null}},depthTest:false,depthWrite:false,
+  vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform highp sampler2D arbol;
+  void main(){
+   ivec2 p=ivec2(gl_FragCoord.xy);
+   vec4 t=texelFetch(arbol,ivec2(p.x>>2,p.y),0);
+   highp uint b=floatBitsToUint(t[p.x&3]);
+   gl_FragColor=vec4(uvec4(b,b>>8u,b>>16u,b>>24u)&255u)/255.;
+  }`
+ })
+ const plano=new T.Mesh(new T.PlaneGeometry(2,2),mat)
+ plano.frustumCulled=false
+ escena.add(plano)
+ const pixeles=new Uint8Array(rt.width*rt.height*4)
+ const bits=new DataView(pixeles.buffer)
+ let lecturas=0
+ function comprobar(actual){
+  const tex=s.triangulos.value
+  exigir(s.trazado.value.x===(actual?.bvh.length??0)/4,'Longitud activa incorrecta')
+  exigir((s.totalTriangulos??0)===(actual?.n??0),'Triángulos activos incorrectos')
+  exigir((s.versionRayos??0)===(actual?.version??0),'Cambio de versión prematuro')
+  if(!actual){exigir(tex===null,'Primera textura publicada a medias');return}
+  exigir(tex===actual.textura,'Cambió la textura visible durante una subida')
+  exigir(tex.image.width===ancho&&tex.image.height>=actual.filas,'Reserva de textura insuficiente')
+  mat.uniforms.arbol.value=tex
+  r.setRenderTarget(rt)
+  r.render(escena,cam)
+  r.readRenderTargetPixels(rt,0,0,rt.width,actual.filas,pixeles)
+  r.setRenderTarget(null)
+  const cpu=new Uint32Array(actual.bvh.buffer,actual.bvh.byteOffset,actual.bvh.length)
+  for(let i=0;i<cpu.length;i++){
+   const gpu=bits.getUint32(i*4,true)
+   if(gpu!==cpu[i])throw Error('Versión '+actual.version+' fila '+Math.floor(i/4096)+' componente '+i+' GPU '+gpu+' CPU '+cpu[i])
+  }
+  lecturas++
+ }
+ // Medir las llamadas de WebGL, también una posible subida completa
+ // accidental al reservar memoria o al enlazar la textura para dibujar.
+ const llamadas=[]
+ const originales={texImage2D:gl.texImage2D,texSubImage2D:gl.texSubImage2D}
+ for(const [nombre,fn] of Object.entries(originales)){
+  gl[nombre]=function(...a){
+   if(a[0]===gl.TEXTURE_2D&&a[6]===gl.RGBA&&a[7]===gl.FLOAT&&a[8]!=null){
+    const sub=nombre==='texSubImage2D'
+    llamadas.push({x:sub?a[2]:0,y:sub?a[3]:0,w:a[sub?4:3],h:a[sub?5:4]})
+   }
+   return fn.apply(this,a)
+  }
+ }
+ const casos=[]
+ let anterior=null,primera=null,id=0,reloj=0
+ try{
+  for(const [indice,n] of [12031,10913,11761].entries()){
+   const v=indice+1,actual=paredes(v,n)
+   exigir(actual.filas>16&&actual.filas<=rt.height,'La muestra debe ocupar varias tiras')
+   if(id)motor.baja([id])
+   id=motor.alta(actual.datos,actual.datos.length,actual.indices,actual.indices.length,true)
+   reloj+=500
+   const hasta=performance.now()+12000,partes=[]
+   let fila=0
+   while(fila<actual.filas){
+    exigir(performance.now()<hasta,'Tiempo agotado en versión '+v)
+    llamadas.length=0
+    motor.actualizar(0,reloj+=17)
+    exigir(s.calculoRayos!=='local','No arrancó el Worker')
+    const bytes=s.bytesRayos
+    exigir(bytes>=0&&bytes<=limite&&bytes%bytesFila===0,'Presupuesto móvil excedido o fila incompleta')
+    if(bytes){
+     partes.push(bytes/1024)
+     fila+=bytes/bytesFila
+     exigir(fila<=actual.filas,'Se transfirieron filas de más')
+    }
+    if(fila===actual.filas){
+     exigir(s.calculoRayos==='worker','Falta el Worker real')
+     actual.textura=s.triangulos.value
+     exigir(actual.textura&&actual.textura!==anterior?.textura,'No se intercambió el búfer')
+     if(v===1)primera=actual.textura
+     if(v===3)exigir(actual.textura===primera,'No se reutilizó el primer búfer')
+     comprobar(actual)
+    }else if(bytes)comprobar(anterior)
+    else exigir(s.triangulos.value===(anterior?.textura??null)&&
+                (s.versionRayos??0)===v-1,'Publicación antes de recibir las filas')
+    exigir(llamadas.length===(bytes?1:0),'Cantidad de subidas inesperada '+JSON.stringify(llamadas))
+    if(bytes){
+     const {x,y,w,h}=llamadas[0]
+     exigir(x===0&&w===ancho&&h*bytesFila===bytes&&y+h===fila,'Filas GPU incorrectas '+JSON.stringify(llamadas))
+    }
+    const error=gl.getError()
+    exigir(error===gl.NO_ERROR,'Error GL '+error)
+    if(fila<actual.filas)await new Promise(resolver=>setTimeout(resolver,8))
+   }
+   casos.push({version:v,triangulos:n,filas:fila,KiB:partes})
+   anterior=actual
+  }
+  return {calculo:s.calculoRayos,lecturas,casos}
+ }finally{
+  Object.assign(gl,originales)
+  motor.dispose();rt.dispose();mat.dispose();plano.geometry.dispose();r.dispose()
+ }
+}
+try{salida.textContent='Prueba correcta '+JSON.stringify(await probar())}
+catch(error){salida.textContent='Fallo '+error.stack;throw error}
+</script>
+</html>

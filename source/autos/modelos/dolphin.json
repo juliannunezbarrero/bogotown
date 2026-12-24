@@ -1,0 +1,33 @@
+{
+ "nombre":"BYD Dolphin (2023-2025)",
+ "archivo":"dolphin/dolphin.gltf",
+ "autor":"Nazh Design",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/8d30880667524cf3abb9e3e66c5299b5",
+ "frente":"-Y",
+ "largo":4.125,
+ "placas":[[0.4,-1],[0.5,1]],
+ "conductor":[0,0,0],
+ "familia":0,
+ "estilo":"hatch",
+ "piezas":[
+  ["^rueda_llanta","rin",{"color":"1a1a1c","tris":1300,"lejos":0}],
+  ["^rueda_rin","rin",{"color":"a3a6a9","tris":900,"lejos":0}],
+  ["^rueda_claro","rin",{"color":"c0c2c4","tris":200,"lejos":0}],
+  ["^pintura","chapa",{"tris":4000,"trisLejos":380}],
+  ["^bitono_grande","moldura",{"color":"3a3c40","tris":700,"trisLejos":260}],
+  ["^bitono","moldura",{"color":"3a3c40","tris":500,"lejos":0}],
+  ["^vidrio","luna",{"color":"273946","tris":700,"trisLejos":90}],
+  ["^plastico","moldura",{"color":"18191a","tris":1100,"trisLejos":200}],
+  ["^cromo","moldura",{"color":"b4b7ba","tris":500,"lejos":0}],
+  ["^panel","moldura",{"color":"222428","tris":150,"lejos":0}],
+  ["^emblema_atras","moldura",{"color":"ffffff","tris":550,"lejos":0}],
+  ["^emblema","moldura",{"color":"d4d6d8","tris":550,"lejos":0}],
+  ["^faro","faro",{"luz":0,"color":"e6e8ea","tris":250,"trisLejos":40}],
+  ["^direccional","faro",{"luz":2,"color":"f0a020","tris":60,"lejos":0}],
+  ["^stop_oscuro","faro",{"luz":1,"color":"8e0e16","tris":150,"lejos":0}],
+  ["^stop","faro",{"luz":1,"color":"c8202a","tris":350,"trisLejos":40}],
+  ["^interior_oscuro","moldura",{"color":"2a2b2e","tris":400,"lejos":0}],
+  ["^interior","moldura",{"color":"6e7176","tris":1200,"lejos":0}]
+ ]
+}

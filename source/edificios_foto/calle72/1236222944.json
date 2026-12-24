@@ -1,0 +1,45 @@
+{
+"ancho": 22.6,
+"fondo": 63.9,
+"pisos": 4,
+"marco": {
+"origen": [
+134.93,
+2213.9
+],
+"derecha": [
+0.99242,
+0.12287
+],
+"fondo": [
+0.12287,
+-0.99242
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 8.95,
+"y0": 3.02,
+"y1": 3.58,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 415 56\"><rect width=\"415\" height=\"56\" fill=\"#1f5a41\"/><g fill=\"#ffffff\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"44\"><text x=\"14\" y=\"44\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">W</text><text x=\"112\" y=\"44\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">K</text><text x=\"200\" y=\"44\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">PAISA</text></g><circle cx=\"88\" cy=\"28\" r=\"13\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 3.15,
+"y0": 2.9,
+"y1": 3.5,
+"p": -0.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 60\"><rect width=\"80\" height=\"60\" fill=\"#d9c59a\"/><g fill=\"#a5402c\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"40\" y=\"17\" font-size=\"16\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"40\" y=\"29\" font-size=\"10\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><text x=\"40\" y=\"40\" font-size=\"10\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Y SALIDA DE</text><text x=\"40\" y=\"52\" font-size=\"10\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">VEHICULOS</text></g></svg>"
+}
+]
+}

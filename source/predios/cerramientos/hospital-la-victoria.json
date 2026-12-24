@@ -1,0 +1,89 @@
+{
+ "predio": "Hospital La Victoria",
+ "fuente": "Fotos de calle de may-2025; límite 324799387 de OpenStreetMap (ODbL)",
+ "dentro": [
+  2178.8530082987318,
+  14385.192945981114
+ ],
+ "tramos": [
+  {
+   "nombre": "Diagonal 39 Sur",
+   "tipo": "muro-ladrillo",
+   "alto": 2.7,
+   "puntos": [
+    [
+     2187.22,
+     14415.91
+    ],
+    [
+     2192.04,
+     14417.23
+    ],
+    [
+     2223.67,
+     14396.47
+    ],
+    [
+     2257.38,
+     14375.65
+    ]
+   ]
+  },
+  {
+   "nombre": "Lindero norte",
+   "tipo": "reja-zocalo",
+   "alto": 2.7,
+   "color": "#b9bdbf",
+   "altoZocalo": 0.4,
+   "zocalo": "#e6e6e1",
+   "puntos": [
+    [
+     2227.01,
+     14285.38
+    ],
+    [
+     2213.42,
+     14289.53
+    ],
+    [
+     2195.51,
+     14294.36
+    ],
+    [
+     2177.16,
+     14300.73
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Patio de servicio",
+   "x": 2197.03,
+   "z": 14414.14,
+   "ancho": 11,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e2e4e2"
+  },
+  {
+   "nombre": "Entrada peatonal",
+   "x": 2228.03,
+   "z": 14394.55,
+   "ancho": 3.4,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#d5d8d8"
+  },
+  {
+   "nombre": "Entrada de carros",
+   "x": 2228.9,
+   "z": 14290.57,
+   "ancho": 8,
+   "tipo": "porton",
+   "pilares": false,
+   "color": "#e2e4e2",
+   "abierta": true
+  }
+ ]
+}

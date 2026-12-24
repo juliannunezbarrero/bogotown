@@ -1,0 +1,125 @@
+{
+"ancho": 13.1,
+"fondo": 38.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-5113.88,
+-13429.9
+],
+"derecha": [
+-0.74405,
+-0.66813
+],
+"fondo": [
+-0.66813,
+0.74405
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 5.5,
+"y0": 2.7,
+"y1": 3.15,
+"p": 21.39,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 45\"><rect width=\"200\" height=\"45\" fill=\"#f2b51d\"/><g transform=\"translate(22 4) scale(0.4)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#dd1d21\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></g><text x=\"76\" y=\"34\" font-family=\"Arial\" font-weight=\"700\" font-size=\"33\" fill=\"#dd1d21\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"y0": 5.08,
+"y1": 5.91,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 83\"><g transform=\"scale(0.9)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#dd1d21\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>",
+"perfil": [
+[
+3.6814,
+2.0964
+],
+[
+3.8322,
+1.7988
+],
+[
+4.0088,
+1.2036
+]
+]
+},
+{
+"cara": "izq",
+"a0": 6.95,
+"a1": 7.85,
+"y0": 1.95,
+"y1": 2.17,
+"p": 6.24,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "der",
+"a0": 6.95,
+"a1": 7.85,
+"y0": 1.95,
+"y1": 2.17,
+"p": 6.96,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 14.15,
+"a1": 15.05,
+"y0": 1.95,
+"y1": 2.17,
+"p": 3.85,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "der",
+"a0": 14.15,
+"a1": 15.05,
+"y0": 1.95,
+"y1": 2.17,
+"p": 4.55,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 30.95,
+"a1": 31.85,
+"y0": 1.95,
+"y1": 2.17,
+"p": 7.24,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "der",
+"a0": 30.95,
+"a1": 31.85,
+"y0": 1.95,
+"y1": 2.17,
+"p": 7.96,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 22\"><rect width=\"90\" height=\"22\" fill=\"#c9271e\"/><g transform=\"translate(10 2) scale(0.196)\"><path d=\"M50 4C78 4 97 26 97 52C97 62 92 70 84 76L70 76L68 90L32 90L30 76L16 76C8 70 3 62 3 52C3 26 22 4 50 4Z\" fill=\"#fbce07\" stroke=\"#ffffff\" stroke-width=\"5\"/><path d=\"M46 74L41 14M54 74L59 14M41 75L22 24M59 75L78 24M36 76L9 43M64 76L91 43\" fill=\"none\" stroke=\"#dd1d21\" stroke-width=\"5\"/></g><text x=\"36\" y=\"17\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+}
+]
+}

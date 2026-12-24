@@ -1,0 +1,69 @@
+{
+"ancho": 22.1,
+"fondo": 33.4,
+"pisos": 8,
+"marco": {
+"origen": [
+-604.09,
+-854.45
+],
+"derecha": [
+0.95203,
+-0.30601
+],
+"fondo": [
+-0.30601,
+-0.95203
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 14.9,
+"y0": 4.18,
+"y1": 5.72,
+"p": 0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 910 154\"><g fill=\"none\" stroke=\"#c4473f\" stroke-width=\"7\"><circle cx=\"68\" cy=\"70\" r=\"62\"/><path d=\"M68 8V132M54 10V48Q54 58 44 58H8M40 15V36Q40 44 32 44H13M82 10V58H128M96 15V44H123M8 72H42Q54 72 54 84V130M12 88H30Q40 88 40 98V125M24 104V112M82 130V72H128M96 125V86H125M110 113V100H120\"/></g><g fill=\"none\" stroke=\"#6d5a50\" stroke-width=\"9\" transform=\"translate(2.5 2.5)\" opacity=\".55\"><path d=\"M166 100V32M166 58Q168 33 187 33Q207 33 207 58V100M224 28V100M264 28V100M224 64H264\"/></g><path d=\"M166 100V30M166 58Q168 33 187 33Q207 33 207 58V100M224 28V100M264 28V100M224 64H264\" fill=\"none\" stroke=\"#dcdcda\" stroke-width=\"9\"/><g font-family=\"Arial\"><g fill=\"#6d5a50\" opacity=\".55\"><text x=\"284.5\" y=\"102.5\" font-size=\"100\" textLength=\"622\" lengthAdjust=\"spacingAndGlyphs\">COLLECTION</text><text x=\"482\" y=\"152\" font-size=\"46\" textLength=\"426\" lengthAdjust=\"spacingAndGlyphs\">ROYAL TERRA 100</text></g><g fill=\"#dcdcda\"><text x=\"282\" y=\"100\" font-size=\"100\" textLength=\"622\" lengthAdjust=\"spacingAndGlyphs\">COLLECTION</text><text x=\"480\" y=\"150\" font-size=\"46\" textLength=\"426\" lengthAdjust=\"spacingAndGlyphs\">ROYAL TERRA 100</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 17.3,
+"y0": 31.1,
+"y1": 31.9,
+"p": 0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 80\"><path d=\"M8 70V13M8 36Q9 15 24 15Q39 15 39 36V70M52 11V70M82 11V70M52 40H82\" fill=\"none\" stroke=\"#25252a\" stroke-width=\"8\"/><g font-family=\"Arial\" fill=\"#25252a\"><text x=\"98\" y=\"70\" font-size=\"82\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">COLLECTION</text><text x=\"450\" y=\"70\" font-size=\"50\" font-weight=\"bold\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">HOTELS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 8.2,
+"y0": 1.75,
+"y1": 3.5,
+"p": 1.86,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 175\"><rect width=\"170\" height=\"175\" fill=\"#292b2f\"/><g font-family=\"Arial\" fill=\"#b5b7b8\"><text x=\"12\" y=\"28\" font-size=\"24\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">CALLE 100</text><text x=\"12\" y=\"58\" font-size=\"29\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">19A-70</text><text x=\"32\" y=\"153\" font-size=\"15\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">nH COLLECTION</text><text x=\"50\" y=\"168\" font-size=\"10\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">ROYAL TERRA</text></g><g transform=\"translate(55 73) scale(.44)\" fill=\"none\" stroke=\"#b5b7b8\" stroke-width=\"6\"><circle cx=\"68\" cy=\"70\" r=\"62\"/><path d=\"M68 8V132M54 10V48Q54 58 44 58H8M40 15V36Q40 44 32 44H13M82 10V58H128M96 15V44H123M8 72H42Q54 72 54 84V130M12 88H30Q40 88 40 98V125M82 130V72H128M96 125V86H125\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 15.1,
+"y0": 1.95,
+"y1": 2.65,
+"p": 1.86,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><g transform=\"translate(1 0) scale(.5)\" fill=\"none\" stroke=\"#6b6f72\" stroke-width=\"7\"><circle cx=\"68\" cy=\"70\" r=\"62\"/><path d=\"M68 8V132M54 10V48Q54 58 44 58H8M40 15V36Q40 44 32 44H13M82 10V58H128M96 15V44H123M8 72H42Q54 72 54 84V130M12 88H30Q40 88 40 98V125M82 130V72H128M96 125V86H125\"/></g></svg>"
+}
+]
+}

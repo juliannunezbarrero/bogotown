@@ -1,0 +1,106 @@
+{
+ "predio": "Conjunto Residencial Inticaya (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 529131231 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4707.41,
+  4942.17
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#a85a40",
+   "altoZocalo": 0.5,
+   "alto": 2.2,
+   "columnas": {
+    "cada": 6,
+    "color": "#a85a40",
+    "ancho": 0.42,
+    "material": "brick"
+   },
+   "puntos": [
+    [
+     -4704.42,
+     4898.88
+    ],
+    [
+     -4705.88,
+     4899.88
+    ],
+    [
+     -4702.67,
+     4900.17
+    ],
+    [
+     -4698.41,
+     4898.48
+    ],
+    [
+     -4695.67,
+     4899.66
+    ],
+    [
+     -4612.17,
+     4944.17
+    ],
+    [
+     -4651.72,
+     5013.34
+    ],
+    [
+     -4683.2,
+     4995.58
+    ],
+    [
+     -4736.43,
+     4966.5
+    ],
+    [
+     -4736.42,
+     4960.22
+    ],
+    [
+     -4739.08,
+     4958.75
+    ],
+    [
+     -4738.93,
+     4960.81
+    ],
+    [
+     -4737.98,
+     4962.64
+    ],
+    [
+     -4736.49,
+     4960
+    ],
+    [
+     -4736.32,
+     4956.62
+    ],
+    [
+     -4702.79,
+     4899.02
+    ],
+    [
+     -4704.42,
+     4898.88
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4719.2,
+   "z": 4927.21,
+   "ancho": 6,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "ubicación deducida de la aérea, sin ver en foto"
+  }
+ ]
+}

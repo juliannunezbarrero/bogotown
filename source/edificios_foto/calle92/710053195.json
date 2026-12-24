@@ -1,0 +1,45 @@
+{
+"ancho": 19.0,
+"fondo": 31.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-382.71,
+90.09
+],
+"derecha": [
+0.99998,
+0.00673
+],
+"fondo": [
+0.00673,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 8.25,
+"y0": 6.2,
+"y1": 7.2,
+"p": 0.2,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 100\"><rect width=\"150\" height=\"100\" fill=\"#f2f2f0\"/><text x=\"75\" y=\"37\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#b3262b\" stroke=\"#b3262b\" stroke-width=\"0.8\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"75\" y=\"65\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#2b2b30\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">312 582 3220</text><text x=\"75\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#2b2b30\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">310 569 5297</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 4.5,
+"y0": 6.55,
+"y1": 6.85,
+"p": -0.06,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 30\"><rect width=\"50\" height=\"30\" fill=\"#f0e4e0\"/><rect x=\"2\" y=\"2\" width=\"46\" height=\"26\" fill=\"none\" stroke=\"#c0393b\" stroke-width=\"1.4\"/><text x=\"25\" y=\"19.5\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#c0393b\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text></svg>"
+}
+]
+}

@@ -1,0 +1,123 @@
+{
+ "predio": "Instituto Alberto Merani",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 70: fotos de calle de ene-2025. Avenida San Antonio: foto esférica de nov-2025.",
+ "dentro": [
+  -5221.8,
+  -8633.5
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -5286.0,
+     -8740.8
+    ],
+    [
+     -5121.9,
+     -8715.7
+    ]
+   ],
+   "nombre": "Avenida San Antonio",
+   "color": "#ddd3bb",
+   "alto": 2.4,
+   "amplio": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -5121.9,
+     -8715.7
+    ],
+    [
+     -5149.2,
+     -8555.7
+    ]
+   ],
+   "nombre": "Carrera 70",
+   "color": "#2b2d30",
+   "zocalo": "#a9a59a",
+   "altoZocalo": 0.35,
+   "alto": 2.3,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5149.2,
+     -8555.7
+    ],
+    [
+     -5218.5,
+     -8570.4
+    ],
+    [
+     -5219.6,
+     -8590.1
+    ],
+    [
+     -5231.8,
+     -8596.2
+    ],
+    [
+     -5223.6,
+     -8624.0
+    ],
+    [
+     -5223.0,
+     -8638.2
+    ],
+    [
+     -5269.1,
+     -8647.8
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "lamina-obra",
+   "puntos": [
+    [
+     -5269.1,
+     -8647.8
+    ],
+    [
+     -5275.0,
+     -8656.0
+    ],
+    [
+     -5286.0,
+     -8740.8
+    ]
+   ],
+   "nombre": "Avenida Boyacá",
+   "color": "#3f6f5a",
+   "amplio": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -5135.9,
+   "z": -8634.1,
+   "ancho": 6,
+   "color": "#2b2d30",
+   "hojas": "batientes",
+   "colorPilar": "#b0664a",
+   "caseta": "derecha",
+   "colorCaseta": "#b0664a"
+  },
+  {
+   "x": -5214.0,
+   "z": -8729.8,
+   "ancho": 3,
+   "color": "#1f4a4c",
+   "relleno": "lamina",
+   "colorPilar": "#ddd3bb"
+  }
+ ]
+}

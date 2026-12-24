@@ -1,0 +1,53 @@
+{
+"ancho": 11.1,
+"fondo": 14.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-878.6,
+6102.2
+],
+"derecha": [
+-0.86607,
+-0.49993
+],
+"fondo": [
+-0.49993,
+0.86607
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 2.8,
+"y0": 3.12,
+"y1": 3.44,
+"p": -0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 32\"><rect width=\"240\" height=\"32\" fill=\"#e3e0d5\"/><text x=\"120\" y=\"26\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"28\" fill=\"#2c2c33\" text-anchor=\"middle\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">ALMUERZO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 2.8,
+"y0": 0.9,
+"y1": 3.05,
+"p": -0.13,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 215\"><rect width=\"240\" height=\"215\" fill=\"#c9c6c4\"/><path d=\"M8 70 Q60 18 125 28 Q190 30 234 82 Q205 150 150 172 L128 208 L108 174 Q45 155 8 70Z\" fill=\"#51405f\"/><path d=\"M24 80 Q70 40 122 46 Q180 48 216 86 Q178 138 122 142 Q62 138 24 80Z\" fill=\"#8fa98a\"/><path d=\"M46 86 Q82 58 122 60 Q168 62 196 88 Q164 122 122 124 Q76 120 46 86Z\" fill=\"#e2dfd8\"/><circle cx=\"122\" cy=\"91\" r=\"31\" fill=\"#74508a\"/><circle cx=\"122\" cy=\"91\" r=\"16\" fill=\"#1d1922\"/><circle cx=\"132\" cy=\"81\" r=\"6\" fill=\"#ffffff\"/><path d=\"M24 80 Q70 40 122 46 Q180 48 216 86\" fill=\"none\" stroke=\"#241d2b\" stroke-width=\"7\"/><path d=\"M62 148 Q122 172 180 146\" fill=\"none\" stroke=\"#8fa98a\" stroke-width=\"7\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 6.9,
+"y0": 0.8,
+"y1": 3.4,
+"p": -0.13,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 260\"><rect width=\"230\" height=\"260\" fill=\"#d9632b\"/><path d=\"M0 0 H230 V48 L150 30 L80 58 L0 36Z\" fill=\"#e9b32f\"/><path d=\"M0 150 L60 120 L95 175 L70 260 H0Z\" fill=\"#2f79a8\"/><path d=\"M230 120 L175 150 L160 260 H230Z\" fill=\"#b52e2b\"/><path d=\"M48 82 L108 56 L182 74 L194 142 L150 194 L82 184 L42 136Z\" fill=\"#f0c23a\" stroke=\"#27212a\" stroke-width=\"8\"/><path d=\"M66 104 L108 92 L112 124 L74 130Z M130 92 L172 102 L166 130 L132 124Z\" fill=\"#27212a\"/><path d=\"M78 152 L160 150 L142 172 L94 172Z\" fill=\"#b52e2b\" stroke=\"#27212a\" stroke-width=\"5\"/><path d=\"M92 196 L146 200 L154 260 H78Z\" fill=\"#3b2b45\"/><path d=\"M14 60 L36 100 M204 62 L212 108 M20 210 L58 196 M180 214 L218 198\" stroke=\"#f3e3b0\" stroke-width=\"8\"/></svg>"
+}
+]
+}

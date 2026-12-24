@@ -1,0 +1,38 @@
+{
+"ancho": 10.6,
+"fondo": 31.5,
+"pisos": 4,
+"marco": {
+"origen": [
+115.7,
+-533.4
+],
+"derecha": [
+-0.0,
+1.0
+],
+"fondo": [
+1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 3.4,
+"a1": 9.4,
+"y0": 2.5,
+"y1": 13.6,
+"p": 10.44,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 1110\"><rect width=\"600\" height=\"1110\" fill=\"#b3202c\"/><rect y=\"310\" width=\"600\" height=\"610\" fill=\"#a9aaa8\"/><path d=\"M0 310H600L400 400H190Z\" fill=\"#d3d4d2\"/><path d=\"M0 340L190 410V690L0 760Z\" fill=\"#3b3d3f\"/><path d=\"M62 363V737M125 386V714M0 560L190 545\" stroke=\"#77797a\" stroke-width=\"5\"/><rect x=\"215\" y=\"430\" width=\"120\" height=\"210\" fill=\"#c9cac8\"/><path d=\"M0 920V790L190 690H410L600 800V920Z\" fill=\"#c2c2bf\"/><path d=\"M20 715L330 690L370 715L60 750Z\" fill=\"#f1f1ef\"/><path d=\"M60 750V900M345 718V850\" stroke=\"#e4e4e2\" stroke-width=\"16\"/><path d=\"M110 765h55v60h-55zM210 755h50v55h-50zM118 825v75M158 825v75M217 810v70M253 810v70\" fill=\"#2b2d2f\" stroke=\"#2b2d2f\" stroke-width=\"6\"/><path d=\"M420 740q0-30 40-30h100q40 0 40 30v90H420Z\" fill=\"#4a4c4e\"/><path d=\"M540 720Q480 640 510 600Q530 630 540 660Q540 590 575 560Q580 620 560 670Q580 640 600 635V720Z\" fill=\"#3a423b\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"36\" stroke-linecap=\"round\"><circle cx=\"445\" cy=\"355\" r=\"62\"/><path d=\"M425 465H465Q510 470 510 525Q508 592 445 594Q388 592 382 540\"/></g><circle cx=\"540\" cy=\"235\" r=\"46\" fill=\"#e3b23c\"/><text x=\"540\" y=\"253\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#fff\" text-anchor=\"middle\">95</text><g fill=\"#fff\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\"><text x=\"30\" y=\"118\" font-size=\"100\" textLength=\"450\" lengthAdjust=\"spacingAndGlyphs\">Apartamento</text><text x=\"95\" y=\"208\" font-size=\"100\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">modelo</text><text x=\"60\" y=\"285\" font-size=\"66\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">1 y 2 alcobas</text><text x=\"85\" y=\"968\" font-size=\"42\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Sala de ventas</text><text x=\"52\" y=\"1038\" font-size=\"72\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">314 472 4117</text><text x=\"45\" y=\"1084\" font-size=\"32\" textLength=\"297\" lengthAdjust=\"spacingAndGlyphs\">www.giftsapartments.com</text></g><circle cx=\"30\" cy=\"1014\" r=\"16\" fill=\"#fff\"/><rect x=\"358\" y=\"965\" width=\"90\" height=\"110\" fill=\"#fff\"/><path d=\"M366 975h26v30h-26zM414 975h26v30h-26zM366 1035h26v30h-26zM400 1010h16v16h-16zM420 1030h18v14h-18zM402 1048h14v17h-14z\" fill=\"#222\"/><rect x=\"462\" y=\"955\" width=\"126\" height=\"130\" fill=\"#f0c52e\"/><path d=\"M475 985h100M475 1005h100M475 1025h85M475 1045h95\" stroke=\"#8a6a1c\" stroke-width=\"5\"/></svg>"
+}
+]
+}

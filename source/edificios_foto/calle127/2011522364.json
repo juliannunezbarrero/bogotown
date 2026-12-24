@@ -1,0 +1,46 @@
+{
+"ancho": 59.0,
+"fondo": 24.7,
+"pisos": 6,
+"marco": {
+"origen": [
+-1153.42,
+-2935.67
+],
+"derecha": [
+-0.95148,
+0.30771
+],
+"fondo": [
+0.30771,
+0.95148
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 18.9,
+"a1": 24.1,
+"y0": 4.55,
+"y1": 5.58,
+"p": 11.22,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 103\"><g fill=\"#17191c\" stroke=\"#17191c\" font-family=\"Georgia, serif\"><text x=\"4\" y=\"34\" font-size=\"38\" stroke-width=\"0.8\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">IGLESIA CRISTIANA</text><text x=\"4\" y=\"94\" font-size=\"66\" stroke-width=\"1.6\" textLength=\"512\" lengthAdjust=\"spacingAndGlyphs\">CONFRATERNIDAD</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.9,
+"a1": 31.5,
+"y0": 3.1,
+"y1": 4.1,
+"p": 11.26,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 100\"><rect width=\"460\" height=\"100\" fill=\"#15181c\"/><circle cx=\"52\" cy=\"50\" r=\"44\" fill=\"#d9dcdd\"/><path d=\"M55 4V96M6 44H98\" stroke=\"#15181c\" stroke-width=\"6\" fill=\"none\"/><g fill=\"#c9cccd\" font-family=\"Georgia, serif\"><text x=\"106\" y=\"42\" font-size=\"13\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">IGLESIA CRISTIANA</text><text x=\"106\" y=\"62\" font-size=\"18\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">CONFRATERNIDAD</text></g><g fill=\"#e8e8e8\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"32\" text-anchor=\"end\"><text x=\"452\" y=\"52\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Av Calle 127</text><text x=\"452\" y=\"86\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\"># 19a - 43</text></g></svg>"
+}
+]
+}

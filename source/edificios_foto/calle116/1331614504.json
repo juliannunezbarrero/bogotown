@@ -1,0 +1,69 @@
+{
+"ancho": 11.7,
+"fondo": 31.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-269.0,
+-2311.2
+],
+"derecha": [
+-0.99378,
+0.11137
+],
+"fondo": [
+0.11137,
+0.99378
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 7.3,
+"y0": 4.3,
+"y1": 7.7,
+"p": -1.24,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 340\"><rect width=\"360\" height=\"340\" fill=\"#202124\"/><path d=\"M0 60L60 0M0 120L120 0M0 180L180 0M0 240L240 0M0 300L300 0M20 340L360 0M80 340L360 60M140 340L360 120M200 340L360 180M260 340L360 240M320 340L360 300\" stroke=\"#303136\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"50\" cy=\"143\" r=\"13\" fill=\"#e23b3f\"/><path d=\"M26 164L62 164Q96 166 96 196Q96 220 72 228L98 292L76 292L50 226L50 212Q74 212 74 197Q74 184 58 184L38 184Z\" fill=\"#e23b3f\"/><path d=\"M46 198L58 232L42 262L22 292L12 280L30 252L34 222L18 212L24 200Z\" fill=\"#e23b3f\"/><text x=\"108\" y=\"222\" font-family=\"Arial\" font-size=\"52\" fill=\"#f2f2f2\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">RUNNING</text><text x=\"107\" y=\"288\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"74\" fill=\"#ffffff\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">BALBOA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 9.35,
+"y0": 10.32,
+"y1": 11.75,
+"p": 1.07,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 143\"><rect width=\"450\" height=\"143\" fill=\"#f0f0ee\"/><g fill=\"none\" stroke=\"#d23a30\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 24Q24 48 42 50Q60 48 70 22\" stroke-width=\"11\"/><path d=\"M42 54L42 72\" stroke-width=\"20\"/><path d=\"M38 74Q30 92 14 100M46 74Q54 92 70 98\" stroke-width=\"11\"/></g><g fill=\"#d23a30\"><circle cx=\"42\" cy=\"26\" r=\"11\"/><circle cx=\"9\" cy=\"14\" r=\"5\"/><circle cx=\"75\" cy=\"12\" r=\"5\"/><circle cx=\"8\" cy=\"109\" r=\"4\"/><circle cx=\"77\" cy=\"106\" r=\"4\"/></g><text x=\"82\" y=\"76\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"66\" fill=\"#d23a30\" textLength=\"358\" lengthAdjust=\"spacingAndGlyphs\">rangetheory</text><text x=\"145\" y=\"132\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#2c2c2e\" textLength=\"285\" lengthAdjust=\"spacing\">FITNESS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.4,
+"a1": 2.5,
+"y0": 9.9,
+"y1": 11.1,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 120\"><g fill=\"none\" stroke=\"#d8432f\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 24Q30 53 55 55Q80 53 93 22\" stroke-width=\"15\"/><path d=\"M55 58L55 76\" stroke-width=\"27\"/><path d=\"M49 80Q39 97 19 105M61 80Q71 97 91 103\" stroke-width=\"15\"/></g><g fill=\"#d8432f\"><circle cx=\"55\" cy=\"27\" r=\"14\"/><circle cx=\"9\" cy=\"9\" r=\"6\"/><circle cx=\"101\" cy=\"8\" r=\"6\"/><circle cx=\"6\" cy=\"113\" r=\"5\"/><circle cx=\"104\" cy=\"112\" r=\"5\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.15,
+"a1": 2.35,
+"y0": 2.35,
+"y1": 3.6,
+"p": 0.64,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 125\"><rect width=\"120\" height=\"125\" fill=\"#f1f1ef\"/><g fill=\"none\" stroke=\"#e0512f\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 21Q42 41 60 43Q78 41 88 19\" stroke-width=\"11\"/><path d=\"M60 45L60 58\" stroke-width=\"20\"/><path d=\"M56 61Q48 73 34 79M64 61Q72 73 86 77\" stroke-width=\"11\"/></g><g fill=\"#e0512f\"><circle cx=\"60\" cy=\"22\" r=\"10\"/><circle cx=\"26\" cy=\"11\" r=\"4\"/><circle cx=\"94\" cy=\"10\" r=\"4\"/><circle cx=\"25\" cy=\"84\" r=\"3\"/><circle cx=\"95\" cy=\"83\" r=\"3\"/></g><text x=\"8\" y=\"104\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#e0512f\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">orangetheory</text><text x=\"36\" y=\"118\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#2c2c2e\" textLength=\"72\" lengthAdjust=\"spacing\">FITNESS</text></svg>"
+}
+]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8"><title>Visor de la gente de El Dorado</title>
+<style>html,body{margin:0;background:#c9c7c1;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// Poses de elDoradoPoses.js con los modelos y la utilería reales, fuera del juego.
+//  ?a=jala,manija&m=0&gira=35&d=2.2&y=1&t=0.3   una persona por animación
+//  &mt=0 tipo de maleta, &fila=4 columnas. Servir la raíz del repo.
+import * as T from '/dist/three.module.min.js'
+import {genteDorado,ANIM} from '/dist/elDoradoGente.js'
+const q=new URLSearchParams(location.search),n=(k,d)=>+(q.get(k)??d),anims=(q.get('a')||'quieto').split(','),W=innerWidth,H=innerHeight
+const r=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true});r.setSize(W,H)
+const e=new T.Scene();e.background=new T.Color(0xb9b7b0);const piso=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshBasicMaterial({color:0x9b978d}));piso.rotation.x=-Math.PI/2;e.add(piso)
+const g=new T.Group();e.add(g)
+const uniformes={diaNoche:{value:new T.Vector4(1,1,0,0)},colorCielo:{value:new T.Color(.9,.98,1.08)}}
+const col=n('fila',5),paso=n('paso',1.5),ms=(q.get('m')||'0').split(',').map(Number),gente=anims.map((a,i)=>{
+ const [nom,extra='']=a.split(':'),z=ANIM[nom]?.z
+ return {u:(i%col)*paso,v:Math.floor(i/col)*2.2,y:0,a:Math.PI/2+n('gira',0)*Math.PI/180,anim:z?'quieto':nom,marcha:z?nom:undefined,modelo:ms[i%ms.length],fase:0,f0:n('t',.3),ritmo:0,escala:1,maleta:/jala|empuja|manija|lado|Manija|Lado|escala/i.test(nom)?1:+(extra.includes('s')?2:0),tipoM:/empuja|lado/i.test(nom)?1+(i%2):n('mt',0),tonoM:(i*5+1)%12,ropa:extra.includes('r')?0x7a2430:null,pantalon:null,morral:extra.includes('m')||nom==='morral',alfa:1,util:i%16,vel:1.1,quieta:1,f:nom}
+})
+const api=genteDorado(T,g,{uniformes},{},{gente,corros:[],colas:[],salidas:[]});await api.carga
+const cam=new T.PerspectiveCamera(n('fov',30),W/H,.02,60)
+// Un segundo largo de marcha en el sitio: el piso corre, la persona no.
+const dt=1/60,N=n('n',90);for(let k=0;k<N;k++){for(const p of gente){if(ANIM[p.f].z){p.control=o=>{o.u+=Math.cos(o.a)*1.1*dt;o.v+=Math.sin(o.a)*1.1*dt;return 1.1}}}api.actualizar(dt,n('cx',0),n('cz',-3),0,cam)}
+const c=gente[n('k',Math.floor(Math.min(col,gente.length)/2))],o=[n('ox',0),n('oz',0)],d=n('d',5),az=n('az',0)*Math.PI/180,y=n('y',1)
+cam.position.set(c.u+o[0]+d*Math.sin(az),y+n('alto',.25),c.v+o[1]+d*Math.cos(az));cam.lookAt(c.u+o[0],y,c.v+o[1])
+api.actualizar(1e-4,c.u,c.v,0,cam);r.render(e,cam);document.title='listo'
+</script>

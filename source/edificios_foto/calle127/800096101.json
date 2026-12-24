@@ -1,0 +1,34 @@
+{
+"ancho": 10.5,
+"fondo": 25.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1271.0,
+-2907.09
+],
+"derecha": [
+-0.95261,
+0.30419
+],
+"fondo": [
+0.30419,
+0.95261
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 6.45,
+"y0": 3.7,
+"y1": 4.5,
+"p": -1.36,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 80\"><rect width=\"630\" height=\"80\" fill=\"#f3f3ef\"/><rect x=\"3\" y=\"4\" width=\"55\" height=\"54\" fill=\"#8a6a4c\"/><path d=\"M3 4H58V20L40 14L22 24L3 18Z\" fill=\"#b89a78\"/><path d=\"M8 58V26L22 18V58Z\" fill=\"#5a3f2c\"/><path d=\"M25 58V22L40 13V58Z\" fill=\"#6e4e36\"/><path d=\"M43 58V28L55 22V58Z\" fill=\"#4a3426\"/><path d=\"M11 30H19M11 38H19M11 46H19M28 28H37M28 37H37M28 46H37M46 34H53M46 43H53\" stroke=\"#d2b48c\" stroke-width=\"3\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"54\"><text x=\"64\" y=\"51\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#16241b\" stroke=\"#16241b\" stroke-width=\"2\">Inmobiliaria 127</text><text x=\"61\" y=\"48\" textLength=\"452\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3f9a63\" stroke=\"#1f5c3a\" stroke-width=\"1\">Inmobiliaria 127</text></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#1c1c1c\"><text x=\"290\" y=\"72\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Asesoría Jurídica y Empresarial</text><text x=\"534\" y=\"72\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Tel: 214 3453</text></g></svg>"
+}
+]
+}

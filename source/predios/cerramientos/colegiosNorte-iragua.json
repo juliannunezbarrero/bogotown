@@ -1,0 +1,128 @@
+{
+ "predio": "Gimnasio Iragua",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 170: fotos de calle de ene-2025. Avenida Boyacá: may-2026.",
+ "dentro": [
+  -5649.9,
+  -7407.4
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -5739.7,
+     -7525.3
+    ],
+    [
+     -5552.6,
+     -7495.2
+    ]
+   ],
+   "nombre": "Calle 170",
+   "color": "#3a332e",
+   "zocalo": "#8f8a80",
+   "altoZocalo": 0.15,
+   "alto": 2.2,
+   "amplio": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -5552.6,
+     -7495.2
+    ],
+    [
+     -5553.7,
+     -7442.5
+    ],
+    [
+     -5545.7,
+     -7398.7
+    ],
+    [
+     -5533.6,
+     -7352.8
+    ]
+   ],
+   "nombre": "Avenida Boyacá",
+   "color": "#3a332e",
+   "zocalo": "#8f8a80",
+   "altoZocalo": 0.15,
+   "alto": 2.2,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5777.8,
+     -7532.0
+    ],
+    [
+     -5750.4,
+     -7532.9
+    ],
+    [
+     -5748.8,
+     -7526.8
+    ],
+    [
+     -5739.7,
+     -7525.3
+    ]
+   ],
+   "nombre": "Calle 170, portería",
+   "color": "#2c3331",
+   "alto": 2.3,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5533.6,
+     -7352.8
+    ],
+    [
+     -5566.9,
+     -7319.8
+    ],
+    [
+     -5594.9,
+     -7313.3
+    ],
+    [
+     -5661.2,
+     -7295.9
+    ],
+    [
+     -5758.0,
+     -7283.6
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -5744.3,
+   "z": -7526.0,
+   "ancho": 6.5,
+   "color": "#7f878d",
+   "hojas": "batientes",
+   "colorPilar": "#7f878d"
+  },
+  {
+   "x": -5553.6,
+   "z": -7447.5,
+   "ancho": 4,
+   "color": "#3a332e",
+   "hojas": "batientes",
+   "colorPilar": "#8f8a80"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+"ancho": 23.7,
+"fondo": 39.2,
+"pisos": 6,
+"marco": {
+"origen": [
+-1648.55,
+-1963.98
+],
+"derecha": [
+-0.95261,
+0.30419
+],
+"fondo": [
+0.30419,
+0.95261
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 8.2,
+"y0": 3.6,
+"y1": 5.0,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 140\"><rect width=\"260\" height=\"140\" fill=\"#3a2a20\"/><path d=\"M22 140V88A56 62 0 0 1 134 88V140H120V88A42 48 0 0 0 36 88V140Z\" fill=\"#d9ae45\"/><path d=\"M150 34Q222 42 234 140H220Q210 58 150 46Z\" fill=\"#d9ae45\"/><rect x=\"84\" y=\"100\" width=\"130\" height=\"40\" fill=\"#c79a48\"/><rect x=\"84\" y=\"96\" width=\"130\" height=\"5\" fill=\"#f0d58c\"/><text x=\"46\" y=\"84\" font-family=\"Georgia\" font-size=\"38\" font-weight=\"bold\" fill=\"#fff1c4\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Sfer.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 4.9,
+"y0": 3.4,
+"y1": 4.0,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 60\"><path d=\"M0 60V34C40 12 75 16 110 32S180 48 220 26S310 8 390 30V60Z\" fill=\"#74466f\"/><path d=\"M0 60V46C50 28 90 36 130 46S220 54 260 40S340 28 390 44V60Z\" fill=\"#a673a0\"/><path d=\"M0 34C40 12 75 16 110 32S180 48 220 26S310 8 390 30\" fill=\"none\" stroke=\"#c9a0c4\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 19.8,
+"y0": 3.5,
+"y1": 4.9,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 140\"><path d=\"M0 140V60C40 30 80 40 110 80S190 120 250 100S350 90 410 104S500 70 550 50S610 30 640 24V140Z\" fill=\"#74466f\"/><path d=\"M0 140V96C50 70 90 90 130 112S230 130 290 118S400 116 450 122S560 84 640 66V140Z\" fill=\"#a673a0\"/><path d=\"M0 60C40 30 80 40 110 80S190 120 250 100S350 90 410 104S500 70 550 50S610 30 640 24\" fill=\"none\" stroke=\"#d3aece\" stroke-width=\"5\"/><path d=\"M0 118C70 96 110 124 170 130S330 128 400 134S560 108 640 94\" fill=\"none\" stroke=\"#4d2c4c\" stroke-width=\"5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,59 @@
+{
+"ancho": 10.1,
+"fondo": 17.7,
+"pisos": 2,
+"marco": {
+"origen": [
+81.4,
+1946.1
+],
+"derecha": [
+-0.15248,
+0.98831
+],
+"fondo": [
+0.98831,
+0.15248
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.0,
+"a1": 4.05,
+"y0": 3.15,
+"y1": 3.92,
+"p": 0.46,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 77\"><rect width=\"405\" height=\"77\" fill=\"#4b2a78\"/><path d=\"M0 0H42L8 77H0Z\" fill=\"#f6c51c\"/><path d=\"M318 0H405V77Z\" fill=\"#f6c51c\"/><path d=\"M97 12H115L93 38L115 64H97L73 38Z\" fill=\"#f6c51c\"/><text x=\"118\" y=\"44\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#ffffff\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"196\" y=\"67\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.53,
+"a1": 9.93,
+"y0": 3.78,
+"y1": 4.75,
+"p": 0.1,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 97\"><rect width=\"440\" height=\"97\" fill=\"#c01f2e\"/><rect y=\"93\" width=\"440\" height=\"4\" fill=\"#8f1621\"/><text x=\"22\" y=\"66\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"66\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Presto</text><ellipse cx=\"393\" cy=\"52\" rx=\"28\" ry=\"25\" fill=\"#ffffff\"/><text x=\"392\" y=\"67\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"46\" fill=\"#c01f2e\" stroke=\"#c01f2e\" stroke-width=\"1.5\">P</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 6.65,
+"y0": 1.65,
+"y1": 1.95,
+"p": 1.12,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 30\"><text x=\"4\" y=\"22\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"29\" fill=\"#f0e6e6\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Presto</text></svg>"
+}
+]
+}

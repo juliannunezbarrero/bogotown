@@ -1,0 +1,71 @@
+{
+"ancho": 16.3,
+"fondo": 36.2,
+"pisos": 8,
+"marco": {
+"origen": [
+107.25,
+416.43
+],
+"derecha": [
+0.0102,
+0.99995
+],
+"fondo": [
+0.99995,
+-0.0102
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.76,
+"a1": 6.98,
+"y0": 5.05,
+"y1": 6.3,
+"p": 0.24,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 122 125\"><rect width=\"122\" height=\"125\" fill=\"#1c1d20\"/><text x=\"19\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#e9a92c\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">cité</text><text x=\"45\" y=\"97\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#e8e4da\" textLength=\"57\" lengthAdjust=\"spacing\">hotel</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.95,
+"a1": 2.45,
+"y0": 1.75,
+"y1": 5.05,
+"p": 16.0,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 330\"><rect width=\"150\" height=\"330\" fill=\"#2f3236\"/><text x=\"18\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#e9a92c\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">cité</text><text x=\"58\" y=\"94\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#e8e4da\" textLength=\"73\" lengthAdjust=\"spacing\">hotel</text><circle cx=\"75\" cy=\"164\" r=\"54\" fill=\"#ffffff\"/><circle cx=\"75\" cy=\"164\" r=\"51\" fill=\"#00704a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M59 144Q46 158 51 174T47 201\"/><path d=\"M52 143Q38 158 43 173T38 192\"/><path d=\"M91 144Q104 158 99 174T103 201\"/><path d=\"M98 143Q112 158 107 173T112 192\"/><path d=\"M36 178Q25 164 34 146M114 178Q125 164 116 146\"/><path d=\"M57 184Q48 196 55 208M93 184Q102 196 95 208\"/></g><path d=\"M58 146Q58 131 75 131Q92 131 92 146Q92 164 75 171Q58 164 58 146Z\" fill=\"#ffffff\"/><path d=\"M57 132L60 121L68 126L75 114L82 126L90 121L93 132Q75 124 57 132Z\" fill=\"#ffffff\"/><path d=\"M75 116L77 121L82 121L78 124L80 129L75 126L70 129L72 124L68 121L73 121Z\" fill=\"#00704a\"/><path d=\"M64 145Q68 142 72 145M78 145Q82 142 86 145M75 146V154L72 155M69 160Q75 164 81 160\" fill=\"none\" stroke=\"#00704a\" stroke-width=\"2\"/><path d=\"M62 170Q75 180 88 170L91 189Q86 202 75 214Q64 202 59 189Z\" fill=\"#ffffff\"/><path d=\"M64 188Q75 195 86 188M67 197Q75 202 83 197\" fill=\"none\" stroke=\"#00704a\" stroke-width=\"3\"/><text x=\"17\" y=\"284\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#d8323a\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">bingo</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.25,
+"a1": 8.35,
+"y0": 26.35,
+"y1": 28.15,
+"p": 15.96,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 180\"><text x=\"29\" y=\"164\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"190\" fill=\"#a87418\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">cité</text><text x=\"24\" y=\"160\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"190\" fill=\"#f0b030\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">cité</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 2.05,
+"y0": 1.95,
+"y1": 2.55,
+"p": 1.61,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 60\"><rect width=\"40\" height=\"60\" fill=\"#24262a\"/><text x=\"7\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#f0ae20\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">P</text><rect x=\"7\" y=\"41\" width=\"26\" height=\"16\" fill=\"#f0ae20\"/><path d=\"M10 46H30M10 50H30M10 54H24\" stroke=\"#24262a\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,48 @@
+{
+"ancho": 13.7,
+"fondo": 26.2,
+"pisos": 4,
+"marco": {
+"origen": [
+117.8,
+-757.8
+],
+"derecha": [
+0.00382,
+0.99999
+],
+"fondo": [
+0.99999,
+-0.00382
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 5.35,
+"y0": 1.98,
+"y1": 2.78,
+"p": 0.78,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 80\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f7f4ef\"><text x=\"3\" y=\"43\" font-size=\"50\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">H</text><text x=\"43\" y=\"40\" font-size=\"39\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">ORNITO</text><text x=\"201\" y=\"43\" font-size=\"48\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">S</text></g><text x=\"116\" y=\"71\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"29\" fill=\"#ee5a5c\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">Contigo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.55,
+"a1": 13.25,
+"y0": 3.12,
+"y1": 3.95,
+"p": -0.12,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 83\"><rect width=\"470\" height=\"83\" fill=\"#e4e4df\"/><text x=\"40\" y=\"22\" font-family=\"Arial\" font-style=\"italic\" font-weight=\"700\" font-size=\"17\" fill=\"#5c6b4c\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">En homenaje al amor</text><path d=\"M84 38C96 29 117 31 122 45C125 59 112 71 98 69C84 67 77 51 84 38Z\" fill=\"#8dac3a\"/><path d=\"M89 44C99 37 112 40 114 49C115 58 106 63 98 61C90 59 86 51 89 44Z\" fill=\"#e4e4df\"/><path d=\"M84 38C99 38 109 45 111 60C97 60 87 52 84 38Z\" fill=\"#55703a\"/><path d=\"M87 41Q101 46 109 58\" fill=\"none\" stroke=\"#c5d487\" stroke-width=\"1.5\"/><text x=\"130\" y=\"68\" font-family=\"Arial\" font-size=\"39\" fill=\"#55703a\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">Olivia</text><g fill=\"#a8323a\"><path d=\"M347 12L360 7V51H347Z\"/><path d=\"M363 9H379V25Q371 21 363 29Z\"/><path d=\"M363 51V37Q363 29 371 29Q379 29 379 37V51H374V38Q371 33 368 38V51Z\"/><path d=\"M382 7L394 12V51H382Z\"/></g><path d=\"M347 27L360 20M382 20L394 27\" stroke=\"#e4e4df\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"350\" y=\"57\" text-anchor=\"end\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"18\" fill=\"#a8323a\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\" transform=\"translate(-10 0)\">La</text><text x=\"308\" y=\"75\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"22\" fill=\"#a8323a\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Campiña</text></svg>"
+}
+]
+}

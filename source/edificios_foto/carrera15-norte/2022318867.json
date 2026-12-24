@@ -1,0 +1,76 @@
+{
+"ancho": 20.1,
+"fondo": 28.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-143.5,
+-2557.7
+],
+"derecha": [
+-0.40774,
+-0.9131
+],
+"fondo": [
+-0.9131,
+0.40774
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.3,
+"a1": 10.07,
+"y0": 4.72,
+"y1": 5.7,
+"p": -0.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 677 98\"><rect width=\"677\" height=\"98\" fill=\"#1159bd\"/><g fill=\"none\" stroke-linecap=\"round\"><circle cx=\"79\" cy=\"51\" r=\"14\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-dasharray=\"0 10.996\"/><circle cx=\"79\" cy=\"51\" r=\"22\" stroke=\"#e5384a\" stroke-width=\"7.5\" stroke-dasharray=\"0 17.279\"/><circle cx=\"79\" cy=\"51\" r=\"31\" stroke=\"#ffffff\" stroke-width=\"6.5\" stroke-dasharray=\"0 24.347\"/></g><text x=\"123\" y=\"66\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#ffffff\" textLength=\"292\" lengthAdjust=\"spacingAndGlyphs\">Banco Caja Social</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 12.5,
+"y0": 4.72,
+"y1": 5.7,
+"p": -0.05,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 98\"><rect width=\"210\" height=\"98\" fill=\"#1159bd\"/><rect y=\"78\" width=\"210\" height=\"20\" fill=\"#c9202a\"/><g fill=\"none\" stroke-linecap=\"round\"><circle cx=\"30\" cy=\"41\" r=\"9\" stroke=\"#ffffff\" stroke-width=\"3.4\" stroke-dasharray=\"0 7.069\"/><circle cx=\"30\" cy=\"41\" r=\"14.5\" stroke=\"#e5384a\" stroke-width=\"5\" stroke-dasharray=\"0 11.388\"/><circle cx=\"30\" cy=\"41\" r=\"20.5\" stroke=\"#ffffff\" stroke-width=\"4.4\" stroke-dasharray=\"0 16.101\"/></g><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"57\" y=\"39\" font-size=\"20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Banco</text><text x=\"57\" y=\"60\" font-size=\"20\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Caja Social</text><text x=\"55\" y=\"92\" font-size=\"12\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Cajeros Automáticos</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.6,
+"a1": 16.45,
+"y0": 1.82,
+"y1": 4.22,
+"p": -0.15,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 240\"><rect width=\"185\" height=\"240\" fill=\"#cf2a2c\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M101 57L117 8M112 59L150 20\" stroke-width=\"6\"/><path d=\"M30 82C28 62 48 52 62 62C74 46 98 50 103 64C120 52 148 60 150 82\" stroke-width=\"6\"/><path d=\"M42 82C42 68 58 66 64 80M58 70C72 58 90 64 90 82M78 80C82 66 104 64 110 80M100 70C116 60 136 66 138 82\" stroke-width=\"4.5\"/><path d=\"M17 86H164L157 113H24Z\" stroke-width=\"7\"/><path d=\"M29 116L42 177H139L152 116\" stroke-width=\"7\"/></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" fill=\"#ffffff\"><text x=\"46\" y=\"166\" font-size=\"47\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">KON</text><text x=\"20\" y=\"230\" font-size=\"62\" stroke=\"#cf2a2c\" stroke-width=\"8\" stroke-linejoin=\"round\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">FOOD</text><text x=\"20\" y=\"230\" font-size=\"62\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">FOOD</text></g></svg>"
+},
+{
+"y0": 3.31,
+"y1": 4.09,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 80\"><rect width=\"280\" height=\"80\" fill=\"#d3222a\"/><text x=\"16\" y=\"54\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"38\" fill=\"#ffffff\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">LA BRASA ROJA</text></svg>",
+"perfil": [
+[
+17.4027,
+0.0707
+],
+[
+19.7289,
+2.2244
+]
+]
+}
+]
+}

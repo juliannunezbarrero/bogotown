@@ -1,0 +1,57 @@
+{
+"ancho": 12.0,
+"fondo": 27.1,
+"pisos": 5,
+"marco": {
+"origen": [
+-1787.2,
+-1367.8
+],
+"derecha": [
+-0.30823,
+-0.95131
+],
+"fondo": [
+-0.95131,
+0.30823
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 5.5,
+"y0": 0.92,
+"y1": 1.22,
+"p": -0.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 30\"><rect width=\"100\" height=\"30\" fill=\"#4a3a33\"/><rect x=\"0.6\" y=\"0.6\" width=\"98.8\" height=\"28.8\" fill=\"none\" stroke=\"#33271f\" stroke-width=\"1.2\"/><text x=\"10\" y=\"20.5\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"18\" fill=\"#e8e4da\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">el jardín</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 2.95,
+"y0": 1.35,
+"y1": 1.68,
+"p": 1.46,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 33\"><rect width=\"60\" height=\"33\" fill=\"#f0eeea\"/><rect x=\"1\" y=\"1\" width=\"58\" height=\"31\" fill=\"none\" stroke=\"#b03030\" stroke-width=\"1\"/><rect x=\"3\" y=\"3\" width=\"54\" height=\"6\" fill=\"#c23a3a\"/><text x=\"7\" y=\"18\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"9\" fill=\"#2b2b3a\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><rect x=\"6\" y=\"21\" width=\"48\" height=\"4\" fill=\"#b03030\"/><rect x=\"12\" y=\"27\" width=\"36\" height=\"2\" fill=\"#55555f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 11.0,
+"y0": 1.55,
+"y1": 1.88,
+"p": 1.46,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 33\"><rect width=\"60\" height=\"33\" fill=\"#f0eeea\"/><rect x=\"1\" y=\"1\" width=\"58\" height=\"31\" fill=\"none\" stroke=\"#b03030\" stroke-width=\"1\"/><rect x=\"3\" y=\"3\" width=\"54\" height=\"6\" fill=\"#c23a3a\"/><text x=\"7\" y=\"18\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"9\" fill=\"#2b2b3a\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><rect x=\"6\" y=\"21\" width=\"48\" height=\"4\" fill=\"#b03030\"/><rect x=\"12\" y=\"27\" width=\"36\" height=\"2\" fill=\"#55555f\"/></svg>"
+}
+]
+}

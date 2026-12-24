@@ -1,0 +1,60 @@
+{
+"ancho": 12.0,
+"fondo": 15.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1747.0,
+-1317.7
+],
+"derecha": [
+0.30909,
+0.95103
+],
+"fondo": [
+0.95103,
+-0.30909
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.63,
+"a1": 7.43,
+"y0": 4.92,
+"y1": 5.5,
+"p": 1.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 58\"><rect width=\"80\" height=\"58\" fill=\"#e4dfdb\"/><rect x=\"1.5\" y=\"1.5\" width=\"77\" height=\"28\" fill=\"#dccbc8\"/><text x=\"40\" y=\"25\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"25\" fill=\"#cf3350\" text-anchor=\"middle\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><rect x=\"1.5\" y=\"30.5\" width=\"77\" height=\"26\" fill=\"#ebe9e5\"/><text x=\"40\" y=\"51\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#1c1c1c\" text-anchor=\"middle\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">3114703165</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.67,
+"a1": 6.98,
+"y0": 2.12,
+"y1": 2.54,
+"p": -0.72,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 31 42\"><rect width=\"31\" height=\"42\" fill=\"#1d1a18\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"4\" fill=\"#e8d9a8\" text-anchor=\"middle\"><text x=\"15.5\" y=\"4.6\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">RESPETE MI</text><text x=\"15.5\" y=\"8.6\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"15.5\" y=\"36.6\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">Y YO RESPETO</text><text x=\"15.5\" y=\"40.6\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">SU CARRO</text></g><rect x=\"2\" y=\"10\" width=\"27\" height=\"22.5\" fill=\"#e6d3a4\"/><text x=\"15.7\" y=\"27.6\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"18\" fill=\"#1d1a18\" text-anchor=\"middle\" textLength=\"12\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"15.5\" cy=\"21.2\" r=\"9.2\" fill=\"none\" stroke=\"#c8442f\" stroke-width=\"2\"/><path d=\"M9 14.7L22 27.7\" stroke=\"#c8442f\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.34,
+"a1": 7.68,
+"y0": 2.65,
+"y1": 2.79,
+"p": -0.88,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 14\"><rect width=\"34\" height=\"14\" fill=\"#3f5650\"/><rect x=\"0.7\" y=\"0.7\" width=\"32.6\" height=\"12.6\" fill=\"none\" stroke=\"#71857e\" stroke-width=\"0.5\"/><text x=\"17\" y=\"10.6\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#e8e8e0\" text-anchor=\"middle\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\">106 - 14</text></svg>"
+}
+]
+}

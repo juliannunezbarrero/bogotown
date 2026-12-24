@@ -1,0 +1,49 @@
+{
+"ancho": 30.8,
+"fondo": 27.9,
+"pisos": 13,
+"marco": {
+"origen": [
+1048.51,
+1352.1
+],
+"derecha": [
+0.09054,
+-0.99589
+],
+"fondo": [
+-0.99589,
+-0.09054
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 22.7,
+"a1": 23.6,
+"y0": 4.75,
+"y1": 5.35,
+"p": 0.26,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 60\"><rect width=\"90\" height=\"60\" fill=\"#f2f0ec\"/><rect x=\"2\" y=\"2\" width=\"86\" height=\"56\" fill=\"none\" stroke=\"#b3352c\" stroke-width=\"1.5\"/><text x=\"45\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#b3352c\" text-anchor=\"middle\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">SE</text><text x=\"45\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#b3352c\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text></svg>"
+},
+{
+"y0": 4.8,
+"y1": 5.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 55\"><rect width=\"80\" height=\"55\" fill=\"#e6e3dc\"/><rect x=\"2\" y=\"2\" width=\"76\" height=\"51\" fill=\"none\" stroke=\"#a33a32\" stroke-width=\"1.5\"/><text x=\"40\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#a33a32\" text-anchor=\"middle\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">SE</text><text x=\"40\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"23\" fill=\"#a33a32\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text></svg>",
+"perfil": [
+[
+28.3,
+2.585
+],
+[
+29.08,
+2.585
+]
+]
+}
+]
+}

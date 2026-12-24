@@ -1,0 +1,33 @@
+{
+"ancho": 4.5,
+"fondo": 56.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-8220.0,
+2718.0
+],
+"derecha": [
+0.997,
+0.07737
+],
+"fondo": [
+0.07737,
+-0.997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.68,
+"a1": 3.92,
+"y0": 2.23,
+"y1": 2.69,
+"p": -0.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 46\"><rect width=\"124\" height=\"46\" fill=\"#246a8c\"/><rect x=\"1\" y=\"1\" width=\"122\" height=\"44\" fill=\"none\" stroke=\"#5d9db8\" stroke-width=\"0.8\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-linecap=\"round\"><path d=\"M14 31.5 A11.5 11.5 0 1 1 20 32.3\" stroke-width=\"2.6\"/><path d=\"M14 31.5 V21 A5.2 5.2 0 1 1 19.2 26.2\" stroke-width=\"3\"/></g><text x=\"7\" y=\"41\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#ffffff\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">parking</text><text x=\"38\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11.5\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"38\" y=\"34\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"14.5\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text><rect x=\"38\" y=\"38\" width=\"80\" height=\"3\" fill=\"#7cc04b\"/></svg>"
+}
+]
+}

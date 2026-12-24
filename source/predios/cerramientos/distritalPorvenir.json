@@ -1,0 +1,100 @@
+{
+ "predio": "Universidad Distrital, sede Bosa Porvenir",
+ "fuente": "Lindero: OpenStreetMap, vías 371993029 y 372047555 (ODbL). Teja metálica ondulada gris con seto encima: fotos de calle de enero de 2025, Calle 52 Sur. Supuesto: el mismo cierre hacia el parque.",
+ "dentro": [
+  -11096.6,
+  10712.2
+ ],
+ "tramos": [
+  {
+   "nombre": "Bloques 1 y 2",
+   "tipo": "lamina-obra",
+   "alto": 2.6,
+   "color": "#5b636a",
+   "colorPoste": "#6d757b",
+   "cerrado": true,
+   "puntos": [
+    [
+     -11148.9,
+     10734.1
+    ],
+    [
+     -11088.4,
+     10650.9
+    ],
+    [
+     -11019.8,
+     10700.0
+    ],
+    [
+     -11080.6,
+     10783.8
+    ]
+   ],
+   "dentro": [
+    -11096.6,
+    10712.2
+   ],
+   "seto": {
+    "alto": 3.1,
+    "fondo": 0.8
+   }
+  },
+  {
+   "nombre": "Bloque 3",
+   "tipo": "lamina-obra",
+   "alto": 2.6,
+   "color": "#5b636a",
+   "colorPoste": "#6d757b",
+   "cerrado": true,
+   "puntos": [
+    [
+     -11185.0,
+     10707.3
+    ],
+    [
+     -11124.7,
+     10624.3
+    ],
+    [
+     -11195.5,
+     10572.1
+    ],
+    [
+     -11211.0,
+     10577.4
+    ],
+    [
+     -11263.8,
+     10650.0
+    ]
+   ],
+   "dentro": [
+    -11174.2,
+    10655.7
+   ],
+   "seto": {
+    "alto": 3.1,
+    "fondo": 0.8
+   }
+  }
+ ],
+ "porterias": [
+  {
+   "x": -11062.7,
+   "z": 10669.0,
+   "ancho": 4,
+   "tipo": "porton",
+   "relleno": "lamina",
+   "nombre": "Entrada de la Calle 52 Sur"
+  },
+  {
+   "x": -11147.7,
+   "z": 10607.3,
+   "ancho": 4,
+   "tipo": "porton",
+   "relleno": "lamina",
+   "nombre": "Entrada del bloque 3"
+  }
+ ]
+}

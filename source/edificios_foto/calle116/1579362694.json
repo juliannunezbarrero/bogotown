@@ -1,0 +1,65 @@
+{
+"ancho": 10.0,
+"fondo": 24.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-887.4,
+-2246.19
+],
+"derecha": [
+0.95314,
+-0.30252
+],
+"fondo": [
+-0.30252,
+-0.95314
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 9.95,
+"y0": 4.9,
+"y1": 9.45,
+"p": -0.42,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 985 455\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#c9c5cb\"/><stop offset=\".05\" stop-color=\"#6b626c\"/><stop offset=\".16\" stop-color=\"#41363f\"/><stop offset=\".3\" stop-color=\"#51474f\"/><stop offset=\".32\" stop-color=\"#a59fa6\"/><stop offset=\".335\" stop-color=\"#62575f\"/><stop offset=\".355\" stop-color=\"#8d868e\"/><stop offset=\".37\" stop-color=\"#f1eff2\"/><stop offset=\".385\" stop-color=\"#d5d1d6\"/><stop offset=\".4\" stop-color=\"#4a3f48\"/><stop offset=\".6\" stop-color=\"#3b3139\"/><stop offset=\"1\" stop-color=\"#352c34\"/></linearGradient></defs><rect width=\"985\" height=\"455\" fill=\"url(#b)\"/><path d=\"M868 0Q862 60 900 100Q925 150 950 215L985 240V0Z\" fill=\"#8c7470\"/><path d=\"M925 0Q915 70 950 120L985 150V0Z\" fill=\"#b39a92\"/><path d=\"M862 25Q865 72 905 70Q945 66 942 20\" fill=\"none\" stroke=\"#4a3d42\" stroke-width=\"4\"/><path d=\"M125 145H172V305Q148 306 125 310Z\" fill=\"#b9504f\"/><path d=\"M218 145H265V310Q242 306 218 305Z\" fill=\"#b9504f\"/><path d=\"M125 145H172L265 310Q242 306 218 305Z\" fill=\"#e27470\"/><g fill=\"#d6d0d3\" font-family=\"Arial Narrow,Arial\" font-weight=\"bold\" font-size=\"33\" lengthAdjust=\"spacingAndGlyphs\"><text x=\"465\" y=\"53\" textLength=\"155\">ROBERT DENIRO</text><text x=\"465\" y=\"92\" textLength=\"160\">JESSE PLEMONS</text><text x=\"465\" y=\"131\" textLength=\"140\">LIZZY CAPLAN</text><text x=\"465\" y=\"170\" textLength=\"170\">CONNIE BRITTON</text><text x=\"465\" y=\"209\" textLength=\"120\">JOAN ALLEN</text><text x=\"465\" y=\"248\" textLength=\"185\">MATTHEW MODINE</text><text x=\"465\" y=\"287\" textLength=\"175\">ANGELA BASSETT</text></g><text x=\"595\" y=\"371\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#f0edef\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">SOLO EN</text><text x=\"772\" y=\"382\" font-family=\"Impact\" font-size=\"70\" fill=\"#e0504c\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">NETFLIX</text><text x=\"820\" y=\"430\" font-family=\"Arial\" font-size=\"36\" fill=\"#d6d0d3\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">PLA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 2.1,
+"y0": 3.4,
+"y1": 3.74,
+"p": -0.96,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 34\"><rect width=\"140\" height=\"34\" fill=\"#1d1e21\"/><text x=\"8\" y=\"25\" font-family=\"Brush Script MT,cursive\" font-style=\"italic\" font-size=\"32\" fill=\"#c8ad72\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">La Chula</text><path d=\"M6 28Q20 23 36 29\" fill=\"none\" stroke=\"#c8ad72\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 9.9,
+"y0": 2.45,
+"y1": 3.25,
+"p": 0.03,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 80\"><g font-family=\"Georgia,serif\" font-weight=\"bold\" lengthAdjust=\"spacingAndGlyphs\"><g fill=\"#6e4a14\"><text x=\"7\" y=\"66\" font-size=\"76\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"83\" y=\"66\" font-size=\"76\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Ca</text></g><g fill=\"#dba83e\" stroke=\"#f0cc70\" stroke-width=\"1\"><text x=\"4\" y=\"63\" font-size=\"76\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"80\" y=\"63\" font-size=\"76\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Ca</text></g></g><path d=\"M6 72Q40 64 76 72\" fill=\"none\" stroke=\"#dba83e\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

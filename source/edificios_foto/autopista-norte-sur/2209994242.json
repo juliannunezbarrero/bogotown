@@ -1,0 +1,58 @@
+{
+"ancho": 16.0,
+"fondo": 4.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-5110.6,
+-13526.1
+],
+"derecha": [
+-0.52549,
+-0.8508
+],
+"fondo": [
+-0.8508,
+0.52549
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.5,
+"y0": 3.1,
+"y1": 3.8,
+"p": 0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 70\"><rect width=\"315\" height=\"70\" fill=\"#e4e5e4\"/><text x=\"12\" y=\"51\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"47\" fill=\"#24557f\" textLength=\"291\" lengthAdjust=\"spacingAndGlyphs\">Autos Market</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.42,
+"a1": 8.06,
+"y0": 3.6,
+"y1": 5.95,
+"p": 0.08,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 164 235\"><rect width=\"164\" height=\"235\" fill=\"#a3202b\"/><path d=\"M62 12L76 8L73 20L82 27L69 28L63 39L59 27L48 23L59 20Z\" fill=\"#ffffff\"/><text x=\"86\" y=\"25\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">EVENTOS</text><rect x=\"86\" y=\"31\" width=\"50\" height=\"3\" fill=\"#e9c9cb\"/><rect x=\"5\" y=\"46\" width=\"154\" height=\"160\" fill=\"#26354f\"/><path d=\"M5 46H159V76L128 64L98 78L66 62L36 78L5 66Z\" fill=\"#54647c\"/><path d=\"M5 206V166L30 156L52 168L82 154L112 168L136 156L159 168V206Z\" fill=\"#172236\"/><text x=\"13\" y=\"145\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#e6eef5\" stroke=\"#3f6fa8\" stroke-width=\"4\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">GOA</text><rect x=\"24\" y=\"174\" width=\"116\" height=\"6\" fill=\"#c9d5e2\"/><rect x=\"40\" y=\"187\" width=\"84\" height=\"4\" fill=\"#8fa3ba\"/><rect x=\"40\" y=\"217\" width=\"84\" height=\"6\" fill=\"#f3dfe0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 13.5,
+"y0": 3.7,
+"y1": 6.1,
+"p": 0.08,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 240\"><rect width=\"440\" height=\"240\" fill=\"#d6d1d0\"/><path d=\"M0 0H440V70L300 40L140 52L0 90Z\" fill=\"#dedad9\"/><path d=\"M72 38C92 86 136 116 188 112C216 110 234 94 246 72C258 100 288 112 322 98C350 86 368 62 378 36C384 84 358 126 314 136C284 143 260 136 244 122C222 144 186 150 150 138C106 124 78 88 72 38Z\" fill=\"#8f7567\"/><path d=\"M84 62C108 100 146 122 190 120C216 118 234 108 246 92C262 112 290 118 320 106C296 124 266 122 246 108C224 130 186 136 152 126C118 116 96 92 84 62Z\" fill=\"#b59c8e\"/><text x=\"110\" y=\"196\" font-family=\"Arial, sans-serif\" font-size=\"34\" fill=\"#7b6d68\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">EXPOSICION</text><rect x=\"150\" y=\"211\" width=\"140\" height=\"5\" fill=\"#a3958f\"/></svg>"
+}
+]
+}

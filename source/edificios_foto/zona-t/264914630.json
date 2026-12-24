@@ -1,0 +1,57 @@
+{
+"ancho": 10.0,
+"fondo": 15.0,
+"pisos": 2,
+"marco": {
+"origen": [
+282.96,
+1346.86
+],
+"derecha": [
+0.08421,
+-0.99645
+],
+"fondo": [
+-0.99645,
+-0.08421
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 6.3,
+"y0": 4.7,
+"y1": 5.42,
+"p": -0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 72\"><rect width=\"240\" height=\"72\" fill=\"#e8e5dc\"/><g><rect x=\"4\" y=\"5\" width=\"16\" height=\"7\" fill=\"#cdbb9c\"/><rect x=\"52\" y=\"3\" width=\"12\" height=\"8\" fill=\"#b9b5aa\"/><rect x=\"98\" y=\"6\" width=\"18\" height=\"6\" fill=\"#d8c8aa\"/><rect x=\"150\" y=\"3\" width=\"10\" height=\"9\" fill=\"#a98f70\"/><rect x=\"204\" y=\"6\" width=\"17\" height=\"7\" fill=\"#c9c4b8\"/><rect x=\"8\" y=\"60\" width=\"13\" height=\"8\" fill=\"#b9b5aa\"/><rect x=\"74\" y=\"62\" width=\"18\" height=\"6\" fill=\"#cdbb9c\"/><rect x=\"128\" y=\"61\" width=\"11\" height=\"8\" fill=\"#c9c4b8\"/><rect x=\"184\" y=\"62\" width=\"16\" height=\"6\" fill=\"#a98f70\"/><rect x=\"222\" y=\"58\" width=\"12\" height=\"9\" fill=\"#d8c8aa\"/></g><path d=\"M50 17C39 9 14 22 12 42C11 59 32 61 51 48\" fill=\"none\" stroke=\"#202024\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"50\" y=\"50\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"50\" fill=\"#202024\" stroke=\"#202024\" stroke-width=\"0.8\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">arvajal</text><path d=\"M62 60C108 53 164 53 226 57C170 57 112 58 62 60Z\" fill=\"#202024\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 2.62,
+"y0": 2.3,
+"y1": 2.72,
+"p": 0.42,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 42\"><rect width=\"200\" height=\"42\" fill=\"#24282b\"/><text x=\"100\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"#e6e3da\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">TRAJES DE NOVIO</text><text x=\"100\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"14\" fill=\"#e6e3da\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">SMOKING - SASTRES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.85,
+"a1": 5.0,
+"y0": 2.12,
+"y1": 2.72,
+"p": 0.41,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 60\"><rect width=\"115\" height=\"60\" fill=\"#e2e2df\"/><rect width=\"115\" height=\"42\" fill=\"#24282b\"/><text x=\"57.5\" y=\"18\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#e6e3da\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">CARVAJAL</text><text x=\"57.5\" y=\"36\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#e6e3da\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">SASTRERÍA</text></svg>"
+}
+]
+}

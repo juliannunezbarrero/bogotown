@@ -1,0 +1,33 @@
+{
+ "nombre":"Suzuki Vitara (LY, 2015-2018)",
+ "archivo":"vitara/6c2f647e8874401abfee51dbe6a0bee9.glb",
+ "autor":"TuMankito77",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/6c2f647e8874401abfee51dbe6a0bee9",
+ "frente":"-Y",
+ "largo":4.175,
+ "placas":[[0.5,-1],[0.95,1]],
+ "conductor":[0,0,0],
+ "familia":1,
+ "estilo":"crossover",
+ "piezas":[
+  ["\\|CarWheel$","rin",{"tris":2500,"lejos":0}],
+  ["\\|emblema$","moldura",{"color":"c9cbcc","reducir":1,"lejos":0}],
+  ["\\|CarExtirior_pintura$","chapa",{"tris":2150,"trisLejos":230}],
+  ["\\|CarExtirior_pinturatras$","chapa",{"tris":1650,"trisLejos":130}],
+  ["\\|CarExtirior_manija$","chapa",{"tris":200,"lejos":0}],
+  ["\\|CarExtirior_catadioptrico$","faro",{"luz":1,"color":"a00c10","lejos":0}],
+  ["\\|CarExtirior_espejo$","luna",{"color":"637786","uv":3.5,"lejos":0}],
+  ["\\|CarExtirior_banera$","moldura",{"tris":400,"trisLejos":60}],
+  ["\\|CarExtirior$","moldura",{"tris":2600,"trisLejos":300}],
+  ["\\|CarGlass_vidrio$","luna",{"color":"273946","tris":700,"trisLejos":90}],
+  ["\\|CarGlass_tapa$","omitir",{}],
+  ["\\|CarGlass_stop$","faro",{"luz":1,"color":"c8141a","tris":400,"lejos":0}],
+  ["\\|CarGlass_direccional$","faro",{"luz":2,"color":"f07a10","tris":120,"lejos":0}],
+  ["\\|CarGlass_reversa$","faro",{"luz":3,"color":"e6e6e6","tris":80,"lejos":0}],
+  ["\\|CarGlass_faro$","faro",{"luz":0,"tris":150,"lejos":0}],
+  ["\\|CarGlass.001_faro$","faro",{"luz":0,"tris":450,"trisLejos":60}],
+  ["\\|CarGlass.001_calavera$","omitir",{}],
+  ["\\|CarInterior$","moldura",{"tris":1750,"lejos":0}]
+ ]
+}

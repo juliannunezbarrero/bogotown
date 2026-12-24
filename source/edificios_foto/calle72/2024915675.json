@@ -1,0 +1,68 @@
+{
+"ancho": 22.7,
+"fondo": 16.4,
+"pisos": 6,
+"marco": {
+"origen": [
+269.5,
+2276.3
+],
+"derecha": [
+-0.99414,
+-0.10806
+],
+"fondo": [
+-0.10806,
+0.99414
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 4.7,
+"y0": 2.5,
+"y1": 2.88,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 38\"><rect width=\"160\" height=\"38\" fill=\"#c3272f\"/><path d=\"M108 0H160V38H102Z\" fill=\"#2450a8\"/><path d=\"M105 0H109L103 38H99Z\" fill=\"#ffffff\"/><text x=\"52\" y=\"17\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">PAGA</text><text x=\"52\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"16\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><circle cx=\"118\" cy=\"19\" r=\"5\" fill=\"#ffffff\"/><path d=\"M127 15H152V19H127ZM127 21H146V24H127Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.9,
+"y0": 2.8,
+"y1": 3.55,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 75\"><rect width=\"270\" height=\"75\" fill=\"#eeeeea\"/><path d=\"M0 0H22L46 30L26 75H0Z\" fill=\"#1d1d1f\"/><path d=\"M270 0H248L224 30L244 75H270Z\" fill=\"#1d1d1f\"/><path d=\"M0 8L24 38L0 68Z\" fill=\"#eeeeea\"/><path d=\"M270 8L246 38L270 68Z\" fill=\"#eeeeea\"/><path d=\"M22 1H248M26 74H244\" stroke=\"#1d1d1f\" stroke-width=\"2\"/><text x=\"135\" y=\"52\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"48\" fill=\"#1d1d1f\" text-anchor=\"middle\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Es tu sitio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 17.5,
+"y0": 2.4,
+"y1": 2.78,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 38\"><rect width=\"500\" height=\"38\" fill=\"#23719f\"/><rect y=\"33\" width=\"500\" height=\"5\" fill=\"#195a82\"/><rect x=\"270\" y=\"7\" width=\"88\" height=\"22\" rx=\"5\" fill=\"#ffffff\"/><rect x=\"273\" y=\"10\" width=\"64\" height=\"16\" rx=\"3\" fill=\"#24428f\"/><path d=\"M280 16H330V20H280Z\" fill=\"#ffffff\"/><path d=\"M344 11H350V15H354V21H350V25H344V21H340V15H344Z\" fill=\"#d2322f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.25,
+"a1": 22.2,
+"y0": 2.55,
+"y1": 3.3,
+"p": 1.32,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 75\"><rect width=\"295\" height=\"75\" fill=\"#e9e6e0\"/><path d=\"M28 7L46 25L36 35L18 17Z\" fill=\"#efb82e\"/><path d=\"M16 20L34 37L24 47L8 31Z\" fill=\"#243a7a\"/><path d=\"M37 37L47 27L51 45L31 57L26 49Z\" fill=\"#c3272f\"/><text x=\"170\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#b5302f\" text-anchor=\"middle\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"171\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#243a7a\" text-anchor=\"middle\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIA FARMA</text><text x=\"171\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#b5302f\" text-anchor=\"middle\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">OFRECEMOS MÁS POR SU SALUD</text><path d=\"M38 60H295V75H26Z\" fill=\"#243a7a\"/><text x=\"165\" y=\"71\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Domicilios sin recargo</text></svg>"
+}
+]
+}

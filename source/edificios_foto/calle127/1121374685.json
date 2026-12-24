@@ -1,0 +1,45 @@
+{
+"ancho": 13.1,
+"fondo": 18.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3967.4,
+-2126.1
+],
+"derecha": [
+0.80907,
+-0.58772
+],
+"fondo": [
+-0.58772,
+-0.80907
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 10.4,
+"y0": 5.5,
+"y1": 6.6,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 110\"><rect width=\"460\" height=\"110\" fill=\"#40363a\"/><g fill=\"none\" stroke=\"#e6e4e0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M12 16 Q53 4 94 16 Q96 48 85 70 Q75 90 53 102 Q31 90 21 70 Q10 48 12 16 Z\" stroke-width=\"4\"/><path d=\"M22 24 Q53 15 84 24\" stroke-width=\"4\" stroke-dasharray=\"5 4\" stroke-linecap=\"butt\"/></g><path d=\"M30 40 Q42 29 60 31 L74 36 L72 41 L83 47 L82 55 L75 58 L64 56 L70 63 L77 63 L74 71 L64 73 L58 68 L60 80 L53 92 L48 82 L43 84 L42 75 L34 75 L36 66 L26 63 L32 57 L22 50 L31 48 Z\" fill=\"#e6e4e0\"/><g fill=\"none\" stroke=\"#40363a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 43 Q46 36 57 38\"/><path d=\"M33 53 Q42 45 51 46\"/><path d=\"M39 62 Q43 54 50 54\"/><path d=\"M43 71 Q46 65 51 62\"/><path d=\"M51 79 Q49 71 53 66\"/><path d=\"M60 43 L69 46 L62 48 Z\"/></g><text x=\"130\" y=\"71\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"44\" fill=\"#e6e4e0\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">PEUGEOT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.6,
+"a1": 12.9,
+"y0": 5.6,
+"y1": 6.48,
+"p": -0.01,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 88\"><rect width=\"130\" height=\"88\" fill=\"#40363a\"/><g transform=\"translate(7 0) skewX(-6)\" fill=\"#e6e4e0\" fill-rule=\"evenodd\"><path d=\"M8 8 H36 V19 H20 V38 H34 V49 H20 V80 H8 Z\"/><path d=\"M41 8 H53 V80 H41 Z\"/><path d=\"M66 8 H79 L89 80 H77 L75.5 66 H68.5 L67 80 H56 Z M72 27 L69.5 55 H74.5 Z\"/><path d=\"M83 8 H117 V19 H106 V80 H94 V19 H83 Z\"/></g></svg>"
+}
+]
+}

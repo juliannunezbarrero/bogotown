@@ -1,0 +1,44 @@
+{
+"ancho": 12.9,
+"fondo": 25.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-1512.8,
+-2347.3
+],
+"derecha": [
+-0.30419,
+-0.95261
+],
+"fondo": [
+-0.95261,
+0.30419
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 12.85,
+"y0": 5.4,
+"y1": 7.2,
+"p": 0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 180\"><rect width=\"1280\" height=\"180\" fill=\"#3a3b3d\"/><g fill=\"#dcdcd9\"><path d=\"M50 158L148 36Q160 22 178 22H198Q212 22 219 34L290 158H240L184 64L108 158Z\"/><path d=\"M128 158L152 128H222L240 158Z\"/></g><g fill=\"none\" stroke=\"#dcdcd9\" stroke-width=\"38\" stroke-linejoin=\"round\"><path d=\"M299 22V104Q299 139 334 139H386Q421 139 421 104V22\"/><path d=\"M450 41H594M522 41V158\"/><rect x=\"619\" y=\"41\" width=\"142\" height=\"98\" rx=\"36\"/><path d=\"M948 41H838Q813 41 813 65Q813 90 838 90H905Q930 90 930 115Q930 139 905 139H796\"/><path d=\"M1084 41H987V139H1084M987 90H1076\" stroke-linejoin=\"miter\"/><path d=\"M1121 22V139H1166M1193 22V139H1238\" stroke-linejoin=\"miter\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.47,
+"a1": 8.2,
+"y0": 3.34,
+"y1": 5.18,
+"p": 0.1,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 473 184\"><rect width=\"473\" height=\"184\" fill=\"#1b1c1e\"/><g fill=\"#f2f2ee\" font-family=\"Impact, Arial Narrow, sans-serif\" text-anchor=\"middle\"><text x=\"236\" y=\"82\" font-size=\"80\" textLength=\"453\" lengthAdjust=\"spacingAndGlyphs\">COMPRAMOS SU VEHICULO</text><text x=\"236\" y=\"170\" font-size=\"88\" textLength=\"445\" lengthAdjust=\"spacingAndGlyphs\">PAGO INMEDIATO</text></g></svg>"
+}
+]
+}

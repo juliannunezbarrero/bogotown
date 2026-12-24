@@ -1,0 +1,44 @@
+{
+"ancho": 12.9,
+"fondo": 19.8,
+"pisos": 2,
+"marco": {
+"origen": [
+892.6,
+-2832.8
+],
+"derecha": [
+-0.0306,
+-0.99953
+],
+"fondo": [
+-0.99953,
+0.0306
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 8.95,
+"y0": 3.62,
+"y1": 5.14,
+"p": -0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 495 152\"><rect width=\"495\" height=\"152\" fill=\"#d3d2d6\"/><rect x=\"1.5\" y=\"1.5\" width=\"492\" height=\"149\" fill=\"none\" stroke=\"#b9b8be\" stroke-width=\"3\"/><path d=\"M51 18H134V118H103C106 104 107 92 104 82C112 80 119 72 121 62C124 52 121 41 112 37C104 31 92 31 84 36C76 40 72 46 65 49C59 52 54 57 51 64Z\" fill=\"#3d2470\"/><path d=\"M108 40C117 45 120 56 115 67C111 74 107 76 105 78C109 67 105 52 108 40Z\" fill=\"#d3d2d6\"/><path d=\"M57 118C55 105 56 93 63 84C58 82 56 77 59 73C63 69 66 65 69 61L72 48L80 57H88L96 47L98 64C99 73 96 79 95 86C96 98 101 107 101 118Z\" fill=\"#2f8a3a\"/><text x=\"152\" y=\"78\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"82\" fill=\"#3d2470\" stroke=\"#3d2470\" stroke-width=\"2\" textLength=\"303\" lengthAdjust=\"spacingAndGlyphs\">KANICAT</text><rect x=\"152\" y=\"87\" width=\"308\" height=\"5\" fill=\"#2f7d36\"/><text x=\"152\" y=\"124\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\" fill=\"#2f7d36\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">CLINICA - VETERINARIA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.9,
+"a1": 5.3,
+"y0": 0.5,
+"y1": 7.1,
+"p": 13.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 660\"><g fill=\"none\" stroke=\"#e6e4ee\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 22C38 8 18 16 10 38C6 62 18 88 32 108C46 98 54 70 58 22C88 8 124 8 152 20C160 54 172 78 190 88C202 70 202 42 190 26C180 12 164 12 152 20\"/><path d=\"M46 92C48 116 56 136 72 146C94 158 122 152 138 134C148 122 154 104 158 72\"/><path d=\"M58 142C50 190 34 230 22 268C14 292 10 312 10 334\"/><path d=\"M146 126C152 180 172 230 178 290C184 350 182 400 164 442C146 480 148 512 172 540C194 566 212 588 222 610C232 638 214 652 184 650C160 650 142 640 128 624\"/><path d=\"M222 610C236 580 232 540 222 510\"/></g></svg>"
+}
+]
+}

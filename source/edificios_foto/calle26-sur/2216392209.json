@@ -1,0 +1,141 @@
+{
+"ancho": 64.1,
+"fondo": 25.4,
+"pisos": 18,
+"marco": {
+"origen": [
+-1415.7,
+6120.7
+],
+"derecha": [
+-0.99383,
+0.11095
+],
+"fondo": [
+0.11095,
+0.99383
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 43.1,
+"a1": 46.7,
+"y0": 2.55,
+"y1": 3.15,
+"p": 2.26,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 60\"><rect width=\"360\" height=\"60\" fill=\"#a83a72\"/><circle cx=\"25\" cy=\"30\" r=\"19\" fill=\"#d98bb0\"/><circle cx=\"25\" cy=\"30\" r=\"15\" fill=\"#8a2459\"/><path d=\"M14 23h4l3 12h11l3-9H19\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"22\" cy=\"39\" r=\"2\" fill=\"#fff\"/><circle cx=\"31\" cy=\"39\" r=\"2\" fill=\"#fff\"/><text x=\"95\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#f3d5e3\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO</text><text x=\"52\" y=\"40\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"29\" fill=\"#f2dc5a\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">FOOD MARKET</text><text x=\"60\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#fff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO 24 HORAS</text><path d=\"M268 0h92v60h-102z\" fill=\"#b94c85\"/><text x=\"275\" y=\"39\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0a5cb\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">POSTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 39.55,
+"a1": 42.35,
+"y0": 2.55,
+"y1": 3.15,
+"p": 2.26,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 60\"><rect width=\"280\" height=\"60\" fill=\"#1d3f86\"/><path d=\"M0 40Q45 44 90 60H0z\" fill=\"#c22f3c\"/><path d=\"M0 37Q50 41 98 60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M280 40Q250 44 220 60H280z\" fill=\"#c22f3c\"/><g font-family=\"Arial Black\" font-weight=\"900\" fill=\"#fff\"><text x=\"12\" y=\"27\" font-size=\"22\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">CENTRO INTERNACIONAL</text><text x=\"98\" y=\"52\" font-size=\"22\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">DE VISAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 40.8,
+"a1": 42.2,
+"y0": 1.3,
+"y1": 2.3,
+"p": 2.31,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 100\"><rect width=\"140\" height=\"100\" fill=\"#2c62ab\"/><path d=\"M0 78Q60 55 140 72V100H0z\" fill=\"#173b78\"/><path d=\"M0 78Q60 55 140 72\" fill=\"none\" stroke=\"#c9364a\" stroke-width=\"4\"/><g fill=\"#222733\"><circle cx=\"103\" cy=\"26\" r=\"9\"/><circle cx=\"127\" cy=\"26\" r=\"9\"/><circle cx=\"115\" cy=\"40\" r=\"14\"/><path d=\"M103 53h24l4 20h-32z\"/></g><ellipse cx=\"115\" cy=\"44\" rx=\"10\" ry=\"9\" fill=\"#edc39d\"/><circle cx=\"111\" cy=\"40\" r=\"2\" fill=\"#111\"/><circle cx=\"119\" cy=\"40\" r=\"2\" fill=\"#111\"/><path d=\"M99 70h32v14h-32z\" fill=\"#c9303a\"/><path d=\"M99 84h12v10H97zM119 84h12l2 10h-14z\" fill=\"#e8bd3b\"/><text x=\"7\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#ef5a5a\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">TRAMITAMOS TU</text><text x=\"10\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"32\" fill=\"#fff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">VISA</text><text x=\"8\" y=\"88\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#d9c778\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">UNIVERSAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 36.95,
+"a1": 39.4,
+"y0": 2.55,
+"y1": 3.15,
+"p": 2.26,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 60\"><rect width=\"245\" height=\"60\" fill=\"#35305f\"/><path d=\"M0 54H130L145 47H245V60H0z\" fill=\"#4b4384\"/><text x=\"10\" y=\"30\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#fff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA</text><text x=\"130\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#fff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Farmalite</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 50.5,
+"a1": 53.8,
+"y0": 2.45,
+"y1": 3.15,
+"p": 2.26,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 70\"><rect width=\"330\" height=\"70\" fill=\"#b6aa80\"/><ellipse cx=\"60\" cy=\"34\" rx=\"47\" ry=\"24\" fill=\"#645d50\"/><ellipse cx=\"60\" cy=\"34\" rx=\"42\" ry=\"20\" fill=\"#8d8573\"/><ellipse cx=\"58\" cy=\"39\" rx=\"29\" ry=\"10\" fill=\"#ddd5c0\"/><path d=\"M36 36Q42 20 58 25Q73 17 82 36Q60 44 36 36z\" fill=\"#5b4638\"/><path d=\"M45 32q8-7 15 0m3-1q7-5 12 1\" fill=\"none\" stroke=\"#c9b894\" stroke-width=\"3\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#5a3324\"><text x=\"121\" y=\"25\" font-size=\"24\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><text x=\"213\" y=\"36\" font-size=\"11\">Y</text><text x=\"158\" y=\"51\" font-size=\"16\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">PASTELERIA</text></g><path d=\"M130 61H308\" stroke=\"#75604a\" stroke-width=\"3\" stroke-dasharray=\"12 4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.0,
+"a1": 34.8,
+"y0": 2.55,
+"y1": 3.1,
+"p": 2.26,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 55\"><rect width=\"380\" height=\"55\" fill=\"#8b8f8c\"/><path d=\"M0 3H380M0 52H380\" stroke=\"#a5a9a5\" stroke-width=\"3\"/><text x=\"35\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#a02a2a\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.2,
+"a1": 24.1,
+"y0": 2.5,
+"y1": 3.1,
+"p": 2.26,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 60\"><rect width=\"190\" height=\"60\" fill=\"#3e4654\"/><circle cx=\"33\" cy=\"30\" r=\"22\" fill=\"#e9edf2\"/><path d=\"M20 22Q25 14 33 20Q41 14 46 22Q48 31 41 45Q37 48 35 36Q33 32 31 36Q29 48 25 45Q18 31 20 22z\" fill=\"#536c94\"/><path d=\"M23 26Q33 34 43 25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"68\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"39\" fill=\"#fff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Oral</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.4,
+"a1": 29.6,
+"y0": 3.24,
+"y1": 3.47,
+"p": -0.14,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 23\"><text x=\"5\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#6b6338\" textLength=\"410\" lengthAdjust=\"spacing\">EDIFICIO AUTOPISTA EL DORADO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.7,
+"a1": 16.2,
+"y0": 2.5,
+"y1": 3.1,
+"p": 2.26,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 60\"><rect width=\"350\" height=\"60\" fill=\"#e0b52c\"/><path d=\"M0 53H350V60H0z\" fill=\"#a83228\"/><circle cx=\"32\" cy=\"27\" r=\"20\" fill=\"#7a2020\"/><circle cx=\"32\" cy=\"27\" r=\"14\" fill=\"#f1d37a\"/><circle cx=\"318\" cy=\"27\" r=\"20\" fill=\"#7a2020\"/><circle cx=\"318\" cy=\"27\" r=\"14\" fill=\"#f1d37a\"/><text x=\"65\" y=\"39\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#7a2020\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">VARIEDADES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 45.2,
+"a1": 46.1,
+"y0": 0.92,
+"y1": 1.3,
+"p": 2.31,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 38\"><rect width=\"90\" height=\"38\" fill=\"#c93333\"/><text x=\"5\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#fff\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">ZONA</text><text x=\"38\" y=\"32\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"17\" fill=\"#fff\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text><path d=\"M5 29Q19 22 34 29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/></svg>"
+}
+]
+}

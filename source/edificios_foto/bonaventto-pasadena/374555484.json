@@ -1,0 +1,46 @@
+{
+"ancho": 24.1,
+"fondo": 33.0,
+"pisos": 9,
+"marco": {
+"origen": [
+-1304.1,
+-1178.24
+],
+"derecha": [
+0.30442,
+0.95254
+],
+"fondo": [
+0.95254,
+-0.30442
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.8,
+"a1": 6.7,
+"y0": 2.08,
+"y1": 3.2,
+"p": 0.68,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 112\"><g fill=\"#1a1512\" stroke=\"#1a1512\" stroke-width=\"0.8\" font-family=\"'Brush Script MT', cursive\" font-style=\"italic\" text-anchor=\"middle\"><text x=\"143\" y=\"40\" font-size=\"48\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">Vival de</text><text x=\"145\" y=\"94\" font-size=\"50\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Santa Margarita</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.12,
+"a1": 11.62,
+"y0": 1.4,
+"y1": 1.66,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 26\"><rect width=\"50\" height=\"26\" fill=\"#eeece7\"/><rect x=\"1\" y=\"1\" width=\"48\" height=\"8.6\" rx=\"0.8\" fill=\"#1c1b1b\"/><ellipse cx=\"25\" cy=\"5.3\" rx=\"21\" ry=\"3.7\" fill=\"#c8402c\" stroke=\"#ffffff\" stroke-width=\"0.6\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"25\" y=\"7.1\" font-size=\"5\" fill=\"#ffffff\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\">ATENCIÓN</text><g fill=\"#1c1b1b\"><text x=\"25\" y=\"14.4\" font-size=\"4.6\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">PUERTA AUTOMATICA</text><text x=\"25\" y=\"19\" font-size=\"3.8\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">EVITE TRANSITAR CUANDO</text><text x=\"25\" y=\"23.4\" font-size=\"3.8\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">ESTÉ EN MOVIMIENTO</text></g></g><rect x=\"0.3\" y=\"0.3\" width=\"49.4\" height=\"25.4\" fill=\"none\" stroke=\"#8d8a85\" stroke-width=\"0.5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 25.2,
+"fondo": 24.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-29.3,
+-4885.17
+],
+"derecha": [
+-0.1315,
+-0.99132
+],
+"fondo": [
+-0.99132,
+0.1315
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 22.4,
+"a1": 24.7,
+"y0": 4.78,
+"y1": 5.14,
+"p": 3.48,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 36\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#3a3430\"><text x=\"5\" y=\"27\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"147\" y=\"27\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">VIANI</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.9,
+"a1": 18.78,
+"y0": 3.55,
+"y1": 4.1,
+"p": 1.78,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 88 55\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#1c1614\" style=\"font-variant-numeric:lining-nums\"><text x=\"16\" y=\"23\" font-size=\"27\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">AV.</text><text x=\"56\" y=\"23\" font-size=\"27\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">9</text><text x=\"3\" y=\"51\" font-size=\"27\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">135</text><text x=\"44\" y=\"46\" font-size=\"18\" textLength=\"10\" lengthAdjust=\"spacingAndGlyphs\">c</text><text x=\"56\" y=\"51\" font-size=\"27\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\">65</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.8,
+"a1": 19.06,
+"y0": 3.95,
+"y1": 4.1,
+"p": 1.77,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26 15\"><rect width=\"26\" height=\"15\" fill=\"#1f4a3a\"/><rect x=\"0.8\" y=\"0.8\" width=\"24.4\" height=\"13.4\" fill=\"none\" stroke=\"#dfe8e2\" stroke-width=\"0.4\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"2.2\" y=\"10.6\" font-size=\"8.5\" textLength=\"10.5\" lengthAdjust=\"spacingAndGlyphs\">135</text><text x=\"13.4\" y=\"7.6\" font-size=\"4\" textLength=\"2.4\" lengthAdjust=\"spacingAndGlyphs\">c</text><text x=\"16.6\" y=\"10.6\" font-size=\"8.5\" textLength=\"7.2\" lengthAdjust=\"spacingAndGlyphs\">65</text></g></svg>"
+}
+]
+}

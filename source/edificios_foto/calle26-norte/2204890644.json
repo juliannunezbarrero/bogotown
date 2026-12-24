@@ -1,0 +1,47 @@
+{
+"ancho": 2.8,
+"fondo": 12.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-8184.01,
+2741.92
+],
+"derecha": [
+0.99512,
+0.09869
+],
+"fondo": [
+0.09869,
+-0.99512
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 0.92,
+"y0": 1.33,
+"y1": 1.97,
+"p": -0.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 47 64\"><rect width=\"47\" height=\"64\" fill=\"#e9ece8\"/><rect y=\"47\" width=\"47\" height=\"17\" fill=\"#86b83c\"/><circle cx=\"23.5\" cy=\"24\" r=\"17\" fill=\"#d3e6f2\" stroke=\"#4a9ad4\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#1d3448\" stroke-width=\"2\"><circle cx=\"15.5\" cy=\"30\" r=\"3.8\"/><circle cx=\"31.5\" cy=\"30\" r=\"3.8\"/><path d=\"M31.5 30L27.5 20.5L24.5 20\" stroke-linecap=\"round\"/></g><path d=\"M13 24L21 23.5L24 25L28 22.5L29 26L25 31H19L17 27Z\" fill=\"#1d3448\"/><path d=\"M18 24L20 16.5L23 16L25 19.5L28 20.5L27.5 22L23.5 21L22.5 24L25 27L23.5 30L21.5 29.5L22 27Z\" fill=\"#1d3448\"/><circle cx=\"23.3\" cy=\"13.3\" r=\"2.6\" fill=\"#1d3448\"/><text x=\"23.5\" y=\"54.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5.5\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"23.5\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5.5\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">MOTOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 4.72,
+"a1": 5.58,
+"y0": 1.22,
+"y1": 2.08,
+"p": 2.62,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 86 86\"><rect width=\"86\" height=\"86\" fill=\"#e9ece8\"/><rect y=\"63\" width=\"86\" height=\"23\" fill=\"#86b83c\"/><circle cx=\"47\" cy=\"32\" r=\"25\" fill=\"#d3e6f2\" stroke=\"#4a9ad4\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#1d3448\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"36.5\" cy=\"41\" r=\"6\"/><circle cx=\"57.5\" cy=\"41\" r=\"6\"/><path d=\"M36.5 41L42 31.5H54L47 41ZM47 41L41 29M38.5 29H43.5M57.5 41L53 28H56.5\"/></g><path d=\"M42 27L47 19L51 25L56 26.5\" fill=\"none\" stroke=\"#1d3448\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 27.5L49 32L47 40\" fill=\"none\" stroke=\"#1d3448\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"14\" r=\"3.6\" fill=\"#1d3448\"/><text x=\"43\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"43\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">BICICLETAS</text></svg>"
+}
+]
+}

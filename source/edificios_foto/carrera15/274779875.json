@@ -1,0 +1,45 @@
+{
+"ancho": 13.8,
+"fondo": 28.5,
+"pisos": 3,
+"marco": {
+"origen": [
+80.2,
+-294.2
+],
+"derecha": [
+0.00704,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00704
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 7.68,
+"y0": 2.73,
+"y1": 3.44,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 71\"><rect width=\"68\" height=\"71\" fill=\"#ee6a3a\"/><rect x=\"0.5\" y=\"0.5\" width=\"67\" height=\"70\" rx=\"11\" ry=\"11\" fill=\"#1b2672\"/><text x=\"6\" y=\"53\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#ffe52e\" stroke=\"#ffe52e\" stroke-width=\"0.7\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Itaú</text></svg>"
+},
+{
+"cara": "der",
+"a0": 11.83,
+"a1": 12.57,
+"y0": 2.73,
+"y1": 3.44,
+"p": 13.01,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 71\"><rect width=\"74\" height=\"71\" fill=\"#ee6a3a\"/><rect x=\"1.5\" y=\"0.5\" width=\"71\" height=\"70\" rx=\"11\" ry=\"11\" fill=\"#1b2672\"/><text x=\"8\" y=\"53\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#ffe52e\" stroke=\"#ffe52e\" stroke-width=\"0.7\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Itaú</text></svg>"
+}
+]
+}

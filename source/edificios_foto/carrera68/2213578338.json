@@ -1,0 +1,34 @@
+{
+"ancho": 160.3,
+"fondo": 78.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3368.8,
+2335.7
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 78.0,
+"a1": 85.5,
+"y0": 3.5,
+"y1": 5.1,
+"p": 19.0,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 160\"><path d=\"M22 4H36V18H50V32H36V46H22V32H8V18H22Z\" fill=\"#d8232e\"/><text x=\"62\" y=\"36\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#5a4444\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Cruz Roja Colombiana</text><text x=\"8\" y=\"111\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#1d1d1f\" textLength=\"732\" lengthAdjust=\"spacingAndGlyphs\">Banco Nacional de Sangre</text><rect x=\"8\" y=\"137\" width=\"734\" height=\"15\" fill=\"#d8232e\"/></svg>"
+}
+]
+}

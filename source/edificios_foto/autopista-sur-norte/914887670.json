@@ -1,0 +1,33 @@
+{
+"ancho": 30.1,
+"fondo": 25.4,
+"pisos": 11,
+"marco": {
+"origen": [
+-847.8,
+-616.81
+],
+"derecha": [
+0.30622,
+0.95196
+],
+"fondo": [
+0.95196,
+-0.30622
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 3.2,
+"y0": 2.75,
+"y1": 4.05,
+"p": 0.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 130\"><rect x=\"0\" y=\"0\" width=\"235\" height=\"130\" fill=\"#e6e8ea\"/><path d=\"M40 76V28L56 20V76Z\" fill=\"#2f7fc1\"/><path d=\"M60 76V36H76Q84 36 84 45V76H74V46H70V76Z\" fill=\"#1f4f86\"/><text x=\"92\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#34506f\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">PORTO</text><text x=\"92\" y=\"76\" font-family=\"Arial\" font-size=\"25\" fill=\"#2f7fc1\" textLength=\"108\" lengthAdjust=\"spacing\">100</text><text x=\"10\" y=\"114\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#3b4652\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">AV CRA 45 # 97-50/70</text></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 24.6,
+"fondo": 22.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-209.1,
+-5264.2
+],
+"derecha": [
+-0.14011,
+-0.99014
+],
+"fondo": [
+-0.99014,
+0.14011
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 20.2,
+"a1": 21.6,
+"y0": 2.45,
+"y1": 2.85,
+"p": 6.46,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 40\"><text x=\"8\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#2a2422\" textLength=\"124\" lengthAdjust=\"spacing\">MAITE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.95,
+"a1": 19.5,
+"y0": 3.65,
+"y1": 3.95,
+"p": 3.52,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect width=\"55\" height=\"30\" fill=\"#1f5a45\"/><rect x=\"1.2\" y=\"1.2\" width=\"52.6\" height=\"27.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\"/><text x=\"4\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"33\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">142</text><text x=\"4\" y=\"24\" font-family=\"Arial\" font-size=\"7\" fill=\"#ffffff\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">EL CEDRITO</text></svg>"
+},
+{
+"cara": "der",
+"a0": 12.5,
+"a1": 13.6,
+"y0": 2.35,
+"y1": 3.05,
+"p": 22.59,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 70\"><rect width=\"110\" height=\"70\" fill=\"#e8e4df\"/><text x=\"6\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#c0392b\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><rect x=\"28\" y=\"31\" width=\"54\" height=\"3\" fill=\"#6d83b5\"/><rect x=\"20\" y=\"38\" width=\"70\" height=\"3\" fill=\"#6d83b5\"/><text x=\"6\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#2b3040\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">311 4537012</text></svg>"
+}
+]
+}

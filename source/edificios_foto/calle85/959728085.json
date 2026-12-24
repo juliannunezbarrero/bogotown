@@ -1,0 +1,45 @@
+{
+"ancho": 15.3,
+"fondo": 23.7,
+"pisos": 11,
+"marco": {
+"origen": [
+-9.58,
+811.67
+],
+"derecha": [
+0.99984,
+-0.0177
+],
+"fondo": [
+-0.0177,
+-0.99984
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 10.75,
+"y0": 2.6,
+"y1": 3.4,
+"p": 1.36,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 80\"><rect width=\"360\" height=\"80\" fill=\"#15203a\"/><rect x=\"5\" y=\"6\" width=\"68\" height=\"68\" fill=\"#ffffff\"/><circle cx=\"39\" cy=\"40\" r=\"29\" fill=\"#15203a\"/><path d=\"M22 19 H56 C55 29 49 36 39 40 C29 36 23 29 22 19 Z\" fill=\"#ffffff\"/><path d=\"M22 61 H56 C55 51 49 44 39 40 C29 44 23 51 22 61 Z\" fill=\"#ffffff\"/><path d=\"M39 19 H56 C55 29 49 36 39 40 Z\" fill=\"#15203a\"/><path d=\"M39 61 H22 C23 51 29 44 39 40 Z\" fill=\"#15203a\"/><circle cx=\"39\" cy=\"40\" r=\"27\" fill=\"none\" stroke=\"#15203a\" stroke-width=\"4\"/><text x=\"84\" y=\"51\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">Electrolux</text><rect x=\"86\" y=\"64\" width=\"260\" height=\"3\" fill=\"#aeb6c6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 14.3,
+"y0": 2.6,
+"y1": 3.35,
+"p": 1.31,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 75\"><rect width=\"260\" height=\"75\" fill=\"#20251c\"/><g fill=\"#d3dc3a\"><rect x=\"6\" y=\"17\" width=\"34\" height=\"6\"/><rect x=\"6\" y=\"29\" width=\"34\" height=\"6\"/><rect x=\"6\" y=\"41\" width=\"34\" height=\"6\"/><rect x=\"6\" y=\"53\" width=\"34\" height=\"6\"/><rect x=\"220\" y=\"17\" width=\"34\" height=\"6\"/><rect x=\"220\" y=\"29\" width=\"34\" height=\"6\"/><rect x=\"220\" y=\"41\" width=\"34\" height=\"6\"/><rect x=\"220\" y=\"53\" width=\"34\" height=\"6\"/></g><text x=\"130\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"37\" fill=\"#d3dc3a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Estación 85</text></svg>"
+}
+]
+}

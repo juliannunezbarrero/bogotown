@@ -1,0 +1,64 @@
+{
+"ancho": 10.1,
+"fondo": 17.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-2500.16,
+-5442.41
+],
+"derecha": [
+-0.2809,
+-0.95974
+],
+"fondo": [
+-0.95974,
+0.2809
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 9.7,
+"y0": 5.95,
+"y1": 7.0,
+"p": -0.34,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 105\"><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#d8cfac\"/><stop offset=\"0.3\" stop-color=\"#26301f\"/><stop offset=\"1\" stop-color=\"#1a2117\"/></linearGradient></defs><rect width=\"920\" height=\"105\" fill=\"#d8cfac\"/><path d=\"M0 88Q250 70 480 92T760 86V105H0Z\" fill=\"#c6c08f\"/><rect x=\"735\" width=\"185\" height=\"105\" fill=\"url(#g)\"/><circle cx=\"52\" cy=\"52\" r=\"47\" fill=\"#24261f\"/><circle cx=\"52\" cy=\"52\" r=\"41\" fill=\"none\" stroke=\"#e0d8b0\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><path d=\"M35 50L30 35Q29 22 40 22Q48 22 48 32L46 50ZM69 50L74 35Q75 22 64 22Q56 22 56 32L58 50Z\" fill=\"#e0d8b0\"/><path d=\"M44 50L52 33L60 50Z\" fill=\"#a9a57e\"/><text x=\"52\" y=\"67\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"17\" fill=\"#e0d8b0\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">BOXING</text><path d=\"M34 74H70M41 81H63\" stroke=\"#e0d8b0\" stroke-width=\"3\"/><text x=\"112\" y=\"65\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#29251d\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">PRACTICA BOXEO + FITNES + JUDO</text><path d=\"M790 42Q802 28 816 40L835 52L828 74L842 98H792L800 74L784 62Z\" fill=\"#c9c67c\"/><circle cx=\"811\" cy=\"25\" r=\"12\" fill=\"#d6c58e\"/><path d=\"M850 45L872 32L892 48L886 72L898 98H850L856 74L830 62Z\" fill=\"#e2dfb0\"/><circle cx=\"862\" cy=\"24\" r=\"12\" fill=\"#cdb880\"/><path d=\"M800 78H838M855 74H888\" stroke=\"#1c2217\" stroke-width=\"5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 4.05,
+"y0": 3.66,
+"y1": 4.88,
+"p": -0.41,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 122\"><path d=\"M8 4H108Q130 -4 150 8Q160 22 157 44H166V96H4V8Z\" fill=\"#f0f0ec\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\"><text x=\"9\" y=\"46\" font-size=\"50\" fill=\"#51317f\" stroke=\"#51317f\" stroke-width=\"1.5\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">DOS</text><text x=\"8\" y=\"92\" font-size=\"54\" fill=\"#3f8f45\" stroke=\"#3f8f45\" stroke-width=\"1.5\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">CINCO</text></g><circle cx=\"131\" cy=\"27\" r=\"22\" fill=\"#51317f\"/><circle cx=\"131\" cy=\"27\" r=\"15\" fill=\"none\" stroke=\"#f0f0ec\" stroke-width=\"2.5\"/><path d=\"M134 36V18L123 30H140\" fill=\"none\" stroke=\"#f0f0ec\" stroke-width=\"4\"/><rect x=\"12\" y=\"99\" width=\"148\" height=\"21\" fill=\"#f0f0ec\"/><text x=\"17\" y=\"115\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#51317f\" textLength=\"138\">FUN LOUNGE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 9.95,
+"y0": 2.94,
+"y1": 3.92,
+"p": -0.49,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 98\"><rect width=\"405\" height=\"98\" fill=\"#e9e9e8\"/><circle cx=\"49\" cy=\"49\" r=\"47\" fill=\"#a8242f\"/><circle cx=\"49\" cy=\"49\" r=\"36\" fill=\"#f2f2f0\"/><path id=\"a\" d=\"M9 49A40 40 0 0 1 89 49\" fill=\"none\" stroke=\"#f2dede\" stroke-width=\"4\" stroke-dasharray=\"4 3\"/><path d=\"M24 34L38 28L46 19L58 25L73 31L70 45L76 56L62 64L55 78L44 70L31 64L27 51L20 44Z\" fill=\"#2b4a86\"/><text x=\"49\" y=\"53\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">El Pais</text><text x=\"105\" y=\"37\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#263f7d\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">FERREDEPOSITO</text><text x=\"275\" y=\"37\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"37\" fill=\"#c92832\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">El Pais</text><text x=\"105\" y=\"54\" font-family=\"Arial,sans-serif\" font-size=\"13\" fill=\"#b23a3a\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">Todo lo Relacionado con Materiales para Construcción</text><path d=\"M108 65H390\" stroke=\"#30384e\" stroke-width=\"5\" stroke-dasharray=\"22 5 17 5 27 5\" opacity=\"0.65\"/><text x=\"125\" y=\"88\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#30384e\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">311 2944412 - 310 7648782 - 294 5784</text></svg>"
+}
+]
+}

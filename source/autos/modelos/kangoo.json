@@ -1,0 +1,196 @@
+{
+ "nombre": "Renault Kangoo Express II furgón (2013-2021)",
+ "archivo": "kangoo/2a4c7d725a8149cc8fb8edda3f2af146.glb",
+ "autor": "alex.ivanenko",
+ "licencia": "CC BY 4.0",
+ "fuente": "https://sketchfab.com/3d-models/2a4c7d725a8149cc8fb8edda3f2af146",
+ "frente": "-Y",
+ "largo": 4.282,
+ "placas": [
+  [
+   0.5,
+   -1
+  ],
+  [
+   0.7,
+   1
+  ]
+ ],
+ "conductor": [
+  0,
+  0,
+  0
+ ],
+ "familia": 1,
+ "estilo": "van",
+ "llantas": 0.68,
+ "piezas": [
+  [
+   "\\|k_(llanta|rin|faro|freno)_m",
+   "omitir",
+   {}
+  ],
+  [
+   "^marca_rueda",
+   "rin",
+   {
+    "color": "1a1a1c",
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_rin",
+   "rin",
+   {
+    "color": "b9bcbe",
+    "tris": 1600,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_calca",
+   "chapa",
+   {
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_chapa_m",
+   "chapa",
+   {
+    "reducir": 0.15,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_chapa_g",
+   "chapa",
+   {
+    "tris": 3200,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_chapa$",
+   "chapa",
+   {
+    "tris": 500,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_negro_m",
+   "moldura",
+   {
+    "color": "1b1c1e",
+    "reducir": 0.15,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_negro_g",
+   "moldura",
+   {
+    "color": "1b1c1e",
+    "tris": 1500,
+    "trisLejos": 150
+   }
+  ],
+  [
+   "\\|k_negro$",
+   "moldura",
+   {
+    "color": "1b1c1e",
+    "tris": 500,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_cromo",
+   "moldura",
+   {
+    "color": "c9cbcc",
+    "tris": 250,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_cabina",
+   "moldura",
+   {
+    "color": "2a2b2d",
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_luna(_m|_g)?$",
+   "luna",
+   {
+    "color": "273946",
+    "tris": 500,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_espejo",
+   "luna",
+   {
+    "color": "637786",
+    "uv": 3.5,
+    "tris": 60,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_faro",
+   "faro",
+   {
+    "luz": 0,
+    "color": "e6ecf0",
+    "tris": 450,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_freno",
+   "faro",
+   {
+    "luz": 1,
+    "color": "b3161b",
+    "tris": 350,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_direccional",
+   "faro",
+   {
+    "luz": 2,
+    "color": "e8902a",
+    "tris": 80,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|k_casco",
+   "chapa",
+   {
+    "reducir": 0,
+    "trisLejos": 700
+   }
+  ],
+  [
+   "\\|k_lunalejos",
+   "luna",
+   {
+    "reducir": 0,
+    "trisLejos": 90
+   }
+  ],
+  [
+   "\\|k_omitir",
+   "omitir",
+   {}
+  ]
+ ]
+}

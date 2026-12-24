@@ -1,0 +1,153 @@
+{
+"ancho": 51.4,
+"fondo": 37.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-2370.5,
+-5040.5
+],
+"derecha": [
+-0.18983,
+-0.98182
+],
+"fondo": [
+-0.98182,
+0.18983
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 2.9,
+"y0": 1.98,
+"y1": 3.0,
+"p": 0.35,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 102\"><rect width=\"225\" height=\"102\" fill=\"#f2f2f2\"/><rect width=\"60\" height=\"102\" fill=\"#2748a8\"/><text x=\"5\" y=\"58\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#fff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">RV</text><path d=\"M50 29C54 36 57 41 57 47a7 8 0 0 1-14 0C43 41 47 36 50 29Z\" fill=\"#fff\"/><path d=\"M50 42l4 5v5h-8v-5Z\" fill=\"#2748a8\"/><text x=\"5\" y=\"72\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" fill=\"#fff\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">INMOBILIARIA</text><g font-family=\"Arial\" font-weight=\"700\"><text x=\"65\" y=\"29\" font-size=\"33\" fill=\"#c8252e\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">311 5734621</text><text x=\"65\" y=\"62\" font-size=\"33\" fill=\"#2748a8\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">322 8630024</text><rect x=\"60\" y=\"68\" width=\"165\" height=\"34\" fill=\"#c8252e\"/><text x=\"65\" y=\"95\" font-size=\"27\" fill=\"#fff\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">VENDE/ARRIENDA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 12.6,
+"y0": 1.98,
+"y1": 3.45,
+"p": 1.27,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 147\"><rect width=\"165\" height=\"147\" fill=\"#1d4353\"/><rect x=\"80\" width=\"4\" height=\"147\" fill=\"#b9c3c7\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"700\"><text x=\"22\" y=\"34\" font-size=\"7\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text><text x=\"16\" y=\"50\" font-family=\"Arial Black, Arial\" font-style=\"italic\" font-size=\"17\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">SWIFT</text><rect x=\"18\" y=\"55\" width=\"44\" height=\"2\"/><text x=\"14\" y=\"103\" font-size=\"7\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">CONÓCELO AQUÍ</text><path transform=\"translate(114 22) scale(.2)\" d=\"M50 0L0 35L62 73L50 80L22 62L0 73L50 100L100 65L38 27L50 20L78 38L100 27Z\"/><text x=\"107\" y=\"52\" font-size=\"9\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text><g font-size=\"6\"><text x=\"98\" y=\"78\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">SIN PICO Y PLACA</text><text x=\"98\" y=\"88\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">AUTOS HÍBRIDOS</text><text x=\"98\" y=\"98\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">MAYOR RENDIMIENTO</text><text x=\"98\" y=\"108\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">DE COMBUSTIBLE</text></g></g></svg>"
+},
+{
+"y0": 3.5,
+"y1": 4.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 140\"><path d=\"M8 68Q2 42 28 44L38 8L64 34L94 20L116 32L150 22L182 30L232 16L244 48Q286 48 280 78Q276 104 244 98L212 108L206 134L190 108L120 106L66 108L48 88Q14 98 8 68Z\" fill=\"#17191f\" stroke=\"#cbd9ec\" stroke-width=\"5\" stroke-linejoin=\"round\"/><g fill=\"#e8edf3\"><circle cx=\"24\" cy=\"66\" r=\"10\"/><circle cx=\"262\" cy=\"74\" r=\"11\"/><path d=\"M40 20L58 42L48 48ZM194 100L212 100L205 126Z\"/></g><text x=\"44\" y=\"92\" font-family=\"Impact, Arial Black\" font-style=\"italic\" font-size=\"70\" fill=\"#e8edf3\" stroke=\"#17191f\" stroke-width=\"3\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">VENOK</text><path d=\"M58 72L230 62M80 40L96 52M150 36L164 50\" stroke=\"#17191f\" stroke-width=\"3\"/></svg>",
+"perfil": [
+[
+5.2116,
+0.7164
+],
+[
+8.0884,
+0.9359
+]
+]
+},
+{
+"y0": 2.53,
+"y1": 4.13,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 160\"><path d=\"M6 44L42 26L64 6L108 24L148 10L190 30L252 20L282 36L338 30L330 74L340 136L292 130L260 142L214 124L164 136L122 132L88 154L30 146L8 98Z\" fill=\"#a9d5e2\" opacity=\".65\"/><g fill=\"#5d9db2\" stroke=\"#14242d\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M78 32L30 38L10 82L30 132L84 138L90 108L56 104L48 82L58 64L86 66Z\"/><path d=\"M88 26L146 24L164 54L142 82L166 124L134 128L116 94L118 144L88 140Z\"/><path d=\"M170 38L236 34L232 62L212 64L216 122L186 124L184 66L168 66Z\"/><path d=\"M240 40L268 38L286 124L262 126L254 104L238 106L234 128L212 126Z\"/><path d=\"M280 36L338 32L334 62L312 96L340 98L336 132L282 122L286 94L306 64L282 64Z\"/></g><g fill=\"#14242d\"><path d=\"M112 46L136 48L128 66L112 68ZM246 68L252 86L242 86Z\"/></g><path d=\"M24 80L32 60M98 40V86M180 48H222M256 50L264 82M292 46H322M100 104V128\" fill=\"none\" stroke=\"#d5edf3\" stroke-width=\"4\"/></svg>",
+"perfil": [
+[
+22.4138,
+2.256
+],
+[
+25.3473,
+2.4726
+],
+[
+25.8362,
+2.5623
+]
+]
+},
+{
+"y0": 5.35,
+"y1": 6.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 75\"><g fill=\"#eeeeec\" stroke=\"#17181a\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M44 8Q8 0 6 24Q8 36 24 40Q6 42 4 58Q18 72 38 64Q54 52 40 38L24 28Q26 20 42 24Z\"/><path d=\"M50 8L82 8L82 22L66 24L66 32L80 32L80 44L66 45L68 68L48 66Z\"/><path d=\"M84 8Q126 0 126 26Q126 38 114 42L130 66L112 70L100 48L100 70L82 68Z\"/></g><path d=\"M100 20Q112 18 111 27Q109 34 100 33Z\" fill=\"#17181a\"/><path d=\"M14 60Q28 60 32 52M54 14V58M88 14V60\" stroke=\"#17181a\" stroke-width=\"2\" fill=\"none\"/></svg>",
+"perfil": [
+[
+23.3056,
+2.3359
+],
+[
+24.6944,
+2.4301
+]
+]
+},
+{
+"y0": 0.05,
+"y1": 1.7,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 165\"><g fill=\"#17181a\" stroke=\"#f1f1ef\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M10 34Q36 0 66 22Q80 52 72 104Q68 150 34 152Q2 150 6 116Q18 100 34 116L42 58Q18 62 10 34Z\"/><path d=\"M76 30Q94 12 106 32L106 100Q112 114 118 98L118 32Q134 12 148 32L148 118Q134 152 104 146Q74 142 76 110Z\"/><path d=\"M146 28Q162 10 176 34L188 64L188 28Q204 8 220 28L218 126Q204 148 190 128L174 94L174 132Q158 150 146 128Z\"/><path d=\"M218 38Q240 4 264 28Q270 48 252 54L244 98L264 86Q276 110 262 136Q232 152 216 124Z\"/><path d=\"M258 24Q278 6 292 28L290 104Q312 100 316 120Q308 146 270 140Q254 136 256 110Z\"/><path d=\"M280 24Q306 2 320 28Q326 56 300 62Q276 56 280 24Z\"/><path d=\"M322 98Q338 130 328 148Q312 142 322 98Z\"/></g><g fill=\"none\" stroke=\"#f1f1ef\" stroke-width=\"3\"><circle cx=\"43\" cy=\"34\" r=\"15\"/><path d=\"M43 19V49M43 34L32 45M43 34L54 45\"/><path d=\"M301 34q5-4 6 2q-1 8-9 6q-9-5-3-13q9-8 17 2\"/></g><text x=\"18\" y=\"134\" font-family=\"Brush Script MT, cursive\" font-size=\"25\" fill=\"#fff\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Jungle</text></svg>",
+"perfil": [
+[
+23.4134,
+2.5985
+],
+[
+24.6916,
+2.5985
+],
+[
+24.9472,
+2.4828
+],
+[
+25.2028,
+2.4597
+],
+[
+26.7366,
+2.6429
+]
+]
+},
+{
+"y0": 0.2,
+"y1": 1.5,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 130\"><path d=\"M8 48Q8 8 52 10Q82 0 108 10Q148 0 184 12Q208 28 198 60L210 92Q202 124 158 120Q120 130 88 120Q44 128 18 108Q2 82 8 48Z\" fill=\"#38323a\" stroke=\"#a64388\" stroke-width=\"5\"/><g fill=\"#c9c6ca\" stroke=\"#1c191e\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M62 20Q18 12 16 44Q20 58 38 62Q18 62 16 80Q34 98 62 86Q76 70 58 56L42 46Q46 36 64 40Z\"/><path d=\"M68 22Q82 14 92 32L100 48L108 28Q124 14 134 28L136 86Q124 96 114 84L112 60L102 74L90 60L88 86Q76 94 66 84Z\"/><path d=\"M140 22Q188 12 190 42Q188 54 176 60L196 82Q188 96 174 88L160 70L160 88Q148 94 138 84Z\"/></g><path d=\"M160 36Q172 32 172 42Q170 50 160 48Z\" fill=\"#1c191e\"/><path d=\"M28 72H50M76 32V76M124 34V76M148 30V76M26 38L36 28\" stroke=\"#77727a\" stroke-width=\"4\"/><path d=\"M26 104Q60 114 88 106Q124 116 190 100\" fill=\"none\" stroke=\"#8d8790\" stroke-width=\"4\"/></svg>",
+"perfil": [
+[
+21.0586,
+2.1047
+],
+[
+22.4805,
+2.216
+],
+[
+22.9544,
+2.3044
+],
+[
+23.1914,
+2.5985
+]
+]
+}
+]
+}

@@ -1,0 +1,70 @@
+{
+"ancho": 44.0,
+"fondo": 34.3,
+"pisos": 10,
+"marco": {
+"origen": [
+-565.62,
+-794.23
+],
+"derecha": [
+-0.95248,
+0.30461
+],
+"fondo": [
+0.30461,
+0.95248
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 7.6,
+"y0": 2.5,
+"y1": 3.3,
+"p": 10.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 80\"><rect width=\"220\" height=\"80\" fill=\"#e0cfa8\"/><rect x=\"3\" y=\"3\" width=\"214\" height=\"74\" fill=\"none\" stroke=\"#b89a68\" stroke-width=\"2\"/><path d=\"M98 17Q110 5 122 17Z\" fill=\"#4a3120\"/><text x=\"22\" y=\"48\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"29\" fill=\"#4a3120\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ GRANDE</text><path d=\"M40 57Q110 51 180 57L174 63L180 70Q110 64 40 70L46 63Z\" fill=\"#8a4b2a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 37.2,
+"a1": 40.3,
+"y0": 4.38,
+"y1": 4.98,
+"p": -0.47,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 60\"><text x=\"4\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#1d1a1a\" stroke=\"#77706b\" stroke-width=\"1\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">COSMOS</text><text x=\"216\" y=\"49\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#e0262f\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">100</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 38.4,
+"a1": 40.4,
+"y0": 1.4,
+"y1": 3.4,
+"p": 1.17,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M78 108C48 88 48 14 100 14C152 14 152 88 122 108\" fill=\"none\" stroke=\"#d9222c\" stroke-width=\"13\"/><path d=\"M64 108H90M110 108H136\" stroke=\"#d9222c\" stroke-width=\"12\"/><path d=\"M97 43A12 12 0 1 0 97 61M103 70V52A11 11 0 1 1 106 60\" fill=\"none\" stroke=\"#d9222c\" stroke-width=\"7\"/><text x=\"8\" y=\"153\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#2a1a16\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Hotel + Centro de</text><text x=\"26\" y=\"187\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#2a1a16\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">Convenciones</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.0,
+"a1": 34.2,
+"y0": 4.3,
+"y1": 5.1,
+"p": 3.98,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 80\"><rect width=\"120\" height=\"80\" fill=\"#26211f\"/><path d=\"M15 47C6 40 7 23 18 23C29 23 30 40 21 47\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\"/><path d=\"M10 47H16M20 47H26\" stroke=\"#ffffff\" stroke-width=\"3.5\"/><text x=\"34\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#ffffff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">COSMOS 100</text></svg>"
+}
+]
+}

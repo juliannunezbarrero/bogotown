@@ -1,0 +1,74 @@
+{
+"ancho": 32.7,
+"fondo": 35.8,
+"pisos": 8,
+"marco": {
+"origen": [
+454.6,
+2041.0
+],
+"derecha": [
+-0.14533,
+0.98938
+],
+"fondo": [
+0.98938,
+0.14533
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 4.4,
+"y0": 2.68,
+"y1": 3.07,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 39\"><rect width=\"120\" height=\"39\" fill=\"#d9202a\"/><rect y=\"2\" width=\"120\" height=\"4\" fill=\"#f6b221\"/><rect y=\"33\" width=\"120\" height=\"4\" fill=\"#f6b221\"/><rect y=\"6\" width=\"120\" height=\"27\" fill=\"#fff8e8\"/><g fill=\"none\" stroke=\"#d9202a\" stroke-width=\"6\"><ellipse cx=\"22\" cy=\"19.5\" rx=\"12\" ry=\"8\"/><ellipse cx=\"98\" cy=\"19.5\" rx=\"12\" ry=\"8\"/></g><path d=\"M37 8.500H45L61 30.500H53ZM53 8.500H61L45 30.500H37ZM59 8.500H67L83 30.500H75ZM75 8.500H83L67 30.500H59Z\" fill=\"#d9202a\"/></svg>"
+},
+{
+"y0": 1.8,
+"y1": 2.85,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 105\"><g fill=\"#2b2220\" font-family=\"Georgia, serif\" font-style=\"italic\"><text x=\"8\" y=\"38\" font-size=\"36\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"10\" y=\"88\" font-size=\"47\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">Monserrat</text></g><path d=\"M23 57C12 52 4 58 7 65C9 69 15 67 14 63\" fill=\"none\" stroke=\"#2b2220\" stroke-width=\"2.500\" stroke-linecap=\"round\"/></svg>",
+"perfil": [
+[
+12.6,
+0.0
+],
+[
+14.8,
+0.0
+]
+]
+},
+{
+"cara": "frente",
+"a0": 22.2,
+"a1": 30.4,
+"y0": 2.63,
+"y1": 3.12,
+"p": -0.14,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 49\"><rect width=\"820\" height=\"49\" fill=\"#3d2a6b\"/><g transform=\"translate(105 24.500)\"><g fill=\"#b79be0\"><path d=\"M0 -2C-9 -7 -8 -16 0 -20C8 -16 9 -7 0 -2Z\"/><path d=\"M0 2C-9 7 -8 16 0 20C8 16 9 7 0 2Z\"/></g><g fill=\"#f08a4b\"><path d=\"M-2 0C-7 -9 -16 -8 -20 0C-16 8 -7 9 -2 0Z\"/><path d=\"M2 0C7 -9 16 -8 20 0C16 8 7 9 2 0Z\"/></g><circle r=\"3\" fill=\"#fff\"/></g><path d=\"M140 12H400\" stroke=\"#a99bcb\" stroke-width=\"5\" stroke-dasharray=\"88 7 50 7 101 7\"/><text x=\"190\" y=\"42\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"25\" fill=\"#f0edf5\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">ESPINOSA GÓMEZ</text><path d=\"M500 24H765\" stroke=\"#c9bfe0\" stroke-width=\"5\" stroke-dasharray=\"32 6 58 14 155 10\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.4,
+"a1": 30.4,
+"y0": 0.5,
+"y1": 2.6,
+"p": -0.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 210\"><rect width=\"100\" height=\"210\" fill=\"#3d2a6b\"/><path d=\"M18 25H82M24 36H76M18 47H82\" stroke=\"#d9d0ea\" stroke-width=\"4\"/><g transform=\"translate(50 94)\"><g fill=\"#b79be0\"><path d=\"M0 -3C-13 -10 -12 -23 0 -29C12 -23 13 -10 0 -3Z\"/><path d=\"M0 3C-13 10 -12 23 0 29C12 23 13 10 0 3Z\"/></g><g fill=\"#f08a4b\"><path d=\"M-3 0C-10 -13 -23 -12 -29 0C-23 12 -10 13 -3 0Z\"/><path d=\"M3 0C10 -13 23 -12 29 0C23 12 10 13 3 0Z\"/></g><circle r=\"4\" fill=\"#fff\"/></g><path d=\"M18 145H82M18 157H70M18 169H78M18 181H62\" stroke=\"#b8abd4\" stroke-width=\"4\"/></svg>"
+}
+]
+}

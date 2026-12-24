@@ -1,0 +1,24 @@
+{
+ "fuente": "Trazado a ojo sobre recortes de Esri World Imagery (consultados 2026-12-21 con source/vacios/aerea.mjs). Sólo se guardan vértices aproximados en píxeles del recorte y la caja del recorte; ninguna imagen entra al juego. Lo que sí está en datos abiertos (lindero del humedal, canal del sureste) sale de OSM (ODbL) en jaboque_osm.json.",
+ "recortes": {
+  "laguna": {"centroJuego": [-10777, 48], "medioLadoM": 380, "px": 1024},
+  "brazo": {"centroJuego": [-9900, 300], "medioLadoM": 600, "px": 1024},
+  "sureste": {"centroJuego": [-9100, 900], "medioLadoM": 650, "px": 1024}
+ },
+ "agua": [
+  {"nombre": "Laguna con isla (espejo abierto mayor)", "recorte": "laguna",
+   "exterior": [[285,215],[330,225],[380,212],[450,215],[510,225],[545,255],[600,300],[660,330],[720,360],[770,400],[800,450],[805,500],[790,560],[760,610],[700,660],[640,690],[590,700],[560,730],[520,760],[460,770],[400,760],[350,740],[320,700],[300,640],[280,590],[250,540],[235,480],[230,420],[240,360],[255,300],[270,250]],
+   "isla": [[395,355],[430,355],[470,370],[520,400],[580,420],[640,450],[660,500],[640,560],[600,590],[540,610],[500,630],[470,630],[440,600],[430,540],[440,480],[420,440],[400,400]]},
+  {"nombre": "Canal abierto al oriente de la laguna", "recorte": "laguna", "exterior": [[985,665],[1010,680],[1012,760],[995,800],[975,790],[972,720]]},
+  {"nombre": "Charca del brazo central", "recorte": "brazo", "exterior": [[540,325],[600,315],[640,330],[645,355],[615,372],[560,372],[535,355]]},
+  {"nombre": "Charca norte del brazo central", "recorte": "brazo", "exterior": [[325,160],[370,155],[400,175],[395,195],[350,195],[325,180]]},
+  {"nombre": "Charca sur del brazo central", "recorte": "brazo", "exterior": [[522,810],[548,805],[560,830],[555,865],[530,870],[518,840]]},
+  {"nombre": "Charca oriental del brazo sur", "recorte": "brazo", "exterior": [[690,745],[720,740],[745,770],[735,795],[705,790]]},
+  {"nombre": "Charca junto al parque de Villa Amalia", "recorte": "brazo", "exterior": [[735,455],[760,455],[765,475],[740,478]]},
+  {"nombre": "Charca del brazo oriental", "recorte": "sureste", "exterior": [[505,625],[530,630],[540,665],[530,700],[505,690],[498,655]]}
+ ],
+ "canales": [
+  {"nombre": "Canal al norte de la laguna", "recorte": "laguna", "linea": [[535,245],[560,170],[585,100],[610,70]]},
+  {"nombre": "Canal entre la laguna y el brazo central", "recorte": "brazo", "linea": [[235,215],[255,175],[275,145],[300,130]]}
+ ]
+}

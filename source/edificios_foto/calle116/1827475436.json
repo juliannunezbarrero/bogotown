@@ -1,0 +1,48 @@
+{
+"ancho": 13.1,
+"fondo": 34.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-280.21,
+-2306.46
+],
+"derecha": [
+-0.99241,
+0.12295
+],
+"fondo": [
+0.12295,
+0.99241
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 9.55,
+"y0": 2.9,
+"y1": 4.4,
+"p": -0.19,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 950 150\"><rect width=\"950\" height=\"150\" fill=\"#2f7fd0\"/><path d=\"M0 0H310L180 150H0Z\" fill=\"#f3c21b\"/><path d=\"M835 0H950V150H940Z\" fill=\"#f3c21b\"/><rect x=\"86\" y=\"43\" width=\"94\" height=\"64\" rx=\"32\" fill=\"#2f7fd0\"/><path d=\"M122 50H140L118 75L132 100H114L96 75Z\" fill=\"#f3c21b\"/><text x=\"123\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"48\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">m</text><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"395\" y=\"82\" font-size=\"74\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">mer</text><text x=\"601\" y=\"82\" font-size=\"74\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">ado</text><text x=\"564\" y=\"119\" font-size=\"33\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></g><path d=\"M580 40H604L577 61L594 82H570L551 61Z\" fill=\"#f3c21b\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.2,
+"a1": 6.2,
+"y0": 8.95,
+"y1": 10.45,
+"p": 13.04,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 150\"><rect width=\"600\" height=\"150\" fill=\"#2f7fd0\"/><path d=\"M495 0H600V150H590Z\" fill=\"#f3c21b\"/><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"180\" y=\"82\" font-size=\"66\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">mer</text><text x=\"362\" y=\"82\" font-size=\"66\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ado</text><text x=\"330\" y=\"117\" font-size=\"30\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">Colsubsidio</text></g><path d=\"M344 45H365L341 63.500L356 82H335L318 63.500Z\" fill=\"#f3c21b\"/></svg>"
+}
+]
+}

@@ -1,0 +1,108 @@
+{
+"ancho": 11.4,
+"fondo": 18.0,
+"pisos": 2,
+"marco": {
+"origen": [
+178.9,
+-6476.4
+],
+"derecha": [
+-0.13179,
+-0.99128
+],
+"fondo": [
+-0.99128,
+0.13179
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 8.8,
+"y0": 3.34,
+"y1": 4.14,
+"p": -0.4,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 80\"><rect width=\"190\" height=\"80\" fill=\"#da1f2b\"/><rect width=\"190\" height=\"10\" fill=\"#f4b223\"/><rect y=\"70\" width=\"190\" height=\"10\" fill=\"#f4b223\"/><rect y=\"10\" width=\"190\" height=\"3\" fill=\"#fff\"/><rect y=\"67\" width=\"190\" height=\"3\" fill=\"#fff\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"9\"><ellipse cx=\"37\" cy=\"40\" rx=\"20\" ry=\"17\"/><ellipse cx=\"153\" cy=\"40\" rx=\"20\" ry=\"17\"/><path d=\"M61 20L93 60M93 20L61 60M97 20L129 60M129 20L97 60\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.5,
+"a1": 9.4,
+"y0": 3.34,
+"y1": 4.14,
+"p": 11.39,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 80\"><rect width=\"190\" height=\"80\" fill=\"#da1f2b\"/><rect width=\"190\" height=\"10\" fill=\"#f4b223\"/><rect y=\"70\" width=\"190\" height=\"10\" fill=\"#f4b223\"/><rect y=\"10\" width=\"190\" height=\"3\" fill=\"#fff\"/><rect y=\"67\" width=\"190\" height=\"3\" fill=\"#fff\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"9\"><ellipse cx=\"37\" cy=\"40\" rx=\"20\" ry=\"17\"/><ellipse cx=\"153\" cy=\"40\" rx=\"20\" ry=\"17\"/><path d=\"M61 20L93 60M93 20L61 60M97 20L129 60M129 20L97 60\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.8,
+"a1": 1.8,
+"y0": 3.38,
+"y1": 4.15,
+"p": 11.35,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 77\"><rect width=\"100\" height=\"77\" fill=\"#d0222b\"/><text x=\"50\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f5dcd8\">24</text><text x=\"50\" y=\"71\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f5dcd8\">HORAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 15.75,
+"a1": 17.85,
+"y0": 3.3,
+"y1": 4.05,
+"p": 11.3,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 75\"><rect width=\"210\" height=\"75\" fill=\"#e6e6ee\"/><rect y=\"55\" width=\"210\" height=\"20\" fill=\"#4b4d8c\"/><path d=\"M6 28L24 10L42 28H37V48H11V28Z\" fill=\"#4b4d8c\"/><path d=\"M4 28L24 8L44 28\" fill=\"none\" stroke=\"#c8313a\" stroke-width=\"4\"/><rect x=\"20\" y=\"33\" width=\"9\" height=\"15\" fill=\"#fff\"/><text x=\"50\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8313a\">LA TIENDA DE LA</text><text x=\"50\" y=\"47\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8313a\">CONSTRUCCIÓN</text></svg>"
+},
+{
+"cara": "der",
+"a0": 8.85,
+"a1": 10.85,
+"y0": 0.2,
+"y1": 2.8,
+"p": 11.16,
+"reemplaza": [
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 260\"><rect width=\"200\" height=\"260\" fill=\"#3a8fd0\"/><rect width=\"58\" height=\"22\" fill=\"#d0222b\"/><text x=\"29\" y=\"17\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">NUEVO</text><g font-family=\"Brush Script MT, cursive\" font-size=\"52\" fill=\"#f3efd2\"><text x=\"46\" y=\"68\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-5 100 60)\">ma-yo</text><text x=\"68\" y=\"106\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-5 110 100)\">ne-sa</text></g><path d=\"M20 60v18m0-18l12-4v18\" stroke=\"#1d5fa6\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#f3c654\" stroke=\"#d99a2b\" stroke-width=\"2\"><ellipse cx=\"160\" cy=\"130\" rx=\"21\" ry=\"13\" transform=\"rotate(-35 160 130)\"/><ellipse cx=\"128\" cy=\"142\" rx=\"17\" ry=\"11\" transform=\"rotate(25 128 142)\"/><ellipse cx=\"170\" cy=\"168\" rx=\"20\" ry=\"13\" transform=\"rotate(-50 170 168)\"/><ellipse cx=\"140\" cy=\"196\" rx=\"22\" ry=\"14\" transform=\"rotate(20 140 196)\"/><ellipse cx=\"32\" cy=\"232\" rx=\"24\" ry=\"14\" transform=\"rotate(-25 32 232)\"/><ellipse cx=\"82\" cy=\"242\" rx=\"22\" ry=\"12\"/></g><path d=\"M28 134L118 158L98 234L6 208Z\" fill=\"#1c3f94\"/><path d=\"M28 134L118 158L116 167L25 143Z\" fill=\"#dfe8f2\"/><ellipse cx=\"64\" cy=\"180\" rx=\"39\" ry=\"16\" fill=\"#fff\" transform=\"rotate(15 64 180)\"/><ellipse cx=\"64\" cy=\"180\" rx=\"34\" ry=\"12\" fill=\"#d0222b\" transform=\"rotate(15 64 180)\"/><ellipse cx=\"52\" cy=\"207\" rx=\"20\" ry=\"8\" fill=\"#f3c654\" transform=\"rotate(15 52 207)\"/><rect x=\"135\" y=\"226\" width=\"62\" height=\"30\" fill=\"#d0222b\"/><path d=\"M135 228h62M135 254h62\" stroke=\"#f4b223\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"><ellipse cx=\"147\" cy=\"241\" rx=\"6\" ry=\"6\"/><ellipse cx=\"185\" cy=\"241\" rx=\"6\" ry=\"6\"/><path d=\"M155 234l10 14m0-14l-10 14M167 234l10 14m0-14l-10 14\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.65,
+"a1": 7.75,
+"y0": 2.0,
+"y1": 2.5,
+"p": 0.32,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 50\"><rect width=\"110\" height=\"50\" fill=\"#c9222a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"><ellipse cx=\"24\" cy=\"25\" rx=\"11\" ry=\"10\"/><ellipse cx=\"86\" cy=\"25\" rx=\"11\" ry=\"10\"/><path d=\"M37 13L54 37M54 13L37 37M56 13L73 37M73 13L56 37\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.65,
+"a1": 7.5,
+"y0": 0.5,
+"y1": 1.2,
+"p": 0.32,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 70\"><rect width=\"85\" height=\"70\" fill=\"#c9222a\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"><ellipse cx=\"18\" cy=\"35\" rx=\"9\" ry=\"9\"/><ellipse cx=\"67\" cy=\"35\" rx=\"9\" ry=\"9\"/><path d=\"M28 24L42 46M42 24L28 46M43 24L57 46M57 24L43 46\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,62 @@
+{
+"ancho": 4.8,
+"fondo": 9.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-3341.78,
+-7961.81
+],
+"derecha": [
+-0.29116,
+-0.95667
+],
+"fondo": [
+-0.95667,
+0.29116
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 3.25,
+"y0": 5.1,
+"y1": 5.86,
+"p": -0.12,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 76\"><rect width=\"275\" height=\"76\" fill=\"#edb934\"/><path fill=\"#bd2630\" d=\"M-30 76l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76zm28 0l38-76h14l-38 76z\"/><circle cx=\"46\" cy=\"38\" r=\"29\" fill=\"#ffffff\"/><circle cx=\"46\" cy=\"38\" r=\"26\" fill=\"#c4252f\"/><text x=\"46\" y=\"44\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#ffffff\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"46\" y=\"55\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">horas</text><g stroke=\"#ffe08a\" stroke-width=\"7\" stroke-linejoin=\"round\" paint-order=\"stroke\"><text x=\"85\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"37\" fill=\"#c4252f\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"203\" y=\"46\" font-family=\"Verdana\" font-style=\"italic\" font-size=\"32\" fill=\"#8e1a20\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g><text x=\"88\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#8e1a20\" stroke=\"#ffe08a\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" textLength=\"92\" lengthAdjust=\"spacing\">DROGUERÍA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.4,
+"a1": 3.2,
+"y0": 5.1,
+"y1": 5.82,
+"p": 3.74,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 72\"><rect width=\"80\" height=\"72\" fill=\"#edb934\"/><path fill=\"#bd2630\" d=\"M-30 72l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72z\"/><circle cx=\"40\" cy=\"36\" r=\"30\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"36\" r=\"27\" fill=\"#c4252f\"/><text x=\"40\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#ffffff\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"40\" y=\"53\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#ffffff\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">horas</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.95,
+"a1": 6.25,
+"y0": 5.1,
+"y1": 5.82,
+"p": 4.25,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 72\"><rect width=\"230\" height=\"72\" fill=\"#edb934\"/><path fill=\"#bd2630\" d=\"M-30 72l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72zm28 0l36-72h14l-36 72z\"/><g stroke=\"#ffe08a\" stroke-width=\"7\" stroke-linejoin=\"round\" paint-order=\"stroke\"><text x=\"10\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#c4252f\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"154\" y=\"43\" font-family=\"Verdana\" font-style=\"italic\" font-size=\"34\" fill=\"#8e1a20\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g><text x=\"14\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#8e1a20\" stroke=\"#ffe08a\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\" textLength=\"112\" lengthAdjust=\"spacing\">DROGUERÍA</text></svg>"
+}
+]
+}

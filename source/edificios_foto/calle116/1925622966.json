@@ -1,0 +1,72 @@
+{
+"ancho": 10.8,
+"fondo": 24.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-3391.6,
+-955.0
+],
+"derecha": [
+0.94616,
+-0.32369
+],
+"fondo": [
+-0.32369,
+-0.94616
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.3,
+"a1": 8.7,
+"y0": 5.82,
+"y1": 7.06,
+"p": -0.12,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 124\"><rect width=\"540\" height=\"124\" fill=\"#cdd1d5\"/><path d=\"M42 14 Q66 20 88 12 Q116 12 114 34 Q113 45 102 50 Q120 58 110 74 Q84 62 52 80 Q58 60 44 50 Q54 34 42 14 Z\" fill=\"#f0d42c\"/><circle cx=\"88\" cy=\"34\" r=\"6\" fill=\"#cdd1d5\"/><circle cx=\"89\" cy=\"34\" r=\"3\" fill=\"#24488f\"/><path d=\"M22 98 Q50 58 126 70 Q74 72 46 100 Q36 94 22 98 Z\" fill=\"#3f8f4f\"/><path d=\"M30 114 Q62 76 128 76 Q88 86 66 110 Q48 104 30 114 Z\" fill=\"#2b55a5\"/><text x=\"172\" y=\"26\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#ffffff\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">Pesquera</text><text x=\"170\" y=\"25\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#d0573f\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">Pesquera</text><text x=\"143\" y=\"90\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"78\" fill=\"#1b3567\" textLength=\"366\" lengthAdjust=\"spacingAndGlyphs\">Bedoya</text><text x=\"140\" y=\"87\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"78\" fill=\"#2b55a5\" textLength=\"366\" lengthAdjust=\"spacingAndGlyphs\">Bedoya</text><text x=\"205\" y=\"118\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"25\" fill=\"#2b55a5\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Mix Market</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.8,
+"a1": 10.55,
+"y0": 6.1,
+"y1": 7.02,
+"p": -0.12,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 92\"><rect width=\"175\" height=\"92\" fill=\"#2b55a5\"/><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"35\"><g fill=\"#1a3468\"><text x=\"31\" y=\"41\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Ceviche</text><text x=\"46\" y=\"76\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Sushi</text></g><g fill=\"#ffffff\"><text x=\"29\" y=\"39\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Ceviche</text><text x=\"44\" y=\"74\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Sushi</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 2.75,
+"y0": 2.6,
+"y1": 3.15,
+"p": -0.12,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 55\"><rect width=\"210\" height=\"55\" fill=\"#6f7d2c\"/><rect x=\"3\" y=\"3\" width=\"204\" height=\"49\" fill=\"none\" stroke=\"#4e5a1e\" stroke-width=\"3\"/><text x=\"15\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0e9a0\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 7.65,
+"y0": 1.55,
+"y1": 2.15,
+"p": 0.73,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 60\"><rect width=\"225\" height=\"60\" fill=\"#1c232b\"/><text x=\"26\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#d0573f\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Pesquera</text><text x=\"10\" y=\"53\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"44\" fill=\"#4a74c4\" textLength=\"203\" lengthAdjust=\"spacingAndGlyphs\">Bedoya</text></svg>"
+}
+]
+}

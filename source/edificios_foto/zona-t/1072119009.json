@@ -1,0 +1,72 @@
+{
+"ancho": 15.3,
+"fondo": 24.6,
+"pisos": 3,
+"marco": {
+"origen": [
+499.95,
+1239.29
+],
+"derecha": [
+-0.99544,
+-0.0954
+],
+"fondo": [
+-0.0954,
+0.99544
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 5.81,
+"y0": 3.13,
+"y1": 3.81,
+"p": 0.05,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 501 68\"><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"86\" fill=\"#85858b\"><text x=\"7\" y=\"66\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">THE</text><text x=\"139\" y=\"66\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">WINE</text><text x=\"304\" y=\"66\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">STORE</text></g><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"86\" fill=\"#e8e8ec\" stroke=\"#e8e8ec\" stroke-width=\"1.5\"><text x=\"5\" y=\"64\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">THE</text><text x=\"137\" y=\"64\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">WINE</text><text x=\"302\" y=\"64\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">STORE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 7.05,
+"y0": 3.2,
+"y1": 3.55,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 35\"><text x=\"3\" y=\"32\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#85858b\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">11-41</text><text x=\"2\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#e4e4e6\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">11-41</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.27,
+"a1": 10.67,
+"y0": 2.55,
+"y1": 3.7,
+"p": 7.85,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 115\"><rect width=\"140\" height=\"115\" fill=\"#693a2a\"/><g fill=\"#d8b45c\"><circle cx=\"70\" cy=\"11\" r=\"7.5\"/><circle cx=\"62\" cy=\"25\" r=\"7.5\"/><circle cx=\"78\" cy=\"25\" r=\"7.5\"/><circle cx=\"54\" cy=\"39\" r=\"7.5\"/><circle cx=\"70\" cy=\"39\" r=\"7.5\"/><circle cx=\"86\" cy=\"39\" r=\"7.5\"/></g><g fill=\"#693a2a\"><circle cx=\"70\" cy=\"11\" r=\"2.6\"/><circle cx=\"62\" cy=\"25\" r=\"2.6\"/><circle cx=\"78\" cy=\"25\" r=\"2.6\"/><circle cx=\"54\" cy=\"39\" r=\"2.6\"/><circle cx=\"70\" cy=\"39\" r=\"2.6\"/><circle cx=\"86\" cy=\"39\" r=\"2.6\"/></g><g fill=\"none\" stroke=\"#f0ece4\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M49 58Q28 59 10 65Q3 65 4 59Q7 55 11 59\"/><path d=\"M91 58Q112 59 130 65Q137 65 136 59Q133 55 129 59\"/><path d=\"M12 109Q70 97 128 109\"/></g><text x=\"53\" y=\"63\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0ece4\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">THE</text><text x=\"12\" y=\"97\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#f0ece4\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">WINE BAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 13.77,
+"y0": 1.72,
+"y1": 2.26,
+"p": 8.34,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 54\"><rect width=\"42\" height=\"54\" fill=\"#e8e8e8\"/><circle cx=\"21\" cy=\"19\" r=\"15\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"3\"/><text x=\"21\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#1a1a1a\">P</text><path d=\"M10.5 8.5L31.5 29.5\" stroke=\"#1a1a1a\" stroke-width=\"2.5\"/><rect x=\"5\" y=\"39\" width=\"32\" height=\"4\" fill=\"#3a3a3a\"/><rect x=\"5\" y=\"46\" width=\"32\" height=\"4\" fill=\"#3a3a3a\"/></svg>"
+}
+]
+}

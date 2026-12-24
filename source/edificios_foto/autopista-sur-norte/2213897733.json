@@ -1,0 +1,56 @@
+{
+"ancho": 10.0,
+"fondo": 22.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-2999.8,
+-7345.3
+],
+"derecha": [
+0.27178,
+0.96236
+],
+"fondo": [
+0.96236,
+-0.27178
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 5.8,
+"y0": 3.1,
+"y1": 3.76,
+"p": -0.19,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 66\"><rect width=\"450\" height=\"66\" fill=\"#5b6672\"/><rect y=\"61\" width=\"450\" height=\"5\" fill=\"#46505b\"/><text x=\"150\" y=\"44\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#f0f0f0\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">y Servicios</text><path d=\"M346 4H432Q446 4 446 18V48Q446 62 432 62H346Q332 62 332 48V18Q332 4 346 4Z\" fill=\"#e0a52c\"/><text x=\"389\" y=\"50\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#3b3530\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Tcs</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 9.95,
+"y0": 5.4,
+"y1": 6.05,
+"p": -0.19,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 65\"><rect width=\"120\" height=\"65\" fill=\"#c9252f\"/><path d=\"M7 14Q15 8 23 11Q32 15 28 24Q26 29 19 31Q30 32 30 42Q29 54 17 55Q10 55 5 51\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"48\" cy=\"33\" rx=\"14\" ry=\"21\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\"/><text x=\"67\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">años</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 5.5,
+"y0": 0.3,
+"y1": 1.3,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 100\"><rect width=\"80\" height=\"100\" fill=\"#6f8496\"/><path d=\"M10 18Q20 8 28 20Q40 28 52 20Q60 8 70 18L66 42Q76 62 70 88Q40 96 10 88Q4 62 14 42Z\" fill=\"#d5dce1\" stroke=\"#26313d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M18 28Q26 36 24 48M62 28Q54 36 56 48M28 40Q40 48 52 40M20 78V58L32 76V56M40 76V60Q48 52 54 62V78M40 69H54M62 58V78\" fill=\"none\" stroke=\"#26313d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

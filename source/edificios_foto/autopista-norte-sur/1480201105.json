@@ -1,0 +1,57 @@
+{
+"ancho": 10.0,
+"fondo": 19.7,
+"pisos": 7,
+"marco": {
+"origen": [
+-1165.6,
+-1255.0
+],
+"derecha": [
+-0.29943,
+-0.95412
+],
+"fondo": [
+-0.95412,
+0.29943
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.34,
+"a1": 6.98,
+"y0": 1.4,
+"y1": 1.78,
+"p": 0.84,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 38\"><rect width=\"64\" height=\"38\" fill=\"#d9d3bd\"/><ellipse cx=\"32\" cy=\"19\" rx=\"30\" ry=\"15\" fill=\"#b9a468\"/><ellipse cx=\"32\" cy=\"19\" rx=\"27.5\" ry=\"12.8\" fill=\"none\" stroke=\"#8a3a2a\" stroke-width=\"1\"/><path d=\"M14 28Q32 33 50 28\" fill=\"none\" stroke=\"#7a2420\" stroke-width=\"1.2\"/><text x=\"32\" y=\"24\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"17\" font-style=\"italic\" font-weight=\"bold\" fill=\"#7a2420\" text-anchor=\"middle\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Coffee</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.52,
+"a1": 8.13,
+"y0": 1.4,
+"y1": 1.78,
+"p": 0.84,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 61 38\"><rect width=\"61\" height=\"38\" fill=\"#d9d3bd\"/><ellipse cx=\"30.5\" cy=\"19\" rx=\"28.5\" ry=\"15\" fill=\"#b9a468\"/><ellipse cx=\"30.5\" cy=\"19\" rx=\"26\" ry=\"12.8\" fill=\"none\" stroke=\"#8a3a2a\" stroke-width=\"1\"/><path d=\"M13 28Q30.5 33 48 28\" fill=\"none\" stroke=\"#7a2420\" stroke-width=\"1.2\"/><text x=\"30.5\" y=\"24\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"17\" font-style=\"italic\" font-weight=\"bold\" fill=\"#7a2420\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Coffee</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.67,
+"a1": 9.23,
+"y0": 1.4,
+"y1": 1.78,
+"p": 0.84,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 38\"><rect width=\"56\" height=\"38\" fill=\"#d9d3bd\"/><ellipse cx=\"28\" cy=\"19\" rx=\"26\" ry=\"15\" fill=\"#b9a468\"/><ellipse cx=\"28\" cy=\"19\" rx=\"23.7\" ry=\"12.8\" fill=\"none\" stroke=\"#8a3a2a\" stroke-width=\"1\"/><path d=\"M12 28Q28 33 44 28\" fill=\"none\" stroke=\"#7a2420\" stroke-width=\"1.2\"/><text x=\"28\" y=\"24\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"17\" font-style=\"italic\" font-weight=\"bold\" fill=\"#7a2420\" text-anchor=\"middle\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">Coffee</text></svg>"
+}
+]
+}

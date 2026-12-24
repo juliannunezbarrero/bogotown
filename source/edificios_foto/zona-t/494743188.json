@@ -1,0 +1,89 @@
+{
+"ancho": 10.0,
+"fondo": 26.7,
+"pisos": 4,
+"marco": {
+"origen": [
+214.3,
+901.41
+],
+"derecha": [
+0.99915,
+-0.04132
+],
+"fondo": [
+-0.04132,
+-0.99915
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 5.4,
+"y0": 10.15,
+"y1": 10.95,
+"p": 1.78,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 80\"><g fill=\"none\" stroke=\"#4a2e2c\" stroke-width=\"11\" transform=\"translate(2,3)\"><path d=\"M8 56L43 9L76 56M96 6V51H146M165 56V11H218M165 32H210M236 56V11H289M236 32H281M306 56L341 9L376 56\"/></g><g fill=\"none\" stroke=\"#99635c\" stroke-width=\"10\"><path d=\"M8 56L43 9L76 56M96 6V51H146M165 56V11H218M165 32H210M236 56V11H289M236 32H281M306 56L341 9L376 56\"/><path d=\"M30 51H50M328 51H348\" stroke-width=\"8\"/></g><text x=\"250\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#e0bd62\" stroke=\"#1c1c1f\" stroke-width=\"3\" paint-order=\"stroke\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">DISCO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 5.45,
+"y0": 7.05,
+"y1": 9.75,
+"p": 1.78,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 270\"><path d=\"M0 0H212L188 98L122 270H28Z\" fill=\"#c5a05b\"/><g stroke=\"#a78345\" stroke-width=\"1.5\"><path d=\"M35 0L48 270M70 0L68 270M105 0L88 270M140 0L105 270M175 0L122 270\"/></g><g fill=\"#c9a55f\"><path d=\"M220 0H450L428 9H218Z\"/><path d=\"M216 17H409L387 26H214Z\"/><path d=\"M212 34H368L346 43H210Z\"/><path d=\"M208 51H327L305 60H206Z\"/><path d=\"M204 68H286L264 77H202Z\"/><path d=\"M200 85H245L220 96H197Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 4.75,
+"y0": 2.82,
+"y1": 3.38,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 56\"><rect width=\"380\" height=\"56\" fill=\"#2a2c2b\"/><g fill=\"none\" stroke=\"#45c6bd\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M14 7Q0 25 14 43M26 12Q15 25 26 38M366 7Q380 25 366 43M354 12Q365 25 354 38\"/></g><text x=\"36\" y=\"37\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"36\" fill=\"#45c6bd\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">ZOONORAMA</text><path d=\"M145 47H235\" stroke=\"#45c6bd\" stroke-width=\"3\" stroke-dasharray=\"7 3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 7.55,
+"y0": 2.8,
+"y1": 3.4,
+"p": 0.1,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 60\"><rect width=\"250\" height=\"60\" fill=\"#2a2626\"/><g font-family=\"Georgia\" font-size=\"58\" fill=\"#f1eef5\"><text x=\"5\" y=\"51\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">G</text><text x=\"67\" y=\"51\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Y</text><text x=\"195\" y=\"51\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">L</text></g><g fill=\"#8e68c4\"><circle cx=\"157\" cy=\"10\" r=\"8\"/><path d=\"M149 15Q157 20 166 15L178 25L175 36L190 55H168L158 43L147 55H122L139 36L135 25Z\"/></g><path d=\"M145 26L151 36L142 48M169 26L164 36L174 48\" fill=\"none\" stroke=\"#5b3b8c\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.75,
+"a1": 9.8,
+"y0": 2.84,
+"y1": 3.36,
+"p": 0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 52\"><rect width=\"205\" height=\"52\" fill=\"#2b2222\"/><path d=\"M8 31L25 8L42 31M53 6V28H79M90 31V9H117M90 19H113M128 31V9H155M128 19H151M163 31L180 8L197 31M20 28H29M175 28H184\" fill=\"none\" stroke=\"#a8433c\" stroke-width=\"5\"/><text x=\"55\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#a8433c\" textLength=\"95\">DISCO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 0.85,
+"y0": 2.7,
+"y1": 3.5,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 80\"><g fill=\"none\" stroke=\"#b08a4a\"><circle cx=\"32\" cy=\"54\" r=\"22\" stroke-width=\"6\"/><circle cx=\"32\" cy=\"54\" r=\"11\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"18\" r=\"14\" stroke-width=\"6\"/><path d=\"M23 63L41 45\" stroke-width=\"4\"/></g><circle cx=\"32\" cy=\"18\" r=\"5\" fill=\"#b08a4a\"/></svg>"
+}
+]
+}

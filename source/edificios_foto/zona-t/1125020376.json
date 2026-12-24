@@ -1,0 +1,33 @@
+{
+"ancho": 10.0,
+"fondo": 15.2,
+"pisos": 2,
+"marco": {
+"origen": [
+297.64,
+1405.28
+],
+"derecha": [
+-0.07363,
+0.99729
+],
+"fondo": [
+0.99729,
+0.07363
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 9.8,
+"y0": 1.38,
+"y1": 1.88,
+"p": -0.54,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 50\"><rect width=\"190\" height=\"50\" fill=\"#8c9694\"/><rect width=\"190\" height=\"1.5\" fill=\"#b4bcba\"/><rect y=\"48.5\" width=\"190\" height=\"1.5\" fill=\"#b4bcba\"/><circle cx=\"32\" cy=\"25\" r=\"20\" fill=\"#20282a\"/><circle cx=\"32\" cy=\"25\" r=\"17\" fill=\"none\" stroke=\"#8c9694\" stroke-width=\"1.2\"/><path d=\"M20 31V22H31V17H42V31Z\" fill=\"#8c9694\"/><path d=\"M22 21V15H26V21Z\" fill=\"#8c9694\"/><rect x=\"33.5\" y=\"19.5\" width=\"6\" height=\"5\" fill=\"#20282a\"/><circle cx=\"25\" cy=\"32\" r=\"3.2\" fill=\"#8c9694\" stroke=\"#20282a\" stroke-width=\"1\"/><circle cx=\"37\" cy=\"32\" r=\"3.2\" fill=\"#8c9694\" stroke=\"#20282a\" stroke-width=\"1\"/><text x=\"62\" y=\"33\" font-family=\"Georgia, serif\" font-size=\"30\" fill=\"#20282a\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Estación</text><rect x=\"62\" y=\"40\" width=\"120\" height=\"1.2\" fill=\"#20282a\"/></svg>"
+}
+]
+}

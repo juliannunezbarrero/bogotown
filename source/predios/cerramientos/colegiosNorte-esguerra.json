@@ -1,0 +1,139 @@
+{
+ "predio": "Colegio Nacional Nicolás Esguerra",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 68: fotos de calle de feb-2025. Calle 9C: fotos de calle de ene-2025.",
+ "dentro": [
+  -4625.4,
+  7900.9
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4501.5,
+     7821.3
+    ],
+    [
+     -4491.4,
+     7961.6
+    ]
+   ],
+   "nombre": "Avenida 68",
+   "color": "#3f7464",
+   "colorPoste": "#3f7464",
+   "alto": 2.3,
+   "zocalo": "#5b5a55",
+   "altoZocalo": 0.35,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4491.4,
+     7961.6
+    ],
+    [
+     -4568.4,
+     7960.9
+    ]
+   ],
+   "nombre": "Calle 9C",
+   "color": "#e6e8e6",
+   "alto": 2.1,
+   "zocalo": "#3a2c27",
+   "altoZocalo": 0.55,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -4568.4,
+     7960.9
+    ],
+    [
+     -4575.8,
+     7960.8
+    ],
+    [
+     -4664.9,
+     7961.1
+    ]
+   ],
+   "nombre": "Calle 9C, portería",
+   "color": "#b5603f",
+   "alto": 2.3,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4664.9,
+     7961.1
+    ],
+    [
+     -4785.2,
+     7961.5
+    ],
+    [
+     -4817.2,
+     7960.3
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#8f9694",
+   "altoZocalo": 0,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4817.2,
+     7960.3
+    ],
+    [
+     -4840.4,
+     7831.7
+    ],
+    [
+     -4667.4,
+     7818.4
+    ],
+    [
+     -4605.1,
+     7816.1
+    ],
+    [
+     -4574.1,
+     7814.8
+    ],
+    [
+     -4509.8,
+     7820.5
+    ],
+    [
+     -4501.5,
+     7821.3
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#8f9694",
+   "altoZocalo": 0,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4571.1,
+   "z": 7960.9,
+   "ancho": 5,
+   "color": "#e6e8e6",
+   "relleno": "barrotes",
+   "hojas": "batientes",
+   "colorPilar": "#8a897c"
+  }
+ ]
+}

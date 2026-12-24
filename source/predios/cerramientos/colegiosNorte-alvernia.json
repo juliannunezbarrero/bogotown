@@ -1,0 +1,98 @@
+{
+ "predio": "Colegio Alvernia",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Transversal 77: fotos de calle de ene-2025.",
+ "dentro": [
+  -5662.2,
+  -5962.3
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5692.6,
+     -6053.2
+    ],
+    [
+     -5664.7,
+     -6031.8
+    ],
+    [
+     -5652.1,
+     -6026.5
+    ],
+    [
+     -5642.4,
+     -6024.5
+    ],
+    [
+     -5618.6,
+     -6006.6
+    ],
+    [
+     -5554.1,
+     -5981.4
+    ],
+    [
+     -5418.1,
+     -5904.6
+    ]
+   ],
+   "nombre": "Transversal 77",
+   "color": "#8f9694",
+   "colorPoste": "#8f9694",
+   "zocalo": "#9b988d",
+   "altoZocalo": 0.7,
+   "alto": 2.2,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5692.6,
+     -6053.2
+    ],
+    [
+     -5710.9,
+     -6041.2
+    ],
+    [
+     -5731.4,
+     -6029.2
+    ],
+    [
+     -5715.1,
+     -6003.0
+    ],
+    [
+     -5831.2,
+     -5947.2
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -5659.3,
+   "z": -6029.5,
+   "ancho": 8,
+   "color": "#8f9694",
+   "hojas": "batientes",
+   "colorPilar": "#9b988d",
+   "caseta": "izquierda",
+   "colorCaseta": "#b5673f"
+  },
+  {
+   "x": -5558.4,
+   "z": -5983.1,
+   "ancho": 7,
+   "color": "#8a6a4a",
+   "colorPilar": "#b5673f"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+"ancho": 25.8,
+"fondo": 58.3,
+"pisos": 12,
+"marco": {
+"origen": [
+879.0,
+1853.4
+],
+"derecha": [
+0.1052,
+-0.99445
+],
+"fondo": [
+-0.99445,
+-0.1052
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 16.1,
+"y0": 31.8,
+"y1": 38.6,
+"p": 1.45,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 680\"><rect x=\"12\" y=\"4\" width=\"456\" height=\"306\" fill=\"#5f9a80\"/><path d=\"M48 206 C30 186 42 160 68 156 C62 128 88 108 114 112 C122 80 158 64 188 76 C208 48 260 44 284 68 C314 54 352 72 358 100 C390 96 414 118 410 144 C440 150 450 184 430 204 C412 222 384 214 370 208 C350 226 322 222 306 212 C290 218 278 222 268 232 C264 256 270 274 296 290 L190 290 C214 274 220 254 214 232 C202 220 188 218 174 212 C154 226 126 222 112 208 C92 220 64 222 48 206 Z\" fill=\"#b5c4b3\"/><path d=\"M232 240 L176 194 M246 236 L244 170 M254 240 L314 190\" stroke=\"#5f9a80\" stroke-width=\"6\" fill=\"none\"/><path d=\"M12 290 H468 V310 H12 Z\" fill=\"#4f8a70\"/><text x=\"22\" y=\"416\" font-family=\"Arial\" font-size=\"116\" font-weight=\"400\" fill=\"#a29a87\" stroke=\"#a29a87\" stroke-width=\"3\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">BANCO</text><text x=\"4\" y=\"588\" font-family=\"Georgia\" font-size=\"220\" font-weight=\"400\" fill=\"#3f689f\" stroke=\"#3f689f\" stroke-width=\"5\" textLength=\"472\" lengthAdjust=\"spacingAndGlyphs\">GNB</text><text x=\"22\" y=\"674\" font-family=\"Arial\" font-size=\"94\" font-weight=\"400\" fill=\"#8e8b72\" stroke=\"#8e8b72\" stroke-width=\"3\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">SUDAMERIS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.1,
+"a1": 16.2,
+"y0": 3.1,
+"y1": 4.4,
+"p": 2.95,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 130\"><rect width=\"410\" height=\"130\" fill=\"#27272b\"/><text x=\"6\" y=\"58\" font-family=\"Arial\" font-size=\"50\" fill=\"#d8d8d4\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">BANCO</text><text x=\"180\" y=\"58\" font-family=\"Arial\" font-size=\"50\" font-weight=\"700\" fill=\"#e2e2de\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">GNB</text><text x=\"36\" y=\"112\" font-family=\"Arial\" font-size=\"50\" fill=\"#d8d8d4\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">SUDAMERIS</text><rect x=\"296\" y=\"20\" width=\"108\" height=\"92\" fill=\"#c9c9c5\"/><path d=\"M304 80 C299 73 303 66 310 65 C308 56 316 50 323 52 C326 41 336 37 343 40 C349 32 360 32 366 38 C374 34 383 40 384 48 C392 47 397 54 396 61 C403 64 403 75 397 80 C391 84 385 82 381 80 C375 85 368 83 364 81 C358 83 356 86 356 91 C356 98 359 102 366 106 L336 106 C343 102 345 97 344 90 C342 84 338 83 333 81 C328 85 322 84 318 80 C313 84 308 84 304 80 Z\" fill=\"#3a3a3d\"/></svg>"
+}
+]
+}

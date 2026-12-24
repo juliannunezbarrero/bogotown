@@ -1,0 +1,53 @@
+{
+"ancho": 10.0,
+"fondo": 24.3,
+"pisos": 2,
+"marco": {
+"origen": [
+340.32,
+1434.62
+],
+"derecha": [
+-0.10722,
+0.99424
+],
+"fondo": [
+0.99424,
+0.10722
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 4.35,
+"y0": 6.68,
+"y1": 7.12,
+"p": 4.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 44\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\"><text x=\"6\" y=\"36\" textLength=\"295\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4f8ba3\">ANTONINA CANAL</text><text x=\"3\" y=\"34\" textLength=\"295\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2b3036\">ANTONINA CANAL</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.33,
+"a1": 8.13,
+"y0": 2.92,
+"y1": 3.72,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><rect width=\"80\" height=\"80\" fill=\"#35211f\"/><g fill=\"#e6dfc8\" transform=\"translate(40 40) rotate(12)\"><path id=\"a\" d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(45)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(90)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(135)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(180)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(225)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(270)\"/><path d=\"M0 -13C-8 -19 -7 -30 0 -36C7 -30 8 -19 0 -13Z\" transform=\"rotate(315)\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.98,
+"a1": 5.58,
+"y0": 1.95,
+"y1": 2.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 65\"><g fill=\"none\" stroke=\"#a9a7a0\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M30 3C36 3 40 8 44 15L55 38C60 50 56 61 45 61H15C4 61 0 50 5 38L16 15C20 8 24 3 30 3Z\"/><path d=\"M16 61V38Q16 35 19 35H41Q44 35 44 38V61\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 44.9,
+"fondo": 63.5,
+"pisos": 10,
+"marco": {
+"origen": [
+-6163.84,
+3643.34
+],
+"derecha": [
+-0.92355,
+-0.38348
+],
+"fondo": [
+-0.38348,
+0.92355
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 23.5,
+"y0": 34.3,
+"y1": 36.2,
+"p": 2.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1960 190\"><rect x=\"5\" y=\"5\" width=\"180\" height=\"180\" fill=\"#b3262e\"/><g fill=\"none\" stroke=\"#e9dfd6\" stroke-width=\"7\"><rect x=\"17\" y=\"17\" width=\"156\" height=\"156\"/><path d=\"M95 17L173 95L95 173L17 95Z\"/><path d=\"M17 17L173 173M173 17L17 173\"/><path d=\"M95 56L134 95L95 134L56 95Z\"/><path d=\"M56 17L17 56M134 17L173 56M17 134L56 173M173 134L134 173\"/></g><text x=\"225\" y=\"150\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"172\" fill=\"#b3262e\" stroke=\"#b3262e\" stroke-width=\"3\" textLength=\"1720\" lengthAdjust=\"spacingAndGlyphs\">Hilton Garden Inn</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 42.0,
+"a1": 53.0,
+"y0": 34.3,
+"y1": 36.1,
+"p": 0.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 180\"><g transform=\"translate(5 27) scale(0.66)\"><rect x=\"5\" y=\"5\" width=\"180\" height=\"180\" fill=\"#b3262e\"/><g fill=\"none\" stroke=\"#e9dfd6\" stroke-width=\"7\"><rect x=\"17\" y=\"17\" width=\"156\" height=\"156\"/><path d=\"M95 17L173 95L95 173L17 95Z\"/><path d=\"M17 17L173 173M173 17L17 173\"/><path d=\"M95 56L134 95L95 134L56 95Z\"/><path d=\"M56 17L17 56M134 17L173 56M17 134L56 173M173 134L134 173\"/></g></g><text x=\"150\" y=\"126\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"102\" fill=\"#b3262e\" stroke=\"#b3262e\" stroke-width=\"2\" textLength=\"940\" lengthAdjust=\"spacingAndGlyphs\">Hilton Garden Inn</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 14.1,
+"y0": 3.5,
+"y1": 4.3,
+"p": 2.47,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 80\"><rect width=\"360\" height=\"80\" fill=\"#b3262e\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"50\" fill=\"#ffffff\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\">Garden Inn</text></svg>"
+}
+]
+}

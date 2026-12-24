@@ -1,0 +1,61 @@
+{
+"ancho": 13.1,
+"fondo": 16.0,
+"pisos": 14,
+"marco": {
+"origen": [
+584.7,
+762.95
+],
+"derecha": [
+0.05326,
+-0.99858
+],
+"fondo": [
+-0.99858,
+-0.05326
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.4,
+"a1": 7.0,
+"y0": 3.9,
+"y1": 6.6,
+"p": 13.07,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 270'><rect width='660' height='270' fill='#202326'/><rect x='470' width='190' height='176' fill='#7fa9cf'/><path d='M470 120L530 95L600 110L660 90V176H470Z' fill='#4d6b4a'/><path d='M505 176V62L560 30L625 58V176Z' fill='#e9ebea'/><path d='M560 30L625 58V176H560Z' fill='#c9ced0'/><path d='M508 78L558 52M508 98L558 76M508 118L558 100M508 138L558 124M508 158L558 148M562 52L623 76M562 76L623 96M562 100L623 116M562 124L623 136M562 148L623 156' stroke='#59656d' stroke-width='7'/><circle cx='48' cy='36' r='17' fill='none' stroke='#e0483c' stroke-width='5'/><path d='M33 55L37 43L46 51Z' fill='#e0483c'/><path d='M41 28q1 14 15 17l4-6-6-4-4 3q-4-2-5-6l3-3-3-5z' fill='#e0483c'/><g font-family='Arial' font-weight='bold' fill='#fff'><text x='82' y='42' font-size='37' textLength='232'>317 367 1557</text><text x='82' y='79' font-size='37' textLength='232'>317 547 4599</text><text x='24' y='110' font-size='27' fill='#e0483c' textLength='290'>WWW.86ONCE.COM</text><text x='24' y='139' font-size='24' textLength='290'>Apartamentos desde 59m²</text><text x='24' y='166' font-size='24' textLength='130'>hasta 246m²</text></g><rect x='352' y='16' width='92' height='92' fill='#fff'/><path d='M360 24h24v24h-24zM412 24h24v24h-24zM360 76h24v24h-24zM392 24h8v16h-8zM392 48h16v8h-16zM360 56h16v8h-16zM416 56h20v8h-20zM392 64h8v20h-8zM408 72h12v12h-12zM424 80h12v20h-12zM396 92h20v8h-20z' fill='#202326'/><path d='M367 31h10v10h-10zM419 31h10v10h-10zM367 83h10v10h-10z' fill='#fff'/><text x='346' y='156' font-family='Georgia' font-weight='bold' font-size='40' fill='#e0483c' textLength='106'>8Once</text><rect y='176' width='660' height='46' fill='#c93a36'/><text x='24' y='209' font-family='Arial' font-weight='bold' font-size='30' fill='#fff' textLength='500'>Muchas experiencias a pocos pasos</text><rect y='222' width='660' height='48' fill='#f1f2f2'/><g fill='#4b5865'><circle cx='412' cy='246' r='11'/><path d='M508 257L520 234L532 257Z'/><rect x='430' y='240' width='52' height='5'/><rect x='430' y='249' width='38' height='4'/><rect x='540' y='240' width='60' height='5'/><rect x='540' y='249' width='44' height='4'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 3.65,
+"y0": 1.35,
+"y1": 1.8,
+"p": -0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 45'><g fill='none' stroke='#4f86b0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M22 11L6 17L20 24L4 34'/><path d='M29 9L25 35M42 11L27 22L43 32'/><path d='M49 10L46 33L61 25L59 14L45 11'/><path d='M68 34L70 11L82 15L70 22L86 33'/><path d='M3 39Q40 30 87 38' stroke-width='1.8'/><path d='M12 7Q45 2 80 7' stroke-width='1.5'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 6.85,
+"y0": 1.2,
+"y1": 1.75,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 55'><g fill='none' stroke='#26282a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M8 5L6 24M8 5L17 8L8 14L18 19L6 24'/><path d='M24 23L29 6L35 23M25 17H34'/><path d='M41 23V6L51 10L41 15'/><path d='M66 6L56 9L65 16L55 23'/><path d='M72 6V23H84M72 6H83M72 14H81'/><path d='M7 31L5 50M7 31L17 35L7 40L18 45L5 50'/><path d='M36 31L24 33V49L36 47M24 40H33'/><path d='M52 31L41 35L52 42L40 50'/><path d='M62 32L56 41L62 49L69 41Z'/><path d='M75 50V32L85 36L75 41L87 51'/><path d='M3 27L87 26' stroke-width='1.5'/></g></svg>"
+}
+]
+}

@@ -1,0 +1,31 @@
+{
+"ancho": 42.0,
+"fondo": 30.5,
+"pisos": 7,
+"marco": {
+"origen": [
+1015.24,
+-3722.31
+],
+"derecha": [
+-0.39229,
+-0.91984
+],
+"fondo": [
+-0.91984,
+0.39229
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.1,
+"y0": 0.8,
+"y1": 8.3,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 750\"><rect width=\"280\" height=\"750\" fill=\"#15181c\"/><rect width=\"280\" height=\"132\" fill=\"#87949a\"/><rect y=\"132\" width=\"280\" height=\"98\" fill=\"#6f9288\"/><g fill=\"none\" stroke=\"#ffffff\"><circle cx=\"140\" cy=\"72\" r=\"54\" stroke-width=\"7\"/><circle cx=\"140\" cy=\"72\" r=\"25\" stroke-width=\"7\"/><path d=\"M140 60V84M128 72H152\" stroke-width=\"6\"/></g><path d=\"M0 282H280M0 334H280M0 386H280M0 438H280M0 490H280M0 542H280M0 594H280M0 646H280M0 698H280M70 230V750M210 230V750\" stroke=\"#4b5157\" stroke-width=\"2\" fill=\"none\"/><text x=\"10\" y=\"194\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">Bogotá Regency</text><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"84\" fill=\"#f4f5f5\" text-anchor=\"middle\"><text x=\"140\" y=\"318\">H</text><text x=\"140\" y=\"402\">O</text><text x=\"140\" y=\"486\">T</text><text x=\"140\" y=\"570\">E</text><text x=\"140\" y=\"654\">L</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,143 @@
+{
+"ancho": 25.2,
+"fondo": 14.0,
+"pisos": 10,
+"marco": {
+"origen": [
+425.11,
+2299.89
+],
+"derecha": [
+-0.14309,
+0.98971
+],
+"fondo": [
+0.98971,
+0.14309
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 3.6,
+"y0": 3.75,
+"y1": 4.32,
+"p": 1.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 57\"><rect width=\"290\" height=\"57\" fill=\"#1d1d1f\"/><text x=\"44\" y=\"44\" font-family=\"Arial Rounded MT Bold, Arial Black, Arial\" font-weight=\"900\" font-size=\"43\" fill=\"#ff5a2a\" stroke=\"#ff5a2a\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">DUNKIN'</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 3.6,
+"y0": 4.36,
+"y1": 4.78,
+"p": 1.13,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 42\"><rect width=\"290\" height=\"42\" fill=\"#f2f2f2\"/><rect x=\"142\" y=\"4\" width=\"142\" height=\"34\" fill=\"#d9667f\"/><text x=\"12\" y=\"32\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"31\" fill=\"#151515\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">PLANETA</text><text x=\"149\" y=\"32\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"31\" fill=\"#ffffff\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">SEX SHOP</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.6,
+"a1": 4.4,
+"y0": 3.8,
+"y1": 4.35,
+"p": 0.43,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 55\"><rect width=\"280\" height=\"55\" fill=\"#e4572e\"/><text x=\"40\" y=\"42\" font-family=\"Arial Rounded MT Bold, Arial Black, Arial\" font-weight=\"900\" font-size=\"41\" fill=\"#f6f2ee\" stroke=\"#f6f2ee\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">DUNKIN'</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 10.2,
+"y0": 2.9,
+"y1": 3.35,
+"p": 1.1,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 45\"><rect width=\"280\" height=\"45\" fill=\"#292522\"/><path d=\"M0 9H280M0 18H280M0 27H280M0 36H280\" stroke=\"#3a332e\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#e8e2d6\" stroke-width=\"1.6\"><circle cx=\"32\" cy=\"22.5\" r=\"18\"/><ellipse cx=\"32\" cy=\"22.5\" rx=\"9\" ry=\"18\"/><path d=\"M18 11Q32 17 46 11M18 34Q32 28 46 34\"/></g><rect x=\"10\" y=\"16\" width=\"44\" height=\"13\" fill=\"#292522\"/><text x=\"11\" y=\"26.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#e8e2d6\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">FOOD</text><text x=\"82\" y=\"22\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"21\" fill=\"#e8e2d6\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">Food</text><text x=\"166\" y=\"36\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"23\" fill=\"#e8e2d6\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Monster</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.8,
+"a1": 14.0,
+"y0": 3.66,
+"y1": 4.32,
+"p": 2.28,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 66\"><rect width=\"320\" height=\"66\" fill=\"#1c1c1e\"/><text x=\"48\" y=\"50\" font-family=\"Arial Rounded MT Bold, Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#ff5a2a\" stroke=\"#ff5a2a\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">DUNKIN'</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 9.15,
+"y0": 6.56,
+"y1": 7.07,
+"p": 3.38,
+"reemplaza": [
+23
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 51\"><rect width=\"280\" height=\"51\" fill=\"#b3202c\"/><rect y=\"46\" width=\"280\" height=\"5\" fill=\"#d8486a\"/><text x=\"24\" y=\"38\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"34\" fill=\"#f7eeee\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">TU DESEO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.85,
+"a1": 16.95,
+"y0": 6.56,
+"y1": 7.07,
+"p": 3.38,
+"reemplaza": [
+25
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 51\"><rect width=\"410\" height=\"51\" fill=\"#2f6f73\"/><rect x=\"3\" y=\"3\" width=\"404\" height=\"45\" fill=\"none\" stroke=\"#a9d6d2\" stroke-width=\"2\"/><text x=\"14\" y=\"37\" font-family=\"Arial\" font-weight=\"700\" font-size=\"33\" fill=\"#ffffff\" stroke=\"#d5f4f2\" stroke-width=\"0.6\" textLength=\"382\" lengthAdjust=\"spacingAndGlyphs\">ODONTOLOGIA ESTETICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.6,
+"a1": 16.4,
+"y0": 5.6,
+"y1": 6.3,
+"p": 3.5,
+"reemplaza": [
+27
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 70\"><rect width=\"280\" height=\"70\" fill=\"#d5dedb\"/><path d=\"M0 0H280V24Q190 -4 100 18Q45 32 0 70Z\" fill=\"#35575a\"/><path d=\"M8 23Q24 5 39 12Q48 5 72 18Q61 47 38 48Q18 46 8 23Z\" fill=\"#b3202c\"/><path d=\"M15 23Q38 14 65 20Q54 36 38 37Q23 35 15 23Z\" fill=\"#3a1015\"/><path d=\"M18 22Q39 16 62 20Q54 29 39 30Q26 29 18 22Z\" fill=\"#ffffff\"/><path d=\"M205 34L247 20V56Z\" fill=\"#b9cbc7\"/><text x=\"82\" y=\"50\" font-family=\"Arial\" font-size=\"15\" fill=\"#2f6f73\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">ODONTOLOGIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.35,
+"a1": 19.95,
+"y0": 6.56,
+"y1": 7.07,
+"p": 3.38,
+"reemplaza": [
+26
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 51\"><rect width=\"260\" height=\"51\" fill=\"#141416\"/><text x=\"14\" y=\"33\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#f5f5f5\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">TATTOO</text><text x=\"18\" y=\"47\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"15\" fill=\"#e23a9a\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Supply</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.0,
+"a1": 24.9,
+"y0": 4.43,
+"y1": 4.82,
+"p": 1.98,
+"reemplaza": [
+38,
+39
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 39\"><rect width=\"290\" height=\"39\" fill=\"#1d1a1f\"/><path d=\"M10 31V15Q10 8 16 8Q22 8 22 15V28M22 15Q22 8 28 8Q34 8 34 15V30M41 9V17Q41 24 47 24Q54 24 54 17V9M54 17V27Q54 34 46 34H41\" fill=\"none\" stroke=\"#ff4fa8\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"31\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#ff4fa8\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">LOVE</text><text x=\"172\" y=\"28\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#ff4fa8\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">SEX SHOP</text></svg>"
+}
+]
+}

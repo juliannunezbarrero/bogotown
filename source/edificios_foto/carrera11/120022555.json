@@ -1,0 +1,122 @@
+{
+"ancho": 15.6,
+"fondo": 39.6,
+"pisos": 7,
+"marco": {
+"origen": [
+661.22,
+-198.4
+],
+"derecha": [
+-0.00517,
+0.99999
+],
+"fondo": [
+0.99999,
+0.00517
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 14.2,
+"y0": 2.75,
+"y1": 3.4,
+"p": 0.39,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 65\"><rect width=\"1100\" height=\"65\" fill=\"#e9ebe8\"/><path d=\"M0 0H22Q18 30 0 42Z\" fill=\"#f0b429\"/><path d=\"M0 28Q14 34 12 65H0Z\" fill=\"#c2246e\"/><path d=\"M430 65Q436 22 480 0H575Q625 18 645 65Z\" fill=\"#168a86\"/><path d=\"M466 8Q474 0 482 0H572Q560 24 524 26Q488 26 466 8Z\" fill=\"#f0a72c\"/><path d=\"M430 65Q433 32 462 11Q492 30 496 65Z\" fill=\"#c2246e\"/><path d=\"M496 65Q494 40 482 25Q505 30 526 26Q548 40 552 65Z\" fill=\"#0f6f74\"/><text x=\"88\" y=\"47\" font-family=\"Verdana\" font-size=\"42\" fill=\"#2c2c2e\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">vitalea</text><path d=\"M154 11Q163 21 172 11\" fill=\"none\" stroke=\"#2c2c2e\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"870\" y=\"30\" font-family=\"Verdana\" font-size=\"27\" fill=\"#8a8d8d\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">laboratorio</text><text x=\"870\" y=\"55\" font-family=\"Verdana\" font-size=\"27\" fill=\"#8a8d8d\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">clínico</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.4,
+"a1": 14.4,
+"y0": 3.5,
+"y1": 4.27,
+"p": -0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 77\"><g font-family=\"Verdana\" font-weight=\"bold\" fill=\"#3a3a3c\"><text x=\"22\" y=\"33\" font-size=\"30\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">SEÑORIAL</text><text x=\"4\" y=\"70\" font-size=\"30\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">93A-24/26</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.1,
+"a1": 14.2,
+"y0": 1.25,
+"y1": 2.65,
+"p": 0.93,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 140\"><path d=\"M0 92H410V126H0Z\" fill=\"#c2246e\"/><path d=\"M0 92H48Q44 126 0 126Z\" fill=\"#d9c52e\"/><circle cx=\"66\" cy=\"109\" r=\"17\" fill=\"#168a86\"/><path d=\"M92 126Q96 92 134 92H178Q172 126 136 126Z\" fill=\"#f0a72c\"/><path d=\"M178 92H236Q232 126 200 126H150Q176 118 178 92Z\" fill=\"#d8377f\"/><path d=\"M236 126Q240 92 276 92H306Q304 126 272 126Z\" fill=\"#d9c52e\"/><path d=\"M318 126Q320 94 350 92Q380 96 382 126Z\" fill=\"#168a86\"/><path d=\"M382 126Q384 98 410 92V126Z\" fill=\"#f0a72c\"/><rect x=\"132\" y=\"3\" width=\"146\" height=\"25\" fill=\"#c2246e\"/><g font-family=\"Verdana\" font-size=\"23\" fill=\"#ffffff\"><text x=\"96\" y=\"23\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Un</text><text x=\"137\" y=\"23\" font-weight=\"bold\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">diagnóstico</text><g font-weight=\"bold\"><text x=\"90\" y=\"48\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">oportuno hace la</text><text x=\"80\" y=\"73\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">diferencia en tu futuro</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 9.4,
+"y0": 1.28,
+"y1": 1.78,
+"p": 0.91,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 50\"><rect width=\"450\" height=\"50\" fill=\"#7f9a3c\"/><path d=\"M0 0H34Q30 40 0 50Z\" fill=\"#168a86\"/><path d=\"M130 50Q134 6 174 0H214Q208 46 168 50Z\" fill=\"#d9c52e\"/><path d=\"M168 50Q210 44 214 0H262V50Z\" fill=\"#168a86\"/><path d=\"M226 50Q230 8 268 0H300V50Z\" fill=\"#f0a72c\"/><path d=\"M286 50Q288 10 312 0H450V50Z\" fill=\"#b8246a\"/><g font-family=\"Verdana\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\"><text x=\"20\" y=\"21\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Paternidad y</text><text x=\"42\" y=\"42\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Genética</text><text x=\"321\" y=\"21\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Laboratorio</text><text x=\"347\" y=\"42\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Clínico</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.6,
+"y0": 0.7,
+"y1": 2.7,
+"p": 1.26,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 200\"><g fill=\"none\" stroke=\"#a9aeb0\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 192C28 155 72 125 70 75C69 45 56 24 42 9C22 32 9 62 10 92C12 128 34 154 62 162C92 170 122 158 122 137C122 119 98 114 82 125C64 138 60 162 58 192\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 2.28,
+"y0": 0.22,
+"y1": 0.69,
+"p": 1.26,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 47\"><rect width=\"128\" height=\"47\" fill=\"#353d42\"/><text x=\"4\" y=\"26\" font-family=\"Georgia\" font-size=\"23\" fill=\"#e4e6e6\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">MARJALIZO</text><text x=\"44\" y=\"41\" font-family=\"Arial\" font-size=\"11\" fill=\"#b9bcbc\" textLength=\"79\" lengthAdjust=\"spacing\">PROPERTIES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.28,
+"a1": 14.7,
+"y0": 1.7,
+"y1": 2.35,
+"p": 0.98,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 42 65\"><rect width=\"42\" height=\"65\" fill=\"#f4f4f2\"/><circle cx=\"21\" cy=\"19\" r=\"14\" fill=\"none\" stroke=\"#222222\" stroke-width=\"2.5\"/><text x=\"21\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#222222\">P</text><rect x=\"11\" y=\"39\" width=\"20\" height=\"3\" fill=\"#c62828\"/><g fill=\"#444444\"><rect x=\"6\" y=\"46\" width=\"30\" height=\"3\"/><rect x=\"9\" y=\"52\" width=\"24\" height=\"3\"/><rect x=\"6\" y=\"58\" width=\"30\" height=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.63,
+"a1": 9.97,
+"y0": 1.75,
+"y1": 2.2,
+"p": 0.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 45\"><rect width=\"34\" height=\"45\" fill=\"#f4f0ee\"/><rect x=\"1\" y=\"1\" width=\"32\" height=\"43\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1\"/><text x=\"17\" y=\"23\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#222222\">P</text><circle cx=\"17\" cy=\"17\" r=\"12\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"3\"/><path d=\"M8.5 8.5L25.5 25.5\" stroke=\"#c62828\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"24\" height=\"2.5\" fill=\"#c62828\"/><rect x=\"8\" y=\"39\" width=\"18\" height=\"2.5\" fill=\"#c62828\"/></svg>"
+}
+]
+}

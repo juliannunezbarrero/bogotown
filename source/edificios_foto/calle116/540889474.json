@@ -1,0 +1,57 @@
+{
+"ancho": 17.0,
+"fondo": 36.0,
+"pisos": 9,
+"marco": {
+"origen": [
+-131.71,
+-2381.8
+],
+"derecha": [
+0.99896,
+-0.04554
+],
+"fondo": [
+-0.04554,
+-0.99896
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.3,
+"a1": 8.6,
+"y0": 21.0,
+"y1": 23.2,
+"p": 16.99,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 220\"><circle cx=\"112\" cy=\"112\" r=\"106\" fill=\"#2a3f94\"/><circle cx=\"107\" cy=\"109\" r=\"104\" fill=\"#ece9df\"/><circle cx=\"107\" cy=\"109\" r=\"90\" fill=\"none\" stroke=\"#bdb9ac\" stroke-width=\"4\"/><circle cx=\"107\" cy=\"109\" r=\"64\" fill=\"#e2ded2\" stroke=\"#bdb9ac\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#aaa699\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M78 146V104Q78 74 107 64Q136 74 136 104V146Z\"/><path d=\"M94 146V116Q94 102 107 102Q120 102 120 116V146\"/><path d=\"M68 146H146M107 64V54\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#2a3f94\" stroke=\"#e6e6f0\" stroke-width=\"5\" paint-order=\"stroke\"><text x=\"240\" y=\"108\" font-size=\"100\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\">Santafé</text><text x=\"240\" y=\"192\" font-size=\"72\" textLength=\"480\" lengthAdjust=\"spacingAndGlyphs\">Boutique Hotel</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.5,
+"a1": 4.7,
+"y0": 20.7,
+"y1": 23.1,
+"p": 5.12,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\"><circle cx=\"79\" cy=\"65\" r=\"63\" fill=\"#5d5a60\"/><circle cx=\"76\" cy=\"63\" r=\"61\" fill=\"#e4e0d3\"/><circle cx=\"76\" cy=\"63\" r=\"53\" fill=\"none\" stroke=\"#b3ae9f\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"63\" r=\"38\" fill=\"#d9d4c5\" stroke=\"#b3ae9f\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#9c9788\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M59 85V60Q59 43 76 37Q93 43 93 60V85Z\"/><path d=\"M68 85V67Q68 59 76 59Q84 59 84 67V85M53 85H99M76 37V31\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#2b2f6b\"><text x=\"8\" y=\"183\" font-size=\"60\" textLength=\"205\" lengthAdjust=\"spacingAndGlyphs\">Santafé</text><text x=\"8\" y=\"228\" font-size=\"46\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">Boutique Hotel</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 10.15,
+"y0": 2.8,
+"y1": 3.15,
+"p": -1.47,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 35\"><rect width=\"140\" height=\"35\" fill=\"#2f5a48\"/><rect x=\"1.5\" y=\"1.5\" width=\"137\" height=\"32\" fill=\"none\" stroke=\"#e9e2c4\" stroke-width=\"0.8\"/><circle cx=\"18\" cy=\"17.5\" r=\"12.5\" fill=\"#e9e2c4\"/><circle cx=\"18\" cy=\"17.5\" r=\"10.3\" fill=\"none\" stroke=\"#2f5a48\" stroke-width=\"0.8\"/><path d=\"M13 23V16Q13 12 18 10Q23 12 23 16V23ZM16 23V18.5Q16 16.5 18 16.5Q20 16.5 20 18.5V23\" fill=\"none\" stroke=\"#2f5a48\" stroke-width=\"1\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#e9e2c4\"><text x=\"36\" y=\"17\" font-size=\"15\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Santafé</text><text x=\"36\" y=\"29\" font-size=\"11.5\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">Boutique Hotel</text></g></svg>"
+}
+]
+}

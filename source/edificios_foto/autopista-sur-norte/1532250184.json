@@ -1,0 +1,149 @@
+{
+"ancho": 17.0,
+"fondo": 28.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1175.9,
+-1649.7
+],
+"derecha": [
+0.29685,
+0.95492
+],
+"fondo": [
+0.95492,
+-0.29685
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 2.2,
+"y0": 5.72,
+"y1": 6.68,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 96\"><rect width=\"190\" height=\"96\" fill=\"#d6d9da\"/><g fill=\"#d0202e\"><circle cx=\"66\" cy=\"24\" r=\"4.5\"/><circle cx=\"80\" cy=\"17\" r=\"4.5\"/><circle cx=\"95\" cy=\"14\" r=\"5\"/><circle cx=\"110\" cy=\"17\" r=\"4.5\"/><circle cx=\"124\" cy=\"24\" r=\"4.5\"/><path d=\"M65 30L76 40L79 24L89 38L95 21L101 38L111 24L114 40L125 30L117 47H73Z\"/><path d=\"M73 49Q95 45 117 49V53Q95 49 73 53Z\"/></g><text x=\"95\" y=\"80\" text-anchor=\"middle\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"26\" fill=\"#d0202e\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">ROYAL CANIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 5.6,
+"y0": 5.8,
+"y1": 6.72,
+"p": -0.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 92\"><text x=\"4\" y=\"62\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#f6f7f9\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">LaRes</text><text x=\"8\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#e3e6f0\" textLength=\"200\" lengthAdjust=\"spacing\">ELLOS MERECEN LO MEJOR</text><g fill=\"#c8232f\"><path d=\"M218 14Q226 22 238 17H256Q264 20 270 12Q272 26 260 30L256 42L244 48L236 38L234 29Q220 28 218 14Z\"/><path d=\"M272 14H308Q315 15 315 24V40H308V28L303 34V64H290V48H277V64H262V46L272 34Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 7.6,
+"y0": 5.74,
+"y1": 6.84,
+"p": -0.03,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 110\"><g fill=\"#d3222f\"><path d=\"M84 14Q96 14 104 28L112 41L100 51Q88 42 84 14Z\"/><path d=\"M104 51Q108 24 126 14L132 6L138 13L154 12Q152 25 138 28Q130 45 104 51Z\"/></g><text x=\"5\" y=\"82\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#f6f7f9\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Petplus</text><path d=\"M34 98H60M116 98H142\" stroke=\"#d3222f\" stroke-width=\"1.5\"/><text x=\"88\" y=\"103\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\" fill=\"#e3e6f0\" textLength=\"48\">CLINICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.55,
+"y0": 3.86,
+"y1": 5.28,
+"p": -0.04,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 142\"><rect width=\"280\" height=\"142\" fill=\"#9caab0\"/><g fill=\"#c5303a\"><path d=\"M126 19Q136 20 141 30L146 38L138 45Q129 38 126 19Z\"/><path d=\"M141 45Q144 26 157 19L161 13L165 18L177 17Q175 27 165 29Q159 41 141 45Z\"/></g><text x=\"140\" y=\"70\" text-anchor=\"middle\" font-family=\"Verdana,Arial\" font-size=\"29\" fill=\"#2d3d78\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Petplus</text><text x=\"140\" y=\"83\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#2d3d78\" textLength=\"30\">CLINICA</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#35447a\" text-anchor=\"middle\"><text x=\"140\" y=\"108\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">BIENVENIDOS A LA RED DE CLINICAS</text><text x=\"140\" y=\"126\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">VETERINARIAS MAS GRANDE DEL PAIS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.95,
+"y0": 2.76,
+"y1": 3.08,
+"p": -0.29,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 32\"><rect width=\"375\" height=\"32\" fill=\"#c6cbd0\"/><g font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"23\"><text x=\"20\" y=\"24\" fill=\"#c8232f\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">La<tspan fill=\"#2a3b88\">Res</tspan></text><text x=\"142\" y=\"24\" fill=\"#c8232f\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">La<tspan fill=\"#2a3b88\">Res</tspan></text><text x=\"264\" y=\"24\" fill=\"#c8232f\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">La<tspan fill=\"#2a3b88\">Res</tspan></text></g><path fill=\"#c8232f\" d=\"M86 7Q90 10 94 8H99L104 6Q104 12 100 13L98 18L94 20L91 13Q86 13 86 7ZM208 7Q212 10 216 8H221L226 6Q226 12 222 13L220 18L216 20L213 13Q208 13 208 7ZM330 7Q334 10 338 8H343L348 6Q348 12 344 13L342 18L338 20L335 13Q330 13 330 7Z\"/><path fill=\"#2a3b88\" d=\"M106 7H119V16L116 14V25H111V19H107V25H101V18L106 14ZM228 7H241V16L238 14V25H233V19H229V25H223V18L228 14ZM350 7H363V16L360 14V25H355V19H351V25H345V18L350 14Z\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.15,
+"a1": 16.35,
+"y0": 5.82,
+"y1": 6.88,
+"p": 0.07,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 106\"><rect width=\"520\" height=\"106\" fill=\"#34437f\"/><text x=\"174\" y=\"36\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#d9dce2\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">LaRes</text><g fill=\"#a9b84a\"><path d=\"M286 8Q291 13 298 10H308Q313 11 317 7Q318 16 311 18L308 26L301 30L296 24L295 18Q287 17 286 8Z\"/><path d=\"M318 9H337Q341 10 341 15V24H337V18L334 21V38H327V29H320V38H311V28L318 21Z\"/></g><text x=\"260\" y=\"83\" text-anchor=\"middle\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"39\" fill=\"#f2f3f6\" textLength=\"504\" lengthAdjust=\"spacingAndGlyphs\">Sr. Ganadero, Todo para su Finca</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.35,
+"a1": 12.45,
+"y0": 2.65,
+"y1": 3.75,
+"p": -0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#e9e7e6\"/><rect x=\"4\" y=\"4\" width=\"102\" height=\"102\" fill=\"#d3232f\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M14 24L48 17Q82 14 84 50Q85 86 52 93L27 97ZM36 38L42 75L50 73Q64 69 62 51Q60 34 46 36Z\"/><circle cx=\"79\" cy=\"32\" r=\"20\" fill=\"#d3232f\"/><circle cx=\"79\" cy=\"32\" r=\"17\" fill=\"#f3c62f\"/><path d=\"M71 27L80 20H85V44H77V30L73 33Z\" fill=\"#d3232f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 11.42,
+"y0": 3.74,
+"y1": 5.28,
+"p": 0.07,
+"reemplaza": [
+36,
+37,
+38
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 272 154\"><rect width=\"272\" height=\"154\" fill=\"#6fa9d2\"/><path d=\"M0 50Q50 34 100 46T200 42T272 40V82H0Z\" fill=\"#dbe7ee\"/><path d=\"M0 82Q18 64 40 78Q65 66 90 80L272 72V154H0Z\" fill=\"#35612f\"/><path d=\"M0 100Q130 84 272 98V154H0Z\" fill=\"#74a23c\"/><path d=\"M100 58Q135 40 176 38L188 22L194 12L199 20H214L221 11L223 23L236 27L223 33L220 54Q212 64 202 58L196 76L188 90L186 132H175L172 98L132 96L126 130H115L112 92L103 82L98 120L93 118Z\" fill=\"#1d1c20\"/><g fill=\"#f1efea\"><path d=\"M118 56L138 50L145 68L128 78ZM158 48L174 46L170 70L155 76ZM203 21H210L212 46L217 53Q210 60 203 53ZM176 106H186V130H176ZM116 104H126V128H116Z\"/></g><path d=\"M130 95H150L146 106H134Z\" fill=\"#d9a49a\"/><text x=\"12\" y=\"30\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#c8232f\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">La<tspan fill=\"#2a3b88\">Res</tspan></text><path d=\"M91 12L101 14L110 11L106 20L99 25ZM111 12H125V22L122 19V30H117V24H112V30H106V22Z\" fill=\"#2a3b88\"/><path d=\"M0 118Q60 122 110 134T215 133V154H0Z\" fill=\"#7a2030\"/><path d=\"M0 118Q60 122 110 134T215 133\" fill=\"none\" stroke=\"#e4bd3c\" stroke-width=\"3\"/><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#f7eab8\"><text x=\"4\" y=\"137\" font-size=\"15\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Orgullosamente</text><text x=\"108\" y=\"150\" font-size=\"16\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Colombianos</text></g><circle cx=\"242\" cy=\"126\" r=\"24\" fill=\"#cf2a35\"/><path d=\"M242 104V148M220 126H264M233 109H251M233 143H251M225 117V135M259 117V135\" stroke=\"#f4dcd8\" stroke-width=\"3\"/><circle cx=\"242\" cy=\"126\" r=\"7\" fill=\"#cf2a35\" stroke=\"#f4dcd8\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.95,
+"a1": 15.35,
+"y0": 3.76,
+"y1": 5.26,
+"p": 0.07,
+"reemplaza": [
+60
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 150\"><rect width=\"240\" height=\"150\" fill=\"#a9cbd5\"/><path d=\"M0 28Q20 8 45 24Q70 12 96 30Q130 22 160 36Q200 16 240 28V150H0Z\" fill=\"#4d7f3b\"/><path d=\"M0 102Q120 88 240 100V150H0Z\" fill=\"#83a945\"/><path d=\"M0 112H240M0 128H240M205 92V150\" stroke=\"#b99a68\" stroke-width=\"5\"/><path d=\"M94 48Q132 42 166 56Q184 64 182 96L178 144H165L162 106L128 108L124 146H110L104 104Z\" fill=\"#7b4526\"/><path d=\"M52 28L58 14L65 25L74 15L77 29Q104 40 116 74L112 112Q92 122 80 104L73 70L65 88Q55 96 47 87L48 52Z\" fill=\"#8c5230\"/><path d=\"M75 23Q108 30 122 74L112 84Q104 50 76 34ZM176 62Q194 74 187 122L179 104Z\" fill=\"#2b1a14\"/><path d=\"M59 32L65 31L60 78L54 80Z\" fill=\"#eee6da\"/><circle cx=\"69\" cy=\"44\" r=\"2.5\" fill=\"#17100d\"/><path d=\"M49 63L73 68M56 38L76 40M73 68L78 36\" stroke=\"#2a2020\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"104\" y=\"27\" font-family=\"Verdana,Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#c8232f\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">La<tspan fill=\"#2a3b88\">Res</tspan></text><path d=\"M184 9L194 11L203 8L199 17L192 22ZM204 9H218V19L215 16V27H210V21H205V27H199V19Z\" fill=\"#2a3b88\"/><circle cx=\"32\" cy=\"121\" r=\"23\" fill=\"#cf2a35\"/><path d=\"M32 100V142M11 121H53M23 105H41M23 137H41M16 112V130M48 112V130\" stroke=\"#f4dcd8\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"121\" r=\"7\" fill=\"#cf2a35\" stroke=\"#f4dcd8\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 5.16,
+"y0": 0.3,
+"y1": 2.9,
+"p": -0.04,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 86 260\"><rect width=\"86\" height=\"260\" fill=\"#dfe2e4\"/><g fill=\"#cb2a35\"><circle cx=\"23\" cy=\"29\" r=\"3\"/><circle cx=\"33\" cy=\"24\" r=\"3\"/><circle cx=\"43\" cy=\"22\" r=\"3.3\"/><circle cx=\"53\" cy=\"24\" r=\"3\"/><circle cx=\"63\" cy=\"29\" r=\"3\"/><path d=\"M22 33L30 40L32 29L39 39L43 27L47 39L54 29L56 40L64 33L58 46H28ZM28 48H58V51H28Z\"/></g><g font-family=\"Arial\" fill=\"#c23a42\" text-anchor=\"middle\"><text x=\"43\" y=\"83\" font-size=\"15\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">LA SALUD ES</text><text x=\"43\" y=\"98\" font-size=\"11\" font-weight=\"bold\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">NUESTRA OBSESION</text></g><path d=\"M22 138L37 160L58 158L74 132L79 174L86 194V260H18L24 224L14 204L22 180Z\" fill=\"#29282b\"/><path d=\"M25 148L35 164L27 172ZM72 144L62 162L73 172Z\" fill=\"#b98f83\"/><path d=\"M46 162L52 184L66 198L60 218L74 260H28L34 220L23 204L41 186Z\" fill=\"#f0eeeb\"/><path d=\"M35 201Q43 196 50 201L43 210Z\" fill=\"#151416\"/><path d=\"M43 209V215Q36 221 31 214M43 215Q50 221 56 213\" fill=\"none\" stroke=\"#151416\" stroke-width=\"2\"/><circle cx=\"33\" cy=\"182\" r=\"3.5\" fill=\"#8a5a2c\"/><circle cx=\"60\" cy=\"181\" r=\"3.5\" fill=\"#8a5a2c\"/><circle cx=\"33\" cy=\"182\" r=\"1.8\" fill=\"#0c0b0c\"/><circle cx=\"60\" cy=\"181\" r=\"1.8\" fill=\"#0c0b0c\"/></svg>"
+}
+]
+}

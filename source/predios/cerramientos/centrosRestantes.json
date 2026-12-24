@@ -1,0 +1,257 @@
+{
+ "predio": "Centros comerciales Altavista, El Ensueño, Milenio Plaza y Mi Centro El Porvenir",
+ "fuente": "Fotos de calle: Altavista (may-2025); El Ensueño (feb-2025 y mar-2022); Milenio Plaza (abr-2025); El Porvenir (ene-2025). Trazado sobre la aérea y OpenStreetMap.",
+ "dentro": [
+  850,
+  17580
+ ],
+ "tramos": [
+  {
+   "nombre": "Altavista, Avenida Caracas",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#24449c",
+   "altoZocalo": 0,
+   "puntos": [
+    [
+     781,
+     17529
+    ],
+    [
+     769,
+     17543
+    ],
+    [
+     794,
+     17572
+    ],
+    [
+     836,
+     17616
+    ],
+    [
+     845,
+     17620
+    ],
+    [
+     852,
+     17614
+    ]
+   ],
+   "dentro": [
+    850,
+    17580
+   ]
+  },
+  {
+   "nombre": "Altavista, Calle 65C Sur",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#24449c",
+   "altoZocalo": 0,
+   "puntos": [
+    [
+     806,
+     17505
+    ],
+    [
+     880,
+     17436
+    ]
+   ],
+   "dentro": [
+    850,
+    17480
+   ]
+  },
+  {
+   "nombre": "Altavista, Carrera 11",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#24449c",
+   "altoZocalo": 0,
+   "puntos": [
+    [
+     898,
+     17418
+    ],
+    [
+     906,
+     17423
+    ],
+    [
+     934,
+     17467
+    ],
+    [
+     950,
+     17500
+    ],
+    [
+     958,
+     17530
+    ],
+    [
+     963,
+     17560
+    ]
+   ],
+   "dentro": [
+    900,
+    17500
+   ]
+  },
+  {
+   "nombre": "El Ensueño, rampa de la Calle 59C Sur",
+   "tipo": "reja-zocalo",
+   "alto": 1.7,
+   "color": "#a3a6a6",
+   "altoZocalo": 0.4,
+   "zocalo": "#a9a8a2",
+   "puntos": [
+    [
+     -5389,
+     14554
+    ],
+    [
+     -5383,
+     14572
+    ],
+    [
+     -5366,
+     14592
+    ]
+   ],
+   "dentro": [
+    -5420,
+    14640
+   ]
+  },
+  {
+   "nombre": "El Ensueño, sur",
+   "tipo": "reja-zocalo",
+   "alto": 1.7,
+   "color": "#a3a6a6",
+   "altoZocalo": 0.4,
+   "zocalo": "#a9a8a2",
+   "puntos": [
+    [
+     -5388,
+     14723.5
+    ],
+    [
+     -5430,
+     14716.5
+    ]
+   ],
+   "dentro": [
+    -5420,
+    14640
+   ]
+  },
+  {
+   "nombre": "Milenio Plaza, Calle 42A Sur",
+   "puntos": [
+    [
+     -9183.5,
+     10401.6
+    ],
+    [
+     -9162.7,
+     10366.7
+    ],
+    [
+     -9113.7,
+     10399.4
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2,
+   "color": "#e6e7e5",
+   "altoZocalo": 0.2,
+   "zocalo": "#a9a8a2",
+   "dentro": [
+    -9130,
+    10400
+   ]
+  },
+  {
+   "nombre": "El Porvenir, Carrera 95A sur",
+   "puntos": [
+    [
+     -11430.5,
+     10918.6
+    ],
+    [
+     -11443,
+     10909.9
+    ],
+    [
+     -11394,
+     10844.4
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#1c1e20",
+   "altoZocalo": 0.2,
+   "zocalo": "#a9a8a2",
+   "dentro": [
+    -11370,
+    10860
+   ]
+  },
+  {
+   "nombre": "El Porvenir, Carrera 95A norte",
+   "puntos": [
+    [
+     -11391,
+     10840.6
+    ],
+    [
+     -11345.8,
+     10780
+    ],
+    [
+     -11336.5,
+     10772.8
+    ],
+    [
+     -11326,
+     10773.8
+    ],
+    [
+     -11312,
+     10783
+    ]
+   ],
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#1c1e20",
+   "altoZocalo": 0.2,
+   "zocalo": "#a9a8a2",
+   "dentro": [
+    -11370,
+    10860
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Milenio Plaza, parqueadero",
+   "x": -9107.9,
+   "z": 10403.5,
+   "rumbo": 3.73,
+   "ancho": 7,
+   "tipo": "talanquera"
+  },
+  {
+   "nombre": "El Porvenir, parqueadero",
+   "x": -11424.5,
+   "z": 10922.6,
+   "rumbo": 0.62,
+   "ancho": 7,
+   "tipo": "talanquera"
+  }
+ ]
+}

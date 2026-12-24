@@ -1,0 +1,142 @@
+{
+"ancho": 9.1,
+"fondo": 15.0,
+"pisos": 2,
+"marco": {
+"origen": [
+42.4,
+2017.8
+],
+"derecha": [
+0.11993,
+-0.99278
+],
+"fondo": [
+-0.99278,
+-0.11993
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.78,
+"a1": 8.36,
+"y0": 3.59,
+"y1": 4.92,
+"p": 0.03,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 258 133\"><rect width=\"258\" height=\"133\" fill=\"#d9cf38\"/><path d=\"M0 0H258V42L190 38L120 41L0 38Z\" fill=\"#26343d\"/><text x=\"78\" y=\"30\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#eef1f1\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">SI</text><circle cx=\"122\" cy=\"11\" r=\"4\" fill=\"#7fb8b0\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#c9d3d5\"><rect x=\"132\" y=\"8\" width=\"38\" height=\"4\" opacity=\".7\"/><rect x=\"132\" y=\"17\" width=\"30\" height=\"4\" opacity=\".7\"/><text x=\"132\" y=\"33\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">inmobiliaria</text></g><text x=\"40\" y=\"90\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#23282a\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><path d=\"M66 40L176 38L172 52L140 56L128 64L130 84L122 102L100 98L104 78L92 58L70 54Z\" fill=\"#24282b\"/><path d=\"M104 60L112 78L108 96M150 42L136 52\" stroke=\"#4a4e50\" stroke-width=\"2\" fill=\"none\"/><text x=\"34\" y=\"124\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#23282a\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">313 494 3459</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.14,
+"a1": 3.28,
+"y0": 3.8,
+"y1": 4.61,
+"p": -0.03,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 81\"><rect width=\"114\" height=\"81\" fill=\"#59615f\"/><rect width=\"114\" height=\"16\" fill=\"#c9cecb\"/><text x=\"5\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#4d5552\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">FINCA RAIZ</text><g fill=\"#f2f2ee\"><text x=\"10\" y=\"35\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"19\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Arrendamos</text><circle cx=\"11\" cy=\"50\" r=\"5\" fill=\"none\" stroke=\"#f2f2ee\" stroke-width=\"1.8\"/><path d=\"M6 57L8 52L11 55Z\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\"><text x=\"20\" y=\"56\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">312 421 6071</text><text x=\"8\" y=\"75\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">3002794287</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 4.5,
+"y0": 0.75,
+"y1": 2.3,
+"p": 0.1,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 155\"><rect width=\"340\" height=\"155\" fill=\"#26272b\"/><path d=\"M0 20H340M0 40H340M0 60H340M0 80H340M0 100H340M0 120H340M0 140H340\" stroke=\"#34353a\" stroke-width=\"2\"/><g fill=\"#b9bbbe\" stroke=\"#f0f0f0\" stroke-width=\"8\" stroke-linejoin=\"round\"><path id=\"a\" d=\"M72 14C30 4 4 30 14 58C20 76 46 74 44 86C40 96 22 84 12 96C6 122 40 138 64 122C88 104 82 72 60 62C46 54 56 44 74 48Z\"/><path d=\"M78 16C110 4 146 14 142 42C140 54 134 58 132 62C154 72 150 118 122 128C104 134 88 132 78 126Z\"/><path d=\"M146 20C176 6 210 16 206 48C204 62 196 68 192 72L212 118L186 132L172 100L170 134L146 128Z\"/><path d=\"M262 14C224 4 204 30 212 56C218 72 238 74 236 86C230 94 218 86 210 96C208 124 238 136 258 120C280 102 274 70 254 60C244 54 250 46 264 48Z\"/><path d=\"M264 18L288 12L298 44L308 10L334 18C332 54 322 76 316 92L320 132L288 138L284 94C272 72 266 46 264 18Z\"/></g><g fill=\"#26272b\" stroke=\"#1b1c1f\" stroke-width=\"3\"><path d=\"M104 38Q118 34 116 46L104 50ZM104 84Q122 80 118 98L104 104ZM172 40Q184 36 180 50L172 54Z\"/></g><path d=\"M20 40H40M20 108H66M84 70H98M84 112H112M152 62H164M152 110H164M218 38H238M218 110H254M276 40H288M292 110H312\" stroke=\"#6d6f73\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#17181a\"><text x=\"150\" y=\"32\" textLength=\"24\">ATH</text><text x=\"276\" y=\"32\" textLength=\"22\">214</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.35,
+"a1": 8.1,
+"y0": 0.65,
+"y1": 2.15,
+"p": 0.1,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 150\"><rect width=\"275\" height=\"150\" fill=\"#2a2b2f\"/><path d=\"M0 20H275M0 40H275M0 60H275M0 80H275M0 100H275M0 120H275M0 140H275\" stroke=\"#393a3f\" stroke-width=\"2\"/><path d=\"M8 30L30 22L42 8L66 20L92 10L110 22L136 8L156 22L184 10L204 22L232 12L240 34L266 44L256 68L270 88L250 104L252 128L222 126L202 142L180 128L150 142L130 128L100 142L82 128L48 138L40 118L14 112L22 86L6 66L20 50Z\" fill=\"#55595b\" stroke=\"#dfe9e7\" stroke-width=\"5\" stroke-linejoin=\"round\"/><g fill=\"#a9b5b3\" stroke=\"#1c1d20\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M28 34L62 30C92 38 94 92 66 112L36 116L42 94L28 78L40 62Z\"/><path d=\"M88 30L108 36L106 84L118 90L122 34L142 28L140 104L120 120L94 112L84 84Z\"/><path d=\"M190 30L158 32L144 56L156 76L172 84L146 90L148 116L180 116L196 92L186 68L170 58L190 54Z\"/><path d=\"M220 30L242 46L248 80L232 110L206 116L192 88L198 46Z\"/></g><g fill=\"#2a2b2f\"><path d=\"M56 52Q72 70 58 92ZM218 54L230 72L218 92L210 74Z\"/></g><path d=\"M34 46L52 40M98 44V76M132 42V96M160 44L178 40M208 50L218 42\" stroke=\"#eef5f3\" stroke-width=\"3\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 8.8,
+"y0": 6.75,
+"y1": 7.5,
+"p": -0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 75\"><g fill=\"#77777b\" stroke=\"#3b3b3f\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"28\" cy=\"46\" rx=\"24\" ry=\"21\"/><ellipse cx=\"60\" cy=\"42\" rx=\"29\" ry=\"26\"/><path d=\"M60 18Q34 36 48 66M60 18Q58 40 62 68M60 18Q88 36 74 66M28 26Q12 42 20 64\" fill=\"none\"/><path d=\"M60 20L44 14L56 13L58 4L65 13L80 14L66 20Z\" fill=\"#46464a\"/><ellipse cx=\"136\" cy=\"46\" rx=\"25\" ry=\"21\"/><ellipse cx=\"170\" cy=\"44\" rx=\"27\" ry=\"24\"/><path d=\"M166 22Q146 40 158 66M166 22Q170 44 168 68M166 22Q192 40 182 64M134 26Q122 42 128 65M134 26Q148 42 144 65\" fill=\"none\"/><path d=\"M166 22L152 14L164 14L170 5L174 15L186 18Z\" fill=\"#46464a\"/><path d=\"M220 24Q238 12 264 22Q292 26 306 42Q312 58 294 62Q268 62 244 54Q214 46 220 24Z\"/><path d=\"M230 28Q258 24 296 46Q302 54 288 54Q258 50 234 40Z\" fill=\"#5a5a5e\"/><path d=\"M240 30L246 42M256 32L262 47M272 37L276 51\" fill=\"none\"/><path d=\"M340 12L366 36L342 62L318 38Z\" fill=\"#59595d\"/><path d=\"M332 21L357 46M325 29L350 54M349 21L326 46M357 29L334 54\" fill=\"none\" stroke-width=\"1.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 6.6,
+"y0": 2.85,
+"y1": 3.45,
+"p": -0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 60\"><g transform=\"rotate(8 37 30)\" stroke=\"#332a28\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 27Q10 6 38 6Q66 6 68 27Z\" fill=\"#786c68\"/><path d=\"M5 28Q12 36 20 29Q28 37 37 29Q46 37 54 29Q62 36 70 28L68 38H8Z\" fill=\"#49403e\"/><path d=\"M8 40H68Q66 54 54 54H22Q10 54 8 40Z\" fill=\"#6b605d\"/><path d=\"M24 15L28 13M36 12L40 13M49 15L53 17M32 21L36 20M45 21L49 22\" stroke=\"#c0b9b5\" stroke-width=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 4.7,
+"y0": 6.15,
+"y1": 7.1,
+"p": -0.01,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 95\"><text x=\"70\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#303136\" textLength=\"290\">CANTINA</text><g fill=\"#c9c9c6\"><path d=\"M6 72L22 68L28 76L18 80L24 88L8 86ZM34 70L50 72L46 78L52 86L34 88ZM58 70L66 70L74 80V70L82 72L80 88L70 84L64 88ZM90 70L112 72L104 78L102 88L94 86ZM118 72L134 70L138 80L128 88L116 84ZM146 74L160 70L168 80L160 87L148 85ZM184 72L196 76L192 86L182 84ZM204 70L222 72L230 84L214 82L206 88ZM238 72L254 70L250 84L240 87ZM264 74L284 70L290 80L280 88L266 84ZM300 70L312 74L322 70L324 86L310 82L302 88ZM334 72L352 70L348 78L356 86L336 88ZM364 74L382 70L390 80L376 88L366 85Z\"/><circle cx=\"30\" cy=\"20\" r=\"2.5\"/><circle cx=\"58\" cy=\"34\" r=\"2\"/><circle cx=\"96\" cy=\"12\" r=\"2\"/><circle cx=\"142\" cy=\"54\" r=\"2.5\"/><circle cx=\"206\" cy=\"10\" r=\"1.8\"/><circle cx=\"262\" cy=\"56\" r=\"2\"/><circle cx=\"332\" cy=\"18\" r=\"2.4\"/><circle cx=\"376\" cy=\"42\" r=\"2.6\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 4.0,
+"y0": 2.72,
+"y1": 3.02,
+"p": -0.01,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 30\"><text x=\"5\" y=\"22\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"27\" fill=\"#7fae2b\" stroke=\"#7fae2b\" stroke-width=\".8\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">Austin Dzamora</text><path d=\"M4 26Q60 20 112 26T224 22\" fill=\"none\" stroke=\"#7fae2b\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.32,
+"a1": 9.05,
+"y0": 0.85,
+"y1": 1.75,
+"p": -0.01,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 73 90\"><g fill=\"#a5a5a8\" stroke=\"#ededeb\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M20 8C4 12 0 44 8 66C14 84 32 82 37 62C42 38 36 6 20 8Z\"/><path d=\"M40 12L52 10L54 34L62 12L70 18L62 44L70 74L58 80L52 58L50 82L38 78Z\"/></g><path d=\"M20 28Q27 44 20 60Q13 44 20 28Z\" fill=\"#55555a\" stroke=\"#ededeb\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.9,
+"y0": 0.15,
+"y1": 0.5,
+"p": 0.1,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 35\"><rect width=\"230\" height=\"35\" fill=\"#24262e\"/><path d=\"M0 12H230M0 24H230\" stroke=\"#30323b\" stroke-width=\"1.5\"/><text x=\"6\" y=\"29\" font-family=\"Impact, Arial Black\" font-style=\"italic\" font-size=\"31\" fill=\"#24262e\" stroke=\"#2c50a8\" stroke-width=\"3\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">DUSO CREW</text></svg>"
+}
+]
+}

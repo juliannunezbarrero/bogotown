@@ -1,0 +1,44 @@
+{
+"ancho": 8.5,
+"fondo": 21.1,
+"pisos": 2,
+"marco": {
+"origen": [
+350.8,
+895.5
+],
+"derecha": [
+0.9166,
+0.3998
+],
+"fondo": [
+0.3998,
+-0.9166
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 6.95,
+"y0": 6.94,
+"y1": 8.9,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 196\"><defs><linearGradient id=\"lc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0.2\" stop-color=\"#d93f78\"/><stop offset=\"0.85\" stop-color=\"#f3a3b8\"/></linearGradient></defs><text x=\"10\" y=\"135\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"168\" textLength=\"418\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8e2b57\">LOCA</text><text x=\"5\" y=\"131\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"168\" textLength=\"418\" lengthAdjust=\"spacingAndGlyphs\" fill=\"url(#lc)\">LOCA</text><text x=\"137\" y=\"191\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"62\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6b4a3a\">BY PONTO</text><text x=\"134\" y=\"188\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"62\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f6d98f\">BY PONTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 7.4,
+"y0": 0.1,
+"y1": 6.7,
+"p": 1.09,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 660\"><path d=\"M136 195A191 225 0 0 1 474 195Z\" fill=\"#263231\"/><path d=\"M0 660V300A305 300 0 0 1 610 300V660H591V300A286 288 0 0 0 19 300V660Z\" fill=\"#e2463f\"/><path d=\"M19 660V300A286 288 0 0 1 591 300V660H572V300A267 275 0 0 0 38 300V660Z\" fill=\"#ef8a3c\"/><path d=\"M38 660V300A267 275 0 0 1 572 300V660H553V300A248 263 0 0 0 57 300V660Z\" fill=\"#f3d84e\"/><path d=\"M57 660V300A248 263 0 0 1 553 300V660H534V300A229 250 0 0 0 76 300V660Z\" fill=\"#46a05a\"/><path d=\"M76 660V300A229 250 0 0 1 534 300V660H515V300A210 238 0 0 0 95 300V660Z\" fill=\"#3a6fc0\"/><path d=\"M95 660V300A210 238 0 0 1 515 300V660H496V300A191 225 0 0 0 114 300V660Z\" fill=\"#6a4298\"/><text x=\"217\" y=\"142\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"40\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">Happy Pride</text><text x=\"268\" y=\"182\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"38\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">2024</text></svg>"
+}
+]
+}

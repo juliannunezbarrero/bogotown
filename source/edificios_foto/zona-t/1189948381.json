@@ -1,0 +1,45 @@
+{
+"ancho": 9.5,
+"fondo": 36.0,
+"pisos": 2,
+"marco": {
+"origen": [
+306.8,
+1050.4
+],
+"derecha": [
+-0.07223,
+0.99739
+],
+"fondo": [
+0.99739,
+0.07223
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 4.95,
+"y0": 9.1,
+"y1": 10.65,
+"p": 4.77,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 155\"><rect width=\"320\" height=\"155\" fill=\"#66564a\"/><path d=\"M40 0V155M80 0V155M120 0V155M160 0V155M200 0V155M240 0V155M280 0V155\" stroke=\"#584a40\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#3a2d20\" stroke-linecap=\"round\" transform=\"translate(3 3)\"><path d=\"M30 52C8 34 38 14 66 20C90 27 74 60 54 84C40 104 18 106 14 95C12 82 38 84 58 97C80 110 98 107 108 94\" stroke-width=\"7\"/><path d=\"M190 34C196 18 176 14 158 30C134 52 130 94 154 100C170 102 182 92 190 78\" stroke-width=\"8\"/></g><g fill=\"none\" stroke=\"#d8b45c\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 52C8 34 38 14 66 20C90 27 74 60 54 84C40 104 18 106 14 95C12 82 38 84 58 97C80 110 98 107 108 94\" stroke-width=\"7\"/><path d=\"M32 52C48 54 56 36 48 27\" stroke-width=\"3\"/><path d=\"M190 34C196 18 176 14 158 30C134 52 130 94 154 100C170 102 182 92 190 78\" stroke-width=\"8\"/><path d=\"M190 34C186 47 172 46 173 35\" stroke-width=\"4\"/><path d=\"M132 76C104 100 92 126 118 133C146 139 168 116 198 130\" stroke-width=\"4\"/></g><path d=\"M190 123Q206 120 212 134L206 137L209 149L198 140L189 145L193 134Z\" fill=\"#d8b45c\"/><g font-family=\"'Brush Script MT',cursive\" font-style=\"italic\" font-weight=\"bold\"><text x=\"85\" y=\"103\" font-size=\"74\" fill=\"#3a2d20\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">a</text><text x=\"82\" y=\"100\" font-size=\"74\" fill=\"#d8b45c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">a</text><text x=\"187\" y=\"105\" font-size=\"88\" fill=\"#3a2d20\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">hula</text><text x=\"184\" y=\"102\" font-size=\"88\" fill=\"#d8b45c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">hula</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 1.05,
+"y0": 3.2,
+"y1": 3.55,
+"p": 0.05,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 35\"><rect width=\"95\" height=\"35\" fill=\"#1b1c1e\"/><path d=\"M0 5H95M0 12H95M0 19H95M0 26H95M0 33H95\" stroke=\"#2a2b2e\" stroke-width=\"1\"/><text x=\"4\" y=\"27\" font-family=\"'Arial Black',Arial,sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"26\" fill=\"#f0f0ee\" textLength=\"87\" lengthAdjust=\"spacingAndGlyphs\">URBANA</text></svg>"
+}
+]
+}

@@ -1,0 +1,27 @@
+{
+ "nombre":"Mercedes-Benz Sprinter W906 furgón techo alto (2006-2013)",
+ "archivo":"urvan/f69de1315bb049c8946d57f6006acd73.glb",
+ "autor":"Max-7215",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/f69de1315bb049c8946d57f6006acd73",
+ "frente":"-Y",
+ "largo":5.91,
+ "placas":[[0.5,-1],[0.52,1]],
+ "conductor":[0,0,0],
+ "familia":1,
+ "estilo":"van",
+ "piezas":[
+  ["\\|material","rin",{"tris":3400,"lejos":0,"angulo":50}],
+  ["\\|Carrosserie_oscuro","moldura",{"lejos":0}],
+  ["\\|Carrosserie","chapa",{"tris":4000,"lejos":0.05}],
+  ["\\|Phare_direccional","faro",{"luz":2,"lejos":0}],
+  ["\\|Phare","faro",{"luz":0,"reducir":0.35,"lejos":0.08}],
+  ["\\|(Chassis|Autre)_stop","faro",{"luz":1,"lejos":0.5}],
+  ["\\|Chassis_reversa","faro",{"luz":3,"lejos":0}],
+  ["\\|Vitre","luna",{"color":"273946","lejos":0.3}],
+  ["\\|Chassis","moldura",{"tris":2000,"lejos":0.08}],
+  ["\\|Autre","moldura",{"tris":2000,"lejos":0}],
+  ["\\|Interrieur","moldura",{"color":"4b4d51","tris":900,"lejos":0}],
+  ["\\|Porte_2__0","omitir",{}]
+ ]
+}

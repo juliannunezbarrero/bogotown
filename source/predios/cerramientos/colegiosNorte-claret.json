@@ -1,0 +1,151 @@
+{
+ "predio": "Colegio Claretiano de Bosa",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 80H y Avenida Calle 59 Sur: fotos de calle de ene y feb-2025.",
+ "dentro": [
+  -9632.2,
+  13066.6
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -9565.8,
+     12989.2
+    ],
+    [
+     -9501.3,
+     13041.2
+    ],
+    [
+     -9441.3,
+     13098.4
+    ]
+   ],
+   "nombre": "Avenida Calle 59 Sur",
+   "color": "#3a4a44",
+   "alto": 1.15,
+   "altoZocalo": 0.2,
+   "zocalo": "#a9a59a",
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -9647.3,
+     12928.4
+    ],
+    [
+     -9565.8,
+     12989.2
+    ]
+   ],
+   "nombre": "Avenida Calle 59 Sur, parqueadero",
+   "color": "#4a5652",
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -9512.3,
+     13225.4
+    ],
+    [
+     -9476.6,
+     13161.0
+    ],
+    [
+     -9441.3,
+     13098.4
+    ]
+   ],
+   "nombre": "Carrera 80H",
+   "color": "#3a3843",
+   "alto": 3,
+   "grafiti": true,
+   "concertina": true,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -9838.7,
+     13016.5
+    ],
+    [
+     -9692.5,
+     13126.4
+    ],
+    [
+     -9610.0,
+     13173.7
+    ],
+    [
+     -9597.6,
+     13180.6
+    ],
+    [
+     -9512.3,
+     13225.4
+    ]
+   ],
+   "nombre": "Calle 60 Sur",
+   "color": "#a9674c",
+   "alto": 2.6,
+   "grafiti": true,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -9838.7,
+     13016.5
+    ],
+    [
+     -9840.4,
+     13002.5
+    ],
+    [
+     -9785.2,
+     12980.1
+    ],
+    [
+     -9688.5,
+     12943.8
+    ],
+    [
+     -9655.6,
+     12931.0
+    ],
+    [
+     -9647.3,
+     12928.4
+    ]
+   ],
+   "nombre": "Carrera 81A",
+   "color": "#5f7f6c",
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -9606.1,
+   "z": 13175.9,
+   "ancho": 7,
+   "color": "#26282a",
+   "hojas": "batientes",
+   "colorPilar": "#a5583f"
+  },
+  {
+   "x": -9664.8,
+   "z": 12934.6,
+   "ancho": 8,
+   "color": "#4a5652",
+   "hojas": "batientes"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+"ancho": 13.2,
+"fondo": 9.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-4061.99,
+6158.86
+],
+"derecha": [
+-0.2882,
+0.95757
+],
+"fondo": [
+0.95757,
+0.2882
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.25,
+"a1": 4.75,
+"y0": 3.5,
+"y1": 4.05,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 55\"><text x=\"5.2\" y=\"39.2\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" fill=\"#7d2630\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">SALA DE NEGOCIOS</text><text x=\"4\" y=\"38\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" fill=\"#e4e2de\" stroke=\"#e4e2de\" stroke-width=\"0.5\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">SALA DE NEGOCIOS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.15,
+"a1": 2.55,
+"y0": 3.4,
+"y1": 4.2,
+"p": 4.96,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 80\"><rect width=\"240\" height=\"80\" fill=\"#dcdad8\"/><rect x=\"38\" y=\"14\" width=\"52\" height=\"52\" fill=\"#a32a35\"/><path d=\"M46 58V24H81V58H72V33H55V58Z\" fill=\"#e9e6e3\"/><path d=\"M60 58V40H67V58Z\" fill=\"#e9e6e3\"/><text x=\"112\" y=\"43\" font-family=\"Georgia, serif\" fill=\"#55504f\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"27\">O</tspan><tspan font-size=\"21\">SPINAS</tspan></text><text x=\"122\" y=\"59\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#55504f\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Transforma</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.7,
+"a1": 6.7,
+"y0": 3.45,
+"y1": 4.15,
+"p": 4.93,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 70\"><text x=\"11.5\" y=\"50.5\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#7d2630\" textLength=\"378\" lengthAdjust=\"spacingAndGlyphs\">SALA DE VENTAS</text><text x=\"10\" y=\"49\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"41\" fill=\"#e4e2de\" textLength=\"378\" lengthAdjust=\"spacingAndGlyphs\">SALA DE VENTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 1.9,
+"y0": 1.42,
+"y1": 2.65,
+"p": 1.97,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 123\"><rect width=\"145\" height=\"123\" fill=\"#e6e5e2\"/><text x=\"14\" y=\"59\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#2c3550\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">an</text><path d=\"M69 18H105V27H92V59H82V27H69Z\" fill=\"#b02a38\"/><text x=\"104\" y=\"59\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#2c3550\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">o</text><text x=\"45\" y=\"87\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#b02a38\" textLength=\"87\" lengthAdjust=\"spacingAndGlyphs\">Salitre</text><text x=\"14\" y=\"109\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#2c3550\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">APARTAMENTOS</text></svg>"
+}
+]
+}

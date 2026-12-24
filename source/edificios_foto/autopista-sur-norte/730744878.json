@@ -1,0 +1,81 @@
+{
+"ancho": 26.0,
+"fondo": 16.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-1222.52,
+-1796.79
+],
+"derecha": [
+0.28127,
+0.95963
+],
+"fondo": [
+0.95963,
+-0.28127
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 13.7,
+"y0": 3.0,
+"y1": 5.1,
+"p": 0.55,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 210\"><rect x=\"8\" y=\"142\" width=\"724\" height=\"64\" rx=\"32\" fill=\"#cfd9ad\" stroke=\"#8d9878\" stroke-width=\"3\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#e9edd8\"><text x=\"50\" y=\"189\" textLength=\"280\">BABY</text><text x=\"520\" y=\"189\" textLength=\"180\">SPA</text></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#6f8088\" stroke-width=\"27\"><path id=\"w\" d=\"M17 50V90Q17 116 42 116Q67 116 67 90V58M67 90Q67 116 92 116Q117 116 117 90V50M153 84H221A35 35 0 1 0 210 110M256 18V116M345 58A35 35 0 1 0 345 108M497 116V78Q497 50 524 50Q551 50 551 78V116M551 78Q551 50 578 50Q605 50 605 78V116M648 84H716A35 35 0 1 0 705 110\"/></g><path stroke=\"#cbdde8\" stroke-width=\"21\" d=\"M17 50V90Q17 116 42 116Q67 116 67 90V58M67 90Q67 116 92 116Q117 116 117 90V50M153 84H221A35 35 0 1 0 210 110M256 18V116M345 58A35 35 0 1 0 345 108M497 116V78Q497 50 524 50Q551 50 551 78V116M551 78Q551 50 578 50Q605 50 605 78V116M648 84H716A35 35 0 1 0 705 110\"/></g><path d=\"M350 136H492Q490 207 421 207Q352 207 350 136Z\" fill=\"#bcd3e2\" stroke=\"#4a4a40\" stroke-width=\"5\"/><g fill=\"#d9e0b8\" stroke=\"#5a5546\" stroke-width=\"4\"><circle cx=\"371\" cy=\"82\" r=\"12\"/><circle cx=\"471\" cy=\"82\" r=\"12\"/><ellipse cx=\"421\" cy=\"78\" rx=\"49\" ry=\"50\"/></g><g fill=\"none\" stroke=\"#5a5546\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M392 76Q401 64 410 76M432 76Q441 64 450 76M401 93Q421 114 441 93M421 29Q438 34 429 46Q420 50 419 42\"/></g><g fill=\"#e6eff3\" stroke=\"#6c8796\" stroke-width=\"3\"><circle cx=\"370\" cy=\"144\" r=\"12\"/><circle cx=\"389\" cy=\"151\" r=\"9\"/><circle cx=\"375\" cy=\"163\" r=\"7\"/><circle cx=\"472\" cy=\"144\" r=\"12\"/><circle cx=\"453\" cy=\"151\" r=\"9\"/><circle cx=\"467\" cy=\"163\" r=\"7\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.0,
+"a1": 18.9,
+"y0": 2.83,
+"y1": 3.57,
+"p": 0.24,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 74\"><rect width=\"190\" height=\"74\" fill=\"#f3f2ef\"/><rect x=\"1\" y=\"1\" width=\"188\" height=\"72\" fill=\"none\" stroke=\"#d2d0cb\" stroke-width=\"1.5\"/><text x=\"18\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#35302e\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">VIDA</text><text x=\"12\" y=\"66\" font-family=\"Arial\" font-size=\"10\" fill=\"#7a4a3c\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">SEGURIDAD Y SALUD EN EL TRABAJO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.5,
+"a1": 19.75,
+"y0": 3.72,
+"y1": 4.77,
+"p": 0.24,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 105\"><defs><linearGradient id=\"h\" x1=\"0\" y1=\"0\" x2=\"0.6\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9684a\"/><stop offset=\"1\" stop-color=\"#a93630\"/></linearGradient></defs><path d=\"M63 24C72 4 96 0 110 13C126 29 121 53 105 70C93 83 78 93 63 101C71 82 72 65 66 52C61 42 59 34 63 24Z\" fill=\"url(#h)\"/><path d=\"M60 23C50 5 27 2 14 15C0 30 4 52 18 67C30 80 46 92 60 100C68 82 69 66 63 53C58 43 56 33 60 23Z\" fill=\"#f1efec\" stroke=\"#4b4543\" stroke-width=\"4\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"#4b4543\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path d=\"M22 14Q34 18 29 29Q22 35 14 29M42 10Q38 22 47 27Q55 28 54 36M8 43Q19 38 25 46Q28 55 20 60M34 36Q46 34 46 46Q41 54 33 49M58 52Q47 54 49 64Q54 70 61 67M30 74Q31 62 41 65Q46 72 41 81\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.2,
+"a1": 22.6,
+"y0": 2.85,
+"y1": 3.68,
+"p": 0.27,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 83\"><rect width=\"340\" height=\"83\" fill=\"#e6e0ec\"/><path d=\"M0 0H42L18 83H0Z\" fill=\"#a9cfd6\"/><path d=\"M0 50L30 83H0Z\" fill=\"#b79bc9\"/><path d=\"M222 0H340V83H200Z\" fill=\"#e9934f\"/><path d=\"M222 0H236L214 83H200Z\" fill=\"#f4c08d\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#3a2f63\" text-anchor=\"middle\"><text x=\"118\" y=\"21\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">Exámenes para Licencia</text><text x=\"118\" y=\"41\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">de Conducción</text></g><text x=\"138\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#4b4543\" textLength=\"38\">VIDA</text><path d=\"M187 65C176 57 180 49 187 54C194 49 198 57 187 65Z\" fill=\"#c9503f\"/><rect x=\"88\" y=\"70\" width=\"36\" height=\"8\" rx=\"3\" fill=\"#d9743a\"/><path d=\"M235 83Q235 48 258 46Q281 48 281 83Z\" fill=\"#f5f5f3\"/><path d=\"M252 46L258 58L264 46Z\" fill=\"#4f86b5\"/><circle cx=\"258\" cy=\"31\" r=\"12\" fill=\"#d9a583\"/><path d=\"M245 30Q246 14 259 15Q272 16 271 30Q263 21 245 30Z\" fill=\"#3b2a24\"/><path d=\"M290 45Q286 12 304 11Q322 12 319 45Z\" fill=\"#4a2e25\"/><path d=\"M281 83Q281 48 304 46Q328 48 328 83Z\" fill=\"#2f6f9f\"/><circle cx=\"304\" cy=\"30\" r=\"11\" fill=\"#e0ae8d\"/><path d=\"M299 40H309V47L304 53L299 47Z\" fill=\"#e0ae8d\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 1.25,
+"a1": 7.35,
+"y0": 2.88,
+"y1": 3.58,
+"p": 25.63,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 70\"><rect width=\"610\" height=\"70\" fill=\"#1b1c1e\"/><text x=\"25\" y=\"52\" font-family=\"Georgia\" font-size=\"38\" fill=\"#e8e4da\" textLength=\"560\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"50\">D</tspan>RA. <tspan font-size=\"50\">V</tspan>IVIANA <tspan font-size=\"50\">P</tspan>OVEDA</text></svg>"
+}
+]
+}

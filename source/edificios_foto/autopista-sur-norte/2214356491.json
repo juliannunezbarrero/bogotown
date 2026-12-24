@@ -1,0 +1,62 @@
+{
+"ancho": 17.3,
+"fondo": 18.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-2751.5,
+-6577.0
+],
+"derecha": [
+0.31275,
+0.94984
+],
+"fondo": [
+0.94984,
+-0.31275
+]
+},
+"logos": [
+{
+"y0": 2.9,
+"y1": 3.55,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 940 65\"><rect width=\"940\" height=\"65\" fill=\"#ebebe8\"/><rect width=\"62\" height=\"65\" fill=\"#f0a92e\"/><g fill=\"none\" stroke=\"#fff3d6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 24L31 29L48 20M31 29V42L20 57M31 42L43 57\"/></g><circle cx=\"31\" cy=\"15\" r=\"6\" fill=\"#fff3d6\"/><text x=\"180\" y=\"49\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#cf2e35\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">CASA DE JUSTICIA</text><rect x=\"558\" y=\"12\" width=\"36\" height=\"28\" fill=\"#f2b92f\"/><path d=\"M558 40V26L570 17L582 28L594 19V40Z\" fill=\"#cf2e35\"/><circle cx=\"576\" cy=\"20\" r=\"4\" fill=\"#3d7a45\"/><rect x=\"558\" y=\"44\" width=\"36\" height=\"5\" fill=\"#cf2e35\"/><path d=\"M620 13H646V31Q646 40 633 45Q620 40 620 31Z\" fill=\"#e8c33a\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M633 18L636 24L643 22L638 30L640 37L633 34L626 37L628 30L623 22L630 24Z\" fill=\"#222\"/><rect x=\"616\" y=\"49\" width=\"34\" height=\"4\" fill=\"#555\"/><text x=\"675\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#d5232f\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">BOGOTÁ</text><path d=\"M768 14L782 8L778 16Z\" fill=\"#f2b92f\"/><rect x=\"878\" width=\"62\" height=\"65\" fill=\"#f0a02e\"/><g fill=\"none\" stroke=\"#fff3d6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M892 22L909 29L926 22M909 29V42L898 57M909 42L921 57\"/></g><circle cx=\"909\" cy=\"15\" r=\"6\" fill=\"#fff3d6\"/></svg>",
+"perfil": [
+[
+3.0376,
+0.0
+],
+[
+3.8147,
+-0.07
+],
+[
+9.2541,
+-0.08
+],
+[
+11.5853,
+-0.07
+],
+[
+12.3624,
+0.0
+]
+]
+},
+{
+"cara": "frente",
+"a0": 10.9,
+"a1": 12.9,
+"y0": 0.25,
+"y1": 2.65,
+"p": -0.07,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 240\"><rect width=\"200\" height=\"240\" fill=\"#8fb5a6\"/><rect y=\"120\" width=\"200\" height=\"70\" fill=\"#6f9f94\"/><rect y=\"190\" width=\"200\" height=\"50\" fill=\"#b9b48c\"/><path d=\"M0 52L10 40L60 98L48 122Z\" fill=\"#d3a37d\"/><path d=\"M34 100Q60 82 90 100L100 240H22Q40 170 34 100Z\" fill=\"#d9d7b8\"/><ellipse cx=\"68\" cy=\"72\" rx=\"19\" ry=\"25\" fill=\"#c99570\"/><path d=\"M48 70Q46 42 70 42Q92 44 88 68Q74 54 48 70Z\" fill=\"#5b4330\"/><path d=\"M96 84Q94 44 126 44Q158 46 154 88L162 118L94 116Z\" fill=\"#d2ad62\"/><ellipse cx=\"124\" cy=\"82\" rx=\"18\" ry=\"24\" fill=\"#dcae8a\"/><path d=\"M115 91Q124 101 134 90Z\" fill=\"#fff\"/><path d=\"M60 82Q68 89 76 81Z\" fill=\"#fff\"/><path d=\"M88 122Q124 104 160 122L174 240H78Z\" fill=\"#e6e2c4\"/><path d=\"M156 122L186 168L132 194L126 180L158 164L146 142Z\" fill=\"#d9ab86\"/><path d=\"M112 112L125 136L138 112Z\" fill=\"#d9ab86\"/></svg>"
+}
+]
+}

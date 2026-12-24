@@ -1,0 +1,51 @@
+{
+"ancho": 12.0,
+"fondo": 24.4,
+"pisos": 5,
+"marco": {
+"origen": [
+88.9,
+738.0
+],
+"derecha": [
+-0.02051,
+-0.99979
+],
+"fondo": [
+-0.99979,
+0.02051
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 2.75,
+"y0": 2.55,
+"y1": 3.12,
+"p": -0.15,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 57\"><rect width=\"265\" height=\"57\" fill=\"#242428\"/><path d=\"M0 9H112L98 43H0Z\" fill=\"#b3202a\"/><path d=\"M112 9H116L102 43H98Z\" fill=\"#e8e8e8\"/><path d=\"M0 43H98L96 47H0Z\" fill=\"#7d141c\"/><text x=\"7\" y=\"33\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"25\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">Budweiser</text><text x=\"119\" y=\"20\" font-family=\"Arial\" font-size=\"19\" fill=\"#e8e8e8\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA BAR</text><text x=\"117\" y=\"36\" font-family=\"Arial Narrow, Arial\" font-size=\"14\" font-weight=\"bold\" fill=\"#d8453f\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">CHARCUTERIA HENRY'S</text><path d=\"M122 42H256M128 48H250\" stroke=\"#b9b9bb\" stroke-width=\"2.5\" stroke-dasharray=\"9 2 14 2 6 2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 11.95,
+"y0": 2.58,
+"y1": 3.34,
+"p": -0.15,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 455 76\"><rect width=\"455\" height=\"76\" fill=\"#e9ebe9\"/><circle cx=\"33\" cy=\"33\" r=\"23\" fill=\"none\" stroke=\"#3f9b3c\" stroke-width=\"7\"/><circle cx=\"33\" cy=\"33\" r=\"14\" fill=\"none\" stroke=\"#2a2d2f\" stroke-width=\"5\"/><circle cx=\"33\" cy=\"33\" r=\"6\" fill=\"#3f9b3c\"/><path d=\"M42 42L58 58\" stroke=\"#2a2d2f\" stroke-width=\"6\"/><path d=\"M54 13H75Q91 13 88 26Q86 37 74 39L87 56H75L62 38V32H72Q78 31 79 26Q80 21 73 21H57Z\" fill=\"#3f9b3c\"/><path d=\"M61 38L70 56H60L56 46Z\" fill=\"#2a2d2f\"/><text x=\"22\" y=\"70\" font-family=\"Arial\" font-size=\"9\" font-weight=\"bold\" fill=\"#2a2d2f\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TECHNOLOGY</text><text x=\"96\" y=\"44\" font-family=\"Arial Black, Arial\" font-size=\"49\" font-weight=\"900\" font-style=\"italic\" fill=\"#3f9b3c\" textLength=\"157\" lengthAdjust=\"spacingAndGlyphs\">USADOS</text><text x=\"260\" y=\"39\" font-family=\"Arial\" font-size=\"27\" font-weight=\"bold\" fill=\"#2a2d2f\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">CON GARANTÍA</text><g font-family=\"Verdana, Arial\" font-size=\"18\" font-weight=\"bold\" font-style=\"italic\"><text x=\"106\" y=\"67\" fill=\"#2a2d2f\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO</text><text x=\"262\" y=\"67\" fill=\"#3f9b3c\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">COMPRA - VENTA</text></g><rect x=\"409\" y=\"16\" width=\"42\" height=\"42\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#2a2d2f\" stroke-width=\"2\"><path d=\"M412 19H422V29H412ZM438 19H448V29H438ZM412 45H422V55H412Z\"/><path d=\"M426 19V56M430 21V54M434 19V55M438 33V55M442 34V56M446 33V54\" stroke-dasharray=\"4 2 2 3 5 2\"/><path d=\"M411 34H448M411 39H448\" stroke-dasharray=\"3 2 5 2\"/></g><path d=\"M415 22h4v4h-4zM441 22h4v4h-4zM415 48h4v4h-4z\" fill=\"#2a2d2f\"/></svg>"
+}
+]
+}

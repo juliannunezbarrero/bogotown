@@ -1,0 +1,45 @@
+{
+"ancho": 30.4,
+"fondo": 33.2,
+"pisos": 8,
+"marco": {
+"origen": [
+739.99,
+-56.59
+],
+"derecha": [
+0.00318,
+-0.99999
+],
+"fondo": [
+-0.99999,
+-0.00318
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 12.75,
+"y0": 0.32,
+"y1": 0.58,
+"p": 1.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 26\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\"><text x=\"4\" y=\"22\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5f4234\">NOGAL DEL MUSEO</text><text x=\"3\" y=\"21\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d5d5d2\">NOGAL DEL MUSEO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.65,
+"a1": 16.75,
+"y0": 1.75,
+"y1": 2.08,
+"p": 0.27,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 33\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\"><text x=\"4.5\" y=\"29.5\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5f4234\">93-51</text><text x=\"3\" y=\"28\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dededb\">93-51</text></g></svg>"
+}
+]
+}

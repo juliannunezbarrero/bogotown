@@ -1,0 +1,45 @@
+{
+"ancho": 81.5,
+"fondo": 82.8,
+"pisos": 10,
+"marco": {
+"origen": [
+-4190.51,
+4769.78
+],
+"derecha": [
+-0.86775,
+-0.49701
+],
+"fondo": [
+-0.49701,
+0.86775
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.5,
+"a1": 27.0,
+"y0": 32.5,
+"y1": 34.1,
+"p": 2.85,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1250 160\"><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"150\"><g fill=\"#e0e1e4\"><text x=\"14\" y=\"137\" textLength=\"475\" lengthAdjust=\"spacingAndGlyphs\">TORRE</text><text x=\"594\" y=\"137\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">CENTRAL</text></g><rect x=\"534\" y=\"12\" width=\"14\" height=\"136\" fill=\"#e0e1e4\"/><g fill=\"#3d4046\"><text x=\"10\" y=\"133\" textLength=\"475\" lengthAdjust=\"spacingAndGlyphs\">TORRE</text><text x=\"590\" y=\"133\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">CENTRAL</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 11.6,
+"y0": 3.45,
+"y1": 4.1,
+"p": 6.95,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 65\"><rect width=\"260\" height=\"65\" fill=\"#d8d2c5\"/><text x=\"12\" y=\"46\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"46\" fill=\"#6b5a48\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">The Tea Shop</text></svg>"
+}
+]
+}

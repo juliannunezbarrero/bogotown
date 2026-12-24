@@ -1,0 +1,33 @@
+{
+"ancho": 9.9,
+"fondo": 24.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-3711.04,
+4542.44
+],
+"derecha": [
+-0.12706,
+0.99189
+],
+"fondo": [
+0.99189,
+0.12706
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.84,
+"a1": 5.35,
+"y0": 3.6,
+"y1": 4.18,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 351 58\"><rect width=\"351\" height=\"58\" fill=\"#d3dce1\"/><rect x=\"1\" y=\"1\" width=\"349\" height=\"56\" fill=\"none\" stroke=\"#b4c0c8\" stroke-width=\"2\"/><text x=\"36\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"39\" font-weight=\"400\" fill=\"#2c5792\" stroke=\"#2c5792\" stroke-width=\"0.8\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">AUDIFARMA</text><path d=\"M296 30C280 30 275 21 276 11C289 11 297 18 296 30Z\" fill=\"#5fb3d9\"/><path d=\"M299 28C297 15 304 7 317 6C319 18 312 27 299 28Z\" fill=\"#4fae9b\"/><path d=\"M299 33C308 26 318 28 323 37C314 43 304 42 299 33Z\" fill=\"#5fb3d9\"/><path d=\"M295 34C297 44 291 51 280 52C278 42 284 35 295 34Z\" fill=\"#4fae9b\"/><path d=\"M297 31Q299 43 306 52\" fill=\"none\" stroke=\"#3b8fc0\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

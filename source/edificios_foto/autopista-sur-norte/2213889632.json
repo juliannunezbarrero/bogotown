@@ -1,0 +1,134 @@
+{
+"ancho": 35.3,
+"fondo": 30.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-3148.3,
+-7778.9
+],
+"derecha": [
+0.23945,
+0.97091
+],
+"fondo": [
+0.97091,
+-0.23945
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 4.65,
+"y0": 11.85,
+"y1": 13.1,
+"p": 1.26,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 125\"><text x=\"6\" y=\"94\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"124\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"3\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">Jeep</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 9.6,
+"y0": 11.9,
+"y1": 13.0,
+"p": 1.26,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 110\"><path d=\"M8 10 Q50 0 92 10 L92 56 Q88 86 50 105 Q12 86 8 56 Z\" fill=\"#ffffff\"/><path d=\"M15 17 Q50 8 85 17 L85 55 Q81 79 50 96 Q19 79 15 55 Z\" fill=\"#4a4e54\"/><path d=\"M50 20 C38 14 20 20 19 38 C18 54 28 64 37 60 C44 56 42 46 35 46 C31 46 30 50 32 53 C25 50 25 36 34 32 C39 30 42 34 42 40 L43 70 L46 85 L50 90 L54 85 L57 70 L58 40 C58 34 61 30 66 32 C75 36 75 50 68 53 C70 50 69 46 65 46 C58 46 56 56 63 60 C72 64 82 54 81 38 C80 20 62 14 50 20 Z\" fill=\"#ffffff\"/><path d=\"M43 46 L48 51 L44 53 Z M57 46 L52 51 L56 53 Z M46 77 L49 80 L48 84 Z M54 77 L51 80 L52 84 Z\" fill=\"#4a4e54\"/><text x=\"125\" y=\"79\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"68\" fill=\"#ffffff\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">RAM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 11.8,
+"y0": 11.95,
+"y1": 12.95,
+"p": 1.26,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 100\"><g fill=\"#ffffff\"><path d=\"M6 5 H38 V18 H20 V43 H35 V56 H20 V95 H6 Z\"/><path d=\"M44 5 H58 V95 H44 Z\"/><path fill-rule=\"evenodd\" d=\"M75 5 H93 L106 95 H92 L90 76 H78 L76 95 H62 Z M84 24 L79.500 63 H88.500 Z\"/><path d=\"M99 5 H145 V18 H129 V95 H115 V18 H99 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.1,
+"a1": 20.1,
+"y0": 11.7,
+"y1": 13.1,
+"p": 1.18,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 140\"><rect width=\"700\" height=\"140\" fill=\"#35383d\"/><path d=\"M18 14 Q74 0 130 14 L130 58 Q126 104 74 134 Q22 104 18 58 Z\" fill=\"#ffffff\"/><path d=\"M24 19 Q74 7 124 19 L124 58 Q120 99 74 127 Q28 99 24 58 Z\" fill=\"#24272b\"/><text x=\"40\" y=\"29\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"68\">PEUGEOT</text><g fill=\"#ffffff\"><path d=\"M38 53 L59 36 L87 35 L108 45 L94 44 L111 58 L94 54 L109 73 L92 65 L103 87 L86 77 L92 99 L77 88 L75 116 L66 101 L64 84 L73 77 L61 76 L52 82 L42 77 L39 69 L46 66 L36 62 Z\"/></g><path d=\"M49 53 L65 48 L59 57 Z M44 72 L60 68 L73 70 L58 72 L50 77 Z M71 45 L88 51 L73 51 L88 64 L73 59 L82 77 L68 64 Z\" fill=\"#24272b\"/><text x=\"195\" y=\"101\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"82\" fill=\"#ffffff\" textLength=\"490\" lengthAdjust=\"spacingAndGlyphs\">PEUGEOT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.7,
+"a1": 26.4,
+"y0": 11.6,
+"y1": 13.1,
+"p": 1.26,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 150\"><rect width=\"570\" height=\"150\" fill=\"#b4b6b9\"/><g fill=\"#c4262e\"><path d=\"M14 24 L54 60 L94 24 V52 L54 88 L14 52 Z\"/><path d=\"M14 60 L34 78 V108 H14 Z\"/><path d=\"M94 60 L74 78 V108 H94 Z\"/><path d=\"M40 84 L54 96 L68 84 V108 H40 Z\"/><text x=\"14\" y=\"132\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">JMC</text><text x=\"137\" y=\"128\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"148\" stroke=\"#c4262e\" stroke-width=\"6\" textLength=\"422\" lengthAdjust=\"spacingAndGlyphs\">JMC</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.75,
+"a1": 29.45,
+"y0": 1.2,
+"y1": 13.1,
+"p": 1.31,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 1190\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7f9cc8\"/><stop offset=\".4\" stop-color=\"#91accf\"/><stop offset=\".55\" stop-color=\"#4c7dbd\"/><stop offset=\"1\" stop-color=\"#1c5cc2\"/></linearGradient></defs><rect width=\"270\" height=\"1190\" fill=\"url(#b)\"/><path d=\"M74 66 Q135 50 196 66 V120 Q190 178 135 212 Q80 178 74 120 Z\" fill=\"none\" stroke=\"#e6eefa\" stroke-width=\"5\"/><path d=\"M98 110 L120 91 L150 89 L174 101 L159 101 L177 118 L158 113 L172 136 L154 126 L164 151 L147 140 L150 166 L137 155 L134 190 L124 170 L123 150 L132 142 L119 140 L109 146 L98 140 L105 128 L96 123 Z\" fill=\"#e6eefa\"/><path d=\"M109 112 L126 106 L120 116 Z M132 102 L150 110 L134 110 L149 124 L133 118 L142 138 L128 124 Z\" fill=\"#7f9cc8\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"25\" y=\"291\" font-size=\"44\" fill=\"#1d2a4a\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">PEUGEOT</text><rect x=\"25\" y=\"305\" width=\"220\" height=\"85\" fill=\"#27304f\"/><text x=\"45\" y=\"372\" font-size=\"68\" font-weight=\"normal\" fill=\"#fff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">DAYS</text></g><g id=\"c\"><path d=\"M12 545 L18 519 L48 511 L72 488 H120 L145 514 L150 545 Z\" fill=\"#e8edf3\"/><path d=\"M54 511 L76 493 H116 L133 512 Z\" fill=\"#26364f\"/><path d=\"M126 545 L132 519 L160 511 L182 488 H226 L252 514 L258 545 Z\" fill=\"#355f9c\"/><path d=\"M166 511 L186 493 H222 L238 512 Z\" fill=\"#1b2942\"/><g fill=\"#151b26\"><circle cx=\"38\" cy=\"545\" r=\"12\"/><circle cx=\"119\" cy=\"545\" r=\"12\"/><circle cx=\"153\" cy=\"545\" r=\"12\"/><circle cx=\"230\" cy=\"545\" r=\"12\"/></g></g><g fill=\"#fff\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\"><circle cx=\"135\" cy=\"612\" r=\"13\"/><text x=\"135\" y=\"653\">ENTREGA</text><text x=\"135\" y=\"678\">INMEDIATA</text><circle cx=\"135\" cy=\"717\" r=\"13\"/><text x=\"135\" y=\"758\">BENEFICIOS</text><text x=\"135\" y=\"783\">EXCLUSIVOS</text><circle cx=\"135\" cy=\"822\" r=\"13\"/><text x=\"135\" y=\"863\">APROBACIÓN</text><text x=\"135\" y=\"888\" textLength=\"200\">HASTA DEL 100%*</text></g><text x=\"20\" y=\"1072\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#fff\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">COMAGRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.8,
+"a1": 25.0,
+"y0": 3.2,
+"y1": 3.75,
+"p": 1.72,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 55\"><rect width=\"320\" height=\"55\" fill=\"#d4d6d7\"/><rect x=\"3\" y=\"3\" width=\"314\" height=\"49\" fill=\"none\" stroke=\"#222427\" stroke-width=\"2\"/><text x=\"12\" y=\"39\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#222427\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">PEUGEOT</text><text x=\"177\" y=\"39\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" fill=\"#222427\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">HYBRID</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 20.2,
+"a1": 25.6,
+"y0": 3.95,
+"y1": 4.5,
+"p": 0.35,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 55\"><rect width=\"540\" height=\"55\" fill=\"#26282c\"/><text x=\"15\" y=\"42\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO DE TALLER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 29.7,
+"a1": 33.8,
+"y0": 0.1,
+"y1": 0.98,
+"p": 1.47,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 88\"><rect width=\"410\" height=\"88\" fill=\"#35383d\"/><g fill=\"none\" stroke=\"#55c3ea\" stroke-width=\"8\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M12 24 L30 18 L42 70 L68 14 L80 20\"/><path d=\"M22 48 L58 40\"/><path d=\"M98 30 L112 24 L104 70 L120 64\"/><path d=\"M108 10 L114 8\"/><path d=\"M176 22 L150 18 L134 46 L146 72 L180 62\"/><path d=\"M200 74 L208 18 L236 70 L248 14\"/><path d=\"M192 48 L222 40\"/><path d=\"M314 16 L280 20 L274 40 L308 48 L300 70 L264 74\"/><path d=\"M332 66 L346 60 M362 68 L396 58\"/></g><path d=\"M16 80 L120 76 M190 82 L320 80\" stroke=\"#55c3ea\" stroke-width=\"3\"/></svg>"
+}
+]
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 10.5,
+"fondo": 15.3,
+"pisos": 4,
+"marco": {
+"origen": [
+510.01,
+1244.5
+],
+"derecha": [
+-0.99451,
+-0.10468
+],
+"fondo": [
+-0.10468,
+0.99451
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 10.15,
+"y0": 10.72,
+"y1": 11.6,
+"p": 2.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 585 88\"><rect width=\"585\" height=\"88\" fill=\"#25262a\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"94\"><text x=\"11\" y=\"80\" textLength=\"567\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d4f54\" stroke=\"#1d4f54\" stroke-width=\"2\">DULCEMENTA</text><text x=\"8\" y=\"77\" textLength=\"567\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a9fa5\" stroke=\"#4a9fa5\" stroke-width=\"1\">DULCEMENTA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 8.8,
+"y0": 2.45,
+"y1": 2.78,
+"p": 2.57,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 33\"><rect width=\"230\" height=\"33\" fill=\"#25262a\"/><text x=\"8\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">DULCEMENTA.COM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 4.3,
+"y0": 3.2,
+"y1": 4.45,
+"p": -0.04,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 125\"><rect width=\"355\" height=\"125\" fill=\"#a3283a\"/><rect x=\"2\" y=\"2\" width=\"351\" height=\"121\" fill=\"none\" stroke=\"#7d1c2b\" stroke-width=\"4\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\"><text x=\"29\" y=\"74\" textLength=\"302\" lengthAdjust=\"spacing\" fill=\"#6b1522\">PIZZARDI</text><text x=\"26\" y=\"71\" textLength=\"302\" lengthAdjust=\"spacing\" fill=\"#ffffff\">PIZZARDI</text></g><rect x=\"54\" y=\"87\" width=\"250\" height=\"27\" fill=\"#6b1522\"/><rect x=\"52\" y=\"85\" width=\"250\" height=\"27\" fill=\"#a88a4c\"/><text x=\"66\" y=\"106\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" textLength=\"222\" lengthAdjust=\"spacing\" fill=\"#3d2a1c\">ARTIGIANALE</text></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 40.4,
+"fondo": 27.0,
+"pisos": 5,
+"marco": {
+"origen": [
+610.88,
+-2938.53
+],
+"derecha": [
+-0.01954,
+-0.99981
+],
+"fondo": [
+-0.99981,
+0.01954
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 25.95,
+"a1": 28.25,
+"y0": 4.22,
+"y1": 5.4,
+"p": 0.03,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 118\"><g font-family=\"Georgia, serif\" text-anchor=\"middle\"><g fill=\"#5a2a24\" opacity=\"0.6\"><text x=\"116.5\" y=\"32.5\" font-size=\"35\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"116.5\" y=\"75.5\" font-size=\"40\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">LA CAPILLA</text><text x=\"116.5\" y=\"111.5\" font-size=\"25\" font-weight=\"bold\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">CRA. 11 Nº 119-39</text></g><g fill=\"#2b2a2a\"><text x=\"115\" y=\"31\" font-size=\"35\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"115\" y=\"74\" font-size=\"40\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">LA CAPILLA</text><text x=\"115\" y=\"110\" font-size=\"25\" font-weight=\"bold\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">CRA. 11 Nº 119-39</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.45,
+"a1": 19.85,
+"y0": 2.9,
+"y1": 3.1,
+"p": 2.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 20\"><rect width=\"40\" height=\"20\" fill=\"#1d1d1d\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#e0dccf\" text-anchor=\"middle\"><text x=\"20\" y=\"8.5\" font-size=\"7\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Carrera 11</text><text x=\"20\" y=\"16.5\" font-size=\"7\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">No. 119-39</text></g></svg>"
+}
+]
+}

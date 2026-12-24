@@ -1,0 +1,33 @@
+{
+"ancho": 9.0,
+"fondo": 23.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-1201.77,
+-1138.61
+],
+"derecha": [
+-0.31623,
+-0.94868
+],
+"fondo": [
+-0.94868,
+0.31623
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 4.1,
+"y0": 2.7,
+"y1": 3.2,
+"p": -0.6,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 50\"><rect width=\"235\" height=\"50\" fill=\"#24262b\"/><text x=\"14\" y=\"14\" font-family=\"Arial\" font-size=\"9\" font-weight=\"bold\" font-style=\"italic\" fill=\"#d9573a\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">AUTOS</text><text x=\"12\" y=\"37\" font-family=\"Arial Black, Arial\" font-size=\"25\" font-weight=\"900\" font-style=\"italic\" fill=\"#e9b27a\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">ESPOSITTO</text><path d=\"M12 42H176L173 45H11Z\" fill=\"#e9b27a\"/><path d=\"M216 6L190 22L196 28L207 28L188 45L218 27L211 21L201 21Z\" fill=\"#e9b27a\"/><path d=\"M220 9L208 17L215 18Z\" fill=\"#d9573a\"/></svg>"
+}
+]
+}

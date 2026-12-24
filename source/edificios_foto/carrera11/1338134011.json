@@ -1,0 +1,45 @@
+{
+"ancho": 27.9,
+"fondo": 15.6,
+"pisos": 8,
+"marco": {
+"origen": [
+674.8,
+-628.21
+],
+"derecha": [
+-0.00717,
+0.99997
+],
+"fondo": [
+0.99997,
+0.00717
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 4.6,
+"y0": 3.1,
+"y1": 3.75,
+"p": 0.83,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 65\"><rect width=\"300\" height=\"65\" fill=\"#1d1c1c\"/><text x=\"150\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"36\" fill=\"#e9e6df\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">FOCUS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.4,
+"a1": 26.5,
+"y0": 3.1,
+"y1": 3.75,
+"p": 0.83,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 65\"><rect width=\"310\" height=\"65\" fill=\"#1d1c1c\"/><text x=\"155\" y=\"43\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"31\" fill=\"#d8b765\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+}
+]
+}

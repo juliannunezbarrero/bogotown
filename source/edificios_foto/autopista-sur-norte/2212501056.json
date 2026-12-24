@@ -1,0 +1,45 @@
+{
+"ancho": 63.8,
+"fondo": 82.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-3854.38,
+-10014.39
+],
+"derecha": [
+0.30723,
+0.95163
+],
+"fondo": [
+0.95163,
+-0.30723
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 30.6,
+"a1": 50.6,
+"y0": 7.1,
+"y1": 8.9,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2000 180\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"168\"><text x=\"8\" y=\"155\" textLength=\"1780\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8d979f\" stroke=\"#8d979f\" stroke-width=\"5\" stroke-linejoin=\"round\">SAN ANDRESITO NORTE</text><text x=\"13\" y=\"149\" textLength=\"1780\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0ee\" stroke=\"#f0f0ee\" stroke-width=\"5\" stroke-linejoin=\"round\">SAN ANDRESITO NORTE</text></g><circle cx=\"1904\" cy=\"97\" r=\"79\" fill=\"#8fc6ec\"/><circle cx=\"1904\" cy=\"97\" r=\"75\" fill=\"#3a9fe3\"/><path d=\"M1831 112C1856 98 1876 124 1902 114C1930 103 1948 112 1977 106C1974 144 1943 172 1904 172C1866 172 1835 146 1831 112Z\" fill=\"#2589d0\"/><path d=\"M1886 104L1892 42L1909 56C1924 26 1956 8 1990 14C1998 36 1988 64 1958 82L1972 98Z\" fill=\"#f3dc83\" stroke=\"#f6f3e2\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.8,
+"a1": 17.5,
+"y0": 7.3,
+"y1": 8.6,
+"p": 59.69,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1670 130\"><rect width=\"1670\" height=\"130\" fill=\"#e2e1dc\"/><text x=\"60\" y=\"101\" textLength=\"1540\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"104\" fill=\"#26397c\" stroke=\"#26397c\" stroke-width=\"3\">SAN ANDRESITO NORTE</text></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 19.9,
+"fondo": 18.2,
+"pisos": 5,
+"marco": {
+"origen": [
+-2203.24,
+-1832.59
+],
+"derecha": [
+0.94969,
+-0.3132
+],
+"fondo": [
+-0.3132,
+-0.94969
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 11.5,
+"y0": 2.78,
+"y1": 3.14,
+"p": -0.92,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 36\"><rect width=\"200\" height=\"36\" fill=\"#55606a\"/><text x=\"20\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#1f2428\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">ALMA II</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.02,
+"a1": 14.78,
+"y0": 2.05,
+"y1": 2.95,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 76 90\"><g fill=\"none\" stroke=\"#2a2c2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M39 5V15Q39 23 46 23Q53 23 53 15V5\"/><path d=\"M46 23V32\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#2a2c2e\"><text x=\"14\" y=\"58\" font-size=\"23\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">AV 116</text><text x=\"6\" y=\"83\" font-size=\"23\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">53-60</text></g></svg>"
+}
+]
+}

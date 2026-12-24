@@ -1,0 +1,70 @@
+{
+"ancho": 10.2,
+"fondo": 27.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-3144.2,
+-1092.4
+],
+"derecha": [
+-0.75189,
+0.65929
+],
+"fondo": [
+0.65929,
+0.75189
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 6.45,
+"y0": 5.25,
+"y1": 6.28,
+"p": -0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 103\"><rect width=\"600\" height=\"103\" fill=\"#2b2b2d\"/><g fill=\"#d3222f\"><path d=\"M6 10H56L82 40L144 10L84 56L40 94H8L52 54Z\"/></g><g stroke=\"#2b2b2d\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M18 10L63 54L18 94\"/><path d=\"M31 10L71 50L28 94\"/><path d=\"M44 10L77 45L126 19\"/></g><text x=\"158\" y=\"80\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"82\" fill=\"#f4f4f2\" stroke=\"#f4f4f2\" stroke-width=\"1.5\" textLength=\"434\" lengthAdjust=\"spacingAndGlyphs\">YOKOHAMA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.85,
+"a1": 9.65,
+"y0": 5.44,
+"y1": 6.3,
+"p": -0.28,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 86\"><rect width=\"280\" height=\"86\" fill=\"#2b2b2d\"/><text x=\"6\" y=\"44\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"42\" fill=\"#f4f4f2\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">Tullanta.com</text><rect x=\"8\" y=\"52\" width=\"264\" height=\"3\" fill=\"#d9d5ca\"/><text x=\"10\" y=\"74\" font-family=\"Arial, sans-serif\" font-size=\"18\" fill=\"#c9c4b8\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">Profesionales en llantas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 6.8,
+"y0": 2.85,
+"y1": 4.3,
+"p": 4.68,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 145\"><rect width=\"320\" height=\"145\" fill=\"#4b4437\"/><rect y=\"104\" width=\"320\" height=\"41\" fill=\"#2f2b25\"/><g fill=\"none\" stroke=\"#26231f\" stroke-width=\"11\"><circle cx=\"38\" cy=\"98\" r=\"25\"/><circle cx=\"284\" cy=\"98\" r=\"25\"/></g><g fill=\"none\" stroke=\"#81765f\" stroke-width=\"2\"><circle cx=\"38\" cy=\"98\" r=\"17\"/><circle cx=\"284\" cy=\"98\" r=\"17\"/></g><text x=\"34\" y=\"86\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"70\" fill=\"#e6dfcb\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">Gran Llanta</text><path d=\"M76 106Q160 92 250 101Q160 99 76 106Z\" fill=\"#e6dfcb\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 2.4,
+"a1": 5.2,
+"y0": 5.2,
+"y1": 6.4,
+"p": 10.18,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 120\"><rect width=\"280\" height=\"120\" fill=\"#1f1f21\"/><g fill=\"none\"><ellipse cx=\"140\" cy=\"43\" rx=\"46\" ry=\"37\" stroke=\"#55555a\" stroke-width=\"3\"/><ellipse cx=\"140\" cy=\"43\" rx=\"39\" ry=\"31\" stroke=\"#0d0d0e\" stroke-width=\"12\"/><ellipse cx=\"140\" cy=\"43\" rx=\"40\" ry=\"32\" stroke=\"#77777c\" stroke-width=\"5\" stroke-dasharray=\"3 5\"/><ellipse cx=\"140\" cy=\"43\" rx=\"28\" ry=\"22\" stroke=\"#8d8d92\" stroke-width=\"2\"/></g><path d=\"M20 87H38L47 96L68 87L48 101L33 113H21L36 100Z\" fill=\"#d3222f\"/><text x=\"74\" y=\"112\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"33\" fill=\"#f0f0ee\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">YOKOHAMA</text></svg>"
+}
+]
+}

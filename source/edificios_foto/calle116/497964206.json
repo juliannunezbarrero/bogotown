@@ -1,0 +1,83 @@
+{
+"ancho": 44.3,
+"fondo": 25.5,
+"pisos": 7,
+"marco": {
+"origen": [
+-1292.17,
+-2120.81
+],
+"derecha": [
+0.95329,
+-0.30207
+],
+"fondo": [
+-0.30207,
+-0.95329
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 32.65,
+"a1": 41.05,
+"y0": 25.4,
+"y1": 26.9,
+"p": -0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 150\"><rect width=\"840\" height=\"150\" fill=\"#1f2d60\"/><circle cx=\"72\" cy=\"76\" r=\"50\" fill=\"#b99a5b\"/><g fill=\"none\" stroke=\"#1f2d60\" stroke-width=\"3\"><ellipse cx=\"72\" cy=\"76\" rx=\"24\" ry=\"50\"/><path d=\"M72 26V126M22 76H122M30 50Q72 62 114 50M30 102Q72 90 114 102\"/></g><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#e9e2cf\" stroke=\"#1f2d60\" stroke-width=\"6\" paint-order=\"stroke\"><text x=\"88\" y=\"68\" font-size=\"66\">P</text><text x=\"134\" y=\"68\" font-size=\"50\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">AN</text><text x=\"112\" y=\"130\" font-size=\"76\">A</text><text x=\"168\" y=\"130\" font-size=\"58\" textLength=\"375\" lengthAdjust=\"spacingAndGlyphs\">MERICAN</text><text x=\"572\" y=\"130\" font-size=\"76\">L</text><text x=\"626\" y=\"130\" font-size=\"58\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">IFE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.67,
+"a1": 13.38,
+"y0": 3.42,
+"y1": 4.6,
+"p": 0.98,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1071 118\"><rect width=\"1071\" height=\"118\" fill=\"#18246e\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"24\" y=\"50\" font-size=\"34\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">Centro de Especialistas</text><text x=\"24\" y=\"92\" font-size=\"34\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">Médicos Santa Bárbara</text><text x=\"470\" y=\"104\" font-size=\"25\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">COLPATRIA</text><text x=\"885\" y=\"104\" font-size=\"17\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Salud • ARL • Seguros</text></g><rect x=\"508\" y=\"6\" width=\"74\" height=\"74\" fill=\"#00008f\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M551 43L577 8H582L556 43Z\" fill=\"#ff1721\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\"><path d=\"M513 73L524 48H529L535 73M517 65H533M536 48L556 73M556 48L536 73M557 73L567 48H571L578 73M561 65H575\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.1,
+"a1": 24.3,
+"y0": 3.76,
+"y1": 4.39,
+"p": 0.07,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 63\"><rect width=\"1020\" height=\"63\" fill=\"#292b2e\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#d8d8d4\"><text x=\"120\" y=\"49\" textLength=\"300\" lengthAdjust=\"spacing\">BUSINESS</text><text x=\"478\" y=\"49\" textLength=\"245\" lengthAdjust=\"spacing\">CENTER</text><text x=\"778\" y=\"49\" textLength=\"94\" lengthAdjust=\"spacing\">116</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.1,
+"a1": 32.8,
+"y0": 3.44,
+"y1": 4.58,
+"p": 0.98,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 114\"><rect width=\"770\" height=\"114\" fill=\"#e9ebea\"/><path d=\"M150 24L212 38L238 88L190 74Z\" fill=\"#24457f\"/><path d=\"M150 24L190 74L176 92Z\" fill=\"#4a9bc9\"/><path d=\"M190 74L238 88L204 98Z\" fill=\"#6b5a9c\"/><text x=\"262\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"62\" fill=\"#24457f\"><tspan font-weight=\"bold\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">coop</tspan><tspan x=\"404\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">central</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.9,
+"a1": 41.0,
+"y0": 3.44,
+"y1": 4.58,
+"p": 0.98,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 114\"><rect width=\"810\" height=\"114\" fill=\"#e9ebea\"/><circle cx=\"92\" cy=\"57\" r=\"43\" fill=\"#24457f\"/><path d=\"M49 57A43 43 0 0 1 92 14V57Z\" fill=\"#3f9ac0\"/><path d=\"M92 100A43 43 0 0 0 135 57H92Z\" fill=\"#1d6b50\"/><path d=\"M49 57H135M92 14V100\" stroke=\"#e9ebea\" stroke-width=\"6\"/><circle cx=\"92\" cy=\"57\" r=\"15\" fill=\"#d9a441\" stroke=\"#e9ebea\" stroke-width=\"5\"/><text x=\"190\" y=\"84\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"84\" fill=\"#1d6b50\" textLength=\"540\" lengthAdjust=\"spacingAndGlyphs\">Finanzauto</text></svg>"
+}
+]
+}

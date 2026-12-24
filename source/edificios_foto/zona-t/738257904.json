@@ -1,0 +1,57 @@
+{
+"ancho": 10.1,
+"fondo": 20.6,
+"pisos": 2,
+"marco": {
+"origen": [
+233.4,
+951.2
+],
+"derecha": [
+0.03881,
+0.99925
+],
+"fondo": [
+0.99925,
+-0.03881
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 3.45,
+"y0": 2.65,
+"y1": 3.1,
+"p": 1.46,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 45\"><rect width=\"130\" height=\"45\" fill=\"#2f241e\"/><g transform=\"translate(3 6) scale(.35)\" fill=\"none\" stroke=\"#e8e6e2\" stroke-width=\"4.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 34L28 76M4 39C20 25 75 23 78 40C80 54 50 60 30 58\"/><path d=\"M57 64L78 62C78 50 58 50 57 64C57 77 72 77 81 70\"/><path d=\"M89 52L84 86M87 60C94 48 112 51 109 64C106 77 90 76 86 70\"/><ellipse cx=\"128\" cy=\"63\" rx=\"12\" ry=\"11\"/><path d=\"M141 52L140 74\"/><path d=\"M166 32L160 75M132 16C160 3 213 14 210 34C208 50 180 56 163 54\"/><ellipse cx=\"212\" cy=\"64\" rx=\"12\" ry=\"11\"/><path d=\"M232 53L230 75M231 63C236 50 249 50 248 62L246 75M248 63C253 50 266 50 265 62L263 75\"/><path d=\"M279 34L275 73\"/><ellipse cx=\"288\" cy=\"64\" rx=\"12\" ry=\"11\"/><ellipse cx=\"317\" cy=\"64\" rx=\"13\" ry=\"10\"/><circle cx=\"346\" cy=\"76\" r=\"6\" stroke-width=\"2.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 1.75,
+"y0": 0.38,
+"y1": 0.6,
+"p": 0.1,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 22\"><text x=\"4\" y=\"18\" font-family=\"Arial\" font-size=\"17\" fill=\"#ececec\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">LA BOHÈME</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.85,
+"a1": 4.95,
+"y0": 0.38,
+"y1": 0.6,
+"p": 0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 22\"><text x=\"3\" y=\"18\" font-family=\"Arial\" font-size=\"17\" fill=\"#ececec\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">LA BOHÈME</text></svg>"
+}
+]
+}

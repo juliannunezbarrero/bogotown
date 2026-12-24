@@ -1,0 +1,87 @@
+{
+"ancho": 37.3,
+"fondo": 62.1,
+"pisos": 8,
+"marco": {
+"origen": [
+-7006.5,
+3141.13
+],
+"derecha": [
+-0.86602,
+-0.50001
+],
+"fondo": [
+-0.50001,
+0.86602
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 3.3,
+"a1": 9.6,
+"y0": 24.0,
+"y1": 27.3,
+"p": 4.83,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 330\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\"><text x=\"10\" y=\"98\" font-size=\"108\" fill=\"#f6f6f4\" stroke=\"#55535c\" stroke-width=\"2\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">hotel</text><text x=\"10\" y=\"200\" font-size=\"118\" fill=\"#1f3566\" stroke=\"#c9ced8\" stroke-width=\"3\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">city</text><text x=\"230\" y=\"200\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"112\" fill=\"#f6f6f4\" stroke=\"#55535c\" stroke-width=\"2\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">express</text><text x=\"370\" y=\"315\" font-size=\"108\" fill=\"#1f3566\" stroke=\"#c9ced8\" stroke-width=\"3\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">Plus</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 50.2,
+"a1": 56.6,
+"y0": 24.0,
+"y1": 27.3,
+"p": 3.13,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke=\"#55535c\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"98\" font-size=\"108\" fill=\"#f6f6f4\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">hotel</text><text x=\"10\" y=\"200\" font-size=\"118\" fill=\"#f6f6f4\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">city</text><text x=\"230\" y=\"200\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"112\" fill=\"#f0dc4a\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">express</text><text x=\"300\" y=\"308\" font-size=\"100\" fill=\"#f0dc4a\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">junior</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 13.2,
+"y0": 27.2,
+"y1": 28.4,
+"p": 1.63,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 120\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\"><text x=\"8\" y=\"88\" font-size=\"100\" fill=\"#1f3566\" stroke=\"#c9ced8\" stroke-width=\"3\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">city</text><text x=\"202\" y=\"88\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"98\" fill=\"#f6f6f4\" stroke=\"#55535c\" stroke-width=\"2\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">express</text><text x=\"552\" y=\"88\" font-size=\"94\" fill=\"#1f3566\" stroke=\"#c9ced8\" stroke-width=\"3\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Plus</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 13.4,
+"y0": 4.3,
+"y1": 5.4,
+"p": 1.84,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 110\"><g fill=\"#f2f2f2\" font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"8\" y=\"78\" font-size=\"80\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">city</text><text x=\"156\" y=\"78\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"78\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">express</text><text x=\"425\" y=\"78\" font-size=\"76\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.6,
+"a1": 10.7,
+"y0": 2.9,
+"y1": 8.45,
+"p": 4.82,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 555\"><rect width=\"210\" height=\"555\" fill=\"#1f3566\"/><rect y=\"195\" width=\"210\" height=\"190\" fill=\"#2f6b4a\"/><rect y=\"385\" width=\"210\" height=\"170\" fill=\"#6f9447\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#ffffff\"><text x=\"14\" y=\"85\" font-size=\"38\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">cityexpress</text><text x=\"86\" y=\"140\" font-size=\"52\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">plus</text><text x=\"14\" y=\"285\" font-size=\"56\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">city</text><text x=\"36\" y=\"340\" font-size=\"50\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">express</text><text x=\"14\" y=\"460\" font-size=\"38\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">cityexpress</text><text x=\"66\" y=\"512\" font-size=\"48\" fill=\"#f4e04a\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">junior</text></g></svg>"
+}
+]
+}

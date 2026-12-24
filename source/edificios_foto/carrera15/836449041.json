@@ -1,0 +1,33 @@
+{
+"ancho": 14.4,
+"fondo": 27.4,
+"pisos": 5,
+"marco": {
+"origen": [
+79.61,
+-563.02
+],
+"derecha": [
+0.01389,
+-0.9999
+],
+"fondo": [
+-0.9999,
+-0.01389
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 11.8,
+"y0": 2.8,
+"y1": 3.52,
+"p": 0.62,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 72\"><rect width=\"390\" height=\"72\" fill=\"#3b3b3e\"/><text x=\"12\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"72\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ff671f\" stroke=\"#ff671f\" stroke-width=\"3\" stroke-linejoin=\"round\">DUNKIN</text><path d=\"M361 10 H374 Q378 10 377 14 L372 29 Q371 32 368 32 H363 Q360 32 360 29 L358 14 Q357 10 361 10 Z\" fill=\"#e3127e\"/></svg>"
+}
+]
+}

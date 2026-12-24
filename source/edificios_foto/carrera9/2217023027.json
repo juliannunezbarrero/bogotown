@@ -1,0 +1,59 @@
+{
+"ancho": 58.8,
+"fondo": 17.1,
+"pisos": 4,
+"marco": {
+"origen": [
+-1034.3,
+-7117.17
+],
+"derecha": [
+0.28013,
+0.95996
+],
+"fondo": [
+0.95996,
+-0.28013
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 15.4,
+"y0": 0.4,
+"y1": 2.1,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1380 170\"><rect width=\"1380\" height=\"170\" fill=\"#74b62e\"/><g fill=\"none\" stroke=\"#2c5a22\" stroke-width=\"4\"><path d=\"M0 6Q90 22 180 4T380 8T600 6T820 8T1040 6T1200 8M250 6q-10 25-40 34M420 8q20 20 10 40M640 8q-20 20-50 28M860 8q10 25 40 32M1080 8q-10 25-30 40\"/></g><path d=\"M150 20h1040M160 38h1030\" stroke=\"#1f5a2a\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-dasharray=\"9 38\"/><path d=\"M20 160h1160\" stroke=\"#1f5a2a\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-dasharray=\"10 62\"/><path d=\"M170 30h1020\" stroke=\"#c62f4b\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"0 57\"/><g fill=\"#e2492f\" stroke=\"#f3d9c4\" stroke-width=\"2\"><path transform=\"translate(14 14) scale(2.3 1.3)\" stroke-width=\"1\" d=\"M10 45C0 10 40 8 100 4Q95 28 70 24L62 50H85L80 64H57L48 95H58V108H10V95H22L40 24Q22 24 24 45Z\"/><text x=\"235\" y=\"150\" font-family=\"Georgia,serif\" font-size=\"165\" font-weight=\"900\" font-style=\"italic\" textLength=\"940\" lengthAdjust=\"spacingAndGlyphs\">rutimax</text></g><path d=\"M40 40Q70 27 225 23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M1278 165Q1290 110 1284 55H1300Q1300 110 1312 165Z\" fill=\"#5b3a20\"/><g fill=\"none\" stroke=\"#1f6a2c\" stroke-width=\"15\" stroke-linecap=\"round\"><path d=\"M1292 50Q1240 5 1212 75M1292 50Q1250 40 1235 115M1292 50Q1345 5 1370 75M1292 50Q1335 40 1350 115M1292 50Q1260 10 1225 25M1292 50Q1325 10 1362 25\"/></g><g fill=\"none\" stroke=\"#8cc63f\" stroke-width=\"4\"><path d=\"M1292 50Q1240 5 1212 75M1292 50Q1345 5 1370 75M1292 50Q1250 40 1235 115M1292 50Q1335 40 1350 115\"/></g><g fill=\"#ee6a2c\"><ellipse cx=\"1283\" cy=\"72\" rx=\"9\" ry=\"15\"/><ellipse cx=\"1302\" cy=\"72\" rx=\"9\" ry=\"15\"/><ellipse cx=\"1292\" cy=\"88\" rx=\"9\" ry=\"16\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.2,
+"a1": 49.6,
+"y0": 3.65,
+"y1": 5.05,
+"p": 7.97,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2840 140\"><rect width=\"2840\" height=\"140\" fill=\"#d2302f\"/><path d=\"M0 3H2840M0 137H2840\" stroke=\"#a92325\" stroke-width=\"6\"/><g fill=\"#fff\"><path transform=\"translate(45 14) scale(1.15 1.02)\" d=\"M10 45C0 10 40 8 100 4Q95 28 70 24L62 50H85L80 64H57L48 95H58V108H10V95H22L40 24Q22 24 24 45Z\"/><text x=\"138\" y=\"116\" font-family=\"Georgia,serif\" font-size=\"112\" font-weight=\"900\" font-style=\"italic\" textLength=\"365\" lengthAdjust=\"spacingAndGlyphs\">rutimax</text><path d=\"M592 24Q590 48 618 48Q640 42 662 48Q690 48 688 24Q702 58 668 62L690 66Q684 80 664 76L656 106Q654 120 640 120Q626 120 624 106L616 76Q596 80 590 66L612 62Q578 58 592 24Z\"/><path d=\"M764 40L752 46L762 50Q756 88 784 98L780 116H772V121H796V116H788L792 99H798L804 116H798V121H820V116H812L806 97Q836 84 842 42Q826 34 818 52Q808 72 786 60Q782 48 782 38L786 26L778 30L774 22L768 30Q762 32 764 40Z\"/><path d=\"M894 34Q912 28 922 38Q945 30 968 38Q978 28 996 34Q998 54 984 62Q990 112 945 114Q900 112 906 62Q892 54 894 34Z\"/><path d=\"M1046 74Q1078 38 1118 60L1158 38Q1146 74 1158 108L1118 88Q1078 110 1046 74Z M1076 48L1098 30L1106 50Z M1082 98L1100 112L1104 94Z\"/><text x=\"1190\" y=\"101\" font-family=\"Arial Black,Arial,sans-serif\" font-size=\"88\" font-weight=\"900\" textLength=\"1610\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO FRUTAS Y VERDURAS</text></g><g fill=\"#d2302f\"><circle cx=\"629\" cy=\"68\" r=\"4\"/><circle cx=\"651\" cy=\"68\" r=\"4\"/><circle cx=\"926\" cy=\"62\" r=\"5\"/><circle cx=\"964\" cy=\"62\" r=\"5\"/><ellipse cx=\"945\" cy=\"86\" rx=\"19\" ry=\"13\"/><circle cx=\"1064\" cy=\"70\" r=\"4\"/></g><g fill=\"#fff\"><circle cx=\"938\" cy=\"86\" r=\"4\"/><circle cx=\"952\" cy=\"86\" r=\"4\"/></g><path d=\"M1078 58Q1086 74 1078 90\" fill=\"none\" stroke=\"#d2302f\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 8.2,
+"a1": 16.95,
+"y0": 4.5,
+"y1": 7.2,
+"p": 58.13,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 875 270\"><rect width=\"875\" height=\"270\" fill=\"#7fb82e\"/><path d=\"M0 3H875\" stroke=\"#4f7d22\" stroke-width=\"6\"/><g fill=\"#96242a\" transform=\"translate(6 6)\"><path transform=\"translate(12 16) scale(1.9 1.85)\" d=\"M10 45C0 10 40 8 100 4Q95 28 70 24L62 50H85L80 64H57L48 95H58V108H10V95H22L40 24Q22 24 24 45Z\"/><text x=\"158\" y=\"202\" font-family=\"Georgia,serif\" font-size=\"185\" font-weight=\"900\" font-style=\"italic\" stroke=\"#96242a\" stroke-width=\"5\" textLength=\"690\" lengthAdjust=\"spacingAndGlyphs\">rutimax</text></g><g fill=\"#dc3a40\"><path transform=\"translate(12 16) scale(1.9 1.85)\" d=\"M10 45C0 10 40 8 100 4Q95 28 70 24L62 50H85L80 64H57L48 95H58V108H10V95H22L40 24Q22 24 24 45Z\"/><text x=\"158\" y=\"202\" font-family=\"Georgia,serif\" font-size=\"185\" font-weight=\"900\" font-style=\"italic\" stroke=\"#dc3a40\" stroke-width=\"5\" textLength=\"690\" lengthAdjust=\"spacingAndGlyphs\">rutimax</text></g><text x=\"585\" y=\"254\" font-family=\"Arial Black,Arial,sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#fff\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO</text></svg>"
+}
+]
+}

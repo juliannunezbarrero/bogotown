@@ -1,0 +1,146 @@
+{
+"ancho": 22.4,
+"fondo": 15.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-1730.78,
+-3046.24
+],
+"derecha": [
+-0.30413,
+-0.95263
+],
+"fondo": [
+-0.95263,
+0.30413
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 8.1,
+"y0": 4.25,
+"y1": 5.3,
+"p": -0.34,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 105\"><circle cx=\"52\" cy=\"52.5\" r=\"51\" fill=\"#f2f2f2\"/><circle cx=\"52\" cy=\"52.5\" r=\"46\" fill=\"#c8272d\"/><g transform=\"translate(52 52.5)\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"5\"><circle r=\"43\" stroke-width=\"2\"/><path d=\"M0 14V-16M-9 -41V-23Q-9 -16 0 -16Q9 -16 9 -23V-41\"/><path transform=\"rotate(120)\" d=\"M0 14V-16M-9 -41V-23Q-9 -16 0 -16Q9 -16 9 -23V-41\"/><path transform=\"rotate(240)\" d=\"M0 14V-16M-9 -41V-23Q-9 -16 0 -16Q9 -16 9 -23V-41\"/></g><text x=\"117\" y=\"96\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"122\" fill=\"#c8272d\" stroke=\"#c8272d\" stroke-width=\"3\" textLength=\"409\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 4.7,
+"y0": 3.46,
+"y1": 3.84,
+"p": -0.34,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 38\"><rect width=\"190\" height=\"38\" fill=\"#c9ccce\"/><text x=\"4\" y=\"30\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"31\" fill=\"#17181b\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">MOTOAUTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.3,
+"a1": 22.35,
+"y0": 2.65,
+"y1": 5.95,
+"p": -0.4,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 330\"><rect width=\"405\" height=\"330\" fill=\"#b92f33\"/><rect x=\"3\" y=\"3\" width=\"399\" height=\"324\" fill=\"none\" stroke=\"#9c2428\" stroke-width=\"4\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"78\" fill=\"#f1ecea\"><text x=\"25\" y=\"115\" textLength=\"355\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS</text><text x=\"55\" y=\"227\" textLength=\"295\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"63\" y=\"305\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">TÉCNICO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.9,
+"a1": 21.1,
+"y0": 6.95,
+"y1": 9.35,
+"p": 3.28,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 240\"><rect width=\"820\" height=\"240\" fill=\"#b8292d\"/><path d=\"M90 240L150 165L215 150L270 185L310 240Z\" fill=\"#6d1b1f\"/><path d=\"M150 240L185 175L235 180L250 240Z\" fill=\"#35181b\"/><g transform=\"translate(58 58)\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"4\"><circle r=\"38\"/><path d=\"M0 12V-13M-7 -36V-19Q-7 -13 0 -13Q7 -13 7 -19V-36\"/><path transform=\"rotate(120)\" d=\"M0 12V-13M-7 -36V-19Q-7 -13 0 -13Q7 -13 7 -19V-36\"/><path transform=\"rotate(240)\" d=\"M0 12V-13M-7 -36V-19Q-7 -13 0 -13Q7 -13 7 -19V-36\"/></g><text x=\"110\" y=\"90\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"92\" fill=\"#f2f2f2\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text><text x=\"110\" y=\"127\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"44\" fill=\"#f2f2f2\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">Revs Your Heart</text><g fill=\"#1d1e21\"><circle cx=\"425\" cy=\"172\" r=\"32\"/><circle cx=\"572\" cy=\"182\" r=\"38\"/><path d=\"M385 82L450 98L500 78L548 70L592 110L600 140L560 150L530 200L450 196L425 130Z\"/></g><g fill=\"none\" stroke=\"#777b80\" stroke-width=\"5\"><circle cx=\"425\" cy=\"172\" r=\"20\"/><circle cx=\"572\" cy=\"182\" r=\"25\"/><path d=\"M560 105L572 182\"/></g><path d=\"M455 108L510 90L548 92L520 140L470 150Z\" fill=\"#55595e\"/><path d=\"M566 108L590 116L584 126Z\" fill=\"#fff\"/><g font-family=\"Arial Narrow,Arial\" font-size=\"64\" fill=\"#f2f2f2\"><text x=\"630\" y=\"73\" font-weight=\"bold\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">RUTAS</text><text x=\"630\" y=\"124\" font-weight=\"bold\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">RETOS</text><text x=\"630\" y=\"175\" fill=\"#e6b9b9\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">REGLAS</text></g><text x=\"645\" y=\"225\" font-family=\"Arial Black\" font-style=\"italic\" font-size=\"50\" fill=\"#fff\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">R15</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.6,
+"a1": 14.4,
+"y0": 13,
+"y1": 17,
+"p": 15.11,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 400\"><rect width=\"1080\" height=\"400\" fill=\"#5b5f61\"/><rect y=\"310\" width=\"1080\" height=\"90\" fill=\"#4a4e50\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#f4f4f4\"><text x=\"30\" y=\"110\" font-size=\"76\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">NUEVA</text><text x=\"30\" y=\"185\" font-size=\"70\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">CITROËN BASALT</text></g><g fill=\"#d5d7d8\"><rect x=\"30\" y=\"210\" width=\"330\" height=\"12\"/><rect x=\"30\" y=\"234\" width=\"370\" height=\"12\"/></g><rect x=\"30\" y=\"264\" width=\"290\" height=\"50\" fill=\"#f4f4f4\"/><rect x=\"45\" y=\"280\" width=\"260\" height=\"18\" fill=\"#44484a\"/><rect x=\"30\" y=\"340\" width=\"90\" height=\"16\" fill=\"#d8392b\"/><ellipse cx=\"735\" cy=\"318\" rx=\"235\" ry=\"14\" fill=\"#333638\"/><path d=\"M515 285L522 215Q560 185 630 178Q700 118 790 118Q870 120 930 172L955 190L950 280L900 305H560Z\" fill=\"#b8402c\"/><path d=\"M650 180Q710 134 780 132L785 178ZM800 132Q860 134 905 172L800 178Z\" fill=\"#22262a\"/><path d=\"M520 235H610L600 252H520Z\" fill=\"#22262a\"/><path d=\"M525 217L580 208L570 224Z\" fill=\"#fff\"/><g fill=\"#1b1d1f\" stroke=\"#a9adb0\" stroke-width=\"9\"><circle cx=\"630\" cy=\"290\" r=\"34\"/><circle cx=\"885\" cy=\"278\" r=\"34\"/></g><g fill=\"none\" stroke=\"#f4f4f4\"><ellipse cx=\"1000\" cy=\"62\" rx=\"27\" ry=\"36\" stroke-width=\"5\"/><path d=\"M980 66L1000 46L1020 66M982 86L1000 68L1018 86\" stroke-width=\"8\"/></g><g fill=\"#d5d7d8\"><circle cx=\"850\" cy=\"350\" r=\"11\"/><circle cx=\"900\" cy=\"350\" r=\"11\"/><circle cx=\"950\" cy=\"350\" r=\"11\"/><circle cx=\"1000\" cy=\"350\" r=\"11\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 3.6,
+"a1": 14.4,
+"y0": 13,
+"y1": 17,
+"p": 15.89,
+"reemplaza": [
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1080 400\"><defs><linearGradient id=\"g\" gradientUnits=\"userSpaceOnUse\" x1=\"30\" y1=\"0\" x2=\"700\" y2=\"0\"><stop offset=\"0\" stop-color=\"#4650b4\"/><stop offset=\".6\" stop-color=\"#4a6fd0\"/><stop offset=\"1\" stop-color=\"#6fb4dc\"/></linearGradient></defs><rect width=\"1080\" height=\"400\" fill=\"#e3e8f0\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"92\" fill=\"url(#g)\"><text x=\"30\" y=\"125\" textLength=\"670\" lengthAdjust=\"spacingAndGlyphs\">Tu cuenta en USA</text><text x=\"30\" y=\"220\" textLength=\"560\" lengthAdjust=\"spacingAndGlyphs\">sin ser gringo</text></g><path d=\"M60 290H124V354H102V312H60Z\" fill=\"#27305f\"/><path d=\"M60 320H94V354Q60 354 60 320Z\" fill=\"#4f8fe0\"/><text x=\"142\" y=\"347\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"66\" fill=\"#27305f\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Plenti</text><g fill=\"#a9b2c6\"><rect x=\"530\" y=\"330\" width=\"110\" height=\"14\" rx=\"5\"/><rect x=\"665\" y=\"330\" width=\"110\" height=\"14\" rx=\"5\"/></g><path d=\"M825 0H1080V400H825Q805 400 805 380V20Q805 0 825 0Z\" fill=\"#28306a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 6.6,
+"y0": 0.25,
+"y1": 2.1,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 185\"><rect width=\"80\" height=\"185\" fill=\"#d4d6d7\"/><rect x=\"4\" y=\"4\" width=\"72\" height=\"177\" fill=\"#17181b\"/><g transform=\"translate(40 32) rotate(90)\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"2.4\"><circle r=\"19\"/><path d=\"M0 6V-7M-4 -18V-10Q-4 -7 0 -7Q4 -7 4 -10V-18\"/><path transform=\"rotate(120)\" d=\"M0 6V-7M-4 -18V-10Q-4 -7 0 -7Q4 -7 4 -10V-18\"/><path transform=\"rotate(240)\" d=\"M0 6V-7M-4 -18V-10Q-4 -7 0 -7Q4 -7 4 -10V-18\"/></g><text transform=\"translate(26 58) rotate(90)\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#f2f2f2\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 3.57,
+"y0": 1.15,
+"y1": 1.75,
+"p": 0.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 172 60\"><rect width=\"172\" height=\"60\" fill=\"#5d6167\"/><text x=\"5\" y=\"53\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"64\" fill=\"#f0f0f0\" stroke=\"#f0f0f0\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.44,
+"a1": 10.44,
+"y0": 1.15,
+"y1": 1.8,
+"p": 0.12,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 65\"><rect width=\"300\" height=\"65\" fill=\"#5d6167\"/><text x=\"14\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"71\" fill=\"#f0f0f0\" stroke=\"#f0f0f0\" stroke-width=\"2\" textLength=\"272\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.77,
+"a1": 5.73,
+"y0": 1.1,
+"y1": 1.75,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 296 65\"><rect width=\"296\" height=\"65\" fill=\"#5d6167\"/><text x=\"14\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"71\" fill=\"#f0f0f0\" stroke=\"#f0f0f0\" stroke-width=\"2\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+}
+]
+}

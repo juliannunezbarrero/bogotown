@@ -1,0 +1,68 @@
+{
+"ancho": 9.2,
+"fondo": 16.6,
+"pisos": 2,
+"marco": {
+"origen": [
+879.6,
+-3110.0
+],
+"derecha": [
+0.42527,
+0.90507
+],
+"fondo": [
+0.90507,
+-0.42527
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 8.1,
+"y0": 6.6,
+"y1": 8.45,
+"p": -0.1,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 185\"><rect width=\"295\" height=\"185\" fill=\"#c4c8ca\"/><rect x=\"33\" y=\"162\" width=\"262\" height=\"23\" fill=\"#d6d838\"/><rect width=\"34\" height=\"185\" fill=\"#34363b\"/><g font-family=\"Verdana\" fill=\"#f0f0f0\"><text transform=\"translate(18 98) rotate(-90)\" font-size=\"20\" font-weight=\"bold\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">NOVA</text><text transform=\"translate(28 98) rotate(-90)\" font-size=\"7.5\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">REAL ESTATE</text></g><g fill=\"none\" stroke=\"#a9c83a\" stroke-width=\"3\" stroke-linejoin=\"miter\"><path d=\"M17 106L26 116L17 126L8 116Z\"/><path d=\"M11 117L20 127L11 137L4 127Z\"/><path d=\"M23 117L30 127L23 137L14 127Z\"/><path d=\"M17 128L26 138L17 149L8 138Z\"/></g><g font-family=\"Verdana\" fill=\"#34363b\"><text x=\"53\" y=\"42\" font-size=\"22\" font-weight=\"bold\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">LOCAL COMERCIAL</text><text x=\"53\" y=\"62\" font-size=\"18\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PARA ARRIENDO</text><g font-size=\"16\" font-weight=\"bold\"><text x=\"47\" y=\"123\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">(+57) 315 282 2085</text><text x=\"47\" y=\"143\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">(+57) 315 282 0025</text><text x=\"46\" y=\"178\" font-size=\"14\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">novarealestate.net</text></g></g><g stroke=\"#34363b\" stroke-width=\"3\" fill=\"none\"><path d=\"M233 78H254M233 84H254M233 90H254M233 126H275M233 132H275M233 138H275\" stroke-dasharray=\"3 2 6 3 2 4\"/><path d=\"M211 99H275M211 105H275M211 111H275M211 117H275M233 120H275\" stroke-dasharray=\"5 3 2 3 7 2 3 4\"/><path d=\"M211 102H275M211 108H275M211 114H275M233 81H254M233 87H254M233 129H275M233 135H275\" stroke-dasharray=\"2 4 5 3 3 6\"/><path d=\"M212.500 77.500H227.500V92.500H212.500ZM258.500 77.500H273.500V92.500H258.500ZM212.500 122.500H227.500V137.500H212.500Z\"/></g><path d=\"M217 82H223V88H217ZM263 82H269V88H263ZM217 127H223V133H217Z\" fill=\"#34363b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.72,
+"a1": 8.2,
+"y0": 0.1,
+"y1": 2.75,
+"p": 0.18,
+"reemplaza": [
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 448 265\"><rect width=\"448\" height=\"265\" fill=\"#d9481f\"/><path d=\"M2 0H146C132 48 22 50 2 0Z\" fill=\"#e9c62c\"/><path d=\"M405 0C403 32 435 34 446 18\" fill=\"none\" stroke=\"#e9c62c\" stroke-width=\"2.500\"/><path d=\"M390 158C360 175 362 205 385 214\" fill=\"none\" stroke=\"#f6f6ee\" stroke-width=\"3\"/><rect x=\"18\" y=\"52\" width=\"412\" height=\"38\" rx=\"5\" fill=\"#6fb53c\"/><g font-family=\"Verdana\" font-weight=\"bold\" fill=\"#f6f6ee\"><text x=\"23\" y=\"83\" font-size=\"33\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">ACCESO VEHICULAR</text><text x=\"95\" y=\"131\" font-size=\"31\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">A LA TIENDA</text></g><rect x=\"18\" y=\"215\" width=\"412\" height=\"33\" fill=\"#e9c62c\"/><path d=\"M52 247C-2 247 -4 155 48 155H90V140L122 173L90 206V190H56C42 190 42 215 56 215V247Z\" fill=\"#e9c62c\"/><path d=\"M115 145L133 172L115 199M133 145L151 172L133 199\" fill=\"none\" stroke=\"#f6f6ee\" stroke-width=\"4\"/><text x=\"166\" y=\"193\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"64\" fill=\"#ffffff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">ara</text><text x=\"64\" y=\"240\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"24\" fill=\"#b5381a\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">INGRESO POR LA CRA. 7C</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.0,
+"a1": 3.7,
+"y0": 0.1,
+"y1": 2.75,
+"p": 0.18,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 265\"><rect width=\"370\" height=\"265\" fill=\"#d9481f\"/><text x=\"-22\" y=\"163\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"130\" fill=\"#f4f0ea\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">A</text><g fill=\"none\" stroke=\"#e3a92f\" stroke-width=\"2.800\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M0 42C22 38 38 20 40 2M0 28C12 26 24 14 26 2\"/><path d=\"M57 51C75 25 110 5 137 10C150 18 144 32 128 37C105 45 80 50 57 51ZM88 28L96 36M108 17L114 26M100 44L104 36M126 36L122 28M140 14C155 2 170 4 172 8C160 10 155 14 146 18C165 12 185 12 195 18C180 24 160 26 145 24\"/><path d=\"M92 126L176 57C200 82 200 116 174 134C146 154 108 150 92 126ZM103 125L174 68C190 88 187 110 168 124C146 140 118 140 103 125M130 118L135 114M150 122L155 117M152 101L157 97M168 104L172 99M168 86L172 82\"/><path d=\"M296 147C282 122 258 100 210 86M232 94C222 78 226 76 234 78C244 84 244 92 240 98M252 104C244 86 250 82 256 88C266 98 264 106 262 112M232 95C216 98 208 106 206 110C222 112 234 106 240 99M252 106C236 110 228 118 226 124C244 124 256 118 262 112M270 119C254 124 248 132 248 138C264 138 274 132 278 126M270 118C266 104 270 98 276 104C284 112 282 120 279 126\"/><path d=\"M322 42C300 28 276 44 278 74C282 108 304 124 324 114C346 122 368 98 367 66C364 36 342 30 322 42ZM322 42C322 28 326 18 334 12M320 30C304 32 288 24 280 12C300 8 318 14 320 30M308 48C318 54 332 54 340 46M290 62C288 76 292 88 298 96\"/><path d=\"M233 162C254 178 262 190 256 206C236 220 234 246 262 256H314C344 244 342 206 310 198C286 192 276 180 268 162L258 172L250 160L246 170ZM268 200C254 218 256 240 270 255M282 198C278 218 280 240 288 255M298 200C310 216 312 238 302 255\"/><path d=\"M20 250C12 220 22 184 40 172C58 184 64 216 56 250M24 200L56 216M20 218L58 236M28 186L50 196M54 192L22 212M59 210L20 232M59 228L24 250M10 258C4 236 6 222 12 214M66 258C74 240 74 226 70 216\"/><path d=\"M110 252C128 244 124 208 146 196C162 188 182 194 180 208C174 234 142 252 110 252ZM178 200C186 196 190 192 192 184L200 188C200 200 192 208 181 210M136 226C140 214 146 208 154 206\"/></g></svg>"
+}
+]
+}

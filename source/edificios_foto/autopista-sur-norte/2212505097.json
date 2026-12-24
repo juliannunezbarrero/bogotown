@@ -1,0 +1,101 @@
+{
+"ancho": 14.0,
+"fondo": 29.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-3817.86,
+-9930.08
+],
+"derecha": [
+0.33927,
+0.94069
+],
+"fondo": [
+0.94069,
+-0.33927
+]
+},
+"logos": [
+{
+"y0": 7.7,
+"y1": 8.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 120\"><path transform=\"translate(1.4,-3.6) scale(5.3)\" fill=\"#f5b82e\" d=\"M17.243 3.006c2.066 0 3.742 8.714 3.742 19.478H24c0-11.588-3.042-20.968-6.766-20.968-2.127 0-4.007 2.81-5.248 7.227-1.241-4.416-3.121-7.227-5.231-7.227C3.031 1.516 0 10.888 0 22.476h3.014c0-10.763 1.658-19.47 3.724-19.47 2.066 0 3.741 8.05 3.741 17.98h2.997c0-9.93 1.684-17.98 3.75-17.98Z\"/></svg>",
+"perfil": [
+[
+9.06,
+1.3948
+],
+[
+9.06,
+0.1052
+]
+]
+},
+{
+"y0": 7.7,
+"y1": 8.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 120\"><path transform=\"translate(1.4,-3.6) scale(5.3)\" fill=\"#f5b82e\" d=\"M17.243 3.006c2.066 0 3.742 8.714 3.742 19.478H24c0-11.588-3.042-20.968-6.766-20.968-2.127 0-4.007 2.81-5.248 7.227-1.241-4.416-3.121-7.227-5.231-7.227C3.031 1.516 0 10.888 0 22.476h3.014c0-10.763 1.658-19.47 3.724-19.47 2.066 0 3.741 8.05 3.741 17.98h2.997c0-9.93 1.684-17.98 3.75-17.98Z\"/></svg>",
+"perfil": [
+[
+10.46,
+0.1052
+],
+[
+10.46,
+1.3948
+]
+]
+},
+{
+"cara": "der",
+"a0": 1.1,
+"a1": 6.3,
+"y0": 4.8,
+"y1": 5.88,
+"p": 13.98,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 108\"><rect width=\"520\" height=\"108\" fill=\"#242221\"/><text x=\"20\" y=\"83\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"86\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"480\" lengthAdjust=\"spacingAndGlyphs\">McDonald's</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.35,
+"a1": 13.9,
+"y0": 5.0,
+"y1": 5.7,
+"p": 0.75,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 70\"><rect width=\"155\" height=\"70\" fill=\"#55565a\"/><circle cx=\"24\" cy=\"35\" r=\"13\" fill=\"#f2b632\"/><circle cx=\"24\" cy=\"35\" r=\"7.5\" fill=\"none\" stroke=\"#55565a\" stroke-width=\"2\"/><path d=\"M24 30.5V35L27.5 37\" fill=\"none\" stroke=\"#55565a\" stroke-width=\"2\"/><text x=\"46\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#f0f0ee\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">24 Horas</text></svg>"
+},
+{
+"cara": "der",
+"a0": -0.1,
+"a1": 0.72,
+"y0": 3.0,
+"y1": 3.4,
+"p": 10.49,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 40\"><rect width=\"82\" height=\"40\" fill=\"#c4282b\"/><text x=\"6\" y=\"27\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">AutoMac</text></svg>"
+},
+{
+"cara": "der",
+"a0": -0.1,
+"a1": 0.72,
+"y0": 2.45,
+"y1": 2.85,
+"p": 10.49,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 40\"><rect width=\"82\" height=\"40\" fill=\"#c4282b\"/><text x=\"8\" y=\"27\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">McCafé</text></svg>"
+}
+]
+}

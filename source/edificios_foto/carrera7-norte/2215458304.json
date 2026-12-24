@@ -1,0 +1,68 @@
+{
+"ancho": 40.0,
+"fondo": 45.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-2039.65,
+-9980.84
+],
+"derecha": [
+-0.43783,
+-0.89906
+],
+"fondo": [
+-0.89906,
+0.43783
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.3,
+"a1": 10.3,
+"y0": 4.6,
+"y1": 8.4,
+"p": 39.65,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 380\"><defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c9441f\"/><stop offset=\".5\" stop-color=\"#ea6a2c\"/><stop offset=\"1\" stop-color=\"#d9481f\"/></linearGradient></defs><rect width=\"900\" height=\"380\" fill=\"url(#a)\"/><path d=\"M200 40L420 90L640 60L560 120L380 130ZM330 200L430 150L500 105L540 120L510 155L590 215L560 220L480 180L420 200L350 225Z\" fill=\"#b93c1c\" opacity=\".55\"/><path d=\"M0 236L50 228L90 238L140 226L190 240L250 232L310 246L370 238L430 254L490 246L550 262L610 254L670 270L730 262L800 276L900 270V380H0Z\" fill=\"#f2f0ec\"/><path d=\"M0 246L50 238L90 248L140 236L190 250L250 242L310 256L370 248L430 264L490 256L550 272L610 264L670 280L730 272L800 286L900 280V380H0Z\" fill=\"#1d1b1d\"/><path d=\"M84 48H196V168L140 210L84 168Z\" fill=\"#1c1a1c\" stroke=\"#e9e6e2\" stroke-width=\"4\"/><path d=\"M84 48H196V76H84Z\" fill=\"#a92a2a\"/><text x=\"140\" y=\"69\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">THE CORNER</text><circle cx=\"140\" cy=\"121\" r=\"35\" fill=\"#f2f0ec\"/><path d=\"M140 106L154 116L149 132H131L126 116ZM128 88H152L140 97ZM106 112L116 119L110 134ZM174 112L164 119L170 134ZM120 149L128 141L136 155ZM160 149L152 141L144 155Z\" fill=\"#1c1a1c\"/><path d=\"M94 169L140 201L186 169\" fill=\"none\" stroke=\"#a92a2a\" stroke-width=\"6\"/><g fill=\"none\" stroke=\"#2a1712\" stroke-width=\"5\"><circle cx=\"690\" cy=\"125\" r=\"36\" fill=\"#d9691f\"/><path d=\"M654 125H726M690 89V161M665 99Q688 125 665 151M715 99Q692 125 715 151\"/></g><path d=\"M768 48H826V84Q872 108 868 160L858 220L870 290V368H724V290L736 220L726 160Q722 108 768 84Z\" fill=\"#e2392d\"/><path d=\"M764 26H830V62H764Z\" fill=\"#ee7440\"/><path d=\"M728 146H867L858 220L866 268H728L736 220Z\" fill=\"#3b3a3e\"/><path d=\"M744 110Q750 98 764 94V138H742ZM742 292H752V356H742Z\" fill=\"#f58d79\"/><text x=\"797\" y=\"226\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"82\" fill=\"#fff\" text-anchor=\"middle\">G</text><path d=\"M812 158L794 192H806L796 220L824 184H811L826 158Z\" fill=\"#f26a21\"/><text x=\"797\" y=\"256\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">GATORADE</text><text x=\"170\" y=\"318\" font-family=\"Impact\" font-size=\"62\" fill=\"#f2f0ec\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">CLUB THE CORNER</text><text x=\"40\" y=\"364\" font-family=\"Arial Narrow\" font-weight=\"bold\" font-size=\"38\" fill=\"#f2f0ec\" textLength=\"650\" lengthAdjust=\"spacingAndGlyphs\">RESERVAS: 322 645 7979 - 301 795</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.6,
+"a1": 39.3,
+"y0": 1.35,
+"y1": 3.2,
+"p": 0.14,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 185\"><rect width=\"470\" height=\"185\" fill=\"#d8d2ce\"/><rect width=\"118\" height=\"185\" fill=\"#3a3638\"/><path d=\"M20 28H98V122L59 156L20 122Z\" fill=\"#242123\" stroke=\"#d5d0cc\" stroke-width=\"3\"/><text x=\"59\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#d5d0cc\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">THE CORNER</text><circle cx=\"59\" cy=\"87\" r=\"28\" fill=\"#d5d0cc\"/><path d=\"M59 75L70 83L66 96H52L48 83ZM49 61H69L59 68ZM32 80L40 86L35 98ZM86 80L78 86L83 98ZM43 109L49 103L56 114ZM75 109L69 103L62 114Z\" fill=\"#242123\"/><text x=\"128\" y=\"42\" font-family=\"Impact\" font-size=\"40\" fill=\"#a32a35\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">HORARIO DE ATENCIÓN</text><text x=\"150\" y=\"84\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#27242a\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">DOMINGO A DOMINGO</text><text x=\"128\" y=\"139\" font-family=\"Impact\" font-size=\"52\" fill=\"#a32a35\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">8:00 A.M. a 10</text><text x=\"128\" y=\"172\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#a32a35\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">322 645 7979</text></svg>"
+},
+{
+"y0": 0.15,
+"y1": 1.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 95\"><g fill=\"#2f6fb0\" stroke=\"#17202c\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M12 38Q40 6 88 16L78 36Q54 32 48 46Q62 60 94 50L88 74Q42 88 18 66Z\"/><path d=\"M92 24Q130 4 164 22Q178 52 156 76Q118 90 94 70Q80 46 92 24ZM118 38Q108 50 120 60Q142 62 142 44Q134 32 118 38Z\" fill-rule=\"evenodd\"/><path d=\"M170 18L206 14L220 42L230 14L260 18L250 80L216 78L200 56L196 80L166 76Z\"/><path d=\"M264 20Q310 6 336 22L328 40L298 38L296 46L322 48L318 62L294 62L330 68L322 84L262 78Z\"/><path d=\"M340 24Q388 6 414 30Q416 48 394 54L422 78L384 84L366 62L364 82L336 78Z\"/></g><path d=\"M28 40Q44 24 70 24M104 30Q126 18 150 28M180 26L200 24M276 28L318 24M352 30Q378 20 398 32\" fill=\"none\" stroke=\"#8fc0e6\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M20 80Q120 96 220 86T412 88\" fill=\"none\" stroke=\"#c9a63c\" stroke-width=\"4\"/></svg>",
+"perfil": [
+[
+10.6172,
+16.04
+],
+[
+14.8828,
+16.06
+]
+]
+}
+]
+}

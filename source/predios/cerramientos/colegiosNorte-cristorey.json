@@ -1,0 +1,132 @@
+{
+ "predio": "Colegio Hijas de Cristo Rey",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 138: foto esférica de nov-2025. Carrera 58D: fotos de calle de ene-2025.",
+ "dentro": [
+  -4151.0,
+  -4481.9
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4165.3,
+     -4376.3
+    ],
+    [
+     -4121.7,
+     -4383.0
+    ],
+    [
+     -4011.0,
+     -4399.5
+    ]
+   ],
+   "nombre": "Calle 138",
+   "color": "#26282c",
+   "zocalo": "#a3553c",
+   "altoZocalo": 2,
+   "alto": 2.75,
+   "columnas": {
+    "cada": 9.5,
+    "ancho": 0.3,
+    "color": "#a9a69c",
+    "material": "cement"
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4011.0,
+     -4399.5
+    ],
+    [
+     -4042.3,
+     -4626.8
+    ]
+   ],
+   "nombre": "Carrera 58D",
+   "color": "#23457a",
+   "zocalo": "#a3553c",
+   "altoZocalo": 2,
+   "alto": 2.75,
+   "columnas": {
+    "cada": 9.5,
+    "ancho": 0.3,
+    "color": "#a9a69c",
+    "material": "cement"
+   },
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4042.3,
+     -4626.8
+    ],
+    [
+     -4227.4,
+     -4578.9
+    ]
+   ],
+   "nombre": "Calle 145",
+   "color": "#5f7f6c",
+   "amplio": 2
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4227.4,
+     -4578.9
+    ],
+    [
+     -4223.0,
+     -4547.7
+    ],
+    [
+     -4206.4,
+     -4549.9
+    ],
+    [
+     -4187.5,
+     -4436.8
+    ],
+    [
+     -4173.9,
+     -4438.0
+    ],
+    [
+     -4165.3,
+     -4376.3
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4064.3,
+   "z": -4391.5,
+   "ancho": 3.6,
+   "color": "#20305a",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#b0573c"
+  },
+  {
+   "x": -4093.3,
+   "z": -4387.2,
+   "ancho": 6.5,
+   "color": "#26282c",
+   "hojas": "batientes",
+   "colorPilar": "#b0573c"
+  }
+ ]
+}

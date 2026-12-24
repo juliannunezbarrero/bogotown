@@ -1,0 +1,75 @@
+{
+"ancho": 14.0,
+"fondo": 29.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-1211.2,
+-1394.8
+],
+"derecha": [
+-0.29769,
+-0.95466
+],
+"fondo": [
+-0.95466,
+0.29769
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 9.7,
+"y0": 5.0,
+"y1": 6.4,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 870 140\"><g font-family=\"Verdana, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"116\" stroke-linejoin=\"round\"><g fill=\"#10162f\" transform=\"translate(4 4)\"><text x=\"8\" y=\"92\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">e</text><text x=\"345\" y=\"92\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">plora</text></g><g fill=\"#26346b\"><text x=\"8\" y=\"92\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">e</text><text x=\"345\" y=\"92\" textLength=\"510\" lengthAdjust=\"spacingAndGlyphs\">plora</text></g></g><path d=\"M204 28H250L322 92H274Z\" fill=\"#26346b\"/><path d=\"M138 136L334 4H384L190 136Z\" fill=\"#d9302c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.75,
+"a1": 10.95,
+"y0": 5.18,
+"y1": 5.5,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 32\"><text x=\"3\" y=\"26\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"29\" fill=\"#23263a\" textLength=\"113\" lengthAdjust=\"spacingAndGlyphs\">mundo</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.6,
+"a1": 7.6,
+"y0": 5.2,
+"y1": 6.4,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 120\"><g font-family=\"Verdana, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"98\" fill=\"#4b5272\"><text x=\"6\" y=\"80\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">e</text><text x=\"278\" y=\"80\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">plora</text></g><path d=\"M164 26H202L260 80H221Z\" fill=\"#4b5272\"/><path d=\"M111 117L269 4H309L153 117Z\" fill=\"#c93a38\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 1.5,
+"a1": 9.6,
+"y0": 17.0,
+"y1": 19.7,
+"p": 13.87,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 270\"><rect width=\"810\" height=\"270\" fill=\"#34393e\"/><g fill=\"#f0f0f0\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><g font-size=\"96\"><text x=\"235\" y=\"112\">D</text><text x=\"350\" y=\"112\">O</text><text x=\"465\" y=\"112\">O</text><text x=\"580\" y=\"112\">H</text></g><rect x=\"300\" y=\"150\" width=\"220\" height=\"12\" rx=\"4\"/></g><path d=\"M252 138H286L278 151H288L276 176H246L252 163H264L267 157H254L257 150H268L270 146H249Z\" fill=\"#f0f0f0\"/><text x=\"245\" y=\"226\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f0f0f0\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">322 286 8603</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.5,
+"a1": 9.6,
+"y0": 17.0,
+"y1": 19.7,
+"p": 13.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 270\"><rect width=\"810\" height=\"270\" fill=\"#a9adab\"/><path d=\"M135 0V270M270 0V270M405 0V270M540 0V270M675 0V270\" stroke=\"#969b9a\" stroke-width=\"2\"/><path d=\"M0 140Q50 112 100 132T210 122T320 130T430 116T540 126T650 112T750 120T810 108V270H0Z\" fill=\"#86b83f\"/><path d=\"M0 236Q200 222 400 238T810 230V270H0Z\" fill=\"#6d8f8a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"118\" stroke-linejoin=\"round\"><g fill=\"#1d1f22\" stroke=\"#1d1f22\" stroke-width=\"24\"><text x=\"18\" y=\"238\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text><text x=\"420\" y=\"234\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text></g><g fill=\"#f1f1ee\" stroke=\"#f1f1ee\" stroke-width=\"12\"><text x=\"18\" y=\"238\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text><text x=\"420\" y=\"234\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text></g><g fill=\"#f1f1ee\" stroke=\"#3a3a40\" stroke-width=\"3\"><text x=\"18\" y=\"238\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text><text x=\"420\" y=\"234\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">SERCUP</text></g></g><rect x=\"610\" y=\"232\" width=\"130\" height=\"34\" fill=\"#d8322f\"/><circle cx=\"628\" cy=\"249\" r=\"8\" fill=\"#fff\"/><rect x=\"644\" y=\"244\" width=\"84\" height=\"9\" fill=\"#fff\"/></svg>"
+}
+]
+}

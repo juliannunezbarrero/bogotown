@@ -1,0 +1,109 @@
+{
+"ancho": 12.0,
+"fondo": 31.3,
+"pisos": 2,
+"marco": {
+"origen": [
+191.62,
+1210.7
+],
+"derecha": [
+0.04802,
+-0.99885
+],
+"fondo": [
+-0.99885,
+-0.04802
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 8.35,
+"y0": 5.54,
+"y1": 5.9,
+"p": -0.03,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 36\"><rect width=\"510\" height=\"36\" fill=\"#17171a\"/><g transform=\"translate(15 0)\" fill=\"none\" stroke=\"#dedee0\" stroke-width=\"4.2\" stroke-linejoin=\"round\"><path d=\"M8 30V7H12L25 22L38 7H42V30\"/><path d=\"M48 30V13L54 7H76V30M48 21H76\"/><path d=\"M82 30V7H86L106 29H110V6\"/><path d=\"M116 6V29H144V6\"/><path d=\"M178 7H150V29H178M150 18H175\"/><path d=\"M184 6V29H210\"/><path d=\"M214 30V13L220 7H242V30M214 21H242\"/><path d=\"M294 7H266V29H294V18H281\"/><path d=\"M302 6V30\"/><path d=\"M310 30V7H338V20H310M326 20L338 30\"/><path d=\"M344 30V13L350 7H372V30M344 21H372\"/><path d=\"M378 6V29H404\"/><path d=\"M410 7H432L438 13V23L432 29H410Z\"/><path d=\"M444 7H472V29H444Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.05,
+"y0": 2.98,
+"y1": 3.48,
+"p": -0.03,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 50\"><text x=\"5\" y=\"46\" font-family=\"Georgia, serif\" font-size=\"60\" font-weight=\"bold\" font-style=\"italic\" fill=\"#e2e2e2\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">G</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 2.95,
+"y0": 2.98,
+"y1": 3.48,
+"p": -0.03,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 50\"><text x=\"5\" y=\"46\" font-family=\"Georgia, serif\" font-size=\"60\" font-weight=\"bold\" font-style=\"italic\" fill=\"#e2e2e2\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">O</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.05,
+"a1": 4.9,
+"y0": 2.98,
+"y1": 3.48,
+"p": -0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 50\"><text x=\"5\" y=\"46\" font-family=\"Georgia, serif\" font-size=\"60\" font-weight=\"bold\" font-style=\"italic\" fill=\"#e2e2e2\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">A</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.55,
+"a1": 11.85,
+"y0": 2.88,
+"y1": 3.46,
+"p": -0.03,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 58\"><rect width=\"330\" height=\"58\" fill=\"#17171a\"/><text x=\"12\" y=\"43\" font-family=\"'Brush Script MT', cursive\" font-size=\"54\" font-style=\"italic\" fill=\"#c79a62\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">The Tea House</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.63,
+"a1": 3.67,
+"y0": 4.1,
+"y1": 5.01,
+"p": -0.07,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 204 91\"><rect width=\"204\" height=\"91\" fill=\"#eeecec\"/><rect x=\"3\" y=\"3\" width=\"198\" height=\"42\" fill=\"#c4447c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#ffffff\" font-family=\"'Arial Black', Arial, sans-serif\" font-size=\"20\"><text x=\"102\" y=\"23\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN DE</text><text x=\"102\" y=\"41\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">INVENTARIO</text></g><g fill=\"#26262a\"><text x=\"102\" y=\"59\" font-size=\"16\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><text x=\"102\" y=\"74\" font-size=\"16\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">CALLE 79B # 7-98</text><text x=\"102\" y=\"87\" font-size=\"13\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">CALLE DE LOS ANTICUARIOS</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.03,
+"a1": 10.22,
+"y0": 4.02,
+"y1": 4.98,
+"p": -0.07,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 219 96\"><rect width=\"219\" height=\"96\" fill=\"#eeecec\"/><rect x=\"3\" y=\"3\" width=\"213\" height=\"45\" fill=\"#c4447c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#ffffff\" font-family=\"'Arial Black', Arial, sans-serif\" font-size=\"21\"><text x=\"109.5\" y=\"24\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN DE</text><text x=\"109.5\" y=\"43\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">INVENTARIO</text></g><g fill=\"#26262a\"><text x=\"109.5\" y=\"62\" font-size=\"17\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><text x=\"109.5\" y=\"78\" font-size=\"17\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">CALLE 79B # 7-98</text><text x=\"109.5\" y=\"92\" font-size=\"14\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">CALLE DE LOS ANTICUARIOS</text></g></g></svg>"
+}
+]
+}

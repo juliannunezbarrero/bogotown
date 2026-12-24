@@ -1,0 +1,113 @@
+{
+"ancho": 22.3,
+"fondo": 27.8,
+"pisos": 7,
+"marco": {
+"origen": [
+-2.97,
+-1532.2
+],
+"derecha": [
+-0.0082,
+0.99997
+],
+"fondo": [
+0.99997,
+0.0082
+]
+},
+"logos": [
+{
+"y0": 5.46,
+"y1": 6.16,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 815 85\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"96\" stroke-linejoin=\"round\"><text x=\"12\" y=\"79\" textLength=\"796\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3d434b\" stroke=\"#3d434b\" stroke-width=\"4\">FRANCICENTRO</text><text x=\"7\" y=\"75\" textLength=\"796\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a3b2c4\" stroke=\"#a3b2c4\" stroke-width=\"3\">FRANCICENTRO</text></g></svg>",
+"perfil": [
+[
+6.45,
+1.9321
+],
+[
+14.85,
+0.4965
+]
+]
+},
+{
+"y0": 5.04,
+"y1": 5.39,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 34\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"38\"><text x=\"6\" y=\"31\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a59c8c\">104-76</text><text x=\"4\" y=\"29\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5d5548\">104-76</text></g></svg>",
+"perfil": [
+[
+12.0,
+0.9836
+],
+[
+14.55,
+0.5478
+]
+]
+},
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 5.3,
+"y0": 2.1,
+"y1": 2.55,
+"p": 4.31,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 45\"><rect width=\"220\" height=\"45\" fill=\"#e9ebf1\"/><path d=\"M7 7 L17 7 L22 17 L27 7 L37 7 L27 24 L27 39 L17 39 L17 24 Z\" fill=\"#2446a0\"/><circle cx=\"22\" cy=\"10\" r=\"4\" fill=\"#2446a0\"/><text x=\"46\" y=\"26\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2446a0\">MULT-LOCK</text><rect x=\"46\" y=\"32\" width=\"166\" height=\"5\" fill=\"#2446a0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.1,
+"a1": 21.5,
+"y0": 2.15,
+"y1": 2.65,
+"p": 2.46,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 50\"><rect width=\"440\" height=\"50\" fill=\"#4f9a35\"/><path d=\"M0 0 H440 V9 Q385 19 330 9 T220 9 T110 9 T0 9 Z\" fill=\"#77b84a\"/><path d=\"M0 50 V40 Q55 31 110 41 T220 41 T330 41 T440 41 V50 Z\" fill=\"#35772a\"/><g fill=\"#a4cf62\"><path d=\"M22 34 Q24 13 50 13 Q48 34 22 34 Z\"/><path d=\"M54 38 Q56 20 77 19 Q76 37 54 38 Z\"/><path d=\"M418 34 Q416 13 390 13 Q392 34 418 34 Z\"/><path d=\"M386 38 Q384 20 363 19 Q364 37 386 38 Z\"/></g><text x=\"112\" y=\"38\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"44\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#285a20\">Fully Steak</text><text x=\"110\" y=\"36\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"44\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f3f0d8\">Fully Steak</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 8.1,
+"y0": 3.9,
+"y1": 4.6,
+"p": 5.73,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 70\"><rect width=\"120\" height=\"70\" fill=\"#e6ebe4\"/><text x=\"8\" y=\"22\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f6b45\">Optometría</text><g fill=\"none\" stroke=\"#2f7a48\" stroke-width=\"4\"><ellipse cx=\"46\" cy=\"41\" rx=\"12\" ry=\"8\"/><ellipse cx=\"74\" cy=\"41\" rx=\"12\" ry=\"8\"/><path d=\"M57 39 Q60 35 63 39 M34 39 L28 35 M86 39 L92 35\"/></g><rect x=\"14\" y=\"57\" width=\"92\" height=\"5\" fill=\"#2f6b45\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 10.8,
+"y0": 4.5,
+"y1": 4.85,
+"p": 5.27,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 35\"><rect width=\"180\" height=\"35\" fill=\"#9fb8a6\"/><path d=\"M13 5 H22 V13 H30 V22 H22 V30 H13 V22 H5 V13 H13 Z\" fill=\"#23704a\"/><text x=\"38\" y=\"26\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"23\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f4a35\">DENTISTAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.6,
+"a1": 20.7,
+"y0": 4.0,
+"y1": 4.6,
+"p": 4.38,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 60\"><rect width=\"110\" height=\"60\" fill=\"#141b45\"/><rect x=\"3\" y=\"3\" width=\"104\" height=\"54\" fill=\"none\" stroke=\"#2f55d8\" stroke-width=\"2\"/><text x=\"9\" y=\"38\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"24\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#ff5148\">A</tspan><tspan fill=\"#7fe07a\">B</tspan><tspan fill=\"#4f9dff\">I</tspan><tspan fill=\"#ffd84a\">E</tspan><tspan fill=\"#7fe07a\">R</tspan><tspan fill=\"#ff5148\">T</tspan><tspan fill=\"#4f9dff\">O</tspan></text></svg>"
+}
+]
+}

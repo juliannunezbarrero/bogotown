@@ -1,0 +1,133 @@
+{
+"ancho": 24.0,
+"fondo": 32.5,
+"pisos": 7,
+"marco": {
+"origen": [
+190.89,
+1246.7
+],
+"derecha": [
+0.04625,
+-0.99893
+],
+"fondo": [
+-0.99893,
+-0.04625
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 10.6,
+"y0": 6.85,
+"y1": 7.7,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 85\"><text x=\"13\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"66\" textLength=\"975\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#7a5f22\">Universidad de Santander</text><text x=\"10\" y=\"63\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"66\" textLength=\"975\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d2b45a\">Universidad de Santander</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 13.9,
+"y0": 6.85,
+"y1": 7.9,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 105\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"112\"><text x=\"10\" y=\"95\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#7a5f22\">UDES</text><text x=\"6\" y=\"91\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d2b045\">UDES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 22.4,
+"y0": 7.0,
+"y1": 7.6,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 60\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"48\"><text x=\"10\" y=\"49\" textLength=\"782\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#75695a\">CENTRO DE PROYECTOS ESPECIALES.</text><text x=\"8\" y=\"47\" textLength=\"782\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6dcc4\">CENTRO DE PROYECTOS ESPECIALES.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.7,
+"y0": 3.05,
+"y1": 3.6,
+"p": 3.17,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 55\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"58\"><text x=\"8\" y=\"50\" textLength=\"184\" lengthAdjust=\"spacing\" fill=\"#6b5320\">UDES</text><text x=\"6\" y=\"48\" textLength=\"184\" lengthAdjust=\"spacing\" fill=\"#cda63e\">UDES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.6,
+"a1": 4.6,
+"y0": 3.05,
+"y1": 3.65,
+"p": 1.17,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 60\"><text x=\"6\" y=\"50\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"56\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b99a4c\">UDES</text><g fill=\"none\" stroke=\"#b99a4c\" stroke-width=\"5\"><circle cx=\"195\" cy=\"30\" r=\"21\"/><path d=\"M182 30L195 17L208 30L195 43Z\"/></g><g fill=\"#b99a4c\"><rect x=\"228\" y=\"20\" width=\"62\" height=\"6\"/><rect x=\"228\" y=\"34\" width=\"46\" height=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.7,
+"y0": 2.2,
+"y1": 2.7,
+"p": 1.12,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 50\"><rect width=\"180\" height=\"50\" fill=\"#d9dde0\"/><path d=\"M8 8H38V28Q38 38 23 44Q8 38 8 28Z\" fill=\"#2c4a7c\"/><path d=\"M13 17L23 12L33 17L23 22ZM15 25H31V29H15ZM17 32H29V35H17Z\" fill=\"#d9dde0\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#2c4a7c\"><text x=\"46\" y=\"22\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Universidad</text><text x=\"46\" y=\"42\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">de Santander</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 5.2,
+"y0": 2.2,
+"y1": 2.7,
+"p": 1.12,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 50\"><rect width=\"150\" height=\"50\" fill=\"#d9dde0\"/><g fill=\"none\" stroke=\"#2f7f9a\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M10 23V12Q10 6 17 6M6 14H16\"/><circle cx=\"31\" cy=\"15\" r=\"7\"/><path d=\"M9 27V44\"/><circle cx=\"16\" cy=\"37\" r=\"7\"/><circle cx=\"35\" cy=\"37\" r=\"7\"/><path d=\"M42 30V44\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2f7f9a\"><text x=\"52\" y=\"15\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Tecnológica</text><text x=\"52\" y=\"30\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Autónoma</text><text x=\"52\" y=\"45\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">de Bogotá</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.85,
+"a1": 24.0,
+"y0": 3.1,
+"y1": 4.25,
+"p": 0.14,
+"reemplaza": [
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 615 115\"><rect width=\"615\" height=\"115\" fill=\"#9cbd35\"/><g fill=\"none\" stroke=\"#fff\"><circle cx=\"190\" cy=\"36\" r=\"25\" stroke-width=\"5\"/><path d=\"M183 53V34A10 10 0 1 1 193 44\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#fff\"><text x=\"28\" y=\"47\" font-size=\"25\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><text x=\"223\" y=\"48\" font-family=\"Verdana\" font-size=\"38\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">parking</text><text x=\"405\" y=\"47\" font-size=\"25\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><text x=\"30\" y=\"98\" font-size=\"29\" textLength=\"324\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO PÚBLICO</text><text x=\"383\" y=\"98\" font-size=\"29\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">24 HORAS</text></g><g fill=\"none\" stroke=\"#f2e94e\" stroke-width=\"3\"><circle cx=\"568\" cy=\"31\" r=\"20\"/><circle cx=\"568\" cy=\"82\" r=\"20\"/><path d=\"M558 35Q568 45 578 35M558 25H565M571 25H578\"/></g><text x=\"555\" y=\"88\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2e94e\">24h</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.03,
+"a1": 18.62,
+"y0": 1.25,
+"y1": 2.45,
+"p": 0.28,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 59 120\"><rect width=\"59\" height=\"120\" fill=\"#2f6f73\"/><rect y=\"60\" width=\"59\" height=\"44\" fill=\"#9cbd35\"/><g fill=\"none\" stroke=\"#fff\"><circle cx=\"13\" cy=\"16\" r=\"8\" stroke-width=\"2\"/><path d=\"M11 22V15A3 3 0 1 1 14 18\" stroke-width=\"2\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#fff\"><text x=\"24\" y=\"19\" font-size=\"8\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text><text x=\"5\" y=\"39\" font-size=\"7\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"12\" y=\"50\" font-size=\"8\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">PÚBLICO</text><text x=\"17\" y=\"80\" font-size=\"21\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"6\" y=\"98\" font-size=\"16\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">HORAS</text></g><rect x=\"10\" y=\"110\" width=\"39\" height=\"3\" fill=\"#fff\"/></svg>"
+}
+]
+}

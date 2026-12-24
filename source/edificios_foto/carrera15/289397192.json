@@ -1,0 +1,79 @@
+{
+"ancho": 12.1,
+"fondo": 25.2,
+"pisos": 5,
+"marco": {
+"origen": [
+85.2,
+586.3
+],
+"derecha": [
+-0.01593,
+-0.99987
+],
+"fondo": [
+-0.99987,
+0.01593
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 6.6,
+"y0": 2.96,
+"y1": 3.42,
+"p": -0.12,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 46\"><rect width=\"650\" height=\"46\" fill=\"#2a2c30\"/><rect width=\"650\" height=\"2\" fill=\"#45484d\"/><rect y=\"44\" width=\"650\" height=\"2\" fill=\"#1b1c1f\"/><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"29\" fill=\"#e2e2de\"><text x=\"182\" y=\"33\" textLength=\"128\" lengthAdjust=\"spacing\">ANAIS</text><text x=\"344\" y=\"33\" textLength=\"128\" lengthAdjust=\"spacing\">ANAIS</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.95,
+"a1": -0.15,
+"y0": 4.45,
+"y1": 5.25,
+"p": 0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"39.5\" fill=\"#e6e6e3\"/><circle cx=\"40\" cy=\"40\" r=\"36\" fill=\"#17181b\"/><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"13\" fill=\"#f0f0ec\" text-anchor=\"middle\"><text x=\"40\" y=\"38\" textLength=\"50\" lengthAdjust=\"spacing\">ANAIS</text><text x=\"40\" y=\"54\" textLength=\"50\" lengthAdjust=\"spacing\">ANAIS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 3.5,
+"y0": 2.32,
+"y1": 2.54,
+"p": -1.47,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 22\"><rect width=\"160\" height=\"22\" fill=\"#cfe0ee\"/><rect y=\"20\" width=\"160\" height=\"2\" fill=\"#5b9bd3\"/><text x=\"10\" y=\"17\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#2c5f9c\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">DEL CHEFF</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 6.36,
+"y0": 2.12,
+"y1": 2.65,
+"p": 0.7,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 53\"><rect width=\"166\" height=\"53\" fill=\"#1f2022\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" fill=\"#d8d2bd\"><text x=\"6\" y=\"26\" font-size=\"22\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA</text><text x=\"38\" y=\"46\" font-size=\"17\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">ANDRU'S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.02,
+"a1": 11.82,
+"y0": 2.32,
+"y1": 2.83,
+"p": -0.1,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 51\"><rect width=\"380\" height=\"51\" fill=\"#d9d9d2\"/><rect width=\"380\" height=\"2\" fill=\"#b5b5ae\"/><g stroke=\"#8494a0\" stroke-width=\"0.8\"><path d=\"M338 38L334 18L341 8L348 17L347 38Z\" fill=\"#b9c9d3\"/><path d=\"M347 38L349 14L356 5L363 14L360 38Z\" fill=\"#cddbe2\"/><path d=\"M360 38L364 21L371 14L375 23L369 38Z\" fill=\"#a9bcc8\"/><path d=\"M341 8L342 38M356 5L354 38M371 14L366 38\" fill=\"none\"/></g><text x=\"10\" y=\"34\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"37\" fill=\"#26242a\" stroke=\"#26242a\" stroke-width=\"0.6\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\">GEOKRISTALL</text><path d=\"M112 37Q210 32 322 35Q210 35 112 37Z\" fill=\"#26242a\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#3a383e\"><text x=\"8\" y=\"47\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">PIEDRAS SEMI-PRECIOSAS</text><text x=\"138\" y=\"47\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">JOYERIA Y BISUTERIA</text><text x=\"254\" y=\"47\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">FIGURAS DE COLECCION</text></g></svg>"
+}
+]
+}

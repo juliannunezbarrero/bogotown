@@ -1,0 +1,85 @@
+{
+"ancho": 61.0,
+"fondo": 131.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-3347.41,
+-8319.67
+],
+"derecha": [
+0.71559,
+0.69852
+],
+"fondo": [
+0.69852,
+-0.71559
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 8.3,
+"a1": 15.3,
+"y0": 7.5,
+"y1": 9.9,
+"p": 60.77,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 240\"><g transform=\"translate(108 112)\"><circle r=\"100\" fill=\"#3a3533\"/><path d=\"M-98 -18C-88 -78 -30 -112 28 -96C78 -80 104 -34 99 14C84 -34 44 -62 0 -56C-38 -52 -62 -28 -64 6C-82 10 -94 0 -98 -18Z\" fill=\"#4a4744\"/><path d=\"M-84 -34C-62 -80 -8 -96 38 -76C70 -62 90 -34 92 -4C68 -44 28 -60 -10 -48C-38 -40 -54 -20 -56 4C-74 0 -84 -14 -84 -34Z\" fill=\"#d9a63c\"/><path d=\"M-66 -34C-42 -66 0 -74 36 -58C58 -48 74 -30 80 -10C54 -38 20 -46 -10 -34C-30 -26 -42 -10 -42 8C-60 2 -68 -14 -66 -34Z\" fill=\"#a8322b\"/><path d=\"M98 18C88 78 30 110 -28 96C-74 82 -100 44 -99 6C-80 48 -42 66 -4 56C32 48 50 26 50 -4C76 -8 92 2 98 18Z\" fill=\"#b9a58a\"/><path d=\"M80 26C62 72 10 88 -34 70C-60 60 -78 38 -84 18C-56 48 -24 54 4 42C26 34 36 16 34 -4C58 -8 76 4 80 26Z\" fill=\"#6b2b27\"/><path d=\"M-34 2C-28 -26 12 -34 28 -8C38 14 18 36 -6 34C10 24 14 8 4 -2C-6 -12 -24 -10 -34 2Z\" fill=\"#e3bd62\"/><path d=\"M-92 -20C-66 -84 14 -104 66 -58M92 22C66 82 -10 104 -66 60\" fill=\"none\" stroke=\"#e8e0d2\" stroke-width=\"5\"/></g><g fill=\"#77706a\"><text x=\"227\" y=\"150\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"150\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">PANAMÁ</text></g><g fill=\"#f1efea\"><text x=\"222\" y=\"146\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"150\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">PANAMÁ</text><text x=\"224\" y=\"206\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" textLength=\"458\" lengthAdjust=\"spacingAndGlyphs\">Centro Comercial y Empresarial</text></g></svg>"
+},
+{
+"y0": 7.8,
+"y1": 11.8,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 400\"><rect width=\"340\" height=\"400\" fill=\"#e6e5e5\"/><rect x=\"2\" y=\"2\" width=\"336\" height=\"396\" fill=\"none\" stroke=\"#bcbcbc\" stroke-width=\"4\"/><rect x=\"212\" y=\"62\" width=\"88\" height=\"250\" rx=\"10\" fill=\"#efefef\" stroke=\"#b5b5b7\" stroke-width=\"4\"/><path d=\"M205 82H292\" stroke=\"#444\" stroke-width=\"6\"/><rect x=\"284\" y=\"150\" width=\"6\" height=\"80\" fill=\"#999\"/><g fill=\"#3d3e41\"><path d=\"M88 72L112 52L124 74L106 98L90 92Z\"/><path d=\"M126 60L146 54L150 84L130 92Z\"/><rect x=\"36\" y=\"78\" width=\"16\" height=\"20\" rx=\"4\"/><path d=\"M32 132H44V152H60V170H32Z\"/><rect x=\"66\" y=\"146\" width=\"14\" height=\"26\" rx=\"3\"/></g><g fill=\"#85878a\"><path d=\"M98 158H112V184H98ZM120 164H134V186H120Z\"/><circle cx=\"146\" cy=\"168\" r=\"8\"/></g><path d=\"M142 334C142 374 198 374 198 334C190 352 150 352 142 334Z\" fill=\"#b5343c\"/><path d=\"M170 322L182 336L170 348L158 336Z\" fill=\"#b5343c\"/><rect x=\"134\" y=\"374\" width=\"72\" height=\"7\" fill=\"#c78286\"/></svg>",
+"perfil": [
+[
+45.0549,
+1.0136
+],
+[
+45.3683,
+1.2545
+],
+[
+46.6152,
+2.7
+],
+[
+46.8891,
+2.9409
+],
+[
+47.9643,
+4.3864
+]
+]
+},
+{
+"y0": 3.1,
+"y1": 4.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 100\"><rect width=\"240\" height=\"100\" fill=\"#2c6b41\"/><rect x=\"2\" y=\"2\" width=\"236\" height=\"96\" fill=\"none\" stroke=\"#1d4a2d\" stroke-width=\"4\"/><circle cx=\"38\" cy=\"51\" r=\"11\" fill=\"#a9cdb0\"/><path d=\"M60 51H208\" stroke=\"#a9cdb0\" stroke-width=\"14\" stroke-dasharray=\"10 4\"/></svg>",
+"perfil": [
+[
+45.4687,
+1.3096
+],
+[
+46.7009,
+2.7381
+],
+[
+46.9532,
+3.2142
+],
+[
+47.3639,
+3.6904
+]
+]
+}
+]
+}

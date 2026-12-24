@@ -1,0 +1,15 @@
+node_modules/
+*.log
+
+__pycache__/
+servidor/.wrangler/
+servidor/node_modules/
+servidor-datos/.wrangler/
+servidor-datos/node_modules/
+
+# Capturas de revisión de personas: pesan cientos de MB y se regeneran.
+source/personas/capturas/
+source/autos/capturas/
+source/armas/capturas/
+
+.wrangler/

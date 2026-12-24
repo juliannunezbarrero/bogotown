@@ -1,0 +1,117 @@
+{
+"ancho": 15.0,
+"fondo": 24.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-1203.93,
+-1212.96
+],
+"derecha": [
+0.3089,
+0.95109
+],
+"fondo": [
+0.95109,
+-0.3089
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.75,
+"a1": 8.75,
+"y0": 3.15,
+"y1": 4.3,
+"p": 0.2,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 115'><rect width='400' height='115' fill='#1d1e21'/><g font-family='Arial' font-weight='bold' font-size='62' stroke-linejoin='round'><text x='48' y='72' textLength='246' lengthAdjust='spacingAndGlyphs' stroke='#ffffff' stroke-width='11' fill='#ffffff'>La Arep</text><path d='M345 32V74M345 55a19 17 0 1 0 -38 0a19 17 0 1 0 38 0' fill='none' stroke='#ffffff' stroke-width='23' stroke-linecap='round'/><text x='48' y='72' textLength='246' lengthAdjust='spacingAndGlyphs' fill='#7dbb28'>La Arep</text></g><circle cx='326' cy='55' r='15' fill='#ffffff' stroke='#b3203c' stroke-width='9'/><path d='M345 34V73' stroke='#b3203c' stroke-width='10' stroke-linecap='round'/><circle cx='321' cy='51' r='2.5' fill='#b3203c'/><circle cx='330' cy='58' r='2.5' fill='#b3203c'/><path d='M322 27q-5-6 0-11t0-10M333 25q-5-6 0-11t0-10M344 23q-5-6 0-10t0-9' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/><text x='50' y='102' font-family='Verdana' font-size='19' fill='#f2f2f2' textLength='170' lengthAdjust='spacingAndGlyphs'>chorizos &amp; Bebidas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 6.9,
+"y0": 2.45,
+"y1": 2.65,
+"p": -0.77,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 20'><rect width='150' height='20' fill='#7fb01a'/><text x='30' y='16' font-family='Arial' font-weight='bold' font-size='17' fill='#d9f08a' stroke='#ffffff' stroke-width='0.7' textLength='72' lengthAdjust='spacingAndGlyphs'>La Arep</text><circle cx='109' cy='11.5' r='4' fill='none' stroke='#ffffff' stroke-width='2.6'/><path d='M114 5V16' stroke='#ffffff' stroke-width='2.8' stroke-linecap='round'/><path d='M108 5q-2-2 0-4M112 4q-2-1 0-3' stroke='#ffffff' stroke-width='1' fill='none'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 8.1,
+"y0": 0.2,
+"y1": 0.65,
+"p": 0.67,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 45'><rect width='140' height='45' fill='#1d1e21'/><g font-family='Arial' font-weight='bold' font-size='29'><text x='9' y='34' textLength='98' lengthAdjust='spacingAndGlyphs' fill='#ffffff' stroke='#ffffff' stroke-width='5' stroke-linejoin='round'>La Arep</text><path d='M127 15V34' stroke='#ffffff' stroke-width='10' stroke-linecap='round'/><circle cx='118' cy='26' r='11' fill='#ffffff'/><text x='9' y='34' textLength='98' lengthAdjust='spacingAndGlyphs' fill='#7dbb28'>La Arep</text></g><circle cx='118' cy='26' r='6.5' fill='#ffffff' stroke='#b3203c' stroke-width='4'/><path d='M127 16V34' stroke='#b3203c' stroke-width='4.5' stroke-linecap='round'/><path d='M116 11q-3-3 0-7M122 10q-3-3 0-7M128 9q-3-3 0-6' stroke='#ffffff' stroke-width='1.6' fill='none'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.15,
+"a1": 14.15,
+"y0": 3.05,
+"y1": 4.05,
+"p": 0.28,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='49' fill='#c9cbc6'/><circle cx='50' cy='50' r='47.5' fill='#f5f5f0'/><path d='M43 29Q58 29 75 21' fill='none' stroke='#d2ab5c' stroke-width='1.2'/><g fill='#d2ab5c'><ellipse cx='54' cy='25' rx='4' ry='1.6' transform='rotate(25 54 25)'/><ellipse cx='61' cy='23' rx='4' ry='1.6' transform='rotate(25 61 23)'/><ellipse cx='68' cy='20' rx='4' ry='1.6' transform='rotate(20 68 20)'/><ellipse cx='58' cy='31' rx='4' ry='1.6' transform='rotate(-45 58 31)'/><ellipse cx='66' cy='28' rx='4' ry='1.6' transform='rotate(-45 66 28)'/></g><path d='M15 43C18 34 25 37 25 45C25 53 23 60 26 60C31 58 31 43 38 34' fill='none' stroke='#20383f' stroke-width='2.6' stroke-linecap='round'/><text x='33' y='60' font-family='Brush Script MT' font-style='italic' font-size='29' fill='#20383f' textLength='51' lengthAdjust='spacingAndGlyphs'>ecchia</text><text x='19' y='72' font-family='Arial' font-weight='bold' font-size='6.5' fill='#444444' textLength='62'>Pastas Artesanales</text></svg>"
+},
+{
+"cara": "der",
+"a0": 3.95,
+"a1": 5.8,
+"y0": 4.25,
+"y1": 5.75,
+"p": 14.88,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 185 150'><rect width='185' height='150' fill='#171a22'/><path d='M88 40Q125 38 160 17' fill='none' stroke='#8d7444' stroke-width='2'/><g fill='#8d7444'><ellipse cx='110' cy='29' rx='9' ry='3.5' transform='rotate(25 110 29)'/><ellipse cx='125' cy='24' rx='9' ry='3.5' transform='rotate(25 125 24)'/><ellipse cx='141' cy='18' rx='9' ry='3.5' transform='rotate(20 141 18)'/><ellipse cx='119' cy='41' rx='9' ry='3.5' transform='rotate(-45 119 41)'/><ellipse cx='135' cy='36' rx='9' ry='3.5' transform='rotate(-45 135 36)'/><ellipse cx='150' cy='29' rx='9' ry='3.5' transform='rotate(-45 150 29)'/></g><path d='M15 65C10 42 34 34 37 57C39 77 31 100 39 101C51 99 47 59 66 38' fill='none' stroke='#ffffff' stroke-width='6' stroke-linecap='round'/><text x='53' y='101' font-family='Brush Script MT' font-style='italic' font-size='70' fill='#ffffff' textLength='116' lengthAdjust='spacingAndGlyphs'>ecchia</text><text x='13' y='125' font-family='Verdana' font-size='16' fill='#ffffff' textLength='160' lengthAdjust='spacingAndGlyphs'>PastasArtesanales</text><g fill='#e4e4e4' font-family='Arial' font-weight='bold' font-size='7'><circle cx='17' cy='138' r='2.5'/><text x='23' y='141' textLength='75' lengthAdjust='spacingAndGlyphs'>VECCHIAPASTASARTESANALES</text><circle cx='119' cy='138' r='2.5'/><path d='M125 138H171' stroke='#e4e4e4' stroke-width='3' stroke-dasharray='3 1.5'/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.8,
+"a1": 4.2,
+"y0": 1.95,
+"y1": 2.7,
+"p": 14.74,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 75'><rect width='240' height='75' fill='#202124'/><g font-family='Verdana' font-weight='bold' fill='#f0ead0' text-anchor='middle'><text x='120' y='23' font-size='23' textLength='170' lengthAdjust='spacingAndGlyphs'>Parqueadero</text><text x='120' y='44' font-size='22' textLength='98' lengthAdjust='spacingAndGlyphs'>Público</text></g><text x='120' y='54' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='8' fill='#d9b944' textLength='100' lengthAdjust='spacingAndGlyphs'>Horario de atención</text><g stroke='#d8d3bd' stroke-width='3' stroke-dasharray='13 2 8 2 18 3'><path d='M22 61H218M34 69H206'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.85,
+"a1": 14.85,
+"y0": 0.1,
+"y1": 2.4,
+"p": 0.77,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 230'><rect width='200' height='230' fill='#ece7d3'/><path d='M0 60L45 48V140L0 155ZM120 70L200 55V120L130 130ZM20 165L80 150V215H10ZM150 150L200 140V205L160 215Z' fill='#e6bf3d'/><path d='M45 32L78 12L112 32V62H45ZM60 95H125V125H55ZM95 165H150V200H90ZM165 20L195 12V42H160Z' fill='#5fb0ac'/><path d='M0 185L40 172V225H0ZM130 95L165 88V118H132Z' fill='#d99a35'/><g fill='none' stroke='#26302f' stroke-width='1.8' stroke-linejoin='round'><path d='M40 34L78 10L117 34ZM46 34V88H112V34M55 42V60H65V42ZM74 42V60H84V42ZM93 42V60H103V42Z'/><path d='M4 225V80L20 62L36 80V225M4 95H36M4 112H36M4 129H36M4 146H36M4 163H36M4 180H36M12 80V225M20 62V225M28 80V225'/><path d='M36 100L82 82L130 100V150H36M48 108V126H58V108ZM68 108V126H78V108ZM88 108V126H98V108ZM108 108V126H118V108Z'/><path d='M130 150V62L162 42L196 62V150M140 72V90H152V72ZM170 72V90H182V72ZM130 102H196M140 112V132H152V112ZM170 112V132H182V112Z'/><path d='M155 45V22Q165 5 175 22V45M165 13V2M159 7H171'/><path d='M70 222V188Q100 142 134 188V222M80 222V192Q100 160 124 192V222M58 160H146M50 170H154'/><path d='M40 222Q100 200 196 222M46 212Q100 190 190 210M140 160L196 154V205M150 170H190M150 182H190M150 194H190'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.3,
+"a1": 11.7,
+"y0": 2.64,
+"y1": 2.82,
+"p": 0.83,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18'><rect width='140' height='18' fill='#5b2c1c'/><path d='M0 4H140M0 14H140' stroke='#6d3824' stroke-width='1'/><text x='8' y='14' font-family='Georgia' font-weight='bold' font-size='13' fill='#e8b98a' textLength='124' lengthAdjust='spacingAndGlyphs'>CRA 11A No 104-28</text></svg>"
+}
+]
+}

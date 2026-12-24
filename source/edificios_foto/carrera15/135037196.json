@@ -1,0 +1,69 @@
+{
+"ancho": 14.2,
+"fondo": 32.3,
+"pisos": 2,
+"marco": {
+"origen": [
+79.79,
+-634.39
+],
+"derecha": [
+0.01274,
+-0.99992
+],
+"fondo": [
+-0.99992,
+-0.01274
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 4.5,
+"y0": 2.48,
+"y1": 2.67,
+"p": 0.04,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 19\"><rect width=\"110\" height=\"19\" fill=\"#2f5e3c\"/><text x=\"55\" y=\"14.2\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"13.5\" fill=\"#e6eadf\" text-anchor=\"middle\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">PASTA DIVINA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.4,
+"y0": 2.48,
+"y1": 2.67,
+"p": 0.04,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 19\"><rect width=\"130\" height=\"19\" fill=\"#2f5e3c\"/><text x=\"65\" y=\"14.2\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"14.5\" fill=\"#e6eadf\" text-anchor=\"middle\" textLength=\"121\" lengthAdjust=\"spacingAndGlyphs\">Ristorante - Bar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.7,
+"a1": 13.85,
+"y0": 2.48,
+"y1": 2.67,
+"p": 0.04,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 19\"><rect width=\"115\" height=\"19\" fill=\"#2f5e3c\"/><text x=\"57.5\" y=\"14.2\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"13.5\" fill=\"#e6eadf\" text-anchor=\"middle\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">PREMIUM CAFFE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 7.35,
+"y0": 1.3,
+"y1": 2.2,
+"p": 1.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 90\"><rect width=\"140\" height=\"90\" fill=\"#c09544\"/><rect x=\"1.5\" y=\"1.5\" width=\"137\" height=\"87\" fill=\"none\" stroke=\"#a67c33\" stroke-width=\"2\"/><ellipse cx=\"76\" cy=\"45\" rx=\"41\" ry=\"31\" fill=\"none\" stroke=\"#2c4a2a\" stroke-width=\"4\"/><path d=\"M49 43H103C101 59 91 67 76 67S51 59 49 43Z\" fill=\"#2c4a2a\"/><path d=\"M56 41C57 31 65 32 66 38C67 26 78 25 80 36C84 28 94 31 96 41Z\" fill=\"#2c4a2a\"/><path d=\"M61 40C63 34 67 36 68 40M73 40C74 31 80 33 80 40M85 40C87 34 91 35 92 40\" fill=\"none\" stroke=\"#c09544\" stroke-width=\"1.5\"/><text x=\"76\" y=\"55\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#c09544\" text-anchor=\"middle\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PASTA</text><rect x=\"5\" y=\"38\" width=\"22\" height=\"16\" fill=\"#e2dcc4\"/><path d=\"M8 43H24M8 46.5H24M8 50H19\" stroke=\"#6b6a55\" stroke-width=\"1.2\"/></svg>"
+}
+]
+}

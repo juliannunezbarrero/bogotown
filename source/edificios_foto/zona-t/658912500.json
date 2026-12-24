@@ -1,0 +1,96 @@
+{
+"ancho": 13.2,
+"fondo": 23.1,
+"pisos": 4,
+"marco": {
+"origen": [
+327.96,
+917.03
+],
+"derecha": [
+-0.99887,
+-0.04757
+],
+"fondo": [
+-0.04757,
+0.99887
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 12.1,
+"y0": 4.5,
+"y1": 6.05,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 155\"><g font-family=\"Impact, 'Arial Narrow', sans-serif\"><g fill=\"#77705f\"><text x=\"8\" y=\"100\" font-size=\"110\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">RENATA</text><text x=\"16\" y=\"146\" font-size=\"35\" textLength=\"281\" lengthAdjust=\"spacingAndGlyphs\">TACOS - CERVEZA - LICORES</text></g><g fill=\"#ffffff\"><text x=\"4\" y=\"97\" font-size=\"110\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">RENATA</text><text x=\"14\" y=\"144\" font-size=\"35\" textLength=\"281\" lengthAdjust=\"spacingAndGlyphs\">TACOS - CERVEZA - LICORES</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.55,
+"a1": 11.85,
+"y0": 0.85,
+"y1": 1.6,
+"p": -0.04,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 75\"><rect width=\"230\" height=\"75\" fill=\"#1f3f7c\"/><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Impact, 'Arial Narrow', sans-serif\"><text x=\"115\" y=\"49\" font-size=\"48\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">RENATA</text><text x=\"115\" y=\"63\" font-size=\"11\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">TACOS - CERVEZA - LICORES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 13.1,
+"y0": 2.63,
+"y1": 2.98,
+"p": -1.21,
+"reemplaza": [
+4,
+5,
+8,
+9,
+12,
+13,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 35\"><rect width=\"810\" height=\"35\" fill=\"#1d4591\"/><g fill=\"#ffffff\" text-anchor=\"middle\"><path d=\"M23 10l-2-6 5 3 5-5 5 5 5-3-2 6zM210 10l-2-6 5 3 5-5 5 5 5-3-2 6zM397 10l-2-6 5 3 5-5 5 5 5-3-2 6zM584 10l-2-6 5 3 5-5 5 5 5-3-2 6zM771 10l-2-6 5 3 5-5 5 5 5-3-2 6z\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"15\"><text x=\"31\" y=\"23\" textLength=\"50\">Corona</text><text x=\"218\" y=\"23\" textLength=\"50\">Corona</text><text x=\"405\" y=\"23\" textLength=\"50\">Corona</text><text x=\"592\" y=\"23\" textLength=\"50\">Corona</text><text x=\"779\" y=\"23\" textLength=\"50\">Corona</text></g><g font-family=\"Georgia, serif\" font-size=\"8\"><text x=\"31\" y=\"32\">Extra</text><text x=\"218\" y=\"32\">Extra</text><text x=\"405\" y=\"32\">Extra</text><text x=\"592\" y=\"32\">Extra</text><text x=\"779\" y=\"32\">Extra</text></g><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\"><g font-size=\"24\"><text x=\"124\" y=\"21\" textLength=\"98\">RENATA</text><text x=\"311\" y=\"21\" textLength=\"98\">RENATA</text><text x=\"498\" y=\"21\" textLength=\"98\">RENATA</text><text x=\"685\" y=\"21\" textLength=\"98\">RENATA</text></g><g font-size=\"8\"><text x=\"124\" y=\"31\" textLength=\"98\">TACOS-CERVEZA-LICORES</text><text x=\"311\" y=\"31\" textLength=\"98\">TACOS-CERVEZA-LICORES</text><text x=\"498\" y=\"31\" textLength=\"98\">TACOS-CERVEZA-LICORES</text><text x=\"685\" y=\"31\" textLength=\"98\">TACOS-CERVEZA-LICORES</text></g></g></g></svg>"
+},
+{
+"cara": "der",
+"a0": -1.05,
+"a1": 8.2,
+"y0": 2.63,
+"y1": 2.98,
+"p": 13.19,
+"reemplaza": [
+6,
+7,
+10,
+11,
+14,
+15,
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 925 35\"><rect width=\"925\" height=\"35\" fill=\"#1c3c8c\"/><g fill=\"#ffffff\" text-anchor=\"middle\"><path d=\"M34 10l-2-6 5 3 5-5 5 5 5-3-2 6zM265 10l-2-6 5 3 5-5 5 5 5-3-2 6zM496 10l-2-6 5 3 5-5 5 5 5-3-2 6zM727 10l-2-6 5 3 5-5 5 5 5-3-2 6z\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"16\"><text x=\"42\" y=\"23\" textLength=\"56\">Corona</text><text x=\"273\" y=\"23\" textLength=\"56\">Corona</text><text x=\"504\" y=\"23\" textLength=\"56\">Corona</text><text x=\"735\" y=\"23\" textLength=\"56\">Corona</text></g><g font-family=\"Georgia, serif\" font-size=\"8\"><text x=\"42\" y=\"32\">Extra</text><text x=\"273\" y=\"32\">Extra</text><text x=\"504\" y=\"32\">Extra</text><text x=\"735\" y=\"32\">Extra</text></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><g font-size=\"24\"><text x=\"157\" y=\"21\" textLength=\"118\">RENATA</text><text x=\"388\" y=\"21\" textLength=\"118\">RENATA</text><text x=\"619\" y=\"21\" textLength=\"118\">RENATA</text><text x=\"850\" y=\"21\" textLength=\"118\">RENATA</text></g><g font-size=\"8\"><text x=\"157\" y=\"31\" textLength=\"118\">TACOS-CERVEZA-LICORES</text><text x=\"388\" y=\"31\" textLength=\"118\">TACOS-CERVEZA-LICORES</text><text x=\"619\" y=\"31\" textLength=\"118\">TACOS-CERVEZA-LICORES</text><text x=\"850\" y=\"31\" textLength=\"118\">TACOS-CERVEZA-LICORES</text></g></g></g></svg>"
+},
+{
+"cara": "der",
+"a0": 18.9,
+"a1": 20.5,
+"y0": 2.75,
+"y1": 3.4,
+"p": 12.64,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 65\"><rect width=\"160\" height=\"65\" fill=\"#2a2b2d\"/><rect x=\"2\" y=\"2\" width=\"156\" height=\"61\" fill=\"none\" stroke=\"#45464a\" stroke-width=\"1.5\"/><text x=\"80\" y=\"39\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"24\" fill=\"#d5d2c8\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">EL PADRINO</text><path d=\"M55 51H72M88 51H105\" stroke=\"#aaa79d\" stroke-width=\"1\"/><path d=\"M80 47l4 4-4 4-4-4z\" fill=\"#aaa79d\"/></svg>"
+}
+]
+}

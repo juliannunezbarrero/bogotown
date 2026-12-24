@@ -1,0 +1,34 @@
+{
+"ancho": 12.9,
+"fondo": 21.3,
+"pisos": 2,
+"marco": {
+"origen": [
+422.0,
+2073.03
+],
+"derecha": [
+0.11462,
+-0.99341
+],
+"fondo": [
+-0.99341,
+-0.11462
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 6.06,
+"y0": 3.69,
+"y1": 4.41,
+"p": -0.17,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 72\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2a7196\"/><stop offset=\"1\" stop-color=\"#2f86b8\"/></linearGradient><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#a9d8a0\"/><stop offset=\"0.55\" stop-color=\"#6dbb7c\"/><stop offset=\"1\" stop-color=\"#2f7f8c\"/></linearGradient></defs><rect width=\"600\" height=\"72\" fill=\"#f3f5f6\"/><path d=\"M14 5H304L282 67H14Z\" fill=\"url(#b)\"/><text x=\"35\" y=\"52\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"43\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">Financiera</text><path d=\"M362 14H560L556 21H352Z\" fill=\"url(#g)\"/><path d=\"M340 48H552Q546 58 534 58H330Z\" fill=\"url(#g)\"/><text x=\"313\" y=\"45\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"28\" font-weight=\"bold\" font-style=\"italic\" fill=\"#26343a\" stroke=\"#f3f5f6\" stroke-width=\"0.6\" textLength=\"266\" lengthAdjust=\"spacingAndGlyphs\">COMULTRASAN</text></svg>"
+}
+]
+}

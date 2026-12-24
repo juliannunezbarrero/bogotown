@@ -1,0 +1,43 @@
+{
+"ancho": 20.1,
+"fondo": 32.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-965.6,
+-2177.2
+],
+"derecha": [
+-0.95111,
+0.30886
+],
+"fondo": [
+0.30886,
+0.95111
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 3.2,
+"y0": 4.9,
+"y1": 6.4,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 150\"><g stroke=\"#ffffff\" stroke-width=\"12\" stroke-linejoin=\"round\" fill=\"#ffffff\"><path d=\"M192 88C188 60 200 24 232 12C254 4 272 16 272 36C262 32 254 36 250 46C246 66 236 80 222 90C232 104 238 120 240 138C222 128 204 112 192 88Z\"/><path d=\"M170 38C186 40 200 52 206 72L200 90C184 78 172 60 170 38Z\"/><rect x=\"12\" y=\"117\" width=\"176\" height=\"20\" rx=\"8\"/></g><text x=\"8\" y=\"108\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"102\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e2303a\" stroke=\"#ffffff\" stroke-width=\"13\" stroke-linejoin=\"round\">ara</text><text x=\"8\" y=\"108\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"102\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e2303a\">ara</text><rect x=\"12\" y=\"117\" width=\"176\" height=\"20\" rx=\"8\" fill=\"#e2303a\"/><text x=\"20\" y=\"132\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">alegría al mejor precio</text><path d=\"M170 38C186 40 200 52 206 72L200 90C184 78 172 60 170 38Z\" fill=\"#e2303a\"/><path d=\"M192 88C188 60 200 24 232 12C246 7 260 10 267 20C246 24 238 40 234 56C228 74 212 84 192 88Z\" fill=\"#f58220\"/><path d=\"M192 88C214 84 230 72 235 54C239 38 248 25 267 20C271 25 272 30 272 36C262 32 254 36 250 46C246 66 236 80 222 90C212 94 200 94 192 88Z\" fill=\"#6cb33f\"/><path d=\"M192 88C200 94 212 94 222 90C232 104 238 120 240 138C222 128 204 112 192 88Z\" fill=\"#e2303a\"/><circle cx=\"239\" cy=\"24\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"240\" cy=\"24\" r=\"3\" fill=\"#222222\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.69,
+"a1": 14.89,
+"y0": 0.85,
+"y1": 2.8,
+"p": 0.75,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 195\"><rect width=\"120\" height=\"195\" fill=\"#45b7ae\"/><text x=\"14\" y=\"92\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"92\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Sí</text><rect x=\"16\" y=\"108\" width=\"88\" height=\"9\" rx=\"3\" fill=\"#ffffff\"/><rect x=\"26\" y=\"123\" width=\"68\" height=\"7\" rx=\"3\" fill=\"#ffffff\"/><path d=\"M36 142H84L78 178H42Z\" fill=\"#e2303a\"/><path d=\"M46 142C46 130 74 130 74 142\" fill=\"none\" stroke=\"#f4d779\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"160\" r=\"9\" fill=\"#f4d779\"/></svg>"
+}
+]
+}

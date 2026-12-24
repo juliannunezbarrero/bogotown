@@ -1,0 +1,45 @@
+{
+"ancho": 26.9,
+"fondo": 23.8,
+"pisos": 5,
+"marco": {
+"origen": [
+-1665.68,
+-1319.74
+],
+"derecha": [
+0.95122,
+-0.3085
+],
+"fondo": [
+-0.3085,
+-0.95122
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 5.6,
+"y0": 3.85,
+"y1": 4.2,
+"p": 0.39,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 35\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"30\"><text x=\"5\" y=\"28\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6e4031\">PORTAL DE PASADENA</text><text x=\"3\" y=\"27\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2a2220\">PORTAL DE PASADENA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 5.0,
+"y0": 3.45,
+"y1": 3.72,
+"p": 0.39,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 27\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"23\"><text x=\"4.5\" y=\"21.5\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6e4031\">CRA 50 Nº 106 - 06</text><text x=\"3\" y=\"20.5\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2a2220\">CRA 50 Nº 106 - 06</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,78 @@
+{
+"ancho": 32.1,
+"fondo": 20.0,
+"pisos": 10,
+"marco": {
+"origen": [
+-1513.1,
+-2705.2
+],
+"derecha": [
+0.31022,
+0.95067
+],
+"fondo": [
+0.95067,
+-0.31022
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.25,
+"a1": 17.45,
+"y0": 4.42,
+"y1": 4.92,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 50\"><text x=\"5\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#4a453d\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\">STARBUCKS COFFEE</text><text x=\"3\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" fill=\"#24221f\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\">STARBUCKS COFFEE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.95,
+"a1": 25.85,
+"y0": 4.28,
+"y1": 5.1,
+"p": -0.03,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 82\"><text x=\"3\" y=\"52\" font-family=\"Arial\" font-size=\"54\" fill=\"#2b2825\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">L'ORÉAL</text><text x=\"72\" y=\"79\" font-family=\"Arial\" font-size=\"22\" fill=\"#2b2825\" textLength=\"176\" lengthAdjust=\"spacing\">ACADEMIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.55,
+"a1": 30.8,
+"y0": 4.3,
+"y1": 5.15,
+"p": -0.07,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 85\"><rect x=\"3\" y=\"3\" width=\"219\" height=\"79\" fill=\"none\" stroke=\"#24333a\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#24333a\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 27C43 15 19 25 19 43C19 61 43 67 57 54\"/><path d=\"M57 54C64 47 72 37 79 28L84 58M65 48L82 47\"/><path d=\"M118 18C106 12 99 20 99 32L99 72M89 41L114 39\"/><path d=\"M109 58C117 49 125 38 132 28L138 58M118 48L136 47\"/><path d=\"M149 58L153 30C162 27 168 34 169 56C171 38 177 28 184 30C190 32 189 46 192 55C195 61 202 59 207 54\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.38,
+"a1": 13.1,
+"y0": 2.26,
+"y1": 2.98,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 72\"><circle cx=\"36\" cy=\"36\" r=\"36\" fill=\"#ffffff\"/><circle cx=\"36\" cy=\"36\" r=\"34\" fill=\"#00704a\"/><g fill=\"#ffffff\"><path d=\"M36 5L37.5 9L42 9L38.5 11.5L40 16L36 13.3L32 16L33.5 11.5L30 9L34.5 9Z\"/><path d=\"M25 21L23 13L29 17L36 15L43 17L49 13L47 21Q36 16 25 21Z\"/><path d=\"M27 24Q36 17 45 24L45 32Q43 41 36 43Q29 41 27 32Z\"/><path d=\"M29 42Q36 48 43 42L46 52Q41 60 36 67Q31 60 26 52Z\"/></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M25 23C20 30 26 36 21 43C19 47 22 51 24 55\"/><path d=\"M47 23C52 30 46 36 51 43C53 47 50 51 48 55\"/><path d=\"M21 24C16 31 21 37 17 44\"/><path d=\"M51 24C56 31 51 37 55 44\"/><path d=\"M9 24C15 27 9 36 12 44C15 54 21 59 28 64\"/><path d=\"M63 24C57 27 63 36 60 44C57 54 51 59 44 64\"/><path d=\"M5 31C8 33 5 42 9 49M67 31C64 33 67 42 63 49\"/></g><g fill=\"none\" stroke=\"#00704a\" stroke-width=\"1.2\" stroke-linecap=\"round\"><path d=\"M30 28Q32 26.5 34 28M38 28Q40 26.5 42 28M36 28L35.3 34L37 34M33 37.5Q36 39.5 39 37.5\"/><path d=\"M30 51Q36 55 42 51M31 56Q36 60 41 56\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.75,
+"a1": 17.25,
+"y0": 24.75,
+"y1": 26.25,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\"><circle cx=\"75\" cy=\"75\" r=\"70\" fill=\"#34495a\"/><path d=\"M10 64A66 66 0 0 1 140 64\" fill=\"none\" stroke=\"#89d329\" stroke-width=\"8\"/><path d=\"M10 86A66 66 0 0 0 140 86\" fill=\"none\" stroke=\"#00bcff\" stroke-width=\"8\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#e6f1f5\" text-anchor=\"middle\"><text x=\"24\" y=\"85\">B</text><text x=\"49\" y=\"85\">A</text><text x=\"75\" y=\"85\">Y</text><text x=\"101\" y=\"85\">E</text><text x=\"126\" y=\"85\">R</text><text x=\"75\" y=\"35\">B</text><text x=\"75\" y=\"60\">A</text><text x=\"75\" y=\"110\">E</text><text x=\"75\" y=\"135\">R</text></g></svg>"
+}
+]
+}

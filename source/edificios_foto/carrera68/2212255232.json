@@ -1,0 +1,46 @@
+{
+"ancho": 23.0,
+"fondo": 52.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-4045.62,
+6062.49
+],
+"derecha": [
+0.30189,
+0.95334
+],
+"fondo": [
+0.95334,
+-0.30189
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.92,
+"a1": 6.08,
+"y0": 1.72,
+"y1": 2.58,
+"p": 6.34,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 116 86\"><rect width=\"116\" height=\"86\" fill=\"#e4e5df\"/><path d=\"M50 13C51 6 59 3 64 7C68 11 65 18 59 18C55 18 53 14 56 11\" fill=\"none\" stroke=\"#b9b34a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M66 9C68 15 63 21 56 20\" fill=\"none\" stroke=\"#7f9a4e\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text x=\"58\" y=\"47\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"29\" fill=\"#4a5560\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">cenit</text><rect x=\"20\" y=\"53\" width=\"76\" height=\"1.2\" fill=\"#8b949a\"/><rect y=\"62\" width=\"116\" height=\"24\" fill=\"#2f5f9e\"/><text x=\"58\" y=\"79.5\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 9.9,
+"y0": 0.3,
+"y1": 0.85,
+"p": 4.47,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 55\"><rect width=\"200\" height=\"55\" fill=\"#1b2438\"/><path d=\"M0 0H36L22 5L12 4L5 12L0 10ZM200 55H158L172 50L184 51L193 42L200 44ZM0 55V46L8 50L20 55ZM200 0V11L192 6L180 0Z\" fill=\"#e8c53a\"/><g fill=\"#e8c53a\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\"><text x=\"16\" y=\"26\" font-size=\"25\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Cancha</text><text x=\"22\" y=\"47\" font-size=\"25\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Sintética</text></g><path d=\"M128 20C134 7 152 3 166 9L181 7L176 17C182 31 173 46 157 48C141 50 129 39 128 20Z\" fill=\"#3f78c4\"/><circle cx=\"154\" cy=\"28\" r=\"16\" fill=\"#f2f4f5\"/><path d=\"M154 20L161 25L158 33H150L147 25ZM154 12L159 14L154 17L149 14ZM139 23L143 22L143 28L138 30ZM169 23L165 22L165 28L170 30ZM145 40L147 36L151 39L150 43ZM163 40L161 36L157 39L158 43Z\" fill=\"#1b2438\"/><path d=\"M154 20V16M161 25L165 23M158 33L161 37M150 33L147 37M147 25L143 23\" stroke=\"#1b2438\" stroke-width=\"1\"/></svg>"
+}
+]
+}

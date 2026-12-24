@@ -1,0 +1,74 @@
+{
+"ancho": 15.4,
+"fondo": 26.4,
+"pisos": 1,
+"marco": {
+"origen": [
+409.4,
+1055.23
+],
+"derecha": [
+0.08431,
+-0.99644
+],
+"fondo": [
+-0.99644,
+-0.08431
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 9.3,
+"y0": 4.95,
+"y1": 7.25,
+"p": -0.17,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 230\"><path fill=\"#cf2028\" fill-rule=\"evenodd\" d=\"M4 30H54V14L68 2H142L156 14V30H206Q210 30 210 34V226Q210 230 206 230H4Q0 230 0 226V34Q0 30 4 30ZM76 15V27H134V15Z\"/><path fill=\"#a3161d\" d=\"M0 222H210V226Q210 230 206 230H4Q0 230 0 226Z\"/><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\"><text x=\"26\" y=\"119\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">MINI</text><text x=\"28\" y=\"199\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">SO</text></g><circle cx=\"136\" cy=\"152\" r=\"7\" fill=\"#ffffff\"/><path d=\"M160 152H181\" stroke=\"#ffffff\" stroke-width=\"11\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M131 170C135 201 177 201 181 170\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 5.2,
+"a1": 7.3,
+"y0": 4.95,
+"y1": 7.25,
+"p": 15.37,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 230\"><path fill=\"#cf2028\" fill-rule=\"evenodd\" d=\"M4 30H54V14L68 2H142L156 14V30H206Q210 30 210 34V226Q210 230 206 230H4Q0 230 0 226V34Q0 30 4 30ZM76 15V27H134V15Z\"/><path fill=\"#a3161d\" d=\"M0 222H210V226Q210 230 206 230H4Q0 230 0 226Z\"/><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"76\"><text x=\"26\" y=\"119\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">MINI</text><text x=\"28\" y=\"199\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">SO</text></g><circle cx=\"136\" cy=\"152\" r=\"7\" fill=\"#ffffff\"/><path d=\"M160 152H181\" stroke=\"#ffffff\" stroke-width=\"11\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M131 170C135 201 177 201 181 170\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.38,
+"a1": 4.65,
+"y0": 3.18,
+"y1": 3.55,
+"p": 0.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 327 37\"><rect width=\"327\" height=\"37\" fill=\"#c9c9c7\"/><path fill=\"#cf2028\" d=\"M90 9H96V6H106V9H112V31H90Z\"/><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"8\"><text x=\"93\" y=\"19\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">MINI</text><text x=\"93\" y=\"28\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">SO</text></g><path d=\"M104 25Q106.500 29 109 25M104.500 22.500H105.500M107.300 22.500H109\" stroke=\"#ffffff\" stroke-width=\"1.300\" fill=\"none\"/><text x=\"119\" y=\"26\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#2a2a2c\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Life is for fun.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.17,
+"a1": 8.9,
+"y0": 1.35,
+"y1": 1.85,
+"p": 0.23,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 273 50\"><rect width=\"273\" height=\"50\" fill=\"#d9a3ab\"/><rect x=\"73\" width=\"72\" height=\"50\" fill=\"#4f9c7c\"/><rect x=\"145\" width=\"68\" height=\"50\" fill=\"#dcc566\"/><rect x=\"213\" width=\"60\" height=\"50\" fill=\"#5fa9a4\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-size=\"46\"><text x=\"6\" y=\"41\" fill=\"#2a2430\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Love</text><text x=\"107\" y=\"41\" fill=\"#c4262e\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Miniso</text></g></svg>"
+}
+]
+}

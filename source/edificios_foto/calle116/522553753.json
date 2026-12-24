@@ -1,0 +1,46 @@
+{
+"ancho": 7.1,
+"fondo": 21.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3165.35,
+-1074.26
+],
+"derecha": [
+-0.75167,
+0.65953
+],
+"fondo": [
+0.65953,
+0.75167
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 6.9,
+"y0": 3.7,
+"y1": 5.1,
+"p": 0.96,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 140\"><rect width=\"440\" height=\"140\" fill=\"#1558b8\"/><path d=\"M0 0H150Q60 50 0 140Z\" fill=\"#1d66c9\"/><path d=\"M50 38Q51 30 60 30H98Q106 30 105 38L102 62Q101 70 93 70H54Q46 70 47 62Z\" fill=\"#f58220\"/><path d=\"M108 44Q109 37 117 37H142Q150 37 149 45L145 76Q144 84 136 84H112Q104 84 105 76Z\" fill=\"#5cb531\"/><path d=\"M22 63Q23 55 31 55H46L44 66Q43 74 52 74H62L58 104Q57 111 49 111H24Q16 111 17 103Z\" fill=\"#6cbd3a\"/><path d=\"M66 82Q67 74 75 74H101V79Q101 88 110 88H131L129 103Q128 111 120 111H69Q61 111 62 103Z\" fill=\"#e5392f\"/><text x=\"166\" y=\"36\" font-family=\"Arial\" font-size=\"23\" fill=\"#e6effa\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">ortopédicos y droguerías</text><text x=\"164\" y=\"112\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"82\" fill=\"#ffffff\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">futuro</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 2.25,
+"y0": 3.85,
+"y1": 5.15,
+"p": 1.0,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 130\"><circle cx=\"65\" cy=\"65\" r=\"62\" fill=\"#f4f7fb\" stroke=\"#b9c9e0\" stroke-width=\"2\"/><path d=\"M4 76H126A62 62 0 0 1 4 76Z\" fill=\"#2f7fd0\"/><path d=\"M14 90Q65 112 116 90Q100 126 65 127Q30 126 14 90Z\" fill=\"#173f8c\"/><rect x=\"3\" y=\"48\" width=\"124\" height=\"36\" rx=\"5\" fill=\"#173f8c\"/><path d=\"M38 25H92M32 36H98\" stroke=\"#3c6db5\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"65\" y=\"74\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">Dermatek</text><path d=\"M40 108H90\" stroke=\"#cfe0f5\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

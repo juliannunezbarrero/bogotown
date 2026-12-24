@@ -1,0 +1,57 @@
+{
+"ancho": 30.9,
+"fondo": 16.4,
+"pisos": 6,
+"marco": {
+"origen": [
+834.99,
+-91.29
+],
+"derecha": [
+0.00676,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00676
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 27.15,
+"a1": 28.85,
+"y0": 6.8,
+"y1": 8.5,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\"><g fill=\"none\" stroke=\"#1d1e21\"><circle cx=\"85\" cy=\"85\" r=\"81\" stroke-width=\"4\"/><circle cx=\"85\" cy=\"85\" r=\"59\" stroke-width=\"3\"/><circle cx=\"85\" cy=\"85\" r=\"70\" stroke-width=\"12\" stroke-dasharray=\"3 3 7 4 3 5 8 4 5 3 3 6\"/><g transform=\"translate(33 65) scale(0.62)\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 52C20 42 38 20 50 6C49 20 48 36 50 50\"/><path d=\"M14 38C30 33 44 32 56 32\"/><path d=\"M74 12C70 26 64 40 66 48C70 52 76 46 80 42\"/><path d=\"M92 10C88 24 82 40 84 48C88 52 96 44 100 38\"/><path d=\"M58 27C75 24 90 22 102 21\"/><path d=\"M106 31C103 38 101 46 104 49C110 50 116 42 120 36\"/><path d=\"M111 19L112 18\"/><path d=\"M132 6C127 22 121 38 118 52\"/><path d=\"M143 26C135 32 129 36 123 38C134 42 148 50 165 50\"/></g></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.95,
+"a1": 2.65,
+"y0": 1.95,
+"y1": 2.6,
+"p": 29.91,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 65\"><g fill=\"none\" stroke=\"#1d1e21\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 52C20 42 38 20 50 6C49 20 48 36 50 50\"/><path d=\"M14 38C30 33 44 32 56 32\"/><path d=\"M74 12C70 26 64 40 66 48C70 52 76 46 80 42\"/><path d=\"M92 10C88 24 82 40 84 48C88 52 96 44 100 38\"/><path d=\"M58 27C75 24 90 22 102 21\"/><path d=\"M106 31C103 38 101 46 104 49C110 50 116 42 120 36\"/><path d=\"M111 19L112 18\"/><path d=\"M132 6C127 22 121 38 118 52\"/><path d=\"M143 26C135 32 129 36 123 38C134 42 148 50 165 50\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 2.95,
+"a1": 3.75,
+"y0": 1.7,
+"y1": 1.95,
+"p": 29.91,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 25\"><text x=\"3\" y=\"20\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"21\" fill=\"#1d1e21\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">9A-09</text></svg>"
+}
+]
+}

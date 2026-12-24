@@ -1,0 +1,90 @@
+{
+"ancho": 20.1,
+"fondo": 12.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-1340.83,
+-2167.21
+],
+"derecha": [
+0.2997,
+0.95403
+],
+"fondo": [
+0.95403,
+-0.2997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 15.2,
+"y0": 3.84,
+"y1": 5.0,
+"p": -1.08,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 116\"><rect width=\"1000\" height=\"116\" fill=\"#e9eaea\"/><path d=\"M214 0H800C765 12 768 36 756 66C746 94 734 108 712 116H214C238 82 238 34 214 0Z\" fill=\"#d5333a\"/><path d=\"M208 0C232 34 232 82 208 116\" fill=\"none\" stroke=\"#a9c97c\" stroke-width=\"2\"/><path d=\"M752 0H970V12C970 20 964 25 956 25H752Z\" fill=\"#3f86cf\"/><text x=\"775\" y=\"19\" font-family=\"Arial\" font-size=\"18\" fill=\"#fff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Reserva <tspan font-weight=\"bold\">Vía</tspan></text><g fill=\"#7fae3c\"><path d=\"M18 38C32 38 40 44 43 54C46 44 53 37 64 34C63 50 55 61 42 64C29 61 21 52 18 38Z\"/><path d=\"M40 74C50 73 56 77 59 84C62 77 68 73 77 72C75 84 69 92 58 93C48 91 42 84 40 74Z\"/></g><path d=\"M14 76C22 75 27 79 29 85C32 79 36 76 43 76C41 86 36 91 28 92C20 90 16 84 14 76Z\" fill=\"#8a6a48\"/><text x=\"76\" y=\"57\" font-family=\"Arial\" font-size=\"35\" fill=\"#8a9490\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">VIUPARK</text><text x=\"100\" y=\"98\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"46\" fill=\"#7fae3c\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Home</text><text x=\"270\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#fff\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">Apartamentos</text><text x=\"300\" y=\"100\" font-family=\"Arial\" font-size=\"35\" fill=\"#fff\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">con Licencia Turística</text><path d=\"M797 66C789 57 789 48 797 48S805 57 797 66C790 73 780 70 782 61C784 54 789 44 793 36Q797 30 801 36C805 44 810 54 812 61C814 70 804 73 797 66Z\" fill=\"none\" stroke=\"#e8575c\" stroke-width=\"3.5\"/><text x=\"820\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#e8575c\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">airbnb</text><text x=\"780\" y=\"102\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#1f3f7d\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Booking<tspan fill=\"#3f9ad8\">.com</tspan></text></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.95,
+"a1": 5.6,
+"y0": 3.83,
+"y1": 4.97,
+"p": 4.92,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 655 114\"><rect width=\"655\" height=\"114\" fill=\"#d5333a\"/><path d=\"M0 0H150C180 34 180 80 150 114H0Z\" fill=\"#e9eaea\"/><path d=\"M144 0C174 34 174 80 144 114\" fill=\"none\" stroke=\"#a9c97c\" stroke-width=\"2\"/><g fill=\"#7fae3c\"><path d=\"M12 14C22 14 28 18 30 25C32 18 37 13 45 11C44 23 39 30 29 32C20 30 14 24 12 14Z\"/><path d=\"M46 24C53 23 57 26 59 31C61 26 65 23 71 23C70 32 66 37 58 38C51 36 47 31 46 24Z\"/></g><path d=\"M9 80C15 79 19 82 21 87C23 82 27 80 32 80C31 88 27 92 20 93C14 91 10 86 9 80Z\" fill=\"#8a6a48\"/><text x=\"16\" y=\"63\" font-family=\"Arial\" font-size=\"31\" fill=\"#8a9490\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">VIUPARK</text><text x=\"42\" y=\"98\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"40\" fill=\"#7fae3c\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Home</text><text x=\"195\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#fff\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">Apartaestudios</text><text x=\"205\" y=\"76\" font-family=\"Arial\" font-size=\"28\" fill=\"#fff\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">con Licencia Turística</text><text x=\"190\" y=\"105\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#fff\" textLength=\"450\" lengthAdjust=\"spacingAndGlyphs\">318 827 0137  302 334 0898  www.viuparkhome.com</text><rect x=\"498\" y=\"5\" width=\"149\" height=\"80\" rx=\"9\" fill=\"#f1f1f1\"/><path d=\"M498 46H647V76Q647 85 638 85H507Q498 85 498 76Z\" fill=\"#3f86cf\"/><path d=\"M521 36C515 29 515 22 521 22S527 29 521 36C516 41 508 39 510 32C511 27 515 20 518 14Q521 10 524 14C527 20 531 27 532 32C534 39 526 41 521 36Z\" fill=\"none\" stroke=\"#e8575c\" stroke-width=\"2.8\"/><text x=\"539\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#e8575c\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">airbnb</text><text x=\"507\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">Booking.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.87,
+"a1": 18.83,
+"y0": 2.43,
+"y1": 3.39,
+"p": -0.04,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"><circle cx=\"48\" cy=\"48\" r=\"47\" fill=\"#eeeeec\"/><text x=\"15\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#d5333a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">VIUPARK</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.87,
+"a1": 18.83,
+"y0": 1.18,
+"y1": 2.14,
+"p": -0.04,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\"><circle cx=\"48\" cy=\"48\" r=\"47\" fill=\"#eeeeec\"/><text x=\"15\" y=\"54\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#d5333a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">VIUPARK</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.75,
+"a1": 13.25,
+"y0": 1.2,
+"y1": 1.7,
+"p": -0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 50\"><circle cx=\"25\" cy=\"25\" r=\"24.5\" fill=\"#58b66b\"/><g fill=\"#17301f\"><path d=\"M25 24C31 24 37 32 36 37C35 42 29 39 25 39S15 42 14 37C13 32 19 24 25 24Z\"/><ellipse cx=\"12.5\" cy=\"24\" rx=\"3.6\" ry=\"5\" transform=\"rotate(-25 12.5 24)\"/><ellipse cx=\"20\" cy=\"15.5\" rx=\"3.8\" ry=\"5.6\"/><ellipse cx=\"30\" cy=\"15.5\" rx=\"3.8\" ry=\"5.6\"/><ellipse cx=\"37.5\" cy=\"24\" rx=\"3.6\" ry=\"5\" transform=\"rotate(25 37.5 24)\"/></g></svg>"
+}
+]
+}

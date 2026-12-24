@@ -1,0 +1,33 @@
+{
+"ancho": 10.5,
+"fondo": 20.3,
+"pisos": 4,
+"marco": {
+"origen": [
+-1109.77,
+-1077.91
+],
+"derecha": [
+-0.3104,
+-0.95061
+],
+"fondo": [
+-0.95061,
+0.3104
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 10.3,
+"y0": 12.5,
+"y1": 13.75,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 980 125\"><rect width=\"980\" height=\"125\" fill=\"#f0f1f2\"/><circle cx=\"92\" cy=\"64\" r=\"36\" fill=\"#dfe8ea\"/><path d=\"M78 31A36 36 0 1 0 122 84A40 40 0 0 1 78 31Z\" fill=\"#8fa9b0\"/><path d=\"M108 32A36 36 0 0 1 126 74A44 44 0 0 0 108 32Z\" fill=\"#8fa9b0\"/><circle cx=\"94\" cy=\"41\" r=\"7\" fill=\"#29316f\"/><path d=\"M68 48Q80 55 94 55Q108 55 120 48Q115 60 102 63L104 90L97 90L95 72L93 72L91 90L84 90L86 63Q73 60 68 48Z\" fill=\"#29316f\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"90\"><text x=\"146\" y=\"97\" textLength=\"782\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8d919c\" stroke=\"#8d919c\" stroke-width=\"5\" stroke-linejoin=\"round\">Clínica Oncolife</text><text x=\"143\" y=\"93\" textLength=\"782\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\">Clínica Oncolife</text><text x=\"143\" y=\"93\" textLength=\"782\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#29316f\">Clínica Oncolife</text></g></svg>"
+}
+]
+}

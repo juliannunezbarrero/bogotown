@@ -1,0 +1,43 @@
+{
+"ancho": 10.2,
+"fondo": 27.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3113.7,
+-1119.5
+],
+"derecha": [
+-0.75189,
+0.65929
+],
+"fondo": [
+0.65929,
+0.75189
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 10.1,
+"y0": 7.6,
+"y1": 8.8,
+"p": -0.16,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 120\"><rect width=\"1000\" height=\"120\" fill=\"#d6a35b\"/><path d=\"M0 0H620Q360 30 0 100Z\" fill=\"#dbb27a\"/><path d=\"M0 0H480Q270 24 0 78Z\" fill=\"#dfc09a\"/><path d=\"M0 0H340Q190 18 0 56Z\" fill=\"#e2ccb4\"/><rect width=\"9\" height=\"120\" fill=\"#c98f2e\"/><rect y=\"115\" width=\"1000\" height=\"5\" fill=\"#b98443\"/><text x=\"340\" y=\"86\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\" fill=\"#1d1c1e\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">Tullanta.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 10.1,
+"y0": 6.8,
+"y1": 7.5,
+"p": -0.16,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 70\"><rect width=\"1000\" height=\"70\" fill=\"#1d1c1e\"/><g fill=\"#d9a45a\"><path d=\"M297 30L314 34H336L357 22L360 26L340 50H312V42L295 34Z\"/><rect x=\"318\" y=\"24\" width=\"14\" height=\"5\"/><rect x=\"323\" y=\"27\" width=\"4\" height=\"8\"/><circle cx=\"448\" cy=\"34\" r=\"21\"/><path d=\"M448 46H474V56H448Z\"/><rect x=\"557\" y=\"28\" width=\"46\" height=\"28\" rx=\"2\"/><rect x=\"562\" y=\"19\" width=\"9\" height=\"7\"/><rect x=\"589\" y=\"19\" width=\"9\" height=\"7\"/><path d=\"M576 10H584V18H590L580 26L570 18H576Z\"/><path d=\"M714 13L734 25L724 42L704 30Z\"/><path d=\"M701 33L721 45L715 51L696 40Z\"/><path d=\"M690 43L711 55L704 59L687 51Z\"/><rect x=\"835\" y=\"12\" width=\"30\" height=\"46\" rx=\"10\"/></g><g fill=\"none\" stroke=\"#1d1c1e\" stroke-width=\"3\"><circle cx=\"448\" cy=\"34\" r=\"13\"/><path d=\"M564 42H574M586 42H596M591 37V47\"/><path d=\"M845 14V56M855 14V56M836 24L844 29M836 36L844 41M864 24L856 29M864 36L856 41\"/></g><circle cx=\"448\" cy=\"34\" r=\"4\" fill=\"#1d1c1e\"/></svg>"
+}
+]
+}

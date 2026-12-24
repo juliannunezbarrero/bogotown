@@ -1,0 +1,36 @@
+{
+"ancho": 6.0,
+"fondo": 8.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-7685.66,
+2959.77
+],
+"derecha": [
+-0.96584,
+-0.25913
+],
+"fondo": [
+-0.25913,
+0.96584
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.1,
+"y0": 0.4,
+"y1": 2.3,
+"p": -0.04,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 190\"><rect width=\"400\" height=\"190\" fill=\"#2f9e4f\"/><path d=\"M250 0H400V190H330Q375 90 250 0Z\" fill=\"#38a958\"/><path d=\"M0 150Q180 190 400 160V190H0Z\" fill=\"#289247\"/><g fill=\"none\" stroke=\"#f2f6f0\" stroke-width=\"1.6\"><rect x=\"14\" y=\"25\" width=\"98\" height=\"27\" rx=\"5\"/><path d=\"M44 25V52\"/></g><path d=\"M20 38L27 45L39 31\" fill=\"none\" stroke=\"#f2f6f0\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"#f2f6f0\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"49\" y=\"37\" font-size=\"11\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">COMPRA</text><text x=\"49\" y=\"48\" font-size=\"10\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">TU USADO</text></g><g fill=\"#f2f6f0\"><path d=\"M224 28L234 25L236 30L226 33Z\"/><path d=\"M238 24L245 22L247 27L240 29Z\"/><path d=\"M227 37L241 32L243 37L229 42Z\"/><path d=\"M234 44L245 40L247 45L236 49Z\"/></g><g fill=\"#f2f6f0\" font-family=\"Arial\"><text x=\"251\" y=\"41\" font-size=\"26\" font-weight=\"bold\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">Renting</text><text x=\"252\" y=\"54\" font-size=\"12\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Colombia</text><text x=\"226\" y=\"75\" font-size=\"10\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Un <tspan font-weight=\"bold\">Grupo Bancolombia</tspan></text></g><g fill=\"#f2f6f0\" font-family=\"Arial\"><text x=\"14\" y=\"124\" font-size=\"45\" font-weight=\"bold\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">SEGUNDOS</text><text x=\"14\" y=\"169\" font-size=\"43\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">DE PRIMERA</text></g></svg>"
+}
+]
+}

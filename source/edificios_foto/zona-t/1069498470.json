@@ -1,0 +1,71 @@
+{
+"ancho": 16.1,
+"fondo": 9.4,
+"pisos": 4,
+"marco": {
+"origen": [
+324.1,
+1136.83
+],
+"derecha": [
+-0.99798,
+-0.06357
+],
+"fondo": [
+-0.06357,
+0.99798
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.32,
+"a1": 15.13,
+"y0": 3.66,
+"y1": 6.47,
+"p": -0.06,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 281 281\"><rect width=\"281\" height=\"281\" fill=\"#e9e832\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"101\" fill=\"#17181a\" stroke=\"#17181a\" stroke-width=\"3\"><text x=\"-9\" y=\"99\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">BIMBA</text><text x=\"-22\" y=\"194\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">Y LOLA</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.02,
+"a1": 3.68,
+"y0": 3.66,
+"y1": 6.47,
+"p": 16.09,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 266 281\"><rect width=\"266\" height=\"281\" fill=\"#e9e832\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"101\" fill=\"#17181a\" stroke=\"#17181a\" stroke-width=\"3\"><text x=\"-9\" y=\"99\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">BIMBA</text><text x=\"-21\" y=\"194\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">Y LOLA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 13.7,
+"y0": 0.85,
+"y1": 1.1,
+"p": 0.35,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 25\"><text x=\"2\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#d33a2f\" stroke=\"#d33a2f\" stroke-width=\"0.5\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">BIMBA Y LOLA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.5,
+"a1": 2.8,
+"y0": 0.85,
+"y1": 1.1,
+"p": 15.73,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 25\"><text x=\"2\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#d33a2f\" stroke=\"#d33a2f\" stroke-width=\"0.5\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">BIMBA Y LOLA</text></svg>"
+}
+]
+}

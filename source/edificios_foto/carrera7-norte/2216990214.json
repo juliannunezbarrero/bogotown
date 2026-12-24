@@ -1,0 +1,61 @@
+{
+"ancho": 15.4,
+"fondo": 27.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-1037.8,
+-8955.3
+],
+"derecha": [
+0.5547,
+0.83205
+],
+"fondo": [
+0.83205,
+-0.5547
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.84,
+"a1": 5.52,
+"y0": 2.38,
+"y1": 3.24,
+"p": -0.07,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 86\"><path d=\"M0 0H68V74L34 86L0 74Z\" fill=\"#232c55\"/><path d=\"M2.5 2.5H65.5V72.3L34 83.3L2.5 72.3Z\" fill=\"none\" stroke=\"#d9a85a\" stroke-width=\"1.3\"/><g fill=\"none\" stroke=\"#e0703a\" stroke-width=\"4.6\" stroke-linejoin=\"miter\"><path d=\"M50.5 21.5L34 9.5L17.5 21.5L23.8 40.5H44.2L49 26H37\"/><path d=\"M42 22.8L34 17L25.6 23.2L28.8 33.2H39\" stroke-width=\"3.6\"/></g><g font-family=\"Georgia, serif\" fill=\"#e3b765\" text-anchor=\"middle\"><text x=\"34\" y=\"54.5\" font-size=\"9\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">COLEGIO</text><text x=\"34\" y=\"64\" font-size=\"11\" font-weight=\"bold\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CLAUSTRO</text><text x=\"34\" y=\"72.5\" font-size=\"9\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">MODERNO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.36,
+"a1": 3.3,
+"y0": 3.15,
+"y1": 3.39,
+"p": -0.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 94 24\"><rect width=\"94\" height=\"24\" fill=\"#aba399\"/><rect x=\"0.6\" y=\"0.6\" width=\"92.8\" height=\"22.8\" fill=\"none\" stroke=\"#8d8379\" stroke-width=\"1.2\"/><text x=\"47\" y=\"18.6\" font-family=\"Georgia, serif\" font-size=\"19\" fill=\"#5a504c\" text-anchor=\"middle\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ZARAUZ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 2.94,
+"y0": 1.41,
+"y1": 1.95,
+"p": 0.45,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 44 54\"><rect width=\"44\" height=\"54\" fill=\"#e6e4e4\"/><text x=\"22.5\" y=\"28.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"24\" fill=\"#222222\" text-anchor=\"middle\">P</text><circle cx=\"22\" cy=\"20\" r=\"15.5\" fill=\"none\" stroke=\"#c8453c\" stroke-width=\"3\"/><path d=\"M11 9L33 31\" stroke=\"#c8453c\" stroke-width=\"2.8\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.6\" fill=\"#222222\" text-anchor=\"middle\"><text x=\"22\" y=\"44\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"22\" y=\"51\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></g></svg>"
+}
+]
+}

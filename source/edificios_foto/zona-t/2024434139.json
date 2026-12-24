@@ -1,0 +1,63 @@
+{
+"ancho": 9.4,
+"fondo": 15.2,
+"pisos": 2,
+"marco": {
+"origen": [
+306.5,
+1307.8
+],
+"derecha": [
+-0.09531,
+0.99545
+],
+"fondo": [
+0.99545,
+0.09531
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 4.78,
+"y0": 3.43,
+"y1": 4.16,
+"p": -0.15,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 278 73\"><rect width=\"278\" height=\"73\" fill=\"#e6e4df\"/><g stroke=\"#d3d1cb\" stroke-width=\"0.8\"><path d=\"M0 12H278M0 24H278M0 36H278M0 48H278M0 60H278\"/></g><path d=\"M3 31C10 28 16 16 20 17C24 18 17 30 17 33C22 24 30 15 33 17C36 19 30 30 30 33C35 24 43 15 46 17C49 20 41 32 47 33C54 33 60 28 66 20C60 14 50 24 53 30C56 36 66 26 68 19C66 26 64 33 70 33C77 32 82 22 84 15C86 20 94 17 95 19C95 23 87 33 94 33C102 33 108 30 114 26C118 20 126 15 131 19C124 14 114 25 118 31C122 36 131 26 133 19C131 27 130 33 136 33C146 33 152 28 158 24C164 20 168 15 171 17C174 19 168 30 168 33C173 24 181 15 184 17C187 19 181 30 181 33C186 24 194 15 197 17C200 20 192 32 198 33C205 33 211 28 217 20C211 14 201 24 204 30C207 36 217 26 219 19C217 26 215 33 221 33C228 32 233 22 235 15C237 20 245 17 246 19C246 23 238 33 245 33C256 33 264 26 273 16\" fill=\"none\" stroke=\"#a98c4a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"71\" cy=\"53\" r=\"1.6\" fill=\"#6d6555\"/><circle cx=\"203\" cy=\"53\" r=\"1.6\" fill=\"#6d6555\"/><text x=\"137\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11.5\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6d6555\">OPA DE VERANO</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 6.0,
+"a1": 8.7,
+"y0": 2.8,
+"y1": 3.52,
+"p": 0.5,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 72\"><rect width=\"270\" height=\"72\" fill=\"#3f5243\"/><path d=\"M0 18H270M0 36H270M0 54H270M45 0V72M90 0V72M135 0V72M180 0V72M225 0V72\" stroke=\"#4d6351\" stroke-width=\"0.8\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\" stroke-linejoin=\"round\"><g fill=\"#2a1f1d\" stroke=\"#2a1f1d\" stroke-width=\"5\"><text x=\"136\" y=\"22\" font-size=\"22\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"136\" y=\"64\" font-size=\"47\" textLength=\"252\" lengthAdjust=\"spacing\">MEXICAAN</text></g><g fill=\"#7a2f2a\" stroke=\"#f0705c\"><text x=\"135\" y=\"21\" font-size=\"22\" stroke-width=\"1.3\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"135\" y=\"63\" font-size=\"47\" stroke-width=\"2.2\" textLength=\"252\" lengthAdjust=\"spacing\">MEXICAAN</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.63,
+"a1": 1.29,
+"y0": 1.04,
+"y1": 3.1,
+"p": 5.28,
+"reemplaza": [
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 66 206\"><rect width=\"66\" height=\"206\" fill=\"#9dbb98\"/><g font-family=\"Impact, Arial Black\" text-anchor=\"middle\"><g fill=\"#4a4a35\"><text x=\"34\" y=\"37\" font-size=\"36\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TODOS</text><text x=\"34\" y=\"157\" font-size=\"36\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TODOS</text></g><g fill=\"#b08a35\"><text x=\"33\" y=\"36\" font-size=\"36\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TODOS</text><text x=\"33\" y=\"156\" font-size=\"36\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TODOS</text></g><g fill=\"#c23a35\"><text x=\"33\" y=\"70\" font-size=\"26\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">LOS</text><text x=\"33\" y=\"114\" font-size=\"40\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">TACOS</text><text x=\"37\" y=\"200\" font-size=\"36\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">DÍAS</text></g><g fill=\"#b08a35\" font-size=\"11\"><text x=\"13\" y=\"178\">L</text><text x=\"13\" y=\"189\">O</text><text x=\"13\" y=\"200\">S</text></g></g><path d=\"M11 52L13 58L18 60L13 62L11 68L9 62L4 60L9 58ZM55 52L57 58L62 60L57 62L55 68L53 62L48 60L53 58Z\" fill=\"#2f6b5e\"/><path d=\"M5 178L6 183L10 185L6 187L5 192L4 187L0 185L4 183ZM60 178L61 183L65 185L61 187L60 192L59 187L55 185L59 183Z\" fill=\"#c23a35\"/></svg>"
+}
+]
+}

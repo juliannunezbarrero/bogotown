@@ -1,0 +1,81 @@
+{
+"ancho": 30.1,
+"fondo": 13.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-636.4,
+-237.8
+],
+"derecha": [
+0.94422,
+-0.3293
+],
+"fondo": [
+-0.3293,
+-0.94422
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 7.1,
+"y0": 2.85,
+"y1": 3.31,
+"p": 0.73,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 435 46\"><rect width=\"435\" height=\"46\" fill=\"#b3262a\"/><rect x=\"52\" y=\"5\" width=\"122\" height=\"36\" rx=\"2\" fill=\"#fff2d8\"/><rect x=\"55\" y=\"8\" width=\"116\" height=\"30\" rx=\"1\" fill=\"#d2452c\"/><text y=\"29\" x=\"59\" font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#fff2d8\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"17\">MINI</tspan><tspan font-size=\"22\">M</tspan><tspan font-size=\"17\">ARKET</tspan></text><rect x=\"144\" y=\"32\" width=\"22\" height=\"3\" fill=\"#fff2d8\"/><text x=\"214\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0dcd2\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">BEBIDAS - LICORES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 13.1,
+"y0": 2.85,
+"y1": 3.31,
+"p": 0.73,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 46\"><rect width=\"490\" height=\"46\" fill=\"#b3262a\"/><rect x=\"34\" y=\"5\" width=\"122\" height=\"36\" rx=\"2\" fill=\"#fff2d8\"/><rect x=\"37\" y=\"8\" width=\"116\" height=\"30\" rx=\"1\" fill=\"#d2452c\"/><text y=\"29\" x=\"41\" font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#fff2d8\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\"><tspan font-size=\"17\">MINI</tspan><tspan font-size=\"22\">M</tspan><tspan font-size=\"17\">ARKET</tspan></text><rect x=\"126\" y=\"32\" width=\"22\" height=\"3\" fill=\"#fff2d8\"/><text x=\"270\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f0dcd2\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">LICORES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.1,
+"a1": 21.2,
+"y0": 2.85,
+"y1": 3.31,
+"p": 0.73,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 46\"><rect width=\"410\" height=\"46\" fill=\"#e2e6de\"/><text x=\"70\" y=\"34\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#27382f\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA SG</text><path d=\"M356 4h14v12h12v14h-12v12h-14v-12h-12v-14h12z\" fill=\"#2f8a3c\" stroke=\"#1f6a2c\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.1,
+"a1": 27.3,
+"y0": 2.85,
+"y1": 3.31,
+"p": 0.73,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 46\"><rect width=\"420\" height=\"46\" fill=\"#211d2e\"/><text x=\"85\" y=\"33\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"36\" fill=\"#f0eee6\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Natural Market</text><path d=\"M324 27C322 13 332 7 346 7C347 21 339 29 324 27Z\" fill=\"#5f9a45\"/><path d=\"M321 32Q329 20 341 11\" fill=\"none\" stroke=\"#d5e5bd\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 27.7,
+"a1": 30.0,
+"y0": 2.85,
+"y1": 3.31,
+"p": 0.73,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 46\"><rect width=\"230\" height=\"46\" fill=\"#15130f\"/><circle cx=\"43\" cy=\"23\" r=\"15\" fill=\"none\" stroke=\"#c9b577\" stroke-width=\"2.5\"/><path d=\"M33 25Q43 9 53 25Q43 36 33 25Z\" fill=\"#c9b577\"/><path d=\"M36 26Q43 19 50 26\" fill=\"none\" stroke=\"#15130f\" stroke-width=\"2\"/><text x=\"72\" y=\"33\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"36\" fill=\"#e6d9ae\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">Histo</text></svg>"
+}
+]
+}

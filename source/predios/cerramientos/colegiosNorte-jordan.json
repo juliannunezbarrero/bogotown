@@ -1,0 +1,143 @@
+{
+ "predio": "Colegio Jordán de Sajonia",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 70 y Carrera 1: fotos de calle de feb-2025; Circunvalar: feb-2019.",
+ "dentro": [
+  1462.1,
+  2721.2
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     1397.0,
+     2628.6
+    ],
+    [
+     1503.0,
+     2631.6
+    ],
+    [
+     1575.5,
+     2634.6
+    ]
+   ],
+   "nombre": "Calle 70",
+   "color": "#b8674c",
+   "alto": 2.7,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     1392.7,
+     2849.0
+    ],
+    [
+     1384.5,
+     2782.7
+    ],
+    [
+     1385.8,
+     2739.7
+    ],
+    [
+     1386.1,
+     2729.9
+    ],
+    [
+     1391.3,
+     2666.2
+    ],
+    [
+     1390.6,
+     2635.6
+    ],
+    [
+     1397.0,
+     2628.6
+    ]
+   ],
+   "nombre": "Carrera 1",
+   "color": "#1d2022",
+   "alto": 2.6,
+   "zocalo": "#a9583f",
+   "altoZocalo": 1,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.7,
+    "color": "#a9583f",
+    "material": "brick"
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     1575.5,
+     2634.6
+    ],
+    [
+     1576.6,
+     2651.2
+    ],
+    [
+     1583.5,
+     2690.8
+    ],
+    [
+     1583.6,
+     2719.8
+    ]
+   ],
+   "nombre": "Avenida Circunvalar",
+   "color": "#a9583f",
+   "alto": 2.6,
+   "grafiti": true,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.4,
+    "color": "#8f8d86",
+    "material": "cement"
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     1583.6,
+     2719.8
+    ],
+    [
+     1491.0,
+     2866.1
+    ],
+    [
+     1429.6,
+     2856.8
+    ],
+    [
+     1392.7,
+     2849.0
+    ]
+   ],
+   "nombre": "Calle 68",
+   "color": "#a9583f",
+   "alto": 2.4,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1489.9,
+   "z": 2631.1,
+   "ancho": 5.5,
+   "color": "#1d2022",
+   "hojas": "batientes",
+   "colorPilar": "#b8674c"
+  }
+ ]
+}

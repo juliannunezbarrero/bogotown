@@ -1,0 +1,46 @@
+{
+"ancho": 18.0,
+"fondo": 25.0,
+"pisos": 5,
+"marco": {
+"origen": [
+-889.43,
+-802.64
+],
+"derecha": [
+0.9505,
+-0.31074
+],
+"fondo": [
+-0.31074,
+-0.9505
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.25,
+"a1": 12.45,
+"y0": 5.25,
+"y1": 6.05,
+"p": -0.16,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 80\"><defs><pattern id=\"r\" width=\"8\" height=\"80\" patternUnits=\"userSpaceOnUse\"><rect width=\"8\" height=\"80\" fill=\"#d6d5d0\"/><rect x=\"6\" width=\"2\" height=\"80\" fill=\"#bdbcb7\"/></pattern></defs><rect width=\"520\" height=\"80\" fill=\"#d2d1cc\"/><rect width=\"520\" height=\"80\" fill=\"url(#r)\"/><g fill=\"#1d1a18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\"><text x=\"145\" y=\"50\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"222\" y=\"50\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">STA</text><text x=\"361\" y=\"50\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">'</text></g><g fill=\"none\" stroke-width=\"8\"><circle cx=\"199\" cy=\"31\" r=\"16\" stroke=\"#1d1a18\"/><path d=\"M187 42A16 16 0 0 0 214 36\" stroke=\"#c98a2b\"/><circle cx=\"338\" cy=\"31\" r=\"16\" stroke=\"#1d1a18\"/><path d=\"M326 42A16 16 0 0 0 353 36\" stroke=\"#c98a2b\"/></g><text x=\"212\" y=\"71\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#4a4039\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">CAFÉ &amp; PAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.9,
+"a1": 17.6,
+"y0": 2.25,
+"y1": 2.8,
+"p": 1.23,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 55\"><rect width=\"370\" height=\"55\" fill=\"#c5c43a\"/><text x=\"14\" y=\"40\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#23251d\" textLength=\"342\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO PÚBLICO</text></svg>"
+}
+]
+}

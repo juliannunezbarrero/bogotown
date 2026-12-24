@@ -1,0 +1,44 @@
+{
+"ancho": 18.1,
+"fondo": 23.7,
+"pisos": 5,
+"marco": {
+"origen": [
+-93.28,
+-2570.96
+],
+"derecha": [
+0.41576,
+0.90947
+],
+"fondo": [
+0.90947,
+-0.41576
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.38,
+"y0": 3.25,
+"y1": 4.05,
+"p": 0.43,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 168 80\"><rect width=\"168\" height=\"80\" fill=\"#f2f2ee\"/><g fill=\"#2a3f86\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" text-anchor=\"middle\"><text x=\"47\" y=\"25\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">LABORATORIO</text><text x=\"47\" y=\"44\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">DENTAL</text><text x=\"47\" y=\"63\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">UNIVERSITARIO</text></g><rect x=\"95\" y=\"7\" width=\"68\" height=\"66\" fill=\"#2546a0\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"miter\"><path d=\"M104 14V64H124\"/><path d=\"M117 17H128Q140 17 140 34Q140 51 128 51H117Z\"/><path d=\"M132 64H143Q154 64 154 53V14\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.38,
+"y0": 2.74,
+"y1": 3.2,
+"p": 0.43,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 168 46\"><rect width=\"168\" height=\"46\" fill=\"#f4f4f1\"/><g fill=\"#2a3f86\"><rect x=\"10\" y=\"9\" width=\"104\" height=\"7\"/><rect x=\"10\" y=\"21\" width=\"88\" height=\"5\"/><rect x=\"10\" y=\"31\" width=\"98\" height=\"5\"/></g><circle cx=\"142\" cy=\"23\" r=\"17\" fill=\"#ffffff\" stroke=\"#c23a3c\" stroke-width=\"4\"/><circle cx=\"142\" cy=\"23\" r=\"11\" fill=\"none\" stroke=\"#2a3f86\" stroke-width=\"2\"/><path d=\"M136 17Q139 15 142 17Q145 15 148 17Q150 21 147 25L146 31L142 26L138 31L137 25Q134 21 136 17Z\" fill=\"#2a3f86\"/></svg>"
+}
+]
+}

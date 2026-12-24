@@ -1,0 +1,123 @@
+{
+ "predio": "Gobernación de Cundinamarca",
+ "fuente": "Lindero de OpenStreetMap (ODbL) 69544649 y portones 6 y 7 de OSM; reja negra vista en fotos de calle de la Calle 24A (mar-2025)",
+ "dentro": [
+  -2540,
+  5830
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1a1c1d",
+   "zocalo": "#8f8b82",
+   "altoZocalo": 0.25,
+   "puntos": [
+    [
+     -2687.1,
+     5833.6
+    ],
+    [
+     -2600.5,
+     5683.9
+    ],
+    [
+     -2580.7,
+     5695
+    ],
+    [
+     -2547.2,
+     5713.9
+    ],
+    [
+     -2538.6,
+     5718.7
+    ],
+    [
+     -2521.5,
+     5728.3
+    ],
+    [
+     -2499.7,
+     5740.5
+    ],
+    [
+     -2460.9,
+     5762.6
+    ],
+    [
+     -2443.9,
+     5772.2
+    ],
+    [
+     -2431.2,
+     5780.2
+    ],
+    [
+     -2423.7,
+     5795.5
+    ],
+    [
+     -2412.8,
+     5887.5
+    ],
+    [
+     -2459.5,
+     5967.1
+    ],
+    [
+     -2524.0,
+     5927.4
+    ],
+    [
+     -2546.5,
+     5917.8
+    ],
+    [
+     -2625.8,
+     5869.1
+    ],
+    [
+     -2647.1,
+     5856.5
+    ],
+    [
+     -2660.1,
+     5849.1
+    ],
+    [
+     -2665.1,
+     5846.2
+    ],
+    [
+     -2687.1,
+     5833.6
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Calle 24A, entrada",
+   "x": -2647.1,
+   "z": 5856.5,
+   "ancho": 5.5,
+   "tipo": "talanquera"
+  },
+  {
+   "nombre": "Calle 24A, salida",
+   "x": -2660.1,
+   "z": 5849.1,
+   "ancho": 5.5,
+   "tipo": "talanquera"
+  },
+  {
+   "nombre": "Calle 26, peatonal",
+   "x": -2534,
+   "z": 5721.3,
+   "ancho": 5,
+   "tipo": "porton",
+   "caseta": true
+  }
+ ]
+}

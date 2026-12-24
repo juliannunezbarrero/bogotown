@@ -1,0 +1,149 @@
+{
+"ancho": 32.4,
+"fondo": 15.1,
+"pisos": 4,
+"marco": {
+"origen": [
+561.68,
+1189.28
+],
+"derecha": [
+-0.07789,
+0.99696
+],
+"fondo": [
+0.99696,
+0.07789
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 4.72,
+"y0": 2.48,
+"y1": 3.15,
+"p": 1.47,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 407 67\"><rect width=\"407\" height=\"67\" fill=\"#fbb900\"/><g fill=\"#d40511\"><path d=\"M0 39H99L97 43H0ZM0 45.500H95L93 49.500H0ZM0 52H91L89 56H0Z\"/><path d=\"M318 39H407V43H316ZM314 45.500H407V49.500H312ZM310 52H407V56H308Z\"/><path fill-rule=\"evenodd\" d=\"M123 11H171Q190 11 183 26L177 39Q169 56 148 56H98L114 24H137L128 43H143Q150 43 153 37L157 29Q160 24 153 24H117Z\"/><path d=\"M199 11H223L215 27H229L237 11H261L239 56H215L223 39H209L201 56H177Z\"/><path d=\"M271 11H296L280 43H314L308 56H249Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.65,
+"a1": 12.85,
+"y0": 2.48,
+"y1": 3.15,
+"p": -0.03,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 67\"><rect width=\"320\" height=\"67\" fill=\"#1d4a44\"/><rect x=\"3\" y=\"3\" width=\"314\" height=\"61\" fill=\"none\" stroke=\"#38665d\" stroke-width=\"1.500\"/><text x=\"160\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#d8d2ba\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">RETIRO EXPRESS</text><text x=\"160\" y=\"57\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#d8d2ba\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">LICORES DELICATESSEN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.15,
+"a1": 16.45,
+"y0": 2.48,
+"y1": 3.1,
+"p": -0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 62\"><rect width=\"330\" height=\"62\" fill=\"#1b4596\"/><path d=\"M49 12H63V25H76V39H63V52H49V39H36V25H49Z\" fill=\"#ffffff\"/><path d=\"M49 39H63V52H49Z\" fill=\"#e5352d\"/><path d=\"M36 25H49V39H36Z\" fill=\"#f28c28\"/><text x=\"89\" y=\"16\" font-family=\"Arial, sans-serif\" font-size=\"10\" fill=\"#dfe8f6\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Droguerías</text><text x=\"87\" y=\"45\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"33\" fill=\"#f2f4f6\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">farmacenter</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.89,
+"a1": 13.13,
+"y0": 0.54,
+"y1": 2.09,
+"p": -0.14,
+"reemplaza": [
+10,
+11,
+12,
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 155\"><rect width=\"24\" height=\"155\" fill=\"#1f5aa5\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"12\" y=\"23\">D</text><text x=\"12\" y=\"48\">R</text><text x=\"12\" y=\"73\">O</text><text x=\"12\" y=\"98\">G</text><text x=\"12\" y=\"123\">A</text><text x=\"12\" y=\"148\">S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 14.1,
+"y0": 1.7,
+"y1": 2.35,
+"p": 0.26,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 65\"><rect width=\"70\" height=\"65\" fill=\"#e9e9e6\"/><path d=\"M35 7Q43 13 54 13V29Q54 44 35 52Q16 44 16 29V13Q27 13 35 7Z\" fill=\"#26457f\"/><path d=\"M20 17Q28 17 35 12V47Q20 40 20 29Z\" fill=\"#ee7d2b\"/><path d=\"M32 21H38V27H44V33H38V39H32V33H26V27H32Z\" fill=\"#ffffff\"/><rect x=\"14\" y=\"56\" width=\"42\" height=\"3\" fill=\"#26457f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.65,
+"a1": 23.35,
+"y0": 2.48,
+"y1": 3.15,
+"p": -0.03,
+"reemplaza": [
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 67\"><rect width=\"370\" height=\"67\" fill=\"#1c2f73\"/><text x=\"352\" y=\"33\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"33\" fill=\"#f0d264\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">PAPELERÍA</text><text x=\"352\" y=\"57\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"21\" fill=\"#f2f2f2\" textLength=\"182\" lengthAdjust=\"spacingAndGlyphs\">Sus Proyectos Ltda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.8,
+"a1": 22.0,
+"y0": 2.05,
+"y1": 2.38,
+"p": 0.26,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 33\"><rect width=\"120\" height=\"33\" fill=\"#f0cc3c\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#222222\" text-anchor=\"middle\"><text x=\"60\" y=\"14\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">COPIAS</text><text x=\"60\" y=\"29\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">IMPRESIONES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.75,
+"a1": 27.55,
+"y0": 2.45,
+"y1": 3.15,
+"p": -0.03,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 70\"><rect width=\"380\" height=\"70\" fill=\"#eba52c\"/><g fill=\"none\" stroke=\"#2f6f6b\" stroke-width=\"7\"><circle cx=\"74\" cy=\"37\" r=\"17\"/><circle cx=\"119\" cy=\"37\" r=\"17\"/><path d=\"M90 32Q96 26 103 32M58 30L50 23M135 30L143 23\" stroke-width=\"5\" stroke-linecap=\"round\"/></g><g fill=\"#22302e\"><circle cx=\"77\" cy=\"38\" r=\"6\"/><circle cx=\"116\" cy=\"38\" r=\"6\"/></g><g fill=\"#ffffff\"><circle cx=\"79\" cy=\"36\" r=\"2\"/><circle cx=\"118\" cy=\"36\" r=\"2\"/></g><text x=\"178\" y=\"25\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#4e5a55\" textLength=\"140\" lengthAdjust=\"spacing\">LA ÓPTICA</text><text x=\"159\" y=\"56\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"33\" fill=\"#22302e\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">de los niños</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.7,
+"a1": 31.9,
+"y0": 2.69,
+"y1": 2.93,
+"p": -1.42,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 24\"><rect width=\"320\" height=\"24\" fill=\"#14392f\"/><text x=\"160\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#e8e6da\" textLength=\"232\" lengthAdjust=\"spacing\">PUB &amp; CERVECERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 15.45,
+"y0": 10.85,
+"y1": 11.5,
+"p": -0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 415 65\"><rect width=\"415\" height=\"65\" fill=\"#47525a\"/><g fill=\"#8d9290\"><rect x=\"4\" y=\"4\" width=\"122\" height=\"57\"/><rect x=\"140\" y=\"4\" width=\"130\" height=\"57\"/><rect x=\"284\" y=\"4\" width=\"127\" height=\"57\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"60\" fill=\"#b5473f\"><text x=\"20\" y=\"54\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">SE</text><text x=\"146\" y=\"54\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">ARR</text><text x=\"288\" y=\"54\" textLength=\"119\" lengthAdjust=\"spacingAndGlyphs\">IENDA</text></g></svg>"
+}
+]
+}

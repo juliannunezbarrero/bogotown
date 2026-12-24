@@ -1,0 +1,44 @@
+{
+"ancho": 24.1,
+"fondo": 23.0,
+"pisos": 6,
+"marco": {
+"origen": [
+-1648.38,
+-1192.61
+],
+"derecha": [
+-0.3084,
+-0.95126
+],
+"fondo": [
+-0.95126,
+0.3084
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 13.6,
+"y0": 2.79,
+"y1": 3.37,
+"p": -0.37,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 58\"><rect width=\"310\" height=\"58\" fill=\"#d6d1c5\"/><text x=\"14\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#1a1a1a\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">SANTA ANA</text><path d=\"M272 8H296V12H292V28H296V32H272V28H276V12H272ZM280 12V28H288V12Z\" fill=\"#1a1a1a\" fill-rule=\"evenodd\"/><text x=\"14\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#1a1a1a\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 50 Nº 104B-37</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 3.05,
+"y0": 0.95,
+"y1": 1.45,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 50\"><rect width=\"45\" height=\"50\" fill=\"#dfa23c\"/><rect x=\"1\" y=\"1\" width=\"43\" height=\"48\" fill=\"none\" stroke=\"#2a2115\" stroke-width=\"0.6\"/><text x=\"5\" y=\"9\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#1e1a14\" textLength=\"35\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><circle cx=\"22.5\" cy=\"22.5\" r=\"11\" fill=\"#e6b04a\" stroke=\"#1e1a14\" stroke-width=\"2.4\"/><text x=\"22.5\" y=\"28.7\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#1e1a14\">P</text><path d=\"M14.7 14.7L30.3 30.3\" stroke=\"#1e1a14\" stroke-width=\"2\"/><text x=\"4\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#1e1a14\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"4\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#1e1a14\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+}
+]
+}

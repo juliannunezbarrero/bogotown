@@ -1,0 +1,34 @@
+{
+"ancho": 16.5,
+"fondo": 23.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2125.3,
+-4629.93
+],
+"derecha": [
+0.3085,
+0.95122
+],
+"fondo": [
+0.95122,
+-0.3085
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 10.3,
+"y0": 2.85,
+"y1": 4.1,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 455 125\"><g transform=\"translate(56 62) rotate(12)\"><g fill=\"#5f9fd0\"><ellipse cx=\"-20\" cy=\"-20\" rx=\"33\" ry=\"24\" transform=\"rotate(45 -20 -20)\"/><ellipse cx=\"20\" cy=\"-20\" rx=\"33\" ry=\"24\" transform=\"rotate(-45 20 -20)\"/><ellipse cx=\"-20\" cy=\"20\" rx=\"33\" ry=\"24\" transform=\"rotate(-45 -20 20)\"/><ellipse cx=\"20\" cy=\"20\" rx=\"33\" ry=\"24\" transform=\"rotate(45 20 20)\"/></g><g fill=\"#c3e3f3\"><ellipse cx=\"-20\" cy=\"-20\" rx=\"30\" ry=\"21\" transform=\"rotate(45 -20 -20)\"/><ellipse cx=\"20\" cy=\"20\" rx=\"30\" ry=\"21\" transform=\"rotate(45 20 20)\"/></g><g fill=\"#a5d0eb\"><ellipse cx=\"20\" cy=\"-20\" rx=\"30\" ry=\"21\" transform=\"rotate(-45 20 -20)\"/><ellipse cx=\"-20\" cy=\"20\" rx=\"30\" ry=\"21\" transform=\"rotate(-45 -20 20)\"/></g></g><path d=\"M46 32h20v20h20v20h-20v20h-20v-20h-20v-20h20z\" fill=\"#1b3f8c\" stroke=\"#1b3f8c\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"147\" y=\"82\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"92\" fill=\"#1b3f8c\" stroke=\"#1b3f8c\" stroke-width=\"3\" stroke-linejoin=\"round\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">c.m.t.</text><rect x=\"394\" y=\"66\" width=\"56\" height=\"18\" rx=\"5\" fill=\"#1b3f8c\"/><rect x=\"396\" y=\"66\" width=\"54\" height=\"14\" rx=\"5\" fill=\"#a9bf3a\"/><text x=\"149\" y=\"113\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#1b3f8c\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">Centro de especialistas</text></svg>"
+}
+]
+}

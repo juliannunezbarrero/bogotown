@@ -1,0 +1,31 @@
+{
+"ancho": 34.9,
+"fondo": 30.4,
+"pisos": 9,
+"marco": {
+"origen": [
+660.4,
+-66.8
+],
+"derecha": [
+-0.0,
+1.0
+],
+"fondo": [
+1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 24.1,
+"a1": 31.5,
+"y0": 5.2,
+"y1": 7.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 260\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6e8e9\"/><stop offset=\"1\" stop-color=\"#b4b9bc\"/></linearGradient></defs><text x=\"6\" y=\"218\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"298\" textLength=\"504\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#59636a\">sura</text><text x=\"2\" y=\"214\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"298\" textLength=\"504\" lengthAdjust=\"spacingAndGlyphs\" fill=\"url(#g)\">sura</text><g fill=\"#d6dadc\" stroke=\"#7b858b\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M552 3C580 34 690 38 734 101C684 62 574 72 552 3Z\"/><path d=\"M555 44C588 74 680 62 734 104C676 84 574 104 555 44Z\"/><path d=\"M560 84C598 104 678 86 734 107C676 106 584 134 560 84Z\"/><path d=\"M568 121C606 132 680 108 734 110C682 126 598 160 568 121Z\"/><path d=\"M584 153C626 156 686 126 734 113C694 146 624 184 584 153Z\"/><path d=\"M604 183C646 178 696 144 735 116C706 162 648 208 604 183Z\"/><path d=\"M546 226C626 230 690 174 736 119C704 186 622 260 546 226Z\"/><path d=\"M578 253C652 244 706 184 738 122C720 194 652 270 578 253Z\"/></g></svg>"
+}
+]
+}

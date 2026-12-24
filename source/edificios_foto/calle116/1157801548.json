@@ -1,0 +1,69 @@
+{
+"ancho": 9.4,
+"fondo": 21.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3696.8,
+-906.84
+],
+"derecha": [
+-0.99974,
+-0.02293
+],
+"fondo": [
+-0.02293,
+0.99974
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 6.8,
+"y0": 3.9,
+"y1": 5.02,
+"p": -0.52,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 505 112\"><rect width=\"505\" height=\"112\" fill=\"#1b2f78\"/><g transform=\"translate(66 56) rotate(45)\"><rect x=\"-33\" y=\"-33\" width=\"66\" height=\"66\" rx=\"7\" fill=\"#ffffff\"/><path d=\"M-24 -29H24Q29 -29 29 -24V-2H-29V-24Q-29 -29 -24 -29Z\" fill=\"#0b6fb0\"/><path d=\"M-29 2H29V24Q29 29 24 29H-24Q-29 29 -29 24Z\" fill=\"#e31837\"/><circle cx=\"-15\" cy=\"-15.5\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"15\" cy=\"-15.5\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"0\" cy=\"15.5\" r=\"7\" fill=\"#ffffff\"/></g><text x=\"132\" y=\"84\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"76\" fill=\"#0f1a48\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text><text x=\"129\" y=\"81\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"76\" fill=\"#ffffff\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text></svg>"
+},
+{
+"cara": "der",
+"a0": -0.4,
+"a1": 3.0,
+"y0": 3.9,
+"y1": 5.02,
+"p": 7.01,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 112\"><rect width=\"340\" height=\"112\" fill=\"#1b2f78\"/><text x=\"24\" y=\"82\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"70\" fill=\"#0f1a48\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text><text x=\"21\" y=\"79\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"70\" fill=\"#ffffff\" textLength=\"298\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.0,
+"a1": 1.3,
+"y0": 0.3,
+"y1": 3.7,
+"p": 7.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 340\"><rect width=\"130\" height=\"340\" fill=\"#d5293d\"/><circle cx=\"32\" cy=\"84\" r=\"22\" fill=\"#ffffff\"/><rect x=\"0\" y=\"163\" width=\"78\" height=\"8\" rx=\"3\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"212\" r=\"22\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.48,
+"a1": 1.62,
+"y0": 2.11,
+"y1": 3.39,
+"p": -0.1,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 128\"><rect width=\"114\" height=\"128\" fill=\"#b8242e\"/><text x=\"8\" y=\"37\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#ffffff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PIZZAS</text><text x=\"8\" y=\"72\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">MEDIANAS</text><rect x=\"0\" y=\"82\" width=\"114\" height=\"46\" fill=\"#1d3f96\"/><text x=\"6\" y=\"118\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"35\" fill=\"#ffffff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">$19.900</text></svg>"
+}
+]
+}

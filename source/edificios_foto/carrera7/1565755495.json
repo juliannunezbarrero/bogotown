@@ -1,0 +1,34 @@
+{
+"ancho": 42.8,
+"fondo": 39.6,
+"pisos": 10,
+"marco": {
+"origen": [
+1185.19,
+170.42
+],
+"derecha": [
+0.01418,
+0.9999
+],
+"fondo": [
+0.9999,
+-0.01418
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.2,
+"a1": 23.0,
+"y0": 3.0,
+"y1": 4.6,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 160\"><g fill=\"none\" stroke=\"#3a3a3c\"><circle cx=\"90\" cy=\"32\" r=\"25\" stroke-width=\"5\"/><path d=\"M75 19 L90 50 L105 19\" stroke-width=\"7\" stroke-linejoin=\"miter\"/><path d=\"M90 14 L90 38\" stroke-width=\"4\"/></g><text x=\"90\" y=\"109\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"46\" fill=\"#3a3a3c\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">EL VIREY</text><text x=\"90\" y=\"153\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#3a3a3c\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">89-90</text></svg>"
+}
+]
+}

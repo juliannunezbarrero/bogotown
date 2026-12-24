@@ -1,0 +1,88 @@
+{
+ "predio": "Parque Alameda (Salitre occidental)",
+ "fuente": "Lindero de OpenStreetMap 372207907 (ODbL), corrido adentro del andén por source/salitre/zonaB.mjs. Reja vista en fotos de calle, 2024 y 2025.",
+ "dentro": [
+  -4327.21,
+  5184.58
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "color": "#1b1d1f",
+   "zocalo": "#2f5590",
+   "altoZocalo": 0.4,
+   "alto": 1.9,
+   "seto": {
+    "alto": 1,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     -4360.15,
+     5132.26
+    ],
+    [
+     -4313.47,
+     5158.32
+    ],
+    [
+     -4312.31,
+     5162.39
+    ],
+    [
+     -4309.71,
+     5163.84
+    ],
+    [
+     -4308.58,
+     5163.6
+    ],
+    [
+     -4309.55,
+     5164.28
+    ],
+    [
+     -4313.06,
+     5175.94
+    ],
+    [
+     -4323.99,
+     5226.6
+    ],
+    [
+     -4325.25,
+     5228.36
+    ],
+    [
+     -4328.9,
+     5228.05
+    ],
+    [
+     -4331.49,
+     5226.51
+    ],
+    [
+     -4390.12,
+     5184.78
+    ],
+    [
+     -4360.15,
+     5132.26
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4319.59,
+   "z": 5206.22,
+   "ancho": 7,
+   "tipo": "porton",
+   "relleno": "barrotes",
+   "color": "#1b1d1f",
+   "pilares": 0.42,
+   "nota": "vista en foto"
+  }
+ ]
+}

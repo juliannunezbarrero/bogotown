@@ -1,0 +1,82 @@
+{
+ "predio": "Conjunto de la Calle 24A con Carrera 59",
+ "fuente": "Lindero de OpenStreetMap (ODbL) 696176960; reja negra con columnas de ladrillo y seto en fotos de calle de la Calle 24A y La Esmeralda (mar-2025)",
+ "dentro": [
+  -3180,
+  5660
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1d2022",
+   "zocalo": "#b98063",
+   "altoZocalo": 0.35,
+   "columnas": {
+    "cada": 8,
+    "color": "#c98a68",
+    "ancho": 0.55,
+    "material": "brick"
+   },
+   "seto": {
+    "alto": 1.4,
+    "fondo": 1.1
+   },
+   "puntos": [
+    [
+     -3139.8,
+     5722.0
+    ],
+    [
+     -3135.0,
+     5724.9
+    ],
+    [
+     -3114.5,
+     5694.0
+    ],
+    [
+     -3096.1,
+     5662.6
+    ],
+    [
+     -3127.0,
+     5645.3
+    ],
+    [
+     -3143.1,
+     5635.9
+    ],
+    [
+     -3223.7,
+     5588.4
+    ],
+    [
+     -3246.0,
+     5625.9
+    ],
+    [
+     -3258.6,
+     5670.0
+    ],
+    [
+     -3236.8,
+     5711.0
+    ],
+    [
+     -3220.2,
+     5720.1
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Calle 24A",
+   "x": -3143.1,
+   "z": 5635.9,
+   "ancho": 6.5,
+   "tipo": "talanquera"
+  }
+ ]
+}

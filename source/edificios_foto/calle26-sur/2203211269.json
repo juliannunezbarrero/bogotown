@@ -1,0 +1,45 @@
+{
+"ancho": 13.0,
+"fondo": 16.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-9458.18,
+2780.7
+],
+"derecha": [
+-0.98673,
+-0.16237
+],
+"fondo": [
+-0.16237,
+0.98673
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 7.1,
+"y0": 6.95,
+"y1": 7.85,
+"p": 7.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 90\"><text x=\"6\" y=\"64\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"52\" fill=\"#25285c\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">TAESCOL</text><path d=\"M250 40 L262 36 L276 52 Q298 20 336 3 Q304 30 280 68 L272 68 Z\" fill=\"#c4283a\"/><text x=\"178\" y=\"84\" font-family=\"Arial\" font-weight=\"700\" font-style=\"italic\" font-size=\"15\" fill=\"#c4283a\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">TAESCOL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 11.05,
+"y0": 6.65,
+"y1": 7.25,
+"p": 0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 60\"><text x=\"8\" y=\"46\" font-family=\"Verdana, Arial\" font-weight=\"700\" font-size=\"44\" fill=\"#2b3038\" textLength=\"239\" lengthAdjust=\"spacingAndGlyphs\">OFICINAS</text></svg>"
+}
+]
+}

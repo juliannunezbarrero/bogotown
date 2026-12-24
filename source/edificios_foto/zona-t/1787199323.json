@@ -1,0 +1,69 @@
+{
+"ancho": 7.7,
+"fondo": 10.6,
+"pisos": 2,
+"marco": {
+"origen": [
+213.6,
+941.4
+],
+"derecha": [
+-0.01904,
+-0.99982
+],
+"fondo": [
+-0.99982,
+0.01904
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.3,
+"a1": 4.9,
+"y0": 7.8,
+"y1": 9.1,
+"p": 2.43,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\"><g fill=\"#f4f4f2\"><g font-family=\"Georgia, serif\" font-size=\"78\"><text x=\"4\" y=\"92\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">D</text><text x=\"82\" y=\"92\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">I</text><text x=\"254\" y=\"92\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">L</text><text x=\"304\" y=\"92\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">A</text></g><circle cx=\"72\" cy=\"65\" r=\"4.5\"/><circle cx=\"118\" cy=\"65\" r=\"4.5\"/><circle cx=\"246\" cy=\"65\" r=\"4.5\"/><circle cx=\"301\" cy=\"58\" r=\"4\"/><path d=\"M154 14H168L206 116H187L157 31L125 113H119Z\"/><path d=\"M108 112H137V116H108Z\"/><path d=\"M174 14H193L223 97L247 18H253L220 116H212Z\"/><path d=\"M234 14H262V18H234Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.14,
+"a1": 2.6,
+"y0": 2.9,
+"y1": 3.62,
+"p": -0.22,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 246 72\"><defs><linearGradient id=\"m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#edf1ec\"/><stop offset=\".4\" stop-color=\"#a9b8b0\"/><stop offset=\".6\" stop-color=\"#dce4de\"/><stop offset=\"1\" stop-color=\"#8b9b93\"/></linearGradient></defs><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\"><g fill=\"#8a3826\"><text x=\"2\" y=\"65\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">MENT</text></g><g fill=\"url(#m)\" stroke=\"#e8eee9\" stroke-width=\"1\"><text x=\"7\" y=\"62\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">MENT</text></g></g><ellipse cx=\"213\" cy=\"29\" rx=\"17\" ry=\"17\" fill=\"none\" stroke=\"#8a3826\" stroke-width=\"13\"/><ellipse cx=\"217\" cy=\"27\" rx=\"17\" ry=\"17\" fill=\"none\" stroke=\"#c6d1ca\" stroke-width=\"13\"/><path d=\"M190 53H238V66H190Z\" fill=\"#8a3826\"/><path d=\"M194 51H242V63H194Z\" fill=\"#d5ddd6\"/><path d=\"M22 24L38 50M78 12L98 28M118 30L136 50M160 10L180 24\" stroke=\"#6f8078\" stroke-width=\"1.5\" opacity=\".6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 6.5,
+"y0": 3.05,
+"y1": 3.4,
+"p": -0.14,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 35\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\"><text x=\"2\" y=\"30\" fill=\"#6b4a3c\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">VEDADO</text><text x=\"4\" y=\"28\" fill=\"#dcdfd8\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">VEDADO</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 5.2,
+"a1": 7.05,
+"y0": 1.8,
+"y1": 2.5,
+"p": 7.58,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 70\"><rect width=\"185\" height=\"70\" fill=\"#d8c52e\"/><rect x=\"2\" y=\"2\" width=\"181\" height=\"66\" fill=\"none\" stroke=\"#25241c\" stroke-width=\"1\"/><g fill=\"#25241c\"><path d=\"M52 7H58L65 15L58 23H52L59 15ZM64 7H70L77 15L70 23H64L71 15ZM76 7H82L89 15L82 23H76L83 15Z\"/><g font-family=\"Arial\" font-weight=\"700\"><text x=\"92\" y=\"14\" font-size=\"8\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PARKING</text><text x=\"92\" y=\"23\" font-size=\"9\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">COUNTRY</text></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"16\"><text x=\"10\" y=\"43\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">POR FAVOR PARQUEAR</text><text x=\"44\" y=\"61\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">EN REVERSA</text></g><path id=\"c\" d=\"M13 15L17 8H31L35 15V22H32V25H28V22H20V25H16V22H13Z\"/><path d=\"M150 15L154 8H168L172 15V22H169V25H165V22H157V25H153V22H150Z\"/></g><path d=\"M17 14L19 10H29L31 14ZM154 14L156 10H166L168 14Z\" fill=\"#d8c52e\"/></svg>"
+}
+]
+}

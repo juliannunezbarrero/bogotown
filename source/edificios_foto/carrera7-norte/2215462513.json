@@ -1,0 +1,94 @@
+{
+"ancho": 37.6,
+"fondo": 33.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-1941.84,
+-9773.92
+],
+"derecha": [
+-0.41474,
+-0.90994
+],
+"fondo": [
+-0.90994,
+0.41474
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.55,
+"a1": 9.75,
+"y0": 3.95,
+"y1": 6.05,
+"p": 1.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 210\"><rect width=\"220\" height=\"210\" fill=\"#d3202c\"/><path fill-rule=\"evenodd\" fill=\"#ffffff\" d=\"M28 38H92C142 38 170 68 170 110C170 154 140 182 92 182H28ZM68 74V146H90C114 146 128 132 128 110C128 88 114 74 90 74Z\"/><circle cx=\"162\" cy=\"62\" r=\"39\" fill=\"#d3202c\"/><circle cx=\"162\" cy=\"62\" r=\"32\" fill=\"#ffffff\"/><path d=\"M148 52L162 40H172V84H160V56L153 62Z\" fill=\"#d3202c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.2,
+"a1": 27.4,
+"y0": 3.75,
+"y1": 5.05,
+"p": 1.47,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 130\"><rect width=\"920\" height=\"130\" fill=\"#292a2d\"/><g fill=\"#e0452b\"><path d=\"M20 14L82 66L144 14V44L82 96L20 44Z\"/><path d=\"M20 56L44 76V116H20Z\"/><path d=\"M144 56L120 76V116H144Z\"/><path d=\"M54 85L82 108L110 85V101L82 124L54 101Z\"/></g><text x=\"190\" y=\"106\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"116\" fill=\"#e0452b\" stroke=\"#e0452b\" stroke-width=\"3\" textLength=\"715\" lengthAdjust=\"spacingAndGlyphs\">MIAMARKET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 31.0,
+"a1": 35.0,
+"y0": 4.0,
+"y1": 5.3,
+"p": 1.02,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 130\"><rect width=\"400\" height=\"130\" fill=\"#292a2d\"/><text x=\"10\" y=\"57\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"60\" fill=\"#e0452b\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><text x=\"12\" y=\"117\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"60\" fill=\"#f4f4f2\" textLength=\"376\" lengthAdjust=\"spacing\">PARRILLA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.73,
+"a1": 18.17,
+"y0": 2.68,
+"y1": 3.33,
+"p": 1.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 244 65\"><rect width=\"244\" height=\"65\" fill=\"#1c1d20\"/><text x=\"10\" y=\"50\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"50\" fill=\"#f4f4f2\" textLength=\"224\" lengthAdjust=\"spacingAndGlyphs\">LICORERA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.88,
+"a1": 24.27,
+"y0": 2.68,
+"y1": 3.33,
+"p": 1.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 239 65\"><rect width=\"239\" height=\"65\" fill=\"#1c1d20\"/><text x=\"10\" y=\"42\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"50\" fill=\"#f4f4f2\" textLength=\"219\" lengthAdjust=\"spacingAndGlyphs\">CARNES</text><text x=\"11\" y=\"59\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#f4f4f2\" textLength=\"217\" lengthAdjust=\"spacingAndGlyphs\">PORCIONADAS - AL VACÍO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.63,
+"a1": 28.67,
+"y0": 2.68,
+"y1": 3.33,
+"p": 1.54,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 65\"><rect width=\"304\" height=\"65\" fill=\"#1c1d20\"/><text x=\"10\" y=\"54\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"50\" fill=\"#f4f4f2\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">PANADERÍA</text></svg>"
+}
+]
+}

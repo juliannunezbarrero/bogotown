@@ -1,0 +1,23 @@
+{
+"predio":"Club de la Policía y Centro de Estudios Superiores (Avenida Boyacá con Calle 147)",
+"fuente":"Trazado: lindero de OpenStreetMap, vía 664528659 (ODbL). Boyacá: columnas de ladrillo con reja oscura sobre zócalo de ladrillo, fotos de calle de may-2026 (146b23 Cra. 72); al sur de la entrada, muro de ladrillo. Supuestos: el frente entre 4.7349 y 4.7362, tapado por buses, y los costados norte, occidental y sur, que no dan a la Boyacá.",
+"dentro":[-4620,-4800],
+"tramos":[
+ {"tipo":"reja-zocalo","alto":2,"color":"#1f2b25","zocalo":"#9a5a42","altoZocalo":0.5,"columnas":{"cada":4.5,"ancho":0.5,"material":"brick","color":"#b06a50"},"puntos":[[-4328.3,-4716.2],[-4326.5,-4731.7],[-4331.4,-4748.3],[-4332.5,-4753.7],[-4316.6,-4759.8],[-4306.8,-4767.9],[-4345.5,-4943.8],[-4362.9,-5018],[-4378.4,-5079.8]],"nombre":"Avenida Boyacá"},
+ {"tipo":"muro-ladrillo","alto":2.2,"puntos":[[-4297.5,-4570],[-4299.2,-4685.3],[-4299.7,-4713.2],[-4318.9,-4712.8],[-4328.3,-4716.2]],"nombre":"Boyacá, al sur de la entrada"},
+ {"tipo":"muro-ladrillo","alto":2.2,"retiro":1.2,"puntos":[[-4378.4,-5079.8],[-4410,-5075],[-4486.4,-5065.7],[-4548.5,-5058.4],[-4655.1,-5047.2]],"nombre":"norte, linda con vecinos"},
+ {"tipo":"muro-ladrillo","alto":2.2,"retiro":2.5,"puntos":[[-4655.1,-5047.2],[-4656.3,-5120.3],[-4720.9,-5122.2],[-4836.8,-5125.9],[-4966,-5105.3],[-4986.8,-5057.3]],"nombre":"Calle 147"},
+ {"tipo":"muro-ladrillo","alto":2.2,"puntos":[[-4986.4,-5054.6],[-4994.2,-5054.4]],"nombre":"Carrera 75"},
+ {"tipo":"muro-ladrillo","alto":2.2,"puntos":[[-5055.9,-5050.6],[-5053.1,-4973],[-5038.8,-4945.1],[-5030.2,-4857.1],[-5038.3,-4837],[-5037.6,-4823.6],[-5036.7,-4805.2],[-5023.1,-4777.6],[-5012.2,-4750.1],[-5012,-4749.5],[-5000.2,-4588.1],[-4996.6,-4537.6],[-4993,-4527.5],[-4983.1,-4514],[-4972.7,-4504.3]],"nombre":"occidente"},
+ {"tipo":"muro-ladrillo","alto":2.2,"puntos":[[-4972.7,-4504.3],[-4957.3,-4514],[-4957.2,-4474.8],[-4945.8,-4426.1],[-4863.7,-4427.2],[-4803.9,-4442.3],[-4699.1,-4468.7],[-4536.4,-4509.7],[-4456.5,-4529.9],[-4374.6,-4550.5],[-4297.5,-4570]],"nombre":"sur"},
+ {"tipo":"malla-eslabonada","alto":3,"color":"#5f7f6c","puntos":[[-4816.8,-4995.2],[-4786,-4996.7],[-4782.5,-4924.5],[-4815.7,-4922.9],[-4819.3,-4995.1]],"dentro":[-4800.9,-4959.8],"nombre":"canchas"},
+ {"tipo":"malla-eslabonada","alto":3,"color":"#5f7f6c","puntos":[[-4800.8,-5083.8],[-4767.1,-5094.8],[-4754.8,-5057.3],[-4790.9,-5045.5],[-4803.1,-5083.1]],"dentro":[-4779,-5070.2],"nombre":"canchas"},
+ {"tipo":"malla-eslabonada","alto":3,"color":"#5f7f6c","puntos":[[-4719.3,-4625.6],[-4682.4,-4635.6],[-4672.2,-4598.2],[-4711.5,-4587.5],[-4721.7,-4624.9]],"dentro":[-4696.9,-4611.6],"nombre":"canchas"}
+],
+"porterias":[
+ {"x":-4330.5,"z":-4749.6,"rumbo":-1.571,"ancho":9,"tipo":"talanquera","caseta":true,"nombre":"calzada norte de la entrada"},
+ {"x":-4327.8,"z":-4731.6,"rumbo":-1.571,"ancho":9,"tipo":"talanquera","nombre":"calzada sur de la entrada"},
+ {"x":-4990.3,"z":-5054.5,"rumbo":3.142,"ancho":6.4,"tipo":"porton","color":"#1f2b25","nombre":"Carrera 75, caballerizas"},
+ {"x":-4965,"z":-4509.1,"rumbo":0,"ancho":6.4,"tipo":"porton","color":"#1f2b25","nombre":"vía de servicio del sur"}
+]
+}

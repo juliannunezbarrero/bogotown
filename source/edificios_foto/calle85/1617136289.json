@@ -1,0 +1,33 @@
+{
+"ancho": 17.2,
+"fondo": 22.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-301.5,
+869.8
+],
+"derecha": [
+-0.99985,
+0.01744
+],
+"fondo": [
+0.01744,
+0.99985
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.25,
+"a1": 13.05,
+"y0": 2.73,
+"y1": 3.22,
+"p": 0.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 49\"><rect width=\"380\" height=\"49\" fill=\"#2c4a38\"/><rect x=\"0\" y=\"0\" width=\"380\" height=\"2\" fill=\"#1d3427\"/><rect x=\"0\" y=\"47\" width=\"380\" height=\"2\" fill=\"#1d3427\"/><ellipse cx=\"36\" cy=\"25\" rx=\"19\" ry=\"14\" fill=\"#dfe8d8\"/><path d=\"M24 28 Q26 17 37 17 Q48 18 49 28 Q36 33 24 28 Z\" fill=\"#2c4a38\"/><path d=\"M31 20 L34 27 M38 19 L41 27\" stroke=\"#dfe8d8\" stroke-width=\"2\" fill=\"none\"/><text x=\"80\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#dfe8d8\" textLength=\"265\" lengthAdjust=\"spacing\">PANFRIS</text></svg>"
+}
+]
+}

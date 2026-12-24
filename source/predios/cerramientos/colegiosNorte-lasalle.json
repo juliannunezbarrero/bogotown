@@ -1,0 +1,100 @@
+{
+ "predio": "Instituto San Bernardo de La Salle",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calles 1B y 2: fotos de calle de sep-2024.",
+ "dentro": [
+  1037.7,
+  10064.4
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     1099.4,
+     9998.0
+    ],
+    [
+     1078.8,
+     9997.7
+    ],
+    [
+     1061.0,
+     9995.2
+    ],
+    [
+     1058.5,
+     9997.9
+    ],
+    [
+     1050.0,
+     9997.0
+    ],
+    [
+     1042.2,
+     9996.2
+    ],
+    [
+     1039.2,
+     9991.0
+    ],
+    [
+     1001.8,
+     9987.4
+    ]
+   ],
+   "nombre": "Calle 2",
+   "color": "#b8562f",
+   "alto": 2.5,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.36,
+    "color": "#27457f",
+    "material": "cement"
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     997.5,
+     10039.7
+    ],
+    [
+     1000.7,
+     10049.5
+    ],
+    [
+     998.0,
+     10053.7
+    ],
+    [
+     997.9,
+     10071.3
+    ],
+    [
+     995.2,
+     10104.3
+    ],
+    [
+     996.3,
+     10112.6
+    ]
+   ],
+   "nombre": "linderos vecinos",
+   "color": "#a9583f",
+   "alto": 2.8,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": 1069.4,
+   "z": 9996.4,
+   "ancho": 5,
+   "color": "#27457f",
+   "hojas": "batientes",
+   "relleno": "lamina"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "predio": "Universidad Distrital, Facultad Tecnológica",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 68 Sur: fotos de calle de may-2025; Carrera 51, feb-2025.",
+ "dentro": [
+  -5439.0,
+  14963.9
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -5613.2,
+     14997.4
+    ],
+    [
+     -5614.2,
+     14986.4
+    ],
+    [
+     -5565.4,
+     14946.9
+    ],
+    [
+     -5547.0,
+     14935.5
+    ]
+   ],
+   "nombre": "Carrera 51, occidente",
+   "retiro": 0.5,
+   "color": "#8f9090",
+   "alto": 2.6,
+   "ligero": true
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -5537.7,
+     14930.2
+    ],
+    [
+     -5504.3,
+     14918.8
+    ],
+    [
+     -5470.8,
+     14911.2
+    ],
+    [
+     -5434.8,
+     14909.7
+    ],
+    [
+     -5405.5,
+     14908.7
+    ]
+   ],
+   "nombre": "Carrera 51 y Calle 68 Sur",
+   "retiro": 0.5,
+   "color": "#3a3d40",
+   "alto": 2.4,
+   "altoZocalo": 0.4,
+   "zocalo": "#8f9090",
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -5612.7,
+     15004.4
+    ],
+    [
+     -5600.7,
+     15001.9
+    ],
+    [
+     -5524.6,
+     15010.3
+    ]
+   ],
+   "nombre": "costado occidental",
+   "retiro": 0.5,
+   "color": "#5f7f6c",
+   "ligero": true
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -5524.6,
+     15010.3
+    ],
+    [
+     -5489.1,
+     15033.1
+    ],
+    [
+     -5438.8,
+     15066.3
+    ],
+    [
+     -5382.8,
+     15055.7
+    ]
+   ],
+   "nombre": "Calle 68D Sur",
+   "retiro": 2.6,
+   "color": "#a9583f",
+   "alto": 2.4,
+   "ligero": true
+  }
+ ],
+ "porterias": []
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 30.4,
+"fondo": 31.8,
+"pisos": 7,
+"marco": {
+"origen": [
+-28.1,
+-309.59
+],
+"derecha": [
+-0.99999,
+-0.00323
+],
+"fondo": [
+-0.00323,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.25,
+"a1": 22.85,
+"y0": 0.74,
+"y1": 1.46,
+"p": 0.68,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 72\"><rect width=\"160\" height=\"72\" fill=\"#b9b1a0\"/><rect x=\"1\" y=\"1\" width=\"158\" height=\"70\" fill=\"none\" stroke=\"#8f8778\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#2a2522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 11H35Q39 11 39 15V25M39 17H32Q26 17 26 21T32 25H39\"/><path d=\"M45 11H57L45 25Q59 23 57 28Q55 31 49 30\"/><path d=\"M64 11H72Q76 11 76 15V25M76 17H69Q63 17 63 21T69 25H76\"/><path d=\"M83 6V25M83 15Q85 11 90 11Q96 11 96 16V21Q96 25 92 27\"/><path d=\"M103 11H111Q115 11 115 15V25M115 17H108Q102 17 102 21T108 25H115\"/><path d=\"M121 25V11H128Q133 11 133 14.500T128 18H124L133 25\"/><path d=\"M139 11H146Q150 11 150 15V25M150 17H144Q138 17 138 21T144 25H150\"/><path d=\"M60 34Q47 32 47 41T60 48\"/><path d=\"M67 28V48M67 38Q69 34 74 34Q80 34 80 39V44Q80 48 76 50\"/><path d=\"M87 34V48\"/><path d=\"M106 34Q94 32 94 41T106 48\"/><ellipse cx=\"119\" cy=\"41\" rx=\"7\" ry=\"7\"/><path d=\"M119 31L123 28\"/></g><text x=\"80\" y=\"65\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-size=\"13\" fill=\"#2a2522\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">Calle 94 Nº 16-29/43</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.55,
+"a1": 12.75,
+"y0": 1.88,
+"y1": 2.4,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 52\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#1c1816\"><text x=\"8\" y=\"22\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CLL 94</text><text x=\"4\" y=\"48\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Nº 16-29</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.65,
+"a1": 12.65,
+"y0": 2.45,
+"y1": 3.45,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M50 3L64 17H83V36L97 50L83 64V83H64L50 97L36 83H17V64L3 50L17 36V17H36Z\" fill=\"#b39a72\" stroke=\"#7d6848\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M50 13L61 24H76V39L87 50L76 61V76H61L50 87L39 76H24V61L13 50L24 39V24H39Z\" fill=\"#c2aa82\" stroke=\"#9a8460\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>"
+}
+]
+}

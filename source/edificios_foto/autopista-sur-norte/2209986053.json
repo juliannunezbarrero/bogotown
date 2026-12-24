@@ -1,0 +1,62 @@
+{
+"ancho": 6.8,
+"fondo": 7.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-5133.81,
+-13983.05
+],
+"derecha": [
+0.39722,
+0.91772
+],
+"fondo": [
+0.91772,
+-0.39722
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.28,
+"a1": 1.42,
+"y0": 2.2,
+"y1": 2.76,
+"p": -0.15,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 56\"><rect width=\"114\" height=\"56\" fill=\"#3b4c51\"/><g fill=\"#e8ecea\" font-family=\"Arial, sans-serif\" text-anchor=\"middle\"><text x=\"57\" y=\"15\" font-size=\"13\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\">Sede</text><text x=\"57\" y=\"31\" font-size=\"13\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Social y Deportiva</text><text x=\"57\" y=\"49\" font-size=\"16\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">El Alcázar</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.12,
+"a1": 1.62,
+"y0": 1.57,
+"y1": 2.18,
+"p": -0.2,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 61\"><rect width=\"150\" height=\"61\" fill=\"#164a3b\"/><g fill=\"#ffffff\"><text x=\"75\" y=\"14\" font-family=\"Arial, sans-serif\" font-size=\"10\" text-anchor=\"middle\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Universidad</text><text x=\"8\" y=\"39\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"27\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Externado</text><text x=\"142\" y=\"53\" font-family=\"Arial, sans-serif\" font-size=\"10\" text-anchor=\"end\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">de Colombia</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 1.3,
+"y0": 0.82,
+"y1": 1.48,
+"p": -0.15,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 66\"><rect width=\"90\" height=\"66\" fill=\"#3b4c51\"/><circle cx=\"45\" cy=\"20\" r=\"16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\"/><path d=\"M35 20H54M47 12.5L54.5 20L47 27.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\"/><text x=\"45\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"18\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Acceso</text></svg>"
+}
+]
+}

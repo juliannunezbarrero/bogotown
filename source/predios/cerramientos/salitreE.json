@@ -1,0 +1,21 @@
+{
+"predio":"Conjuntos al sur de La Esperanza, entre la 69D y la 68D",
+"fuente":"Lotes 006319003001, 007001 a 007005, 009005, 005002 y 008001 de Catastro. Fotos de calle de dic-2024 a ago-2025.",
+"tramos":[
+ {"tipo": "reja-zocalo", "alto": 2.5, "color": "#1b1d1f", "zocalo": "#c07a58", "altoZocalo": 0.35, "seto": {"alto": 2, "fondo": 0.8}, "columnas": {"cada": 2.5, "color": "#c07a58", "ancho": 0.45, "material": "solid"}, "retiro": 1.7, "cerrado": true, "dentro": [-5058, 5055], "puntos": [[-5018.2, 5040.8], [-5052.1, 5100.1], [-5094.2, 5076.1], [-5082.6, 5023.5], [-5078.6, 5018.4], [-5073.3, 5014.8], [-5067.1, 5012.9]], "nombre": "torres grises"},
+ {"tipo": "reja-zocalo", "alto": 2.3, "color": "#d5d8d8", "zocalo": "#8f8f88", "altoZocalo": 0.45, "retiro": 0.4, "dentro": [-4985, 5095], "puntos": [[-5037.8, 5108.2], [-5021.3, 5079.3], [-5004, 5048.9]], "nombre": "Almadía, paso peatonal del occidente"},
+ {"tipo": "reja-zocalo", "alto": 2.3, "color": "#d5d8d8", "zocalo": "#8f8f88", "altoZocalo": 0.45, "retiro": 0.4, "dentro": [-4985, 5095], "puntos": [[-4939, 5086], [-4953.8, 5111.9], [-4972.2, 5144]], "nombre": "Almadía, paso con Alboraia"},
+ {"tipo": "reja-zocalo", "alto": 2.3, "color": "#d5d8d8", "zocalo": "#8f8f88", "altoZocalo": 0.45, "retiro": 0.4, "dentro": [-4915, 5139], "puntos": [[-4933.7, 5089], [-4967, 5147.4]], "nombre": "Alboraia, paso con Almadía"},
+ {"tipo": "reja-zocalo", "alto": 2.3, "color": "#d5d8d8", "zocalo": "#c07a58", "altoZocalo": 0.6, "retiro": 2.3, "dentro": [-4915, 5139], "puntos": [[-4868.8, 5126.1], [-4902.6, 5185.4]], "nombre": "Alboraia, prado de la 69B"},
+ {"tipo": "reja-zocalo", "alto": 1.5, "color": "#b9bdbd", "zocalo": "#c07a58", "altoZocalo": 0.4, "retiro": 0.5, "dentro": [-4812, 5206], "puntos": [[-4837.1, 5143.9], [-4871.1, 5203.4], [-4836.7, 5223.1], [-4800.9, 5243.5], [-4766.9, 5184]], "nombre": "torres de la 69A"},
+ {"tipo": "reja-zocalo", "alto": 2, "color": "#17191b", "zocalo": "#c07a58", "altoZocalo": 0.45, "retiro": 0.6, "dentro": [-4740, 5247], "puntos": [[-4761.6, 5187], [-4795.6, 5246.5], [-4755.6, 5269.4], [-4741.4, 5277.5], [-4714, 5260]], "nombre": "Lucerna"}
+],
+"porterias":[
+ {"x": -5046.6, "z": 5090.5, "ancho": 6, "tipo": "porton", "color": "#1b1d1f", "abierta": true, "caseta": true, "colorPilar": "#c07a58", "colorCaseta": "#8d9191", "nombre": "torres grises, Calle 23C # 69D-24"},
+ {"x": -4964.5, "z": 5130.5, "ancho": 2.2, "tipo": "porton", "hojas": "batientes", "color": "#d5d8d8", "abierta": true, "nombre": "Almadía, salida al paso"},
+ {"x": -4857.5, "z": 5179.6, "ancho": 3.2, "tipo": "porton", "hojas": "batientes", "color": "#b9bdbd", "abierta": true, "colorPilar": "#c07a58", "nombre": "torres de la 69A, Carrera 69B # 23C-36"},
+ {"x": -4853, "z": 5171.8, "ancho": 5.6, "tipo": "talanquera", "nombre": "carros, Carrera 69B"},
+ {"x": -4786.5, "z": 5251.7, "ancho": 6, "tipo": "talanquera", "abierta": false, "nombre": "rampa de Lucerna"},
+ {"x": -4755.6, "z": 5269.4, "ancho": 2.4, "tipo": "porton", "hojas": "batientes", "color": "#17191b", "abierta": true, "colorPilar": "#c07a58", "nombre": "Lucerna, Calle 23C # 69-16"}
+]
+}

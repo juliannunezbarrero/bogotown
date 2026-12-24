@@ -1,0 +1,45 @@
+{
+"ancho": 22.0,
+"fondo": 41.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-172.5,
+-5158.7
+],
+"derecha": [
+-0.04896,
+-0.9988
+],
+"fondo": [
+-0.9988,
+0.04896
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 3.3,
+"y0": 3.4,
+"y1": 3.8,
+"p": 0.23,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#eee6c4\"/><text x=\"12\" y=\"15\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#c8372b\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><text x=\"3\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#26231c\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">CERCA</text><text x=\"39\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#26231c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICA</text><path d=\"M35 18L30 27L34 27L31 32L36 31L38 36L39 30L43 29L37 26L39 21L35 23Z\" fill=\"#26231c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 2.15,
+"y0": 1.35,
+"y1": 1.52,
+"p": 0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 17\"><rect width=\"50\" height=\"17\" fill=\"#4f7f72\"/><rect x=\"1\" y=\"1\" width=\"48\" height=\"15\" fill=\"none\" stroke=\"#dfe9e2\" stroke-width=\"0.7\"/><text x=\"4\" y=\"13.2\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#ffffff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">147-55</text></svg>"
+}
+]
+}

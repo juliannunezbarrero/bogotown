@@ -1,0 +1,61 @@
+{
+"ancho": 19.5,
+"fondo": 32.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-25.9,
+-4998.2
+],
+"derecha": [
+0.09642,
+0.99534
+],
+"fondo": [
+0.99534,
+-0.09642
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 11.6,
+"y0": 6.0,
+"y1": 7.1,
+"p": -0.67,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 110\"><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#23357f\"/><stop offset=\"0.6\" stop-color=\"#1d2446\"/><stop offset=\"1\" stop-color=\"#1b1e30\"/></linearGradient></defs><rect width=\"540\" height=\"110\" fill=\"#1d2446\"/><rect width=\"371\" height=\"110\" fill=\"url(#g)\"/><rect x=\"373\" width=\"167\" height=\"110\" fill=\"#25346e\"/><g transform=\"translate(8 18) scale(0.74)\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" fill=\"#1d2c6b\" stroke=\"#d5d8df\" stroke-width=\"3\"/><path d=\"M52 48C30 32 32 10 46 10C59 10 58 30 52 48Z\" fill=\"#d5d8df\"/><path d=\"M55 48C60 26 72 11 84 16C97 24 84 42 55 48Z\" fill=\"#d5d8df\"/><path d=\"M49 50C34 26 10 34 11 51C13 68 34 66 49 50Z\" fill=\"none\" stroke=\"#d5d8df\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M53 54C76 60 78 87 57 88C35 88 37 66 53 54Z\" fill=\"none\" stroke=\"#d5d8df\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><text x=\"91\" y=\"90\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"72\" fill=\"#d5d8df\" textLength=\"271\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text><text x=\"385\" y=\"61\" font-family=\"Verdana, Arial\" font-size=\"36\" fill=\"#e0333c\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">24 horas</text><text x=\"456\" y=\"91\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#ffffff\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Súper tienda</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.65,
+"a1": 14.42,
+"y0": 6.0,
+"y1": 7.1,
+"p": 0.23,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 577 110\"><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#23357f\"/><stop offset=\"0.6\" stop-color=\"#1d2446\"/><stop offset=\"1\" stop-color=\"#1b1e30\"/></linearGradient></defs><rect width=\"577\" height=\"110\" fill=\"#1d2446\"/><rect width=\"411\" height=\"110\" fill=\"url(#g)\"/><rect x=\"413\" width=\"164\" height=\"110\" fill=\"#25346e\"/><g transform=\"translate(8 15) scale(0.8)\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" fill=\"#1d2c6b\" stroke=\"#e2e4ea\" stroke-width=\"3\"/><path d=\"M52 48C30 32 32 10 46 10C59 10 58 30 52 48Z\" fill=\"#e2e4ea\"/><path d=\"M55 48C60 26 72 11 84 16C97 24 84 42 55 48Z\" fill=\"#e2e4ea\"/><path d=\"M49 50C34 26 10 34 11 51C13 68 34 66 49 50Z\" fill=\"none\" stroke=\"#e2e4ea\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M53 54C76 60 78 87 57 88C35 88 37 66 53 54Z\" fill=\"none\" stroke=\"#e2e4ea\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><text x=\"98\" y=\"92\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"76\" fill=\"#e2e4ea\" textLength=\"303\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text><text x=\"424\" y=\"61\" font-family=\"Verdana, Arial\" font-size=\"36\" fill=\"#e0333c\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">24 horas</text><text x=\"494\" y=\"91\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#ffffff\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Súper tienda</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.1,
+"a1": 5.9,
+"y0": 3.12,
+"y1": 3.78,
+"p": 13.74,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 66\"><rect width=\"380\" height=\"66\" fill=\"#1d2446\"/><g transform=\"translate(8 8) scale(0.5)\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" fill=\"#1d2c6b\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M52 48C30 32 32 10 46 10C59 10 58 30 52 48Z\" fill=\"#ffffff\"/><path d=\"M55 48C60 26 72 11 84 16C97 24 84 42 55 48Z\" fill=\"#ffffff\"/><path d=\"M49 50C34 26 10 34 11 51C13 68 34 66 49 50Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M53 54C76 60 78 87 57 88C35 88 37 66 53 54Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\" stroke-linejoin=\"round\"/></g><text x=\"66\" y=\"54\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"48\" fill=\"#ffffff\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">FARMATODO</text></svg>"
+}
+]
+}

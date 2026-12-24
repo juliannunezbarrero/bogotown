@@ -1,0 +1,144 @@
+{
+"ancho": 10.2,
+"fondo": 14.5,
+"pisos": 2,
+"marco": {
+"origen": [
+257.6,
+1300.2
+],
+"derecha": [
+-0.09757,
+0.99523
+],
+"fondo": [
+0.99523,
+0.09757
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.44,
+"a1": 0.78,
+"y0": 3.77,
+"y1": 4.11,
+"p": -0.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 34 34\"><circle cx=\"17\" cy=\"17\" r=\"17\" fill=\"#1b1b1e\"/><circle cx=\"17\" cy=\"17\" r=\"15.6\" fill=\"none\" stroke=\"#e8e2d6\" stroke-width=\"0.8\"/><g stroke=\"#d9a35a\" stroke-width=\"4.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M7 15 Q13 13 19 6\"/><path d=\"M7.500 22 Q17 19 26 9.500\"/><path d=\"M14 27 Q22 23 27.500 16.500\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.85,
+"a1": 3.7,
+"y0": 3.34,
+"y1": 3.95,
+"p": -0.24,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 61\"><rect width=\"185\" height=\"61\" fill=\"#868b8b\"/><path d=\"M4 0V61M14 0V61M24 0V61M34 0V61M44 0V61M54 0V61M64 0V61M74 0V61M84 0V61M94 0V61M104 0V61M114 0V61M124 0V61M134 0V61M144 0V61M154 0V61M164 0V61M174 0V61M184 0V61\" stroke=\"#747979\" stroke-width=\"2.500\"/><g fill=\"#1a1a1a\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"44\"><text x=\"9\" y=\"40\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"61\" y=\"40\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"81\" y=\"40\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"101\" y=\"40\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">A</text><circle cx=\"46\" cy=\"24.500\" r=\"15.500\"/><circle cx=\"149\" cy=\"24.500\" r=\"15.500\"/><path d=\"M168 8H176L172 20H167Z\"/></g><g stroke=\"#d9a35a\" stroke-width=\"4.200\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M36 23Q42 21 48 14M37 30Q46 27 55 17M43 34.500Q51 31 56 25\"/><path d=\"M139 23Q145 21 151 14M140 30Q149 27 158 17M146 34.500Q154 31 159 25\"/></g><text x=\"92.500\" y=\"55\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" fill=\"#1a1a1a\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Café &amp; Pan</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 4.45,
+"y0": 6.1,
+"y1": 7.1,
+"p": -0.21,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 100\"><rect width=\"310\" height=\"100\" fill=\"#141416\"/><text x=\"10\" y=\"60\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"74\" fill=\"#f2f2f2\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Gaitano</text><path d=\"M108 27Q140 20 178 21Q144 25 108 30Z\" fill=\"#f2f2f2\"/><path d=\"M250 43Q272 34 298 35Q274 39 252 47Z\" fill=\"#f2f2f2\"/><text x=\"90\" y=\"87\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"23\" fill=\"#d9b98a\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Prendas Y Textiles</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 9.15,
+"y0": 3.62,
+"y1": 4.14,
+"p": -0.01,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 52\"><text x=\"4\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#18181a\" stroke=\"#18181a\" stroke-width=\"0.8\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Crumbs</text><g fill=\"none\" stroke=\"#18181a\" stroke-width=\"1.500\" stroke-linecap=\"round\"><path d=\"M94 17L101 11\" stroke-width=\"2.600\"/><path d=\"M101 11Q101 3 111 2Q112 11 101 11ZM101 11Q105 5 111 2\"/></g><text x=\"47\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#18181a\" textLength=\"36\">BAKERY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 6.8,
+"y0": 3.15,
+"y1": 3.36,
+"p": -0.07,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 21\"><rect width=\"70\" height=\"21\" fill=\"#1b1b1e\"/><text x=\"5\" y=\"15\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"17\" fill=\"#c9a878\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Gaitano</text><path d=\"M26 6.500Q33 5 41 5.200M58 11Q62 9 67 9\" stroke=\"#c9a878\" stroke-width=\"0.800\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.3,
+"a1": 9.1,
+"y0": 3.0,
+"y1": 3.2,
+"p": -1.09,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 20\"><rect width=\"80\" height=\"20\" fill=\"#626268\"/><text x=\"8\" y=\"16\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#f0f0f0\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Crumbs</text><path d=\"M61 6L65 4Q66 1 71 1Q70 5 65 4\" fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"0.900\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.55,
+"a1": 10.09,
+"y0": 3.78,
+"y1": 4.32,
+"p": -0.35,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 54\"><circle cx=\"27\" cy=\"27\" r=\"27\" fill=\"#a9a7a2\"/><circle cx=\"27\" cy=\"27\" r=\"25.500\" fill=\"#dedbd4\"/><text x=\"5\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#18181a\" stroke=\"#18181a\" stroke-width=\"0.300\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">Crumbs</text><path d=\"M41 23L44 20Q44 16 49 16Q49 20 44 20\" fill=\"none\" stroke=\"#18181a\" stroke-width=\"0.900\"/><text x=\"20\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4\" fill=\"#18181a\" textLength=\"15\">BAKERY</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.1,
+"a1": 5.0,
+"y0": 3.42,
+"y1": 3.84,
+"p": 0.1,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 42\"><rect width=\"190\" height=\"42\" fill=\"#868b8b\"/><path d=\"M5 0V42M15 0V42M25 0V42M35 0V42M45 0V42M55 0V42M65 0V42M75 0V42M85 0V42M95 0V42M105 0V42M115 0V42M125 0V42M135 0V42M145 0V42M155 0V42M165 0V42M175 0V42M185 0V42\" stroke=\"#747979\" stroke-width=\"2.500\"/><g transform=\"translate(2.500 -3.500)\"><g fill=\"#1a1a1a\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"44\"><text x=\"9\" y=\"40\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"61\" y=\"40\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">S</text><text x=\"81\" y=\"40\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">T</text><text x=\"101\" y=\"40\" textLength=\"32\" lengthAdjust=\"spacingAndGlyphs\">A</text><circle cx=\"46\" cy=\"24.500\" r=\"15.500\"/><circle cx=\"149\" cy=\"24.500\" r=\"15.500\"/><path d=\"M168 8H176L172 20H167Z\"/></g><g stroke=\"#d9a35a\" stroke-width=\"4.200\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M36 23Q42 21 48 14M37 30Q46 27 55 17M43 34.500Q51 31 56 25\"/><path d=\"M139 23Q145 21 151 14M140 30Q149 27 158 17M146 34.500Q154 31 159 25\"/></g></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.35,
+"a1": 7.25,
+"y0": 6.12,
+"y1": 7.05,
+"p": 0.19,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 93\"><rect width=\"290\" height=\"93\" fill=\"#141416\"/><g transform=\"scale(0.935 0.93)\"><text x=\"10\" y=\"60\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"74\" fill=\"#f2f2f2\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">Gaitano</text><path d=\"M108 27Q140 20 178 21Q144 25 108 30Z\" fill=\"#f2f2f2\"/><path d=\"M250 43Q272 34 298 35Q274 39 252 47Z\" fill=\"#f2f2f2\"/><text x=\"90\" y=\"87\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"23\" fill=\"#d9b98a\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Prendas Y Textiles</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 9.2,
+"a1": 11.4,
+"y0": 3.1,
+"y1": 3.3,
+"p": 0.01,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 20\"><rect width=\"220\" height=\"20\" fill=\"#6f5a52\"/><g fill=\"#f0ece6\"><text x=\"6\" y=\"15\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"19\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\">Lago</text><rect x=\"42\" y=\"2\" width=\"1.500\" height=\"16\"/><text x=\"48\" y=\"15.500\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">PARRILLA</text><rect x=\"137\" y=\"2\" width=\"1.500\" height=\"16\"/><text x=\"146\" y=\"13\" font-family=\"Arial\" font-size=\"7\" textLength=\"68\">RESTAURANTE</text></g></svg>"
+}
+]
+}

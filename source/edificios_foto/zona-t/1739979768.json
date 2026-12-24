@@ -1,0 +1,58 @@
+{
+"ancho": 16.8,
+"fondo": 30.3,
+"pisos": 7,
+"marco": {
+"origen": [
+648.63,
+1160.17
+],
+"derecha": [
+-0.99701,
+-0.07729
+],
+"fondo": [
+-0.07729,
+0.99701
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 9.5,
+"y0": 2.94,
+"y1": 3.43,
+"p": -0.02,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 49\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\"><g fill=\"#6f3f2d\"><text x=\"13\" y=\"21\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"4\" y=\"46.5\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">PACANDE</text></g><g fill=\"#1d1817\"><text x=\"12\" y=\"20\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"3\" y=\"45.5\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">PACANDE</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.3,
+"a1": 13.15,
+"y0": 3.02,
+"y1": 3.26,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 24\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\"><text x=\"3\" y=\"21\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6f3f2d\">10-21</text><text x=\"2\" y=\"20\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1817\">10-21</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 12.55,
+"y0": 7.24,
+"y1": 7.81,
+"p": 0.46,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 57\"><rect width=\"85\" height=\"57\" fill=\"#e9e6df\"/><rect x=\"0.5\" y=\"0.5\" width=\"84\" height=\"56\" fill=\"none\" stroke=\"#bdb8ae\" stroke-width=\"1\"/><text x=\"5\" y=\"19\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b5382c\">ARRIENDO</text><text x=\"3\" y=\"37\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" textLength=\"79\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24211f\">3168747959</text><path d=\"M23 48q3-5 6 0t6 0M39 49l4-6 4 6M51 48q3-5 6 0t6 0\" fill=\"none\" stroke=\"#77706a\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M41 43l2-2 2 2z\" fill=\"#b5382c\"/></svg>"
+}
+]
+}

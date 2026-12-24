@@ -1,0 +1,108 @@
+{
+ "predio": "Uniminuto, sede Perdomo",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 72: fotos de calle de feb-2025.",
+ "dentro": [
+  -7141.1,
+  14112.0
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -7105.1,
+     14002.5
+    ],
+    [
+     -7086.6,
+     14039.8
+    ],
+    [
+     -7059.8,
+     14092.9
+    ]
+   ],
+   "nombre": "Carrera 72",
+   "retiro": 0.4,
+   "color": "#8d9296",
+   "alto": 2.5,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7105.1,
+     14002.5
+    ],
+    [
+     -7178.7,
+     14039.6
+    ],
+    [
+     -7142.9,
+     14111.1
+    ]
+   ],
+   "nombre": "costado norte",
+   "retiro": 0.4,
+   "color": "#cbc5b8",
+   "alto": 2.8,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7059.8,
+     14092.9
+    ],
+    [
+     -7167.4,
+     14145.7
+    ],
+    [
+     -7141.4,
+     14199.0
+    ]
+   ],
+   "nombre": "costado sur",
+   "retiro": 0.4,
+   "color": "#cbc5b8",
+   "alto": 2.8,
+   "ligero": true
+  },
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -7141.4,
+     14199.0
+    ],
+    [
+     -7181.4,
+     14219.1
+    ],
+    [
+     -7216.0,
+     14146.3
+    ]
+   ],
+   "nombre": "Carrera 73",
+   "retiro": 1.8,
+   "color": "#cbc5b8",
+   "alto": 2.8,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -7064.3,
+   "z": 14083.7,
+   "ancho": 6,
+   "color": "#8d9296",
+   "relleno": "malla",
+   "pilares": false
+  }
+ ]
+}

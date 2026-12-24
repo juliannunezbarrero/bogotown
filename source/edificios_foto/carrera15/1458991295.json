@@ -1,0 +1,56 @@
+{
+"ancho": 13.2,
+"fondo": 32.5,
+"pisos": 1,
+"marco": {
+"origen": [
+115.0,
+-613.1
+],
+"derecha": [
+-0.00923,
+0.99996
+],
+"fondo": [
+0.99996,
+0.00923
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 3.5,
+"y0": 4.35,
+"y1": 5.15,
+"p": -0.02,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 80\"><text x=\"25\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#ffffff\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\"><text x=\"4\" y=\"60\" fill=\"#5f625e\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text><text x=\"2\" y=\"58\" fill=\"#ffffff\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">CruzVerde</text></g><circle cx=\"248\" cy=\"54\" r=\"3\" fill=\"#ffffff\"/><rect x=\"8\" y=\"67\" width=\"240\" height=\"12\" fill=\"#a87a1c\"/><rect x=\"8\" y=\"66\" width=\"240\" height=\"10\" fill=\"#f0ae2b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.68,
+"a1": 4.63,
+"y0": 4.35,
+"y1": 5.3,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 95\"><path d=\"M32 2H63V32H93V63H63V93H32V63H2V32H32Z\" fill=\"#0b4f2c\"/><path d=\"M34 4H61V34H91V61H61V91H34V61H4V34H34Z\" fill=\"#15803f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.85,
+"a1": 12.5,
+"y0": 4.14,
+"y1": 4.76,
+"p": -0.13,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 62\"><rect width=\"265\" height=\"62\" fill=\"#2b2d31\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 45V27Q36 16 46 16Q56 16 56 27V45M36 34H56\"/><path d=\"M63 45V26H71Q80 26 80 34Q80 42 71 42H67\"/><ellipse cx=\"89\" cy=\"35\" rx=\"8\" ry=\"8.5\"/><path d=\"M103 15V39Q103 44 109 44\"/><ellipse cx=\"119\" cy=\"35\" rx=\"8\" ry=\"8.5\"/><path d=\"M132 15L130 21\"/><path d=\"M148 27Q137 24 137 30Q137 34 143 35Q149 36 149 40Q149 46 136 43\"/><path d=\"M168 45V23Q168 16 175 16Q182 16 182 23V34M182 23Q182 16 189 16Q196 16 196 23V45\"/><path d=\"M204 35H219Q219 26 211 26Q203 26 203 35Q203 44 212 44H217\"/><path d=\"M226 45V33Q226 26 233 26Q240 26 240 33V45\"/></g><circle cx=\"248\" cy=\"18\" r=\"2.6\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"1\"/></svg>"
+}
+]
+}

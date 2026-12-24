@@ -1,0 +1,175 @@
+{
+ "predio": "Colegio Colombo Hebreo",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 153 y Carrera 50: fotos de calle de ene-2025.",
+ "dentro": [
+  -3119.9,
+  -5963.0
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3241.3,
+     -5978.6
+    ],
+    [
+     -3164.5,
+     -5997.1
+    ]
+   ],
+   "nombre": "Calle 153, occidente",
+   "color": "#4c5450",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3164.5,
+     -5997.1
+    ],
+    [
+     -3156.8,
+     -5998.9
+    ],
+    [
+     -3123.7,
+     -6006.9
+    ]
+   ],
+   "nombre": "Calle 153",
+   "color": "#4c5450",
+   "seto": {
+    "alto": 2.6,
+    "fondo": 1
+   }
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -3123.7,
+     -6006.9
+    ],
+    [
+     -3105.4,
+     -6011.3
+    ]
+   ],
+   "nombre": "Calle 153, portería",
+   "color": "#a9583f",
+   "alto": 0.9
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3105.4,
+     -6011.3
+    ],
+    [
+     -3079.3,
+     -6017.8
+    ],
+    [
+     -3035.5,
+     -6028.9
+    ]
+   ],
+   "nombre": "Calle 153, oriente",
+   "color": "#4c5450",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3035.5,
+     -6028.9
+    ],
+    [
+     -3019.3,
+     -5976.1
+    ],
+    [
+     -2985.5,
+     -5864.9
+    ]
+   ],
+   "nombre": "Carrera 50",
+   "color": "#2f5563",
+   "colorPoste": "#2f5563",
+   "alto": 2.8,
+   "zocalo": "#cfc9ba",
+   "altoZocalo": 0.7
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2985.5,
+     -5864.9
+    ],
+    [
+     -3173.9,
+     -5820.0
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#8f9694",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3173.9,
+     -5820.0
+    ],
+    [
+     -3190.4,
+     -5855.7
+    ],
+    [
+     -3224.8,
+     -5939.3
+    ],
+    [
+     -3241.3,
+     -5978.6
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3120.5,
+   "z": -6007.7,
+   "ancho": 6,
+   "color": "#8d877b",
+   "relleno": "lamina",
+   "pilares": false,
+   "alto": 2.6
+  },
+  {
+   "x": -3108.8,
+   "z": -6010.5,
+   "ancho": 6,
+   "color": "#8d877b",
+   "relleno": "lamina",
+   "pilares": false,
+   "alto": 2.6
+  },
+  {
+   "x": -3024.8,
+   "z": -5993.6,
+   "ancho": 7,
+   "color": "#77746c",
+   "colorPilar": "#cfc9ba"
+  }
+ ]
+}

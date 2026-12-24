@@ -1,0 +1,82 @@
+{
+"ancho": 22.4,
+"fondo": 36.4,
+"pisos": 8,
+"marco": {
+"origen": [
+-869.09,
+-2208.23
+],
+"derecha": [
+-0.95157,
+0.30743
+],
+"fondo": [
+0.30743,
+0.95157
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.2,
+"a1": 18.2,
+"y0": 27.05,
+"y1": 27.9,
+"p": -0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 85\"><text x=\"8\" y=\"64\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"76\" fill=\"#ffffff\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">smart</text><text x=\"256\" y=\"70\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"88\" fill=\"#fdb515\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">fit</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.28,
+"a1": 2.22,
+"y0": 4.72,
+"y1": 5.48,
+"p": 0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 194 76\"><rect width=\"194\" height=\"76\" fill=\"#7e8286\"/><ellipse cx=\"97\" cy=\"38\" rx=\"95\" ry=\"36\" fill=\"#ffffff\"/><ellipse cx=\"97\" cy=\"38\" rx=\"90\" ry=\"31.5\" fill=\"#173f94\"/><text x=\"97\" y=\"50\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Dr.Scholl's</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 10.9,
+"y0": 4.7,
+"y1": 5.5,
+"p": 0.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 80\"><rect width=\"840\" height=\"80\" fill=\"#7e8286\"/><text x=\"14\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#ffffff\" textLength=\"812\" lengthAdjust=\"spacingAndGlyphs\">TRATAMIENTOS PARA TUS PIES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 13.7,
+"y0": 4.75,
+"y1": 5.4,
+"p": 0.09,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 65\"><rect width=\"250\" height=\"65\" fill=\"#7e8286\"/><text x=\"10\" y=\"43\" font-family=\"Arial\" font-size=\"34\" fill=\"#f0f0f0\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">Podopodología</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.2,
+"a1": 18.3,
+"y0": 4.55,
+"y1": 5.65,
+"p": 0.02,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 110\"><rect width=\"410\" height=\"110\" fill=\"#15171a\"/><text x=\"52\" y=\"77\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"68\" fill=\"#ffffff\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">smart</text><text x=\"248\" y=\"85\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"92\" fill=\"#f6a01a\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">fit</text></svg>"
+}
+]
+}

@@ -1,0 +1,150 @@
+{
+ "predio": "Parque y estadio Olaya Herrera",
+ "fuente": "Trazado: OpenStreetMap, vías 29018206 y 1011316005 (ODbL), cotejado con la aérea. Malla verde alta y portones verdes: fotos de calle, jul-2024 y may-2025; portón norte amarillo: fotos de calle, ene-2013. Supuesto: alto de la malla y sitio exacto de los portones del sur.",
+ "dentro": [
+  -655,
+  11965
+ ],
+ "tramos": [
+  {
+   "nombre": "Estadio: norte, oriente y sur",
+   "tipo": "malla-eslabonada",
+   "alto": 4.2,
+   "color": "#3a6b52",
+   "colorPoste": "#2f5f49",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.2,
+   "puntos": [
+    [
+     -743.7,
+     11955.3
+    ],
+    [
+     -723.8,
+     11939.3
+    ],
+    [
+     -664.4,
+     11891.9
+    ],
+    [
+     -653.6,
+     11893.1
+    ],
+    [
+     -584.8,
+     11982.1
+    ],
+    [
+     -587.3,
+     11995.9
+    ],
+    [
+     -637.1,
+     12035.0
+    ],
+    [
+     -641,
+     12028.5
+    ],
+    [
+     -662.7,
+     12044
+    ]
+   ]
+  },
+  {
+   "nombre": "Estadio: detrás de las graderías",
+   "tipo": "malla-eslabonada",
+   "alto": 2.4,
+   "color": "#3a6b52",
+   "colorPoste": "#2f5f49",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.2,
+   "puntos": [
+    [
+     -662.7,
+     12044
+    ],
+    [
+     -672.6,
+     12051.4
+    ],
+    [
+     -743.7,
+     11955.3
+    ]
+   ]
+  },
+  {
+   "nombre": "Cancha sintética",
+   "tipo": "malla-eslabonada",
+   "alto": 4.2,
+   "color": "#3a6b52",
+   "colorPoste": "#2f5f49",
+   "zocalo": "#a7a59c",
+   "altoZocalo": 0.2,
+   "cerrado": true,
+   "dentro": [
+    -705,
+    12068
+   ],
+   "puntos": [
+    [
+     -763.3,
+     12047.4
+    ],
+    [
+     -709,
+     12007.1
+    ],
+    [
+     -647.2,
+     12089.8
+    ],
+    [
+     -701.5,
+     12130.1
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Portón norte del estadio",
+   "x": -733.8,
+   "z": 11947.3,
+   "ancho": 5,
+   "tipo": "porton",
+   "relleno": "malla",
+   "color": "#d3ab2c"
+  },
+  {
+   "nombre": "Portón sur del estadio",
+   "x": -652,
+   "z": 12036.4,
+   "ancho": 5,
+   "tipo": "porton",
+   "relleno": "malla",
+   "color": "#2f5f49"
+  },
+  {
+   "nombre": "Cancha sintética, sur",
+   "x": -655,
+   "z": 12079.4,
+   "ancho": 4,
+   "tipo": "porton",
+   "relleno": "malla",
+   "color": "#2f5f49"
+  },
+  {
+   "nombre": "Cancha sintética, norte",
+   "x": -728,
+   "z": 12021.2,
+   "ancho": 3.5,
+   "tipo": "porton",
+   "relleno": "malla",
+   "color": "#2f5f49"
+  }
+ ]
+}

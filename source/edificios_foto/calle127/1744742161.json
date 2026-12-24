@@ -1,0 +1,146 @@
+{
+"ancho": 18.0,
+"fondo": 44.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-1152.78,
+-2983.35
+],
+"derecha": [
+0.9646,
+-0.2637
+],
+"fondo": [
+-0.2637,
+-0.9646
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.85,
+"a1": 5.8,
+"y0": 8.85,
+"y1": 10.15,
+"p": -0.2,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 130\"><rect width=\"195\" height=\"130\" fill=\"#c8242b\"/><path d=\"M23 31L36 38V54L23 61L10 54V38Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M10 38L23 46M36 54L23 46\" stroke=\"#c8242b\" stroke-width=\"3\"/><text x=\"43\" y=\"56\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#fff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">DERCO</text><text x=\"120\" y=\"56\" font-family=\"Verdana,Arial\" font-size=\"25\" fill=\"#fff\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">center</text><text x=\"112\" y=\"98\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"26\" fill=\"#fff\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">ALCALA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 11.6,
+"y0": 8.85,
+"y1": 10.15,
+"p": -0.2,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 575 130\"><rect width=\"575\" height=\"130\" fill=\"#8b9094\"/><path d=\"M0 10H575M0 25H575M0 40H575M0 55H575M0 70H575M0 85H575M0 100H575M0 115H575\" stroke=\"#6c7175\" stroke-width=\"4\"/><rect x=\"60\" width=\"485\" height=\"130\" fill=\"#b4b9bc\"/><path transform=\"translate(80 17) scale(1.02 .96)\" d=\"M0 35L50 0L88 25L69 38L50 26L36 35L100 65L50 100L12 75L31 62L50 74L64 65Z\" fill=\"#e0252f\"/><text x=\"198\" y=\"95\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"84\" fill=\"#1d3f9e\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 17.9,
+"y0": 8.5,
+"y1": 10.2,
+"p": -0.2,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 170\"><rect width=\"620\" height=\"170\" fill=\"#5d6165\"/><g transform=\"translate(95 85)\"><ellipse rx=\"40\" ry=\"50\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"6\"/><path d=\"M-37 9L0 -30L37 9L32 25L0 -8L-32 25ZM-28 33L0 4L28 33L18 43L0 25L-18 43Z\" fill=\"#f2f2f2\"/></g><text x=\"160\" y=\"106\" font-family=\"Verdana,Arial\" font-size=\"58\" fill=\"#f2f2f2\" stroke=\"#f2f2f2\" stroke-width=\"1.5\" textLength=\"285\" lengthAdjust=\"spacingAndGlyphs\">CITROËN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.5,
+"y0": 3.45,
+"y1": 4.5,
+"p": -0.12,
+"reemplaza": [
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 105\"><rect width=\"320\" height=\"105\" fill=\"#c8242b\"/><text x=\"32\" y=\"53\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"33\" fill=\"#fff\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO</text><path d=\"M40 71L47 75V84L40 88L33 84V75Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\"/><text x=\"52\" y=\"86\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#fff\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">DERCO</text><text x=\"102\" y=\"86\" font-family=\"Verdana,Arial\" font-size=\"16\" fill=\"#fff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">center</text><text x=\"222\" y=\"86\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">ALCALA 127</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 3.5,
+"y0": 3.2,
+"y1": 3.42,
+"p": -0.1,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 22\"><rect width=\"240\" height=\"22\" fill=\"#f0f0f0\"/><rect x=\"120\" width=\"120\" height=\"22\" fill=\"#5d6165\"/><path transform=\"translate(15 3) scale(.16)\" d=\"M0 35L50 0L88 25L69 38L50 26L36 35L100 65L50 100L12 75L31 62L50 74L64 65Z\" fill=\"#e0252f\"/><text x=\"36\" y=\"17\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#1d3f9e\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text><ellipse cx=\"140\" cy=\"11\" rx=\"6.5\" ry=\"8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\"/><path d=\"M134 12L140 6L146 12M136 16L140 12L144 16\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"153\" y=\"16\" font-family=\"Verdana,Arial\" font-size=\"13\" fill=\"#fff\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">CITROËN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 3.88,
+"y0": 4.7,
+"y1": 6.1,
+"p": -0.3,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 140\"><rect width=\"108\" height=\"140\" fill=\"#b9bec1\"/><path transform=\"translate(20 11) scale(.68 .66)\" d=\"M0 35L50 0L88 25L69 38L50 26L36 35L100 65L50 100L12 75L31 62L50 74L64 65Z\" fill=\"#e0252f\"/><text x=\"16\" y=\"102\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"21\" fill=\"#1d3f9e\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text><text x=\"26\" y=\"124\" font-family=\"Arial\" font-size=\"16\" fill=\"#33383c\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Servicio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 4.6,
+"y0": 3.68,
+"y1": 4.36,
+"p": -0.14,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 68\"><rect width=\"70\" height=\"68\" fill=\"#f0f0f0\"/><g transform=\"translate(35 26) scale(.38)\"><ellipse rx=\"40\" ry=\"50\" fill=\"none\" stroke=\"#4a4d50\" stroke-width=\"6\"/><path d=\"M-37 9L0 -30L37 9L32 25L0 -8L-32 25ZM-28 33L0 4L28 33L18 43L0 25L-18 43Z\" fill=\"#4a4d50\"/></g><text x=\"10\" y=\"60\" font-family=\"Verdana,Arial\" font-size=\"11\" fill=\"#4a4d50\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">CITROËN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 4.6,
+"y0": 2.98,
+"y1": 3.66,
+"p": -0.14,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 68\"><rect width=\"70\" height=\"68\" fill=\"#f0f0f0\"/><path transform=\"translate(18 7) scale(.34)\" d=\"M0 35L50 0L88 25L69 38L50 26L36 35L100 65L50 100L12 75L31 62L50 74L64 65Z\" fill=\"#e0252f\"/><text x=\"9\" y=\"60\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#1d3f9e\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">SUZUKI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 5.42,
+"y0": 2.7,
+"y1": 2.95,
+"p": -0.14,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 25\"><rect width=\"152\" height=\"25\" fill=\"#5a5e61\"/><rect width=\"25\" height=\"25\" fill=\"#c8242b\"/><path d=\"M12.5 5L19 9V16L12.5 20L6 16V9Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"30\" y=\"17\" font-family=\"Arial Narrow,Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#fff\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO CLIENTES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 6.8,
+"y0": 2.6,
+"y1": 3.05,
+"p": 0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 45\"><text x=\"4\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"41\" fill=\"#fff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">19-74</text></svg>"
+}
+]
+}

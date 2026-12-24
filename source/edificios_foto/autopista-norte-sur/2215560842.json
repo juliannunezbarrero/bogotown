@@ -1,0 +1,53 @@
+{
+"ancho": 17.4,
+"fondo": 32.8,
+"pisos": 3,
+"marco": {
+"origen": [
+-1943.75,
+-3699.35
+],
+"derecha": [
+-0.36381,
+-0.93147
+],
+"fondo": [
+-0.93147,
+0.36381
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 12.1,
+"y0": 5.8,
+"y1": 7.7,
+"p": 0.98,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 190\"><g fill=\"none\"><path d=\"M88 18A52 52 0 1 0 88 114\" stroke=\"#40332e\" stroke-width=\"15\"/><path d=\"M84 42A30 30 0 1 0 84 90\" stroke=\"#40332e\" stroke-width=\"11\"/><path d=\"M94 28A47 47 0 0 1 94 104\" stroke=\"#b8893a\" stroke-width=\"10\"/><path d=\"M66 50A16 16 0 0 1 66 82\" stroke=\"#b8893a\" stroke-width=\"9\"/><path d=\"M146 60H282M562 54H712\" stroke=\"#8a6a3a\" stroke-width=\"5\"/></g><path d=\"M134 60l11-8 11 8-11 8zM702 54l11-8 11 8-11 8z\" fill=\"#6b4e30\"/><g font-family=\"Georgia,serif\" font-weight=\"bold\" fill=\"#4b3c35\"><text x=\"300\" y=\"73\" font-size=\"80\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\">P<tspan font-size=\"68\">RATO</tspan></text><text x=\"160\" y=\"118\" font-size=\"48\" textLength=\"525\" lengthAdjust=\"spacingAndGlyphs\">E<tspan font-size=\"39\">VENTOS </tspan>Y C<tspan font-size=\"39\">ONVENCIONES</tspan></text></g><g font-family=\"Arial,sans-serif\" font-weight=\"bold\" fill=\"#2a2422\"><text x=\"255\" y=\"150\" font-family=\"Arial Black,Arial\" font-size=\"29\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">WWW.PRATOEVENTOS.COM</text><text x=\"344\" y=\"184\" font-size=\"32\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">310 246 6271</text></g><circle cx=\"322\" cy=\"172\" r=\"13\" fill=\"#2a2422\"/><path d=\"M309 187l4-12 8 8z\" fill=\"#2a2422\"/><path d=\"M317 165q0 12 12 13\" fill=\"none\" stroke=\"#c8bc9e\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.95,
+"a1": 5.25,
+"y0": 0.4,
+"y1": 3.1,
+"p": 1.81,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 270\"><rect width=\"230\" height=\"270\" fill=\"#eeece4\"/><path d=\"M183 52H88V30\" fill=\"none\" stroke=\"#7a2f2a\" stroke-width=\"7\"/><path d=\"M88 14L99 33H77z\" fill=\"#7a2f2a\"/><g fill=\"none\"><path d=\"M78 112A25 25 0 1 0 78 158\" stroke=\"#8c2f2a\" stroke-width=\"7\"/><path d=\"M76 123A14 14 0 1 0 76 147\" stroke=\"#40332e\" stroke-width=\"5\"/><path d=\"M81 117A22 22 0 0 1 81 153\" stroke=\"#c8924a\" stroke-width=\"5\"/><path d=\"M67 128A7 7 0 0 1 67 142\" stroke=\"#c8924a\" stroke-width=\"4\"/></g><g font-family=\"Arial,sans-serif\" fill=\"#2a2422\"><text x=\"35\" y=\"92\" font-size=\"29\" font-weight=\"bold\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"117\" y=\"131\" font-size=\"33\" font-weight=\"bold\" fill=\"#8c2f2a\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">PRATO</text><text x=\"117\" y=\"159\" font-size=\"25\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">EVENTOS</text><text x=\"165\" y=\"184\" font-size=\"24\" text-anchor=\"middle\">Y</text><text x=\"50\" y=\"211\" font-size=\"25\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">CONVENCIONES</text><text x=\"67\" y=\"253\" font-size=\"39\" font-weight=\"bold\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">3102466271</text></g><circle cx=\"43\" cy=\"239\" r=\"16\" fill=\"#3f8f4a\"/><path d=\"M26 257l5-15 11 11z\" fill=\"#3f8f4a\"/><path d=\"M37 231q0 14 14 15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

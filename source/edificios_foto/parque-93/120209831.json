@@ -1,0 +1,75 @@
+{
+"ancho": 11.0,
+"fondo": 31.4,
+"pisos": 4,
+"marco": {
+"origen": [
+200.0,
+18.8
+],
+"derecha": [
+-0.99948,
+-0.03214
+],
+"fondo": [
+-0.03214,
+0.99948
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.35,
+"a1": 3.6,
+"y0": 4.25,
+"y1": 5.3,
+"p": 0.38,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 105\"><rect width=\"225\" height=\"105\" fill=\"#47474b\"/><path d=\"M32 6H72A23 23 0 0 1 88 46A26 26 0 0 1 74 99H34A25 25 0 0 1 26 51L44 47L28 43A19 19 0 0 1 32 6Z\" fill=\"#1d1e25\"/><path d=\"M10 51L46 47L28 43Z\" fill=\"#47474b\"/><text x=\"137\" y=\"67\" font-family=\"Arial, sans-serif\" font-size=\"23\" fill=\"#b9b8b5\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">93IN</text><text x=\"137\" y=\"89\" font-family=\"Arial, sans-serif\" font-size=\"23\" fill=\"#b9b8b5\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">HOUSE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.45,
+"a1": 7.3,
+"y0": 4.15,
+"y1": 5.3,
+"p": 0.38,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 115\"><rect width=\"285\" height=\"115\" fill=\"#47474b\"/><g font-family=\"Arial, sans-serif\" fill=\"#e4e2dc\"><text x=\"6\" y=\"22\" font-size=\"25\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">Un espacio sin muros,</text><text x=\"6\" y=\"49\" font-size=\"25\" font-weight=\"bold\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">sin fronteras, para vivir</text><text x=\"6\" y=\"76\" font-size=\"25\" font-weight=\"bold\" textLength=\"218\" lengthAdjust=\"spacingAndGlyphs\">más allá del límite.</text><text x=\"3\" y=\"106\" font-size=\"14\" font-weight=\"bold\" textLength=\"87\" lengthAdjust=\"spacingAndGlyphs\">@93inhouse</text><text x=\"125\" y=\"106\" font-size=\"14\" font-weight=\"bold\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">/93inhouse.com</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 10.6,
+"y0": 4.05,
+"y1": 5.05,
+"p": 0.38,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#47474b\"/><path d=\"M4 3H52V33ZM52 3H100V33ZM100 3H148V33ZM148 3H196V33ZM4 97L52 67V97ZM52 97L100 67V97ZM100 97L148 67V97ZM148 97L196 67V97Z\" fill=\"#2c5148\"/><g fill=\"#e4e2dc\"><text x=\"20\" y=\"53\" font-family=\"Georgia, serif\" font-size=\"20\" textLength=\"55\" lengthAdjust=\"spacingAndGlyphs\">MAYA</text><rect x=\"20\" y=\"58\" width=\"55\" height=\"2\" opacity=\"0.7\"/><text x=\"91\" y=\"54\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">SOLERIUM.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.72,
+"a1": 7.12,
+"y0": 3.5,
+"y1": 3.7,
+"p": 0.68,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 20\"><rect width=\"140\" height=\"20\" fill=\"#a89c8c\"/><text x=\"4\" y=\"15\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#eeeae2\" textLength=\"132\" lengthAdjust=\"spacing\">CALLE 93 # 14-25</text></svg>"
+}
+]
+}

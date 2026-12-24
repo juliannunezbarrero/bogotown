@@ -1,0 +1,57 @@
+{
+"ancho": 18.1,
+"fondo": 22.4,
+"pisos": 6,
+"marco": {
+"origen": [
+234.12,
+896.59
+],
+"derecha": [
+0.99915,
+-0.04125
+],
+"fondo": [
+-0.04125,
+-0.99915
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.95,
+"a1": 14.45,
+"y0": 4.28,
+"y1": 5.08,
+"p": 0.53,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 80\"><g fill=\"none\" stroke=\"#2e2b27\" stroke-width=\"2.6\"><ellipse cx=\"75\" cy=\"25\" rx=\"8\" ry=\"22\"/><ellipse cx=\"75\" cy=\"25\" rx=\"8\" ry=\"22\" transform=\"rotate(45 75 25)\"/><ellipse cx=\"75\" cy=\"25\" rx=\"8\" ry=\"22\" transform=\"rotate(90 75 25)\"/><ellipse cx=\"75\" cy=\"25\" rx=\"8\" ry=\"22\" transform=\"rotate(135 75 25)\"/><circle cx=\"75\" cy=\"25\" r=\"15\"/></g><circle cx=\"75\" cy=\"25\" r=\"4\" fill=\"#2e2b27\"/><text x=\"3\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#2e2b27\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">MORRISON HOTEL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.18,
+"a1": 15.92,
+"y0": 4.05,
+"y1": 4.79,
+"p": 14.15,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 74\"><circle cx=\"37\" cy=\"37\" r=\"36\" fill=\"#6b5a50\"/><circle cx=\"37\" cy=\"37\" r=\"33.5\" fill=\"#eeeae2\"/><path d=\"M13 35C15 22 20 19 19 27C18 36 13 38 19 35C24 31 25 27 26 31C26 36 29 34 31 30C33 27 34 36 38 30C41 26 40 37 44 30C47 25 47 36 51 30C54 26 54 35 61 28\" fill=\"none\" stroke=\"#8c2f2a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"15\" y=\"54\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"20\" fill=\"#8c2f2a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Cocina</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 15.18,
+"a1": 15.92,
+"y0": 4.05,
+"y1": 4.79,
+"p": 14.27,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 74\"><circle cx=\"37\" cy=\"37\" r=\"36\" fill=\"#6b5a50\"/><circle cx=\"37\" cy=\"37\" r=\"33.5\" fill=\"#eeeae2\"/><path d=\"M13 35C15 22 20 19 19 27C18 36 13 38 19 35C24 31 25 27 26 31C26 36 29 34 31 30C33 27 34 36 38 30C41 26 40 37 44 30C47 25 47 36 51 30C54 26 54 35 61 28\" fill=\"none\" stroke=\"#8c2f2a\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"15\" y=\"54\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"20\" fill=\"#8c2f2a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">Cocina</text></svg>"
+}
+]
+}

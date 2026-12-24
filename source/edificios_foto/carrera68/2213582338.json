@@ -1,0 +1,140 @@
+{
+"ancho": 10.5,
+"fondo": 26.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-3275.57,
+2312.49
+],
+"derecha": [
+-0.17161,
+0.98517
+],
+"fondo": [
+0.98517,
+0.17161
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.15,
+"y0": 0.85,
+"y1": 4.1,
+"p": 0.8,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 325\"><rect width=\"280\" height=\"325\" fill=\"#f7d21c\"/><path d=\"M0 215L90 195L170 170L280 120V325H0Z\" fill=\"#d9282c\"/><path d=\"M168 80Q160 10 205 2Q262 0 268 70L262 130H180Z\" fill=\"#3a211b\"/><path d=\"M195 125L250 120L262 165L200 175Z\" fill=\"#d99a7c\"/><path d=\"M178 55Q190 22 225 26Q262 36 260 85Q256 135 226 142Q196 136 184 100Z\" fill=\"#eab294\"/><path d=\"M130 240Q150 165 200 152Q235 180 262 145L280 155V300H120Z\" fill=\"#cf2229\"/><g fill=\"#f3c5b0\" stroke=\"#c8232b\" stroke-width=\"5\"><rect x=\"183\" y=\"66\" width=\"31\" height=\"24\" rx=\"9\"/><rect x=\"223\" y=\"58\" width=\"31\" height=\"24\" rx=\"9\"/></g><path d=\"M214 76L223 72\" stroke=\"#c8232b\" stroke-width=\"4\"/><ellipse cx=\"228\" cy=\"115\" rx=\"15\" ry=\"18\" fill=\"#7a1119\" stroke=\"#d3222e\" stroke-width=\"4\"/><path d=\"M217 105Q227 98 239 104L237 110H219Z\" fill=\"#fff\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\"><rect x=\"60\" y=\"18\" width=\"50\" height=\"71\" fill=\"#fff\"/><g fill=\"#26305f\" font-size=\"12\"><text x=\"85\" y=\"31\" textLength=\"42\">HOME</text><text x=\"85\" y=\"86\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">SENTRY</text></g><path d=\"M66 35H85V73L66 64Z\" fill=\"#26408f\"/><path d=\"M85 35H104V64L85 73Z\" fill=\"#d8252e\"/><path d=\"M85 39L89 49H99L91 55L95 66L85 59L75 66L79 55L71 49H81Z\" fill=\"#fff\"/><g fill=\"#d8232c\" stroke=\"#5a1216\" stroke-width=\"5\" paint-order=\"stroke\" transform=\"rotate(-4 90 130)\"><text x=\"90\" y=\"126\" font-size=\"30\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"94\" y=\"161\" font-size=\"34\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g><g transform=\"rotate(-4 90 184)\"><rect x=\"18\" y=\"173\" width=\"144\" height=\"23\" fill=\"#1d1c1e\"/><text x=\"90\" y=\"190\" font-size=\"15\" fill=\"#ffe22e\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">PRECIOS IMBATIBLES!!</text></g><rect x=\"5\" y=\"232\" width=\"114\" height=\"38\" rx=\"8\" fill=\"#fff\"/><text x=\"62\" y=\"260\" font-size=\"24\" fill=\"#d0287a\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">$130 MILLONES</text></g><rect x=\"126\" y=\"226\" width=\"148\" height=\"68\" rx=\"6\" fill=\"#fff\"/><path d=\"M133 234h28v28h-28zM137 238v8h8v-8zM149 238v8h8v-8zM137 250v8h8v-8zM150 251v6h6v-6z\" fill=\"#222\" fill-rule=\"evenodd\"/><rect x=\"186\" y=\"205\" width=\"66\" height=\"39\" rx=\"4\" fill=\"#1b1b20\" transform=\"rotate(-6 219 224)\"/><g font-family=\"Arial\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"219\" y=\"260\" font-size=\"12\" fill=\"#d8232c\">¡AHORA!</text><text x=\"200\" y=\"274\" font-size=\"10\" fill=\"#333\" textLength=\"136\">solicita tu tarjeta desde</text><text x=\"200\" y=\"287\" font-size=\"10\" fill=\"#333\">la APP DAVIVIENDA</text><text x=\"140\" y=\"315\" font-size=\"12\" fill=\"#fff\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">www.homesentry.co | Precios Bajos, Precios Sentry</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.87,
+"a1": 7.65,
+"y0": 3.04,
+"y1": 4.08,
+"p": 0.95,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 378 104\"><defs><linearGradient id=\"e\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9482a\"/><stop offset=\".45\" stop-color=\"#e4722a\"/><stop offset=\"1\" stop-color=\"#edbd35\"/></linearGradient></defs><rect width=\"378\" height=\"104\" fill=\"url(#e)\"/><g font-family=\"Rockwell, Georgia, serif\" font-weight=\"700\" font-size=\"82\"><text x=\"45\" y=\"82\" fill=\"#7b4a35\" textLength=\"293\" lengthAdjust=\"spacingAndGlyphs\">Entrada</text><text x=\"42\" y=\"79\" fill=\"#f4f1ea\" stroke=\"#f4f1ea\" stroke-width=\"1.5\" textLength=\"293\" lengthAdjust=\"spacingAndGlyphs\">Entrada</text></g><g fill=\"#8d6b50\"><circle cx=\"8\" cy=\"8\" r=\"2\"/><circle cx=\"189\" cy=\"8\" r=\"2\"/><circle cx=\"370\" cy=\"8\" r=\"2\"/><circle cx=\"8\" cy=\"96\" r=\"2\"/><circle cx=\"189\" cy=\"96\" r=\"2\"/><circle cx=\"370\" cy=\"96\" r=\"2\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 7.55,
+"y0": 5.32,
+"y1": 7.98,
+"p": 0.55,
+"reemplaza": [
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 266\"><rect width=\"150\" height=\"266\" fill=\"#e6c936\"/><path d=\"M0 200Q30 165 75 170Q120 165 150 200V266H0Z\" fill=\"#b92f35\"/><path d=\"M12 205L38 128L52 134L45 190ZM138 205L112 128L98 134L105 190Z\" fill=\"#b92f35\"/><ellipse cx=\"75\" cy=\"127\" rx=\"27\" ry=\"24\" fill=\"#3b2824\"/><rect x=\"65\" y=\"158\" width=\"20\" height=\"20\" fill=\"#c98d74\"/><ellipse cx=\"75\" cy=\"142\" rx=\"20\" ry=\"27\" fill=\"#dba58c\"/><g fill=\"#e6bba8\" stroke=\"#b92f35\" stroke-width=\"3\"><rect x=\"56\" y=\"132\" width=\"17\" height=\"12\" rx=\"5\"/><rect x=\"77\" y=\"132\" width=\"17\" height=\"12\" rx=\"5\"/></g><path d=\"M65 153Q75 157 85 153Q75 167 65 153Z\" fill=\"#fff\" stroke=\"#a5262e\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\"><rect x=\"62\" y=\"1\" width=\"26\" height=\"25\" fill=\"#eee\"/><path d=\"M65 8H75V20L65 17Z\" fill=\"#2d4285\"/><path d=\"M75 8H85V17L75 20Z\" fill=\"#c22d35\"/><path d=\"M75 9L77 13H81L78 15L79 19L75 17L71 19L72 15L69 13H73Z\" fill=\"#fff\"/><text x=\"75\" y=\"7\" font-size=\"6\" fill=\"#26305f\" textLength=\"22\">HOME</text><text x=\"75\" y=\"25\" font-size=\"5\" fill=\"#26305f\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">SENTRY</text><g fill=\"#c9302f\" stroke=\"#5a1a1c\" stroke-width=\"3\" paint-order=\"stroke\"><text x=\"75\" y=\"48\" font-size=\"22\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"75\" y=\"71\" font-size=\"23\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g><rect x=\"12\" y=\"76\" width=\"126\" height=\"22\" fill=\"#2c2b2c\"/><text x=\"75\" y=\"92\" font-size=\"14\" fill=\"#f0dc3c\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">PRECIOS IMBATIBLES!!</text><rect x=\"6\" y=\"220\" width=\"138\" height=\"36\" rx=\"7\" fill=\"#eadada\"/><text x=\"75\" y=\"247\" font-size=\"26\" fill=\"#b83268\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">$130 MILLONES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.15,
+"a1": 5.1,
+"y0": 5.3,
+"y1": 7.3,
+"p": 0.55,
+"reemplaza": [
+13,
+14,
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 200\"><rect width=\"95\" height=\"200\" fill=\"#e3c33a\"/><path d=\"M0 150Q20 125 47 127Q75 125 95 150V200H0Z\" fill=\"#b5343a\"/><path d=\"M8 155L23 101L33 106L28 145ZM87 155L72 101L62 106L67 145Z\" fill=\"#b5343a\"/><ellipse cx=\"47\" cy=\"101\" rx=\"17\" ry=\"16\" fill=\"#3b2824\"/><ellipse cx=\"47\" cy=\"111\" rx=\"13\" ry=\"18\" fill=\"#d8a48c\"/><g fill=\"#e6bba8\" stroke=\"#b5343a\" stroke-width=\"2\"><rect x=\"35\" y=\"104\" width=\"11\" height=\"8\" rx=\"3\"/><rect x=\"49\" y=\"104\" width=\"11\" height=\"8\" rx=\"3\"/></g><path d=\"M41 118Q47 121 54 118Q47 127 41 118Z\" fill=\"#fff\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\"><rect x=\"35\" y=\"4\" width=\"25\" height=\"32\" fill=\"#eee\"/><path d=\"M38 12H47V28L38 24Z\" fill=\"#2d4285\"/><path d=\"M47 12H57V24L47 28Z\" fill=\"#c22d35\"/><path d=\"M47 13L49 18H54L50 21L52 26L47 23L43 26L44 21L40 18H45Z\" fill=\"#fff\"/><text x=\"47\" y=\"10\" font-size=\"6\" fill=\"#26305f\" textLength=\"21\">HOME</text><text x=\"47\" y=\"34\" font-size=\"6\" fill=\"#26305f\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">SENTRY</text><g fill=\"#bd3035\" stroke=\"#5a1a1c\" stroke-width=\"2\" paint-order=\"stroke\"><text x=\"47\" y=\"53\" font-size=\"15\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"47\" y=\"69\" font-size=\"16\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g><rect x=\"8\" y=\"73\" width=\"79\" height=\"14\" fill=\"#2c2b2c\"/><text x=\"47\" y=\"84\" font-size=\"9\" fill=\"#f0dc3c\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">PRECIOS IMBATIBLES!!</text><rect x=\"5\" y=\"167\" width=\"85\" height=\"25\" rx=\"5\" fill=\"#e4d4d4\"/><text x=\"47\" y=\"186\" font-size=\"17\" fill=\"#b83268\" textLength=\"79\" lengthAdjust=\"spacingAndGlyphs\">$130 MILLONES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 4.0,
+"y0": 7.2,
+"y1": 8.1,
+"p": 0.58,
+"reemplaza": [
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 90\"><rect width=\"125\" height=\"90\" fill=\"#e0c03a\"/><path d=\"M0 90V78L125 62V90Z\" fill=\"#d98a35\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#bd3035\" stroke=\"#5a1a1c\" stroke-width=\"3\" paint-order=\"stroke\" transform=\"rotate(-5 62 45)\"><text x=\"62\" y=\"41\" font-size=\"23\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"62\" y=\"69\" font-size=\"27\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 5.8,
+"y0": 7.75,
+"y1": 8.55,
+"p": 0.58,
+"reemplaza": [
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 80\"><rect width=\"160\" height=\"80\" fill=\"#d9a03a\"/><path d=\"M0 80V55L35 80Z\" fill=\"#b5343a\"/><g font-family=\"Arial Black\" font-weight=\"900\"><g transform=\"rotate(-4 80 35)\"><path d=\"M16 11H126V56H12Z\" fill=\"#2a2726\"/><g fill=\"#f0dc3c\" font-size=\"19\"><text x=\"22\" y=\"30\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">PRECIOS</text><text x=\"18\" y=\"50\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">IMBATIBLES</text></g><text x=\"128\" y=\"53\" font-size=\"46\" fill=\"#f0dc3c\" stroke=\"#2a2726\" stroke-width=\"5\" paint-order=\"stroke\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">!!</text></g></g><rect x=\"44\" y=\"65\" width=\"78\" height=\"10\" rx=\"5\" fill=\"#2a2726\"/><text x=\"83\" y=\"73\" font-family=\"Arial\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\">www.homesentry.co</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.05,
+"a1": 7.55,
+"y0": 8.0,
+"y1": 8.65,
+"p": 0.58,
+"reemplaza": [
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 65\"><rect width=\"150\" height=\"65\" fill=\"#e3bd38\"/><path d=\"M110 65L150 45V65Z\" fill=\"#d98a35\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#bd3035\" stroke=\"#5a1a1c\" stroke-width=\"3\" paint-order=\"stroke\" transform=\"rotate(-3 75 32)\"><text x=\"75\" y=\"29\" font-size=\"23\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"75\" y=\"55\" font-size=\"25\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.2,
+"y0": 5.72,
+"y1": 6.15,
+"p": 0.58,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 43\"><rect width=\"135\" height=\"43\" fill=\"#e0c03a\"/><path d=\"M0 43V36L135 30V43Z\" fill=\"#d98a35\"/><g font-family=\"Arial Black\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#bd3035\" stroke=\"#5a1a1c\" stroke-width=\"2\" paint-order=\"stroke\"><text x=\"67\" y=\"20\" font-size=\"17\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">LIQUIDACIÓN</text><text x=\"67\" y=\"38\" font-size=\"18\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">de LOCURA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.12,
+"a1": 5.2,
+"y0": 0.6,
+"y1": 1.0,
+"p": 1.39,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 40\"><rect width=\"108\" height=\"40\" fill=\"#27345e\"/><text x=\"5\" y=\"27\" font-family=\"Verdana\" font-weight=\"700\" font-size=\"19\" fill=\"#dfe3ea\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Bienvenidos</text></svg>"
+}
+]
+}

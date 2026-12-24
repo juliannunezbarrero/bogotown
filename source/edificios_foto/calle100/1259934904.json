@@ -1,0 +1,79 @@
+{
+"ancho": 44.1,
+"fondo": 32.8,
+"pisos": 9,
+"marco": {
+"origen": [
+-562.38,
+-868.42
+],
+"derecha": [
+0.9516,
+-0.30734
+],
+"fondo": [
+-0.30734,
+-0.9516
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 37.28,
+"a1": 40.46,
+"y0": 1.92,
+"y1": 3.9,
+"p": 2.45,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 318 198\"><g fill=\"#e9ebee\"><path d=\"M90 30C32 26 0 62 0 102C0 145 30 174 68 174C94 174 109 160 117 140L136 92H78V112H94C91 134 84 142 68 142C46 142 36 126 36 102C36 76 52 60 84 62Z\"/><path d=\"M61 2H146Q162 3 156 20L112 112Z\"/><path d=\"M188 56V108H202V132H188V168H226V148L276 198H204C170 196 150 172 142 132ZM164 108H170V96Z\" fill-rule=\"evenodd\"/><path d=\"M294 11V58H284C276 46 266 42 257 43C246 44 246 55 256 61L292 80C312 91 318 105 318 122C318 154 296 174 264 174H222V138H262C278 138 284 124 270 116L238 99C222 90 216 78 217 62C218 34 238 16 264 16C274 16 280 18 285 20Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 37.4,
+"a1": 40.3,
+"y0": 1.36,
+"y1": 1.74,
+"p": 2.45,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 38\"><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" fill=\"#f4f3ea\" stroke=\"#d9cf4a\" stroke-width=\"2\" paint-order=\"stroke\"><text x=\"3\" y=\"28\" font-size=\"24\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">An</text><text x=\"29\" y=\"28\" font-size=\"26\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">A<tspan font-size=\"21\">LLIED</tspan></text><text x=\"97\" y=\"28\" font-size=\"26\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">U<tspan font-size=\"21\">NIVERSAL</tspan></text><text x=\"203\" y=\"28\" font-size=\"24\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Company</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 8.4,
+"y0": 4.15,
+"y1": 5.0,
+"p": 2.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 85\"><rect width=\"820\" height=\"85\" fill=\"#17171a\"/><g font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#caa14a\"><text x=\"8\" y=\"65\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><text x=\"274\" y=\"65\" textLength=\"209\" lengthAdjust=\"spacingAndGlyphs\">PRIVADO</text><text x=\"530\" y=\"65\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">VISITANTES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.0,
+"a1": 8.1,
+"y0": 3.48,
+"y1": 3.95,
+"p": 2.37,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 47\"><rect width=\"210\" height=\"47\" fill=\"#202024\"/><g fill=\"#eeeeee\" stroke=\"#b5302c\" stroke-width=\"3\"><circle cx=\"16\" cy=\"23\" r=\"10\"/><circle cx=\"46\" cy=\"23\" r=\"10\"/><circle cx=\"168\" cy=\"23\" r=\"10\"/><circle cx=\"195\" cy=\"23\" r=\"10\"/></g><path d=\"M11 23H21M41 23H51M168 17V29M190 23H200\" stroke=\"#222222\" stroke-width=\"4\"/><text x=\"65\" y=\"31\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#d8d8d8\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 13.1,
+"y0": 3.2,
+"y1": 3.65,
+"p": 2.41,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 45\"><rect width=\"140\" height=\"45\" fill=\"#1b1b1e\"/><path d=\"M0 9H140M0 18H140M0 27H140M0 36H140\" stroke=\"#101012\" stroke-width=\"2\"/><text x=\"15\" y=\"35\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#d9ad4c\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">19A-30</text></svg>"
+}
+]
+}

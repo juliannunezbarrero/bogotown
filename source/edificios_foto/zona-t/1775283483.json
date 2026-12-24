@@ -1,0 +1,108 @@
+{
+"ancho": 13.5,
+"fondo": 15.5,
+"pisos": 4,
+"marco": {
+"origen": [
+210.56,
+1294.1
+],
+"derecha": [
+-0.07125,
+0.99746
+],
+"fondo": [
+0.99746,
+0.07125
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 13.5,
+"y0": 4.05,
+"y1": 7.5,
+"p": -0.14,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 345\"><defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2388a6\"/><stop offset=\"1\" stop-color=\"#55c3a5\"/></linearGradient><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2fa9b8\"/><stop offset=\"1\" stop-color=\"#2c86b4\"/></linearGradient><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e0523f\"/><stop offset=\"1\" stop-color=\"#c92c5c\"/></linearGradient><linearGradient id=\"d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f08a35\"/><stop offset=\"1\" stop-color=\"#f6bd45\"/></linearGradient></defs><rect width=\"360\" height=\"345\" fill=\"#17181b\"/><path d=\"M87 100H140V272L89 275Z\" fill=\"url(#a)\"/><path d=\"M50 64L199 55L160 100L55 102Z\" fill=\"url(#b)\"/><path d=\"M199 55L263 52L291 95L160 100Z\" fill=\"url(#c)\"/><path d=\"M160 104L212 102V122H262L293 160V230L262 270H188L160 232L232 230L241 220V172L232 162H160Z\" fill=\"url(#d)\"/><path d=\"M241 172L293 160V230L241 220Z\" fill=\"#f7c24a\"/><path d=\"M160 232L232 230L262 270H188Z\" fill=\"#eda03a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.45,
+"a1": 13.35,
+"y0": 2.95,
+"y1": 4.03,
+"p": -0.14,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 108\"><rect width=\"290\" height=\"108\" fill=\"#17181b\"/><g fill=\"#f4f4f4\"><path d=\"M66 20H207V28H66Z\"/><path d=\"M66 36H96V85H83V47H66Z\"/><text x=\"101\" y=\"85\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"67\" textLength=\"121\" lengthAdjust=\"spacingAndGlyphs\">RUE.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 4.85,
+"y0": 7.6,
+"y1": 9.2,
+"p": 0.74,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 160\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"4\" y=\"46\" font-size=\"40\" fill=\"#f0f0ea\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"4\" y=\"90\" font-size=\"48\" fill=\"none\" stroke=\"#d0a93a\" stroke-width=\"2.5\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">VIVE</text><text x=\"4\" y=\"119\" font-size=\"27\" fill=\"#d8b84a\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">EL DISEÑO</text><text x=\"4\" y=\"148\" font-size=\"27\" fill=\"#f0f0ea\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">EN BOGOTÁ</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 9.0,
+"y0": 7.8,
+"y1": 9.8,
+"p": 0.74,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 200\"><rect width=\"395\" height=\"200\" fill=\"#3b4448\"/><path d=\"M45 30L150 10V150H30Z\" fill=\"#4d91ab\"/><path d=\"M60 120L95 40L112 75L140 30L132 140H60Z\" fill=\"#273c50\"/><path d=\"M78 60L104 85L88 130L66 110Z\" fill=\"#c9574a\"/><path d=\"M150 10H185V150H140Z\" fill=\"#25745f\"/><path d=\"M188 5H245V95H188Z\" fill=\"#d9a441\"/><path d=\"M245 5H395V150H245Z\" fill=\"#3f7d57\"/><path d=\"M180 95H262V145H180Z\" fill=\"#24282b\"/><text x=\"186\" y=\"130\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"28\" fill=\"#e8e2d2\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">VOTTA</text><ellipse cx=\"325\" cy=\"62\" rx=\"38\" ry=\"44\" fill=\"#dcd3bd\"/><path d=\"M284 55Q290 8 330 12Q372 16 366 60Q345 30 284 55Z\" fill=\"#b83d32\"/><circle cx=\"312\" cy=\"60\" r=\"6\" fill=\"#222\"/><circle cx=\"341\" cy=\"60\" r=\"6\" fill=\"#222\"/><circle cx=\"326\" cy=\"76\" r=\"8\" fill=\"#c9382e\"/><path d=\"M302 88Q326 108 350 88\" fill=\"none\" stroke=\"#8d2a25\" stroke-width=\"6\"/><g fill=\"#c8463a\"><path d=\"M0 145H62V200H0ZM68 140H130V200H68ZM136 145H198V200H136ZM336 130H395V200H336Z\"/></g><path d=\"M204 140H266V200H204Z\" fill=\"#d98336\"/><path d=\"M272 135H330V200H272Z\" fill=\"#5c9b4c\"/><g fill=\"#2b2522\"><circle cx=\"31\" cy=\"172\" r=\"14\"/><path d=\"M84 192L99 154L114 192ZM152 156H182V190H152ZM222 190V158H248V190Z\"/><circle cx=\"301\" cy=\"168\" r=\"15\"/><circle cx=\"365\" cy=\"165\" r=\"16\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.12,
+"a1": 0.58,
+"y0": 2.6,
+"y1": 3.6,
+"p": 0.98,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 46 100\"><rect width=\"46\" height=\"100\" fill=\"#17181b\"/><g transform=\"translate(0 100) rotate(-90)\" fill=\"#f4f4f4\"><path d=\"M10 8H86V12H10ZM10 16H26V37H19V22H10Z\"/><text x=\"29\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"29\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">RUE.</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 3.3,
+"a1": 6.5,
+"y0": 5.02,
+"y1": 6.05,
+"p": 13.42,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 103\"><rect width=\"320\" height=\"103\" fill=\"#17181b\"/><text x=\"62\" y=\"36\" font-family=\"Verdana, Arial\" font-size=\"29\" fill=\"#e6e6e6\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Universitaria</text><text x=\"24\" y=\"89\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#ffffff\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">CINCO</text><text x=\"284\" y=\"60\" font-family=\"Arial\" font-size=\"20\" fill=\"#ffffff\">®</text></svg>"
+},
+{
+"cara": "der",
+"a0": 9.35,
+"a1": 10.65,
+"y0": 0.9,
+"y1": 2.4,
+"p": 12.74,
+"reemplaza": [
+11,
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 150\"><rect width=\"130\" height=\"150\" fill=\"#17181b\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"10\" y=\"44\" font-size=\"40\" fill=\"#f0f0ea\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"10\" y=\"84\" font-size=\"44\" fill=\"none\" stroke=\"#d0a93a\" stroke-width=\"2\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">VIVE</text><text x=\"10\" y=\"111\" font-size=\"26\" fill=\"#d8b84a\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">EL DISEÑO</text><text x=\"10\" y=\"138\" font-size=\"26\" fill=\"#f0f0ea\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">EN BOGOTÁ</text></g></svg>"
+}
+]
+}

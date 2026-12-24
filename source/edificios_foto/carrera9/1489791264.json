@@ -1,0 +1,80 @@
+{
+"ancho": 13.0,
+"fondo": 19.9,
+"pisos": 2,
+"marco": {
+"origen": [
+900.4,
+-2703.0
+],
+"derecha": [
+-0.03156,
+-0.9995
+],
+"fondo": [
+-0.9995,
+0.03156
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 9.35,
+"y0": 1.88,
+"y1": 2.18,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 30\"><text x=\"3\" y=\"24\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#34332f\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"137\" y=\"24\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#34332f\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">VERACRUZ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 8.75,
+"y0": 1.5,
+"y1": 1.74,
+"p": -0.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 24\"><text x=\"2\" y=\"19\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#34332f\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">AVDA. 9 Nº 117.A.05</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 8.1,
+"y0": 3.05,
+"y1": 3.35,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><path d=\"M2 4 L10 7 L14 14 L28 3 L13 28 Z\" fill=\"#2b2a28\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.62,
+"a1": 5.3,
+"y0": 6.32,
+"y1": 7.02,
+"p": -0.98,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 70\"><rect width=\"68\" height=\"70\" fill=\"#c93a24\"/><rect width=\"68\" height=\"30\" fill=\"#e6c92c\"/><text x=\"3\" y=\"22\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"17\" fill=\"#1c1c1c\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"3\" y=\"56\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#f2d43a\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">321 934 0071</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 2.15,
+"y0": 6.3,
+"y1": 6.85,
+"p": -0.98,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 55\"><rect width=\"50\" height=\"55\" fill=\"#c93a24\"/><text x=\"3\" y=\"33\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"14\" fill=\"#f2d43a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text></svg>"
+}
+]
+}

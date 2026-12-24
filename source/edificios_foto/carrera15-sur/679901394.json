@@ -1,0 +1,63 @@
+{
+"ancho": 9.7,
+"fondo": 23.3,
+"pisos": 3,
+"marco": {
+"origen": [
+67.8,
+1812.01
+],
+"derecha": [
+0.14142,
+-0.98995
+],
+"fondo": [
+-0.98995,
+-0.14142
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 7.75,
+"y0": 5.68,
+"y1": 6.88,
+"p": -0.01,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 120\"><g fill=\"none\" stroke=\"#1b1c1f\"><circle cx=\"38\" cy=\"58\" r=\"29\" stroke-width=\"8\"/><circle cx=\"38\" cy=\"58\" r=\"17\" stroke-width=\"2.5\"/><path d=\"M38 30V86M10 58H66M18 38L58 78M18 78L58 38\" stroke-width=\"4\"/><path d=\"M10 91Q38 78 66 91\" stroke-width=\"6\"/></g><circle cx=\"38\" cy=\"58\" r=\"8\" fill=\"#1b1c1f\"/><g fill=\"#1b1c1f\"><path d=\"M34 48L68 21L78 33L42 60Z\"/><path d=\"M69 17L88 4L97 16L79 31Z\"/><path d=\"M58 34L70 29L86 92H73Z\"/><path d=\"M52 24L60 18L66 25L58 31Z\"/></g><text x=\"82\" y=\"92\" font-family=\"Verdana, Arial\" font-size=\"70\" textLength=\"157\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1b1c1f\" stroke=\"#1b1c1f\" stroke-width=\"1.5\">vante</text><circle cx=\"247\" cy=\"88\" r=\"4\" fill=\"none\" stroke=\"#1b1c1f\" stroke-width=\"1.2\"/><text x=\"247\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#1b1c1f\">R</text><text x=\"19\" y=\"113\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"14\" textLength=\"217\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1b1c1f\">Escuela de la Marina Mercante</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.45,
+"a1": 4.05,
+"y0": 2.75,
+"y1": 3.45,
+"p": -1.11,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 70\"><rect width=\"260\" height=\"70\" fill=\"#1b1c1f\"/><g fill=\"#f0f0ee\"><path d=\"M5 20Q21 0 37 20Q21 40 5 20Z\"/><path d=\"M42 20Q58 0 74 20Q58 40 42 20Z\"/><path d=\"M5 49Q21 29 37 49Q21 69 5 49Z\"/><path d=\"M42 49Q58 29 74 49Q58 69 42 49Z\"/></g><g fill=\"#1b1c1f\"><circle cx=\"21\" cy=\"20\" r=\"7\"/><circle cx=\"58\" cy=\"20\" r=\"7\"/><circle cx=\"21\" cy=\"49\" r=\"7\"/><circle cx=\"58\" cy=\"49\" r=\"7\"/></g><g fill=\"#f0f0ee\"><circle cx=\"21\" cy=\"20\" r=\"3\"/><circle cx=\"58\" cy=\"20\" r=\"3\"/><circle cx=\"21\" cy=\"49\" r=\"3\"/><circle cx=\"58\" cy=\"49\" r=\"3\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f0f0ee\"><text x=\"84\" y=\"33\" font-size=\"33\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">CUATRO</text><text x=\"84\" y=\"62\" font-size=\"33\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">OJOS</text></g><text x=\"196\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" textLength=\"56\" fill=\"#f0f0ee\">FULL VISION</text><rect x=\"196\" y=\"56\" width=\"56\" height=\"3\" fill=\"#f0f0ee\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 6.7,
+"y0": 2.92,
+"y1": 3.42,
+"p": -1.11,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 50\"><rect width=\"120\" height=\"50\" fill=\"#1b1c1f\"/><g fill=\"none\" stroke=\"#f0f0ee\"><circle cx=\"18\" cy=\"24\" r=\"12\" stroke-width=\"3.5\"/><path d=\"M18 12V36M6 24H30M10 16L26 32M10 32L26 16\" stroke-width=\"1.8\"/><path d=\"M6 38Q18 33 30 38\" stroke-width=\"2.5\"/></g><g fill=\"#f0f0ee\"><circle cx=\"18\" cy=\"24\" r=\"3.5\"/><path d=\"M16 20L31 9L35 14L20 25Z\"/><path d=\"M31 7L40 2L44 7L36 13Z\"/><path d=\"M27 14L32 12L39 38H33Z\"/></g><text x=\"38\" y=\"38\" font-family=\"Verdana, Arial\" font-size=\"29\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0ee\" stroke=\"#f0f0ee\" stroke-width=\".7\">vante</text><circle cx=\"114\" cy=\"36\" r=\"1.8\" fill=\"none\" stroke=\"#f0f0ee\" stroke-width=\".6\"/><text x=\"8\" y=\"46\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"6\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0f0ee\">Escuela de la Marina Mercante</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.7,
+"a1": 9.4,
+"y0": 2.75,
+"y1": 3.45,
+"p": -1.11,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 70\"><rect width=\"170\" height=\"70\" fill=\"#1b1c1f\"/><g fill=\"none\" stroke=\"#e4e2dc\" stroke-width=\"2\"><path d=\"M85 3L97 12L85 21L73 12Z\"/><path d=\"M85 8L90 12L85 16L80 12Z\"/><path d=\"M70 5L61 12L70 19M100 5L109 12L100 19\"/></g><text x=\"10\" y=\"48\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"32\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e4e2dc\">BACATA</text><text x=\"14\" y=\"64\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"14\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e4e2dc\">Regalos Típicos</text></svg>"
+}
+]
+}

@@ -1,0 +1,77 @@
+{
+"ancho": 10.0,
+"fondo": 39.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-2978.3,
+-7289.1
+],
+"derecha": [
+0.27338,
+0.96191
+],
+"fondo": [
+0.96191,
+-0.27338
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.46,
+"a1": 3.34,
+"y0": 5.08,
+"y1": 5.92,
+"p": 0.06,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 84\"><rect width=\"288\" height=\"84\" fill=\"#b9343c\"/><rect x=\"2.5\" y=\"2.5\" width=\"283\" height=\"79\" fill=\"#f1f0ec\"/><rect x=\"8\" y=\"8\" width=\"272\" height=\"68\" fill=\"#1f2f73\"/><text x=\"18\" y=\"65\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"64\" fill=\"#10183f\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">RIMAX</text><text x=\"15\" y=\"63\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"64\" fill=\"#f2d21f\" stroke=\"#f2d21f\" stroke-width=\"1.5\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">RIMAX</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 7.8,
+"y0": 5.35,
+"y1": 5.82,
+"p": 0.27,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 47\"><text x=\"5\" y=\"39\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#8d8d8d\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">HOGAR EN VIVO</text><text x=\"3\" y=\"37\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#f4f4f2\" textLength=\"282\" lengthAdjust=\"spacingAndGlyphs\">HOGAR EN VIVO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 7.75,
+"y0": 3.2,
+"y1": 4.4,
+"p": 0.45,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 685 120\"><rect width=\"685\" height=\"120\" fill=\"#d3c9cb\"/><rect x=\"190\" width=\"255\" height=\"88\" fill=\"#c9b9ae\"/><path d=\"M335 0H445V50H400L385 30L350 38Z\" fill=\"#b89a72\"/><rect x=\"190\" y=\"88\" width=\"255\" height=\"32\" fill=\"#a99a96\"/><g fill=\"#c22f5c\"><rect x=\"212\" y=\"22\" width=\"52\" height=\"78\"/><rect x=\"272\" y=\"16\" width=\"26\" height=\"62\"/></g><path d=\"M212 48H264M212 74H264M272 36H298M272 56H298\" stroke=\"#e88aa6\" stroke-width=\"3\"/><path d=\"M308 58H362M314 58V96M356 58V96M322 40V58H342\" stroke=\"#f2efee\" stroke-width=\"5\" fill=\"none\"/><rect x=\"380\" y=\"34\" width=\"52\" height=\"72\" fill=\"#f2efee\"/><rect x=\"384\" y=\"40\" width=\"44\" height=\"17\" fill=\"#4aa9a6\"/><rect x=\"384\" y=\"61\" width=\"44\" height=\"17\" fill=\"#7a4a8c\"/><rect x=\"384\" y=\"82\" width=\"44\" height=\"17\" fill=\"#c22f5c\"/><rect x=\"5\" y=\"12\" width=\"152\" height=\"26\" fill=\"#27509a\"/><g font-family=\"Arial\" font-weight=\"700\" lengthAdjust=\"spacingAndGlyphs\"><text x=\"10\" y=\"32\" font-size=\"19\" fill=\"#fff\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">RINCONES MÁGICOS</text><text x=\"6\" y=\"71\" font-size=\"34\" fill=\"#cf3350\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">PARA JUGAR</text><text x=\"6\" y=\"105\" font-size=\"34\" fill=\"#cf3350\" textLength=\"162\" lengthAdjust=\"spacingAndGlyphs\">Y APRENDER</text></g><rect x=\"458\" y=\"20\" width=\"227\" height=\"77\" fill=\"#d43a68\"/><text x=\"468\" y=\"58\" font-family=\"Arial\" font-weight=\"700\" font-size=\"29\" fill=\"#fff\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">ENTRA Y DESCUBRE</text><text x=\"468\" y=\"83\" font-family=\"Arial\" font-size=\"17\" fill=\"#fff\" textLength=\"208\" lengthAdjust=\"spacingAndGlyphs\">SOLUCIONES PARA ESTUDIAR</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.2,
+"a1": 5.0,
+"y0": 4.85,
+"y1": 8.85,
+"p": 8.79,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 400\"><rect width=\"480\" height=\"400\" fill=\"#c23a3c\"/><path d=\"M132 0H388V192H438L260 302L82 192H132Z\" fill=\"#3a393d\"/><text x=\"152\" y=\"108\" font-family=\"Arial\" font-weight=\"700\" font-size=\"66\" fill=\"#f2f0ee\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ ES</text><rect x=\"154\" y=\"122\" width=\"212\" height=\"62\" fill=\"#f2d21f\"/><rect x=\"159\" y=\"127\" width=\"202\" height=\"52\" fill=\"#2b2b30\"/><text x=\"165\" y=\"171\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#f2d21f\" stroke=\"#f2d21f\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">RIMAX</text><text x=\"146\" y=\"218\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#f2f0ee\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">HOGAR EN VIVO</text><text x=\"260\" y=\"339\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"38\" fill=\"#f7eeee\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">ENTRA Y VIVE</text><text x=\"260\" y=\"375\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"38\" fill=\"#f7eeee\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">LA EXPERIENCIA</text></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 7.4,
+"fondo": 14.7,
+"pisos": 2,
+"marco": {
+"origen": [
+255.7,
+1319.4
+],
+"derecha": [
+-0.09545,
+0.99543
+],
+"fondo": [
+0.99543,
+0.09545
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.03,
+"a1": 0.8,
+"y0": 4.08,
+"y1": 4.6,
+"p": -0.01,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 77 52\"><g fill=\"none\" stroke=\"#4a3817\" stroke-width=\"4\" transform=\"translate(0.8 0.9)\"><path d=\"M4 11V41\"/><path d=\"M27 15.5A12.5 15 0 1 0 27 36.5\"/><ellipse cx=\"42.5\" cy=\"26\" rx=\"12\" ry=\"14\"/><path d=\"M60 41V13L73 39V11\"/></g><g fill=\"none\" stroke=\"#8a6a30\" stroke-width=\"3.6\"><path d=\"M4 11V41\"/><path d=\"M27 15.5A12.5 15 0 1 0 27 36.5\"/><ellipse cx=\"42.5\" cy=\"26\" rx=\"12\" ry=\"14\"/><path d=\"M60 41V13L73 39V11\"/></g><path d=\"M37.5 31L35 22.5L39.5 26L42.5 19L45.5 26L50 22.5L47.5 31Z\" fill=\"none\" stroke=\"#8a6a30\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M39.5 28L42.5 24L45.5 28\" fill=\"none\" stroke=\"#8a6a30\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.72,
+"a1": 2.28,
+"y0": 2.93,
+"y1": 3.15,
+"p": 0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 22\"><rect width=\"56\" height=\"22\" fill=\"#cfc4b5\"/><text x=\"11\" y=\"15.5\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"17\" fill=\"#2b2522\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">Pipud</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.8,
+"a1": 7.0,
+"y0": 3.15,
+"y1": 3.39,
+"p": -0.91,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 24\"><rect width=\"120\" height=\"24\" fill=\"#292a2f\"/><path transform=\"translate(3 1.5) scale(0.86)\" fill=\"#f4f4f4\" d=\"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z\"/><text x=\"29\" y=\"18\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#f4f4f4\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">Since 2009</text></svg>"
+}
+]
+}

@@ -1,0 +1,71 @@
+{
+"ancho": 20.1,
+"fondo": 16.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-946.51,
+-2183.17
+],
+"derecha": [
+-0.9516,
+0.30735
+],
+"fondo": [
+0.30735,
+0.9516
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.75,
+"y0": 3.55,
+"y1": 6.4,
+"p": -1.39,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 285\"><rect width=\"465\" height=\"285\" fill=\"#bfd3da\"/><path d=\"M0 0H465V70L0 110Z\" fill=\"#cfdfe4\"/><path d=\"M0 235L465 205V285H0Z\" fill=\"#aec6cf\"/><g stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M78 145L58 190L30 222M82 145L88 185L76 228\" stroke=\"#2b4a78\" stroke-width=\"15\"/><path d=\"M82 82L78 140\" stroke=\"#cf2430\" stroke-width=\"32\"/><path d=\"M70 85L40 118M95 85L125 112\" stroke=\"#cf2430\" stroke-width=\"11\"/><path d=\"M132 125L128 175L118 222\" stroke=\"#27405f\" stroke-width=\"17\"/><path d=\"M133 65L133 118\" stroke=\"#3f78ad\" stroke-width=\"34\"/><path d=\"M148 66L172 105\" stroke=\"#3f78ad\" stroke-width=\"11\"/><path d=\"M185 135L170 162L212 168L236 140\" stroke=\"#4d86b8\" stroke-width=\"17\"/><path d=\"M125 135L145 145L160 200H228L244 148H146M153 172H236M172 147L178 200M196 147V200M220 147L212 200M160 200L152 225H232\" stroke=\"#5d7f94\" stroke-width=\"4\"/></g><path d=\"M70 60Q66 32 84 32Q102 34 97 68L88 60Z\" fill=\"#4a2c20\"/><g fill=\"#d9a583\"><circle cx=\"84\" cy=\"52\" r=\"12\"/><circle cx=\"134\" cy=\"34\" r=\"13\"/><circle cx=\"190\" cy=\"114\" r=\"12\"/></g><path d=\"M120 33Q120 16 135 17Q149 18 148 32L136 26Z\" fill=\"#35231c\"/><path d=\"M177 113Q178 98 192 99Q204 101 203 112Z\" fill=\"#35231c\"/><g fill=\"#33434b\"><circle cx=\"160\" cy=\"234\" r=\"8\"/><circle cx=\"224\" cy=\"234\" r=\"8\"/></g><rect x=\"300\" y=\"18\" width=\"85\" height=\"77\" fill=\"#d3222c\"/><path d=\"M309 31H333Q358 31 354 55Q350 81 324 81H309L313 68H323Q337 68 339 55Q340 44 330 44H309Z\" fill=\"#fff\"/><path d=\"M358 42L371 31H378L370 81H356L361 48Z\" fill=\"#fff\"/><text x=\"252\" y=\"166\" font-family=\"Brush Script MT, cursive\" font-size=\"82\" font-weight=\"bold\" font-style=\"italic\" fill=\"#cf2430\" stroke=\"#cf2430\" stroke-width=\"2\" textLength=\"183\" lengthAdjust=\"spacingAndGlyphs\">lovers</text><g fill=\"#20282c\"><circle cx=\"290\" cy=\"210\" r=\"12\"/><circle cx=\"319\" cy=\"210\" r=\"12\"/><circle cx=\"348\" cy=\"210\" r=\"12\"/><circle cx=\"377\" cy=\"210\" r=\"12\"/><circle cx=\"406\" cy=\"210\" r=\"12\"/></g><text x=\"260\" y=\"257\" font-family=\"Arial\" font-size=\"24\" font-weight=\"bold\" fill=\"#20282c\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">www.d1.com.co</text></svg>"
+},
+{
+"cara": "der",
+"a0": -1.2,
+"a1": -0.38,
+"y0": 4.7,
+"y1": 5.9,
+"p": 4.73,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 120\"><rect width=\"82\" height=\"120\" fill=\"#c9252e\"/><path d=\"M8 32H28Q52 32 48 59Q44 88 20 88H8L12 74H19Q32 74 34 59Q35 46 25 46H8Z\" fill=\"#fff\"/><path d=\"M52 45L66 32H74L66 88H52L58 51Z\" fill=\"#fff\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.2,
+"a1": 0.2,
+"y0": 4.7,
+"y1": 5.9,
+"p": 0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 120\"><path d=\"M4 3H136V91L70 118L4 91Z\" fill=\"#c9252e\"/><path d=\"M9 8H131V88L70 112L9 88Z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><g fill=\"#fff\" font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\"><text x=\"70\" y=\"29\" font-size=\"19\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">PRECIOS</text><text x=\"70\" y=\"48\" font-size=\"19\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">BAJOS</text><text x=\"70\" y=\"73\" font-size=\"27\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">TODOS</text><text x=\"70\" y=\"91\" font-size=\"17\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">LOS DÍAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.83,
+"a1": 12.07,
+"y0": 4.88,
+"y1": 6.17,
+"p": -0.29,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 129\"><rect width=\"124\" height=\"129\" fill=\"#d3222c\"/><path d=\"M13 25H46Q82 25 77 63Q71 104 35 104H13L19 84H33Q53 84 56 63Q58 45 42 45H13Z\" fill=\"#fff\"/><path d=\"M82 44L102 25H113L102 104H81L89 54Z\" fill=\"#fff\"/></svg>"
+}
+]
+}

@@ -1,0 +1,82 @@
+{
+"ancho": 30.8,
+"fondo": 28.4,
+"pisos": 11,
+"marco": {
+"origen": [
+247.0,
+2274.7
+],
+"derecha": [
+-0.99315,
+-0.11684
+],
+"fondo": [
+-0.11684,
+0.99315
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 6.1,
+"y0": 2.75,
+"y1": 3.35,
+"p": 0.43,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 60\"><rect width=\"540\" height=\"60\" fill=\"#8c2a28\"/><rect y=\"56\" width=\"540\" height=\"4\" fill=\"#5e1a1a\"/><text x=\"40\" y=\"41\" font-family=\"Arial\" font-size=\"27\" fill=\"#f3dcd6\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">FRUTERIA</text><text x=\"192\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#ffffff\" stroke=\"#3a1414\" stroke-width=\"1.5\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">BOMBAY</text><circle cx=\"470\" cy=\"30\" r=\"22\" fill=\"#c23a35\" stroke=\"#ffffff\" stroke-width=\"2.5\"/><path d=\"M470 22C460 15 453 23 456 33C459 43 465 46 470 43C475 46 481 43 484 33C487 23 480 15 470 22Z\" fill=\"#ffffff\"/><path d=\"M470 21Q471 13 479 12Q478 20 470 21Z\" fill=\"#5fa045\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 11.1,
+"y0": 2.75,
+"y1": 3.35,
+"p": 0.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 60\"><rect width=\"430\" height=\"60\" fill=\"#201d1e\"/><rect y=\"57\" width=\"430\" height=\"3\" fill=\"#0f0d0e\"/><text x=\"70\" y=\"46\" font-family=\"Arial\" font-size=\"43\" fill=\"#f0ece4\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">SIARA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.8,
+"a1": 20.9,
+"y0": 2.75,
+"y1": 3.35,
+"p": 0.43,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 910 60\"><rect width=\"910\" height=\"60\" fill=\"#2f6b3c\"/><rect y=\"56\" width=\"910\" height=\"4\" fill=\"#1f4c2a\"/><circle cx=\"178\" cy=\"30\" r=\"21\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M163 34H179V42L195 29L179 17V25H163Z\" fill=\"#ffffff\"/><text x=\"212\" y=\"43\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"38\" fill=\"#ffffff\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">SERVIENTREGA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.9,
+"a1": 30.35,
+"y0": 2.97,
+"y1": 3.38,
+"p": 0.33,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 41\"><path d=\"M7 7Q13 1 19 5Q25 9 31 3\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\"/><text x=\"3\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"36\" fill=\"#ffffff\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">MARTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 27.7,
+"a1": 28.7,
+"y0": 1.25,
+"y1": 2.2,
+"p": 0.85,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 95\"><circle cx=\"50\" cy=\"33\" r=\"31\" fill=\"#f4eee6\"/><circle cx=\"50\" cy=\"33\" r=\"20\" fill=\"#c8402c\"/><circle cx=\"50\" cy=\"33\" r=\"23\" fill=\"none\" stroke=\"#c8402c\" stroke-width=\"7\" stroke-dasharray=\"5 4.03\"/><circle cx=\"50\" cy=\"33\" r=\"7\" fill=\"#f4eee6\"/><text x=\"4\" y=\"86\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">pizza - café</text></svg>"
+}
+]
+}

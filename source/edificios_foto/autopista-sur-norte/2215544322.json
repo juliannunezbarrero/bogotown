@@ -1,0 +1,49 @@
+{
+"ancho": 16.0,
+"fondo": 30.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-2173.31,
+-4760.0
+],
+"derecha": [
+0.30017,
+0.95388
+],
+"fondo": [
+0.95388,
+-0.30017
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 11.1,
+"y0": 3.35,
+"y1": 7.0,
+"p": -0.15,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 365\"><rect width=\"470\" height=\"365\" fill=\"#2b56b8\"/><text x=\"105\" y=\"174\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"32\" fill=\"#ffffff\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">Colwagen</text><g fill=\"none\" stroke=\"#62b0ee\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M264 126H308Q318 126 318 136V164Q318 174 308 174H262Q252 174 252 164V138Q252 126 264 126Z\"/><path d=\"M318 126H334Q352 128 352 150Q352 174 334 174H318\"/></g><text x=\"105\" y=\"257\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"78\" fill=\"#ffffff\" textLength=\"265\" lengthAdjust=\"spacingAndGlyphs\">Usados</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.1,
+"a1": 15.6,
+"y0": 3.35,
+"y1": 7.0,
+"p": -0.15,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 365\"><rect width=\"450\" height=\"365\" fill=\"#dde1e8\"/><path d=\"M176 92Q210 78 244 92Q247 116 236 134Q226 150 210 159Q194 150 184 134Q173 116 176 92Z\" fill=\"#c8242f\"/><text x=\"183\" y=\"109\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"16\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">DUCATI</text><path d=\"M179 116H242L241 120H219Q207 121 207 132V157L203 155V132Q203 120 190 120H180Z\" fill=\"#ffffff\"/><text x=\"90\" y=\"235\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" fill=\"#c8242f\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Ducati</text><text x=\"213\" y=\"235\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" fill=\"#34363c\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Certified</text><rect x=\"90\" y=\"249\" width=\"281\" height=\"2.5\" fill=\"#34363c\"/><text x=\"125\" y=\"277\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"22\" fill=\"#74777d\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Usadas Garantizadas</text></svg>"
+}
+]
+}

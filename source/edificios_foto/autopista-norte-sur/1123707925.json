@@ -1,0 +1,45 @@
+{
+"ancho": 11.1,
+"fondo": 24.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-1152.37,
+-1214.11
+],
+"derecha": [
+-0.31012,
+-0.9507
+],
+"fondo": [
+-0.9507,
+0.31012
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 8.05,
+"y0": 2.45,
+"y1": 3.95,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 150\"><defs><linearGradient id=\"a\" x1=\"0.6\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d6a9c\"/><stop offset=\"0.5\" stop-color=\"#c79a86\"/><stop offset=\"1\" stop-color=\"#f3b552\"/></linearGradient><linearGradient id=\"b\" x1=\"0.7\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5fa4ea\"/><stop offset=\"0.55\" stop-color=\"#a9cfe6\"/><stop offset=\"1\" stop-color=\"#f0e3b0\"/></linearGradient><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c3cf5a\"/><stop offset=\"1\" stop-color=\"#f2c84b\"/></linearGradient></defs><rect width=\"530\" height=\"150\" fill=\"#0b50cf\"/><text x=\"12\" y=\"108\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"87\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">MedPlus</text><path d=\"M446 26 C470 18 500 22 513 36 C523 48 517 72 502 96 C488 120 468 138 450 134 C434 130 432 112 434 90 Z\" fill=\"url(#b)\"/><path d=\"M392 14 C412 4 436 5 446 16 C456 30 456 66 450 90 C445 108 430 114 408 112 C384 111 369 104 367 86 C365 60 374 26 392 14 Z\" fill=\"url(#a)\"/><path d=\"M414 86 C430 80 446 86 448 101 C450 120 436 138 418 140 C402 141 392 131 393 116 C394 102 402 91 414 86 Z\" fill=\"url(#c)\" stroke=\"#f6e3a0\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 6.2,
+"y0": 2.45,
+"y1": 3.95,
+"p": 10.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 150\"><defs><linearGradient id=\"d\" x1=\"0.6\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8d6a9c\"/><stop offset=\"0.5\" stop-color=\"#c79a86\"/><stop offset=\"1\" stop-color=\"#f3b552\"/></linearGradient><linearGradient id=\"e\" x1=\"0.7\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5fa4ea\"/><stop offset=\"0.55\" stop-color=\"#a9cfe6\"/><stop offset=\"1\" stop-color=\"#f0e3b0\"/></linearGradient><linearGradient id=\"f\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c3cf5a\"/><stop offset=\"1\" stop-color=\"#f2c84b\"/></linearGradient></defs><rect width=\"530\" height=\"150\" fill=\"#0b50cf\"/><text x=\"12\" y=\"108\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"87\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">MedPlus</text><path d=\"M446 26 C470 18 500 22 513 36 C523 48 517 72 502 96 C488 120 468 138 450 134 C434 130 432 112 434 90 Z\" fill=\"url(#e)\"/><path d=\"M392 14 C412 4 436 5 446 16 C456 30 456 66 450 90 C445 108 430 114 408 112 C384 111 369 104 367 86 C365 60 374 26 392 14 Z\" fill=\"url(#d)\"/><path d=\"M414 86 C430 80 446 86 448 101 C450 120 436 138 418 140 C402 141 392 131 393 116 C394 102 402 91 414 86 Z\" fill=\"url(#f)\" stroke=\"#f6e3a0\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

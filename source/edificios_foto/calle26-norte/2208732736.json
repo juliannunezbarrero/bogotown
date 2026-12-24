@@ -1,0 +1,31 @@
+{
+"ancho": 21.7,
+"fondo": 36.2,
+"pisos": 17,
+"marco": {
+"origen": [
+-5994.7,
+3537.7
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 8.0,
+"y0": 1.2,
+"y1": 2.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 130\"><rect width=\"650\" height=\"130\" fill=\"#9ccb3a\"/><path d=\"M84 130 L93 104 Q95 97 103 97 L650 97 L650 130 Z\" fill=\"#24272b\"/><path d=\"M42 121 C35 98 4 78 4 47 A38 38 0 0 1 80 47 C80 78 49 98 42 121 Z\" fill=\"#2f7fc1\"/><circle cx=\"42\" cy=\"46\" r=\"28\" fill=\"#2f7fc1\" stroke=\"#eef3f5\" stroke-width=\"5\"/><path fill-rule=\"evenodd\" d=\"M31 64 V28 H45 A12 12 0 0 1 45 52 H39 V64 Z M39 35 V45 H44 A5 5 0 0 0 44 35 Z\" fill=\"#eef3f5\"/><text x=\"106\" y=\"88\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"88\" fill=\"#e9eee6\" textLength=\"500\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"116\" y=\"122\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#e9eee6\" textLength=\"502\" lengthAdjust=\"spacing\">SALA DE NEGOCIOS</text></svg>"
+}
+]
+}

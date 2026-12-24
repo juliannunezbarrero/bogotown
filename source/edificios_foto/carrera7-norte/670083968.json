@@ -1,0 +1,58 @@
+{
+"ancho": 20.0,
+"fondo": 13.2,
+"pisos": 6,
+"marco": {
+"origen": [
+1160.8,
+-2417.4
+],
+"derecha": [
+0.16034,
+0.98706
+],
+"fondo": [
+0.98706,
+-0.16034
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 19.1,
+"y0": 3.07,
+"y1": 4.06,
+"p": 0.68,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 99\"><rect width=\"570\" height=\"99\" fill=\"#f5a81c\"/><g transform=\"translate(140 21) skewX(-35)\" fill=\"#cf1a20\"><path d=\"M0 0H95Q120 0 120 20V36Q120 56 90 56H0V22H36V40H75Q84 40 84 32V22Q84 16 76 16H0Z\"/><path d=\"M130 0H164V20H192V0H226V56H192V36H164V56H130Z\"/><path d=\"M236 0H270V40H330V56H236Z\"/><path d=\"M-45 38H-8V42H-45ZM-45 45H-8V49H-45ZM-45 52H-8V56H-45Z\"/><path d=\"M338 38H400V42H338ZM338 45H400V49H338ZM338 52H400V56H338Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 12.3,
+"y0": 3.15,
+"y1": 3.95,
+"p": 0.93,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 80\"><rect width=\"530\" height=\"80\" fill=\"#465154\"/><text x=\"10\" y=\"57\" font-family=\"Arial\" font-size=\"46\" font-style=\"italic\" fill=\"#e8eeee\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">LAV</text><path d=\"M90 54Q98 28 103 38T108 54Q116 30 121 40T126 52Q134 24 139 34T146 48\" fill=\"none\" stroke=\"#e8eeee\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M186 12A29 29 0 1 0 214 46A23 23 0 1 1 186 12Z\" fill=\"#3f8fc4\"/><path d=\"M190 10A29 29 0 0 1 217 40A24 24 0 0 0 190 10Z\" fill=\"#a9d3e8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.65,
+"a1": 6.55,
+"y0": 1.2,
+"y1": 3.15,
+"p": 0.56,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 195\"><rect width=\"90\" height=\"195\" fill=\"#cfd9e2\"/><rect x=\"8\" y=\"10\" width=\"74\" height=\"24\" fill=\"#2d5486\"/><text x=\"13\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><g fill=\"#7f9bb8\"><rect x=\"14\" y=\"50\" width=\"62\" height=\"4\"/><rect x=\"14\" y=\"62\" width=\"52\" height=\"4\"/><rect x=\"14\" y=\"74\" width=\"58\" height=\"4\"/><rect x=\"14\" y=\"86\" width=\"46\" height=\"4\"/></g><text x=\"10\" y=\"178\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#2d5486\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">EXPRESS</text></svg>"
+}
+]
+}

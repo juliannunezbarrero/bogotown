@@ -1,0 +1,149 @@
+{
+ "predio": "Universidad ECCI, campus Calle 170",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 170: esférica de dic-2025 y fotos de calle de may-2026.",
+ "dentro": [
+  -3823.0,
+  -7566.6
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3873.1,
+     -7469.7
+    ],
+    [
+     -3862.0,
+     -7473.6
+    ],
+    [
+     -3863.0,
+     -7482.2
+    ]
+   ],
+   "nombre": "Calle 170, occidente",
+   "retiro": 0.3,
+   "color": "#4a5058",
+   "colorPoste": "#3f6fa8",
+   "alto": 2.3,
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3863.0,
+     -7482.2
+    ],
+    [
+     -3858.4,
+     -7483.2
+    ],
+    [
+     -3855.0,
+     -7483.3
+    ]
+   ],
+   "nombre": "Calle 170, entrada",
+   "retiro": 0.3,
+   "color": "#4a5058",
+   "colorPoste": "#3f6fa8",
+   "alto": 2.3,
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3849.2,
+     -7484.4
+    ],
+    [
+     -3841.4,
+     -7486.0
+    ],
+    [
+     -3840.0,
+     -7480.6
+    ]
+   ],
+   "nombre": "Calle 170, salida",
+   "retiro": 0.3,
+   "color": "#4a5058",
+   "colorPoste": "#3f6fa8",
+   "alto": 2.3,
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3839.8,
+     -7480.2
+    ],
+    [
+     -3722.8,
+     -7509.8
+    ],
+    [
+     -3610.9,
+     -7542.0
+    ]
+   ],
+   "nombre": "Calle 170",
+   "retiro": 0.5,
+   "seto": {
+    "alto": 3,
+    "fondo": 1.2
+   },
+   "color": "#4a5058",
+   "colorPoste": "#3f6fa8",
+   "alto": 2.3,
+   "zocalo": "#a9a69c",
+   "altoZocalo": 0.4
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -3610.9,
+     -7542.0
+    ],
+    [
+     -3644.6,
+     -7658.2
+    ],
+    [
+     -3683.6,
+     -7794.1
+    ]
+   ],
+   "nombre": "costado oriental",
+   "retiro": 0.8,
+   "color": "#a9583f"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3859.6,
+   "z": -7482.8,
+   "ancho": 5,
+   "color": "#3f6fa8",
+   "relleno": "malla",
+   "colorPilar": "#3f6fa8"
+  },
+  {
+   "x": -3845.4,
+   "z": -7485.3,
+   "ancho": 6,
+   "color": "#3f6fa8",
+   "relleno": "malla",
+   "hojas": "batientes",
+   "colorPilar": "#3f6fa8"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 18.1,
+"fondo": 32.7,
+"pisos": 5,
+"marco": {
+"origen": [
+653.36,
+-2663.04
+],
+"derecha": [
+0.02438,
+0.9997
+],
+"fondo": [
+0.9997,
+-0.02438
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 8.15,
+"y0": 7.75,
+"y1": 8.6,
+"p": 0.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 85\"><rect width=\"100\" height=\"85\" fill=\"#b8323a\"/><rect width=\"100\" height=\"27\" fill=\"#d9d3d3\"/><path d=\"M6 14L14 6L22 14V22H6Z\" fill=\"#b8323a\"/><rect x=\"12\" y=\"15\" width=\"4\" height=\"7\" fill=\"#d9d3d3\"/><rect x=\"28\" y=\"9\" width=\"64\" height=\"6\" fill=\"#b8323a\"/><rect x=\"28\" y=\"18\" width=\"48\" height=\"3\" fill=\"#8a5a5e\"/><text x=\"50\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f3dcdc\" text-anchor=\"middle\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">VENTA</text><rect x=\"12\" y=\"60\" width=\"76\" height=\"6\" fill=\"#e6b9bc\"/><rect x=\"20\" y=\"71\" width=\"60\" height=\"5\" fill=\"#e6b9bc\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.08,
+"a1": 8.4,
+"y0": 2.55,
+"y1": 2.95,
+"p": 0.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 40\"><rect width=\"32\" height=\"40\" fill=\"#d8b92e\"/><rect x=\"1.5\" y=\"1.5\" width=\"29\" height=\"37\" fill=\"none\" stroke=\"#3a3416\" stroke-width=\"0.8\"/><path d=\"M16 5L22 7.5V12C22 16 19 18.500 16 20C13 18.500 10 16 10 12V7.500Z\" fill=\"#3a3416\"/><rect x=\"5\" y=\"24\" width=\"22\" height=\"3\" fill=\"#3a3416\"/><rect x=\"5\" y=\"29\" width=\"22\" height=\"2\" fill=\"#5a5020\"/><rect x=\"8\" y=\"33\" width=\"16\" height=\"2\" fill=\"#5a5020\"/></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 19.4,
+"fondo": 30.5,
+"pisos": 4,
+"marco": {
+"origen": [
+259.6,
+-238.3
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.1,
+"a1": 15.8,
+"y0": 2.68,
+"y1": 3.52,
+"p": 0.46,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 84\"><rect width=\"370\" height=\"84\" fill=\"#1d2160\"/><circle cx=\"43\" cy=\"43\" r=\"39\" fill=\"#11143f\"/><circle cx=\"42\" cy=\"42\" r=\"38\" fill=\"#f1f1f4\"/><g transform=\"translate(4.2 4.2) scale(.54)\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M70 60V90C70 116 32 116 32 94C32 80 42 76 54 76H94\" stroke=\"#e0a040\" stroke-width=\"8\"/><path d=\"M60 18H54V30C54 40 62 46 70 46C78 46 86 40 86 30V18H80M70 46V62\" stroke=\"#1d2160\" stroke-width=\"9\"/><circle cx=\"106\" cy=\"76\" r=\"13\" fill=\"#1d2160\"/><circle cx=\"106\" cy=\"76\" r=\"6\" fill=\"#c9ccd6\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"87\" y=\"64\" font-size=\"60\" fill=\"#0f1238\" textLength=\"223\" lengthAdjust=\"spacing\">SANATY</text><text x=\"85\" y=\"62\" font-size=\"60\" fill=\"#f1f1f4\" textLength=\"223\" lengthAdjust=\"spacing\">SANATY</text><text x=\"312\" y=\"80\" font-size=\"25\" fill=\"#f1f1f4\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">I.P.S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 8.6,
+"y0": 0.75,
+"y1": 2.15,
+"p": 0.62,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\"><circle cx=\"70\" cy=\"70\" r=\"69\" fill=\"#173f8f\"/><circle cx=\"70\" cy=\"70\" r=\"67\" fill=\"#1d50ae\"/><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M70 60V90C70 116 32 116 32 94C32 80 42 76 54 76H94\" stroke=\"#e0a040\" stroke-width=\"7\"/><path d=\"M60 18H54V30C54 40 62 46 70 46C78 46 86 40 86 30V18H80M70 46V62\" stroke=\"#eef0f4\" stroke-width=\"8\"/></g><circle cx=\"106\" cy=\"76\" r=\"13\" fill=\"#23263a\"/><circle cx=\"106\" cy=\"76\" r=\"7\" fill=\"#d5d8de\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.35,
+"a1": 8.45,
+"y0": 2.27,
+"y1": 2.65,
+"p": 0.62,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 38\"><rect width=\"110\" height=\"38\" fill=\"#d2d3d6\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"bold\" fill=\"#202226\"><text x=\"3\" y=\"15\" font-size=\"17\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CALLE 93B</text><text x=\"14\" y=\"35\" font-size=\"17\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Nº13-60</text></g></svg>"
+}
+]
+}

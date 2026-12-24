@@ -1,0 +1,82 @@
+{
+"ancho": 18.0,
+"fondo": 29.5,
+"pisos": 6,
+"marco": {
+"origen": [
+466.52,
+-94.0
+],
+"derecha": [
+-0.0068,
+0.99998
+],
+"fondo": [
+0.99998,
+0.0068
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.68,
+"a1": 12.82,
+"y0": 0.99,
+"y1": 2.93,
+"p": 1.91,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 314 194\"><rect width=\"314\" height=\"194\" fill=\"#15191a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#15191a\" stroke=\"#b5bb86\" stroke-width=\"1.2\"><text x=\"3\" y=\"21\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FUN FITNESS PERFO</text><text x=\"3\" y=\"49\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">TNESS PERFORMANCE</text><text x=\"3\" y=\"77\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FUN FITNESS PERFO</text><text x=\"3\" y=\"105\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">CE FUN FITNESS PE</text><text x=\"3\" y=\"133\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FORMANCE FUN FITN</text><text x=\"3\" y=\"161\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">NESS PERFORMANCE</text><text x=\"3\" y=\"189\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FUN FITNESS PERFO</text></g><path d=\"M176 14H244V124H274V182H176Z\" fill=\"#15191a\"/><g font-family=\"Impact, Arial Narrow\" font-size=\"60\" fill=\"#15191a\" stroke-width=\"2\"><text x=\"180\" y=\"67\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#6c7274\">BIGG</text><text x=\"180\" y=\"121\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#f2f2ee\">LIFE</text><text x=\"180\" y=\"176\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\" stroke=\"#f2f2ee\">CHANGE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.83,
+"a1": 16.97,
+"y0": 0.99,
+"y1": 2.93,
+"p": 1.93,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 314 194\"><rect width=\"314\" height=\"194\" fill=\"#15191a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#15191a\" stroke=\"#b5bb86\" stroke-width=\"1.2\"><text x=\"3\" y=\"21\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">PERFORMANCE FUN</text><text x=\"3\" y=\"49\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">RMANCE FUN FITNES</text><text x=\"3\" y=\"77\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FUN FITNESS PERFO</text><text x=\"3\" y=\"105\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">SS PERFORMANCE FU</text><text x=\"3\" y=\"133\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">FUN FITNESS PERFO</text><text x=\"3\" y=\"161\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">MANCE FUN FITNESS</text><text x=\"3\" y=\"189\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">PERFORMANCE FUN</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 6.75,
+"y0": 3.68,
+"y1": 4.02,
+"p": 0.72,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 34\"><text x=\"3\" y=\"29\" font-family=\"Georgia, serif\" font-style=\"italic\" font-size=\"34\" fill=\"#5a5f5c\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\" style=\"font-variant-numeric:lining-nums\">93-78</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.2,
+"a1": 20.0,
+"y0": 0.2,
+"y1": 4.0,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 380\"><rect width=\"1280\" height=\"380\" fill=\"#1f6f6b\"/><path d=\"M0 0H1280V45C1100 110 960 20 780 70S420 120 260 60S80 70 0 40Z\" fill=\"#2f9187\"/><path d=\"M0 60C70 90 90 230 60 380H0Z\" fill=\"#d98a3d\"/><path d=\"M45 60C130 130 140 260 110 380H60C90 240 80 140 45 60Z\" fill=\"#7a2f3c\"/><path d=\"M110 380C150 260 260 230 350 290S500 340 560 380Z\" fill=\"#1b2b45\"/><path d=\"M120 380C190 310 270 320 330 380Z\" fill=\"#3f8fa8\"/><g fill=\"none\" stroke=\"#e3b04b\" stroke-width=\"30\" stroke-linecap=\"round\"><path d=\"M290 350V150M290 270H235V195M290 245H345V180\"/></g><g fill=\"#ead9b8\"><path d=\"M150 135a32 32 0 0 1 60-20a38 38 0 0 1 70 12a22 22 0 0 1 10 38H160a18 18 0 0 1-10-30Z\"/><path d=\"M640 120a35 35 0 0 1 65-22a42 42 0 0 1 78 16a24 24 0 0 1 8 42H650a20 20 0 0 1-10-36Z\"/></g><path d=\"M400 80L520 50L590 150L470 200Z\" fill=\"#d8452f\"/><path d=\"M400 80L470 200L430 240L365 125Z\" fill=\"#8f2b30\"/><path d=\"M520 50L590 150L625 120L560 35Z\" fill=\"#ee9a4d\"/><path d=\"M480 380C490 270 580 210 680 230S800 310 790 380Z\" fill=\"#11182a\"/><path d=\"M560 380C580 300 640 270 700 300S750 350 750 380Z\" fill=\"#c93d35\"/><path d=\"M790 380C760 270 800 170 890 140S1040 180 1030 270L1070 310L1025 325V380Z\" fill=\"#d9643a\"/><path d=\"M790 250C780 150 860 90 950 110S1050 180 1030 220C960 170 870 180 790 250Z\" fill=\"#5b2140\"/><path d=\"M930 245q30-25 60 0q-30 20-60 0Z\" fill=\"#f1e3c4\"/><circle cx=\"962\" cy=\"244\" r=\"9\" fill=\"#11182a\"/><path d=\"M1070 380C1060 250 1130 130 1280 110V380Z\" fill=\"#1b2b45\"/><path d=\"M1130 380C1130 280 1190 210 1280 200V380Z\" fill=\"#e3a043\"/><path d=\"M1190 380C1195 320 1230 285 1280 280V380Z\" fill=\"#c93d35\"/><circle cx=\"1130\" cy=\"105\" r=\"42\" fill=\"#f0b552\"/></svg>"
+}
+]
+}

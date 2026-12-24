@@ -1,0 +1,101 @@
+{
+"ancho": 9.0,
+"fondo": 18.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-3281.52,
+1796.9
+],
+"derecha": [
+-0.04229,
+0.99911
+],
+"fondo": [
+0.99911,
+0.04229
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.26,
+"a1": 1.23,
+"y0": 3.5,
+"y1": 4.8,
+"p": 0.34,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 97 130\"><rect width=\"97\" height=\"130\" fill=\"#ecd22c\"/><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"23\" font-size=\"25\" fill=\"#cf3a28\" textLength=\"89\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"4\" y=\"49\" font-size=\"31\" fill=\"#25262b\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">LOCAL</text><text x=\"68\" y=\"48\" font-size=\"27\" fill=\"#cf3a28\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">1</text><text x=\"80\" y=\"37\" font-size=\"13\" fill=\"#cf3a28\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">er</text><text x=\"4\" y=\"76\" font-size=\"31\" fill=\"#25262b\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">BODEGA</text><text x=\"63\" y=\"76\" font-size=\"29\" fill=\"#cf3a28\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">PISO</text><text x=\"4\" y=\"101\" font-size=\"27\" fill=\"#25262b\" textLength=\"89\" lengthAdjust=\"spacingAndGlyphs\">320 274 9104</text><text x=\"4\" y=\"125\" font-size=\"27\" fill=\"#25262b\" textLength=\"89\" lengthAdjust=\"spacingAndGlyphs\">321 425 9011</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.42,
+"a1": 3.42,
+"y0": 4.56,
+"y1": 4.82,
+"p": 0.34,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 26\"><rect width=\"100\" height=\"26\" fill=\"#eceeed\"/><text x=\"4\" y=\"20.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#2b3039\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 5.6,
+"y0": 3.78,
+"y1": 4.7,
+"p": 0.34,
+"reemplaza": [
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 92\"><rect width=\"100\" height=\"92\" fill=\"#ebe8e4\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"32\" font-size=\"35\" fill=\"#cf3f2e\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"12\" y=\"59\" font-size=\"28\" fill=\"#2a2c34\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PRIMER</text><text x=\"4\" y=\"85\" font-size=\"26\" fill=\"#cf3f2e\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">320 274 91 04</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.68,
+"a1": 6.68,
+"y0": 3.78,
+"y1": 4.7,
+"p": 0.34,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 92\"><rect width=\"100\" height=\"92\" fill=\"#ebe8e4\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"7\" y=\"32\" font-size=\"34\" fill=\"#2a3c8c\" textLength=\"86\" lengthAdjust=\"spacing\">LOCAL</text><text x=\"13\" y=\"60\" font-size=\"29\" fill=\"#2a2c34\" textLength=\"74\" lengthAdjust=\"spacing\">PISO</text><text x=\"4\" y=\"85\" font-size=\"26\" fill=\"#cf3f2e\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">321 425 9011</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.27,
+"a1": 2.53,
+"y0": 1.91,
+"y1": 2.21,
+"p": -0.01,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26 30\"><rect width=\"26\" height=\"30\" fill=\"#e8e5e1\"/><text x=\"8.5\" y=\"18.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#2b2c33\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"13\" cy=\"14\" r=\"9\" fill=\"none\" stroke=\"#c23a34\" stroke-width=\"2.2\"/><path d=\"M6.6 7.6L19.4 20.4\" stroke=\"#c23a34\" stroke-width=\"2.2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.62,
+"a1": 6.88,
+"y0": 1.91,
+"y1": 2.21,
+"p": -0.01,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 26 30\"><rect width=\"26\" height=\"30\" fill=\"#e8e5e1\"/><text x=\"8.5\" y=\"18.5\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#2b2c33\" textLength=\"9\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"13\" cy=\"14\" r=\"9\" fill=\"none\" stroke=\"#c23a34\" stroke-width=\"2.2\"/><path d=\"M6.6 7.6L19.4 20.4\" stroke=\"#c23a34\" stroke-width=\"2.2\"/></svg>"
+}
+]
+}

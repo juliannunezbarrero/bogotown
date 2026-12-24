@@ -1,0 +1,73 @@
+{
+"ancho": 59.3,
+"fondo": 151.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-5853.4,
+3624.2
+],
+"derecha": [
+0.34174,
+0.93979
+],
+"fondo": [
+0.93979,
+-0.34174
+]
+},
+"logos": [
+{
+"y0": 6.7,
+"y1": 8.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><polygon points=\"48,3 112,3 157,48 157,112 112,157 48,157 3,112 3,48\" fill=\"#f4f4f4\"/><polygon points=\"52,13 108,13 147,52 147,108 108,147 52,147 13,108 13,52\" fill=\"#ffffff\" stroke=\"#a3162a\" stroke-width=\"8\"/><path d=\"M31 112V50L55 82L78 50V112\" fill=\"none\" stroke=\"#a3162a\" stroke-width=\"12\" stroke-linejoin=\"miter\"/><path d=\"M131 58L122 49H101L91 60V101L101 111H121L130 102V83H110\" fill=\"none\" stroke=\"#a3162a\" stroke-width=\"12\"/></svg>",
+"perfil": [
+[
+5.2064,
+8.7674
+],
+[
+5.7355,
+8.9596
+],
+[
+6.0,
+8.9812
+],
+[
+6.7936,
+9.3439
+]
+]
+},
+{
+"y0": 6.7,
+"y1": 7.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 120\"><rect width=\"650\" height=\"120\" fill=\"#4a4542\"/><ellipse cx=\"92\" cy=\"60\" rx=\"78\" ry=\"41\" fill=\"none\" stroke=\"#dfe3e6\" stroke-width=\"8\"/><path d=\"M62 29L78 25C76 40 75 50 80 53C90 57 101 47 110 24L128 30C116 51 109 70 110 93L96 96C99 79 99 70 93 67C82 64 72 76 65 95L50 89C59 72 63 52 62 29Z\" fill=\"#dfe3e6\"/><text x=\"196\" y=\"86\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"70\" fill=\"#e6e9eb\" textLength=\"438\" lengthAdjust=\"spacingAndGlyphs\">HYUNDAI</text></svg>",
+"perfil": [
+[
+14.526,
+13.029
+],
+[
+20.974,
+18.4258
+]
+]
+},
+{
+"cara": "der",
+"a0": 37.3,
+"a1": 38.9,
+"y0": 6.6,
+"y1": 8.1,
+"p": 43.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 150\"><rect width=\"160\" height=\"150\" fill=\"#8f9296\"/><g fill=\"#5e3a2c\" transform=\"translate(8 -6) scale(.9)\"><path d=\"M28 26L70 48L76 72L56 60L77 100V128L46 70L60 76L52 54Z\"/><path d=\"M132 26L90 48L84 72L104 60L83 100V128L114 70L100 76L108 54Z\"/></g><text x=\"24\" y=\"137\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"24\" fill=\"#5e3a2c\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">CUPRA</text></svg>"
+}
+]
+}

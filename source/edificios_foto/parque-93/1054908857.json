@@ -1,0 +1,69 @@
+{
+"ancho": 19.1,
+"fondo": 29.8,
+"pisos": 6,
+"marco": {
+"origen": [
+240.5,
+-239.0
+],
+"derecha": [
+1.0,
+0.0
+],
+"fondo": [
+0.0,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 13.6,
+"y0": 3.4,
+"y1": 8.8,
+"p": 0.94,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 540'><rect width='400' height='540' fill='#c04a2c'/><path d='M32 0V222Q32 268 78 268H322Q368 268 368 222V0' fill='none' stroke='#f3dccb' stroke-width='4'/><text x='200' y='88' text-anchor='middle' font-family='Verdana' font-weight='bold' font-size='25' fill='#f7ece4' textLength='306' lengthAdjust='spacingAndGlyphs'>Proyecto financiado por:</text><rect x='130' y='116' width='140' height='130' rx='26' fill='#2b3a8e'/><g fill='#f3e533'><path d='M146 172h13v54h-13z'/><path d='M166 178l13-4v12h11v10h-11v14q0 6 6 6h5v10h-9q-15 0-15-15z'/><text x='191' y='226' font-family='Verdana' font-weight='bold' font-size='53' textLength='69' lengthAdjust='spacingAndGlyphs'>aú</text></g><text x='210' y='345' text-anchor='middle' font-family='Verdana' font-size='33' fill='#f7ece4' textLength='320' lengthAdjust='spacingAndGlyphs'>Pásate al banco que</text><text x='210' y='393' text-anchor='middle' font-family='Verdana' font-weight='bold' font-size='32' fill='#f3e533' textLength='270' lengthAdjust='spacingAndGlyphs'>sí quieres usar.</text><text x='60' y='478' font-family='Verdana' font-size='23' fill='#f7ece4' textLength='88' lengthAdjust='spacingAndGlyphs'>Entra a</text><text x='155' y='478' font-family='Verdana' font-weight='bold' font-size='23' fill='#f3e533' textLength='205' lengthAdjust='spacingAndGlyphs'>voyconitau.co</text><text transform='translate(24 472) rotate(-90)' font-family='Arial' font-weight='bold' font-size='14' fill='#f3dccb' textLength='68' lengthAdjust='spacingAndGlyphs'>VIGILADO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.45,
+"a1": 8.75,
+"y0": 0.78,
+"y1": 2.08,
+"p": 0.6,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 130'><rect width='330' height='130' fill='#2f8fd6'/><path d='M0 62Q80 45 165 62T330 58V130H0z' fill='#a9d3ee'/><path d='M0 72Q50 66 72 130H0zM262 130Q290 98 330 100V130z' fill='#d94f7c'/><path d='M0 90h18v14h18v14h18v12H36v-12H18v-14H0zM290 112h20v-12h20v14h-20v16h-20z' fill='#8fb9dc'/><g fill='none' stroke-width='3'><rect x='26' y='7' width='36' height='9' rx='4' stroke='#e86a8c'/><rect x='14' y='22' width='44' height='9' rx='4' stroke='#5c6fd0'/><rect x='26' y='54' width='38' height='9' rx='4' stroke='#e8d84a'/><path d='M136 20h26v14h-26zM142 34v14h14V34M149 12v8' stroke='#7fd36a'/></g><g fill='#f2dc3c' stroke='#24306e'><path d='M74 18l14-9 6 9-6 10zM58 43l14-9 8 9-8 9z'/></g><ellipse cx='130' cy='112' rx='44' ry='13' fill='#2455b0'/><path d='M122 66h64l-8 8h-20l3 40h-14l3-40h-20z' fill='#5aa7e0' stroke='#24306e' stroke-width='2'/><path d='M14 78q2-8 10-4 4 8 14 2 18-12 24 8 4 26-20 30l-20 2q12-8 4-18-10-8-12-20z' fill='#6a55b8' stroke='#24306e' stroke-width='2'/><g stroke='#24306e' stroke-width='2'><path d='M98 32l22-2 10 28 18 8 6 36-10-4-8-22-34-4-14-26z' fill='#2c3f9e'/><circle cx='109' cy='22' r='8' fill='#f0b48c'/><path d='M100 20q4-10 18-5l-2 6z' fill='#d9682c'/><path d='M178 38l28-2 16 14 28 8-4 10-24-2 6 54h-10l-10-46-34-22z' fill='#f07ea8'/><circle cx='184' cy='27' r='8' fill='#f0b48c'/><path d='M176 24q6-14 18-4l2 12-8-6z' fill='#2a2350'/><path d='M264 42l16-2 8 32-4 24 22 20-8 8-42-2 14-16-10-22z' fill='#86cf3c'/><circle cx='271' cy='26' r='8' fill='#f0b48c'/><path d='M260 24q2-12 16-8 6 16 2 34l-12 12z' fill='#43287a'/><path d='M178 126q8-14 8-34l10 6h16l8-8 2 20-14 16z' fill='#fff'/></g><path d='M190 106h6m8 0h6m-14 8h8' stroke='#222' stroke-width='2'/><path d='M212 14q6-10 14-4 12 0 6 8h-18z' fill='#d8ecfa'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.85,
+"a1": 14.15,
+"y0": 0.78,
+"y1": 2.08,
+"p": 0.6,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 130'><rect width='330' height='130' fill='#b45bb8'/><path d='M0 0H330V40Q200 20 0 62z' fill='#c96cc4'/><path d='M0 100Q90 84 180 98T330 92V130H0z' fill='#e0568f'/><ellipse cx='125' cy='115' rx='82' ry='11' fill='#8a55b5'/><g fill='none' stroke='#6a3da0' stroke-width='3'><path d='M236 6h38l12 32h-40zM246 12h24l8 20h-26zM258 38l-4 22h34l-6-22M210 8v40M300 10v50'/></g><g stroke='#3a1c50' stroke-width='2'><path d='M42 30q20 8 24 40l24 12-6 12-34-12q-14-24-8-52z' fill='#f3eef5'/><path d='M46 42q10 12 12 30l-8-4q-6-12-4-26z' fill='#5eb548'/><path d='M66 88l-8 34M80 92l8 28' stroke='#4aa04a' stroke-width='5'/><path d='M84 36l26-4 14 16-10 18 26 10 38 4-4 10-44 2-14-8 22 34-12 4-32-38-20-8z' fill='#df3b30'/><path d='M76 28q0-22 24-22 22 2 20 24l12 6-18 6-10-8-14 12-22 6z' fill='#a8431f'/><circle cx='102' cy='23' r='9' fill='#f0a878'/><path d='M112 40l34-10 4 6-32 14z' fill='#df3b30'/></g><path d='M132 22l54-6 18 30-54 6z' fill='#6fa6e0' fill-opacity='.55' stroke='#5a5cc8' stroke-width='3'/><path d='M144 28l38-4M150 36l38-4M156 44l36-4' stroke='#7fe0c8' stroke-width='2'/><g fill='#3b7fc4'><path d='M46 108h12v18H46zM188 104h18l-3 18h-12z'/></g><path d='M34 98q0-18 5-20 5 12 0 20M42 98q8-14 12-14-2 12-8 18M196 104l-10-16 10 6 2-14 4 14 10-6-8 16z' fill='#2f9a62'/><rect x='32' y='112' width='9' height='12' fill='#f4eef4'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 7.15,
+"y0": 2.45,
+"y1": 3.2,
+"p": 0.6,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 75'><rect width='85' height='75' fill='#e8e9ec'/><rect x='1' y='1' width='83' height='73' fill='none' stroke='#253066'/><rect x='3' y='3' width='79' height='19' fill='#253066'/><g font-family='Arial' font-weight='bold' fill='#fff' text-anchor='middle'><text x='42.5' y='11' font-size='8' textLength='70' lengthAdjust='spacingAndGlyphs'>USO OBLIGATORIO</text><text x='42.5' y='20' font-size='8' textLength='30' lengthAdjust='spacingAndGlyphs'>DE EPP</text></g><g fill='#253066'><circle cx='12' cy='32' r='7.5'/><circle cx='32' cy='32' r='7.5'/><circle cx='52' cy='32' r='7.5'/><circle cx='72' cy='32' r='7.5'/><circle cx='12' cy='51' r='7.5'/><circle cx='32' cy='51' r='7.5'/><circle cx='52' cy='51' r='7.5'/><circle cx='72' cy='51' r='7.5'/></g><g fill='#fff'><path d='M7 33q0-6 5-6t5 6zM27 30h4v4h-4zM33 30h4v4h-4zM49 28h6v5l-3 4-3-4zM70 27h4v6l3 2v2h-7zM9 48l2-2h4v8H9zM29 46h6l2 10H27zM49 46h2v4h2v-4h2v10h-6zM69 47h6v3l-3 6-3-6z'/></g><text x='42.5' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='5' fill='#253066' textLength='74' lengthAdjust='spacingAndGlyphs'>EVITE ACCIDENTES, USE SU EQUIPO</text></svg>"
+}
+]
+}

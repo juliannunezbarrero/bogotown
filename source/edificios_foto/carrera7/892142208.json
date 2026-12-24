@@ -1,0 +1,57 @@
+{
+"ancho": 33.6,
+"fondo": 14.0,
+"pisos": 5,
+"marco": {
+"origen": [
+997.96,
+1507.7
+],
+"derecha": [
+0.36676,
+-0.93032
+],
+"fondo": [
+-0.93032,
+-0.36676
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.75,
+"a1": 15.1,
+"y0": 3.38,
+"y1": 3.88,
+"p": -1.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 50\"><rect width=\"335\" height=\"50\" fill=\"#434c59\"/><g fill=\"none\" stroke=\"#15181c\" stroke-width=\"4.5\" stroke-linejoin=\"miter\"><path d=\"M12 42V20Q12 9 21 9Q30 9 30 20V42M12 29H30\"/><path d=\"M40 42V9H49Q59 9 59 18Q59 27 49 27H40\"/><path d=\"M64 10H86M75 10V42\"/><circle cx=\"104\" cy=\"25.500\" r=\"15.500\"/><path d=\"M145 10H136Q128 10 128 17Q128 24 136 25Q145 26 145 33Q145 41 136 41H126\"/><path d=\"M157 7V16\"/><path d=\"M185 10H169V41H185M169 21H182\"/><path d=\"M194 8V41H207\"/><path d=\"M225 42V9L243 41V8\"/><circle cx=\"264\" cy=\"25.500\" r=\"14\"/><path d=\"M300 13Q296 10 293 10Q283 11 283 25.500Q283 41 293 41H301V27H292\"/></g><g fill=\"none\" stroke=\"#15181c\" stroke-width=\"4\"><path d=\"M306 42V20Q306 9 312 9Q318 9 318 20V42M306 29H318\"/><path d=\"M324 8V41H331M331 7V15\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.55,
+"a1": 16.9,
+"y0": 3.42,
+"y1": 3.84,
+"p": -1.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35 42\"><rect width=\"35\" height=\"42\" fill=\"#434c59\"/><g fill=\"none\" stroke=\"#15181c\" stroke-width=\"4.5\"><circle cx=\"17.500\" cy=\"13\" r=\"6.500\"/><circle cx=\"17.500\" cy=\"28\" r=\"8.500\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 12.3,
+"y0": 1.9,
+"y1": 2.8,
+"p": 0.56,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 90\"><rect width=\"100\" height=\"90\" fill=\"#7a4a35\"/><rect x=\"3\" y=\"3\" width=\"94\" height=\"84\" fill=\"none\" stroke=\"#5a3324\" stroke-width=\"3\"/><g fill=\"#e5dcc5\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"50\" y=\"38\" font-size=\"24\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"50\" y=\"68\" font-size=\"24\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">NOGAL</text></g></svg>"
+}
+]
+}

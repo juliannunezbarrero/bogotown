@@ -1,0 +1,80 @@
+{
+"ancho": 13.9,
+"fondo": 24.4,
+"pisos": 7,
+"marco": {
+"origen": [
+-169.15,
+-2315.6
+],
+"derecha": [
+-0.99337,
+0.11494
+],
+"fondo": [
+0.11494,
+0.99337
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.4,
+"a1": 12.95,
+"y0": 2.42,
+"y1": 2.96,
+"p": 0.17,
+"reemplaza": [
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 54\"><rect width=\"355\" height=\"54\" fill=\"#2b3832\"/><g fill=\"#465a4d\"><path d=\"M0 54Q8 18 44 8Q38 42 0 54Z\"/><path d=\"M120 0Q152 6 166 40Q130 34 120 0Z\"/><path d=\"M172 54Q180 18 218 6Q212 42 172 54Z\"/><path d=\"M325 0Q350 10 355 42Q328 32 325 0Z\"/></g><g fill=\"#5f7263\"><path d=\"M22 0Q48 2 60 24Q32 24 22 0Z\"/><path d=\"M140 54Q148 32 176 28Q168 50 140 54Z\"/><path d=\"M200 54Q208 34 232 30Q226 50 200 54Z\"/></g><g fill=\"none\" stroke=\"#2b3832\" stroke-width=\"1.2\"><path d=\"M0 54Q18 26 44 8M120 0Q140 16 166 40M172 54Q190 26 218 6M325 0Q338 20 355 42\"/></g><text x=\"92\" y=\"43\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"50\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f5f5ef\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Viva</text><g font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#f0eee6\" text-anchor=\"middle\"><text x=\"283\" y=\"25\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">PROTEIN</text><text x=\"283\" y=\"48\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">LOUNGE</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.8,
+"a1": 2.3,
+"y0": 2.44,
+"y1": 2.94,
+"p": 13.48,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 50\"><rect width=\"150\" height=\"50\" fill=\"#2b3832\"/><g fill=\"#465a4d\"><path d=\"M0 50Q6 18 36 8Q32 40 0 50Z\"/><path d=\"M112 0Q140 6 150 36Q120 30 112 0Z\"/></g><path d=\"M118 50Q124 34 146 32Q140 48 118 50Z\" fill=\"#5f7263\"/><path d=\"M0 50Q16 26 36 8M112 0Q130 14 150 36\" fill=\"none\" stroke=\"#2b3832\" stroke-width=\"1.2\"/><text x=\"75\" y=\"40\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"46\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f5f5ef\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Viva</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.09,
+"a1": 7.41,
+"y0": 0.6,
+"y1": 2.86,
+"p": 0.36,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 226\"><rect width=\"32\" height=\"226\" fill=\"#b23a30\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#f4ece6\" text-anchor=\"middle\"><text x=\"16\" y=\"21\">P</text><text x=\"16\" y=\"43\">E</text><text x=\"16\" y=\"65\">L</text><text x=\"16\" y=\"87\">U</text><text x=\"16\" y=\"109\">Q</text><text x=\"16\" y=\"131\">U</text><text x=\"16\" y=\"153\">E</text><text x=\"16\" y=\"175\">R</text><text x=\"16\" y=\"197\">I</text><text x=\"16\" y=\"219\">A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 11.7,
+"y0": 1.85,
+"y1": 2.2,
+"p": 0.47,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 35\"><rect width=\"110\" height=\"35\" fill=\"#25382f\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#f0f2ea\" text-anchor=\"middle\"><text x=\"55\" y=\"14\" font-size=\"9\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ LO RICO Y</text><text x=\"55\" y=\"27\" font-size=\"9\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">SALUDABLE SE ENCUENTRAN</text></g></svg>"
+}
+]
+}

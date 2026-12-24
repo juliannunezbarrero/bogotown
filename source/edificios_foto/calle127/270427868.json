@@ -1,0 +1,37 @@
+{
+"ancho": 13.2,
+"fondo": 21.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-4156.4,
+-1923.8
+],
+"derecha": [
+-0.89139,
+0.45325
+],
+"fondo": [
+0.45325,
+0.89139
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 11.05,
+"y0": 5.35,
+"y1": 6.75,
+"p": -0.16,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1005 140\"><rect width=\"1005\" height=\"140\" fill=\"#e4e8e3\"/><path d=\"M284 6H999V134H270Q296 72 284 6Z\" fill=\"#2c3d86\"/><g fill=\"none\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 104V62Q36 38 60 38Q84 38 84 60Q84 82 60 82H54\" stroke=\"#86bf7c\"/><ellipse cx=\"142\" cy=\"68\" rx=\"31\" ry=\"30\" stroke=\"#2c3d86\"/><path d=\"M148 76L174 104\" stroke=\"#2c3d86\"/><path d=\"M205 104V62Q205 38 229 38Q253 38 253 60Q253 82 229 82H223\" stroke=\"#86bf7c\"/></g><text x=\"306\" y=\"74\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"55\" font-weight=\"500\" fill=\"#f2f4f7\" textLength=\"670\" lengthAdjust=\"spacingAndGlyphs\">TIENDAS ESPECIALIZADAS</text><text x=\"381\" y=\"113\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"27\" font-weight=\"700\" fill=\"#f2f4f7\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\">Productos para la limpieza y desinfección</text></svg>"
+}
+]
+}

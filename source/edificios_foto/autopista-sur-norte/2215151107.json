@@ -1,0 +1,33 @@
+{
+"ancho": 23.3,
+"fondo": 36.3,
+"pisos": 3,
+"marco": {
+"origen": [
+-2253.79,
+-5095.56
+],
+"derecha": [
+0.38991,
+0.92085
+],
+"fondo": [
+0.92085,
+-0.38991
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 16.75,
+"a1": 22.85,
+"y0": 3.7,
+"y1": 5.4,
+"p": -0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 170\"><g fill=\"#e8502a\"><circle cx=\"80\" cy=\"32\" r=\"26\"/><circle cx=\"132\" cy=\"32\" r=\"26\"/><circle cx=\"30\" cy=\"85\" r=\"26\"/><circle cx=\"82\" cy=\"85\" r=\"26\"/><circle cx=\"80\" cy=\"138\" r=\"26\"/><circle cx=\"132\" cy=\"138\" r=\"26\"/></g><path d=\"M80 32H132M30 85H82M80 138H132M82 85L132 32\" fill=\"none\" stroke=\"#e8502a\" stroke-width=\"20\" stroke-linecap=\"round\"/><text x=\"168\" y=\"109\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"88\" font-weight=\"400\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linejoin=\"round\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">compensar</text></svg>"
+}
+]
+}

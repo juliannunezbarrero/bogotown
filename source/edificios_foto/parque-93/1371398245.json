@@ -1,0 +1,79 @@
+{
+"ancho": 16.5,
+"fondo": 38.6,
+"pisos": 2,
+"marco": {
+"origen": [
+352.17,
+-203.0
+],
+"derecha": [
+0.0026,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0026
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 4.45,
+"y0": 8.0,
+"y1": 9.15,
+"p": 0.73,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 115\"><rect width=\"405\" height=\"115\" fill=\"#303438\"/><g fill=\"none\" stroke-width=\"8\" stroke-linejoin=\"miter\"><path d=\"M82 20L30 45L76 57\" stroke=\"#f4f4f0\"/><path d=\"M82 35L56 47\" stroke=\"#f4f4f0\"/><path d=\"M30 57L77 69L22 96\" stroke=\"#e8cf2e\"/><path d=\"M50 69L20 83\" stroke=\"#e8cf2e\"/></g><text x=\"94\" y=\"55\" font-family=\"Arial, sans-serif\" font-size=\"34\" fill=\"#f4f4f0\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">SPINNING</text><text x=\"94\" y=\"88\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#f4f4f0\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text><text x=\"242\" y=\"90\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"66\" fill=\"#8f7d14\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">GYM</text><text x=\"239\" y=\"87\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"66\" fill=\"#e8cf2e\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">GYM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 11.25,
+"y0": 1.8,
+"y1": 2.7,
+"p": 4.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 90\"><rect width=\"210\" height=\"90\" fill=\"#1d1f21\"/><g fill=\"none\" stroke-width=\"6\" stroke-linejoin=\"miter\"><path d=\"M71 15L31 34L66 43\" stroke=\"#f4f4f0\"/><path d=\"M71 27L51 36\" stroke=\"#f4f4f0\"/><path d=\"M31 44L67 53L25 74\" stroke=\"#e8d33a\"/><path d=\"M46 53L23 64\" stroke=\"#e8d33a\"/></g><text x=\"82\" y=\"43\" font-family=\"Arial, sans-serif\" font-size=\"27\" fill=\"#f4f4f0\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">SPINNING</text><text x=\"82\" y=\"69\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#f4f4f0\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.35,
+"a1": 12.55,
+"y0": 2.24,
+"y1": 2.61,
+"p": 0.28,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 37\"><rect width=\"220\" height=\"37\" fill=\"#1d1f21\"/><g fill=\"none\" stroke-width=\"2.6\" stroke-linejoin=\"miter\"><path d=\"M76 5L58 14L74 18\" stroke=\"#f4f4f0\"/><path d=\"M76 10.5L67 15\" stroke=\"#f4f4f0\"/><path d=\"M58 18.5L74 22.5L55 32\" stroke=\"#e8d33a\"/><path d=\"M65 22.5L54 28\" stroke=\"#e8d33a\"/></g><text x=\"80\" y=\"17\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#f4f4f0\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">SPINNING</text><text x=\"80\" y=\"29\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#f4f4f0\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">CENTER</text><text x=\"127\" y=\"29\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#e8d33a\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">GYM</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 11.9,
+"y0": 0.5,
+"y1": 0.95,
+"p": 0.33,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 45\"><rect width=\"90\" height=\"45\" fill=\"#1d1f21\"/><text x=\"16\" y=\"35\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"29\" fill=\"#4fc3a5\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">SIQUE</text><path d=\"M29 8L36 3L38 6L31 10Z\" fill=\"#4fc3a5\"/><path d=\"M43 33L49 33L53 42L47 40Z\" fill=\"#4fc3a5\"/><path d=\"M13 20H19M71 21H77\" stroke=\"#4fc3a5\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 8.0,
+"y0": 2.45,
+"y1": 2.95,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 50\"><text x=\"5\" y=\"35\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"36\" fill=\"#e9e9e6\" stroke=\"#e9e9e6\" stroke-width=\"0.8\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Bagatelle</text></svg>"
+}
+]
+}

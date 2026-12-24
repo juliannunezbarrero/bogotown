@@ -1,0 +1,63 @@
+{
+"ancho": 12.0,
+"fondo": 28.6,
+"pisos": 3,
+"marco": {
+"origen": [
+1175.4,
+-3441.2
+],
+"derecha": [
+-0.14762,
+-0.98904
+],
+"fondo": [
+-0.98904,
+0.14762
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.1,
+"a1": 11.3,
+"y0": 3.4,
+"y1": 5.0,
+"p": 1.83,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 160\"><rect width=\"520\" height=\"160\" fill=\"#131315\"/><path d=\"M20 34h14v-8h14v8h18v-8h14v8h8v52H12V34z\" fill=\"#fff\"/><path d=\"M12 42h76\" stroke=\"#131315\" stroke-width=\"2\"/><path d=\"M67 63h14M74 56v14\" stroke=\"#131315\" stroke-width=\"3.5\"/><path d=\"M34 20h22L46 46h14L26 96l8-34H20z\" fill=\"#e9a92f\" stroke=\"#131315\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M38 24h12L39 50h10L33 80l6-23H26z\" fill=\"#f7cf62\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" fill=\"#fff\"><text x=\"100\" y=\"67\" font-size=\"33\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">Pilas &amp; Baterías</text><text x=\"35\" y=\"135\" font-size=\"10\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Encuéntranos en:</text><text x=\"125\" y=\"138\" font-size=\"22\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">www.tubateria.com</text><text x=\"355\" y=\"63\" font-size=\"28\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">601 466 1515</text><text x=\"355\" y=\"96\" font-size=\"28\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">318 593 6964</text></g><rect x=\"135\" y=\"82\" width=\"175\" height=\"22\" rx=\"4\" fill=\"#e0ae45\"/><text x=\"153\" y=\"98\" font-family=\"Verdana, Arial\" font-size=\"14\" fill=\"#1a1a1a\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">Expertos en Energía</text><rect x=\"355\" y=\"10\" width=\"150\" height=\"23\" rx=\"4\" fill=\"#e0ae45\"/><text x=\"363\" y=\"27\" font-family=\"Verdana, Arial\" font-size=\"14\" fill=\"#1a1a1a\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO A DOMICILIO</text><g fill=\"#f4f4f4\"><rect x=\"364\" y=\"110\" width=\"30\" height=\"36\" rx=\"6\"/><rect x=\"399\" y=\"110\" width=\"30\" height=\"36\" rx=\"6\"/><rect x=\"434\" y=\"110\" width=\"30\" height=\"36\" rx=\"6\"/><rect x=\"469\" y=\"110\" width=\"30\" height=\"36\" rx=\"6\"/></g><g fill=\"none\" stroke=\"#55555a\" stroke-width=\"2\"><path d=\"M371 134l14-14M373 119l12 13M406 133l15-15M407 120h8v7M441 121h16v12h-16zM445 121v-3M453 121v-3M476 121h16v12h-16zM476 126h16\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 5.9,
+"y0": 3.59,
+"y1": 4.35,
+"p": 0.07,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 76\"><g font-family=\"Arial, sans-serif\" fill=\"#1f1c1b\"><text x=\"3\" y=\"14\" font-size=\"15\" font-weight=\"bold\" textLength=\"152\" lengthAdjust=\"spacing\">edificio</text><text x=\"2\" y=\"53\" font-size=\"44\" stroke=\"#1f1c1b\" stroke-width=\"1\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">ROSGUB</text><text x=\"98\" y=\"72\" font-size=\"16\" font-weight=\"bold\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">134 -38</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.6,
+"a1": 10.8,
+"y0": 2.1,
+"y1": 2.8,
+"p": 1.83,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 70\"><g fill=\"none\" stroke=\"#8a4fa3\" stroke-linecap=\"butt\"><path d=\"M7 0C9 38 30 62 60 62S111 38 113 0\" stroke-width=\"10\"/><path d=\"M38 0C38 22 46 34 60 34S82 22 82 0\" stroke-width=\"8\"/><path d=\"M60 34V60\" stroke-width=\"8\"/></g></svg>"
+}
+]
+}

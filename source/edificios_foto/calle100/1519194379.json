@@ -1,0 +1,58 @@
+{
+"ancho": 16.0,
+"fondo": 27.6,
+"pisos": 5,
+"marco": {
+"origen": [
+231.99,
+-964.24
+],
+"derecha": [
+-0.99989,
+0.0147
+],
+"fondo": [
+0.0147,
+0.99989
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 12.3,
+"y0": 3.45,
+"y1": 4.2,
+"p": 0.38,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 75\"><rect width=\"190\" height=\"75\" fill=\"#64676c\"/><text x=\"5\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#1c1d20\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO LOW</text><path d=\"M38 59l7-4v8z\" fill=\"#1c1d20\"/><text x=\"64\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#1c1d20\" textLength=\"70\" lengthAdjust=\"spacing\">13-83</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.35,
+"a1": 8.8,
+"y0": 1.1,
+"y1": 2.65,
+"p": 1.0,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 155\"><rect width=\"145\" height=\"155\" fill=\"#f3f1ee\"/><path d=\"M8 24l6-6 6 6v7H8z\" fill=\"#c42a2a\"/><text x=\"23\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#55565a\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">INMOBILIARIA</text><rect x=\"94\" y=\"6\" width=\"42\" height=\"42\" fill=\"#d8433f\"/><circle cx=\"115\" cy=\"27\" r=\"15\" fill=\"#f3f1ee\"/><path d=\"M104 28l11-10 11 10h-3v9h-16v-9z\" fill=\"#c42a2a\"/><rect x=\"112\" y=\"29\" width=\"6\" height=\"8\" fill=\"#f3f1ee\"/><rect x=\"8\" y=\"53\" width=\"129\" height=\"33\" fill=\"#c42a2a\"/><text x=\"14\" y=\"80\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#ffffff\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#1c1d20\"><text x=\"8\" y=\"106\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">321 448 5271</text><text x=\"8\" y=\"127\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">320 391 4879</text><text x=\"8\" y=\"148\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">320 390 9786</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.15,
+"a1": 2.9,
+"y0": 1.5,
+"y1": 2.7,
+"p": 1.0,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 120\"><rect width=\"75\" height=\"120\" fill=\"#f0eeea\"/><rect x=\"23\" y=\"6\" width=\"30\" height=\"30\" fill=\"#d8433f\"/><circle cx=\"38\" cy=\"21\" r=\"11\" fill=\"#f0eeea\"/><path d=\"M30 22l8-8 8 8h-2v6H32v-6z\" fill=\"#c42a2a\"/><text x=\"5\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#c42a2a\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#1c1d20\"><text x=\"5\" y=\"77\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">321 448 5271</text><text x=\"5\" y=\"93\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">320 391 4879</text><text x=\"5\" y=\"109\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">320 390 9786</text></g></svg>"
+}
+]
+}

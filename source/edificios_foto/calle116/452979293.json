@@ -1,0 +1,45 @@
+{
+"ancho": 29.3,
+"fondo": 28.2,
+"pisos": 7,
+"marco": {
+"origen": [
+141.67,
+-2444.8
+],
+"derecha": [
+0.9141,
+-0.40548
+],
+"fondo": [
+-0.40548,
+-0.9141
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.45,
+"a1": 14.75,
+"y0": 2.15,
+"y1": 2.75,
+"p": 5.68,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 60\"><g fill=\"#2a1d18\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"4\" y=\"23\" font-size=\"20\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"4\" y=\"52\" font-size=\"18\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">CALLE Nº 14</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 2.4,
+"y0": 2.4,
+"y1": 2.68,
+"p": 6.82,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 28\"><rect width=\"60\" height=\"28\" fill=\"#2f6b62\"/><rect x=\"1.5\" y=\"1.5\" width=\"57\" height=\"25\" rx=\"2\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"30\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">14</text></svg>"
+}
+]
+}

@@ -1,0 +1,69 @@
+{
+"ancho": 27.1,
+"fondo": 23.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-1259.22,
+-1550.24
+],
+"derecha": [
+-0.3029,
+-0.95302
+],
+"fondo": [
+-0.95302,
+0.3029
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 6.65,
+"y0": 2.33,
+"y1": 2.72,
+"p": 1.54,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 39\"><rect width=\"185\" height=\"39\" fill=\"#d9603c\"/><text x=\"46\" y=\"28\" font-family=\"Verdana\" font-size=\"24\" font-weight=\"bold\" font-style=\"italic\" fill=\"#fff4e4\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">El Chócolo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.8,
+"a1": 9.75,
+"y0": 2.83,
+"y1": 3.2,
+"p": 1.5,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 37\"><rect width=\"195\" height=\"37\" fill=\"#26241a\"/><rect x=\"2.5\" y=\"2.5\" width=\"190\" height=\"32\" fill=\"#e3cf4a\"/><text x=\"10\" y=\"25\" font-family=\"Verdana\" font-size=\"18\" font-weight=\"bold\" fill=\"#26241a\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\">Parqueadero Privado</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.5,
+"a1": 20.35,
+"y0": 2.83,
+"y1": 3.2,
+"p": 1.5,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 37\"><rect width=\"185\" height=\"37\" fill=\"#26241a\"/><rect x=\"2.5\" y=\"2.5\" width=\"180\" height=\"32\" fill=\"#e3cf4a\"/><text x=\"9\" y=\"25\" font-family=\"Verdana\" font-size=\"18\" font-weight=\"bold\" fill=\"#26241a\" textLength=\"167\" lengthAdjust=\"spacingAndGlyphs\">Parqueadero Privado</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.5,
+"a1": 15.0,
+"y0": 2.86,
+"y1": 3.2,
+"p": 1.6,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 34\"><text x=\"4\" y=\"30\" font-family=\"Arial\" font-size=\"36\" font-weight=\"bold\" fill=\"#1e1e1e\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">106 - 71</text></svg>"
+}
+]
+}

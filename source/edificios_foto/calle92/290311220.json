@@ -1,0 +1,45 @@
+{
+"ancho": 23.5,
+"fondo": 33.3,
+"pisos": 11,
+"marco": {
+"origen": [
+-533.93,
+91.0
+],
+"derecha": [
+1.0,
+0.00301
+],
+"fondo": [
+0.00301,
+-1.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.85,
+"a1": 14.05,
+"y0": 0.4,
+"y1": 0.92,
+"p": -1.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 52\"><rect width=\"220\" height=\"52\" fill=\"#b08a5e\"/><g stroke=\"#96734b\" stroke-width=\"0.8\"><path d=\"M0 8.7H220M0 17.3H220M0 26H220M0 34.7H220M0 43.3H220\"/></g><text x=\"14\" y=\"40\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"39\" fill=\"#1c1c1c\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">19C-84</text></svg>"
+},
+{
+"cara": "der",
+"a0": 6.4,
+"a1": 10.2,
+"y0": 1.45,
+"y1": 2.3,
+"p": 21.46,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 85\"><text x=\"10\" y=\"61\" font-family=\"Arial, sans-serif\" font-weight=\"400\" font-size=\"50\" fill=\"#3a2f25\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">AVANT</text><text x=\"238\" y=\"77\" font-family=\"Arial, sans-serif\" font-weight=\"400\" font-size=\"96\" fill=\"#1c1c1c\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">92</text></svg>"
+}
+]
+}

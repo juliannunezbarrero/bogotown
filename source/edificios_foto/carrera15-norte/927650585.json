@@ -1,0 +1,59 @@
+{
+"ancho": 15.2,
+"fondo": 38.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-44.7,
+-1363.5
+],
+"derecha": [
+-0.00667,
+-0.99998
+],
+"fondo": [
+-0.99998,
+0.00667
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 14.3,
+"y0": 5.95,
+"y1": 7.15,
+"p": -0.36,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1400 120\"><rect width=\"1400\" height=\"120\" fill=\"#f5f6f7\"/><rect x=\"32\" y=\"18\" width=\"84\" height=\"84\" fill=\"#58aee0\"/><path d=\"M40 94L74 26L108 94H90L74 60L58 94Z\" fill=\"#fff\"/><path d=\"M48 82Q76 62 104 78L108 86Q76 72 44 92Z\" fill=\"#2f78bd\"/><text x=\"145\" y=\"80\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"64\" fill=\"#4a8fd0\" textLength=\"1015\" lengthAdjust=\"spacingAndGlyphs\">Salud Ocupacional de los Andes</text><path d=\"M1218 48L1233 18L1248 48L1233 42Z\" fill=\"#2f6fb5\"/><text x=\"1254\" y=\"44\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#2b3f63\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">grupo altum</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 7.75,
+"y0": 4.5,
+"y1": 5.55,
+"p": -0.46,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 745 105\"><rect width=\"745\" height=\"105\" fill=\"#1f6b3a\"/><path d=\"M530 105L640 0H745V105Z\" fill=\"#f7f8f6\"/><path d=\"M485 105L595 0H640L530 105Z\" fill=\"#e9b93c\"/><path d=\"M645 14H677V37H708V67H677V91H645V67H614V37H645Z\" fill=\"#259447\"/><text x=\"126\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#fff\" textLength=\"140\">DROGUERÍAS</text><text x=\"120\" y=\"84\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"74\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1.5\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><circle cx=\"478\" cy=\"80\" r=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.78,
+"a1": 14.3,
+"y0": 4.5,
+"y1": 5.55,
+"p": -0.46,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 652 105\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f2a55c\"/><stop offset=\".45\" stop-color=\"#fff0d8\"/><stop offset=\"1\" stop-color=\"#f3b06c\"/></linearGradient><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f0924a\"/><stop offset=\"1\" stop-color=\"#fbd9a8\"/></linearGradient></defs><rect width=\"652\" height=\"105\" fill=\"#53309a\"/><path d=\"M126 58C128 28 152 10 180 11C202 12 216 24 222 38L190 46L150 52Z\" fill=\"url(#s)\"/><path d=\"M136 62C142 42 164 30 190 33C200 34 206 38 212 37C220 28 232 28 238 38L251 50C249 58 238 62 224 61C214 62 206 65 196 66L170 66C156 66 148 70 142 76Z\" fill=\"url(#g)\"/><path d=\"M142 60C124 64 121 92 139 96C156 99 163 80 151 76C142 73 135 83 143 87\" fill=\"none\" stroke=\"#f8c993\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M168 62L163 76L175 81M202 60L211 71L224 72M186 62L181 73L190 77\" fill=\"none\" stroke=\"#fbdcb4\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"229\" cy=\"44\" r=\"5\" fill=\"#fff\"/><circle cx=\"230\" cy=\"44\" r=\"2.3\" fill=\"#3b2068\"/><path d=\"M228 56Q240 57 249 51\" fill=\"none\" stroke=\"#a85f35\" stroke-width=\"1.5\"/><path d=\"M268 68L294 17H300L322 68H311L295 31L277 68Z\" fill=\"#fff\"/><text x=\"322\" y=\"68\" font-family=\"Arial\" font-size=\"68\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">CTORES</text><text x=\"267\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#fff\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">SOCIEDAD COLOMBIANA DE GESTIÓN</text></svg>"
+}
+]
+}

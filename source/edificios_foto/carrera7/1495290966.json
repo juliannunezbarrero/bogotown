@@ -1,0 +1,69 @@
+{
+"ancho": 19.0,
+"fondo": 35.1,
+"pisos": 5,
+"marco": {
+"origen": [
+1199.8,
+979.0
+],
+"derecha": [
+-0.39521,
+0.91859
+],
+"fondo": [
+0.91859,
+0.39521
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.3,
+"a1": 8.7,
+"y0": 3.4,
+"y1": 3.8,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 40\"><g fill=\"#2a2825\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\"><text x=\"15\" y=\"34\">8</text><text x=\"44\" y=\"34\">4</text><text x=\"97\" y=\"34\">7</text><text x=\"125\" y=\"34\">0</text></g><rect x=\"64\" y=\"19\" width=\"12\" height=\"5\" fill=\"#2a2825\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.9,
+"a1": 8.5,
+"y0": 1.8,
+"y1": 2.05,
+"p": 0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 25\"><rect width=\"60\" height=\"25\" fill=\"#e6dfdc\"/><rect x=\"1\" y=\"1\" width=\"58\" height=\"11\" fill=\"#b02a25\"/><text x=\"30\" y=\"10\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><rect x=\"6\" y=\"15\" width=\"48\" height=\"2.5\" fill=\"#3a3030\"/><rect x=\"11\" y=\"20\" width=\"38\" height=\"2.5\" fill=\"#3a3030\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.8,
+"a1": 16.5,
+"y0": 1.44,
+"y1": 1.76,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 32\"><rect width=\"70\" height=\"32\" fill=\"#231f20\"/><rect x=\"1\" y=\"1\" width=\"68\" height=\"11\" fill=\"#c93a2c\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"35\" y=\"10\" font-size=\"9\" fill=\"#f3d9d0\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><text x=\"35\" y=\"21\" font-size=\"8.5\" fill=\"#ffffff\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">PRECAUCIÓN</text><text x=\"35\" y=\"29.5\" font-size=\"8\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">ATRAPAMIENTO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.6,
+"a1": 16.8,
+"y0": 1.0,
+"y1": 1.4,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 40\"><rect width=\"120\" height=\"40\" fill=\"#d9d9d6\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#3d4258\"><text x=\"4\" y=\"12\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">POR FAVOR NO APOYAR BICICLETAS</text><text x=\"4\" y=\"33\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">EN LAS REJAS. RIESGO DE DAÑO</text></g><circle cx=\"101\" cy=\"20\" r=\"14\" fill=\"#f4f2ef\"/><g fill=\"none\" stroke=\"#222222\" stroke-width=\"1.6\"><circle cx=\"95\" cy=\"23\" r=\"4\"/><circle cx=\"107\" cy=\"23\" r=\"4\"/><path d=\"M95 23L98 16H105L107 23M98 16L101 23L105 16M95 23H101M104 13H107\"/></g><circle cx=\"101\" cy=\"20\" r=\"14\" fill=\"none\" stroke=\"#c0302b\" stroke-width=\"3\"/><path d=\"M91 10L111 30\" stroke=\"#c0302b\" stroke-width=\"3\"/></svg>"
+}
+]
+}

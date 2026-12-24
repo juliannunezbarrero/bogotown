@@ -1,0 +1,78 @@
+{
+"ancho": 10.3,
+"fondo": 18.4,
+"pisos": 2,
+"marco": {
+"origen": [
+828.0,
+-3592.31
+],
+"derecha": [
+-0.98917,
+0.14675
+],
+"fondo": [
+0.14675,
+0.98917
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.25,
+"a1": 9.9,
+"y0": 8.62,
+"y1": 9.5,
+"p": -0.62,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 88\"><g font-family=\"Rockwell, Georgia, serif\" font-weight=\"900\" font-size=\"80\" stroke-linejoin=\"round\"><text x=\"7\" y=\"73\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#85888b\" stroke=\"#85888b\" stroke-width=\"4\">Benelli</text><text x=\"5\" y=\"70\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f6f6f4\" stroke=\"#f6f6f4\" stroke-width=\"3\">Benelli</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 2.3,
+"y0": 8.65,
+"y1": 9.25,
+"p": -0.62,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 60\"><text x=\"5\" y=\"54\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"55\" fill=\"#f3f3f1\">BOGOTÁ</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.95,
+"y0": 2.35,
+"y1": 3.2,
+"p": -0.02,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 85\"><path d=\"M35 4L46 27L72 25L55 45L66 72L39 60L15 79L20 50L2 32L27 28Z\" fill=\"#d3222c\" stroke=\"#f4f4f4\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M36 19L42 34L56 34L45 45L50 58L37 50L25 59L28 45L17 36L31 34Z\" fill=\"#17181a\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" stroke-linejoin=\"round\"><g fill=\"#f5f5f5\" stroke=\"#f5f5f5\" stroke-width=\"7\"><text x=\"66\" y=\"37\" font-size=\"38\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"54\" y=\"68\" font-size=\"36\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><g fill=\"#17181a\"><text x=\"66\" y=\"37\" font-size=\"38\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"54\" y=\"68\" font-size=\"36\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g></g><path d=\"M68 75H190L187 81H65Z\" fill=\"#d3222c\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.1,
+"a1": 9.45,
+"y0": 3.55,
+"y1": 3.8,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 25\"><path d=\"M6 0H50L44 25H0Z\" fill=\"#2f9150\"/><path d=\"M50 0H92L86 25H44Z\" fill=\"#f1f1ee\"/><path d=\"M92 0H135L129 25H86Z\" fill=\"#cf3038\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.0,
+"a1": 0.72,
+"y0": 0.1,
+"y1": 3.9,
+"p": -0.9,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 380\"><path d=\"M0 380V22Q0 0 22 0H50Q72 0 72 22V380Z\" fill=\"#19191c\"/><path d=\"M5 380V24Q5 10 14 5V380Z\" fill=\"#62bd45\"/><path d=\"M18 380V4H21V380Z\" fill=\"#62bd45\"/><text transform=\"translate(63 362) rotate(-90)\" x=\"0\" y=\"0\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"50\" fill=\"#f5f5f5\">Kawasaki</text></svg>"
+}
+]
+}

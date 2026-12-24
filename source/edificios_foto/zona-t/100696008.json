@@ -1,0 +1,50 @@
+{
+"ancho": 7.7,
+"fondo": 13.8,
+"pisos": 2,
+"marco": {
+"origen": [
+225.94,
+1473.35
+],
+"derecha": [
+0.0728,
+-0.99735
+],
+"fondo": [
+-0.99735,
+-0.0728
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.08,
+"a1": 4.68,
+"y0": 3.5,
+"y1": 4.82,
+"p": 0.18,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 132\"><path d=\"M12 55L46 7V24H66V87H46V103Z\" fill=\"#6f747c\"/><path d=\"M3 44H45V26L87 57L45 88V70H3Z\" fill=\"#1b2f78\" stroke=\"#dcdee3\" stroke-width=\"1.2\"/><g fill=\"#1c2f70\" font-family=\"Arial, sans-serif\"><text x=\"107\" y=\"27\" font-size=\"26\" font-weight=\"600\" fill=\"#2b3a68\" textLength=\"238\" lengthAdjust=\"spacing\">INMOBILIARIAS</text><text x=\"94\" y=\"85\" font-size=\"72\" font-weight=\"700\" textLength=\"260\" lengthAdjust=\"spacingAndGlyphs\">ALIADAS</text><text x=\"272\" y=\"101\" font-size=\"13\" font-weight=\"600\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">DESDE 1982</text><text x=\"4\" y=\"125\" font-size=\"18\" font-weight=\"700\" textLength=\"352\" lengthAdjust=\"spacingAndGlyphs\">• ARRENDAMIENTO • VENTA • AVALÚOS •</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 5.15,
+"a1": 6.9,
+"y0": 1.62,
+"y1": 2.35,
+"p": 0.69,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 73\"><rect width=\"175\" height=\"73\" fill=\"#d3c8af\"/><path d=\"M9 31L25.500 8V16H35V46H25.500V54Z\" fill=\"#6f747c\"/><path d=\"M5 25H25V16.500L45 31L25 46V37H5Z\" fill=\"#1b2f78\" stroke=\"#d3c8af\" stroke-width=\"0.6\"/><g fill=\"#1c2f70\" font-family=\"Arial, sans-serif\"><text x=\"54\" y=\"16\" font-size=\"13\" font-weight=\"600\" fill=\"#2b3a68\" textLength=\"113\" lengthAdjust=\"spacing\">INMOBILIARIAS</text><text x=\"48\" y=\"46\" font-size=\"36\" font-weight=\"700\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">ALIADAS</text><text x=\"131\" y=\"54\" font-size=\"6.500\" font-weight=\"600\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">DESDE 1982</text><text x=\"5\" y=\"66\" font-size=\"9\" font-weight=\"700\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">• ARRENDAMIENTO • VENTA • AVALÚOS •</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,84 @@
+{
+"ancho": 13.1,
+"fondo": 9.3,
+"pisos": 5,
+"marco": {
+"origen": [
+-4166.42,
+-1980.99
+],
+"derecha": [
+0.81633,
+-0.57759
+],
+"fondo": [
+-0.57759,
+-0.81633
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 3.25,
+"y0": 4.5,
+"y1": 6.15,
+"p": -0.11,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 165\"><g><circle cx=\"90\" cy=\"70\" r=\"69\" fill=\"#f4f8fa\"/><path d=\"M88 88Q92 74 108 78Q150 66 180 78Q206 74 208 90Q226 98 218 112Q216 130 194 128Q150 140 100 130Q80 122 88 88Z\" fill=\"#bfe3f2\" stroke=\"#f4f8fa\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"70\" r=\"63\" fill=\"#1f5fc0\"/><path d=\"M30 88C28 42 62 14 98 20C126 25 140 44 136 62C126 44 106 40 94 52C82 66 90 92 112 106L100 131C64 136 36 116 30 88Z\" fill=\"#4aa3e0\"/><path d=\"M42 88C42 54 64 32 98 31M56 98C52 68 66 46 92 41\" fill=\"none\" stroke=\"#d8f0fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M98 98Q104 84 118 88Q150 76 178 88Q200 82 202 96Q216 102 208 112Q206 124 188 122Q150 132 108 124Q92 116 98 98Z\" fill=\"#d9f0f8\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\" stroke=\"#f3ead0\" stroke-width=\"3\" stroke-linejoin=\"round\" paint-order=\"stroke\"><g font-size=\"48\"><text x=\"38\" y=\"83\" fill=\"#e23a2e\" transform=\"rotate(-10 38 66)\">D</text><text x=\"70\" y=\"78\" fill=\"#f5c91f\" transform=\"rotate(-5 70 60)\">A</text><text x=\"99\" y=\"78\" fill=\"#e23a2e\">L</text><text x=\"127\" y=\"80\" fill=\"#f08a24\" transform=\"rotate(5 127 62)\">A</text><text x=\"159\" y=\"84\" fill=\"#e23a2e\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(8 159 66)\">M</text></g><g font-size=\"44\"><text x=\"100\" y=\"121\" fill=\"#f5c91f\" transform=\"rotate(-6 100 105)\">T</text><text x=\"131\" y=\"122\" fill=\"#e23a2e\">O</text><text x=\"162\" y=\"122\" fill=\"#f5c91f\">Y</text><text x=\"193\" y=\"121\" fill=\"#f08a24\" transform=\"rotate(6 193 105)\">S</text></g></g><rect x=\"1\" y=\"133\" width=\"223\" height=\"31\" rx=\"9\" fill=\"#e9f1f4\"/><text x=\"9\" y=\"155\" font-family=\"Comic Sans MS, Verdana\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#1d3f82\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Los Mejores Juguetes</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 10.71,
+"y0": 4.5,
+"y1": 6.15,
+"p": -0.11,
+"reemplaza": [
+19,
+20,
+21,
+22,
+23,
+24,
+25,
+26,
+27,
+28
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 165\"><g transform=\"scale(.982 1)\"><circle cx=\"90\" cy=\"70\" r=\"69\" fill=\"#f4f8fa\"/><path d=\"M88 88Q92 74 108 78Q150 66 180 78Q206 74 208 90Q226 98 218 112Q216 130 194 128Q150 140 100 130Q80 122 88 88Z\" fill=\"#bfe3f2\" stroke=\"#f4f8fa\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"70\" r=\"63\" fill=\"#1f5fc0\"/><path d=\"M30 88C28 42 62 14 98 20C126 25 140 44 136 62C126 44 106 40 94 52C82 66 90 92 112 106L100 131C64 136 36 116 30 88Z\" fill=\"#4aa3e0\"/><path d=\"M42 88C42 54 64 32 98 31M56 98C52 68 66 46 92 41\" fill=\"none\" stroke=\"#d8f0fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M98 98Q104 84 118 88Q150 76 178 88Q200 82 202 96Q216 102 208 112Q206 124 188 122Q150 132 108 124Q92 116 98 98Z\" fill=\"#d9f0f8\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\" stroke=\"#f3ead0\" stroke-width=\"3\" stroke-linejoin=\"round\" paint-order=\"stroke\"><g font-size=\"48\"><text x=\"38\" y=\"83\" fill=\"#e23a2e\" transform=\"rotate(-10 38 66)\">D</text><text x=\"70\" y=\"78\" fill=\"#f5c91f\" transform=\"rotate(-5 70 60)\">A</text><text x=\"99\" y=\"78\" fill=\"#e23a2e\">L</text><text x=\"127\" y=\"80\" fill=\"#f08a24\" transform=\"rotate(5 127 62)\">A</text><text x=\"159\" y=\"84\" fill=\"#e23a2e\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(8 159 66)\">M</text></g><g font-size=\"44\"><text x=\"100\" y=\"121\" fill=\"#f5c91f\" transform=\"rotate(-6 100 105)\">T</text><text x=\"131\" y=\"122\" fill=\"#e23a2e\">O</text><text x=\"162\" y=\"122\" fill=\"#f5c91f\">Y</text><text x=\"193\" y=\"121\" fill=\"#f08a24\" transform=\"rotate(6 193 105)\">S</text></g></g><rect x=\"1\" y=\"133\" width=\"223\" height=\"31\" rx=\"9\" fill=\"#e9f1f4\"/><text x=\"9\" y=\"155\" font-family=\"Comic Sans MS, Verdana\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#1d3f82\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Los Mejores Juguetes</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 11.71,
+"y0": 2.2,
+"y1": 3.58,
+"p": -0.11,
+"reemplaza": [
+29,
+30,
+31,
+32,
+33,
+34,
+35,
+36,
+37,
+38
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 176 138\"><g transform=\"scale(.782 .836)\"><circle cx=\"90\" cy=\"70\" r=\"69\" fill=\"#f4f8fa\"/><path d=\"M88 88Q92 74 108 78Q150 66 180 78Q206 74 208 90Q226 98 218 112Q216 130 194 128Q150 140 100 130Q80 122 88 88Z\" fill=\"#bfe3f2\" stroke=\"#f4f8fa\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"70\" r=\"63\" fill=\"#1f5fc0\"/><path d=\"M30 88C28 42 62 14 98 20C126 25 140 44 136 62C126 44 106 40 94 52C82 66 90 92 112 106L100 131C64 136 36 116 30 88Z\" fill=\"#4aa3e0\"/><path d=\"M42 88C42 54 64 32 98 31M56 98C52 68 66 46 92 41\" fill=\"none\" stroke=\"#d8f0fa\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M98 98Q104 84 118 88Q150 76 178 88Q200 82 202 96Q216 102 208 112Q206 124 188 122Q150 132 108 124Q92 116 98 98Z\" fill=\"#d9f0f8\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" text-anchor=\"middle\" stroke=\"#f3ead0\" stroke-width=\"3\" stroke-linejoin=\"round\" paint-order=\"stroke\"><g font-size=\"48\"><text x=\"38\" y=\"83\" fill=\"#e23a2e\" transform=\"rotate(-10 38 66)\">D</text><text x=\"70\" y=\"78\" fill=\"#f5c91f\" transform=\"rotate(-5 70 60)\">A</text><text x=\"99\" y=\"78\" fill=\"#e23a2e\">L</text><text x=\"127\" y=\"80\" fill=\"#f08a24\" transform=\"rotate(5 127 62)\">A</text><text x=\"159\" y=\"84\" fill=\"#e23a2e\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(8 159 66)\">M</text></g><g font-size=\"44\"><text x=\"100\" y=\"121\" fill=\"#f5c91f\" transform=\"rotate(-6 100 105)\">T</text><text x=\"131\" y=\"122\" fill=\"#e23a2e\">O</text><text x=\"162\" y=\"122\" fill=\"#f5c91f\">Y</text><text x=\"193\" y=\"121\" fill=\"#f08a24\" transform=\"rotate(6 193 105)\">S</text></g></g><rect x=\"1\" y=\"133\" width=\"223\" height=\"31\" rx=\"9\" fill=\"#e9f1f4\"/><text x=\"9\" y=\"155\" font-family=\"Comic Sans MS, Verdana\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#1d3f82\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">Los Mejores Juguetes</text></g></svg>"
+}
+]
+}

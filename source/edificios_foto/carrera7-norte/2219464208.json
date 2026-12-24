@@ -1,0 +1,45 @@
+{
+"ancho": 37.3,
+"fondo": 18.1,
+"pisos": 7,
+"marco": {
+"origen": [
+729.95,
+-4487.69
+],
+"derecha": [
+0.21295,
+0.97706
+],
+"fondo": [
+0.97706,
+-0.21295
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 29.0,
+"a1": 30.7,
+"y0": 21.1,
+"y1": 22.2,
+"p": 5.61,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 110\"><rect width=\"170\" height=\"110\" fill=\"#e6e8e6\"/><g fill=\"#30343a\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"85\" y=\"50\" font-size=\"40\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">VENDE</text><text x=\"85\" y=\"94\" font-size=\"40\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">PH.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 33.6,
+"a1": 35.3,
+"y0": 21.1,
+"y1": 22.2,
+"p": 5.61,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 110\"><rect width=\"170\" height=\"110\" fill=\"#e6e8e6\"/><g fill=\"#30343a\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"85\" y=\"50\" font-size=\"38\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDA</text><text x=\"85\" y=\"94\" font-size=\"40\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">PH.</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,122 @@
+{
+"ancho": 53.8,
+"fondo": 42.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-1615.2,
+-2682.8
+],
+"derecha": [
+-0.28918,
+-0.95728
+],
+"fondo": [
+-0.95728,
+0.28918
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 9.5,
+"y0": 3.72,
+"y1": 4.65,
+"p": -0.21,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 93\"><rect width=\"520\" height=\"93\" fill=\"#a3a6aa\"/><rect x=\"2\" y=\"2\" width=\"516\" height=\"89\" fill=\"none\" stroke=\"#85888d\" stroke-width=\"3\"/><path d=\"M4 4H516\" stroke=\"#c3c6ca\" stroke-width=\"2\"/><text x=\"22\" y=\"68\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#83868b\">MUSSGO</text><text x=\"19\" y=\"65\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b4b7bb\" stroke=\"#cfd2d5\" stroke-width=\"1.5\">MUSSGO</text><text x=\"373\" y=\"70\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#858990\">EXPRESS</text><text x=\"371\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c6c9cd\">EXPRESS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.2,
+"a1": 21.1,
+"y0": 4.45,
+"y1": 5.1,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 690 65\"><rect width=\"690\" height=\"65\" fill=\"#1f1d38\"/><g fill=\"none\" stroke=\"#2b3f60\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 14L36 8L46 14L38 20L50 25L36 29L31 40L42 48L40 58\"/><path d=\"M31 25L18 29M30 35L16 41M29 43L22 58\"/></g><text x=\"82\" y=\"52\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" textLength=\"596\" lengthAdjust=\"spacing\" fill=\"#2b3858\">PEUGEOT</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.0,
+"a1": 23.8,
+"y0": 4.25,
+"y1": 5.1,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 85\"><rect width=\"80\" height=\"85\" fill=\"#1f1d38\"/><g fill=\"none\" stroke=\"#2a4a78\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 18L43 8L57 16L47 23L60 31L46 37L40 51L55 61L52 76\"/><path d=\"M39 29L20 32L14 39M37 42L18 48L13 56M36 53L25 64L27 77\"/><path d=\"M55 55L68 48L66 36\" stroke-width=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 38.7,
+"a1": 43.3,
+"y0": 3.98,
+"y1": 4.7,
+"p": -0.02,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 72\"><rect width=\"460\" height=\"72\" fill=\"#1f1d38\"/><ellipse cx=\"56\" cy=\"36\" rx=\"49\" ry=\"28\" fill=\"#26304d\" stroke=\"#3d5570\" stroke-width=\"4\"/><g fill=\"#4a6680\"><path d=\"M34 14L37 26L52 29L37 32L34 44L31 32L16 29L31 26Z\"/><path d=\"M65 13L67 19L74 21L67 23L65 29L63 23L56 21L63 19Z\"/><path d=\"M87 23L89 29L96 31L89 33L87 39L85 33L78 31L85 29Z\"/><path d=\"M81 41L83 46L90 48L83 50L81 56L79 50L72 48L79 46Z\"/><path d=\"M61 35L63 41L70 43L63 45L61 51L59 45L52 43L59 41Z\"/><path d=\"M45 45L47 50L54 52L47 54L45 60L43 54L36 52L43 50Z\"/></g><text x=\"122\" y=\"56\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"54\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3d5570\">SUBARU</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.5,
+"a1": 25.5,
+"y0": 3.58,
+"y1": 3.86,
+"p": -0.31,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 28\"><rect width=\"400\" height=\"28\" fill=\"#d3d4d8\"/><text x=\"5\" y=\"23\" font-family=\"Arial\" font-size=\"25\" textLength=\"390\" lengthAdjust=\"spacing\" fill=\"#bfc0c5\">SERVICIO POSVENTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.65,
+"a1": 19.55,
+"y0": 0.02,
+"y1": 3.47,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 345\"><rect width=\"590\" height=\"345\" fill=\"#1f1d38\"/><rect x=\"100\" width=\"290\" height=\"345\" fill=\"#dcdce0\"/><text x=\"120\" y=\"114\" font-family=\"Arial\" font-size=\"36\" textLength=\"175\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#222226\">LEADER</text><path d=\"M298 101Q330 94 355 105Q325 108 335 119Q352 122 350 108M362 110H378\" fill=\"none\" stroke=\"#222226\" stroke-width=\"3\"/><path d=\"M12 150L75 124L125 142L170 118L225 135L290 122L350 135L415 120L500 130L540 175L566 290L500 312L430 295L375 325L300 305L235 322L165 300L95 318L15 290L38 235Z\" fill=\"#17191f\" stroke=\"#3f7fc4\" stroke-width=\"11\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 160L82 145L105 215L135 150L170 145L145 270L95 285L70 215L48 275M190 145L250 150L215 190L260 200L205 240L270 280L190 285M285 150L390 145L345 175L330 285L295 270L310 185ZM410 150L485 145L520 205L535 280L490 285L465 230L430 275L390 270Z\" stroke=\"#3f7fc4\" stroke-width=\"9\"/><path d=\"M55 175L85 235L120 180M205 160L235 165M225 215L280 250M300 165L360 160M425 170L470 165L500 260M345 210L395 235L365 290\" stroke=\"#7fc0a8\" stroke-width=\"6\"/><path d=\"M125 190V210M115 200H135M250 247V267M240 257H260M340 182V202M330 192H350M470 243V263M460 253H480M550 125Q575 165 545 190Q580 200 560 235\" stroke=\"#dfe08a\" stroke-width=\"5\"/></g><g font-family=\"Brush Script MT, Arial\" font-weight=\"bold\" fill=\"#dfe08a\"><text x=\"425\" y=\"119\" font-size=\"30\" textLength=\"66\">MAK</text><text x=\"3\" y=\"224\" font-size=\"25\" textLength=\"80\">Ponzoña</text><text x=\"150\" y=\"259\" font-size=\"24\" textLength=\"30\">25!</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.6,
+"y0": 0.4,
+"y1": 2.5,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 210\"><path d=\"M8 45L45 12L78 30L95 8L125 28L150 15L175 32L205 12L230 28L285 22L270 60L292 80L265 110L280 145L245 160L225 190L195 170L170 202L140 178L112 200L90 172L55 188L48 150L12 145L30 105L6 80Z\" fill=\"#b9b9bd\" stroke=\"#1c1c20\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M40 45L78 45L82 75L55 95L88 150M50 60L58 150M105 45L100 145L135 150L138 45M118 60V125M158 45L155 150M158 95L195 45M165 95L200 150M215 50L210 145L250 130M215 50L255 45M213 95H245\" fill=\"none\" stroke=\"#1c1c20\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.3,
+"a1": 6.0,
+"y0": 0.4,
+"y1": 2.5,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 210\"><path d=\"M20 40Q35 5 70 18Q95 2 112 22Q150 8 158 45Q145 70 154 95Q170 130 148 160Q135 200 105 188Q75 208 55 180Q15 180 18 140Q2 110 20 88Q5 62 20 40Z\" fill=\"#b9b9bd\" stroke=\"#1c1c20\" stroke-width=\"6\"/><path d=\"M72 45Q35 35 38 70Q42 90 68 95Q82 135 38 140M95 45Q85 90 100 105Q135 90 132 45M100 105Q88 150 110 160Q135 150 128 112M50 60H62M108 125V142\" fill=\"none\" stroke=\"#1c1c20\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.3,
+"a1": 13.3,
+"y0": 0.3,
+"y1": 2.2,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 190\"><g fill=\"none\" stroke=\"#1c1c20\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 150Q2 65 18 52Q34 50 32 105Q34 48 50 50Q64 60 52 155\"/><path d=\"M62 160Q66 60 82 50Q98 58 96 155M68 110H94\"/><path d=\"M102 50Q104 95 120 92Q134 85 134 45M132 80Q130 140 112 170\"/><path d=\"M150 48Q142 100 148 160M190 15Q180 65 150 95Q178 90 182 135\"/><path d=\"M140 40Q165 20 192 28\"/></g><text x=\"150\" y=\"182\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" textLength=\"44\" fill=\"#1c1c20\">1-IX-</text></svg>"
+}
+]
+}

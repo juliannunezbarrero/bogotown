@@ -1,0 +1,54 @@
+{
+"ancho": 10.9,
+"fondo": 11.5,
+"pisos": 4,
+"marco": {
+"origen": [
+-739.2036,
+6052.5684
+],
+"derecha": [
+0.86048,
+0.50949
+],
+"fondo": [
+0.492415,
+-0.831642
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 0.95,
+"a1": 3.3,
+"y0": 2.95,
+"y1": 3.61,
+"p": 10.48,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 66\"><rect width=\"235\" height=\"66\" fill=\"#2878b4\"/><rect y=\"62\" width=\"235\" height=\"4\" fill=\"#1d5f96\"/><text x=\"62\" y=\"16\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#e8f0f5\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">SUPERMERCADO</text><text x=\"54\" y=\"57\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#ffffff\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">FELIPE</text><path d=\"M8 50 Q10 24 27 18 Q44 26 45 50 Z\" fill=\"#5aa9d6\"/><path d=\"M14 50 Q18 32 27 27 Q36 34 39 50 Z\" fill=\"#d9e9f1\"/><rect x=\"196\" y=\"8\" width=\"33\" height=\"50\" fill=\"#4f9e4a\"/><path d=\"M196 40 Q212 24 229 34 V58 H196 Z\" fill=\"#e3cf4a\"/><circle cx=\"212\" cy=\"21\" r=\"7\" fill=\"#e8f0f5\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 4.4,
+"y0": 0.1,
+"y1": 2.85,
+"p": 10.48,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 275\"><rect width=\"410\" height=\"275\" fill=\"#c98a86\"/><path d=\"M0 0 H410 V60 Q340 20 270 62 T130 60 T0 85 Z\" fill=\"#7fa66a\"/><path d=\"M0 60 Q60 10 130 50 T270 50 T410 40 V95 Q330 70 270 105 T120 100 T0 125 Z\" fill=\"#d77f9b\"/><path d=\"M0 120 Q70 75 140 112 T280 105 T410 100 V150 Q340 125 270 160 T120 150 T0 175 Z\" fill=\"#d9b858\"/><path d=\"M0 165 Q70 125 140 160 T290 150 T410 150 V205 Q340 170 270 210 T120 200 T0 225 Z\" fill=\"#5b9d9a\"/><path d=\"M0 215 Q80 175 150 212 T300 200 T410 205 V275 H0 Z\" fill=\"#8b6a9c\"/><path d=\"M20 275 Q60 215 120 245 T230 275 Z\" fill=\"#d2694f\"/><path d=\"M250 275 Q300 215 350 245 T410 250 V275 Z\" fill=\"#79a85c\"/><g fill=\"none\" stroke-width=\"9\" stroke-linecap=\"round\"><path d=\"M30 70 Q75 25 105 70 T65 105\" stroke=\"#e4915a\"/><path d=\"M170 130 Q215 75 250 125 T205 165\" stroke=\"#c9566f\"/><path d=\"M310 95 Q350 50 385 95 T340 130\" stroke=\"#4f8f86\"/><path d=\"M60 205 Q110 160 150 200\" stroke=\"#e6d189\"/><path d=\"M270 215 Q320 175 370 210\" stroke=\"#dc8fb0\"/></g><g stroke=\"#6d6660\" stroke-width=\"4\"><path d=\"M135 0V275M272 0V275\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 4.55,
+"a1": 8.1,
+"y0": 0.1,
+"y1": 3.4,
+"p": 10.48,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 330\"><rect y=\"55\" width=\"355\" height=\"275\" fill=\"#8fae86\"/><path d=\"M0 55 H70 Q35 130 60 210 T30 330 H0 Z\" fill=\"#c9798f\"/><path d=\"M220 55 H355 V150 Q300 110 260 160 Z\" fill=\"#d58ea6\"/><path d=\"M235 190 Q290 130 355 165 V250 Q300 220 240 270 Z\" fill=\"#6aa3a0\"/><path d=\"M200 330 Q270 230 355 260 V330 Z\" fill=\"#a686ad\"/><path d=\"M0 330 Q40 240 100 280 L130 330 Z\" fill=\"#d8b65e\"/><path d=\"M52 130 Q30 95 55 75 Q55 38 92 35 Q115 5 148 20 Q185 5 203 38 Q238 45 232 82 Q252 110 222 142 Q205 110 140 105 Q80 108 52 130 Z\" fill=\"#2b2524\"/><path d=\"M65 125 Q80 85 140 82 Q205 85 216 140 Q222 200 196 245 Q170 285 135 283 Q95 275 75 225 Q60 175 65 125 Z\" fill=\"#cf9f78\"/><path d=\"M160 86 Q207 95 216 140 Q222 200 196 245 Q170 285 140 283 Q185 230 172 180 Z\" fill=\"#ad7650\"/><g fill=\"none\" stroke=\"#33251f\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M78 146 Q98 132 120 146M156 146 Q178 132 200 148\"/><path d=\"M136 160 Q124 200 130 208 Q142 216 156 206\" stroke=\"#80503a\" stroke-width=\"5\"/></g><ellipse cx=\"100\" cy=\"165\" rx=\"16\" ry=\"8\" fill=\"#f0e8de\"/><ellipse cx=\"178\" cy=\"166\" rx=\"16\" ry=\"8\" fill=\"#f0e8de\"/><circle cx=\"101\" cy=\"165\" r=\"7\" fill=\"#2a1c18\"/><circle cx=\"178\" cy=\"166\" r=\"7\" fill=\"#2a1c18\"/><path d=\"M106 238 Q125 225 141 232 Q157 225 176 238 Q142 262 106 238 Z\" fill=\"#a14f49\"/><path d=\"M85 330 Q95 285 135 283 Q180 285 200 330 Z\" fill=\"#d2714e\"/><g fill=\"#e3cf6a\"><circle cx=\"275\" cy=\"100\" r=\"14\"/><circle cx=\"315\" cy=\"200\" r=\"12\"/></g></svg>"
+}
+]
+}

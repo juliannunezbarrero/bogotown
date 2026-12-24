@@ -1,0 +1,59 @@
+{
+"ancho": 17.8,
+"fondo": 22.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-333.4,
+-2360.3
+],
+"derecha": [
+0.98128,
+-0.19259
+],
+"fondo": [
+-0.19259,
+-0.98128
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 5.8,
+"y0": 3.9,
+"y1": 5.75,
+"p": -0.21,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 185\"><rect width=\"510\" height=\"185\" fill=\"#2c2625\"/><g stroke=\"#f2f2f0\" stroke-width=\"2\"><path d=\"M50 72H188M334 72H460M50 128H188M334 128H460\"/></g><path d=\"M14 113L24 97L29 104L34 94L45 113ZM465 113L476 94L481 104L486 97L496 113Z\" fill=\"#f2f2f0\"/><text x=\"50\" y=\"115\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f2f2f0\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">WORLD</text><text x=\"334\" y=\"115\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f2f2f0\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">TOUR</text><circle cx=\"261\" cy=\"100\" r=\"62\" fill=\"none\" stroke=\"#f2f2f0\" stroke-width=\"9\" stroke-dasharray=\"6 3.74\"/><circle cx=\"261\" cy=\"100\" r=\"59\" fill=\"#f2f2f0\"/><circle cx=\"261\" cy=\"100\" r=\"49\" fill=\"none\" stroke=\"#2a2626\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#2a2626\" stroke-width=\"3\"><circle cx=\"261\" cy=\"66\" r=\"7\"/><circle cx=\"261\" cy=\"134\" r=\"7\"/><path d=\"M233 73L240 79M289 73L282 79M233 127L240 121M289 127L282 121\"/></g><rect x=\"207\" y=\"82\" width=\"108\" height=\"36\" fill=\"#2a2626\"/><text x=\"261\" y=\"112\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#ffffff\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">BIKES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 3.0,
+"y0": 3.4,
+"y1": 3.85,
+"p": -0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 45\"><rect width=\"100\" height=\"45\" fill=\"#2a2d30\"/><text x=\"50\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#d8342c\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">SALE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.82,
+"a1": 14.35,
+"y0": 0.38,
+"y1": 1.0,
+"p": -0.08,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 53 62\"><rect width=\"53\" height=\"62\" fill=\"#1b1e20\"/><g fill=\"none\" stroke=\"#c9b04a\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path d=\"M26.5 3L41 11.5V28.5L26.5 37L12 28.5V11.5Z\"/><path d=\"M26.5 12L33.5 16V24L26.5 28L19.5 24V16Z\"/><path d=\"M26.5 3V12M41 11.5L33.5 16M41 28.5L33.5 24M26.5 37V28M12 28.5L19.5 24M12 11.5L19.5 16\"/></g><text x=\"26.5\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"18\" fill=\"#c9b04a\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">HND</text></svg>"
+}
+]
+}

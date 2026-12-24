@@ -1,0 +1,117 @@
+{
+"ancho": 20.9,
+"fondo": 19.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-541.3,
+-2324.27
+],
+"derecha": [
+0.95153,
+-0.30756
+],
+"fondo": [
+-0.30756,
+-0.95153
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.92,
+"a1": 11.98,
+"y0": 4.77,
+"y1": 5.13,
+"p": 2.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 206 36\"><rect width=\"206\" height=\"36\" fill=\"#1b1b1d\"/><text x=\"8\" y=\"28\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"27\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">ENDURISTAN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.92,
+"a1": 11.08,
+"y0": 4.27,
+"y1": 4.68,
+"p": 2.72,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 116 41\"><rect width=\"116\" height=\"41\" fill=\"#1b1b1d\"/><path d=\"M21 9C11 3 3 11 5 21C7 31 18 32 19 24C20 18 12 17 12 22C8 15 15 11 20 17L23 35L26 17C31 11 38 15 34 22C34 17 26 18 27 24C28 32 39 31 40 21C42 11 34 3 25 9Z\" fill=\"#ffffff\"/><text x=\"45\" y=\"25\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#ffffff\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">RAM</text><text x=\"46\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#ffffff\" textLength=\"64\">MOUNTS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.02,
+"a1": 14.98,
+"y0": 4.22,
+"y1": 5.08,
+"p": 1.72,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 196 86\"><ellipse cx=\"98\" cy=\"43\" rx=\"97\" ry=\"42\" fill=\"#ffffff\"/><ellipse cx=\"98\" cy=\"43\" rx=\"95\" ry=\"40\" fill=\"#c9242b\"/><ellipse cx=\"98\" cy=\"43\" rx=\"82\" ry=\"31\" fill=\"#ffffff\"/><text x=\"10\" y=\"54\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"35\" fill=\"#23933f\" stroke=\"#174f26\" stroke-width=\"1.5\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">SALVATOR'S</text><text x=\"58\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#222222\" textLength=\"80\">PIZZA &amp; PASTA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.62,
+"a1": 4.18,
+"y0": 2.64,
+"y1": 3.1,
+"p": 3.81,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 46\"><rect width=\"156\" height=\"46\" fill=\"#d0262c\"/><rect x=\"9\" y=\"4\" width=\"138\" height=\"38\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\"><ellipse cx=\"31\" cy=\"23\" rx=\"12\" ry=\"10.5\"/><path d=\"M49 10L75 36M75 10L49 36M81 10L107 36M107 10L81 36\"/><ellipse cx=\"125\" cy=\"23\" rx=\"12\" ry=\"10.5\"/></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 5.6,
+"a1": 7.4,
+"y0": 2.6,
+"y1": 3.12,
+"p": 0.18,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 52\"><rect width=\"180\" height=\"52\" fill=\"#d0262c\"/><rect x=\"11\" y=\"5\" width=\"158\" height=\"42\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"><ellipse cx=\"36\" cy=\"26\" rx=\"14\" ry=\"12\"/><path d=\"M57 11L87 41M87 11L57 41M93 11L123 41M123 11L93 41\"/><ellipse cx=\"144\" cy=\"26\" rx=\"14\" ry=\"12\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.22,
+"a1": 10.58,
+"y0": 2.62,
+"y1": 3.08,
+"p": 2.8,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 136 46\"><rect width=\"136\" height=\"46\" fill=\"#1b1b1d\"/><text x=\"8\" y=\"32\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#ffffff\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">YAMAHA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.72,
+"a1": 11.38,
+"y0": 2.62,
+"y1": 3.08,
+"p": 2.64,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 66 46\"><rect width=\"66\" height=\"46\" fill=\"#e8701f\"/><rect x=\"5\" y=\"5\" width=\"56\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"14\" y=\"34\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"30\" fill=\"#ffffff\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">IG</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.52,
+"a1": 12.78,
+"y0": 2.62,
+"y1": 3.08,
+"p": 2.36,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 46\"><rect width=\"126\" height=\"46\" fill=\"#1b1b1d\"/><text x=\"14\" y=\"34\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"32\" fill=\"#f08a2c\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">KLIM</text></svg>"
+}
+]
+}

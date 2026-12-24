@@ -1,0 +1,33 @@
+{
+"ancho": 14.5,
+"fondo": 18.0,
+"pisos": 7,
+"marco": {
+"origen": [
+216.97,
+1149.38
+],
+"derecha": [
+-0.07493,
+0.99719
+],
+"fondo": [
+0.99719,
+0.07493
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.95,
+"a1": 9.0,
+"y0": 0.95,
+"y1": 2.85,
+"p": 0.59,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 190\"><rect width=\"105\" height=\"190\" fill=\"#17171a\"/><rect x=\"0\" y=\"44\" width=\"105\" height=\"25\" fill=\"#b98a4a\"/><path d=\"M0 44H105M0 69H105\" stroke=\"#d9b45a\" stroke-width=\"1\"/><rect x=\"9\" y=\"9\" width=\"9\" height=\"5\" rx=\"1\" fill=\"#d8d4cc\"/><rect x=\"84\" y=\"9\" width=\"12\" height=\"4\" rx=\"1\" fill=\"#8d8778\"/><circle cx=\"52\" cy=\"56\" r=\"34\" fill=\"#17171a\"/><path d=\"M31 81A33 33 0 1 1 73 81\" fill=\"none\" stroke=\"#d9b45a\" stroke-width=\"1.6\"/><path d=\"M52 6V25\" stroke=\"#d8d4cc\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M52 23C43 31 43 40 52 44C61 40 61 31 52 23ZM52 23V44\" fill=\"none\" stroke=\"#d8d4cc\" stroke-width=\"1.2\"/><path d=\"M64 41C64 34 69 31 75 31C75 38 71 42 64 41Z\" fill=\"#8a9a3c\"/><text x=\"52\" y=\"70\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"31\" fill=\"#d9b45a\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Sabor</text><path d=\"M30 77Q53 71 76 76\" fill=\"none\" stroke=\"#d9b45a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"30\" y=\"107\" width=\"56\" height=\"5\" fill=\"#d9b45a\"/><g fill=\"#c9c5bd\"><rect x=\"34\" y=\"118\" width=\"48\" height=\"2\"/><rect x=\"38\" y=\"123\" width=\"40\" height=\"2\"/></g><rect x=\"36\" y=\"133\" width=\"44\" height=\"7\" rx=\"2\" fill=\"#b98a4a\"/><circle cx=\"9\" cy=\"119\" r=\"8\" fill=\"#d2a55c\"/><circle cx=\"9\" cy=\"119\" r=\"4.5\" fill=\"#e8cf96\"/><circle cx=\"17\" cy=\"130\" r=\"5\" fill=\"#b98a4a\"/><rect x=\"28\" y=\"174\" width=\"50\" height=\"2\" fill=\"#8d8778\"/></svg>"
+}
+]
+}

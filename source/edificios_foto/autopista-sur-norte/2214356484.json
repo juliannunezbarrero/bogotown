@@ -1,0 +1,49 @@
+{
+"ancho": 8.6,
+"fondo": 18.8,
+"pisos": 1,
+"marco": {
+"origen": [
+-2719.8,
+-6484.0
+],
+"derecha": [
+0.2464,
+0.96917
+],
+"fondo": [
+0.96917,
+-0.2464
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 6.95,
+"y0": 3.5,
+"y1": 4.95,
+"p": -0.15,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 145\"><rect width=\"650\" height=\"145\" fill=\"#2149a8\"/><rect y=\"76\" width=\"650\" height=\"69\" fill=\"#e47a50\"/><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"335\" y=\"55\" font-size=\"47\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">VEHÍCULOS USADOS</text><g font-size=\"24\"><text x=\"115\" y=\"106\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Pruébalo antes</text><text x=\"115\" y=\"133\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">de comprarlo</text><text x=\"350\" y=\"106\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">Garantía de 5.000 KM</text><text x=\"350\" y=\"133\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">o 3 Meses</text><text x=\"563\" y=\"106\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Vehículos</text><text x=\"563\" y=\"133\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Certificados</text></g></g><path d=\"M222 87V135M483 87V135\" stroke=\"#ffffff\" stroke-width=\"1.5\" opacity=\"0.8\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 8.1,
+"y0": 1.1,
+"y1": 2.3,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 120\"><g stroke=\"#8e1f16\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M36 42C24 46 20 34 10 32C2 32 3 44 10 46C4 52 12 58 18 54C26 60 34 58 40 54Z\" fill=\"#d93a28\"/><path d=\"M74 44C84 40 84 28 92 22C100 18 106 26 100 32C108 36 104 46 97 45C92 54 84 58 74 56Z\" fill=\"#d93a28\"/><path d=\"M38 34C36 16 46 6 58 8C72 8 80 20 76 36C90 50 88 74 74 80C60 86 42 82 36 70C32 58 32 46 38 34Z\" fill=\"#dc4430\"/><path d=\"M40 74C34 84 28 92 22 104L36 106C40 96 46 90 52 82ZM64 82C70 90 74 98 78 108L92 104C88 92 82 84 76 76Z\" fill=\"#d93a28\"/><path d=\"M42 58C52 66 66 66 76 56C76 72 48 78 42 58Z\" fill=\"#f3b9a6\"/><ellipse cx=\"50\" cy=\"26\" rx=\"7\" ry=\"9\" fill=\"#ffffff\"/><ellipse cx=\"66\" cy=\"26\" rx=\"7\" ry=\"9\" fill=\"#ffffff\"/><path d=\"M46 44C54 50 64 50 71 43\" fill=\"none\"/></g><circle cx=\"52\" cy=\"28\" r=\"3\" fill=\"#222222\"/><circle cx=\"64\" cy=\"28\" r=\"3\" fill=\"#222222\"/></svg>"
+}
+]
+}

@@ -1,0 +1,67 @@
+{
+"ancho": 9.9,
+"fondo": 17.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-1720.78,
+-3000.14
+],
+"derecha": [
+-0.29568,
+-0.95529
+],
+"fondo": [
+-0.95529,
+0.29568
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 0.86,
+"y0": 6.55,
+"y1": 7.15,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 60\"><path fill=\"#c9cdd0\" fill-rule=\"evenodd\" d=\"M23 3h10l1 7 5 2 6-4 7 7-4 6 2 5 5 1v8l-6 2-2 5 4 6-7 7-6-4-5 2-1 6H23l-1-6-5-2-6 4-7-7 4-6-2-5-5-2v-8l5-1 2-5-4-6 7-7 6 4 5-2zM28 16a14 14 0 1 0 0 28a14 14 0 1 0 0-28z\"/><path fill=\"#c9cdd0\" d=\"M20 28L34 19L31 27H38L22 41L26 32H18z\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.98,
+"a1": 3.62,
+"y0": 6.45,
+"y1": 7.27,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 264 82\"><g fill=\"#d79a2b\" fill-rule=\"evenodd\"><path d=\"M14 16H50L46 29H24L23 34H43L38 66H2L6 53H26L27 47H8z\"/><path d=\"M55 16H89L86 28H67L66 35H83L80 46H63L61 54H81L78 66H42z\"/><path d=\"M111 16H129L123 66H107L108 57H97L91 66H75zM112 34L103 47H110z\"/><circle cx=\"137\" cy=\"41\" r=\"7\"/><path d=\"M169 16H187L180 66H138zM170 34L159 54H167z\"/><path d=\"M200 16H220Q227 16 226 24L221 58Q220 66 212 66H192Q184 66 185 58L190 24Q191 16 200 16zM205 29L201 53H207L211 29z\"/><path d=\"M240 16H255Q263 16 262 24L257 58Q256 66 248 66H232Q224 66 225 58L230 24Q231 16 240 16zM243 29L239 53H245L249 29z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.82,
+"a1": 6.15,
+"y0": 6.45,
+"y1": 7.27,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 233 82\"><g fill=\"#d79a2b\" fill-rule=\"evenodd\"><path d=\"M17 15H51L47 31H32L31 28H23L17 53H25L27 48H42L38 66H8Q0 66 2 57L9 23Q11 15 17 15z\"/><path d=\"M55 26H78Q86 26 84 34L77 66H45Q38 66 40 59L42 49Q44 42 51 42H67L69 36H52zM56 50L54 57H64L66 50z\"/><path d=\"M91 26H115Q123 26 121 34L114 66H98L105 37H99L93 66H82z\"/><path d=\"M125 40H144L141 51H122z\"/><path d=\"M156 26H177Q184 26 182 34L175 66H147Q140 66 142 59L144 49Q146 42 153 42H166L168 36H153zM158 50L156 57H163L165 50z\"/><path d=\"M187 26H223Q231 26 229 34L222 66H208L214 37H210L204 66H191L197 37H193L187 66H179z\"/></g></svg>"
+},
+{
+"cara": "der",
+"a0": 7.6,
+"a1": 12.0,
+"y0": 6.5,
+"y1": 7.3,
+"p": 9.83,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 80\"><text x=\"8\" y=\"64\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"68\" fill=\"#d9dcde\" textLength=\"424\" lengthAdjust=\"spacingAndGlyphs\">LOS COCHES</text></svg>"
+}
+]
+}

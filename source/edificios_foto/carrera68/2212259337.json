@@ -1,0 +1,46 @@
+{
+"ancho": 18.0,
+"fondo": 10.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-4181.12,
+6220.67
+],
+"derecha": [
+0.28939,
+-0.95721
+],
+"fondo": [
+-0.95721,
+-0.28939
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 10.5,
+"y0": 0.43,
+"y1": 2.53,
+"p": 0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 210\"><rect width=\"1020\" height=\"210\" fill=\"#3f83b5\"/><rect x=\"0\" y=\"0\" width=\"1020\" height=\"7\" fill=\"#35739f\"/><rect x=\"0\" y=\"203\" width=\"1020\" height=\"7\" fill=\"#35739f\"/><rect x=\"12\" y=\"64\" width=\"564\" height=\"80\" fill=\"#e2dccd\"/><text x=\"22\" y=\"127\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"66\" fill=\"#3a78a5\" textLength=\"544\" lengthAdjust=\"spacingAndGlyphs\">FERIA DE USADOS</text><text x=\"586\" y=\"127\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"66\" fill=\"#f0ece0\" textLength=\"416\" lengthAdjust=\"spacingAndGlyphs\">CONTINAUTOS</text><path d=\"M964 138H1000L968 168Z\" fill=\"#f0ece0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.35,
+"a1": 12.35,
+"y0": 2.87,
+"y1": 3.48,
+"p": 2.19,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 61\"><rect width=\"400\" height=\"61\" fill=\"#1f5fd0\"/><text x=\"200\" y=\"46\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#ffffff\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">Continautos</text></svg>"
+}
+]
+}

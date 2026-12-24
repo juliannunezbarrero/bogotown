@@ -1,0 +1,84 @@
+{
+"ancho": 51.1,
+"fondo": 87.2,
+"pisos": 4,
+"marco": {
+"origen": [
+-1918.48,
+-3948.26
+],
+"derecha": [
+0.65642,
+0.75439
+],
+"fondo": [
+0.75439,
+-0.65642
+]
+},
+"logos": [
+{
+"y0": 3.92,
+"y1": 4.6,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 446 68\"><rect width=\"446\" height=\"68\" fill=\"#e8623a\"/><path d=\"M0 0H122L94 68H0Z\" fill=\"#2b3f9b\"/><path d=\"M122 0H132L104 68H94Z\" fill=\"#ffffff\"/><path d=\"M137 0H147L119 68H109Z\" fill=\"#ffffff\"/><path d=\"M132 0H137L109 68H104Z\" fill=\"#2b3f9b\"/><path d=\"M152 0H158L130 68H124Z\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M52 13H36C25 13 19 20 19 27C19 35 25 41 35 41H42L56 13H67C77 13 83 19 83 27C83 35 77 41 66 41H50\"/></g><text x=\"14\" y=\"59\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"12\" fill=\"#ffffff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">FARMAUNIÓN</text><text x=\"164\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#ffffff\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍA CRUZ AZUL</text></svg>",
+"perfil": [
+[
+14.8078,
+3.3687
+],
+[
+16.0368,
+3.3687
+],
+[
+16.2826,
+2.965
+],
+[
+19.2322,
+2.965
+]
+]
+},
+{
+"cara": "frente",
+"a0": 27.78,
+"a1": 30.36,
+"y0": 3.9,
+"y1": 4.65,
+"p": 2.72,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 258 75\"><rect width=\"258\" height=\"75\" fill=\"#25242c\"/><text x=\"34\" y=\"35\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"37\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Lavaseco</text><text x=\"74\" y=\"55\" font-family=\"Georgia\" font-weight=\"bold\" font-style=\"italic\" font-size=\"17\" fill=\"#ffffff\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">del Norte</text><rect x=\"14\" y=\"63\" width=\"230\" height=\"4\" fill=\"#b9b9c4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 32.34,
+"a1": 35.51,
+"y0": 3.72,
+"y1": 4.72,
+"p": 1.23,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 317 100\"><rect width=\"317\" height=\"100\" fill=\"#4fa893\"/><path d=\"M0 0H78Q62 48 84 100H0Z\" fill=\"#dfe8e4\"/><path d=\"M78 0H86Q70 48 92 100H84Q62 48 78 0Z\" fill=\"#2f7f6d\"/><text x=\"84\" y=\"38\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"35\" fill=\"#1c2422\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">VARIEDADES</text><g fill=\"none\" stroke=\"#d5eee6\" stroke-width=\"3\"><rect x=\"128\" y=\"49\" width=\"20\" height=\"18\"/><path d=\"M138 49V67M128 56H148\"/><circle cx=\"176\" cy=\"58\" r=\"9\"/><path d=\"M204 50H222L219 67H207Z\"/><circle cx=\"250\" cy=\"58\" r=\"9\"/><path d=\"M250 49V67\"/></g><text x=\"154\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#e9f6f1\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">DETALLES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 36.21,
+"a1": 40.52,
+"y0": 3.88,
+"y1": 4.5,
+"p": 0.17,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 431 62\"><rect width=\"431\" height=\"62\" fill=\"#a93f50\"/><path d=\"M318 0H431V62H298Q322 34 318 0Z\" fill=\"#d9577f\"/><rect x=\"14\" y=\"7\" width=\"180\" height=\"6\" fill=\"#e9b9b4\"/><text x=\"14\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#e3c04f\" stroke=\"#6d2431\" stroke-width=\"1\" textLength=\"284\" lengthAdjust=\"spacingAndGlyphs\">PIÑACOLOMA</text><text x=\"326\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"16\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Postobón</text><g fill=\"none\" stroke=\"#ffd3df\" stroke-width=\"4\"><circle cx=\"410\" cy=\"24\" r=\"11\"/><path d=\"M399 26Q398 46 418 52\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,57 @@
+{
+"ancho": 6.1,
+"fondo": 17.0,
+"pisos": 4,
+"marco": {
+"origen": [
+-3433.2,
+-8270.6
+],
+"derecha": [
+-0.1701,
+-0.98543
+],
+"fondo": [
+-0.98543,
+0.1701
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.06,
+"a1": 2.43,
+"y0": 2.7,
+"y1": 3.5,
+"p": -0.13,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 237 80\"><rect width=\"237\" height=\"80\" fill=\"#4c6552\"/><rect y=\"55\" width=\"237\" height=\"25\" fill=\"#3f5545\"/><text x=\"8\" y=\"50\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#24352a\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">D'CORTINAS</text><text x=\"6\" y=\"48\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#f0eee2\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">D'CORTINAS</text><circle cx=\"14\" cy=\"67\" r=\"7\" fill=\"#c0392f\"/><text x=\"27\" y=\"73\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#e9e4d2\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">DE FABRICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 3.48,
+"y0": 2.7,
+"y1": 3.32,
+"p": -0.13,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 98 62\"><rect width=\"98\" height=\"62\" fill=\"#2b3f8f\"/><g fill=\"none\" stroke=\"#eef1f8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 14L34 40\" stroke-width=\"5\"/><path d=\"M8 22L20 10\" stroke-width=\"8\"/><path d=\"M42 14L20 46\" stroke-width=\"4\"/></g><path d=\"M36 10L46 17L41 24L32 18Z\" fill=\"#eef1f8\"/><g fill=\"#eef1f8\"><rect x=\"62\" y=\"12\" width=\"5\" height=\"14\" rx=\"2\"/><rect x=\"77\" y=\"12\" width=\"5\" height=\"14\" rx=\"2\"/><path d=\"M56 25H88V32Q88 44 76 45H68Q56 44 56 32Z\"/><rect x=\"69\" y=\"44\" width=\"6\" height=\"9\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 5.6,
+"y0": 2.7,
+"y1": 3.32,
+"p": -0.13,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 62\"><rect width=\"210\" height=\"62\" fill=\"#c9453d\"/><text x=\"30\" y=\"20\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"16\" fill=\"#f6e9df\" textLength=\"140\" lengthAdjust=\"spacing\">FERRETERIA</text><text x=\"12\" y=\"51\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#8f2a25\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">Portal Norte</text><text x=\"10\" y=\"49\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#ffffff\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">Portal Norte</text></svg>"
+}
+]
+}

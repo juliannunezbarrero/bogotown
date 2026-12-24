@@ -1,0 +1,35 @@
+{
+"ancho": 9.0,
+"fondo": 27.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-1515.21,
+-1079.7
+],
+"derecha": [
+0.29848,
+0.95441
+],
+"fondo": [
+0.95441,
+-0.29848
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.76,
+"a1": 5.06,
+"y0": 2.5,
+"y1": 2.92,
+"p": 0.06,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 42\"><rect width=\"30\" height=\"42\" fill=\"#e9ebe6\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"41.4\" fill=\"none\" stroke=\"#b9beb8\" stroke-width=\"0.6\"/><rect x=\"5\" y=\"1.5\" width=\"20\" height=\"10.5\" fill=\"#4c5b56\" stroke=\"#2f3b37\" stroke-width=\"0.5\"/><text x=\"15\" y=\"9.2\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.8\" fill=\"#e8e8e0\" text-anchor=\"middle\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">103 A</text><line x1=\"1\" y1=\"13.5\" x2=\"29\" y2=\"13.5\" stroke=\"#a9afa9\" stroke-width=\"0.4\"/><text x=\"3.5\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#1f2a28\" textLength=\"9.5\" lengthAdjust=\"spacingAndGlyphs\">CRA</text><text x=\"17\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#1f2a28\" textLength=\"10\" lengthAdjust=\"spacingAndGlyphs\">34</text><line x1=\"1\" y1=\"27.8\" x2=\"29\" y2=\"27.8\" stroke=\"#a9afa9\" stroke-width=\"0.4\"/><text x=\"2\" y=\"38.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#1f2a28\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">103</text><text x=\"16\" y=\"38\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"5\" fill=\"#1f2a28\" textLength=\"3\" lengthAdjust=\"spacingAndGlyphs\">A</text><text x=\"20\" y=\"38.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9.5\" fill=\"#1f2a28\" textLength=\"8\" lengthAdjust=\"spacingAndGlyphs\">14</text></svg>"
+}
+]
+}

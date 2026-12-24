@@ -1,0 +1,57 @@
+{
+"ancho": 21.9,
+"fondo": 25.7,
+"pisos": 2,
+"marco": {
+"origen": [
+446.14,
+1885.03
+],
+"derecha": [
+0.11821,
+-0.99299
+],
+"fondo": [
+-0.99299,
+-0.11821
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.18,
+"a1": 7.53,
+"y0": 1.25,
+"y1": 2.55,
+"p": -1.47,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 130\"><rect width=\"135\" height=\"130\" fill=\"#101012\"/><g fill=\"#e23a2e\"><path d=\"M42 36H66V68H56V46H47Z\"/><path d=\"M69 36H93L88 46H79V68H69Z\"/></g><text x=\"40\" y=\"79\" font-family=\"Arial\" font-weight=\"700\" font-size=\"7\" fill=\"#ffffff\" textLength=\"55\" lengthAdjust=\"spacing\">CEMENTOS</text><text x=\"17\" y=\"93\" font-family=\"Arial\" font-weight=\"700\" font-size=\"15\" fill=\"#ffffff\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\">TEQUENDAMA</text><g fill=\"#8a8a8c\"><circle cx=\"5\" cy=\"5\" r=\"1.5\"/><circle cx=\"130\" cy=\"5\" r=\"1.5\"/><circle cx=\"5\" cy=\"125\" r=\"1.5\"/><circle cx=\"130\" cy=\"125\" r=\"1.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 9.05,
+"y0": 2.2,
+"y1": 2.4,
+"p": -1.43,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 20\"><text x=\"2\" y=\"16\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#241a16\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">CRA 11 No 75-19</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 17.5,
+"a1": 19.9,
+"y0": 5.6,
+"y1": 6.0,
+"p": 0.18,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 40\"><g fill=\"#cf3328\"><path d=\"M3 5H26V35H16V14H8Z\"/><path d=\"M29 5H52L47 14H39V35H29Z\"/></g><text x=\"66\" y=\"30\" font-family=\"Arial\" font-weight=\"700\" font-size=\"27\" fill=\"#cf3328\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">TEQUENDAMA</text></svg>"
+}
+]
+}

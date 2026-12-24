@@ -1,0 +1,49 @@
+{
+"ancho": 16.6,
+"fondo": 24.9,
+"pisos": 2,
+"marco": {
+"origen": [
+163.69,
+-360.99
+],
+"derecha": [
+0.99992,
+0.0125
+],
+"fondo": [
+0.0125,
+-0.99992
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.43,
+"a1": 7.97,
+"y0": 2.08,
+"y1": 3.12,
+"p": 0.06,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 104\"><rect x=\"0\" y=\"0\" width=\"254\" height=\"104\" fill=\"#f0efec\"/><text x=\"5\" y=\"31\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"37\" fill=\"#c3271f\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"6\" y=\"65\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#1c1c1e\" stroke=\"#1c1c1e\" stroke-width=\"1\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">311 450 6318</text><text x=\"6\" y=\"98\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#1c1c1e\" stroke=\"#1c1c1e\" stroke-width=\"1\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">301 299 6209</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.63,
+"a1": 16.17,
+"y0": 2.08,
+"y1": 3.12,
+"p": 0.06,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 254 104\"><rect x=\"0\" y=\"0\" width=\"254\" height=\"104\" fill=\"#f0efec\"/><text x=\"16\" y=\"31\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"37\" fill=\"#c3271f\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">VENDO</text><text x=\"6\" y=\"65\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#1c1c1e\" stroke=\"#1c1c1e\" stroke-width=\"1\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">311 450 6318</text><text x=\"6\" y=\"98\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"39\" fill=\"#1c1c1e\" stroke=\"#1c1c1e\" stroke-width=\"1\" textLength=\"242\" lengthAdjust=\"spacingAndGlyphs\">301 299 6209</text></svg>"
+}
+]
+}

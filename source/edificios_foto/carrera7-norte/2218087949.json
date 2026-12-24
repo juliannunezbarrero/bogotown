@@ -1,0 +1,57 @@
+{
+"ancho": 9.3,
+"fondo": 7.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-194.0,
+-7690.2
+],
+"derecha": [
+0.28497,
+0.95854
+],
+"fondo": [
+0.95854,
+-0.28497
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 1.15,
+"a1": 2.5,
+"y0": 4.2,
+"y1": 4.75,
+"p": 6.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 55\"><rect width=\"135\" height=\"55\" fill=\"#24408f\"/><rect x=\"50\" y=\"5\" width=\"42\" height=\"3\" fill=\"#e03a40\"/><text x=\"8\" y=\"43\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"42\" fill=\"#e03a40\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">UMA</text><rect x=\"12\" y=\"49\" width=\"106\" height=\"2\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 2.9,
+"a1": 5.1,
+"y0": 4.25,
+"y1": 4.65,
+"p": 6.35,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 40\"><rect width=\"220\" height=\"40\" fill=\"#24408f\"/><text x=\"8\" y=\"30\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#ffffff\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">COLCAMER CR7</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 8.85,
+"y0": 4.05,
+"y1": 4.62,
+"p": 5.37,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 57\"><rect width=\"210\" height=\"57\" fill=\"#24408f\"/><g fill=\"#ffffff\"><path d=\"M5 17L23 7L32 13L24 18L33 23L23 29Z\"/><path d=\"M49 40L31 50L22 44L30 39L21 34L31 28Z\"/><text x=\"60\" y=\"42\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"36\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">BAJAJ</text></g></svg>"
+}
+]
+}

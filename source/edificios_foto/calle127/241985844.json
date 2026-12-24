@@ -1,0 +1,53 @@
+{
+"ancho": 13.0,
+"fondo": 18.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-3977.47,
+-2117.96
+],
+"derecha": [
+0.80779,
+-0.58947
+],
+"fondo": [
+-0.58947,
+-0.80779
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0,
+"a1": 13,
+"y0": 5.9,
+"y1": 8.25,
+"p": 0.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1300 235\"><rect width=\"1300\" height=\"235\" fill=\"#20348f\"/><rect width=\"1300\" height=\"5\" fill=\"#3a4a9c\"/><rect y=\"229\" width=\"1300\" height=\"6\" fill=\"#151f5c\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"166\"><text x=\"192\" y=\"177\" textLength=\"953\" lengthAdjust=\"spacing\" fill=\"#111a4d\">CARMAX</text><text x=\"197\" y=\"172\" textLength=\"953\" lengthAdjust=\"spacing\" fill=\"#d9a650\" stroke=\"#d9a650\" stroke-width=\"3\">CARMAX</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0,
+"a1": 13,
+"y0": 4.4,
+"y1": 5.87,
+"p": 0.24,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1300 147\"><rect width=\"1300\" height=\"147\" fill=\"#1c2f88\"/><rect width=\"1300\" height=\"7\" fill=\"#141e5a\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"99\"><text x=\"39\" y=\"113\" textLength=\"1224\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#101848\">COMPRAMOS TU USADO</text><text x=\"43\" y=\"109\" textLength=\"1224\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dfb468\" stroke=\"#dfb468\" stroke-width=\"2\">COMPRAMOS TU USADO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 7.3,
+"y0": 3.9,
+"y1": 4.3,
+"p": 0.24,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 40\"><rect width=\"170\" height=\"40\" fill=\"#26241f\"/><text x=\"26\" y=\"31\" font-family=\"Arial, sans-serif\" font-size=\"30\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b9973f\">VENTAS</text></svg>"
+}
+]
+}

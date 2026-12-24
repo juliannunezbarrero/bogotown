@@ -1,0 +1,46 @@
+{
+"ancho": 13.5,
+"fondo": 29.2,
+"pisos": 6,
+"marco": {
+"origen": [
+4.93,
+-2404.25
+],
+"derecha": [
+0.90836,
+-0.41819
+],
+"fondo": [
+-0.41819,
+-0.90836
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.0,
+"y0": 1.6,
+"y1": 2.22,
+"p": 0.43,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 62\"><rect width=\"180\" height=\"62\" fill=\"#e6e0d8\"/><text x=\"5\" y=\"37\" font-family=\"Impact, 'Arial Narrow', sans-serif\" font-size=\"34\" fill=\"#1c1c1c\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">EL TRÉBOL</text><text x=\"5\" y=\"56\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#1c1c1c\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">CALLE 116 No. 1</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 5.3,
+"y0": 4.8,
+"y1": 5.1,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 30\"><text x=\"4\" y=\"25\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#7d3f28\" textLength=\"182\" lengthAdjust=\"spacing\">EL TRÉBOL</text></svg>"
+}
+]
+}

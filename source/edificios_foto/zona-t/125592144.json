@@ -1,0 +1,110 @@
+{
+"ancho": 10.0,
+"fondo": 11.2,
+"pisos": 5,
+"marco": {
+"origen": [
+207.6,
+1337.6
+],
+"derecha": [
+-0.03997,
+0.9992
+],
+"fondo": [
+0.9992,
+0.03997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 5.75,
+"y0": 2.62,
+"y1": 3.55,
+"p": -0.18,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 93\"><rect width=\"570\" height=\"93\" fill=\"#5f86cf\"/><ellipse cx=\"345\" cy=\"44\" rx=\"9\" ry=\"15\" transform=\"rotate(-35 345 44)\" fill=\"#6fb58a\"/><ellipse cx=\"385\" cy=\"66\" rx=\"7\" ry=\"12\" transform=\"rotate(30 385 66)\" fill=\"#e8c65a\"/><ellipse cx=\"418\" cy=\"36\" rx=\"9\" ry=\"19\" transform=\"rotate(-20 418 36)\" fill=\"#e98b62\"/><path d=\"M455 93C452 62 474 40 500 42C526 44 541 66 540 93Z\" fill=\"#e58e9d\"/><ellipse cx=\"553\" cy=\"22\" rx=\"8\" ry=\"14\" transform=\"rotate(35 553 22)\" fill=\"#8fb0ea\"/><rect x=\"20\" y=\"17\" width=\"32\" height=\"7\" rx=\"2\" fill=\"#fff\"/><circle cx=\"36\" cy=\"52\" r=\"17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\"/><text x=\"72\" y=\"65\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#fff\" textLength=\"244\" lengthAdjust=\"spacingAndGlyphs\">Lentesplus</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 9.25,
+"y0": 2.64,
+"y1": 3.54,
+"p": -0.23,
+"reemplaza": [
+9,
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 90\"><rect width=\"340\" height=\"90\" fill=\"#eceae2\"/><rect x=\"1.5\" y=\"1.5\" width=\"337\" height=\"87\" fill=\"none\" stroke=\"#c9c6bb\" stroke-width=\"3\"/><g fill=\"#18233f\"><circle cx=\"43\" cy=\"27\" r=\"5\"/><path d=\"M36 24Q43 15 51 24L48 25Q43 21 37 26Z\"/><path d=\"M39 32L48 32L51 43L58 47L56 50L47 47L49 55L58 64L51 64L43 57L36 65L28 65L36 53L35 45L27 49L25 46L34 39Z\"/><path d=\"M24 53L35 51L33 57L26 60Z\"/></g><path d=\"M25 38L34 43M29 34L35 40M51 56L60 54\" stroke=\"#18233f\" stroke-width=\"2\"/><text x=\"60\" y=\"43\" font-family=\"Georgia\" font-size=\"22\" fill=\"#18233f\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">ANA</text><text x=\"54\" y=\"63\" font-family=\"Georgia\" font-size=\"20\" fill=\"#18233f\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">PIZARRO</text><text x=\"120\" y=\"60\" font-family=\"Georgia\" font-size=\"44\" fill=\"#18233f\" stroke=\"#18233f\" stroke-width=\"0.8\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">TEXTILES</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 9.95,
+"y0": 2.65,
+"y1": 3.5,
+"p": -0.15,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 85\"><rect width=\"65\" height=\"85\" fill=\"#1f5262\"/><path d=\"M10 5H55Q55 10 60 10V75Q55 75 55 80H10Q10 75 5 75V10Q10 10 10 5Z\" fill=\"none\" stroke=\"#e4eeee\" stroke-width=\"1.2\"/><g fill=\"#e4eeee\" text-anchor=\"middle\"><text x=\"32.5\" y=\"23\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"13\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Julieta</text><text x=\"32.5\" y=\"40\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"20\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Galas</text><text x=\"32.5\" y=\"51\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">TEXTILES</text><text x=\"32.5\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">LENCERÍA</text></g><path d=\"M18 69H28M37 69H47\" stroke=\"#e4eeee\"/><path d=\"M32.5 65L36 69L32.5 73L29 69Z\" fill=\"#e4eeee\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.6,
+"a1": 9.65,
+"y0": 3.65,
+"y1": 5.65,
+"p": 0.2,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 405 200\"><rect width=\"405\" height=\"200\" fill=\"#c3d3d5\"/><path d=\"M230 200Q250 130 330 105L405 90V200Z\" fill=\"#d5dfe2\"/><path d=\"M405 200H335Q322 176 306 164Q292 153 299 146Q309 142 325 154L318 134Q322 124 332 134L352 158Q382 170 405 190Z\" fill=\"#c9aaa5\"/><path d=\"M262 137Q280 121 304 130L326 142L320 151L298 146Q280 155 264 148Z\" fill=\"#3d4568\"/><ellipse cx=\"270\" cy=\"149\" rx=\"17\" ry=\"9\" fill=\"#8ba5cf\"/><g fill=\"#75409a\" font-family=\"Arial\"><g font-weight=\"bold\" font-size=\"48\"><text x=\"35\" y=\"60\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">RADIOLÓGICO</text><text x=\"216\" y=\"102\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">ORAL</text></g><g font-size=\"11\"><text x=\"16\" y=\"82\" textLength=\"118\">• Tomografía Cone Beam</text><text x=\"16\" y=\"96\" textLength=\"124\">• Radiografía panorámica</text><text x=\"16\" y=\"110\" textLength=\"118\">• Radiografía Periapical</text><text x=\"16\" y=\"124\" textLength=\"122\">• Paquete de ortodoncia</text><text x=\"16\" y=\"138\" textLength=\"92\">• Escáner intraoral</text><text x=\"16\" y=\"152\" textLength=\"106\">• Fotografía clínica</text><text x=\"16\" y=\"166\" textLength=\"128\">• Impresión de modelos 3D</text></g></g><rect x=\"34\" y=\"176\" width=\"112\" height=\"15\" rx=\"7\" fill=\"#75409a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 3.5,
+"y0": 3.85,
+"y1": 5.5,
+"p": 0.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 165\"><circle cx=\"75\" cy=\"64\" r=\"60\" fill=\"#cdd5d8\"/><path d=\"M43 42Q63 35 74 55Q82 72 76 98Q69 70 57 57Q50 49 43 42Z\" fill=\"#75409a\"/><path d=\"M76 98Q106 84 105 58Q103 35 78 32Q95 44 93 62Q91 80 76 98Z\" fill=\"#59647f\"/><path d=\"M58 34Q77 40 84 62Q86 44 73 34Q65 29 58 34Z\" fill=\"#9a78b5\"/><text x=\"5\" y=\"155\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#e5eaec\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">RADIODENT 3D</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 4.2,
+"y0": 6.35,
+"y1": 8.1,
+"p": 0.2,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 175\"><rect width=\"245\" height=\"175\" fill=\"#6a90c0\"/><path d=\"M24 145C10 116 48 58 102 34C139 18 163 30 158 58C151 98 107 143 67 156C46 163 31 159 24 145Z\" fill=\"#cf8580\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" fill=\"#fff\"><text x=\"23\" y=\"85\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Lentes de</text><text x=\"23\" y=\"114\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">contacto, fácil.</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 4.0,
+"y0": 2.05,
+"y1": 2.6,
+"p": 0.06,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 55\"><rect width=\"350\" height=\"55\" fill=\"#2458a8\"/><text x=\"42\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#dfe9f7\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">ÓPTICA</text></svg>"
+}
+]
+}

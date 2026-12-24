@@ -1,0 +1,71 @@
+{
+"ancho": 19.5,
+"fondo": 29.5,
+"pisos": 8,
+"marco": {
+"origen": [
+83.5,
+-732.3
+],
+"derecha": [
+0.0102,
+-0.99995
+],
+"fondo": [
+-0.99995,
+-0.0102
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 4.9,
+"y0": 3.15,
+"y1": 3.95,
+"p": 0.74,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 80\"><rect width=\"300\" height=\"80\" fill=\"#1c3fa6\"/><path d=\"M31 45C15 42 7 28 11 9C27 13 36 27 31 45Z\" fill=\"#5cb947\"/><path d=\"M33 46C31 27 42 14 62 13C65 32 53 45 33 46Z\" fill=\"#6cc5ee\"/><path d=\"M30 48C22 46 10 50 5 60C16 68 29 62 30 48Z\" fill=\"#2fa79b\"/><path d=\"M33 49C47 46 58 53 61 67C46 73 34 64 33 49Z\" fill=\"#8ccb3f\"/><text x=\"68\" y=\"59\" font-family=\"Arial\" font-size=\"44\" font-weight=\"bold\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">Colsanitas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.3,
+"a1": 17.6,
+"y0": 3.28,
+"y1": 3.82,
+"p": 0.74,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 54\"><rect width=\"230\" height=\"54\" fill=\"#1c3fa6\"/><text x=\"5\" y=\"39\" font-family=\"Arial\" font-size=\"35\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Clínica Dental</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 5.1,
+"y0": 8.45,
+"y1": 9.65,
+"p": 0.33,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 120\"><text x=\"30\" y=\"82\" font-family=\"Arial\" font-size=\"98\" font-weight=\"bold\" fill=\"#1f5fa8\" stroke=\"#1f5fa8\" stroke-width=\"2\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">SC</text><ellipse cx=\"213\" cy=\"47\" rx=\"43\" ry=\"37\" fill=\"#1f5fa8\"/><ellipse cx=\"214\" cy=\"47\" rx=\"28\" ry=\"24\" fill=\"#e6e7e8\"/><circle cx=\"217\" cy=\"46\" r=\"20\" fill=\"#5fa9d8\"/><circle cx=\"217\" cy=\"46\" r=\"11\" fill=\"#17427c\"/><circle cx=\"223\" cy=\"39\" r=\"5\" fill=\"#ffffff\"/><path d=\"M181 27C200 9 232 10 248 32C230 19 204 17 181 27Z\" fill=\"#8cc6e8\"/><text x=\"2\" y=\"112\" font-family=\"Arial\" font-size=\"17\" fill=\"#2a5c98\" textLength=\"256\" lengthAdjust=\"spacingAndGlyphs\">SOCIEDAD DE <tspan font-weight=\"bold\">CIRUGIA OCULAR SA</tspan></text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.8,
+"a1": 7.6,
+"y0": 26.3,
+"y1": 28.85,
+"p": 0.28,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 255\"><text x=\"62\" y=\"178\" font-family=\"Arial\" font-size=\"216\" font-weight=\"bold\" fill=\"#1f5fa8\" stroke=\"#1f5fa8\" stroke-width=\"4\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">SC</text><ellipse cx=\"474\" cy=\"101\" rx=\"96\" ry=\"82\" fill=\"#1f5fa8\"/><ellipse cx=\"476\" cy=\"101\" rx=\"62\" ry=\"53\" fill=\"#e6e7e8\"/><circle cx=\"483\" cy=\"99\" r=\"44\" fill=\"#5fa9d8\"/><circle cx=\"483\" cy=\"99\" r=\"24\" fill=\"#17427c\"/><circle cx=\"496\" cy=\"84\" r=\"11\" fill=\"#ffffff\"/><path d=\"M403 57C445 17 516 19 552 68C512 39 454 35 403 57Z\" fill=\"#8cc6e8\"/><text x=\"5\" y=\"240\" font-family=\"Arial\" font-size=\"38\" fill=\"#2a5c98\" textLength=\"570\" lengthAdjust=\"spacingAndGlyphs\">SOCIEDAD DE <tspan font-weight=\"bold\">CIRUGIA OCULAR SA</tspan></text></svg>"
+}
+]
+}

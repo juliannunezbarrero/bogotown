@@ -1,0 +1,41 @@
+{
+"ancho": 17.0,
+"fondo": 22.6,
+"pisos": 4,
+"marco": {
+"origen": [
+5.63,
+810.47
+],
+"derecha": [
+0.99974,
+-0.02298
+],
+"fondo": [
+-0.02298,
+-0.99974
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.5,
+"a1": 10.3,
+"y0": 3.0,
+"y1": 3.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 80\"><rect width=\"280\" height=\"80\" fill=\"#e4e5e3\"/><rect y=\"75\" width=\"280\" height=\"5\" fill=\"#b4b5b2\"/><text x=\"14\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#24272b\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"168\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"54\" fill=\"#24272b\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">out</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 17,
+"y0": 3.1,
+"y1": 3.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 70\"><rect width=\"580\" height=\"70\" fill=\"#d3d4d2\"/><rect width=\"580\" height=\"4\" fill=\"#ecedeb\"/><rect y=\"65\" width=\"580\" height=\"5\" fill=\"#8f908d\"/><rect x=\"312\" y=\"25\" width=\"16\" height=\"20\" fill=\"#27365c\"/><path d=\"M336 36H350M354 36H374M378 36H390M394 36H416\" stroke=\"#3b4766\" stroke-width=\"9\" fill=\"none\"/><rect x=\"544\" y=\"18\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#a8474a\"/><path d=\"M534 46H570\" stroke=\"#44474b\" stroke-width=\"6\"/></svg>"
+}
+]
+}

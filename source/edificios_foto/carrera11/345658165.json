@@ -1,0 +1,59 @@
+{
+"ancho": 14.9,
+"fondo": 5.1,
+"pisos": 1,
+"marco": {
+"origen": [
+600.81,
+904.55
+],
+"derecha": [
+-0.12905,
+0.99164
+],
+"fondo": [
+0.99164,
+0.12905
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.5,
+"y0": 0.3,
+"y1": 1.85,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 155\"><g fill=\"#d8352c\"><path d=\"M2 82L26 69L68 70L62 82L30 80Z\"/><path d=\"M64 28L80 16L88 60L97 116L82 126L74 92Z\"/><path d=\"M66 52L100 36L104 48L70 66Z\"/><path d=\"M240 22L262 14L292 46L318 96L306 100L280 66L252 48Z\"/></g><g fill=\"none\" stroke=\"#d8352c\" stroke-linejoin=\"round\" stroke-linecap=\"square\"><path d=\"M112 28L104 78L96 138M112 30L136 52L108 76L134 92L122 128\" stroke-width=\"15\"/><path d=\"M150 20C152 4 182 4 184 16C186 30 160 34 150 24\" stroke-width=\"12\"/><path d=\"M156 38L142 104M154 42L184 58L174 98L140 108\" stroke-width=\"15\"/><path d=\"M222 42L194 54L190 78L222 82L212 132L178 146L150 126\" stroke-width=\"15\"/><path d=\"M262 34L234 46L230 100L268 104M232 74L262 68\" stroke-width=\"13\"/><path d=\"M276 48L272 108M278 44L304 42L302 62L280 72L312 104\" stroke-width=\"12\"/></g><g stroke=\"#d8352c\" stroke-opacity=\".45\" stroke-width=\"5\"><path d=\"M106 96L92 148M118 96L110 146M130 100L140 144M144 106L160 142\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.4,
+"a1": 14.6,
+"y0": 3.05,
+"y1": 3.85,
+"p": -0.08,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 80\"><rect width=\"320\" height=\"80\" fill=\"#d3d3dc\"/><rect x=\"1\" y=\"1\" width=\"318\" height=\"78\" fill=\"none\" stroke=\"#55565c\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><g fill=\"#39305e\" font-size=\"17\"><text x=\"73\" y=\"27\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Pruebas para</text><text x=\"73\" y=\"46\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">detección de</text><text x=\"73\" y=\"65\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">COVID-19</text></g><g fill=\"#2f86a8\" font-size=\"12\"><text x=\"178\" y=\"27\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Llámenos para</text><text x=\"178\" y=\"41\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">más información</text></g><text x=\"178\" y=\"58\" font-size=\"15\" fill=\"#c03a4a\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">317 656 6277</text></g><circle cx=\"250\" cy=\"37\" r=\"11\" fill=\"#d9a58c\"/><path d=\"M239 35C238 21 261 20 262 34L254 29Z\" fill=\"#26283a\"/><path d=\"M240 38L261 38C261 53 241 53 240 38Z\" fill=\"#f2f5f8\"/><path d=\"M234 62C240 50 260 50 266 62Z\" fill=\"#a9c4dc\"/><path d=\"M278 78C278 56 284 46 296 43C308 46 315 57 315 78Z\" fill=\"#34364a\"/><circle cx=\"295\" cy=\"29\" r=\"11\" fill=\"#c98f78\"/><path d=\"M287 21C292 9 312 14 309 31L304 44L299 30Z\" fill=\"#20212d\"/><path d=\"M284 31L298 31L296 41L287 40Z\" fill=\"#eef2f6\"/><path d=\"M284 62L266 49L270 44L290 54Z\" fill=\"#34364a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.95,
+"a1": 13.4,
+"y0": 1.45,
+"y1": 2.07,
+"p": 0.08,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 62\"><g fill=\"#151515\" text-anchor=\"middle\"><text x=\"72.5\" y=\"33\" font-family=\"Impact, Arial Narrow\" font-size=\"34\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"72.5\" y=\"57\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"22\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">311 843 6289</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,35 @@
+{
+"ancho": 17.0,
+"fondo": 34.7,
+"pisos": 7,
+"marco": {
+"origen": [
+-245.8,
+-350.2
+],
+"derecha": [
+0.99998,
+-0.00629
+],
+"fondo": [
+-0.00629,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 14.12,
+"a1": 16.95,
+"y0": 3.56,
+"y1": 4.44,
+"p": 1.07,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 283 88\"><g fill=\"#2b2523\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"3\" y=\"20\" font-size=\"23\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"3\" y=\"56\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"39\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">SERREZUELA</text><text x=\"3\" y=\"83\" font-size=\"23\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">CALLE 94</text><text x=\"170\" y=\"83\" font-size=\"23\" textLength=\"34\" lengthAdjust=\"spacingAndGlyphs\">15</text></g></svg>"
+}
+]
+}

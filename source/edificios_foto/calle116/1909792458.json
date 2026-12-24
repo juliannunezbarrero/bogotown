@@ -1,0 +1,45 @@
+{
+"ancho": 14.3,
+"fondo": 3.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-2882.0,
+-1318.69
+],
+"derecha": [
+-0.75461,
+0.65618
+],
+"fondo": [
+0.65618,
+0.75461
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 7.7,
+"y0": 2.73,
+"y1": 3.2,
+"p": 0.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 47\"><rect width=\"520\" height=\"47\" fill=\"#14234f\"/><rect width=\"520\" height=\"3\" fill=\"#1c3585\"/><rect y=\"44\" width=\"520\" height=\"3\" fill=\"#0e1838\"/><text x=\"260\" y=\"35.5\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"33\" fill=\"#e3c53c\" textLength=\"492\" lengthAdjust=\"spacingAndGlyphs\">COMPRAVENTA DE CARROS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 13.9,
+"y0": 2.73,
+"y1": 3.2,
+"p": 0.58,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 590 47\"><rect width=\"590\" height=\"47\" fill=\"#14234f\"/><rect width=\"590\" height=\"3\" fill=\"#1c3585\"/><rect y=\"44\" width=\"590\" height=\"3\" fill=\"#0e1838\"/><text x=\"295\" y=\"35.5\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"33\" fill=\"#e3c53c\" textLength=\"564\" lengthAdjust=\"spacingAndGlyphs\">EL MEJOR PRECIO DEL MERCADO</text></svg>"
+}
+]
+}

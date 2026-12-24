@@ -1,0 +1,55 @@
+{
+"ancho": 14.9,
+"fondo": 21.4,
+"pisos": 2,
+"marco": {
+"origen": [
+609.5,
+-3665.2
+],
+"derecha": [
+0.4341,
+0.90087
+],
+"fondo": [
+0.90087,
+-0.4341
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 8.5,
+"y0": 6.4,
+"y1": 8.3,
+"p": -0.24,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 190\"><path d=\"M8 168 L100 22 L100 168 Z\" fill=\"#f4f8f7\" stroke=\"#1f8583\" stroke-width=\"5\" stroke-linejoin=\"round\"/><text x=\"116\" y=\"168\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"184\" fill=\"#125e5e\" textLength=\"364\" lengthAdjust=\"spacingAndGlyphs\">EGLO</text><text x=\"112\" y=\"164\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"184\" fill=\"#23918d\" textLength=\"364\" lengthAdjust=\"spacingAndGlyphs\">EGLO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.5,
+"a1": 14.8,
+"y0": 3.0,
+"y1": 6.4,
+"p": -0.24,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 340\"><rect width=\"130\" height=\"340\" fill=\"#1f8583\"/><path d=\"M14 88 L52 34 L52 88 Z\" fill=\"#ffffff\"/><text x=\"12\" y=\"142\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"52\" fill=\"#ffffff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">EGLO</text><text x=\"14\" y=\"164\" font-family=\"Arial\" font-size=\"13\" fill=\"#ffffff\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">my light my style</text><rect x=\"14\" y=\"204\" width=\"102\" height=\"8\" fill=\"#ffffff\"/><rect x=\"14\" y=\"222\" width=\"70\" height=\"8\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 1.4,
+"a1": 3.9,
+"y0": 4.4,
+"y1": 5.6,
+"p": 14.85,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 120\"><rect width=\"250\" height=\"120\" fill=\"#1f8583\"/><path d=\"M14 84 L58 20 L58 84 Z\" fill=\"#ffffff\"/><text x=\"66\" y=\"84\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"86\" fill=\"#ffffff\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">EGLO</text><text x=\"68\" y=\"106\" font-family=\"Arial\" font-size=\"16\" fill=\"#ffffff\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">my light my style</text></svg>"
+}
+]
+}

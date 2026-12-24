@@ -1,0 +1,68 @@
+{
+"ancho": 11.0,
+"fondo": 25.3,
+"pisos": 1,
+"marco": {
+"origen": [
+421.7,
+-3963.7
+],
+"derecha": [
+-0.2888,
+-0.95739
+],
+"fondo": [
+-0.95739,
+0.2888
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.01,
+"a1": 9.34,
+"y0": 0.24,
+"y1": 1.91,
+"p": -0.11,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 167\"><rect width=\"33\" height=\"167\" fill=\"#b0402f\"/><rect x=\"0.8\" y=\"0.8\" width=\"31.4\" height=\"165.4\" fill=\"none\" stroke=\"#6e2a22\" stroke-width=\"1.6\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"21\" fill=\"#f0e8dc\" stroke=\"#4a201b\" stroke-width=\"0.5\" text-anchor=\"middle\"><text x=\"16.5\" y=\"18\">T</text><text x=\"16.5\" y=\"36\">A</text><text x=\"16.5\" y=\"54\">P</text><text x=\"16.5\" y=\"72\">I</text><text x=\"16.5\" y=\"90\">C</text><text x=\"16.5\" y=\"108\">E</text><text x=\"16.5\" y=\"126\">R</text><text x=\"16.5\" y=\"144\">I</text><text x=\"16.5\" y=\"162\">A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.95,
+"a1": 10.92,
+"y0": 3.28,
+"y1": 4.57,
+"p": -0.05,
+"reemplaza": [
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 197 129\"><defs><linearGradient id=\"g1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6e8e0\"/><stop offset=\"0.6\" stop-color=\"#dfe3d2\"/><stop offset=\"1\" stop-color=\"#d0d8b4\"/></linearGradient></defs><rect width=\"197\" height=\"129\" fill=\"url(#g1)\"/><path d=\"M22 40H70Q76 33 98 33Q120 33 126 40H175Q176 49 187 50V82Q176 83 175 92H22Q21 83 10 82V50Q21 49 22 40Z\" fill=\"#f1f2ef\" stroke=\"#c3c8bc\" stroke-width=\"2\"/><path d=\"M27 45H170Q172 53 182 55V77Q172 79 170 87H27Q25 79 15 77V55Q25 53 27 45Z\" fill=\"#eceeed\" stroke=\"#fbfbf8\" stroke-width=\"1.5\"/><text x=\"6\" y=\"27\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#f7f7f2\" stroke=\"#2c2c2c\" stroke-width=\"1.3\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">MUEBLES</text><text x=\"119\" y=\"26\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"23\" fill=\"#2c2c2c\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">ENSERES</text><text x=\"7\" y=\"122\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#26282a\" textLength=\"183\" lengthAdjust=\"spacingAndGlyphs\">313 8013395</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.03,
+"a1": 3.87,
+"y0": 3.28,
+"y1": 4.57,
+"p": 10.96,
+"reemplaza": [
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 384 129\"><defs><linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e4e6dc\"/><stop offset=\"0.5\" stop-color=\"#dde0c9\"/><stop offset=\"1\" stop-color=\"#d0d8b0\"/></linearGradient></defs><rect width=\"384\" height=\"129\" fill=\"url(#g2)\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"47\" stroke-linejoin=\"round\"><g fill=\"#2c2c2c\" stroke=\"#2c2c2c\" stroke-width=\"4\"><text x=\"15\" y=\"41\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">TAPIZAMOS</text><text x=\"15\" y=\"83\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">SUS MUEBLES</text></g><g fill=\"#f6f6ee\"><text x=\"15\" y=\"41\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">TAPIZAMOS</text><text x=\"15\" y=\"83\" textLength=\"354\" lengthAdjust=\"spacingAndGlyphs\">SUS MUEBLES</text></g></g><text x=\"24\" y=\"123\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"42\" fill=\"#26282a\" textLength=\"336\" lengthAdjust=\"spacingAndGlyphs\">313 8013395</text></svg>"
+}
+]
+}

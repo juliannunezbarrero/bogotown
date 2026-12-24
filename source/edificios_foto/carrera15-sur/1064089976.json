@@ -1,0 +1,98 @@
+{
+"ancho": 12.0,
+"fondo": 21.3,
+"pisos": 5,
+"marco": {
+"origen": [
+118.2,
+1401.4
+],
+"derecha": [
+-0.04855,
+0.99882
+],
+"fondo": [
+0.99882,
+0.04855
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 5.2,
+"y0": 2.74,
+"y1": 3.56,
+"p": -0.32,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 82\"><rect width=\"230\" height=\"82\" fill=\"#e9ebea\"/><text x=\"115\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#1f3f86\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">ALQUILER</text><text x=\"115\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"18\" fill=\"#1f3f86\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">EQUIPOS DE COMPUTO</text><rect y=\"57\" width=\"230\" height=\"25\" fill=\"#1f3f86\"/><circle cx=\"19\" cy=\"69.500\" r=\"9\" fill=\"#ffffff\"/><path d=\"M15 65q1-2 3 0l1 2-1 2q1 2 3 3l2-1 2 2q0 2-3 2-7-2-7-10z\" fill=\"#1f3f86\"/><text x=\"34\" y=\"78\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">310 312 73 62</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 9.5,
+"y0": 2.8,
+"y1": 3.56,
+"p": -0.32,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 76\"><rect width=\"410\" height=\"76\" fill=\"#e9ebea\"/><text x=\"8\" y=\"52\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#1f3f86\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">MIAMI</text><path d=\"M181 5L189 27L213 27L194 41L202 65L181 51L160 65L168 41L149 27L173 27Z\" fill=\"#1f3f86\"/><path d=\"M150 62Q175 57 191 42Q202 32 215 30Q205 38 199 47Q181 66 150 62Z\" fill=\"#c8322f\" stroke=\"#e9ebea\" stroke-width=\"2\"/><path d=\"M157 34Q174 38 187 31\" fill=\"none\" stroke=\"#e9ebea\" stroke-width=\"3\"/><text x=\"216\" y=\"52\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#c8322f\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">SYSTEM</text><text x=\"218\" y=\"67\" font-family=\"Arial\" font-size=\"10\" fill=\"#4a4d55\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">TECNOLOGÍA A SU SERVICIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.8,
+"a1": 11.7,
+"y0": 2.76,
+"y1": 3.56,
+"p": -0.32,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 80\"><rect width=\"190\" height=\"80\" fill=\"#e9ebea\"/><circle cx=\"95\" cy=\"25\" r=\"21\" fill=\"#e9ebea\" stroke=\"#3a4660\" stroke-width=\"4\"/><circle cx=\"95\" cy=\"25\" r=\"16\" fill=\"none\" stroke=\"#3a4660\" stroke-width=\"1.500\"/><rect x=\"54\" y=\"16\" width=\"82\" height=\"19\" rx=\"3\" fill=\"#3a4660\" stroke=\"#e9ebea\" stroke-width=\"1.500\"/><text x=\"95\" y=\"31\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#ffffff\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">OUTLET</text><circle cx=\"20\" cy=\"63\" r=\"10\" fill=\"#2a7fb8\"/><text x=\"20\" y=\"67\" text-anchor=\"middle\" font-family=\"Arial\" font-style=\"italic\" font-weight=\"700\" font-size=\"13\" fill=\"#ffffff\">hp</text><path d=\"M54 57q-3-2-6 0q-5 4-1 11q3 5 7 3q4 2 7-4q-5-3-1-8q-3-4-6-2zM54 55q0-4 4-5q0 4-4 5z\" fill=\"#4a4d55\"/><rect x=\"72\" y=\"56\" width=\"52\" height=\"15\" fill=\"#d23a32\"/><text x=\"98\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#ffffff\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">lenovo</text><text x=\"134\" y=\"69\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" fill=\"#1f3f86\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">ASUS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.1,
+"a1": 2.4,
+"y0": 2.74,
+"y1": 3.56,
+"p": 11.81,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 82\"><rect width=\"230\" height=\"82\" fill=\"#e9ebea\"/><text x=\"115\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#1f3f86\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">ALQUILER</text><text x=\"115\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"18\" fill=\"#1f3f86\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">EQUIPOS DE COMPUTO</text><rect y=\"57\" width=\"230\" height=\"25\" fill=\"#1f3f86\"/><circle cx=\"19\" cy=\"69.500\" r=\"9\" fill=\"#ffffff\"/><path d=\"M15 65q1-2 3 0l1 2-1 2q1 2 3 3l2-1 2 2q0 2-3 2-7-2-7-10z\" fill=\"#1f3f86\"/><text x=\"34\" y=\"78\" font-family=\"Arial\" font-weight=\"700\" font-size=\"24\" fill=\"#ffffff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">310 312 73 62</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.6,
+"a1": 5.8,
+"y0": 2.8,
+"y1": 3.56,
+"p": 11.81,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 76\"><rect width=\"320\" height=\"76\" fill=\"#e9ebea\"/><text x=\"6\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#1f3f86\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">MIAMI</text><g transform=\"translate(-4 6) scale(.8)\"><path d=\"M181 5L189 27L213 27L194 41L202 65L181 51L160 65L168 41L149 27L173 27Z\" fill=\"#1f3f86\"/><path d=\"M150 62Q175 57 191 42Q202 32 215 30Q205 38 199 47Q181 66 150 62Z\" fill=\"#c8322f\" stroke=\"#e9ebea\" stroke-width=\"2\"/><path d=\"M157 34Q174 38 187 31\" fill=\"none\" stroke=\"#e9ebea\" stroke-width=\"3\"/></g><text x=\"170\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#c8322f\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">SYSTEM</text><text x=\"172\" y=\"65\" font-family=\"Arial\" font-size=\"9\" fill=\"#4a4d55\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">TECNOLOGÍA A SU SERVICIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.9,
+"y0": 3.62,
+"y1": 4.72,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 110\"><path d=\"M8 46Q14 12 58 6Q108 0 130 28Q138 42 126 52Q132 72 108 90Q78 110 42 100Q12 90 14 66Q4 58 8 46Z\" fill=\"#234c3b\" stroke=\"#a9b9a4\" stroke-width=\"3\"/><path d=\"M20 44Q34 18 68 16Q104 14 120 34Q96 30 72 36Q44 40 20 44Z\" fill=\"#7f9d86\"/><path d=\"M16 56Q50 42 78 44Q106 40 124 46\" fill=\"none\" stroke=\"#b9c7b4\" stroke-width=\"4\"/><path d=\"M30 64Q44 54 58 64Q44 72 30 64ZM76 60Q90 50 106 60Q90 70 76 60Z\" fill=\"#b9c7b4\"/><path d=\"M36 82Q66 94 104 76Q82 100 54 96Q40 92 36 82Z\" fill=\"#7f9d86\"/></svg>"
+}
+]
+}

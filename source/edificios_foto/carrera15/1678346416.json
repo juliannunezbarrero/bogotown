@@ -1,0 +1,82 @@
+{
+"ancho": 20.0,
+"fondo": 27.2,
+"pisos": 1,
+"marco": {
+"origen": [
+112.87,
+-406.1
+],
+"derecha": [
+-0.00372,
+0.99999
+],
+"fondo": [
+0.99999,
+0.00372
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 6.95,
+"y0": 3.0,
+"y1": 4.2,
+"p": -0.17,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 120\"><rect width=\"640\" height=\"120\" fill=\"#f1f2ee\"/><path d=\"M0 0H435L340 120H0Z\" fill=\"#17683f\"/><path d=\"M435 0H494L400 120H340Z\" fill=\"#f2d43c\"/><path d=\"M514 6H554V40H598V78H554V112H514V78H470V40H514Z\" fill=\"#17683f\"/><text x=\"72\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#fff\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">DROGUERÍAS</text><text x=\"38\" y=\"88\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"62\" fill=\"#fff\" textLength=\"296\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><circle cx=\"341\" cy=\"84\" r=\"3.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 9.55,
+"y0": 2.7,
+"y1": 4.3,
+"p": -0.05,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 160\"><g fill=\"none\" stroke=\"#a58a52\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M42 98V50L28 40L40 28L36 8L54 20L74 6L76 32L64 44L82 60\"/><path d=\"M42 98H54V74L64 66L74 74V98H86V72\"/><path d=\"M82 60L80 28L94 38H106L120 26V52L110 62L134 66L150 76L162 98H148L138 84V98H126V80H108V98H96V76L86 72\"/></g><g fill=\"#a58a52\"><circle cx=\"51\" cy=\"31\" r=\"2.5\"/><circle cx=\"94\" cy=\"48\" r=\"2.5\"/><circle cx=\"107\" cy=\"48\" r=\"2.5\"/><circle cx=\"174\" cy=\"96\" r=\"2.5\"/></g><text x=\"7\" y=\"147\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"50\" fill=\"#6f5a30\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">Kumpet</text><text x=\"5\" y=\"145\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"50\" fill=\"#b0935a\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">Kumpet</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.15,
+"a1": 13.5,
+"y0": 2.6,
+"y1": 4.6,
+"p": -0.16,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 200\"><rect width=\"335\" height=\"200\" fill=\"#5b9fd6\"/><g fill=\"#e6f1f8\"><ellipse cx=\"45\" cy=\"52\" rx=\"38\" ry=\"13\"/><ellipse cx=\"58\" cy=\"42\" rx=\"20\" ry=\"13\"/><ellipse cx=\"285\" cy=\"62\" rx=\"40\" ry=\"13\"/><ellipse cx=\"272\" cy=\"50\" rx=\"20\" ry=\"13\"/><ellipse cx=\"30\" cy=\"190\" rx=\"60\" ry=\"22\"/><ellipse cx=\"305\" cy=\"190\" rx=\"60\" ry=\"22\"/></g><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M108 128Q72 150 48 100M226 128Q264 150 288 100\" stroke=\"#5a6c86\" stroke-width=\"27\"/><path d=\"M108 128Q72 150 48 100M226 128Q264 150 288 100\" stroke=\"#dde4ec\" stroke-width=\"20\"/><path d=\"M132 42L116 12M124 27L106 26M202 42L218 12M210 27L228 26\" stroke=\"#70452c\" stroke-width=\"8\"/></g><path d=\"M98 200Q84 150 100 108L96 42L136 68Q167 56 198 68L238 42L234 108Q250 150 236 200Z\" fill=\"#292d38\"/><path d=\"M106 60L126 76L108 98ZM228 60L208 76L226 98Z\" fill=\"#c99a9b\"/><path d=\"M167 104Q150 80 128 94Q106 112 110 150Q118 184 138 200H196Q216 184 224 150Q228 112 206 94Q184 80 167 104Z\" fill=\"#f3f3f1\"/><path d=\"M160 76H174L170 128H164Z\" fill=\"#f3f3f1\"/><g fill=\"#1c1d24\"><ellipse cx=\"138\" cy=\"120\" rx=\"13\" ry=\"10\"/><ellipse cx=\"196\" cy=\"120\" rx=\"13\" ry=\"10\"/><path d=\"M148 148Q167 136 186 148Q184 166 167 170Q150 166 148 148Z\"/></g><g fill=\"#7cc4ea\"><circle cx=\"139\" cy=\"120\" r=\"7\"/><circle cx=\"195\" cy=\"120\" r=\"7\"/></g><g fill=\"#111\"><circle cx=\"139\" cy=\"120\" r=\"3\"/><circle cx=\"195\" cy=\"120\" r=\"3\"/></g><path d=\"M167 170V180M146 178Q158 190 167 180Q176 190 188 178\" fill=\"none\" stroke=\"#1c1d24\" stroke-width=\"3\"/><path d=\"M126 62Q167 34 208 62L202 72Q167 52 132 72Z\" fill=\"#3f8a3f\"/><g fill=\"#d5323f\"><circle cx=\"144\" cy=\"50\" r=\"12\"/><circle cx=\"190\" cy=\"50\" r=\"12\"/><circle cx=\"167\" cy=\"42\" r=\"13\"/></g><g fill=\"#f2c84b\"><circle cx=\"144\" cy=\"50\" r=\"4\"/><circle cx=\"190\" cy=\"50\" r=\"4\"/><circle cx=\"167\" cy=\"42\" r=\"4\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 16.15,
+"y0": 4.9,
+"y1": 5.76,
+"p": -0.18,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 86\"><text x=\"7\" y=\"53\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"52\" fill=\"#5c4b28\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Lekré</text><text x=\"4\" y=\"51\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"52\" fill=\"#a18a55\" textLength=\"163\" lengthAdjust=\"spacingAndGlyphs\">Lekré</text><text x=\"48\" y=\"79\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"30\" fill=\"#f7f5ee\" textLength=\"121\" lengthAdjust=\"spacingAndGlyphs\">ice cream</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.4,
+"a1": 19.95,
+"y0": 2.5,
+"y1": 3.65,
+"p": -0.21,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 355 115\"><rect width=\"355\" height=\"115\" fill=\"#c7a3cf\"/><text x=\"20\" y=\"54\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#8d6c9b\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">OUTLET SACOS</text><text x=\"17\" y=\"51\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#f3f1dc\" textLength=\"320\" lengthAdjust=\"spacingAndGlyphs\">OUTLET SACOS</text><text x=\"72\" y=\"98\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"44\" fill=\"#2b3a86\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">Generación 44</text></svg>"
+}
+]
+}

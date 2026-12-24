@@ -1,0 +1,34 @@
+{
+"ancho": 12.6,
+"fondo": 25.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-1291.04,
+-2900.73
+],
+"derecha": [
+-0.95224,
+0.30536
+],
+"fondo": [
+0.30536,
+0.95224
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 12.05,
+"y0": 2.77,
+"y1": 3.77,
+"p": -0.23,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 100\"><rect width=\"305\" height=\"100\" fill=\"#26282a\"/><g fill=\"none\" stroke-width=\"6\"><path d=\"M84 12A40 40 0 0 1 134 42\" stroke=\"#58b98a\"/><path d=\"M134 58A40 40 0 0 1 78 86\" stroke=\"#3f9c93\"/><path d=\"M87 21A30 30 0 0 1 124 42\" stroke=\"#7fd0a0\"/><path d=\"M124 58A30 30 0 0 1 80 76\" stroke=\"#58b9ab\"/></g><circle cx=\"95\" cy=\"50\" r=\"21\" fill=\"#26282a\" stroke=\"#6cc7a0\" stroke-width=\"8\"/><circle cx=\"95\" cy=\"50\" r=\"11\" fill=\"none\" stroke=\"#3f9c93\" stroke-width=\"3\"/><circle cx=\"95\" cy=\"50\" r=\"4\" fill=\"#f4f4f4\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#f4f4f4\"><text x=\"10\" y=\"72\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">R</text><text x=\"131\" y=\"72\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">DDOS</text></g></svg>"
+}
+]
+}

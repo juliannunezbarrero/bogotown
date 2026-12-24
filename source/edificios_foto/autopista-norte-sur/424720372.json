@@ -1,0 +1,132 @@
+{
+"ancho": 27.0,
+"fondo": 31.1,
+"pisos": 4,
+"marco": {
+"origen": [
+-1238.03,
+-1486.34
+],
+"derecha": [
+-0.3069,
+-0.95174
+],
+"fondo": [
+-0.95174,
+0.3069
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 4.95,
+"y0": 4.2,
+"y1": 5.0,
+"p": 1.74,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 80\"><rect width=\"430\" height=\"80\" fill=\"#2f9bd8\"/><path d=\"M352 80L408 0H420L364 80ZM376 80L430 3V21L389 80ZM401 80L430 39V57L414 80Z\" fill=\"#d9eefa\"/><rect x=\"14\" y=\"11\" width=\"56\" height=\"58\" rx=\"11\" fill=\"#2380bd\" stroke=\"#ffffff\" stroke-width=\"4\"/><path fill-rule=\"evenodd\" d=\"M29 21H45C65 21 65 48 45 48H38V60H29ZM38 29V40H44C53 40 53 29 44 29Z\" fill=\"#ffffff\"/><text x=\"178\" y=\"52\" font-family=\"Arial\" font-size=\"35\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0.8\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">CITY PARKING</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 3.25,
+"y0": 3.82,
+"y1": 4.1,
+"p": 1.84,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 28\"><rect width=\"260\" height=\"28\" fill=\"#2475ab\"/><path d=\"M24 4L33 14H27V24H21V14H15ZM236 4L245 14H239V24H233V14H227Z\" fill=\"#ffffff\"/><text x=\"80\" y=\"21\" font-family=\"Arial\" font-size=\"20\" fill=\"#ffffff\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.42,
+"a1": 9.65,
+"y0": 2.86,
+"y1": 3.54,
+"p": 1.01,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 323 68\"><rect width=\"323\" height=\"68\" fill=\"#ece8e0\"/><rect width=\"323\" height=\"4\" fill=\"#d98a4a\"/><rect x=\"9\" y=\"13\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#333333\"/><rect x=\"9\" y=\"29\" width=\"10\" height=\"10\" rx=\"5\" fill=\"#333333\"/><rect x=\"9\" y=\"45\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#333333\"/><path d=\"M25 18H74M25 34H80M25 50H68\" stroke=\"#666666\" stroke-width=\"4\"/><circle cx=\"128\" cy=\"35\" r=\"21\" fill=\"none\" stroke=\"#333333\" stroke-width=\"6\"/><path d=\"M108 32Q128 22 148 32L146 38L134 40L131 54H125L122 40L110 38Z\" fill=\"#333333\"/><text x=\"163\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#e08a35\">CEA</tspan><tspan fill=\"#3b5f8c\">PRENDE</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 8.3,
+"y0": 1.0,
+"y1": 2.2,
+"p": 1.14,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"#252a2b\"/><path d=\"M60 2L118 60L60 118L2 60Z\" fill=\"#e9e22b\"/><path d=\"M60 9L111 60L60 111L9 60Z\" fill=\"none\" stroke=\"#151515\" stroke-width=\"3\"/><text x=\"38\" y=\"51\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"19\" fill=\"#151515\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text><text x=\"23\" y=\"72\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"20\" fill=\"#151515\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">CURSOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 12.2,
+"y0": 1.1,
+"y1": 2.65,
+"p": 1.1,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 155\"><rect width=\"230\" height=\"155\" fill=\"#2a6fb5\"/><rect width=\"230\" height=\"76\" fill=\"#eef2f5\"/><circle cx=\"43\" cy=\"20\" r=\"7\" fill=\"#4fae9b\"/><path d=\"M22 31Q43 39 64 26L50 43L59 64L43 50L26 64L35 43Z\" fill=\"#2a6fb5\"/><text x=\"76\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"48\" fill=\"#2a6fb5\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">fisios</text><text x=\"25\" y=\"111\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Exámenes</text><path d=\"M35 127H195M55 141H175\" stroke=\"#cfe2f3\" stroke-width=\"5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 12.25,
+"y0": 2.9,
+"y1": 3.4,
+"p": 1.06,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 50\"><rect width=\"130\" height=\"50\" fill=\"#c3272d\"/><path d=\"M0 0H28Q42 25 28 50H0Z\" fill=\"#28508f\"/><circle cx=\"17\" cy=\"25\" r=\"9\" fill=\"#ffffff\"/><text x=\"45\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#ffffff\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">TODO</text><path d=\"M46 39H118\" stroke=\"#f3d5d5\" stroke-width=\"4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 16.3,
+"y0": 3.92,
+"y1": 4.56,
+"p": 1.09,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 570 64\"><text x=\"6\" y=\"49\" font-family=\"Arial\" font-size=\"55\" fill=\"#b9b8ae\" textLength=\"480\" lengthAdjust=\"spacingAndGlyphs\">Edificio GMT</text><circle cx=\"535\" cy=\"32\" r=\"29\" fill=\"#b9b8ae\"/><circle cx=\"535\" cy=\"32\" r=\"23\" fill=\"none\" stroke=\"#8f9087\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 15.0,
+"y0": 3.6,
+"y1": 3.9,
+"p": 1.09,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 30\"><text x=\"20\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#e4e4e0\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">106-25</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.8,
+"a1": 26.25,
+"y0": 4.74,
+"y1": 5.36,
+"p": 1.88,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 62\"><path d=\"M8 24Q10 3 40 3Q70 3 72 24Z\" fill=\"#f2a23a\"/><path d=\"M22 13L27 11M37 9H42M53 12L58 15\" stroke=\"#fff0c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"2\" y=\"24\" width=\"76\" height=\"18\" rx=\"6\" fill=\"#d9301f\"/><text x=\"9\" y=\"37\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"11\" fill=\"#ffd45a\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text><path d=\"M8 43H72Q71 59 56 59H24Q9 59 8 43Z\" fill=\"#f2a23a\"/><text x=\"88\" y=\"49\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"47\" fill=\"#e8432a\" textLength=\"252\" lengthAdjust=\"spacingAndGlyphs\">EL CORRAL</text></svg>"
+}
+]
+}

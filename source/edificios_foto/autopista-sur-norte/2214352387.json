@@ -1,0 +1,41 @@
+{
+"ancho": 26.6,
+"fondo": 10.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-2811.12,
+-6861.19
+],
+"derecha": [
+0.2452,
+0.96947
+],
+"fondo": [
+0.96947,
+-0.2452
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.4,
+"a1": 18.4,
+"y0": 3.2,
+"y1": 5.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 260\"><rect width=\"900\" height=\"260\" fill=\"#e9ecf1\"/><g fill=\"#b9c3da\" stroke=\"none\"><path d=\"M30 215L70 60L110 75L85 225ZM210 220L250 50L290 70L262 225ZM400 215L430 55L480 70L450 225ZM590 220L640 50L680 75L640 228ZM770 215L800 60L850 80L820 225Z\"/></g><g fill=\"#f7f8fb\" stroke=\"#2b3f8f\" stroke-width=\"8\" stroke-linejoin=\"miter\"><path d=\"M20 70L120 38L105 82L78 90L60 215L22 228L45 98L12 104Z\"/><path d=\"M95 225L140 60L188 42L200 215L165 226L162 180L138 186L128 222ZM146 146L160 142L160 104Z\"/><path d=\"M205 60L300 35L322 82L285 122L330 210L288 226L250 148L240 222L204 214L222 100Z\"/><path d=\"M325 95L420 40L410 85L366 108L425 150L395 222L312 226L330 184L372 178L380 160L322 130Z\"/><path d=\"M430 50L475 38L468 105L510 98L520 40L560 52L535 224L495 214L504 140L462 150L452 226L412 212Z\"/><path d=\"M565 75L660 36L650 78L604 98L600 120L640 112L632 148L594 156L590 184L645 172L632 216L548 228Z\"/><path d=\"M665 55L705 40L728 128L752 36L792 50L750 226L712 218L692 140L680 226L642 214Z\"/><path d=\"M790 85L882 38L872 84L828 104L880 146L856 220L768 226L786 186L832 178L838 160L784 132Z\"/></g><g fill=\"none\" stroke=\"#3d56ad\" stroke-width=\"5\"><path d=\"M10 160L55 135L100 165L150 120M170 80L230 130L195 170L250 190M290 60L345 75L300 165L360 200M400 120L450 90L490 180L550 120M540 70L590 45M600 205L670 160L710 185M730 70L780 110L745 160L800 200M850 55L890 110L845 130L892 190\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 8.8,
+"y0": 3.1,
+"y1": 4.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 860 150\"><g font-family=\"Impact, Arial Black\" font-size=\"120\" font-weight=\"bold\" stroke-linejoin=\"round\"><text x=\"16\" y=\"124\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24292a\" stroke=\"#8fa09a\" stroke-width=\"7\" paint-order=\"stroke\">GASPE</text><text x=\"385\" y=\"124\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24292a\" stroke=\"#8fa09a\" stroke-width=\"7\" paint-order=\"stroke\">JM</text><text x=\"535\" y=\"124\" textLength=\"310\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24292a\" stroke=\"#8fa09a\" stroke-width=\"7\" paint-order=\"stroke\">GASPE</text></g><g fill=\"none\" stroke=\"#8fa09a\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M30 60Q50 40 70 62M105 95L130 70M180 50Q200 75 185 100M245 60L262 85M310 50L335 58M405 90Q420 105 432 82M455 60L478 88M555 60Q575 42 592 64M625 95L648 70M690 52Q710 76 696 100M745 62L765 84M805 52L828 60\"/></g></svg>"
+}
+]
+}

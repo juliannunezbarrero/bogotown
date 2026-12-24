@@ -1,0 +1,43 @@
+{
+"ancho": 9.5,
+"fondo": 14.4,
+"pisos": 1,
+"marco": {
+"origen": [
+115.92,
+-6668.37
+],
+"derecha": [
+-0.23393,
+-0.97225
+],
+"fondo": [
+-0.97225,
+0.23393
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 4.8,
+"y0": 5.6,
+"y1": 6.5,
+"p": -0.17,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 90\"><defs><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f5f5\"/><stop offset=\"0.45\" stop-color=\"#c3c6c8\"/><stop offset=\"0.6\" stop-color=\"#8f9396\"/><stop offset=\"1\" stop-color=\"#e2e4e5\"/></linearGradient></defs><ellipse cx=\"53\" cy=\"45\" rx=\"46\" ry=\"38\" fill=\"none\" stroke=\"url(#c)\" stroke-width=\"8\"/><path d=\"M10 34C28 25 43 31 53 49C63 31 78 25 96 34L94 41C80 39 73 43 68 52C64 60 60 64 53 64C46 64 42 60 38 52C33 43 26 39 12 41Z\" fill=\"url(#c)\"/><g fill=\"none\" stroke=\"#d3d6d8\" stroke-width=\"12\" stroke-linejoin=\"round\"><path d=\"M131 68V28H174Q182 28 182 36V68M156.500 28V68\"/><path d=\"M197 28H230Q238 28 238 36V62H205Q200 62 200 57V51Q200 46 205 46H238\"/><path d=\"M248 28H290L254 62H295\"/><path d=\"M307 28H332Q343 28 343 39V51Q343 62 332 62H307Z\"/><path d=\"M352 28H384Q392 28 392 36V62H360Q355 62 355 57V51Q355 46 360 46H392\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 9.4,
+"y0": 4.32,
+"y1": 4.84,
+"p": -0.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 52\"><rect width=\"265\" height=\"52\" fill=\"#202025\"/><text x=\"8\" y=\"36\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"#e9ebec\" textLength=\"249\" lengthAdjust=\"spacingAndGlyphs\">Servicio Inmediato</text></svg>"
+}
+]
+}

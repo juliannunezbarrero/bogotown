@@ -1,0 +1,33 @@
+{
+"ancho": 9.0,
+"fondo": 18.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-3288.4,
+1972.8
+],
+"derecha": [
+-0.0444,
+0.99901
+],
+"fondo": [
+0.99901,
+0.0444
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.25,
+"a1": 8.3,
+"y0": 2.3,
+"y1": 2.58,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 28\"><rect width=\"105\" height=\"28\" fill=\"#18251f\"/><rect x=\"1\" y=\"1\" width=\"103\" height=\"26\" fill=\"none\" stroke=\"#0c1411\" stroke-width=\"2\"/><text x=\"6\" y=\"22\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"22\" fill=\"#3ff08a\" stroke=\"#1fae5c\" stroke-width=\"0.5\" textLength=\"93\" lengthAdjust=\"spacingAndGlyphs\">MEDICA</text></svg>"
+}
+]
+}

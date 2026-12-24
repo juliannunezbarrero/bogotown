@@ -1,0 +1,35 @@
+{
+"ancho": 9.0,
+"fondo": 28.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-3813.2,
+-943.78
+],
+"derecha": [
+0.99978,
+0.02097
+],
+"fondo": [
+0.02097,
+-0.99978
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.86,
+"a1": 4.09,
+"y0": 3.4,
+"y1": 4.25,
+"p": -0.14,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 123 85\"><rect width=\"123\" height=\"85\" fill=\"#f3f0f1\"/><rect x=\"1\" y=\"1\" width=\"121\" height=\"83\" fill=\"none\" stroke=\"#c9c5c7\" stroke-width=\"2\"/><text x=\"61.5\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#b3264a\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Urgencias</text><text x=\"61.5\" y=\"59\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"46\" fill=\"#b3264a\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"61.5\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#b3264a\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Horas</text></svg>"
+}
+]
+}

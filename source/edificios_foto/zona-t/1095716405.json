@@ -1,0 +1,41 @@
+{
+"ancho": 9.0,
+"fondo": 13.3,
+"pisos": 2,
+"marco": {
+"origen": [
+285.46,
+1102.2
+],
+"derecha": [
+0.01504,
+-0.99989
+],
+"fondo": [
+-0.99989,
+-0.01504
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 6.1,
+"y0": 4.6,
+"y1": 6.15,
+"p": -0.13,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 155\"><rect width=\"260\" height=\"155\" fill=\"#80552f\"/><g stroke=\"#6b4526\" stroke-width=\"1.2\" opacity=\".6\"><path d=\"M0 32H260M0 66H260M0 99H260M0 130H260\"/></g><rect x=\"1.5\" y=\"1.5\" width=\"257\" height=\"152\" fill=\"none\" stroke=\"#54351e\" stroke-width=\"3\"/><path d=\"M36 128Q44 112 60 114Q74 110 84 118Q108 120 134 134Q100 142 40 137Z\" fill=\"#d98a45\" stroke=\"#e9c08a\" stroke-width=\"1.5\"/><path d=\"M50 122Q51 75 34 36L39 34Q59 72 59 120Z\" fill=\"#b9a383\" stroke=\"#4d3520\" stroke-width=\"1.2\"/><path d=\"M49 62l7-2M52 74l7-2M53 87l6-1M53 100l6-1\" stroke=\"#4d3520\" stroke-width=\"1\"/><g fill=\"#8fc3ae\" stroke=\"#e0eadb\" stroke-width=\"1\"><path d=\"M37 36Q22 18 8 38Q22 29 37 36Z\"/><path d=\"M37 36Q16 34 12 62Q22 44 37 36Z\"/><path d=\"M37 36Q28 10 14 17Q28 20 37 36Z\"/><path d=\"M37 36Q38 10 55 12Q42 19 37 36Z\"/><path d=\"M37 36Q54 17 68 34Q52 29 37 36Z\"/><path d=\"M37 36Q58 36 62 58Q51 43 37 36Z\"/><path d=\"M37 36Q24 46 27 68Q32 48 37 36Z\"/></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"52\" stroke=\"#4a2e19\" stroke-width=\"1.2\" lengthAdjust=\"spacingAndGlyphs\"><text x=\"65\" y=\"70\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c83c32\">J</text><text x=\"91\" y=\"70\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d98a35\">H</text><text x=\"148\" y=\"70\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3f86c4\">N</text><text x=\"177\" y=\"70\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e07a2e\">N</text><text x=\"205\" y=\"70\" textLength=\"28\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8d23c\">Y</text><text x=\"128\" y=\"115\" textLength=\"29\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8502f\">C</text><text x=\"159\" y=\"115\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0c52e\">A</text><text x=\"190\" y=\"115\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#58a848\">Y</text></g><ellipse cx=\"133\" cy=\"53\" rx=\"10\" ry=\"14\" fill=\"none\" stroke=\"#f0c52e\" stroke-width=\"8\"/><path d=\"M133 36Q132 27 138 23\" fill=\"none\" stroke=\"#4a2e19\" stroke-width=\"2\"/><path d=\"M135 31Q143 21 150 29Q142 35 135 31Z\" fill=\"#58a848\"/></svg>"
+}
+]
+}

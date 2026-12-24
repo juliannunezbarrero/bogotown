@@ -1,0 +1,45 @@
+{
+"ancho": 13.1,
+"fondo": 23.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-4035.1,
+-2015.5
+],
+"derecha": [
+-0.89061,
+0.45478
+],
+"fondo": [
+0.45478,
+0.89061
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 12.6,
+"y0": 7.85,
+"y1": 8.75,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 90\"><text x=\"14\" y=\"71\" font-family=\"Century Gothic, Verdana, Arial, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"#6e1219\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">Los Coches</text><text x=\"11\" y=\"68\" font-family=\"Century Gothic, Verdana, Arial, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"#f4f2ee\" textLength=\"376\" lengthAdjust=\"spacingAndGlyphs\">Los Coches</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.88,
+"a1": 1.72,
+"y0": 4.95,
+"y1": 5.55,
+"p": 0.9,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 60\"><rect width=\"84\" height=\"60\" fill=\"#2b2a2e\"/><path d=\"M31 4H53L68 19V41L53 56H31L16 41V19Z\" fill=\"none\" stroke=\"#f5f5f5\" stroke-width=\"3.5\" stroke-linejoin=\"miter\"/><path d=\"M23 42V20L32 32L41 20V42\" fill=\"none\" stroke=\"#f5f5f5\" stroke-width=\"4.5\" stroke-linejoin=\"miter\"/><path d=\"M62 20H52L46 26V36L52 40H60V31H53\" fill=\"none\" stroke=\"#f5f5f5\" stroke-width=\"4.5\" stroke-linejoin=\"miter\"/></svg>"
+}
+]
+}

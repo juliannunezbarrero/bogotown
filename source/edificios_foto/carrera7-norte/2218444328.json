@@ -1,0 +1,58 @@
+{
+"ancho": 10.9,
+"fondo": 26.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-0.62,
+-6901.4
+],
+"derecha": [
+-0.65569,
+-0.75503
+],
+"fondo": [
+-0.75503,
+0.65569
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 9.6,
+"y0": 3.19,
+"y1": 4.03,
+"p": 0.38,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 84\"><rect width=\"830\" height=\"84\" fill=\"#2f86b8\"/><rect y=\"62\" width=\"830\" height=\"22\" fill=\"#1f6f9f\"/><path d=\"M0 0H150Q90 22 70 62H0Z\" fill=\"#5fb0d6\"/><g fill=\"#ffffff\"><ellipse cx=\"190\" cy=\"42\" rx=\"12\" ry=\"9\"/><ellipse cx=\"174\" cy=\"31\" rx=\"4.5\" ry=\"6.5\"/><ellipse cx=\"184\" cy=\"22\" rx=\"4.5\" ry=\"7\"/><ellipse cx=\"196\" cy=\"22\" rx=\"4.5\" ry=\"7\"/><ellipse cx=\"206\" cy=\"31\" rx=\"4.5\" ry=\"6.5\"/></g><text x=\"225\" y=\"49\" font-family=\"Brush Script MT, Arial\" font-size=\"52\" font-weight=\"bold\" fill=\"#ffffff\" stroke=\"#174f78\" stroke-width=\"1\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">La Manada Pet</text><rect x=\"640\" y=\"26\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#d9edf6\"/><path d=\"M652 35H778M652 43H750\" stroke=\"#2f86b8\" stroke-width=\"4\"/><text x=\"150\" y=\"78\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"630\" lengthAdjust=\"spacingAndGlyphs\">SALA DE BELLEZA - ALIMENTOS - MEDICAMENTOS - CONSULTA MÉDICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.42,
+"a1": 1.13,
+"y0": 2.4,
+"y1": 3.25,
+"p": 0.48,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 71 85\"><rect width=\"71\" height=\"85\" fill=\"#1f6fc0\"/><g font-family=\"Brush Script MT, Arial\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"6\" y=\"25\" font-size=\"27\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"4\" y=\"51\" font-size=\"26\" textLength=\"63\" lengthAdjust=\"spacingAndGlyphs\">Manada</text><text x=\"24\" y=\"77\" font-size=\"28\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Pet</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.15,
+"a1": 5.1,
+"y0": 0.7,
+"y1": 2.4,
+"p": 0.53,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 170\"><rect width=\"95\" height=\"170\" fill=\"#c9473f\"/><path d=\"M0 0H95V38Q50 58 0 42Z\" fill=\"#a9352f\"/><text x=\"12\" y=\"90\" font-family=\"Arial Black, Arial\" font-size=\"42\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">+20</text><path d=\"M18 104H77M25 113H70\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M22 170V145L20 126L34 135H58L72 126L70 145V170Z\" fill=\"#7b4a2c\"/><path d=\"M36 170Q35 150 46 146Q57 150 56 170Z\" fill=\"#f0dcc0\"/><circle cx=\"34\" cy=\"147\" r=\"3\" fill=\"#1c1c1c\"/><circle cx=\"58\" cy=\"147\" r=\"3\" fill=\"#1c1c1c\"/><ellipse cx=\"46\" cy=\"156\" rx=\"5\" ry=\"3.5\" fill=\"#1c1c1c\"/></svg>"
+}
+]
+}

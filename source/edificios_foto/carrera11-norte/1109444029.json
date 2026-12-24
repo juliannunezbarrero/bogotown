@@ -1,0 +1,45 @@
+{
+"ancho": 7.5,
+"fondo": 13.7,
+"pisos": 2,
+"marco": {
+"origen": [
+569.0,
+-1654.6
+],
+"derecha": [
+-0.02666,
+-0.99964
+],
+"fondo": [
+-0.99964,
+0.02666
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 3.25,
+"y0": 2.35,
+"y1": 2.69,
+"p": -0.1,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 305 34\"><rect width=\"305\" height=\"34\" fill=\"#e4dfe0\"/><path d=\"M14 25C6 19 7 10 14 7C21 10 22 19 14 25Z\" fill=\"#b0607f\"/><path d=\"M14 27C9 22 5 21 3 15C9 15 13 19 14 27C15 19 19 15 25 15C23 21 19 22 14 27Z\" fill=\"#8a3557\"/><text x=\"36\" y=\"25\" font-family=\"Brush Script MT, Georgia, serif\" font-style=\"italic\" font-size=\"27\" fill=\"#8a3557\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Rolando</text><path d=\"M176 20C200 10 222 25 246 16S280 13 292 17\" fill=\"none\" stroke=\"#b0607f\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.43,
+"a1": 4.17,
+"y0": 2.44,
+"y1": 2.66,
+"p": -0.08,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 74 22\"><rect width=\"74\" height=\"22\" fill=\"#25231f\"/><text x=\"37\" y=\"17\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#e8e4d8\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">20-48</text></svg>"
+}
+]
+}

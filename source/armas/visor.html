@@ -1,0 +1,86 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visor de armas</title>
+<style>html,body{margin:0;background:#8f979c;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Visor de revisión de las armas convertidas, fuera del juego.
+// ?m=glock17          id del arma (lee source/armas/meta/<id>.json)
+// &vista=angulos      tres cuartos, costado derecho del arma (el de -X, donde va la
+//                     ventana de expulsión), desde arriba y como se ve al apuntar
+// &vista=lado         costado izquierdo (+X) sin perspectiva, con el cañón hacia la
+//                     izquierda de la imagen, cuadrícula de 5 cm y marcas: mano
+//                     (rojo), apoyo de la otra mano (verde) y boca del cañón (amarillo)
+// Servir la raíz del repo: python3 -m http.server 8770 y abrir /source/armas/visor.html
+import * as T from '/dist/three.module.min.js'
+const q=new URLSearchParams(location.search),id=q.get('m')||'glock17',vista=q.get('vista')||'angulos'
+const meta=await (await fetch('/source/armas/meta/'+id+'.json?'+Date.now())).json()
+const datos=await (await fetch('/dist/armas/'+id+'.bin?'+Date.now())).arrayBuffer()
+const lineal=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)
+function geometria([desde,nv,ni]){
+ const dv=new DataView(datos),p=new Float32Array(nv*3),n=new Float32Array(nv*3),c=new Float32Array(nv*3)
+ for(let i=0,o=desde;i<nv;i++,o+=16)for(let j=0;j<3;j++){
+  p[i*3+j]=dv.getInt16(o+2*j,true)/meta.escala
+  n[i*3+j]=dv.getInt8(o+6+j)/127
+  c[i*3+j]=lineal(dv.getUint8(o+10+j)/255)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,3))
+ g.setAttribute('color',new T.BufferAttribute(c,3))
+ g.setIndex(new T.BufferAttribute(new Uint16Array(datos.slice(desde+nv*16,desde+nv*16+ni*2)),1))
+ return g
+}
+// Cielo sencillo para que el metal tenga algo que reflejar.
+function cielo(){
+ const caras=[]
+ for(let i=0;i<6;i++){
+  const k=document.createElement('canvas');k.width=k.height=64
+  const g=k.getContext('2d'),d=g.createLinearGradient(0,0,0,64)
+  if(i===2){g.fillStyle='#c9d9e8';g.fillRect(0,0,64,64)}
+  else if(i===3){g.fillStyle='#4a4d4f';g.fillRect(0,0,64,64)}
+  else{d.addColorStop(0,'#c9d9e8');d.addColorStop(.47,'#eef1f2');d.addColorStop(.5,'#70767a');d.addColorStop(1,'#4a4d4f');g.fillStyle=d;g.fillRect(0,0,64,64)}
+  caras.push(k)
+ }
+ const t=new T.CubeTexture(caras);t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t
+}
+const escena=new T.Scene();escena.background=new T.Color(0x8f979c);escena.environment=cielo()
+// Los mismos acabados del juego (dist/protagonista.js).
+const mats={metal:new T.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.42,side:T.DoubleSide}),
+ mate:new T.MeshStandardMaterial({vertexColors:true,roughness:.82,side:T.DoubleSide})}
+const arma=new T.Group()
+for(const [k,t] of Object.entries(meta.partes))arma.add(new T.Mesh(geometria(t),mats[k]))
+escena.add(arma)
+escena.add(new T.HemisphereLight(0xdfe9f2,0x5a5c58,.9))
+const sol=new T.DirectionalLight(0xfff4e0,2.2);sol.position.set(-3,6,-2);escena.add(sol)
+const lienzo=document.querySelector('#c'),r=new T.WebGLRenderer({canvas:lienzo,antialias:true,preserveDrawingBuffer:true})
+const W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);r.setPixelRatio(1);r.setSize(W,H);r.setScissorTest(true)
+const [[x0,y0,z0],[x1,y1,z1]]=meta.caja,largo=z1-z0,centro=[0,(y0+y1)/2,(z0+z1)/2]
+function toma(x,y,w,h,cam,pos,mira){
+ if(cam.isPerspectiveCamera){cam.aspect=w/h}
+ cam.position.set(...pos);cam.lookAt(...mira);cam.updateProjectionMatrix()
+ r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(escena,cam)
+}
+if(vista==='lado'){
+ // Costado izquierdo del arma: el cañón apunta a la izquierda de la imagen.
+ const m=.06,alto=Math.max(y1-y0+2*m,(largo+2*m)*H/W),ancho=alto*W/H
+ const cam=new T.OrthographicCamera(-ancho/2,ancho/2,alto/2,-alto/2,.01,10)
+ const rejilla=new T.Group()
+ const linea=(a,b,c)=>rejilla.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(...a),new T.Vector3(...b)]),new T.LineBasicMaterial({color:c})))
+ for(let z=Math.floor((z0-m)/.05)*.05;z<=z1+m;z+=.05)linea([-.2,y0-m,z],[-.2,y1+m,z],Math.abs(z)<1e-6?0x222222:0x6f777c)
+ for(let y=Math.floor((y0-m)/.05)*.05;y<=y1+m;y+=.05)linea([-.2,y,z0-m],[-.2,y,z1+m],Math.abs(y)<1e-6?0x222222:0x6f777c)
+ const marca=(y,z,c)=>{const s=new T.Mesh(new T.SphereGeometry(.006,12,8),new T.MeshBasicMaterial({color:c,depthTest:false}));s.position.set(.2,y,z);s.renderOrder=9;rejilla.add(s)}
+ marca(-.04,-.025,0xff2020)
+ if(meta.apoyo)marca(...meta.apoyo,0x20c040)
+ marca(...meta.boca,0xffe020)
+ escena.add(rejilla)
+ toma(0,0,W,H,cam,[2,centro[1],centro[2]],centro)
+}else{
+ const w=W/2,h=H/2,f=Math.max(largo,.16),cam=new T.PerspectiveCamera(28,1,.01,50)
+ toma(0,h,w,h,cam,[f*1.05,centro[1]+f*.55,centro[2]+f*1.45],centro)      // tres cuartos, desde adelante
+ toma(w,h,w,h,cam,[-f*1.9,centro[1]+f*.05,centro[2]],centro)             // costado derecho del arma (-X)
+ toma(0,0,w,h,cam,[.001,centro[1]+f*1.9,centro[2]],centro)               // desde arriba
+ // Como se ve al apuntar: en un arma larga la cámara queda detrás de la culata.
+ toma(w,0,w,h,new T.PerspectiveCamera(60,1,.01,50),[.07,.1,Math.min(-.3,z0-.12)],[.01,.03,.3])
+}
+document.title='listo '+meta.tris+' triángulos'
+</script>

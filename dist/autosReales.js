@@ -1,0 +1,276 @@
+// Mallas de vehículos reales convertidas por source/autos/convertir.py.
+// Los niveles lejanos de todos los modelos llegan juntos antes de crear el
+// tráfico. El nivel cercano de cada modelo se pide la primera vez que un
+// carro de ese modelo se acerca; mientras llega se sigue viendo el lejano.
+import * as T from './three.module.min.js'
+import {mergeGeometries} from './BufferGeometryUtils.js'
+import {agregarInterior,conInterior} from './interiorAuto.js'
+let indice=null,lejos=null
+const cercanos=new Map(),hechos=new Map(),reintentos=new Map()
+const lineal=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)
+const colores=Float32Array.from({length:256},(_,i)=>lineal(i/255))
+// Pintura de dos tonos en un solo color por instancia, para los intermunicipales. dosTonos junta los dos en
+// un número; teñir los guarda en un Color (la fracción de cada canal es el primero y la parte entera, el
+// segundo) y dosTintas los separa en el sombreador según el gris de la chapa (source/autos/intermunicipal.py).
+// Un carro de un solo color no pasa por aquí: su color nunca llega a 2.
+export const dosTonos=(uno,dos)=>(dos+1)*0x1000000+uno
+export function teñir(color,n){
+ if(n<0x1000000)return color.setHex(n)
+ const dos=Math.floor(n/0x1000000)-1
+ color.setHex(n%0x1000000)
+ for(const [k,s] of [['r',16],['g',8],['b',0]])color[k]=Math.min(.9999,color[k])+2+2*Math.round(31*Math.sqrt(colores[dos>>s&255]))
+ return color
+}
+const separar=`vec3 separarTinta(vec3 t,float m){
+ vec3 k=floor(t*.5),d=(k-1.)/31.;
+ return mix(d*d,t-2.*k,clamp((m-.503)/.497,0.,1.));
+}
+`
+export const tintaInstancia=`
+#if defined(USE_COLOR)&&defined(USE_BATCHING_COLOR)
+ if(batchingColor.r>=2.)vColor.xyz=separarTinta(batchingColor.xyz,color.g);
+#elif defined(USE_COLOR)&&defined(USE_INSTANCING_COLOR)
+ if(instanceColor.r>=2.)vColor.xyz=separarTinta(instanceColor.xyz,color.g);
+#endif
+`
+export const separarTinta=separar
+export function dosTintas(material){
+ const previo=material.onBeforeCompile,clave=material.customProgramCacheKey()
+ material.customProgramCacheKey=()=>clave+'-tintas'
+ material.onBeforeCompile=function(s,r){
+  previo.call(this,s,r)
+  if(s.vertexShader)s.vertexShader=separar+s.vertexShader.replace('#include <color_vertex>','#include <color_vertex>'+tintaInstancia)
+  s.fragmentShader=separar+s.fragmentShader.replace('#include <color_fragment>',`if(diffuse.r>=2.)diffuseColor.rgb=separarTinta(diffuse,vColor.g);
+ else{
+  #include <color_fragment>
+ }`)
+ }
+ return material
+}
+async function leer(ruta,tipo){
+ const control=new AbortController(),limite=setTimeout(()=>control.abort(),8000)
+ try{
+  const r=await fetch(ruta,{signal:control.signal})
+  if(!r.ok)throw Error(ruta)
+  const datos=await r[tipo]()
+  // Sites puede servir las mallas comprimidas como binarios estáticos.
+  // El árbol de desarrollo y la caché anterior conservan las originales.
+  if(tipo==='arrayBuffer'&&datos.byteLength>=3){
+   const b=new Uint8Array(datos,0,3)
+   if(b[0]===31&&b[1]===139&&b[2]===8){
+    const flujo=new Blob([datos]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return await new Response(flujo).arrayBuffer()
+   }
+  }
+  return datos
+ }finally{clearTimeout(limite)}
+}
+function comprobar(datos,base,tabla){
+ for(const [desde,nv,ni] of Object.values(tabla))
+  if(base+desde+nv*16+ni*2>datos.byteLength)throw Error('Malla de auto incompleta')
+}
+export async function prepararAutos(){
+ try{
+  // La tabla y la malla comparten desplazamientos. Renovar las dos juntas
+  // con la versión del módulo, incluso si el navegador conserva la anterior.
+  const version=new URL(import.meta.url).search
+  const [modelos,datos]=await Promise.all([leer('autos/indice.json'+version,'json'),leer('autos/lejos.bin'+version,'arrayBuffer')])
+  for(const m of Object.values(modelos))comprobar(datos,m.baseLejos,m.lejos)
+  indice=modelos;lejos=datos
+ }catch(e){
+  // Sin mallas el tráfico usa las carrocerías generadas en cars.js.
+  console.warn('autos reales no disponibles',e);indice=null
+ }
+}
+// 16 bytes por vértice: posición int16, normal int8, color sRGB uint8 y dos
+// bytes de marca (u: tipo de vidrio o de luz, v: lado de la direccional).
+export function geometria(datos,base,[desde,nv,ni],escala,marcas){
+ const inicio=base+desde,dv=new DataView(datos,inicio,nv*16)
+ const p=new Float32Array(nv*3),n=new Float32Array(nv*3),c=new Float32Array(nv*3),uv=marcas?new Float32Array(nv*2):null
+ for(let i=0,o=0;i<nv;i++,o+=16){
+  const j=i*3
+  p[j]=dv.getInt16(o,true)/escala;p[j+1]=dv.getInt16(o+2,true)/escala;p[j+2]=dv.getInt16(o+4,true)/escala
+  n[j]=dv.getInt8(o+6)/127;n[j+1]=dv.getInt8(o+7)/127;n[j+2]=dv.getInt8(o+8)/127
+  c[j]=colores[dv.getUint8(o+10)];c[j+1]=colores[dv.getUint8(o+11)];c[j+2]=colores[dv.getUint8(o+12)]
+  if(uv){uv[i*2]=dv.getUint8(o+13)/32;uv[i*2+1]=dv.getUint8(o+14)/32}
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,3))
+ g.setAttribute('color',new T.BufferAttribute(c,3))
+ if(uv)g.setAttribute('uv',new T.BufferAttribute(uv,2))
+ g.setIndex(new T.BufferAttribute(new Uint16Array(datos,inicio+nv*16,ni),1))
+ return g
+}
+// Placa delantera y trasera en una sola malla, con la misma textura. En el
+// taxi la textura trae además el rótulo; corte deja ver solo la placa.
+const placasHechas=new Map()
+export function placasReales(clave,corte=0){
+ const k=clave+'|'+corte
+ let g=placasHechas.get(k)
+ if(g)return g
+ const pos=[],nor=[],uv=[],tri=[]
+ for(const [x,y,z,w,h,a] of indice[clave].placas){
+  const u=Math.cos(a)*w/2,v=-Math.sin(a)*w/2,b=pos.length/3,k=Math.cos(a)
+  pos.push(x-u,y-h/2,z-v,x+u,y-h/2,z+v,x+u,y+h/2,z+v,x-u,y+h/2,z-v)
+  for(let i=0;i<4;i++)nor.push(0,0,k)
+  uv.push(0,corte,1,corte,1,1,0,1);tri.push(b,b+1,b+2,b,b+2,b+3)
+ }
+ g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(tri)
+ placasHechas.set(k,g)
+ return g
+}
+// Señalización medida por source/autos/rotulos.mjs. Las franjas se unen
+// a las molduras en ambos niveles sin añadir llamadas por vehículo.
+function rotulo({p,n,i,c,uv}){
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+ g.setAttribute('normal',new T.Float32BufferAttribute(n,3))
+ if(c)g.setAttribute('color',new T.Float32BufferAttribute(c,3))
+ if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.setIndex(i)
+ return g
+}
+// Reparto vertical de la textura de la placa, de abajo hacia arriba: tinta
+// (recuadros y letreros sobre la pintura), aviso del taxi y la placa.
+export const texturaTaxi={tinta:151/441,corte:262/441},texturaServicio={corte:61/240}
+// Bus: lienzo de 256 × 232 (alto = ancho·alto). De arriba abajo, en píxeles:
+// placa 0–119 (decal), rutero 122–162 sobre negro y costado 166–230 sobre
+// transparente (rotulosBus.js). Las bandas están en v, de abajo hacia arriba.
+export const texturaBus={corte:113/232,rutero:[70/232,110/232],costado:[2/232,66/232],alto:232/256}
+// Cinta medida por rotulos.mjs sobre la lámina: alturas de las filas, tramo a
+// lo largo y la x de la carrocería en cada cruce. Se arma en los dos costados.
+// Con uv, el rectángulo de textura se lee de izquierda a derecha desde afuera.
+function cinta({y,z:[z0,z1],x,uv}){
+ const pos=[],nor=[],tex=[],tri=[],filas=y.length-1,columnas=x[0].length-1,e=.007
+ for(const k of [-1,1])for(let j=0;j<filas;j++)for(let i=0;i<columnas;i++){
+  const a=x[j],b=x[j+1]
+  if(!(a[i]&&a[i+1]&&b[i]&&b[i+1]))continue
+  const za=z0+(z1-z0)*i/columnas,zb=z0+(z1-z0)*(i+1)/columnas,base=pos.length/3
+  pos.push(k*(a[i+1]+e),y[j],zb,k*(a[i]+e),y[j],za,k*(b[i]+e),y[j+1],za,k*(b[i+1]+e),y[j+1],zb)
+  for(let v=0;v<4;v++)nor.push(k,0,0)
+  if(uv){
+   const [u0,v0,u1,v1]=uv,U=t=>u0+(u1-u0)*(k>0?1-t:t),V=t=>v0+(v1-v0)*t
+   const ua=U(i/columnas),ub=U((i+1)/columnas),va=V(j/filas),vb=V((j+1)/filas)
+   tex.push(ub,va,ua,va,ua,vb,ub,vb)
+  }
+  if(k>0)tri.push(base,base+1,base+2,base,base+2,base+3);else tri.push(base,base+2,base+1,base,base+3,base+2)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3))
+ if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(tex,2))
+ g.setIndex(tri)
+ return g
+}
+// Placas con lo que cada servicio lleva pintado en la misma textura: el aviso
+// y la placa de puerta del taxi, y la tinta (recuadro de la empresa en el
+// taxi, letrero en el servicio especial). Todo en una sola malla.
+// Identificación posterior, sobre la tapa del motor de cada modelo.
+function identificacionBus(clave){
+ const z={padron:6.94,padrongnv:7.18,buseta:5.235,dual:6.94}[clave]
+ if(!z)return []
+ const [a,b]=texturaBus.costado
+ return [rotulo({p:[-.75,1.365,z,.75,1.365,z,.75,1.74,z,-.75,1.74,z],
+  n:[0,0,1,0,0,1,0,0,1,0,0,1],i:[0,1,2,0,2,3],uv:[0,a,1,a,1,b,0,b]})]
+}
+const rotuladas=new Map()
+export function placasTaxi(clave,corte){
+ const base=placasReales(clave,corte),{rotulo:r,tinta}=indice[clave]
+ if(!r?.uv&&!tinta?.length)return base
+ const k=clave+'|'+corte
+ if(!rotuladas.has(k))rotuladas.set(k,mergeGeometries([base,...(r?.uv?[rotulo(r)]:[]),...(tinta??[]).map(cinta),...identificacionBus(clave)]))
+ return rotuladas.get(k)
+}
+// Distintivos de policía de un modelo: franja y letrero pegados a la lámina
+// y la altura del techo para la baliza. Geometrías compartidas: no liberarlas.
+const patrullas=new Map()
+export function patrullaReal(clave){
+ const d=indice?.[clave]?.patrulla
+ if(!d)return null
+ if(!patrullas.has(clave))patrullas.set(clave,{franja:cinta(d.franja),letrero:d.letrero&&cinta(d.letrero),techo:d.techo})
+ return patrullas.get(clave)
+}
+// Ficha de un modelo: ejes, caja y, en motos y bicicletas, ruedas y montura.
+export const datosAuto=clave=>indice?.[clave]
+// Hasta dos descargas en paralelo. Cada parte se convierte en un turno
+// ocioso, incluso cuando varias respuestas llegan en el mismo cuadro.
+const cola=[],avisos=new Map()
+let alCargar=null
+export function enlazarSubidas(fn){alCargar=fn}
+let activas=0
+export const autosPendientes=()=>activas+cola.length
+function turno(){
+ return new Promise(resolve=>{
+  if(globalThis.requestIdleCallback)requestIdleCallback(()=>resolve(),{timeout:120})
+  else setTimeout(resolve,0)
+ })
+}
+async function pedir(){
+ if(activas>=2||!cola.length)return
+ const clave=cola.shift(),meta=indice[clave]
+ activas++
+ try{
+  const datos=await leer('autos/'+clave+'.bin','arrayBuffer'),partes={}
+  comprobar(datos,0,meta.cerca)
+  for(const [pieza,tabla] of Object.entries(meta.cerca)){
+   await turno()
+   partes[pieza]=geometria(datos,0,tabla,meta.escala,pieza==='luna'||pieza==='faro')
+  }
+  if(conInterior(clave)){await turno();partes.moldura=agregarInterior(clave,partes.moldura,partes.luna,meta)}
+  cercanos.set(clave,partes)
+  reintentos.delete(clave)
+  // Adelantar los atributos a la GPU antes de que el auto se acerque.
+  if(alCargar)for(const g of Object.values(partes))alCargar(g)
+ }catch(e){
+  // Reintentar solo si el modelo sigue cerca. Nunca retener un turno de descarga.
+  const n=(reintentos.get(clave)?.n??0)+1
+  reintentos.set(clave,{n,desde:n<3?performance.now()+1500*n:Infinity})
+  cercanos.delete(clave)
+  console.warn('malla cercana no disponible',clave,e)
+ }
+ finally{
+  activas--;avisos.get(clave)?.resolver();avisos.delete(clave);pedir()
+ }
+}
+export function autoListo(clave,solicitar=true){
+ if(cercanos.has(clave))return !!cercanos.get(clave)
+ if(solicitar&&indice?.[clave]?.cerca){
+  const fallo=reintentos.get(clave)
+  if(fallo&&performance.now()<fallo.desde)return false
+  cercanos.set(clave,null);cola.push(clave);pedir()
+ }
+ return false
+}
+// Para una escena fija que se construye junto al sector. Las solicitudes
+// comparten las mismas descargas y el mismo límite que el tráfico.
+export function prepararModeloAuto(clave){
+ if(autoListo(clave)||!cercanos.has(clave))return Promise.resolve()
+ if(!avisos.has(clave)){
+  let resolver
+  const listo=new Promise(resolve=>{resolver=resolve})
+  avisos.set(clave,{listo,resolver})
+ }
+ return avisos.get(clave).listo
+}
+// Mismo contrato que plantilla() en cars.js: piezas por material y los
+// cuatro datos de las ruedas (media vía, radio, eje delantero y trasero).
+export function autoReal(clave,detalle){
+ const meta=indice?.[clave]
+ if(!meta?.lejos||!meta?.cerca)return null
+ const k=clave+(detalle?'|cerca':'|lejos')
+ let listo=hechos.get(k)
+ if(listo)return listo
+ if(detalle&&!autoListo(clave))return null
+ const partes=detalle?cercanos.get(clave):{}
+ if(!detalle)for(const [pieza,tabla] of Object.entries(meta.lejos))
+  partes[pieza]=geometria(lejos,meta.baseLejos,tabla,meta.escala,pieza==='luna'||pieza==='faro')
+ if(meta.rotulo?.c)partes.moldura=mergeGeometries([partes.moldura,rotulo(meta.rotulo)])
+ const [[,,z0],[,alto,z1]]=meta.caja
+ listo={partes,dimensiones:new T.Vector4(...meta.ejes),real:clave,conductor:meta.conductor,placas:meta.placas.length>0,
+  largo:z1-z0,centroZ:(z0+z1)/2,ancho:2*meta.ejes[0]+meta.anchoRueda+.12,alto}
+ // El borde alto de los vidrios da la altura útil de la cabina para sentar al conductor.
+ if(detalle&&partes.luna){partes.luna.computeBoundingBox();listo.techo=partes.luna.boundingBox.max.y}
+ hechos.set(k,listo)
+ return listo
+}

@@ -1,0 +1,103 @@
+{
+"ancho": 12.2,
+"fondo": 30.3,
+"pisos": 6,
+"marco": {
+"origen": [
+238.61,
+1323.03
+],
+"derecha": [
+0.12403,
+-0.99228
+],
+"fondo": [
+-0.99228,
+-0.12403
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.4,
+"a1": 6.7,
+"y0": 6.62,
+"y1": 6.88,
+"p": 0.28,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 26\"><text x=\"5\" y=\"20\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"24\" font-style=\"italic\" fill=\"#5a3218\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Edificio Lago 80</text><text x=\"4\" y=\"19\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"24\" font-style=\"italic\" fill=\"#c39a5c\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Edificio Lago 80</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 8.9,
+"y0": 15.75,
+"y1": 16.4,
+"p": 0.51,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 65\"><rect width=\"180\" height=\"65\" fill=\"#7d8984\"/><path d=\"M10 36A17 17 0 0 1 42 25L34 30A9 9 0 0 0 19 37Z\" fill=\"#3f9a58\"/><path d=\"M44 31A17 17 0 0 1 13 43L21 38A9 9 0 0 0 35 32Z\" fill=\"#58a06c\"/><text x=\"52\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#3f9a58\" textLength=\"119\" lengthAdjust=\"spacingAndGlyphs\">ABOGADOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 5.95,
+"y0": 3.68,
+"y1": 3.98,
+"p": 0.42,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 30\"><rect width=\"55\" height=\"30\" fill=\"#17140f\"/><text x=\"8\" y=\"13\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"12\" fill=\"#d8b765\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">Kra 14</text><text x=\"6\" y=\"26\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"12\" fill=\"#d8b765\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">79-26</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.7,
+"y0": 3.3,
+"y1": 3.8,
+"p": -0.13,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 50\"><rect width=\"185\" height=\"50\" fill=\"#1b1b1d\"/><text x=\"16\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f2f2f2\" textLength=\"153\" lengthAdjust=\"spacingAndGlyphs\">PICO</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 6.9,
+"a1": 10.3,
+"y0": 9.5,
+"y1": 11.1,
+"p": 29.29,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 160\"><ellipse cx=\"170\" cy=\"84\" rx=\"166\" ry=\"70\" fill=\"#e3e8df\"/><path d=\"M62 112V72L104 50V112Z\" fill=\"#4fae3a\"/><path d=\"M110 112V34L164 10V112Z\" fill=\"#62c544\"/><path d=\"M170 112V28L216 48V112Z\" fill=\"#4fae3a\"/><path d=\"M222 112V62L272 82V112Z\" fill=\"#62c544\"/><path d=\"M46 118H290Q240 146 170 146T46 118Z\" fill=\"#3f9a30\"/></svg>"
+},
+{
+"cara": "fondo",
+"a0": 6.88,
+"a1": 7.4,
+"y0": 2.75,
+"y1": 3.3,
+"p": 29.33,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 55\"><rect width=\"52\" height=\"55\" fill=\"#f0eeea\"/><text x=\"17.5\" y=\"31\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#1a1a1a\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"26\" cy=\"22\" r=\"17\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"4\"/><path d=\"M14 10L38 34\" stroke=\"#b3261e\" stroke-width=\"4\"/><text x=\"5\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#1a1a1a\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">NO PARQUEAR</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 5.0,
+"a1": 5.5,
+"y0": 1.35,
+"y1": 1.9,
+"p": 27.43,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 55\"><rect width=\"50\" height=\"55\" fill=\"#f0eeea\"/><text x=\"16.5\" y=\"31\" font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#1a1a1a\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">P</text><circle cx=\"25\" cy=\"22\" r=\"17\" fill=\"none\" stroke=\"#b3261e\" stroke-width=\"4\"/><path d=\"M13 10L37 34\" stroke=\"#b3261e\" stroke-width=\"4\"/><text x=\"4\" y=\"50\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6.5\" fill=\"#1a1a1a\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">NO PARQUEAR</text></svg>"
+}
+]
+}

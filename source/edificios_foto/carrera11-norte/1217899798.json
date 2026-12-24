@@ -1,0 +1,49 @@
+{
+"ancho": 31.0,
+"fondo": 26.4,
+"pisos": 5,
+"marco": {
+"origen": [
+608.7,
+-3023.54
+],
+"derecha": [
+-0.02061,
+-0.99979
+],
+"fondo": [
+-0.99979,
+0.02061
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 16.0,
+"y0": 3.05,
+"y1": 3.5,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 45\"><text x=\"10\" y=\"27\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#3a2a22\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">CARAGOLI</text><text x=\"30\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#3a2a22\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text></svg>"
+},
+{
+"y0": 3.5,
+"y1": 3.84,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 34\"><rect width=\"80\" height=\"34\" fill=\"#3f7f80\"/><rect x=\"1\" y=\"1\" width=\"78\" height=\"32\" fill=\"none\" stroke=\"#a9c9c4\" stroke-width=\"0.8\"/><rect x=\"5\" y=\"4\" width=\"70\" height=\"2\" fill=\"#a9c9c4\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#d5e5e0\"><text x=\"6\" y=\"18\" font-size=\"8\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">CARRERA</text><text x=\"53\" y=\"19\" font-size=\"12\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">11</text><text x=\"6\" y=\"29\" font-size=\"8\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"50\" y=\"30\" font-size=\"12\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">121</text></g></svg>",
+"perfil": [
+[
+29.8532,
+3.2
+],
+[
+30.6468,
+3.2
+]
+]
+}
+]
+}

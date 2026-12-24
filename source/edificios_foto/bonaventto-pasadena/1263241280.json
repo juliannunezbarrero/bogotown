@@ -1,0 +1,46 @@
+{
+"ancho": 24.0,
+"fondo": 28.8,
+"pisos": 5,
+"marco": {
+"origen": [
+-1640.2,
+-1170.06
+],
+"derecha": [
+-0.30763,
+-0.95151
+],
+"fondo": [
+-0.95151,
+0.30763
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.9,
+"a1": 16.7,
+"y0": 1.84,
+"y1": 2.4,
+"p": 1.48,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 56\"><g font-family=\"Verdana, Arial Black, Arial, sans-serif\" font-weight=\"bold\" fill=\"#1c1614\"><text x=\"8\" y=\"21\" font-size=\"19\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"154\" y=\"21\" font-size=\"19\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">VENECIA</text><text x=\"3\" y=\"50\" font-size=\"18\" textLength=\"271\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 50 Nº 104B-21</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.77,
+"a1": 7.13,
+"y0": 1.27,
+"y1": 1.83,
+"p": 1.35,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 56\"><rect width=\"36\" height=\"56\" fill=\"#e8c526\"/><rect x=\"1\" y=\"1\" width=\"34\" height=\"54\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"0.6\"/><path d=\"M18 5 L32 31 L4 31 Z\" fill=\"#e8c526\" stroke=\"#1a1a1a\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M18 14 L25 20.5 L23.5 20.5 L23.5 28 L12.5 28 L12.5 20.5 L11 20.5 Z\" fill=\"#1a1a1a\"/><rect x=\"15.5\" y=\"22\" width=\"5\" height=\"6\" fill=\"#e8c526\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"5.6\" fill=\"#1a1a1a\" text-anchor=\"middle\"><text x=\"18\" y=\"39.5\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">PRECAUCIÓN</text><text x=\"18\" y=\"46\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">PUERTA</text><text x=\"18\" y=\"52.5\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">AUTOMÁTICA</text></g></svg>"
+}
+]
+}

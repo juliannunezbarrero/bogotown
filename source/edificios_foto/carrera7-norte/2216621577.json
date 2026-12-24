@@ -1,0 +1,43 @@
+{
+"ancho": 11.9,
+"fondo": 5.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-1202.455511,
+-9082.039043
+],
+"derecha": [
+-0.451286,
+-0.882947
+],
+"fondo": [
+-0.89043,
+0.45511
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 11.8,
+"y0": 2.55,
+"y1": 3.05,
+"p": -0.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 50\"><rect width=\"250\" height=\"50\" fill=\"#8f9190\"/><path d=\"M8 25 L27 8 L46 25 L42 28 L42 42 L12 42 L12 28 Z\" fill=\"#d8231f\"/><path d=\"M16 26 L27 16 L38 26 L38 38 L16 38 Z\" fill=\"#f08a24\"/><path d=\"M23 42 L23 30 Q27 25 31 30 L31 42 Z\" fill=\"#7d1512\"/><text x=\"56\" y=\"37\" font-family=\"Arial, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#cf2424\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 2.15,
+"y0": 2.58,
+"y1": 2.86,
+"p": 0.53,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 28\"><rect width=\"170\" height=\"28\" fill=\"#8b8a7f\"/><text x=\"8\" y=\"21\" font-family=\"Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#25251f\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">No. 179-03</text></svg>"
+}
+]
+}

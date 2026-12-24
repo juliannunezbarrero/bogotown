@@ -1,0 +1,45 @@
+{
+"ancho": 11.0,
+"fondo": 23.8,
+"pisos": 4,
+"marco": {
+"origen": [
+121.28,
+1288.39
+],
+"derecha": [
+-0.02552,
+0.99967
+],
+"fondo": [
+0.99967,
+0.02552
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.83,
+"a1": 10.57,
+"y0": 2.75,
+"y1": 3.35,
+"p": -0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 174 60\"><rect width=\"174\" height=\"60\" fill=\"#1d1b1a\"/><text x=\"9\" y=\"19\" font-family=\"Arial\" font-size=\"14\" fill=\"#e9e4d8\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><circle cx=\"22\" cy=\"39\" r=\"13\" fill=\"#e9e4d8\"/><circle cx=\"22\" cy=\"39\" r=\"4.5\" fill=\"#1d1b1a\"/><text x=\"39\" y=\"50\" font-family=\"Arial\" font-size=\"31\" fill=\"#e9e4d8\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">CHENTA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.03,
+"a1": 8.97,
+"y0": 3.58,
+"y1": 4.17,
+"p": 0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 194 59\"><rect width=\"194\" height=\"59\" fill=\"#1c1a19\"/><g transform=\"rotate(-4 97 30)\"><text x=\"10\" y=\"41\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#f08a35\" stroke=\"#c8321f\" stroke-width=\"5\" stroke-linejoin=\"round\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Katacho</text><text x=\"10\" y=\"41\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"34\" fill=\"#ffb04a\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Katacho</text></g><circle cx=\"172\" cy=\"27\" r=\"14\" fill=\"#e9dfc4\"/><path d=\"M160 27a12 12 0 0 1 24 0z\" fill=\"#d9432a\"/><path d=\"M161 30h22a11 9 0 0 1-22 0z\" fill=\"#5f8f3a\"/></svg>"
+}
+]
+}

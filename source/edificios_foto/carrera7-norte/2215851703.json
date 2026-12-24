@@ -1,0 +1,45 @@
+{
+"ancho": 9.1,
+"fondo": 8.2,
+"pisos": 4,
+"marco": {
+"origen": [
+-1924.5,
+-9851.82
+],
+"derecha": [
+0.56553,
+0.82473
+],
+"fondo": [
+0.82473,
+-0.56553
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 3.35,
+"a1": 6.45,
+"y0": 1.86,
+"y1": 2.56,
+"p": 8.38,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 70\"><rect width=\"310\" height=\"70\" fill=\"#37332c\"/><path d=\"M0 0H62L50 16L64 30L48 46L58 70H0Z\" fill=\"#b9b2a2\"/><path d=\"M310 0H248L260 16L246 30L262 46L252 70H310Z\" fill=\"#b9b2a2\"/><g fill=\"none\" stroke=\"#5a5348\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M8 14Q26 4 42 18M6 34Q24 22 44 36M10 56Q28 42 46 58\"/><path d=\"M302 14Q284 4 268 18M304 34Q286 22 266 36M300 56Q282 42 264 58\"/></g><g fill=\"#e9e3d3\"><circle cx=\"24\" cy=\"26\" r=\"7\"/><circle cx=\"286\" cy=\"26\" r=\"7\"/></g><g fill=\"#26221d\"><circle cx=\"25\" cy=\"27\" r=\"3\"/><circle cx=\"285\" cy=\"27\" r=\"3\"/></g><text x=\"155\" y=\"49\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, cursive\" font-size=\"50\" font-weight=\"bold\" fill=\"#e8cf45\" stroke=\"#17140f\" stroke-width=\"2\" paint-order=\"stroke\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">Mostruo</text><path d=\"M78 60Q155 52 232 58\" fill=\"none\" stroke=\"#e8cf45\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.7,
+"y0": 3.98,
+"y1": 4.22,
+"p": 0.39,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 24\"><rect width=\"340\" height=\"24\" fill=\"#d6d7d6\"/><text x=\"6\" y=\"20\" font-family=\"Arial, sans-serif\" font-size=\"23\" font-weight=\"bold\" fill=\"#25282b\" textLength=\"328\" lengthAdjust=\"spacingAndGlyphs\">EMPLAZAMIENTO</text></svg>"
+}
+]
+}

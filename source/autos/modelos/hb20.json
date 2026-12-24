@@ -1,0 +1,32 @@
+{
+ "nombre":"Hyundai HB20 (hatch, primera generación 2012-2015)",
+ "archivo":"hb20/hyundai-hb20.glb",
+ "autor":"Nieve5677",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/30ae986eac7b4e7d8d4980d41c189735",
+ "frente":"-Y",
+ "largo":3.92,
+ "placas":[[0.45,-1],[0.71,1]],
+ "conductor":[0,0,0],
+ "familia":0,
+ "estilo":"hatch",
+ "piezas":[
+  ["Honda_Civic|visionarq","omitir",{}],
+  ["\\|emblema","moldura",{"color":"c9cbcc","tris":1200,"lejos":0}],
+  ["_Pneu","rin",{"color":"1a1a1c","tris":1500,"lejos":0}],
+  ["_Roda","rin",{"color":"a9acae","tris":1400,"lejos":0}],
+  ["_Pintura","chapa",{"reducir":0.85,"trisLejos":360}],
+  ["_Plastico","moldura",{"color":"17181a","tris":1200,"trisLejos":300}],
+  ["_Cromado","moldura",{"color":"b9bcbe","tris":900,"lejos":0}],
+  ["_Metal_Preto","moldura",{"color":"141516","tris":200,"lejos":0}],
+  ["_Metal","moldura",{"color":"3a3c3e","tris":350,"lejos":0}],
+  ["\\|tapa_faro","omitir",{}],
+  ["\\|refletor_del","faro",{"luz":0,"tris":500,"trisLejos":60}],
+  ["_Refletor","omitir",{}],
+  ["_Vidros_Vermelhos","faro",{"luz":1,"color":"b3121c","trisLejos":40}],
+  ["_Vidro_Laranja","faro",{"luz":2,"color":"e8760f","tris":200,"lejos":0}],
+  ["-Espelhos","luna",{"color":"637786","uv":3.5,"lejos":0}],
+  ["_Vidros","luna",{"color":"273946","trisLejos":90}],
+  ["-Interno","moldura",{"color":"1e1f21","tris":800,"lejos":0}]
+ ]
+}

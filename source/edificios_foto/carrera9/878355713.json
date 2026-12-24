@@ -1,0 +1,93 @@
+{
+"ancho": 12.0,
+"fondo": 20.9,
+"pisos": 3,
+"marco": {
+"origen": [
+758.89,
+-3365.94
+],
+"derecha": [
+0.44335,
+0.89635
+],
+"fondo": [
+0.89635,
+-0.44335
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 5.95,
+"y0": 5.75,
+"y1": 7.05,
+"p": -0.17,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 565 130\"><rect width=\"565\" height=\"130\" fill=\"#1f3f94\"/><g transform=\"translate(66 65) rotate(45)\"><rect x=\"-43\" y=\"-43\" width=\"86\" height=\"86\" rx=\"9\" fill=\"#ffffff\"/><path d=\"M-32 -38H32Q38 -38 38 -32V-2.5H-38V-32Q-38 -38 -32 -38Z\" fill=\"#e31837\"/><path d=\"M-38 2.5H38V32Q38 38 32 38H-32Q-38 38 -38 32Z\" fill=\"#0b6fb0\"/><circle cx=\"0\" cy=\"-20\" r=\"9.5\" fill=\"#ffffff\"/><circle cx=\"-19\" cy=\"20\" r=\"9.5\" fill=\"#ffffff\"/><circle cx=\"19\" cy=\"20\" r=\"9.5\" fill=\"#ffffff\"/></g><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"96\"><text x=\"143\" y=\"103\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8f9bb8\" stroke=\"#8f9bb8\" stroke-width=\"4\">Domino's</text><text x=\"139\" y=\"99\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f7f7f5\" stroke=\"#f7f7f5\" stroke-width=\"3\">Domino's</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.85,
+"a1": 10.05,
+"y0": 4.35,
+"y1": 5.9,
+"p": -0.31,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 155\"><ellipse cx=\"60\" cy=\"77.5\" rx=\"59\" ry=\"76.5\" fill=\"#8a6518\"/><ellipse cx=\"60\" cy=\"77.5\" rx=\"56\" ry=\"73.5\" fill=\"#e0a92e\"/><text x=\"60\" y=\"80\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"38\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1a14\">Belinco</text><text x=\"60\" y=\"97\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"9.5\" textLength=\"68\" lengthAdjust=\"spacing\" fill=\"#1d1a14\">PASTELERIA</text><path d=\"M60 109V137M52 122H68M54 131Q60 139 66 131\" fill=\"none\" stroke=\"#1d1a14\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 11.0,
+"y0": 1.2,
+"y1": 2.1,
+"p": 0.42,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 90\"><text x=\"6\" y=\"52\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"66\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f0\">Belinco</text><text x=\"100\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"15\" textLength=\"114\" lengthAdjust=\"spacing\" fill=\"#f2f2f0\">PASTELERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 8.8,
+"y0": 1.45,
+"y1": 2.6,
+"p": 0.42,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 115\"><ellipse cx=\"47.5\" cy=\"57.5\" rx=\"46.5\" ry=\"56.5\" fill=\"#c9a72f\"/><text x=\"47.5\" y=\"60\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"28\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a3216\">Belinco</text><text x=\"47.5\" y=\"73\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"7\" textLength=\"50\" lengthAdjust=\"spacing\" fill=\"#3a3216\">PASTELERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.0,
+"a1": 8.1,
+"y0": 2.54,
+"y1": 2.8,
+"p": -1.11,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 26\"><rect width=\"110\" height=\"26\" fill=\"#202126\"/><text x=\"55\" y=\"20\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"25\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9a03a\">Belinco</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 11.0,
+"y0": 2.54,
+"y1": 2.8,
+"p": -1.11,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 26\"><rect width=\"110\" height=\"26\" fill=\"#202126\"/><text x=\"55\" y=\"20\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"25\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c9a03a\">Belinco</text></svg>"
+}
+]
+}

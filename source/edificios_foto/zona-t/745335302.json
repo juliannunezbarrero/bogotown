@@ -1,0 +1,45 @@
+{
+"ancho": 15.0,
+"fondo": 29.9,
+"pisos": 5,
+"marco": {
+"origen": [
+412.48,
+1389.92
+],
+"derecha": [
+0.09455,
+-0.99552
+],
+"fondo": [
+-0.99552,
+-0.09455
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.5,
+"a1": 5.6,
+"y0": 2.5,
+"y1": 2.8,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 30\"><text x=\"4\" y=\"25\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#2a211d\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">MANITOBA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 2.45,
+"y0": 11.1,
+"y1": 11.95,
+"p": -0.1,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 85\"><rect width=\"150\" height=\"85\" fill=\"#eeeae4\"/><text x=\"8\" y=\"36\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" fill=\"#b3261e\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"8\" y=\"70\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#b3261e\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">INF:</text><g stroke=\"#5a4a4a\" stroke-width=\"8\" stroke-dasharray=\"5 3\"><path d=\"M56 53H141\"/><path d=\"M56 69H141\"/></g></svg>"
+}
+]
+}

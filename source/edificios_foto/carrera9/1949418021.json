@@ -1,0 +1,73 @@
+{
+"ancho": 9.8,
+"fondo": 14.6,
+"pisos": 2,
+"marco": {
+"origen": [
+537.13,
+-1701.37
+],
+"derecha": [
+0.00685,
+0.99998
+],
+"fondo": [
+0.99998,
+-0.00685
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 9.7,
+"y0": 6.75,
+"y1": 7.9,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 780 115\"><text x=\"5\" y=\"82\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"84\" fill=\"#15161a\" textLength=\"685\" lengthAdjust=\"spacingAndGlyphs\">Gatos Gatos y Perros</text><path d=\"M702 98 C698 70 704 52 716 42 L714 18 L726 28 L738 26 L748 14 L752 36 C758 46 754 54 748 58 C764 68 772 82 772 98 Z\" fill=\"#1f4f9e\"/><path d=\"M706 98 C706 82 712 74 722 74 C732 74 738 84 738 98 Z\" fill=\"#15161a\"/></svg>"
+},
+{
+"y0": 6.2,
+"y1": 6.65,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 45\"><text x=\"5\" y=\"33\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" fill=\"#24262b\" textLength=\"330\" lengthAdjust=\"spacingAndGlyphs\">Medicina Veterinaria</text></svg>",
+"perfil": [
+[
+4.2136,
+1.9271
+],
+[
+7.5864,
+0.06
+]
+]
+},
+{
+"y0": 3.9,
+"y1": 6.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 220\"><rect width=\"250\" height=\"220\" fill=\"#a3a5a8\"/><path d=\"M130 214 C126 180 136 150 150 124 C144 104 142 84 150 66 L146 38 L164 52 L186 50 L202 34 L204 66 C212 84 208 104 198 118 C218 144 228 180 226 214 Z\" fill=\"#2b2c30\"/><path d=\"M160 214 L164 156 Q176 142 188 156 L194 214 Z\" fill=\"#606267\"/><circle cx=\"165\" cy=\"76\" r=\"4\" fill=\"#d5d6d8\"/><circle cx=\"190\" cy=\"76\" r=\"4\" fill=\"#d5d6d8\"/><path d=\"M170 92 h14 l-7 8 Z\" fill=\"#111215\"/></svg>",
+"perfil": [
+[
+1.51,
+3.475
+],
+[
+3.99,
+2.0971
+]
+]
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 9.7,
+"y0": 3.9,
+"y1": 6.1,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 220\"><rect width=\"150\" height=\"220\" fill=\"#a3a5a8\"/><path d=\"M12 212 C10 170 16 134 32 108 C20 92 20 66 30 50 L28 20 L46 36 L62 36 L78 20 L80 52 C88 70 84 90 74 104 C104 122 126 156 130 190 L144 204 L140 212 Z\" fill=\"#26272b\"/><path d=\"M38 212 L42 142 Q54 126 64 142 L72 212 Z\" fill=\"#55575c\"/><circle cx=\"43\" cy=\"64\" r=\"4\" fill=\"#d5d6d8\"/><circle cx=\"66\" cy=\"64\" r=\"4\" fill=\"#d5d6d8\"/><path d=\"M48 80 h13 l-6 7 Z\" fill=\"#0f1012\"/></svg>"
+}
+]
+}

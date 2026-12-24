@@ -1,0 +1,45 @@
+{
+"ancho": 9.1,
+"fondo": 28.0,
+"pisos": 2,
+"marco": {
+"origen": [
+357.6,
+2609.0
+],
+"derecha": [
+0.16301,
+-0.98662
+],
+"fondo": [
+-0.98662,
+-0.16301
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 5.7,
+"y0": 2.9,
+"y1": 3.48,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 58\"><rect width=\"200\" height=\"58\" fill=\"#141416\"/><g transform=\"translate(100 17)\"><circle r=\"12\" fill=\"#f2f2f2\"/><g stroke=\"#141416\" stroke-width=\"1\"><path d=\"M0-11V11M-11 0H11M-7.8-7.8L7.8 7.8M-7.8 7.8L7.8-7.8M-4.2-10.2L4.2 10.2M4.2-10.2L-4.2 10.2M-10.2-4.2L10.2 4.2M-10.2 4.2L10.2-4.2\"/></g><circle r=\"6\" fill=\"#f2f2f2\" stroke=\"#141416\" stroke-width=\"1\"/><circle r=\"2.8\" fill=\"#141416\"/></g><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f2f2\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Arpana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.96,
+"a1": 6.64,
+"y0": 4.02,
+"y1": 4.7,
+"p": 0.08,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 68\"><circle cx=\"34\" cy=\"34\" r=\"34\" fill=\"#17181a\"/><circle cx=\"34\" cy=\"34\" r=\"32.5\" fill=\"none\" stroke=\"#2c2d30\" stroke-width=\"1\"/><g transform=\"translate(34 24)\"><circle r=\"12\" fill=\"#f2f2f2\"/><g stroke=\"#17181a\" stroke-width=\"1\"><path d=\"M0-11V11M-11 0H11M-7.8-7.8L7.8 7.8M-7.8 7.8L7.8-7.8M-4.2-10.2L4.2 10.2M4.2-10.2L-4.2 10.2M-10.2-4.2L10.2 4.2M-10.2 4.2L10.2-4.2\"/></g><circle r=\"6\" fill=\"#f2f2f2\" stroke=\"#17181a\" stroke-width=\"1\"/><circle r=\"2.8\" fill=\"#17181a\"/></g><text x=\"34\" y=\"53\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"19\" fill=\"#f2f2f2\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Arpana</text></svg>"
+}
+]
+}

@@ -1,0 +1,76 @@
+{
+"ancho": 19.0,
+"fondo": 35.7,
+"pisos": 6,
+"marco": {
+"origen": [
+181.0,
+-238.0
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.2,
+"a1": 14.8,
+"y0": 3.0,
+"y1": 4.15,
+"p": -0.2,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 115\"><rect width=\"960\" height=\"115\" fill=\"#1458b5\"/><g fill=\"none\" stroke-width=\"5\"><g stroke=\"#3f9be6\"><ellipse cx=\"52\" cy=\"40\" rx=\"40\" ry=\"33\" transform=\"rotate(-25 52 40)\"/><ellipse cx=\"150\" cy=\"52\" rx=\"52\" ry=\"40\" transform=\"rotate(20 150 52)\"/><path d=\"M95 0C80 45 130 95 205 70\"/></g><g stroke=\"#b5d334\"><ellipse cx=\"98\" cy=\"74\" rx=\"38\" ry=\"31\"/><ellipse cx=\"48\" cy=\"82\" rx=\"30\" ry=\"24\"/><path d=\"M20 0C60 20 60 80 20 115\"/></g><g stroke=\"#3f9be6\"><ellipse cx=\"905\" cy=\"42\" rx=\"42\" ry=\"33\" transform=\"rotate(25 905 42)\"/><path d=\"M770 115C780 50 840 20 880 0\"/></g><g stroke=\"#b5d334\"><ellipse cx=\"832\" cy=\"66\" rx=\"44\" ry=\"33\" transform=\"rotate(-25 832 66)\"/><ellipse cx=\"900\" cy=\"76\" rx=\"36\" ry=\"29\"/><path d=\"M960 20C925 40 925 90 960 108\"/></g></g><text x=\"285\" y=\"74\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"82\" fill=\"#ffffff\" textLength=\"335\" lengthAdjust=\"spacingAndGlyphs\">MedPlus</text><text x=\"315\" y=\"103\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#ffffff\" textLength=\"300\" lengthAdjust=\"spacing\">MEDICINA PREPAGADA</text><path d=\"M638 32L672 16L672 58L650 84Q634 60 638 32Z\" fill=\"#8cc63f\"/><path d=\"M672 16L704 30Q708 62 690 80L672 58Z\" fill=\"#f4d422\"/><path d=\"M672 58L690 80Q670 98 650 84Z\" fill=\"#29a9e0\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.65,
+"a1": 7.65,
+"y0": 1.25,
+"y1": 2.75,
+"p": 0.56,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 150\"><defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7b3f98\"/><stop offset=\"1\" stop-color=\"#2467b3\"/></linearGradient><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f28c28\"/><stop offset=\"0.5\" stop-color=\"#f4d422\"/><stop offset=\"1\" stop-color=\"#8cc63f\"/></linearGradient></defs><path d=\"M84 24Q86 17 94 15L124 7L132 48L108 82Q92 68 84 24Z\" fill=\"url(#a)\"/><path d=\"M124 7L160 17Q168 20 167 28Q164 58 150 74L132 48Z\" fill=\"url(#b)\"/><path d=\"M132 48L150 74Q132 92 108 82Z\" fill=\"#29a9e0\"/><text x=\"5\" y=\"127\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"49\" fill=\"#2467b3\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">MedPlus</text><text x=\"14\" y=\"145\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#7a8790\" textLength=\"172\" lengthAdjust=\"spacing\">MEDICINA PREPAGADA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.9,
+"a1": 14.7,
+"y0": 2.1,
+"y1": 2.85,
+"p": 0.06,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 75\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#222222\"><text x=\"5\" y=\"31\" textLength=\"170\" lengthAdjust=\"spacing\">Carrera  14</text><text x=\"5\" y=\"67\" textLength=\"170\" lengthAdjust=\"spacing\">No 93 B-15</text></g></svg>"
+},
+{
+"y0": 4.4,
+"y1": 5.6,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 120\"><g id=\"h\" fill=\"none\" stroke=\"#2f9fe0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M112 112Q70 116 50 88L42 62Q62 48 86 62Q108 76 112 112Z\" fill=\"#2f9fe0\" stroke-width=\"4\"/><path d=\"M52 86L14 72M48 72L18 42M58 64L38 20M74 62L66 14M98 84L104 42\" stroke-width=\"15\"/><path d=\"M62 82Q82 80 98 102M58 94Q76 92 90 106\" stroke=\"#bfe6fa\" stroke-width=\"3\"/></g><g transform=\"translate(240 0) scale(-1 1)\" fill=\"none\" stroke=\"#2f9fe0\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M112 112Q70 116 50 88L42 62Q62 48 86 62Q108 76 112 112Z\" fill=\"#2f9fe0\" stroke-width=\"4\"/><path d=\"M52 86L14 72M48 72L18 42M58 64L38 20M74 62L66 14M98 84L104 42\" stroke-width=\"15\"/><path d=\"M62 82Q82 80 98 102M58 94Q76 92 90 106\" stroke=\"#bfe6fa\" stroke-width=\"3\"/></g></svg>",
+"perfil": [
+[
+15.0,
+3.0096
+],
+[
+15.0,
+5.3904
+]
+]
+}
+]
+}

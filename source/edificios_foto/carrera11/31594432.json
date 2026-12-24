@@ -1,0 +1,69 @@
+{
+"ancho": 38.5,
+"fondo": 11.8,
+"pisos": 6,
+"marco": {
+"origen": [
+497.8,
+1722.54
+],
+"derecha": [
+-0.11581,
+0.99327
+],
+"fondo": [
+0.99327,
+0.11581
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.4,
+"y0": 3.45,
+"y1": 3.92,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 47\"><rect width=\"265\" height=\"47\" fill=\"#1d4a30\"/><text x=\"8\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"26\" fill=\"#e8efe4\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">TIENDA NATURISTA</text><rect x=\"219\" y=\"7\" width=\"40\" height=\"33\" fill=\"#2f7a48\"/><path d=\"M226 21C228 11 240 9 252 11C250 21 238 25 226 21Z\" fill=\"#a9d08a\"/><path d=\"M226 22Q238 18 249 12\" stroke=\"#1d4a30\" stroke-width=\"1\" fill=\"none\"/><rect x=\"224\" y=\"28\" width=\"30\" height=\"3\" fill=\"#e8efe4\"/><rect x=\"228\" y=\"34\" width=\"22\" height=\"2\" fill=\"#e8efe4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 4.2,
+"y0": 2.2,
+"y1": 3.4,
+"p": 0.93,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 120\"><rect width=\"75\" height=\"120\" fill=\"#1f7a3e\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"37.5\" y=\"22\" font-size=\"16\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">TIENDA</text><text x=\"37.5\" y=\"40\" font-size=\"16\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">NATURISTA</text></g><g fill=\"#d9ecd9\"><rect x=\"17\" y=\"50\" width=\"41\" height=\"4\"/><rect x=\"21\" y=\"59\" width=\"33\" height=\"4\"/><rect x=\"17\" y=\"68\" width=\"41\" height=\"4\"/><rect x=\"23\" y=\"77\" width=\"29\" height=\"4\"/></g><ellipse cx=\"37.5\" cy=\"99\" rx=\"25\" ry=\"11\" fill=\"#ffffff\"/><path d=\"M21 101C26 90 42 89 54 95C49 107 33 109 21 101Z\" fill=\"#1f7a3e\"/><path d=\"M21 101Q37 101 52 95\" stroke=\"#ffffff\" stroke-width=\"1.2\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.9,
+"a1": 25.4,
+"y0": 3.52,
+"y1": 3.93,
+"p": 0.85,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 41\"><rect width=\"250\" height=\"41\" fill=\"#17181a\"/><circle cx=\"23\" cy=\"20.5\" r=\"15\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M27 9C17 10 13 18 17 24C19 28 17 30 15 31C24 33 31 28 29 22C28 18 23 17 27 9Z\" fill=\"#ffffff\"/><text x=\"50\" y=\"30\" font-family=\"Arial\" font-size=\"27\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">ILUMINADAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 25.95,
+"a1": 26.85,
+"y0": 2.85,
+"y1": 3.2,
+"p": 0.92,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 35\"><rect width=\"90\" height=\"35\" fill=\"#17181a\"/><text x=\"5\" y=\"26\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">BOLSOS</text></svg>"
+}
+]
+}

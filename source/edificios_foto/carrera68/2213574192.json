@@ -1,0 +1,47 @@
+{
+"ancho": 9.0,
+"fondo": 13.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-3286.43,
+1920.39
+],
+"derecha": [
+-0.05178,
+0.99866
+],
+"fondo": [
+0.99866,
+0.05178
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 6.15,
+"y0": 6.5,
+"y1": 7.7,
+"p": 0.84,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 120\"><rect width=\"530\" height=\"120\" fill=\"#17171b\"/><g fill=\"none\" stroke=\"#c9c5bb\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"butt\"><path d=\"M12 101 L45 38 H56 L74 101\"/><path d=\"M32 80 H68\"/><path d=\"M90 54 V84 Q90 96 102 96 H129 M129 54 V101\"/><path d=\"M150 38 V84 Q150 96 162 96 H176 M139 59 H175\"/><path d=\"M319 59 H275 Q262 59 262 68 Q262 77 275 77 H304 Q316 77 316 86 Q316 96 304 96 H258\"/></g><ellipse cx=\"216\" cy=\"79\" rx=\"32\" ry=\"31\" fill=\"#c9c5bb\"/><path d=\"M211 52 C207 35 196 27 181 30 C188 17 211 22 219 50 Z\" fill=\"#c9c5bb\"/><path d=\"M217 52 C232 40 234 25 214 14 C238 9 251 34 227 55 Z\" fill=\"#c9c5bb\"/><ellipse cx=\"218\" cy=\"78\" rx=\"9\" ry=\"11\" fill=\"#17171b\"/><path d=\"M218 82 Q229 91 238 86\" fill=\"none\" stroke=\"#17171b\" stroke-width=\"4\"/><g fill=\"none\" stroke-linejoin=\"round\"><g stroke=\"#d5daE6\" stroke-width=\"20\"><path d=\"M420 35 H370 Q344 35 344 60 V78 Q344 94 361 94 H399 Q416 94 416 79 Q416 65 399 65 H346\"/><path d=\"M429 35 H510 Q506 46 494 57 L454 103\"/></g><g stroke=\"#2f55b8\" stroke-width=\"14\"><path d=\"M417 35 H370 Q344 35 344 60 V78 Q344 94 361 94 H399 Q416 94 416 79 Q416 65 399 65 H346\"/><path d=\"M432 35 H510 Q506 46 494 57 L456 101\"/></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.97,
+"a1": 5.03,
+"y0": 2.74,
+"y1": 3.22,
+"p": -0.04,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 48\"><rect width=\"106\" height=\"48\" fill=\"#f0f0ec\"/><rect x=\"2\" y=\"2\" width=\"102\" height=\"44\" rx=\"3\" fill=\"none\" stroke=\"#222222\" stroke-width=\"1.5\"/><text x=\"53\" y=\"16\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#222222\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">AV. CARRERA 68</text><text x=\"53\" y=\"40\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"24\" fill=\"#151515\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">67D - 50</text></svg>"
+}
+]
+}

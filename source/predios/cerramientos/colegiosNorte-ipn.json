@@ -1,0 +1,145 @@
+{
+ "predio": "Instituto Pedagógico Nacional",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 127: fotos de calle de sep-2018. Carrera 9: fotos de calle de feb-2025.",
+ "dentro": [
+  340.7,
+  -3692.5
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     434.1,
+     -3914.5
+    ],
+    [
+     584.8,
+     -3607.3
+    ]
+   ],
+   "nombre": "Carrera 9",
+   "color": "#3f6b52",
+   "colorPoste": "#3f6b52",
+   "alto": 2.3,
+   "zocalo": "#a5583f",
+   "altoZocalo": 0.7
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     584.8,
+     -3607.3
+    ],
+    [
+     384.4,
+     -3560.7
+    ],
+    [
+     380.2,
+     -3568.8
+    ],
+    [
+     374.1,
+     -3567.6
+    ]
+   ],
+   "nombre": "Calle 127",
+   "color": "#2f7a4c",
+   "colorPoste": "#2f7a4c",
+   "alto": 2.4,
+   "zocalo": "#8f8878",
+   "altoZocalo": 0.4
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     374.1,
+     -3567.6
+    ],
+    [
+     306.7,
+     -3555.9
+    ],
+    [
+     270.8,
+     -3549.6
+    ]
+   ],
+   "nombre": "Calle 127, plazoleta",
+   "color": "#3a3d3b",
+   "alto": 2.2,
+   "zocalo": "#a5583f",
+   "altoZocalo": 0.5,
+   "columnas": {
+    "cada": 6,
+    "ancho": 0.9,
+    "color": "#a5583f",
+    "material": "brick"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     270.8,
+     -3549.6
+    ],
+    [
+     171.7,
+     -3671.0
+    ]
+   ],
+   "nombre": "Carrera 11B Bis",
+   "color": "#3f6b52",
+   "colorPoste": "#3f6b52"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     293.5,
+     -3740.2
+    ],
+    [
+     315.7,
+     -3745.5
+    ],
+    [
+     349.5,
+     -3756.5
+    ],
+    [
+     394.1,
+     -3783.6
+    ],
+    [
+     372.5,
+     -3902.2
+    ],
+    [
+     434.1,
+     -3914.5
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": 369.6,
+   "z": -3566.8,
+   "ancho": 8,
+   "color": "#5f8a78",
+   "relleno": "malla",
+   "hojas": "batientes",
+   "colorPilar": "#a5583f",
+   "caseta": "izquierda",
+   "colorCaseta": "#a5583f"
+  }
+ ]
+}

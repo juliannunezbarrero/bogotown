@@ -1,0 +1,33 @@
+{
+"ancho": 49.9,
+"fondo": 60.6,
+"pisos": 10,
+"marco": {
+"origen": [
+620.2,
+350.51
+],
+"derecha": [
+0.00803,
+-0.99997
+],
+"fondo": [
+-0.99997,
+-0.00803
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 39.7,
+"a1": 44.1,
+"y0": 3.27,
+"y1": 4.27,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 100\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbc02d\"/><stop offset=\"0.5\" stop-color=\"#f28c1e\"/><stop offset=\"1\" stop-color=\"#d9421f\"/></linearGradient></defs><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"44\"><text x=\"6\" y=\"66\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4a4d57\">Banco de Bogotá</text><text x=\"4\" y=\"64\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f7f5f0\">Banco de Bogotá</text></g><circle cx=\"392\" cy=\"50\" r=\"43\" fill=\"url(#g)\"/><path d=\"M392 7 A43 43 0 0 1 435 50 C426 30 410 20 384 22 C376 18 380 10 392 7 Z\" fill=\"#fdd04a\"/><path d=\"M392 93 A43 43 0 0 1 349 50 C358 70 374 80 400 78 C408 82 404 90 392 93 Z\" fill=\"#d9421f\"/><path d=\"M392 28 A22 22 0 1 1 370 50 C370 38 380 28 392 28 Z\" fill=\"#f7f5f0\"/><path d=\"M392 39 A11 11 0 1 1 381 50 C381 44 386 39 392 39 Z\" fill=\"#f28c1e\"/></svg>"
+}
+]
+}

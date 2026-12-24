@@ -1,0 +1,65 @@
+{
+"ancho": 31.0,
+"fondo": 26.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-9.2,
+138.91
+],
+"derecha": [
+-0.99997,
+-0.00752
+],
+"fondo": [
+-0.00752,
+0.99997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 9.65,
+"y0": 6.3,
+"y1": 6.72,
+"p": 0.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 835 42\"><rect width=\"835\" height=\"42\" fill=\"#cbbf9f\"/><text x=\"14\" y=\"32\" font-family=\"Arial Narrow, Arial\" font-size=\"33\" font-style=\"italic\" fill=\"#efe6cc\" textLength=\"808\" lengthAdjust=\"spacingAndGlyphs\">Asociación de Egresados de la Universidad de los Andes</text><text x=\"13\" y=\"31\" font-family=\"Arial Narrow, Arial\" font-size=\"33\" font-style=\"italic\" fill=\"#7d6a45\" textLength=\"808\" lengthAdjust=\"spacingAndGlyphs\">Asociación de Egresados de la Universidad de los Andes</text></svg>"
+},
+{
+"y0": 0.17,
+"y1": 1.02,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 95\"><rect width=\"460\" height=\"95\" fill=\"#c9cac8\"/><rect width=\"460\" height=\"4\" fill=\"#e2e2df\"/><g fill=\"none\" stroke=\"#8a713c\" stroke-width=\"7\" stroke-linejoin=\"miter\"><path d=\"M30 78L60 20H84L112 78\"/><path d=\"M46 50H74\"/><path d=\"M66 78V40L94 74V38\"/><path d=\"M24 78H48M84 78H118\" stroke-width=\"5\"/></g><path d=\"M138 38V66Q138 75 147 75H161Q170 75 170 66V38M154 52V75\" fill=\"none\" stroke=\"#8a713c\" stroke-width=\"7\"/><text x=\"182\" y=\"78\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"55\" fill=\"#8a713c\" textLength=\"258\" lengthAdjust=\"spacingAndGlyphs\">NIANDINOS</text></svg>",
+"perfil": [
+[
+5.48,
+0.15
+],
+[
+9.87,
+0.15
+]
+]
+},
+{
+"y0": 3.37,
+"y1": 3.98,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 140\"><path d=\"M60 92L230 4L400 92Z\" fill=\"#8b8f92\"/><path d=\"M60 92L230 4L400 92\" fill=\"none\" stroke=\"#a9adaf\" stroke-width=\"7\"/><rect y=\"90\" width=\"460\" height=\"50\" fill=\"#b5ae9c\"/><rect y=\"90\" width=\"460\" height=\"6\" fill=\"#cbc5b4\"/><g fill=\"none\" stroke=\"#6f6244\" stroke-width=\"5\"><path d=\"M205 78L224 40H238L257 78\"/><path d=\"M215 60H233\"/><path d=\"M228 78V53L246 76V52\"/><path d=\"M200 80H262\" stroke-width=\"4\"/></g><text x=\"230\" y=\"130\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" fill=\"#4a4336\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">16-11</text></svg>",
+"perfil": [
+[
+20.74,
+13.05
+],
+[
+23.34,
+13.05
+]
+]
+}
+]
+}

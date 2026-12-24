@@ -1,0 +1,45 @@
+{
+"ancho": 6.8,
+"fondo": 17.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-2497.58,
+-5436.03
+],
+"derecha": [
+-0.28065,
+-0.95981
+],
+"fondo": [
+-0.95981,
+0.28065
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 6.65,
+"y0": 3.2,
+"y1": 4.65,
+"p": 0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 145\"><g transform=\"translate(68 72.5) rotate(45)\"><rect x=\"-31\" y=\"-62\" width=\"62\" height=\"124\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"-27\" y=\"-58\" width=\"54\" height=\"56\" rx=\"5\" fill=\"#e31837\"/><rect x=\"-27\" y=\"2\" width=\"54\" height=\"56\" rx=\"5\" fill=\"#006491\"/><circle cx=\"0\" cy=\"-30\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"12\" cy=\"18\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"-12\" cy=\"42\" r=\"9\" fill=\"#ffffff\"/></g><text x=\"146\" y=\"115\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"118\" fill=\"#ffffff\" textLength=\"488\" lengthAdjust=\"spacingAndGlyphs\">Domino’s</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.7,
+"a1": 12.9,
+"y0": 3.1,
+"y1": 4.65,
+"p": 0.07,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 155\"><g transform=\"translate(76 77.5) rotate(45) scale(1.1)\"><rect x=\"-31\" y=\"-62\" width=\"62\" height=\"124\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"-27\" y=\"-58\" width=\"54\" height=\"56\" rx=\"5\" fill=\"#e31837\"/><rect x=\"-27\" y=\"2\" width=\"54\" height=\"56\" rx=\"5\" fill=\"#006491\"/><circle cx=\"0\" cy=\"-30\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"12\" cy=\"18\" r=\"9\" fill=\"#ffffff\"/><circle cx=\"-12\" cy=\"42\" r=\"9\" fill=\"#ffffff\"/></g><text x=\"162\" y=\"124\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"130\" fill=\"#ffffff\" textLength=\"850\" lengthAdjust=\"spacingAndGlyphs\">Domino’s Pizza</text></svg>"
+}
+]
+}

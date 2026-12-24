@@ -1,0 +1,33 @@
+{
+ "nombre":"Mazda CX-5 (KF, 2017-2021)",
+ "archivo":"cx5/ed4f058d05924649b2f92700b17cf7a0.glb",
+ "autor":"Thinhnehihi",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/ed4f058d05924649b2f92700b17cf7a0",
+ "frente":"-Y",
+ "largo":4.55,
+ "placas":[[0.5,-1],[0.93,1]],
+ "conductor":[0,0,0],
+ "familia":1,
+ "estilo":"suv",
+ "piezas":[
+  ["^cx5_lejoschapa","chapa",{"reducir":0,"lejos":1}],
+  ["^cx5_lejosnegro","moldura",{"color":"141516","reducir":0,"lejos":1}],
+  ["^cx5_lejosluna","luna",{"color":"273946","reducir":0,"lejos":1}],
+  ["^cx5_lejoscromo","moldura",{"color":"c6c9cc","reducir":0,"lejos":1}],
+  ["^cx5_lejosfaro","faro",{"luz":0,"color":"e6ecf0","reducir":0,"lejos":1}],
+  ["^cx5_lejosstop","faro",{"luz":1,"color":"b3121a","reducir":0,"lejos":1}],
+  ["^cx5_goma","rin",{"color":"1b1b1d","tris":1100,"lejos":0}],
+  ["^cx5_rin","rin",{"color":"b4b8bc","tris":1600,"lejos":0}],
+  ["^cx5_fondo","rin",{"color":"2a2b2d","tris":64,"lejos":0}],
+  ["^cx5_chapa","chapa",{"tris":6650,"lejos":0}],
+  ["^cx5_negro","moldura",{"color":"141516","tris":2200,"lejos":0}],
+  ["^cx5_cromo","moldura",{"color":"c6c9cc","tris":500,"lejos":0}],
+  ["^cx5_luna","luna",{"color":"273946","tris":500,"lejos":0}],
+  ["^cx5_tinte","moldura",{"color":"0e1013","tris":300,"lejos":0}],
+  ["^cx5_espejo","luna",{"color":"637786","uv":3.5,"tris":60,"lejos":0}],
+  ["^cx5_faro","faro",{"luz":0,"color":"e6ecf0","tris":500,"lejos":0}],
+  ["^cx5_stop","faro",{"luz":1,"color":"b3121a","tris":400,"lejos":0}],
+  ["^cx5_omitir","omitir",{}]
+ ]
+}

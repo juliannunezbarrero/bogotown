@@ -1,0 +1,145 @@
+{
+ "predio": "Uniagraria, Fundación Universitaria Agraria de Colombia",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 170: fotos de calle de may-2026.",
+ "dentro": [
+  -3942.2,
+  -7537.0
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -3986.9,
+     -7442.7
+    ],
+    [
+     -3966.2,
+     -7448.6
+    ],
+    [
+     -3958.2,
+     -7450.6
+    ]
+   ],
+   "nombre": "Calle 170, occidente",
+   "retiro": 0.5,
+   "color": "#1b1d1f",
+   "alto": 2.3,
+   "zocalo": "#74b84a",
+   "altoZocalo": 0.45
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -3945.3,
+     -7454.3
+    ],
+    [
+     -3940.2,
+     -7456.0
+    ],
+    [
+     -3928.0,
+     -7458.7
+    ]
+   ],
+   "nombre": "Calle 170, entrada",
+   "retiro": 0.5,
+   "color": "#1b1d1f",
+   "alto": 2.3,
+   "zocalo": "#74b84a",
+   "altoZocalo": 0.45
+  },
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -3912.3,
+     -7461.8
+    ],
+    [
+     -3874.7,
+     -7469.4
+    ]
+   ],
+   "nombre": "Calle 170, oriente",
+   "retiro": 0.5,
+   "color": "#1b1d1f",
+   "alto": 2.3,
+   "zocalo": "#74b84a",
+   "altoZocalo": 0.45
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3874.7,
+     -7470.4
+    ],
+    [
+     -3882.7,
+     -7529.6
+    ],
+    [
+     -3896.6,
+     -7534.8
+    ],
+    [
+     -3903.9,
+     -7564.8
+    ],
+    [
+     -3930.8,
+     -7562.2
+    ],
+    [
+     -3954.3,
+     -7625.9
+    ],
+    [
+     -3969.3,
+     -7674.1
+    ]
+   ],
+   "nombre": "costado oriental",
+   "retiro": 0.8,
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -3969.6,
+     -7674.6
+    ],
+    [
+     -4067.5,
+     -7634.0
+    ]
+   ],
+   "nombre": "Calle 173",
+   "retiro": 0.8,
+   "color": "#a9583f"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3962.0,
+   "z": -7449.6,
+   "ancho": 6,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "pilares": false
+  },
+  {
+   "x": -3940.0,
+   "z": -7456.1,
+   "ancho": 6,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "pilares": false
+  }
+ ]
+}

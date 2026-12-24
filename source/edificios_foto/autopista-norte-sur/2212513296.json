@@ -1,0 +1,45 @@
+{
+"ancho": 14.5,
+"fondo": 8.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-3763.7,
+-9375.5
+],
+"derecha": [
+-0.28291,
+-0.95915
+],
+"fondo": [
+-0.95915,
+0.28291
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.06,
+"a1": 12.84,
+"y0": 0.71,
+"y1": 1.37,
+"p": 0.11,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 66\"><rect width=\"78\" height=\"66\" fill=\"#1b50c4\"/><path d=\"M39 3C55 3 69 8 75 16C76 36 64 55 39 63C14 55 2 36 3 16C9 8 23 3 39 3Z\" fill=\"#e4e8ee\"/><path d=\"M39 6.5C53 6.5 65 11 71.500 17.500C72 35 61 51 39 59C17 51 6 35 6.500 17.500C13 11 25 6.500 39 6.500Z\" fill=\"#17358a\"/><path d=\"M12 40C27 48 51 48 66 40C61 48 52 54 39 59C26 54 17 48 12 40Z\" fill=\"#2c62cf\"/><path d=\"M12 40C27 48 51 48 66 40\" fill=\"none\" stroke=\"#e4e8ee\" stroke-width=\"1.500\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"9\" y=\"36\" font-size=\"19\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">ca</text><text x=\"48\" y=\"36\" font-size=\"19\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">ar</text></g><path d=\"M31 18H37L40 24L46 17H52L43 28L49 40H43L39 32L32 40H26L36 28Z\" fill=\"#f3cf3a\" stroke=\"#ffffff\" stroke-width=\"0.800\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.4,
+"a1": 1.18,
+"y0": 0.71,
+"y1": 1.37,
+"p": 13.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 66\"><rect width=\"78\" height=\"66\" fill=\"#1b50c4\"/><path d=\"M39 3C55 3 69 8 75 16C76 36 64 55 39 63C14 55 2 36 3 16C9 8 23 3 39 3Z\" fill=\"#e4e8ee\"/><path d=\"M39 6.5C53 6.5 65 11 71.500 17.500C72 35 61 51 39 59C17 51 6 35 6.500 17.500C13 11 25 6.500 39 6.500Z\" fill=\"#17358a\"/><path d=\"M12 40C27 48 51 48 66 40C61 48 52 54 39 59C26 54 17 48 12 40Z\" fill=\"#2c62cf\"/><path d=\"M12 40C27 48 51 48 66 40\" fill=\"none\" stroke=\"#e4e8ee\" stroke-width=\"1.500\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\"><text x=\"9\" y=\"36\" font-size=\"19\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">ca</text><text x=\"48\" y=\"36\" font-size=\"19\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">ar</text></g><path d=\"M31 18H37L40 24L46 17H52L43 28L49 40H43L39 32L32 40H26L36 28Z\" fill=\"#f3cf3a\" stroke=\"#ffffff\" stroke-width=\"0.800\"/></svg>"
+}
+]
+}

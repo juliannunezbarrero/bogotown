@@ -1,0 +1,45 @@
+{
+"ancho": 11.9,
+"fondo": 21.7,
+"pisos": 4,
+"marco": {
+"origen": [
+-1684.5,
+-1376.2
+],
+"derecha": [
+0.30929,
+0.95097
+],
+"fondo": [
+0.95097,
+-0.30929
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 6.5,
+"y0": 4.38,
+"y1": 4.7,
+"p": 0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 32\"><text x=\"4\" y=\"26\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#1c1815\" stroke=\"#1c1815\" stroke-width=\"0.6\" textLength=\"362\" lengthAdjust=\"spacingAndGlyphs\">TORRES DE NUEVA BAEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 5.55,
+"y0": 4.12,
+"y1": 4.33,
+"p": 0.18,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 21\"><text x=\"3\" y=\"17\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"17\" fill=\"#1c1815\" stroke=\"#1c1815\" stroke-width=\"0.4\" textLength=\"179\" lengthAdjust=\"spacingAndGlyphs\">CRA 50 Nº 106-32</text></svg>"
+}
+]
+}

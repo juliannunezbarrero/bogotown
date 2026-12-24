@@ -1,0 +1,134 @@
+{
+"ancho": 52.9,
+"fondo": 43.9,
+"pisos": 11,
+"marco": {
+"origen": [
+543.61,
+1343.13
+],
+"derecha": [
+-0.14593,
+0.98929
+],
+"fondo": [
+0.98929,
+0.14593
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 3.9,
+"y0": 0.35,
+"y1": 3.9,
+"p": 0.43,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 355\"><rect width=\"315\" height=\"355\" fill=\"#c9d3d2\"/><rect y=\"255\" width=\"315\" height=\"100\" fill=\"#dbe2e0\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#1d2022\"><text x=\"16\" y=\"42\" font-size=\"29\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">REDEFINIMOS</text><text x=\"16\" y=\"73\" font-size=\"29\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">LA FORMA DE</text><text x=\"16\" y=\"104\" font-size=\"29\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">TRABAJAR.</text><text x=\"16\" y=\"216\" font-size=\"17\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Coworking, Oficinas</text><text x=\"16\" y=\"239\" font-size=\"17\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">y Salas de Reunión.</text></g><g stroke=\"#4b4238\" stroke-width=\"3\" fill=\"none\"><path d=\"M184 190H222M190 190L186 236M216 190L220 236M184 190L181 158M204 176H238M221 176V232\"/></g><path d=\"M240 192Q238 178 250 180L258 204H292L296 180Q306 180 304 196L300 222H248Z\" fill=\"#20283a\"/><path d=\"M256 222L250 246M294 222L300 246\" stroke=\"#30343a\" stroke-width=\"3\"/><path d=\"M264 172Q276 160 288 172L292 206H262Z\" fill=\"#2b3348\"/><circle cx=\"276\" cy=\"157\" r=\"8\" fill=\"#6b4a3a\"/><path d=\"M262 200L240 208L238 238\" stroke=\"#23262c\" stroke-width=\"8\" fill=\"none\"/><path d=\"M170 298L183 305.500V320.500L170 328L157 320.500V305.500Z\" fill=\"#111\"/><text x=\"190\" y=\"323\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"28\" fill=\"#111\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">SPACES.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 13.7,
+"y0": 2.0,
+"y1": 2.35,
+"p": 0.4,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 35\"><path d=\"M13 7L22 12.200V22.800L13 28L4 22.800V12.200Z\" fill=\"#e8e8e8\"/><text x=\"27\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#e8e8e8\" textLength=\"89\" lengthAdjust=\"spacingAndGlyphs\">SPACES.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.3,
+"a1": 24.6,
+"y0": 3.6,
+"y1": 3.95,
+"p": -1.38,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 35\"><rect width=\"330\" height=\"35\" fill=\"#1c1d20\"/><text x=\"12\" y=\"27\" font-family=\"Arial\" font-size=\"27\" fill=\"#f0f0f0\" textLength=\"306\" lengthAdjust=\"spacingAndGlyphs\">Av. Cra. 11 # 79 - 52</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 34.0,
+"a1": 43.2,
+"y0": 0.5,
+"y1": 3.6,
+"p": 0.39,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 920 310\"><defs><linearGradient id=\"b\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#3f6b4c\"/><stop offset=\".35\" stop-color=\"#a3b3a9\"/><stop offset=\"1\" stop-color=\"#bcc8c0\"/></linearGradient></defs><rect width=\"920\" height=\"310\" fill=\"url(#b)\"/><path d=\"M575 12L608 113H714L628 175L661 276L575 214L489 276L522 175L436 113H542Z\" fill=\"#8e1c17\"/><path d=\"M575 26L604 118H698L622 173L651 262L575 207L499 262L528 173L452 118H546Z\" fill=\"#cf2a20\"/><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"215\"><text x=\"24\" y=\"283\" fill=\"#0a3d1b\" textLength=\"880\" lengthAdjust=\"spacingAndGlyphs\">Heineken</text><text x=\"16\" y=\"276\" fill=\"#16752f\" textLength=\"880\" lengthAdjust=\"spacingAndGlyphs\">Heineken</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 44.0,
+"a1": 49.2,
+"y0": 0.5,
+"y1": 3.7,
+"p": 0.38,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 320\"><rect width=\"520\" height=\"320\" fill=\"#176329\"/><path d=\"M8 0H500V110Q490 312 270 316Q20 312 8 110Z\" fill=\"#4c9a45\"/><path d=\"M18 0H474V105Q462 292 262 300Q30 296 18 105Z\" fill=\"#1f7a35\"/><g font-family=\"Georgia\" fill=\"#f2f5ee\"><text x=\"54\" y=\"58\" font-size=\"35\" textLength=\"380\" lengthAdjust=\"spacingAndGlyphs\">Sabor único y balanceado</text><text x=\"54\" y=\"96\" font-size=\"35\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">para ese primer</text></g><text x=\"212\" y=\"158\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"52\" fill=\"#fff\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">¡ahhh!</text><path d=\"M270 186L275.600 203.300H293.800L279.100 214L284.700 231.300L270 220.600L255.300 231.300L260.900 214L246.200 203.300H264.400Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"214\" y=\"259\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"28\" fill=\"#fff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Heineken</text><text x=\"217\" y=\"276\" font-family=\"Georgia\" font-size=\"12\" fill=\"#fff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">For a Fresher World</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 50.0,
+"a1": 52.6,
+"y0": 0.5,
+"y1": 3.7,
+"p": 0.4,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 320\"><defs><radialGradient id=\"g\"><stop offset=\"0\" stop-color=\"#a9bd4a\"/><stop offset=\".7\" stop-color=\"#6d8a2c\" stop-opacity=\".8\"/><stop offset=\"1\" stop-color=\"#15181a\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"h\"><stop offset=\"0\" stop-color=\"#d8b48c\"/><stop offset=\"1\" stop-color=\"#15181a\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"260\" height=\"320\" fill=\"#15181a\"/><ellipse cx=\"196\" cy=\"180\" rx=\"70\" ry=\"110\" fill=\"url(#h)\"/><circle cx=\"94\" cy=\"124\" r=\"46\" fill=\"url(#g)\"/><text x=\"22\" y=\"62\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"35\" fill=\"#fff\" textLength=\"214\" lengthAdjust=\"spacingAndGlyphs\">Sabor único</text><path d=\"M100 236L104.900 251.200H120.900L108 260.600L112.900 275.800L100 266.400L87.100 275.800L92 260.600L79.100 251.200H95.100Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"52\" y=\"300\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"24\" fill=\"#fff\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Heineken</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 2.6,
+"y0": 4.1,
+"y1": 4.5,
+"p": -0.35,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 40\"><rect width=\"200\" height=\"40\" fill=\"#1f2124\"/><path d=\"M24 6L36 13V27L24 34L12 27V13Z\" fill=\"#f2f2f2\"/><text x=\"46\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#f2f2f2\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">SPACES.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.2,
+"a1": 11.7,
+"y0": 4.15,
+"y1": 4.4,
+"p": -0.35,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 25\"><rect width=\"150\" height=\"25\" fill=\"#1f2124\"/><text x=\"42\" y=\"20\" font-family=\"Arial\" font-size=\"21\" fill=\"#e6e6e6\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">79-66</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.0,
+"a1": 3.2,
+"y0": 4.1,
+"y1": 4.5,
+"p": 0.01,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 40\"><rect width=\"220\" height=\"40\" fill=\"#1f2124\"/><path d=\"M30 6L42 13V27L30 34L18 27V13Z\" fill=\"#f2f2f2\"/><text x=\"52\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#f2f2f2\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">SPACES.</text></svg>"
+}
+]
+}

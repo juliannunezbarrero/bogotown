@@ -1,0 +1,132 @@
+{
+"ancho": 21.6,
+"fondo": 32.5,
+"pisos": 7,
+"marco": {
+"origen": [
+-1084.57,
+-2185.93
+],
+"derecha": [
+0.95516,
+-0.2961
+],
+"fondo": [
+-0.2961,
+-0.95516
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 8.25,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.74,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 50\"><rect width=\"230\" height=\"50\" fill=\"#24211f\"/><text x=\"115\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#e8e2d4\" text-anchor=\"middle\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">PELUQUERIA &amp; BARBERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.52,
+"a1": 11.43,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.74,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 291 50\"><rect width=\"291\" height=\"50\" fill=\"#8e3a22\"/><rect y=\"0\" width=\"291\" height=\"3\" fill=\"#6d2818\"/><text x=\"145\" y=\"15\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#f0d9a0\" text-anchor=\"middle\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">CAFETERIA RESTAURANTE</text><text x=\"145\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#f0c343\" stroke=\"#4a170d\" stroke-width=\"1\" text-anchor=\"middle\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">ACAPULCO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.68,
+"a1": 14.78,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.74,
+"reemplaza": [
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 50\"><rect width=\"310\" height=\"50\" fill=\"#4c4a36\"/><rect y=\"29\" width=\"310\" height=\"21\" fill=\"#8c2f27\"/><text x=\"12\" y=\"24\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#d5dfb8\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Merka Fruver</text><rect x=\"222\" y=\"4\" width=\"72\" height=\"23\" rx=\"11\" fill=\"#e6e2c8\"/><text x=\"258\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#3c4630\" text-anchor=\"middle\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">116</text><text x=\"155\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#f0e8d8\" text-anchor=\"middle\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">318 636 0960 - 318 860 9060</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.02,
+"a1": 18.03,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.74,
+"reemplaza": [
+15
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 301 50\"><rect width=\"301\" height=\"50\" fill=\"#1f5f94\"/><circle cx=\"27\" cy=\"25\" r=\"18\" fill=\"#e8eef0\"/><circle cx=\"27\" cy=\"25\" r=\"15\" fill=\"#2f8fae\"/><path d=\"M23 14h8v7h7v8h-7v7h-8v-7h-7v-8h7z\" fill=\"#ffffff\"/><text x=\"171\" y=\"36\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#d8423a\" text-anchor=\"middle\" textLength=\"228\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.27,
+"a1": 21.18,
+"y0": 2.5,
+"y1": 3.0,
+"p": 0.69,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 291 50\"><rect width=\"291\" height=\"50\" fill=\"#1e1f21\"/><text x=\"145\" y=\"34\" font-family=\"Arial\" font-size=\"26\" fill=\"#d5d8da\" text-anchor=\"middle\" textLength=\"220\" lengthAdjust=\"spacing\">ALEJANDRÍA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.71,
+"a1": 12.09,
+"y0": 0.3,
+"y1": 2.32,
+"p": 0.66,
+"reemplaza": [
+2,
+3,
+4,
+5,
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 202\"><rect width=\"38\" height=\"202\" fill=\"#c6282b\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"19\" y=\"31\">C</text><text x=\"19\" y=\"64\">A</text><text x=\"19\" y=\"97\">R</text><text x=\"19\" y=\"130\">N</text><text x=\"19\" y=\"163\">E</text><text x=\"19\" y=\"196\">S</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.36,
+"a1": 14.74,
+"y0": 0.3,
+"y1": 2.32,
+"p": 0.66,
+"reemplaza": [
+8,
+9,
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 38 202\"><rect width=\"38\" height=\"202\" fill=\"#c6282b\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"19\" y=\"31\">F</text><text x=\"19\" y=\"64\">R</text><text x=\"19\" y=\"97\">U</text><text x=\"19\" y=\"130\">V</text><text x=\"19\" y=\"163\">E</text><text x=\"19\" y=\"196\">R</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.62,
+"a1": 21.02,
+"y0": 0.3,
+"y1": 2.32,
+"p": 0.7,
+"reemplaza": [
+16,
+17,
+18,
+19,
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 202\"><rect width=\"40\" height=\"202\" fill=\"#e4e4e0\"/><g font-family=\"Arial\" font-size=\"27\" fill=\"#2a2a2a\" text-anchor=\"middle\"><path d=\"M22 7l4-5\" stroke=\"#2a2a2a\" stroke-width=\"2\"/><text x=\"20\" y=\"30\">O</text><text x=\"20\" y=\"63\">P</text><text x=\"20\" y=\"96\">T</text><text x=\"20\" y=\"129\">I</text><text x=\"20\" y=\"162\">C</text><text x=\"20\" y=\"195\">A</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"ancho": 10.6,
+"fondo": 28.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-1436.4,
+-2478.9
+],
+"derecha": [
+0.3068,
+0.95177
+],
+"fondo": [
+0.95177,
+-0.3068
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.82,
+"a1": 6.14,
+"y0": 4.42,
+"y1": 5.44,
+"p": -0.14,
+"reemplaza": [
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 132 102\"><path d=\"M8 38 Q2 40 2 48 L2 95 Q2 101 9 101 L88 101 Q93 101 95 95 L112 99 Q124 100 124 91 Q123 76 115 64 Q132 40 130 8 Q129 0 121 3 Q106 9 100 21 Q90 11 78 17 Q68 23 70 38 Z\" fill=\"#ffffff\" stroke=\"#d8d2ca\" stroke-width=\"1\"/><text x=\"5\" y=\"78\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"61\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a3163a\">ara</text><rect x=\"5\" y=\"83\" width=\"85\" height=\"14\" rx=\"3\" fill=\"#a3163a\"/><text x=\"9\" y=\"93\" font-family=\"Arial\" font-weight=\"700\" font-size=\"9\" textLength=\"77\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Alegría al mejor precio</text><path d=\"M101 52 Q99 18 126 6 Q127 24 117 38 Q110 48 101 52 Z\" fill=\"#f08a1d\"/><path d=\"M102 54 Q124 40 126 12 Q130 42 111 62 Q105 60 102 54 Z\" fill=\"#5fae37\"/><path d=\"M101 50 Q104 25 121 12 Q116 34 101 50 Z\" fill=\"#f9c623\"/><path d=\"M91 57 Q101 52 109 63 Q119 76 120 92 Q105 88 97 76 Q91 67 91 57 Z\" fill=\"#d9322e\"/><path d=\"M101 60 Q113 71 120 92 Q107 80 101 60 Z\" fill=\"#7b2a7d\"/><path d=\"M76 34 Q75 21 86 19 Q98 19 99 32 Q100 45 95 55 Q86 50 83 41 Z\" fill=\"#ffffff\" stroke=\"#d5cfc8\" stroke-width=\"1\"/><path d=\"M77 30 Q70 34 74 44 Q78 42 83 37 Z\" fill=\"#f3a01f\"/><circle cx=\"86\" cy=\"28\" r=\"2.4\" fill=\"#3a2a26\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.92,
+"a1": 4.43,
+"y0": 1.1,
+"y1": 2.2,
+"p": 0.1,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 51 110\"><rect width=\"51\" height=\"110\" fill=\"#55b030\"/><path d=\"M0 0 H51 V20 Q25 30 0 14 Z\" fill=\"#6cc241\"/><text x=\"7\" y=\"21\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">En</text><text x=\"7\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"21\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">ara</text><text x=\"5\" y=\"80\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">SÍ</text><path d=\"M4 98 L17 91 L20 85 L28 91 L47 83 L41 94 L49 103 L34 101 L25 108 L20 100 Z\" fill=\"#f4d32b\" stroke=\"#ffffff\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

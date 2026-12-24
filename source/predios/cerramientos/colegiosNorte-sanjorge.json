@@ -1,0 +1,130 @@
+{
+ "predio": "Colegio San Jorge de Inglaterra",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 92: fotos de calle de ene-2025.",
+ "dentro": [
+  -6543.9,
+  -5937.0
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -6645.3,
+     -6106.0
+    ],
+    [
+     -6642.0,
+     -6038.5
+    ],
+    [
+     -6640.4,
+     -6021.7
+    ],
+    [
+     -6632.7,
+     -5941.3
+    ],
+    [
+     -6632.0,
+     -5925.3
+    ],
+    [
+     -6631.7,
+     -5900.0
+    ],
+    [
+     -6631.4,
+     -5888.8
+    ],
+    [
+     -6631.2,
+     -5876.9
+    ],
+    [
+     -6632.5,
+     -5811.9
+    ]
+   ],
+   "nombre": "Carrera 92",
+   "color": "#2a2c2e",
+   "colorPoste": "#2a2c2e",
+   "zocalo": "#9d5843",
+   "altoZocalo": 1.5,
+   "alto": 3.3,
+   "amplio": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -6645.3,
+     -6106.0
+    ],
+    [
+     -6535.9,
+     -6101.6
+    ],
+    [
+     -6435.2,
+     -6097.0
+    ],
+    [
+     -6411.7,
+     -6096.1
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "seto": {
+    "alto": 2.3,
+    "fondo": 1
+   },
+   "altoZocalo": 0,
+   "amplio": 2
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -6632.5,
+     -5809.2
+    ],
+    [
+     -6519.0,
+     -5783.8
+    ],
+    [
+     -6510.2,
+     -5782.1
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#a05c48",
+   "alto": 2.4,
+   "amplio": 2
+  }
+ ],
+ "porterias": [
+  {
+   "x": -6640.8,
+   "z": -6026.1,
+   "ancho": 7,
+   "color": "#d9bd8a",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#9d5843"
+  },
+  {
+   "x": -6631.6,
+   "z": -5894.4,
+   "ancho": 7,
+   "color": "#d9bd8a",
+   "relleno": "lamina",
+   "hojas": "batientes",
+   "colorPilar": "#d9bd8a",
+   "caseta": "izquierda",
+   "colorCaseta": "#a86248"
+  }
+ ]
+}

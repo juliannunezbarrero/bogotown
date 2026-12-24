@@ -1,0 +1,47 @@
+{
+"ancho": 10.3,
+"fondo": 21.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-3151.41,
+-1085.21
+],
+"derecha": [
+-0.75258,
+0.6585
+],
+"fondo": [
+0.6585,
+0.75258
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 8.7,
+"y0": 3.2,
+"y1": 4.65,
+"p": -0.3,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 145\"><rect width=\"770\" height=\"145\" fill=\"#17181a\"/><path d=\"M38 5H765V140H5Z\" fill=\"#1d1f22\" stroke=\"#8b8e92\" stroke-width=\"3\"/><text x=\"62\" y=\"66\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"50\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8232a\" stroke=\"#f4f4f4\" stroke-width=\"4\" paint-order=\"stroke\">Autos</text><text x=\"204\" y=\"85\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"78\" textLength=\"450\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f4f4\">CASADIEGO</text><g fill=\"#f4f4f4\"><path d=\"M684 29H706L686 85H664Z\"/><path d=\"M713 29H735L715 85H693Z\"/><path d=\"M742 29H760L740 85H722Z\"/></g><path d=\"M62 96H385L380 102H58Z\" fill=\"#d8232a\"/><text x=\"402\" y=\"127\" font-family=\"Brush Script MT, cursive\" font-weight=\"700\" font-style=\"italic\" font-size=\"48\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8232a\" stroke=\"#f4f4f4\" stroke-width=\"3\" paint-order=\"stroke\">Exclusive</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 8.8,
+"y0": 4.9,
+"y1": 8.2,
+"p": 0.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 330\"><rect width=\"760\" height=\"330\" fill=\"#383634\"/><path d=\"M0 0H220L130 330H0ZM560 0H760V330H640Z\" fill=\"#2b2a29\"/><path d=\"M335 0H425L432 48L505 72Q560 88 575 145L600 235L545 262L508 180L490 330H270L252 180L215 262L160 235L185 145Q200 88 255 72L328 48Z\" fill=\"#77695a\"/><path d=\"M262 95Q320 78 374 105V165Q315 188 266 158ZM386 105Q440 78 498 95L494 158Q445 188 386 165Z\" fill=\"#8d7d6a\"/><g fill=\"#897966\"><rect x=\"322\" y=\"190\" width=\"52\" height=\"36\" rx=\"10\"/><rect x=\"386\" y=\"190\" width=\"52\" height=\"36\" rx=\"10\"/><rect x=\"324\" y=\"234\" width=\"50\" height=\"36\" rx=\"10\"/><rect x=\"386\" y=\"234\" width=\"50\" height=\"36\" rx=\"10\"/><rect x=\"328\" y=\"278\" width=\"46\" height=\"44\" rx=\"10\"/><rect x=\"386\" y=\"278\" width=\"46\" height=\"44\" rx=\"10\"/></g><path d=\"M160 235L215 262L285 235L275 200L215 210ZM600 235L545 262L475 235L485 200L545 210Z\" fill=\"#a08d76\"/><path d=\"M380 60V325M300 185L285 320M460 185L475 320\" stroke=\"#4b4038\" stroke-width=\"5\" fill=\"none\"/><rect x=\"290\" y=\"136\" width=\"180\" height=\"48\" fill=\"#33302d\" opacity=\".65\"/><text x=\"300\" y=\"175\" font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"42\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d0cbc2\">WARRIOR</text><path d=\"M127 0V330M253 0V330M380 0V330M507 0V330M633 0V330M0 110H760M0 220H760\" stroke=\"#1c1b1b\" stroke-width=\"2\" opacity=\".6\"/><rect x=\"3\" y=\"3\" width=\"754\" height=\"324\" fill=\"none\" stroke=\"#1c1b1b\" stroke-width=\"6\"/></svg>"
+}
+]
+}

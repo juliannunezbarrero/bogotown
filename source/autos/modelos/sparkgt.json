@@ -1,0 +1,32 @@
+{
+ "nombre":"Chevrolet Spark GT (M300, 2010-2017)",
+ "archivo":"sparkgt/362a0b082b29442c844825406d644e2f.glb",
+ "autor":"imasterprox",
+ "licencia":"CC BY 4.0",
+ "fuente":"https://sketchfab.com/3d-models/362a0b082b29442c844825406d644e2f",
+ "nota":"Malla de Blockbench (cubos). Ya no está publicada en Sketchfab; se baja de Objaverse 1.0 (glbs/000-053), donde figura con licencia CC BY. Vidrio y nivel lejano generados en sparkgt.py.",
+ "frente":"+Y",
+ "largo":3.64,
+ "ancho":1.597,
+ "alto":1.54,
+ "cintura":4.75,
+ "techo_ventana":5.95,
+ "hundir":0.06,
+ "familia":0,
+ "estilo":"micro",
+ "placas":[[0.5,-1],[0.79,1]],
+ "conductor":[0,0,0],
+ "piezas":[
+  ["^lejos[A-ET]","chapa",{"reducir":0,"lejos":0.35}],
+  ["^lejosL","moldura",{"reducir":0,"lejos":0.3}],
+  ["^rueda","rin",{"lejos":0}],
+  ["^farodel.*\\|gris","faro",{"luz":0,"lejos":0}],
+  ["^far.*\\|ambar","faro",{"luz":2,"lejos":0}],
+  ["^farotras.*\\|rojo","faro",{"luz":1,"lejos":0}],
+  ["^farotras.*\\|gris","faro",{"luz":3,"lejos":0}],
+  ["^luna","luna",{"color":"273946","lejos":0.5}],
+  ["^(espejo|interior).*\\|cian","luna",{"color":"637786","uv":3.5,"lejos":0}],
+  ["^(carroceria|espejo|logo|far).*\\|pintura","chapa",{"lejos":0}],
+  [".","moldura",{"lejos":0}]
+ ]
+}

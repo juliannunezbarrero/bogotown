@@ -1,0 +1,43 @@
+{
+"ancho": 19.1,
+"fondo": 59.4,
+"pisos": 6,
+"marco": {
+"origen": [
+-75.96,
+-5103.65
+],
+"derecha": [
+0.07715,
+0.99702
+],
+"fondo": [
+0.99702,
+-0.07715
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 1.75,
+"y0": 2.86,
+"y1": 3.2,
+"p": 3.37,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 34\"><rect width=\"100\" height=\"34\" fill=\"#1f5a44\"/><rect x=\"1.2\" y=\"1.2\" width=\"97.6\" height=\"31.6\" fill=\"none\" stroke=\"#e8efe9\" stroke-width=\"0.8\"/><line x1=\"1.2\" y1=\"17\" x2=\"98.8\" y2=\"17\" stroke=\"#e8efe9\" stroke-width=\"0.7\"/><g fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\"><text x=\"6\" y=\"13.4\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">CARRERA</text><text x=\"82\" y=\"13.4\" textLength=\"8\" lengthAdjust=\"spacingAndGlyphs\">9</text><text x=\"6\" y=\"29.2\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"68\" y=\"29.2\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">141</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.87,
+"a1": 1.95,
+"y0": 3.23,
+"y1": 3.75,
+"p": 3.37,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 52\"><rect width=\"108\" height=\"52\" fill=\"#eceae6\"/><rect x=\"0.5\" y=\"0.5\" width=\"107\" height=\"51\" fill=\"none\" stroke=\"#b9b6b0\" stroke-width=\"1\"/><text x=\"54\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"19\" fill=\"#1b1b1b\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">PELIGRO</text><path d=\"M30 36H48M51 36H60M63 36H79\" stroke=\"#333333\" stroke-width=\"3\" fill=\"none\"/></svg>"
+}
+]
+}

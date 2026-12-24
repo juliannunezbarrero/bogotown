@@ -1,0 +1,53 @@
+{
+"ancho": 10.0,
+"fondo": 53.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-8364.8,
+2683.8
+],
+"derecha": [
+0.98614,
+0.16593
+],
+"fondo": [
+0.16593,
+-0.98614
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.72,
+"a1": 5.72,
+"y0": 3.08,
+"y1": 4.08,
+"p": 0.6,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#161819\"/><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"none\" stroke=\"#e8e8e4\" stroke-width=\"1.2\"/><path d=\"M30 40A20 20 0 0 1 70 40Z\" fill=\"none\" stroke=\"#e8e8e4\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"17\" r=\"2.5\" fill=\"#e8e8e4\"/><path d=\"M26 44H74\" stroke=\"#e8e8e4\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"50\" y=\"61\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#e8e8e4\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><path d=\"M24 69H76M32 76H68\" stroke=\"#e8e8e4\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 13,
+"a1": 16,
+"y0": 2.6,
+"y1": 4.4,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\"><path d=\"M138 78C105 38 60 28 10 30C22 48 36 56 52 60C44 62 38 62 32 61C46 80 64 86 82 86C76 90 70 91 64 91C84 110 112 110 138 104Z\" fill=\"#d9a520\" stroke=\"#4a3b18\" stroke-width=\"3\"/><path d=\"M162 78C195 38 240 28 290 30C278 48 264 56 248 60C256 62 262 62 268 61C254 80 236 86 218 86C224 90 230 91 236 91C216 110 188 110 162 104Z\" fill=\"#d9a520\" stroke=\"#4a3b18\" stroke-width=\"3\"/><path d=\"M126 62H174V100C174 122 162 134 150 142C138 134 126 122 126 100Z\" fill=\"#263a5e\" stroke=\"#d9a520\" stroke-width=\"5\"/><path d=\"M150 74L156 90H172L159 100L164 116L150 106L136 116L141 100L128 90H144Z\" fill=\"#e9bd3c\"/><path d=\"M86 128Q150 172 214 128L220 142Q150 188 80 142Z\" fill=\"#d9a520\" stroke=\"#4a3b18\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 17.2,
+"a1": 19,
+"y0": 2.7,
+"y1": 4.5,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\"><circle cx=\"90\" cy=\"90\" r=\"87\" fill=\"#2f4a78\"/><circle cx=\"90\" cy=\"90\" r=\"72\" fill=\"#f1f2f2\"/><circle cx=\"90\" cy=\"90\" r=\"64\" fill=\"none\" stroke=\"#2f4a78\" stroke-width=\"3\"/><path d=\"M46 78H134M54 94H126M64 110H116\" stroke=\"#5a6f94\" stroke-width=\"8\"/></svg>"
+}
+]
+}

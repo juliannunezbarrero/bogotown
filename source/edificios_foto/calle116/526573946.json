@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 23.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-3247.19,
+-997.21
+],
+"derecha": [
+-0.74859,
+0.66304
+],
+"fondo": [
+0.66304,
+0.74859
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 2.85,
+"y0": 1.8,
+"y1": 3.02,
+"p": 0.07,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 122\"><rect width=\"265\" height=\"122\" fill=\"#d98d78\"/><rect width=\"265\" height=\"37\" fill=\"#c4664f\"/><text x=\"10\" y=\"27\" font-family=\"Arial\" font-weight=\"700\" font-size=\"25\" fill=\"#ffffff\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\">NOS TRASLADAMOS</text><text x=\"8\" y=\"74\" font-family=\"Arial\" font-weight=\"700\" font-size=\"26\" fill=\"#ffffff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Clinica</text><rect x=\"8\" y=\"84\" width=\"74\" height=\"3\" fill=\"#ffffff\"/><rect x=\"10\" y=\"94\" width=\"62\" height=\"3\" fill=\"#f3d9cf\"/><rect x=\"10\" y=\"102\" width=\"50\" height=\"3\" fill=\"#f3d9cf\"/><rect x=\"95\" y=\"41\" width=\"165\" height=\"77\" fill=\"#e8dfd6\"/><rect x=\"95\" y=\"96\" width=\"165\" height=\"22\" fill=\"#b8343a\"/><circle cx=\"118\" cy=\"66\" r=\"9\" fill=\"#c99478\"/><path d=\"M102 96Q103 77 118 77Q133 77 134 96Z\" fill=\"#8f4a48\"/><circle cx=\"145\" cy=\"70\" r=\"8\" fill=\"#b9826a\"/><path d=\"M131 96Q132 80 145 80Q158 80 159 96Z\" fill=\"#f7f3ee\"/><text x=\"166\" y=\"87\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" fill=\"#b8343a\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">50%</text><rect x=\"104\" y=\"105\" width=\"146\" height=\"4\" fill=\"#f2d8d2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.5,
+"a1": 5.95,
+"y0": 3.1,
+"y1": 3.62,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 52\"><rect width=\"145\" height=\"52\" fill=\"#f0f0ee\"/><text x=\"8\" y=\"27\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#2b4c9b\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"8\" y=\"46\" font-family=\"Arial\" font-weight=\"700\" font-size=\"17\" fill=\"#2b4c9b\" textLength=\"129\" lengthAdjust=\"spacingAndGlyphs\">313 457 7401</text></svg>"
+}
+]
+}

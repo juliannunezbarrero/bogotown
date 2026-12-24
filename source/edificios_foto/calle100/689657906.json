@@ -1,0 +1,91 @@
+{
+"ancho": 43.1,
+"fondo": 85.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-1160.57,
+-635.05
+],
+"derecha": [
+-0.94569,
+0.32508
+],
+"fondo": [
+0.32508,
+0.94569
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 25.1,
+"a1": 33.9,
+"y0": 5.5,
+"y1": 6.6,
+"p": 0.58,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 110\"><g transform=\"translate(4 3) scale(1.14 1.04)\"><path d=\"M50 2C52 22 92 30 100 58C106 82 80 98 52 98C22 98 2 84 4 64C6 46 30 44 40 30C46 20 48 10 50 2Z\" fill=\"#f4f4f2\"/><path d=\"M52 24C56 40 84 48 84 68C84 84 70 92 56 92C38 92 28 82 30 68C32 52 52 46 52 24Z\" fill=\"#253a96\"/><path d=\"M60 52C60 62 74 66 72 78C70 88 62 92 56 92C46 92 42 84 44 76C46 68 58 64 60 52Z\" fill=\"#d9252b\"/></g><text x=\"140\" y=\"94\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"108\" fill=\"#f4f4f2\" textLength=\"722\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text></svg>"
+},
+{
+"y0": 3.2,
+"y1": 5.4,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 220\"><g transform=\"translate(68 2) scale(1.8 1.46)\"><path d=\"M50 2C52 22 92 30 100 58C106 82 80 98 52 98C22 98 2 84 4 64C6 46 30 44 40 30C46 20 48 10 50 2Z\" fill=\"#ffffff\"/><path d=\"M52 24C56 40 84 48 84 68C84 84 70 92 56 92C38 92 28 82 30 68C32 52 52 46 52 24Z\" fill=\"#253a96\"/><path d=\"M60 52C60 62 74 66 72 78C70 88 62 92 56 92C46 92 42 84 44 76C46 68 58 64 60 52Z\" fill=\"#d9252b\"/></g><text x=\"6\" y=\"210\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"72\" fill=\"#ffffff\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text></svg>",
+"perfil": [
+[
+41.6678,
+2.2128
+],
+[
+41.6836,
+2.9454
+],
+[
+41.7716,
+3.1895
+],
+[
+41.7956,
+3.6779
+],
+[
+41.7205,
+4.6546
+],
+[
+41.7364,
+5.3872
+]
+]
+},
+{
+"cara": "izq",
+"a0": 1.75,
+"a1": 4.05,
+"y0": 2.75,
+"y1": 3.45,
+"p": 17.04,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 70\"><rect width=\"230\" height=\"70\" fill=\"#17181a\"/><rect y=\"64\" width=\"230\" height=\"6\" fill=\"#fdda24\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\"><path d=\"M17 25Q28 23 39 17\"/><path d=\"M12 38Q28 35 43 27\"/><path d=\"M20 49Q31 47 42 40\"/></g><text x=\"51\" y=\"44\" font-family=\"Arial\" font-weight=\"700\" font-size=\"30\" fill=\"#ffffff\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Bancolombia</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 31.5,
+"a1": 36.5,
+"y0": 5.15,
+"y1": 6.15,
+"p": 17.54,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 100\"><rect width=\"500\" height=\"100\" fill=\"#c9202a\"/><g transform=\"translate(6 16) scale(0.72 0.68)\"><path d=\"M50 2C52 22 92 30 100 58C106 82 80 98 52 98C22 98 2 84 4 64C6 46 30 44 40 30C46 20 48 10 50 2Z\" fill=\"#ffffff\"/><path d=\"M52 24C56 40 84 48 84 68C84 84 70 92 56 92C38 92 28 82 30 68C32 52 52 46 52 24Z\" fill=\"#253a96\"/><path d=\"M60 52C60 62 74 66 72 78C70 88 62 92 56 92C46 92 42 84 44 76C46 68 58 64 60 52Z\" fill=\"#d9252b\"/></g><text x=\"88\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"68\" fill=\"#ffffff\" textLength=\"396\" lengthAdjust=\"spacingAndGlyphs\">OLIMPICA</text></svg>"
+}
+]
+}

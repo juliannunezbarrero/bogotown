@@ -1,0 +1,136 @@
+{
+"ancho": 52.7,
+"fondo": 23.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-3906.87,
+-2163.81
+],
+"derecha": [
+0.8064,
+-0.59136
+],
+"fondo": [
+-0.59136,
+-0.8064
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 9.1,
+"y0": 2.5,
+"y1": 3.5,
+"p": 3.34,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 100\"><rect width=\"410\" height=\"100\" fill=\"#e2703a\"/><g fill=\"#3a2420\"><path d=\"M58 12L92 50V66L58 30L24 66V50Z\"/><path d=\"M58 42L92 80V94L58 60L24 94V80Z\"/></g><text x=\"102\" y=\"75\" font-family=\"Verdana\" font-size=\"64\" fill=\"#3a2420\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">LCAYA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.85,
+"a1": 2.75,
+"y0": 3.3,
+"y1": 4.7,
+"p": 7.7,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 140\"><rect width=\"190\" height=\"140\" fill=\"#2a2628\"/><path d=\"M4 112V72Q8 58 24 54L34 62L44 54Q60 58 64 76V112Z\" fill=\"#454850\"/><path d=\"M27 54L34 82L41 54Z\" fill=\"#f0eeea\"/><path d=\"M32 60H36L38 78L34 84L30 78Z\" fill=\"#a83228\"/><ellipse cx=\"34\" cy=\"39\" rx=\"11\" ry=\"14\" fill=\"#b98a70\"/><path d=\"M22 37Q22 21 35 22Q47 22 46 37Q40 29 32 30Q25 30 22 37Z\" fill=\"#1a1617\"/><g fill=\"#e0503a\"><path d=\"M84 14L96 28V34L84 21L72 34V28Z\"/><path d=\"M84 25L96 39V45L84 32L72 45V39Z\"/></g><text x=\"99\" y=\"42\" font-family=\"Verdana\" font-size=\"29\" fill=\"#e0503a\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">LCAYA</text><rect x=\"72\" y=\"55\" width=\"112\" height=\"52\" fill=\"#d8412f\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#fff\"><text x=\"78\" y=\"77\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Compramos</text><text x=\"78\" y=\"99\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">tu vehículo</text></g><text x=\"8\" y=\"129\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#f0e8e0\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">NOSOTROS NOS ENCARGAMOS DE TODO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 14.6,
+"y0": 2.85,
+"y1": 3.75,
+"p": 3.42,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 530 90\"><rect width=\"530\" height=\"90\" fill=\"#dfe3d4\"/><path d=\"M262 0H530V90H232Q268 48 262 0Z\" fill=\"#4b7f4e\"/><path d=\"M232 90Q268 48 262 0H270Q277 48 242 90Z\" fill=\"#a9c48a\"/><path d=\"M12 68Q8 42 24 32L20 20L31 27Q43 22 49 33L58 43L52 49L42 46Q40 58 48 68H38Q31 60 29 52Q21 58 22 68Z\" fill=\"#2f7d4f\"/><text x=\"62\" y=\"57\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"40\" fill=\"#26352b\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">CRE</text><rect x=\"63\" y=\"64\" width=\"90\" height=\"5\" fill=\"#2f7d4f\"/><path d=\"M165 86Q162 53 174 42L170 25L181 33L193 25L192 43Q205 58 202 86Z\" fill=\"#8a6b48\"/><path d=\"M200 86Q198 58 208 49L207 34L216 41L227 34L228 51Q238 65 234 86Z\" fill=\"#f3f0e4\"/><g fill=\"#26352b\"><circle cx=\"177\" cy=\"43\" r=\"2\"/><circle cx=\"187\" cy=\"43\" r=\"2\"/><circle cx=\"213\" cy=\"51\" r=\"2\"/><circle cx=\"222\" cy=\"51\" r=\"2\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#f2f2e8\"><text x=\"286\" y=\"36\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">RESONANCIA MAGNÉTICA</text><text x=\"336\" y=\"64\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">VETERINARIA</text></g><rect x=\"286\" y=\"74\" width=\"230\" height=\"3\" fill=\"#a9c48a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.6,
+"a1": 17.1,
+"y0": 3.18,
+"y1": 4.6,
+"p": 5.4,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 142\"><rect width=\"150\" height=\"142\" fill=\"#eef0ea\"/><path d=\"M48 72Q42 44 62 32Q52 24 55 10Q61 22 72 23Q79 10 92 12Q83 18 83 27L98 39L91 47L80 43Q79 58 91 72H78Q69 63 67 53Q59 60 61 72Z\" fill=\"#2f7d4f\"/><path d=\"M93 72Q90 57 100 52L108 45L111 53L117 58L110 62V72Z\" fill=\"#69a874\"/><text x=\"35\" y=\"102\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"34\" fill=\"#26352b\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">CRE</text><rect y=\"111\" width=\"150\" height=\"31\" fill=\"#2f7d4f\"/><text x=\"6\" y=\"131\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#fff\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">Teléfonos: (1) 629 23 64</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.7,
+"a1": 25.65,
+"y0": 4.8,
+"y1": 6.55,
+"p": 2.83,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 175\"><rect width=\"595\" height=\"175\" fill=\"#1e1f22\"/><path d=\"M22 132Q20 45 108 43Q196 45 194 132Q180 139 164 132Q158 112 142 112Q126 112 122 132H94Q90 112 74 112Q58 112 52 132Q36 139 22 132Z\" fill=\"#1e1f22\" stroke=\"#a9bcbc\" stroke-width=\"6\"/><path d=\"M36 105Q46 58 108 56Q170 58 180 105\" fill=\"none\" stroke=\"#a9bcbc\" stroke-width=\"4\"/><g fill=\"#a9bcbc\"><path d=\"M58 98V82H68V98ZM72 98V72H83V98ZM87 98V78H96V98ZM101 98V65L107 60L113 65V98ZM118 98V76H128V98ZM132 98V70H142V98ZM146 98V84H157V98Z\"/><path d=\"M42 102H174V107H42Z\"/><circle cx=\"74\" cy=\"129\" r=\"9\"/><circle cx=\"142\" cy=\"129\" r=\"9\"/></g><g font-family=\"Arial\" fill=\"#f2f2f2\"><text x=\"220\" y=\"86\" font-weight=\"bold\" font-size=\"48\" textLength=\"342\" lengthAdjust=\"spacingAndGlyphs\">AUTOS BOGOTÁ</text><text x=\"220\" y=\"130\" font-size=\"32\" textLength=\"344\" lengthAdjust=\"spacingAndGlyphs\">www.autosbogota.com.co</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.7,
+"a1": 31.6,
+"y0": 4.85,
+"y1": 6.5,
+"p": 2.66,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 165\"><rect width=\"490\" height=\"165\" fill=\"#e2e3e2\"/><path d=\"M52 0H490V165H0Q38 95 52 0Z\" fill=\"#1c1e21\"/><path d=\"M52 0H120L62 165H0Q38 95 52 0Z\" fill=\"#2b2e32\"/><path d=\"M166 14H314L342 38L330 108L240 132L150 108L138 38Z\" fill=\"#f4e04a\"/><path d=\"M169 20H311L335 41L324 103L240 125L156 103L145 41Z\" fill=\"#2459a8\"/><path d=\"M190 48Q212 27 246 29Q275 30 294 46Q267 39 239 41Q213 42 190 48Z\" fill=\"#f4e04a\"/><path d=\"M218 43L230 34H254L268 42Z\" fill=\"#2459a8\"/><text x=\"160\" y=\"93\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"46\" fill=\"#f4e04a\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">RICLA</text><rect x=\"195\" y=\"101\" width=\"90\" height=\"4\" fill=\"#fff\"/><rect x=\"135\" y=\"145\" width=\"210\" height=\"4\" fill=\"#d8c94a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.85,
+"a1": 22.6,
+"y0": 2.76,
+"y1": 3.34,
+"p": -0.02,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 575 58\"><rect width=\"575\" height=\"58\" fill=\"#dcdad4\"/><ellipse cx=\"42\" cy=\"29\" rx=\"35\" ry=\"27\" fill=\"#1e1f22\"/><path d=\"M18 35Q19 13 42 12Q65 13 66 35H58Q56 29 52 29Q48 29 46 35H38Q36 29 32 29Q28 29 26 35Z\" fill=\"none\" stroke=\"#d0d8d8\" stroke-width=\"2\"/><path d=\"M30 26V20H34V26ZM36 26V18H40V26ZM42 26V16H46V26ZM48 26V20H52V26Z\" fill=\"#d0d8d8\"/><text x=\"22\" y=\"45\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"6\" fill=\"#d0d8d8\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">AUTOS BOGOTÁ</text><text x=\"104\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#2f6db5\" textLength=\"445\" lengthAdjust=\"spacingAndGlyphs\">autosbogota.com.co</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 36.75,
+"a1": 44.8,
+"y0": 5.05,
+"y1": 6.1,
+"p": 2.73,
+"reemplaza": [
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 805 105\"><rect width=\"805\" height=\"105\" fill=\"#e8eae8\"/><path d=\"M14 72Q12 20 56 18Q100 20 98 72Q56 98 14 72Z\" fill=\"#7f918c\"/><g fill=\"#e8eae8\"><circle cx=\"38\" cy=\"48\" r=\"9\"/><circle cx=\"56\" cy=\"41\" r=\"10\"/><circle cx=\"74\" cy=\"48\" r=\"9\"/><path d=\"M24 73Q26 58 38 59Q45 53 56 53Q67 53 74 59Q86 58 88 73Q56 86 24 73Z\"/></g><path d=\"M42 74V64Q56 56 70 64V74\" fill=\"none\" stroke=\"#7f918c\" stroke-width=\"4\"/><g font-family=\"Arial Black\" font-weight=\"900\" font-size=\"33\"><text x=\"112\" y=\"50\" fill=\"#7f918c\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">AMANECER</text><text x=\"112\" y=\"84\" fill=\"#3c8a5c\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">MEDICO</text></g><g stroke=\"#3c8a5c\" stroke-width=\"3\"><circle cx=\"312\" cy=\"53\" r=\"39\" fill=\"#94a58f\"/><circle cx=\"408\" cy=\"53\" r=\"39\" fill=\"#d9b65a\"/><circle cx=\"504\" cy=\"53\" r=\"39\" fill=\"#a9cbdc\"/></g><path d=\"M312 80V48Q292 48 290 30Q310 30 312 46Q315 26 334 28Q334 46 314 50\" fill=\"#5f7d58\"/><path d=\"M382 68Q392 46 412 50L432 36L438 46L418 66Q404 80 382 68Z\" fill=\"#f1e2c4\"/><circle cx=\"398\" cy=\"38\" r=\"10\" fill=\"#5d8f4a\"/><path d=\"M484 82L492 48L502 24L512 28L508 50L526 62L518 82Z\" fill=\"#e4bd9e\"/><path d=\"M476 66L528 78V86L476 76Z\" fill=\"#fff\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#27305e\"><text x=\"565\" y=\"47\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Hechos Para</text><text x=\"565\" y=\"83\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">Tu Bienestar</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 43.65,
+"a1": 46.95,
+"y0": 2.9,
+"y1": 3.76,
+"p": -0.12,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 86\"><rect width=\"330\" height=\"86\" fill=\"#4c2a55\"/><rect x=\"2\" y=\"2\" width=\"326\" height=\"82\" fill=\"none\" stroke=\"#6b4475\" stroke-width=\"2\"/><text x=\"28\" y=\"48\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"48\" fill=\"#f0dfe8\" textLength=\"274\" lengthAdjust=\"spacingAndGlyphs\">DElicious Place</text><text x=\"20\" y=\"74\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"13\" fill=\"#e3b84c\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">PALETAS ARTESANALES - POSTRES TRADICIONALES</text></svg>"
+}
+]
+}

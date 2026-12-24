@@ -1,0 +1,64 @@
+{
+"ancho": 10.7,
+"fondo": 14.4,
+"pisos": 3,
+"marco": {
+"origen": [
+-186.48,
+-7256.96
+],
+"derecha": [
+0.0648,
+-0.9979
+],
+"fondo": [
+-0.9979,
+-0.0648
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.25,
+"a1": 8.7,
+"y0": 2.48,
+"y1": 3.13,
+"p": 0.04,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 65\"><rect width=\"145\" height=\"65\" fill=\"#e4e6e2\"/><rect x=\"2\" y=\"2\" width=\"141\" height=\"61\" fill=\"#17191b\"/><path d=\"M18 33C13 25 16 12 27 8C33 5 41 7 43 12L36 14L41 18L33 19L37 24L29 24L31 33Z\" fill=\"#86d23c\"/><path d=\"M21 28C19 20 23 13 30 11M25 29C24 22 27 17 32 15\" fill=\"none\" stroke=\"#2c5a1c\" stroke-width=\"1.6\"/><circle cx=\"47\" cy=\"24\" r=\"9\" fill=\"#17191b\" stroke=\"#7d8582\" stroke-width=\"3.5\"/><circle cx=\"47\" cy=\"24\" r=\"3.5\" fill=\"#86d23c\"/><path d=\"M47 15V33M38 24H56M41 18L53 30M53 18L41 30\" stroke=\"#7d8582\" stroke-width=\"1\"/><path d=\"M33 21L42 14L52 13L57 17L49 19L41 25Z\" fill=\"#a9b0ac\"/><text x=\"37\" y=\"46\" text-anchor=\"middle\" font-family=\"Impact\" font-size=\"13\" fill=\"#f2f2f2\" stroke=\"#86d23c\" stroke-width=\".4\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">THE DOCTOR</text><text x=\"37\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"9\" fill=\"#86d23c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">MOTOS</text><g fill=\"#d8402f\"><path d=\"M71 9H79L77 13H71ZM71 17L79 16V20H71ZM71 25L75 23L79 27H71ZM71 32H79V35L71 36Z\"/><path d=\"M131 25H140V29H131ZM132 33H140L138 37H132Z\"/></g><circle cx=\"135.500\" cy=\"11\" r=\"3.500\" fill=\"#3b78bd\"/><path d=\"M131 18H140L136 22Z\" fill=\"#e8e8e8\"/><g font-family=\"Arial Black\" font-weight=\"900\" font-size=\"8\" fill=\"#86d23c\"><text x=\"83\" y=\"14\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">MANTENIMIENTO</text><text x=\"83\" y=\"23\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">SINCRONIZACIÓN</text><text x=\"83\" y=\"32\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">REPUESTOS</text><text x=\"83\" y=\"41\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">MECÁNICA</text></g><circle cx=\"74\" cy=\"52\" r=\"4\" fill=\"none\" stroke=\"#86d23c\" stroke-width=\"1.500\"/><path d=\"M72 50Q73 54 76 54\" fill=\"none\" stroke=\"#86d23c\" stroke-width=\"1.300\"/><text x=\"80\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">316 196 7800</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.32,
+"a1": 0.89,
+"y0": 3.07,
+"y1": 3.4,
+"p": 0.07,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 57 33\"><rect width=\"57\" height=\"33\" fill=\"#2f6d5c\"/><rect x=\"1\" y=\"1\" width=\"55\" height=\"31\" fill=\"none\" stroke=\"#dfe9e4\" stroke-width=\".6\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"4\" y=\"7\" font-size=\"4.500\" textLength=\"49\" lengthAdjust=\"spacingAndGlyphs\">AV. ALBERTO LLERAS CAMARGO</text><text x=\"4\" y=\"18\" font-size=\"8\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">Av Carrera</text><text x=\"46\" y=\"18.500\" font-size=\"10\" text-anchor=\"middle\">7</text><text x=\"4\" y=\"29\" font-size=\"8\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">Av Calle</text><text x=\"37\" y=\"29.500\" font-size=\"10\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">101</text></g><path d=\"M3 9H54M3 20.500H54\" stroke=\"#dfe9e4\" stroke-width=\".5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 2.4,
+"y0": 1.52,
+"y1": 2.0,
+"p": 0.53,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 48\"><text font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#b9a79f\" xml:space=\"preserve\" x=\"7 12.500 18.500 24.500 31 38 44 51 57.500 64.500 71.500 78.500 85.500 92 98.500 105 109.500 115\" y=\"37 32.500 28.500 25 22 19.500 17.500 16.500 16 16 16.500 17.500 19.500 22 25 28.500 32 37\" rotate=\"-42 -37 -32 -27 -22 -17 -12 -7 -2 3 8 13 18 23 28 33 38 43\">LUJOS Y ACCESORIOS</text><ellipse cx=\"62\" cy=\"35\" rx=\"23\" ry=\"10\" fill=\"#6b2a2a\"/><path d=\"M42 36Q51 26 62 29Q74 26 82 36Q72 33 62 41Q52 33 42 36Z\" fill=\"#8f4440\"/></svg>"
+}
+]
+}

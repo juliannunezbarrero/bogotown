@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<title>Subida de geometría por turnos</title>
+<pre id="resultado">Comprobando las transferencias a WebGL 2…</pre>
+<script type="module">
+import * as T from '../dist/three.module.min.js'
+import {repartirSubidas} from '../dist/subidas.js'
+const salida=document.querySelector('#resultado')
+function verificar(ok,texto){if(!ok)throw Error(texto)}
+try{
+ const r=new T.WebGLRenderer(),gl=r.getContext(),s=new T.Scene()
+ const cam=new T.PerspectiveCamera(65,1,.1,10)
+ cam.position.z=2
+ let subidos=0,copiados=0,maxTramo=0
+ const enviar=gl.bufferSubData.bind(gl),copiar=gl.copyBufferSubData.bind(gl)
+ gl.bufferSubData=function(destino,offset,datos,inicio,n){
+  if(destino===gl.COPY_WRITE_BUFFER){
+   const bytes=n*datos.BYTES_PER_ELEMENT
+   subidos+=bytes;maxTramo=Math.max(maxTramo,bytes)
+  }
+  return enviar(...arguments)
+ }
+ gl.copyBufferSubData=function(origen,destino,a,b,n){
+  if(origen===gl.COPY_READ_BUFFER)copiados+=n
+  return copiar(...arguments)
+ }
+ const q=repartirSubidas(T,s,r)
+ r.setSize(64,64)
+ const mat=new T.MeshBasicMaterial({vertexColors:true})
+ function crear(){
+  const g=new T.BufferGeometry()
+  // Cuatro vértices repartidos entre el comienzo y el último bloque.
+  const n=185001,p=new Float32Array(3*n),c=new Float32Array(3*n)
+  p.set([-1,-1,0,1,-1,0]);p.set([1,1,0,-1,1,0],p.length-6)
+  c.set([1,0,0,0,1,0]);c.set([0,0,1,1,1,0],c.length-6)
+  g.setAttribute('position',new T.BufferAttribute(p,3))
+  g.setAttribute('color',new T.BufferAttribute(c,3))
+  g.setIndex([0,1,n-2,0,n-2,n-1])
+  g.computeBoundingSphere()
+  return new T.Mesh(g,mat)
+ }
+ function foto(m){
+  s.add(m)
+  r.render(s,cam)
+  const pix=new Uint8Array(64*64*4)
+  gl.readPixels(0,0,64,64,gl.RGBA,gl.UNSIGNED_BYTE,pix)
+  verificar(gl.getError()===gl.NO_ERROR,'Error de WebGL')
+  m.removeFromParent()
+  m.geometry.dispose()
+  return pix
+ }
+ const base=foto(crear()),memoria=r.info.memory.geometries
+ verificar(base.some((v,i)=>i%4!==3&&v>60),'Vista vacía')
+ for(const pasos of [1,3,4,6,7]){
+  const m=crear()
+  const p=m.geometry.attributes.position
+  const bytes=p.array.byteLength+m.geometry.attributes.color.array.byteLength
+  subidos=copiados=maxTramo=0
+  s.userData.anticiparEspejo(m)
+  for(let i=0;i<pasos;i++)q.comenzar()
+  s.add(m)
+  q.comenzar()
+  verificar(m.geometry.attributes.position===p,'Se sustituyó el atributo original')
+  verificar(subidos>0&&maxTramo<=256*1024,'Tamaño de tramo incorrecto')
+  verificar(q.lista(m.geometry)===(subidos===bytes),'Estado de la precarga incorrecto')
+  verificar((subidos===bytes)===(pasos>=4),'Precarga prematura o tardía')
+  const pix=foto(m)
+  verificar(copiados===subidos,'No se reutilizó lo enviado a la GPU')
+  verificar(pix.every((v,i)=>v===base[i]),'Píxeles diferentes')
+  verificar(r.info.memory.geometries===memoria,'Geometría retenida')
+ }
+ const m=crear()
+ s.userData.encolarSubida(new T.Group(),m.geometry)
+ verificar(q.comenzar()===true,'Precarga de cuadra')
+ r.render(s,cam)
+ verificar(r.info.render.calls===0,'La cola no debe dibujar')
+ q.terminar()
+ verificar(foto(m).every((v,i)=>v===base[i]),'Geometría de sector alterada')
+ r.dispose()
+ salida.textContent='Prueba correcta. Seis vistas idénticas y cero llamadas de dibujo durante la precarga.'
+}catch(e){salida.textContent=e.stack;throw e}
+</script></html>

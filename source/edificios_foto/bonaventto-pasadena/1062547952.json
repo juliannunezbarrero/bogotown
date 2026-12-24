@@ -1,0 +1,63 @@
+{
+"ancho": 15.0,
+"fondo": 26.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-1272.68,
+-1405.97
+],
+"derecha": [
+0.30113,
+0.95358
+],
+"fondo": [
+0.95358,
+-0.30113
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 9.6,
+"y0": 3.1,
+"y1": 4.95,
+"p": -0.12,
+"reemplaza": [
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 185\"><rect width=\"460\" height=\"185\" fill=\"#f5f5f4\"/><path d=\"M33 16H53V32H70V51H53V67H33V51H16V32H33Z\" fill=\"#1d3f66\"/><path d=\"M31 14H50V30H67V48H50V64H31V48H14V30H31Z\" fill=\"#2f6fb0\"/><path d=\"M31 39H50M40.500 30V48\" stroke=\"#5b9ad2\" stroke-width=\"4\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"60\"><text x=\"83\" y=\"62\" fill=\"#26323f\" stroke=\"#26323f\" stroke-width=\"1.500\" textLength=\"231\" lengthAdjust=\"spacingAndGlyphs\">Smerchz</text><text x=\"318\" y=\"62\" fill=\"#2f6fb0\" stroke=\"#2f6fb0\" stroke-width=\"1.500\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Pain</text></g><rect x=\"178\" y=\"84\" width=\"72\" height=\"5\" fill=\"#4a86bf\"/><g font-family=\"Arial, sans-serif\" font-size=\"28\" fill=\"#3a3f45\"><text x=\"102\" y=\"128\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">Clínicas con tecnologías</text><text x=\"80\" y=\"167\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">para el tratamiento del dolor</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.8,
+"a1": 14.6,
+"y0": 3.15,
+"y1": 4.75,
+"p": 1.2,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 160\"><rect width=\"480\" height=\"160\" fill=\"#c4242f\"/><g fill=\"#f6eeee\"><rect x=\"60\" y=\"8\" width=\"360\" height=\"36\" rx=\"18\"/><rect x=\"16\" y=\"51\" width=\"206\" height=\"26\" rx=\"13\"/><rect x=\"230\" y=\"51\" width=\"234\" height=\"26\" rx=\"13\"/><rect x=\"16\" y=\"84\" width=\"448\" height=\"31\" rx=\"15\"/><rect x=\"16\" y=\"122\" width=\"212\" height=\"31\" rx=\"15\"/><rect x=\"238\" y=\"122\" width=\"226\" height=\"31\" rx=\"15\"/></g><g fill=\"#c4242f\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"92\" y=\"36\" font-size=\"29\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Cra 45A No. 105 - 24</text><text x=\"52\" y=\"70\" font-size=\"19\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Salud sin Dolor</text><text x=\"264\" y=\"70\" font-size=\"19\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">@saludsindolorcol</text><text x=\"62\" y=\"108\" font-size=\"27\" textLength=\"356\" lengthAdjust=\"spacingAndGlyphs\">www.saludsindolor.com</text><text x=\"52\" y=\"147\" font-size=\"26\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">300 9108801</text><text x=\"278\" y=\"147\" font-size=\"26\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">320 4610037</text><circle cx=\"32\" cy=\"64\" r=\"10\"/><circle cx=\"247\" cy=\"64\" r=\"10\"/><circle cx=\"34\" cy=\"137.500\" r=\"11\"/></g><path d=\"M33 72V60Q33 58 36 58M29 64H36\" stroke=\"#fff\" stroke-width=\"2.500\" fill=\"none\"/><rect x=\"241.500\" y=\"58.500\" width=\"11\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.500\"/><circle cx=\"247\" cy=\"64\" r=\"2.500\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.500\"/><path d=\"M30 132Q30 141 39 143\" stroke=\"#fff\" stroke-width=\"3.500\" fill=\"none\"/><circle cx=\"258\" cy=\"137.500\" r=\"11\" fill=\"#26323f\"/><path d=\"M254 132Q254 141 263 143\" stroke=\"#fff\" stroke-width=\"3.500\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 4.7,
+"y0": 3.15,
+"y1": 4.75,
+"p": 1.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 160\"><rect width=\"460\" height=\"160\" fill=\"#d3dcd3\"/><rect x=\"10\" y=\"10\" width=\"82\" height=\"140\" fill=\"#b9cfc0\"/><path d=\"M24 10Q48 50 34 96Q28 124 40 150H84Q92 110 82 76Q74 40 80 10Z\" fill=\"#d3d8b8\"/><path d=\"M60 14Q52 80 60 146\" stroke=\"#96ad98\" stroke-width=\"4\" fill=\"none\"/><path d=\"M10 92Q34 82 58 98L52 110Q30 108 10 124Z\" fill=\"#91b39e\"/><rect x=\"98\" y=\"10\" width=\"82\" height=\"140\" fill=\"#53655c\"/><path d=\"M98 10H148Q128 64 144 104Q150 130 142 150H98Z\" fill=\"#b5c3ad\"/><path d=\"M180 48Q150 50 116 70L112 78L124 78L108 90L112 96L128 90L112 106L118 111L136 98L128 114L136 116Q160 102 180 98Z\" fill=\"#8ba58f\" stroke=\"#3e5047\" stroke-width=\"2\"/><rect x=\"186\" y=\"10\" width=\"104\" height=\"140\" fill=\"#a9c5b0\"/><path d=\"M186 34Q226 58 290 30V126Q236 102 186 140Z\" fill=\"#dcd9a6\"/><path d=\"M186 60Q216 54 248 82L240 92Q212 82 186 96Z\" fill=\"#c1c690\"/><path d=\"M262 74q5 6 0 12\" stroke=\"#a3a673\" stroke-width=\"3\" fill=\"none\"/><rect x=\"296\" y=\"10\" width=\"78\" height=\"140\" fill=\"#a5c6b0\"/><path d=\"M314 10Q302 80 322 150H364Q356 80 370 10Z\" fill=\"#cfdcc3\"/><path d=\"M374 58Q344 56 318 84L322 92L340 84L324 104L332 108L352 94Q362 100 374 96Z\" fill=\"#8fb19a\"/><rect x=\"380\" y=\"10\" width=\"70\" height=\"140\" fill=\"#b6cdb9\"/><path d=\"M380 100Q408 66 450 72V140Q416 126 380 146Z\" fill=\"#dedbb2\"/><path d=\"M398 10Q396 52 420 88L432 98L438 90L426 64Q428 36 442 10Z\" fill=\"#cbd0a8\" stroke=\"#94a888\" stroke-width=\"2\"/></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 23.7,
+"fondo": 31.2,
+"pisos": 6,
+"marco": {
+"origen": [
+4.8,
+-4950.5
+],
+"derecha": [
+0.0896,
+0.99598
+],
+"fondo": [
+0.99598,
+-0.0896
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 13.4,
+"a1": 15.7,
+"y0": 3.12,
+"y1": 3.7,
+"p": 23.58,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 58\"><g fill=\"#1d1715\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"115\" y=\"17\" font-size=\"18\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"115\" y=\"54\" font-size=\"37\" stroke=\"#1d1715\" stroke-width=\"0.8\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">ANDALUZ</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 20.5,
+"a1": 22.2,
+"y0": 3.35,
+"y1": 3.95,
+"p": 23.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 60\"><g fill=\"#1d1715\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\"><text x=\"85\" y=\"18\" font-size=\"19\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">CALLE 106</text><text x=\"85\" y=\"56\" font-size=\"38\" stroke=\"#1d1715\" stroke-width=\"0.8\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">76-80</text></g></svg>"
+}
+]
+}

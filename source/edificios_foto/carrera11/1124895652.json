@@ -1,0 +1,52 @@
+{
+"ancho": 20.5,
+"fondo": 48.1,
+"pisos": 9,
+"marco": {
+"origen": [
+591.4,
+1016.8
+],
+"derecha": [
+-0.31997,
+0.94743
+],
+"fondo": [
+0.94743,
+0.31997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 4.7,
+"y0": 4.25,
+"y1": 4.75,
+"p": 3.39,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 50\"><text x=\"6\" y=\"41\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"44\" fill=\"#8e1218\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text><text x=\"5\" y=\"39\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"44\" fill=\"#e1251b\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">DAVIVIENDA</text></svg>"
+},
+{
+"y0": 4.92,
+"y1": 5.55,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 63\"><g font-family=\"Georgia, serif\" font-weight=\"700\" fill=\"#4a4035\"><text x=\"4\" y=\"25\" font-size=\"25\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 11</text><text x=\"4\" y=\"56\" font-size=\"25\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">No 82-76 / 88</text></g></svg>",
+"perfil": [
+[
+14.7,
+3.3463
+],
+[
+16.5,
+3.7152
+]
+]
+}
+]
+}

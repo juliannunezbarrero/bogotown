@@ -1,0 +1,82 @@
+{
+"ancho": 13.1,
+"fondo": 32.7,
+"pisos": 7,
+"marco": {
+"origen": [
+-1268.87,
+-1941.18
+],
+"derecha": [
+0.30978,
+0.95081
+],
+"fondo": [
+0.95081,
+-0.30978
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 12.8,
+"y0": 3.08,
+"y1": 3.7,
+"p": -0.23,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 62\"><text x=\"4\" y=\"36\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"36\" fill=\"#211a18\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">KALYPSO</text><path d=\"M174 12L183 10L191 36L209 3L217 3L193 58L187 58Z\" fill=\"#211a18\"/><text x=\"6\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2c2320\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO KALYPSO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.97,
+"a1": 2.01,
+"y0": 3.18,
+"y1": 4.12,
+"p": -0.05,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 94\"><g transform=\"translate(52 37)\"><g fill=\"#e6c9c8\" stroke=\"#a8485a\" stroke-width=\"2\"><rect x=\"-25\" y=\"-25\" width=\"50\" height=\"50\"/><rect x=\"-25\" y=\"-25\" width=\"50\" height=\"50\" transform=\"rotate(45)\"/></g><g fill=\"#b23a50\"><circle cx=\"0\" cy=\"-27\" r=\"3\"/><circle cx=\"0\" cy=\"27\" r=\"3\"/><circle cx=\"-27\" cy=\"0\" r=\"3\"/><circle cx=\"27\" cy=\"0\" r=\"3\"/><circle cx=\"19\" cy=\"19\" r=\"3\"/><circle cx=\"-19\" cy=\"19\" r=\"3\"/><circle cx=\"19\" cy=\"-19\" r=\"3\"/><circle cx=\"-19\" cy=\"-19\" r=\"3\"/></g><circle r=\"21\" fill=\"#1f4a3c\"/><circle r=\"16\" fill=\"none\" stroke=\"#e9ddd3\" stroke-width=\"5\" stroke-dasharray=\"6.28 6.28\"/><circle r=\"10\" fill=\"#2f7a5c\"/><g fill=\"#c0394f\"><ellipse rx=\"2.5\" ry=\"9\"/><ellipse rx=\"2.5\" ry=\"9\" transform=\"rotate(45)\"/><ellipse rx=\"2.5\" ry=\"9\" transform=\"rotate(90)\"/><ellipse rx=\"2.5\" ry=\"9\" transform=\"rotate(135)\"/></g><circle r=\"3\" fill=\"#f3e6dc\"/></g><rect x=\"1\" y=\"68\" width=\"102\" height=\"25\" fill=\"#e3b9bd\" stroke=\"#b9818a\" stroke-width=\"1\"/><text x=\"4\" y=\"82\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"14\" fill=\"#7a2440\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Shirley León - SPA</text><path d=\"M10 88H94\" stroke=\"#9a4a62\" stroke-width=\"3\" stroke-dasharray=\"5 1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.2,
+"y0": 0.6,
+"y1": 2.1,
+"p": 1.13,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 150\"><rect width=\"130\" height=\"150\" fill=\"#8a2b57\"/><path d=\"M0 0H62C48 35 82 60 68 95C62 115 72 135 82 150H0Z\" fill=\"#a9bccb\"/><path d=\"M0 28C22 14 52 28 58 58C64 88 48 112 0 112Z\" fill=\"#e9edf0\"/><ellipse cx=\"32\" cy=\"72\" rx=\"21\" ry=\"29\" fill=\"#d9ab92\" transform=\"rotate(-28 32 72)\"/><path d=\"M20 62q6 4 11 0M37 57q5 3 9-1\" fill=\"none\" stroke=\"#5a3a33\" stroke-width=\"2\"/><path d=\"M35 66l4 10l-6 1\" fill=\"none\" stroke=\"#b98471\" stroke-width=\"2\"/><path d=\"M33 87q7 2 12-3\" fill=\"none\" stroke=\"#b04a55\" stroke-width=\"3\"/><path d=\"M0 112C25 96 50 108 70 118L82 150H0Z\" fill=\"#7f9db5\"/><path d=\"M62 0C48 35 82 60 68 95C62 115 72 135 82 150\" fill=\"none\" stroke=\"#f0c6d6\" stroke-width=\"4\"/><g transform=\"translate(99 36)\"><g fill=\"#e2b3c4\"><rect x=\"-11\" y=\"-11\" width=\"22\" height=\"22\"/><rect x=\"-11\" y=\"-11\" width=\"22\" height=\"22\" transform=\"rotate(45)\"/></g><circle r=\"9\" fill=\"#3b3a40\"/><circle r=\"5\" fill=\"none\" stroke=\"#e2b3c4\" stroke-width=\"2\" stroke-dasharray=\"2 2\"/></g><text x=\"77\" y=\"70\" font-family=\"Arial\" font-size=\"6\" fill=\"#f4e6ec\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">TRATAMIENTOS</text><text x=\"73\" y=\"90\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"23\" fill=\"#f4e6ec\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Faciales</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.5,
+"a1": 4.0,
+"y0": 0.6,
+"y1": 2.1,
+"p": 1.13,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 150\"><rect width=\"150\" height=\"150\" fill=\"#6e2145\"/><path d=\"M0 88C40 68 85 112 150 78V150H0Z\" fill=\"#d9b3c3\"/><path d=\"M0 97C40 77 85 121 150 87V150H0Z\" fill=\"#8f2459\"/><g transform=\"translate(75 32)\"><g fill=\"#d9b3c0\"><rect x=\"-14\" y=\"-14\" width=\"28\" height=\"28\"/><rect x=\"-14\" y=\"-14\" width=\"28\" height=\"28\" transform=\"rotate(45)\"/></g><circle r=\"12\" fill=\"#24483d\"/><circle r=\"8\" fill=\"none\" stroke=\"#e9ddd3\" stroke-width=\"3\" stroke-dasharray=\"3.14 3.14\"/><circle r=\"4\" fill=\"#b23a50\"/></g><text x=\"14\" y=\"73\" font-family=\"Georgia\" font-size=\"18\" fill=\"#f4e6ec\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Shirley León SPA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 5.55,
+"y0": 0.6,
+"y1": 2.1,
+"p": 1.13,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 150\"><rect width=\"130\" height=\"150\" fill=\"#7c1f4c\"/><path d=\"M66 0H130V150H88C108 118 58 88 74 48C79 32 74 14 66 0Z\" fill=\"#d7a9ba\"/><path d=\"M66 0C74 14 79 32 74 48C58 88 108 118 88 150\" fill=\"none\" stroke=\"#f3d3df\" stroke-width=\"4\"/><path d=\"M82 48C78 22 88 10 102 10C120 10 126 28 122 52L118 74H90Z\" fill=\"#f1ece9\"/><path d=\"M84 62C78 36 86 16 101 14L104 20C92 25 90 40 96 62ZM121 66C128 40 120 20 104 14L101 20C113 27 114 42 109 64Z\" fill=\"#d6a084\"/><ellipse cx=\"102\" cy=\"41\" rx=\"10\" ry=\"14\" fill=\"#dfb096\"/><path d=\"M95 39h5M104 39h5\" stroke=\"#4b2d2a\" stroke-width=\"2\"/><path d=\"M98 48q4 3 8 0\" fill=\"none\" stroke=\"#b23a50\" stroke-width=\"2\"/><path d=\"M88 62Q103 55 119 64L117 94H94Z\" fill=\"#d6a084\"/><path d=\"M90 78Q105 86 119 77L124 150H93C100 126 94 108 90 78Z\" fill=\"#f4f0ee\"/><text x=\"7\" y=\"54\" font-family=\"Arial\" font-size=\"9\" fill=\"#f4e6ec\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">TRATAMIENTOS</text><text x=\"6\" y=\"80\" font-family=\"Brush Script MT\" font-style=\"italic\" font-size=\"25\" fill=\"#f4e6ec\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Corporales</text><g transform=\"translate(38 122)\"><g fill=\"#d9b3c0\"><rect x=\"-10\" y=\"-10\" width=\"20\" height=\"20\"/><rect x=\"-10\" y=\"-10\" width=\"20\" height=\"20\" transform=\"rotate(45)\"/></g><circle r=\"8\" fill=\"#24483d\"/><circle r=\"5\" fill=\"none\" stroke=\"#e9ddd3\" stroke-width=\"2\" stroke-dasharray=\"2 2\"/></g></svg>"
+}
+]
+}

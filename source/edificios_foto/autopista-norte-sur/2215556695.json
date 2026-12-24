@@ -1,0 +1,61 @@
+{
+"ancho": 17.1,
+"fondo": 23.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-1995.49,
+-3863.43
+],
+"derecha": [
+-0.3521,
+-0.93596
+],
+"fondo": [
+-0.93596,
+0.3521
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 7.25,
+"y0": 3.0,
+"y1": 4.2,
+"p": 0.58,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><rect width=\"720\" height=\"120\" fill=\"#1c86b4\"/><path d=\"M408 0H720V120H350L372 72H398L412 42H386Z\" fill=\"#ecd062\"/><path d=\"M362 42H380L367 72H349Z\" fill=\"#ecd062\"/><text x=\"40\" y=\"44\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"40\" fill=\"#ecd062\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">LA ROCA</text><text x=\"40\" y=\"67\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ecd062\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">GRIFOS Y REPUESTOS</text><g stroke=\"#b9cc8c\" stroke-width=\"4\" stroke-dasharray=\"22 4 12 4 30 5\"><path d=\"M40 84H325\"/><path d=\"M40 98H300\"/></g><text x=\"455\" y=\"82\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" fill=\"#1c86b4\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.3,
+"a1": 17.0,
+"y0": 3.0,
+"y1": 4.2,
+"p": 0.33,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 970 120\"><rect width=\"970\" height=\"120\" fill=\"#1c86b4\"/><path d=\"M500 0H970V120H440L462 72H488L502 42H480Z\" fill=\"#ecd062\"/><path d=\"M456 42H474L461 72H443Z\" fill=\"#ecd062\"/><text x=\"28\" y=\"82\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"60\" fill=\"#ecd062\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M290 40L325 58L350 98H395L418 72\" stroke=\"#2b5f9e\" stroke-width=\"14\"/><path d=\"M290 38L326 55L352 94H393L416 70\" stroke=\"#a9d3ea\" stroke-width=\"7\"/><path d=\"M345 62L385 48L400 20\" stroke=\"#dcebf2\" stroke-width=\"9\"/></g><rect x=\"276\" y=\"26\" width=\"26\" height=\"24\" rx=\"5\" fill=\"#dcebf2\"/><circle cx=\"345\" cy=\"62\" r=\"11\" fill=\"#dcebf2\"/><circle cx=\"400\" cy=\"20\" r=\"8\" fill=\"#2b5f9e\"/><g fill=\"none\" stroke=\"#6f9185\" stroke-width=\"3\"><circle cx=\"535\" cy=\"50\" r=\"15\"/><circle cx=\"600\" cy=\"50\" r=\"15\"/><circle cx=\"665\" cy=\"50\" r=\"15\"/><circle cx=\"730\" cy=\"50\" r=\"15\"/><path d=\"M535 41Q524 56 535 58Q546 56 535 41M592 50L598 56L609 44M665 41V59M656 50H674M723 56V46L730 41L737 46V56Z\"/><path d=\"M518 77H552M583 77H617M648 77H682M713 77H747M523 85H547M588 85H612M653 85H677M718 85H742\"/></g><text x=\"775\" y=\"66\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"32\" fill=\"#4e8792\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">TECNOLOGÍA</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.1,
+"a1": 8.3,
+"y0": 3.0,
+"y1": 4.2,
+"p": 0.22,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 120\"><rect width=\"820\" height=\"120\" fill=\"#1c86b4\"/><path d=\"M408 0H820V120H350L372 72H398L412 42H386Z\" fill=\"#ecd062\"/><path d=\"M362 42H380L367 72H349Z\" fill=\"#ecd062\"/><text x=\"45\" y=\"46\" font-family=\"Impact, Arial Narrow, sans-serif\" font-size=\"40\" fill=\"#ecd062\" textLength=\"185\" lengthAdjust=\"spacingAndGlyphs\">LA ROCA</text><text x=\"45\" y=\"69\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#ecd062\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\">GRIFOS Y REPUESTOS</text><g stroke=\"#b9cc8c\" stroke-width=\"4\" stroke-dasharray=\"22 4 12 4 30 5\"><path d=\"M45 86H320\"/><path d=\"M45 100H290\"/></g><text x=\"445\" y=\"84\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"66\" fill=\"#1c86b4\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text></svg>"
+}
+]
+}

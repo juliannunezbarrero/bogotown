@@ -1,0 +1,82 @@
+{
+"ancho": 10.0,
+"fondo": 14.7,
+"pisos": 2,
+"marco": {
+"origen": [
+208.72,
+1327.69
+],
+"derecha": [
+-0.04163,
+0.99913
+],
+"fondo": [
+0.99913,
+0.04163
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 3.05,
+"y0": 4.2,
+"y1": 5.1,
+"p": 0.35,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\"><rect width=\"240\" height=\"90\" fill=\"#343e43\"/><g fill=\"#e9e4d2\" font-family=\"Georgia, serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"120\" y=\"39\" font-size=\"33\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">SALÓN</text><text x=\"120\" y=\"76\" font-size=\"29\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">JULIÁN PALACIOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.08,
+"a1": 8.85,
+"y0": 5.98,
+"y1": 6.68,
+"p": -0.07,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 177 70\"><rect width=\"177\" height=\"70\" fill=\"#18191b\"/><g fill=\"#e6e6e6\" font-family=\"Verdana, Arial, sans-serif\"><text x=\"8\" y=\"49\" font-size=\"32\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">BODY</text><text x=\"81\" y=\"49\" font-size=\"32\" font-weight=\"bold\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">BRITe</text></g><path d=\"M121 20Q125 11 132 17Q138 10 146 13Q139 15 134 22Q128 16 121 20Z\" fill=\"#e6e6e6\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.05,
+"a1": 9.75,
+"y0": 2.65,
+"y1": 3.68,
+"p": -0.17,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 103\"><rect width=\"270\" height=\"103\" fill=\"#18191b\"/><g fill=\"#ffffff\" font-family=\"Arial, Helvetica, sans-serif\"><text x=\"12\" y=\"58\" font-size=\"52\" font-weight=\"bold\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Studio</text><text x=\"143\" y=\"58\" font-size=\"52\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">LASH</text><rect x=\"12\" y=\"68\" width=\"246\" height=\"2.5\"/><text x=\"12\" y=\"90\" font-size=\"15\" font-weight=\"bold\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\">Extensiones de Pestañas Semipermanentes</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.42,
+"a1": 9.63,
+"y0": 1.05,
+"y1": 2.35,
+"p": 0.35,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 121 130\"><rect width=\"121\" height=\"130\" fill=\"#20272a\"/><g fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path id=\"a\" d=\"M60 20C48 6 36 8 38 17C40 24 49 20 45 15M38 18C28 28 14 24 16 15C18 8 27 11 23 17M60 20C72 6 84 8 82 17C80 24 71 20 75 15M82 18C92 28 106 24 104 15C102 8 93 11 97 17\"/><path d=\"M60 110C48 124 36 122 38 113C40 106 49 110 45 115M38 112C28 102 14 106 16 115C18 122 27 119 23 113M60 110C72 124 84 122 82 113C80 106 71 110 75 115M82 112C92 102 106 106 104 115C102 122 93 119 97 113\"/></g><g fill=\"#f2f2f2\" font-family=\"'Brush Script MT', cursive\" font-style=\"italic\" text-anchor=\"middle\"><text x=\"60\" y=\"54\" font-size=\"38\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Cejas</text><text x=\"60\" y=\"70\" font-size=\"20\">y</text><text x=\"60\" y=\"97\" font-size=\"36\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Pestañas</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.2,
+"a1": 9.6,
+"y0": 4.0,
+"y1": 5.7,
+"p": 0.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\"><rect width=\"240\" height=\"170\" fill=\"#8b9696\"/><g fill=\"none\" stroke=\"#e8eceb\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M38 14C24 20 20 36 28 46C32 54 20 60 15 74C10 92 24 100 22 116C20 132 10 142 10 160\"/><path d=\"M38 14C54 12 60 26 55 38C53 48 44 50 45 58C62 64 66 78 58 88C50 98 50 106 58 118C68 134 64 148 60 160\"/><path d=\"M46 64C54 76 44 86 34 90\"/><path d=\"M62 142C110 118 160 150 236 126\" stroke-width=\"1.5\"/></g><g fill=\"#2b3133\"><circle cx=\"122\" cy=\"100\" r=\"10\"/><circle cx=\"165\" cy=\"100\" r=\"10\"/><circle cx=\"208\" cy=\"100\" r=\"10\"/><rect x=\"110\" y=\"115\" width=\"24\" height=\"3\"/><rect x=\"153\" y=\"115\" width=\"24\" height=\"3\"/><rect x=\"196\" y=\"115\" width=\"24\" height=\"3\"/></g><g fill=\"#e8eceb\"><path d=\"M122 93Q129 101 122 106Q115 101 122 93Z\"/><path d=\"M159 102Q165 91 171 102Q165 108 159 102Z\"/><path d=\"M208 93L211 100L208 107L205 100Z\"/></g></svg>"
+}
+]
+}

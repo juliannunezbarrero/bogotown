@@ -1,0 +1,58 @@
+{
+"ancho": 17.6,
+"fondo": 24.0,
+"pisos": 2,
+"marco": {
+"origen": [
+39.6,
+-1132.5
+],
+"derecha": [
+0.22881,
+0.97347
+],
+"fondo": [
+0.97347,
+-0.22881
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 12.5,
+"y0": 4.65,
+"y1": 6.85,
+"p": -0.07,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 765 220\"><defs><linearGradient id=\"lg1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8dbb45\"/><stop offset=\"0.45\" stop-color=\"#2f9150\"/><stop offset=\"1\" stop-color=\"#0f6b45\"/></linearGradient><linearGradient id=\"lg2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4f9f4a\"/><stop offset=\"1\" stop-color=\"#c9cf3f\"/></linearGradient><linearGradient id=\"lg3\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#f3c93c\"/><stop offset=\"1\" stop-color=\"#ee9a2d\"/></linearGradient></defs><path d=\"M66 28C95 6 140 4 162 26C184 50 180 102 150 140C152 162 128 186 88 187C44 188 12 160 10 116C9 78 32 44 66 28Z\" fill=\"#8f9296\" transform=\"translate(4 4)\"/><path d=\"M66 28C95 6 140 4 162 26C184 50 180 102 150 140C152 162 128 186 88 187C44 188 12 160 10 116C9 78 32 44 66 28Z\" fill=\"#f0efe6\"/><path d=\"M70 32C98 12 138 10 158 30C178 52 174 98 148 132C144 104 136 82 122 66C102 72 84 84 74 102C58 84 56 54 70 32Z\" fill=\"url(#lg1)\"/><path d=\"M60 40C50 66 54 92 70 110C66 122 66 132 70 142C50 152 32 152 20 144C8 104 26 62 60 40Z\" fill=\"url(#lg2)\"/><path d=\"M24 151C42 159 62 154 78 142C100 126 126 124 143 138C146 160 122 180 88 181C58 182 36 170 24 151Z\" fill=\"url(#lg3)\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"142\"><text x=\"204\" y=\"159\" textLength=\"550\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8f9296\">Locatel</text><text x=\"200\" y=\"155\" textLength=\"550\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0efe6\">Locatel</text></g><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"33\"><text x=\"322\" y=\"204\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#94979b\">Todo en Salud y Bienestar</text><text x=\"320\" y=\"202\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#efeee8\">Todo en Salud y Bienestar</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.1,
+"a1": 16.3,
+"y0": 3.2,
+"y1": 4.12,
+"p": -0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1520 92\"><rect width=\"1520\" height=\"92\" fill=\"#1d7a3e\"/><text x=\"40\" y=\"78\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"84\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2.5\" textLength=\"1440\" lengthAdjust=\"spacingAndGlyphs\">SOMOS EXPERTOS EN DROGUERÍA</text></svg>"
+},
+{
+"cara": "der",
+"a0": 1.28,
+"a1": 4.12,
+"y0": 6.82,
+"y1": 7.28,
+"p": 17.56,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 284 46\"><rect width=\"284\" height=\"46\" fill=\"#2c7a50\"/><text x=\"62\" y=\"36\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"38\" fill=\"#d9e4d6\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">Locatel</text></svg>"
+}
+]
+}

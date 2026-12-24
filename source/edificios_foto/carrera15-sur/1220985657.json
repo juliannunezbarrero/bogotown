@@ -1,0 +1,38 @@
+{
+"ancho": 9.8,
+"fondo": 15.2,
+"pisos": 3,
+"marco": {
+"origen": [
+38.9,
+2046.2
+],
+"derecha": [
+0.12278,
+-0.99243
+],
+"fondo": [
+-0.99243,
+-0.12278
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.25,
+"a1": 8.89,
+"y0": 1.04,
+"y1": 1.8,
+"p": -0.02,
+"reemplaza": [
+36,
+37,
+38,
+39,
+40,
+41
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 264 76\"><g fill=\"#28508c\"><rect x=\"0\" y=\"2\" width=\"86\" height=\"14\"/><rect x=\"89\" y=\"2\" width=\"86\" height=\"14\"/><rect x=\"178\" y=\"2\" width=\"86\" height=\"14\"/></g><g fill=\"#1b1e24\"><rect x=\"10\" y=\"63\" width=\"69\" height=\"10\"/><rect x=\"100\" y=\"63\" width=\"68\" height=\"10\"/><rect x=\"189\" y=\"63\" width=\"69\" height=\"10\"/></g><g font-family=\"Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"12\" fill=\"#d9cf9a\"><text x=\"8\" y=\"13\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">La Falaquita</text><text x=\"97\" y=\"13\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">La Falaquita</text><text x=\"186\" y=\"13\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">La Falaquita</text></g><g font-family=\"Arial\" font-style=\"italic\" font-weight=\"bold\" font-size=\"9\" fill=\"#e9e4cf\"><text x=\"16\" y=\"71\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">Ya disponible</text><text x=\"106\" y=\"71\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">Ya disponible</text><text x=\"195\" y=\"71\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">Ya disponible</text></g><g fill=\"#1c2256\" stroke=\"#39458c\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M4 13L47 6L50 18L40 21L51 52L84 43L88 60L36 74L31 61L39 57L25 24L9 28Z\"/><path fill-rule=\"evenodd\" d=\"M86 14Q112 -2 148 7L153 28L134 31L129 20Q113 17 107 27Q102 43 113 54Q127 59 135 46L156 49Q150 70 124 73Q94 74 83 52Q74 30 86 14Z\"/><path d=\"M164 8L188 4L192 27L224 3L252 5L212 34L261 65L230 72L196 46L200 71L175 73Z\"/></g><g fill=\"none\" stroke=\"#5a66a8\" stroke-width=\"1.2\" stroke-linecap=\"round\"><path d=\"M14 18L38 14M44 60L78 51M92 22Q84 38 94 54M171 13L181 66M204 32L236 9M210 42L244 63\"/></g></svg>"
+}
+]
+}

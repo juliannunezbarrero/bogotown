@@ -1,0 +1,159 @@
+{
+ "modelo": "eleven_v4",
+ "voces": {
+  "terminal": {
+   "nombre": "Clau Bogotá Natural Neutral",
+   "id": "SplyIQAjgy4DKGAnOrHi",
+   "micrófono": "cabina"
+  },
+  "claudia": {
+   "nombre": "Claudia Isabel",
+   "id": "heUagVbSyc7SphaYWFT3",
+   "micrófono": "mostrador"
+  },
+  "pilar": {
+   "nombre": "Pilar Durán",
+   "id": "x6LHvMgpXmty838MUqHh",
+   "micrófono": "mostrador"
+  },
+  "daniel": {
+   "nombre": "Daniel - Professional & Approachable",
+   "id": "LAVrBh3I6l6Gchfdid84",
+   "micrófono": "mostrador"
+  },
+  "charlee": {
+   "nombre": "Charlee - Authentic Voice",
+   "id": "WwBoE3ZND2tj8noa9Obu",
+   "micrófono": "mostrador"
+  },
+  "dipemo": {
+   "nombre": "Dipemo - Clear, Neutral and Natural",
+   "id": "j7XQZUnVCfhpa94EsaJS",
+   "micrófono": "mostrador"
+  },
+  "hernan": {
+   "nombre": "Hernan",
+   "id": "vvrPiUBmXonhSSjvKUr9",
+   "micrófono": "mostrador"
+  }
+ },
+ "avisos": [
+  {
+   "voz": "claudia",
+   "textos": [
+    "Atención, por favor. Pasajeros del vuelo Avianca, noventa y tres catorce, con destino a Medellín: última llamada para abordar por la puerta D, cuarenta y uno.",
+    "Attention, please. This is the last call for Avianca flight ninety-three fourteen to Medellín. Please proceed to gate D forty-one."
+   ]
+  },
+  {
+   "voz": "daniel",
+   "textos": [
+    "Muy buenas tardes. Pasajeros de Latam con destino a Cartagena, vuelo cuarenta, veintisiete: vamos a iniciar el abordaje por la puerta C, doce. Por favor, tengan a la mano la cédula y el pase de abordar.",
+    "Good afternoon. Latam flight forty twenty-seven to Cartagena is now boarding at gate C twelve."
+   ]
+  },
+  {
+   "voz": "dipemo",
+   "textos": [
+    "Señores pasajeros de Avianca, vuelo ochenta y cuatro a Ciudad de México: ya estamos abordando por la puerta A, ocho.",
+    "Avianca flight eighty-four to Mexico City is now boarding at gate A eight."
+   ]
+  },
+  {
+   "voz": "pilar",
+   "textos": [
+    "Latam informa que su vuelo veintitrés setenta, con destino a Lima, se encuentra demorado. Agradecemos su comprensión. Por favor, consulte los tableros de información.",
+    "Latam flight twenty-three seventy to Lima has been delayed. Please check the information screens."
+   ]
+  },
+  {
+   "voz": "claudia",
+   "textos": [
+    "Pasajeros del vuelo Avianca, diez, con destino a Madrid: les recordamos presentarse en migración con su pasaporte. El abordaje será por la puerta A, once.",
+    "Passengers on Avianca flight ten to Madrid, please proceed to immigration. Your gate is A eleven."
+   ]
+  },
+  {
+   "voz": "charlee",
+   "textos": [
+    "Hola, muy buenas. Pasajeros de Wingo que viajan a Santa Marta en el vuelo setenta y cuatro doce: los esperamos en la puerta D, cincuenta y dos."
+   ]
+  },
+  {
+   "voz": "hernan",
+   "textos": [
+    "Pasajeros de Copa Airlines, vuelo cuatro veinticinco con destino a Panamá: iniciamos abordaje por la puerta A, tres. Primero, familias con niños y personas que necesiten ayuda."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Ha llegado el vuelo Avianca, ochenta y cinco, procedente de Ciudad de México. Su equipaje será entregado en la banda número nueve."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Ha llegado el vuelo Latam, cuarenta y uno, cero, cero, procedente de Medellín. Su equipaje será entregado en la banda número cinco."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Por su seguridad, no deje su equipaje sin vigilancia, ni reciba objetos de personas desconocidas.",
+    "For your safety, please do not leave your baggage unattended."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Señor pasajero: antes de ingresar a los filtros de seguridad, tenga a la mano su documento de identidad y su pase de abordar, y retire los dispositivos electrónicos de su equipaje.",
+    "Before entering the security checkpoint, please have your identification and boarding pass ready."
+   ]
+  },
+  {
+   "voz": "daniel",
+   "textos": [
+    "Pasajero Carlos Rodríguez, pasajero Carlos Rodríguez: por favor acercarse al mostrador de información del segundo piso."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Señor usuario: si necesita transporte, utilice únicamente los taxis autorizados, ubicados en el primer piso, a la salida de la terminal."
+   ]
+  },
+  {
+   "voz": "terminal",
+   "textos": [
+    "Les recordamos que está prohibido fumar en todas las áreas de la terminal. Gracias por su colaboración.",
+    "Smoking is not permitted anywhere in the terminal. Thank you."
+   ]
+  },
+  {
+   "voz": "charlee",
+   "textos": [
+    "Pasajeros de JetSmart con destino a Pereira, vuelo cincuenta y uno, cero dos: su puerta de embarque es la C, ocho. Les recordamos que el equipaje de mano debe caber debajo de la silla."
+   ]
+  },
+  {
+   "voz": "claudia",
+   "textos": [
+    "Pasajeros de Avianca con destino a San Andrés, vuelo noventa y siete, setenta y cuatro: recuerden tener lista su tarjeta de turismo. Abordamos por la puerta D, cuarenta y siete."
+   ]
+  },
+  {
+   "voz": "hernan",
+   "textos": [
+    "Atención, pasajeros de Latam a Bucaramanga, vuelo cuarenta, cincuenta y seis. En unos minutos iniciamos abordaje por la puerta C, quince."
+   ]
+  },
+  {
+   "voz": "pilar",
+   "textos": [
+    "Pasajeros de Lufthansa con destino a Fráncfort, vuelo cinco cuarenta y tres: por favor pasar por migración con tiempo. La puerta es la A, doce.",
+    "Passengers on Lufthansa flight five forty-three to Frankfurt, please proceed to immigration. Your gate is A twelve."
+   ]
+  }
+ ]
+}

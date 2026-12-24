@@ -1,0 +1,46 @@
+{
+"ancho": 17.6,
+"fondo": 34.0,
+"pisos": 5,
+"marco": {
+"origen": [
+-1563.42,
+-2048.68
+],
+"derecha": [
+0.73219,
+-0.6811
+],
+"fondo": [
+-0.6811,
+-0.73219
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.03,
+"a1": 8.52,
+"y0": 2.97,
+"y1": 3.53,
+"p": 0.28,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 349 56\"><rect width=\"349\" height=\"56\" fill=\"#1487a5\"/><rect width=\"115\" height=\"56\" fill=\"#17529b\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\"><ellipse cx=\"17\" cy=\"28\" rx=\"9\" ry=\"6\" transform=\"rotate(-25 17 28)\"/><ellipse cx=\"25\" cy=\"28\" rx=\"9\" ry=\"6\" transform=\"rotate(25 25 28)\"/></g><text x=\"40\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">Cafam</text><text x=\"128\" y=\"40\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#ffffff\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.18,
+"a1": 16.85,
+"y0": 2.97,
+"y1": 3.53,
+"p": 0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 56\"><rect width=\"367\" height=\"56\" fill=\"#33363c\"/><text x=\"22\" y=\"42\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"40\" fill=\"#e8e8e8\" textLength=\"323\" lengthAdjust=\"spacing\">veterinaria</text></svg>"
+}
+]
+}

@@ -1,0 +1,78 @@
+{
+"ancho": 10.1,
+"fondo": 15.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-2001.2,
+-3879.51
+],
+"derecha": [
+-0.35765,
+-0.93386
+],
+"fondo": [
+-0.93386,
+0.35765
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 6.62,
+"y0": 3.3,
+"y1": 4.32,
+"p": -0.17,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 632 102\"><rect width=\"632\" height=\"102\" fill=\"#e9df3f\"/><path d=\"M0 102V94C150 88 330 84 470 52C540 36 595 18 632 0V102Z\" fill=\"#1c55a5\"/><path d=\"M0 94C150 88 330 84 470 52C540 36 595 18 632 0V5C595 23 540 41 470 57C330 88 150 92 0 98Z\" fill=\"#6fb0dc\"/><text x=\"28\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" textLength=\"588\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#15171c\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\">MATERIALES PARA CONSTRUCCIÓN</text><path d=\"M54 53A21 21 0 1 0 54 85\" fill=\"none\" stroke=\"#1c55a5\" stroke-width=\"8\"/><path d=\"M59 61A11 11 0 1 0 59 77\" fill=\"none\" stroke=\"#173a78\" stroke-width=\"6\"/><text x=\"68\" y=\"74\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c55a5\">CIRCULO COMERCIAL</text><rect x=\"246\" y=\"44\" width=\"238\" height=\"37\" rx=\"5\" fill=\"#f3eda0\" stroke=\"#b8a52c\" stroke-width=\"1.5\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#8a7a20\"><text x=\"254\" y=\"59\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">PINTURAS - TUBERIA</text><text x=\"254\" y=\"75\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">CEMENTO</text></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"496\" y=\"62\" font-size=\"16\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIOS</text><text x=\"496\" y=\"79\" font-size=\"17\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Tel: 2589050</text><text x=\"498\" y=\"97\" font-size=\"17\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">3102037574</text></g><circle cx=\"486\" cy=\"91\" r=\"7\" fill=\"#35b34a\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"186\" y=\"97\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2ec62\">www.circulocomercial.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.64,
+"a1": 8.4,
+"y0": 3.3,
+"y1": 4.32,
+"p": -0.17,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 176 102\"><rect width=\"176\" height=\"102\" fill=\"#3f8fd0\"/><path d=\"M0 66H176V102H0Z\" fill=\"#2467ad\"/><g font-family=\"Arial\" fill=\"#ffffff\" text-anchor=\"middle\"><text x=\"88\" y=\"30\" font-weight=\"bold\" font-size=\"26\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">DEPÓSITO</text><text x=\"88\" y=\"46\" font-size=\"14\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CIRCULO COMERCIAL</text><text x=\"88\" y=\"59\" font-weight=\"bold\" font-size=\"10\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Todo para su construcción</text><text x=\"88\" y=\"86\" font-weight=\"bold\" font-size=\"12\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Tel: 258 9050</text><text x=\"92\" y=\"98\" font-weight=\"bold\" font-size=\"12\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">310 203 7574</text></g><rect x=\"16\" y=\"64\" width=\"144\" height=\"12\" rx=\"6\" fill=\"#ffffff\"/><text x=\"88\" y=\"73.500\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f7c\">circulocomercial@gmail.com</text><circle cx=\"39\" cy=\"94\" r=\"4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.4,
+"a1": 9.8,
+"y0": 3.3,
+"y1": 4.32,
+"p": -0.17,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 102\"><rect width=\"140\" height=\"102\" fill=\"#eef2f4\"/><path d=\"M0 58H18V80H36V102H0Z\" fill=\"#2467ad\"/><path d=\"M0 80H18V102H0Z\" fill=\"#57b7a5\"/><path d=\"M18 80H36V102Z\" fill=\"#3a8ed0\"/><text x=\"16\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f7c\">PAVCO</text><rect x=\"54\" y=\"54\" width=\"74\" height=\"25\" fill=\"#3a8ed0\"/><text x=\"62\" y=\"73\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">wavin</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 9.5,
+"y0": 2.76,
+"y1": 3.08,
+"p": 0.64,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 32\"><rect width=\"270\" height=\"32\" fill=\"#b9b5aa\"/><g fill=\"none\" stroke=\"#34343a\" stroke-width=\"2.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 5L12 26L34 24\"/><path d=\"M36 27L48 6L56 26M40 19H55\"/><path d=\"M80 7C66 4 60 13 70 16S80 27 62 26\"/><path d=\"M90 5L86 27M106 6L88 17L106 26\"/><path d=\"M124 7C110 7 108 26 122 26S138 7 124 7Z\"/><path d=\"M144 27L148 7L162 25L166 5\"/><path d=\"M190 6H174L171 26H188M173 16H186\"/><path d=\"M206 8C198 14 200 26 210 24L220 10L222 25L234 9L238 25L254 7\"/></g></svg>"
+}
+]
+}

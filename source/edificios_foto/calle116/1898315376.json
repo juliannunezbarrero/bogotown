@@ -1,0 +1,43 @@
+{
+"ancho": 20.0,
+"fondo": 37.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-1096.29,
+-2136.82
+],
+"derecha": [
+-0.95428,
+0.2989
+],
+"fondo": [
+0.2989,
+0.95428
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 1.0,
+"y0": 4.0,
+"y1": 4.75,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 75\"><rect width=\"45\" height=\"75\" fill=\"#f4f4f4\"/><circle cx=\"22.5\" cy=\"22.5\" r=\"17.5\" fill=\"#ffffff\" stroke=\"#b3262b\" stroke-width=\"4\"/><text x=\"22.5\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"26\" text-anchor=\"middle\" fill=\"#1c1c1c\">P</text><path d=\"M10.5 10.5L34.5 34.5\" stroke=\"#b3262b\" stroke-width=\"3.6\"/><text x=\"3\" y=\"56\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1c1c\">PROHIBIDO</text><text x=\"3\" y=\"68\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1c1c\">PARQUEAR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.45,
+"a1": 16.25,
+"y0": 0.08,
+"y1": 0.82,
+"p": 0.13,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 74\"><g fill=\"none\" stroke=\"#1b1b1d\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M38 8L12 12L8 34L30 36L26 62L4 66\"/><path d=\"M42 66L56 12L70 64M44 44L72 40\"/><path d=\"M82 66L84 14L108 60L112 10\"/><path d=\"M122 14L148 10M138 12L136 54L124 66L114 54\"/><path d=\"M168 16L152 36L164 62L184 42L168 16\"/><path d=\"M196 66L198 14L218 20L214 36L198 40L222 66\"/><path d=\"M234 12L232 66M258 12L234 40L260 64\"/><path d=\"M274 10L266 34L276 36L268 64\"/></g></svg>"
+}
+]
+}

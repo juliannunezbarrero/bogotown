@@ -1,0 +1,69 @@
+{
+"ancho": 30.8,
+"fondo": 15.9,
+"pisos": 6,
+"marco": {
+"origen": [
+622.37,
+-93.5
+],
+"derecha": [
+0.00437,
+-0.99999
+],
+"fondo": [
+-0.99999,
+-0.00437
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 10.2,
+"y0": 2.46,
+"y1": 2.93,
+"p": -0.14,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 780 47\"><rect width=\"780\" height=\"47\" fill=\"#d32a27\"/><rect y=\"44\" width=\"780\" height=\"3\" fill=\"#a81f1d\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"><ellipse cx=\"222\" cy=\"23\" rx=\"18\" ry=\"14\"/><path d=\"M247 8L283 38M283 8L247 38M288 8L324 38M324 8L288 38\"/><ellipse cx=\"349\" cy=\"23\" rx=\"18\" ry=\"14\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.6,
+"a1": 17.4,
+"y0": 2.46,
+"y1": 2.93,
+"p": -0.14,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 47\"><rect width=\"680\" height=\"47\" fill=\"#3f8f3c\"/><rect width=\"58\" height=\"47\" fill=\"#14705c\"/><circle cx=\"29\" cy=\"23.5\" r=\"17\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M25 13h8v6.500h6.500v8H33V34h-8v-6.500h-6.500v-8H25z\" fill=\"#ffffff\"/><text x=\"82\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"36\" fill=\"#e9f0a8\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">Droguería</text><text x=\"298\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"36\" fill=\"#e9f0a8\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\">Bristol plus 93</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.6,
+"a1": 20.2,
+"y0": 2.46,
+"y1": 2.93,
+"p": -0.14,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 47\"><rect width=\"260\" height=\"47\" fill=\"#6f7440\"/><text x=\"16\" y=\"36\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#7fd0b4\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Fs</text><text x=\"78\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" fill=\"#7fd0b4\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Tienda</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.6,
+"a1": 30.6,
+"y0": 2.46,
+"y1": 2.93,
+"p": -0.14,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 47\"><rect width=\"1000\" height=\"47\" fill=\"#1c5438\"/><rect y=\"44\" width=\"1000\" height=\"3\" fill=\"#123c27\"/><text x=\"390\" y=\"35\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"35\" fill=\"#ffffff\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text><path d=\"M611 4h15v12h12v15h-12v12h-15V31h-12V16h12z\" fill=\"#5cb947\"/></svg>"
+}
+]
+}

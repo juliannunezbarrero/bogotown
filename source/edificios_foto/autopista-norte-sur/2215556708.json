@@ -1,0 +1,72 @@
+{
+"ancho": 8.1,
+"fondo": 11.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2014.37,
+-3928.05
+],
+"derecha": [
+-0.36967,
+-0.92916
+],
+"fondo": [
+-0.92916,
+0.36967
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.47,
+"a1": 6.58,
+"y0": 4.71,
+"y1": 5.39,
+"p": 0.04,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 311 68\"><defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a08e72\"/><stop offset=\".55\" stop-color=\"#8f7350\"/><stop offset=\"1\" stop-color=\"#5a4027\"/></linearGradient></defs><rect width=\"311\" height=\"68\" fill=\"url(#a)\"/><path d=\"M0 50Q80 38 160 49T311 44V68H0Z\" fill=\"#4d3520\" opacity=\".6\"/><g fill=\"#d9a24a\" stroke=\"#5a3c1c\" stroke-width=\"1\"><path d=\"M40 38L10 26L18 41Z\"/><path d=\"M40 38L18 14L23 34Z\"/><path d=\"M40 38L32 8L48 8Z\"/><path d=\"M40 38L62 14L57 34Z\"/><path d=\"M40 38L70 26L62 41Z\"/><path d=\"M16 41H64L60 47H20Z\"/></g><text x=\"86\" y=\"21\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#2a2622\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">VIDRIOS PLANOS</text><text x=\"86\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\" fill=\"#2a1c10\" stroke=\"#d9b06a\" stroke-width=\".6\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">QUIÑONES S.A.S</text><text x=\"58\" y=\"61\" font-family=\"Arial\" font-weight=\"700\" font-size=\"13\" fill=\"#ead9ae\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">ESPEJOS · VIDRIOS · MARCOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.72,
+"a1": 8.02,
+"y0": 4.71,
+"y1": 5.39,
+"p": 0.04,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 68\"><rect width=\"130\" height=\"68\" fill=\"#d5dade\"/><rect y=\"54\" width=\"130\" height=\"14\" fill=\"#b9c2ca\"/><rect x=\"1\" y=\"1\" width=\"128\" height=\"66\" fill=\"none\" stroke=\"#9aa5ad\" stroke-width=\"1.5\"/><g fill=\"#8995a3\" stroke=\"#eef1f3\" stroke-width=\".6\"><path d=\"M18 28L5 21L9 30Z\"/><path d=\"M18 28L8 13L11 26Z\"/><path d=\"M18 28L14 9H22Z\"/><path d=\"M18 28L28 13L25 26Z\"/><path d=\"M18 28L31 21L27 30Z\"/><path d=\"M8 30H28L26 34H10Z\"/></g><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\" font-size=\"12\" fill=\"#4b5665\" text-anchor=\"middle\"><text x=\"80\" y=\"18\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">VENTANAS ANTI-RUIDO</text><text x=\"80\" y=\"33\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Y CONTROL DE</text><text x=\"80\" y=\"48\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">TEMPERATURA</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.42,
+"a1": 4.18,
+"y0": 4.71,
+"y1": 5.37,
+"p": 8.08,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 66\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#cfdfe6\"/><stop offset=\".55\" stop-color=\"#a5c8dc\"/><stop offset=\"1\" stop-color=\"#2f78b3\"/></linearGradient></defs><rect width=\"276\" height=\"66\" fill=\"url(#b)\"/><path d=\"M0 47Q70 38 140 46T276 42V66H0Z\" fill=\"#2f78b3\"/><g fill=\"#6d8fb0\" stroke=\"#1f3e63\" stroke-width=\"1\"><path d=\"M34 35L8 24L15 38Z\"/><path d=\"M34 35L15 12L19 31Z\"/><path d=\"M34 35L27 7H41Z\"/><path d=\"M34 35L53 12L49 31Z\"/><path d=\"M34 35L60 24L53 38Z\"/><path d=\"M13 38H55L51 44H17Z\"/></g><text x=\"72\" y=\"20\" font-family=\"Arial\" font-weight=\"700\" font-size=\"19\" fill=\"#1f3e63\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">VIDRIOS PLANOS</text><text x=\"72\" y=\"40\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"18\" fill=\"#1f3e63\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">QUIÑONES S.A.S</text><text x=\"60\" y=\"60\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#ffffff\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">VIDRIOS Y ESPEJOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.04,
+"a1": 3.34,
+"y0": 0.87,
+"y1": 2.29,
+"p": 0.19,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 142\"><g fill=\"none\" stroke=\"#26351f\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5L7 31L23 29\"/><path d=\"M15 41L14 66M9 41L21 40M8 67L21 66\"/><path d=\"M6 77L24 75L7 101L25 99\"/><path d=\"M5 137L15 109L25 136M9 127L22 126\"/></g></svg>"
+}
+]
+}

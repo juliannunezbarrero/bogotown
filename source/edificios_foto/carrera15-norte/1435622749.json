@@ -1,0 +1,143 @@
+{
+"ancho": 32.1,
+"fondo": 27.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-323.6,
+-2956.57
+],
+"derecha": [
+-0.40915,
+-0.91247
+],
+"fondo": [
+-0.91247,
+0.40915
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.7,
+"a1": 4.7,
+"y0": 2.65,
+"y1": 3.38,
+"p": 3.03,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 73'><rect width='200' height='73' fill='#14254f'/><rect x='14' y='14' width='172' height='45' fill='#1d57b5'/><rect x='22' y='20' width='34' height='33' rx='4' fill='#ffffff'/><path d='M29 28h20v14H29zM35 46h8' fill='none' stroke='#1d57b5' stroke-width='4'/><text x='64' y='47' font-family='Arial' font-weight='bold' font-size='32' fill='#ffffff' textLength='114' lengthAdjust='spacingAndGlyphs'>i-store</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 7.7,
+"y0": 2.65,
+"y1": 3.38,
+"p": 3.03,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 73'><rect width='280' height='73' fill='#f7c325'/><circle cx='33' cy='37' r='20' fill='#1c1c1c'/><path d='M43 28H30q-6 0-6 5t6 5h7q6 0 6 5t-6 5H23' fill='none' stroke='#f7c325' stroke-width='5'/><text x='57' y='48' font-family='Arial' font-weight='bold' font-style='italic' font-size='37' fill='#1c1c1c' textLength='100' lengthAdjust='spacingAndGlyphs'>efecty</text><path d='M168 16V57' stroke='#1c1c1c' stroke-width='1.5'/><text x='177' y='33' font-family='Arial' font-weight='bold' font-size='15' fill='#1c1c1c' textLength='78' lengthAdjust='spacingAndGlyphs'>Universo de</text><text x='177' y='51' font-family='Arial' font-weight='bold' font-size='15' fill='#1c1c1c' textLength='94' lengthAdjust='spacingAndGlyphs'>Transacciones</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 7.5,
+"y0": 4.92,
+"y1": 5.32,
+"p": 3.1,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 40'><rect width='250' height='40' fill='#111214'/><text x='62' y='28' font-family='Verdana' font-weight='bold' font-size='26' fill='#ffffff' textLength='126' lengthAdjust='spacingAndGlyphs'>i-support</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.9,
+"y0": 2.62,
+"y1": 3.4,
+"p": 3.03,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 78'><rect width='270' height='78' fill='#141416'/><rect y='39' width='270' height='39' fill='#2a1013'/><text x='8' y='31' font-family='Georgia' font-weight='bold' font-size='29' fill='#ffffff' textLength='254' lengthAdjust='spacingAndGlyphs'>DIVISAS UNICENTRO</text><path d='M6 38.5H264' stroke='#d8d8d8' stroke-width='1.5'/><text x='10' y='68' font-family='Georgia' font-weight='bold' font-style='italic' font-size='25' fill='#e03a30' textLength='70' lengthAdjust='spacingAndGlyphs'>Todo</text><text x='90' y='71' font-family='Georgia' font-weight='bold' font-style='italic' font-size='36' fill='#e8352c' stroke='#ffffff' stroke-width='.6' textLength='170' lengthAdjust='spacingAndGlyphs'>CAMBIOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 12.76,
+"y0": 2.65,
+"y1": 3.38,
+"p": 3.03,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 73'><rect width='176' height='73' fill='#f0ece8'/><rect x='8' y='15' width='46' height='43' rx='6' fill='#cc2830'/><text x='13' y='44' font-family='Arial' font-weight='bold' font-size='31' fill='#ffffff' textLength='36' lengthAdjust='spacingAndGlyphs'>gp</text><text x='61' y='35' font-family='Arial' font-weight='bold' font-size='26' fill='#cc2830' textLength='107' lengthAdjust='spacingAndGlyphs'>PLOTTER</text><text x='61' y='58' font-family='Arial' font-weight='bold' font-size='22' fill='#cc2830' textLength='107' lengthAdjust='spacingAndGlyphs'>IMPRESIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.65,
+"a1": 24.1,
+"y0": 2.65,
+"y1": 3.38,
+"p": 3.03,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 245 73'><rect width='245' height='73' fill='#b81f2a'/><text x='8' y='27' font-family='Arial' font-weight='bold' font-size='25' fill='#ffffff' textLength='229' lengthAdjust='spacingAndGlyphs'>LLAVES CERRAJERÍA</text><circle cx='23' cy='44' r='8' fill='none' stroke='#f3dc62' stroke-width='4'/><path d='M31 44H76M64 44v8M72 44v8' fill='none' stroke='#f3dc62' stroke-width='4'/><rect x='124' y='33' width='112' height='20' fill='#e9e5ea'/><text x='131' y='50' font-family='Arial' font-weight='bold' font-size='19' fill='#2a3c8c' textLength='98' lengthAdjust='spacingAndGlyphs'>24 HORAS</text><text x='75' y='68' font-family='Arial' font-weight='bold' font-size='12' fill='#ffffff' textLength='161' lengthAdjust='spacingAndGlyphs'>SERVICIO A DOMICILIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.15,
+"a1": 25.66,
+"y0": 2.62,
+"y1": 3.4,
+"p": 3.03,
+"reemplaza": [
+14,
+15
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 151 78'><rect width='151' height='78' fill='#d8c65a'/><rect width='151' height='27' fill='#2b2a22'/><text x='5' y='20' font-family='Arial Narrow, Arial' font-weight='bold' font-size='18' fill='#f0dc70' textLength='141' lengthAdjust='spacingAndGlyphs'>ALARMAS Y CERRADURAS</text><rect y='27' width='151' height='31' fill='#b3252a'/><text x='6' y='51' font-family='Impact' font-size='25' fill='#f6df68' textLength='139' lengthAdjust='spacingAndGlyphs'>ELECTRO LINE</text><text x='6' y='72' font-family='Arial' font-weight='bold' font-size='12' fill='#24221a' textLength='139' lengthAdjust='spacingAndGlyphs'>SERVICIO A DOMICILIO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.7,
+"a1": 24.5,
+"y0": 3.55,
+"y1": 3.9,
+"p": 3.1,
+"reemplaza": [
+16
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 35'><rect width='180' height='35' fill='#e6ebe6'/><rect x='1' y='1' width='178' height='33' fill='none' stroke='#2c4a44' stroke-width='1.5'/><text x='12' y='27' font-family='Georgia' font-size='27' fill='#2c4a44' textLength='156' lengthAdjust='spacingAndGlyphs'>ELEGANZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.7,
+"a1": 29.0,
+"y0": 2.65,
+"y1": 3.38,
+"p": 3.03,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 73'><rect width='230' height='73' fill='#1b2c66'/><rect x='3' y='3' width='224' height='67' fill='none' stroke='#8e9ac4' stroke-width='1'/><text x='30' y='36' font-family='Georgia' font-weight='bold' font-size='34' fill='#ffffff' textLength='170' lengthAdjust='spacingAndGlyphs'>Valentinos</text><path d='M30 47H62M168 47H200' stroke='#ffffff' stroke-width='1.2'/><text x='70' y='51' font-family='Georgia' font-size='12' fill='#ffffff' textLength='90' lengthAdjust='spacing'>SMOKING</text><text x='45' y='64' font-family='Arial' font-weight='bold' font-size='10' fill='#ffffff' textLength='140' lengthAdjust='spacingAndGlyphs'>VENTA Y ALQUILER</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 4.0,
+"a1": 7.0,
+"y0": 2.7,
+"y1": 3.35,
+"p": 2.17,
+"reemplaza": [
+18
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 65'><rect width='300' height='65' fill='#f7c325'/><circle cx='78' cy='33' r='20' fill='#1c1c1c'/><path d='M88 24H75q-6 0-6 5t6 5h7q6 0 6 5t-6 5H68' fill='none' stroke='#f7c325' stroke-width='5'/><text x='106' y='45' font-family='Arial' font-weight='bold' font-style='italic' font-size='41' fill='#1c1c1c' textLength='126' lengthAdjust='spacingAndGlyphs'>efecty</text></svg>"
+}
+]
+}

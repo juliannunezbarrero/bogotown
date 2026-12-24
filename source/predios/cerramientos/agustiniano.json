@@ -1,0 +1,20 @@
+{
+"predio":"Colegio Agustiniano Ciudad Salitre (Calle 23C # 69B-01)",
+"fuente":"Lote 006319004001 de Catastro. Calle 23C, Transversal 69 y Diagonal 23A: fotos de calle de jun-2023 y mar-2025.",
+"dentro":[-4900, 5270],
+"tramos":[
+ {"tipo": "reja-zocalo", "alto": 2.6, "color": "#1f2f57", "zocalo": "#c07a58", "altoZocalo": 0.85, "columnas": {"cada": 2.5, "color": "#c07a58", "ancho": 0.5, "material": "solid"}, "retiro": 0.35, "puntos": [[-5034.5, 5168.8], [-5001.9, 5148], [-4908.1, 5201.5], [-4907.1, 5209.8]], "nombre": "norte y Calle 23C hasta el vestíbulo"},
+ {"tipo": "reja-zocalo", "alto": 2.6, "color": "#1f2f57", "zocalo": "#c07a58", "altoZocalo": 0.85, "columnas": {"cada": 2.5, "color": "#c07a58", "ancho": 0.5, "material": "solid"}, "retiro": 0.35, "puntos": [[-4881.2, 5225.7], [-4879.4, 5217.9], [-4864.7, 5226.3], [-4783.7, 5272.5], [-4781.5, 5274.4], [-4780.1, 5276.9], [-4779.5, 5279.7], [-4780, 5282.6], [-4781.3, 5285.1], [-4783.4, 5287.1], [-4836.6, 5321]], "nombre": "Calle 23C, esquina y Transversal 69"},
+ {"tipo": "reja-zocalo", "alto": 2.6, "color": "#1f2f57", "zocalo": "#c07a58", "altoZocalo": 0.85, "columnas": {"cada": 2.5, "color": "#c07a58", "ancho": 0.5, "material": "solid"}, "retiro": 0.35, "puntos": [[-4836.6, 5321], [-4853.4, 5331.7]], "nombre": "rampa de carros"},
+ {"tipo": "lamina-obra", "alto": 2.5, "color": "#2347a0", "colorPoste": "#1f2f57", "zocalo": "#c07a58", "altoZocalo": 0.7, "columnas": {"cada": 2.4, "color": "#c07a58", "ancho": 0.5, "material": "solid"}, "retiro": 0.35, "puntos": [[-4853.4, 5331.7], [-4888.3, 5353.9], [-4906.9, 5365.7]], "nombre": "cancha sobre la Transversal 69"},
+ {"tipo": "reja-zocalo", "alto": 2.8, "color": "#1f2f57", "zocalo": "#c07a58", "altoZocalo": 0.6, "columnas": {"cada": 5, "color": "#c07a58", "ancho": 0.55, "material": "solid"}, "retiro": 1.85, "puntos": [[-4908, 5365.9], [-5034.5, 5168.8]], "nombre": "Diagonal 23A y prado"},
+ {"tipo": "malla-eslabonada", "alto": 6, "color": "#4d6b5c", "altoZocalo": 0, "retiro": 1.6, "puntos": [[-4906.6, 5364.3], [-4861.0, 5335.3]], "nombre": "malla alta detrás del arco"}
+],
+"porterias":[
+ {"x": -4986.6, "z": 5156.7, "ancho": 4.2, "tipo": "porton", "hojas": "batientes", "color": "#1f2f57", "abierta": false, "colorPilar": "#c07a58", "nombre": "puerta norte"},
+ {"x": -4857.9, "z": 5230.2, "ancho": 4.6, "tipo": "porton", "hojas": "batientes", "color": "#1f2f57", "abierta": false, "colorPilar": "#c07a58", "nombre": "residencia"},
+ {"x": -4846.5, "z": 5327.3, "ancho": 8, "tipo": "porton", "color": "#1f2f57", "abierta": true, "colorPilar": "#c07a58", "nombre": "rampa de carros"},
+ {"x": -4858.5, "z": 5335, "ancho": 4.4, "tipo": "porton", "hojas": "batientes", "relleno": "lamina", "color": "#223044", "abierta": false, "colorPilar": "#c07a58", "nombre": "servicio"},
+ {"x": -4822, "z": 5311.7, "ancho": 2.4, "tipo": "porton", "hojas": "batientes", "color": "#1f2f57", "abierta": true, "colorPilar": "#c07a58", "nombre": "peatonal"}
+]
+}

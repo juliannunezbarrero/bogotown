@@ -1,0 +1,34 @@
+{
+"ancho": 5.8,
+"fondo": 24.8,
+"pisos": 1,
+"marco": {
+"origen": [
+79.0,
+-673.0
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 4.05,
+"y0": 3.17,
+"y1": 4.03,
+"p": -0.14,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 86\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"86\" fill=\"#2c78c4\"/><rect x=\"0\" y=\"0\" width=\"380\" height=\"22\" fill=\"#b9c2ca\"/><rect x=\"0\" y=\"21\" width=\"380\" height=\"2\" fill=\"#dfe6ec\"/><text x=\"328\" y=\"17\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" font-style=\"italic\" fill=\"#2a4f86\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">mueve</text><path d=\"M318 86L352 58H372L338 86Z\" fill=\"#f0cf3a\"/><path d=\"M350 86L380 61V77L369 86Z\" fill=\"#f0cf3a\"/><path d=\"M362 40L380 25V40L374 45Z\" fill=\"#f0cf3a\"/><rect x=\"8\" y=\"30\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"12\" y=\"34\" width=\"40\" height=\"40\" rx=\"5\" fill=\"#2c78c4\"/><path fill-rule=\"evenodd\" d=\"M22 39H35C43 39 47 43 47 50C47 57 43 61 35 61H29V70H22ZM29 45V55H34C38 55 40 53 40 50C40 47 38 45 34 45Z\" fill=\"#ffffff\"/><text x=\"226\" y=\"63\" font-family=\"Arial\" font-size=\"27\" fill=\"#ffffff\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">CITY PARKING</text></svg>"
+}
+]
+}

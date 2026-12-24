@@ -1,0 +1,45 @@
+{
+"ancho": 9.3,
+"fondo": 42.8,
+"pisos": 1,
+"marco": {
+"origen": [
+114.81,
+-6677.85
+],
+"derecha": [
+-0.25287,
+-0.9675
+],
+"fondo": [
+-0.9675,
+0.25287
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.65,
+"a1": 3.75,
+"y0": 3.84,
+"y1": 4.34,
+"p": -0.21,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 50\"><rect width=\"310\" height=\"50\" fill=\"#201f25\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"35\"><text x=\"9\" y=\"38.5\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#77797f\">Servicio Inmediato</text><text x=\"8\" y=\"37\" textLength=\"294\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6e8ea\">Servicio Inmediato</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 9.15,
+"y0": 5.4,
+"y1": 5.88,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 48\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\"><text x=\"6\" y=\"37.5\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#75787c\">Casa Toro</text><text x=\"4\" y=\"36\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d9dcde\">Casa Toro</text></g></svg>"
+}
+]
+}

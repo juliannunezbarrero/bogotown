@@ -1,0 +1,29 @@
+{
+ "predio": "Fundación Universitaria Compensar, campus Avenida 68",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 68, Calle 68B y costado norte: fotos de calle de mar-2025.",
+ "dentro": [
+  -3408.6,
+  1896.2
+ ],
+ "tramos": [
+  {
+   "tipo": "muro-concreto",
+   "puntos": [
+    [
+     -3443.8,
+     1850.1
+    ],
+    [
+     -3346.7,
+     1853.9
+    ]
+   ],
+   "nombre": "costado norte",
+   "retiro": 0.5,
+   "color": "#cfcabd",
+   "alto": 2.4,
+   "ligero": true
+  }
+ ],
+ "porterias": []
+}

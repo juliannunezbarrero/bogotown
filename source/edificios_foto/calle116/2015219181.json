@@ -1,0 +1,87 @@
+{
+"ancho": 43.9,
+"fondo": 19.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-385.98,
+-2298.55
+],
+"derecha": [
+-0.95266,
+0.30404
+],
+"fondo": [
+0.30404,
+0.95266
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 21.2,
+"y0": 7.15,
+"y1": 7.95,
+"p": 1.96,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 80'><rect width='820' height='80' fill='#2c2d32'/><g font-family='Arial Black, Arial' font-weight='900' font-size='60' fill='#f4f4f1'><text x='14' y='62' textLength='458' lengthAdjust='spacingAndGlyphs'>STARBUCKS</text><text x='510' y='62' textLength='296' lengthAdjust='spacingAndGlyphs'>COFFEE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.0,
+"a1": 23.0,
+"y0": 6.75,
+"y1": 7.75,
+"p": 1.96,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='49' fill='#f4f4f1'/><circle cx='50' cy='50' r='46' fill='#00704a'/><g fill='none' stroke='#fff' stroke-width='3.2' stroke-linecap='round'><path d='M37 31Q27 42 31 54Q34 62 28 72M32 30Q20 42 25 54Q28 62 22 68M63 31Q73 42 69 54Q66 62 72 72M68 30Q80 42 75 54Q72 62 78 68'/><path d='M20 74Q8 58 12 38M80 74Q92 58 88 38M25 80Q14 66 16 46M75 80Q86 66 84 46'/><path d='M38 70Q36 82 40 92M62 70Q64 82 60 92M45 72V94M55 72V94M31 76Q30 82 33 88M69 76Q70 82 67 88'/></g><path d='M38 30Q50 24 62 30V43Q60 54 50 58Q40 54 38 43Z' fill='#fff'/><path d='M43 55H57L64 68Q50 76 36 68Z' fill='#fff'/><path d='M34 27L31 15L40 20L50 11L60 20L69 15L66 27Q50 20 34 27Z' fill='#fff'/><path d='M50 13L51.8 17.5L56.5 17.8L52.9 20.8L54 25.3L50 22.8L46 25.3L47.1 20.8L43.5 17.8L48.2 17.5Z' fill='#00704a'/><g fill='none' stroke='#00704a' stroke-width='1.6' stroke-linecap='round'><path d='M41 37Q44 35 47 37M53 37Q56 35 59 37M42 40H46M54 40H58M50 39V46L48 47M46 51Q50 53.500 54 51M42 64Q50 69 58 64'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.5,
+"a1": 19.65,
+"y0": 5.1,
+"y1": 6.25,
+"p": 1.96,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 115'><g transform='scale(1.15)'><circle cx='50' cy='50' r='48' fill='#3b403f' stroke='#c9cdca' stroke-width='3'/><g fill='none' stroke='#c9cdca' stroke-width='3.2' stroke-linecap='round'><path d='M37 31Q27 42 31 54Q34 62 28 72M32 30Q20 42 25 54Q28 62 22 68M63 31Q73 42 69 54Q66 62 72 72M68 30Q80 42 75 54Q72 62 78 68'/><path d='M20 74Q8 58 12 38M80 74Q92 58 88 38M25 80Q14 66 16 46M75 80Q86 66 84 46M38 70Q36 82 40 92M62 70Q64 82 60 92M45 72V94M55 72V94'/></g><path d='M38 30Q50 24 62 30V43Q60 54 50 58Q40 54 38 43ZM43 55H57L64 68Q50 76 36 68ZM34 27L31 15L40 20L50 11L60 20L69 15L66 27Q50 20 34 27Z' fill='#c9cdca'/><path d='M42 39H46M54 39H58M50 39V46M46 51Q50 53 54 51' fill='none' stroke='#3b403f' stroke-width='1.6'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.4,
+"a1": 22.55,
+"y0": 5.1,
+"y1": 6.25,
+"p": 1.96,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 115'><g transform='scale(1.15)'><circle cx='50' cy='50' r='48' fill='#3b403f' stroke='#c9cdca' stroke-width='3'/><g fill='none' stroke='#c9cdca' stroke-width='3.2' stroke-linecap='round'><path d='M37 31Q27 42 31 54Q34 62 28 72M32 30Q20 42 25 54Q28 62 22 68M63 31Q73 42 69 54Q66 62 72 72M68 30Q80 42 75 54Q72 62 78 68'/><path d='M20 74Q8 58 12 38M80 74Q92 58 88 38M25 80Q14 66 16 46M75 80Q86 66 84 46M38 70Q36 82 40 92M62 70Q64 82 60 92M45 72V94M55 72V94'/></g><path d='M38 30Q50 24 62 30V43Q60 54 50 58Q40 54 38 43ZM43 55H57L64 68Q50 76 36 68ZM34 27L31 15L40 20L50 11L60 20L69 15L66 27Q50 20 34 27Z' fill='#c9cdca'/><path d='M42 39H46M54 39H58M50 39V46M46 51Q50 53 54 51' fill='none' stroke='#3b403f' stroke-width='1.6'/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.4,
+"a1": 31.7,
+"y0": 5.75,
+"y1": 7.25,
+"p": 7.45,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 530 150'><g stroke='#a82a3a' stroke-width='7'><path d='M58 36L84 10M58 54L102 10M58 72L116 14M62 86L116 32M80 86L116 50M98 86L116 68'/><path d='M4 72L18 58M4 90L36 58M4 108L54 58M10 120L56 74M28 120L56 92M46 120L56 110'/></g><path d='M56 58H78V84H116V120H56Z' fill='#cf4358'/><text x='126' y='112' font-family='Brush Script MT, cursive' font-style='italic' font-weight='bold' font-size='132' fill='#c22f42' stroke='#c22f42' stroke-width='4' textLength='372' lengthAdjust='spacingAndGlyphs'>Archies</text><path d='M494 108Q510 98 524 106Q518 122 498 118Z' fill='#c22f42'/><path d='M398 32Q404 16 424 18Q420 36 398 32Z' fill='#4f9a45'/></svg>"
+},
+{
+"cara": "izq",
+"a0": 14.7,
+"a1": 18.9,
+"y0": 4.0,
+"y1": 5.7,
+"p": 3.96,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 170'><g transform='translate(4 26) scale(.777)'><g stroke='#a82a3a' stroke-width='7'><path d='M58 36L84 10M58 54L102 10M58 72L116 14M62 86L116 32M80 86L116 50M98 86L116 68'/><path d='M4 72L18 58M4 90L36 58M4 108L54 58M10 120L56 74M28 120L56 92M46 120L56 110'/></g><path d='M56 58H78V84H116V120H56Z' fill='#cf4358'/><text x='126' y='112' font-family='Brush Script MT, cursive' font-style='italic' font-weight='bold' font-size='132' fill='#c22f42' stroke='#c22f42' stroke-width='4' textLength='372' lengthAdjust='spacingAndGlyphs'>Archies</text><path d='M494 108Q510 98 524 106Q518 122 498 118Z' fill='#c22f42'/><path d='M398 32Q404 16 424 18Q420 36 398 32Z' fill='#4f9a45'/></g></svg>"
+}
+]
+}

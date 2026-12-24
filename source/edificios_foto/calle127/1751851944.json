@@ -1,0 +1,75 @@
+{
+"ancho": 12.9,
+"fondo": 15.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-3827.8,
+-2162.7
+],
+"derecha": [
+-0.8975,
+0.44101
+],
+"fondo": [
+0.44101,
+0.8975
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 3.4,
+"a1": 14.4,
+"y0": 18.0,
+"y1": 21.9,
+"p": 4.75,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 390\"><rect width=\"1100\" height=\"390\" fill=\"#354047\"/><path d=\"M640 390L1100 120V390Z\" fill=\"#2b353b\"/><g fill=\"#f1f3f3\"><path d=\"M112 24L78 62Q70 72 80 80L92 90L96 74L90 68L112 46Z\"/><path d=\"M118 40L114 58L122 64L98 88V108L134 72Q142 62 132 53Z\"/></g><g fill=\"none\" stroke=\"#f1f3f3\" stroke-width=\"9\"><path d=\"M212 46V74Q212 86 200 86H172\"/><path d=\"M244 88V48L270 72L296 48V88\"/><path d=\"M376 48H328V86H376M328 67H372\"/><path d=\"M402 46L430 86L458 46\"/></g><path d=\"M66 142H94V274H112L80 314L48 274H66Z\" fill=\"none\" stroke=\"#f1f3f3\" stroke-width=\"6\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"66\" fill=\"#f1f3f3\"><text x=\"130\" y=\"188\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">TU PRÓXIMO</text><text x=\"150\" y=\"256\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">ELÉCTRICO</text><text x=\"240\" y=\"324\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">AQUÍ</text></g><ellipse cx=\"790\" cy=\"292\" rx=\"225\" ry=\"22\" fill=\"#1c2529\"/><path d=\"M574 246Q572 200 622 178L690 112Q720 88 800 90Q880 92 924 142L984 176Q1010 194 1004 250Q1000 280 960 284H620Q580 282 574 246Z\" fill=\"#4f93a3\"/><path d=\"M646 178L704 122Q726 106 780 108L768 180Z\" fill=\"#18262c\"/><path d=\"M796 108Q866 108 906 150L920 178L784 180Z\" fill=\"#22343b\"/><path d=\"M590 206Q700 186 990 200\" fill=\"none\" stroke=\"#9ad0da\" stroke-width=\"6\"/><path d=\"M586 218L642 210L632 228L588 234Z\" fill=\"#e9f8fa\"/><g fill=\"#12191c\"><circle cx=\"680\" cy=\"270\" r=\"37\"/><circle cx=\"920\" cy=\"266\" r=\"37\"/></g><g fill=\"#8b989d\"><circle cx=\"680\" cy=\"270\" r=\"21\"/><circle cx=\"920\" cy=\"266\" r=\"21\"/></g><text x=\"840\" y=\"362\" font-family=\"Arial\" font-weight=\"700\" font-size=\"48\" fill=\"#dde2e2\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">comagro</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.47,
+"a1": 4.53,
+"y0": 5.37,
+"y1": 6.61,
+"p": -0.14,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 406 124\"><rect width=\"406\" height=\"124\" fill=\"#1b1b1d\"/><rect x=\"5\" y=\"5\" width=\"396\" height=\"114\" fill=\"none\" stroke=\"#a8483a\" stroke-width=\"3\"/><path d=\"M24 36Q42 30 56 20Q78 12 100 24Q120 26 128 36\" fill=\"none\" stroke=\"#f4f4f2\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"22\" y=\"92\" font-family=\"Arial\" font-weight=\"700\" font-size=\"62\" fill=\"#f4f4f2\" textLength=\"362\" lengthAdjust=\"spacingAndGlyphs\">CAR AUTOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 4.5,
+"y0": 4.18,
+"y1": 5.12,
+"p": -0.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 94\"><rect width=\"400\" height=\"94\" fill=\"#1b1b1d\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"700\"><text x=\"14\" y=\"35\" font-size=\"27\" fill=\"#e08a3c\" textLength=\"372\" lengthAdjust=\"spacingAndGlyphs\">COMPRA Y VENTA DE VEHICULOS</text><text x=\"34\" y=\"73\" font-size=\"24\" fill=\"#d8d4cc\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\">NUEVOS Y USADOS - FINANCIACION</text></g><rect x=\"14\" y=\"84\" width=\"372\" height=\"3\" fill=\"#a8483a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 12.5,
+"y0": 4.33,
+"y1": 5.32,
+"p": -0.12,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 99\"><rect width=\"350\" height=\"99\" fill=\"#dedbd2\"/><circle cx=\"48\" cy=\"50\" r=\"38\" fill=\"#242424\"/><circle cx=\"48\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"#f0eee8\" stroke-width=\"2\"/><path d=\"M26 48Q38 34 50 44Q62 34 72 44Q64 56 50 54Q38 62 26 48Z\" fill=\"#f0eee8\"/><path d=\"M34 66H62\" stroke=\"#f0eee8\" stroke-width=\"4\"/><text x=\"108\" y=\"67\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"60\" fill=\"#2d2b29\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">La Cesina</text></svg>"
+}
+]
+}

@@ -1,0 +1,83 @@
+{
+"ancho": 10.9,
+"fondo": 35.3,
+"pisos": 5,
+"marco": {
+"origen": [
+55.31,
+1921.83
+],
+"derecha": [
+0.13587,
+-0.99073
+],
+"fondo": [
+-0.99073,
+-0.13587
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 8.4,
+"y0": 3.08,
+"y1": 3.76,
+"p": -0.52,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 68\"><g fill=\"#241416\"><path d=\"M36 20 C30 16 22 15 16 19 C7 25 6 38 11 49 C15 58 21 65 27 64 C31 63 33 62 37 62 C41 62 43 64 47 64 C54 64 60 55 63 47 C55 43 53 32 61 25 C56 17 46 16 41 19 C39 20 38 20 36 20 Z\"/><path d=\"M36 16 C35 8 41 2 49 1 C50 9 44 16 36 16 Z\"/><text x=\"84\" y=\"31\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">Authentic</text><text x=\"84\" y=\"61\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"31\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Service</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 6.55,
+"y0": 4.15,
+"y1": 5.4,
+"p": -0.39,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 125\"><rect width=\"175\" height=\"125\" fill=\"#d5d3cb\"/><text x=\"87.5\" y=\"47\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"19\" fill=\"#333338\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Mac Solutions</text><rect x=\"42\" y=\"57\" width=\"91\" height=\"2\" fill=\"#8b8a86\"/><g fill=\"#77777a\"><rect x=\"14\" y=\"94\" width=\"13\" height=\"9\"/><rect x=\"12\" y=\"106\" width=\"17\" height=\"3\"/><path d=\"M38 94 h14 l-4 7 h-10 z\"/><rect x=\"38\" y=\"106\" width=\"16\" height=\"3\"/></g><ellipse cx=\"150\" cy=\"101\" rx=\"13\" ry=\"6\" fill=\"none\" stroke=\"#77777a\" stroke-width=\"2.5\"/><rect x=\"143\" y=\"100\" width=\"14\" height=\"2.5\" fill=\"#77777a\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.15,
+"a1": 9.75,
+"y0": 4.15,
+"y1": 5.4,
+"p": -0.39,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 125\"><rect width=\"160\" height=\"125\" fill=\"#d5d3cb\"/><text x=\"80\" y=\"47\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"19\" fill=\"#333338\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Mac Solutions</text><rect x=\"35\" y=\"57\" width=\"90\" height=\"2\" fill=\"#8b8a86\"/><rect x=\"62\" y=\"103\" width=\"46\" height=\"3\" fill=\"#77777a\"/><ellipse cx=\"136\" cy=\"103\" rx=\"12\" ry=\"6\" fill=\"none\" stroke=\"#77777a\" stroke-width=\"2.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.95,
+"a1": 7.95,
+"y0": 2.18,
+"y1": 2.76,
+"p": 0.94,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 58\"><rect width=\"300\" height=\"58\" fill=\"#c6b965\"/><text x=\"150\" y=\"24\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"23\" fill=\"#4a3a1c\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">ARTESANIAS</text><text x=\"150\" y=\"49\" text-anchor=\"middle\" font-family=\"Verdana\" font-style=\"italic\" font-size=\"23\" fill=\"#3c2f18\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Lana Lana Cuero Cuero</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.15,
+"a1": 3.6,
+"y0": 2.16,
+"y1": 2.7,
+"p": 4.88,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 54\"><rect width=\"245\" height=\"54\" fill=\"#1c2440\"/><text x=\"122.5\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"bold\" font-style=\"italic\" font-size=\"25\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#e8dc60\">CAFE</tspan><tspan fill=\"#7fd08a\">TER</tspan><tspan fill=\"#6fc3e0\">IA</tspan></text><text x=\"122.5\" y=\"47\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#8fa3d6\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text></svg>"
+}
+]
+}

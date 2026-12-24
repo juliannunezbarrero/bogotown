@@ -1,0 +1,115 @@
+{
+"ancho": 16.4,
+"fondo": 11.4,
+"pisos": 4,
+"marco": {
+"origen": [
+-138.9,
+-7573.1
+],
+"derecha": [
+0.38649,
+0.9223
+],
+"fondo": [
+0.9223,
+-0.38649
+]
+},
+"logos": [
+{
+"y0": 2.88,
+"y1": 3.7,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 82\"><rect width=\"680\" height=\"82\" fill=\"#1e2f5c\"/><rect y=\"77\" width=\"680\" height=\"5\" fill=\"#16234a\"/><text x=\"12\" y=\"61\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#f0a22c\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Oil</text><text x=\"104\" y=\"61\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#ffffff\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">Filter's</text><text x=\"290\" y=\"56\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"20\" fill=\"#e8ecf4\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Hacemos feliz a tu carro</text><text x=\"488\" y=\"51\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">M<tspan fill=\"#e4252c\">o</tspan>bil</text><path d=\"M612 58L608 50L596 44C592 25 606 12 624 12C642 12 656 25 652 44L640 50L636 58Z\" fill=\"#fbce07\" stroke=\"#dd1d21\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M620 52L604 27M622 52L614 19M624 52V16M626 52L634 19M628 52L644 27\" stroke=\"#dd1d21\" stroke-width=\"2\" fill=\"none\"/><text x=\"624\" y=\"74\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#f2c230\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>",
+"perfil": [
+[
+0.0772,
+-0.1357
+],
+[
+2.6068,
+-0.0878
+],
+[
+2.8879,
+0.0194
+],
+[
+4.5743,
+0.0104
+],
+[
+4.8553,
+0.1166
+],
+[
+6.5417,
+0.1697
+],
+[
+6.8228,
+0.3761
+]
+]
+},
+{
+"y0": 2.8,
+"y1": 3.75,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 95\"><rect width=\"445\" height=\"95\" fill=\"#d8a838\"/><rect y=\"91\" width=\"445\" height=\"4\" fill=\"#a87722\"/><text x=\"14\" y=\"54\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#8c2a22\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">FOMIGA</text><text x=\"42\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#8c2a22\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">DEL NORTE</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#5a2a1c\"><text x=\"339\" y=\"22\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">Fumigación •</text><text x=\"331\" y=\"43\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Señalización •</text><text x=\"283\" y=\"64\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">Lavado de Tanques •</text><text x=\"237\" y=\"85\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">Manipulación de Alimentos •</text></g></svg>",
+"perfil": [
+[
+8.0678,
+0.445
+],
+[
+8.313,
+0.3051
+],
+[
+10.0298,
+0.3051
+],
+[
+10.275,
+0.4272
+],
+[
+12.237,
+0.4405
+],
+[
+12.4822,
+0.549
+]
+]
+},
+{
+"cara": "der",
+"a0": 0.95,
+"a1": 3.3,
+"y0": 3.3,
+"y1": 4.2,
+"p": 15.83,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 235 90\"><rect width=\"235\" height=\"90\" fill=\"#78b4da\"/><rect x=\"1.5\" y=\"1.5\" width=\"232\" height=\"87\" fill=\"none\" stroke=\"#d5e6f0\" stroke-width=\"3\"/><text x=\"35\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"38\" fill=\"#2b5da6\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">ANDREA</text><text x=\"17\" y=\"72\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#244c8c\" textLength=\"201\" lengthAdjust=\"spacingAndGlyphs\">CIGARRERIA • CAFE</text></svg>"
+}
+]
+}

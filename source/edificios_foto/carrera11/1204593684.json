@@ -1,0 +1,70 @@
+{
+"ancho": 17.2,
+"fondo": 27.1,
+"pisos": 8,
+"marco": {
+"origen": [
+635.5,
+663.77
+],
+"derecha": [
+-0.02325,
+0.99973
+],
+"fondo": [
+0.99973,
+0.02325
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 9.42,
+"y0": 3.54,
+"y1": 4.14,
+"p": 1.38,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 482 60\"><rect width=\"482\" height=\"60\" fill=\"#17459c\"/><rect y=\"56\" width=\"482\" height=\"4\" fill=\"#10357d\"/><rect x=\"107\" y=\"6\" width=\"48\" height=\"48\" rx=\"5\" fill=\"#ffffff\"/><g transform=\"translate(131 30)\" fill=\"#17459c\"><g id=\"a\"><path d=\"M0 -5L6 -13L0 -21L-6 -13Z\"/><path d=\"M0 5L6 13L0 21L-6 13Z\"/><path d=\"M-5 0L-13 6L-21 0L-13 -6Z\"/><path d=\"M5 0L13 6L21 0L13 -6Z\"/></g><g transform=\"rotate(45)\"><path d=\"M0 -5L6 -13L0 -21L-6 -13Z\"/><path d=\"M0 5L6 13L0 21L-6 13Z\"/><path d=\"M-5 0L-13 6L-21 0L-13 -6Z\"/><path d=\"M5 0L13 6L21 0L13 -6Z\"/></g><circle r=\"3\"/></g><text x=\"165\" y=\"47\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#ffffff\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">AUROS</text><circle cx=\"372\" cy=\"17\" r=\"5.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\"/><text x=\"372\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"8\" fill=\"#ffffff\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 12.2,
+"y0": 3.6,
+"y1": 4.05,
+"p": 2.7,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 45\"><rect width=\"230\" height=\"45\" fill=\"#4a2e20\"/><text x=\"5\" y=\"31\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"30\" fill=\"#f4ead8\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">trece grados</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.4,
+"a1": 15.6,
+"y0": 3.68,
+"y1": 4.06,
+"p": 5.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 38\"><rect width=\"220\" height=\"38\" fill=\"#2a1d17\"/><text x=\"8\" y=\"28\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#ffe9bd\" textLength=\"204\" lengthAdjust=\"spacingAndGlyphs\">vino de casa</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.75,
+"a1": 16.55,
+"y0": 4.42,
+"y1": 5.13,
+"p": 2.28,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 71\"><text x=\"42\" y=\"24\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"30\" fill=\"#2a211d\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"4\" y=\"67\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"49\" fill=\"#1f1a18\" textLength=\"172\" lengthAdjust=\"spacing\">86-32</text></svg>"
+}
+]
+}

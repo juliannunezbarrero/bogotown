@@ -1,0 +1,80 @@
+{
+"ancho": 30.1,
+"fondo": 30.5,
+"pisos": 7,
+"marco": {
+"origen": [
+293.88,
+-309.2
+],
+"derecha": [
+-0.99999,
+-0.00357
+],
+"fondo": [
+-0.00357,
+0.99999
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.7,
+"a1": 17.9,
+"y0": 1.55,
+"y1": 2.5,
+"p": 0.8,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 95\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" text-anchor=\"middle\"><g fill=\"#b5b2a0\" opacity=\"0.5\"><text x=\"111\" y=\"32\" font-size=\"30\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">VANGUARDIA 94</text><text x=\"111\" y=\"82\" font-size=\"30\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">13-49</text></g><g fill=\"#2b2622\"><text x=\"110\" y=\"31\" font-size=\"30\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">VANGUARDIA 94</text><text x=\"110\" y=\"81\" font-size=\"30\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">13-49</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 8.55,
+"y0": 2.6,
+"y1": 2.88,
+"p": 1.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 28\"><rect width=\"285\" height=\"28\" fill=\"#d9a23a\"/><rect x=\"0.75\" y=\"0.75\" width=\"283.5\" height=\"26.5\" fill=\"none\" stroke=\"#8a6420\" stroke-width=\"1.5\"/><circle cx=\"15\" cy=\"14\" r=\"9\" fill=\"#d8d4c8\" stroke=\"#3a3a3a\" stroke-width=\"2\"/><text x=\"15\" y=\"18.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1a1a1a\">P</text><text x=\"32\" y=\"22\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#1a1a1a\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.65,
+"a1": 24.5,
+"y0": 2.6,
+"y1": 2.88,
+"p": 1.54,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 28\"><rect width=\"285\" height=\"28\" fill=\"#d9a23a\"/><rect x=\"0.75\" y=\"0.75\" width=\"283.5\" height=\"26.5\" fill=\"none\" stroke=\"#8a6420\" stroke-width=\"1.5\"/><circle cx=\"14\" cy=\"14\" r=\"9\" fill=\"#d8d4c8\" stroke=\"#3a3a3a\" stroke-width=\"2\"/><text x=\"14\" y=\"18.5\" font-family=\"Arial\" font-weight=\"700\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1a1a1a\">P</text><text x=\"29\" y=\"22\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#1a1a1a\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO 1</text><g fill=\"#d8d4c8\" stroke=\"#3a3a3a\" stroke-width=\"2\"><circle cx=\"242\" cy=\"14\" r=\"9\"/><circle cx=\"267\" cy=\"14\" r=\"9\"/></g><path d=\"M237 16h10M262 16h10\" stroke=\"#3a3a3a\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 13.4,
+"a1": 17.4,
+"y0": 2.2,
+"y1": 2.65,
+"p": 0.17,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 45\"><rect width=\"400\" height=\"45\" fill=\"#c9bfae\"/><rect x=\"1\" y=\"1\" width=\"398\" height=\"43\" fill=\"none\" stroke=\"#9a8f7c\" stroke-width=\"2\"/><g fill=\"#e4ded0\" stroke=\"#55504a\" stroke-width=\"2.5\"><circle cx=\"24\" cy=\"22.5\" r=\"14\"/><circle cx=\"60\" cy=\"22.5\" r=\"14\"/><circle cx=\"344\" cy=\"22.5\" r=\"14\"/><circle cx=\"378\" cy=\"22.5\" r=\"14\"/></g><path d=\"M16 25h16M336 25h16M370 25h16\" stroke=\"#55504a\" stroke-width=\"4\"/><text x=\"60\" y=\"29\" font-family=\"Arial\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" fill=\"#222222\">P</text><text x=\"82\" y=\"34\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"33\" fill=\"#222222\" textLength=\"240\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.1,
+"a1": 9.4,
+"y0": 3.45,
+"y1": 3.85,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 40\"><path d=\"M3 2H10L15 27L20 2H27L18.5 38H11.5Z\" fill=\"#2b2622\"/></svg>"
+}
+]
+}

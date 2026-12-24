@@ -1,0 +1,41 @@
+{
+"ancho": 8.2,
+"fondo": 17.2,
+"pisos": 4,
+"marco": {
+"origen": [
+-934.72,
+6066.76
+],
+"derecha": [
+-0.86716,
+-0.49803
+],
+"fondo": [
+-0.49803,
+0.86716
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.45,
+"a1": 6.9,
+"y0": 0.15,
+"y1": 2.8,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 265\"><rect width=\"345\" height=\"265\" fill=\"#25242a\"/><path d=\"M0 205Q80 185 170 208T345 198V265H0Z\" fill=\"#3b3940\"/><path d=\"M235 60Q250 15 295 25Q340 30 338 85Q345 140 320 190Q285 215 255 180Q280 130 235 60Z\" fill=\"#8a5a9c\" stroke=\"#151418\" stroke-width=\"5\"/><path d=\"M262 55Q290 30 318 62Q328 100 305 122Q275 110 262 55Z\" fill=\"#86ad62\" stroke=\"#151418\" stroke-width=\"4\"/><path d=\"M280 135Q310 125 322 150Q312 185 282 178Z\" fill=\"#d98bb0\"/><g stroke=\"#c76f9b\" stroke-width=\"15\" stroke-linejoin=\"round\" fill=\"#c76f9b\"><path id=\"a\" d=\"M18 60Q65 20 98 58Q112 105 65 132L70 215L32 222Z\"/><path d=\"M108 88L140 80L146 212L112 216Z\"/><path d=\"M154 78L184 72L190 205L158 210Z\"/><path d=\"M200 65L230 58L232 105L262 72L280 98L246 132L288 188L258 208L230 165L228 212L200 212Z\"/></g><g fill=\"#e9e6e6\" stroke=\"#19181c\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M18 60Q65 20 98 58Q112 105 65 132L70 215L32 222Z\"/><path d=\"M108 88L140 80L146 212L112 216Z\"/><path d=\"M154 78L184 72L190 205L158 210Z\"/><path d=\"M200 65L230 58L232 105L262 72L280 98L246 132L288 188L258 208L230 165L228 212L200 212Z\"/><circle cx=\"122\" cy=\"58\" r=\"16\"/></g><path d=\"M48 72Q72 58 76 78Q74 98 54 104Z\" fill=\"#25242a\"/><path d=\"M42 170L58 165M118 160L136 156M164 150L180 146M208 145L222 142\" stroke=\"#c76f9b\" stroke-width=\"8\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 2,
+"a1": 6,
+"y0": 9.3,
+"y1": 11.1,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\"><g fill=\"#a9a8b4\" stroke=\"#45434f\" stroke-width=\"9\" stroke-linejoin=\"round\"><path d=\"M15 45L95 20L85 60L60 68L72 155L32 165Z\"/><path d=\"M100 35L145 18L190 145L150 155L138 118L122 122L118 162L82 160Z\"/><path d=\"M185 25L225 18L240 75L270 20L310 28L268 158L228 160Z\"/><path d=\"M310 40Q360 5 388 45L355 65Q338 50 335 70Q392 85 380 135Q345 180 295 145L320 118Q345 135 346 115Q290 95 310 40Z\"/></g><path d=\"M125 70L135 95L122 98Z\" fill=\"#45434f\"/><path d=\"M35 130L62 122M155 125L178 118M235 125L262 118M325 145L365 132\" stroke=\"#6d6385\" stroke-width=\"10\"/></svg>"
+}
+]
+}

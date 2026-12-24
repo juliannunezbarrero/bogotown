@@ -1,0 +1,45 @@
+{
+"ancho": 9.2,
+"fondo": 19.1,
+"pisos": 2,
+"marco": {
+"origen": [
+-1479.2,
+-1146.6
+],
+"derecha": [
+-0.3032,
+-0.95293
+],
+"fondo": [
+-0.95293,
+0.3032
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 4.48,
+"y0": 2.31,
+"y1": 2.44,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 13\"><rect width=\"28\" height=\"13\" fill=\"#3b6880\"/><rect x=\"0.6\" y=\"0.6\" width=\"26.8\" height=\"11.8\" fill=\"none\" stroke=\"#2a4e63\" stroke-width=\"0.5\"/><text x=\"2\" y=\"9.8\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#f2f2ee\" textLength=\"12.5\" lengthAdjust=\"spacingAndGlyphs\">104</text><text x=\"15.6\" y=\"5.8\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4\" fill=\"#f2f2ee\" textLength=\"2.6\" lengthAdjust=\"spacingAndGlyphs\">#</text><text x=\"19\" y=\"9.8\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#f2f2ee\" textLength=\"7\" lengthAdjust=\"spacingAndGlyphs\">11</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.54,
+"a1": 4.86,
+"y0": 2.16,
+"y1": 2.44,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 28\"><rect width=\"32\" height=\"28\" fill=\"#b09a78\"/><path d=\"M0 5Q9 3 17 6T32 4M0 14Q10 12 18 15T32 13M0 24Q12 22 20 25T32 23\" fill=\"none\" stroke=\"#9a8360\" stroke-width=\"0.6\"/><rect x=\"0.4\" y=\"0.4\" width=\"31.2\" height=\"27.2\" fill=\"none\" stroke=\"#8a7452\" stroke-width=\"0.8\"/><path d=\"M4 9Q6 5 8 8T12 8T16 8T20 8T24 8T28 7\" fill=\"none\" stroke=\"#5a4630\" stroke-width=\"0.8\" stroke-linecap=\"round\"/><text x=\"3\" y=\"21\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"10\" fill=\"#3a2e22\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">Nº 104-11</text></svg>"
+}
+]
+}

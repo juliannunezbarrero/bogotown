@@ -1,0 +1,46 @@
+{
+"ancho": 41.0,
+"fondo": 6.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-503.3,
+-8202.2
+],
+"derecha": [
+-0.38773,
+-0.92177
+],
+"fondo": [
+-0.92177,
+0.38773
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 12.8,
+"y0": 3.8,
+"y1": 5.2,
+"p": -0.27,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 140\"><rect width=\"660\" height=\"140\" fill=\"#e9e8e6\"/><path d=\"M250 130C215 104 136 82 136 44C136 8 220 0 250 34C280 0 364 8 364 44C364 82 285 104 250 130Z\" fill=\"#b9303a\"/><path d=\"M480 130C445 104 366 82 366 44C366 8 450 0 480 34C510 0 594 8 594 44C594 82 515 104 480 130Z\" fill=\"#263f70\"/><text x=\"250\" y=\"84\" font-family=\"Brush Script MT, cursive\" font-size=\"66\" font-style=\"italic\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">La</text><text x=\"480\" y=\"84\" font-family=\"Brush Script MT, cursive\" font-size=\"66\" font-style=\"italic\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Cita</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.35,
+"a1": 20.65,
+"y0": 3.45,
+"y1": 4.15,
+"p": -0.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 70\"><rect width=\"730\" height=\"70\" fill=\"#e2e0df\"/><rect x=\"2\" y=\"2\" width=\"726\" height=\"66\" fill=\"none\" stroke=\"#b9b5b8\" stroke-width=\"3\"/><text x=\"365\" y=\"53\" font-family=\"Arial, sans-serif\" font-size=\"52\" font-weight=\"bold\" fill=\"#76506f\" text-anchor=\"middle\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\">LA CITA</text></svg>"
+}
+]
+}

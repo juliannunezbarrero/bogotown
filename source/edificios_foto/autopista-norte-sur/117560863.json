@@ -1,0 +1,46 @@
+{
+"ancho": 10.4,
+"fondo": 18.6,
+"pisos": 4,
+"marco": {
+"origen": [
+-1125.77,
+-1126.28
+],
+"derecha": [
+-0.32112,
+-0.94704
+],
+"fondo": [
+-0.94704,
+0.32112
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.7,
+"a1": 7.4,
+"y0": 13.05,
+"y1": 15.15,
+"p": 0.3,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 210\"><path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M185 4C287 4 366 48 366 104C366 162 287 206 185 206C83 206 4 162 4 104C4 48 83 4 185 4ZM190 17C98 17 26 54 26 101C26 149 98 186 190 186C282 186 351 149 351 101C351 54 282 17 190 17Z\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linejoin=\"round\"><text x=\"101\" y=\"94\" font-size=\"72\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">duvy</text><text x=\"83\" y=\"154\" font-size=\"72\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">class</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.68,
+"a1": 7.42,
+"y0": 12.48,
+"y1": 12.98,
+"p": 0.25,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 374 50\"><rect width=\"374\" height=\"50\" fill=\"#2a3039\"/><rect y=\"43\" width=\"374\" height=\"7\" fill=\"#e4e6e9\"/><text x=\"5\" y=\"38\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"46\" fill=\"#ffffff\" textLength=\"364\" lengthAdjust=\"spacingAndGlyphs\">PROFESSIONAL</text></svg>"
+}
+]
+}

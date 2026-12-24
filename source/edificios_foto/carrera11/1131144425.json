@@ -1,0 +1,45 @@
+{
+"ancho": 19.0,
+"fondo": 31.6,
+"pisos": 2,
+"marco": {
+"origen": [
+619.0,
+-179.6
+],
+"derecha": [
+-0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 7.6,
+"y0": 3.98,
+"y1": 5.93,
+"p": 0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 195\"><g fill=\"#d9c48f\"><path d=\"M222 24 C206 10 188 6 166 8 L166 92 C188 90 206 94 222 106 Z\"/><path d=\"M228 24 C244 10 262 6 284 8 L284 92 C262 90 244 94 228 106 Z\"/><path d=\"M158 20 L150 20 L150 110 C178 106 202 108 219 120 L231 120 C248 108 272 106 300 110 L300 20 L292 20 L292 100 C266 97 244 101 225 114 C206 101 184 97 158 100 Z\"/></g><g fill=\"none\" stroke=\"#46474c\" stroke-width=\"4\"><path d=\"M176 28 C190 28 202 31 212 38\"/><path d=\"M176 46 C190 46 202 49 212 56\"/><path d=\"M176 64 C190 64 202 67 212 74\"/><path d=\"M274 28 C260 28 248 31 238 38\"/><path d=\"M274 46 C260 46 248 49 238 56\"/><path d=\"M274 64 C260 64 248 67 238 74\"/></g><g fill=\"#d9c48f\" font-family=\"Georgia, serif\" font-size=\"56\"><text x=\"22\" y=\"178\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\">Librería</text><text x=\"226\" y=\"178\" font-weight=\"bold\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">LERNER</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.45,
+"a1": 12.05,
+"y0": 2.5,
+"y1": 3.5,
+"p": -0.15,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 100\"><rect width=\"160\" height=\"100\" fill=\"#1b1c20\"/><g fill=\"#f0f0ee\"><path d=\"M78.5 16 C70 9 61 7 50 8 L50 50 C61 49 70 51 78.5 57 Z\"/><path d=\"M81.5 16 C90 9 99 7 110 8 L110 50 C99 49 90 51 81.5 57 Z\"/><path d=\"M46 14 L42 14 L42 59 C56 57 68 58 77 64 L83 64 C92 58 104 57 118 59 L118 14 L114 14 L114 54 C101 52 90 54 80 61 C70 54 59 52 46 54 Z\"/></g><g fill=\"none\" stroke=\"#1b1c20\" stroke-width=\"2\"><path d=\"M55 18 C62 18 68 19 73 23\"/><path d=\"M55 27 C62 27 68 28 73 32\"/><path d=\"M55 36 C62 36 68 37 73 41\"/><path d=\"M105 18 C98 18 92 19 87 23\"/><path d=\"M105 27 C98 27 92 28 87 32\"/><path d=\"M105 36 C98 36 92 37 87 41\"/></g><g fill=\"#f0f0ee\" font-family=\"Georgia, serif\" font-size=\"20\"><text x=\"10\" y=\"88\" textLength=\"65\" lengthAdjust=\"spacingAndGlyphs\">Librería</text><text x=\"81\" y=\"88\" font-weight=\"bold\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">LERNER</text></g></svg>"
+}
+]
+}

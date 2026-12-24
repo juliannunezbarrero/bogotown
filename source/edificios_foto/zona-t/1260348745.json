@@ -1,0 +1,126 @@
+{
+"ancho": 10.0,
+"fondo": 13.7,
+"pisos": 2,
+"marco": {
+"origen": [
+202.6,
+1417.2
+],
+"derecha": [
+-0.06096,
+0.99814
+],
+"fondo": [
+0.99814,
+0.06096
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.95,
+"a1": 6.4,
+"y0": 2.82,
+"y1": 3.56,
+"p": 0.0,
+"reemplaza": [
+12,
+13,
+14
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 545 74\"><rect width=\"545\" height=\"74\" fill=\"#1f58ae\"/><path d=\"M0 74L0 60Q150 44 300 52T545 40V74Z\" fill=\"#1a4690\"/><ellipse cx=\"36\" cy=\"37\" rx=\"25\" ry=\"32\" fill=\"#2f7fd0\"/><path d=\"M42 6L22 40H34L27 68L52 31H39Z\" fill=\"#f2df2e\"/><text x=\"76\" y=\"39\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"42\" fill=\"#7fc241\" stroke=\"#123a78\" stroke-width=\"1\" textLength=\"415\" lengthAdjust=\"spacingAndGlyphs\">Drogueria Famisalud</text><text x=\"70\" y=\"67\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#f2df2e\" stroke=\"#123a78\" stroke-width=\"0.6\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Mini Market</text><text x=\"238\" y=\"66\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#ffffff\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">314 513 8442 / 314 834 8415</text><path d=\"M511 18h12v12h12v12h-12v12h-12v-12h-12v-12h12Z\" fill=\"#7fc241\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 6.92,
+"y0": 6.04,
+"y1": 6.72,
+"p": 0.03,
+"reemplaza": [
+23,
+24
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 517 68\"><rect width=\"517\" height=\"68\" fill=\"#c52b2f\"/><g transform=\"translate(37 34)\"><circle r=\"29\" fill=\"#2a2a55\"/><path d=\"M0 0L0 -28A28 28 0 0 1 24 -14Z\" fill=\"#f3c52a\"/><path d=\"M0 0L24 -14A28 28 0 0 1 24 14Z\" fill=\"#5fae45\"/><path d=\"M0 0L24 14A28 28 0 0 1 0 28Z\" fill=\"#2b9fd0\"/><path d=\"M0 0L0 28A28 28 0 0 1 -24 14Z\" fill=\"#2b4fa5\"/><path d=\"M0 0L-24 14A28 28 0 0 1 -24 -14Z\" fill=\"#7b3a92\"/><path d=\"M0 0L-24 -14A28 28 0 0 1 0 -28Z\" fill=\"#e8622a\"/><circle r=\"11\" fill=\"#c52b2f\"/><circle r=\"5\" fill=\"#ffffff\"/></g><text x=\"74\" y=\"50\" font-family=\"Impact\" font-size=\"47\" fill=\"#ffffff\" textLength=\"396\" lengthAdjust=\"spacingAndGlyphs\">Centro de impresiones</text><text transform=\"translate(503 62) rotate(-90)\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"25\" fill=\"#ffffff\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.75,
+"a1": 9.92,
+"y0": 2.78,
+"y1": 3.47,
+"p": 0.28,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 217 69\"><rect width=\"217\" height=\"69\" fill=\"#c02a2c\"/><path d=\"M0 69V42L40 35L217 31V69Z\" fill=\"#2a2022\"/><g transform=\"translate(192 19)\"><circle r=\"15\" fill=\"#f3c52a\"/><path d=\"M0 0V-15A15 15 0 0 1 13 7Z\" fill=\"#5fae45\"/><path d=\"M0 0L13 7A15 15 0 0 1 -13 7Z\" fill=\"#2b7fd0\"/><circle r=\"5\" fill=\"#ffffff\"/></g><text x=\"14\" y=\"31\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"29\" fill=\"#ffffff\" stroke=\"#2a2022\" stroke-width=\"0.8\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">CENTRO DE</text><text x=\"8\" y=\"61\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"29\" fill=\"#ffffff\" textLength=\"201\" lengthAdjust=\"spacingAndGlyphs\">IMPRESIONES.com</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.85,
+"a1": 6.8,
+"y0": 3.98,
+"y1": 4.95,
+"p": 0.08,
+"reemplaza": [
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 97\"><rect width=\"195\" height=\"97\" fill=\"#9bd0d4\"/><path d=\"M125 0H195V97H160Q180 60 150 40Q125 24 125 0Z\" fill=\"#e58ab4\"/><path d=\"M0 97V78Q30 66 55 97Z\" fill=\"#f3d046\"/><circle cx=\"168\" cy=\"20\" r=\"11\" fill=\"#f3d046\"/><circle cx=\"18\" cy=\"14\" r=\"6\" fill=\"#c83579\"/><g font-family=\"Arial Black\" font-weight=\"900\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\" transform=\"rotate(-4 97 48)\"><text x=\"16\" y=\"48\" font-size=\"35\" fill=\"#673a8e\" textLength=\"158\" lengthAdjust=\"spacingAndGlyphs\">Bajamos</text><text x=\"28\" y=\"82\" font-size=\"33\" fill=\"#c83579\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">tu ritmo</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.85,
+"a1": 6.99,
+"y0": 1.25,
+"y1": 2.72,
+"p": 0.23,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 114 147\"><rect width=\"114\" height=\"147\" fill=\"#f3bd22\"/><rect width=\"114\" height=\"38\" fill=\"#26262a\"/><g font-family=\"Arial Black\" font-weight=\"900\"><text x=\"7\" y=\"27\" font-size=\"21\" fill=\"#f6c62b\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">BORDADOS</text><text x=\"6\" y=\"65\" font-size=\"20\" fill=\"#222222\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">ESTAMPADOS</text></g><path d=\"M8 76H106\" stroke=\"#c02c26\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#c02c26\"><text x=\"8\" y=\"101\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">SUBLIMACION</text><text x=\"8\" y=\"131\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">IMPRESIONES</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -0.27,
+"a1": 0.27,
+"y0": 3.75,
+"y1": 5.05,
+"p": 4.33,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 54 130\"><rect width=\"54\" height=\"130\" fill=\"#205c96\"/><rect x=\"2\" y=\"2\" width=\"50\" height=\"126\" fill=\"none\" stroke=\"#174572\" stroke-width=\"2\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" text-anchor=\"middle\" fill=\"#9ed4e6\"><text x=\"16\" y=\"17\">D</text><text x=\"16\" y=\"30\">R</text><text x=\"16\" y=\"43\">O</text><text x=\"16\" y=\"56\">G</text><text x=\"16\" y=\"69\">U</text><text x=\"16\" y=\"82\">E</text><text x=\"16\" y=\"95\">R</text><text x=\"16\" y=\"108\">I</text><text x=\"16\" y=\"121\">A</text><text x=\"38\" y=\"17\">F</text><text x=\"38\" y=\"30\">A</text><text x=\"38\" y=\"43\">M</text><text x=\"38\" y=\"56\">I</text><text x=\"38\" y=\"69\">S</text><text x=\"38\" y=\"82\">A</text><text x=\"38\" y=\"95\">L</text><text x=\"38\" y=\"108\">U</text><text x=\"38\" y=\"121\">D</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 1.0,
+"y0": 1.75,
+"y1": 2.2,
+"p": 1.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 55 45\"><rect width=\"55\" height=\"45\" fill=\"#c3232a\"/><text x=\"4\" y=\"26\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">Coca-Cola</text><path d=\"M0 38Q14 28 28 34T55 31V34Q42 40 28 37T0 42Z\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 3.5,
+"y0": 0.3,
+"y1": 0.8,
+"p": 1.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 50\"><rect width=\"60\" height=\"50\" fill=\"#f0eeee\"/><ellipse cx=\"30\" cy=\"25\" rx=\"27\" ry=\"16\" fill=\"#c62a35\"/><text x=\"9\" y=\"32\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Scott</text></svg>"
+}
+]
+}

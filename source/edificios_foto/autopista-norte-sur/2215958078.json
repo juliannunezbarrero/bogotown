@@ -1,0 +1,106 @@
+{
+"ancho": 13.9,
+"fondo": 7.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-1741.67,
+-3066.21
+],
+"derecha": [
+-0.3053,
+-0.95226
+],
+"fondo": [
+-0.95226,
+0.3053
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.55,
+"a1": 9.95,
+"y0": 5.58,
+"y1": 8.88,
+"p": -0.06,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 330\"><path d=\"M70 125C75 70 130 42 225 62L240 100L180 95L95 150Z\" fill=\"#f4f4f4\"/><path d=\"M238 38C222 34 214 14 190 9C110 -6 36 28 13 92C0 140 10 196 52 212C80 222 108 220 134 212C142 240 158 262 152 284C146 296 140 302 146 312C164 324 200 326 220 320C228 306 222 284 226 268L246 268C250 286 244 304 254 314C276 322 312 320 330 312C338 290 332 262 333 230C336 190 334 150 318 124C300 104 262 100 236 104C214 78 176 70 146 82C118 82 88 94 78 116C66 130 64 144 60 146C50 104 88 60 140 50C172 44 196 56 214 66C232 70 250 52 238 38Z\" fill=\"#8e2f86\" stroke=\"#1c1022\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M138 100C168 72 222 82 232 122C240 160 222 200 196 204C176 204 170 184 160 172C136 160 124 126 138 100Z\" fill=\"#9c3a94\" stroke=\"#3a1240\" stroke-width=\"5\"/><path d=\"M52 176C74 190 104 186 122 170M318 140C330 160 324 190 328 212M226 268C222 250 224 238 230 226\" fill=\"none\" stroke=\"#3a1240\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#fff\" stroke=\"#1c1022\" stroke-width=\"4\"><ellipse cx=\"82\" cy=\"136\" rx=\"12\" ry=\"14\"/><ellipse cx=\"108\" cy=\"134\" rx=\"13\" ry=\"15\"/></g><circle cx=\"85\" cy=\"140\" r=\"5\" fill=\"#111\"/><circle cx=\"110\" cy=\"139\" r=\"5\" fill=\"#111\"/><path d=\"M68 122L96 121M96 119L124 117\" stroke=\"#1c1022\" stroke-width=\"6\"/><g fill=\"#2f7fc8\" stroke=\"#e8f2fa\" stroke-width=\"4\"><path d=\"M232 72C256 48 286 48 314 60C296 78 262 80 232 72Z\"/><path d=\"M240 82C272 76 304 92 314 118C288 120 258 106 240 82Z\"/><path d=\"M230 86C254 98 276 124 274 156C250 146 232 118 230 86Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 5.6,
+"y0": 4.66,
+"y1": 5.5,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 515 84\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"108\"><text x=\"7\" y=\"82\" textLength=\"505\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f73\">AUTOLAVADO</text><text x=\"4\" y=\"80\" textLength=\"505\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2ee\" stroke=\"#f2f2ee\" stroke-width=\"2\">AUTOLAVADO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 10.6,
+"y0": 4.62,
+"y1": 5.55,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 93\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"112\" stroke-linejoin=\"round\"><text x=\"10\" y=\"87\" textLength=\"448\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2a1230\" stroke=\"#2a1230\" stroke-width=\"8\">LAVAFANTE</text><text x=\"7\" y=\"85\" textLength=\"448\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a8286e\">LAVAFANTE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.4,
+"a1": 12.7,
+"y0": 4.66,
+"y1": 5.55,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 89\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"112\"><text x=\"7\" y=\"86\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d3f73\">15</text><text x=\"4\" y=\"84\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2ee\" stroke=\"#f2f2ee\" stroke-width=\"2\">15</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.62,
+"a1": 1.88,
+"y0": 1.9,
+"y1": 4.05,
+"p": 0.05,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 215\"><rect width=\"126\" height=\"215\" fill=\"#1f3f8c\"/><text x=\"8\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d23a6e\">LAVAFANTE</text><g transform=\"translate(20 58) scale(.27 .33)\"><path d=\"M238 38C222 34 214 14 190 9C110 -6 36 28 13 92C0 140 10 196 52 212C80 222 108 220 134 212C142 240 158 262 146 312C164 324 200 326 220 320C228 306 222 284 226 268L246 268C250 286 244 304 254 314C276 322 312 320 330 312C338 290 332 262 333 230C336 190 334 150 318 124C300 104 262 100 236 104C214 78 176 70 146 82C118 82 88 94 78 116L60 146C50 104 88 60 140 50C172 44 196 56 214 66C232 70 250 52 238 38Z\" fill=\"#e0406a\" stroke=\"#14235a\" stroke-width=\"6\"/><path d=\"M138 100C168 72 222 82 232 122C240 160 222 200 196 204C176 204 170 184 160 172C136 160 124 126 138 100Z\" fill=\"none\" stroke=\"#7a1c48\" stroke-width=\"8\"/><circle cx=\"82\" cy=\"136\" r=\"13\" fill=\"#fff\"/><circle cx=\"108\" cy=\"134\" r=\"13\" fill=\"#fff\"/><path d=\"M232 72Q280 40 314 60Q280 84 232 72ZM240 82Q296 80 314 118Q264 116 240 82Z\" fill=\"#5fb4e6\"/></g><text x=\"8\" y=\"202\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f2f2\">LAVADO 15 MIN.</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.5,
+"a1": 10.14,
+"y0": 2.22,
+"y1": 4.04,
+"p": -0.09,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 182\"><rect width=\"64\" height=\"182\" fill=\"#2f7fc4\"/><text x=\"4\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">LAVAFANTE</text><ellipse cx=\"32\" cy=\"82\" rx=\"30\" ry=\"44\" fill=\"#6fb9e2\"/><g transform=\"translate(6 52) scale(.155 .19)\"><path d=\"M238 38C222 34 214 14 190 9C110 -6 36 28 13 92C0 140 10 196 52 212C80 222 108 220 134 212C142 240 158 262 146 312C164 324 200 326 220 320L226 268L246 268L254 314C276 322 312 320 330 312C338 290 332 262 333 230C336 190 334 150 318 124C300 104 262 100 236 104C214 78 176 70 146 82C118 82 88 94 78 116L60 146C50 104 88 60 140 50C172 44 196 56 214 66C232 70 250 52 238 38Z\" fill=\"#d8386e\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"95\" cy=\"135\" r=\"18\" fill=\"#fff\"/></g><rect y=\"140\" width=\"64\" height=\"42\" fill=\"#f0f0ee\"/><text x=\"5\" y=\"169\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f3f8c\">15 MIN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.2,
+"a1": 13.84,
+"y0": 2.22,
+"y1": 4.04,
+"p": -0.09,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 182\"><rect width=\"64\" height=\"182\" fill=\"#2f7fc4\"/><text x=\"4\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#fff\">LAVAFANTE</text><ellipse cx=\"32\" cy=\"82\" rx=\"30\" ry=\"44\" fill=\"#6fb9e2\"/><g transform=\"translate(6 52) scale(.155 .19)\"><path d=\"M238 38C222 34 214 14 190 9C110 -6 36 28 13 92C0 140 10 196 52 212C80 222 108 220 134 212C142 240 158 262 146 312C164 324 200 326 220 320L226 268L246 268L254 314C276 322 312 320 330 312C338 290 332 262 333 230C336 190 334 150 318 124C300 104 262 100 236 104C214 78 176 70 146 82C118 82 88 94 78 116L60 146C50 104 88 60 140 50C172 44 196 56 214 66C232 70 250 52 238 38Z\" fill=\"#d8386e\" stroke=\"#fff\" stroke-width=\"8\"/><circle cx=\"95\" cy=\"135\" r=\"18\" fill=\"#fff\"/></g><rect y=\"140\" width=\"64\" height=\"42\" fill=\"#f0f0ee\"/><text x=\"5\" y=\"169\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f3f8c\">15 MIN</text></svg>"
+}
+]
+}

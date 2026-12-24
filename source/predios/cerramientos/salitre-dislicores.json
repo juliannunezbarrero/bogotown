@@ -1,0 +1,60 @@
+{
+ "predio": "Dislicores Mega Store y Crepes & Waffles",
+ "fuente": "Aérea de Esri y fotos de calle de La Esperanza (mar-2025): malla negra en Dislicores y seto alto en el restaurante",
+ "dentro": [
+  -2650,
+  5998
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "alto": 2.4,
+   "color": "#3b4042",
+   "colorPoste": "#1f2224",
+   "dentro": [
+    -2665,
+    5990
+   ],
+   "puntos": [
+    [
+     -2683.5,
+     5987.5
+    ],
+    [
+     -2685.5,
+     5992
+    ],
+    [
+     -2657,
+     6011
+    ]
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "alto": 1.7,
+   "color": "#6d7467",
+   "zocalo": "#a9a498",
+   "altoZocalo": 0.1,
+   "dentro": [
+    -2620,
+    6008
+   ],
+   "seto": {
+    "alto": 1.9,
+    "fondo": 1.3
+   },
+   "puntos": [
+    [
+     -2645,
+     6016.5
+    ],
+    [
+     -2616,
+     6030.5
+    ]
+   ]
+  }
+ ],
+ "porterias": []
+}

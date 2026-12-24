@@ -1,0 +1,50 @@
+{
+"ancho": 9.0,
+"fondo": 18.1,
+"pisos": 3,
+"marco": {
+"origen": [
+-3289.8,
+1999.7
+],
+"derecha": [
+-0.0444,
+0.99901
+],
+"fondo": [
+0.99901,
+0.0444
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 4.6,
+"y0": 2.82,
+"y1": 3.9,
+"p": -0.14,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 108\"><rect width=\"420\" height=\"108\" fill=\"#4b8aa8\"/><rect y=\"80\" width=\"300\" height=\"28\" fill=\"#35708c\"/><path d=\"M300 0H420V108H278Q300 92 290 76Q312 66 298 48Q318 34 300 0Z\" fill=\"#8fb9c6\"/><path d=\"M322 0H420V108H306Q326 88 314 70Q334 50 320 30Q330 16 322 0Z\" fill=\"#b4cfd2\"/><g fill=\"#c9684a\"><path d=\"M368 72Q330 66 328 42Q350 44 368 72Z\"/><path d=\"M368 72Q340 46 346 24Q366 38 368 72Z\"/><path d=\"M368 72Q356 38 370 16Q384 38 368 72Z\"/><path d=\"M368 72Q372 38 394 24Q398 46 368 72Z\"/><path d=\"M368 72Q388 44 410 42Q406 66 368 72Z\"/></g><path d=\"M334 80Q368 92 404 80\" fill=\"none\" stroke=\"#c9684a\" stroke-width=\"5\"/><text x=\"14\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#d9d6b8\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">AUTOSERVICIO</text><text x=\"14\" y=\"74\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"58\" fill=\"#f2f2ea\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">PCCESAR</text><text x=\"14\" y=\"101\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#e8eef0\" textLength=\"254\" lengthAdjust=\"spacingAndGlyphs\">DOMICILIO: 240 20 20</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.72,
+"a1": 8.92,
+"y0": 2.82,
+"y1": 3.9,
+"p": -0.14,
+"reemplaza": [
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 108\"><rect width=\"420\" height=\"108\" fill=\"#dcc255\"/><path d=\"M0 0H150Q158 54 146 108H0Z\" fill=\"#e3e3bd\"/><g fill=\"none\" stroke=\"#4d8c3c\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 68C34 64 48 14 66 14C84 14 74 46 58 48C42 50 36 38 48 34C62 30 72 54 86 54\" stroke-width=\"7\"/><path d=\"M12 78Q70 90 138 72\" stroke-width=\"4\"/></g><text x=\"62\" y=\"70\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"34\" fill=\"#4d8c3c\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Printing</text><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#f7f3dc\"><text x=\"162\" y=\"26\" font-size=\"20\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">MAQUINARIA - CONTADORES</text><text x=\"196\" y=\"48\" font-size=\"20\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Y DUPLICADORES</text><text x=\"186\" y=\"90\" font-size=\"36\" fill=\"#faf8ea\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">322 273 69 97</text></g></svg>"
+}
+]
+}

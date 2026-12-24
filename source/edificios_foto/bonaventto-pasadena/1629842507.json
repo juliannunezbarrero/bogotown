@@ -1,0 +1,33 @@
+{
+"ancho": 24.2,
+"fondo": 8.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-1278.3,
+-1355.6
+],
+"derecha": [
+-0.95155,
+0.30749
+],
+"fondo": [
+0.30749,
+0.95155
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 1.25,
+"y0": 3.05,
+"y1": 3.32,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 27\"><rect width=\"50\" height=\"27\" fill=\"#1f4a3a\"/><rect x=\"1\" y=\"1\" width=\"48\" height=\"25\" fill=\"none\" stroke=\"#dfe8e2\" stroke-width=\"0.6\"/><g fill=\"#ffffff\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\"><text x=\"4\" y=\"12\" font-size=\"10\">C</text><text x=\"10\" y=\"12\" font-size=\"8\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">ALLE</text><text x=\"28\" y=\"12\" font-size=\"11\" textLength=\"15\" lengthAdjust=\"spacingAndGlyphs\">105</text><text x=\"4\" y=\"23.5\" font-size=\"10\">C</text><text x=\"10\" y=\"23.5\" font-size=\"8\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">ARRERA</text><text x=\"32\" y=\"23.5\" font-size=\"11\" textLength=\"10\" lengthAdjust=\"spacingAndGlyphs\">45</text><text x=\"42.7\" y=\"19.5\" font-size=\"5.5\">A</text></g></svg>"
+}
+]
+}

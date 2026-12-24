@@ -1,0 +1,51 @@
+{
+"ancho": 20.0,
+"fondo": 28.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-3609.2,
+-938.6
+],
+"derecha": [
+0.99939,
+0.03494
+],
+"fondo": [
+0.03494,
+-0.99939
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0,
+"a1": 2.3,
+"y0": 0,
+"y1": 1.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 160\"><rect width=\"230\" height=\"160\" fill=\"#e4e6e8\"/><path d=\"M0 8 C50 12 85 30 125 50 C165 70 195 78 230 80 L230 160 L0 160 Z\" fill=\"#1f55a5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 3.7,
+"y0": 0,
+"y1": 1.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 160\"><rect width=\"130\" height=\"160\" fill=\"#17557f\"/><rect x=\"4\" y=\"4\" width=\"122\" height=\"152\" fill=\"none\" stroke=\"#0d3550\" stroke-width=\"4\"/><path d=\"M35 30 Q65 10 95 30\" fill=\"none\" stroke=\"#9fd0e6\" stroke-width=\"5\"/><g fill=\"#d5edf5\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"65\" y=\"62\" font-size=\"19\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">CAMBIO DE</text><text x=\"65\" y=\"86\" font-size=\"19\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">ACEITE</text></g><g fill=\"#a9d3e2\"><rect x=\"14\" y=\"98\" width=\"102\" height=\"9\"/><rect x=\"14\" y=\"116\" width=\"102\" height=\"9\"/><rect x=\"22\" y=\"134\" width=\"86\" height=\"9\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.9,
+"a1": 5.7,
+"y0": 0.1,
+"y1": 2.4,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 230\"><rect width=\"80\" height=\"230\" fill=\"#3b4270\"/><g fill=\"#d9dcea\"><rect x=\"12\" y=\"14\" width=\"56\" height=\"12\"/><rect x=\"18\" y=\"36\" width=\"44\" height=\"12\"/><rect x=\"12\" y=\"58\" width=\"56\" height=\"12\"/><rect x=\"18\" y=\"80\" width=\"44\" height=\"12\"/><rect x=\"12\" y=\"102\" width=\"56\" height=\"12\"/><rect x=\"18\" y=\"124\" width=\"44\" height=\"12\"/><rect x=\"12\" y=\"146\" width=\"56\" height=\"12\"/><rect x=\"18\" y=\"168\" width=\"44\" height=\"12\"/><rect x=\"12\" y=\"190\" width=\"56\" height=\"12\"/></g></svg>"
+}
+]
+}

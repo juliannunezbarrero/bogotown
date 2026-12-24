@@ -1,0 +1,67 @@
+{
+"ancho": 17.0,
+"fondo": 32.2,
+"pisos": 8,
+"marco": {
+"origen": [
+-29.67,
+-1242.71
+],
+"derecha": [
+-0.3143,
+-0.94932
+],
+"fondo": [
+-0.94932,
+0.3143
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.6,
+"a1": 16.5,
+"y0": 3.2,
+"y1": 4.0,
+"p": 0.28,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 80\"><g fill=\"#e4e4e2\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"1\" y=\"46\" font-size=\"60\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">THEH</text><text x=\"213\" y=\"46\" font-size=\"60\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">D</text><text x=\"296\" y=\"61\" font-size=\"70\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">102</text></g><g fill=\"none\" stroke=\"#e4e4e2\" stroke-width=\"8.5\" stroke-linecap=\"butt\"><path d=\"M181 10C169 3 154 10 154 25C154 39 167 46 177 39C186 33 183 18 192 11\"/><path d=\"M183 40C195 47 210 40 210 25C210 11 198 4 188 10\"/></g><rect x=\"277\" y=\"4\" width=\"4\" height=\"64\" fill=\"#e4e4e2\"/><rect x=\"1\" y=\"63\" width=\"24\" height=\"2\" fill=\"#dedede\"/><rect x=\"236\" y=\"63\" width=\"24\" height=\"2\" fill=\"#dedede\"/><text x=\"30\" y=\"70\" font-family=\"Arial, sans-serif\" font-size=\"20\" fill=\"#dedede\" textLength=\"201\" lengthAdjust=\"spacingAndGlyphs\">Coliving &amp; Coworking</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.35,
+"a1": 4.9,
+"y0": 3.3,
+"y1": 3.85,
+"p": 0.3,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 55\"><g font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"56\"><text x=\"5\" y=\"47\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8a4a2c\" stroke=\"#5a2c1a\" stroke-width=\"5\" stroke-linejoin=\"round\">VARIETALE</text><text x=\"5\" y=\"47\" textLength=\"245\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#c8703c\" stroke=\"#ffd9a0\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-dasharray=\"0.1 5.5\">VARIETALE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.1,
+"a1": 8.45,
+"y0": 3.05,
+"y1": 3.35,
+"p": 0.3,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 30\"><text x=\"2\" y=\"25\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#f0f0ec\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">CRA. 15 Nº 102-27</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.3,
+"a1": 1.7,
+"y0": 17.3,
+"y1": 23.6,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 630\"><rect width=\"140\" height=\"630\" fill=\"#4a4f9c\"/><rect y=\"535\" width=\"140\" height=\"95\" fill=\"#4fb3b5\"/><g transform=\"translate(0 515) rotate(-90)\"><g fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"0\" y=\"92\" font-size=\"62\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">THEH</text><text x=\"212\" y=\"92\" font-size=\"62\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">D</text><text x=\"292\" y=\"92\" font-size=\"62\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">102</text></g><rect x=\"273\" y=\"42\" width=\"4\" height=\"56\" fill=\"#ffffff\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.5\"><path d=\"M180 55C168 48 153 55 153 70C153 84 166 91 176 84C185 78 182 63 191 56\"/><path d=\"M182 85C194 92 209 85 209 70C209 56 197 49 187 55\"/></g></g><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8\"><circle cx=\"70\" cy=\"46\" r=\"17\"/><circle cx=\"70\" cy=\"76\" r=\"17\"/></g></svg>"
+}
+]
+}

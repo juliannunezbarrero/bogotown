@@ -1,0 +1,44 @@
+{
+"ancho": 27.8,
+"fondo": 74.3,
+"pisos": 10,
+"marco": {
+"origen": [
+-3040.15,
+5443.39
+],
+"derecha": [
+-0.86587,
+-0.50028
+],
+"fondo": [
+-0.50028,
+0.86587
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.8,
+"a1": 15.7,
+"y0": 35.9,
+"y1": 38.3,
+"p": 0.01,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 890 240\"><path d=\"M8 62L122 8L238 50L238 165L112 232L8 172Z\" fill=\"#2b3f86\"/><path d=\"M14 64L122 14L232 53L112 104Z\" fill=\"#a9b9ec\"/><path d=\"M112 104L232 53L232 161L112 225Z\" fill=\"#7f97dc\"/><path d=\"M14 64L112 104L112 225L14 168Z\" fill=\"#3a529f\"/><path d=\"M112 104L172 79L172 135L112 163Z\" fill=\"#b9c7f2\"/><path d=\"M112 163L172 135L172 193L112 225Z\" fill=\"#5f79c8\"/><path d=\"M14 64L112 104L232 53M112 104L112 225\" fill=\"none\" stroke=\"#dfe6fb\" stroke-width=\"4\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"72\"><g fill=\"#4a5c63\"><text x=\"274\" y=\"92\" textLength=\"610\" lengthAdjust=\"spacingAndGlyphs\">CAMARA COLOMBIANA</text><text x=\"274\" y=\"170\" textLength=\"610\" lengthAdjust=\"spacingAndGlyphs\">DE LA INFRAESTRUCTURA</text></g><g fill=\"#f4f6f6\"><text x=\"270\" y=\"88\" textLength=\"610\" lengthAdjust=\"spacingAndGlyphs\">CAMARA COLOMBIANA</text><text x=\"270\" y=\"166\" textLength=\"610\" lengthAdjust=\"spacingAndGlyphs\">DE LA INFRAESTRUCTURA</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 8.7,
+"y0": 3.0,
+"y1": 4.1,
+"p": 0.01,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><path d=\"M55 4L106 55L55 106L4 55Z\" fill=\"#e6eeec\"/><path d=\"M55 26L84 55L55 84L26 55Z\" fill=\"none\" stroke=\"#7f9f9b\" stroke-width=\"7\"/><path d=\"M55 44L66 55L55 66L44 55Z\" fill=\"#7f9f9b\"/></svg>"
+}
+]
+}

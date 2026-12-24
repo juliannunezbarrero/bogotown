@@ -1,0 +1,47 @@
+{
+"ancho": 14.3,
+"fondo": 15.7,
+"pisos": 2,
+"marco": {
+"origen": [
+-1158.9,
+-1596.9
+],
+"derecha": [
+0.30782,
+0.95144
+],
+"fondo": [
+0.95144,
+-0.30782
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 5.3,
+"y0": 1.8,
+"y1": 3.5,
+"p": 0.5,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 170\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e2b832\"/><stop offset=\"1\" stop-color=\"#d99a2b\"/></linearGradient></defs><rect width=\"390\" height=\"170\" fill=\"#c4302b\"/><rect y=\"84\" width=\"390\" height=\"86\" fill=\"url(#g)\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"82\"><text x=\"22\" y=\"75\" textLength=\"352\" lengthAdjust=\"spacing\" fill=\"#4a1512\">VENDO</text><text x=\"18\" y=\"71\" textLength=\"352\" lengthAdjust=\"spacing\" fill=\"#f5f2ee\">VENDO</text></g><text x=\"9\" y=\"156\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"84\" textLength=\"372\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1a18\" stroke=\"#1c1a18\" stroke-width=\"2\">313 885 1993</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 11.55,
+"y0": 1.8,
+"y1": 3.55,
+"p": 0.5,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 175\"><rect width=\"460\" height=\"175\" fill=\"#e8d92a\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"92\" stroke-linejoin=\"round\"><text x=\"10\" y=\"81\" textLength=\"442\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a2413\" stroke=\"#3a2413\" stroke-width=\"5\">SE ARRIENDA</text><text x=\"8\" y=\"78\" textLength=\"442\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d2572a\">SE ARRIENDA</text></g><text x=\"9\" y=\"162\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"88\" textLength=\"442\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1a18\" stroke=\"#1c1a18\" stroke-width=\"2\">300 236 1310</text></svg>"
+}
+]
+}

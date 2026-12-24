@@ -1,0 +1,81 @@
+{
+"ancho": 57.8,
+"fondo": 27.6,
+"pisos": 10,
+"marco": {
+"origen": [
+1168.0,
+1048.24
+],
+"derecha": [
+-0.28321,
+0.95906
+],
+"fondo": [
+0.95906,
+0.28321
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 44.65,
+"a1": 50.25,
+"y0": 2.5,
+"y1": 3.2,
+"p": 3.69,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 70\"><rect width=\"560\" height=\"70\" fill=\"#241f1e\"/><text x=\"32\" y=\"47\" font-family=\"Arial\" font-size=\"31\" font-weight=\"bold\" fill=\"#d9d2c4\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">GALERÍA</text><text x=\"174\" y=\"47\" font-family=\"Arial\" font-size=\"36\" font-weight=\"bold\" fill=\"#d9d2c4\" textLength=\"338\" lengthAdjust=\"spacingAndGlyphs\">CASA CUADRADA</text><text x=\"515\" y=\"29\" font-family=\"Arial\" font-size=\"15\" fill=\"#d9d2c4\">®</text></svg>"
+},
+{
+"y0": 2.55,
+"y1": 3.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 60\"><rect width=\"600\" height=\"60\" fill=\"#1b1a1c\"/><path d=\"M24 43L42 17H75L68 27H49L45 33H65L58 43Z\" fill=\"#e8e8e8\"/><text x=\"84\" y=\"44\" font-family=\"Arial Black, Arial\" font-size=\"36\" font-weight=\"900\" font-style=\"italic\" fill=\"#f0f0f0\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">SCOTT</text><text x=\"318\" y=\"41\" font-family=\"Verdana, Arial\" font-size=\"27\" font-weight=\"bold\" fill=\"#d8d8d8\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">PUNTO84</text><text x=\"506\" y=\"28\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#d8d8d8\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">BIKE</text><text x=\"506\" y=\"44\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#d8d8d8\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">STORE</text></svg>",
+"perfil": [
+[
+17.2683,
+4.4489
+],
+[
+20.4683,
+8.8606
+]
+]
+},
+{
+"y0": 2.55,
+"y1": 3.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 50\"><rect width=\"400\" height=\"50\" fill=\"#191616\"/><g stroke=\"#c9c0ad\" stroke-width=\"3\" fill=\"none\"><path d=\"M14 17H54M22 25H54M30 33H54M346 17H386M346 25H378M346 33H370\"/></g><text x=\"66\" y=\"37\" font-family=\"Georgia\" font-size=\"34\" font-weight=\"bold\" fill=\"#d6cdb9\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">MR. CLASSIC</text></svg>",
+"perfil": [
+[
+29.9579,
+13.836
+],
+[
+33.3951,
+11.694
+]
+]
+},
+{
+"y0": 2.47,
+"y1": 3.1,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 70\"><rect width=\"500\" height=\"70\" fill=\"#1d1c1d\"/><rect x=\"1.5\" y=\"1.5\" width=\"497\" height=\"67\" fill=\"none\" stroke=\"#8b8987\" stroke-width=\"3\"/><text x=\"12\" y=\"45\" font-family=\"Arial\" font-size=\"27\" font-weight=\"bold\" fill=\"#f2f0ec\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">PANADERÍA DE ORIGEN</text><ellipse cx=\"329\" cy=\"39\" rx=\"27\" ry=\"20\" fill=\"#f2f0ec\"/><path d=\"M307 25Q303 9 318 13Q329 3 340 12Q355 9 351 25Q329 17 307 25Z\" fill=\"#c8322d\"/><path d=\"M314 36Q321 30 327 36M333 36Q339 30 345 36M315 45Q329 57 344 44\" fill=\"none\" stroke=\"#1d1c1d\" stroke-width=\"3\"/><path d=\"M303 60Q330 67 356 57\" fill=\"none\" stroke=\"#c8322d\" stroke-width=\"4\"/><text x=\"370\" y=\"31\" font-family=\"Arial\" font-size=\"23\" font-weight=\"bold\" fill=\"#f2f0ec\" textLength=\"53\" lengthAdjust=\"spacingAndGlyphs\">Café</text><text x=\"370\" y=\"54\" font-family=\"Arial\" font-size=\"23\" font-weight=\"bold\" fill=\"#f2f0ec\" textLength=\"117\" lengthAdjust=\"spacingAndGlyphs\">Pastelería</text></svg>",
+"perfil": [
+[
+34.0477,
+11.2285
+],
+[
+37.8668,
+8.8486
+]
+]
+}
+]
+}

@@ -1,0 +1,55 @@
+{
+"ancho": 15.0,
+"fondo": 19.5,
+"pisos": 3,
+"marco": {
+"origen": [
+598.2,
+-3693.1
+],
+"derecha": [
+0.43772,
+0.89911
+],
+"fondo": [
+0.89911,
+-0.43772
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 8.65,
+"y0": 3.75,
+"y1": 5.45,
+"p": -0.2,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\"><rect width=\"170\" height=\"170\" fill=\"#d9dadb\"/><rect x=\"9\" y=\"9\" width=\"152\" height=\"152\" fill=\"#d8232a\"/><path d=\"M9 34 C28 22 50 17 70 20 C102 25 124 48 123 80 C122 112 94 138 57 153 L9 66 Z\" fill=\"#f4f4f4\"/><path d=\"M46 53 C66 47 84 58 85 77 C86 92 79 103 69 109 Z\" fill=\"#d8232a\"/><circle cx=\"111\" cy=\"52\" r=\"29\" fill=\"#d8232a\"/><circle cx=\"111\" cy=\"52\" r=\"26\" fill=\"#f5a828\"/><path transform=\"rotate(-14 111 52)\" d=\"M99 41 L110 34 H118 V61 H125 V70 H100 V61 H107 V46 L99 50 Z\" fill=\"#1f55a5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 6.14,
+"y0": 1.26,
+"y1": 1.9,
+"p": 0.82,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31.5\" fill=\"#63ae35\"/><path d=\"M32 11 L40 24 H24 Z\" fill=\"#b5d334\"/><path d=\"M22 27 H29 L25 34 H17 Z M35 27 H42 L47 34 H39 Z\" fill=\"#b5d334\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d6e86a\">ENTRADA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.7,
+"a1": 9.34,
+"y0": 1.26,
+"y1": 1.9,
+"p": 0.82,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"31.5\" fill=\"#63ae35\"/><path d=\"M32 11 L40 24 H24 Z\" fill=\"#b5d334\"/><path d=\"M22 27 H29 L25 34 H17 Z M35 27 H42 L47 34 H39 Z\" fill=\"#b5d334\"/><text x=\"32\" y=\"45\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d6e86a\">ENTRADA</text></svg>"
+}
+]
+}

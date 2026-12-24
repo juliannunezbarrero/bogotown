@@ -1,0 +1,49 @@
+{
+"ancho": 17.0,
+"fondo": 39.9,
+"pisos": 7,
+"marco": {
+"origen": [
+-9.01,
+91.38
+],
+"derecha": [
+0.99995,
+0.01023
+],
+"fondo": [
+0.01023,
+-0.99995
+]
+},
+"logos": [
+{
+"y0": 0.97,
+"y1": 2.68,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 182\"><path d=\"M43 35 A37 37 0 0 1 117 35 Z\" fill=\"#e8662c\"/><path d=\"M43 42 H117 A37 37 0 0 1 108 62 L80 45 L52 62 A37 37 0 0 1 43 42 Z\" fill=\"#e8662c\"/><path d=\"M57 66 L80 52 L103 66 A37 37 0 0 1 57 66 Z\" fill=\"#e8662c\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"122\"><text x=\"1\" y=\"179\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">TIN</text><text x=\"174\" y=\"179\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e8662c\">K</text><text x=\"250\" y=\"179\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">KO</text></g></svg>",
+"perfil": [
+[
+5.85,
+0.475
+],
+[
+9.78,
+0.475
+]
+]
+},
+{
+"cara": "frente",
+"a0": 0.82,
+"a1": 3.18,
+"y0": 2.9,
+"y1": 3.18,
+"p": 1.31,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 236 28\"><rect width=\"236\" height=\"28\" fill=\"#2580cc\"/><g fill=\"#ffffff\"><rect x=\"22\" y=\"6\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"56\" y=\"6\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"90\" y=\"6\" width=\"16\" height=\"16\" rx=\"3\"/></g><g fill=\"#2580cc\"><path d=\"M25 15 L27 10 H33 L35 15 V19 H25 Z\"/><circle cx=\"64\" cy=\"14\" r=\"4.5\"/><path d=\"M94 9 H102 V12 H100 V19 H96 V12 H94 Z\"/></g><text x=\"128\" y=\"20\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"17\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">CITY PARKING</text></svg>"
+}
+]
+}

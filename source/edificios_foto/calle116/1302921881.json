@@ -1,0 +1,46 @@
+{
+"ancho": 15.0,
+"fondo": 24.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-429.32,
+-2289.85
+],
+"derecha": [
+-0.95171,
+0.307
+],
+"fondo": [
+0.307,
+0.95171
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.7,
+"a1": 13.65,
+"y0": 3.78,
+"y1": 4.78,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 895 100\"><g fill=\"none\" stroke=\"#1b459c\" stroke-width=\"17\" stroke-linejoin=\"round\" transform=\"translate(-1 4)\"><g transform=\"translate(14.8 0) skewX(-10)\"><path d=\"M53 32A26 26 0 1 0 53 68M112 24H78V76H112M78 50H108M140 84V26L182 74V16M206 24H256M231 24V84M276 84V24H298A15 15 0 0 1 298 54H276M298 54L316 84\"/><circle cx=\"364\" cy=\"50\" r=\"26\"/></g><path d=\"M484 32A26 26 0 1 0 484 68M600 84V52Q600 25 636 25M748 84V50A24.5 24.5 0 0 1 797 50V84M885 16V84\"/><circle cx=\"541\" cy=\"50\" r=\"26\"/><circle cx=\"686\" cy=\"50\" r=\"26\"/><circle cx=\"859\" cy=\"50\" r=\"26\"/></g><g fill=\"none\" stroke=\"#e0a03c\" stroke-width=\"16\" stroke-linejoin=\"round\" transform=\"translate(14.8 0) skewX(-10)\"><path d=\"M53 32A26 26 0 1 0 53 68M112 24H78V76H112M78 50H108M140 84V26L182 74V16M206 24H256M231 24V84M276 84V24H298A15 15 0 0 1 298 54H276M298 54L316 84\"/><circle cx=\"364\" cy=\"50\" r=\"26\"/></g><g fill=\"none\" stroke=\"#e9edf2\" stroke-width=\"16\" stroke-linejoin=\"round\"><path d=\"M484 32A26 26 0 1 0 484 68M600 84V52Q600 25 636 25M748 84V50A24.5 24.5 0 0 1 797 50V84M885 16V84\"/><circle cx=\"541\" cy=\"50\" r=\"26\"/><circle cx=\"686\" cy=\"50\" r=\"26\"/><circle cx=\"859\" cy=\"50\" r=\"26\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.05,
+"a1": 10.75,
+"y0": 2.78,
+"y1": 3.18,
+"p": 1.34,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 40\"><rect width=\"170\" height=\"40\" fill=\"#aeb4ba\"/><text x=\"85\" y=\"26\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"27\" fill=\"#36414d\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Bienvenido</text><path d=\"M13 34H157\" stroke=\"#5d6771\" stroke-width=\"2\" stroke-dasharray=\"9 2 5 2 12 2\"/></svg>"
+}
+]
+}

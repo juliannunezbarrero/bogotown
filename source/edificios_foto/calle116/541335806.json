@@ -1,0 +1,112 @@
+{
+"ancho": 17.7,
+"fondo": 29.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-316.4,
+-2362.8
+],
+"derecha": [
+0.98621,
+-0.16549
+],
+"fondo": [
+-0.16549,
+-0.98621
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.38,
+"a1": 3.95,
+"y0": 3.55,
+"y1": 4.6,
+"p": -0.19,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 357 105'><rect width='357' height='105' fill='#f2b51d'/><rect x='1.5' y='1.5' width='354' height='102' fill='none' stroke='#3a2a18' stroke-width='3'/><rect x='8' y='8' width='122' height='89' fill='#f3f1ea'/><g font-family='Arial Black, Arial' font-weight='900' fill='#b3261e'><text x='13' y='24' font-size='15' textLength='104' lengthAdjust='spacingAndGlyphs'>empanaditas</text><text x='20' y='38' font-size='14' textLength='20' lengthAdjust='spacingAndGlyphs'>de</text><text x='14' y='52' font-size='14' textLength='46' lengthAdjust='spacingAndGlyphs'>pipian</text></g><path d='M18 72C38 46 70 32 112 32C120 36 122 44 118 52C108 42 62 46 18 72Z' fill='#1d1a1a'/><path d='M44 58C66 46 92 42 112 45' fill='none' stroke='#f2b51d' stroke-width='3'/><text x='22' y='82' font-family='Brush Script MT, cursive' font-style='italic' font-weight='700' font-size='31' fill='#c9201c' textLength='100' lengthAdjust='spacingAndGlyphs'>las Troncos</text><text x='66' y='94' font-family='Arial' font-weight='700' font-size='9' fill='#222' textLength='54' lengthAdjust='spacingAndGlyphs'>desde 1960</text><g font-family='Arial Black, Arial' font-weight='900' font-size='31' fill='#7a1f16' stroke='#7a1f16' stroke-width='.8' text-anchor='middle'><text x='243' y='33' textLength='208' lengthAdjust='spacingAndGlyphs'>empanaditas</text><text x='243' y='63' textLength='44' lengthAdjust='spacingAndGlyphs'>de</text><text x='243' y='92' textLength='104' lengthAdjust='spacingAndGlyphs'>pipian</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 8.5,
+"y0": 3.55,
+"y1": 6.1,
+"p": -0.17,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 255'><rect width='450' height='255' fill='#43318a'/><path d='M-10 85L225 -150L460 85M-10 135L225 -100L460 135M-10 185L225 -50L460 185M-10 235L225 0L460 235M-10 285L225 50L460 285M-10 335L225 100L460 335M-10 385L225 150L460 385M-10 435L225 200L460 435' fill='none' stroke='#6d5bb0' stroke-width='15'/><path d='M22 82H335V174H22Z' fill='#2b2160'/><path d='M22 174H335L329 180H28Z' fill='#1b143f'/><g font-family='Georgia, serif' font-weight='700' font-size='82' fill='#fff' stroke='#fff' stroke-width='2'><text x='36' y='148' textLength='112' lengthAdjust='spacingAndGlyphs'>Ta</text><text x='184' y='148' textLength='122' lengthAdjust='spacingAndGlyphs'>Da</text></g><path d='M166 108Q168 122 180 124Q168 126 166 140Q164 126 152 124Q164 122 166 108Z' fill='#f6b93b'/><text x='90' y='169' font-family='Arial' font-size='15' fill='#d9d4f0' textLength='155'>STORE</text><g fill='#f7b733' stroke='#d98a1e' stroke-width='2'><rect x='346' y='54' width='16' height='65' rx='8' transform='rotate(-9 354 115)'/><rect x='363' y='42' width='16' height='75' rx='8'/><rect x='381' y='44' width='16' height='75' rx='8' transform='rotate(4 389 115)'/><rect x='399' y='58' width='15' height='62' rx='7.5' transform='rotate(12 406 115)'/></g><path d='M336 104Q382 120 430 104L434 117Q424 125 416 126L424 178Q384 192 344 178L351 126Q340 124 332 117Z' fill='#8d45b5'/><path d='M351 126Q384 134 416 126L417 134Q384 142 350 134Z' fill='#5e2a88'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 12.3,
+"y0": 5.0,
+"y1": 6.3,
+"p": -0.1,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 130'><g font-family='Arial Black, Arial' font-weight='900' font-size='132'><text x='9' y='113' fill='#8e939c' stroke='#8e939c' stroke-width='5' textLength='306' lengthAdjust='spacingAndGlyphs'>GYM</text><text x='5' y='109' fill='#f4f4f2' stroke='#f4f4f2' stroke-width='4' textLength='306' lengthAdjust='spacingAndGlyphs'>GYM</text></g><path d='M286 68C268 62 250 72 256 84C262 94 280 94 274 108C268 122 246 120 240 112M284 118C294 108 304 92 312 74C308 92 306 106 310 118M292 104C302 100 314 98 324 98' fill='none' stroke='#d5232b' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 15.9,
+"y0": 5.8,
+"y1": 6.2,
+"p": -0.02,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 40'><text x='5' y='30' font-family='Brush Script MT, cursive' font-style='italic' font-weight='700' font-size='36' fill='#58b4e8' stroke='#58b4e8' stroke-width='.7' textLength='328' lengthAdjust='spacingAndGlyphs'>by Training Sabana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.4,
+"a1": 17.0,
+"y0": 3.05,
+"y1": 3.95,
+"p": -0.12,
+"reemplaza": [
+18,
+19
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 90'><rect width='260' height='90' fill='#d8428f'/><g fill='none' stroke='#7d1748' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'><path d='M52 46C46 22 28 10 10 13C8 34 22 50 52 46Z'/><path d='M52 46C30 48 18 58 22 74C36 82 50 68 52 46Z'/><path d='M56 46C62 22 80 10 98 13C100 34 86 50 56 46Z'/><path d='M56 46C78 48 90 58 86 74C72 82 58 68 56 46Z'/><path d='M46 40C40 28 30 21 18 20M62 40C68 28 78 21 90 20M47 52C38 56 32 62 30 69M61 52C70 56 76 62 78 69' stroke-width='2.5'/></g><g font-family='Arial' font-size='44' fill='#1a1216' stroke='#1a1216' stroke-width='1'><text x='111' y='41' textLength='140' lengthAdjust='spacingAndGlyphs'>IMUBA</text><text x='111' y='82' textLength='140' lengthAdjust='spacingAndGlyphs'>NAILS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 8.3,
+"y0": 2.6,
+"y1": 3.1,
+"p": -0.07,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 410 50'><rect width='410' height='50' fill='#241a22'/><text x='10' y='14' font-family='Arial' font-weight='700' font-size='12' fill='#fff' textLength='60' lengthAdjust='spacingAndGlyphs'>DE TUS</text><text x='8' y='43' font-family='Arial Black, Arial' font-weight='900' font-size='32' fill='#f28a2e' textLength='136' lengthAdjust='spacingAndGlyphs'>HELADAS</text><rect x='160' width='140' height='50' fill='#4a3020'/><path d='M170 12L202 6L208 42L176 47Z' fill='#e2b447'/><path d='M178 20L198 16M180 29L200 25' stroke='#8c2f1c' stroke-width='4'/><path d='M218 10L250 4L256 40L225 46Z' fill='#d9c79a'/><path d='M226 18L247 14L250 28L229 32Z' fill='#b3472a'/><path d='M268 48V22L272 14V4H280V14L284 22V48Z' fill='#c98a24'/><rect x='268' y='27' width='16' height='12' fill='#f1e6c4'/><rect x='300' width='110' height='50' fill='#2b2160'/><g font-family='Georgia, serif' font-weight='700' font-size='29' fill='#fff'><text x='308' y='35' textLength='32' lengthAdjust='spacingAndGlyphs'>Ta</text><text x='350' y='35' textLength='34' lengthAdjust='spacingAndGlyphs'>Da</text></g><path d='M345 21L347 26L351 27L347 29L345 34L343 29L339 27L343 26Z' fill='#f6b93b'/><path d='M390 12V24M395 9V24M400 12V24' stroke='#f7b733' stroke-width='4' stroke-linecap='round'/><path d='M386 21H405L402 38H389Z' fill='#8d45b5'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 3.65,
+"y0": 2.1,
+"y1": 2.42,
+"p": 0.37,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 32'><rect width='90' height='32' fill='#f0f0ec'/><path d='M8 15C24 5 52 1 80 6C82 8 82 10 80 12C58 7 32 8 8 15Z' fill='#1d1a1a'/><text x='7' y='26' font-family='Brush Script MT, cursive' font-style='italic' font-weight='700' font-size='20' fill='#b3261e' textLength='76' lengthAdjust='spacingAndGlyphs'>Las Troncos</text></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 18.1,
+"fondo": 34.8,
+"pisos": 5,
+"marco": {
+"origen": [
+421.3,
+-238.22
+],
+"derecha": [
+0.99998,
+0.00588
+],
+"fondo": [
+0.00588,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.45,
+"a1": 12.45,
+"y0": 2.38,
+"y1": 3.38,
+"p": 1.06,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"#171717\"/><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#171717\" stroke=\"#e6d6aa\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"48\" r=\"19\" fill=\"#e6d6aa\"/><text x=\"50\" y=\"57\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" text-anchor=\"middle\" fill=\"#171717\">&amp;</text><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"18\" text-anchor=\"middle\" fill=\"#e6d6aa\"><text transform=\"translate(24 30) rotate(-38)\">B</text><text transform=\"translate(41 21) rotate(-13)\">E</text><text transform=\"translate(59 21) rotate(13)\">E</text><text transform=\"translate(76 30) rotate(38)\">R</text><text transform=\"translate(19 76) rotate(42)\">W</text><text transform=\"translate(34 86) rotate(20)\">I</text><text transform=\"translate(49 89)\">N</text><text transform=\"translate(66 86) rotate(-22)\">G</text><text transform=\"translate(80 76) rotate(-42)\">S</text></g><circle cx=\"12\" cy=\"50\" r=\"2.5\" fill=\"#e6d6aa\"/><circle cx=\"88\" cy=\"50\" r=\"2.5\" fill=\"#e6d6aa\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.15,
+"a1": 2.2,
+"y0": 4.1,
+"y1": 4.4,
+"p": 1.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 30\"><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"27\"><text x=\"4\" y=\"25\" fill=\"#1c1b1c\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"3\" y=\"24\" fill=\"#9a8a62\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text></g></svg>"
+}
+]
+}

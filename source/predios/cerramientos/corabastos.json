@@ -1,0 +1,124 @@
+{
+ "predio": "Corabastos",
+ "fuente": "Lindero: OpenStreetMap, vía 123049049 (ODbL). Reja gris de láminas sobre muro verde: fotos de calle, Carrera 80, mar-2026. Supuesto: el muro hacia el humedal, sin foto de calle.",
+ "dentro": [
+  -8100,
+  9980
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#9b9f9e",
+   "zocalo": "#2f5a46",
+   "altoZocalo": 0.8,
+   "dentro": [
+    -8100,
+    9980
+   ],
+   "nombre": "Carrera 80, de la Puerta 5 a la 3",
+   "puntos": [
+    [
+     -7878.4,
+     10149.7
+    ],
+    [
+     -7855.5,
+     10067.5
+    ],
+    [
+     -7815.9,
+     9925
+    ]
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#9b9f9e",
+   "zocalo": "#2f5a46",
+   "altoZocalo": 0.8,
+   "dentro": [
+    -8100,
+    9980
+   ],
+   "nombre": "Carrera 80, de la Puerta 3 al norte",
+   "puntos": [
+    [
+     -7816,
+     9905.4
+    ],
+    [
+     -7791.1,
+     9803.1
+    ]
+   ]
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "alto": 2.6,
+   "color": "#8a5646",
+   "concertina": true,
+   "dentro": [
+    -8300,
+    10000
+   ],
+   "nombre": "Hacia el humedal La Vaca",
+   "puntos": [
+    [
+     -8428.8,
+     10226.2
+    ],
+    [
+     -8414,
+     10228.2
+    ],
+    [
+     -8392.4,
+     10222.3
+    ],
+    [
+     -8330,
+     10261.7
+    ]
+   ]
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "alto": 2.6,
+   "color": "#8a5646",
+   "concertina": true,
+   "dentro": [
+    -8300,
+    10000
+   ],
+   "nombre": "Hacia el humedal La Vaca, sur",
+   "puntos": [
+    [
+     -8300,
+     10280.7
+    ],
+    [
+     -8249,
+     10313
+    ],
+    [
+     -8200.4,
+     10344.2
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -7855.5,
+   "z": 10067.5,
+   "ancho": 9,
+   "tipo": "porton",
+   "color": "#9b9f9e",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Puerta 4"
+  }
+ ]
+}

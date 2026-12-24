@@ -1,0 +1,58 @@
+{
+"ancho": 13.6,
+"fondo": 17.3,
+"pisos": 2,
+"marco": {
+"origen": [
+384.48,
+2600.98
+],
+"derecha": [
+-0.0995,
+0.99504
+],
+"fondo": [
+0.99504,
+0.0995
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.8,
+"a1": 7.1,
+"y0": 4.45,
+"y1": 6.15,
+"p": 4.62,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 170\"><rect width=\"230\" height=\"170\" fill=\"#222326\"/><g fill=\"#d8323a\"><path d=\"M74 20 Q115 33 156 20 L151 37 Q115 43 79 37 Z\"/><path d=\"M84 48 Q115 52 146 48 L144 57 Q115 60 86 57 Z\"/><path d=\"M96 39 L106 40 L102 72 L105 80 L84 80 L91 73 Z\"/><path d=\"M134 39 L124 40 L128 72 L125 80 L146 80 L139 73 Z\"/><path d=\"M111 40 H119 V51 H111 Z\"/></g><text x=\"115\" y=\"124\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"45\" fill=\"#f0eeea\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">TAKUMA</text><text x=\"115\" y=\"146\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#d8d5cf\" textLength=\"136\" lengthAdjust=\"spacing\">COCINA · SHOW</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 4.0,
+"y0": 2.72,
+"y1": 2.96,
+"p": 3.69,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 24\"><rect width=\"210\" height=\"24\" fill=\"#1c1d1f\"/><text x=\"6\" y=\"18\" font-family=\"Verdana, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#f0eeea\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">takuma</text><text x=\"94\" y=\"16\" font-family=\"Arial, sans-serif\" font-size=\"9\" fill=\"#d8d5cf\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">COCINA · SHOW</text><g fill=\"#f0eeea\"><path d=\"M175 3 Q189 7 203 3 L201 8 Q189 10 177 8 Z\"/><path d=\"M179 11 Q189 12.5 199 11 L198 14 Q189 15 180 14 Z\"/><path d=\"M182.500 8 L186 8.500 L184.500 19 L185.500 21 L178.500 21 L181 19 Z\"/><path d=\"M195.500 8 L192 8.500 L193.500 19 L192.500 21 L199.500 21 L197 19 Z\"/><path d=\"M187.700 9 H190.300 V12 H187.700 Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 10.9,
+"y0": 2.75,
+"y1": 2.93,
+"p": 0.39,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 18\"><rect width=\"270\" height=\"18\" fill=\"#1c1d1f\"/><text x=\"135\" y=\"13.500\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#d8d5cf\" textLength=\"230\" lengthAdjust=\"spacing\">TAKUMA COCINA SHOW</text></svg>"
+}
+]
+}

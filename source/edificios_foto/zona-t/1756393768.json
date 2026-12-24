@@ -1,0 +1,57 @@
+{
+"ancho": 21.8,
+"fondo": 39.4,
+"pisos": 7,
+"marco": {
+"origen": [
+686.53,
+1460.89
+],
+"derecha": [
+-0.99044,
+-0.13797
+],
+"fondo": [
+-0.13797,
+0.99044
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.15,
+"a1": 11.65,
+"y0": 1.84,
+"y1": 2.34,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 50\"><text x=\"6\" y=\"35\" font-family=\"'Brush Script MT', 'Segoe Script', cursive\" font-size=\"37\" font-style=\"italic\" fill=\"#2a211c\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Alcazar del Nogal</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 10.85,
+"y0": 1.42,
+"y1": 1.8,
+"p": -0.02,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 38\"><text x=\"8\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"35\" font-style=\"italic\" font-weight=\"bold\" fill=\"#2a211c\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">9-67</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.7,
+"a1": 11.98,
+"y0": 2.72,
+"y1": 2.88,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 16\"><rect width=\"28\" height=\"16\" fill=\"#20242c\"/><rect x=\"0.8\" y=\"0.8\" width=\"26.4\" height=\"14.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.5\"/><text x=\"3.5\" y=\"11.8\" font-family=\"Arial, sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#ffffff\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">9-67</text></svg>"
+}
+]
+}

@@ -1,0 +1,60 @@
+{
+"ancho": 15.6,
+"fondo": 13.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-3799.99,
+-9863.1
+],
+"derecha": [
+0.33441,
+0.94243
+],
+"fondo": [
+0.94243,
+-0.33441
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.84,
+"a1": 15.45,
+"y0": 3.02,
+"y1": 3.6,
+"p": 6.17,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 261 58\"><circle cx=\"22\" cy=\"28\" r=\"20\" fill=\"#c8302c\"/><circle cx=\"22\" cy=\"28\" r=\"17.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\"/><text x=\"9\" y=\"33\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"26\" lengthAdjust=\"spacingAndGlyphs\">24</text><text x=\"13\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7\" fill=\"#ffffff\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">horas</text><text x=\"50\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#ffffff\" textLength=\"99\" lengthAdjust=\"spacingAndGlyphs\">best</text><text x=\"151\" y=\"46\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#c8302c\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">mart</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.5,
+"a1": 11.7,
+"y0": 3.14,
+"y1": 3.44,
+"p": 6.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 30\"><rect width=\"120\" height=\"30\" fill=\"#d9713c\"/><rect x=\"1\" y=\"1\" width=\"118\" height=\"28\" fill=\"none\" stroke=\"#e9dccb\" stroke-width=\"2\"/><text x=\"15\" y=\"21\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"19\" fill=\"#ffffff\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">altoque</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.22,
+"a1": 12.68,
+"y0": 2.22,
+"y1": 2.8,
+"p": 6.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 58\"><rect width=\"146\" height=\"58\" fill=\"#c8302c\"/><text x=\"28\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"90\" lengthAdjust=\"spacingAndGlyphs\">best mart</text><text x=\"12\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">ABIERTO 24 HORAS</text></svg>"
+}
+]
+}

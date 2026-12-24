@@ -1,0 +1,83 @@
+{
+"ancho": 9.0,
+"fondo": 18.7,
+"pisos": 2,
+"marco": {
+"origen": [
+832.5,
+-4174.3
+],
+"derecha": [
+-0.28882,
+-0.95738
+],
+"fondo": [
+-0.95738,
+0.28882
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.65,
+"a1": 8.85,
+"y0": 5.08,
+"y1": 5.78,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 70\"><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"68\"><text x=\"7\" y=\"61\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#0d2f6b\">CONTINAUTOS</text><text x=\"4\" y=\"59\" textLength=\"408\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#174fa8\">CONTINAUTOS</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 0.6,
+"a1": 6.2,
+"y0": 4.2,
+"y1": 5.05,
+"p": 0.22,
+"reemplaza": [
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 85\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6d774\"/><stop offset=\"0.5\" stop-color=\"#d9a02c\"/><stop offset=\"1\" stop-color=\"#a86f14\"/></linearGradient></defs><rect width=\"560\" height=\"85\" fill=\"#1453c4\"/><path transform=\"translate(8 23) scale(1.15)\" d=\"M8 10H34L37 0H72L69 10H100L90 24H66L63 34H28L31 24H0Z\" fill=\"url(#g)\" stroke=\"#e9edf2\" stroke-width=\"2.5\" stroke-linejoin=\"miter\"/><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"64\"><text x=\"139\" y=\"68\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#0b3585\">CHEVROLET</text><text x=\"136\" y=\"65\" textLength=\"412\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f4f7\">CHEVROLET</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.92,
+"a1": 2.12,
+"y0": 1.27,
+"y1": 4.37,
+"p": 0.19,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 310\"><defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#20204a\"/><stop offset=\"0.3\" stop-color=\"#23265c\"/><stop offset=\"0.5\" stop-color=\"#1c49bd\"/><stop offset=\"1\" stop-color=\"#1c49c8\"/></linearGradient></defs><path d=\"M0 0H120V290L60 310L0 290Z\" fill=\"url(#b)\"/><rect width=\"120\" height=\"28\" fill=\"#15151f\"/><path transform=\"translate(23 6) scale(.22)\" d=\"M8 10H34L37 0H72L69 10H100L90 24H66L63 34H28L31 24H0Z\" fill=\"#e0ac3a\"/><path d=\"M60 6V22\" stroke=\"#aaa\" stroke-width=\".7\"/><path d=\"M78 13L83 7L91 6L86 13Z\" fill=\"#fff\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\"><text x=\"34\" y=\"21\" font-size=\"5\" textLength=\"27\">CHEVROLET</text><text x=\"85\" y=\"21\" font-size=\"5\" textLength=\"36\">CONTINAUTOS</text><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" fill=\"#f0663a\" stroke=\"#8e1f2c\" stroke-width=\".6\"><text x=\"60\" y=\"84\" font-size=\"21\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">COMPRA</text><text x=\"60\" y=\"102\" font-size=\"18\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">TU CHEVROLET</text></g><rect x=\"30\" y=\"106\" width=\"60\" height=\"7\" fill=\"#d9d4d0\"/><g font-size=\"12\"><text x=\"60\" y=\"137\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Y RECIBE BOLETAS</text><text x=\"60\" y=\"156\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">PARA EL FESTIVAL</text><text x=\"60\" y=\"174\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ESTÉREO PICNIC</text></g><g font-size=\"17\"><text x=\"60\" y=\"223\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">¡VIVE LA GRAN</text><text x=\"60\" y=\"242\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">EXPERIENCIA!</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.38,
+"a1": 7.58,
+"y0": 1.27,
+"y1": 4.37,
+"p": 0.19,
+"reemplaza": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 310\"><defs><linearGradient id=\"c\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#20204a\"/><stop offset=\"0.3\" stop-color=\"#23265c\"/><stop offset=\"0.5\" stop-color=\"#1c49bd\"/><stop offset=\"1\" stop-color=\"#1c49c8\"/></linearGradient></defs><path d=\"M0 0H120V290L60 310L0 290Z\" fill=\"url(#c)\"/><rect width=\"120\" height=\"28\" fill=\"#15151f\"/><path transform=\"translate(23 6) scale(.22)\" d=\"M8 10H34L37 0H72L69 10H100L90 24H66L63 34H28L31 24H0Z\" fill=\"#e0ac3a\"/><path d=\"M60 6V22\" stroke=\"#aaa\" stroke-width=\".7\"/><path d=\"M78 13L83 7L91 6L86 13Z\" fill=\"#fff\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\"><text x=\"34\" y=\"21\" font-size=\"5\" textLength=\"27\">CHEVROLET</text><text x=\"85\" y=\"21\" font-size=\"5\" textLength=\"36\">CONTINAUTOS</text><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" fill=\"#f0663a\" stroke=\"#8e1f2c\" stroke-width=\".6\"><text x=\"60\" y=\"84\" font-size=\"21\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">COMPRA</text><text x=\"60\" y=\"102\" font-size=\"18\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">TU CHEVROLET</text></g><rect x=\"30\" y=\"106\" width=\"60\" height=\"7\" fill=\"#d9d4d0\"/><g font-size=\"12\"><text x=\"60\" y=\"137\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Y RECIBE BOLETAS</text><text x=\"60\" y=\"156\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">PARA EL FESTIVAL</text><text x=\"60\" y=\"174\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">ESTÉREO PICNIC</text></g><g font-size=\"17\"><text x=\"60\" y=\"223\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">¡VIVE LA GRAN</text><text x=\"60\" y=\"242\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">EXPERIENCIA!</text></g></g></svg>"
+}
+]
+}

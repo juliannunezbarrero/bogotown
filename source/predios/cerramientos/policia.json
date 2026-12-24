@@ -1,0 +1,31 @@
+{"predio":"Escuela de Cadetes de Policía General Santander","fuente":"Lindero y cercas de OpenStreetMap (ODbL) y lote 002405001002 de Catastro (CC BY 4.0), ajustados a ojo sobre Esri; tipo de reja visto en fotos de calle de la Autopista Sur (jun-2025) y la Transversal 42 (nov-2023 y dic-2025)",
+"dentro":[-3380,12620],
+"tramos":[
+{"nombre":"Autopista Sur, occidente","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3771,12314.5],[-3566,12254.6],[-3553.4,12259.4],[-3546.6,12258.4],[-3509.5,12248.6],[-3505.4,12252.4],[-3485.9,12242.9],[-3471.1,12237.2]]},
+{"nombre":"Autopista Sur, entre porterías","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3471.1,12237.2],[-3474,12229.9],[-3469.9,12228.7],[-3433.1,12217.7],[-3422.6,12215.5],[-3416.8,12226.3]]},
+{"nombre":"Portería de la Avenida General Santander","tipo":"reja-zocalo","alto":2.7,"puntos":[[-3418,12218],[-3397.4,12213.6]]},
+{"nombre":"Autopista Sur, oriente","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3397.4,12213.6],[-3327.9,12196],[-3315.8,12209.2],[-3241.2,12195.8],[-3236.6,12198],[-3225.5,12193.6],[-3216,12192],[-3214,12187.5],[-3168.6,12178.5]]},
+{"nombre":"Colindancia con Villa Mayor","tipo":"muro-concreto","alto":2.5,"color":"#cfcabd","puntos":[[-3167.6,12177.2],[-3101,12328.4]]},
+{"nombre":"Transversal 42","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3101,12328.4],[-3092.8,12343.9],[-3090.5,12364.6],[-3085,12386.3],[-3061,12438.2],[-3048.4,12466.2],[-2970.2,12644.3],[-2965.4,12656.9],[-2964.7,12661.5],[-2964.9,12667],[-2966.8,12671.6],[-2970.4,12676],[-2979,12682.4],[-2983.4,12685.1],[-2991.2,12692.8],[-2995.7,12699.8],[-3001,12711],[-3004.7,12720.8],[-3007,12730.9],[-3007.2,12744],[-3006.1,12755.4],[-3003.4,12767.2],[-2998.8,12779.2],[-2992.8,12788.5],[-2987.5,12795.4],[-2982.4,12800.7],[-2979.6,12806.2]]},
+{"nombre":"Carrera 33, oriente","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-2979.6,12806.2],[-2980,12811.6],[-2992,12828],[-3023,12862.9],[-3061,12895],[-3073,12909.5]]},
+{"nombre":"Portería de la Carrera 33","tipo":"reja-zocalo","alto":2.7,"puntos":[[-3123,12931],[-3141.5,12934],[-3167,12944.5]]},
+{"nombre":"Costado de la portería","tipo":"reja-zocalo","alto":2.7,"puntos":[[-3167,12944.5],[-3161.5,12957]]},
+{"nombre":"Carrera 33, occidente","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3166,12963.5],[-3165.4,12970.6],[-3279.1,13054.2],[-3316,13082.4],[-3328,13091.6],[-3355,13112]]},
+{"nombre":"Colindancia con Venecia","tipo":"muro-ladrillo","alto":2.8,"retiro":1,"puntos":[[-3461.8,13057],[-3660,12920.2],[-3737.4,12866.2]]},
+{"nombre":"Colegio Nuestra Señora de Fátima","tipo":"malla-eslabonada","alto":2.4,"puntos":[[-3642.9,12707.9],[-3627.3,12683.5],[-3740.9,12602.1]]},
+{"nombre":"Costado de Fátima","tipo":"reja-zocalo","alto":2.7,"seto":{"alto":2.5,"fondo":1},"puntos":[[-3740.9,12602.1],[-3747,12591.4],[-3766,12521.5],[-3757,12519]]},
+{"nombre":"Estación de Policía Tunjuelito","tipo":"malla-eslabonada","alto":2.2,"puntos":[[-3315,12995.6],[-3461.8,13056]]},
+{"nombre":"Tenis en arcilla","tipo":"malla-eslabonada","alto":3,"color":"#2f4a3c","dentro":[-3543,12545],"puntos":[[-3508,12571],[-3539,12504.2]]},
+{"nombre":"Tenis en arcilla, occidente","tipo":"malla-eslabonada","alto":3,"color":"#2f4a3c","dentro":[-3543,12545],"puntos":[[-3575.6,12521.2],[-3545,12588]]},
+{"nombre":"Canchas azules","tipo":"malla-eslabonada","alto":3,"color":"#2f4a3c","cerrado":true,"puntos":[[-3159.6,12521.6],[-3126,12505.2],[-3109.5,12538.6],[-3143.6,12555.3]]},
+{"nombre":"Prados amurallados, occidente","tipo":"muro-concreto","alto":2.2,"color":"#e6e4dc","dentro":[-3480,12670],"puntos":[[-3481,12627],[-3507,12681]]},
+{"nombre":"Prados amurallados, oriente","tipo":"muro-concreto","alto":2.2,"color":"#e6e4dc","dentro":[-3480,12670],"puntos":[[-3436.5,12648.5],[-3467,12698]]}
+],
+"porterias":[
+{"nombre":"Avenida Héroes","x":-3488,"z":12243.8,"ancho":16,"tipo":"porton","color":"#17191b","caseta":true},
+{"nombre":"Avenida General Santander","x":-3409,"z":12216.2,"ancho":10,"tipo":"talanquera","color":"#d9b52c"},
+{"nombre":"Avenida Chile, costado nororiental","x":-3231,"z":12195.8,"ancho":8,"tipo":"porton","color":"#17191b","caseta":true},
+{"nombre":"Transversal 42","x":-3054.7,"z":12452.2,"ancho":12,"tipo":"porton","color":"#e2e5e4","caseta":true},
+{"nombre":"Carrera 33","x":-3154,"z":12939.2,"ancho":14,"tipo":"talanquera","color":"#d9b52c","caseta":true},
+{"nombre":"Estación de Policía Tunjuelito","x":-3322,"z":13087,"ancho":7,"tipo":"porton","color":"#17191b"}
+]}

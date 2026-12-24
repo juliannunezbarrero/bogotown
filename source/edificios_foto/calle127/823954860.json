@@ -1,0 +1,47 @@
+{
+"ancho": 26.6,
+"fondo": 44.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-3965.08,
+-2062.84
+],
+"derecha": [
+-0.90454,
+0.42639
+],
+"fondo": [
+0.42639,
+0.90454
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.5,
+"a1": 6.3,
+"y0": 8.2,
+"y1": 10.1,
+"p": 0.46,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 190\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"106\"><text x=\"9\" y=\"89\" textLength=\"464\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a9abac\">MADIAUTOS</text><text x=\"5\" y=\"85\" textLength=\"464\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4b4d50\">MADIAUTOS</text></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"108\"><text x=\"200\" y=\"181\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f5f98\">Usados</text><text x=\"196\" y=\"178\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f86cf\">Usados</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 1.2,
+"a1": 10.8,
+"y0": 7.85,
+"y1": 10.2,
+"p": 26.54,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 235\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"138\"><text x=\"13\" y=\"110\" textLength=\"938\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#a9abac\">MADIAUTOS</text><text x=\"8\" y=\"106\" textLength=\"938\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#4b4d50\">MADIAUTOS</text></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"136\"><text x=\"419\" y=\"226\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f5f98\">Usados</text><text x=\"414\" y=\"222\" textLength=\"520\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2f86cf\">Usados</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 14.6,
+"fondo": 26.8,
+"pisos": 7,
+"marco": {
+"origen": [
+438.29,
+1374.41
+],
+"derecha": [
+-0.05256,
+0.99862
+],
+"fondo": [
+0.99862,
+0.05256
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 7.3,
+"y0": 3.26,
+"y1": 3.5,
+"p": 0.56,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 24\"><g fill=\"#211a17\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"18\"><text x=\"3\" y=\"18.5\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">CARRERA</text><text x=\"115\" y=\"18.5\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">12</text><text x=\"143\" y=\"18.5\" textLength=\"21\" lengthAdjust=\"spacingAndGlyphs\">Nº</text><text x=\"167\" y=\"18.5\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">79</text><rect x=\"194.5\" y=\"11\" width=\"5\" height=\"2.6\"/><text x=\"202\" y=\"18.5\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">30</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.85,
+"a1": 8.72,
+"y0": 3.16,
+"y1": 3.7,
+"p": 0.56,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 87 54\"><text x=\"20\" y=\"10\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"10\" fill=\"#211a17\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><ellipse cx=\"43.5\" cy=\"34\" rx=\"41.5\" ry=\"18\" fill=\"#b98068\" stroke=\"#211a17\" stroke-width=\"2.6\"/><text x=\"8\" y=\"34\" font-family=\"Georgia, serif\" font-weight=\"700\" font-size=\"14\" fill=\"#211a17\" stroke=\"#211a17\" stroke-width=\"0.4\" textLength=\"71\" lengthAdjust=\"spacingAndGlyphs\">MARBELLA</text><text x=\"29\" y=\"48\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"18\" fill=\"#211a17\" stroke=\"#211a17\" stroke-width=\"0.4\" textLength=\"31\" lengthAdjust=\"spacingAndGlyphs\">Real</text></svg>"
+}
+]
+}

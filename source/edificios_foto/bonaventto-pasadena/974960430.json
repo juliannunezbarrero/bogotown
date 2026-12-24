@@ -1,0 +1,46 @@
+{
+"ancho": 12.1,
+"fondo": 26.5,
+"pisos": 5,
+"marco": {
+"origen": [
+-1779.28,
+-1420.88
+],
+"derecha": [
+0.30511,
+0.95232
+],
+"fondo": [
+0.95232,
+-0.30511
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.05,
+"a1": 9.1,
+"y0": 4.28,
+"y1": 4.96,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 68\"><g fill=\"#1c1816\"><text x=\"4\" y=\"29\" font-family=\"'Brush Script MT', 'Brush Script Std', cursive\" font-style=\"italic\" font-size=\"31\" stroke=\"#1c1816\" stroke-width=\"0.5\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">Escorial de Pasadena</text><text x=\"24\" y=\"59\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"18\" stroke=\"#1c1816\" stroke-width=\"0.5\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">CRA.51 Nº106-86</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.48,
+"a1": 7.78,
+"y0": 3.6,
+"y1": 3.75,
+"p": 2.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 15\"><rect width=\"30\" height=\"15\" fill=\"#222222\"/><text x=\"15\" y=\"10.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#ffffff\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">106-86</text></svg>"
+}
+]
+}

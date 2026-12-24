@@ -1,0 +1,55 @@
+{
+"ancho": 10.1,
+"fondo": 15.7,
+"pisos": 2,
+"marco": {
+"origen": [
+325.7,
+1437.85
+],
+"derecha": [
+0.08938,
+-0.996
+],
+"fondo": [
+-0.996,
+-0.08938
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 1.1,
+"y0": 2.05,
+"y1": 2.52,
+"p": 1.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 47\"><path d=\"M37.5 0L61 23.5L37.5 47L14 23.5Z\" fill=\"#202a68\"/><rect x=\"0\" y=\"13\" width=\"75\" height=\"21\" fill=\"#202a68\"/><text x=\"37.5\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12.5\" fill=\"#e4e8f2\" text-anchor=\"middle\" textLength=\"67\" lengthAdjust=\"spacingAndGlyphs\">CAPEZUCA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 3.1,
+"y0": 2.05,
+"y1": 2.52,
+"p": 1.12,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 47\"><path d=\"M40 0L63.5 23.5L40 47L16.5 23.5Z\" fill=\"#202a68\"/><rect x=\"0\" y=\"13\" width=\"80\" height=\"21\" fill=\"#202a68\"/><text x=\"40\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12.5\" fill=\"#e4e8f2\" text-anchor=\"middle\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">CAPEZUCA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.2,
+"a1": 7.1,
+"y0": 2.15,
+"y1": 3.05,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 90\"><circle cx=\"45\" cy=\"45\" r=\"45\" fill=\"#a88b55\"/><circle cx=\"45\" cy=\"45\" r=\"42\" fill=\"#eeebe8\"/><path d=\"M27 20Q43 10 64 18Q46 14 27 20Z\" fill=\"#302c2b\"/><text x=\"45\" y=\"37\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"18\" fill=\"#252222\" text-anchor=\"middle\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">Beauty Bar</text><text x=\"45\" y=\"54\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"12\" fill=\"#252222\" text-anchor=\"middle\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">BY VANE MORA</text><g fill=\"#c65770\"><path d=\"M25 64h5v8h-5zM26 60h3v3h-3z\"/><circle cx=\"45\" cy=\"70\" r=\"3.5\"/><path d=\"M60 64q3-4 6 0v7h-6z\"/></g><path d=\"M37 78Q45 82 53 78\" fill=\"none\" stroke=\"#302c2b\" stroke-width=\"1\"/></svg>"
+}
+]
+}

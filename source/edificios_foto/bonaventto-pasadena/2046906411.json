@@ -1,0 +1,33 @@
+{
+"ancho": 23.7,
+"fondo": 8.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-1443.5,
+-1246.3
+],
+"derecha": [
+-0.95242,
+0.30478
+],
+"fondo": [
+0.30478,
+0.95242
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.32,
+"a1": 11.98,
+"y0": 2.2,
+"y1": 2.7,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 66 50\"><rect width=\"66\" height=\"50\" fill=\"#3f9273\"/><rect x=\"1.5\" y=\"1.5\" width=\"63\" height=\"47\" fill=\"none\" stroke=\"#e6f1ec\" stroke-width=\"1\"/><text x=\"33\" y=\"19\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><rect x=\"7\" y=\"25\" width=\"52\" height=\"3\" fill=\"#d5e8df\"/><rect x=\"7\" y=\"32\" width=\"52\" height=\"3\" fill=\"#d5e8df\"/><rect x=\"14\" y=\"39\" width=\"38\" height=\"3\" fill=\"#d5e8df\"/></svg>"
+}
+]
+}

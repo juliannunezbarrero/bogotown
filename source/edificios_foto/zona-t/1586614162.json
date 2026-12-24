@@ -1,0 +1,81 @@
+{
+"ancho": 20.0,
+"fondo": 25.9,
+"pisos": 7,
+"marco": {
+"origen": [
+411.52,
+1359.78
+],
+"derecha": [
+0.09457,
+-0.99552
+],
+"fondo": [
+-0.99552,
+-0.09457
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 16.75,
+"a1": 19.6,
+"y0": 3.65,
+"y1": 3.98,
+"p": 1.19,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 33\"><text x=\"4\" y=\"26\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"26\" fill=\"#1c1817\" textLength=\"277\" lengthAdjust=\"spacingAndGlyphs\">CRA. 12 Nº 79-</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.15,
+"a1": 7.0,
+"y0": 14.0,
+"y1": 14.6,
+"p": 1.32,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 60\"><rect width=\"85\" height=\"60\" fill=\"#4b4a45\"/><rect x=\"1.5\" y=\"2\" width=\"82\" height=\"35\" fill=\"#2c8a4a\" stroke=\"#e6efe6\" stroke-width=\"2.5\"/><text x=\"6\" y=\"27\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"21\" fill=\"#f4f8f2\" textLength=\"73\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><rect x=\"6\" y=\"40\" width=\"73\" height=\"18\" fill=\"#e6efe6\"/><g fill=\"#2c8a4a\"><rect x=\"9\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"16\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"23\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"32\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"39\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"46\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"55\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"62\" y=\"44\" width=\"5\" height=\"10\"/><rect x=\"69\" y=\"44\" width=\"5\" height=\"10\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.3,
+"a1": 15.25,
+"y0": 14.05,
+"y1": 14.65,
+"p": 0.45,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 60\"><rect width=\"95\" height=\"60\" fill=\"#f0f0ee\"/><text x=\"5\" y=\"27\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#77777a\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"5\" y=\"52\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#77777a\" textLength=\"85\" lengthAdjust=\"spacingAndGlyphs\">OFICINAS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 6.6,
+"y0": 2.15,
+"y1": 2.5,
+"p": 1.29,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 65 35\"><rect width=\"65\" height=\"35\" fill=\"#f1eee4\"/><path d=\"M7 3 L12 12 H2 Z\" fill=\"#e9a52b\" stroke=\"#222222\" stroke-width=\"1\"/><text x=\"15\" y=\"11.5\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"9\" fill=\"#222222\" textLength=\"47\" lengthAdjust=\"spacingAndGlyphs\">PRECAUCION</text><rect x=\"2\" y=\"15\" width=\"61\" height=\"8\" fill=\"#e58a2c\"/><path d=\"M5 23 l4 -8 h4 l-4 8z M14 23 l4 -8 h4 l-4 8z M23 23 l4 -8 h4 l-4 8z M32 23 l4 -8 h4 l-4 8z M41 23 l4 -8 h4 l-4 8z M50 23 l4 -8 h4 l-4 8z\" fill=\"#222222\"/><text x=\"3\" y=\"31.5\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"6.5\" fill=\"#222222\" textLength=\"59\" lengthAdjust=\"spacingAndGlyphs\">PUERTA AUTOMATICA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 6.0,
+"y0": 3.45,
+"y1": 3.7,
+"p": 1.19,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 25 25\"><rect width=\"25\" height=\"25\" fill=\"#e6ddd8\"/><circle cx=\"12.5\" cy=\"12.5\" r=\"9.5\" fill=\"#f3eeea\" stroke=\"#9a3a35\" stroke-width=\"2\"/><text x=\"12.5\" y=\"16\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"10\" fill=\"#3a2a28\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">30</text></svg>"
+}
+]
+}

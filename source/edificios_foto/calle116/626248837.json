@@ -1,0 +1,79 @@
+{
+"ancho": 10.2,
+"fondo": 23.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-3976.4,
+-952.4
+],
+"derecha": [
+0.99967,
+0.02585
+],
+"fondo": [
+0.02585,
+-0.99967
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.84,
+"a1": 3.96,
+"y0": 0.24,
+"y1": 1.36,
+"p": 0.25,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 112 112\"><rect width=\"112\" height=\"112\" fill=\"#bfd8d1\"/><g fill=\"none\" stroke=\"#1c1c1e\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M99 37A48 48 0 1 0 103 65\" stroke-width=\"2\"/><path d=\"M38 32C35 48 31 64 25 81\" stroke-width=\"3.4\"/><path d=\"M20 43C27 29 49 23 54 33C58 43 45 51 34 53C48 50 57 57 52 68C47 80 32 85 22 78\" stroke-width=\"2.8\"/><path d=\"M55 69C65 68 73 60 69 55C64 50 55 61 57 71C59 82 74 76 83 63C88 55 94 50 105 48\" stroke-width=\"2.6\"/><path d=\"M83 63C88 60 92 63 91 68\" stroke-width=\"1.8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.72,
+"a1": 6.88,
+"y0": 0.21,
+"y1": 1.37,
+"p": 0.25,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 116 116\"><rect width=\"116\" height=\"116\" fill=\"#c3dbd4\"/><g transform=\"translate(2 2)\" fill=\"none\" stroke=\"#1c1c1e\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M99 37A48 48 0 1 0 103 65\" stroke-width=\"2\"/><path d=\"M38 32C35 48 31 64 25 81\" stroke-width=\"3.4\"/><path d=\"M20 43C27 29 49 23 54 33C58 43 45 51 34 53C48 50 57 57 52 68C47 80 32 85 22 78\" stroke-width=\"2.8\"/><path d=\"M55 69C65 68 73 60 69 55C64 50 55 61 57 71C59 82 74 76 83 63C88 55 94 50 105 48\" stroke-width=\"2.6\"/><path d=\"M83 63C88 60 92 63 91 68\" stroke-width=\"1.8\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 6.35,
+"y0": 1.6,
+"y1": 2.85,
+"p": 0.25,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 125\"><rect width=\"130\" height=\"125\" fill=\"#c9c6c4\"/><path d=\"M28 19C42 8 50 10 45 18C58 9 66 11 64 17C76 10 88 12 100 9\" fill=\"none\" stroke=\"#77717a\" stroke-width=\"2\" stroke-linecap=\"round\"/><g id=\"w\"><path d=\"M60 112C62 88 55 72 39 61C25 51 12 45 5 30C2 47 6 58 14 65C8 64 5 62 3 59C5 73 13 80 22 83C16 84 12 83 9 81C14 93 23 97 33 97C29 99 25 99 22 98C32 110 47 107 60 112Z\" fill=\"#5b2a78\"/><path d=\"M58 105C54 86 43 74 27 65M55 104C45 91 34 85 22 83M52 105C45 99 40 97 33 97\" fill=\"none\" stroke=\"#a565b4\" stroke-width=\"2.5\"/><path d=\"M57 95C51 77 37 66 17 53\" fill=\"none\" stroke=\"#30205a\" stroke-width=\"3\"/></g><g transform=\"translate(130 0) scale(-1 1)\"><path d=\"M60 112C62 88 55 72 39 61C25 51 12 45 5 30C2 47 6 58 14 65C8 64 5 62 3 59C5 73 13 80 22 83C16 84 12 83 9 81C14 93 23 97 33 97C29 99 25 99 22 98C32 110 47 107 60 112Z\" fill=\"#6a2f83\"/><path d=\"M58 105C54 86 43 74 27 65M55 104C45 91 34 85 22 83M52 105C45 99 40 97 33 97\" fill=\"none\" stroke=\"#b571bb\" stroke-width=\"2.5\"/><path d=\"M57 95C51 77 37 66 17 53\" fill=\"none\" stroke=\"#38225f\" stroke-width=\"3\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 6.2,
+"y0": 3.1,
+"y1": 3.42,
+"p": -0.01,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 32\"><text x=\"4\" y=\"23\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"19\" fill=\"#2a2a2a\" textLength=\"217\" lengthAdjust=\"spacingAndGlyphs\">Av. Calle 116 No. 71F-18</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.68,
+"a1": 10.14,
+"y0": 1.72,
+"y1": 2.2,
+"p": -0.02,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 46 48\"><rect width=\"46\" height=\"48\" fill=\"#d2d0ca\"/><rect x=\"0.5\" y=\"0.5\" width=\"45\" height=\"47\" fill=\"none\" stroke=\"#aaa69e\"/><text x=\"4\" y=\"20\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"16\" fill=\"#55504a\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Belleza</text><path d=\"M6 28H40M6 34H40M6 40H30\" stroke=\"#8b867e\" stroke-width=\"1.5\"/></svg>"
+}
+]
+}

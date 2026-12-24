@@ -1,0 +1,60 @@
+{
+"ancho": 9.0,
+"fondo": 18.2,
+"pisos": 3,
+"marco": {
+"origen": [
+-3281.9,
+1823.9
+],
+"derecha": [
+-0.04416,
+0.99902
+],
+"fondo": [
+0.99902,
+0.04416
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.48,
+"a1": 2.25,
+"y0": 3.22,
+"y1": 3.65,
+"p": -0.72,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 177 43\"><rect width=\"177\" height=\"43\" fill=\"#e2e2dd\"/><text x=\"5\" y=\"25\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"27\" fill=\"#b3262b\" textLength=\"167\" lengthAdjust=\"spacingAndGlyphs\">SE VENDE</text><text x=\"5\" y=\"40\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"16\" fill=\"#b3262b\" textLength=\"167\" lengthAdjust=\"spacingAndGlyphs\">ESTA PROPIEDAD</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.95,
+"a1": 3.75,
+"y0": 0.62,
+"y1": 1.86,
+"p": 0.11,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 124\"><g fill=\"none\" stroke=\"#8e3550\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 8v1M14 15C14 22 5 22 5 29C5 36 14 36 17 31\"/><path d=\"M35 9C22 9 22 33 34 33C47 33 47 9 35 9M36 25L46 37\"/><path d=\"M54 8C52 26 54 33 61 32C69 31 69 20 69 7\"/><path d=\"M79 8L78 32\"/><path d=\"M103 9L89 10L88 32L104 30M89 20L100 19M95 5L101 0\"/><path d=\"M112 33L113 8L128 31L130 6\"/><path d=\"M42 43C27 40 24 65 41 63\"/><path d=\"M48 65L57 41L66 64M51 56L63 55\"/><path d=\"M74 65L74 42C89 38 89 53 75 54L90 65\"/><path d=\"M95 64L105 40L113 63M98 55L110 54\"/><path d=\"M119 41L134 40M128 41C129 58 127 66 118 60\"/><path d=\"M148 40C136 41 137 63 149 62C161 60 160 39 148 40\"/><path d=\"M91 71L79 72L79 88L92 87M80 79L89 79\"/><path d=\"M112 71C99 69 98 78 106 79C116 81 111 90 99 86\"/><path d=\"M27 97C11 91 8 120 27 116\"/><path d=\"M33 118L42 94L51 117M36 109L48 108\"/><path d=\"M59 95L58 117\"/><path d=\"M81 96C65 92 64 119 82 115\"/><path d=\"M103 94L90 95L90 117L104 115M90 105L101 104\"/><path d=\"M112 95L112 117C133 117 132 93 110 95\"/><path d=\"M145 94C132 95 133 118 146 116C159 114 157 93 145 94\"/><path d=\"M163 98C166 90 177 94 173 101C170 105 168 105 168 110M168 117v1\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.65,
+"a1": 7.45,
+"y0": 1.02,
+"y1": 1.82,
+"p": 0.11,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><path d=\"M30 61V20H43C61 20 61 45 43 45H38V61ZM38 27V38H42C51 38 51 27 42 27Z\" fill=\"#1c1c1c\" fill-rule=\"evenodd\"/><circle cx=\"40\" cy=\"40\" r=\"34\" fill=\"none\" stroke=\"#7a2f35\" stroke-width=\"6\"/><path d=\"M16 16L64 64\" stroke=\"#7a2f35\" stroke-width=\"5\"/></svg>"
+}
+]
+}

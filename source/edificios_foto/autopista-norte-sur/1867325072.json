@@ -1,0 +1,37 @@
+{
+"ancho": 10.5,
+"fondo": 24.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-1077.81,
+-977.82
+],
+"derecha": [
+-0.30653,
+-0.95186
+],
+"fondo": [
+-0.95186,
+0.30653
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.4,
+"a1": 9.5,
+"y0": 3.1,
+"y1": 7.6,
+"p": 0.03,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 810 450\"><path d=\"M400 8 C210 -8 5 90 5 212 C5 290 120 326 285 314 C160 312 62 280 62 205 C62 110 220 22 400 8 Z\" fill=\"#e9e8e6\"/><path d=\"M330 10 C440 4 540 30 590 82\" fill=\"none\" stroke=\"#e9e8e6\" stroke-width=\"5\" stroke-linecap=\"round\"/><g font-family=\"Georgia, serif\" font-weight=\"bold\" fill=\"#f1f0ee\" stroke=\"#47271f\" stroke-width=\"5\" paint-order=\"stroke\"><text x=\"72\" y=\"245\" font-size=\"215\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">M</text><text x=\"236\" y=\"245\" font-size=\"172\" textLength=\"514\" lengthAdjust=\"spacingAndGlyphs\">ICROM</text></g><g font-family=\"Arial, sans-serif\" fill=\"#f1f0ee\"><text x=\"410\" y=\"311\" font-size=\"46\" fill=\"#e4e0dc\" textLength=\"360\" lengthAdjust=\"spacingAndGlyphs\">PISOS EN MADERA</text><g font-weight=\"bold\" font-size=\"41\"><text x=\"420\" y=\"362\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\">MOBILIARIOS PARA</text><text x=\"395\" y=\"402\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTES-CAFETERIAS</text><text x=\"375\" y=\"442\" textLength=\"425\" lengthAdjust=\"spacingAndGlyphs\">SILLAS-AUDITORIOS-IGLESIAS</text></g></g></svg>"
+}
+]
+}

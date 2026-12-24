@@ -1,0 +1,66 @@
+{
+"ancho": 10.1,
+"fondo": 17.0,
+"pisos": 4,
+"marco": {
+"origen": [
+241.8,
+1443.8
+],
+"derecha": [
+-0.10068,
+0.99492
+],
+"fondo": [
+0.99492,
+0.10068
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 3.75,
+"y0": 1.2,
+"y1": 2.59,
+"p": -0.04,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35 139\"><rect width=\"35\" height=\"139\" fill=\"#e3c62e\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"15\" fill=\"#a3251d\" text-anchor=\"middle\"><text x=\"17.5\" y=\"16\">C</text><text x=\"17.5\" y=\"31\">A</text><text x=\"17.5\" y=\"46\">F</text><text x=\"17.5\" y=\"61\">E</text><text x=\"17.5\" y=\"76\">T</text><text x=\"17.5\" y=\"91\">E</text><text x=\"17.5\" y=\"106\">R</text><text x=\"17.5\" y=\"121\">I</text><text x=\"17.5\" y=\"135\">A</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.98,
+"a1": 9.62,
+"y0": 0.5,
+"y1": 2.45,
+"p": -0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 195\"><rect width=\"64\" height=\"195\" fill=\"#db6a25\"/><path d=\"M0 0H64V10Q32 24 0 10Z\" fill=\"#b9431c\"/><text x=\"4\" y=\"36\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"11\" fill=\"#fff0c0\" textLength=\"56\" lengthAdjust=\"spacingAndGlyphs\">DESAYUNOS</text><rect x=\"8\" y=\"42\" width=\"48\" height=\"2\" fill=\"#f3cf55\"/><g fill=\"#fff0c0\"><rect x=\"10\" y=\"54\" width=\"44\" height=\"4\"/><rect x=\"14\" y=\"65\" width=\"36\" height=\"4\"/><rect x=\"10\" y=\"76\" width=\"44\" height=\"4\"/><rect x=\"16\" y=\"87\" width=\"32\" height=\"4\"/><rect x=\"10\" y=\"98\" width=\"44\" height=\"4\"/><rect x=\"14\" y=\"109\" width=\"36\" height=\"4\"/></g><ellipse cx=\"32\" cy=\"156\" rx=\"25\" ry=\"14\" fill=\"#f4ead2\"/><ellipse cx=\"32\" cy=\"154\" rx=\"18\" ry=\"9\" fill=\"#e9b43a\"/><circle cx=\"27\" cy=\"153\" r=\"5\" fill=\"#fff6dc\"/><circle cx=\"27\" cy=\"153\" r=\"2.3\" fill=\"#e88a1c\"/><path d=\"M36 157q6-8 11-2\" fill=\"none\" stroke=\"#8e3a18\" stroke-width=\"4\"/><rect y=\"184\" width=\"64\" height=\"11\" fill=\"#b9431c\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.9,
+"a1": 3.4,
+"y0": 1.25,
+"y1": 2.95,
+"p": 10.06,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 170\"><rect width=\"250\" height=\"170\" fill=\"#d6d5d0\"/><rect x=\"2\" y=\"2\" width=\"246\" height=\"166\" fill=\"none\" stroke=\"#f0efeb\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#b59a4c\" stroke-width=\"2\"><circle cx=\"125\" cy=\"32\" r=\"19\"/><path d=\"M115 12L113 4L120 8L125 2L130 8L137 4L135 12\"/></g><text x=\"125\" y=\"42\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"28\" fill=\"#b59a4c\" text-anchor=\"middle\">R</text><text x=\"50\" y=\"75\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"21\" fill=\"#b59a4c\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">Barba Moderna</text><rect x=\"65\" y=\"82\" width=\"120\" height=\"2\" fill=\"#b59a4c\"/><rect x=\"20\" y=\"93\" width=\"60\" height=\"52\" fill=\"#e6e5e0\"/><circle cx=\"50\" cy=\"117\" r=\"18\" fill=\"none\" stroke=\"#2b2b2b\" stroke-width=\"2\"/><text x=\"50\" y=\"126\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#2b2b2b\" text-anchor=\"middle\">R</text><rect x=\"20\" y=\"148\" width=\"60\" height=\"10\" fill=\"#b59a4c\"/><rect x=\"96\" y=\"98\" width=\"50\" height=\"50\" fill=\"#f4f3ef\"/><g fill=\"none\" stroke=\"#222\" stroke-width=\"3\"><rect x=\"100\" y=\"102\" width=\"11\" height=\"11\"/><rect x=\"131\" y=\"102\" width=\"11\" height=\"11\"/><rect x=\"100\" y=\"133\" width=\"11\" height=\"11\"/></g><path d=\"M116 101h4v7h-4zM123 105h4v8h-4zM115 116h8v4h-8zM100 118h9v4h-9zM126 117h5v7h-5zM135 119h8v4h-8zM103 125h7v4h-7zM115 125h6v7h-6zM124 129h9v4h-9zM137 128h6v7h-6zM116 137h4v8h-4zM125 137h7v7h-7zM136 139h7v5h-7z\" fill=\"#222\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#2b2b2b\"><text x=\"160\" y=\"116\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">Separa tu</text><text x=\"160\" y=\"133\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Corte y barba</text></g></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 8.6,
+"fondo": 21.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-3759.4,
+-909.8
+],
+"derecha": [
+-0.99973,
+-0.02325
+],
+"fondo": [
+-0.02325,
+0.99973
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": -0.82,
+"a1": -0.13,
+"y0": 3.6,
+"y1": 4.85,
+"p": 7.71,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 69 125\"><rect width=\"69\" height=\"125\" fill=\"#2b4a68\"/><rect x=\"1.5\" y=\"1.5\" width=\"66\" height=\"122\" fill=\"none\" stroke=\"#1b3046\" stroke-width=\"3\"/><g fill=\"#a9cdd6\"><path d=\"M8 20h14l-2 24h-10z\"/><path d=\"M27.5 20h14l-2 24h-10z\"/><path d=\"M47 20h14l-2 24h-10z\"/><path d=\"M7 16q8-9 16 0v3h-16z\"/><path d=\"M26.5 16q8-9 16 0v3h-16z\"/><path d=\"M46 16q8-9 16 0v3h-16z\"/></g><g fill=\"#2b4a68\"><rect x=\"10\" y=\"27\" width=\"10\" height=\"8\"/><rect x=\"29.500\" y=\"27\" width=\"10\" height=\"8\"/><rect x=\"49\" y=\"27\" width=\"10\" height=\"8\"/></g><text x=\"34.5\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" text-anchor=\"middle\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6edf0\">C&amp;C</text><rect x=\"8\" y=\"95\" width=\"53\" height=\"3\" fill=\"#a9cdd6\"/><rect x=\"14\" y=\"104\" width=\"41\" height=\"3\" fill=\"#a9cdd6\"/></svg>"
+},
+{
+"cara": "der",
+"a0": -0.82,
+"a1": -0.13,
+"y0": 3.6,
+"y1": 4.85,
+"p": 7.83,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 69 125\"><rect width=\"69\" height=\"125\" fill=\"#2b4a68\"/><rect x=\"1.5\" y=\"1.5\" width=\"66\" height=\"122\" fill=\"none\" stroke=\"#1b3046\" stroke-width=\"3\"/><g fill=\"#a9cdd6\"><path d=\"M8 20h14l-2 24h-10z\"/><path d=\"M27.5 20h14l-2 24h-10z\"/><path d=\"M47 20h14l-2 24h-10z\"/><path d=\"M7 16q8-9 16 0v3h-16z\"/><path d=\"M26.5 16q8-9 16 0v3h-16z\"/><path d=\"M46 16q8-9 16 0v3h-16z\"/></g><g fill=\"#2b4a68\"><rect x=\"10\" y=\"27\" width=\"10\" height=\"8\"/><rect x=\"29.500\" y=\"27\" width=\"10\" height=\"8\"/><rect x=\"49\" y=\"27\" width=\"10\" height=\"8\"/></g><text x=\"34.5\" y=\"83\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" text-anchor=\"middle\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e6edf0\">C&amp;C</text><rect x=\"8\" y=\"95\" width=\"53\" height=\"3\" fill=\"#a9cdd6\"/><rect x=\"14\" y=\"104\" width=\"41\" height=\"3\" fill=\"#a9cdd6\"/></svg>"
+}
+]
+}

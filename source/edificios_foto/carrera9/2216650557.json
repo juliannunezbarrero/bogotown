@@ -1,0 +1,68 @@
+{
+"ancho": 16.0,
+"fondo": 19.5,
+"pisos": 2,
+"marco": {
+"origen": [
+-1194.2,
+-7413.97
+],
+"derecha": [
+0.31139,
+0.95028
+],
+"fondo": [
+0.95028,
+-0.31139
+]
+},
+"logos": [
+{
+"y0": 1.1,
+"y1": 2.3,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 120\"><g fill=\"#e9a21f\" stroke=\"#1d1b1c\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8 24Q16 8 27 14L24 42L34 38L38 12Q48 6 54 14L46 98Q38 108 30 100L33 64L22 68L19 102Q9 108 4 98Z\"/><path d=\"M62 22Q78 14 80 38Q82 74 68 90Q54 98 49 78Q46 38 62 22Z\"/><path d=\"M82 24Q90 14 95 24L92 68Q97 74 99 64L101 22Q109 14 113 24L110 78Q102 98 88 90Q78 82 82 24Z\"/><path d=\"M131 18Q119 14 114 40Q108 82 120 94Q130 96 133 82L125 72Q121 48 133 38Z\"/><path d=\"M132 22Q150 8 151 32Q151 46 144 52L153 88Q146 100 140 90L135 68L134 96Q126 98 125 88Z\"/><path d=\"M147 46Q154 28 160 44L163 98Q157 108 153 98L152 84L146 86L144 104Q137 106 137 96Z\"/></g><g fill=\"none\" stroke=\"#1d1b1c\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M64 40Q70 42 66 66Q61 74 61 58Z\"/><path d=\"M139 32Q144 30 142 42L138 44M152 60L154 70\"/><path d=\"M10 110L30 107M58 100L78 101M96 100L116 102\"/></g><g fill=\"none\" stroke=\"#f6cf57\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M14 26L12 60M44 20L41 48M56 38L54 62M87 30L86 60M117 44L116 66\"/></g></svg>",
+"perfil": [
+[
+14.2066,
+2.2099
+],
+[
+15.8434,
+2.3551
+]
+]
+},
+{
+"y0": 1.65,
+"y1": 2.25,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 60\"><rect width=\"120\" height=\"60\" fill=\"#d3d4d2\"/><text x=\"60\" y=\"26\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#b92a2a\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text><text x=\"60\" y=\"53\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#33353a\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">310 2250720</text></svg>",
+"perfil": [
+[
+10.0048,
+2.0627
+],
+[
+11.1952,
+2.0627
+]
+]
+},
+{
+"cara": "frente",
+"a0": 12.5,
+"a1": 14.1,
+"y0": 2.76,
+"y1": 2.98,
+"p": 1.09,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 22\"><g font-family=\"Arial, sans-serif\" font-size=\"19\" fill=\"#c0679a\"><text x=\"3\" y=\"18\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">HURACDO</text><text x=\"112\" y=\"17\" font-style=\"italic\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">HOY</text></g></svg>"
+}
+]
+}

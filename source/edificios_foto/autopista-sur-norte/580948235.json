@@ -1,0 +1,48 @@
+{
+"ancho": 20.0,
+"fondo": 27.1,
+"pisos": 9,
+"marco": {
+"origen": [
+-936.6,
+-902.2
+],
+"derecha": [
+0.30959,
+0.95087
+],
+"fondo": [
+0.95087,
+-0.30959
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.05,
+"a1": 13.0,
+"y0": 4.0,
+"y1": 5.1,
+"p": -0.19,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 595 110\"><rect width=\"595\" height=\"110\" fill=\"#d9dfe3\"/><rect x=\"1\" y=\"1\" width=\"593\" height=\"108\" fill=\"none\" stroke=\"#c3cbd1\" stroke-width=\"2\"/><g font-family=\"Verdana, Arial, sans-serif\" fill=\"#4a7fae\"><text x=\"18\" y=\"51\" font-size=\"36\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">Centro</text><text x=\"18\" y=\"94\" font-size=\"36\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">Médico</text></g><path d=\"M194 66 C186 38 200 16 226 12 C236 34 224 58 194 66 Z\" fill=\"#3f8fd6\"/><path d=\"M191 67 C168 64 156 46 162 25 C184 28 196 44 191 67 Z\" fill=\"#2a72bd\"/><path d=\"M197 69 C218 58 238 68 246 89 C226 102 204 94 197 69 Z\" fill=\"#2a72bd\"/><path d=\"M191 71 C196 82 192 94 180 99 C172 88 177 76 191 71 Z\" fill=\"#1f5a9e\"/><text x=\"259\" y=\"89\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"50\" fill=\"#3f7db5\" textLength=\"103\" lengthAdjust=\"spacingAndGlyphs\">EPS</text><text x=\"372\" y=\"89\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"50\" fill=\"#2369ad\" textLength=\"213\" lengthAdjust=\"spacingAndGlyphs\">Sanitas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.55,
+"a1": 3.35,
+"y0": 2.86,
+"y1": 3.58,
+"p": 0.19,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 72\"><rect width=\"280\" height=\"72\" fill=\"#25211f\"/><circle cx=\"38\" cy=\"36\" r=\"32\" fill=\"#2d2422\" stroke=\"#8a4a3c\" stroke-width=\"4\"/><path d=\"M20 36 L25 25 Q26 23 29 23 H47 Q50 23 51 25 L56 36 V48 H50 V44 H26 V48 H20 Z\" fill=\"#8a4a3c\"/><path d=\"M27 33 L30 27 H46 L49 33 Z\" fill=\"#2d2422\"/><circle cx=\"27\" cy=\"39\" r=\"2.5\" fill=\"#2d2422\"/><circle cx=\"49\" cy=\"39\" r=\"2.5\" fill=\"#2d2422\"/><text x=\"90\" y=\"30\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#f0eeea\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADEROS</text><text x=\"90\" y=\"58\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"27\" fill=\"#ffffff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">TEQUENDAMA</text></svg>"
+}
+]
+}

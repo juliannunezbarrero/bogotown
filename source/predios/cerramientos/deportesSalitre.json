@@ -1,0 +1,612 @@
+{
+ "predio": "Unidad Deportiva El Salitre y Coliseo El Salitre",
+ "fuente": "Trazado: OpenStreetMap, vías 345336063 y 1030193136 a 1030234309 (ODbL), cotejado con las aéreas de Esri y Catastro. Malla verde de la Calle 63 y de la Avenida 68: fotos de calle, sep-2012. Obra de los coliseos menores: Alcaldía de Bogotá, 26-nov-2026; el trazado de su valla es supuesto. Supuestos también: los linderos con el Jardín Botánico y con Compensar.",
+ "dentro": [
+  -3790,
+  3500
+ ],
+ "tramos": [
+  {
+   "nombre": "Calle 63, del coliseo al parqueadero",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3617.9,
+     3213.2
+    ],
+    [
+     -3636,
+     3213.4
+    ],
+    [
+     -3657,
+     3210.4
+    ],
+    [
+     -3691.6,
+     3203.6
+    ],
+    [
+     -3686.2,
+     3173.6
+    ],
+    [
+     -3738,
+     3164.6
+    ],
+    [
+     -3818,
+     3152
+    ],
+    [
+     -3828.8,
+     3159.6
+    ],
+    [
+     -3857.5,
+     3152.8
+    ],
+    [
+     -3859.4,
+     3149.8
+    ],
+    [
+     -3874.8,
+     3161
+    ],
+    [
+     -3886.6,
+     3170
+    ],
+    [
+     -3936.8,
+     3207
+    ]
+   ],
+   "alto": 2.4,
+   "color": "#2f5a44",
+   "colorPoste": "#2f5a44"
+  },
+  {
+   "nombre": "Lindero occidental",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3936.8,
+     3207
+    ],
+    [
+     -3957.5,
+     3354
+    ],
+    [
+     -3977.4,
+     3513.4
+    ],
+    [
+     -3953.6,
+     3514.6
+    ],
+    [
+     -3955.2,
+     3521
+    ],
+    [
+     -3960.4,
+     3538
+    ],
+    [
+     -3963,
+     3546
+    ],
+    [
+     -3970.6,
+     3569.5
+    ],
+    [
+     -3992.8,
+     3636.5
+    ],
+    [
+     -4030.5,
+     3772
+    ],
+    [
+     -4017.5,
+     3779
+    ],
+    [
+     -4015.4,
+     3784.8
+    ]
+   ],
+   "alto": 2.2,
+   "color": "#2f5a44",
+   "colorPoste": "#2f5a44"
+  },
+  {
+   "nombre": "Lindero sur",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3893,
+     3801.8
+    ],
+    [
+     -3893,
+     3786.4
+    ],
+    [
+     -3879.8,
+     3784.4
+    ],
+    [
+     -3807.9,
+     3798.8
+    ],
+    [
+     -3802.4,
+     3803
+    ]
+   ],
+   "alto": 2.2,
+   "color": "#2f5a44",
+   "colorPoste": "#2f5a44",
+   "nota": "De x -4015 a -3893 cierra el muro de ladrillo de Compensar"
+  },
+  {
+   "nombre": "Jardines del softbol",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3802.4,
+     3803
+    ],
+    [
+     -3784.6,
+     3806.5
+    ],
+    [
+     -3771.1,
+     3807.4
+    ],
+    [
+     -3760.7,
+     3806.7
+    ],
+    [
+     -3749.2,
+     3804.5
+    ],
+    [
+     -3739.2,
+     3801.1
+    ],
+    [
+     -3727.7,
+     3795.6
+    ],
+    [
+     -3716.3,
+     3787.6
+    ],
+    [
+     -3707.9,
+     3779.8
+    ],
+    [
+     -3699.5,
+     3769.6
+    ],
+    [
+     -3693.8,
+     3760
+    ],
+    [
+     -3687,
+     3742.4
+    ]
+   ],
+   "alto": 2.4,
+   "color": "#33463c",
+   "colorPoste": "#33463c"
+  },
+  {
+   "nombre": "Tercera base del softbol",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3802.4,
+     3803
+    ],
+    [
+     -3796,
+     3778
+    ],
+    [
+     -3791.6,
+     3754
+    ]
+   ],
+   "alto": 2.4,
+   "color": "#33463c",
+   "colorPoste": "#33463c"
+  },
+  {
+   "nombre": "Parqueadero sur",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3771.1,
+     3807.4
+    ],
+    [
+     -3730,
+     3814.4
+    ],
+    [
+     -3664.6,
+     3824.4
+    ],
+    [
+     -3661.6,
+     3807
+    ],
+    [
+     -3660,
+     3798
+    ],
+    [
+     -3659.2,
+     3794
+    ],
+    [
+     -3656.2,
+     3782
+    ],
+    [
+     -3647.6,
+     3774.4
+    ],
+    [
+     -3639.3,
+     3771
+    ],
+    [
+     -3627.4,
+     3767.8
+    ],
+    [
+     -3622.4,
+     3764.6
+    ]
+   ],
+   "alto": 2.4,
+   "color": "#2f5a44",
+   "colorPoste": "#2f5a44"
+  },
+  {
+   "nombre": "Avenida 68",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3622.4,
+     3764.6
+    ],
+    [
+     -3587.2,
+     3573
+    ],
+    [
+     -3569.6,
+     3484
+    ],
+    [
+     -3552.6,
+     3399.4
+    ],
+    [
+     -3580.4,
+     3395
+    ],
+    [
+     -3565.9,
+     3322
+    ],
+    [
+     -3567,
+     3308.6
+    ],
+    [
+     -3564.3,
+     3288.2
+    ]
+   ],
+   "alto": 2.4,
+   "color": "#2f5a44",
+   "colorPoste": "#2f5a44"
+  },
+  {
+   "nombre": "Canchas de tenis",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3772.95,
+     3514.18
+    ],
+    [
+     -3768.04,
+     3511.65
+    ],
+    [
+     -3786.04,
+     3476.7
+    ],
+    [
+     -3802.28,
+     3485.07
+    ],
+    [
+     -3819.31,
+     3452.01
+    ],
+    [
+     -3769.63,
+     3426.41
+    ],
+    [
+     -3717.96,
+     3526.73
+    ],
+    [
+     -3734.58,
+     3535.29
+    ],
+    [
+     -3725.63,
+     3552.67
+    ],
+    [
+     -3758.69,
+     3569.7
+    ],
+    [
+     -3783.5,
+     3521.53
+    ]
+   ],
+   "alto": 3.4,
+   "color": "#2c4338",
+   "colorPoste": "#2c4338"
+  },
+  {
+   "nombre": "Jardines del béisbol",
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3653.4,
+     3674.4
+    ],
+    [
+     -3640.6,
+     3621.7
+    ],
+    [
+     -3645.8,
+     3612.4
+    ],
+    [
+     -3653.4,
+     3603.7
+    ],
+    [
+     -3665.8,
+     3595.2
+    ],
+    [
+     -3679.9,
+     3588.5
+    ],
+    [
+     -3695.7,
+     3585.1
+    ],
+    [
+     -3711.4,
+     3583.9
+    ],
+    [
+     -3725,
+     3586.9
+    ],
+    [
+     -3738.9,
+     3592.7
+    ],
+    [
+     -3752.2,
+     3601.3
+    ],
+    [
+     -3762.5,
+     3612.2
+    ],
+    [
+     -3771.4,
+     3624.6
+    ],
+    [
+     -3776.2,
+     3638.6
+    ],
+    [
+     -3778.2,
+     3654
+    ],
+    [
+     -3777.2,
+     3669.6
+    ],
+    [
+     -3773.4,
+     3681.4
+    ],
+    [
+     -3767.2,
+     3692.3
+    ],
+    [
+     -3724,
+     3706.8
+    ]
+   ],
+   "alto": 2.6,
+   "color": "#33463c",
+   "colorPoste": "#33463c"
+  },
+  {
+   "nombre": "Valla de la obra de los coliseos menores",
+   "tipo": "lamina-obra",
+   "dentro": [
+    -3680,
+    3290
+   ],
+   "alto": 2.6,
+   "puntos": [
+    [
+     -3595,
+     3336.6
+    ],
+    [
+     -3600.2,
+     3371
+    ],
+    [
+     -3664.6,
+     3359.2
+    ],
+    [
+     -3712.4,
+     3290.2
+    ],
+    [
+     -3696.2,
+     3207
+    ],
+    [
+     -3662.6,
+     3213.4
+    ],
+    [
+     -3664.6,
+     3223
+    ],
+    [
+     -3648.4,
+     3226.8
+    ],
+    [
+     -3657.6,
+     3279
+    ],
+    [
+     -3634,
+     3312.4
+    ],
+    [
+     -3603.4,
+     3317.4
+    ],
+    [
+     -3606,
+     3335
+    ],
+    [
+     -3595,
+     3336.6
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada de la Calle 63",
+   "x": -3843,
+   "z": 3156.2,
+   "ancho": 15,
+   "tipo": "talanquera",
+   "color": "#d9b52c",
+   "caseta": true
+  },
+  {
+   "nombre": "Vía de servicio junto al coliseo",
+   "x": -3646.4,
+   "z": 3211.5,
+   "ancho": 11,
+   "tipo": "porton",
+   "color": "#2f5a44"
+  },
+  {
+   "nombre": "Vía de servicio de la 68",
+   "x": -3566.5,
+   "z": 3314,
+   "ancho": 11,
+   "tipo": "porton",
+   "color": "#2f5a44"
+  },
+  {
+   "nombre": "Entrada de la Avenida 68",
+   "x": -3587.2,
+   "z": 3573,
+   "ancho": 8,
+   "tipo": "porton",
+   "color": "#2f5a44"
+  },
+  {
+   "nombre": "Plazoleta sur, a pie",
+   "x": -3657.7,
+   "z": 3788,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#2f5a44",
+   "hojas": "batientes"
+  },
+  {
+   "nombre": "Tenis, por la terraza",
+   "x": -3777.08,
+   "z": 3494.08,
+   "ancho": 2.4,
+   "tipo": "porton",
+   "color": "#2c4338",
+   "pilares": false
+  },
+  {
+   "nombre": "Tenis, por el sendero",
+   "x": -3810.85,
+   "z": 3468.44,
+   "ancho": 2.4,
+   "tipo": "porton",
+   "color": "#2c4338",
+   "pilares": false
+  },
+  {
+   "nombre": "Jardín izquierdo del béisbol",
+   "x": -3745.6,
+   "z": 3699.6,
+   "ancho": 3,
+   "tipo": "porton",
+   "color": "#33463c",
+   "pilares": false
+  },
+  {
+   "nombre": "Obra, cerrada",
+   "x": -3680,
+   "z": 3210,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#e6e9ea",
+   "abierta": false,
+   "relleno": "lamina"
+  }
+ ]
+}

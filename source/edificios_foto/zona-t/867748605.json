@@ -1,0 +1,61 @@
+{
+"ancho": 10.0,
+"fondo": 25.7,
+"pisos": 1,
+"marco": {
+"origen": [
+308.95,
+972.39
+],
+"derecha": [
+-0.03527,
+0.99938
+],
+"fondo": [
+0.99938,
+0.03527
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.72,
+"a1": 5.56,
+"y0": 4.98,
+"y1": 5.8,
+"p": 1.06,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 284 82\"><rect width=\"284\" height=\"82\" fill=\"#15191b\"/><rect x=\"4\" y=\"4\" width=\"88\" height=\"74\" fill=\"#1d2a2c\" stroke=\"#59686a\" stroke-width=\"1.5\"/><path d=\"M23 39 C25 70 65 72 75 20 C67 48 45 58 23 39Z\" fill=\"#f1efea\"/><path d=\"M35 33 L62 21 L63 24 L37 37Z\" fill=\"#f1efea\"/><rect x=\"98\" y=\"5\" width=\"181\" height=\"50\" fill=\"#e8e2dc\"/><g fill=\"none\" stroke=\"#c52f2a\" stroke-width=\"7.5\"><path d=\"M108 50 V14 H122 Q132 14 132 23 Q132 32 122 32 H108 M120 32 L133 50\"/><rect x=\"143\" y=\"14\" width=\"27\" height=\"32\" rx=\"9\"/><path d=\"M202 10 V50 M178 10 L199 30 L178 50\"/><path d=\"M212 10 V50 M236 10 L215 30 L236 50\"/><rect x=\"244\" y=\"14\" width=\"27\" height=\"32\" rx=\"9\"/></g><rect x=\"98\" y=\"59\" width=\"181\" height=\"18\" fill=\"#c9c7c1\"/><text x=\"106\" y=\"73\" font-family=\"Verdana, Arial\" font-size=\"15\" fill=\"#2a2a2a\" textLength=\"165\" lengthAdjust=\"spacing\">asian+table</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.95,
+"a1": 5.3,
+"y0": 1.0,
+"y1": 2.5,
+"p": 0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 135 150\"><rect width=\"135\" height=\"150\" fill=\"#c93f2c\"/><text x=\"20\" y=\"29\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#f3ede2\" textLength=\"95\" lengthAdjust=\"spacingAndGlyphs\">HOOTERS</text><path d=\"M37 43 Q52 50 67 50 Q83 50 98 43 Q103 62 96 76 Q106 106 82 129 L67 141 L52 129 Q29 106 39 76 Q32 62 37 43Z\" fill=\"#4a251b\"/><path d=\"M67 80 Q88 84 86 105 Q83 121 67 131 Q51 121 48 105 Q46 84 67 80Z\" fill=\"#d9b48c\"/><g fill=\"none\" stroke=\"#4a251b\" stroke-width=\"3\"><path d=\"M52 97 Q60 105 67 97 Q75 105 83 97\"/><path d=\"M53 109 Q60 117 67 109 Q75 117 82 109\"/></g><circle cx=\"53\" cy=\"67\" r=\"14\" fill=\"#f3ede2\"/><circle cx=\"82\" cy=\"67\" r=\"14\" fill=\"#f3ede2\"/><circle cx=\"55\" cy=\"67\" r=\"7\" fill=\"#24120e\"/><circle cx=\"80\" cy=\"67\" r=\"7\" fill=\"#24120e\"/><circle cx=\"57\" cy=\"64\" r=\"2\" fill=\"#fff\"/><circle cx=\"82\" cy=\"64\" r=\"2\" fill=\"#fff\"/><path d=\"M61 75 H74 L67 90Z\" fill=\"#ef8a2b\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.4,
+"a1": 9.9,
+"y0": 0.2,
+"y1": 1.5,
+"p": 0.02,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 130\"><rect width=\"450\" height=\"130\" fill=\"#d4512f\"/><path d=\"M0 0 H40 L22 130 H0Z\" fill=\"#f0a63c\"/><g stroke=\"#d97a2c\" stroke-width=\"3\"><path d=\"M10 0 L4 130 M20 0 L11 130 M30 0 L18 130\"/></g><path d=\"M216 0 V130\" stroke=\"#8e2f1d\" stroke-width=\"2\"/><text transform=\"translate(54 60) rotate(-6)\" font-family=\"Georgia, serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"44\" fill=\"#2b1713\" stroke=\"#2b1713\" stroke-width=\"1.5\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">Feelin'</text><text x=\"86\" y=\"108\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"56\" fill=\"#f6ead2\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">saucy</text><ellipse cx=\"275\" cy=\"39\" rx=\"44\" ry=\"17\" fill=\"#2b1713\"/><g fill=\"#c8641f\" stroke=\"#8a3514\" stroke-width=\"1.5\"><circle cx=\"250\" cy=\"32\" r=\"10\"/><circle cx=\"268\" cy=\"26\" r=\"12\"/><circle cx=\"286\" cy=\"27\" r=\"11\"/><circle cx=\"301\" cy=\"34\" r=\"9\"/><circle cx=\"276\" cy=\"38\" r=\"10\"/></g><path d=\"M246 29 Q250 24 254 28 M263 21 Q269 16 274 22 M282 23 Q287 19 292 24\" fill=\"none\" stroke=\"#f3b04a\" stroke-width=\"3\"/><rect x=\"331\" y=\"13\" width=\"112\" height=\"42\" fill=\"#2b1713\"/><text x=\"338\" y=\"43\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"25\" fill=\"#f0b63c\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">BONELESS</text><text x=\"318\" y=\"101\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"27\" fill=\"#f6ead2\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">HOOTERS</text></svg>"
+}
+]
+}

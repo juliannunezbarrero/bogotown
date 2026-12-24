@@ -1,0 +1,45 @@
+{
+"ancho": 30.1,
+"fondo": 19.7,
+"pisos": 7,
+"marco": {
+"origen": [
+-1171.8,
+-1274.0
+],
+"derecha": [
+-0.3072,
+-0.95165
+],
+"fondo": [
+-0.95165,
+0.3072
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.9,
+"a1": 2.4,
+"y0": 3.52,
+"y1": 3.74,
+"p": -0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 22\"><text x=\"3\" y=\"18\" font-family=\"Arial Narrow, Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#55595d\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">AV 19 N 104A-33</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 19.3,
+"a1": 21.7,
+"y0": 3.5,
+"y1": 3.95,
+"p": 1.78,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 45\"><text x=\"5\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"38\" fill=\"#b4b8bd\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">URGENCIAS</text></svg>"
+}
+]
+}

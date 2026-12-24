@@ -1,0 +1,62 @@
+{
+"ancho": 19.5,
+"fondo": 33.4,
+"pisos": 3,
+"marco": {
+"origen": [
+82.8,
+-694.1
+],
+"derecha": [
+0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+-0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.5,
+"a1": 9.3,
+"y0": 4.98,
+"y1": 6.98,
+"p": -0.04,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 200\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\" stroke-width=\"4\"><text x=\"5\" y=\"78\" font-size=\"98\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f5597\" stroke=\"#1f5597\">Donut</text><text x=\"5\" y=\"157\" font-size=\"94\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dc8a2e\" stroke=\"#dc8a2e\">Factory</text></g><circle cx=\"364\" cy=\"149\" r=\"10\" fill=\"#dc8a2e\"/><text x=\"5\" y=\"195\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#24487c\">Coffee &amp; donuts since 1986</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.13,
+"a1": 7.93,
+"y0": 0.82,
+"y1": 2.62,
+"p": -0.04,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\"><g fill=\"none\" stroke=\"#d5d8d6\"><circle cx=\"90\" cy=\"90\" r=\"86\" stroke-width=\"4\"/><circle cx=\"90\" cy=\"90\" r=\"79\" stroke-width=\"1.5\"/></g><g fill=\"#d5d8d6\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\"><text x=\"90\" y=\"64\" font-size=\"32\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Donut</text><text x=\"90\" y=\"96\" font-size=\"32\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">Factory</text><text x=\"90\" y=\"144\" font-size=\"42\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">NOW</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 25.6,
+"a1": 29.4,
+"y0": 5.2,
+"y1": 6.98,
+"p": 4.16,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 178\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" stroke-linejoin=\"round\" stroke-width=\"4\"><text x=\"5\" y=\"76\" font-size=\"96\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1f5597\" stroke=\"#1f5597\">Donut</text><text x=\"5\" y=\"153\" font-size=\"92\" textLength=\"345\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#dc8a2e\" stroke=\"#dc8a2e\">Factory</text></g><circle cx=\"364\" cy=\"145\" r=\"10\" fill=\"#dc8a2e\"/></svg>"
+}
+]
+}

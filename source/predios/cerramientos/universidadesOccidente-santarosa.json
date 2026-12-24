@@ -1,0 +1,102 @@
+{
+ "predio": "Universidad Nacional, sede Santa Rosa y Hospital Universitario Nacional",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida Carrera 60 (La Esmeralda): fotos de calle de mar-2025; Calle 44, ene-2016.",
+ "dentro": [
+  -2817.3,
+  4988.5
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -2851.6,
+     4873.5
+    ],
+    [
+     -2838.4,
+     4881.1
+    ],
+    [
+     -2810.5,
+     4897.1
+    ],
+    [
+     -2698.7,
+     4961.1
+    ]
+   ],
+   "nombre": "Calle 44",
+   "retiro": 0.5,
+   "color": "#aeb5bb",
+   "alto": 2.4,
+   "zocalo": "#8f7d69",
+   "altoZocalo": 0.9,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2698.7,
+     4961.1
+    ],
+    [
+     -2740.7,
+     5033.7
+    ],
+    [
+     -2818.7,
+     5166.7
+    ]
+   ],
+   "nombre": "Carrera 59",
+   "retiro": 0.5,
+   "color": "#aeb5bb",
+   "alto": 2.4,
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -2964.0,
+     5085.8
+    ],
+    [
+     -2925.4,
+     5014.0
+    ],
+    [
+     -2891.5,
+     4945.9
+    ],
+    [
+     -2851.6,
+     4873.5
+    ]
+   ],
+   "nombre": "Avenida Carrera 60",
+   "retiro": 0.5,
+   "color": "#5b5f5c",
+   "alto": 2.2,
+   "zocalo": "#8f4f3c",
+   "altoZocalo": 1,
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2894.6,
+   "z": 4952.1,
+   "ancho": 7,
+   "color": "#8f9692"
+  },
+  {
+   "x": -2744.3,
+   "z": 5040.0,
+   "ancho": 9,
+   "color": "#8f9692"
+  }
+ ]
+}

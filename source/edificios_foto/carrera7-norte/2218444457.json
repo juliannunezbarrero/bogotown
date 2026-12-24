@@ -1,0 +1,98 @@
+{
+"ancho": 7.0,
+"fondo": 24.8,
+"pisos": 3,
+"marco": {
+"origen": [
+102.45,
+-6705.98
+],
+"derecha": [
+-0.22294,
+-0.97483
+],
+"fondo": [
+-0.97483,
+0.22294
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 5.65,
+"y0": 6.05,
+"y1": 7.2,
+"p": 0.2,
+"reemplaza": [
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 115\"><rect width=\"390\" height=\"115\" fill=\"#9c1f30\"/><rect width=\"60\" height=\"115\" fill=\"#171719\"/><g stroke=\"#e9c62f\" stroke-width=\"3\"><g fill=\"#2b6fae\"><ellipse cx=\"28\" cy=\"26\" rx=\"10\" ry=\"22\"/><ellipse cx=\"28\" cy=\"88\" rx=\"10\" ry=\"22\"/><ellipse cx=\"28\" cy=\"26\" rx=\"10\" ry=\"22\" transform=\"rotate(60 28 57)\"/><ellipse cx=\"28\" cy=\"26\" rx=\"10\" ry=\"22\" transform=\"rotate(120 28 57)\"/></g><g fill=\"#c5302e\"><ellipse cx=\"28\" cy=\"36\" rx=\"8\" ry=\"16\" transform=\"rotate(30 28 57)\"/><ellipse cx=\"28\" cy=\"36\" rx=\"8\" ry=\"16\" transform=\"rotate(90 28 57)\"/><ellipse cx=\"28\" cy=\"36\" rx=\"8\" ry=\"16\" transform=\"rotate(150 28 57)\"/><ellipse cx=\"28\" cy=\"36\" rx=\"8\" ry=\"16\" transform=\"rotate(-30 28 57)\"/></g><circle cx=\"28\" cy=\"57\" r=\"9\" fill=\"#d9582a\"/></g><rect x=\"343\" width=\"47\" height=\"115\" fill=\"#171719\"/><circle cx=\"367\" cy=\"57\" r=\"22\" fill=\"#e9e4d2\" stroke=\"#2f8a4c\" stroke-width=\"5\"/><path d=\"M367 38Q380 50 367 60Q354 50 367 38M351 58Q365 58 366 74Q352 72 351 58M383 58Q369 58 368 74Q382 72 383 58\" fill=\"#b52b35\"/><circle cx=\"203\" cy=\"15\" r=\"11\" fill=\"#d9cf9c\" stroke=\"#4d8a49\" stroke-width=\"3\"/><path d=\"M203 7Q210 15 203 23Q196 15 203 7\" fill=\"#b52b35\"/><text x=\"72\" y=\"59\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"43\" fill=\"#f1dfc8\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">Amchoor &amp; Cilantro</text><text x=\"180\" y=\"78\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#fff\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE COLOMBO-HINDÚ</text><g stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"><circle cx=\"86\" cy=\"99\" r=\"5\"/><circle cx=\"107\" cy=\"99\" r=\"5\"/><path d=\"M86 98L94 89L101 97L107 98L103 86M94 89L98 80\"/></g><text x=\"128\" y=\"103\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#fff\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">627 0824 - 311 562 2840</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.22,
+"a1": 2.59,
+"y0": 2.92,
+"y1": 3.28,
+"p": 0.22,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 137 36\"><rect width=\"137\" height=\"36\" fill=\"#e5a516\"/><text x=\"5\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#1d1d1f\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">BOMBILLOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.71,
+"a1": 4.97,
+"y0": 2.92,
+"y1": 3.28,
+"p": 0.8,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 126 36\"><rect width=\"126\" height=\"36\" fill=\"#e5a516\"/><text x=\"5\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#1d1d1f\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">PLUMILLAS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.15,
+"a1": 6.7,
+"y0": 5.95,
+"y1": 7.3,
+"p": 6.98,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 455 135\"><rect width=\"455\" height=\"135\" fill=\"#9c1f30\"/><rect width=\"70\" height=\"135\" fill=\"#171719\"/><g stroke=\"#e9c62f\" stroke-width=\"3\"><g fill=\"#2b6fae\"><ellipse cx=\"33\" cy=\"31\" rx=\"11\" ry=\"25\"/><ellipse cx=\"33\" cy=\"103\" rx=\"11\" ry=\"25\"/><ellipse cx=\"33\" cy=\"31\" rx=\"11\" ry=\"25\" transform=\"rotate(60 33 67)\"/><ellipse cx=\"33\" cy=\"31\" rx=\"11\" ry=\"25\" transform=\"rotate(120 33 67)\"/></g><g fill=\"#c5302e\"><ellipse cx=\"33\" cy=\"43\" rx=\"9\" ry=\"18\" transform=\"rotate(30 33 67)\"/><ellipse cx=\"33\" cy=\"43\" rx=\"9\" ry=\"18\" transform=\"rotate(90 33 67)\"/><ellipse cx=\"33\" cy=\"43\" rx=\"9\" ry=\"18\" transform=\"rotate(150 33 67)\"/><ellipse cx=\"33\" cy=\"43\" rx=\"9\" ry=\"18\" transform=\"rotate(-30 33 67)\"/></g><circle cx=\"33\" cy=\"67\" r=\"10\" fill=\"#d9582a\"/></g><rect x=\"400\" width=\"55\" height=\"135\" fill=\"#171719\"/><circle cx=\"428\" cy=\"67\" r=\"25\" fill=\"#e9e4d2\" stroke=\"#2f8a4c\" stroke-width=\"5\"/><path d=\"M428 46Q443 59 428 70Q413 59 428 46M410 68Q426 68 427 86Q411 84 410 68M446 68Q430 68 429 86Q445 84 446 68\" fill=\"#b52b35\"/><circle cx=\"237\" cy=\"18\" r=\"12\" fill=\"#d9cf9c\" stroke=\"#4d8a49\" stroke-width=\"3\"/><path d=\"M237 9Q245 18 237 27Q229 18 237 9\" fill=\"#b52b35\"/><text x=\"82\" y=\"69\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-size=\"50\" fill=\"#f1dfc8\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Amchoor &amp; Cilantro</text><text x=\"210\" y=\"91\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#fff\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE COLOMBO-HINDÚ</text><g stroke=\"#fff\" stroke-width=\"2\" fill=\"none\"><circle cx=\"98\" cy=\"116\" r=\"6\"/><circle cx=\"123\" cy=\"116\" r=\"6\"/><path d=\"M98 115L108 104L116 114L123 115L118 101M108 104L112 94\"/></g><text x=\"145\" y=\"121\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\" fill=\"#fff\" textLength=\"238\" lengthAdjust=\"spacingAndGlyphs\">627 0824 - 311 562 2840</text></svg>"
+},
+{
+"cara": "der",
+"a0": 2.05,
+"a1": 4.3,
+"y0": 3.2,
+"y1": 4.25,
+"p": 6.98,
+"reemplaza": [
+22,
+23
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 105\"><rect width=\"225\" height=\"105\" fill=\"#e09a2c\"/><path d=\"M8 40H16V33H27V40H48V33H59V40H67V84H8Z\" fill=\"#1d1d1f\"/><path d=\"M14 49H61V76H14Z\" fill=\"#c98a2b\"/><path d=\"M18 62H28M46 62H56M51 57V67\" stroke=\"#1d1d1f\" stroke-width=\"4\"/><path d=\"M39 50L31 64H37L34 75L44 60H38Z\" fill=\"#1d1d1f\"/><text x=\"72\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"36\" fill=\"#1d1d1f\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">BATERÍAS</text><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#3a2412\"><text x=\"101\" y=\"61\" font-size=\"17\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO</text><text x=\"88\" y=\"78\" font-size=\"17\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">A DOMICILIO</text><text x=\"82\" y=\"97\" font-size=\"16\" textLength=\"126\" lengthAdjust=\"spacingAndGlyphs\">313 376 8342</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 4.9,
+"a1": 10.1,
+"y0": 2.2,
+"y1": 3.4,
+"p": 6.93,
+"reemplaza": [
+25
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 120\"><rect width=\"520\" height=\"120\" fill=\"#e4e5e4\"/><path d=\"M0 120V96Q120 116 250 88T520 94V120Z\" fill=\"#b8343a\"/><path d=\"M0 97Q120 117 250 89T520 95\" stroke=\"#26375c\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#25282d\"><rect x=\"20\" y=\"22\" width=\"22\" height=\"38\" rx=\"8\"/><rect x=\"56\" y=\"26\" width=\"20\" height=\"36\" rx=\"7\"/><rect x=\"91\" y=\"20\" width=\"23\" height=\"39\" rx=\"8\"/><rect x=\"130\" y=\"28\" width=\"42\" height=\"25\" rx=\"4\"/><path d=\"M28 60H35V84H28ZM63 62H69V83H63ZM99 59H106V83H99Z\"/></g><g fill=\"#b9bec3\"><circle cx=\"31\" cy=\"33\" r=\"4\"/><circle cx=\"31\" cy=\"47\" r=\"4\"/><circle cx=\"66\" cy=\"38\" r=\"4\"/><circle cx=\"66\" cy=\"51\" r=\"4\"/><circle cx=\"102\" cy=\"32\" r=\"4\"/><circle cx=\"102\" cy=\"46\" r=\"4\"/><rect x=\"136\" y=\"34\" width=\"30\" height=\"12\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" fill=\"#26375c\"><text x=\"290\" y=\"43\" font-size=\"38\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">CAR</text><text x=\"200\" y=\"80\" font-size=\"38\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\">SEGURIDAD</text></g></svg>"
+}
+]
+}

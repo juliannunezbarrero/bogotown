@@ -1,0 +1,75 @@
+{
+"ancho": 13.1,
+"fondo": 14.0,
+"pisos": 4,
+"marco": {
+"origen": [
+894.85,
+6934.78
+],
+"derecha": [
+0.88822,
+0.45942
+],
+"fondo": [
+0.45942,
+-0.88822
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.2,
+"a1": 9.4,
+"y0": 5.3,
+"y1": 11.9,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 660\"><rect width=\"620\" height=\"660\" fill=\"#51459a\"/><path d=\"M0 330L120 300L210 420L180 660H0Z\" fill=\"#8a83c4\"/><path d=\"M520 90L620 60V520L540 470Z\" fill=\"#5f8fb5\"/><path d=\"M20 180Q90 120 150 200T200 330M560 130Q610 220 565 330\" fill=\"none\" stroke=\"#7fb6cf\" stroke-width=\"12\" opacity=\".6\"/><path d=\"M285 40Q400 0 500 70Q570 160 550 300Q575 420 560 560L420 540L380 250L265 215Q250 110 285 40Z\" fill=\"#17161f\"/><path d=\"M275 185Q330 150 400 190L445 280L430 420L470 540L560 600L540 660H300L375 560L385 470Q340 465 295 440Q272 425 278 405L252 392L262 376L240 366Q242 350 256 342L218 328Q215 312 245 285Q258 230 275 185Z\" fill=\"#8d6660\"/><path d=\"M340 200Q400 200 430 280L425 420L470 540L400 600L385 470Q340 465 310 445Q385 400 370 320Z\" fill=\"#5a3f45\"/><path d=\"M250 395L300 380L262 412ZM242 365Q270 352 302 378L262 376Z\" fill=\"#a14a58\"/><path d=\"M262 270Q290 292 325 268M258 230Q290 208 335 226\" fill=\"none\" stroke=\"#1b1318\" stroke-width=\"8\"/><path d=\"M240 326Q260 334 268 318\" fill=\"none\" stroke=\"#3a2529\" stroke-width=\"5\"/><path d=\"M385 235Q425 215 428 260Q425 305 400 310Q388 280 385 235Z\" fill=\"#a57568\" stroke=\"#3d292e\" stroke-width=\"5\"/><path d=\"M275 150Q400 90 530 190M270 180Q400 130 545 260M430 220Q500 300 530 440M440 300Q480 400 500 530M330 60Q440 60 520 140\" fill=\"none\" stroke=\"#59627c\" stroke-width=\"9\"/><path d=\"M403 308V336\" stroke=\"#eee\" stroke-width=\"5\"/><ellipse cx=\"403\" cy=\"370\" rx=\"27\" ry=\"33\" fill=\"#4a4550\" stroke=\"#f1f1f1\" stroke-width=\"8\"/><path d=\"M378 360H428M378 380H428M403 340V400\" stroke=\"#f1f1f1\" stroke-width=\"5\"/><path d=\"M0 480Q60 420 130 480T240 530L200 610L0 590Z\" fill=\"#d8a93a\"/><path d=\"M250 640L290 550L330 610L370 530L410 620L460 540L490 610L560 560L580 650Z\" fill=\"#26222e\" stroke=\"#e4dfe9\" stroke-width=\"6\"/><text x=\"440\" y=\"110\" font-family=\"Brush Script MT\" font-size=\"44\" fill=\"#8c84b8\" textLength=\"110\">Cagua</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 6.1,
+"y0": 4.22,
+"y1": 5.12,
+"p": -0.03,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 90\"><rect width=\"300\" height=\"90\" fill=\"#4b3f8c\"/><g fill=\"#0d0d10\" fill-rule=\"evenodd\" stroke=\"#d9dfb0\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M10 48Q14 14 48 10Q76 12 66 44Q56 76 24 78Q6 74 10 48ZM30 52Q32 62 42 50Q52 34 44 30Q32 32 30 52Z\"/><path d=\"M66 14L134 10L126 30L108 31L98 62L116 60L108 78L72 80L86 33L62 35Z\"/><path d=\"M136 16L160 13L142 79L116 80Z\"/><path d=\"M206 16L198 36Q176 32 170 50Q168 62 192 58L184 78Q144 84 146 54Q154 12 206 16Z\"/><path d=\"M200 52Q206 18 238 18L264 20L250 78L228 79L230 70Q220 82 206 76Q196 70 200 52ZM220 54Q222 64 232 52L236 36Q222 36 220 54Z\"/></g><circle cx=\"278\" cy=\"66\" r=\"11\" fill=\"#0d0d10\" stroke=\"#d9dfb0\" stroke-width=\"2\"/><path d=\"M272 66H284M278 60V72\" stroke=\"#d9dfb0\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.1,
+"a1": 6.1,
+"y0": 0.1,
+"y1": 3.7,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 360\"><rect width=\"300\" height=\"360\" fill=\"#f2ab25\"/><path d=\"M5 0V360M295 0V360\" stroke=\"#137a45\" stroke-width=\"10\"/><rect x=\"80\" y=\"85\" width=\"157\" height=\"105\" fill=\"#eeeeea\"/><rect x=\"72\" y=\"226\" width=\"162\" height=\"134\" fill=\"#eeeeea\"/><g fill=\"none\" stroke=\"#2b2412\" stroke-width=\"6\" stroke-dasharray=\"7 5\"><path d=\"M35 55H265M35 71H265M35 87H265M35 103H265M35 119H265M35 135H265M35 151H265M35 167H265M35 183H265M35 199H265M35 215H265M35 231H265M35 247H265M35 263H265M35 279H265\"/><path stroke-dashoffset=\"6\" d=\"M35 63H265M35 79H265M35 95H265M35 111H265M35 127H265M35 143H265M35 159H265M35 175H265M35 191H265M35 207H265M35 223H265M35 239H265M35 255H265M35 271H265\"/></g><path d=\"M80 85H237V190H80ZM72 360V226H234V360\" fill=\"none\" stroke=\"#137a45\" stroke-width=\"9\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.5,
+"a1": 9.5,
+"y0": 0.1,
+"y1": 3.7,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 360\"><rect width=\"300\" height=\"360\" fill=\"#f2ab25\"/><path d=\"M295 0V360\" stroke=\"#137a45\" stroke-width=\"10\"/><rect x=\"88\" y=\"90\" width=\"212\" height=\"49\" fill=\"#eeeeea\"/><rect x=\"0\" y=\"195\" width=\"232\" height=\"40\" fill=\"#eeeeea\"/><g fill=\"none\" stroke=\"#2b2412\" stroke-width=\"6\" stroke-dasharray=\"7 5\"><path d=\"M40 55H262M40 71H262M40 87H262M40 103H262M40 119H262M40 135H262M40 151H262M40 167H262M40 183H262M40 199H262M40 215H262M40 231H262M40 247H262M40 263H262\"/><path stroke-dashoffset=\"6\" d=\"M40 63H262M40 79H262M40 95H262M40 111H262M40 127H262M40 143H262M40 159H262M40 175H262M40 191H262M40 207H262M40 223H262M40 239H262M40 255H262M40 271H262\"/></g><path d=\"M300 90H88V139H300M0 195H232V235H0\" fill=\"none\" stroke=\"#137a45\" stroke-width=\"9\"/><path d=\"M90 360Q100 310 130 290Q150 320 165 285Q200 320 205 360Z\" fill=\"#2a2015\" opacity=\".55\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 12.2,
+"y0": 0.85,
+"y1": 1.95,
+"p": 6.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 110\"><rect width=\"220\" height=\"110\" fill=\"#d8d8d4\"/><g fill=\"#e6e6e2\" fill-rule=\"evenodd\" stroke=\"#111111\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M12 22L36 14L40 42L62 12L84 24L62 52L88 84L66 98L44 70L42 98L18 96L22 60Z\"/><path d=\"M86 96L96 26Q114 4 136 22L146 94L124 98L120 76L110 76L108 98ZM111 56H121L117 36Z\"/><path d=\"M206 18L202 40Q176 30 174 42Q210 50 208 76Q196 104 150 94L154 72Q182 80 184 70Q148 62 150 36Q164 6 206 18Z\"/></g><path d=\"M8 40L2 58L12 74M212 46L218 60\" fill=\"none\" stroke=\"#111111\" stroke-width=\"5\"/></svg>"
+}
+]
+}

@@ -1,0 +1,72 @@
+{
+"ancho": 12.1,
+"fondo": 20.1,
+"pisos": 4,
+"marco": {
+"origen": [
+87.5,
+714.0
+],
+"derecha": [
+-0.02,
+-0.9998
+],
+"fondo": [
+-0.9998,
+0.02
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.93,
+"a1": 2.27,
+"y0": 3.2,
+"y1": 3.95,
+"p": -0.41,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 134 75\"><rect width=\"134\" height=\"75\" fill=\"#18191b\"/><rect x=\"1\" y=\"1\" width=\"132\" height=\"73\" fill=\"none\" stroke=\"#34363a\" stroke-width=\"1.5\"/><text x=\"67\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#f4f4f4\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">EAT 86</text><path d=\"M53 43Q54 33 67 33Q80 33 81 43Z\" fill=\"#e9dcc6\"/><path d=\"M52 43H82L78 47L73 44L67 48L61 44L56 47Z\" fill=\"#c9803c\"/><path d=\"M55 48H79Q78 54 67 54Q56 54 55 48Z\" fill=\"#efe6d6\"/><circle cx=\"62\" cy=\"39\" r=\"1.3\" fill=\"#4a3422\"/><circle cx=\"72\" cy=\"39\" r=\"1.3\" fill=\"#4a3422\"/><text x=\"67\" y=\"69\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"14\" fill=\"#e6ddd0\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">DELIVERY</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.48,
+"a1": 4.72,
+"y0": 3.22,
+"y1": 3.86,
+"p": -0.44,
+"reemplaza": [
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 124 64\"><ellipse cx=\"62\" cy=\"32\" rx=\"61.5\" ry=\"31.5\" fill=\"#d8d6d0\"/><ellipse cx=\"62\" cy=\"32\" rx=\"59\" ry=\"29\" fill=\"#262626\"/><ellipse cx=\"62\" cy=\"32\" rx=\"56.5\" ry=\"26.5\" fill=\"#efede7\"/><g transform=\"rotate(-5 62 32)\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"62\" y=\"29\" font-size=\"27\" fill=\"#b8252b\" stroke=\"#b8252b\" stroke-width=\".9\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Rica</text><text x=\"62\" y=\"49\" font-size=\"26\" fill=\"#222222\" stroke=\"#222222\" stroke-width=\".9\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">Mazorca</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.07,
+"a1": 7.28,
+"y0": 3.43,
+"y1": 4.22,
+"p": -0.36,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 121 79\"><rect width=\"121\" height=\"79\" fill=\"#c9b968\"/><rect x=\"1\" y=\"1\" width=\"119\" height=\"77\" fill=\"none\" stroke=\"#a39450\" stroke-width=\"2\"/><text x=\"10\" y=\"39\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#3d4a3c\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">MOTO</text><path d=\"M101 12L104 20L112 23L104 26L101 34L98 26L90 23L98 20Z\" fill=\"#e4d68c\"/><text x=\"60.5\" y=\"70\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"29\" fill=\"#d8c778\" stroke=\"#a33b3b\" stroke-width=\"1.6\" textLength=\"107\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.15,
+"a1": 7.4,
+"y0": 2.77,
+"y1": 3.29,
+"p": -0.21,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 52\"><rect width=\"125\" height=\"52\" fill=\"#1d1c1a\"/><path d=\"M0 2.5H125M0 49.5H125\" stroke=\"#d9b23c\" stroke-width=\"5\" stroke-dasharray=\"5 5\"/><path d=\"M2.5 5V47M122.5 5V47\" stroke=\"#d9b23c\" stroke-width=\"5\" stroke-dasharray=\"5 5\" stroke-dashoffset=\"5\"/><text x=\"62.5\" y=\"20\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#d9b23c\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">RICA MAZORCA</text><ellipse cx=\"36\" cy=\"34\" rx=\"22\" ry=\"8\" fill=\"#e8e0cc\"/><path d=\"M18 33Q26 24 36 27Q48 24 54 33Q46 39 36 38Q25 39 18 33Z\" fill=\"#d99a2e\"/><path d=\"M24 32L31 29M35 34L43 30M45 34L50 32\" stroke=\"#a8322a\" stroke-width=\"2.5\"/><path d=\"M28 35L33 33M40 36L45 34\" stroke=\"#5f8a3a\" stroke-width=\"2\"/><ellipse cx=\"89\" cy=\"34\" rx=\"22\" ry=\"8\" fill=\"#e8e0cc\"/><path d=\"M71 33Q79 24 89 27Q101 24 107 33Q99 39 89 38Q78 39 71 33Z\" fill=\"#c9772a\"/><path d=\"M77 32L84 29M88 34L96 30M98 34L103 32\" stroke=\"#ecc95a\" stroke-width=\"2.5\"/><path d=\"M81 35L86 33M93 36L98 34\" stroke=\"#5f8a3a\" stroke-width=\"2\"/></svg>"
+}
+]
+}

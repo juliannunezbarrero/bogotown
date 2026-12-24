@@ -1,0 +1,59 @@
+{
+"ancho": 25.9,
+"fondo": 26.1,
+"pisos": 1,
+"marco": {
+"origen": [
+-3361.59,
+-8522.88
+],
+"derecha": [
+0.32599,
+0.94537
+],
+"fondo": [
+0.94537,
+-0.32599
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 2.7,
+"y0": 4.55,
+"y1": 6.65,
+"p": 1.17,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 210\"><rect width=\"210\" height=\"210\" fill=\"#222429\"/><circle cx=\"105\" cy=\"105\" r=\"95\" fill=\"none\" stroke=\"#8d9399\" stroke-width=\"12\"/><circle cx=\"105\" cy=\"105\" r=\"96\" fill=\"none\" stroke=\"#e6eaed\" stroke-width=\"7\"/><path d=\"M105 11L117 98L186.400 152L105 119L23.600 152L93 98Z\" fill=\"#e6eaed\"/><path d=\"M105 11L117 98L105 105Z\" fill=\"#a4abb1\"/><path d=\"M186.400 152L105 119L105 105Z\" fill=\"#8d9399\"/><path d=\"M23.600 152L93 98L105 105Z\" fill=\"#b9bfc4\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 11.65,
+"y0": 5.1,
+"y1": 6.15,
+"p": 1.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 105\"><rect width=\"740\" height=\"105\" fill=\"#222429\"/><text x=\"8\" y=\"86\" font-family=\"Georgia, 'Times New Roman', serif\" font-size=\"106\" fill=\"#e6eaed\" textLength=\"724\" lengthAdjust=\"spacingAndGlyphs\">Mercedes-Benz</text></svg>"
+},
+{
+"y0": 4.4,
+"y1": 5.0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 60\"><rect width=\"250\" height=\"60\" fill=\"#222429\"/><text x=\"8\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"50\" fill=\"#f0f2f4\" textLength=\"234\" lengthAdjust=\"spacingAndGlyphs\">Motorysa</text></svg>",
+"perfil": [
+[
+18.41,
+5.8862
+],
+[
+20.89,
+7.1435
+]
+]
+}
+]
+}

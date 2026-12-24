@@ -1,0 +1,132 @@
+{
+ "predio": "Gimnasio Femenino",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Carrera 7: fotos de calle de feb-2025.",
+ "dentro": [
+  919.0,
+  -4282.7
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     823.1,
+     -4295.6
+    ],
+    [
+     847.6,
+     -4250.3
+    ],
+    [
+     862.6,
+     -4222.9
+    ],
+    [
+     898.9,
+     -4158.1
+    ],
+    [
+     934.1,
+     -4084.7
+    ]
+   ],
+   "nombre": "Carrera 7",
+   "color": "#1b1d1f",
+   "alto": 2.3,
+   "zocalo": "#a8664a",
+   "altoZocalo": 0.75,
+   "columnas": {
+    "cada": 4.6,
+    "ancho": 0.5,
+    "color": "#a8664a",
+    "material": "brick"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     823.1,
+     -4295.6
+    ],
+    [
+     874.2,
+     -4322.5
+    ],
+    [
+     918.1,
+     -4468.3
+    ],
+    [
+     941.1,
+     -4476.3
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     941.1,
+     -4476.3
+    ],
+    [
+     988.4,
+     -4340.9
+    ],
+    [
+     963.2,
+     -4319.9
+    ],
+    [
+     959.9,
+     -4268.9
+    ],
+    [
+     1017.3,
+     -4183.3
+    ]
+   ],
+   "nombre": "costado oriental",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     1017.3,
+     -4183.3
+    ],
+    [
+     934.1,
+     -4084.7
+    ]
+   ],
+   "nombre": "costado sur",
+   "color": "#5f7f6c",
+   "altoZocalo": 0
+  }
+ ],
+ "porterias": [
+  {
+   "x": 844.3,
+   "z": -4256.1,
+   "ancho": 7,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "colorPilar": "#a8664a"
+  },
+  {
+   "x": 884.5,
+   "z": -4183.7,
+   "ancho": 7,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "colorPilar": "#a8664a"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8"><title>Visor de pasajeros</title>
+<style>html,body{margin:0;background:#8f979c;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// La gente dentro de una estación real, fuera del juego y con terreno plano.
+// ?e=Calle 106      estación (parte del nombre)
+// &pieza=0&f=.5&d=0 pieza, fracción a lo largo y metros al lado del eje
+// &rumbo=0&inc=-4   grados respecto al eje de la estación; altura de ojos &h=1.6
+// &t=12&hora=.5     segundos simulados y hora del día (0..1)
+// &bus=1            llega un articulado al grupo de puertas &grupo=0 en t=&llega=4
+// &calle=1          pone al lado un peatón de la calle (con esqueleto) para comparar
+// &sinestacion=1    solo pisos planos
+// &junto=s,d        cámara junto al grupo de puertas: metros hacia el frente del bus y hacia
+//                   adentro del andén (negativo: del lado de la calzada); rumbo respecto al bus
+// Sirve la raíz del repo; título "listo" al terminar.
+import * as T from '/dist/three.module.min.js'
+import {estacionesTM} from '/dist/pisoTM.js'
+import {fabricaEstacionTM,gruposPuertas,puertasEstacion} from '/dist/estacionTM.js'
+import {mueblesTM} from '/dist/pasosTM.js'
+import {ocupantesBus,pasajerosTM} from '/dist/pasajerosTM.js'
+import {fabricaBus} from '/dist/articulado.js'
+import {modeloPersona} from '/dist/modelosPersonas.js'
+const q=new URLSearchParams(location.search),n=(k,d)=>q.has(k)?+q.get(k):d,{sin,cos,PI,min,max,hypot}=Math
+const e=estacionesTM.find(e=>e.abierta&&e.nombre.includes(q.get('e')||'Calle 106')),altura=()=>0,hora=n('hora',.5)
+const escena=new T.Scene();escena.background=new T.Color(0xa9b7c2);escena.fog=new T.Fog(0xa9b7c2,60,260)
+escena.add(new T.HemisphereLight(0xdfe9f2,0x7a7a74,1.5))
+const sol=new T.DirectionalLight(0xfff4e0,2.4),mundo=new T.Group();sol.castShadow=true;sol.shadow.mapSize.set(2048,2048)
+const S=sol.shadow.camera;S.left=S.bottom=-45;S.right=S.top=45;S.far=160;sol.shadow.bias=-.0006
+// El origen se corre a la estación para no perder precisión en el visor.
+const ox=e.x,oz=e.z;mundo.position.set(-ox,0,-oz);escena.add(mundo,sol,sol.target)
+const suelo=new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshLambertMaterial({color:0x5d6063}));suelo.rotation.x=-PI/2;suelo.position.set(ox,.18,oz);suelo.receiveShadow=true;mundo.add(suelo)
+const r=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight)
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05
+let est=null
+if(!q.has('sinestacion')){est=fabricaEstacionTM(T)(e);est.asentar(altura);mundo.add(est.grupo)}
+const g0=gruposPuertas(e)[n('grupo',0)],junto=q.get('junto')?.split(',').map(Number)
+const paso=q.has('paso')?mueblesTM(e).pasos[n('paso',0)]:null // &paso=i: del lado del andén, mirando el torniquete i
+const p=e.piezas[n('pieza',0)],a=e.a,u=sin(a),v=-cos(a)
+let s0=1e9,s1=-1e9,c0=1e9,c1=-1e9
+for(const [x,z] of p.puntos){const s=(x-e.x)*u+(z-e.z)*v,c=-(x-e.x)*v+(z-e.z)*u;s0=min(s0,s);s1=max(s1,s);c0=min(c0,c);c1=max(c1,c)}
+const s=s0+(s1-s0)*n('f',.5),c=(c0+c1)/2+n('d',0),X=paso?paso[0]+paso[2]*3.4-paso[3]*n('d',0):junto?g0.x+sin(g0.a)*junto[0]-cos(g0.a)*junto[1]:e.x+u*s-v*c,Z=paso?paso[1]+paso[3]*3.4+paso[2]*n('d',0):junto?g0.z-cos(g0.a)*junto[0]-sin(g0.a)*junto[1]:e.z+v*s+u*c,rumbo=(paso?Math.atan2(-paso[2],paso[3]):junto?g0.a+PI/2:a)+n('rumbo',0)*PI/180
+const jugador={x:X+n('alejado',0),z:Z,a:rumbo,nivel:1.26}
+const cam=new T.PerspectiveCamera(n('fov',62),innerWidth/innerHeight,.05,600),ojo=1.258+n('h',1.6),inc=n('inc',-4)*PI/180
+cam.position.set(X-ox,ojo,Z-oz);cam.lookAt(X-ox+sin(rumbo)*cos(inc),ojo+sin(inc),Z-oz-cos(rumbo)*cos(inc))
+sol.position.set(X-ox-30,60,Z-oz+38);sol.target.position.set(X-ox,0,Z-oz)
+const gente=pasajerosTM(T,mundo,altura,{semilla:n('semilla',5)}),abordo=ocupantesBus(gente)
+const flota=[],grupos=gruposPuertas(e),g=grupos[n('grupo',0)],llega=n('llega',4),estadia=n('estadia',8.5)
+if(q.has('bus')){
+ const crear=fabricaBus(T),m=crear(6123,'Portal Norte'),nx=cos(g.a),nz=sin(g.a) // derecha del bus: aleja del andén
+ mundo.add(m.grupo);flota.push({modelo:m,a:g.a,b:g.a,X:g.x+nx*1.45,Z:g.z+nz*1.45,ladoParada:-1})
+}
+const puertas=puertasEstacion(e),dt=1/30,gasto=[];let armado=0,peor=0,t=0
+const espera=()=>new Promise(k=>setTimeout(k,0))
+for(let i=0;!gente.figuras.completo&&i<4000;i++){const t0=performance.now();gente.actualizar(jugador,0,[],hora);const k=performance.now()-t0;armado+=k;peor=max(peor,k);if(i%8===0)await espera()}
+const fin=n('t',12)
+for(;t<fin;t+=dt){
+ const detenidos=[]
+ for(const b of flota){
+  const k=t-llega,s=k<0?.5*1.6*k*k:k>estadia?-.5*1.3*(k-estadia)**2:0
+  b.x=b.X-sin(b.a)*s;b.z=b.Z+cos(b.a)*s;b.porLlegar=k<0?s:NaN;b.v=k<0?-1.6*k:0
+  const abre=max(0,min(1,k/.6,(estadia-k)/.6))
+  b.modelo.grupo.position.set(b.x,.188,b.z);b.modelo.grupo.rotation.set(0,-b.a,0,'YXZ');b.modelo.animar(dt,b.v,0,abre,true)
+  if(k>=0&&k<estadia)detenidos.push({id:1,pieza:g.pieza,x:b.x,z:b.z,a:b.a,b:b.b,abierta:abre,resta:estadia-k,bus:b})
+  if(est)puertas.forEach((w,i)=>{if(w.grupo===n('grupo',0))est.abrir(i,abre)})
+ }
+ const t0=performance.now();abordo.actualizar(jugador,dt,flota,hora);gente.actualizar(jugador,dt,detenidos,hora);gasto.push(performance.now()-t0)
+}
+if(q.has('calle')){
+ const m=await modeloPersona('mujer07'),h=m.clone(m.scene),mix=new T.AnimationMixer(h);mix.clipAction(m.animations.find(a=>a.name==='Idle')).play();mix.setTime(.4)
+ const k=1.7;h.position.set(X+sin(rumbo)*k+cos(rumbo)*n('calle',.5),1.258,Z-cos(rumbo)*k+sin(rumbo)*n('calle',.5));h.rotation.y=-rumbo;mundo.add(h)
+ h.traverse(o=>{o.frustumCulled=false;o.receiveShadow=true})
+}
+escena.updateMatrixWorld(true)
+r.render(escena,cam);r.render(escena,cam)
+const con=r.info.render.calls,tri=r.info.render.triangles
+const vis=gente.figuras.mallas.map(m=>m.visible);for(const m of gente.figuras.mallas)m.visible=false;r.shadowMap.autoUpdate=false;r.render(escena,cam);const sin_=r.info.render.calls,tri0=r.info.render.triangles
+gente.figuras.mallas.forEach((m,i)=>m.visible=vis[i]);r.render(escena,cam);const con2=r.info.render.calls,tri2=r.info.render.triangles
+gasto.sort((a,b)=>a-b)
+window.informe={...gente.estado(),cuenta:gente.cuenta,llamadasMedidas:con2-sin_,triangulosMedidos:tri2-tri0,armado:+armado.toFixed(0),peorTanda:+peor.toFixed(1),p50:+gasto[gasto.length>>1]?.toFixed(3),p95:+gasto[Math.floor(gasto.length*.95)]?.toFixed(3)}
+document.title='listo'
+</script>

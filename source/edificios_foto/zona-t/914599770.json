@@ -1,0 +1,60 @@
+{
+"ancho": 9.9,
+"fondo": 16.3,
+"pisos": 2,
+"marco": {
+"origen": [
+185.38,
+1371.53
+],
+"derecha": [
+0.03266,
+-0.99947
+],
+"fondo": [
+-0.99947,
+-0.03266
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 3.12,
+"y0": 5.98,
+"y1": 6.5,
+"p": -0.62,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 52\"><circle cx=\"26\" cy=\"26\" r=\"25.5\" fill=\"#1c1c1e\"/><circle cx=\"26\" cy=\"26\" r=\"23.3\" fill=\"none\" stroke=\"#c9b06a\" stroke-width=\"1.3\"/><g fill=\"#d8c27c\" font-family=\"Brush Script MT, Georgia, cursive\" font-weight=\"bold\" font-style=\"italic\"><text x=\"10\" y=\"25\" font-size=\"22\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">K</text><text x=\"27\" y=\"33\" font-size=\"22\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">E</text></g><path d=\"M24 21 Q30 14 38 17\" fill=\"none\" stroke=\"#d8c27c\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text x=\"26\" y=\"44\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#d8c27c\" text-anchor=\"middle\" textLength=\"18\" lengthAdjust=\"spacingAndGlyphs\">כשר</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.16,
+"a1": 6.86,
+"y0": 5.9,
+"y1": 6.64,
+"p": -0.59,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 74\"><g font-family=\"Brush Script MT, Georgia, cursive\" font-weight=\"bold\" font-size=\"55\"><g fill=\"#8d8a86\" stroke=\"#8d8a86\" stroke-width=\"1.4\"><text x=\"4\" y=\"45\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Kosher</text><text x=\"180\" y=\"45\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Express</text></g><g fill=\"#29282a\" stroke=\"#29282a\" stroke-width=\"1.4\"><text x=\"2\" y=\"43\" textLength=\"164\" lengthAdjust=\"spacingAndGlyphs\">Kosher</text><text x=\"178\" y=\"43\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Express</text></g></g><rect x=\"258\" y=\"52\" width=\"110\" height=\"21\" rx=\"10.5\" fill=\"#1c1c1e\"/><rect x=\"260\" y=\"54\" width=\"106\" height=\"17\" rx=\"8.5\" fill=\"none\" stroke=\"#c9b06a\" stroke-width=\"1\"/><text x=\"313\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"12.5\" fill=\"#e9dcae\" text-anchor=\"middle\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">Market &amp; Grill</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.27,
+"a1": 9.88,
+"y0": 2.54,
+"y1": 3.22,
+"p": -0.15,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 361 68\"><rect width=\"361\" height=\"68\" fill=\"#1c1c1e\"/><g fill=\"#55555a\"><path d=\"M361 34 Q343 30 335 14 Q354 14 361 34Z\"/><path d=\"M361 36 Q343 44 327 35 Q343 25 361 36Z\"/><path d=\"M361 38 Q356 56 338 60 Q341 43 361 38Z\"/></g><text x=\"103\" y=\"47\" font-family=\"Verdana, Arial\" font-size=\"42\" fill=\"#f4f4f2\" textLength=\"173\" lengthAdjust=\"spacingAndGlyphs\">Luvanıa</text><g transform=\"translate(240 13)\"><g fill=\"#e9b44c\"><path id=\"a\" d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\"/><path d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\" transform=\"rotate(60)\"/><path d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\" transform=\"rotate(120)\"/><path d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\" transform=\"rotate(180)\"/><path d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\" transform=\"rotate(240)\"/><path d=\"M0 0 Q-5 -6 0 -12 Q5 -6 0 0Z\" transform=\"rotate(300)\"/></g><circle r=\"2.2\" fill=\"#fff3cf\"/></g><text x=\"125\" y=\"62\" font-family=\"Arial\" font-size=\"10.5\" fill=\"#d8d8d6\" textLength=\"135\" lengthAdjust=\"spacing\">INNOVACIÓN ESTÉTICA</text></svg>"
+}
+]
+}

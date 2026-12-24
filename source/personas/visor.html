@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visor de personas</title>
+<style>html,body{margin:0;background:#8f979c;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+// Visor de revisión de las personas convertidas, fuera del juego.
+// ?m=hombre20[,otra]      claves de dist/calle/<clave>.bin, lado a lado
+// &vista=cuerpo|cara|fila cuatro tomas de cuerpo, acercamiento de cara y manos, o fila caminando
+// &vista=grupo|caras     varias personas juntas: de pie y caminando, o una celda por cara
+// &t=0.4                  instante del clip (fracción de la duración), para capturas repetibles
+// Servir la raíz del repo: python3 -m http.server 8771 y abrir /source/personas/visor.html
+import * as T from '/dist/three.module.min.js'
+import {GLTFLoader} from '/dist/GLTFLoader.js'
+import {clone} from '/dist/SkeletonUtils.js'
+const q=new URLSearchParams(location.search),claves=(q.get('m')||'hombre20').split(','),vista=q.get('vista')||'cuerpo',t=+(q.get('t')||.3)
+async function cargar(clave){
+ let d=await (await fetch('/dist/calle/'+clave+'.bin')).arrayBuffer()
+ if(new Uint8Array(d)[0]===31)d=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ return new GLTFLoader().parseAsync(d,'')
+}
+const modelos=await Promise.all(claves.map(cargar))
+const escena=new T.Scene();escena.background=new T.Color(0x8f979c)
+escena.add(new T.HemisphereLight(0xdfe9f2,0x6a6c68,1.15))
+const sol=new T.DirectionalLight(0xfff4e0,2.3);sol.position.set(-3,6,5);escena.add(sol)
+const piso=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:0x6c7073}));piso.rotation.x=-Math.PI/2;escena.add(piso)
+const mezclas=[]
+function persona(i,clip,x,z=0,giro=0,fase=t){
+ const g=clone(modelos[i].scene);g.position.set(x,0,z);g.rotation.y=giro
+ g.traverse(o=>{if(o.isMesh)o.frustumCulled=false})
+ const mix=new T.AnimationMixer(g),c=modelos[i].animations.find(a=>a.name===clip)
+ if(c){const a=mix.clipAction(c);a.play();mix.setTime(c.duration*fase)}
+ mezclas.push(mix);escena.add(g);return g
+}
+const lienzo=document.querySelector('#c'),r=new T.WebGLRenderer({canvas:lienzo,antialias:true,preserveDrawingBuffer:true})
+const W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);r.setPixelRatio(1);r.setSize(W,H);r.setScissorTest(true)
+const cam=new T.PerspectiveCamera(28,1,.05,100)
+function toma(x,y,w,h,pos,mira,fov=28){
+ cam.fov=fov;cam.aspect=w/h;cam.position.set(...pos);cam.lookAt(...mira);cam.updateProjectionMatrix()
+ r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(escena,cam)
+}
+const n=claves.length,paso=1.1,x0=-(n-1)*paso/2
+if(vista==='fila'){
+ // Cada modelo caminando en cuatro fases del paso, visto de tres cuartos.
+ claves.forEach((_,i)=>[0,.25,.5,.75].forEach((f,j)=>persona(i,'Walk',(j-1.5)*1.2,-i*1.6,.6,f)))
+ toma(0,0,W,H,[1.5,1.9,6.8+n],[0,.85,-(n-1)*.8])
+}else if(vista==='grupo'){
+ // Todas de pie arriba y caminando abajo, para revisar varias de una vez.
+ const d=3.2+n*1.05,h=H/2
+ claves.forEach((_,i)=>persona(i,'Idle',x0+i*paso))
+ toma(0,h,W,h,[0,1.1,d],[0,.9,0],22)
+ for(const g of [...escena.children])if(g.isGroup||g.type==='Object3D')escena.remove(g)
+ claves.forEach((_,i)=>persona(i,'Walk',x0+i*paso,0,.9,.15+.11*i))
+ toma(0,0,W,h,[0,1.1,d],[0,.9,0],22)
+}else if(vista==='caras'){
+ // Una celda por persona con la cara de frente.
+ const col=Math.min(n,6),fil=Math.ceil(n/col),w=W/col,h=H/fil
+ claves.forEach((_,i)=>{
+  const g=persona(i,'Idle',i*3),cab=g.getObjectByName('Head'),v=new T.Vector3()
+  g.updateMatrixWorld(true);cab.getWorldPosition(v)
+  toma((i%col)*w,H-(Math.floor(i/col)+1)*h,w,h,[v.x+.12,v.y+.1,.78],[v.x,v.y+.08,0],26)
+ })
+}else if(vista==='cara'){
+ claves.forEach((_,i)=>persona(i,'Idle',x0+i*paso))
+ const w=W/2,h=H/2,a=1.6
+ toma(0,h,w,h,[x0,a,.95],[x0,a-.04,0])                 // cara de frente
+ toma(w,h,w,h,[x0+.7,a,.75],[x0,a-.05,0])              // cara de tres cuartos
+ toma(0,0,w,h,[x0+.25,1.05,1.3],[x0+.2,.95,0])         // mano y cadera
+ toma(w,0,w,h,[x0+.5,.35,1.2],[x0,.12,0])              // zapatos
+}else{
+ const w=W/2,h=H/2,c=[0,.92,0],d=3.3+n*.9
+ claves.forEach((_,i)=>persona(i,'Idle',x0+i*paso))
+ toma(0,h,w,h,[0,1.25,d],c)                            // de frente, en reposo
+ toma(w,h,w,h,[d*.72,1.35,d*.72],c)                    // tres cuartos
+ for(const g of [...escena.children])if(g.isGroup||g.type==='Object3D')escena.remove(g)
+ claves.forEach((_,i)=>persona(i,'Walk',x0+i*paso))
+ toma(0,0,w,h,[d,1.1,.2],c)                            // de costado, caminando
+ toma(w,0,w,h,[-d*.55,1.5,-d*.8],c)                    // de espaldas, caminando
+}
+document.title='listo'
+</script>

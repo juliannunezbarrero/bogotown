@@ -1,0 +1,44 @@
+{
+"ancho": 15.9,
+"fondo": 30.0,
+"pisos": 5,
+"marco": {
+"origen": [
+625.6,
+-720.9
+],
+"derecha": [
+-0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 10.75,
+"y0": 2.2,
+"y1": 3.12,
+"p": 1.08,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 275 92\"><text x=\"4\" y=\"55\" font-family=\"Georgia, serif\" font-size=\"66\" fill=\"#2e2b28\" textLength=\"267\" lengthAdjust=\"spacingAndGlyphs\">GELIPOO</text><path d=\"M72 77H88M187 77H203\" stroke=\"#5a554e\" stroke-width=\"2\"/><text x=\"95\" y=\"85\" font-family=\"Georgia, serif\" font-size=\"22\" fill=\"#5a554e\" textLength=\"85\" lengthAdjust=\"spacing\">NAILS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.7,
+"a1": 15.6,
+"y0": 2.05,
+"y1": 3.4,
+"p": 1.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 135\"><rect width=\"290\" height=\"135\" fill=\"#4fa9d8\"/><path d=\"M0 78Q45 58 90 74T185 70T290 76V135H0Z\" fill=\"#8accE6\"/><path d=\"M0 116Q75 104 150 114T290 110V135H0Z\" fill=\"#c9d9b0\"/><g fill=\"#f2dc4e\"><path d=\"M62 10H98V24H62ZM103 10H139V24H103ZM144 10H180V24H144ZM185 10H226V24H185Z\"/><path d=\"M88 30H200V35H88Z\"/></g><g stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><g stroke=\"#23303f\" stroke-width=\"9\"><path d=\"M42 82L34 102L30 122M42 82L52 100L56 122\"/><path d=\"M112 84L98 98L86 114M112 84L126 100L142 106\"/><path d=\"M180 82L174 102L172 122M180 82L190 102L194 122\"/><path d=\"M246 82L238 102L234 122M246 82L256 100L262 120\"/></g><path d=\"M42 58V80\" stroke=\"#d9418c\" stroke-width=\"14\"/><path d=\"M112 60V82\" stroke=\"#f0b52f\" stroke-width=\"14\"/><path d=\"M180 58V80\" stroke=\"#2b4f9c\" stroke-width=\"14\"/><path d=\"M246 58V80\" stroke=\"#23303f\" stroke-width=\"14\"/><path d=\"M36 58L24 70L30 82M48 58L60 70L54 82M106 60L92 50L84 40M118 60L132 52L142 42M174 58L162 70L168 82M186 58L200 68L194 80M240 58L228 70L234 82M252 58L266 48L270 38\" stroke=\"#c98f6b\" stroke-width=\"5\"/></g><g fill=\"#b97e5c\"><circle cx=\"42\" cy=\"43\" r=\"7\"/><circle cx=\"112\" cy=\"45\" r=\"7\"/><circle cx=\"180\" cy=\"43\" r=\"7\"/><circle cx=\"246\" cy=\"43\" r=\"7\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,65 @@
+{
+"ancho": 44.5,
+"fondo": 18.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-5227.0,
+-13786.9
+],
+"derecha": [
+-0.40487,
+-0.91437
+],
+"fondo": [
+-0.91437,
+0.40487
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.6,
+"a1": 14.6,
+"y0": 7.4,
+"y1": 8.65,
+"p": 0.87,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 125\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"148\"><text x=\"14\" y=\"120\" textLength=\"976\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6f757b\">DIVEMOTOR</text><text x=\"8\" y=\"114\" textLength=\"976\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">DIVEMOTOR</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 21.08,
+"a1": 23.84,
+"y0": 9.27,
+"y1": 11.47,
+"p": 0.87,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 220\"><rect width=\"276\" height=\"220\" fill=\"#24272b\"/><circle cx=\"138\" cy=\"110\" r=\"68\" fill=\"none\" stroke=\"#f2f4f5\" stroke-width=\"7\"/><path d=\"M138 44L145.8 105.5L195.2 143L138 119L80.8 143L130.2 105.5Z\" fill=\"#f2f4f5\"/><path d=\"M138 44L145.8 105.5L138 110ZM195.2 143L138 119L138 110ZM80.8 143L130.2 105.5L138 110Z\" fill=\"#c3c8cc\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.87,
+"a1": 26.63,
+"y0": 9.27,
+"y1": 11.47,
+"p": 0.87,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 220\"><rect width=\"276\" height=\"220\" fill=\"#eceded\"/><path d=\"M46 66H230V78H240V142H230V154H46V142H36V78H46Z\" fill=\"#d0433d\"/><path d=\"M52 73H224V84H233V136H224V147H52V136H43V84H52Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><text x=\"50\" y=\"120\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"29\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">FREIGHTLINER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 26.66,
+"a1": 29.42,
+"y0": 9.27,
+"y1": 11.47,
+"p": 0.87,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 276 220\"><rect width=\"276\" height=\"220\" fill=\"#eceded\"/><rect x=\"31\" y=\"67\" width=\"214\" height=\"86\" fill=\"#d8403b\"/><text x=\"44\" y=\"132\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"62\" textLength=\"188\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">FUSO</text></svg>"
+}
+]
+}

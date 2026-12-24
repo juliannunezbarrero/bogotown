@@ -1,0 +1,33 @@
+{
+"ancho": 10.5,
+"fondo": 24.3,
+"pisos": 2,
+"marco": {
+"origen": [
+-1090.7,
+-1017.8
+],
+"derecha": [
+-0.30507,
+-0.95233
+],
+"fondo": [
+-0.95233,
+0.30507
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 9.5,
+"y0": 5.95,
+"y1": 7.55,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 160\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f4f6f6\"/><stop offset=\"0.6\" stop-color=\"#dfe4e4\"/><stop offset=\"1\" stop-color=\"#a9b8b6\"/></linearGradient></defs><rect width=\"760\" height=\"160\" fill=\"#5b5d66\"/><path d=\"M80 10 C38 10 10 38 10 78 C10 118 38 146 82 147 C58 134 45 113 45 86 C45 54 58 28 80 10 Z\" fill=\"url(#g)\"/><path d=\"M50 88 C54 62 72 47 96 47 C128 47 148 70 148 104 L148 147 L113 147 L113 106 C113 88 104 77 88 77 C72 77 58 80 50 88 Z\" fill=\"#f2f4f4\"/><path d=\"M50 88 C58 80 72 77 88 77 C74 82 63 92 57 112 C52 105 50 97 50 88 Z\" fill=\"#7fa39d\"/><text x=\"175\" y=\"113\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#3f4149\" textLength=\"570\" lengthAdjust=\"spacingAndGlyphs\">COODONTOLOGOS</text><text x=\"172\" y=\"110\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"78\" fill=\"#f2f3f3\" textLength=\"570\" lengthAdjust=\"spacingAndGlyphs\">COODONTOLOGOS</text></svg>"
+}
+]
+}

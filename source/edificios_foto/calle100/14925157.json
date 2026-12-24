@@ -1,0 +1,91 @@
+{
+"ancho": 12.9,
+"fondo": 34.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-1525.4,
+-631.99
+],
+"derecha": [
+0.94958,
+-0.31354
+],
+"fondo": [
+-0.31354,
+-0.94958
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 5.3,
+"y0": 4.34,
+"y1": 5.04,
+"p": -0.15,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 510 70\"><rect width=\"510\" height=\"70\" fill=\"#2468b8\"/><rect width=\"510\" height=\"4\" fill=\"#3f86d2\"/><text x=\"16\" y=\"47\" font-family=\"Arial\" font-weight=\"700\" font-size=\"33\" fill=\"#fff\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><ellipse cx=\"254\" cy=\"35\" rx=\"62\" ry=\"29\" fill=\"#173a78\" stroke=\"#8fb9e6\" stroke-width=\"2\"/><path d=\"M204 49Q254 41 306 47Q256 48 212 56Z\" fill=\"#d8232a\"/><text x=\"199\" y=\"42\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"25\" fill=\"#fff\" stroke=\"#101a30\" stroke-width=\"0.8\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">PINCARX</text><text x=\"324\" y=\"47\" font-family=\"Arial\" font-weight=\"700\" font-size=\"33\" fill=\"#fff\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 6.65,
+"y0": 3.05,
+"y1": 4.25,
+"p": -0.14,
+"reemplaza": [
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 120\"><rect width=\"340\" height=\"120\" fill=\"#1b1c20\"/><path d=\"M0 62L340 54V120H0Z\" fill=\"#c0272d\"/><path d=\"M0 0H92L48 61L0 62Z\" fill=\"#c0272d\"/><path d=\"M92 0H102L58 60.6L48 61Z\" fill=\"#fff\"/><path d=\"M0 61L340 53V56L0 64Z\" fill=\"#fff\"/><text x=\"142\" y=\"41\" font-family=\"Arial\" font-weight=\"700\" font-size=\"34\" fill=\"#fff\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">BALANCEO</text><text x=\"12\" y=\"103\" font-family=\"Arial\" font-weight=\"700\" font-size=\"33\" fill=\"#fff\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">ALINEACIÓN</text><text x=\"230\" y=\"95\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"22\" fill=\"#fff\" stroke=\"#1b1c20\" stroke-width=\"0.8\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PINCARX</text><path d=\"M232 104Q280 97 326 100Q282 102 240 109Z\" fill=\"#1b1c20\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.25,
+"a1": 6.6,
+"y0": 0.6,
+"y1": 2.5,
+"p": -0.02,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 190\"><rect width=\"335\" height=\"190\" fill=\"#1b1c20\"/><text x=\"10\" y=\"44\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"34\" fill=\"#1b1c20\" stroke=\"#e4e4e4\" stroke-width=\"1.8\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CERAMIC</text><text x=\"62\" y=\"69\" font-family=\"Arial\" font-weight=\"700\" font-size=\"20\" fill=\"#e4e4e4\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">COATING</text><g transform=\"rotate(-10 50 135)\"><path d=\"M6 119L98 113L90 153L14 157Z\" fill=\"#e3c02a\"/><text x=\"13\" y=\"142\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"17\" fill=\"#b01f24\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Meguiar's</text></g><rect x=\"108\" y=\"115\" width=\"52\" height=\"38\" fill=\"#d8232a\"/><text x=\"113\" y=\"146\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#fff\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">3M</text><path d=\"M172 92L205 62L238 24L335 14V152L292 164L190 158L174 134Z\" fill=\"#b3202a\"/><path d=\"M214 59L242 29L335 20V46Z\" fill=\"#30343c\"/><path d=\"M225 56L248 32L274 29L250 53Z\" fill=\"#8d97a3\"/><path d=\"M205 65L335 50V62L230 78L182 96Z\" fill=\"#e2545a\"/><path d=\"M236 94L306 78L322 86L300 108L250 114Z\" fill=\"#e9eef2\" stroke=\"#111\" stroke-width=\"3\"/><circle cx=\"268\" cy=\"99\" r=\"8\" fill=\"#50606e\"/><circle cx=\"291\" cy=\"93\" r=\"7\" fill=\"#50606e\"/><path d=\"M174 101L226 98L240 120L184 126Z\" fill=\"#0c0d10\"/><path d=\"M178 108L230 105M181 116L235 112\" stroke=\"#aaa\" stroke-width=\"2\"/><path d=\"M190 136L300 124L318 134L292 150L196 150Z\" fill=\"#0c0d10\"/><path d=\"M188 160L294 166L335 154\" fill=\"none\" stroke=\"#e4e4e4\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.15,
+"a1": 1.2,
+"y0": 0.4,
+"y1": 2.4,
+"p": 0.53,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 105 200\"><rect width=\"105\" height=\"200\" fill=\"#1c3f86\"/><path d=\"M0 0H105V24L0 48Z\" fill=\"#15161a\"/><text x=\"8\" y=\"26\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"19\" fill=\"#fff\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PINCARX</text><path d=\"M12 35Q54 27 94 29Q56 32 20 40Z\" fill=\"#d8232a\"/><g font-family=\"Arial\" font-weight=\"700\" font-size=\"19\" fill=\"#fff\"><text x=\"7\" y=\"82\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><text x=\"7\" y=\"126\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">LUBRICACIÓN</text><text x=\"7\" y=\"170\" fill=\"#58b4f0\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">LLANTAS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 12.7,
+"y0": 0.85,
+"y1": 2.55,
+"p": 24.35,
+"reemplaza": [
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 170\"><rect width=\"230\" height=\"170\" fill=\"#1c3f86\"/><path d=\"M0 0H230V14L0 30Z\" fill=\"#15161a\"/><text x=\"16\" y=\"76\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"44\" fill=\"#fff\" stroke=\"#101a30\" stroke-width=\"1.2\" textLength=\"196\" lengthAdjust=\"spacingAndGlyphs\">PINCARX</text><path d=\"M24 94Q116 78 208 84Q120 88 44 103Z\" fill=\"#d8232a\"/><text x=\"12\" y=\"144\" font-family=\"Arial\" font-weight=\"700\" font-size=\"32\" fill=\"#fff\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">AUTOLAVADO</text></svg>"
+}
+]
+}

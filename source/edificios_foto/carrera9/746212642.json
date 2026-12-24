@@ -1,0 +1,60 @@
+{
+"ancho": 10.4,
+"fondo": 21.4,
+"pisos": 2,
+"marco": {
+"origen": [
+682.6,
+-3524.8
+],
+"derecha": [
+0.43212,
+0.90182
+],
+"fondo": [
+0.90182,
+-0.43212
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.78,
+"a1": 4.03,
+"y0": 6.7,
+"y1": 7.7,
+"p": 1.26,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 225 100\"><rect width=\"225\" height=\"100\" fill=\"#c9c79c\"/><rect x=\"1.5\" y=\"1.5\" width=\"222\" height=\"97\" fill=\"none\" stroke=\"#8b8a6c\" stroke-width=\"3\"/><circle cx=\"56\" cy=\"50\" r=\"42\" fill=\"#a6a47c\"/><circle cx=\"56\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#c9c79c\" stroke-width=\"1.5\"/><path d=\"M30 30Q56 8 82 30M36 33Q56 18 76 33\" fill=\"none\" stroke=\"#8f8e6b\" stroke-width=\"2\"/><g transform=\"rotate(-9 56 50)\"><path d=\"M6 36L106 36L102 50L106 64L6 64L10 50Z\" fill=\"#55564a\"/><path d=\"M10 39H101M10 61H101\" stroke=\"#d8d5b4\" stroke-width=\"1\"/><text x=\"13\" y=\"58\" font-family=\"Impact, Arial Black\" font-size=\"22\" fill=\"#d8d5b4\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">SANTANDER</text><text x=\"44\" y=\"79\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"17\" fill=\"#5c5d4e\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Café</text></g><g font-family=\"Arial Black, Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"12\" fill=\"#a5a47f\"><text x=\"122\" y=\"21\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">Fiestas &amp;</text><text x=\"128\" y=\"35\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Hamburguesas</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.5,
+"y0": 1.38,
+"y1": 1.6,
+"p": 0.12,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 22\"><rect width=\"320\" height=\"22\" fill=\"#35342f\"/><g font-family=\"Arial, Verdana\" font-weight=\"bold\" font-size=\"19\" fill=\"#8d8c84\"><text x=\"6\" y=\"18\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">CAFE</text><text x=\"172\" y=\"18\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.78,
+"a1": 6.28,
+"y0": 2.2,
+"y1": 2.48,
+"p": 0.01,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 28\"><rect width=\"50\" height=\"28\" fill=\"#1f6b48\"/><rect x=\"0.8\" y=\"0.8\" width=\"48.4\" height=\"26.4\" fill=\"none\" stroke=\"#f0f0e8\" stroke-width=\"0.6\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#f0f0e8\" text-anchor=\"middle\"><text x=\"25\" y=\"8.3\" font-size=\"7.5\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">AVENIDA 9</text><text x=\"25\" y=\"18.8\" font-size=\"11.5\" textLength=\"45\" lengthAdjust=\"spacingAndGlyphs\">126A - 08</text><text x=\"25\" y=\"25.4\" font-size=\"6.5\" textLength=\"27\" lengthAdjust=\"spacingAndGlyphs\">LOCAL 2</text></g></svg>"
+}
+]
+}

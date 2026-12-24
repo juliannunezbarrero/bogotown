@@ -1,0 +1,201 @@
+{
+ "predio": "Plaza de Mercado de Paloquemao",
+ "fuente": "Lindero: OpenStreetMap, vías 713156704 y 713156705 (ODbL). Reja verde sobre zócalo rojo: fotos de calle, Carrera 27 (oct-2024), Av. Ferrocarril y Av. Calle 19 (abr-2025).",
+ "dentro": [
+  -20,
+  7580
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.5,
+   "color": "#1f5a3a",
+   "zocalo": "#863e36",
+   "altoZocalo": 0.6,
+   "concertina": true,
+   "dentro": [
+    -20,
+    7580
+   ],
+   "nombre": "Carrera 27",
+   "puntos": [
+    [
+     -95.3,
+     7438.6
+    ],
+    [
+     -98.8,
+     7438.5
+    ],
+    [
+     -102,
+     7439.8
+    ],
+    [
+     -104.6,
+     7443
+    ],
+    [
+     -105.75,
+     7446.7
+    ],
+    [
+     -106.94,
+     7454.7
+    ],
+    [
+     -119.47,
+     7509
+    ],
+    [
+     -124.2,
+     7528.7
+    ],
+    [
+     -154,
+     7653.8
+    ],
+    [
+     -153.85,
+     7658.6
+    ],
+    [
+     -151.9,
+     7662.6
+    ],
+    [
+     -148.3,
+     7665
+    ]
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.5,
+   "color": "#1f5a3a",
+   "zocalo": "#863e36",
+   "altoZocalo": 0.6,
+   "concertina": true,
+   "dentro": [
+    -20,
+    7580
+   ],
+   "nombre": "Avenida Calle 19",
+   "puntos": [
+    [
+     -148.3,
+     7665
+    ],
+    [
+     -23.3,
+     7695
+    ],
+    [
+     -6.6,
+     7693.4
+    ],
+    [
+     -0.6,
+     7693.1
+    ]
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.5,
+   "color": "#1f5a3a",
+   "zocalo": "#863e36",
+   "altoZocalo": 0.6,
+   "concertina": true,
+   "dentro": [
+    -20,
+    7580
+   ],
+   "nombre": "Avenida Ferrocarril",
+   "puntos": [
+    [
+     -95.3,
+     7438.6
+    ],
+    [
+     -47.3,
+     7454.5
+    ],
+    [
+     19.9,
+     7476.3
+    ],
+    [
+     84,
+     7498
+    ],
+    [
+     94.3,
+     7501.4
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -118.7,
+   "z": 7505,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Carrera 27"
+  },
+  {
+   "x": -127.5,
+   "z": 7541.5,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Carrera 27, salida"
+  },
+  {
+   "x": -47.3,
+   "z": 7454.5,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Av. Ferrocarril, norte"
+  },
+  {
+   "x": 19.9,
+   "z": 7476.3,
+   "ancho": 8,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Av. Ferrocarril, centro"
+  },
+  {
+   "x": 83,
+   "z": 7497.7,
+   "ancho": 7,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Av. Ferrocarril, salida de livianos"
+  },
+  {
+   "x": -13,
+   "z": 7694,
+   "ancho": 6.5,
+   "tipo": "porton",
+   "color": "#1f5a3a",
+   "relleno": "barrotes",
+   "pilares": false,
+   "nombre": "Av. Calle 19"
+  }
+ ]
+}

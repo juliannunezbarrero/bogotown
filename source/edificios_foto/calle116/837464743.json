@@ -1,0 +1,53 @@
+{
+"ancho": 19.1,
+"fondo": 35.4,
+"pisos": 6,
+"marco": {
+"origen": [
+744.6,
+-2596.4
+],
+"derecha": [
+0.9998,
+-0.01994
+],
+"fondo": [
+-0.01994,
+-0.9998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 9.4,
+"y0": 4.38,
+"y1": 4.82,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 44\"><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"34\" fill=\"#2a1b14\"><text x=\"3\" y=\"33\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">ed.</text><text x=\"82\" y=\"33\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">mercurio</text></g></svg>"
+},
+{
+"y0": 1.9,
+"y1": 3.5,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 160\"><rect width=\"230\" height=\"160\" fill=\"#c9cbca\"/><rect width=\"230\" height=\"14\" fill=\"#3b3734\"/><path d=\"M98 160 C92 128 96 96 100 72 C102 44 122 30 144 34 C164 38 172 56 174 76 C178 104 200 124 226 160 Z\" fill=\"#241d1c\"/><path d=\"M112 62 C116 48 130 44 142 50 C152 58 154 76 148 90 C144 100 134 105 126 100 C116 94 111 78 112 62 Z\" fill=\"#c79f8b\"/><path d=\"M128 98 L150 88 C152 106 162 116 178 124 C192 132 200 146 204 160 L112 160 C112 142 118 128 130 120 Z\" fill=\"#b98f7c\"/><path d=\"M110 66 C114 44 136 38 150 52 C138 52 124 56 110 66 Z\" fill=\"#241d1c\"/><path d=\"M150 52 C162 74 156 100 172 122 C184 138 190 148 192 160 L226 160 C200 124 178 104 174 76 C172 56 164 42 150 40 Z\" fill=\"#241d1c\"/><path d=\"M116 70 L126 68 M134 68 L145 70\" stroke=\"#2a1c1a\" stroke-width=\"3\" fill=\"none\"/><path d=\"M124 89 Q131 86 139 89 Q131 95 124 89 Z\" fill=\"#8f4a47\"/><rect x=\"1.5\" y=\"1.5\" width=\"227\" height=\"157\" fill=\"none\" stroke=\"#4a4643\" stroke-width=\"3\"/></svg>",
+"perfil": [
+[
+10.1092,
+2.0
+],
+[
+10.3627,
+1.9
+],
+[
+12.3908,
+1.9
+]
+]
+}
+]
+}

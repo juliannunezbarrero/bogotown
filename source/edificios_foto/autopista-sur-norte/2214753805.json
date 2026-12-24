@@ -1,0 +1,57 @@
+{
+"ancho": 8.0,
+"fondo": 24.6,
+"pisos": 2,
+"marco": {
+"origen": [
+-2459.5,
+-5668.3
+],
+"derecha": [
+0.25894,
+0.96589
+],
+"fondo": [
+0.96589,
+-0.25894
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 7.1,
+"y0": 3.4,
+"y1": 6.2,
+"p": 0.09,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 280\"><rect width=\"630\" height=\"280\" fill=\"#17181d\"/><path d=\"M168 84C120 56 62 92 60 150C59 184 76 210 104 220C84 200 75 178 77 152C80 106 122 76 168 84Z\" fill=\"#7cc242\"/><g fill=\"#a9adb0\" stroke=\"#17181d\" stroke-width=\"3\"><circle cx=\"118\" cy=\"112\" r=\"15\"/><circle cx=\"158\" cy=\"114\" r=\"14\"/><ellipse cx=\"138\" cy=\"125\" rx=\"24\" ry=\"22\"/><circle cx=\"128\" cy=\"152\" r=\"10\"/><circle cx=\"172\" cy=\"150\" r=\"10\"/><ellipse cx=\"152\" cy=\"157\" rx=\"21\" ry=\"18\"/></g><path d=\"M112 134C84 154 88 188 112 200C134 210 156 198 153 182C150 170 132 172 131 185\" fill=\"none\" stroke=\"#b9bdbf\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M118 150C104 166 108 182 122 188\" fill=\"none\" stroke=\"#a9adb0\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M130 126Q138 134 146 126M144 158Q152 165 160 158\" fill=\"none\" stroke=\"#17181d\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M164 212C158 188 172 172 210 166C204 194 192 210 164 212Z\" fill=\"#7cc242\"/><path d=\"M164 212C148 202 148 184 160 172C172 186 174 200 164 212Z\" fill=\"#9bd45c\"/><path d=\"M116 216C134 206 150 208 166 212C152 226 132 226 116 216Z\" fill=\"#7cc242\"/><path d=\"M166 210Q180 188 202 172\" fill=\"none\" stroke=\"#17181d\" stroke-width=\"2\"/><text x=\"315\" y=\"86\" font-family=\"Verdana,Arial,sans-serif\" font-size=\"27\" fill=\"#a9adb0\" textLength=\"145\" lengthAdjust=\"spacingAndGlyphs\">Colchones</text><text x=\"235\" y=\"147\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"60\" fill=\"#b9bdbf\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">Sleep</text><text x=\"390\" y=\"147\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"60\" fill=\"#7cc242\" textLength=\"148\" lengthAdjust=\"spacingAndGlyphs\">Green</text><text x=\"230\" y=\"196\" font-family=\"Verdana,Arial,sans-serif\" font-size=\"31\" fill=\"#7cc242\" textLength=\"315\" lengthAdjust=\"spacingAndGlyphs\">fabricando sueños</text><circle cx=\"558\" cy=\"93\" r=\"14\" fill=\"#a6d67c\"/><text x=\"558\" y=\"100\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"19\" fill=\"#2e5a22\">R</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.2,
+"a1": 0.72,
+"y0": 1.6,
+"y1": 5.1,
+"p": 7.99,
+"reemplaza": [
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 350\"><text transform=\"translate(43 345) rotate(-90)\" x=\"0\" y=\"0\" font-family=\"Verdana,Arial,sans-serif\" font-size=\"47\" fill=\"#7fae62\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">COLCHONES</text></svg>"
+}
+]
+}

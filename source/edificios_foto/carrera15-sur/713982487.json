@@ -1,0 +1,35 @@
+{
+"ancho": 18.5,
+"fondo": 34.2,
+"pisos": 1,
+"marco": {
+"origen": [
+56.38,
+2143.8
+],
+"derecha": [
+-0.12295,
+0.99241
+],
+"fondo": [
+0.99241,
+0.12295
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.0,
+"a1": 13.5,
+"y0": 6.12,
+"y1": 7.47,
+"p": -0.23,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 135\"><rect width=\"850\" height=\"135\" fill=\"#cb4f45\"/><rect x=\"1.5\" y=\"1.5\" width=\"847\" height=\"132\" fill=\"none\" stroke=\"#b5443b\" stroke-width=\"3\"/><rect x=\"287\" y=\"8\" width=\"276\" height=\"36\" rx=\"18\" ry=\"18\" fill=\"#231f1e\"/><rect x=\"290\" y=\"11\" width=\"270\" height=\"30\" rx=\"15\" ry=\"15\" fill=\"#f4f1ea\"/><text x=\"425\" y=\"35\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"26\" fill=\"#231f1e\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">PANAMERICANA</text><text x=\"425\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"57\" fill=\"#2a1c1b\" textLength=\"430\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO</text><text x=\"425\" y=\"118\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"22\" fill=\"#2a1c1b\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">Exclusivo para clientes</text></svg>"
+}
+]
+}

@@ -1,0 +1,33 @@
+{
+"ancho": 4.7,
+"fondo": 17.7,
+"pisos": 3,
+"marco": {
+"origen": [
+-1385.27,
+-1231.78
+],
+"derecha": [
+0.31113,
+0.95037
+],
+"fondo": [
+0.95037,
+-0.31113
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.27,
+"a1": 1.66,
+"y0": 4.42,
+"y1": 4.66,
+"p": -0.12,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 39 24\"><rect width=\"39\" height=\"24\" fill=\"#28708a\"/><rect x=\"1\" y=\"1\" width=\"37\" height=\"22\" rx=\"1\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\"/><path d=\"M2.5 12H36.5\" stroke=\"#ffffff\" stroke-width=\"0.6\"/><text x=\"3\" y=\"9.6\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"6.5\" fill=\"#ffffff\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">CARRERA</text><text x=\"25\" y=\"9.8\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#ffffff\" textLength=\"11\" lengthAdjust=\"spacingAndGlyphs\">47A</text><text x=\"3\" y=\"20\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"6.5\" fill=\"#ffffff\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">CALLE</text><text x=\"23\" y=\"20.2\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#ffffff\" textLength=\"13\" lengthAdjust=\"spacingAndGlyphs\">104</text></svg>"
+}
+]
+}

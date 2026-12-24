@@ -1,0 +1,45 @@
+{
+"ancho": 8.1,
+"fondo": 11.4,
+"pisos": 2,
+"marco": {
+"origen": [
+232.0,
+933.2
+],
+"derecha": [
+0.03957,
+0.99922
+],
+"fondo": [
+0.99922,
+-0.03957
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.95,
+"a1": 7.4,
+"y0": 3.3,
+"y1": 3.76,
+"p": 1.38,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 46\"><rect width=\"145\" height=\"46\" fill=\"#e3cbd9\"/><text x=\"4\" y=\"27\" font-family=\"Arial\" font-size=\"30\" fill=\"#3a3338\" textLength=\"137\" lengthAdjust=\"spacingAndGlyphs\">COLETTE</text><text x=\"29\" y=\"41\" font-family=\"Arial\" font-size=\"10\" fill=\"#5a4f57\" textLength=\"87\" lengthAdjust=\"spacing\">eten &amp; pastas</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.3,
+"a1": 4.7,
+"y0": 4.02,
+"y1": 5.35,
+"p": -0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 133\"><g stroke-linejoin=\"miter\"><path d=\"M12 106V6H32L68 56V34H84V52H108V6H128V106H108V72H84V88H68L32 42V94Z\" fill=\"#2c3a68\"/><path d=\"M19 98V12H29L73 72V40H79V58H115V12H122V98H115V66H79V82H73L26 24V90Z\" fill=\"#d39a35\"/><path d=\"M32 42L68 88V76L32 29Z\" fill=\"#2c3a68\"/><path d=\"M12 106L32 94V86L19 95Z\" fill=\"#d39a35\"/><path d=\"M108 98L128 106V96L115 91Z\" fill=\"#d39a35\"/></g><text x=\"18\" y=\"129\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#2c3a68\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">NEW HISTORY</text></svg>"
+}
+]
+}

@@ -1,0 +1,45 @@
+{
+"ancho": 26.4,
+"fondo": 15.8,
+"pisos": 1,
+"marco": {
+"origen": [
+790.2,
+-217.2
+],
+"derecha": [
+-0.99997,
+-0.008
+],
+"fondo": [
+-0.008,
+0.99997
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 11.2,
+"a1": 12.5,
+"y0": 3.0,
+"y1": 3.44,
+"p": 26.26,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 44\"><rect width=\"130\" height=\"44\" fill=\"#18181a\"/><text x=\"65\" y=\"30\" font-family=\"Georgia, 'Times New Roman', serif\" font-size=\"24\" font-weight=\"400\" fill=\"#f2f2f2\" text-anchor=\"middle\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Minotti</text></svg>"
+},
+{
+"cara": "fondo",
+"a0": 25.12,
+"a1": 26.18,
+"y0": 3.1,
+"y1": 3.5,
+"p": 12.57,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 40\"><rect width=\"106\" height=\"40\" fill=\"#18181a\"/><text x=\"60\" y=\"27\" font-family=\"Georgia, 'Times New Roman', serif\" font-size=\"21\" font-weight=\"400\" fill=\"#f2f2f2\" text-anchor=\"middle\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Minotti</text></svg>"
+}
+]
+}

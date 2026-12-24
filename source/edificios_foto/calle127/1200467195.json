@@ -1,0 +1,83 @@
+{
+"ancho": 7.5,
+"fondo": 7.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-1354.51,
+-2889.73
+],
+"derecha": [
+-0.9552,
+0.29598
+],
+"fondo": [
+0.29598,
+0.9552
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.2,
+"a1": 4.9,
+"y0": 2.74,
+"y1": 3.7,
+"p": 3.43,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 470 96\"><rect width=\"470\" height=\"96\" fill=\"#232326\"/><rect y=\"63\" width=\"470\" height=\"5\" fill=\"#c9242b\"/><text x=\"120\" y=\"48\" font-family=\"Verdana, Arial\" font-weight=\"bold\" font-size=\"38\" fill=\"#f2f2f2\" textLength=\"250\" lengthAdjust=\"spacingAndGlyphs\">SERVITECA</text><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#e4e4e4\"><text x=\"10\" y=\"88\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">ALINEACION</text><text x=\"132\" y=\"88\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">BALANCEO</text><text x=\"240\" y=\"88\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text><text x=\"382\" y=\"88\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">FRENOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.32,
+"a1": 7.23,
+"y0": 1.1,
+"y1": 3.2,
+"p": 3.27,
+"reemplaza": [
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 191 210\"><rect width=\"191\" height=\"210\" fill=\"#f6cf3a\"/><g transform=\"translate(82 3) scale(.25)\"><path d=\"M40 94L38 84L20 82L10 56C10 30 32 14 55 14C78 14 100 30 100 56L90 82L72 84L70 94Z\" fill=\"#dd1d21\"/><path d=\"M45 88L43 78L25 76L16 56C17 35 35 20 55 20C75 20 93 35 94 56L85 76L67 78L65 88Z\" fill=\"#fbce07\"/><path d=\"M55 80V20M51 80L37 24M47 80L24 36M63 80L86 36M59 80L73 24\" stroke=\"#dd1d21\" stroke-width=\"4\"/></g><text x=\"18\" y=\"49\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#d8492a\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">SANTA SOFIA 127</text><rect x=\"40\" y=\"56\" width=\"111\" height=\"2\" fill=\"#d8492a\"/><g font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\"><text x=\"28\" y=\"87\" font-size=\"23\" fill=\"#d8302a\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">Shell</text><text x=\"90\" y=\"87\" font-size=\"27\" fill=\"#3f8a35\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">Super</text></g><text x=\"6\" y=\"128\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#15150f\" textLength=\"17\" lengthAdjust=\"spacingAndGlyphs\">$</text><text x=\"25\" y=\"148\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"60\" fill=\"#15150f\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">15490</text><text x=\"28\" y=\"191\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#3b9a86\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\">Tumarket</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 1.2,
+"y0": 4.65,
+"y1": 5.75,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#f4f4f2\"/><path d=\"M40 94L38 84L20 82L10 56C10 30 32 14 55 14C78 14 100 30 100 56L90 82L72 84L70 94Z\" fill=\"#dd1d21\" stroke=\"#dd1d21\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M45 88L43 78L25 76L16 56C17 35 35 20 55 20C75 20 93 35 94 56L85 76L67 78L65 88Z\" fill=\"#fbce07\"/><path d=\"M55 79V19M52 79L38 23M49 79L25 34M46 79L17 51M58 79L72 23M61 79L85 34M64 79L93 51\" stroke=\"#dd1d21\" stroke-width=\"3.2\" fill=\"none\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 2.42,
+"y0": 1.48,
+"y1": 1.72,
+"p": 1.41,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 24\"><rect width=\"52\" height=\"24\" fill=\"#f2ae1c\"/><text x=\"7\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#cf2a2c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.08,
+"a1": 5.6,
+"y0": 1.48,
+"y1": 1.72,
+"p": 1.41,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 52 24\"><rect width=\"52\" height=\"24\" fill=\"#f2ae1c\"/><text x=\"7\" y=\"18\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#cf2a2c\" textLength=\"38\" lengthAdjust=\"spacingAndGlyphs\">Shell</text></svg>"
+}
+]
+}

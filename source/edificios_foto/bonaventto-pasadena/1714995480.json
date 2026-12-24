@@ -1,0 +1,45 @@
+{
+"ancho": 26.2,
+"fondo": 24.9,
+"pisos": 11,
+"marco": {
+"origen": [
+-1547.32,
+-1412.86
+],
+"derecha": [
+0.29924,
+0.95418
+],
+"fondo": [
+0.95418,
+-0.29924
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 9.0,
+"a1": 11.0,
+"y0": 1.58,
+"y1": 2.7,
+"p": 2.54,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 112\"><g fill=\"none\" stroke=\"#f0f0ee\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M119 28 C116 15 126 6 137 8 C147 10 151 19 155 27 C164 27 174 21 186 12 C185 23 181 31 174 37 C168 50 154 57 141 53 C127 50 119 41 119 28 Z\"/><path d=\"M119 22 L109 28 L119 32\"/><path d=\"M119 32 C131 38 146 36 155 27\"/><path d=\"M132 36 C137 47 153 48 174 37\"/><path d=\"M155 27 L186 30 L174 37\"/><path d=\"M142 53 L139 65 M152 53 L150 65 M134 65 L144 65 M146 65 L156 65\"/></g><circle cx=\"130\" cy=\"20\" r=\"2\" fill=\"#f0f0ee\"/><text x=\"5\" y=\"108\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"52\" fill=\"#f0f0ee\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">ACENTO</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 2.3,
+"a1": 3.1,
+"y0": 3.3,
+"y1": 3.5,
+"p": 1.78,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 20\"><text x=\"2\" y=\"17.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"21\" fill=\"#2a211c\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">48-35</text></svg>"
+}
+]
+}

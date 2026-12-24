@@ -1,0 +1,33 @@
+{
+"ancho": 11.0,
+"fondo": 6.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1634.87,
+-3079.25
+],
+"derecha": [
+0.307,
+0.95171
+],
+"fondo": [
+0.95171,
+-0.307
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 8.05,
+"y0": 1.9,
+"y1": 3.1,
+"p": 0.08,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 120\"><g fill=\"#24262a\"><path d=\"M4 22H22V30H32V42H18V34H4Z\"/><path d=\"M32 32H42V46H60V55H18V47H32Z\"/><rect x=\"24\" y=\"55\" width=\"22\" height=\"6\"/></g><rect x=\"25\" y=\"61\" width=\"20\" height=\"22\" fill=\"#d9702f\"/><g fill=\"#24262a\" font-family=\"Arial\"><text x=\"88\" y=\"65\" font-size=\"75\" textLength=\"114\" lengthAdjust=\"spacing\">LA</text><text x=\"264\" y=\"65\" font-size=\"75\" textLength=\"528\" lengthAdjust=\"spacing\">ARBOLEDA</text><text x=\"92\" y=\"111\" font-size=\"24\" font-weight=\"bold\" textLength=\"342\" lengthAdjust=\"spacing\">AK. 45 # 127 - 70</text></g></svg>"
+}
+]
+}

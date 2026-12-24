@@ -1,0 +1,45 @@
+{
+"ancho": 27.9,
+"fondo": 33.0,
+"pisos": 7,
+"marco": {
+"origen": [
+560.02,
+1419.68
+],
+"derecha": [
+0.99053,
+0.13727
+],
+"fondo": [
+0.13727,
+-0.99053
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 16.05,
+"a1": 18.1,
+"y0": 4.22,
+"y1": 4.46,
+"p": 0.13,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 24\"><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"20\"><g fill=\"#b4b6bb\" transform=\"translate(0.8 0.8)\"><text x=\"3\" y=\"19\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"139\" y=\"19\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">TERUEL</text></g><g fill=\"#24262b\"><text x=\"3\" y=\"19\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"139\" y=\"19\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">TERUEL</text></g></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.95,
+"a1": 19.7,
+"y0": 3.6,
+"y1": 3.9,
+"p": 1.27,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 30\"><g fill=\"#17181a\"><rect x=\"3\" y=\"5\" width=\"5\" height=\"20\"/><rect x=\"34\" y=\"13\" width=\"7\" height=\"5\"/><path d=\"M46 5H58V10H51V12H52A6.5 6.5 0 0 1 52 25H45V20H51A2 2 0 0 0 51 16H46Z\"/></g><g fill=\"none\" stroke=\"#17181a\" stroke-width=\"5\"><ellipse cx=\"20\" cy=\"15\" rx=\"7\" ry=\"7.5\"/><ellipse cx=\"66\" cy=\"15\" rx=\"4.5\" ry=\"7.5\"/></g></svg>"
+}
+]
+}

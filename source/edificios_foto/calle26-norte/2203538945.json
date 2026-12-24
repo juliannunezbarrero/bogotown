@@ -1,0 +1,53 @@
+{
+"ancho": 63.3,
+"fondo": 45.9,
+"pisos": 2,
+"marco": {
+"origen": [
+-9362.6155,
+2511.182
+],
+"derecha": [
+0.98695,
+0.16104
+],
+"fondo": [
+0.156495,
+-0.959093
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 24.5,
+"a1": 33.0,
+"y0": 0.6,
+"y1": 2.1,
+"p": 0.15,
+"reemplaza": [
+0,
+1,
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 150\"><rect width=\"850\" height=\"150\" fill=\"#e3cf4a\"/><g fill=\"#35382c\" font-family=\"Arial, sans-serif\"><text x=\"20\" y=\"67\" font-size=\"30\" textLength=\"318\" lengthAdjust=\"spacingAndGlyphs\">Parqueadero Larga Estadía</text><text x=\"20\" y=\"98\" font-size=\"22\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Parking / Long Stay</text><text x=\"362\" y=\"67\" font-size=\"31\" font-weight=\"bold\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">Entrada a 100 m</text><text x=\"362\" y=\"103\" font-size=\"30\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\">gire a su derecha</text></g><rect x=\"592\" y=\"10\" width=\"138\" height=\"118\" rx=\"8\" fill=\"#d9dad3\"/><path d=\"M718 106H620Q608 106 608 94V48Q608 34 622 34H648\" fill=\"none\" stroke=\"#27478c\" stroke-width=\"9\"/><path d=\"M638 17L658 34L638 51\" fill=\"none\" stroke=\"#27478c\" stroke-width=\"9\"/><rect x=\"740\" width=\"110\" height=\"150\" fill=\"#27478c\"/><rect x=\"752\" y=\"28\" width=\"86\" height=\"94\" rx=\"10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\"/><text x=\"795\" y=\"100\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"70\" text-anchor=\"middle\" fill=\"#ffffff\">P</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 56.25,
+"a1": 62.6,
+"y0": 4.55,
+"y1": 5.55,
+"p": -0.65,
+"reemplaza": [
+6,
+7,
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 635 100\"><rect width=\"635\" height=\"100\" fill=\"#e3cf4a\"/><g fill=\"#35382c\" font-family=\"Arial, sans-serif\"><text x=\"65\" y=\"45\" font-size=\"29\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">Parqueadero Larga Estadía</text><text x=\"65\" y=\"77\" font-size=\"23\" textLength=\"203\" lengthAdjust=\"spacingAndGlyphs\">Parking / Long Stay</text></g><rect x=\"418\" y=\"8\" width=\"104\" height=\"84\" rx=\"4\" fill=\"#d5d5cb\"/><g fill=\"#27478c\" font-family=\"Arial, sans-serif\"><text x=\"434\" y=\"45\" font-size=\"27\" font-weight=\"bold\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Salida</text><text x=\"434\" y=\"77\" font-size=\"26\" textLength=\"42\" lengthAdjust=\"spacingAndGlyphs\">Exit</text></g><rect x=\"567\" width=\"68\" height=\"100\" fill=\"#27478c\"/><rect x=\"575\" y=\"20\" width=\"52\" height=\"60\" rx=\"7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"601\" y=\"66\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" text-anchor=\"middle\" fill=\"#ffffff\">P</text></svg>"
+}
+]
+}

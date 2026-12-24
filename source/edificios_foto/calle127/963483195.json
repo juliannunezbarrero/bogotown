@@ -1,0 +1,49 @@
+{
+"ancho": 11.2,
+"fondo": 26.8,
+"pisos": 2,
+"marco": {
+"origen": [
+-2076.73,
+-2662.33
+],
+"derecha": [
+-0.95448,
+0.29827
+],
+"fondo": [
+0.29827,
+0.95448
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.45,
+"a1": 9.4,
+"y0": 3.03,
+"y1": 4.23,
+"p": 0.47,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 120\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#17264f\"/><stop offset=\"1\" stop-color=\"#1c50b4\"/></linearGradient></defs><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"63\" fill=\"#1c50b4\"><text x=\"1\" y=\"96\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">MASC</text><text x=\"198\" y=\"96\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">TAS</text></g><circle cx=\"176\" cy=\"74\" r=\"17\" fill=\"none\" stroke=\"url(#g)\" stroke-width=\"10\"/><path d=\"M168 60C178 48 172 40 164 31C154 18 160 4 172 4C181 4 187 11 187 20C182 15 175 13 171 17C167 22 174 29 179 37C185 47 184 55 180 62Z\" fill=\"#17264f\"/><path d=\"M171 68V74Q171 80 176 80T181 74V68M176 80V86\" fill=\"none\" stroke=\"#17264f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M112 21h10M117 16v10M127 18h10M132 13v10M142 21h10M147 16v10M128 33h10M133 28v10M143 36h10M148 31v10\" stroke=\"#1c50b4\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1\" y=\"102\" width=\"186\" height=\"13\" fill=\"#17264f\"/><text x=\"38\" y=\"112\" font-family=\"Arial\" font-size=\"10\" fill=\"#5f8fe0\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">CLINICA VETERINARIA</text><text x=\"193\" y=\"117\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#17264f\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">EXPRESS</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.15,
+"a1": 10.1,
+"y0": 3.03,
+"y1": 4.23,
+"p": 0.47,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 120\"><defs><linearGradient id=\"h\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#17264f\"/><stop offset=\"1\" stop-color=\"#1c50b4\"/></linearGradient></defs><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"63\" fill=\"#1c50b4\"><text x=\"1\" y=\"96\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">MASC</text><text x=\"198\" y=\"96\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">TAS</text></g><circle cx=\"176\" cy=\"74\" r=\"17\" fill=\"none\" stroke=\"url(#h)\" stroke-width=\"10\"/><path d=\"M168 60C178 48 172 40 164 31C154 18 160 4 172 4C181 4 187 11 187 20C182 15 175 13 171 17C167 22 174 29 179 37C185 47 184 55 180 62Z\" fill=\"#17264f\"/><path d=\"M171 68V74Q171 80 176 80T181 74V68M176 80V86\" fill=\"none\" stroke=\"#17264f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M112 21h10M117 16v10M127 18h10M132 13v10M142 21h10M147 16v10M128 33h10M133 28v10M143 36h10M148 31v10\" stroke=\"#1c50b4\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1\" y=\"102\" width=\"186\" height=\"13\" fill=\"#17264f\"/><text x=\"38\" y=\"112\" font-family=\"Arial\" font-size=\"10\" fill=\"#5f8fe0\" textLength=\"114\" lengthAdjust=\"spacingAndGlyphs\">CLINICA VETERINARIA</text><text x=\"193\" y=\"117\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"21\" fill=\"#17264f\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">EXPRESS</text></svg>"
+}
+]
+}

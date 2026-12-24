@@ -1,0 +1,57 @@
+{
+"ancho": 19.1,
+"fondo": 12.9,
+"pisos": 3,
+"marco": {
+"origen": [
+-1292.35,
+-1393.4
+],
+"derecha": [
+-0.30003,
+-0.95393
+],
+"fondo": [
+-0.95393,
+0.30003
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 10.4,
+"a1": 12.25,
+"y0": 2.8,
+"y1": 3.05,
+"p": 0.68,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 25\"><g fill=\"#2c2522\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"2\" y=\"19\" font-size=\"16\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">Cra.</text><text x=\"40\" y=\"19\" font-size=\"19\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">45 A N 105-39</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 10.2,
+"y0": 2.76,
+"y1": 2.88,
+"p": 0.68,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 25 12\"><rect width=\"25\" height=\"12\" fill=\"#7fa3ad\"/><rect x=\"0.6\" y=\"0.6\" width=\"23.8\" height=\"10.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.5\"/><text x=\"12.5\" y=\"8.4\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"6.8\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">105-39</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.3,
+"a1": 17.8,
+"y0": 4.55,
+"y1": 4.8,
+"p": 0.68,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 50 25\"><rect width=\"50\" height=\"25\" fill=\"#2f7468\"/><rect x=\"1.2\" y=\"1.2\" width=\"47.6\" height=\"22.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.7\"/><text x=\"25\" y=\"15.6\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"8.5\" fill=\"#ffffff\" text-anchor=\"middle\" textLength=\"43\" lengthAdjust=\"spacingAndGlyphs\">CARRERA 45A</text></svg>"
+}
+]
+}

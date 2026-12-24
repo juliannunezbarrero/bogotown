@@ -1,0 +1,47 @@
+{
+"ancho": 62.5,
+"fondo": 86.1,
+"pisos": 2,
+"marco": {
+"origen": [
+1223.34,
+-3238.04
+],
+"derecha": [
+-0.1644,
+0.98639
+],
+"fondo": [
+0.98639,
+0.1644
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 9.6,
+"y0": 6.3,
+"y1": 8.4,
+"p": 1.95,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 210\"><g fill=\"#6f5a49\" opacity=\"0.45\"><text x=\"14\" y=\"135\" font-family=\"Georgia, serif\" font-size=\"158\" textLength=\"820\" lengthAdjust=\"spacingAndGlyphs\">Paseo Real</text></g><text x=\"10\" y=\"131\" font-family=\"Georgia, serif\" font-size=\"158\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\" textLength=\"820\" lengthAdjust=\"spacingAndGlyphs\">Paseo Real</text><text x=\"12\" y=\"192\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#ffffff\" textLength=\"816\" lengthAdjust=\"spacingAndGlyphs\">Centro Empresarial y de Negocios</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 24.7,
+"a1": 29.7,
+"y0": 5.95,
+"y1": 8.65,
+"p": 0.95,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 270\"><ellipse cx=\"250\" cy=\"106\" rx=\"194\" ry=\"104\" fill=\"#4f8f1c\"/><ellipse cx=\"250\" cy=\"103\" rx=\"192\" ry=\"101\" fill=\"#76bd22\"/><text x=\"96\" y=\"136\" font-family=\"'Brush Script MT', cursive\" font-style=\"italic\" font-weight=\"bold\" font-size=\"118\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"3\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">Carulla</text><text x=\"12\" y=\"254\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\" fill=\"#6fa52e\" textLength=\"476\" lengthAdjust=\"spacingAndGlyphs\">su plaza preferida</text></svg>"
+}
+]
+}

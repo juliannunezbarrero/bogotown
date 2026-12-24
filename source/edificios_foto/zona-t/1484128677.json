@@ -1,0 +1,35 @@
+{
+"ancho": 10.0,
+"fondo": 14.6,
+"pisos": 6,
+"marco": {
+"origen": [
+213.97,
+961.4
+],
+"derecha": [
+-0.02739,
+-0.99962
+],
+"fondo": [
+-0.99962,
+0.02739
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.77,
+"a1": 7.33,
+"y0": 0.77,
+"y1": 1.4,
+"p": -1.41,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 63\"><rect width=\"56\" height=\"63\" fill=\"#e9e6e6\"/><rect x=\"1\" y=\"1\" width=\"54\" height=\"61\" rx=\"1.5\" fill=\"none\" stroke=\"#c9c3c5\" stroke-width=\"0.5\"/><text x=\"28\" y=\"23.8\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"23\" text-anchor=\"middle\" fill=\"#222222\">P</text><circle cx=\"28\" cy=\"15.5\" r=\"12.3\" fill=\"none\" stroke=\"#b03048\" stroke-width=\"2.4\"/><path d=\"M19.3 6.8L36.7 24.2\" stroke=\"#b03048\" stroke-width=\"2.2\" fill=\"none\"/><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"28\" y=\"36.2\" font-size=\"7.2\" fill=\"#b03048\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"28\" y=\"43.6\" font-size=\"7.2\" fill=\"#b03048\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text><text x=\"28\" y=\"51.8\" font-size=\"7.6\" fill=\"#222222\" textLength=\"51\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA Y SALIDA</text><text x=\"28\" y=\"59.6\" font-size=\"7.6\" fill=\"#222222\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">DE VEHICULOS</text></g></svg>"
+}
+]
+}

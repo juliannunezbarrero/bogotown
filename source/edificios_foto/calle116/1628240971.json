@@ -1,0 +1,45 @@
+{
+"ancho": 13.8,
+"fondo": 21.5,
+"pisos": 6,
+"marco": {
+"origen": [
+375.53,
+-2450.48
+],
+"derecha": [
+-0.96926,
+0.24604
+],
+"fondo": [
+0.24604,
+0.96926
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.2,
+"a1": 8.98,
+"y0": 3.15,
+"y1": 3.95,
+"p": 0.27,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 78 80\"><rect width=\"78\" height=\"80\" fill=\"#f2d21c\"/><rect x=\"1\" y=\"1\" width=\"76\" height=\"78\" fill=\"none\" stroke=\"#d9b814\" stroke-width=\"1\"/><g fill=\"#c0281e\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"12\" y=\"28\" font-size=\"11\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"14\" y=\"50\" font-size=\"10\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">TEL.</text><text x=\"12\" y=\"66\" font-size=\"10\" textLength=\"16\" lengthAdjust=\"spacingAndGlyphs\">CEL.</text></g><g stroke=\"#c0281e\" stroke-width=\"6.5\" stroke-dasharray=\"3 1.3\"><path d=\"M34 46.5H63\"/><path d=\"M31 62.5H69\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 11.95,
+"y0": 2.28,
+"y1": 2.56,
+"p": 0.27,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 28\"><rect width=\"75\" height=\"28\" fill=\"#1d5b46\"/><rect x=\"1.5\" y=\"1.5\" width=\"72\" height=\"25\" fill=\"none\" stroke=\"#f2f2f2\" stroke-width=\"0.7\" opacity=\"0.6\"/><text x=\"37.5\" y=\"22\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#f2f2f2\" text-anchor=\"middle\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">12-35</text></svg>"
+}
+]
+}

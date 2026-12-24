@@ -1,0 +1,96 @@
+{
+"ancho": 18.8,
+"fondo": 35.0,
+"pisos": 5,
+"marco": {
+"origen": [
+7.99,
+91.88
+],
+"derecha": [
+0.99997,
+0.00784
+],
+"fondo": [
+0.00784,
+-0.99997
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.35,
+"a1": 5.5,
+"y0": 2.05,
+"y1": 3.15,
+"p": -0.09,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 110\"><rect width=\"215\" height=\"110\" fill=\"#3b4245\"/><g fill=\"none\" stroke=\"#6a5fd0\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 20L25 8V74M43 24V74M8 52Q28 40 54 46\"/></g><text x=\"50\" y=\"66\" font-family=\"Brush Script MT, Georgia, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"43\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f2ff\" stroke=\"#6a5fd0\" stroke-width=\"3\" paint-order=\"stroke\">ysteria</text><g fill=\"none\" stroke=\"#f4f2ff\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 20L25 8V74M43 24V74M8 52Q28 40 54 46M192 62Q199 65 205 61\"/></g><text x=\"32\" y=\"99\" font-family=\"Arial, sans-serif\" font-size=\"21\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">Coffee Roasters</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.35,
+"a1": 14.95,
+"y0": 2.34,
+"y1": 3.14,
+"p": -0.09,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 80\"><rect width=\"260\" height=\"80\" fill=\"#353b38\"/><text x=\"7\" y=\"53\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"58\" textLength=\"246\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d8d860\">Murano</text><text x=\"85\" y=\"73\" font-family=\"Arial, sans-serif\" font-size=\"15\" textLength=\"102\" lengthAdjust=\"spacing\" fill=\"#d8d860\">Beauty Salon</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 9.55,
+"y0": 3.72,
+"y1": 4.26,
+"p": -1.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 315 54\"><g font-family=\"Century Gothic, Futura, Arial, sans-serif\" font-weight=\"bold\" font-size=\"44\"><text x=\"7\" y=\"44\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#231614\">CENTRO CHICO</text><text x=\"4\" y=\"42\" textLength=\"304\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1efeb\">CENTRO CHICO</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.15,
+"a1": 8.75,
+"y0": 3.4,
+"y1": 3.64,
+"p": -1.03,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 24\"><text x=\"3\" y=\"19\" font-family=\"Georgia, serif\" font-size=\"19\" textLength=\"154\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b8aaa2\">CALLE 92 N° 15-62</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.85,
+"a1": 15.5,
+"y0": 4.98,
+"y1": 5.88,
+"p": 0.12,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 90\"><rect width=\"465\" height=\"90\" fill=\"#3f4648\"/><path d=\"M5 12L31 19L20 31Z\" fill=\"#d9483b\"/><path d=\"M31 19L51 34L20 31Z\" fill=\"#f0a030\"/><path d=\"M20 31L51 34L23 56Z\" fill=\"#4a86b8\"/><path d=\"M5 12L20 31L8 37Z\" fill=\"#8f3440\"/><text x=\"55\" y=\"50\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"55\" textLength=\"403\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f2f4f5\">PANAMERICAN</text><text x=\"260\" y=\"83\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"35\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0a030\">Rentacar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 16.1,
+"a1": 18.4,
+"y0": 5.05,
+"y1": 5.55,
+"p": -0.97,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 50\"><rect width=\"230\" height=\"50\" fill=\"#b9c9ce\"/><path d=\"M4 12L18 16L12 23Z\" fill=\"#c9584e\"/><path d=\"M18 16L28 25L12 23Z\" fill=\"#e0a04a\"/><path d=\"M12 23L28 25L14 37Z\" fill=\"#3d6488\"/><text x=\"30\" y=\"35\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-style=\"italic\" font-size=\"29\" textLength=\"195\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3d6488\">PANAMERICAN</text></svg>"
+}
+]
+}

@@ -1,0 +1,41 @@
+{
+"ancho": 9.8,
+"fondo": 11.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-2342.6,
+-4960.3
+],
+"derecha": [
+-0.17666,
+-0.98427
+],
+"fondo": [
+-0.98427,
+0.17666
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 1.3,
+"y0": 0.9,
+"y1": 2.4,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 150\"><g fill=\"none\" stroke=\"#2b2d2f\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 40Q20 10 38 22Q46 38 26 48Q50 46 44 68Q30 82 14 66\"/><path d=\"M54 18L60 66M56 42L82 20M58 42L88 64\"/><path d=\"M12 92Q30 74 46 92Q50 116 28 122Q8 116 12 92M24 98L36 108M36 96L24 110\"/><path d=\"M56 84L66 124L76 90L88 126M52 106L92 100\"/><path d=\"M10 138Q50 124 92 138\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 4.1,
+"y0": 0.4,
+"y1": 2.6,
+"p": 0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 220\"><g fill=\"none\" stroke=\"#c9cbcb\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 64Q40 14 78 36Q98 56 122 60Q160 62 216 40Q204 78 172 92L184 200L142 206L128 112Q104 110 88 96L82 204L42 198L50 92Q26 92 14 64Z\"/><path d=\"M40 62Q58 46 74 62M104 82Q136 90 168 74M64 112L60 178M152 112L162 182\"/></g></svg>"
+}
+]
+}

@@ -1,0 +1,58 @@
+{
+"ancho": 13.6,
+"fondo": 34.2,
+"pisos": 4,
+"marco": {
+"origen": [
+129.0,
+1158.2
+],
+"derecha": [
+-0.04994,
+0.99875
+],
+"fondo": [
+0.99875,
+0.04994
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.3,
+"a1": 5.55,
+"y0": 3.5,
+"y1": 4.35,
+"p": -0.42,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 85\"><rect width=\"325\" height=\"85\" fill=\"#1c2f86\"/><g transform=\"translate(37 42) rotate(45)\"><rect x=\"-17\" y=\"-29\" width=\"34\" height=\"58\" rx=\"5\" fill=\"#ffffff\"/><path d=\"M-11 -26H11Q14 -26 14 -23V-1.5H-14V-23Q-14 -26 -11 -26Z\" fill=\"#e31837\"/><path d=\"M-14 1.5H14V23Q14 26 11 26H-11Q-14 26 -14 23Z\" fill=\"#0b6fae\"/><circle cx=\"0\" cy=\"-14\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"-6.5\" cy=\"8.5\" r=\"4.4\" fill=\"#ffffff\"/><circle cx=\"6.5\" cy=\"19\" r=\"4.4\" fill=\"#ffffff\"/></g><text x=\"73\" y=\"61\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"54\" fill=\"#ffffff\" textLength=\"236\" lengthAdjust=\"spacingAndGlyphs\">Domino's</text><circle cx=\"315\" cy=\"57\" r=\"3.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"0.8\"/><text x=\"315\" y=\"59\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"5.5\" fill=\"#ffffff\">R</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.95,
+"a1": 13.25,
+"y0": 2.62,
+"y1": 3.1,
+"p": -0.38,
+"reemplaza": [
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 48\"><rect width=\"630\" height=\"48\" fill=\"#d2322a\"/><g fill=\"#f6c22d\"><path d=\"M0 0H12L0 20Z\"/><path d=\"M24 0H40L12 48H-4Z\"/><path d=\"M52 0H68L40 48H24Z\"/><path d=\"M80 0H92L64 48H52Z\"/><path d=\"M320 0H332L304 48H292Z\"/><path d=\"M344 0H360L332 48H316Z\"/><path d=\"M372 0H384L356 48H344Z\"/><path d=\"M590 0H602L574 48H562Z\"/><path d=\"M614 0H630L602 48H586Z\"/><path d=\"M630 20V48H614Z\"/></g><rect y=\"0\" width=\"630\" height=\"3\" fill=\"#f6c22d\"/><rect y=\"45\" width=\"630\" height=\"3\" fill=\"#a82420\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"700\" fill=\"#ffe45c\"><text x=\"92\" y=\"33\" font-size=\"29\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"230\" y=\"33\" font-size=\"29\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">plus</text><text x=\"386\" y=\"32\" font-size=\"26\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">la rebaja</text><text x=\"511\" y=\"32\" font-size=\"26\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">plus</text></g><rect x=\"337\" width=\"3\" height=\"48\" fill=\"#8c8780\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.98,
+"a1": 8.55,
+"y0": 2.0,
+"y1": 2.35,
+"p": 0.3,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 157 35\"><rect width=\"157\" height=\"35\" fill=\"#24383a\"/><text x=\"9\" y=\"26\" font-family=\"Arial, sans-serif\" font-weight=\"700\" font-size=\"23\" fill=\"#ffffff\" textLength=\"139\" lengthAdjust=\"spacingAndGlyphs\">DROGUERIA</text></svg>"
+}
+]
+}

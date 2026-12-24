@@ -1,0 +1,47 @@
+{
+"ancho": 10.0,
+"fondo": 15.5,
+"pisos": 2,
+"marco": {
+"origen": [
+323.63,
+1457.83
+],
+"derecha": [
+0.07769,
+-0.99698
+],
+"fondo": [
+-0.99698,
+-0.07769
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.9,
+"a1": 6.1,
+"y0": 3.6,
+"y1": 5.0,
+"p": 0.53,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 140\"><rect width=\"220\" height=\"140\" fill=\"#e4e5e2\"/><ellipse cx=\"92\" cy=\"34\" rx=\"17\" ry=\"20\" fill=\"#efb45f\" fill-opacity=\"0.9\"/><path d=\"M92 53 L88 59 L96 59 Z\" fill=\"#efb45f\"/><ellipse cx=\"118\" cy=\"26\" rx=\"14\" ry=\"17\" fill=\"#d5dfc9\" fill-opacity=\"0.85\"/><ellipse cx=\"70\" cy=\"26\" rx=\"13\" ry=\"16\" fill=\"#f0d9bd\" fill-opacity=\"0.8\"/><text x=\"16\" y=\"84\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"42\" fill=\"#4f6286\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">hoy</text><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" font-weight=\"bold\"><text x=\"98\" y=\"102\" fill=\"#e9b487\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">a</text><text x=\"123\" y=\"102\" fill=\"#a9c3d3\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">ñ</text><text x=\"149\" y=\"102\" fill=\"#6f8fb8\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">o</text><text x=\"175\" y=\"102\" fill=\"#8b90a8\" textLength=\"20\" lengthAdjust=\"spacingAndGlyphs\">s</text></g><circle cx=\"204\" cy=\"88\" r=\"4\" fill=\"#e58f4e\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 9.6,
+"y0": 3.65,
+"y1": 5.1,
+"p": 0.53,
+"reemplaza": [
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 145\"><rect width=\"220\" height=\"145\" fill=\"#e4e5e2\"/><ellipse cx=\"36\" cy=\"28\" rx=\"17\" ry=\"20\" fill=\"#d3dfcf\" fill-opacity=\"0.85\"/><ellipse cx=\"60\" cy=\"22\" rx=\"16\" ry=\"18\" fill=\"#f3d9ae\" fill-opacity=\"0.85\"/><ellipse cx=\"48\" cy=\"42\" rx=\"15\" ry=\"17\" fill=\"#f0c9a6\" fill-opacity=\"0.65\"/><g font-family=\"Verdana, Arial, sans-serif\" font-size=\"33\" fill=\"#36466b\" stroke=\"#36466b\" stroke-width=\"0.6\"><text x=\"42\" y=\"52\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">soñando y</text><text x=\"42\" y=\"80\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">creciendo</text></g><text x=\"30\" y=\"122\" font-family=\"Brush Script MT, Segoe Script, cursive\" font-style=\"italic\" font-size=\"50\" fill=\"#36466b\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">juntos</text><path d=\"M168 121 C178 119 184 112 190 106\" fill=\"none\" stroke=\"#36466b\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>"
+}
+]
+}

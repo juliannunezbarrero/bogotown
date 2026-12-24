@@ -1,0 +1,57 @@
+{
+"ancho": 12.5,
+"fondo": 29.4,
+"pisos": 2,
+"marco": {
+"origen": [
+363.25,
+2534.62
+],
+"derecha": [
+0.20284,
+-0.97921
+],
+"fondo": [
+-0.97921,
+-0.20284
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 9.0,
+"y0": 3.8,
+"y1": 5.7,
+"p": 0.58,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4a9fd0\"/><stop offset=\"1\" stop-color=\"#2873ab\"/></linearGradient><clipPath id=\"c\"><circle cx=\"135\" cy=\"56\" r=\"53\"/></clipPath></defs><circle cx=\"135\" cy=\"56\" r=\"53\" fill=\"url(#g)\"/><g clip-path=\"url(#c)\" fill=\"none\" stroke=\"#e9eff1\" stroke-width=\"3.5\"><path d=\"M88 22Q135 40 184 22\"/><path d=\"M78 44Q135 66 192 44\"/><path d=\"M78 68Q135 92 192 68\"/><path d=\"M88 90Q135 110 184 90\"/></g><path id=\"u\" d=\"M108 25H130V31H125V60Q125 74 137 74Q149 74 149 60V31H143V25H163V31H158V61Q158 83 136 83Q114 83 114 61V31H108Z\" fill=\"#4d5b66\" transform=\"translate(2.5 2.5)\"/><path d=\"M108 25H130V31H125V60Q125 74 137 74Q149 74 149 60V31H143V25H163V31H158V61Q158 83 136 83Q114 83 114 61V31H108Z\" fill=\"#f1f3f2\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"60\"><text x=\"6\" y=\"186\" textLength=\"250\" lengthAdjust=\"spacing\" fill=\"#4b535a\">UNICAP</text><text x=\"3\" y=\"184\" textLength=\"250\" lengthAdjust=\"spacing\" fill=\"#8b949b\">UNICAP</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.15,
+"a1": 9.15,
+"y0": 3.34,
+"y1": 3.7,
+"p": 0.58,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 36\"><text x=\"3\" y=\"26\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"28\" fill=\"#33363a\" textLength=\"494\" lengthAdjust=\"spacingAndGlyphs\">Bachillerato Flexible 2 grados en 1 año</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 3.5,
+"y0": 1.9,
+"y1": 2.6,
+"p": 7.26,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 70\"><rect width=\"290\" height=\"70\" fill=\"#d23a40\"/><rect y=\"66\" width=\"290\" height=\"4\" fill=\"#b52c33\"/><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"80\" y=\"27\" font-size=\"25\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">Papelería</text><text x=\"92\" y=\"54\" font-size=\"33\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Parque</text></g></svg>"
+}
+]
+}

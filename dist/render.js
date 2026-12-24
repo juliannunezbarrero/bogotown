@@ -1,0 +1,810 @@
+import {radioCopas} from './nivelGrafico.js'
+import {relojSolar,leerHora,prepararCielo} from './cielo.js'
+import {luzDelDia,iluminarReflejos,sereno} from './luzDelDia.js'
+import {solGradual} from './solGradual.js'
+import {vidrioGLSL,conectar,datosEspejos} from './optica.js'
+import {reflejar} from './metal.js'
+import {reflejos} from './reflejos.js'
+import {sombras,adelantoSol} from './sombras.js'
+import {sombraLejana} from './sombraLejana.js'
+import {sombraCerros} from './sombraCerros.js'
+import {planoContacto,sombraContacto} from './contacto.js'
+import {uniformesAire} from './atmosfera.js'
+import {encuadre as prepararEncuadre} from './encuadre.js'
+import {film} from './film.js'
+import {marcarActores} from './reconstruir.js'
+import {trazoReducido} from './trazoReducido.js'
+import {prepararLuz,atenuarRebote} from './iluminacion.js'
+import {resolucion,reduccionInicial} from './escala.js'
+import {vegetacion} from './vegetacion.js'
+import {variarSuelos} from './suelos.js'
+import {muros,murosGLSL,camposMuro,conPatina} from './patina.js'
+import {conCortina} from './muroCortina.js'
+import {brillo,darBrillo,orientarCielo,corregirAlbedo,hojaClara,destelloGLSL} from './brillo.js'
+import * as T from './three.module.min.js';
+export {T}
+export const $=s=>document.querySelector(s), PI=Math.PI, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp
+// Los tonos del Virrey se aplican antes de la luz y la niebla. Usar el
+// ruido que ya muestrea suelos.js mantiene la sombra y el grano del césped.
+function superficieVirrey(key){
+ if(!['grass','paving','pavers'].includes(key))return ''
+ return `
+ if(vW.x>-570.&&vW.x<1160.&&vW.z>380.&&vW.z<600.){
+  float ejeV=534.-43.*clamp((vW.x+563.)/179.,0.,1.)
+             -4.*clamp((vW.x+384.)/418.,0.,1.)-18.*clamp((vW.x-34.)/43.,0.,1.)
+             -18.*clamp((vW.x-77.)/1079.,0.,1.);
+  float parqueV=1.-smoothstep(32.,46.,abs(vW.z-ejeV));
+  float tonoV=campoSuelo.g+.3*campoSuelo.b;
+  ${key==='grass'?`
+  float secoV=smoothstep(-.12,.3,tonoV+.19*sin(vW.x*.37+vW.z*.53+campoSuelo.r*6.));
+  diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.78,.94,.86),vec3(1.21,.94,.82),secoV),parqueV);
+  `:`
+  // Conservar las juntas de la textura real sin superponer otra retícula.
+  diffuseColor.rgb*=mix(vec3(1.),vec3(1.06,1.01,.95)*(1.+.16*tonoV),parqueV);
+  `}
+ }
+ `
+}
+let seed=90146;export function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+export const pick=a=>a[Math.floor(rnd()*a.length)],rand=(a,b)=>a+(b-a)*rnd()
+// Los cambios de fachada alteran el número de ventanas y su muestreo.
+// Mantener independiente la silueta del arbolado del núcleo de V7.1.1.
+export function semillaArbolado(){seed=1542271461}
+// 1 mientras la avioneta va en el aire (cerros.js).
+export const enVuelo={value:0}
+export const mobile=matchMedia('(pointer:coarse)').matches
+export const scene=new T.Scene(),camera=new T.PerspectiveCamera(71,1,.085,26000)
+// La escena es el sistema de coordenadas fijo del mapa. Los hijos que sí
+// cambian de pose mantienen su propia actualización de matrices.
+scene.matrixAutoUpdate=false
+// La geometría usa los destinos de film y sombras, con su propia profundidad.
+// Al lienzo sólo se envía un rectángulo ya suavizado que cubre la pantalla.
+export const renderer=new T.WebGLRenderer({canvas:$('#game'),antialias:false,depth:false,stencil:false,powerPreference:'high-performance'})
+const gl=renderer.getContext(),di=gl.getExtension('WEBGL_debug_renderer_info')
+export const software=di&&/swiftshader|llvmpipe/i.test(gl.getParameter(di.UNMASKED_RENDERER_WEBGL))
+brillo.activo&&=!mobile&&!software
+if(brillo.activo)orientarCielo(T.ShaderChunk)
+// Lo opaco sale con alfa 1 y una hoja con menos. La gente y los vehículos salen
+// con 4: así los reconoce el suavizado (film.js). Nadie más lee ese canal.
+T.ShaderChunk.opaque_fragment=T.ShaderChunk.opaque_fragment.replace('diffuseColor.a = 1.0;','diffuseColor.a = 1.0;\n#ifdef ACTOR\ndiffuseColor.a = 4.;\n#endif')
+// Con la vista reducida las texturas escogerían un nivel más borroso. Leerlas
+// como si hubiera un texel por píxel de pantalla: la reconstrucción lo recupera.
+// Se decide al cargar, antes de compilar el primer material.
+let naceReducida=false
+{
+ const k=mobile||software||!renderer.extensions.has('EXT_color_buffer_float')?1:reduccionInicial(innerWidth*innerHeight*devicePixelRatio**2)
+ naceReducida=k<1
+ if(k<1)T.ShaderChunk.map_fragment=T.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )','texture2D( map, vMapUv, '+Math.log2(k).toFixed(3)+' )')
+}
+// Los pocos vidrios que sólo miran el cielo devuelven la misma parte de luz que
+// los demás (moderar, en optica.js).
+{
+ const k=sereno.value[3]
+ if(k<1)T.ShaderChunk.envmap_fragment=T.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]+;)/,`$1 envColor.rgb*=${k.toFixed(3)}*mix(.84,1.02,smoothstep(.10,1.1,dot(envColor.rgb,vec3(.2126,.7152,.0722))));`)
+}
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
+// Misma densidad en la escena inicial y al volver del atardecer.
+scene.fog=new T.FogExp2(0xc4d2dc,.000171)
+const hemi=new T.HemisphereLight(),sun=new T.DirectionalLight()
+scene.add(hemi,sun,sun.target);sun.castShadow=true
+// Reserva exterior para que el límite de 52 m siga cubierto al caminar.
+// La densidad en texeles por metro se conserva en los tres perfiles.
+const sh=sun.shadow,radio=52*7/6
+sh.mapSize.setScalar(software?1200:mobile?1792:3584)
+Object.assign(sh.camera,{left:-radio,right:radio,top:radio,bottom:-radio,near:2,far:238})
+sh.normalBias=.019;sh.bias=-.00006
+// Three cuenta juntas las texturas de vértice y de fragmento, pero las compara con
+// el límite del fragmento. El aviso debe salir sólo al pasar el límite conjunto.
+renderer.capabilities.maxTextures=gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)
+const montana=sombraCerros(T)
+const solMovil=sombras(T,renderer,camera,sun,mobile||software,mobile&&!software)
+const renderFilm=film(renderer,camera,mobile||software,sun,{hemi})
+export const suavizado=renderFilm
+let cielo
+export let hour=0,horaLocal=-1
+const reloj=scene.userData.reloj=relojSolar(T)
+const levels={value:0}
+export let luz=null
+// ?escala3d=auto: en resolución nativa, bajar sólo la vista 3D (hasta 75 %)
+// cuando la GPU no alcanza el refresco de la pantalla. Por defecto, apagado.
+const escala=resolucion(software,mobile,resize,
+ new URLSearchParams(globalThis.location?.search).get('escala3d')==='auto'?r=>renderFilm.escala3d(r):null)
+let angular=false,encuadre=0
+export function lenteReferencia(fov){encuadre=fov;resize()}
+export function cambiarAngular(){
+ angular=!angular;resize();return angular
+}
+const limiteTextura=Math.min(renderer.capabilities.maxTextureSize,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))
+const [maxVistaX,maxVistaY]=gl.getParameter(gl.MAX_VIEWPORT_DIMS)
+// Ahorro de batería: menos píxeles por cuadro (juego.js limita además los cuadros).
+let ahorro=false
+export function ahorrarPixeles(v){ahorro=!!v;resize()}
+export function resize(){
+ let a=innerWidth/innerHeight;camera.aspect=a;camera.fov=encuadre||(angular?(a<1?91:86):(a<1?83:71));camera.updateProjectionMatrix()
+ // setPixelRatio también redimensiona el canvas. Actualizar los tres
+ // valores juntos evita descartar dos veces la superficie de dibujo.
+ // En modo nativo sólo limitan la pantalla y los destinos WebGL.
+ const nativa=Math.min(devicePixelRatio,Math.min(maxVistaX,limiteTextura)/innerWidth,Math.min(maxVistaY,limiteTextura)/innerHeight)
+ const dpr=escala.dpr(Math.min(nativa,Math.sqrt((ahorro?1250000:mobile?1540000:2350000)/(innerWidth*innerHeight))),nativa)
+ const tam=renderer.getSize(new T.Vector2())
+ if(tam.x===innerWidth&&tam.y===innerHeight&&renderer.getPixelRatio()===dpr)return
+ renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr)
+}
+resize();window.addEventListener('resize',resize)
+export const adjust=escala.medir
+export const fijarResolucion=escala.fijar
+let loader=new T.TextureLoader(),tex={},maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+export const mats={}
+// Los rótulos se cargan una sola vez, cuando se ensambla su primera malla.
+// El SVG incluye las dimensiones de rasterización para conservar los mipmaps.
+for(const clave of ['marcaTitan','marcaSantafe']){
+ Object.defineProperty(mats,clave,{configurable:true,get(){
+  const map=typeof globalThis.document?.createElementNS!=='function'?new T.Texture():new T.TextureLoader().load('./'+clave+'.svg')
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const material=new T.MeshPhongMaterial({map,alphaTest:.32,vertexColors:true,specular:0x080808})
+  Object.defineProperty(mats,clave,{value:material,enumerable:true})
+  return material
+ }})
+}
+const colorCache=new Map()
+export function col(s){if(s.isColor)return s;if(!colorCache.has(s))colorCache.set(s,new T.Color(s));return colorCache.get(s)}
+export function tone(s,v){return col(s).clone().multiplyScalar(v)}
+// Dos materiales cuyo onBeforeCompile produce el mismo código comparten
+// programa y pipelines de Metal, aunque se llamen distinto (las fachadas de
+// cada zona suelen ser la misma variante mate con otra textura). La clave sale
+// de aplicar el código a la plantilla real de three la primera vez que se pide,
+// con la iluminación y las nubes ya instaladas. Antes, los materiales sin
+// código propio compartían la clave del texto de su función aunque
+// solMovil.instalar diera código distinto según el nombre.
+function claveCodigo(m,nombre){
+ let clave
+ return ()=>{
+  if(clave===undefined){
+   const L=T.ShaderLib.phong,s={vertexShader:L.vertexShader,fragmentShader:L.fragmentShader,uniforms:{},defines:{}}
+   try{
+    m.onBeforeCompile(s,renderer)
+    const texto=s.vertexShader+'\u0000'+s.fragmentShader+'\u0000'+Object.keys(s.uniforms).sort().join()
+    let a=0xdeadbeef,b=0x41c6ce57
+    for(let i=0;i<texto.length;i++){const c=texto.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+    a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909)
+    b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909)
+    clave='codigo-'+(b>>>0).toString(36)+(a>>>0).toString(36)+'-'+texto.length
+   }catch{clave=nombre}
+  }
+  return clave
+ }
+}
+// La textura de estos muros sólo aporta el grano, normalizada por su luminancia
+// media. El color del vértice es el de la foto y no se debe oscurecer.
+const grano=media=>`diffuseColor.rgb=vColor*mix(1.,dot(texture2D(map,vMapUv).rgb,vec3(.2126,.7152,.0722))/${media},.6);`
+const granoFoto={ladrilloFoto:grano('.059'),concretoFoto:grano('.17')}
+// Muros bañados de luz de noche, con la fuerza en uv.x: cálida si es positiva (Monserrate) y azul si es negativa (Movistar Arena).
+export function calDeNoche(){
+ if(mats.calMonserrate)return
+ const m=addMat('calMonserrate',null,{side:2},'outgoingLight+=timeOfDay*(vUv.x<0.?-vUv.x*vec3(.035,.13,1.):vColor*vUv.x*vec3(.24,.205,.15));')
+ m.defines={...m.defines,USE_UV:1}
+}
+export function addMat(key,map,props={},shader='',uniforms={}){
+ let m=new T.MeshPhongMaterial({vertexColors:true,map:map?tex[map]:null,specular:0x070707,...props})
+ corregirAlbedo(m,key)
+ // Bajar specular a negro no evita el Fresnel blanco de Blinn-Phong
+ // al mirar de rasante. En superficies porosas se omite todo el lóbulo.
+ // Compartir el límite con encuadre.js para omitir lotes completos.
+ // La franja de transición sólo afecta al fondo, nunca a las copas cercanas.
+ const radioArbol=mobile?366:476,copasVivas=!mobile
+ if(['follaje','ash','oak','trunk'].includes(key))m.userData.radioArbol=radioArbol
+ // A pie el piso se descarta píxel por píxel más allá (abajo): encuadre.js no manda a dibujar lo que cae todo fuera.
+ if(['grass','paving','old','pavers','paint','road'].includes(key))m.userData.radioSuelo=525
+ const hoja=key==='oak'||key==='ash'||key==='follaje'||key==='briznas'
+ const mate=hoja||['grass','paint','paving','old','pavers','cement','concretoFoto','solid','brick','ladrilloFoto','clay','ladrilloVirrey',
+  'trunk','urbano','travertino','adoquin93','adoquinUsaquen','losa93a','rojo93','mural15','perforado15','banca93'].includes(key)||key.startsWith('pielPopular')
+ const indirecta=mats.iluminacion?.acepta(key)
+ if(indirecta||shader||mate){
+  const cristal=Object.values(uniforms).includes(mats.sonda)
+  if(cristal)m.userData.espejo=true
+  m.customProgramCacheKey=()=>key
+  m.onBeforeCompile=s=>{
+   if(cristal)conectar(s,mats.sonda)
+   for(let k in uniforms)if(uniforms[k]!==mats.sonda)s.uniforms[k]={value:uniforms[k]}
+   s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <worldpos_vertex>',`
+    #include <worldpos_vertex>
+    #ifdef USE_SHADOWMAP
+     vW=worldPosition.xyz;
+    #elif defined(USE_INSTANCING)
+     vW=(modelMatrix*(instanceMatrix*vec4(transformed,1.))).xyz;
+    #else
+     vW=(modelMatrix*vec4(transformed,1.)).xyz;
+    #endif
+   `)
+   s.uniforms.timeOfDay=levels;s.uniforms.enVuelo=enVuelo;
+   if(hoja)mats.grass?.vegetacion?.instalar(s,key)
+   if(mate&&brillo.activo)darBrillo(s,T.ShaderChunk,key,hoja?'hoja':key==='grass'?'cesped':'')
+   else if(mate){
+    // A contraluz una hoja deja pasar parte de la iluminación, teñida
+    // por su propio pigmento. Reutilizar la sombra de la luz directa.
+    const transmision=hoja?`
+     float contra=max(0.,-dot(geometryViewDir,directLight.direction));
+     float pasoHoja=.19*contra*contra*(1.-dotNL);
+     reflectedLight.directDiffuse+=pasoHoja*directLight.color*BRDF_Lambert(material.diffuseColor*vec3(1.12,1.,.65));
+    `:''
+    const difusa=T.ShaderChunk.lights_phong_pars_fragment.replace(/reflectedLight\.directSpecular \+=[^;]+;/,transmision)
+    s.fragmentShader=s.fragmentShader.replace('#include <lights_phong_pars_fragment>',difusa)
+   }
+   if(m.userData.radioArbol){
+    if(copasVivas){s.uniforms.radioCopas=radioCopas;s.fragmentShader='uniform float radioCopas;\n'+s.fragmentShader}
+    s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`
+     #include <fog_fragment>
+     float monte=smoothstep(20.,59.,vW.y)*(1.-enVuelo);
+     float distCopa=length(vW.xz-cameraPosition.xz);
+     vec3 sombraCopa=mix(vec3(.098,.165,.135),vec3(.041,.049,.069),timeOfDay);
+     gl_FragColor.rgb=mix(gl_FragColor.rgb,sombraCopa,smoothstep(140.,365.,distCopa)*monte);
+     if(distCopa>${copasVivas?'radioCopas-48.':radioArbol-48+'.'}){
+      float coberturaArbol=smoothstep(${copasVivas?'radioCopas-48.,radioCopas':radioArbol-48+'.,'+radioArbol+'.'},distCopa);
+      if(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<coberturaArbol)discard;
+     }
+    `)
+   }
+   if(key==='ash'||key==='oak'){
+    // Las dos caras de una ramita reciben el mismo campo de normales de
+    // copa. La luz solar sigue pasando por el mapa de sombras.
+    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',
+     '#include <normal_fragment_begin>\nif(dot(normal,viewMatrix[1].xyz)<0.)normal=-normal;')
+   }
+   const local=superficieVirrey(key)||granoFoto[key]||brillo.activo&&key==='follaje'&&hojaClara
+   if(local)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+local)
+   if(m.userData.radioSuelo){
+    s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',`
+     #include <fog_fragment>
+     float distSuelo=length(vW.xz-cameraPosition.xz);
+     // En vuelo el relieve no se dibuja debajo: deshacer el piso dejaba ver el cielo.
+     float borde=smoothstep(260.,400.,distSuelo)*(1.-enVuelo);
+     if(distSuelo>525.&&enVuelo<.5)discard;
+     if(vW.y>22.){
+      vec3 verde=mix(vec3(.045,.072,.036),vec3(.042,.044,.030),timeOfDay);
+      float e=smoothstep(22.,64.,vW.y)*borde;
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,verde,e*.93);
+      if(e>.1&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<e)discard;
+     }
+    `)
+   }
+   const muro=muros.has(key)
+   s.fragmentShader=(cristal?vidrioGLSL+(brillo.activo?destelloGLSL:''):'')+'uniform float timeOfDay,enVuelo; varying vec3 vW;\n'+(muro||key==='urbano'?camposMuro:'')+Object.entries(uniforms).filter(([,v])=>v!==mats.sonda).map(([k,v])=>'uniform '+(v.isMatrix4?'mat4':'sampler2D')+' '+k+';').join('\n')+'\n'+s.fragmentShader.replace('#include <opaque_fragment>',(muro?murosGLSL:'')+(key==='urbano'?conPatina(shader):key==='glass'?conCortina(shader):shader)+'\n#include <opaque_fragment>')
+   if(indirecta)mats.iluminacion.instalar(s)
+   solMovil.instalar(s,key)
+   mats.nubes?.instalar(s)
+  }
+  // El vidrio conserva su clave por nombre (su código lo cambia óptica).
+  if(!cristal)m.customProgramCacheKey=claveCodigo(m,key)
+ }else{
+  m.onBeforeCompile=s=>solMovil.instalar(s,key)
+  m.customProgramCacheKey=claveCodigo(m,key)
+ }
+ mats[key]=m;return m
+}
+// Suelos hechos fuera de este archivo (pistas de los aeropuertos): reciben la
+// sombra del jugador, los carros y la avioneta con el mismo código de la calle.
+mats.sombraSuelo=s=>{
+ s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;')
+ s.fragmentShader='varying vec3 vW;\n'+s.fragmentShader
+ solMovil.instalar(s,'road')
+}
+// Mancha de contacto de los carros, más ancha y oscura donde no llega el sol (contacto.js).
+mats.contacto={plano:()=>planoContacto(T),material:mapa=>sombraContacto(T,mapa)}
+function ladrilloVirrey(){
+ if(mats.ladrilloVirrey)return
+ // Un paño repetible de 4.8 m con juntas finas y medias piezas alternadas.
+ const c=document.createElement('canvas');c.width=c.height=512
+ const g=c.getContext('2d')
+ g.fillStyle='#837574';g.fillRect(0,0,512,512)
+ let estado=743
+ const variar=()=>((estado=Math.imul(estado,1664525)+1013904223)>>>0)/4294967296
+ const tonos=['#b37b67','#a57868','#b68474','#ad7762','#ad806f','#a07261','#936b60','#9d7467']
+ for(let j=0;j<40;j++)for(let i=-1;i<20;i++){
+  const a=(i+.5*(j%2))*25.6,h=j*12.8
+  g.fillStyle=tonos[Math.floor(variar()*tonos.length)]
+  g.fillRect(a+.35,h+.36,24.88,12.08)
+  g.fillStyle='rgba(255,225,201,.21)';g.fillRect(a+.55,h+.6,24.3,.82)
+  g.fillStyle='rgba(42,32,31,.26)';g.fillRect(a+.55,h+11.8,24.3,.83)
+ }
+ const map=new T.CanvasTexture(c)
+ map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8;map.colorSpace=T.SRGBColorSpace
+ addMat('ladrilloVirrey',null,{map})
+}
+export async function setup(){
+ anticiparActores()
+ const gi=new URLSearchParams(globalThis.location?.search).get('gi')
+ const luz=gi==='0'?null:prepararLuz(T,gi)
+ const files='red_brick red_bricks_04 red_bricks_04N concrete_wall_004 concrete_pavement_02 concrete_pavement_02N concrete_floor_02 red_brick_pavers asphalt_02 asphalt_02N cesped cortezas oak ash arbolado sky ao wooden_lounge lebombo variacion_suelo granos_asfalto'.split(' ')
+ let n=0
+ await Promise.all(files.map(async k=>{
+  const t=tex[k]=await loader.loadAsync(k+(k==='sky'?'.jpg?cumulos':k=='ao'?'.png':k==='asphalt_02'||k==='asphalt_02N'?'.webp?v=2':'.webp'))
+  if(!k.endsWith('N')&&k!=='ao'&&k!=='variacion_suelo'&&k!=='granos_asfalto')t.colorSpace=T.SRGBColorSpace
+  if(!['ash','oak','arbolado','ao','sky'].includes(k))t.wrapS=t.wrapT=T.RepeatWrapping
+  if(k!=='variacion_suelo'&&k!=='arbolado')t.anisotropy=maxAniso
+  // La oclusión del núcleo sólo se lee en rojo: un byte por texel, no cuatro.
+  if(k==='ao')t.format=T.RedFormat
+  $('#track').style.setProperty('--avance',++n/(files.length+3))
+ }))
+ if(luz){
+  mats.iluminacion=await luz
+  if(mats.iluminacion.restaurar)renderer.domElement.addEventListener('webglcontextrestored',mats.iluminacion.restaurar)
+ }
+ // Cuatro muestras fotográficas por fila. El margen evita mezclar dos
+ // cortezas en los mipmaps del borde y en los troncos vistos de canto.
+ tex.cortezas.repeat.x=.25
+ cielo=prepararCielo(T,renderer,tex.sky,mobile||software,tex.variacion_suelo,software)
+ mats.env=cielo.textura;mats.noche=levels
+ mats.nubes=cielo.nubes
+ scene.add(mats.nubes.cielo)
+ lighting(leerHora(new URLSearchParams(globalThis.location?.search).get('hora')))
+ const rt={modo:{value:0},imagen:{value:null},marco:{value:new T.Vector4(1,1,1,1)},
+  historia:{vista:{value:new T.Matrix4()},peso:{value:0}},
+  propio:{modo:{value:0},imagen:{value:null},marco:{value:new T.Vector4(1,1,1,1)}}}
+ mats.sonda={value:mats.env,suelo:{value:0},ojo:{value:new T.Vector4(0,0,0,-1)},espejos:datosEspejos(T),trazado:{value:new T.Vector4(0,0,0,0)},triangulos:{value:null},cielo:{value:mats.env},sol:{value:reloj.rumbo},sombras:solMovil,rt}
+ // El vidrio traza en una pasada previa a 1/4 de la resolución por eje.
+ // ?trazo=completo: cada fragmento traza como antes; mitad y tercio, otras fracciones.
+ const trazo=new URLSearchParams(globalThis.location?.search).get('trazo')
+ if(!mobile&&!software&&trazo!=='completo')renderFilm.previa=trazoReducido(T,renderer,scene,rt,trazo==='mitad'?.5:trazo==='tercio'?1/3:.25)
+ mats.warm=new T.MeshBasicMaterial({color:0xffdb9a});addMat('solid',null,{side:T.DoubleSide})
+ // Hilos de la luz: a 8 m de altura la penumbra es más ancha que el cable. El mapa
+ // de sombras los dejaba como rayas punteadas a lo largo de la calzada.
+ // Copia de `solid`: comparte su programa.
+ const {onBeforeCompile,customProgramCacheKey}=mats.solid
+ mats.hilo=Object.assign(mats.solid.clone(),{onBeforeCompile,customProgramCacheKey,userData:{...mats.solid.userData,sinSombra:true,sinReflejo:true}})
+ addMat('steel',null,{side:T.DoubleSide,envMap:mats.env,combine:T.MixOperation,reflectivity:.28,specular:0x7f7f7f,shininess:58})
+ // Postes y piezas delgadas: trazan a resolución completa (ver cars.js).
+ reflejar(mats.steel,mats.sonda,false,'postes')
+ mats.steel.userData.soloEntorno=true
+ addMat('brick','red_bricks_04',{normalMap:tex.red_bricks_04N,normalScale:new T.Vector2(.68,.68),specular:0x261f19,shininess:12})
+ // Muros de los edificios modelados desde fotos: ver granoFoto.
+ addMat('ladrilloFoto','red_bricks_04',{normalMap:tex.red_bricks_04N,normalScale:new T.Vector2(.68,.68),specular:0x261f19,shininess:12})
+ addMat('concretoFoto','concrete_wall_004',{specular:0x202020,shininess:14})
+ addMat('clay','red_brick',{specular:0x201916,shininess:10});addMat('cement','concrete_wall_004',{specular:0x202020,shininess:14})
+ ladrilloVirrey()
+ addMat('difusorVirrey',null,{},'outgoingLight+=timeOfDay*vec3(1.65,1.24,.76);')
+ addMat('trunk','cortezas',{specular:0x060504,shininess:8})
+ for(let k of ['oak','ash'])addMat(k,k,{alphaTest:.41,side:T.DoubleSide,shadowSide:T.DoubleSide,emissive:0x111713},brillo.activo?'':'outgoingLight*=mix(1.0,.36,timeOfDay);')
+ const ao='if(abs(vW.x)<250.&&abs(vW.z+115.)<250.)outgoingLight*=mix(1.,max(.45,texture2D(lightGround,vec2((vW.x+256.)/512.,1.-(vW.z+370.)/512.)).r),.53*(1.-smoothstep(220.,248.,max(abs(vW.x),abs(vW.z+115.)))));'
+ for(let [k,m] of Object.entries({grass:'cesped',paving:'concrete_pavement_02',old:'concrete_floor_02',pavers:'red_brick_pavers',paint:null}))
+  addMat(k,m,k==='paving'?{normalMap:tex.concrete_pavement_02N,normalScale:new T.Vector2(.59,.59),specular:0x242421,shininess:15}:{},ao,{lightGround:tex.ao})
+ addMat('glass',null,{shininess:95,specular:0x484848},`
+ vec3 ray=normalize(vW-cameraPosition);
+ vec3 norm=inverseTransformDirection(normal,viewMatrix);
+ vec3 r=reflect(ray,norm);
+ float room=vColor.r,nd=abs(dot(norm,ray));
+ bool ventana=vUv.y< -1022.;
+ float seed=fract(81.3*room+(ventana?floor(vUv.x)*.313:floor(vW.y/3.1)*.1134));
+ float side=dot(vW.xz,vec2(norm.z,-norm.x));
+ float along=dot(ray.xz,vec2(norm.z,-norm.x));
+ //cortina:reflejo
+ vec3 espejo=r;
+ //cortina:entorno
+ vec3 sol=solEscena;
+ ${brillo.activo?'env+=directLight.color*destelloVidrio(normalize(espejo),sol);':`float destello=pow(max(0.,dot(espejo,sol)),420.);
+ env+=vec3(1.6,1.24,.88)*destello;`}
+ // Una cara de torre ya tiene su propio interior. Evitar panoramas y
+ // persianas de vivienda en esa cara.
+ if(!cortina){
+  float fresnel=.115+.85*pow(1.-clamp(nd,0.,1.),4.);
+  float distancia=length(cameraPosition-vW);
+  vec2 look=vec2(atan(along,nd)*.159+seed,clamp(.51+ray.y*.24,.08,.92));
+  float blinds=smoothstep(.64,.65,seed);
+  float luzSala=1.;
+  if(ventana&&blinds<1.){
+   vec3 pared=salaInterior(vec2(fract(vUv.x),vUv.y+1024.),vec2(-along,ray.y)*vec2(.82,1.18)/max(nd,.09),seed);
+   look=pared.xy;
+   luzSala=pared.z;
+  }
+  // Derivadas comunes para elegir un solo panorama por fragmento.
+  vec2 dxSala=dFdx(look),dySala=dFdy(look);
+  vec3 inside=vec3(0.);
+  if(blinds<1.){
+   vec3 cuarto=seed<.51?textureGrad(roomA,look,dxSala,dySala).rgb:textureGrad(roomB,look,dxSala,dySala).rgb;
+   inside=cuarto*luzSala*(ventana?1.23:1.);
+  }
+  float franjas=(vW.y+ray.y*.07)*11.;
+  // Integrar la franja oscura (19,5 % del periodo) sobre la huella
+  // del píxel, incluso si cruza la unión de dos lamas. La transición
+  // conserva la media de la persiana cuando ya no se distingue cada lama.
+  float huella=max(.11,fwidth(franjas));
+  vec2 extremos=fract(franjas)+vec2(-.5,.5)*huella;
+  vec2 sombraLama=floor(extremos)*.195+min(fract(extremos),vec2(.195));
+  float cobertura=clamp((sombraLama.y-sombraLama.x)/huella,0.,1.);
+  float slats=1.-mix(cobertura,.195,smoothstep(.16,.58,huella));
+  vec3 shades=mix(vec3(.07,.065,.05),vec3(.23,.19,.14),slats);
+  float lit=step(.39,seed)*prendidasLocal(timeOfDay,vW.y)+step(.94,seed)*.12;
+  vec3 tint=mix(vec3(.62,.81,.94),${brillo.activo?'vec3(.74,.80,.86)':'vec3(.26,.36,.56)'},timeOfDay);
+  vec3 interior=mix(inside,shades,blinds)*(.06+.19*room+lit*vec3(1.62,.85,.36));
+  outgoingLight=(1.-fresnel)*interior*(.69+.22*nd)+env*tint*(.235+fresnel*.66)+outgoingLight*.063;
+  if(vColor.b>.27&&vColor.b>vColor.r*3.)outgoingLight=outgoingLight*vec3(.28,.57,.90)+env*vec3(.018,.063,.16);
+  outgoingLight+=(1.-smoothstep(8.,35.,distancia))*mix(.024,.097,timeOfDay)*inside*(1.-.7*blinds);
+ }
+ //cortina:sombra
+ `,{sonda:mats.sonda,roomA:tex.wooden_lounge,roomB:tex.lebombo}).defines={USE_UV:1}
+ addMat('road','asphalt_02',{normalMap:tex.asphalt_02N,normalScale:new T.Vector2(.28,.28),specular:0x080808,shininess:17},ao+`
+
+ outgoingLight*=.99;
+ `,{lightGround:tex.ao})
+ variarSuelos(mats,tex.variacion_suelo,T.ShaderChunk,new URLSearchParams(globalThis.location?.search).get('asfalto')==='triple',tex.granos_asfalto)
+ const briznas=addMat('briznas',null,{side:T.DoubleSide})
+ mats.grass.vegetacion=vegetacion(T,scene,briznas,mobile||software)
+}
+const focoSol=V(0,0,0)
+let sondaLocal,corteVista,last=V(1000,0,1000)
+let gradual
+export let ciclosSol,lejos
+export function iniciarEncuadre(){
+ if(corteVista)return
+ corteVista=prepararEncuadre(T,scene,camera,mobile,!mobile,enVuelo)
+ // El núcleo recibe calleFija tras asentar el terreno, antes del primer dibujo.
+ if(!mobile&&new URLSearchParams(location.search).get('solGradual')!=='0'){
+  gradual=solGradual(T,renderer,scene,sun)
+  ciclosSol=gradual.datos
+ }
+}
+// Mientras se muestra la carga, la GPU ya está dibujando las primeras vistas.
+// Adelantar el recorte de las mallas visibles y de sus sombras en ese intervalo.
+export function adelantarRecortes(){
+ corteVista?.adelantar(1.5)
+ gradual?.preparar(1)
+}
+export function iniciarReflejos(){
+ if(!sondaLocal)sondaLocal=reflejos(T,scene,renderer,camera,mats,software,mobile)
+}
+// El rebote y los vidrios siguen al sol que llega a la cámara, y el resplandor al
+// del aire que tiene delante. El resto lo decide cada punto en su sombreador.
+let solAqui=1
+function seguirMontana(){
+ montana.actualizar(reloj.rumbo)
+ uniformesAire.solEnAire.value=montana.aireEn(camera.position)
+ const s=montana.solEn(camera.position)
+ if(Math.abs(s-solAqui)<.004&&(s===solAqui||s>0&&s<1))return
+ solAqui=s
+ atenuarRebote(s)
+ iluminarReflejos({...luz,sol:luz.sol*s})
+}
+// Las pasadas de un cuadro (siluetas, espejos, vista) comparten la pose, pero
+// Three recalcula y vuelve a subir los huesos en cada una. Repetir la subida
+// en la vista principal cierra su pasada a medio dibujar. Fuera de draw
+// (precompilar, medir una figura) se actualiza siempre.
+let poseCuadro=0,enDibujo=false
+{
+ const actualizar=T.Skeleton.prototype.update
+ T.Skeleton.prototype.update=function(){
+  if(enDibujo){
+   if(this.poseCuadro===poseCuadro)return
+   this.poseCuadro=poseCuadro
+  }
+  actualizar.call(this)
+ }
+}
+export function draw(medirFase,detalle,avioneta){
+ poseCuadro++;enDibujo=true
+ try{dibujarCuadro(medirFase,detalle,avioneta)}finally{enDibujo=false}
+}
+// Marcar a la gente y los vehículos para la reconstrucción. juego.js lo llama
+// durante la carga con los materiales de los carros, antes de compilarlos.
+let actores
+export function anticiparActores(materiales=[]){
+ renderFilm.decidir()
+ if(!naceReducida&&!renderFilm.reconstruye)return false
+ actores??=marcarActores(T,scene,renderer,mats,()=>naceReducida||renderFilm.reconstruye)
+ actores.marcar(materiales)
+ return true
+}
+// Histéresis sobre el terreno, no sobre la cota de Bogotá. Conservar los
+// destinos y los programas WebGL al cruzar el umbral evita recompilar al bajar.
+let alto=false
+function sombrasDeVuelo(altura){
+ const fuera=altura>=(alto?55:75)
+ sh.intensity=fuera?0:1-T.MathUtils.smoothstep(altura,30,75)
+ if(fuera!==alto){
+  alto=fuera
+  // Una subida de geometría también puede invalidar el mapa entre pasadas.
+  // Bloquear la luz, además del indicador global del renderer.
+  sh.autoUpdate=!alto
+  sh.needsUpdate=!alto
+  last.set(Infinity,0,0)
+  if(alto){
+   // Las lecturas de materiales externos también quedan fuera del mapa.
+   sh.matrix.set(0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,1)
+   if(lejos){lejos.lejana.ajuste.value[0]=0;lejos.lejana.caja.value[3]=0}
+  }else lejos?.rehacer()
+ }
+ if(alto){
+  // Cambiar la hora en crucero también debe mover el sol y los reflejos.
+  sun.position.copy(sun.target.position).addScaledVector(reloj.rumbo,137)
+  renderer.shadowMap.needsUpdate=false
+ }
+}
+let enAlto=0
+function dibujarCuadro(medirFase,detalle,avioneta){
+ renderFilm.decidir()
+ // Desde el primer dibujo manda la escala real, que puede cambiar en el menú.
+ naceReducida=false
+ if(renderFilm.reconstruye){if(!actores)anticiparActores();actores()}
+ const ahora=performance.now()
+ seguirMontana()
+ mats.nubes?.avanzar(ahora)
+ mats.grass.vegetacion.actualizar(camera.position,ahora*.001)
+ mats.iluminacion?.actualizar?.(camera.position.x,camera.position.z)
+ // Trasladar la misma proyección hacia la salida del túnel. Los 8 m
+ // de reserva cubren también el avance de la cámara entre refrescos.
+ focoSol.set(0,0,-adelantoSol).applyQuaternion(camera.quaternion).add(camera.position)
+ if(avioneta)sombrasDeVuelo(avioneta.alturaVuelo)
+ if(!alto&&last.distanceToSquared(focoSol)>64){
+   last.copy(focoSol)
+   // Ajuste al texel del mapa de sombra en los dos ejes del sol.
+   const dir=reloj.rumbo
+   const u=V(0,1,0).cross(dir).normalize(),v=dir.clone().cross(u)
+   const paso=2*radio/sh.mapSize.x,p=sun.target.position.copy(last)
+   for(const eje of [u,v]){
+    const n=p.dot(eje)
+    p.addScaledVector(eje,Math.round(n/paso)*paso-n)
+   }
+   sun.position.copy(p).addScaledVector(dir,137)
+   renderer.shadowMap.needsUpdate=true
+ }
+ iniciarReflejos()
+ // Usar la misma pose y el mismo instante de simulación en el vidrio y en la calle.
+ scene.updateMatrixWorld()
+ camera.updateMatrixWorld()
+ solMovil.preparar(!alto)
+ if(avioneta&&!alto)avioneta.proyectar(solMovil)
+ // El entorno ya usa sampler2DShadow en su primer dibujo. Preparar su
+ // textura de profundidad antes de que el cubo o los espejos la enlacen.
+ if(solMovil.lejos&&!alto){lejos??=sombraLejana(T,renderer,scene,camera,mats);lejos.actualizar()}
+ medirFase?.('Escena')
+ // Arriba no se distinguen los reflejos de la calle, y capturarlos cuesta 3 ms de GPU: una vuelta cada 20 s.
+ if(alto?enAlto++%1200<120:!(enAlto=0))sondaLocal(hour,detalle)
+ medirFase?.('Reflejos')
+ if(!alto)solMovil.dibujar()
+ else renderer.shadowMap.needsUpdate=false
+ medirFase?.('Sombras')
+ const auto=scene.matrixWorldAutoUpdate
+ scene.matrixWorldAutoUpdate=false
+ try{
+  iniciarEncuadre()
+  const actualizarSol=renderer.shadowMap.needsUpdate
+  if(actualizarSol)medirFase?.('Actualizar sol')
+  if(mobile&&actualizarSol){
+   sh.camera.updateProjectionMatrix()
+   sh.updateMatrices(sun)
+  }
+  corteVista.excluir(actualizarSol&&!gradual,mobile&&actualizarSol?sh.camera:null)
+  detalle?.('Encuadre')
+  if(gradual&&actualizarSol)gradual.dibujar(()=>renderFilm(scene,hour,detalle),camera,corteVista.restaurar)
+  else renderFilm(scene,hour,detalle)
+ }finally{corteVista?.restaurar();scene.matrixWorldAutoUpdate=auto}
+ if(!alto)gradual?.programar()
+}
+// Indexed, spatially chunked geometry with shared materials
+export class Batch{
+ // Desde el aire no miden ni un píxel a más de 450 m, y cada uno es otra llamada de dibujo (encuadre.js).
+ static menudos=new Set(['paint','senalSitp','senalVia','escaparates','difusorVirrey','warm','vidrioSitp'])
+ static uv=[0,0,1,0,1,1,0,1]
+ static circulos=new Map()
+ static Lista=class{
+  // Sólo se reciclan listas de trabajo, nunca atributos vivos en Three.
+  // Hasta dos reservas por tamaño y tipo, menos de 12 MiB en total.
+  static flotantes=new Map()
+  static indices=new Map()
+  constructor(Tipo){
+   this.reservas=Tipo===Float32Array?Batch.Lista.flotantes:Batch.Lista.indices
+   this.array=this.reservas.get(48)?.pop()??new Tipo(48)
+   this.length=0
+  }
+  devolver(){
+   const datos=this.array,n=datos.length
+   if(n>48*8192)return
+   let libres=this.reservas.get(n)
+   if(!libres)this.reservas.set(n,libres=[])
+   if(libres.length<2)libres.push(datos)
+  }
+  crecer(){
+   let n=this.array.length*2
+   while(n<this.length)n*=2
+   const nuevo=this.reservas.get(n)?.pop()??new this.array.constructor(n)
+   nuevo.set(this.array)
+   this.devolver()
+   return this.array=nuevo
+  }
+  reservar(n){
+   this.length+=n
+   return this.length>this.array.length?this.crecer():this.array
+  }
+  push(a,b,c,d,e,f){
+   const i=this.length,n=arguments.length,fin=i+n
+   let datos=this.array
+   if(fin>datos.length)datos=this.crecer()
+   datos[i]=a;datos[i+1]=b
+   if(n>=3)datos[i+2]=c
+   if(n>=4)datos[i+3]=d
+   if(n>=5)datos[i+4]=e
+   if(n>=6)datos[i+5]=f
+   this.length=fin
+  }
+  fill(valor,desde){this.array.fill(valor,desde,this.length)}
+ }
+ static lote(m){
+  const editable=m==='grass'||m==='paving',A=Batch.Lista
+  // El arbolado consulta y modifica el terreno antes de terminarlo. Sus
+  // coordenadas y colores intermedios conservan la precisión de Number.
+  return {m,pos:editable?[]:new A(Float32Array),n:new A(Float32Array),
+   c:editable?[]:new A(Float32Array),u:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
+ }
+ constructor(group=scene,split=true){
+  this.g=group;this.chunks={};this.split=split
+  this.origen=V();this.lado=V();this.normal=V()
+ }
+ face(m,p,c,uv=Batch.uv,norms=null){
+  const colores=Array.isArray(c),A=p[0],B=p[1],C=p[2]
+  // Mantener el corte y orden de las losas. Solo nacen los dos vértices
+  // intermedios por corte, sin copiar las cuatro esquinas en cada mitad.
+  if(p.length===4&&!norms&&!colores&&A[1]<.65&&C[1]<.65&&(this.g===scene||this.subdividir)){
+   const u=Math.hypot(A[0]-B[0],A[2]-B[2]),v=Math.hypot(B[0]-C[0],B[2]-C[2])
+   const paso=m==='road'||m==='paint'?2.8:4
+   if(Math.max(u,v)>paso){
+    const D=p[3],mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5,(a[2]+b[2])*.5]
+    const [s,t,e,f,g,h,k,l]=uv
+    if(u>v){
+     const M=mid(A,B),N=mid(C,D),a=(s+e)*.5,b=(t+f)*.5,d=(g+k)*.5,r=(h+l)*.5
+     this.face(m,[A,M,N,D],c,[s,t,a,b,d,r,k,l])
+     this.face(m,[M,B,C,N],c,[a,b,e,f,g,h,d,r])
+    }else{
+     const M=mid(B,C),N=mid(D,A),a=(e+g)*.5,b=(f+h)*.5,d=(k+s)*.5,r=(l+t)*.5
+     this.face(m,[A,B,M,N],c,[s,t,e,f,a,b,d,r])
+     this.face(m,[N,M,C,D],c,[d,r,a,b,g,h,k,l])
+    }
+    return
+   }
+  }
+  // Agrupar por material excepto las mallas de mucha densidad. Separar
+  // muros y árboles limita el tamaño de una actualización de índice al girar.
+  const agrupar=this.porMaterial||this.agruparOpacos&&!mats[m]?.transparent
+  const tam=agrupar?96:64
+  const dividir=this.split&&(!agrupar||m==='solid'||m==='oak'||m==='ash')
+  const key=dividir?m+'_'+Math.floor(A[0]/tam+.5)+'_'+Math.floor(A[2]/tam+.5):m
+  const o=this.chunks[key]??=Batch.lote(m),a=o.pos.length/3
+  // Las caras planas comparten una normal y normalmente un color. Los
+  // vectores de trabajo pertenecen al lote y no se guardan en las mallas.
+  if(!norms){
+   const origen=this.origen.fromArray(A),lado=this.lado.fromArray(C).sub(origen)
+   const normal=this.normal.fromArray(B).sub(origen).cross(lado)
+   // Con las tres primeras esquinas en línea, la normal sale de la otra mitad del cuadrilátero.
+   if(p.length>3&&normal.lengthSq()<1e-8){normal.copy(lado);normal.cross(lado.fromArray(p[3]).sub(origen))}
+   normal.normalize()
+  }
+  const color=colores?null:col(c)
+  // Reservar una vez por cara y atributo en los lotes no editables.
+  if(o.pos.array){
+   const cantidad=p.length
+   const pos=o.pos.reservar(3*cantidad),normal=o.n.reservar(3*cantidad)
+   const rgb=o.c.reservar(3*cantidad),tex=o.u.reservar(2*cantidad)
+   for(let j=0,k=a*3,l=a*2;j<cantidad;j++,k+=3,l+=2){
+    const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
+    pos[k]=v[0];pos[k+1]=v[1];pos[k+2]=v[2]
+    if(n.isVector3){normal[k]=n.x;normal[k+1]=n.y;normal[k+2]=n.z}
+    else{normal[k]=n[0];normal[k+1]=n[1];normal[k+2]=n[2]}
+    rgb[k]=co.r;rgb[k+1]=co.g;rgb[k+2]=co.b
+    tex[l]=uv[j*2];tex[l+1]=uv[j*2+1]
+   }
+  }else for(let j=0;j<p.length;j++){
+   const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
+   o.pos.push(v[0],v[1],v[2])
+   if(n.isVector3)o.n.push(n.x,n.y,n.z)
+   else o.n.push(n[0],n[1],n[2])
+   o.c.push(co.r,co.g,co.b);o.u.push(uv[j*2],uv[j*2+1])
+  }
+  o.i.push(a,a+1,a+2);if(p.length===4)o.i.push(a,a+2,a+3)
+ }
+ box(m,c,x,y,z,w,h,d,angle=0){
+  this.apoyoSalto?.(m,x,y,z,w,h,d,angle)
+  let u=Math.cos(angle),v=Math.sin(angle)
+  let p=(i,j,k)=>[x+(i*w*u-k*d*v)*.5,y+j*h*.5,z+(i*w*v+k*d*u)*.5]
+  let A=p(-1,-1,1),B=p(1,-1,1),C=p(1,1,1),D=p(-1,1,1),E=p(-1,-1,-1),F=p(1,-1,-1),G=p(1,1,-1),H=p(-1,1,-1)
+  this.face(m,[A,B,C,D],c);this.face(m,[F,E,H,G],c);this.face(m,[B,F,G,C],c);this.face(m,[E,A,D,H],c);this.face(m,[D,C,G,H],c);this.face(m,[E,F,B,A],c)
+ }
+ rod(m,c,a,b,r,s=r,N=7,franja=0){
+  if(!(N>0))return
+  let circulo=Batch.circulos.get(N)
+  if(!circulo){
+   const cantidad=Math.ceil(N)+1
+   circulo=new Float64Array(cantidad*2)
+   for(let i=0;i<cantidad;i++){
+    const angulo=i*2*PI/N
+    circulo[2*i]=Math.cos(angulo);circulo[2*i+1]=Math.sin(angulo)
+   }
+   Batch.circulos.set(N,circulo)
+  }
+  const axis=V(...b).sub(V(...a)).normalize(),u=V(0,0,1).cross(axis)
+  if(u.lengthSq()<.001)u.set(1,0,0).cross(axis)
+  u.normalize()
+  const v=axis.cross(u),n=V(),h=V()
+  const A=[],B=[],C=[],D=[],p=[A,B,C,D],normales=[n,h,h,n],uv=[0,0,0,0,0,1,0,1]
+  const punto=(salida,o,d,radio)=>{
+   salida[0]=o[0]+d.x*radio;salida[1]=o[1]+d.y*radio;salida[2]=o[2]+d.z*radio
+  }
+  n.copy(u).multiplyScalar(circulo[0]).addScaledVector(v,circulo[1])
+  punto(A,a,n,r);punto(D,b,n,s)
+  for(let i=0;i<N;i++){
+   const j=2*(i+1)
+   h.copy(u).multiplyScalar(circulo[j]).addScaledVector(v,circulo[j+1])
+   punto(B,a,h,r);punto(C,b,h,s)
+   uv[0]=uv[6]=franja+i/N;uv[2]=uv[4]=franja+(i+1)/N
+   this.face(m,p,c,uv,normales)
+   n.copy(h)
+   A[0]=B[0];A[1]=B[1];A[2]=B[2]
+   D[0]=C[0];D[1]=C[1];D[2]=C[2]
+  }
+ }
+ // Limitar las copias por turno. Float32BufferAttribute(array) y setIndex(array)
+ // vuelven a convertir en bloque cada lista de números de JavaScript.
+ *terminar(){
+  let usados=0
+  for(const o of Object.values(this.chunks)){
+   const g=new T.BufferGeometry(),Tipo=o.pos.length/3>65535?Uint32Array:Uint16Array
+   for(const [k,attr,s] of [['position','pos',3],['color','c',3],['normal','n',3],['uv','u',2],['index','i',1]]){
+    const a=o[attr],datos=a.array,Clase=k==='index'?Tipo:Float32Array
+    let array=datos
+    if(datos?.length!==a.length||datos?.constructor!==Clase){
+     array=new Clase(a.length)
+     for(let j=0;j<a.length;j+=32768){
+      const fin=Math.min(j+32768,a.length)
+      if(datos)array.set(datos.subarray(j,fin),j)
+      else for(let i=j;i<fin;i++)array[i]=a[i]
+      usados+=fin-j
+      if(usados>=32768){usados=0;yield}
+     }
+    }
+    if(datos&&array!==datos)a.devolver()
+    o[attr]=null
+    const atributo=new T.BufferAttribute(array,s)
+    if(k==='index'){
+     if(o.detallesFoto)atributo.detallesFoto=o.detallesFoto
+     g.setIndex(atributo)
+    }
+    else g.setAttribute(k,atributo)
+   }
+   const mesh=new T.Mesh(g,(this.materiales??mats)[o.m])
+   // También los avisos propios de cada calle: un material para dos o tres rectángulos.
+   mesh.userData.menudo=Batch.menudos.has(o.m)||!!this.materiales&&Object.hasOwn(this.materiales,o.m)&&(g.index?.count??Infinity)<=72
+   if(!mesh.material)throw Error(o.m)
+   mesh.receiveShadow=true
+   mesh.castShadow=this.split&&!['road','paint','paving','old','pavers','grass','hilo'].includes(o.m)
+   if(o.m==='grass')mats.grass.vegetacion?.registrar(mesh,this.g,o.macizos,o.inicioRaices)
+   this.g.add(mesh)
+  }
+  this.chunks={}
+  return this.g
+ }
+ finish(){
+  const pasos=this.terminar()
+  while(!pasos.next().done){}
+  return this.g
+ }
+}
+
+export function lighting(h){
+ if(h===horaLocal)return
+ horaLocal=h
+ hour=reloj.fijar(h)
+ levels.value=hour
+ last.set(Infinity,0,0)
+ mats.iluminacion?.cambiar(hour,reloj.rumbo)
+ cielo?.cambiar(reloj.rumbo,hour)
+ suavizado.invalidar()
+ luz=luzDelDia(hour,reloj.rumbo.y)
+ iluminarReflejos({...luz,sol:luz.sol*solAqui})
+ // El suelo devuelve bastante menos luz que el cielo. Los aleros y la cara
+ // inferior de los balcones conservan rebote cálido sin lavar los muros.
+ hemi.intensity=luz.cielo
+ hemi.color.setRGB(...luz.colorCielo)
+ hemi.groundColor.setRGB(...luz.colorSuelo)
+ scene.fog.color.setRGB(...luz.bruma)
+ scene.fog.density=luz.densidad
+ // Bajo el horizonte el sol no alumbra desde el suelo.
+ sun.intensity=reloj.rumbo.y>.01?luz.sol:0
+ sun.color.setRGB(...luz.colorSol)
+}

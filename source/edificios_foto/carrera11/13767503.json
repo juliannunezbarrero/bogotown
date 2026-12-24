@@ -1,0 +1,57 @@
+{
+"ancho": 35.8,
+"fondo": 17.1,
+"pisos": 8,
+"marco": {
+"origen": [
+659.8,
+184.95
+],
+"derecha": [
+-0.0028,
+1.0
+],
+"fondo": [
+1.0,
+0.0028
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 21.87,
+"a1": 23.85,
+"y0": 5.42,
+"y1": 6.48,
+"p": 0.8,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 198 106\"><ellipse cx=\"99\" cy=\"53\" rx=\"98\" ry=\"52\" fill=\"#8f938c\"/><ellipse cx=\"99\" cy=\"52\" rx=\"96\" ry=\"50\" fill=\"#d9dcd3\"/><ellipse cx=\"99\" cy=\"53\" rx=\"91\" ry=\"46\" fill=\"#6f7a4c\"/><path d=\"M10 46 A91 46 0 0 1 188 46 Q99 22 10 46Z\" fill=\"#87906a\"/><g font-family=\"Brush Script MT, cursive\" font-size=\"66\" font-weight=\"bold\" font-style=\"italic\"><text x=\"22\" y=\"75\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a4128\" stroke=\"#3a4128\" stroke-width=\"3\">Carulla</text><text x=\"20\" y=\"72\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f5f0\" stroke=\"#f4f5f0\" stroke-width=\"1.5\">Carulla</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.95,
+"a1": 27.35,
+"y0": 5.62,
+"y1": 6.28,
+"p": 0.82,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 66\"><g font-family=\"Georgia, serif\" font-size=\"54\" font-weight=\"bold\"><text x=\"5\" y=\"52\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#6d706e\">Smart Market</text><text x=\"3\" y=\"50\" textLength=\"332\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#cfd1cc\">Smart Market</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 23.25,
+"a1": 24.4,
+"y0": 1.2,
+"y1": 2.8,
+"p": 0.9,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 160\"><rect width=\"115\" height=\"160\" fill=\"#2a3238\"/><text x=\"57.5\" y=\"42\" text-anchor=\"middle\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"38\" font-weight=\"bold\" fill=\"#f4f4f4\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">24/7</text><ellipse cx=\"50\" cy=\"68\" rx=\"25\" ry=\"13\" fill=\"#2a3238\" stroke=\"#f4f4f4\" stroke-width=\"2\"/><text x=\"50\" y=\"74\" text-anchor=\"middle\" font-family=\"Brush Script MT, cursive\" font-size=\"18\" font-style=\"italic\" font-weight=\"bold\" fill=\"#f4f4f4\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Carulla</text><path d=\"M76 64h5l4 13h14l4-10H83\" fill=\"none\" stroke=\"#f4f4f4\" stroke-width=\"2.5\"/><circle cx=\"87\" cy=\"82\" r=\"2.5\" fill=\"#f4f4f4\"/><circle cx=\"97\" cy=\"82\" r=\"2.5\" fill=\"#f4f4f4\"/><g font-family=\"Georgia, serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#f4f4f4\"><text x=\"9\" y=\"107\" textLength=\"97\" lengthAdjust=\"spacingAndGlyphs\">Compra Online</text><text x=\"12\" y=\"125\" textLength=\"91\" lengthAdjust=\"spacingAndGlyphs\">y recoge aquí</text><text x=\"9\" y=\"143\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">tu pedido</text><text x=\"71\" y=\"143\" textLength=\"36\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f0b429\">gratis</text></g></svg>"
+}
+]
+}

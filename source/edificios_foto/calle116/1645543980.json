@@ -1,0 +1,46 @@
+{
+"ancho": 9.6,
+"fondo": 28.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3877.72,
+-916.99
+],
+"derecha": [
+-0.99977,
+-0.02142
+],
+"fondo": [
+-0.02142,
+0.99977
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.65,
+"a1": 5.55,
+"y0": 2.42,
+"y1": 3.22,
+"p": -0.15,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 80\"><rect width=\"290\" height=\"80\" fill=\"#d8d5cc\"/><rect y=\"0\" width=\"290\" height=\"3\" fill=\"#b9b5aa\"/><rect y=\"77\" width=\"290\" height=\"3\" fill=\"#a8a499\"/><text x=\"14\" y=\"39\" font-family=\"Brush Script MT, Georgia, serif\" font-size=\"42\" font-weight=\"bold\" font-style=\"italic\" fill=\"#7a2630\" stroke=\"#7a2630\" stroke-width=\"1\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">Mr. Dentro</text><path d=\"M66 47 Q160 41 246 46 Q258 47 257 58 Q256 69 244 70 Q150 74 68 70 Q55 69 55 58 Q55 48 66 47Z\" fill=\"#7a2c26\"/><text x=\"70\" y=\"65\" font-family=\"Georgia, serif\" font-size=\"20\" font-weight=\"bold\" font-style=\"italic\" fill=\"#f0e4cc\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">Café - Restaurante</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.75,
+"a1": 4.6,
+"y0": 1.45,
+"y1": 2.35,
+"p": -0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 90\"><rect width=\"185\" height=\"90\" fill=\"#9c2424\"/><rect y=\"72\" width=\"185\" height=\"18\" fill=\"#7d1c1e\"/><ellipse cx=\"163\" cy=\"15\" rx=\"19\" ry=\"11\" fill=\"#6e1719\" stroke=\"#c4553f\" stroke-width=\"1.5\" transform=\"rotate(-15 163 15)\"/><text x=\"10\" y=\"38\" font-family=\"Arial, sans-serif\" font-size=\"25\" font-weight=\"bold\" fill=\"#f4efe4\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">DESAYUNOS</text><text x=\"10\" y=\"65\" font-family=\"Arial, sans-serif\" font-size=\"25\" font-weight=\"bold\" fill=\"#f4efe4\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">ALMUERZOS</text><rect x=\"10\" y=\"78\" width=\"140\" height=\"3\" fill=\"#d9b9a8\"/></svg>"
+}
+]
+}

@@ -1,0 +1,69 @@
+{
+"ancho": 15.0,
+"fondo": 28.2,
+"pisos": 7,
+"marco": {
+"origen": [
+620.89,
+-259.4
+],
+"derecha": [
+0.00727,
+-0.99997
+],
+"fondo": [
+-0.99997,
+-0.00727
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.85,
+"a1": 6.2,
+"y0": 2.7,
+"y1": 3.37,
+"p": 0.26,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 67\"><rect width=\"335\" height=\"67\" fill=\"#d9a520\"/><text x=\"12\" y=\"32\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"30\" fill=\"#2a2116\" textLength=\"311\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICOS</text><text x=\"50\" y=\"59\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" fill=\"#2a2116\" textLength=\"235\" lengthAdjust=\"spacingAndGlyphs\">LA GRANDE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.05,
+"a1": 4.7,
+"y0": 2.0,
+"y1": 2.4,
+"p": 0.67,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 40\"><rect width=\"165\" height=\"40\" fill=\"#c22a22\"/><text x=\"9\" y=\"28\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#ffffff\" textLength=\"147\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.9,
+"a1": 12.5,
+"y0": 2.65,
+"y1": 3.37,
+"p": 0.22,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 72\"><rect width=\"560\" height=\"72\" fill=\"#c79a1e\"/><path d=\"M62 12 L98 12 L88 27 L79 27 L66 60 L50 60 L63 27 L50 27 Z\" fill=\"#201a10\"/><path d=\"M104 12 L116 12 L97 60 L85 60 Z\" fill=\"#201a10\"/><text x=\"145\" y=\"48\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#201a10\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">TABRIZ</text><rect x=\"145\" y=\"56\" width=\"270\" height=\"5\" fill=\"#201a10\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.92,
+"a1": 14.68,
+"y0": 2.65,
+"y1": 3.25,
+"p": 0.2,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 176 60\"><rect width=\"176\" height=\"60\" fill=\"#c4261d\"/><text x=\"7\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">PAN DE</text><circle cx=\"88\" cy=\"30\" r=\"6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><text x=\"100\" y=\"38\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"22\" fill=\"#ffffff\" textLength=\"69\" lengthAdjust=\"spacingAndGlyphs\">BONUT</text></svg>"
+}
+]
+}

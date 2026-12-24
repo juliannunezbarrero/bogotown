@@ -1,0 +1,55 @@
+{
+"ancho": 40.8,
+"fondo": 28.7,
+"pisos": 11,
+"marco": {
+"origen": [
+936.65,
+1668.16
+],
+"derecha": [
+-0.09054,
+-0.99589
+],
+"fondo": [
+-0.99589,
+0.09054
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.6,
+"a1": 3.8,
+"y0": 27.2,
+"y1": 37.7,
+"p": 5.0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 1050\"><g fill=\"none\" stroke=\"#59616d\"><circle cx=\"165\" cy=\"895\" r=\"58\" stroke-width=\"48\" stroke-dasharray=\"18 12.37\"/><circle cx=\"165\" cy=\"895\" r=\"116\" stroke-width=\"56\" stroke-dasharray=\"25 20.55\"/></g><g fill=\"#59616d\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"138\"><text transform=\"translate(135 725) rotate(-90)\" x=\"0\" y=\"0\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Banco</text><text transform=\"translate(278 725) rotate(-90)\" x=\"0\" y=\"0\" textLength=\"700\" lengthAdjust=\"spacingAndGlyphs\">Caja Social</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 35.0,
+"a1": 39.9,
+"y0": 2.7,
+"y1": 3.6,
+"p": 2.45,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 490 90\"><rect width=\"490\" height=\"90\" fill=\"#1647a0\"/><g fill=\"none\" stroke=\"#ffffff\"><circle cx=\"48\" cy=\"45\" r=\"13\" stroke-width=\"11\" stroke-dasharray=\"4 2.81\"/><circle cx=\"48\" cy=\"45\" r=\"26\" stroke-width=\"12\" stroke-dasharray=\"5.6 4.61\"/></g><text x=\"92\" y=\"61\" fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"48\" textLength=\"375\" lengthAdjust=\"spacingAndGlyphs\">Banco Caja Social</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 4.4,
+"y0": 2.5,
+"y1": 3.4,
+"p": 21.45,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 90\"><rect width=\"270\" height=\"90\" fill=\"#123a78\"/><g fill=\"none\" stroke=\"#ffffff\"><circle cx=\"45\" cy=\"45\" r=\"13\" stroke-width=\"11\" stroke-dasharray=\"4 2.81\"/><circle cx=\"45\" cy=\"45\" r=\"26\" stroke-width=\"12\" stroke-dasharray=\"5.6 4.61\"/></g><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"34\"><text x=\"88\" y=\"40\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">Banco</text><text x=\"88\" y=\"73\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Caja Social</text></g></svg>"
+}
+]
+}

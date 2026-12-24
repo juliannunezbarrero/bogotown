@@ -1,0 +1,45 @@
+{
+"ancho": 11.0,
+"fondo": 20.6,
+"pisos": 5,
+"marco": {
+"origen": [
+-1252.75,
+-684.47
+],
+"derecha": [
+0.9588,
+-0.28409
+],
+"fondo": [
+-0.28409,
+-0.9588
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.0,
+"a1": 6.45,
+"y0": 3.02,
+"y1": 3.32,
+"p": 0.2,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 30\"><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"21\"><text x=\"6\" y=\"23.5\" fill=\"#4a2418\" textLength=\"234\" lengthAdjust=\"spacing\">EDIFICIO LUCERNA</text><text x=\"5\" y=\"22.5\" fill=\"#d0c8bc\" textLength=\"234\" lengthAdjust=\"spacing\">EDIFICIO LUCERNA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.5,
+"a1": 1.7,
+"y0": 6.42,
+"y1": 6.95,
+"p": 0.61,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 53\"><rect width=\"120\" height=\"53\" fill=\"#e6e3dc\"/><text x=\"5\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#b3262b\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">SE ARRIENDA</text><text x=\"4\" y=\"47\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" fill=\"#2a2a2e\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">3005719867</text></svg>"
+}
+]
+}

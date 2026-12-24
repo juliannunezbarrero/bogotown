@@ -1,0 +1,67 @@
+{
+"ancho": 7.2,
+"fondo": 22.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-2223.0,
+-4587.9
+],
+"derecha": [
+-0.11462,
+-0.99341
+],
+"fondo": [
+-0.99341,
+0.11462
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.14,
+"a1": 6.72,
+"y0": 2.84,
+"y1": 3.48,
+"p": -0.15,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 258 64\"><rect width=\"258\" height=\"64\" fill=\"#c3222f\"/><rect width=\"258\" height=\"2\" fill=\"#8f1822\"/><rect y=\"62\" width=\"258\" height=\"2\" fill=\"#8f1822\"/><rect x=\"250\" width=\"8\" height=\"64\" fill=\"#e9e6e4\"/><g transform=\"translate(-4 0)\"><path d=\"M33 33 L56 28 C59 15 42 12 34 23 C25 36 31 50 44 48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M41 44.5 C56 43 70 29 94 20 C78 32 62 51 43 51.500 Z\" fill=\"#fff\"/></g><text x=\"99\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#fff\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">envia</text><text x=\"103\" y=\"54\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\">pasión por lo que hacemos</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.24,
+"a1": 3.11,
+"y0": 2.84,
+"y1": 3.48,
+"p": 7.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 287 64\"><rect width=\"287\" height=\"64\" fill=\"#c3222f\"/><rect width=\"287\" height=\"2\" fill=\"#8f1822\"/><rect y=\"62\" width=\"287\" height=\"2\" fill=\"#8f1822\"/><rect width=\"8\" height=\"64\" fill=\"#e9e6e4\"/><g transform=\"translate(9 0)\"><path d=\"M33 33 L56 28 C59 15 42 12 34 23 C25 36 31 50 44 48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M41 44.5 C56 43 70 29 94 20 C78 32 62 51 43 51.500 Z\" fill=\"#fff\"/></g><text x=\"114\" y=\"43\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#fff\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">envia</text><text x=\"119\" y=\"54\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"8\" fill=\"#fff\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">pasión por lo que hacemos</text></svg>"
+},
+{
+"cara": "der",
+"a0": 0.37,
+"a1": 1.43,
+"y0": 2.47,
+"y1": 2.68,
+"p": 7.06,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 21\"><rect width=\"106\" height=\"21\" fill=\"#24443a\"/><rect x=\"1\" y=\"1\" width=\"104\" height=\"19\" fill=\"none\" stroke=\"#b9c9c1\" stroke-width=\"0.6\"/><text x=\"53\" y=\"14\" text-anchor=\"middle\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"10\" fill=\"#fff\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">Camino del Prado</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 4.0,
+"y0": 0.1,
+"y1": 1.6,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 150\"><path d=\"M8 146 L6 92 C8 70 24 62 38 66 L44 42 L55 58 L67 40 L72 66 C90 62 103 74 104 94 L102 146 L84 146 L80 112 L70 146 L42 146 L32 112 L26 146 Z\" fill=\"#e8e2da\" stroke=\"#1d1d1f\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M12 98 C14 80 26 74 36 78 L28 104 Z M98 98 C96 80 84 74 74 78 L82 104 Z\" fill=\"#2f6b50\" stroke=\"#1d1d1f\" stroke-width=\"2\"/><path d=\"M42 88 C48 78 62 78 68 88 L64 126 L46 126 Z\" fill=\"#1d1d1f\"/><path d=\"M46 96 L51 106 L55 96 L60 106 L65 96\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><circle cx=\"47\" cy=\"70\" r=\"4\" fill=\"#b3202b\"/><circle cx=\"63\" cy=\"70\" r=\"4\" fill=\"#b3202b\"/><path d=\"M10 132 L24 126 M86 126 L100 132 M12 118 L26 114 M84 114 L99 118\" stroke=\"#1d1d1f\" stroke-width=\"3\"/><path d=\"M36 30 C28 14 46 6 54 18 C62 4 82 14 72 30 C64 38 46 38 36 30 Z M54 18 L54 34\" fill=\"none\" stroke=\"#d5444d\" stroke-width=\"3\"/></svg>"
+}
+]
+}

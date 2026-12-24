@@ -1,0 +1,128 @@
+{
+"ancho": 17.8,
+"fondo": 28.9,
+"pisos": 5,
+"marco": {
+"origen": [
+-56.26,
+-2489.14
+],
+"derecha": [
+0.41036,
+0.91192
+],
+"fondo": [
+0.91192,
+-0.41036
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.3,
+"a1": 3.15,
+"y0": 2.4,
+"y1": 2.86,
+"p": -0.13,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 46\"><rect width=\"285\" height=\"46\" fill=\"#252628\"/><g fill=\"none\" stroke=\"#e8e8e8\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 8h7l7 25M14 34h14q1-7 7-7\"/><circle cx=\"12\" cy=\"35\" r=\"4\"/><circle cx=\"36\" cy=\"35\" r=\"4\"/></g><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#e8e8e8\"><text x=\"54\" y=\"20\" font-size=\"15\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">PATINETAS</text><text x=\"54\" y=\"37\" font-size=\"15\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">ELECTRICAS</text></g><path d=\"M194 5h17M194 11h14M194 17h17\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"192\" y=\"41\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">aon</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.4,
+"a1": 6.05,
+"y0": 2.38,
+"y1": 2.88,
+"p": -0.13,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 265 50\"><rect width=\"265\" height=\"50\" fill=\"#24386f\"/><g transform=\"translate(38 25)\" fill=\"#fff\"><circle cx=\"0\" cy=\"-13\" r=\"6.5\"/><circle cx=\"11.3\" cy=\"-6.5\" r=\"6.5\"/><circle cx=\"11.3\" cy=\"6.5\" r=\"6.5\"/><circle cx=\"0\" cy=\"13\" r=\"6.5\"/><circle cx=\"-11.3\" cy=\"6.5\" r=\"6.5\"/><circle cx=\"-11.3\" cy=\"-6.5\" r=\"6.5\"/><path d=\"M0-13L11.3-6.5V6.5L0 13L-11.3 6.5V-6.5Z\"/><circle r=\"6\" fill=\"#24386f\"/><path d=\"M0-17V17M-14.7-8.5L14.7 8.5M-14.7 8.5L14.7-8.5\" stroke=\"#24386f\" stroke-width=\"1.8\"/></g><text x=\"74\" y=\"40\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"42\" fill=\"#fff\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">AUROS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.42,
+"a1": 4.83,
+"y0": 0.26,
+"y1": 0.62,
+"p": 0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 141 36\"><rect width=\"141\" height=\"36\" fill=\"#1f4fa3\"/><text x=\"7\" y=\"23\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#fff\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">www.auros.com.co</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.36,
+"a1": 6.04,
+"y0": 0.8,
+"y1": 1.2,
+"p": 0.03,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 68 40\"><rect width=\"68\" height=\"40\" fill=\"#1f2f5c\"/><text x=\"4\" y=\"27\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"19\" fill=\"#fff\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">AUROS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.9,
+"a1": 17.6,
+"y0": 2.36,
+"y1": 2.9,
+"p": -0.21,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 770 54\"><rect width=\"770\" height=\"54\" fill=\"#e0a526\"/><g transform=\"translate(78 7)\" fill=\"none\" stroke=\"#3a2412\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M2 34Q22 42 48 31M8 29Q3 17 15 15Q28 13 34 22Q38 29 30 32Q18 36 8 29ZM15 16Q12 7 20 2Q26 8 21 15M16 21l5 7M24 19l4 7M35 24Q44 18 46 10\"/></g><text x=\"180\" y=\"40\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"39\" fill=\"#3a2412\" stroke=\"#3a2412\" stroke-width=\"1\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\">Pan Santa Monica</text><g font-family=\"Georgia\" font-style=\"italic\" fill=\"#5a3a18\"><text x=\"565\" y=\"27\" font-size=\"17\" font-weight=\"bold\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Restaurante &amp; Panaderia</text><text x=\"655\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">Desde 1992</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.0,
+"a1": 11.95,
+"y0": 0.25,
+"y1": 2.25,
+"p": 0.03,
+"reemplaza": [
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 200\"><rect width=\"195\" height=\"200\" fill=\"#9d958d\"/><path d=\"M0 145Q90 115 195 150V200H0Z\" fill=\"#b9b0a7\"/><g fill=\"#c9bfb4\" stroke=\"#81786f\" stroke-width=\"2\"><ellipse cx=\"52\" cy=\"108\" rx=\"44\" ry=\"22\" transform=\"rotate(-24 52 108)\"/><ellipse cx=\"128\" cy=\"112\" rx=\"48\" ry=\"24\" transform=\"rotate(18 128 112)\"/><ellipse cx=\"75\" cy=\"154\" rx=\"52\" ry=\"25\" transform=\"rotate(12 75 154)\"/><ellipse cx=\"151\" cy=\"162\" rx=\"34\" ry=\"22\"/></g><g fill=\"none\" stroke=\"#eee6dc\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M32 108l12 14M50 98l12 15M68 91l9 13M106 96l-8 16M126 102l-8 17M146 109l-8 16M48 138l-6 16M72 143l-6 18M97 148l-6 17M142 152l-4 17M162 153l-4 17\"/></g><g font-family=\"Georgia\" font-weight=\"bold\" fill=\"#f3eee4\"><text x=\"14\" y=\"34\" font-size=\"29\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">Pan</text><text x=\"14\" y=\"63\" font-size=\"28\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">Santa Monica</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.62,
+"a1": 12.98,
+"y0": 0.39,
+"y1": 2.27,
+"p": -0.05,
+"reemplaza": [
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 188\"><rect width=\"36\" height=\"188\" fill=\"#d9982f\"/><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"23\" fill=\"#3a2412\" text-anchor=\"middle\"><text x=\"18\" y=\"20\">D</text><text x=\"18\" y=\"39\">e</text><text x=\"18\" y=\"59\">s</text><text x=\"18\" y=\"79\">a</text><text x=\"18\" y=\"98\">y</text><text x=\"18\" y=\"121\">u</text><text x=\"18\" y=\"141\">n</text><text x=\"18\" y=\"161\">o</text><text x=\"18\" y=\"181\">s</text></g></svg>"
+},
+{
+"cara": "der",
+"a0": 0.3,
+"a1": 10.0,
+"y0": 2.36,
+"y1": 2.9,
+"p": 17.56,
+"reemplaza": [
+20,
+21
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 970 54\"><rect width=\"970\" height=\"54\" fill=\"#e0a526\"/><g transform=\"translate(220 7)\" fill=\"none\" stroke=\"#3a2412\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M2 34Q22 42 48 31M8 29Q3 17 15 15Q28 13 34 22Q38 29 30 32Q18 36 8 29ZM15 16Q12 7 20 2Q26 8 21 15M16 21l5 7M24 19l4 7M35 24Q44 18 46 10\"/></g><text x=\"322\" y=\"40\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"39\" fill=\"#3a2412\" stroke=\"#3a2412\" stroke-width=\"1\" textLength=\"325\" lengthAdjust=\"spacingAndGlyphs\">Pan Santa Monica</text><g font-family=\"Georgia\" font-style=\"italic\" fill=\"#5a3a18\"><text x=\"710\" y=\"27\" font-size=\"17\" font-weight=\"bold\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">Restaurante &amp; Panaderia</text><text x=\"800\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">Desde 1992</text></g></svg>"
+}
+]
+}

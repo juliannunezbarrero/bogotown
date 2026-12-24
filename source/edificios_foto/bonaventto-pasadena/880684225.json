@@ -1,0 +1,33 @@
+{
+"ancho": 8.2,
+"fondo": 7.5,
+"pisos": 1,
+"marco": {
+"origen": [
+-1355.8,
+-1161.4
+],
+"derecha": [
+-0.9547,
+0.29757
+],
+"fondo": [
+0.29757,
+0.9547
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 4.43,
+"a1": 5.43,
+"y0": 1.95,
+"y1": 2.45,
+"p": 1.23,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 50\"><path d=\"M14 4H42V33Q42 47 25 47Q8 47 6 32L18 30Q19 37 24 37Q30 37 30 31V14H14Z\" fill=\"#1f3f91\"/><path d=\"M47 4H60L70 32L80 4H93L76 47H64Z\" fill=\"#4f9a45\"/><path d=\"M47 4H52L68 47H64Z\" fill=\"#c9cf4a\"/></svg>"
+}
+]
+}

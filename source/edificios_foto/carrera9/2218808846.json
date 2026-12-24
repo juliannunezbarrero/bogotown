@@ -1,0 +1,58 @@
+{
+"ancho": 100.7,
+"fondo": 48.6,
+"pisos": 12,
+"marco": {
+"origen": [
+292.24,
+-4381.32
+],
+"derecha": [
+0.44639,
+0.89484
+],
+"fondo": [
+0.89484,
+-0.44639
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 64.0,
+"a1": 84.8,
+"y0": 22.6,
+"y1": 27.0,
+"p": -0.04,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 2080 440\"><rect x=\"10\" y=\"10\" width=\"420\" height=\"420\" rx=\"50\" fill=\"#f5f5f2\"/><path d=\"M345 85H235C150 85 100 145 100 220S150 355 235 355H345V285H245C200 285 175 260 175 220S200 155 245 155H345Z\" fill=\"#4b1d1a\"/><rect x=\"265\" y=\"185\" width=\"80\" height=\"70\" rx=\"10\" fill=\"#4b1d1a\"/><text x=\"480\" y=\"275\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"250\" fill=\"#f5f5f2\" textLength=\"1580\" lengthAdjust=\"spacingAndGlyphs\">LOS COBOS</text><text x=\"484\" y=\"405\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"125\" fill=\"#e0dcd6\" textLength=\"1572\" lengthAdjust=\"spacingAndGlyphs\">MEDICAL CENTER</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 69.1,
+"a1": 75.9,
+"y0": 20.75,
+"y1": 22.05,
+"p": -0.04,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 130\"><g fill=\"none\" stroke=\"#f5f5f2\" stroke-width=\"15\" stroke-linecap=\"round\"><path d=\"M65 18V48\"/><path d=\"M65 82V112\"/><path d=\"M18 65H48\"/><path d=\"M82 65H112\"/><path d=\"M32 32L50 50\"/><path d=\"M80 80L98 98\"/><path d=\"M98 32L80 50\"/><path d=\"M50 80L32 98\"/></g><text x=\"135\" y=\"92\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"100\" fill=\"#f5f5f2\" textLength=\"530\" lengthAdjust=\"spacingAndGlyphs\">compensar</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 77.6,
+"a1": 84.4,
+"y0": 20.75,
+"y1": 22.05,
+"p": -0.04,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 130\"><path d=\"M15 10H115V72C115 98 92 114 65 124C38 114 15 98 15 72Z\" fill=\"#f5f5f2\"/><path d=\"M65 22L92 58H77L98 86H71V108H59V86H32L53 58H38Z\" fill=\"#4b1d1a\"/><text x=\"140\" y=\"40\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"38\" fill=\"#f5f5f2\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">UNIVERSIDAD</text><text x=\"138\" y=\"120\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"98\" fill=\"#f5f5f2\" textLength=\"527\" lengthAdjust=\"spacingAndGlyphs\">EL BOSQUE</text></svg>"
+}
+]
+}

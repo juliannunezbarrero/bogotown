@@ -1,0 +1,59 @@
+{
+"ancho": 31.6,
+"fondo": 20.1,
+"pisos": 4,
+"marco": {
+"origen": [
+-8210.4,
+2874.1
+],
+"derecha": [
+-0.99516,
+-0.09825
+],
+"fondo": [
+-0.09825,
+0.99516
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.05,
+"a1": 16.65,
+"y0": 1.1,
+"y1": 3.0,
+"p": -0.16,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 190\"><rect width=\"460\" height=\"190\" fill=\"#1b2f7e\"/><rect x=\"2\" y=\"2\" width=\"456\" height=\"186\" fill=\"none\" stroke=\"#15245f\" stroke-width=\"4\"/><g fill=\"#ffffff\"><path d=\"M36 16H58V44C58 54 50 60 36 64Z\"/><path d=\"M36 72C54 66 66 54 82 54C98 54 106 64 106 78V106H84V84C84 76 80 73 74 74C64 76 58 82 58 92V106H36Z\"/><path d=\"M84 16H106V56C100 48 93 46 84 46Z\"/><text x=\"112\" y=\"106\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"116\" stroke=\"#ffffff\" stroke-width=\"3\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">abitel</text><text x=\"114\" y=\"166\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"54\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">HOTELS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.9,
+"a1": 8.5,
+"y0": 14.16,
+"y1": 15.72,
+"p": -0.54,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 156\"><g fill=\"#1f4fa8\"><path d=\"M8 8H40V38C40 48 28 54 8 58Z\"/><path d=\"M8 66C32 61 48 50 68 50C88 50 100 60 100 74V104H68V82C68 75 64 72 57 73C46 75 40 81 40 90V104H8Z\"/><path d=\"M68 8H100V52C92 45 82 43 68 43Z\"/><text x=\"106\" y=\"104\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"124\" textLength=\"446\" lengthAdjust=\"spacingAndGlyphs\">abitel</text></g><text x=\"8\" y=\"144\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#34343f\" textLength=\"544\" lengthAdjust=\"spacingAndGlyphs\">Centro de Convenciones</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.65,
+"a1": 19.95,
+"y0": 1.9,
+"y1": 3.1,
+"p": 1.44,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 120\"><rect width=\"130\" height=\"120\" fill=\"#d9482b\"/><g fill=\"#2a1a18\"><path d=\"M10 42H17V51C17 54 14 56 10 57Z\"/><path d=\"M10 60C16 58 20 54 25 54C30 54 32 57 32 61V71H25V64C25 61 23 61 21 61C18 62 17 64 17 67V71H10Z\"/><path d=\"M25 42H32V54C30 52 28 51 25 51Z\"/><text x=\"34\" y=\"71\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"38\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">abitel</text></g></svg>"
+}
+]
+}

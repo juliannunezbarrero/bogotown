@@ -1,0 +1,49 @@
+{
+"ancho": 10.0,
+"fondo": 20.6,
+"pisos": 3,
+"marco": {
+"origen": [
+-2027.16,
+-3957.6
+],
+"derecha": [
+-0.37308,
+-0.9278
+],
+"fondo": [
+-0.9278,
+0.37308
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 3.8,
+"y0": 3.2,
+"y1": 4.6,
+"p": -0.15,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 140\"><rect width=\"370\" height=\"140\" fill=\"#e6d535\"/><text x=\"22\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"66\" fill=\"#2c8a5c\" textLength=\"322\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M22 82C62 62 102 66 142 80S222 98 262 82S322 68 346 74L346 85C312 80 292 86 262 95S182 107 142 93S62 78 22 95Z\" fill=\"#35a07c\"/><path d=\"M22 104C62 84 102 88 142 101S222 117 262 102S322 88 346 94L346 104C312 99 292 105 262 113S182 123 142 112S62 98 22 114Z\" fill=\"#2f93a0\"/><rect y=\"121\" width=\"370\" height=\"19\" fill=\"#eadb48\"/><text x=\"10\" y=\"135\" font-family=\"Arial\" font-weight=\"700\" font-size=\"14\" fill=\"#25405c\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">Grifos y Repuestos</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.9,
+"a1": 9.5,
+"y0": 3.2,
+"y1": 4.5,
+"p": -0.16,
+"reemplaza": [
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\"><rect width=\"360\" height=\"130\" fill=\"#c6c9cd\"/><rect x=\"215\" width=\"145\" height=\"130\" fill=\"#e6d535\"/><path d=\"M130 21A26 23 0 1 0 131 47L131 33L107 33L107 42L119 42A15 13 0 1 1 119 26Z\" fill=\"#26386e\"/><text x=\"42\" y=\"85\" font-family=\"Verdana, Arial\" font-size=\"22\" fill=\"#3a4350\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">Grifos Center</text><text x=\"35\" y=\"115\" font-family=\"Arial\" font-size=\"13\" fill=\"#5a6068\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">www.grifoscenter.com</text><text x=\"224\" y=\"62\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"31\" fill=\"#2c8a5c\" textLength=\"98\" lengthAdjust=\"spacingAndGlyphs\">GRIVAL</text><path d=\"M224 74C240 66 256 68 273 74S306 80 322 72L322 78C306 86 290 86 273 80S240 73 224 81Z\" fill=\"#35a07c\"/><rect x=\"329\" y=\"65\" width=\"22\" height=\"24\" fill=\"#2a5ba8\"/><path d=\"M329 42H351M329 49H351\" stroke=\"#8a8a4a\" stroke-width=\"2\"/><path d=\"M226 109H347\" stroke=\"#5a6040\" stroke-width=\"4\" stroke-dasharray=\"16 3 9 3\"/></svg>"
+}
+]
+}

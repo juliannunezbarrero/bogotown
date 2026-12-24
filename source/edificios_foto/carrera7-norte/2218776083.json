@@ -1,0 +1,79 @@
+{
+"ancho": 11.5,
+"fondo": 19.1,
+"pisos": 2,
+"marco": {
+"origen": [
+139.1,
+-6613.8
+],
+"derecha": [
+-0.29292,
+-0.95614
+],
+"fondo": [
+-0.95614,
+0.29292
+]
+},
+"logos": [
+{
+"y0": 2.76,
+"y1": 3.04,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\"><polygon points=\"8.5,0.5 19.5,0.5 27.5,8.5 27.5,19.5 19.5,27.5 8.5,27.5 0.5,19.5 0.5,8.5\" fill=\"#1c1a1b\"/><polygon points=\"9,1.8 19,1.8 26.2,9 26.2,19 19,26.2 9,26.2 1.8,19 1.8,9\" fill=\"none\" stroke=\"#c8322b\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"5\" width=\"12\" height=\"1.2\" fill=\"#d9d4d2\"/><text x=\"4.5\" y=\"17.6\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"10\" fill=\"#ffffff\" textLength=\"19\" lengthAdjust=\"spacingAndGlyphs\">G4S</text><rect x=\"6.5\" y=\"20\" width=\"15\" height=\"1.2\" fill=\"#c8322b\"/><rect x=\"9\" y=\"22.3\" width=\"10\" height=\"1\" fill=\"#d9d4d2\"/></svg>",
+"perfil": [
+[
+4.4811,
+0.3874
+],
+[
+4.7589,
+0.4126
+]
+]
+},
+{
+"cara": "frente",
+"a0": 5.38,
+"a1": 5.68,
+"y0": 2.82,
+"y1": 2.95,
+"p": 0.47,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 13\"><rect width=\"30\" height=\"13\" fill=\"#2b8069\"/><rect x=\"0.7\" y=\"0.7\" width=\"28.6\" height=\"11.6\" fill=\"none\" stroke=\"#e8f0ec\" stroke-width=\"0.5\"/><text x=\"2.5\" y=\"9.7\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#ffffff\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\">155-23</text></svg>"
+},
+{
+"y0": 2.82,
+"y1": 2.95,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 13\"><rect width=\"36\" height=\"13\" fill=\"#f4f1f0\"/><path d=\"M1 1 L4 1 L10 11.5 L1 11.5 Z\" fill=\"#d2343a\"/><path d=\"M1 7 L7 11.5 L1 11.5 Z\" fill=\"#a8232b\"/><rect x=\"11\" y=\"5\" width=\"22\" height=\"2\" fill=\"#c9474b\"/><rect x=\"11\" y=\"8.3\" width=\"16\" height=\"0.9\" fill=\"#8b8586\"/></svg>",
+"perfil": [
+[
+5.7014,
+0.5183
+],
+[
+6.0586,
+0.5308
+]
+]
+},
+{
+"cara": "frente",
+"a0": 4.56,
+"a1": 4.88,
+"y0": 2.08,
+"y1": 2.26,
+"p": 0.39,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 18\"><rect width=\"32\" height=\"18\" fill=\"#3f9b52\"/><text x=\"9\" y=\"10.8\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"11\" fill=\"#ffffff\" textLength=\"14\" lengthAdjust=\"spacingAndGlyphs\">29</text><text x=\"5\" y=\"16\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"4.2\" fill=\"#ffffff\" textLength=\"22\" lengthAdjust=\"spacingAndGlyphs\">Cruz Verde</text></svg>"
+}
+]
+}

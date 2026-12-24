@@ -1,0 +1,77 @@
+{
+"ancho": 21.0,
+"fondo": 33.6,
+"pisos": 7,
+"marco": {
+"origen": [
+-1447.39,
+-2497.46
+],
+"derecha": [
+0.30478,
+0.95242
+],
+"fondo": [
+0.95242,
+-0.30478
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 3.0,
+"y0": 3.2,
+"y1": 3.65,
+"p": 2.37,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 45\"><g fill=\"#2b2320\" transform=\"translate(1.5 1.5)\"><path d=\"M14 7H62Q74 7 70 16Q67 23 56 25L68 38H54L41 25L45 19H54Q58 19 59 16Q60 13 56 13H8Z\"/><path d=\"M34 16H46L30 32H2L8 27H24Z\"/></g><g fill=\"#e4e4e0\"><path d=\"M14 7H62Q74 7 70 16Q67 23 56 25L68 38H54L41 25L45 19H54Q58 19 59 16Q60 13 56 13H8Z\"/><path d=\"M34 16H46L30 32H2L8 27H24Z\"/></g><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"32\"><text x=\"75.5\" y=\"37.5\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#2b2320\">AUTOS</text><text x=\"74\" y=\"36\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#e4e4e0\">AUTOS</text></g><path d=\"M76 25H212\" stroke=\"#5a4a42\" stroke-width=\"1.5\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.0,
+"a1": 8.75,
+"y0": 2.1,
+"y1": 2.4,
+"p": 1.82,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 75 30\"><rect width=\"75\" height=\"30\" fill=\"#30363a\"/><g fill=\"#ffffff\"><path d=\"M8 9H23Q27 9 26 13Q25 16 21 17L25 22H20L15 17L17 14H20Q22 14 22 12H6Z\"/><path d=\"M13 13H17L11 19H3L5 17H9Z\"/><text x=\"27\" y=\"21.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" textLength=\"44\" lengthAdjust=\"spacingAndGlyphs\">AUTOS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.15,
+"a1": 3.6,
+"y0": 1.45,
+"y1": 1.9,
+"p": 2.27,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><rect width=\"45\" height=\"45\" fill=\"#262b2e\"/><g fill=\"#ffffff\"><path d=\"M22.5 3L28 12.5L22.5 22L17 12.5Z\"/><path d=\"M22.5 22L17 31.5H6L11.5 22Z\"/><path d=\"M22.5 22L28 31.5H39L33.5 22Z\"/><text x=\"3\" y=\"41\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"7.5\" textLength=\"39\" lengthAdjust=\"spacingAndGlyphs\">MITSUBISHI</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.22,
+"a1": 2.62,
+"y0": 1.57,
+"y1": 1.79,
+"p": 2.27,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 22\"><rect width=\"40\" height=\"22\" fill=\"#f0f0ec\"/><text x=\"5\" y=\"15.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1c1c1c\">Jeep</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.05,
+"a1": 14.15,
+"y0": 2.7,
+"y1": 3.05,
+"p": 2.27,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 35\"><text x=\"4\" y=\"29\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"33\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1d1a18\">122-56</text></svg>"
+}
+]
+}

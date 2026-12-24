@@ -1,0 +1,125 @@
+{
+ "predio": "Colegio Las Esclavas del Sagrado Corazón de Jesús",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Calle 175: fotos de calle de feb-2025.",
+ "dentro": [
+  -3054.4,
+  -8370.3
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -3096.6,
+     -8177.5
+    ],
+    [
+     -3032.6,
+     -8204.6
+    ],
+    [
+     -3010.4,
+     -8213.3
+    ],
+    [
+     -2953.1,
+     -8237.0
+    ],
+    [
+     -2918.0,
+     -8250.8
+    ]
+   ],
+   "nombre": "Calle 175",
+   "color": "#22252a",
+   "alto": 2.3,
+   "zocalo": "#a35a40",
+   "altoZocalo": 0.95,
+   "seto": {
+    "alto": 2.3,
+    "fondo": 0.7
+   },
+   "columnas": {
+    "cada": 3.4,
+    "ancho": 0.55,
+    "color": "#a35a40",
+    "material": "brick"
+   }
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -3096.6,
+     -8177.5
+    ],
+    [
+     -3189.3,
+     -8379.2
+    ]
+   ],
+   "nombre": "costado occidental",
+   "color": "#5f7f6c"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -3189.3,
+     -8379.2
+    ],
+    [
+     -3068.7,
+     -8471.8
+    ],
+    [
+     -3007.0,
+     -8518.0
+    ]
+   ],
+   "nombre": "costado norte",
+   "color": "#a9583f"
+  },
+  {
+   "tipo": "muro-ladrillo",
+   "puntos": [
+    [
+     -3007.0,
+     -8518.0
+    ],
+    [
+     -2999.6,
+     -8431.0
+    ],
+    [
+     -2987.5,
+     -8418.0
+    ],
+    [
+     -2918.0,
+     -8250.8
+    ]
+   ],
+   "nombre": "costado oriental",
+   "retiro": 1.6,
+   "color": "#a9583f"
+  }
+ ],
+ "porterias": [
+  {
+   "x": -3013.0,
+   "z": -8212.2,
+   "ancho": 7,
+   "color": "#1b1d1f",
+   "hojas": "batientes",
+   "caseta": "izquierda",
+   "colorCaseta": "#a35a40"
+  },
+  {
+   "x": -2950.4,
+   "z": -8238.1,
+   "ancho": 6,
+   "color": "#1b1d1f"
+  }
+ ]
+}

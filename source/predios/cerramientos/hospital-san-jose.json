@@ -1,0 +1,136 @@
+{
+ "predio": "Hospital de San José",
+ "fuente": "Fotos de calle de abr-2025 (Carreras 18 y 19) y límite 962128768 de OpenStreetMap (ODbL)",
+ "dentro": [
+  419.91521357163765,
+  8945.236113028302
+ ],
+ "tramos": [
+  {
+   "nombre": "Reja de la Plaza España, occidente",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#16191a",
+   "zocalo": "#d9d4c6",
+   "altoZocalo": 0.35,
+   "seto": {
+    "alto": 1.5,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     355.5,
+     8874.51
+    ],
+    [
+     417.98,
+     8879.82
+    ]
+   ]
+  },
+  {
+   "nombre": "Reja de la Plaza España, oriente",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#16191a",
+   "zocalo": "#d9d4c6",
+   "altoZocalo": 0.35,
+   "seto": {
+    "alto": 1.5,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     435.89,
+     8881.61
+    ],
+    [
+     500.98,
+     8887.98
+    ],
+    [
+     495.58,
+     8946.33
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 18",
+   "tipo": "muro-ladrillo",
+   "alto": 2.2,
+   "color": "#6a4238",
+   "columnas": {
+    "cada": 9,
+    "color": "#d9b878",
+    "ancho": 0.7,
+    "material": "cement"
+   },
+   "puntos": [
+    [
+     495.58,
+     8946.33
+    ],
+    [
+     494.35,
+     8966.71
+    ],
+    [
+     489.36,
+     9016.86
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 19, norte",
+   "tipo": "muro-ladrillo",
+   "alto": 2.9,
+   "color": "#7a4c40",
+   "grafiti": true,
+   "puntos": [
+    [
+     355.5,
+     8874.51
+    ],
+    [
+     349.84,
+     8931.43
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 19, sur",
+   "tipo": "muro-ladrillo",
+   "alto": 2.8,
+   "color": "#6a4238",
+   "grafiti": true,
+   "puntos": [
+    [
+     346.59,
+     8944.87
+    ],
+    [
+     341.2,
+     8999.01
+    ]
+   ]
+  },
+  {
+   "nombre": "Carrera 19, patio",
+   "tipo": "muro-ladrillo",
+   "alto": 2.8,
+   "color": "#6a4238",
+   "grafiti": true,
+   "concertina": true,
+   "puntos": [
+    [
+     335.3,
+     9026.05
+    ],
+    [
+     334.4,
+     9033.1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de proyección del vidrio</title>
+<pre id="resultado">Midiendo la GPU…</pre>
+<script type="module">
+// Servir source/ y dist/ en local. La pared del fondo codifica su posición
+// horizontal en rojo. La ley de reflexión predice el valor de cada píxel.
+import * as T from '../dist/three.module.min.js'
+import {entorno} from '../dist/entorno.js'
+import {camaraEspejo} from '../dist/camaraEspejo.js'
+import {vidrioGLSL,conectar} from '../dist/optica.js'
+const salida=document.getElementById('resultado')
+const renderer=new T.WebGLRenderer()
+renderer.setSize(640,320)
+const w=161,h=81,cam=new T.PerspectiveCamera(50,w/h,.085,17000)
+cam.position.set(0,2,0)
+cam.updateMatrixWorld()
+const eje=new T.Vector3(0,0,1)
+const escena=new T.Scene(),copia=new T.Scene()
+const mats=Object.fromEntries(['oak','ash','brick','road','paving'].map(n=>[n,new T.MeshBasicMaterial()]))
+const cubo=new T.WebGLCubeRenderTarget(128,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
+const seis=new T.CubeCamera(.16,17000,cubo)
+seis.position.copy(cam.position)
+const plano=new T.WebGLRenderTarget(480,240),pantalla=new T.WebGLRenderTarget(w,h)
+const pintar=camaraEspejo(T,cam,renderer,copia)
+const sonda={value:cubo.texture,plano:{value:new T.Vector4()},vista:{value:new T.Matrix4()},
+ imagen:{value:plano.texture},peso:{value:1},suelo:{value:0}}
+sonda.escala={value:new T.Vector2(1,1)}
+sonda.otro={plano:{value:new T.Vector4()},vista:{value:new T.Matrix4()},
+ imagen:sonda.imagen,peso:{value:0},escala:{value:new T.Vector2(1,1)}}
+const u={distancia:{value:1}}
+conectar({uniforms:u},sonda)
+const material=new T.ShaderMaterial({
+ uniforms:u,vertexShader:`varying vec2 angulo;
+ void main(){
+   gl_Position=vec4(position.xy,0.,1.);
+   angulo=position.xy/vec2(projectionMatrix[0][0],projectionMatrix[1][1]);
+ }`,
+ fragmentShader:vidrioGLSL+`
+ varying vec2 angulo;
+ uniform float distancia;
+ void main(){
+  vec3 r=vec3(angulo,-1.);
+  vec3 p=cameraPosition+distancia*r,n=vec3(0.,0.,1.);
+  gl_FragColor=vec4(reflejarCalle(p,n,reflect(normalize(r),n)),1.);
+ }`
+})
+const visor=new T.Scene()
+const rectangulo=new T.Mesh(new T.PlaneGeometry(2,2),material)
+rectangulo.frustumCulled=false
+visor.add(rectangulo)
+const leer=new Uint8Array(w*h*4)
+const estado={}
+let fallos=0
+for(const K of [6,14,26]){
+ // Una pared vertical ancha, normal hacia -Z y sin luz solar directa.
+ const pared=new T.PlaneGeometry(96,60).rotateY(Math.PI).translate(0,2,K)
+ const r=[]
+ for(let i=0;i<4;i++)r.push((.5+pared.attributes.position.getX(i)/96)/.47,1,0)
+ pared.setAttribute('color',new T.Float32BufferAttribute(r,3))
+ const fondo=new T.Mesh(pared,new T.MeshBasicMaterial())
+ const unidad=new T.Group()
+ unidad.add(fondo)
+ // Una vitrina adelantada 18 cm respecto al espejo de prueba.
+ const hoja=new T.Mesh(new T.PlaneGeometry(28,11).translate(0,2,-4.82),new T.MeshBasicMaterial())
+ hoja.material.userData.espejo=true
+ hoja.geometry.setAttribute('color',new T.Float32BufferAttribute(new Array(12).fill(.01),3))
+ unidad.add(hoja)
+ escena.add(unidad)
+ escena.updateMatrixWorld()
+ const barrio=entorno(T,escena,copia,cam,mats,{agregar(){},quitar(){}},true,false)
+ barrio(0)
+ seis.update(renderer,copia)
+ for(const [modo,L,desfase] of [['frontal',5,0],['adelantado',5,.18],['retranqueo',3,-1.3],['cubo',9,0],['lejano',5,0],['lateral',5,0]]){
+  sonda.peso.value=Number(modo!=='cubo')
+  const lateral=modo==='lateral'
+  const activo=lateral?sonda.otro:sonda
+  sonda.otro.peso.value=Number(lateral)
+  // Un frente perpendicular en la ranura principal no debe contaminar el lateral.
+  sonda.plano.value.set(1,0,0,0)
+  activo.plano.value.set(0,0,1,L)
+  const k=lateral?.551:modo==='lejano'?.407:1
+  const ancho=Math.ceil(480*k),alto=Math.ceil(240*k)
+  plano.viewport.set(0,0,ancho,alto)
+  activo.escala.value.set(ancho/480,alto/240)
+  u.distancia.value=L-desfase
+  barrio.excluirVidrio(eje,L)
+  pintar(eje,L,plano,activo.vista.value,true,480*k/ancho,240*k/alto)
+  barrio.excluirVidrio(null)
+  renderer.setRenderTarget(pantalla)
+  renderer.render(visor,cam)
+  renderer.readRenderTargetPixels(pantalla,0,0,w,h,leer)
+  const s=estado[modo]??={muestras:0,errorMaximo:0}
+  for(let i=8;i<w-8;i+=3){
+   const tangente=((i+.5)*2/w-1)/cam.projectionMatrix.elements[0]
+   const x=tangente*(2*(L-desfase)+K)
+   const real=leer[4*(i+w*40)]
+   const error=Math.abs(real-Math.round(255*(.5+x/96)))
+   s.muestras++;s.errorMaximo=Math.max(s.errorMaximo,error)
+   if(error>(modo==='cubo'?4:2))fallos++
+  }
+ }
+ barrio.dispose()
+ escena.remove(unidad)
+ for(const o of unidad.children){o.geometry.dispose();o.material.dispose()}
+}
+// Los dos frentes adelantados también cubren la pantalla con peso 1.
+// Distinguir las tres cámaras por color aunque el rayo sea perpendicular.
+function frente(L,rgba){
+ const imagen=new T.DataTexture(new Uint8Array(rgba),1,1)
+ imagen.needsUpdate=true
+ const vista=new T.Matrix4()
+ pintar(eje,L,plano,vista,true)
+ return {plano:{value:new T.Vector4(0,0,1,L)},vista:{value:vista},
+  imagen:{value:imagen},peso:{value:1},escala:{value:new T.Vector2(1,1)}}
+}
+function combinar(primero,otro,apoyo){
+ conectar({uniforms:u},{value:cubo.texture,suelo:sonda.suelo,...primero,otro,apoyo})
+ material.uniformsNeedUpdate=true
+ renderer.setRenderTarget(pantalla)
+ renderer.render(visor,cam)
+ renderer.readRenderTargetPixels(pantalla,0,0,w,h,leer)
+}
+const verde=[34,198,76,255]
+u.distancia.value=5
+const adelantado=frente(3.75,[235,49,48,135]),vecino=frente(4.25,[38,45,221,165]),exacto=frente(5,verde)
+for(const peso of [1,.65]){
+ exacto.peso.value=peso
+ // Si el espejo está desvaneciéndose, debe mezclarse con el cubo en
+ // la misma proporción en todas las ranuras.
+ combinar(exacto)
+ const referencia=leer.slice()
+ for(const [nombre,a,b,c] of [
+  ['tercero',adelantado,vecino,exacto],
+  ['primero',exacto,vecino,adelantado],
+  ['segundo',adelantado,exacto,vecino]
+ ]){
+  combinar(a,b,c)
+  const s=estado['prioridad_'+nombre+'_'+peso]={muestras:0,errorMaximo:0}
+  for(let i=8;i<w-8;i+=3){
+   const j=4*(i+w*40)
+   let error=0
+   for(let k=0;k<3;k++)error=Math.max(error,Math.abs(leer[j+k]-(peso===1?verde[k]:referencia[j+k])))
+   s.muestras++;s.errorMaximo=Math.max(s.errorMaximo,error)
+   if(error>1)fallos++
+  }
+ }
+}
+for(const f of [adelantado,vecino,exacto])f.imagen.value.dispose()
+salida.textContent=(fallos?'Error en '+fallos+' muestras':'Prueba correcta')+'\n'+JSON.stringify(estado,null,2)
+for(const recurso of [material,cubo,plano,pantalla,renderer])recurso.dispose()
+if(fallos)throw Error(salida.textContent)
+</script></html>

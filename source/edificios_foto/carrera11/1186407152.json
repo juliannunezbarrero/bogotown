@@ -1,0 +1,55 @@
+{
+"ancho": 16.1,
+"fondo": 12.5,
+"pisos": 5,
+"marco": {
+"origen": [
+624.3,
+-631.62
+],
+"derecha": [
+0.00629,
+-0.99998
+],
+"fondo": [
+-0.99998,
+-0.00629
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.45,
+"a1": 11.8,
+"y0": 2.75,
+"y1": 3.19,
+"p": -0.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 335 44\"><rect width=\"335\" height=\"44\" fill=\"#e2dfe0\"/><text x=\"167.5\" y=\"32\" text-anchor=\"middle\" font-family=\"Brush Script MT, Georgia, serif\" font-style=\"italic\" font-size=\"38\" fill=\"#84737a\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">Monicana</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.44,
+"a1": 15.86,
+"y0": 2.64,
+"y1": 3.22,
+"p": -0.14,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 342 58\"><rect width=\"342\" height=\"58\" fill=\"#b98247\"/><path d=\"M0 14H342M0 29H342M0 44H342\" stroke=\"#a9743c\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"22\" y=\"47\" font-family=\"Arial, sans-serif\" font-size=\"51\" fill=\"#8a5a2a\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">OPTIKOS</text><text x=\"20\" y=\"45.5\" font-family=\"Arial, sans-serif\" font-size=\"51\" fill=\"#f7f1e4\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">OPTIKOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.6,
+"a1": 5.7,
+"y0": 2.5,
+"y1": 3.15,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 65\"><rect width=\"210\" height=\"65\" fill=\"#2f66b0\"/><path d=\"M0 0H210V8Q105 16 0 8Z\" fill=\"#3f78c2\"/><path d=\"M0 58H210V65H0Z\" fill=\"#24528f\"/><path d=\"M48 42Q80 18 122 25Q88 27 64 46Z\" fill=\"#dfe9f5\"/><path d=\"M72 48Q108 32 160 37Q112 39 84 51Z\" fill=\"#a9c5e6\"/></svg>"
+}
+]
+}

@@ -1,0 +1,51 @@
+{
+"ancho": 16.5,
+"fondo": 23.3,
+"pisos": 1,
+"marco": {
+"origen": [
+-2105.28,
+-4567.04
+],
+"derecha": [
+0.30713,
+0.95167
+],
+"fondo": [
+0.95167,
+-0.30713
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.9,
+"a1": 3.8,
+"y0": 7.6,
+"y1": 9.5,
+"p": -0.08,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 190\"><polygon points=\"56,2 134,2 188,56 188,134 134,188 56,188 2,134 2,56\" fill=\"#f4f4f2\" stroke=\"#c4c4c4\" stroke-width=\"2\"/><polygon points=\"61,14 129,14 176,61 176,129 129,176 61,176 14,129 14,61\" fill=\"#7d2529\"/><g fill=\"none\" stroke=\"#f6f6f4\" stroke-width=\"13\" stroke-linejoin=\"miter\" stroke-miterlimit=\"3\"><polyline points=\"39,132 39,68 64,116 89,42 89,148\"/><polyline points=\"150,80 150,68 130,48 110,48 110,142 130,142 150,122 150,99 128,99\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.05,
+"a1": 9.3,
+"y0": 6.9,
+"y1": 7.2,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 925 30\"><rect width=\"925\" height=\"30\" fill=\"#33353a\"/><rect width=\"925\" height=\"18\" fill=\"#a32a2d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.3,
+"a1": 16.4,
+"y0": 6.9,
+"y1": 8.5,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 160\"><rect width=\"710\" height=\"160\" fill=\"#2f3238\"/><g fill=\"#eef0f1\"><rect x=\"120\" y=\"40\" width=\"590\" height=\"20\"/><rect x=\"90\" y=\"72\" width=\"620\" height=\"20\"/><rect x=\"60\" y=\"104\" width=\"650\" height=\"20\"/><rect x=\"30\" y=\"136\" width=\"680\" height=\"16\"/></g><path d=\"M0 0H710V12H260C130 12 110 139 0 139Z\" fill=\"#a9a9a7\"/><path d=\"M0 151C120 151 140 27 262 27H710\" fill=\"none\" stroke=\"#2f3238\" stroke-width=\"12\"/><path d=\"M0 139C110 139 130 14 260 14H710\" fill=\"none\" stroke=\"#a32a2d\" stroke-width=\"17\"/><g font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"72\"><text x=\"253\" y=\"113\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#5c6065\">Los Coches</text><text x=\"249\" y=\"109\" textLength=\"420\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d3d6d8\" stroke=\"#8b8f93\" stroke-width=\"1.5\">Los Coches</text></g></svg>"
+}
+]
+}

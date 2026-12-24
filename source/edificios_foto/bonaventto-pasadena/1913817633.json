@@ -1,0 +1,121 @@
+{
+"ancho": 8.1,
+"fondo": 27.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-1572.15,
+-1261.67
+],
+"derecha": [
+0.29757,
+0.9547
+],
+"fondo": [
+0.9547,
+-0.29757
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 20.15,
+"a1": 26.0,
+"y0": 2.76,
+"y1": 3.56,
+"p": 0.81,
+"reemplaza": [
+13,
+14
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 585 80'><rect width='585' height='80' fill='#1d55a8'/><path d='M334 0H585V80H334Q308 40 334 0Z' fill='#7cc08a'/><path d='M342 0H585V80H342Q316 40 342 0Z' fill='#e9f2ee'/><circle cx='47' cy='40' r='33' fill='#f4f8f8'/><path d='M38 37V25Q38 15 48 15H56V29Q56 37 48 37Z' fill='#1d55a8'/><path d='M56 43V55Q56 65 46 65H38V51Q38 43 46 43Z' fill='#4fb36a'/><path d='M36 49H30Q21 49 21 40V31H28Q36 31 36 39Z' fill='#4fb36a'/><path d='M58 31H64Q73 31 73 40V49H66Q58 49 58 41Z' fill='#1d55a8'/><g font-family='Verdana' font-weight='bold' fill='#fff'><text x='102' y='39' font-size='29' textLength='202' lengthAdjust='spacingAndGlyphs'>DROGUERÍA</text><text x='138' y='69' font-size='24' textLength='130' lengthAdjust='spacingAndGlyphs'>MANNÁZ</text></g><circle cx='360' cy='22' r='11' fill='#3aa655'/><circle cx='360' cy='22' r='7' fill='none' stroke='#fff' stroke-width='1.6'/><path d='M357 18Q357 25 364 26' fill='none' stroke='#fff' stroke-width='2.4'/><circle cx='360' cy='56' r='11' fill='#1d55a8'/><path d='M355 51Q355 61 365 61' fill='none' stroke='#fff' stroke-width='3.5' stroke-linecap='round'/><g font-family='Arial' font-weight='bold' font-size='24' fill='#1d55a8'><text x='380' y='31' textLength='180' lengthAdjust='spacingAndGlyphs'>318 353 2297</text><text x='380' y='65' textLength='180' lengthAdjust='spacingAndGlyphs'>601 537 1758</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.97,
+"a1": 4.73,
+"y0": 5.74,
+"y1": 6.4,
+"p": 0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 66'><rect width='176' height='66' fill='#1d2c1b'/><text x='10' y='11' font-family='Brush Script MT' font-style='italic' font-size='12' fill='#d9d6a0' textLength='38' lengthAdjust='spacingAndGlyphs'>Bienvenidos</text><ellipse cx='24' cy='30' rx='18' ry='16' fill='#16200f' stroke='#e8eadf' stroke-width='1.5'/><path d='M13 22L20 24Q24 20 28 24L36 21L31 29L29 40Q24 45 20 40L17 29Z' fill='#f2f2ea'/><path d='M20 25L23 27L21 33L18 29Z' fill='#222'/><ellipse cx='24.5' cy='39' rx='4' ry='2.5' fill='#c9a9a0'/><text x='7' y='53' font-family='Arial' font-weight='bold' font-size='5' fill='#e8eadf' textLength='35' lengthAdjust='spacingAndGlyphs'>Provisión de Carnes</text><text x='43' y='24' font-family='Arial' font-weight='bold' font-size='14' fill='#62c043' textLength='98' lengthAdjust='spacingAndGlyphs'>FRUVER FRESH MARKET</text><g font-family='Arial Black' font-weight='bold' font-size='8.5' fill='#f0cf3c' text-anchor='middle'><text x='91' y='36' textLength='56' lengthAdjust='spacingAndGlyphs'>CARNE - POLLO</text><text x='91' y='46' textLength='68' lengthAdjust='spacingAndGlyphs'>FRUTAS - VERDURAS</text><text x='91' y='56' textLength='68' lengthAdjust='spacingAndGlyphs'>VIVERES - LICORES</text></g><ellipse cx='154' cy='29' rx='18' ry='17' fill='#dce6a0'/><path d='M136 30Q146 20 155 27T172 28Q171 45 154 46Q138 45 136 30Z' fill='#8fbf3a'/><path d='M143 44Q148 31 160 27M154 46Q156 34 164 28' fill='none' stroke='#d8e27a' stroke-width='2'/><text x='138' y='54' font-family='Arial' font-weight='bold' font-size='5' fill='#e2d86a' textLength='33' lengthAdjust='spacingAndGlyphs'>FRUVER FRESH MARKET</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 7.9,
+"y0": 0.2,
+"y1": 2.3,
+"p": 0.05,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 530 210'><rect width='530' height='210' fill='#6fa9d4'/><path d='M180 45Q215 22 250 38T330 30T420 18V70H180Z' fill='#d5e5ec'/><path d='M0 82Q60 55 120 75T240 68T340 55T420 62V210H0Z' fill='#2f6444'/><path d='M0 105Q80 65 180 108T330 95T420 78V210H0Z' fill='#4b8f3d'/><path d='M0 150Q110 100 230 145T420 120V210H0Z' fill='#66a544'/><path d='M270 210Q285 165 335 150T400 137Q345 158 325 210Z' fill='#91968f'/><path d='M132 112L134 85H140L143 112Z' fill='#4a3320'/><path d='M116 88Q112 70 128 67Q138 54 148 67Q163 72 157 88Q138 98 116 88Z' fill='#234d2a'/><path d='M168 84L186 64L236 72L250 92V120L202 124L168 112Z' fill='#b3282d'/><path d='M164 86L186 61L238 70L252 93L204 89L187 67Z' fill='#4b4f5c'/><path d='M178 95H190V115L178 111ZM212 98H222V108H212ZM232 98H241V107H232Z' fill='#b3282d' stroke='#fff' stroke-width='2'/><path d='M5 145L70 130M5 154L70 139M12 138V160M35 133V155M58 128V150M190 185L265 155M190 195L265 165M200 176V200M225 166V190M250 156V180' stroke='#5b3d22' stroke-width='3'/><path d='M345 157Q365 148 385 157L394 154L392 165L383 170H350Z' fill='#fff'/><path d='M352 156L363 153L366 163L355 166ZM373 155L382 156L380 166L372 163Z' fill='#151515'/><rect x='420' width='110' height='122' fill='#17130f'/><rect x='420' y='122' width='110' height='88' fill='#8e2f2c'/><path d='M452 25Q460 42 474 35Q490 27 496 43Q512 52 506 75L515 108H500L490 82L474 88L482 110H466L455 82L438 72L456 62L447 45Z' fill='#c88a2c'/><path d='M462 48L482 56L470 66M488 50L494 74' fill='none' stroke='#17130f' stroke-width='4'/><path d='M436 148L450 144L500 147L512 158L509 182H502L498 168L466 170L463 184H455L452 166L438 160Z' fill='#eee3d8'/><g font-family='Impact' fill='#e09a28' stroke='#2b1c10' stroke-width='1'><text x='12' y='34' font-size='31' textLength='160' lengthAdjust='spacingAndGlyphs'>FRUVER FRESH MARKET</text></g><g font-family='Arial Narrow' font-weight='bold' fill='#30251b'><text x='12' y='61' font-size='22' textLength='198' lengthAdjust='spacingAndGlyphs'>FRUTAS, VERDURAS &amp; CARNES FINAS</text><text x='198' y='25' font-size='20' textLength='78'>3923811</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.52,
+"a1": 3.23,
+"y0": 3.13,
+"y1": 3.7,
+"p": -0.95,
+"reemplaza": [
+6,
+7
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 171 57'><rect width='171' height='57' fill='#9c1f5c'/><path d='M104 0H171V57H98Q112 28 104 0Z' fill='#b52a72'/><path d='M145 57Q172 42 160 0H171V57Z' fill='#7b1d63'/><path d='M150 48Q169 32 157 7Q147 26 150 48Z' fill='#e0559a'/><path d='M151 47Q163 31 157 13' fill='none' stroke='#f3b23c' stroke-width='2'/><g font-family='Arial' font-weight='bold'><text x='6' y='18' font-size='12' fill='#f3d14a' textLength='88' lengthAdjust='spacingAndGlyphs'>FRUVER FRESH MARKET</text><text x='6' y='34' font-size='13' fill='#fff' textLength='92' lengthAdjust='spacingAndGlyphs'>PROVISIÓN DE CARNES</text><rect x='6' y='40' width='88' height='2' fill='#e0559a'/><text x='108' y='21' font-size='7' fill='#fff' textLength='34' lengthAdjust='spacingAndGlyphs'>MANZANA</text><text x='106' y='36' font-size='13' fill='#fff' textLength='44' lengthAdjust='spacingAndGlyphs'>POSTOBÓN</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.57,
+"a1": 1.13,
+"y0": 0.3,
+"y1": 0.85,
+"p": 1.88,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 55'><rect width='56' height='55' fill='#f5f2ef'/><path d='M0 43Q25 49 56 36V55H0Z' fill='#c8202c'/><path d='M8 10Q27 0 47 8Q56 20 48 34Q28 44 9 35Q0 22 8 10Z' fill='#c8202c'/><path d='M10 12Q28 3 45 10Q52 20 46 32Q28 40 11 33Q4 22 10 12Z' fill='none' stroke='#fff' stroke-width='1'/><g font-family='Brush Script MT' font-style='italic' font-weight='bold' fill='#fff'><text x='13' y='21' font-size='17' textLength='29' lengthAdjust='spacingAndGlyphs'>Crem</text><text x='10' y='33' font-size='16' textLength='36' lengthAdjust='spacingAndGlyphs'>Helado</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.72,
+"a1": 2.38,
+"y0": 0.3,
+"y1": 0.85,
+"p": 0.48,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 55'><rect width='66' height='55' fill='#f5f2ef'/><path d='M0 42Q30 49 66 36V55H0Z' fill='#c8202c'/><path d='M5 39Q2 19 14 7Q22 14 17 30L11 43Z' fill='#4a241b'/><path d='M8 32L17 25M8 24L18 18M11 17L18 12' stroke='#83513a' stroke-width='1.5'/><path d='M7 38L16 33L11 49Z' fill='#d79b55'/><path d='M27 9Q43 1 59 8Q67 20 60 32Q43 41 28 33Q19 21 27 9Z' fill='#c8202c'/><path d='M29 11Q43 4 57 10Q63 20 58 30Q43 38 30 31Q23 21 29 11Z' fill='none' stroke='#fff' stroke-width='1'/><g font-family='Brush Script MT' font-style='italic' font-weight='bold' fill='#fff'><text x='31' y='20' font-size='16' textLength='24' lengthAdjust='spacingAndGlyphs'>Crem</text><text x='28' y='31' font-size='15' textLength='31' lengthAdjust='spacingAndGlyphs'>Helado</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 26.15,
+"a1": 26.75,
+"y0": 0.15,
+"y1": 2.0,
+"p": 1.03,
+"reemplaza": [
+10
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 185'><rect width='60' height='185' fill='#c4161c'/><path d='M0 0H7V185H0Z' fill='#8f1015'/><path d='M25 27H36V44Q37 57 43 69Q47 82 43 97Q40 109 43 121Q46 140 41 157Q31 162 20 157Q15 140 18 121Q21 109 18 97Q14 82 18 69Q24 57 25 44Z' fill='#35120e'/><path d='M24 21H37V29H24Z' fill='#e9e3dc'/><path d='M23 62Q18 77 22 94M22 122Q19 139 23 153' fill='none' stroke='#a65b43' stroke-width='2'/><path d='M30 122V155M37 122V154' stroke='#64291e' stroke-width='1.5'/><path d='M8 85H54V108H8Z' fill='#c4161c'/><text x='9' y='103' font-family='Brush Script MT' font-style='italic' font-weight='bold' font-size='20' fill='#fff' textLength='44' lengthAdjust='spacingAndGlyphs'>Coca-Cola</text><path d='M15 107Q27 102 36 106T51 104' fill='none' stroke='#fff' stroke-width='1.5'/></svg>"
+},
+{
+"cara": "izq",
+"a0": 21.75,
+"a1": 22.85,
+"y0": 0.2,
+"y1": 0.9,
+"p": 1.03,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 70'><rect width='110' height='70' fill='#f4efe8'/><text x='32' y='23' font-family='Brush Script MT' font-style='italic' font-weight='bold' font-size='26' fill='#c4263a' textLength='46' lengthAdjust='spacingAndGlyphs'>Popsy</text><path d='M0 60Q55 50 110 60V70H0Z' fill='#e3c9ae'/><g stroke='#fff' stroke-width='1'><path d='M7 40H36L32 62H11Z' fill='#c4263a'/><path d='M74 40H103L99 62H78Z' fill='#c4263a'/><path d='M36 43H74L69 66H41Z' fill='#2866b0'/></g><path d='M8 40Q9 31 17 34Q23 27 28 34Q36 33 35 40Z' fill='#6b3a28'/><path d='M75 40Q76 31 84 34Q90 27 95 34Q103 33 102 40Z' fill='#e88b9b'/><path d='M37 43Q39 32 48 36Q55 28 62 36Q72 33 73 43Z' fill='#f3dfad'/><g font-family='Brush Script MT' font-style='italic' fill='#fff' text-anchor='middle'><text x='21.5' y='54' font-size='11'>Popsy</text><text x='55' y='58' font-size='14'>Popsy</text><text x='88.5' y='54' font-size='11'>Popsy</text></g></svg>"
+}
+]
+}

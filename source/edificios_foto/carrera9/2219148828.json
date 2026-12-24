@@ -1,0 +1,50 @@
+{
+"ancho": 28.0,
+"fondo": 24.0,
+"pisos": 7,
+"marco": {
+"origen": [
+494.48,
+-3909.19
+],
+"derecha": [
+0.43205,
+0.90185
+],
+"fondo": [
+0.90185,
+-0.43205
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 12.6,
+"a1": 15.4,
+"y0": 4.24,
+"y1": 5.08,
+"p": 0.23,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 84\"><g fill=\"#1c1818\" stroke=\"#1c1818\" font-family=\"'Brush Script MT','Brush Script Std',cursive\" font-style=\"italic\"><text x=\"6\" y=\"40\" font-size=\"44\" stroke-width=\"0.9\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"122\" y=\"40\" font-size=\"44\" stroke-width=\"0.9\" textLength=\"116\" lengthAdjust=\"spacingAndGlyphs\">Uranova</text><path d=\"M250 8 Q262 4 275 7 M264 7 Q262 24 257 39 M247 39 Q257 36 268 39\" fill=\"none\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><text x=\"58\" y=\"74\" font-size=\"28\" stroke-width=\"0.6\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">Avenida</text><text x=\"146\" y=\"74\" font-size=\"28\" stroke-width=\"0.6\">9</text><text x=\"166\" y=\"74\" font-size=\"28\" stroke-width=\"0.6\" textLength=\"24\" lengthAdjust=\"spacingAndGlyphs\">No</text><text x=\"198\" y=\"74\" font-size=\"28\" stroke-width=\"0.6\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">127B-07</text></g></svg>"
+},
+{
+"y0": 0,
+"y1": 1.5,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 150\"><rect x=\"0\" y=\"0\" width=\"7\" height=\"150\" fill=\"#e9ebec\"/><rect x=\"153\" y=\"0\" width=\"7\" height=\"150\" fill=\"#e9ebec\"/><rect x=\"0\" y=\"0\" width=\"160\" height=\"58\" fill=\"#f1f2f2\"/><rect x=\"7\" y=\"7\" width=\"146\" height=\"44\" fill=\"#d9dcdd\" stroke=\"#b4b8ba\" stroke-width=\"1\"/><circle cx=\"34\" cy=\"29\" r=\"16\" fill=\"#f4f1ec\" stroke=\"#a8674c\" stroke-width=\"4\"/><text x=\"34\" y=\"37\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"23\" text-anchor=\"middle\" fill=\"#2b2b2d\">P</text><path d=\"M23 18 L45 40\" stroke=\"#a8674c\" stroke-width=\"3.5\"/><text x=\"58\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#3a3d42\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>",
+"perfil": [
+[
+4.8064,
+2.0
+],
+[
+6.3936,
+2.0
+]
+]
+}
+]
+}

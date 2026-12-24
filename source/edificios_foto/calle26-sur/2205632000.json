@@ -1,0 +1,34 @@
+{
+"ancho": 10.9,
+"fondo": 26.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-7650.16,
+2939.45
+],
+"derecha": [
+-0.95713,
+-0.28966
+],
+"fondo": [
+-0.28966,
+0.95713
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 7.55,
+"a1": 11.35,
+"y0": 3.32,
+"y1": 4.7,
+"p": 7.75,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 138\"><rect width=\"380\" height=\"138\" fill=\"#e4e5e1\"/><path d=\"M0 0H12L0 20ZM92 0H108L98 22H82ZM330 0H346L356 22H340ZM362 0H380V26Z\" fill=\"#2a2430\"/><text x=\"14\" y=\"21\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"27\" fill=\"#181818\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">¡YA!</text><rect x=\"8\" y=\"25\" width=\"364\" height=\"93\" rx=\"3\" fill=\"#c93345\"/><path d=\"M112 48H228\" stroke=\"#f3c3c8\" stroke-width=\"4\" stroke-dasharray=\"15 3 7 3 22 3\"/><text x=\"50\" y=\"86\" font-family=\"Arial\" font-weight=\"bold\" font-style=\"italic\" font-size=\"14\" fill=\"#ffffff\" textLength=\"108\" lengthAdjust=\"spacingAndGlyphs\">Sofi es el que te presta</text><text x=\"162\" y=\"86\" font-family=\"Arial\" font-size=\"12\" fill=\"#ffffff\" textLength=\"138\" lengthAdjust=\"spacingAndGlyphs\">para que compres el que te gusta</text><path d=\"M306 118C306 91 314 82 328 80H344C358 82 366 92 366 118Z\" fill=\"#5a3038\"/><path d=\"M329 80L336 96L343 80Z\" fill=\"#e8e2dc\"/><rect x=\"331\" y=\"70\" width=\"10\" height=\"13\" fill=\"#b87f63\"/><ellipse cx=\"336\" cy=\"60\" rx=\"11\" ry=\"14\" fill=\"#c98f72\"/><path d=\"M324 58C322 42 330 39 338 40C348 41 350 48 348 58L344 50H329Z\" fill=\"#2b1c1a\"/><path d=\"M327 65C329 77 343 77 345 65L340 68H332Z\" fill=\"#3a2521\"/><path d=\"M12 128H42M50 128H68M76 128H98\" stroke=\"#77797a\" stroke-width=\"5\"/></svg>"
+}
+]
+}

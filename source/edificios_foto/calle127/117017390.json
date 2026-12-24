@@ -1,0 +1,102 @@
+{
+"ancho": 25.9,
+"fondo": 16.5,
+"pisos": 3,
+"marco": {
+"origen": [
+-3678.0,
+-2269.1
+],
+"derecha": [
+-0.8883,
+0.45926
+],
+"fondo": [
+0.45926,
+0.8883
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.6,
+"a1": 4.8,
+"y0": 4.1,
+"y1": 5.85,
+"p": -0.07,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 175\"><g fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"><path d=\"M12 88Q70 72 134 84L142 150L10 150Z\"/><path d=\"M134 48Q142 28 158 40Q176 14 208 10Q212 60 180 88Q198 108 202 146Q172 142 158 116L142 128Q150 90 134 48Z\"/></g><rect x=\"6\" y=\"146\" width=\"148\" height=\"24\" rx=\"5\" fill=\"#d8232f\"/><path d=\"M168 84Q160 34 208 10Q212 62 168 84Z\" fill=\"#f07d1a\"/><path d=\"M172 78Q174 42 204 18Q202 58 172 78Z\" fill=\"#f9b21c\"/><path d=\"M166 92Q196 104 202 146Q166 138 166 92Z\" fill=\"#7ab82c\"/><path d=\"M162 98Q158 128 178 144Q160 142 150 126Q156 114 162 98Z\" fill=\"#2f9a3e\"/><path d=\"M136 52Q142 34 156 44Q168 62 162 90Q158 112 142 126Q152 90 136 52Z\" fill=\"#d8232f\"/><path d=\"M137 50L126 58Q134 64 142 60Z\" fill=\"#f9b21c\"/><circle cx=\"148\" cy=\"52\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"148\" cy=\"52\" r=\"2\" fill=\"#222222\"/><text x=\"10\" y=\"140\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"84\" fill=\"#d8232f\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">ara</text><text x=\"12\" y=\"162\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"13\" fill=\"#ffffff\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">alegría al mejor precio</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.3,
+"a1": 25.1,
+"y0": 4.3,
+"y1": 6.65,
+"p": -0.06,
+"reemplaza": [
+4,
+5,
+6,
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 235\"><rect width=\"480\" height=\"235\" fill=\"#232426\"/><rect x=\"3\" y=\"3\" width=\"474\" height=\"229\" fill=\"none\" stroke=\"#0e0f10\" stroke-width=\"6\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"46\" fill=\"#e2e2e0\" text-anchor=\"middle\"><text transform=\"translate(142 65) rotate(-17)\">B</text><text transform=\"translate(180 55) rotate(-10)\">I</text><text transform=\"translate(212 50) rotate(-5)\">L</text><text transform=\"translate(250 49) rotate(3)\">L</text><text transform=\"translate(292 53) rotate(9)\">A</text><text transform=\"translate(335 63) rotate(16)\">R</text></g><circle cx=\"174\" cy=\"121\" r=\"47\" fill=\"#e3bd35\"/><circle cx=\"306\" cy=\"121\" r=\"47\" fill=\"#d63a2e\"/><circle cx=\"240\" cy=\"121\" r=\"47\" fill=\"#111111\" stroke=\"#77797b\" stroke-width=\"3\"/><path d=\"M168 173L309 63L313 67L172 178Z\" fill=\"#e9dfc8\"/><path d=\"M168 173L205 144L210 149L172 178Z\" fill=\"#a9793f\"/><circle cx=\"240\" cy=\"121\" r=\"21\" fill=\"#ffffff\"/><text x=\"240\" y=\"133\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#111111\">8</text><g font-family=\"Georgia\" font-weight=\"bold\" font-size=\"42\" fill=\"#ffffff\" stroke=\"#111111\" stroke-width=\"5\" paint-order=\"stroke\"><text x=\"98\" y=\"135\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Carom</text><text x=\"266\" y=\"135\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">pool</text></g><g fill=\"none\" stroke=\"#e2e2e0\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M20 190Q34 212 60 206Q48 194 40 204\"/><path d=\"M460 190Q446 212 420 206Q432 194 440 204\"/></g><text x=\"70\" y=\"214\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"32\" fill=\"#ffffff\" textLength=\"340\" lengthAdjust=\"spacingAndGlyphs\">CLUB DE BILLAR MIXTO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.45,
+"a1": 25.1,
+"y0": 3.4,
+"y1": 4.2,
+"p": -0.03,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 80\"><defs><pattern id=\"hz\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\" patternTransform=\"skewX(-40)\"><rect width=\"12\" height=\"24\" fill=\"#151515\"/></pattern></defs><rect width=\"465\" height=\"80\" fill=\"#e6cf2c\"/><rect width=\"465\" height=\"10\" fill=\"url(#hz)\"/><rect y=\"70\" width=\"465\" height=\"10\" fill=\"url(#hz)\"/><text x=\"14\" y=\"60\" font-family=\"Impact, Arial Narrow\" font-size=\"51\" fill=\"#151515\" textLength=\"437\" lengthAdjust=\"spacingAndGlyphs\">PARQUEADERO PUBLICO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.65,
+"a1": 15.75,
+"y0": 12.15,
+"y1": 13.25,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#23432f\"/><circle cx=\"55\" cy=\"55\" r=\"43\" fill=\"#c99a45\"/><circle cx=\"55\" cy=\"55\" r=\"14\" fill=\"#e9dfc4\"/><text x=\"55\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#222222\">1</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.35,
+"a1": 18.45,
+"y0": 12.15,
+"y1": 13.25,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#23432f\"/><circle cx=\"55\" cy=\"55\" r=\"43\" fill=\"#ddd0ae\"/><path d=\"M17 35H93A43 43 0 0 1 93 75H17A43 43 0 0 1 17 35Z\" fill=\"#c98a3c\"/><circle cx=\"55\" cy=\"55\" r=\"14\" fill=\"#e9dfc4\"/><text x=\"55\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#222222\">9</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.05,
+"a1": 21.15,
+"y0": 12.15,
+"y1": 13.25,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#23432f\"/><circle cx=\"55\" cy=\"55\" r=\"43\" fill=\"#d8c9a4\"/><path d=\"M17 35H93A43 43 0 0 1 93 75H17A43 43 0 0 1 17 35Z\" fill=\"#5b3d2c\"/><circle cx=\"55\" cy=\"55\" r=\"14\" fill=\"#e9dfc4\"/><text x=\"55\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#222222\">15</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 22.85,
+"a1": 23.95,
+"y0": 12.15,
+"y1": 13.25,
+"p": -0.15,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\"><rect width=\"110\" height=\"110\" fill=\"#23432f\"/><circle cx=\"55\" cy=\"55\" r=\"43\" fill=\"#c47a2c\"/><circle cx=\"55\" cy=\"55\" r=\"14\" fill=\"#e9dfc4\"/><text x=\"55\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#222222\">5</text></svg>"
+}
+]
+}

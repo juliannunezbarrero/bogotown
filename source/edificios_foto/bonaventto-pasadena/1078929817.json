@@ -1,0 +1,57 @@
+{
+"ancho": 18.0,
+"fondo": 23.2,
+"pisos": 1,
+"marco": {
+"origen": [
+-1445.7,
+-1461.8
+],
+"derecha": [
+-0.3032,
+-0.95293
+],
+"fondo": [
+-0.95293,
+0.3032
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 9.95,
+"a1": 11.6,
+"y0": 3.46,
+"y1": 4.06,
+"p": 2.41,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 165 60\"><rect width=\"165\" height=\"60\" fill=\"#3d3189\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M58 13H42Q36 13 35 19L32 35Q31 41 37 41H54\"/><path d=\"M66 13L61 41H77\"/><path d=\"M80 41L94 13L101 41\"/><path d=\"M107 41L113 14L121 33L133 11L136 41\"/><path d=\"M26 29H97\" stroke-width=\"3.6\"/></g><g fill=\"#ffffff\"><circle cx=\"26\" cy=\"29\" r=\"3.6\"/><circle cx=\"133\" cy=\"10\" r=\"4\"/></g><g fill=\"#241c5c\"><circle cx=\"6\" cy=\"8\" r=\"1.5\"/><circle cx=\"6\" cy=\"30\" r=\"1.5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.0,
+"a1": 11.27,
+"y0": 2.88,
+"y1": 3.1,
+"p": 2.07,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 27 22\"><rect width=\"27\" height=\"22\" fill=\"#b9cbe2\"/><rect x=\"0.6\" y=\"0.6\" width=\"25.8\" height=\"20.8\" fill=\"none\" stroke=\"#7fa3cc\" stroke-width=\"0.5\"/><g fill=\"none\" stroke=\"#2c2f55\" stroke-width=\"1.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M9 4H6Q4.8 4 4.6 5.2L4.1 8.6Q4 10 5.2 10H8.2\"/><path d=\"M10.8 4L9.9 10H12.8\"/><path d=\"M13.6 10L16.4 4L17.8 10\"/><path d=\"M19 10L20.2 4.2L21.7 8.2L24 3.6L24.5 10\"/><path d=\"M2.6 7.4H17\" stroke-width=\"0.8\"/></g><g fill=\"#2c2f55\"><circle cx=\"2.6\" cy=\"7.4\" r=\"0.8\"/><circle cx=\"24\" cy=\"3.5\" r=\"0.9\"/><rect x=\"4\" y=\"13.6\" width=\"19\" height=\"0.7\" opacity=\"0.6\"/><rect x=\"4\" y=\"17\" width=\"19\" height=\"1.1\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.48,
+"a1": 10.76,
+"y0": 2.95,
+"y1": 3.07,
+"p": 2.07,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 12\"><rect width=\"28\" height=\"12\" fill=\"#2f5d4c\"/><rect x=\"0.7\" y=\"0.7\" width=\"26.6\" height=\"10.6\" fill=\"none\" stroke=\"#e8efe9\" stroke-width=\"0.4\"/><text x=\"14\" y=\"8.7\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"7.5\" fill=\"#e8efe9\" text-anchor=\"middle\" textLength=\"23\" lengthAdjust=\"spacingAndGlyphs\">106 - 09</text></svg>"
+}
+]
+}

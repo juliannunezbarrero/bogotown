@@ -1,0 +1,35 @@
+{
+"ancho": 13.4,
+"fondo": 15.2,
+"pisos": 6,
+"marco": {
+"origen": [
+-2048.22,
+-9068.62
+],
+"derecha": [
+-0.43764,
+-0.89915
+],
+"fondo": [
+-0.89915,
+0.43764
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.3,
+"a1": 2.75,
+"y0": 1.4,
+"y1": 3.2,
+"p": -0.03,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 180\"><path d=\"M42 22 C62 20 84 32 92 52 C95 60 94 67 90 72 C70 70 48 52 42 22 Z\" fill=\"#4b56a0\"/><path d=\"M42 22 C58 34 76 48 90 72 C70 70 48 52 42 22 Z\" fill=\"#6c4590\"/><path d=\"M126 6 C137 26 134 52 94 72 C92 48 102 22 126 6 Z\" fill=\"#d9853b\"/><path d=\"M126 6 C124 32 114 54 94 72 C92 48 102 22 126 6 Z\" fill=\"#c26a35\"/><path d=\"M58 66 C72 76 98 80 122 62 C112 80 78 86 58 66 Z\" fill=\"#6c4590\"/><text x=\"2\" y=\"114\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#6c4590\" textLength=\"141\" lengthAdjust=\"spacingAndGlyphs\">Portal</text><text x=\"60\" y=\"149\" font-family=\"Verdana, Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#2c2024\" textLength=\"83\" lengthAdjust=\"spacingAndGlyphs\">Real</text><text x=\"3\" y=\"169\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#2c2024\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Conjunto Residencial</text></svg>"
+}
+]
+}

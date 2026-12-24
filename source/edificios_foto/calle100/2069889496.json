@@ -1,0 +1,84 @@
+{
+"ancho": 16.0,
+"fondo": 33.7,
+"pisos": 2,
+"marco": {
+"origen": [
+580.37,
+-939.9
+],
+"derecha": [
+-0.99982,
+0.01875
+],
+"fondo": [
+0.01875,
+0.99982
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": -1.0,
+"a1": 10.9,
+"y0": 21.95,
+"y1": 25.3,
+"p": 1.33,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1190 335\"><rect width=\"1190\" height=\"335\" fill=\"#50358a\"/><path d=\"M0 0H1000Q900 70 760 50T500 90T330 130T0 210Z\" fill=\"#c73445\"/><path d=\"M20 40q30-30 45 0t-40 50M30 130q30-30 45 0\" fill=\"none\" stroke=\"#8e2545\" stroke-width=\"12\"/><g transform=\"rotate(-4 205 40)\"><rect x=\"85\" y=\"12\" width=\"250\" height=\"38\" rx=\"19\" fill=\"#6b3fa0\"/><text x=\"210\" y=\"41\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"28\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"225\" lengthAdjust=\"spacingAndGlyphs\">YA ESTÁN AQUÍ</text></g><ellipse cx=\"210\" cy=\"144\" rx=\"134\" ry=\"92\" fill=\"#fff\"/><path d=\"M260 210l55 32-15-55z\" fill=\"#2169b5\"/><ellipse cx=\"210\" cy=\"144\" rx=\"125\" ry=\"83\" fill=\"#2169b5\"/><g font-family=\"Arial Black\" font-weight=\"900\" font-size=\"76\" fill=\"#fff\" text-anchor=\"middle\" transform=\"rotate(-5 210 144)\"><text x=\"205\" y=\"140\" textLength=\"190\" lengthAdjust=\"spacingAndGlyphs\">yogo</text><text x=\"218\" y=\"200\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">yogo</text></g><text x=\"22\" y=\"298\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"58\" fill=\"#f2cf57\" stroke=\"#9a5a1c\" stroke-width=\"3\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">ILUMIMOCHIS</text><g fill=\"#f0703a\" stroke=\"#ffb071\" stroke-width=\"6\"><circle cx=\"455\" cy=\"110\" r=\"24\"/><circle cx=\"590\" cy=\"110\" r=\"24\"/><ellipse cx=\"522\" cy=\"165\" rx=\"105\" ry=\"70\"/></g><path d=\"M480 140l25 12M565 140l-25 12M485 180q38 25 76 0\" stroke=\"#8b2b1c\" stroke-width=\"8\" fill=\"none\"/><path d=\"M515 192h28v22q-14 16-28 0z\" fill=\"#e8476a\"/><g fill=\"#f59a35\" stroke=\"#ffd07a\" stroke-width=\"6\"><path d=\"M745 125l-55 45 15 20 45-20-20 100h45l20-35 25 35h45l-20-90 45 10 5-25-65-45z\"/><ellipse cx=\"785\" cy=\"82\" rx=\"70\" ry=\"48\"/></g><g fill=\"#5fd14a\" stroke=\"#b5f58c\" stroke-width=\"6\"><path d=\"M985 165l-30-60 45 15 15 40 30-50 25 5-20 65z\"/><ellipse cx=\"1015\" cy=\"205\" rx=\"70\" ry=\"48\"/></g><g fill=\"#222\"><circle cx=\"765\" cy=\"78\" r=\"7\"/><circle cx=\"810\" cy=\"78\" r=\"7\"/><circle cx=\"992\" cy=\"198\" r=\"6\"/><circle cx=\"1036\" cy=\"198\" r=\"6\"/></g><ellipse cx=\"1100\" cy=\"62\" rx=\"84\" ry=\"48\" fill=\"#f4f4f4\"/><text x=\"1100\" y=\"78\" font-family=\"Brush Script MT\" font-style=\"italic\" font-weight=\"700\" font-size=\"58\" fill=\"#24458f\" text-anchor=\"middle\" textLength=\"132\" lengthAdjust=\"spacingAndGlyphs\">Alpina</text><path d=\"M420 305H1190V335H420z\" fill=\"#25232c\"/><text x=\"445\" y=\"327\" font-family=\"Arial\" font-size=\"22\" fill=\"#fff\">marketmedios</text><circle cx=\"640\" cy=\"320\" r=\"13\" fill=\"#d8334a\"/></svg>"
+},
+{
+"cara": "der",
+"a0": -1.0,
+"a1": 11.1,
+"y0": 21.95,
+"y1": 25.3,
+"p": 2.15,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1210 335\"><rect width=\"1210\" height=\"335\" fill=\"#d9ae2c\"/><g fill=\"none\" stroke-width=\"30\" stroke-linecap=\"round\"><path d=\"M60 90Q180 10 260 110T440 180\" stroke=\"#e0705a\"/><path d=\"M80 230Q170 130 270 220T400 250\" stroke=\"#69b7c4\"/><path d=\"M500 60Q620 20 630 110T740 130\" stroke=\"#d77fa8\"/></g><path d=\"M390 335L405 180Q420 125 480 118H550Q610 125 620 185L640 335Z\" fill=\"#d596b4\"/><path d=\"M425 285h180v50H425z\" fill=\"#40364a\"/><path d=\"M485 90h55v35q-27 25-55 0z\" fill=\"#8d5a3e\"/><ellipse cx=\"512\" cy=\"68\" rx=\"38\" ry=\"46\" fill=\"#9b6546\"/><path d=\"M472 62Q470 12 512 12T552 62Q535 38 512 40T472 62Z\" fill=\"#2b211e\"/><path d=\"M497 88q15 12 30 0\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><path d=\"M415 215L500 245 570 200M615 210L590 255 545 225\" stroke=\"#c27f9f\" stroke-width=\"30\" fill=\"none\" stroke-linejoin=\"round\"/><rect x=\"532\" y=\"165\" width=\"34\" height=\"62\" rx=\"6\" fill=\"#25262b\" transform=\"rotate(12 549 196)\"/><circle cx=\"545\" cy=\"222\" r=\"16\" fill=\"#9b6546\"/><text x=\"725\" y=\"232\" font-family=\"Arial\" font-weight=\"700\" font-size=\"58\" fill=\"#3a3320\" textLength=\"460\" lengthAdjust=\"spacingAndGlyphs\">Elígelas en tu app</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 5.8,
+"a1": 10.4,
+"y0": 5.0,
+"y1": 8.2,
+"p": 9.95,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 320\"><rect width=\"460\" height=\"320\" fill=\"#e2e2de\"/><text x=\"230\" y=\"128\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"140\" fill=\"#56607f\" text-anchor=\"middle\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">VIVE</text><path d=\"M45 182L105 150H128V305H84V202L45 218Z\" fill=\"#2d3768\"/><g fill=\"none\" stroke=\"#2d3768\" stroke-width=\"40\"><ellipse cx=\"215\" cy=\"228\" rx=\"47\" ry=\"58\"/><ellipse cx=\"356\" cy=\"228\" rx=\"47\" ry=\"58\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 4.65,
+"y0": 3.1,
+"y1": 3.88,
+"p": 19.86,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 78\"><rect width=\"440\" height=\"78\" fill=\"#cfe3ea\"/><path d=\"M0 70H440V78H0z\" fill=\"#5fa9c9\"/><text x=\"220\" y=\"59\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"56\" fill=\"#1f6fae\" text-anchor=\"middle\" textLength=\"410\" lengthAdjust=\"spacingAndGlyphs\">AUTOLAVADO</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.05,
+"a1": 9.65,
+"y0": 3.1,
+"y1": 3.88,
+"p": 19.86,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 78\"><rect width=\"460\" height=\"78\" fill=\"#f0d02c\"/><rect x=\"3\" y=\"3\" width=\"454\" height=\"72\" fill=\"none\" stroke=\"#151515\" stroke-width=\"4\"/><text x=\"230\" y=\"59\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"54\" fill=\"#151515\" text-anchor=\"middle\" textLength=\"425\" lengthAdjust=\"spacingAndGlyphs\">MONTALLANTAS</text></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 8.3,
+"fondo": 18.0,
+"pisos": 3,
+"marco": {
+"origen": [
+-2338.6,
+-4933.9
+],
+"derecha": [
+-0.17791,
+-0.98405
+],
+"fondo": [
+-0.98405,
+0.17791
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.03,
+"a1": 6.09,
+"y0": 3.8,
+"y1": 4.73,
+"p": -0.12,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 106 93\"><rect width=\"106\" height=\"93\" fill=\"#f1f1ef\"/><rect x=\"1\" y=\"1\" width=\"104\" height=\"91\" fill=\"none\" stroke=\"#d2d2ce\" stroke-width=\"1\"/><text x=\"53\" y=\"24\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#292929\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">ARRENDAMOS</text><text x=\"53\" y=\"41\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"19\" fill=\"#c9362d\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">LOCAL</text><text x=\"53\" y=\"57\" text-anchor=\"middle\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"16\" fill=\"#202020\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">PRIMER PISO</text><text x=\"53\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"700\" font-size=\"10\" fill=\"#c9362d\" textLength=\"30\" lengthAdjust=\"spacingAndGlyphs\">170 M²</text><path d=\"M50.5 71h5v9h5L53 89l-7.500-9h5z\" fill=\"#c9362d\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.87,
+"a1": 5.22,
+"y0": 1.5,
+"y1": 2.3,
+"p": -0.12,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 35 80\"><rect width=\"35\" height=\"80\" fill=\"#191c1b\"/><circle cx=\"17.5\" cy=\"20\" r=\"12\" fill=\"#c9a93a\"/><circle cx=\"17.5\" cy=\"20\" r=\"8.5\" fill=\"#2b2a1c\"/><path d=\"M17.500 13l2 5h5l-4 3 1.500 5-4.500-3-4.500 3 1.500-5-4-3h5z\" fill=\"#d9bd4c\"/><circle cx=\"17.5\" cy=\"46\" r=\"6.500\" fill=\"#2f7d5b\"/><path d=\"M14 46l3 3 5-6\" fill=\"none\" stroke=\"#dfe8e0\" stroke-width=\"1.500\"/><circle cx=\"17.5\" cy=\"63\" r=\"6.500\" fill=\"#2c6f78\"/><path d=\"M14 63h7M17.500 59.500v7\" fill=\"none\" stroke=\"#dfe8e0\" stroke-width=\"1.500\"/></svg>"
+}
+]
+}

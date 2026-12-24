@@ -1,0 +1,121 @@
+{
+"ancho": 9.4,
+"fondo": 18.9,
+"pisos": 2,
+"marco": {
+"origen": [
+860.9,
+-3597.8
+],
+"derecha": [
+-0.98898,
+0.14808
+],
+"fondo": [
+0.14808,
+0.98898
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.0,
+"a1": 5.3,
+"y0": 4.2,
+"y1": 5.75,
+"p": 0.17,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 155\"><rect width=\"430\" height=\"155\" fill=\"#141416\"/><ellipse cx=\"62\" cy=\"84\" rx=\"50\" ry=\"54\" fill=\"#3a3c40\"/><path d=\"M20 62Q8 118 58 140Q30 108 38 66Z\" fill=\"#a9acb0\"/><path d=\"M42 52Q32 108 78 136Q56 100 60 58Z\" fill=\"#75787c\"/><path d=\"M84 6L93 53L138 57L98 83L106 128L70 101L24 142L46 87L8 60L59 54Z\" fill=\"#fff\"/><path d=\"M81 20L88 58L122 62L92 81L98 114L69 92L38 122L54 84L24 64L63 59Z\" fill=\"#e2231a\"/><path d=\"M81 20L73 74L63 59ZM122 62L73 74L92 81ZM98 114L73 74L69 92ZM38 122L73 74L54 84ZM24 64L73 74L63 59Z\" fill=\"#a81510\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"66\" stroke-linejoin=\"round\"><g fill=\"#d9261f\" stroke=\"#d9261f\" stroke-width=\"14\"><text x=\"148\" y=\"62\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"132\" y=\"114\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><g fill=\"#fff\" stroke=\"#fff\" stroke-width=\"9\"><text x=\"148\" y=\"62\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"132\" y=\"114\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><g fill=\"#111\"><text x=\"148\" y=\"62\" textLength=\"226\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"132\" y=\"114\" textLength=\"278\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g></g><path d=\"M196 126H424L418 150H190Z\" fill=\"#d9261f\"/><path d=\"M202 131H208V136L215 131H223L213 138L221 145H213L208 140V145H202Z\" fill=\"#fff\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"230\" y=\"144\" font-size=\"16\" textLength=\"74\" lengthAdjust=\"spacingAndGlyphs\">Kawasaki</text><text x=\"311\" y=\"145\" font-size=\"18\" font-style=\"italic\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">SUPERBIKES</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.1,
+"a1": 4.5,
+"y0": 4.25,
+"y1": 5.5,
+"p": 0.51,
+"reemplaza": [
+8,
+9,
+10
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 125\"><rect width=\"340\" height=\"125\" fill=\"#141416\"/><ellipse cx=\"49\" cy=\"68\" rx=\"40\" ry=\"43\" fill=\"#3a3c40\"/><path d=\"M16 50Q6 95 46 112Q24 87 30 53Z\" fill=\"#a9acb0\"/><path d=\"M67 5L74 43L109 46L78 67L84 103L56 81L19 114L37 70L6 48L47 44Z\" fill=\"#fff\"/><path d=\"M64 16L70 47L97 50L73 65L78 92L55 74L30 98L43 68L19 52L50 48Z\" fill=\"#e2231a\"/><path d=\"M64 16L58 60L50 48ZM97 50L58 60L73 65ZM78 92L58 60L55 74ZM30 98L58 60L43 68Z\" fill=\"#a81510\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"52\" stroke-linejoin=\"round\"><g fill=\"#d9261f\" stroke=\"#d9261f\" stroke-width=\"11\"><text x=\"118\" y=\"50\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"105\" y=\"92\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><g fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\"><text x=\"118\" y=\"50\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"105\" y=\"92\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><g fill=\"#111\"><text x=\"118\" y=\"50\" textLength=\"178\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"105\" y=\"92\" textLength=\"220\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g></g><path d=\"M155 102H335L330 121H150Z\" fill=\"#d9261f\"/><g fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"162\" y=\"116\" font-size=\"13\" textLength=\"70\" lengthAdjust=\"spacingAndGlyphs\">Kawasaki</text><text x=\"239\" y=\"117\" font-size=\"14\" font-style=\"italic\" textLength=\"86\" lengthAdjust=\"spacingAndGlyphs\">SUPERBIKES</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": 1.9,
+"a1": 3.3,
+"y0": 2.0,
+"y1": 2.6,
+"p": 0.5,
+"reemplaza": [
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 60\"><rect width=\"140\" height=\"60\" fill=\"#1b1d20\"/><text x=\"5\" y=\"45\" font-family=\"Arial Black,Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#fff\" textLength=\"78\" lengthAdjust=\"spacingAndGlyphs\">TVS</text><path d=\"M88 40Q94 24 108 22L112 14L117 18Q126 18 135 28L131 32L121 29Q121 36 128 39L122 43L113 37L105 38L98 47L93 46L98 36Z\" fill=\"#e2231a\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 3.7,
+"a1": 5.3,
+"y0": 2.0,
+"y1": 2.6,
+"p": 0.5,
+"reemplaza": [
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 60\"><rect width=\"160\" height=\"60\" fill=\"#1b1d20\"/><ellipse cx=\"25\" cy=\"32\" rx=\"19\" ry=\"21\" fill=\"#777a7e\"/><path d=\"M32 4L35 21L51 23L37 32L40 49L27 39L10 54L18 34L4 24L23 21Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"2\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"24\" fill=\"#fff\"><text x=\"57\" y=\"25\" textLength=\"80\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"51\" y=\"45\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><path d=\"M74 50H154L152 57H72Z\" fill=\"#d9261f\"/></svg>"
+},
+{
+"cara": "izq",
+"a0": 14.9,
+"a1": 15.8,
+"y0": 1.5,
+"y1": 2.6,
+"p": 0.55,
+"reemplaza": [
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 110\"><rect width=\"90\" height=\"110\" fill=\"#17181a\"/><ellipse cx=\"43\" cy=\"34\" rx=\"24\" ry=\"25\" fill=\"#777a7e\"/><path d=\"M50 5L54 25L73 27L57 38L61 57L45 46L25 62L34 39L17 28L40 25Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"2\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"22\" fill=\"#fff\"><text x=\"14\" y=\"81\" textLength=\"60\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"7\" y=\"99\" textLength=\"75\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g></svg>"
+},
+{
+"cara": "izq",
+"a0": -1.02,
+"a1": -0.13,
+"y0": 4.7,
+"y1": 5.2,
+"p": 8.7,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 89 50\"><rect width=\"89\" height=\"50\" fill=\"#17181a\"/><rect x=\"1.5\" y=\"1.5\" width=\"86\" height=\"47\" rx=\"20\" fill=\"#17181a\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M20 9L22 20L32 21L23 27L25 37L17 31L7 40L12 28L5 21L15 20Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"1.2\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" fill=\"#fff\"><text x=\"35\" y=\"23\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"32\" y=\"36\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><path d=\"M40 39H76L75 43H39Z\" fill=\"#d9261f\"/></svg>"
+},
+{
+"cara": "der",
+"a0": -1.02,
+"a1": -0.13,
+"y0": 4.7,
+"y1": 5.2,
+"p": 8.94,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 89 50\"><rect width=\"89\" height=\"50\" fill=\"#17181a\"/><rect x=\"1.5\" y=\"1.5\" width=\"86\" height=\"47\" rx=\"20\" fill=\"#17181a\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M20 9L22 20L32 21L23 27L25 37L17 31L7 40L12 28L5 21L15 20Z\" fill=\"#e2231a\" stroke=\"#fff\" stroke-width=\"1.2\"/><g font-family=\"Arial Black,Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" fill=\"#fff\"><text x=\"35\" y=\"23\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">Moto</text><text x=\"32\" y=\"36\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">Planet</text></g><path d=\"M40 39H76L75 43H39Z\" fill=\"#d9261f\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.2,
+"a1": 5.3,
+"y0": 0.62,
+"y1": 0.95,
+"p": 0.18,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 33\"><rect width=\"410\" height=\"33\" fill=\"#1a1e21\"/><text x=\"6\" y=\"25\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"27\" fill=\"#fff\" textLength=\"398\" lengthAdjust=\"spacingAndGlyphs\">Servicio Técnico Especializado</text></svg>"
+}
+]
+}

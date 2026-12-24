@@ -1,0 +1,95 @@
+{
+ "predio": "Universidad Libre, campus El Bosque",
+ "fuente": "Lindero de OpenStreetMap (ODbL) e imagen aérea. Avenida 70 con Calle 53: fotos de calle de mar-2025.",
+ "dentro": [
+  -4375.2,
+  3573.3
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "puntos": [
+    [
+     -4547.2,
+     3461.9
+    ],
+    [
+     -4560.9,
+     3492.8
+    ],
+    [
+     -4628.4,
+     3664.0
+    ]
+   ],
+   "nombre": "Avenida 70",
+   "retiro": 0.8,
+   "color": "#b5302c",
+   "alto": 2.1,
+   "zocalo": "#8f4a3a",
+   "altoZocalo": 0.7,
+   "columnas": {
+    "cada": 6,
+    "ancho": 1,
+    "color": "#8f4a3a",
+    "material": "brick"
+   },
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4628.4,
+     3664.0
+    ],
+    [
+     -4405.3,
+     3704.7
+    ],
+    [
+     -4302.3,
+     3724.2
+    ],
+    [
+     -4157.6,
+     3757.1
+    ],
+    [
+     -4033.1,
+     3779.0
+    ]
+   ],
+   "nombre": "costado sur",
+   "retiro": 0.8,
+   "color": "#5f7f6c",
+   "ligero": true
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "puntos": [
+    [
+     -4033.1,
+     3779.0
+    ],
+    [
+     -3982.7,
+     3611.9
+    ]
+   ],
+   "nombre": "costado oriental",
+   "retiro": 0.8,
+   "color": "#5f7f6c",
+   "ligero": true
+  }
+ ],
+ "porterias": [
+  {
+   "x": -4608.8,
+   "z": 3616.2,
+   "ancho": 7,
+   "color": "#b5302c",
+   "colorPilar": "#8f4a3a"
+  }
+ ]
+}

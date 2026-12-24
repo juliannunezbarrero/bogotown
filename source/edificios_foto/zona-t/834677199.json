@@ -1,0 +1,44 @@
+{
+"ancho": 10.5,
+"fondo": 24.4,
+"pisos": 2,
+"marco": {
+"origen": [
+252.99,
+916.08
+],
+"derecha": [
+-0.99877,
+0.04953
+],
+"fondo": [
+0.04953,
+0.99877
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 8.8,
+"a1": 10.35,
+"y0": 5.5,
+"y1": 6.16,
+"p": 2.26,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 155 66\"><rect width=\"155\" height=\"66\" fill=\"#dededa\"/><text x=\"6\" y=\"33\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"31\" fill=\"#202124\" stroke=\"#202124\" stroke-width=\"0.6\" textLength=\"143\" lengthAdjust=\"spacingAndGlyphs\">GRIZZLIE</text><path d=\"M25 33 C20 42 20 55 31 58 C39 60 46 56 49 50 C43 54 35 55 31 50 C27 46 27 39 29 33 Z\" fill=\"#202124\"/><path d=\"M39 38 L41 42 L45 41 L42 44 L45 48 L40 46 L37 49 L37 45 L33 43 L38 42 Z\" fill=\"#202124\"/><rect x=\"58\" y=\"42\" width=\"91\" height=\"17\" fill=\"#202124\"/><text x=\"63\" y=\"55\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"13\" fill=\"#e8e8e4\" textLength=\"81\" lengthAdjust=\"spacingAndGlyphs\">SOCIAL CLUB</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.7,
+"a1": 9.2,
+"y0": 0.7,
+"y1": 2.4,
+"p": -0.03,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 170\"><rect width=\"250\" height=\"170\" fill=\"#c3b8a8\"/><path d=\"M14 160 L18 42 L70 38 L74 24 L178 22 L182 36 L236 34 L238 158\" fill=\"none\" stroke=\"#dc8a3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M26 154 L30 54 L84 48 L88 36 L166 34 L170 48 L226 46 L228 152 Z\" fill=\"#cfc8bc\"/><g fill=\"#c9b9aa\" stroke=\"#bd4632\" stroke-width=\"6\" stroke-linejoin=\"round\"><path d=\"M78 66 L48 72 L32 104 L38 146 L70 144 L68 124 L54 124 L52 104 L62 90 L78 86 Z\"/><path d=\"M76 148 L98 50 L130 48 L146 146 L122 146 L118 120 L102 120 L98 148 Z\"/><path d=\"M109 100 L114 72 L119 100 Z\"/><path d=\"M154 60 L218 56 L218 76 L176 80 L176 92 L208 92 L222 108 L218 138 L200 148 L154 148 L154 128 L194 126 L198 112 L154 112 Z\"/></g><path d=\"M154 16 l8 -8 l3 9 l9 -10 l4 9 l8 -9 l4 8 l10 -9 l2 9 l12 -9 l3 8 l12 -8\" fill=\"none\" stroke=\"#b8392e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M160 24 L228 17\" stroke=\"#b8392e\" stroke-width=\"2\"/></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 16.5,
+"fondo": 23.7,
+"pisos": 4,
+"marco": {
+"origen": [
+518.3,
+878.6
+],
+"derecha": [
+-0.99201,
+-0.12618
+],
+"fondo": [
+-0.12618,
+0.99201
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.7,
+"y0": 11.8,
+"y1": 13.3,
+"p": -0.62,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 630 150\"><rect width=\"630\" height=\"150\" fill=\"#34363c\"/><text x=\"30\" y=\"80\" font-family=\"Georgia, serif\" font-size=\"76\" fill=\"#f2f2f2\" textLength=\"540\" lengthAdjust=\"spacingAndGlyphs\">CUCHILLERIA</text><path d=\"M40 98 L610 88 C590 122 520 140 430 138 C350 136 300 112 40 104 Z\" fill=\"#f2f2f2\"/><path d=\"M300 104 C400 108 500 106 585 97\" fill=\"none\" stroke=\"#34363c\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.3,
+"a1": 16.1,
+"y0": 11.75,
+"y1": 13.35,
+"p": -0.62,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 160\"><rect width=\"880\" height=\"160\" fill=\"#34363c\"/><circle cx=\"90\" cy=\"80\" r=\"74\" fill=\"#f4f4f4\"/><g fill=\"none\" stroke=\"#4a4b50\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 82 L62 50 L50 34\" stroke-width=\"8\"/><path d=\"M94 80 L116 58 L126 36\" stroke-width=\"8\"/><path d=\"M90 82 L92 104 L82 138\" stroke-width=\"10\"/><path d=\"M93 104 L112 116 L104 134\" stroke-width=\"7\"/></g><path d=\"M76 68 L106 68 L98 106 L84 106 Z\" fill=\"#4a4b50\"/><circle cx=\"91\" cy=\"52\" r=\"10\" fill=\"#4a4b50\"/><path d=\"M112 22 L140 26 L125 42 Z\" fill=\"#4a4b50\"/><path d=\"M43 23 L56 20 L59 37 L48 40 Z\" fill=\"#4a4b50\"/><text x=\"196\" y=\"86\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"88\" fill=\"#f4f4f4\" textLength=\"664\" lengthAdjust=\"spacingAndGlyphs\">BARTENDING</text><text x=\"350\" y=\"148\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"64\" fill=\"#f4f4f4\" textLength=\"390\" lengthAdjust=\"spacingAndGlyphs\">COLOMBIA</text></svg>"
+}
+]
+}

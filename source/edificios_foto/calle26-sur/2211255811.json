@@ -1,0 +1,46 @@
+{
+"ancho": 27.4,
+"fondo": 39.3,
+"pisos": 8,
+"marco": {
+"origen": [
+-4500.57,
+4609.74
+],
+"derecha": [
+-0.86288,
+-0.5054
+],
+"fondo": [
+-0.5054,
+0.86288
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.6,
+"a1": 10.5,
+"y0": 13.8,
+"y1": 17.9,
+"p": 0.11,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 410\"><g transform=\"rotate(-14 145 88)\"><path fill-rule=\"evenodd\" fill=\"#3f7a2a\" d=\"M8 94C8 48 70 20 145 20C222 20 282 46 282 86C282 130 220 158 145 158C68 158 8 136 8 94ZM46 92C46 118 92 132 150 130C208 128 254 108 254 82C254 58 206 46 150 48C92 50 46 66 46 92Z\"/><path fill=\"#8dbb2c\" d=\"M8 94C8 48 70 20 145 20C205 20 254 36 274 62C246 42 200 34 148 36C84 38 34 60 30 94C28 112 40 126 58 136C26 128 8 114 8 94Z\"/><path fill=\"#c3d23a\" d=\"M66 134C92 146 122 150 152 149C208 147 256 124 270 92C268 130 214 156 150 156C116 156 86 148 66 134Z\"/></g><text x=\"10\" y=\"222\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"58\" fill=\"#3f6b2c\" textLength=\"215\" lengthAdjust=\"spacingAndGlyphs\">Parque</text><text x=\"10\" y=\"284\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"70\" fill=\"#3f6b2c\" textLength=\"270\" lengthAdjust=\"spacingAndGlyphs\">Central</text><text x=\"128\" y=\"398\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"124\" fill=\"#5f9a2e\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">32</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.6,
+"a1": 11.2,
+"y0": 19.7,
+"y1": 21.8,
+"p": 3.28,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 210\"><rect width=\"260\" height=\"210\" fill=\"#2e3b42\"/><rect x=\"5\" y=\"5\" width=\"250\" height=\"200\" fill=\"none\" stroke=\"#d9dcd8\" stroke-width=\"6\"/><text x=\"58\" y=\"74\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"42\" fill=\"#f0f0ea\" textLength=\"144\" lengthAdjust=\"spacing\">HOTEL</text><text x=\"22\" y=\"154\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"84\" fill=\"#f0f0ea\" textLength=\"216\" lengthAdjust=\"spacingAndGlyphs\">Capital</text></svg>"
+}
+]
+}

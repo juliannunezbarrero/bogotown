@@ -1,0 +1,79 @@
+{
+"ancho": 59.9,
+"fondo": 20.5,
+"pisos": 8,
+"marco": {
+"origen": [
+97.2,
+1078.2
+],
+"derecha": [
+-0.04344,
+-0.99906
+],
+"fondo": [
+-0.99906,
+0.04344
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 23.6,
+"a1": 27.9,
+"y0": 2.9,
+"y1": 6.7,
+"p": -0.04,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 380\"><path d=\"M269 4L333 160L284 178L181 135L102 235Z\" fill=\"#2f7de0\"/><path d=\"M181 135L284 178L250 190L102 235Z\" fill=\"#1c55ad\"/><path d=\"M333 160L377 246L250 190L284 178Z\" fill=\"#b9c93f\"/><text x=\"9\" y=\"375\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"140\" fill=\"#0c1c3c\" textLength=\"418\" lengthAdjust=\"spacingAndGlyphs\">Alianza</text><text x=\"5\" y=\"372\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"140\" fill=\"#17386f\" textLength=\"418\" lengthAdjust=\"spacingAndGlyphs\">Alianza</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 52.6,
+"a1": 56.7,
+"y0": 26.8,
+"y1": 28.05,
+"p": -1.43,
+"reemplaza": [
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 125\"><text x=\"5\" y=\"112\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"140\" fill=\"#3c4650\" textLength=\"400\" lengthAdjust=\"spacingAndGlyphs\">Alianza</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.7,
+"a1": 22.9,
+"y0": 3.25,
+"y1": 3.75,
+"p": 0.44,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 50\"><rect width=\"420\" height=\"50\" fill=\"#17191b\"/><text x=\"12\" y=\"39\" font-family=\"Verdana\" font-size=\"40\" fill=\"#e8ecee\" textLength=\"396\" lengthAdjust=\"spacingAndGlyphs\">Carrera 15 82-99</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 28.6,
+"a1": 34.4,
+"y0": 3.0,
+"y1": 3.4,
+"p": 0.68,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 40\"><rect width=\"580\" height=\"40\" fill=\"#8b8f90\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#202426\"><text x=\"10\" y=\"17\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">ENTRADA</text><text x=\"10\" y=\"33\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">VEHICULAR</text><text x=\"488\" y=\"17\" textLength=\"58\" lengthAdjust=\"spacingAndGlyphs\">SALIDA</text><text x=\"488\" y=\"33\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">VEHICULAR</text></g><circle cx=\"116\" cy=\"20\" r=\"13\" fill=\"#202426\"/><path d=\"M116 11L123 20H119V29H113V20H109Z\" fill=\"#e8ecee\"/><g fill=\"none\" stroke=\"#e8ecee\" stroke-width=\"2\"><circle cx=\"165\" cy=\"20\" r=\"10\"/><circle cx=\"250\" cy=\"20\" r=\"10\"/><circle cx=\"335\" cy=\"20\" r=\"10\"/></g><g fill=\"#e8ecee\"><rect x=\"182\" y=\"12\" width=\"44\" height=\"4\"/><rect x=\"182\" y=\"22\" width=\"34\" height=\"4\"/><rect x=\"267\" y=\"12\" width=\"44\" height=\"4\"/><rect x=\"267\" y=\"22\" width=\"34\" height=\"4\"/><rect x=\"352\" y=\"12\" width=\"44\" height=\"4\"/><rect x=\"352\" y=\"22\" width=\"34\" height=\"4\"/></g><circle cx=\"464\" cy=\"20\" r=\"13\" fill=\"#c8322c\"/><rect x=\"456\" y=\"17\" width=\"16\" height=\"6\" fill=\"#ffffff\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 18.7,
+"a1": 22.9,
+"y0": 0.8,
+"y1": 1.4,
+"p": 0.44,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 60\"><rect width=\"420\" height=\"60\" fill=\"#17191b\"/><path d=\"M10 24L20 4L30 24L20 18ZM44 24L54 4L64 24L54 18ZM78 24L88 4L98 24L88 18ZM112 24L122 4L132 24L122 18ZM146 24L156 4L166 24L156 18ZM180 24L190 4L200 24L190 18ZM214 24L224 4L234 24L224 18ZM248 24L258 4L268 24L258 18ZM282 24L292 4L302 24L292 18ZM316 24L326 4L336 24L326 18ZM350 24L360 4L370 24L360 18ZM384 24L394 4L404 24L394 18Z\" fill=\"#d5dadc\"/><rect y=\"32\" width=\"420\" height=\"28\" fill=\"#7f8a8b\"/><text x=\"12\" y=\"51\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#202628\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO TORRE ALIANZA</text></svg>"
+}
+]
+}

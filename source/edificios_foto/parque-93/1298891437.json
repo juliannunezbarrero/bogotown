@@ -1,0 +1,54 @@
+{
+"ancho": 20.0,
+"fondo": 32.8,
+"pisos": 5,
+"marco": {
+"origen": [
+462.0,
+14.48
+],
+"derecha": [
+0.99998,
+0.00619
+],
+"fondo": [
+0.00619,
+-0.99998
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 15.5,
+"a1": 19.8,
+"y0": 2.35,
+"y1": 3.2,
+"p": -1.09,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 430 85\"><rect width=\"430\" height=\"85\" fill=\"#4b3023\"/><path d=\"M0 17H430M0 34H430M0 51H430M0 68H430\" stroke=\"#2c1a12\" stroke-width=\"2\"/><path d=\"M0 8H430M0 26H430M0 43H430M0 60H430M0 77H430\" stroke=\"#5d3d2d\" stroke-width=\"1\"/><g font-family=\"Brush Script MT, cursive\" font-weight=\"bold\" font-style=\"italic\" font-size=\"54\"><text x=\"62\" y=\"49\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#1e120c\">Da Quei Matti</text><text x=\"60\" y=\"47\" textLength=\"312\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f4f1ea\" stroke=\"#f4f1ea\" stroke-width=\"1.5\">Da Quei Matti</text></g><text x=\"30\" y=\"73\" textLength=\"355\" lengthAdjust=\"spacingAndGlyphs\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"16\" fill=\"#f4f1ea\">PIZZERIA - RISTORANTE - FORNO A LEGNA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 15.5,
+"a1": 20,
+"y0": 0.8,
+"y1": 1.6,
+"p": -1.0,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 80\"><defs><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3b4a86\"/><stop offset=\"1\" stop-color=\"#8a7396\"/></linearGradient></defs><rect width=\"450\" height=\"80\" fill=\"url(#s)\"/><rect y=\"46\" width=\"450\" height=\"34\" fill=\"#1c2350\"/><path d=\"M0 6H22V12H45V8H68V18H92V48H0Z\" fill=\"#6d4636\"/><path d=\"M450 4H425V10H400V18H375V48H450Z\" fill=\"#5c3b3c\"/><path d=\"M6 18H86M6 30H86M382 26H446M382 37H446\" stroke=\"#f0b45a\" stroke-width=\"5\" stroke-dasharray=\"4 6\"/><path d=\"M135 48V34H320V48Z\" fill=\"#40265a\"/><path d=\"M145 41H315\" stroke=\"#e24a6a\" stroke-width=\"6\" stroke-dasharray=\"7 9\"/><path d=\"M85 42Q160 10 230 5Q300 10 385 42V52H350Q310 21 230 20Q155 21 120 52H85Z\" fill=\"#8d86a6\"/><path d=\"M88 41Q160 10 230 5Q300 10 382 41\" fill=\"none\" stroke=\"#d3c9d6\" stroke-width=\"2.5\"/><path d=\"M120 52Q155 21 230 20Q310 21 350 52\" fill=\"none\" stroke=\"#47426b\" stroke-width=\"2\"/><g stroke-width=\"4\" opacity=\".8\"><path d=\"M20 52V74M48 50V70M75 53V76M400 52V74M428 50V72\" stroke=\"#e8a14c\"/><path d=\"M175 52V76M205 51V72M285 52V76\" stroke=\"#d83a6b\"/><path d=\"M190 52V70M255 51V77M305 52V72\" stroke=\"#4b63d8\"/></g><path d=\"M110 74Q145 80 190 71L186 77Q145 84 112 79Z\" fill=\"#0b0c18\"/><circle cx=\"147\" cy=\"37\" r=\"5\" fill=\"#0b0c18\"/><path d=\"M140 43H154L158 76H136Z\" fill=\"#0b0c18\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.2,
+"a1": 5.2,
+"y0": 1.8,
+"y1": 2.8,
+"p": -1.09,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#2e1a12\"/><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#4d2f23\"/><path d=\"M22 15H78M9 32H91M5 50H95M9 68H91M22 85H78\" stroke=\"#3a2219\" stroke-width=\"1.5\"/><path d=\"M36 36H64\" stroke=\"#a08c78\" stroke-width=\"4\" stroke-dasharray=\"3 2\"/><path d=\"M17 53H83\" stroke=\"#b8a48e\" stroke-width=\"12\" stroke-dasharray=\"6 4\"/></svg>"
+}
+]
+}

@@ -1,0 +1,69 @@
+{
+"ancho": 16.2,
+"fondo": 13.2,
+"pisos": 2,
+"marco": {
+"origen": [
+-5.2,
+-1469.91
+],
+"derecha": [
+-0.02325,
+0.99973
+],
+"fondo": [
+0.99973,
+0.02325
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.15,
+"a1": 7.2,
+"y0": 3.07,
+"y1": 4.05,
+"p": -0.12,
+"reemplaza": [
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 205 98\"><rect width=\"205\" height=\"98\" fill=\"#a87c55\"/><g stroke=\"#8f6643\" stroke-width=\"0.8\" fill=\"none\" opacity=\"0.6\"><path d=\"M4 22H201M4 41H201M4 60H201M4 79H201\"/></g><rect x=\"2.5\" y=\"2.5\" width=\"200\" height=\"93\" fill=\"none\" stroke=\"#211a17\" stroke-width=\"5\"/><g fill=\"#1d1816\"><path d=\"M35 72C27 58 31 34 42 18C46 34 45 56 35 72Z\"/><path d=\"M32 74C20 68 14 55 16 41C26 48 32 60 32 74Z\"/><path d=\"M36 75C38 62 45 53 55 48C56 61 48 71 36 75Z\"/><path d=\"M30 79C23 79 17 75 14 68C22 68 28 72 30 79Z\"/><path d=\"M33 70L36 70L35 84L32 84Z\"/></g><path d=\"M36 65C35 51 37 38 41 28\" stroke=\"#a87c55\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M56 32C64 20 80 17 94 21\" stroke=\"#1d1816\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"56\" y=\"69\" font-family=\"Brush Script MT, cursive\" font-size=\"66\" font-weight=\"bold\" font-style=\"italic\" fill=\"#1d1816\" stroke=\"#1d1816\" stroke-width=\"1.2\" textLength=\"134\" lengthAdjust=\"spacingAndGlyphs\">Halal</text><text x=\"54\" y=\"85\" font-family=\"Arial\" font-size=\"9\" font-weight=\"bold\" fill=\"#33241c\" textLength=\"138\" lengthAdjust=\"spacing\">CARNES Y RESTAURANTE</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 4.0,
+"y0": 0.8,
+"y1": 1.7,
+"p": -0.05,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 90\"><rect width=\"120\" height=\"90\" fill=\"#2b3136\"/><path d=\"M7 25C13 13 27 9 39 12\" stroke=\"#d8d8d4\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"7\" y=\"60\" font-family=\"Brush Script MT, cursive\" font-size=\"62\" font-style=\"italic\" fill=\"#d8d8d4\" textLength=\"102\" lengthAdjust=\"spacingAndGlyphs\">Hala</text><text x=\"60\" y=\"82\" font-family=\"Arial\" font-size=\"17\" font-weight=\"bold\" fill=\"#c9c9c4\" textLength=\"57\" lengthAdjust=\"spacingAndGlyphs\">REST</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.7,
+"a1": 12.1,
+"y0": 0.8,
+"y1": 1.85,
+"p": -0.07,
+"reemplaza": [
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 105\"><rect width=\"240\" height=\"105\" fill=\"#2b3136\"/><path d=\"M9 28C17 14 32 11 46 15\" stroke=\"#d8d8d4\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"8\" y=\"66\" font-family=\"Brush Script MT, cursive\" font-size=\"64\" font-style=\"italic\" fill=\"#d8d8d4\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">Halal</text><text x=\"48\" y=\"94\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#c9c9c4\" textLength=\"142\" lengthAdjust=\"spacingAndGlyphs\">RESTAURANTE</text><g fill=\"none\" stroke=\"#c9c9c4\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M211 95C216 75 215 48 220 16\"/><path d=\"M214 76C201 72 198 63 200 54C209 58 215 65 214 76Z\"/><path d=\"M215 57C203 52 201 43 204 34C212 39 217 47 215 57Z\"/><path d=\"M214 80C227 77 232 69 231 59C221 62 214 69 214 80Z\"/><path d=\"M216 60C228 56 233 48 232 38C222 42 216 49 216 60Z\"/><path d=\"M218 39C227 34 230 26 228 16C220 21 216 29 218 39Z\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.8,
+"a1": 2.4,
+"y0": 0.8,
+"y1": 1.8,
+"p": -0.05,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 100\"><rect width=\"60\" height=\"100\" fill=\"#2b3136\"/><g fill=\"none\" stroke=\"#aeb1b0\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M25 93C31 73 30 44 36 10\"/><path d=\"M28 76C14 72 10 62 12 52C22 56 29 64 28 76Z\"/><path d=\"M30 56C17 51 14 41 17 31C26 36 32 45 30 56Z\"/><path d=\"M28 80C43 77 49 68 48 57C36 60 28 68 28 80Z\"/><path d=\"M31 59C45 55 51 46 50 35C38 39 31 47 31 59Z\"/><path d=\"M33 37C44 32 48 22 45 11C36 17 31 26 33 37Z\"/></g></svg>"
+}
+]
+}

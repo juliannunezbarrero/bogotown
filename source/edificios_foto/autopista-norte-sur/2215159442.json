@@ -1,0 +1,77 @@
+{
+"ancho": 14.2,
+"fondo": 10.8,
+"pisos": 4,
+"marco": {
+"origen": [
+-2193.84,
+-4484.27
+],
+"derecha": [
+-0.11684,
+-0.99315
+],
+"fondo": [
+-0.99315,
+0.11684
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 3.95,
+"y0": 2.4,
+"y1": 3.48,
+"p": 0.67,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 195 108\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e6dfc6\"/><stop offset=\"0.55\" stop-color=\"#dccd98\"/><stop offset=\"1\" stop-color=\"#cfb05a\"/></linearGradient></defs><rect width=\"195\" height=\"108\" fill=\"url(#g)\"/><g fill=\"none\" stroke=\"#8a6d22\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M30 13H52L62 29L52 46H30Z\"/><path d=\"M38 20L52 29L38 39Z\"/></g><text x=\"82\" y=\"13\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"10\" fill=\"#3a3524\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">ILUMINACIONES LED</text><text x=\"66\" y=\"46\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"41\" fill=\"#2c2a20\" textLength=\"110\" lengthAdjust=\"spacingAndGlyphs\">DUCA</text><text x=\"9\" y=\"67\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#5a451a\" textLength=\"177\" lengthAdjust=\"spacingAndGlyphs\">FERRETERÍA-CERRAJERÍA</text><text x=\"34\" y=\"82\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#5a451a\" textLength=\"127\" lengthAdjust=\"spacingAndGlyphs\">CITOFONÍA - DOMICILIOS</text><text x=\"9\" y=\"100\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"15\" fill=\"#33290f\" textLength=\"177\" lengthAdjust=\"spacingAndGlyphs\">6270003 - CEL: 314 216 9441</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.1,
+"a1": 7.65,
+"y0": 2.45,
+"y1": 3.55,
+"p": -0.12,
+"reemplaza": [
+7,
+8,
+9
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 110\"><rect width=\"255\" height=\"110\" fill=\"#7fadc2\"/><rect width=\"255\" height=\"3\" fill=\"#a9c8d5\"/><g font-family=\"Arial\" font-weight=\"bold\" fill=\"#ffffff\"><text x=\"62\" y=\"41\" font-size=\"38\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">Tienda</text><text x=\"58\" y=\"76\" font-size=\"34\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">del Color</text><text x=\"58\" y=\"99\" font-size=\"17\" textLength=\"118\" lengthAdjust=\"spacingAndGlyphs\">Teléfono: 743</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.65,
+"a1": 11.6,
+"y0": 2.45,
+"y1": 3.55,
+"p": -0.12,
+"reemplaza": [
+10,
+11
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 395 110\"><rect width=\"395\" height=\"110\" fill=\"#b0443f\"/><rect width=\"395\" height=\"3\" fill=\"#c8706a\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"50\" fill=\"#ffffff\"><text x=\"18\" y=\"61\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">SAP</text><text x=\"172\" y=\"61\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">LIN</text></g><path d=\"M126 72C136 78 144 72 154 74C178 76 210 71 248 74C257 76 256 98 246 99C214 102 178 98 146 101C132 101 139 87 126 72Z\" fill=\"#f4efea\"/><ellipse cx=\"145\" cy=\"43\" rx=\"21\" ry=\"25\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"12\"/><path d=\"M126 58C132 72 144 78 160 80L164 68C154 70 142 66 136 56Z\" fill=\"#ffffff\"/><text x=\"153\" y=\"94\" font-family=\"Brush Script MT, Georgia\" font-style=\"italic\" font-weight=\"bold\" font-size=\"23\" fill=\"#a9322f\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">La Pintura!</text><circle cx=\"261\" cy=\"27\" r=\"3\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"/><g fill=\"#f4efea\"><rect x=\"302\" y=\"36\" width=\"76\" height=\"6\"/><rect x=\"302\" y=\"46\" width=\"8\" height=\"24\"/><rect x=\"314\" y=\"46\" width=\"5\" height=\"24\"/><rect x=\"323\" y=\"46\" width=\"9\" height=\"24\"/><rect x=\"336\" y=\"46\" width=\"5\" height=\"24\"/><rect x=\"345\" y=\"46\" width=\"9\" height=\"24\"/><rect x=\"358\" y=\"46\" width=\"5\" height=\"24\"/><rect x=\"367\" y=\"46\" width=\"11\" height=\"24\"/><rect x=\"302\" y=\"74\" width=\"76\" height=\"5\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.75,
+"a1": 14.05,
+"y0": 2.5,
+"y1": 3.45,
+"p": -0.12,
+"reemplaza": [
+12,
+13
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 95\"><rect width=\"230\" height=\"95\" fill=\"#a83045\"/><path d=\"M0 0H112C92 22 120 42 98 62C92 70 60 66 0 72Z\" fill=\"#b9a43c\"/><path d=\"M0 72C60 66 150 70 230 60V95H0Z\" fill=\"#8e2440\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"40\" stroke-width=\"1.5\"><text x=\"48\" y=\"43\" fill=\"#b3203f\" stroke=\"#f3e3a0\" textLength=\"46\" lengthAdjust=\"spacingAndGlyphs\">EL</text><text x=\"136\" y=\"43\" fill=\"#f0cf4a\" stroke=\"#7a1c30\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">ON</text></g><circle cx=\"115\" cy=\"29\" r=\"16\" fill=\"#e2a13a\" stroke=\"#f3e3a0\" stroke-width=\"2\"/><ellipse cx=\"115\" cy=\"29\" rx=\"9\" ry=\"7\" fill=\"#fff6dc\"/><circle cx=\"116\" cy=\"29\" r=\"4\" fill=\"#f2b21c\"/><g fill=\"#8fae3c\"><circle cx=\"203\" cy=\"29\" r=\"10\"/><path d=\"M197 20L200 8L204 17L210 8L210 21Z\"/></g><text x=\"42\" y=\"60\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#f3e3a0\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">CAFETERÍA</text><text x=\"10\" y=\"84\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"19\" fill=\"#f0cf4a\" textLength=\"210\" lengthAdjust=\"spacingAndGlyphs\">Arepa e huevo Cel. 310 6295952</text></svg>"
+}
+]
+}

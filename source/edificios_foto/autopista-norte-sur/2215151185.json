@@ -1,0 +1,70 @@
+{
+"ancho": 12.0,
+"fondo": 38.7,
+"pisos": 1,
+"marco": {
+"origen": [
+-2309.2,
+-4862.4
+],
+"derecha": [
+-0.1919,
+-0.98142
+],
+"fondo": [
+-0.98142,
+0.1919
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.65,
+"a1": 3.2,
+"y0": 4.25,
+"y1": 5.8,
+"p": -0.32,
+"reemplaza": [],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 155 155'><rect width='155' height='155' fill='#35363b'/><path d='M36 148V92H5V64H36V47A41 41 0 0 1 118 47V54H94V47A17 17 0 0 0 75 32V148Z' fill='#f2f2f0'/><path d='M75 60H102L112 108L122 60H150L124 148H98Z' fill='#f2f2f0'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 4.25,
+"a1": 7.0,
+"y0": 4.26,
+"y1": 5.72,
+"p": -0.32,
+"reemplaza": [
+3,
+4,
+5
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 275 146'><rect width='275' height='146' fill='#35363b'/><g fill='#f2f2f0' font-family='Georgia, serif' text-anchor='middle'><text x='137.5' y='56' font-size='68' textLength='267' lengthAdjust='spacingAndGlyphs'>DISENO</text><text x='137.5' y='113' font-size='66' textLength='178' lengthAdjust='spacingAndGlyphs'>GRES</text><text x='137.5' y='140' font-size='22' font-weight='bold' textLength='236' lengthAdjust='spacingAndGlyphs'>CALIDAD Y CONFIANZA</text></g><rect x='23' y='85' width='10' height='10' fill='#f2f2f0'/><rect x='242' y='85' width='10' height='10' fill='#f2f2f0'/></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.55,
+"a1": 7.4,
+"y0": 3.82,
+"y1": 4.12,
+"p": -0.32,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 585 30'><rect width='585' height='30' fill='#35363b'/><text x='4' y='25' font-family='Arial, sans-serif' font-size='25' fill='#f2f2f0' textLength='577' lengthAdjust='spacing'>PISOS | PAREDES | GRIFERIAS | BAÑOS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.45,
+"a1": 11.4,
+"y0": 3.75,
+"y1": 5.75,
+"p": -0.36,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295 200'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8d847d'/><stop offset='.55' stop-color='#b9a898'/><stop offset='1' stop-color='#6d625b'/></linearGradient></defs><rect width='295' height='200' fill='url(#g)'/><path d='M0 0H105L0 82Z' fill='#77736f'/><path d='M105 0L0 82' stroke='#e6e2dc' stroke-width='1.5'/><text x='12' y='30' font-family='Brush Script MT, cursive' font-size='32' fill='#f4f1ec' textLength='56' lengthAdjust='spacingAndGlyphs'>Eya</text><path d='M125 0V62M225 0V62' stroke='#4a4542' stroke-width='1.5'/><ellipse cx='125' cy='68' rx='9' ry='7' fill='#fff0cf'/><ellipse cx='225' cy='68' rx='9' ry='7' fill='#fff0cf'/><rect x='50' y='128' width='245' height='14' fill='#51463f'/><path d='M70 112H132Q127 129 101 129Q75 129 70 112ZM162 112H224Q219 129 193 129Q167 129 162 112Z' fill='#2c2928'/><path d='M101 111V90H112M193 111V90H204' stroke='#2c2928' stroke-width='3' fill='none'/><path d='M247 128V104H257V128ZM265 128V96H274V128Z' fill='#d9cbb9'/><rect x='2' y='146' width='53' height='51' fill='#d8322f'/><text x='28.5' y='180' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='46' fill='#fff'>α</text><text x='28.5' y='193' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='12' fill='#fff'>alfa</text><rect x='100' y='150' width='190' height='47' fill='#f3f4f6'/><rect x='106' y='156' width='34' height='35' fill='#24416e'/><path d='M111 187L121 160H126L136 187H129L123.500 171L118 187Z' fill='#fff'/><text x='146' y='177' font-family='Arial, sans-serif' font-weight='bold' font-size='21' fill='#24416e' textLength='138' lengthAdjust='spacingAndGlyphs'>PORCELANITE</text><rect x='147' y='184' width='110' height='3' fill='#7f8da6'/></svg>"
+}
+]
+}

@@ -1,0 +1,46 @@
+{
+"ancho": 9.9,
+"fondo": 26.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-2941.33,
+-1273.48
+],
+"derecha": [
+-0.7463,
+0.66561
+],
+"fondo": [
+0.66561,
+0.7463
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.1,
+"a1": 9.8,
+"y0": 4.1,
+"y1": 5.9,
+"p": -0.28,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 970 180\"><rect width=\"970\" height=\"180\" fill=\"#3b3d41\"/><rect y=\"138\" width=\"970\" height=\"42\" fill=\"#242529\"/><text x=\"120\" y=\"36\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"30\" fill=\"#f0f0f0\" textLength=\"385\" lengthAdjust=\"spacingAndGlyphs\">Servicio técnico automotriz</text><path d=\"M0 52H255L335 138H0Z\" fill=\"#e9e8e5\"/><path d=\"M255 52H630V138H335Z\" fill=\"#d5232b\"/><text x=\"12\" y=\"111\" font-family=\"Arial Black\" font-weight=\"900\" font-style=\"italic\" font-size=\"40\" fill=\"#111\" textLength=\"255\" lengthAdjust=\"spacingAndGlyphs\">BRIDGESTONE</text><path d=\"M17 82L25 82L15 96Z\" fill=\"#e0202a\"/><text x=\"345\" y=\"114\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"58\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\" textLength=\"268\" lengthAdjust=\"spacingAndGlyphs\">F<tspan font-size=\"50\">irestone</tspan></text><g fill=\"none\" stroke=\"#f4f4f4\"><circle cx=\"698\" cy=\"94\" r=\"27\" stroke-width=\"6\"/><circle cx=\"698\" cy=\"94\" r=\"8\" stroke-width=\"5\"/><path d=\"M698 86V68M706 92L723 86M703 101L714 116M693 101L682 116M690 92L673 86\" stroke-width=\"6\"/></g><text x=\"736\" y=\"110\" font-family=\"Verdana\" font-weight=\"bold\" font-size=\"44\" fill=\"#f4f4f4\" textLength=\"212\" lengthAdjust=\"spacingAndGlyphs\">AUTOLLA</text><g fill=\"none\" stroke=\"#f0f0f0\" stroke-width=\"4\"><path d=\"M55 148H71M63 148V168M56 168H70\"/><circle cx=\"190\" cy=\"158\" r=\"9\"/><circle cx=\"190\" cy=\"158\" r=\"2\"/><circle cx=\"315\" cy=\"158\" r=\"9\"/><path d=\"M315 149V167M306 158H324\"/><circle cx=\"460\" cy=\"158\" r=\"9\" stroke-dasharray=\"5 3\"/><path d=\"M602 167L618 150M613 148L621 155\"/><path d=\"M872 150H894V166H872ZM877 150V146M889 150V146\"/></g><path d=\"M755 146C762 156 764 159 764 162A9 8 0 0 1 746 162C746 159 748 156 755 146Z\" fill=\"#f0f0f0\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 0.8,
+"a1": 12.8,
+"y0": 0.4,
+"y1": 4.2,
+"p": 9.96,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 380\"><rect width=\"1200\" height=\"380\" fill=\"#b8472f\"/><path d=\"M0 0H1200V70L1050 110L900 60L740 120L560 50L380 110L200 50L0 100Z\" fill=\"#d9822f\"/><path d=\"M0 300L150 270L320 320L500 280L700 325L900 280L1200 310V380H0Z\" fill=\"#75517f\"/><g stroke=\"#4a2430\" stroke-width=\"7\" stroke-linejoin=\"round\"><path d=\"M30 280L60 90L120 80L105 160L165 85L215 100L140 185L200 285L140 295L98 215L85 290Z\" fill=\"#e8b93c\"/><path d=\"M225 280L240 100L370 85L360 135L290 145L288 170L350 165L343 210L285 215L282 240L365 235L360 285Z\" fill=\"#d9d3cb\"/><path d=\"M385 285L400 90L455 85L500 185L510 90L560 95L545 290L490 285L445 190L435 290Z\" fill=\"#e36a35\"/><path d=\"M865 285L890 85L945 80L925 235L1000 230L990 290Z\" fill=\"#e8b93c\"/><path d=\"M1010 285L1050 85L1115 80L1175 285L1120 290L1105 245L1070 248L1060 290Z\" fill=\"#d65a7a\"/></g><g stroke=\"#1d1d20\" stroke-width=\"7\"><path d=\"M590 110C600 20 810 10 835 110L845 220C830 330 770 365 710 365C640 360 590 310 582 220Z\" fill=\"#c9cbcc\"/><path d=\"M590 115C580 30 650 5 715 12C790 5 850 40 835 120L795 70L760 95L715 65L670 98L635 72Z\" fill=\"#2a2b30\"/><ellipse cx=\"655\" cy=\"165\" rx=\"42\" ry=\"27\" fill=\"#fff\"/><ellipse cx=\"770\" cy=\"165\" rx=\"42\" ry=\"27\" fill=\"#fff\"/><path d=\"M605 130L695 142M730 142L820 130M700 180L685 240Q712 262 742 240L727 180M640 295Q712 260 785 295Q712 335 640 295Z\" fill=\"#8d9194\"/></g><circle cx=\"660\" cy=\"167\" r=\"13\" fill=\"#b3262a\"/><circle cx=\"765\" cy=\"167\" r=\"13\" fill=\"#b3262a\"/><g fill=\"none\" stroke=\"#4fa5a5\" stroke-width=\"9\"><path d=\"M20 340Q80 300 130 345T250 340T370 345M880 340Q940 300 1000 345T1160 335\"/></g></svg>"
+}
+]
+}

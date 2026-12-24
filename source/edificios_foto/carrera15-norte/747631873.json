@@ -1,0 +1,72 @@
+{
+"ancho": 16.1,
+"fondo": 15.6,
+"pisos": 3,
+"marco": {
+"origen": [
+25.2,
+-1830.8
+],
+"derecha": [
+-0.01242,
+0.99992
+],
+"fondo": [
+0.99992,
+0.01242
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 7.05,
+"y0": 3.65,
+"y1": 4.75,
+"p": -0.03,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 110\"><g fill=\"none\" stroke=\"#d5e2dc\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M47 14C58 3 80 4 90 17C101 32 97 56 82 65C70 72 53 69 44 59\" stroke-width=\"4\"/><path d=\"M44 59C33 47 34 27 47 14\" stroke-width=\"2.5\"/><path d=\"M46 25C55 15 73 15 80 25C85 34 78 41 68 39C58 37 50 41 49 49\" stroke-width=\"4\"/><path d=\"M52 30C59 23 69 23 73 29\" stroke-width=\"2.5\"/><path d=\"M49 49C57 43 65 46 72 48C80 50 87 46 89 38\" stroke-width=\"3.5\"/><path d=\"M51 57C60 51 67 55 74 56C80 57 84 55 87 51\" stroke-width=\"2.5\"/></g><circle cx=\"65\" cy=\"31\" r=\"2.5\" fill=\"#d5e2dc\"/><g fill=\"#d5e2dc\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"65\" y=\"88\" font-size=\"16\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\">KUDOS</text><text x=\"65\" y=\"104\" font-size=\"14\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">TATTOO GALLERY</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.7,
+"a1": 5.7,
+"y0": 2.55,
+"y1": 3.2,
+"p": -0.12,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 65\"><rect width=\"400\" height=\"65\" fill=\"#1b1a1b\"/><path d=\"M91 18C76 7 52 15 51 33C50 51 74 57 91 45C77 49 63 45 63 32C63 20 77 14 91 18Z\" fill=\"#d9c48a\"/><rect x=\"94\" y=\"31\" width=\"14\" height=\"5\" fill=\"#d9c48a\"/><text x=\"114\" y=\"48\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"43\" fill=\"#d9c48a\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\">Mac Pollo</text><circle cx=\"353\" cy=\"18\" r=\"3\" fill=\"none\" stroke=\"#d9c48a\" stroke-width=\"1\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.45,
+"a1": 9.75,
+"y0": 2.43,
+"y1": 2.98,
+"p": -0.2,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 55\"><rect width=\"230\" height=\"55\" fill=\"#b8323a\"/><path d=\"M5 17Q115 -3 225 17L218 29L225 43Q115 27 5 43L12 29Z\" fill=\"#e4ded6\" stroke=\"#7c2028\" stroke-width=\"2\"/><g fill=\"#7c2028\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"20\"><text x=\"18\" y=\"33\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(-4 52 27)\">SANTA</text><text x=\"144\" y=\"33\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" transform=\"rotate(4 178 27)\">REYES</text></g><path d=\"M95 7Q115 -1 135 7Q142 27 133 42L115 53L97 42Q88 27 95 7Z\" fill=\"#8c1f2b\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"115\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"25\" fill=\"#ffffff\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">SR</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 10.95,
+"a1": 15.45,
+"y0": 2.3,
+"y1": 3.38,
+"p": -0.17,
+"reemplaza": [
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 108\"><rect width=\"450\" height=\"108\" fill=\"#e3b32c\"/><rect y=\"70\" width=\"450\" height=\"38\" fill=\"#211d18\"/><g font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"225\" y=\"32\" font-size=\"33\" fill=\"#2a2115\" textLength=\"310\" lengthAdjust=\"spacing\">FERRETERÍA</text><text x=\"225\" y=\"64\" font-size=\"33\" fill=\"#2a2115\" textLength=\"400\" lengthAdjust=\"spacing\">DONDE EL TURCO</text><text x=\"225\" y=\"100\" font-family=\"Arial Black\" font-size=\"30\" fill=\"#f0c62e\" textLength=\"436\" lengthAdjust=\"spacingAndGlyphs\">COMPARA LOS PRECIOS</text></g></svg>"
+}
+]
+}

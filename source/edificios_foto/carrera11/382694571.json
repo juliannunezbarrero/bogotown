@@ -1,0 +1,57 @@
+{
+"ancho": 16.2,
+"fondo": 29.0,
+"pisos": 5,
+"marco": {
+"origen": [
+624.6,
+-615.6
+],
+"derecha": [
+-0.0,
+-1.0
+],
+"fondo": [
+-1.0,
+0.0
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.35,
+"a1": 3.8,
+"y0": 4.24,
+"y1": 4.81,
+"p": -0.16,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 345 57\"><rect width=\"345\" height=\"57\" fill=\"#1d3f8f\"/><rect y=\"53\" width=\"345\" height=\"4\" fill=\"#142c68\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"><circle cx=\"27\" cy=\"28\" r=\"16\"/><path d=\"M31 17C22 19 20 27 25 31C29 34 27 39 21 40\"/></g><text x=\"54\" y=\"38\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"27\" fill=\"#ffffff\" textLength=\"280\" lengthAdjust=\"spacingAndGlyphs\">BOGOTANA DE BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.6,
+"a1": 2.2,
+"y0": 3.05,
+"y1": 3.45,
+"p": 0.9,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 40\"><rect width=\"160\" height=\"40\" fill=\"#18222e\"/><text x=\"8\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#5fb4ff\" stroke=\"#5fb4ff\" stroke-width=\"3\" stroke-opacity=\"0.4\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">BELLEZA</text><text x=\"8\" y=\"31\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"31\" fill=\"#ffffff\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">BELLEZA</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.3,
+"a1": 14.4,
+"y0": 2.95,
+"y1": 3.55,
+"p": 1.89,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 60\"><rect width=\"110\" height=\"60\" fill=\"#f0c81e\"/><text x=\"7\" y=\"38\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"23\" fill=\"#1c1c1c\" textLength=\"96\" lengthAdjust=\"spacingAndGlyphs\">ARRIENDO</text></svg>"
+}
+]
+}

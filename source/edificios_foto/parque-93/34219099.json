@@ -1,0 +1,69 @@
+{
+"ancho": 22.1,
+"fondo": 15.6,
+"pisos": 3,
+"marco": {
+"origen": [
+467.3,
+-125.25
+],
+"derecha": [
+-0.00862,
+0.99996
+],
+"fondo": [
+0.99996,
+0.00862
+]
+},
+"logos": [
+{
+"cara": "izq",
+"a0": 0.9,
+"a1": 4.0,
+"y0": 7.12,
+"y1": 7.76,
+"p": 0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 64\"><text x=\"7\" y=\"54\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"58\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#777b80\" stroke=\"#777b80\" stroke-width=\"2\">McDonald's</text><text x=\"4\" y=\"51\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"900\" font-size=\"58\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"2\">McDonald's</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 7.1,
+"a1": 8.6,
+"y0": 1.8,
+"y1": 2.4,
+"p": 1.22,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 150 60\"><text x=\"6\" y=\"46\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"52\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1eee9\" stroke=\"#f1eee9\" stroke-width=\"0.8\">McCafé</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.75,
+"a1": 7.0,
+"y0": 1.75,
+"y1": 2.25,
+"p": 1.72,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 125 50\"><rect width=\"125\" height=\"50\" fill=\"#2a2523\"/><text x=\"6\" y=\"38\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"43\" textLength=\"112\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1eee9\" stroke=\"#f1eee9\" stroke-width=\"0.6\">McCafé</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 9.4,
+"a1": 11.25,
+"y0": 2.62,
+"y1": 3.12,
+"p": 0.48,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 185 50\"><rect width=\"185\" height=\"50\" fill=\"#ece7dc\"/><text x=\"25\" y=\"34\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"34\" textLength=\"135\" lengthAdjust=\"spacingAndGlyphs\"><tspan fill=\"#27408f\">p</tspan><tspan fill=\"#e8862a\">o</tspan><tspan fill=\"#27408f\">s</tspan><tspan fill=\"#3b9bd0\">t</tspan><tspan fill=\"#d9443a\">r</tspan><tspan fill=\"#27408f\">e</tspan><tspan fill=\"#4a9a55\">s</tspan></text></svg>"
+}
+]
+}

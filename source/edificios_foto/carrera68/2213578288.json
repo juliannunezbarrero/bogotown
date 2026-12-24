@@ -1,0 +1,46 @@
+{
+"ancho": 12.6,
+"fondo": 6.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-3290.81,
+2228.51
+],
+"derecha": [
+-0.14956,
+0.98875
+],
+"fondo": [
+0.98875,
+0.14956
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.75,
+"a1": 4.5,
+"y0": 4.12,
+"y1": 4.98,
+"p": -0.03,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 86\"><rect width=\"375\" height=\"86\" fill=\"#2b2c30\"/><g fill=\"none\" stroke=\"#d8d8d8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 10C19 15 21 20 26 21C31 22 36 20 37 13\"/><path d=\"M25 21C22 25 19 29 17 33C18 36 22 36 25 33L30 31\"/><path d=\"M35 19C42 25 47 34 46 45C45 53 47 60 49 74\"/><path d=\"M25 34C24 40 26 45 30 49C27 56 29 62 26 74H32C34 66 37 61 40 57C41 63 41 68 42 74H49\"/><path d=\"M26 40C20 39 15 41 11 46L15 51\"/><path d=\"M29 48C23 48 19 52 18 58L22 61\"/><path d=\"M46 45C52 48 52 55 50 60\"/></g><circle cx=\"26\" cy=\"27\" r=\"1.4\" fill=\"#d8d8d8\"/><text x=\"60\" y=\"47\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"47\" fill=\"#f0f0f0\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">CasaToro Usados</text><text x=\"60\" y=\"74\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"18\" fill=\"#c4c4c4\" textLength=\"306\" lengthAdjust=\"spacing\">Compre con confianza</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.75,
+"a1": 11.7,
+"y0": 4.34,
+"y1": 4.8,
+"p": -0.03,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 295 46\"><rect width=\"295\" height=\"46\" fill=\"#2b2c30\"/><text x=\"8\" y=\"36\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"37\" fill=\"#e6e6e6\" textLength=\"279\" lengthAdjust=\"spacing\">PREMIUM</text></svg>"
+}
+]
+}

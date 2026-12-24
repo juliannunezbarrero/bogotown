@@ -1,0 +1,49 @@
+{
+"ancho": 18.9,
+"fondo": 27.0,
+"pisos": 1,
+"marco": {
+"origen": [
+-734.49,
+-2301.93
+],
+"derecha": [
+0.98462,
+-0.17469
+],
+"fondo": [
+-0.17469,
+-0.98462
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.0,
+"a1": 4.45,
+"y0": 3.46,
+"y1": 5.76,
+"p": 0.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 230\"><path d=\"M62 48C34 76 34 122 72 142C112 160 166 146 180 104C188 78 180 56 168 44L156 58C168 84 160 116 128 128C92 138 62 118 60 84Z\" fill=\"#c8283a\"/><path d=\"M66 116C78 142 126 156 160 128L150 112L84 104Z\" fill=\"#1d2a6b\"/><circle cx=\"113\" cy=\"73\" r=\"56\" fill=\"#1d2a6b\"/><circle cx=\"113\" cy=\"73\" r=\"49\" fill=\"#ffffff\"/><path d=\"M74 80C70 42 94 28 120 30C148 32 160 54 155 82C151 108 134 122 114 121C92 120 77 104 74 80Z\" fill=\"#1d2a6b\"/><path d=\"M84 76C84 56 98 48 118 49C138 50 147 62 146 80C144 102 130 115 116 114C98 113 85 98 84 76Z\" fill=\"#ffffff\"/><path d=\"M84 72C84 48 102 40 120 42C138 43 148 56 147 72C138 60 126 58 114 61C102 64 92 62 84 72Z\" fill=\"#1d2a6b\"/><path d=\"M93 73Q101 66 109 72M122 72Q130 66 138 73M116 74L113 87L120 88\" fill=\"none\" stroke=\"#1d2a6b\" stroke-width=\"3.5\"/><circle cx=\"102\" cy=\"76\" r=\"3\" fill=\"#1d2a6b\"/><circle cx=\"130\" cy=\"76\" r=\"3\" fill=\"#1d2a6b\"/><path d=\"M99 93Q116 101 133 92Q128 107 116 107Q104 106 99 93Z\" fill=\"#1d2a6b\"/><path d=\"M104 96Q116 101 128 96Q116 105 104 96Z\" fill=\"#ffffff\"/><rect x=\"57\" y=\"68\" width=\"14\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1d2a6b\" stroke-width=\"4\"/><path d=\"M187 2L191 24L207 13L197 29L222 33L197 38L208 54L191 43L187 66L182 43L165 54L176 38L150 33L176 29L166 13L182 24Z\" fill=\"#1d2a6b\"/><circle cx=\"187\" cy=\"33\" r=\"5\" fill=\"#ffffff\"/><g fill=\"#c0303a\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"67\"><text x=\"3\" y=\"223\" textLength=\"156\" lengthAdjust=\"spacingAndGlyphs\">STANK</text><text x=\"206\" y=\"223\" textLength=\"37\" lengthAdjust=\"spacingAndGlyphs\">V</text></g><ellipse cx=\"183\" cy=\"199\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"#c0303a\" stroke-width=\"8\"/><path d=\"M183 170V228\" stroke=\"#c0303a\" stroke-width=\"7\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 14.25,
+"a1": 16.8,
+"y0": 3.6,
+"y1": 6.05,
+"p": 0.27,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 245\"><rect width=\"255\" height=\"245\" fill=\"#17603f\"/><text x=\"128\" y=\"35\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"19\" fill=\"#ffffff\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">PIZZA</text><path d=\"M24 62Q44 60 58 48Q128 32 198 48Q212 60 232 62V103H24Z\" fill=\"#ffffff\"/><path d=\"M29 66Q48 64 62 52Q128 38 194 52Q208 64 227 66V98H29Z\" fill=\"#17603f\"/><path d=\"M33 69Q50 67 64 56Q128 43 192 56Q206 67 223 69V94H33Z\" fill=\"#c4282f\"/><text x=\"128\" y=\"90\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"38\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"1.5\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">PAPA JOHNS</text><g fill=\"#ffffff\" font-family=\"Arial\" font-weight=\"bold\"><text x=\"25\" y=\"128\" font-size=\"21\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">MEJORES INGREDIENTES</text><text x=\"25\" y=\"150\" font-size=\"21\" textLength=\"115\" lengthAdjust=\"spacingAndGlyphs\">MEJOR PIZZA</text><text x=\"74\" y=\"209\" font-size=\"47\" textLength=\"166\" lengthAdjust=\"spacingAndGlyphs\">705-0505</text></g><circle cx=\"47\" cy=\"192\" r=\"19\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><path d=\"M39 181L44 180L47 188L43 191Q46 197 51 199L55 195L61 200L58 205Q51 207 43 198Q35 189 39 181Z\" fill=\"#ffffff\"/></svg>"
+}
+]
+}

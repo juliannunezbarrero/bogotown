@@ -1,0 +1,45 @@
+{
+"ancho": 10.0,
+"fondo": 14.3,
+"pisos": 2,
+"marco": {
+"origen": [
+230.7,
+1419.0
+],
+"derecha": [
+0.06983,
+-0.99756
+],
+"fondo": [
+-0.99756,
+-0.06983
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 5.72,
+"a1": 6.32,
+"y0": 0.16,
+"y1": 0.38,
+"p": 0.02,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 60 22\"><rect width=\"60\" height=\"22\" fill=\"#2b3032\"/><g fill=\"none\" stroke=\"#d4d4cf\" stroke-width=\"0.8\"><path d=\"M17 2.5C8 3 4 7 4 11s4 8 13 8.500\"/><path d=\"M43 2.500C52 3 56 7 56 11s-4 8-13 8.500\"/></g><g fill=\"#d4d4cf\"><ellipse cx=\"13\" cy=\"4\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(-25 13 4)\"/><ellipse cx=\"8\" cy=\"6.500\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(-50 8 6.500)\"/><ellipse cx=\"5\" cy=\"11\" rx=\"1.100\" ry=\"2.500\"/><ellipse cx=\"8\" cy=\"15.500\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(50 8 15.500)\"/><ellipse cx=\"13\" cy=\"18\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(25 13 18)\"/><ellipse cx=\"47\" cy=\"4\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(25 47 4)\"/><ellipse cx=\"52\" cy=\"6.500\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(50 52 6.500)\"/><ellipse cx=\"55\" cy=\"11\" rx=\"1.100\" ry=\"2.500\"/><ellipse cx=\"52\" cy=\"15.500\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(-50 52 15.500)\"/><ellipse cx=\"47\" cy=\"18\" rx=\"2.600\" ry=\"1.100\" transform=\"rotate(-25 47 18)\"/></g><text x=\"30\" y=\"16.500\" text-anchor=\"middle\" font-family=\"Georgia\" font-weight=\"bold\" font-size=\"16\" textLength=\"25\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#d4d4cf\">DB</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.75,
+"a1": 7.65,
+"y0": 1.3,
+"y1": 2.1,
+"p": 0.02,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 80\"><rect width=\"90\" height=\"80\" fill=\"#d9ad2c\"/><path d=\"M0 20L20 0M0 40L40 0M0 60L60 0M0 80L80 0M10 80L90 0M30 80L90 20M50 80L90 40M70 80L90 60\" stroke=\"#e8c65a\" stroke-width=\"1\"/><text x=\"45\" y=\"15\" text-anchor=\"middle\" font-family=\"Arial Black\" font-weight=\"900\" font-size=\"11\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#3a2412\">HUEVOS DEL NORTE</text><path d=\"M31 31C28 25 32 22 35 25C37 20 41 22 41 26C45 25 45 30 42 32Z\" fill=\"#c92a20\"/><path d=\"M31 32C31 27 41 27 42 33C44 41 52 43 59 34C65 43 60 57 47 57C34 57 29 47 31 32Z\" fill=\"#b9432a\"/><path d=\"M31 33L25 36L31 38Z\" fill=\"#f0871f\"/><circle cx=\"35\" cy=\"33\" r=\"1.300\" fill=\"#1b1c1e\"/><path d=\"M43 44Q50 53 57 43\" fill=\"none\" stroke=\"#6d2415\" stroke-width=\"2\"/><g fill=\"#f3dfc0\" stroke=\"#a97b4a\" stroke-width=\"0.600\"><ellipse cx=\"32\" cy=\"58\" rx=\"5\" ry=\"6\"/><ellipse cx=\"41\" cy=\"57\" rx=\"5\" ry=\"6\"/><ellipse cx=\"50\" cy=\"57\" rx=\"5\" ry=\"6\"/><ellipse cx=\"59\" cy=\"58\" rx=\"5\" ry=\"6\"/></g><path d=\"M23 60H68L62 74H29Z\" fill=\"#70451f\"/><path d=\"M25 65H66M27 70H64\" stroke=\"#a97b4a\" stroke-width=\"1.200\"/></svg>"
+}
+]
+}

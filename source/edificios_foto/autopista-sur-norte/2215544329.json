@@ -1,0 +1,45 @@
+{
+"ancho": 16.5,
+"fondo": 23.4,
+"pisos": 2,
+"marco": {
+"origen": [
+-2130.1,
+-4645.67
+],
+"derecha": [
+0.30977,
+0.95081
+],
+"fondo": [
+0.95081,
+-0.30977
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 3.0,
+"a1": 13.3,
+"y0": 6.1,
+"y1": 7.25,
+"p": -0.16,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1030 115\"><text x=\"4\" y=\"101\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"112\" fill=\"#e9a13b\" stroke=\"#e9a13b\" stroke-width=\"2\" textLength=\"428\" lengthAdjust=\"spacingAndGlyphs\">CENTRO</text><g fill=\"none\" stroke=\"#d3dade\" stroke-width=\"21\"><path d=\"M533 34A33 33 0 1 0 533 82\"/><circle cx=\"606\" cy=\"58\" r=\"33\"/><path d=\"M679 101V15M679 58Q680 25 716 26\"/><circle cx=\"769\" cy=\"58\" r=\"33\"/><path d=\"M843 101V15M843 55A30 30 0 0 1 903 55V101\"/><circle cx=\"972\" cy=\"58\" r=\"33\"/><path d=\"M1007 15V101\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.4,
+"a1": 11.5,
+"y0": 1.78,
+"y1": 2.88,
+"p": -0.16,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 110\"><rect width=\"210\" height=\"110\" fill=\"#163d8f\"/><rect x=\"14\" y=\"9\" width=\"182\" height=\"27\" fill=\"#e8c04a\"/><text x=\"105\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"18\" fill=\"#18336f\" textLength=\"172\" lengthAdjust=\"spacingAndGlyphs\">¡NOS TRASLADAMOS!</text><g fill=\"#ffffff\" font-family=\"Arial\" text-anchor=\"middle\"><text x=\"105\" y=\"53\" font-size=\"13\" textLength=\"180\" lengthAdjust=\"spacingAndGlyphs\">AHORA TE ATENDEREMOS EN</text><text x=\"105\" y=\"73\" font-size=\"15\" font-weight=\"bold\" textLength=\"186\" lengthAdjust=\"spacingAndGlyphs\">CENTRO CORONA TOBERÍN</text><text x=\"112\" y=\"94\" font-size=\"15\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">Calle 164 # 23 - 40</text></g><path d=\"M38 96C34 90 32 88 32 85A6 6 0 0 1 44 85C44 88 42 90 38 96Z\" fill=\"#ffffff\"/><circle cx=\"38\" cy=\"85\" r=\"2.2\" fill=\"#163d8f\"/></svg>"
+}
+]
+}

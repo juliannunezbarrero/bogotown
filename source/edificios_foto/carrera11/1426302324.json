@@ -1,0 +1,57 @@
+{
+"ancho": 21.9,
+"fondo": 15.6,
+"pisos": 6,
+"marco": {
+"origen": [
+663.0,
+-730.6
+],
+"derecha": [
+-0.00926,
+0.99996
+],
+"fondo": [
+0.99996,
+0.00926
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 11.2,
+"a1": 15.8,
+"y0": 2.42,
+"y1": 3.28,
+"p": -1.4,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 86\"><path d=\"M24 3H98Q112 3 118 9H436Q456 9 456 26Q456 34 450 40Q458 48 458 62Q458 80 440 80H150Q138 85 122 84H52Q34 84 34 68V62Q3 58 3 32Q3 7 24 3Z\" fill=\"#f4f3ef\" stroke=\"#1c1c1e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M52 14C28 6 11 18 13 35C15 52 38 54 41 39C43 28 29 25 27 35\" fill=\"none\" stroke=\"#1c1c1e\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"42\" y=\"74\" font-family=\"Georgia,serif\" font-size=\"84\" fill=\"#1c1c1e\" textLength=\"50\" lengthAdjust=\"spacingAndGlyphs\">B</text><circle cx=\"121\" cy=\"45\" r=\"33\" fill=\"#1c1c1e\"/><g fill=\"none\" stroke=\"#8a8a88\" stroke-width=\"1\"><circle cx=\"121\" cy=\"45\" r=\"29\" stroke=\"#f4f3ef\" stroke-width=\"1.5\"/><circle cx=\"121\" cy=\"45\" r=\"24\"/><circle cx=\"121\" cy=\"45\" r=\"20\"/><circle cx=\"121\" cy=\"45\" r=\"16\"/></g><circle cx=\"121\" cy=\"45\" r=\"10\" fill=\"#4a4a4c\"/><circle cx=\"121\" cy=\"45\" r=\"2\" fill=\"#f4f3ef\"/><text x=\"158\" y=\"70\" font-family=\"Georgia,serif\" font-size=\"72\" fill=\"#1c1c1e\" stroke=\"#1c1c1e\" stroke-width=\"1\" textLength=\"288\" lengthAdjust=\"spacingAndGlyphs\">LICLUB</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.0,
+"a1": 20.3,
+"y0": 4.38,
+"y1": 5.05,
+"p": -0.1,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 67\"><rect width=\"730\" height=\"67\" fill=\"#d04f30\"/><rect x=\"1\" y=\"1\" width=\"728\" height=\"65\" fill=\"none\" stroke=\"#a93c22\" stroke-width=\"2\"/><text x=\"47\" y=\"49\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"40\" fill=\"#4a2a22\" textLength=\"580\" lengthAdjust=\"spacingAndGlyphs\">PANDEBONO DEL VALLE</text><text x=\"44\" y=\"47\" font-family=\"Arial Black,Arial,sans-serif\" font-weight=\"900\" font-size=\"40\" fill=\"#f1eee6\" stroke=\"#f1eee6\" stroke-width=\"1.5\" stroke-linejoin=\"round\" textLength=\"580\" lengthAdjust=\"spacingAndGlyphs\">PANDEBONO DEL VALLE</text><path fill-rule=\"evenodd\" d=\"M652 17H672Q690 17 690 33Q690 49 672 49H652ZM663 27V39H671Q679 39 679 33Q679 27 671 27Z\" fill=\"#f1eee6\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 10.4,
+"a1": 13.2,
+"y0": 2.8,
+"y1": 3.4,
+"p": 21.89,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 60\"><rect width=\"280\" height=\"60\" fill=\"#17191a\"/><text x=\"16\" y=\"44\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#f2f2ee\" textLength=\"248\" lengthAdjust=\"spacingAndGlyphs\">LA FACULTAD</text></svg>"
+}
+]
+}

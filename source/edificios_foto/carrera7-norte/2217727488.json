@@ -1,0 +1,57 @@
+{
+"ancho": 23.3,
+"fondo": 49.4,
+"pisos": 1,
+"marco": {
+"origen": [
+-565.28,
+-8356.99
+],
+"derecha": [
+-0.58061,
+-0.81418
+],
+"fondo": [
+-0.81418,
+0.58061
+]
+},
+"logos": [
+{
+"cara": "der",
+"a0": 8.8,
+"a1": 12.9,
+"y0": 0.55,
+"y1": 1.95,
+"p": 23.17,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 140\"><rect width=\"410\" height=\"140\" fill=\"#93979a\"/><g stroke=\"#7b8084\" stroke-width=\"2\"><path d=\"M20 0V140M45 0V140M70 0V140M95 0V140M120 0V140M145 0V140M170 0V140M195 0V140M220 0V140M245 0V140M270 0V140M295 0V140M320 0V140M345 0V140M370 0V140M395 0V140\"/></g><path d=\"M8 128L10 34Q14 12 50 14Q78 8 98 22Q125 6 160 18Q190 6 222 18Q255 8 290 16Q340 0 380 20Q406 44 400 84Q396 124 350 132L300 126L240 132L180 126L120 132L70 126Z\" fill=\"#b9bcbd\" stroke=\"#25272a\" stroke-width=\"5\" stroke-linejoin=\"round\"/><g font-family=\"Arial Black, Arial\" font-weight=\"900\" fill=\"#f1f1ee\" stroke=\"#25272a\" stroke-width=\"5\" stroke-linejoin=\"round\"><text x=\"18\" y=\"118\" font-size=\"118\" textLength=\"370\" lengthAdjust=\"spacingAndGlyphs\">DAPES</text></g><path d=\"M34 122V134M118 122V136M205 122V133M290 122V136\" stroke=\"#f1f1ee\" stroke-width=\"3\"/></svg>"
+},
+{
+"cara": "der",
+"a0": 14.3,
+"a1": 15.9,
+"y0": 0.6,
+"y1": 1.7,
+"p": 23.17,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 110\"><rect width=\"160\" height=\"110\" fill=\"#9c7552\"/><path d=\"M80 0V110\" stroke=\"#7d5b3e\" stroke-width=\"2\"/><path d=\"M6 98L8 20Q22 4 54 14Q82 4 106 14Q142 4 153 28L154 84Q146 104 112 100L60 102Z\" fill=\"#b9b4ab\" stroke=\"#2a2725\" stroke-width=\"4\" stroke-linejoin=\"round\"/><text x=\"12\" y=\"92\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"94\" fill=\"#eeeeea\" stroke=\"#2a2725\" stroke-width=\"4\" stroke-linejoin=\"round\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">POS</text></svg>"
+},
+{
+"cara": "der",
+"a0": 17.3,
+"a1": 19.5,
+"y0": 0.5,
+"y1": 1.8,
+"p": 23.17,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 130\"><rect width=\"220\" height=\"130\" fill=\"#93979a\"/><path d=\"M20 0V130M45 0V130M70 0V130M95 0V130M120 0V130M145 0V130M170 0V130M195 0V130\" stroke=\"#7b8084\" stroke-width=\"2\"/><path d=\"M6 120L20 34Q38 6 76 16Q108 4 140 16Q184 2 210 22L214 82Q206 120 164 118L90 122Z\" fill=\"#b9bcbd\" stroke=\"#25272a\" stroke-width=\"5\" stroke-linejoin=\"round\"/><text x=\"12\" y=\"108\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-style=\"italic\" font-size=\"108\" fill=\"#f1f1ee\" stroke=\"#25272a\" stroke-width=\"5\" stroke-linejoin=\"round\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">APS</text><path d=\"M10 100L70 76M150 30L206 14\" stroke=\"#25272a\" stroke-width=\"4\" fill=\"none\"/></svg>"
+}
+]
+}

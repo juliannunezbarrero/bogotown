@@ -1,0 +1,58 @@
+{
+"ancho": 10.0,
+"fondo": 14.7,
+"pisos": 2,
+"marco": {
+"origen": [
+209.48,
+1317.79
+],
+"derecha": [
+-0.04789,
+0.99885
+],
+"fondo": [
+0.99885,
+0.04789
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 7.4,
+"a1": 9.2,
+"y0": 5.55,
+"y1": 6.65,
+"p": -0.15,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 110\"><path d=\"M3 36H177L170 54L175 73H5L10 54Z\" fill=\"#1b1b1e\" stroke=\"#d9a52b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"55\" r=\"53\" fill=\"#17171a\"/><circle cx=\"90\" cy=\"55\" r=\"50\" fill=\"none\" stroke=\"#f3f0e8\" stroke-width=\"2.5\"/><path d=\"M47 66A44 44 0 0 0 133 66\" fill=\"none\" stroke=\"#e0ac2e\" stroke-width=\"5\"/><circle cx=\"90\" cy=\"52\" r=\"37\" fill=\"#2a2527\"/><path d=\"M64 39L57 23L76 27Q90 20 104 27L123 23L116 39Q121 55 111 69Q102 83 90 83Q78 83 69 69Q59 55 64 39Z\" fill=\"#efe6e0\" stroke=\"#111\" stroke-width=\"2\"/><path d=\"M62 27L73 30L66 39ZM118 27L107 30L114 39Z\" fill=\"#d98f8f\"/><path d=\"M94 28Q108 27 114 41Q113 53 102 53Q93 47 94 28Z\" fill=\"#4a4141\"/><path d=\"M73 44L85 48L76 51ZM107 44L95 48L104 51Z\" fill=\"#111\"/><circle cx=\"103\" cy=\"48\" r=\"1.6\" fill=\"#fff\"/><path d=\"M82 57Q90 53 98 57L94 64H86Z\" fill=\"#1a1517\"/><path d=\"M73 66Q82 70 90 64Q98 70 107 66Q103 79 90 79Q77 79 73 66Z\" fill=\"#7d2630\" stroke=\"#111\" stroke-width=\"1.5\"/><path d=\"M83 72Q90 68 97 72Q97 79 90 79Q83 79 83 72Z\" fill=\"#e58b93\"/><path d=\"M77 69L80 74L83 70ZM103 69L100 74L97 70Z\" fill=\"#fff\"/><text x=\"9\" y=\"63\" font-family=\"Brush Script MT, Georgia\" font-size=\"28\" font-style=\"italic\" font-weight=\"bold\" fill=\"#fff\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">The</text><text x=\"130\" y=\"63\" font-family=\"Brush Script MT, Georgia\" font-size=\"28\" font-style=\"italic\" font-weight=\"bold\" fill=\"#fff\" textLength=\"41\" lengthAdjust=\"spacingAndGlyphs\">Bro</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 7.02,
+"a1": 8.48,
+"y0": 2.12,
+"y1": 2.6,
+"p": 0.11,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 48\"><rect width=\"146\" height=\"48\" fill=\"#0d1014\"/><rect x=\"3\" y=\"3\" width=\"140\" height=\"42\" rx=\"5\" fill=\"none\" stroke=\"#5b3fd0\" stroke-width=\"2\" stroke-dasharray=\"2 2\"/><g font-family=\"Arial\" font-size=\"32\" font-weight=\"bold\"><text x=\"11\" y=\"35\" fill=\"none\" stroke=\"#1f6f8f\" stroke-width=\"4\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Tabaco</text><text x=\"11\" y=\"35\" fill=\"#55e6b0\" textLength=\"124\" lengthAdjust=\"spacingAndGlyphs\">Tabaco</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.55,
+"a1": 4.0,
+"y0": 2.59,
+"y1": 2.88,
+"p": -1.46,
+"reemplaza": [
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 145 29\"><rect width=\"145\" height=\"29\" fill=\"#25262a\"/><path d=\"M8 25H137\" stroke=\"#f0f0ec\" stroke-width=\"1.5\"/><text x=\"6\" y=\"21\" font-family=\"Arial Black, Arial\" font-size=\"20\" font-weight=\"900\" fill=\"#f0f0ec\" textLength=\"133\" lengthAdjust=\"spacingAndGlyphs\">GOURMETES</text></svg>"
+}
+]
+}

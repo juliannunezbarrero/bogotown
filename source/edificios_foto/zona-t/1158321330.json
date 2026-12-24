@@ -1,0 +1,68 @@
+{
+"ancho": 15.3,
+"fondo": 14.5,
+"pisos": 2,
+"marco": {
+"origen": [
+308.5,
+1155.2
+],
+"derecha": [
+-0.0595,
+0.99823
+],
+"fondo": [
+0.99823,
+0.0595
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.8,
+"a1": 11.9,
+"y0": 8.3,
+"y1": 9.3,
+"p": -0.35,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 910 100\"><g font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"100\"><text x=\"16\" y=\"88\" textLength=\"866\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#17305c\" stroke=\"#17305c\" stroke-width=\"18\" stroke-linejoin=\"round\">SKECHERS</text><text x=\"20\" y=\"84\" textLength=\"866\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#8d959c\" stroke=\"#8d959c\" stroke-width=\"3\">SKECHERS</text><text x=\"22\" y=\"82\" textLength=\"866\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#f1f2ef\" stroke=\"#f1f2ef\" stroke-width=\"2\">SKECHERS</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.05,
+"a1": 11.5,
+"y0": 2.8,
+"y1": 3.72,
+"p": -0.07,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 245 92\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#702e6a\"/><stop offset=\"1\" stop-color=\"#8f3b7e\"/></linearGradient></defs><rect width=\"245\" height=\"92\" fill=\"url(#g)\"/><text x=\"5\" y=\"53\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"700\" font-size=\"66\" textLength=\"232\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">SKECHERS.</text><text x=\"66\" y=\"84\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"400\" font-size=\"31\" textLength=\"68\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">BRILLA</text><text x=\"139\" y=\"82\" font-family=\"Brush Script MT, cursive\" font-style=\"italic\" font-size=\"27\" textLength=\"84\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#ffffff\">con estilo</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 1.75,
+"a1": 2.9,
+"y0": 0.66,
+"y1": 0.84,
+"p": 0.34,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 115 18\"><rect width=\"115\" height=\"18\" fill=\"#2a343c\"/><text x=\"4\" y=\"14.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b9c6cc\">SKECHERS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.7,
+"a1": 6.8,
+"y0": 0.66,
+"y1": 0.84,
+"p": 0.34,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 18\"><rect width=\"110\" height=\"18\" fill=\"#2a343c\"/><text x=\"4\" y=\"14.5\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-style=\"italic\" font-size=\"15\" textLength=\"101\" lengthAdjust=\"spacingAndGlyphs\" fill=\"#b9c6cc\">SKECHERS</text></svg>"
+}
+]
+}

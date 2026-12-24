@@ -1,0 +1,36 @@
+{
+"ancho": 8.7,
+"fondo": 15.3,
+"pisos": 5,
+"marco": {
+"origen": [
+-3156.4,
+-7437.9
+],
+"derecha": [
+-0.26764,
+-0.96352
+],
+"fondo": [
+-0.96352,
+0.26764
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.25,
+"a1": 8.55,
+"y0": 2.85,
+"y1": 4.0,
+"p": -0.37,
+"reemplaza": [
+0,
+1,
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 830 115\"><rect width=\"830\" height=\"115\" fill=\"#17181a\"/><rect x=\"2\" y=\"2\" width=\"826\" height=\"111\" fill=\"none\" stroke=\"#3a3b3d\" stroke-width=\"3\"/><g fill=\"#f4f4f0\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><text x=\"18\" y=\"55\" font-size=\"52\" textLength=\"600\" lengthAdjust=\"spacingAndGlyphs\">CENTRO RADIOLOGICO 170</text><text x=\"18\" y=\"101\" font-size=\"40\" textLength=\"590\" lengthAdjust=\"spacingAndGlyphs\">TOMOGRAFIAS - PANORAMICAS</text><text x=\"636\" y=\"102\" font-size=\"25\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">PBX: 6791005</text></g><rect x=\"636\" y=\"24\" width=\"84\" height=\"9\" fill=\"#e9e9e5\"/><rect x=\"636\" y=\"39\" width=\"84\" height=\"9\" fill=\"#e9e9e5\"/><rect x=\"732\" y=\"9\" width=\"80\" height=\"66\" fill=\"#f0f0ec\"/><g fill=\"none\" stroke=\"#17181a\" stroke-width=\"9\"><path d=\"M748 66V18H766Q783 18 783 31Q783 43 766 43H748\"/><path d=\"M764 43L798 70M798 44L770 70\"/></g></svg>"
+}
+]
+}

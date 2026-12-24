@@ -1,0 +1,53 @@
+{
+"ancho": 11.1,
+"fondo": 19.9,
+"pisos": 1,
+"marco": {
+"origen": [
+-1530.01,
+-1073.52
+],
+"derecha": [
+-0.30669,
+-0.95181
+],
+"fondo": [
+-0.95181,
+0.30669
+]
+},
+"logos": [
+{
+"y0": 1.08,
+"y1": 1.75,
+"reemplaza": [
+0,
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 67\"><rect width=\"45\" height=\"67\" fill=\"#f2f1ea\"/><text x=\"22.5\" y=\"12.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"11\" fill=\"#b32820\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">GARAJE</text><text x=\"22.5\" y=\"39.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"25\" fill=\"#1c1c1c\" text-anchor=\"middle\">P</text><circle cx=\"22.5\" cy=\"31\" r=\"14\" fill=\"none\" stroke=\"#c0281f\" stroke-width=\"3.6\"/><path d=\"M12.6 21.1L32.4 40.9\" stroke=\"#c0281f\" stroke-width=\"3.4\"/><text x=\"22.5\" y=\"55\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"22.5\" y=\"63.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#222222\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>",
+"perfil": [
+[
+0.5518,
+1.16
+],
+[
+0.9982,
+1.16
+]
+]
+},
+{
+"cara": "frente",
+"a0": 1.95,
+"a1": 2.4,
+"y0": 1.15,
+"y1": 1.8,
+"p": 1.16,
+"reemplaza": [
+2,
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 65\"><rect width=\"45\" height=\"65\" fill=\"#e9e8cf\"/><rect x=\"8\" y=\"5\" width=\"29\" height=\"36\" rx=\"2\" fill=\"#1c1c1c\"/><text x=\"22.5\" y=\"34.5\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"32\" fill=\"#e6e48a\" text-anchor=\"middle\">P</text><rect y=\"45\" width=\"45\" height=\"20\" fill=\"#d9dc7a\"/><text x=\"22.5\" y=\"53.5\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#1c1c1c\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PROHIBIDO</text><text x=\"22.5\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"8\" fill=\"#1c1c1c\" text-anchor=\"middle\" textLength=\"40\" lengthAdjust=\"spacingAndGlyphs\">PARQUEAR</text></svg>"
+}
+]
+}

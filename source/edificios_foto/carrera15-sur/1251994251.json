@@ -1,0 +1,130 @@
+{
+"ancho": 22.4,
+"fondo": 10.6,
+"pisos": 5,
+"marco": {
+"origen": [
+109.96,
+1634.84
+],
+"derecha": [
+-0.03407,
+0.99942
+],
+"fondo": [
+0.99942,
+0.03407
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.7,
+"a1": 5.3,
+"y0": 2.6,
+"y1": 3.9,
+"p": -0.33,
+"reemplaza": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 130\"><rect width=\"460\" height=\"130\" fill=\"#17171a\"/><rect y=\"126\" width=\"460\" height=\"4\" fill=\"#d9482b\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"11\" stroke-linecap=\"round\"><path d=\"M137 14V74Q137 84 147 84\"/><circle cx=\"181\" cy=\"62\" r=\"22\"/><path d=\"M218 14V74Q218 84 228 84\"/><path d=\"M284 62A22 22 0 1 0 262 84M284 62V84\"/></g><text x=\"125\" y=\"114\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#f0793a\" textLength=\"170\" lengthAdjust=\"spacingAndGlyphs\">COMPUTADORES</text><g fill=\"#f0793a\"><circle cx=\"12\" cy=\"28\" r=\"3\"/><circle cx=\"12\" cy=\"53\" r=\"3\"/><circle cx=\"12\" cy=\"78\" r=\"3\"/></g><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#e8e8e8\"><text x=\"20\" y=\"32\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Servicio técnico</text><text x=\"20\" y=\"57\" textLength=\"82\" lengthAdjust=\"spacingAndGlyphs\">Soporte y venta</text><text x=\"20\" y=\"82\" textLength=\"48\" lengthAdjust=\"spacingAndGlyphs\">Celulares</text><text x=\"345\" y=\"113\" font-size=\"15\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">310 7681949</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.78,
+"a1": 6.94,
+"y0": 2.6,
+"y1": 3.8,
+"p": -0.36,
+"reemplaza": [
+7,
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 116 120\"><rect width=\"116\" height=\"120\" fill=\"#17171a\"/><path d=\"M58 7L95 28V67L58 88L21 67V28Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M21 50V67L58 88L95 67\" fill=\"none\" stroke=\"#e0643a\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M33 63V34L45 49L57 34V63\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M66 35H81V55Q81 64 72 64H66\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"7\"/><text x=\"58\" y=\"110\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#ffffff\" textLength=\"106\" lengthAdjust=\"spacingAndGlyphs\">MJ COMPUTERS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.98,
+"a1": 10.7,
+"y0": 2.28,
+"y1": 3.94,
+"p": -0.33,
+"reemplaza": [
+9,
+10,
+11,
+12
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 372 166\"><rect width=\"372\" height=\"166\" fill=\"#d6402f\"/><rect y=\"134\" width=\"372\" height=\"32\" fill=\"#e4e0d8\"/><g font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" fill=\"#ffffff\" stroke=\"#3a2020\" stroke-width=\"3\" paint-order=\"stroke\"><text x=\"8\" y=\"39\" font-size=\"34\" textLength=\"356\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO DE COMPUTADORES</text><text x=\"36\" y=\"79\" font-size=\"34\" textLength=\"300\" lengthAdjust=\"spacingAndGlyphs\">COMPRA Y VENTA DE EQUIPOS</text><text x=\"204\" y=\"122\" font-size=\"36\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">315 806 1260</text></g><text x=\"34\" y=\"158\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#3a3a3a\" textLength=\"326\" lengthAdjust=\"spacingAndGlyphs\">SERVICIO TECNICO COMPUTERS</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 13.1,
+"a1": 16.4,
+"y0": 2.6,
+"y1": 3.85,
+"p": -0.33,
+"reemplaza": [
+14,
+15,
+16
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 125\"><rect width=\"330\" height=\"125\" fill=\"#2f8263\"/><g fill=\"#d9ebe2\"><path d=\"M71 12Q84 27 71 47Q58 27 71 12Z\"/><path d=\"M42 26Q64 34 66 62Q43 55 42 26Z\"/><path d=\"M100 26Q78 34 76 62Q99 55 100 26Z\"/><path d=\"M45 58Q63 62 68 80V94Q47 84 45 58Z\"/><path d=\"M97 58Q79 62 74 80V94Q95 84 97 58Z\"/></g><text x=\"115\" y=\"62\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"43\" fill=\"#ffffff\" textLength=\"165\" lengthAdjust=\"spacingAndGlyphs\">UGREEN</text><rect x=\"105\" y=\"94\" width=\"82\" height=\"23\" rx=\"3\" fill=\"#f1f1ee\"/><rect x=\"198\" y=\"94\" width=\"82\" height=\"23\" rx=\"3\" fill=\"#f1f1ee\"/><g font-family=\"Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#2f6b53\" text-anchor=\"middle\"><text x=\"146\" y=\"110\" textLength=\"72\" lengthAdjust=\"spacingAndGlyphs\">Accesorios</text><text x=\"239\" y=\"110\" textLength=\"64\" lengthAdjust=\"spacingAndGlyphs\">Garantía</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.4,
+"a1": 21.15,
+"y0": 2.62,
+"y1": 3.86,
+"p": -0.33,
+"reemplaza": [
+17,
+18,
+19
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 124\"><rect width=\"375\" height=\"124\" fill=\"#cfd0ca\"/><g fill=\"none\" stroke=\"#d99a26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M112 22Q80 4 50 22Q34 32 22 46Q36 64 56 70\" stroke-width=\"10\"/><path d=\"M48 74Q80 90 110 72Q126 62 138 48Q124 30 104 24\" stroke-width=\"10\"/><path d=\"M102 36Q82 26 64 34Q52 44 66 48L94 50Q108 56 94 64Q76 70 58 60\" stroke-width=\"9\"/></g><text x=\"155\" y=\"58\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"56\" fill=\"#3d4148\" textLength=\"194\" lengthAdjust=\"spacingAndGlyphs\">SIDERAL</text><circle cx=\"358\" cy=\"20\" r=\"5\" fill=\"none\" stroke=\"#3d4148\" stroke-width=\"1.5\"/><rect x=\"155\" y=\"73\" width=\"92\" height=\"5\" fill=\"#d49528\"/><text x=\"255\" y=\"84\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" fill=\"#d49528\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">VISUAL</text><text x=\"20\" y=\"112\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#5a5d60\" textLength=\"335\" lengthAdjust=\"spacing\">CENTRO DE EXPERIENCIA VISUAL</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.8,
+"a1": 2.4,
+"y0": 10.55,
+"y1": 11.2,
+"p": -0.18,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 65\"><rect width=\"160\" height=\"65\" fill=\"#cdb5ab\"/><text x=\"80\" y=\"49\" text-anchor=\"middle\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"50\" fill=\"#b98f88\" textLength=\"92\" lengthAdjust=\"spacingAndGlyphs\">hsr</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 2.65,
+"a1": 3.45,
+"y0": 1.75,
+"y1": 2.15,
+"p": 0.9,
+"reemplaza": [
+20
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 40\"><rect width=\"80\" height=\"40\" fill=\"#17171a\"/><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M13 7V29Q13 33 17 33\"/><circle cx=\"30\" cy=\"25\" r=\"8\"/><path d=\"M45 7V29Q45 33 49 33\"/><path d=\"M70 25A8 8 0 1 0 62 33M70 25V33\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 20.4,
+"a1": 21.6,
+"y0": 0.18,
+"y1": 0.48,
+"p": 0.95,
+"reemplaza": [
+22
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 30\"><rect width=\"120\" height=\"30\" fill=\"#2d2d2d\"/><text x=\"60\" y=\"21\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"20\" fill=\"#ffffff\" textLength=\"104\" lengthAdjust=\"spacingAndGlyphs\">Transitions</text></svg>"
+}
+]
+}

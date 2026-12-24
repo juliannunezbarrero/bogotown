@@ -1,0 +1,109 @@
+{
+"ancho": 7.0,
+"fondo": 7.6,
+"pisos": 1,
+"marco": {
+"origen": [
+-2172.52,
+-9342.34
+],
+"derecha": [
+-0.44151,
+-0.89726
+],
+"fondo": [
+-0.89726,
+0.44151
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 1.76,
+"a1": 2.08,
+"y0": 1.91,
+"y1": 3.44,
+"p": 0.43,
+"reemplaza": [
+0,
+2,
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18,
+20
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 153'><rect width='32' height='153' fill='#e79a8c'/><g font-family='Arial' font-weight='bold' font-size='14' fill='#1d1f1c'><text x='9' y='16' textLength='14' lengthAdjust='spacingAndGlyphs'>P</text><text x='8' y='29.1' textLength='16' lengthAdjust='spacingAndGlyphs'>A</text><text x='9' y='42.2' textLength='15' lengthAdjust='spacingAndGlyphs'>R</text><text x='8' y='55.3' textLength='16' lengthAdjust='spacingAndGlyphs'>Q</text><text x='8.5' y='68.4' textLength='15' lengthAdjust='spacingAndGlyphs'>U</text><text x='9' y='81.5' textLength='14' lengthAdjust='spacingAndGlyphs'>E</text><text x='8' y='94.6' textLength='16' lengthAdjust='spacingAndGlyphs'>A</text><text x='8.5' y='107.7' textLength='15' lengthAdjust='spacingAndGlyphs'>D</text><text x='9' y='120.8' textLength='14' lengthAdjust='spacingAndGlyphs'>E</text><text x='9' y='133.9' textLength='15' lengthAdjust='spacingAndGlyphs'>R</text><text x='8' y='147' textLength='16' lengthAdjust='spacingAndGlyphs'>O</text></g></svg>"
+},
+{
+"cara": "fondo",
+"a0": 1.76,
+"a1": 2.08,
+"y0": 1.91,
+"y1": 3.44,
+"p": 0.48,
+"reemplaza": [
+1,
+3,
+5,
+7,
+9,
+11,
+13,
+15,
+17,
+19,
+21
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 153'><rect width='32' height='153' fill='#e79a8c'/><g font-family='Arial' font-weight='bold' font-size='14' fill='#1d1f1c'><text x='9' y='16' textLength='14' lengthAdjust='spacingAndGlyphs'>P</text><text x='8' y='29.1' textLength='16' lengthAdjust='spacingAndGlyphs'>A</text><text x='9' y='42.2' textLength='15' lengthAdjust='spacingAndGlyphs'>R</text><text x='8' y='55.3' textLength='16' lengthAdjust='spacingAndGlyphs'>Q</text><text x='8.5' y='68.4' textLength='15' lengthAdjust='spacingAndGlyphs'>U</text><text x='9' y='81.5' textLength='14' lengthAdjust='spacingAndGlyphs'>E</text><text x='8' y='94.6' textLength='16' lengthAdjust='spacingAndGlyphs'>A</text><text x='8.5' y='107.7' textLength='15' lengthAdjust='spacingAndGlyphs'>D</text><text x='9' y='120.8' textLength='14' lengthAdjust='spacingAndGlyphs'>E</text><text x='9' y='133.9' textLength='15' lengthAdjust='spacingAndGlyphs'>R</text><text x='8' y='147' textLength='16' lengthAdjust='spacingAndGlyphs'>O</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 3.48,
+"a1": 3.8,
+"y0": 2.01,
+"y1": 3.69,
+"p": -1.16,
+"reemplaza": [
+22,
+24,
+26,
+28,
+30,
+32,
+34,
+36,
+38,
+40,
+42
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 168'><rect width='32' height='168' fill='#9fd8a4'/><g font-family='Arial' font-weight='bold' font-size='16' fill='#1d1f1c'><text x='7' y='17' textLength='18' lengthAdjust='spacingAndGlyphs'>P</text><text x='6' y='31.4' textLength='20' lengthAdjust='spacingAndGlyphs'>A</text><text x='7' y='45.8' textLength='19' lengthAdjust='spacingAndGlyphs'>R</text><text x='6' y='60.2' textLength='20' lengthAdjust='spacingAndGlyphs'>Q</text><text x='6.5' y='74.6' textLength='19' lengthAdjust='spacingAndGlyphs'>U</text><text x='7' y='89' textLength='18' lengthAdjust='spacingAndGlyphs'>E</text><text x='6' y='103.4' textLength='20' lengthAdjust='spacingAndGlyphs'>A</text><text x='6.5' y='117.8' textLength='19' lengthAdjust='spacingAndGlyphs'>D</text><text x='7' y='132.2' textLength='18' lengthAdjust='spacingAndGlyphs'>E</text><text x='7' y='146.6' textLength='19' lengthAdjust='spacingAndGlyphs'>R</text><text x='6' y='161' textLength='20' lengthAdjust='spacingAndGlyphs'>O</text></g></svg>"
+},
+{
+"cara": "fondo",
+"a0": 3.48,
+"a1": 3.8,
+"y0": 2.01,
+"y1": 3.69,
+"p": -1.11,
+"reemplaza": [
+23,
+25,
+27,
+29,
+31,
+33,
+35,
+37,
+39,
+41,
+43
+],
+"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 168'><rect width='32' height='168' fill='#9fd8a4'/><g font-family='Arial' font-weight='bold' font-size='16' fill='#1d1f1c'><text x='7' y='17' textLength='18' lengthAdjust='spacingAndGlyphs'>P</text><text x='6' y='31.4' textLength='20' lengthAdjust='spacingAndGlyphs'>A</text><text x='7' y='45.8' textLength='19' lengthAdjust='spacingAndGlyphs'>R</text><text x='6' y='60.2' textLength='20' lengthAdjust='spacingAndGlyphs'>Q</text><text x='6.5' y='74.6' textLength='19' lengthAdjust='spacingAndGlyphs'>U</text><text x='7' y='89' textLength='18' lengthAdjust='spacingAndGlyphs'>E</text><text x='6' y='103.4' textLength='20' lengthAdjust='spacingAndGlyphs'>A</text><text x='6.5' y='117.8' textLength='19' lengthAdjust='spacingAndGlyphs'>D</text><text x='7' y='132.2' textLength='18' lengthAdjust='spacingAndGlyphs'>E</text><text x='7' y='146.6' textLength='19' lengthAdjust='spacingAndGlyphs'>R</text><text x='6' y='161' textLength='20' lengthAdjust='spacingAndGlyphs'>O</text></g></svg>"
+}
+]
+}

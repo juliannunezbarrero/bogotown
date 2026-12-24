@@ -1,0 +1,45 @@
+{
+"ancho": 40.7,
+"fondo": 14.8,
+"pisos": 3,
+"marco": {
+"origen": [
+1085.89,
+-2960.67
+],
+"derecha": [
+-0.11313,
+-0.99358
+],
+"fondo": [
+-0.99358,
+0.11313
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.4,
+"a1": 14.4,
+"y0": 0.9,
+"y1": 2.8,
+"p": 3.46,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 190\"><rect width=\"1200\" height=\"190\" fill=\"#edf1e2\"/><path d=\"M0 190V95Q30 120 45 190ZM270 190Q250 70 330 0H400Q330 90 350 190ZM560 190Q600 60 720 40Q700 150 610 190ZM900 190Q880 80 960 0H1030Q1000 110 960 190Z\" fill=\"#a9cf72\"/><path d=\"M300 190Q290 90 350 40Q375 120 330 190ZM400 180Q410 70 500 15Q510 120 400 180ZM520 0Q610 10 640 85Q550 80 520 0ZM730 190Q720 90 800 25Q830 120 730 190ZM820 0Q900 20 915 100Q840 80 820 0ZM1040 185Q1050 70 1150 20Q1160 130 1040 185Z\" fill=\"#5d9b45\"/><path d=\"M640 190Q650 110 720 95Q725 160 640 190ZM460 190Q500 120 565 115Q540 180 460 190ZM1130 190Q1140 120 1200 90V190ZM980 60Q1030 10 1090 5Q1060 65 980 60Z\" fill=\"#2f6b3a\"/><path d=\"M330 185Q335 110 350 45M402 178Q445 100 498 18M732 186Q770 110 799 30M1042 183Q1090 110 1148 24M525 4Q580 40 636 82M825 4Q875 50 912 96\" fill=\"none\" stroke=\"#dcebbd\" stroke-width=\"4\"/><path d=\"M0 0H75Q50 28 0 32ZM215 0H275Q275 30 245 42Z\" fill=\"#c9528a\"/><path d=\"M15 45Q45 60 38 105Q10 85 15 45Z\" fill=\"#e58bb0\"/><path d=\"M52 22H258V126H170L145 150V126H52Z\" fill=\"#f0f0ea\" stroke=\"#303632\" stroke-width=\"6\"/><text x=\"68\" y=\"70\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"46\" fill=\"#303632\" textLength=\"174\" lengthAdjust=\"spacingAndGlyphs\">USAQUÉN</text><text x=\"108\" y=\"114\" font-family=\"Arial Narrow, Arial\" font-weight=\"bold\" font-size=\"44\" fill=\"#303632\" textLength=\"94\" lengthAdjust=\"spacingAndGlyphs\">LA #</text></svg>"
+},
+{
+"cara": "izq",
+"a0": 8.0,
+"a1": 10.8,
+"y0": 2.5,
+"y1": 3.15,
+"p": 2.29,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 65\"><rect width=\"280\" height=\"65\" fill=\"#e5b72d\"/><rect x=\"3\" y=\"3\" width=\"274\" height=\"59\" fill=\"none\" stroke=\"#b52e25\" stroke-width=\"3\"/><text x=\"25\" y=\"48\" font-family=\"Arial Black, Arial\" font-weight=\"900\" font-size=\"42\" fill=\"#b52e25\" textLength=\"230\" lengthAdjust=\"spacingAndGlyphs\">FÚTBOL</text></svg>"
+}
+]
+}

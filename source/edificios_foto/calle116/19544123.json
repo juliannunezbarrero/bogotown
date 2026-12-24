@@ -1,0 +1,96 @@
+{
+"ancho": 19.0,
+"fondo": 32.2,
+"pisos": 7,
+"marco": {
+"origen": [
+-1246.74,
+-2134.58
+],
+"derecha": [
+0.95369,
+-0.30078
+],
+"fondo": [
+-0.30078,
+-0.95369
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 6.4,
+"a1": 8.6,
+"y0": 3.0,
+"y1": 3.76,
+"p": -0.02,
+"reemplaza": [
+0,
+1,
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 76\"><g fill=\"#1c1513\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\"><text x=\"32\" y=\"13\" font-size=\"13\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">Edificio</text><text x=\"30\" y=\"46\" font-size=\"36\" textLength=\"150\" lengthAdjust=\"spacingAndGlyphs\">PAJARES</text><text x=\"4\" y=\"72\" font-size=\"17\" textLength=\"62\" lengthAdjust=\"spacingAndGlyphs\">AV. 116</text><text x=\"76\" y=\"73\" font-size=\"24\" textLength=\"140\" lengthAdjust=\"spacingAndGlyphs\">Nº 22 - 72</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.35,
+"a1": 8.15,
+"y0": 1.1,
+"y1": 1.3,
+"p": 2.93,
+"reemplaza": [
+3
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 20\"><g fill=\"#d8d8d2\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"16\"><text x=\"3\" y=\"16\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">EDIFICIO</text><text x=\"101\" y=\"16\" textLength=\"76\" lengthAdjust=\"spacingAndGlyphs\">PAJARES</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 8.5,
+"a1": 11.75,
+"y0": 2.4,
+"y1": 2.87,
+"p": 1.14,
+"reemplaza": [
+4,
+5
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 325 47\"><rect width=\"325\" height=\"47\" fill=\"#e3c21f\"/><text x=\"42\" y=\"23\" font-family=\"Arial Black, Arial, sans-serif\" font-weight=\"900\" font-size=\"25\" fill=\"#b02a1c\" textLength=\"241\" lengthAdjust=\"spacingAndGlyphs\">FERRETERIA</text><g font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" fill=\"#2a2a22\"><text x=\"22\" y=\"34\" font-size=\"10.5\" textLength=\"281\" lengthAdjust=\"spacingAndGlyphs\">MATERIALES PARA CONSTRUCCION</text><text x=\"32\" y=\"44\" font-size=\"9\" textLength=\"261\" lengthAdjust=\"spacingAndGlyphs\">CERRAJERIA - PINTURAS - PLOMERIA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.78,
+"a1": 14.32,
+"y0": 2.3,
+"y1": 2.68,
+"p": 1.13,
+"reemplaza": [
+6
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 154 38\"><rect width=\"154\" height=\"38\" fill=\"#27345f\"/><text x=\"9\" y=\"24\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"23\" fill=\"#f0f0ea\" textLength=\"136\" lengthAdjust=\"spacingAndGlyphs\">PAPELERIA</text><path d=\"M9 31H145\" stroke=\"#8fa3cf\" stroke-width=\"2\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 12.78,
+"a1": 14.32,
+"y0": 0.6,
+"y1": 1.4,
+"p": 1.13,
+"reemplaza": [
+7
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 154 80\"><rect width=\"154\" height=\"80\" fill=\"#2f7fc4\"/><rect width=\"154\" height=\"9\" fill=\"#dfe9f0\"/><text x=\"12\" y=\"33\" font-family=\"Arial, Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#ffffff\" textLength=\"130\" lengthAdjust=\"spacingAndGlyphs\">SERVICIOS</text><g stroke=\"#e6f1fa\" stroke-width=\"4\" stroke-dasharray=\"22 4 14 4 30 4\"><path d=\"M14 45H140M22 56H132M14 67H140\"/></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 17.02,
+"a1": 18.2,
+"y0": 2.15,
+"y1": 2.62,
+"p": 1.13,
+"reemplaza": [
+8
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 118 47\"><rect width=\"118\" height=\"47\" fill=\"#1c1b1a\"/><text x=\"9\" y=\"28\" font-family=\"Georgia, serif\" font-weight=\"bold\" font-size=\"25\" fill=\"#d6b765\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\">MATEUS</text><text x=\"32\" y=\"40\" font-family=\"Brush Script MT, Georgia, cursive\" font-style=\"italic\" font-size=\"12\" fill=\"#d6b765\" textLength=\"54\" lengthAdjust=\"spacingAndGlyphs\">peluquería</text></svg>"
+}
+]
+}

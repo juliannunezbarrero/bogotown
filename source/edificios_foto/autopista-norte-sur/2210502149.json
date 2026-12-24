@@ -1,0 +1,59 @@
+{
+"ancho": 19.1,
+"fondo": 20.0,
+"pisos": 2,
+"marco": {
+"origen": [
+-4926.8,
+-12910.5
+],
+"derecha": [
+-0.31473,
+-0.94918
+],
+"fondo": [
+-0.94918,
+0.31473
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 2.23,
+"a1": 7.27,
+"y0": 4.47,
+"y1": 5.45,
+"p": 2.09,
+"reemplaza": [
+0
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 504 98\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b9bdc2\"/><stop offset=\"0.35\" stop-color=\"#d6d9dc\"/><stop offset=\"1\" stop-color=\"#c3c7cb\"/></linearGradient></defs><rect width=\"504\" height=\"98\" fill=\"url(#g)\"/><rect y=\"95\" width=\"504\" height=\"3\" fill=\"#9a9ea3\"/><text x=\"219\" y=\"68\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#25282c\" textLength=\"66\" lengthAdjust=\"spacingAndGlyphs\">CVI</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 11.33,
+"a1": 16.57,
+"y0": 4.47,
+"y1": 5.45,
+"p": 2.09,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 524 98\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b9bdc2\"/><stop offset=\"0.35\" stop-color=\"#d6d9dc\"/><stop offset=\"1\" stop-color=\"#c3c7cb\"/></linearGradient></defs><rect width=\"524\" height=\"98\" fill=\"url(#g)\"/><rect y=\"95\" width=\"524\" height=\"3\" fill=\"#9a9ea3\"/><text x=\"189\" y=\"68\" font-family=\"Arial Narrow, Arial, sans-serif\" font-weight=\"bold\" font-size=\"54\" fill=\"#25282c\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">Usados</text></svg>"
+},
+{
+"cara": "frente",
+"a0": 0.4,
+"a1": 6.8,
+"y0": 2.72,
+"y1": 3.87,
+"p": 2.47,
+"reemplaza": [
+2,
+3,
+4
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 115\"><rect width=\"640\" height=\"115\" fill=\"#2c2a2c\"/><path d=\"M0 0H310L285 115H0Z\" fill=\"#51433f\"/><path d=\"M0 45L60 22L120 40L200 15L302 38L285 115H0Z\" fill=\"#3b3230\"/><path d=\"M0 88H291L285 115H0Z\" fill=\"#292526\"/><path d=\"M112 56L136 50L156 27Q160 22 168 22H226Q236 22 241 30L252 49L256 82L246 90H124L110 82Z\" fill=\"#a5a6a8\"/><path d=\"M144 49L161 29H188V49ZM193 29H214V48H193ZM219 29H232L243 47H219Z\" fill=\"#22262b\"/><path d=\"M112 63H144L139 77H113Z\" fill=\"#1d1e20\"/><path d=\"M146 58L164 55L160 63H147Z\" fill=\"#f1f3f4\"/><g fill=\"#151617\" stroke=\"#85888b\" stroke-width=\"4\"><circle cx=\"168\" cy=\"86\" r=\"13\"/><circle cx=\"237\" cy=\"83\" r=\"12\"/></g><g font-family=\"Arial, sans-serif\" font-weight=\"bold\" fill=\"#fff\"><text x=\"16\" y=\"105\" font-size=\"13\" textLength=\"88\" lengthAdjust=\"spacingAndGlyphs\">CVI TOYOTA</text><text x=\"330\" y=\"29\" font-size=\"18\" textLength=\"122\" lengthAdjust=\"spacingAndGlyphs\">LOS MEJORES</text><rect x=\"458\" y=\"11\" width=\"162\" height=\"23\" fill=\"#f2f2f2\"/><text x=\"463\" y=\"29\" font-size=\"18\" fill=\"#2c2a2c\" textLength=\"152\" lengthAdjust=\"spacingAndGlyphs\">USADOS TOYOTA</text><text x=\"330\" y=\"54\" font-size=\"18\" textLength=\"290\" lengthAdjust=\"spacingAndGlyphs\">LISTOS PARA NUEVOS CAMINOS</text></g><g fill=\"#d8202f\"><circle cx=\"395\" cy=\"81\" r=\"14\"/><circle cx=\"475\" cy=\"81\" r=\"14\"/><circle cx=\"555\" cy=\"81\" r=\"14\"/></g><path d=\"M388 81L393 87L403 75M468 81L473 87L483 75M548 81L553 87L563 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M375 104H415M455 104H495M535 104H575\" stroke=\"#c9c9c9\" stroke-width=\"3\"/></svg>"
+}
+]
+}

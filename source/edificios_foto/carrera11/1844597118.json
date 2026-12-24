@@ -1,0 +1,81 @@
+{
+"ancho": 20.0,
+"fondo": 32.9,
+"pisos": 7,
+"marco": {
+"origen": [
+661.58,
+-32.06
+],
+"derecha": [
+-0.005,
+0.99999
+],
+"fondo": [
+0.99999,
+0.005
+]
+},
+"logos": [
+{
+"cara": "frente",
+"a0": 0.45,
+"a1": 1.4,
+"y0": 4.4,
+"y1": 21.1,
+"p": -0.12,
+"reemplaza": [
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 95 1670\"><rect width=\"95\" height=\"1670\" fill=\"#d5303e\"/><g transform=\"translate(0 1670) rotate(-90)\" fill=\"#ffffff\"><text x=\"50\" y=\"62\" font-family=\"Arial\" font-size=\"52\" textLength=\"610\" lengthAdjust=\"spacingAndGlyphs\">AlianzaFrancesaBogotá</text><text x=\"760\" y=\"72\" font-family=\"Georgia\" font-size=\"70\" textLength=\"850\" lengthAdjust=\"spacingAndGlyphs\">ALIANZA FRANCESA</text></g></svg>"
+},
+{
+"cara": "frente",
+"a0": 6.3,
+"a1": 10.2,
+"y0": 4.17,
+"y1": 4.88,
+"p": -1.33,
+"reemplaza": [
+1
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 71\"><rect width=\"390\" height=\"71\" fill=\"#26282b\"/><text x=\"20\" y=\"49\" font-family=\"Georgia\" font-size=\"42\" fill=\"#ffffff\" textLength=\"350\" lengthAdjust=\"spacingAndGlyphs\"><tspan>Alliance</tspan><tspan font-style=\"italic\">Française</tspan></text></svg>"
+},
+{
+"cara": "frente",
+"a0": 5.25,
+"a1": 6.1,
+"y0": 4.1,
+"y1": 4.9,
+"p": -1.4,
+"reemplaza": [
+2
+],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 85 80\"><rect width=\"85\" height=\"80\" fill=\"#d5303e\"/><text x=\"15\" y=\"54\" font-family=\"Georgia\" font-size=\"56\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"52\" lengthAdjust=\"spacingAndGlyphs\">af</text><path d=\"M14 66 Q42 58 71 65\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+},
+{
+"cara": "frente",
+"a0": 9.0,
+"a1": 9.7,
+"y0": 2.0,
+"y1": 2.7,
+"p": 1.68,
+"reemplaza": [],
+"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 70 70\"><circle cx=\"35\" cy=\"35\" r=\"34\" fill=\"#d5303e\"/><text x=\"18\" y=\"45\" font-family=\"Georgia\" font-size=\"36\" font-style=\"italic\" fill=\"#ffffff\" textLength=\"33\" lengthAdjust=\"spacingAndGlyphs\">af</text></svg>"
+}
+]
+}
