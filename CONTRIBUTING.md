@@ -17,4 +17,4 @@ You can write issues and pull requests in English or Spanish.
 - **Children.** They cannot be harmed in the game. Do not place them where there are cars or bullets.
 - **Generated files.** Some of the data in `dist/` comes from a script in `source/`. Change the script, not the result.
 
-What you contribute is released under the project's MIT license.
+Merged pull requests are published at [bogo.town](https://bogo.town). What you contribute is released under the project's MIT license.

@@ -61,7 +61,7 @@ Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change
 - **Code and comments in Spanish**, in the style of the file you are editing.
 - **Generated files:** if the header or the script says so, change the source in `source/`. Calles 72, 85, 92, 94, 100 and 116 come from `source/ciclo/taller/` with `node source/ciclo/compilar.mjs`.
 - **Any new data, model, texture or sound** needs a compatible license and a line in `CREDITS.md`.
-- **Do not merge to `main`** or publish: the maintainer does that.
+- **Do not merge to `main`.** Every merge is published to bogo.town within a minute or two, and only the maintainer does it. Cloudflare uploads `dist/` with `wrangler.jsonc`; it does not build or run the tests. Pull requests are not published.
 
 ## Checking things in the browser
 
