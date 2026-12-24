@@ -13,20 +13,7 @@ for f in [*sorted(dist.glob('*.js')), dist/'calle/indice.js']:
  if f.name.endswith('.min.js'):continue
  ruta='./'+f.relative_to(dist).as_posix()
  imports[ruta]=ruta+'?m='+sha256(f.read_bytes()).hexdigest()[:10]
-# El navegador descubre los módulos por niveles, y cada nivel cuesta un viaje a la red: anunciar de una vez todos los
-# que juego.js necesita para arrancar. Primero van los que se escogieron a mano; el resto se escribe aquí.
-DE=re.compile(r'(?:^|[;\n}])\s*(?:import|export)\s*(?:[\w$*\s{},]+?\s*from\s*)?["\'](\./[^"\'?]+\.js)["\']')
-html=re.sub(r'<link rel="modulepreload" data-auto href="[^"]*">\n','',html)
-puestos=re.findall(r'<link rel="modulepreload" href="(\./[\w.\-]+\.js)',html)
-orden,cola=[],['./juego.js']
-while cola:
- f=cola.pop(0)
- if f in orden or not (dist/f).exists():continue
- orden.append(f);cola+=DE.findall((dist/f).read_text())
-faltan=[f for f in orden if f not in puestos]
-ultimo=html.rindex('<link rel="modulepreload"');ultimo=html.index('\n',ultimo)+1
-html=html[:ultimo]+''.join(f'<link rel="modulepreload" data-auto href="{f}">\n' for f in faltan)+html[ultimo:]
-html=re.sub(r'(<link rel="modulepreload" (?:data-auto )?href=")(\./[\w.\-]+\.js)(?:\?m=[0-9a-f]+)?(">)',
+html=re.sub(r'(<link rel="modulepreload" href=")(\./[\w.\-]+\.js)(?:\?m=[0-9a-f]+)?(">)',
             lambda m:m[1]+imports.get(m[2],m[2])+m[3],html)
 insercion='<script type="importmap">'+json.dumps({'imports':imports},separators=(',',':'))+'</script>\n'
 inicio=html.index('<link rel="modulepreload"')

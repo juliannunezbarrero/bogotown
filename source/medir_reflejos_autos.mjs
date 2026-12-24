@@ -8,7 +8,7 @@ import {readFile} from 'node:fs/promises'
 import * as T from '../dist/three.module.min.js'
 import {moviles} from '../dist/moviles.js'
 import {cargarRelieve} from '../dist/relieve.js'
-import {autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi} from '../dist/autosReales.js'
+import {autoReal,autoListo,placasReales,placasTaxi} from '../dist/autosReales.js'
 import {reflejar} from '../dist/metal.js'
 
 const ref=process.argv[2]
@@ -27,7 +27,7 @@ const codigo=render.slice(render.indexOf('export class Batch'),render.indexOf('e
  cars.replace(/^import .*$/gm,'').replace(/^export /gm,'')
 const escena=new T.Scene(),mats={solid:{},steel:{},env:null,sonda:{sombras:{incluir(){},retirar(){}}}}
 let semilla=0
-const deps={autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi,camera:new T.OrthographicCamera(-1000,1000,1000,-1000,-2000,2000),T,scene:escena,mats,mobile:true,PI:Math.PI,reflejar,
+const deps={autoReal,autoListo,placasReales,placasTaxi,camera:new T.OrthographicCamera(-1000,1000,1000,-1000,-2000,2000),T,scene:escena,mats,mobile:true,PI:Math.PI,reflejar,
  altura:(await import('../dist/relieve.js')).altura,hour:0,pick:a=>a[semilla++%a.length],clamp:T.MathUtils.clamp,
  V:(...p)=>new T.Vector3(...p),col:c=>new T.Color(c)}
 const modelo=new Function(...Object.keys(deps),codigo+';return {createCars,cars,traffic}')(...Object.values(deps))

@@ -59,10 +59,7 @@ const cola=[]
 let enCurso=0
 function siguiente(){
  if(enCurso>=2||!cola.length)return
- // De cerca a lejos según dónde va el jugador ahora, no según cuándo se pidió.
- let k=0,menor=Infinity
- for(let i=0;i<cola.length;i++){const d=cola[i].lejos?.()??0;if(d<menor){menor=d;k=i}}
- const [{id,listo}]=cola.splice(k,1)
+ const {id,listo}=cola.shift()
  enCurso++
  traer(id).catch(e=>{
   console.warn('Se conserva el catastro de '+id,e);return false
@@ -70,12 +67,12 @@ function siguiente(){
   pedidos.delete(id);enCurso--;listo(ok);siguiente()
  })
 }
-export function prepararFotos(id,lejos){
+export function prepararFotos(id){
  if(!celdasFoto.has(id))return false
  if(cargados.has(id))return true
  let p=pedidos.get(id)
  if(!p){
-  p=new Promise(listo=>cola.push({id,listo,lejos:typeof lejos==='function'?lejos:null}))
+  p=new Promise(listo=>cola.push({id,listo}))
   pedidos.set(id,p)
   siguiente()
  }

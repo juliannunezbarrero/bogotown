@@ -199,26 +199,15 @@ const cola=[],avisos=new Map()
 let alCargar=null
 export function enlazarSubidas(fn){alCargar=fn}
 let activas=0
-// Con la pantalla de carga puesta no hay cuadros que cuidar: más descargas a la vez y sin esperar turnos ociosos.
-let deprisa=false
-export const apurados=()=>deprisa
-export function apurarAutos(si){deprisa=si;if(si)for(let i=activas;i<4;i++)pedir()}
-// Los modelos que hacen falta, del más urgente al menos: se piden en ese orden y no en el que se pidieron.
-export function ordenarAutos(lista){
- if(cola.length<2)return
- const orden=new Map()
- for(const q of lista)if(!orden.has(q.real))orden.set(q.real,orden.size)
- cola.sort((a,b)=>(orden.get(a)??999)-(orden.get(b)??999))
-}
+export const autosPendientes=()=>activas+cola.length
 function turno(){
  return new Promise(resolve=>{
-  if(deprisa)setTimeout(resolve,0)
-  else if(globalThis.requestIdleCallback)requestIdleCallback(()=>resolve(),{timeout:120})
+  if(globalThis.requestIdleCallback)requestIdleCallback(()=>resolve(),{timeout:120})
   else setTimeout(resolve,0)
  })
 }
 async function pedir(){
- if(activas>=(deprisa?4:2)||!cola.length)return
+ if(activas>=2||!cola.length)return
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
