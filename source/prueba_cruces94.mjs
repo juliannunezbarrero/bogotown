@@ -16,6 +16,7 @@ import {separarLiceo} from '../dist/revision100.js'
 import {ajustarSenderosCruces} from '../dist/crucesEspeciales.js'
 import {redAgua} from '../dist/aguaDatos.js'
 import {arbolesSinObras} from '../dist/obras.js'
+import {arbolesLibres} from '../dist/arbolesLibres.js'
 import {arbolesFueraDeObra,sustituyePredioMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 import assert from 'node:assert/strict'
@@ -25,6 +26,7 @@ import * as T from '../dist/three.module.min.js'
 import {altura,cargarPagina} from '../dist/relieve.js'
 import {hundido,hueco94,offset94,permite94} from '../dist/hundido.js'
 import {anden94,apoyoPeaton94,crucesQA94,enCebra94,pasosCalle94,recortarCruce94,sustituyeCruce94,vadosCalle94} from '../dist/cruces94.js'
+globalThis.arbolesLibres=arbolesLibres
 
 const dist=new URL('../dist/',import.meta.url)
 globalThis.fetch=async ruta=>new Response(await readFile(new URL(ruta,dist)))
