@@ -20,6 +20,8 @@ import {vegetacion} from './vegetacion.js'
 import {variarSuelos} from './suelos.js'
 import {muros,murosGLSL,camposMuro,conPatina} from './patina.js'
 import {conCortina} from './muroCortina.js'
+import {soltarLienzos} from './soltar.js'
+import {telefono} from './telefono.js'
 import {brillo,darBrillo,orientarCielo,corregirAlbedo,hojaClara,destelloGLSL} from './brillo.js'
 import * as T from './three.module.min.js';
 export {T}
@@ -53,6 +55,7 @@ export function semillaArbolado(){seed=1542271461}
 // 1 mientras la avioneta va en el aire (cerros.js).
 export const enVuelo={value:0}
 export const mobile=matchMedia('(pointer:coarse)').matches
+if(telefono)soltarLienzos(T)
 export const scene=new T.Scene(),camera=new T.PerspectiveCamera(71,1,.085,26000)
 // La escena es el sistema de coordenadas fijo del mapa. Los hijos que sí
 // cambian de pose mantienen su propia actualización de matrices.

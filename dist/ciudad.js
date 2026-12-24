@@ -15,6 +15,9 @@ import {prepararSede,calleAntigua,entornoNorte,conjuntoDe,dibujarConjuntos} from
 import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
+import {llegada} from './turnos.js'
+import {empacar,soltarMalla} from './soltar.js'
+import {telefono} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {sectoresNorte} from './extensionNorte.js'
 import {altura,cargarPagina,revisionRelieve} from './relieve.js'
@@ -1467,7 +1470,8 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
   o.matrixAutoUpdate=false;o.updateMatrix()
   // Ya es definitiva: a la cola de subida, en paralelo con el resto de la cuadra.
   if(!o.userData.geometriaCompartida){
-   scene.userData.encolarSubida?.(g,o.geometry,true)
+   // En celular se empaca primero, al final.
+   if(!telefono||o.isInstancedMesh)scene.userData.encolarSubida?.(g,o.geometry,true)
    if(o.isInstancedMesh)scene.userData.encolarSubida?.(g,o.instanceMatrix,true)
   }
   yield
@@ -1479,6 +1483,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
   const d=t.destino
   yield* scene.userData.prepararEspejo(g,d?new T.Vector3(d.x,altura(d.x,d.z)+2,d.z):undefined)
  }
+ if(telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida){yield* empacar(T,o);soltarMalla(T,o)}
  // Subir los atributos por tramos dentro de los turnos de la cuadra. Al
  // publicarla, Three los copia dentro de la GPU en vez de transferirlos en draw.
  if(scene.userData.subirGeometrias){
@@ -1513,19 +1518,25 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  const modelosFoto=new Map(),esperanModelo=new Set()
  let arriba=false
  let catalogoFoto
- function pedirModelos(id){
+ function pedirModelos(id,i,j){
   if(modelosFoto.has(id)||esperanModelo.has(id))return
   esperanModelo.add(id)
   catalogoFoto??=import('./edificiosFoto.js')
   catalogoFoto.then(async mod=>{
    if(!mod.celdasFoto.has(id))return
-   if(await mod.prepararFotos(id))modelosFoto.set(id,mod)
+   if(await mod.prepararFotos(id,telefono?()=>cuadro(ultimoX,ultimoZ,i,j):undefined))modelosFoto.set(id,mod)
   }).catch(e=>{catalogoFoto=null;console.warn('Sin modelos de fachada',e)}).finally(()=>{esperanModelo.delete(id);pendientes=true})
  }
  const recibidos=new Map()
  const activos=new Map(),peticiones=new Map(),cache=new Map(),fallos=new Map()
+ const tropiezos=new Map()
+ let avance=0
+ const tropezar=id=>tropiezos.set(id,(tropiezos.get(id)||0)+1)
  let objetivos=[],ultimoX=Infinity,ultimoZ=Infinity,proximo=0
  let pendientes=false,entorno=null,entornoVial=null,revision=0
+ // En celular, con la pantalla de carga puesta sólo se baja y se arma lo que hace falta para entrar. Lo de más allá compite por la red
+ // y va adelante en la fila: la regla de abajo pone primero lo que se ve al fondo.
+ let alcanceInicial=Infinity,soloBajar=false
  // Adelantar la descarga a 96 m del sector, antes del cambio a
  // nivel 2 a 88 m. Las celdas ya en caché siguen el mismo camino.
  let locales,cargandoLocales=false,reintento=0,esperarHasta=0
@@ -1653,10 +1664,10 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   // El relieve y los módulos son compartidos por varias celdas.
   const plazo=setTimeout(()=>{
    if(peticiones.get(t.id)!==ctrl)return
-   ctrl.abort();peticiones.delete(t.id);fallos.set(t.id,performance.now()+1500)
+   ctrl.abort();peticiones.delete(t.id);fallos.set(t.id,performance.now()+1500);tropezar(t.id)
    medir?.('tiempo agotado',t.id);red()
-  },10000)
-  pedirModelos(t.id)
+  },telefono?20000:10000)
+  pedirModelos(t.id,t.i,t.j)
   Promise.all([descargar(t,ctrl.signal),cargarPagina(t.i*256,t.j*256-115),prepararSede(t.id),calles?.preparar(t.id),
    // Obras que dibuja una celda sobre el relieve de la página vecina: el Liceo y las gradas de la 84A frente al Andino.
    // Sin ella en memoria se armaban con la cota del horizonte y quedaban medio metro corridas.
@@ -1664,10 +1675,10 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     if(ctrl.signal.aborted)return
     // Nunca abrir cuatro sectores seguidos en callbacks de red. Encolar
     // los datos y aplicar transformaciones dentro del presupuesto del juego.
-    recibidos.set(t.id,raw);fallos.delete(t.id);pendientes=true
+    recibidos.set(t.id,raw);fallos.delete(t.id);pendientes=true;avance=performance.now()
     medir?.('datos',t.id)
   }).catch(e=>{
-   if(!ctrl.signal.aborted){console.warn(e);fallos.set(t.id,performance.now()+4200);medir?.('error',t.id)}
+   if(!ctrl.signal.aborted){console.warn(e);fallos.set(t.id,performance.now()+4200);tropezar(t.id);medir?.('error',t.id)}
   }).finally(()=>{
    clearTimeout(plazo)
    if(peticiones.get(t.id)===ctrl){peticiones.delete(t.id);red()}
@@ -1687,6 +1698,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  }
  function red(){
   for(let t of objetivos){
+   if(t.d>alcanceInicial)continue
    if(peticiones.size>=(R.cargar>530?8:t.rapido?6:4))break
    if(!recibidos.has(t.id)&&!cache.has(t.id)&&!activos.has(t.id)&&!peticiones.has(t.id)&&!(performance.now()<fallos.get(t.id)))pedir(t)
   }
@@ -1702,6 +1714,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     if(q)liberar(q.g);else{registrar(t.id,d);entorno=entornoVial=null;revision++}
     scene.add(g)
     medir?.('visible',t.id,t.n)
+    avance=performance.now()
     activos.set(t.id,{g,n:t.n,i:t.i,j:t.j,d,provisional,catalogo:tarea.catalogo})
     if(t.n===2||q?.n===2)renderer.shadowMap.needsUpdate=true
     tarea=null
@@ -1871,6 +1884,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   // Al iniciar o viajar, centrar() reserva turnos más amplios para preparar
   // las cuadras cercanas mientras continúan las descargas.
   if(tarea)return turno(x,z,now,presupuesto)
+  if(soloBajar)return
   siguiente(x,z,now,presupuesto,movimiento,destino)
  }
  function siguiente(x,z,now,presupuesto,movimiento,destino){
@@ -1910,10 +1924,15 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  }
  const listo=(r=165)=>objetivos.length&&objetivos.every(t=>t.d>r||activos.get(t.id)?.n===t.n)
  async function centrar(x,z){
-  const limite=performance.now()+16000,destino={x,z}
+  // En celular, rendirse sólo si en 16 s no llegó nada, o si la cuadra donde se está parado falla tres veces. Con mala señal cada archivo
+  // tarda, pero mientras sigan llegando no hay por qué mostrar un error.
+  const destino={x,z},empezo=performance.now(),limite=empezo+16000
+  avance=empezo;tropiezos.clear()
+  const perdida=telefono?()=>performance.now()-max(avance,llegada.cuando)>16000||performance.now()-empezo>120000||objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3):
+   ()=>performance.now()>limite||objetivos.some(t=>t.d===0&&fallos.has(t.id))
   actualizar(x,z,true,10,null,destino)
   while(!listo()){
-   if(performance.now()>limite||objetivos.some(t=>t.d===0&&fallos.has(t.id)))throw Error('No se pudo preparar el sector')
+   if(perdida())throw Error('No se pudo preparar el sector')
    // Ceder al navegador entre tramos sin añadir una espera de vsync
    // por cada 10 ms de trabajo. Si sólo falta la red, esperar al cuadro.
    if(!tarea)await new Promise(requestAnimationFrame)
@@ -1959,5 +1978,8 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   return datos
  }
  function vecinasHasta(x,z,r){const l=[];for(const q of activos.values())if(cuadro(x,z,q.i,q.j)<r)l.push(q.d);return l}
- return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision}}
+ return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision},
+  get armando(){return !!tarea},set alcanceInicial(d){alcanceInicial=d;proximo=0},
+  // Lo lejano se va bajando, pero no se arma mientras se prepara el primer cuadro.
+  set soloBajar(si){soloBajar=si}}
 }

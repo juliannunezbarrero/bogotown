@@ -85,6 +85,8 @@ export default {
  "Este navegador no tiene WebGL 2 activo. Para jugar abre el enlace en Safari o Chrome con aceleración gráfica.":"WebGL 2 is not enabled in this browser. To play, open the link in Safari or Chrome with graphics acceleration on.",
  "Ver la escena en grande":"See the scene full size",
  "No se pudo cargar la cuadra.":"The block could not be loaded.",
+ "Recuperando los gráficos…":"Recovering graphics…",
+ "El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.":"Your phone closed the game's graphics. Close other tabs and try again.",
  "Volver a intentar":"Try again",
  // Misiones
  "Busca los puntos morados del mapa y habla con la persona.":"Find the purple dots on the map and talk to the person.",

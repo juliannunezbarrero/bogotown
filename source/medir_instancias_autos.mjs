@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {readFile} from 'node:fs/promises'
 import * as T from '../dist/three.module.min.js'
 import {altura,cargarRelieve} from '../dist/relieve.js'
-import {autoReal,autoListo,placasReales,placasTaxi} from '../dist/autosReales.js'
+import {autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi} from '../dist/autosReales.js'
 import {reflejar} from '../dist/metal.js'
 
 const ref=process.argv[2]
@@ -25,7 +25,7 @@ globalThis.document={createElement:()=>({getContext:()=>ctx})}
 function mundo(codigo,mobile){
  const scene=new T.Scene(),mats={solid:{},steel:{},env:null}
  let semilla=0
- const deps={autoReal,autoListo,placasReales,placasTaxi,camera:new T.OrthographicCamera(-1000,1000,1000,-1000,-2000,2000),T,scene,mats,mobile,PI:Math.PI,reflejar,altura,hour:0,pick:a=>a[semilla++%a.length],clamp:T.MathUtils.clamp,
+ const deps={telefono:false,autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi,camera:new T.OrthographicCamera(-1000,1000,1000,-1000,-2000,2000),T,scene,mats,mobile,PI:Math.PI,reflejar,altura,hour:0,pick:a=>a[semilla++%a.length],clamp:T.MathUtils.clamp,
   V:(...p)=>new T.Vector3(...p),col:c=>new T.Color(c)}
  const fuente=codigo.replace(/^import .*$/gm,'').replace(/^export /gm,'')
  const api=new Function(...Object.keys(deps),batch+fuente+';return {cars,traffic,createCars,moveTraffic,mostrarAutos,ubicarAuto}')(...Object.values(deps))

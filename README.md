@@ -63,7 +63,3 @@ Changes come in through pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) f
 The code is [MIT](LICENSE). Map data, models and sounds made by others keep their own licenses, listed in [CREDITS.md](CREDITS.md).
 
 Bogotown is an independent project. The brands and names you see in the city belong to their owners and do not imply any affiliation or sponsorship. If you own one and want it removed, open an issue.
-
-## Contact
-
-Questions, comments or ideas? Write to me at juliannunezbarrero@gmail.com.

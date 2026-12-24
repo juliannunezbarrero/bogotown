@@ -1,3 +1,4 @@
+import {telefono} from './telefono.js'
 // Dibujo de las estaciones troncales a partir de la planta real. Cada estación
 // son cuatro mallas: obra y vidrio, que se ven de lejos, y detalle y letreros,
 // que se apagan a más de 130 m. La cota de cada vértice sale de pisoTM.js.
@@ -120,8 +121,9 @@ const css=h=>'#'+h.toString(16).padStart(6,'0')
 
 function dibujarAtlas(){
  const lienzo=document.createElement('canvas')
- lienzo.width=lienzo.height=LADO
- const c=lienzo.getContext('2d'),fuente=(n,t='bold')=>{c.font=t+' '+n+'px "Helvetica Neue",Arial,sans-serif'}
+ lienzo.width=lienzo.height=telefono?LADO/2:LADO
+ const c=lienzo.getContext('2d');if(telefono)c.scale(.5,.5)
+ const fuente=(n,t='bold')=>{c.font=t+' '+n+'px "Helvetica Neue",Arial,sans-serif'}
  const en=(k,f)=>{const [x,y,w,h]=regiones.get(k);c.save();c.translate(x,y);c.beginPath();c.rect(0,0,w,h);c.clip();f(w,h);c.restore()}
  const caja=(q,x,y,w,h,r=0)=>{c.fillStyle=q;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
  const texto=(t,x,y,q,ancho)=>{c.fillStyle=q;c.fillText(t,x,y,ancho)}

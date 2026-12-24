@@ -1,3 +1,4 @@
+import {telefono} from './telefono.js'
 // Atlas común. Las coordenadas están en medios píxeles para que los bordes
 // de rotulación y las luces se filtren bien a distancia.
 import {recorridosTM} from './recorridosTM.js'
@@ -19,9 +20,11 @@ export const marca=region(2,344,507,412)
 export function rotulosBus(T){
   if(typeof document==='undefined')return null
   const lienzo=document.createElement('canvas')
-  lienzo.width=2048;lienzo.height=2*ALTO
+  // En celular, a la mitad: enteros este atlas y el de las estaciones eran 32 MB de lienzo y otros 32 de textura.
+  const k=telefono?1:2
+  lienzo.width=1024*k;lienzo.height=k*ALTO
   const c=lienzo.getContext('2d')
-  c.scale?.(2,2)
+  c.scale?.(k,k)
   c.textBaseline='middle';c.textAlign='center'
   const rect=(color,...p)=>{c.fillStyle=color;c.fillRect(...p)}
   const texto=(color,font,...p)=>{c.fillStyle=color;c.font=font;c.fillText(...p)}
