@@ -3,6 +3,7 @@
 // letreros por sector, que se piden junto con la cartografía. Si no llegan,
 // el sector conserva el edificio de catastro.
 import {reemplazosSur} from './surVirrey.js' // floristerías del Virrey, hechas a mano encima de su modelo de fotos
+import {telefono} from './telefono.js'
 import {T,mats,addMat} from './render.js'
 // Predios con modelo a mano encima del de fotos: las floristerías, la Gobernación (salitreA.js) y la Clínica Colombia
 // (clinicaColombia.js), porque sus fotos sólo vieron dos caras,
@@ -19,12 +20,35 @@ const materiales=['concretoFoto','ladrilloFoto','solid','glass','steel']
 // primero los predios (sólo matrices numéricas) y luego los avisos y el atlas.
 // Dar oportunidad de dibujar entre grupos, sin publicar sectores incompletos.
 const ceder=()=>globalThis.scheduler?.yield?.()??new Promise(r=>setTimeout(r,0))
+// En celular cada predio guarda sus caras en columnas de enteros. Como filas de JavaScript una sola cuadra pasaba de 10 MB, y se
+// quedan en memoria mientras se juega. Mismo orden que las columnas del archivo: 8 datos de toda cara, 7 más de las
+// oblicuas (tipo 6 y 7) y 3 de las que traen normal (tipo 7).
+export function compactar(e){
+ let columnas=e.columnas
+ if(!columnas){
+  if(!Array.isArray(e.caras))return e
+  columnas=Array.from({length:18},()=>[])
+  for(const q of e.caras){
+   for(let j=0;j<8;j++)columnas[j].push(q[j])
+   if(q[0]>=6)for(let j=8;j<15;j++)columnas[j].push(q[j])
+   if(q[0]===7)for(let j=15;j<18;j++)columnas[j].push(q[j])
+  }
+ }
+ if(!columnas.every(c=>c.every(Number.isInteger)))return e
+ e.columnas=columnas.map(c=>c.every(v=>v>=-32768&&v<=32767)?Int16Array.from(c):Int32Array.from(c))
+ delete e.caras
+ return e
+}
 export async function leerCatalogo(texto,turno=ceder){
  // Si cambia el formato, un cliente de la versión anterior ignora el sector
  // nuevo y conserva el catastro. El lector actual acepta ambos formatos.
  const inicio='{"edificios":{',compacto='{"fachadas":{',paso=96*1024
  if(texto.startsWith(compacto))texto=inicio+texto.slice(compacto.length)
- if(texto.length<2*paso||!texto.startsWith(inicio))return JSON.parse(texto)
+ if(texto.length<2*paso||!texto.startsWith(inicio)){
+  const datos=JSON.parse(texto)
+  if(telefono)for(const id in datos.edificios)compactar(datos.edificios[id])
+  return datos
+ }
  const fin=texto.lastIndexOf('},"avisos":')
  if(fin<0)return JSON.parse(texto)
  const datos=JSON.parse(inicio+texto.slice(fin))
@@ -38,7 +62,7 @@ export async function leerCatalogo(texto,turno=ceder){
    if(i>=desde&&i<fin)hasta=i+1
   }
   const grupo=JSON.parse('{'+texto.slice(desde,hasta)+'}')
-  for(const id of Object.keys(grupo))datos.edificios[id]=grupo[id]
+  for(const id of Object.keys(grupo))datos.edificios[id]=telefono?compactar(grupo[id]):grupo[id]
   desde=hasta+1
   if(desde<fin)await turno()
  }
@@ -59,7 +83,10 @@ const cola=[]
 let enCurso=0
 function siguiente(){
  if(enCurso>=2||!cola.length)return
- const {id,listo}=cola.shift()
+ // En celular, de cerca a lejos según dónde va el jugador ahora. Sin esa distancia, por orden de llegada.
+ let k=0,menor=Infinity
+ for(let i=0;i<cola.length;i++){const d=cola[i].lejos?.()??0;if(d<menor){menor=d;k=i}}
+ const [{id,listo}]=cola.splice(k,1)
  enCurso++
  traer(id).catch(e=>{
   console.warn('Se conserva el catastro de '+id,e);return false
@@ -67,12 +94,12 @@ function siguiente(){
   pedidos.delete(id);enCurso--;listo(ok);siguiente()
  })
 }
-export function prepararFotos(id){
+export function prepararFotos(id,lejos){
  if(!celdasFoto.has(id))return false
  if(cargados.has(id))return true
  let p=pedidos.get(id)
  if(!p){
-  p=new Promise(listo=>cola.push({id,listo}))
+  p=new Promise(listo=>cola.push({id,listo,lejos:typeof lejos==='function'?lejos:null}))
   pedidos.set(id,p)
   siguiente()
  }
@@ -146,13 +173,15 @@ async function descargarAtlas(id){
  // El WebP con transparencia guarda el tamaño en el encabezado VP8X.
  // Pedir el mip reducido al decodificador, sin lienzos ni lecturas de píxeles.
  const h=new Uint8Array(await blob.slice(0,30).arrayBuffer())
- let reducido
+ let reducido,cercano
  if(h.length===30&&String.fromCharCode(...h.subarray(12,16))==='VP8X'){
   const ancho=1+h[24]+256*h[25]+65536*h[26],alto=1+h[27]+256*h[28]+65536*h[29]
-  const escala=512/Math.max(ancho,alto)
-  if(escala<1)reducido={resizeWidth:Math.max(1,Math.round(ancho*escala)),resizeHeight:Math.max(1,Math.round(alto*escala)),resizeQuality:'high'}
+  const hasta=lado=>{const k=lado/Math.max(ancho,alto);return k<1?{resizeWidth:Math.max(1,Math.round(ancho*k)),resizeHeight:Math.max(1,Math.round(alto*k)),resizeQuality:'high'}:undefined}
+  reducido=hasta(512)
+  // En celular ni de cerca pasan de 1024: enteros son 20 MB por cuadra y hay cuatro a la vez.
+  if(telefono)cercano=hasta(1024)
  }
- return {blob,reducido}
+ return {blob,reducido,cercano}
 }
 async function decodificar(blob,tamano){
  try{return await createImageBitmap(blob,{premultiplyAlpha:'none',colorSpaceConversion:'none',...tamano})}
@@ -201,13 +230,13 @@ function letreros({id},g,avisar,cerca){
    try{
     const atlas=typeof createImageBitmap==='function'?await (archivo??=descargarAtlas(id)):null
     if(turno!==generacion||mats[clave]!==m)return
-    const tamano=estado.cercanosFoto&&!desdeArriba?undefined:atlas?.reducido
-    if(t.image&&reducida===!!tamano)return
+    const deCerca=estado.cercanosFoto&&!desdeArriba,tamano=deCerca?atlas?.cercano:atlas?.reducido,chica=telefono?!deCerca:!!tamano
+    if(t.image&&reducida===chica)return
     const imagen=atlas?await decodificar(atlas.blob,tamano):await abrirImagen(archivoFoto(id,'webp'))
     if(mats[clave]!==m||turno!==generacion){imagen.close?.();return}
     // Three necesita almacenamiento nuevo al cambiar las dimensiones.
     if(t.image){t.onUpdate?.();t.dispose()}
-    reducida=!!tamano
+    reducida=chica
     t.image=imagen;t.needsUpdate=true
     t.onUpdate=soltar
     avisar?.(t)

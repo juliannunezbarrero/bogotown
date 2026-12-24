@@ -1,0 +1,78 @@
+// node source/prueba_telefono.mjs
+// Los recortes de memoria y la carga nueva son sólo para iPhone, iPad y Android. El computador, también con pantalla táctil, sigue
+// el camino de siempre.
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import * as T from '../dist/three.module.min.js'
+const deFabrica=globalThis.fetch
+import {esTelefono,telefono} from '../dist/telefono.js'
+import {turnos,repartirDescargas} from '../dist/turnos.js'
+import {otraVez} from '../dist/graficos.js'
+import {empacar,soltarMalla} from '../dist/soltar.js'
+const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8'),W='Mozilla/5.0 '
+for(const [ua,dedos,si] of [
+ ['(iPhone; CPU iPhone OS 18_7 like Mac OS X) CriOS/159',5,true],['(iPad; CPU OS 17_0 like Mac OS X)',5,true],['(Macintosh; Intel Mac OS X 10_15_7) Version/27 Safari',5,true],['(Linux; Android 14; SM-S918B) Chrome/159 Mobile',5,true],
+ ['(Windows NT 10.0; Win64; x64) Chrome/159',10,false],['(Windows NT 10.0; Win64; x64) Firefox/152',10,false],['(Macintosh; Intel Mac OS X 10_15_7) Chrome/159',0,false],['(X11; Linux x86_64) Chrome/159',0,false],['(X11; CrOS x86_64 15000) Chrome/159',10,false],
+])assert.equal(esTelefono({userAgent:W+ua,maxTouchPoints:dedos}),si,ua)
+assert.equal(telefono,false,'las pruebas corren como computador')
+assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
+// Cada pieza de la carga nueva va detrás de `telefono`.
+{
+ const guardada=(archivo,trozo,margen=0)=>{
+  const lineas=leer(archivo).split('\n'),donde=lineas.flatMap((l,i)=>l.includes(trozo)?[i]:[])
+  assert.ok(donde.length,'falta '+trozo)
+  for(const i of donde)assert.ok(lineas.slice(Math.max(0,i-margen),i+1).some(l=>l.includes('telefono')),trozo+' sin `telefono`: '+lineas[i].trim())
+ }
+ for(const [t,m] of [['ciudad.alcanceInicial=',2],['ciudad.soloBajar=',3],['apurarAutos(true)',0],['apurarAutos(false)',0],['new MessageChannel',0],['jauria.preparar()',5],['ruidos.cargar()\u0000',0],['setInterval(()=>precompilar',0],['telefono?12:8',0]])if(!t.includes('\u0000'))guardada('juego.js',t,m)
+ guardada('ciudad.js','empacar(T,o)');guardada('ciudad.js','20000:10000');guardada('cars.js','ordenarAutos(pendientesAuto)')
+ assert.ok(leer('juego.js').includes('cercaInicial=telefono?265:530,faltanAutos=telefono?autosPorVer:autosPendientes'))
+ assert.ok(!leer('index.html').includes('data-auto'))
+}
+// centrar(): el computador se rinde a los 16 s o al primer fallo de la cuadra propia; el celular, sólo si deja de llegar algo.
+{
+ const fuente=leer('ciudad.js')
+ const crear=(telefono,llegada,reloj)=>Function('performance','telefono','llegada','requestAnimationFrame','pedidos',`
+  const {min,max,hypot,floor,abs}=Math,mobile=false,R={cargar:300,medio:300,fino:200,armado:1}
+  const sectorUrbano=()=>true,sectoresNorte=new Set(),T={Group:class{userData={}}},requestIdleCallback=undefined,globalThis={}
+  const scene={userData:{},add(){}},renderer={shadowMap:{}},liberar=()=>{},retirar=()=>{},construir=function*(){},registrar=()=>{}
+  ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores').replace(' function pedir(t){',' function pedir(t){pedidos(t,fallos,tropezar);return;')}
+  return sectores()`)({now:()=>reloj.t},telefono,llegada,r=>{reloj.t+=100;reloj.paso?.();setImmediate(r)},reloj.pedido??(()=>{}))
+ const dura=async(tel,llegando,pedido)=>{const reloj={t:0,pedido},ll={cuando:0};reloj.paso=()=>{if(reloj.t<llegando)ll.cuando=reloj.t};await assert.rejects(crear(tel,ll,reloj).centrar(40,-60));return reloj.t}
+ const pc=await dura(false,50000);assert.ok(pc>=16000&&pc<16300,'computador '+pc)
+ const cel=await dura(true,50000);assert.ok(cel>=65000&&cel<67000,'celular '+cel)
+ const quieto=await dura(true,0);assert.ok(quieto>=16000&&quieto<16300,'celular sin red '+quieto)
+ const falla=(t,fallos,tropezar)=>{if(t.d===0){fallos.set(t.id,Infinity);tropezar(t.id)}}
+ assert.ok(await dura(false,50000,falla)<300);assert.ok(await dura(true,0,falla)>=16000,'un tropiezo no tumba la carga')
+}
+// Tantas a la vez como se diga, contando hasta el último byte; las urgentes primero.
+{
+ const abiertas=[],orden=[],g={fetch:async u=>{orden.push(u);let fin;const cuerpo=new ReadableStream({start(c){fin=()=>{c.enqueue(new Uint8Array(3));c.close()}}});abiertas.push(()=>fin());return new Response(cuerpo)}}
+ repartirDescargas(g,2)
+ const leidas=['a','b','c','d','e'].map((u,i)=>g.fetch(u,{priority:u==='e'?'high':u==='c'?'low':'auto'}).then(r=>i%2?r.arrayBuffer():new Response(r.body.pipeThrough(new TransformStream())).arrayBuffer()))
+ const quieto=()=>new Promise(r=>setTimeout(r,5))
+ await quieto();assert.deepEqual(orden,['a','b'],'esperan turno')
+ for(let i=0;i<5;i++){abiertas[i]?.();await quieto()}
+ assert.deepEqual(orden,['a','b','e','d','c']);for(const b of await Promise.all(leidas))assert.equal(b.byteLength,3)
+ const una=turnos(1),x=await una();let y=false;una().then(()=>{y=true});x();x();await quieto();assert.ok(y)
+}
+// Dos recargas en tres minutos y ni una más; sin dónde anotar, ninguna.
+{
+ const m=new Map(),g={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}
+ assert.deepEqual([otraVez(g,1e6),otraVez(g,1e6+5e3),otraVez(g,1e6+9e3),otraVez(g,1e6+2e5)],[true,true,false,true])
+ assert.equal(otraVez({getItem(){throw 1},setItem(){throw 1}},1),false)
+}
+// Empacar no cambia lo que se ve: misma dirección y mismo color, y al subir se sueltan las copias.
+{
+ const n=5000,p=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),v=new T.Vector3()
+ for(let i=0;i<n;i++){v.set(Math.sin(i),Math.cos(i*1.7),Math.sin(i*.3)+.01).normalize().toArray(nor,i*3);for(let k=0;k<3;k++)col[i*3+k]=(i*7+k*13)%100/99}
+ for(const espejo of [false,true]){
+  const g=new T.BufferGeometry(),pon=(k,a,l)=>g.setAttribute(k,new T.BufferAttribute(a,l))
+  pon('position',p.slice(),3);pon('normal',nor.slice(),3);pon('color',col.slice(),3);pon('uv',new Float32Array(n*2),2);g.setIndex(new T.BufferAttribute(new Uint16Array(30),1))
+  const o={geometry:g,material:{userData:{espejo}}};for(const _ of empacar(T,o)){}
+  const N=g.attributes.normal,C=g.attributes.color,a=new T.Vector3(),b=new T.Vector3();assert.equal(C.itemSize,3);assert.equal(C.count,n)
+  for(let i=0;i<n;i+=7){a.fromArray(nor,i*3);b.fromBufferAttribute(N,i).normalize();assert.ok(a.angleTo(b)<(espejo?1e-4:.008));assert.ok(Math.abs(C.getY(i)-col[i*3+1])<2e-5)}
+  soltarMalla(T,o);for(const q of [N,C.data,g.attributes.position,g.attributes.uv,g.index])q.onUploadCallback()
+  assert.equal(N.array.length+C.data.array.length,0);assert.equal(N.count,n);assert.equal(g.attributes.position.array.length,espejo?n*3:0);assert.equal(g.index.count,30)
+ }
+}
+console.log('Celulares aparte; el computador, como siempre.')

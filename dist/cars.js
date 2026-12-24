@@ -5,7 +5,8 @@ import {reflejar} from './metal.js'
 // Los vehículos trazan su reflejo a resolución completa: son curvos, están
 // cerca y se mueven; a 1/4 de resolución sus vidrios se ven en bloques.
 const reflejarAuto=(material,sonda,barniz=false)=>reflejar(material,sonda,barniz,true)
-import {autoReal,autoListo,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,datosAuto,dosTintas,teñir} from './autosReales.js'
+import {autoReal,autoListo,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,datosAuto,dosTintas,teñir,ordenarAutos,apurados} from './autosReales.js'
+import {telefono} from './telefono.js'
 import {pintarBus} from './rotulosBus.js'
 import {plan} from './planificador.js'
 import {T,scene,camera,Batch,V,pick,mats,PI,clamp,hour,mobile} from './render.js'
@@ -1186,13 +1187,18 @@ function anticiparAutos(lista,p,moviles){
   pendientesAuto.push(q)
  }
 }
+// Carros a menos de 45 m que ya deberían verse con todo su detalle y todavía no lo tienen.
+export const autosPorVer=()=>pendientesAuto.some(q=>!q.detalles&&q.ordenMontaje<45**2)
 function montarAuto(p){
  pendientesAuto.length=0
  anticiparAutos(traffic,p,true)
  anticiparAutos(cars,p,false)
  pendientesAuto.sort((a,b)=>a.ordenMontaje-b.ordenMontaje)
  let elegido
- for(const q of pendientesAuto)if(autoListo(q.real)&&!elegido)elegido=q
+ // En celular, durante la carga, sólo se piden los que se van a ver de cerca: los demás se dibujan con su malla lejana.
+ const urgentes=apurados()
+ for(const q of pendientesAuto)if(autoListo(q.real,!urgentes||q.ordenMontaje<45**2)&&!elegido)elegido=q
+ if(telefono)ordenarAutos(pendientesAuto)
  if(!elegido||elegido.ordenMontaje>=radioVista**2&&plan.libre()<2.5)return 0
  plan.medir(()=>prepararAuto(elegido))
  for(const m of elegido.detalles)m.visible=m.matrixWorldAutoUpdate=false

@@ -1,0 +1,58 @@
+// En celular la memoria manda: iOS cobra a la página lo que tiene en JavaScript más lo que tiene en la GPU, y la cierra al pasar
+// de su tope. Lo que ya subió a la GPU no se guarda otra vez. En computador no se usa. Si se pierden los gráficos, el
+// celular vuelve a cargar (graficos.js), porque ya no quedan copias para rehacerlos.
+// Los lienzos de los letreros se pintan una vez. Tras subirlos se deja de sostenerlos: si alguien piensa volver a pintar uno,
+// lo tiene agarrado y sigue vivo; si no, el navegador lo recoge.
+export function soltarLienzo(t){
+ const fuente=t?.source,c=fuente?.data
+ if(!c||!(globalThis.HTMLCanvasElement&&c instanceof HTMLCanvasElement||globalThis.OffscreenCanvas&&c instanceof OffscreenCanvas))return
+ const hilo=new WeakRef(c),medidas={width:c.width,height:c.height}
+ Object.defineProperty(fuente,'data',{configurable:true,enumerable:true,get:()=>hilo.deref()??medidas,
+  set(v){Object.defineProperty(fuente,'data',{configurable:true,enumerable:true,writable:true,value:v})}})
+}
+export function soltarLienzos(T){
+ // Three llama a onUpdate al terminar de subir. Sumarse sin quitarle el lugar a quien ya lo use.
+ Object.defineProperty(T.Texture.prototype,'onUpdate',{configurable:true,
+  get(){const f=this._alSubir;return f||this.isCanvasTexture?t=>{f?.(t);if(t===this)soltarLienzo(t)}:null},
+  set(f){this._alSubir=f}})
+}
+// Cada vértice de una cuadra ocupaba 44 bytes. La normal cabe en 4 (8 en lo que refleja) y el color en 8: quedan 32 o 36.
+// Se hace por turnos, con la malla ya apoyada en el terreno y copiada para los espejos.
+export function* empacar(T,o,paso=4096){
+ const {normal,color}=o.geometry.attributes,refleja=!!(o.material?.envMap||o.material?.userData?.espejo)
+ if(normal?.array instanceof Float32Array&&normal.itemSize===3&&!normal.isInterleavedBufferAttribute&&normal.count*3===normal.array.length){
+  const a=normal.array,n=normal.count,tope=refleja?32767:127,b=new (refleja?Int16Array:Int8Array)(n*4)
+  for(let i=0;i<n;i++){
+   const j=i*3,k=i*4,x=a[j],y=a[j+1],z=a[j+2],l=Math.hypot(x,y,z)||1
+   b[k]=Math.round(x/l*tope);b[k+1]=Math.round(y/l*tope);b[k+2]=Math.round(z/l*tope)
+   if(i%paso===paso-1)yield
+  }
+  o.geometry.setAttribute('normal',new T.BufferAttribute(b,4,true))
+ }
+ if(color?.array instanceof Float32Array&&color.itemSize===3&&!color.isInterleavedBufferAttribute&&color.count*3===color.array.length){
+  const a=color.array,n=color.count
+  let cabe=true
+  for(let i=0;i<a.length&&cabe;i++)cabe=a[i]>=0&&a[i]<=1
+  yield
+  if(cabe){
+   const b=new Uint16Array(n*4)
+   for(let i=0;i<n;i++){
+    const j=i*3,k=i*4
+    b[k]=Math.round(a[j]*65535);b[k+1]=Math.round(a[j+1]*65535);b[k+2]=Math.round(a[j+2]*65535)
+    if(i%paso===paso-1)yield
+   }
+   // Tres datos por vértice con paso de cuatro: así sigue siendo un color sin transparencia.
+   o.geometry.setAttribute('color',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true))
+  }
+ }
+}
+function vaciar(){this.array=new this.array.constructor(0)}
+// planos.js mide los vidrios más tarde: de ésos se conservan posición, lámina e índice.
+export function soltarMalla(T,o){
+ const g=o.geometry,vidrio=!!o.material?.userData?.espejo
+ for(const [k,a] of [...Object.entries(g.attributes),['index',g.index]]){
+  if(!a||vidrio&&k!=='normal'&&k!=='color')continue
+  const fuente=a.isInterleavedBufferAttribute?a.data:a
+  if(fuente.usage===T.StaticDrawUsage)fuente.onUpload(vaciar)
+ }
+}
