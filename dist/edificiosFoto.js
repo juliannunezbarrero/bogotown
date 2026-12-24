@@ -4,6 +4,7 @@
 // el sector conserva el edificio de catastro.
 import {reemplazosSur} from './surVirrey.js' // floristerías del Virrey, hechas a mano encima de su modelo de fotos
 import {telefono} from './telefono.js'
+import {conPlazo} from './turnos.js'
 import {T,mats,addMat} from './render.js'
 // Predios con modelo a mano encima del de fotos: las floristerías, la Gobernación (salitreA.js) y la Clínica Colombia
 // (clinicaColombia.js), porque sus fotos sólo vieron dos caras,
@@ -68,8 +69,10 @@ export async function leerCatalogo(texto,turno=ceder){
  }
  return datos
 }
+// 5 s, 15 s, 45 s y de ahí en adelante cada minuto.
+export const espera=n=>Math.min(60000,5000*3**n)
 async function traer(id){
- const r=await fetch(archivoFoto(id,'bin'),{priority:'low',signal:AbortSignal.timeout(10000)})
+ const r=await fetch(archivoFoto(id,'bin'),{priority:'low',...conPlazo(10000)})
  if(!r.ok)throw Error('Edificios '+id+' '+r.status)
  const flujo=r.body.pipeThrough(new DecompressionStream('gzip'))
  const datos=await leerCatalogo(await new Response(flujo).text())
@@ -94,6 +97,8 @@ function siguiente(){
   pedidos.delete(id);enCurso--;listo(ok);siguiente()
  })
 }
+// Una cuadra que ya no está cerca ni guardada (ciudad.js, sólo en celular).
+export const olvidarFotos=id=>cargados.delete(id)
 export function prepararFotos(id,lejos){
  if(!celdasFoto.has(id))return false
  if(cargados.has(id))return true
@@ -167,7 +172,7 @@ function junto(r,x,z){
 // Decodificar fuera del hilo principal: con un <img>, el navegador volvía a
 // decodificar la lámina entera al subirla y detenía el cuadro hasta 35 ms.
 async function descargarAtlas(id){
- const r=await fetch(archivoFoto(id,'webp'),{priority:'low',signal:AbortSignal.timeout(20000)})
+ const r=await fetch(archivoFoto(id,'webp'),{priority:'low',...conPlazo(20000)})
  if(!r.ok)throw Error('Letreros '+id+' '+r.status)
  const blob=await r.blob()
  // El WebP con transparencia guarda el tamaño en el encabezado VP8X.
@@ -220,7 +225,7 @@ function letreros({id},g,avisar,cerca){
   m=addMat(clave,null,{map:t,alphaTest:.45})
   const estado=m.userData
   estado.usuariosFoto=estado.cercanosFoto=0
-  let generacion=0,archivo,reducida
+  let generacion=0,archivo,reducida,fallas=0
   function soltar(){
    t.onUpdate=null
    t.image?.close?.()
@@ -239,9 +244,14 @@ function letreros({id},g,avisar,cerca){
     reducida=chica
     t.image=imagen;t.needsUpdate=true
     t.onUpdate=soltar
+    fallas=0
     avisar?.(t)
    }catch(e){
-    if(mats[clave]===m&&turno===generacion){archivo=null;console.warn('Sin letreros en '+id,e)}
+    if(mats[clave]===m&&turno===generacion){
+     archivo=null;console.warn('Sin letreros en '+id,e)
+     // En celular la señal va y viene: volver a intentar mientras la cuadra siga ahí.
+     if(telefono)setTimeout(()=>{if(mats[clave]===m&&turno===generacion)pintar()},espera(fallas++))
+    }
    }
   }
   estado.actualizarFoto=pintar

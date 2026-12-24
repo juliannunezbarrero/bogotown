@@ -559,10 +559,11 @@ function desvio(q,r,p,d){
   const elegido=r.pasos[i+1].s
   for(const t of s.b.salidas){
    if(t===elegido||!giroLegal(s,t))continue
-   const prueba={...r,d,pasos:[...r.pasos.slice(0,i),{...r.pasos[i]}],l:cruce,siguiente:t,usados:new Set(r.usados)}
+   // El índice del carro puede ir por delante de esta ruta recortada: usar el del cruce.
+   const prueba={...r,d,i,pasos:[...r.pasos.slice(0,i),{...r.pasos[i]}],l:cruce,siguiente:t,usados:new Set(r.usados)}
    extender(prueba)
    if(prueba.l<cruce+13||!despejado(q,prueba,p,d,cruce+13))continue
-   return {pasos:prueba.pasos,l:prueba.l,siguiente:prueba.siguiente,usados:prueba.usados}
+   return {pasos:prueba.pasos,i:indiceTramo(prueba,d),l:prueba.l,siguiente:prueba.siguiente,usados:prueba.usados}
   }
  }
  return null

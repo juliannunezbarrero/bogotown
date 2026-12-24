@@ -585,6 +585,9 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   // Todas las copias se preparan por turnos (antes sólo las calles fijas:
   // un conjunto con módulo propio costaba 8 ms en un solo cuadro). Al menos
   // un paso por llamada, para que un radio mayor del espejo también avance.
+  // En celular la cuadra ya soltó sus copias (ciudad.js): si no se preparó para los espejos al armarse, de aquí saldría vacía.
+  // Entra al reflejo cuando ciudad.js la rehace, avisada por `sinEspejo`.
+  if(o.userData.sinCopias&&!preparados.has(o))return
   if(!salto&&!preparados.has(o)){
    let pasos=enCurso.get(o)
    if(!pasos){pasos=prepararLote(o);enCurso.set(o,pasos)}
@@ -727,6 +730,8 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    let caja=limites.get(o)
    if(!caja){caja=new T.Box3().setFromObject(o);limites.set(o,caja)}
    const distancia=caja.distanceToPoint(p)
+   // Pedirla con margen: en carro una cuadra conserva su nivel hasta 240 m, pero su copia se suelta a los 120.
+   if(distancia<cerca+37&&o.userData.sinCopias&&!lotes.has(o)&&!preparados.has(o))o.userData.sinEspejo=true
    if(distancia<cerca+12){
     const lote=lotes.get(o)
     if(!lote)activar(o)

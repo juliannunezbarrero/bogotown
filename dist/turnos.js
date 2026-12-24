@@ -2,6 +2,9 @@
 // descomprimía y mandaba a la GPU a la vez: ese pico, y no lo que ocupa el juego ya abierto, es lo que hay que evitar.
 // Aquí hacen fila: seis descargas, contando hasta el último byte, y una imagen. En computador no se toca nada.
 import {telefono} from './telefono.js'
+// Cuánto se le aguanta a una descarga. En celular el reloj arranca cuando le toca el turno, no cuando se pide: en la fila se
+// vencían sin haber salido.
+export const conPlazo=ms=>telefono?{plazo:ms}:{signal:AbortSignal.timeout(ms)}
 // Última descarga que terminó: mientras sigan llegando, ciudad.js no da la carga por perdida.
 export const llegada={cuando:0}
 export function turnos(maximo){
@@ -18,8 +21,12 @@ export function turnos(maximo){
 export function repartirDescargas(global,maximo){
  const pedir=global.fetch.bind(global),turno=turnos(maximo)
  global.fetch=async(url,opciones)=>{
-  const listo=await turno({high:0,low:2}[opciones?.priority]??1)
-  let r;try{r=await pedir(url,opciones)}catch(e){listo();throw e}
+  const listo=await turno({high:0,low:2}[opciones?.priority]??1),{plazo,alEmpezar,...resto}=opciones||{}
+  if(plazo&&!resto.signal)resto.signal=AbortSignal.timeout(plazo)
+  alEmpezar?.()
+  // Al pasar de wifi a datos, seis conexiones colgadas no pueden frenar a todas las demás.
+  const colgada=setTimeout(listo,20000)
+  let r;try{r=await pedir(url,resto)}catch(e){listo();throw e}finally{clearTimeout(colgada)}
   if(!r.ok||!r.body){listo();return r}
   // El turno se devuelve cuando termina de llegar, no con el encabezado. Si nadie lee la respuesta, a los 15 s.
   const seguro=setTimeout(listo,15000),fin=()=>{clearTimeout(seguro);llegada.cuando=performance.now();listo()}

@@ -1,3 +1,4 @@
+import {conPlazo} from './turnos.js'
 import {binario} from './relieve.js'
 import {luzDelDia} from './luzDelDia.js'
 import {lejana,cercoGLSL} from './sombraLejana.js'
@@ -225,7 +226,7 @@ async function pedirLuz(id,signal,version){
 export async function prepararLuz(T,modo){
  if(modo!=='base'){
   try{
-   const r=await fetch('ciudad/luz_v1/indice.json',{cache:'no-cache',signal:AbortSignal.timeout(3500)})
+   const r=await fetch('ciudad/luz_v1/indice.json',{cache:'no-cache',...conPlazo(3500)})
    if(!r.ok)throw Error('HTTP '+r.status)
    const indice=await r.json()
    if(!indice?.['0_0'])throw Error('Índice de iluminación incompleto')
