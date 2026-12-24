@@ -6,7 +6,6 @@ import {reflejar} from './metal.js'
 // cerca y se mueven; a 1/4 de resolución sus vidrios se ven en bloques.
 const reflejarAuto=(material,sonda,barniz=false)=>reflejar(material,sonda,barniz,true)
 import {autoReal,autoListo,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,datosAuto,dosTintas,teñir,ordenarAutos,apurados} from './autosReales.js'
-import {telefono} from './telefono.js'
 import {pintarBus} from './rotulosBus.js'
 import {plan} from './planificador.js'
 import {T,scene,camera,Batch,V,pick,mats,PI,clamp,hour,mobile} from './render.js'
@@ -1195,10 +1194,10 @@ function montarAuto(p){
  anticiparAutos(cars,p,false)
  pendientesAuto.sort((a,b)=>a.ordenMontaje-b.ordenMontaje)
  let elegido
- // En celular, durante la carga, sólo se piden los que se van a ver de cerca: los demás se dibujan con su malla lejana.
+ // Durante la carga sólo se piden los que se van a ver de cerca: los demás se dibujan con su malla lejana.
  const urgentes=apurados()
  for(const q of pendientesAuto)if(autoListo(q.real,!urgentes||q.ordenMontaje<45**2)&&!elegido)elegido=q
- if(telefono)ordenarAutos(pendientesAuto)
+ ordenarAutos(pendientesAuto)
  if(!elegido||elegido.ordenMontaje>=radioVista**2&&plan.libre()<2.5)return 0
  plan.medir(()=>prepararAuto(elegido))
  for(const m of elegido.detalles)m.visible=m.matrixWorldAutoUpdate=false

@@ -200,7 +200,7 @@ let alCargar=null
 export function enlazarSubidas(fn){alCargar=fn}
 let activas=0
 export const autosPendientes=()=>activas+cola.length
-// Sólo en celular (juego.js). Con la pantalla de carga puesta no hay cuadros que cuidar: más descargas a la vez y sin esperar turnos ociosos.
+// Con la pantalla de carga puesta no hay cuadros que cuidar: más descargas a la vez y sin esperar turnos ociosos.
 let deprisa=false
 export const apurados=()=>deprisa
 export function apurarAutos(si){deprisa=si;if(si)for(let i=activas;i<4;i++)pedir()}

@@ -1524,7 +1524,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   catalogoFoto??=import('./edificiosFoto.js')
   catalogoFoto.then(async mod=>{
    if(!mod.celdasFoto.has(id))return
-   if(await mod.prepararFotos(id,telefono?()=>cuadro(ultimoX,ultimoZ,i,j):undefined))modelosFoto.set(id,mod)
+   if(await mod.prepararFotos(id,()=>cuadro(ultimoX,ultimoZ,i,j)))modelosFoto.set(id,mod)
   }).catch(e=>{catalogoFoto=null;console.warn('Sin modelos de fachada',e)}).finally(()=>{esperanModelo.delete(id);pendientes=true})
  }
  const recibidos=new Map()
@@ -1534,7 +1534,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  const tropezar=id=>tropiezos.set(id,(tropiezos.get(id)||0)+1)
  let objetivos=[],ultimoX=Infinity,ultimoZ=Infinity,proximo=0
  let pendientes=false,entorno=null,entornoVial=null,revision=0
- // En celular, con la pantalla de carga puesta sólo se baja y se arma lo que hace falta para entrar. Lo de más allá compite por la red
+ // Con la pantalla de carga puesta sólo se baja y se arma lo que hace falta para entrar. Lo de más allá compite por la red
  // y va adelante en la fila: la regla de abajo pone primero lo que se ve al fondo.
  let alcanceInicial=Infinity,soloBajar=false
  // Adelantar la descarga a 96 m del sector, antes del cambio a
@@ -1666,7 +1666,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    if(peticiones.get(t.id)!==ctrl)return
    ctrl.abort();peticiones.delete(t.id);fallos.set(t.id,performance.now()+1500);tropezar(t.id)
    medir?.('tiempo agotado',t.id);red()
-  },telefono?20000:10000)
+  },20000)
   pedirModelos(t.id,t.i,t.j)
   Promise.all([descargar(t,ctrl.signal),cargarPagina(t.i*256,t.j*256-115),prepararSede(t.id),calles?.preparar(t.id),
    // Obras que dibuja una celda sobre el relieve de la página vecina: el Liceo y las gradas de la 84A frente al Andino.
@@ -1924,12 +1924,11 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  }
  const listo=(r=165)=>objetivos.length&&objetivos.every(t=>t.d>r||activos.get(t.id)?.n===t.n)
  async function centrar(x,z){
-  // En celular, rendirse sólo si en 16 s no llegó nada, o si la cuadra donde se está parado falla tres veces. Con mala señal cada archivo
+  // Rendirse sólo si en 16 s no llegó nada, o si la cuadra donde se está parado falla tres veces. Con mala señal cada archivo
   // tarda, pero mientras sigan llegando no hay por qué mostrar un error.
-  const destino={x,z},empezo=performance.now(),limite=empezo+16000
+  const destino={x,z},empezo=performance.now()
   avance=empezo;tropiezos.clear()
-  const perdida=telefono?()=>performance.now()-max(avance,llegada.cuando)>16000||performance.now()-empezo>120000||objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3):
-   ()=>performance.now()>limite||objetivos.some(t=>t.d===0&&fallos.has(t.id))
+  const perdida=()=>performance.now()-max(avance,llegada.cuando)>16000||performance.now()-empezo>120000||objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3)
   actualizar(x,z,true,10,null,destino)
   while(!listo()){
    if(perdida())throw Error('No se pudo preparar el sector')
