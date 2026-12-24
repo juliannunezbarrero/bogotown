@@ -12,7 +12,7 @@ let tiempo=0,pasos=0
 const citas=[]
 function* construir(){while(pasos<200){tiempo+=.25;pasos++;yield}}
 const obtener=Function('construir','performance','requestIdleCallback','T','scene','renderer','registrar',`
- const {min,max,abs,hypot,floor}=Math,mobile=true,R={cargar:406,medio:214,fino:88,armado:1}
+ const {min,max,abs,hypot,floor}=Math,mobile=true,telefono=false,R={cargar:406,medio:214,fino:88,armado:1}
  ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores')
  .replace('return {actualizar,centrar,pintar,listo',`return {sembrar(i,j=0,x=0,z=0){
   tarea?.pasos.return()

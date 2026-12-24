@@ -2,6 +2,8 @@
 // Los niveles lejanos de todos los modelos llegan juntos antes de crear el
 // tráfico. El nivel cercano de cada modelo se pide la primera vez que un
 // carro de ese modelo se acerca; mientras llega se sigue viendo el lejano.
+import {telefono} from './telefono.js'
+import {conPlazo} from './turnos.js'
 import * as T from './three.module.min.js'
 import {mergeGeometries} from './BufferGeometryUtils.js'
 import {agregarInterior,conInterior} from './interiorAuto.js'
@@ -48,9 +50,9 @@ export function dosTintas(material){
  return material
 }
 async function leer(ruta,tipo){
- const control=new AbortController(),limite=setTimeout(()=>control.abort(),8000)
+ const control=new AbortController(),limite=telefono?0:setTimeout(()=>control.abort(),8000)
  try{
-  const r=await fetch(ruta,{signal:control.signal})
+  const r=await fetch(ruta,telefono?conPlazo(8000):{signal:control.signal})
   if(!r.ok)throw Error(ruta)
   const datos=await r[tipo]()
   // Sites puede servir las mallas comprimidas como binarios estáticos.
@@ -237,7 +239,7 @@ async function pedir(){
  }catch(e){
   // Reintentar solo si el modelo sigue cerca. Nunca retener un turno de descarga.
   const n=(reintentos.get(clave)?.n??0)+1
-  reintentos.set(clave,{n,desde:n<3?performance.now()+1500*n:Infinity})
+  reintentos.set(clave,{n,desde:n<3?performance.now()+1500*n:telefono?performance.now()+60000:Infinity})
   cercanos.delete(clave)
   console.warn('malla cercana no disponible',clave,e)
  }

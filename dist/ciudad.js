@@ -1483,6 +1483,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
   const d=t.destino
   yield* scene.userData.prepararEspejo(g,d?new T.Vector3(d.x,altura(d.x,d.z)+2,d.z):undefined)
  }
+ if(telefono)g.userData.sinCopias=true
  if(telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida){yield* empacar(T,o);soltarMalla(T,o)}
  // Subir los atributos por tramos dentro de los turnos de la cuadra. Al
  // publicarla, Three los copia dentro de la GPU en vez de transferirlos en draw.
@@ -1516,6 +1517,18 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  // El catálogo es opcional. Si llega tarde, mantener la cuadra visible
  // mientras se prepara el reemplazo con el mismo presupuesto de trabajo.
  const modelosFoto=new Map(),esperanModelo=new Set()
+ // En celular, los catálogos que fallaron se vuelven a pedir mientras la cuadra siga puesta: 5, 15 y 45 s, y luego cada minuto.
+ const espejada=new Map(),faltaFoto=new Map()
+ function repetirFoto(id){const n=(faltaFoto.get(id)?.n??-1)+1;faltaFoto.set(id,{n,cuando:performance.now()+min(60000,5000*3**n)})}
+ function cuidarFotos(){
+  const ahora=performance.now()
+  for(const [id,f] of faltaFoto){
+   if(!activos.has(id)&&!cache.has(id)){faltaFoto.delete(id);continue}
+   if(ahora>=f.cuando&&activos.has(id)&&!esperanModelo.has(id)){const q=activos.get(id);pedirModelos(id,q.i,q.j)}
+  }
+  // Y los de cuadras que ya no están puestas ni guardadas se sueltan: manejando un rato se juntaban todos.
+  for(const [id,mod] of modelosFoto)if(!activos.has(id)&&!cache.has(id)&&!recibidos.has(id)&&!peticiones.has(id)&&tarea?.t.id!==id){modelosFoto.delete(id);mod.olvidarFotos(id)}
+ }
  let arriba=false
  let catalogoFoto
  function pedirModelos(id,i,j){
@@ -1524,8 +1537,9 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   catalogoFoto??=import('./edificiosFoto.js')
   catalogoFoto.then(async mod=>{
    if(!mod.celdasFoto.has(id))return
-   if(await mod.prepararFotos(id,()=>cuadro(ultimoX,ultimoZ,i,j)))modelosFoto.set(id,mod)
-  }).catch(e=>{catalogoFoto=null;console.warn('Sin modelos de fachada',e)}).finally(()=>{esperanModelo.delete(id);pendientes=true})
+   if(await mod.prepararFotos(id,()=>cuadro(ultimoX,ultimoZ,i,j))){modelosFoto.set(id,mod);faltaFoto.delete(id)}
+   else if(telefono)repetirFoto(id)
+  }).catch(e=>{catalogoFoto=null;console.warn('Sin modelos de fachada',e);if(telefono)repetirFoto(id)}).finally(()=>{esperanModelo.delete(id);pendientes=true})
  }
  const recibidos=new Map()
  const activos=new Map(),peticiones=new Map(),cache=new Map(),fallos=new Map()
@@ -1646,10 +1660,10 @@ export function sectores(prepararProgramas,cortar,medir,calles){
 24:73,74,75
 25:74`.split('\n').flatMap(f=>{const [i,z]=f.split(':');return z?z.split(',').map(j=>i+'_'+j):[]}))
  // CELDAS4 fin
- async function descargar(t,signal){
+ async function descargar(t,signal,extra){
   const carpeta=sectorUrbano(t.i,t.j)?'urbana/':sectoresNorte.has(t.id)?'norte/':''
   const version=versionesUrbanas[t.id]??(celdas4.has(t.id)?4:carpeta==='urbana/'&&arbolado3.has(t.id)?3:2)
-  const r=await fetch('ciudad/'+carpeta+t.id+'.bin?arbolado='+version,{signal,priority:t.d<165?'high':'auto'})
+  const r=await fetch('ciudad/'+carpeta+t.id+'.bin?arbolado='+version,{signal,priority:t.d<165?'high':'auto',...extra})
   if(!r.ok)throw Error('Sector '+t.id+' '+r.status)
   const bytes=await r.arrayBuffer()
   if(signal.aborted)return
@@ -1662,13 +1676,16 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   medir?.('pedido',t.id)
   // Un sector con problemas de red no puede ocupar un cupo indefinidamente.
   // El relieve y los módulos son compartidos por varias celdas.
-  const plazo=setTimeout(()=>{
+  let plazo
+  const contar=()=>{plazo=setTimeout(()=>{
    if(peticiones.get(t.id)!==ctrl)return
    ctrl.abort();peticiones.delete(t.id);fallos.set(t.id,performance.now()+1500);tropezar(t.id)
    medir?.('tiempo agotado',t.id);red()
-  },20000)
+  },20000)}
+  // En celular el reloj arranca cuando a la descarga le toca el turno (turnos.js).
+  if(!telefono)contar()
   pedirModelos(t.id,t.i,t.j)
-  Promise.all([descargar(t,ctrl.signal),cargarPagina(t.i*256,t.j*256-115),prepararSede(t.id),calles?.preparar(t.id),
+  Promise.all([descargar(t,ctrl.signal,telefono?{alEmpezar:contar}:null),cargarPagina(t.i*256,t.j*256-115),prepararSede(t.id),calles?.preparar(t.id),
    // Obras que dibuja una celda sobre el relieve de la página vecina: el Liceo y las gradas de la 84A frente al Andino.
    // Sin ella en memoria se armaban con la cota del horizonte y quedaban medio metro corridas.
    t.id==='4_5'?cargarPagina(919,990):t.id==='2_5'?cargarPagina(480,990):null]).then(([raw])=>{
@@ -1691,7 +1708,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    const d=abrir(raw,t.id)
    cortar?.despejar?.(d)
    cache.set(t.id,d)
-   if(cache.size>55)cache.delete(cache.keys().next().value)
+   if(cache.size>(telefono?30:55))cache.delete(cache.keys().next().value)
    medir?.('abierto',t.id)
    return d
   }catch(e){console.warn(e);fallos.set(t.id,performance.now()+4200);medir?.('error',t.id)}
@@ -1877,6 +1894,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
      retirar(id);liberar(q.g);activos.delete(id);entorno=entornoVial=null;revision++
    }
    for(const id of recibidos.keys())if(!objetivos.some(t=>t.id===id))recibidos.delete(id)
+   if(telefono)cuidarFotos()
    for(let [id,c] of peticiones)if(!objetivos.some(t=>t.id===id)){c.abort();peticiones.delete(id)}
    red()
   }
@@ -1903,7 +1921,9 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    if(!q&&t.d>214&&esperanModelo.has(t.id))continue
    if(!locales&&d[6]?.length&&t.delante<R.fino+8&&!cargandoLocales&&now>=reintento)acercarLocales(now)
    const catalogo=modelosFoto.get(t.id)
-   if(q?.n===t.n&&!(q.provisional&&locales)&&q.catalogo===catalogo)continue
+   // En celular, una cuadra que perdió su copia para los espejos se rehace al acercarse. A lo sumo una vez cada 20 s.
+   const sinEspejo=telefono&&q?.g.userData.sinEspejo&&now>=(espejada.get(t.id)??0)
+   if(q?.n===t.n&&!(q.provisional&&locales)&&q.catalogo===catalogo&&!sinEspejo)continue
    // Si falta la respuesta al primer intento, conservar el sector anterior
    // brevemente. Una red lenta no bloquea la ciudad. Al llegar los locales
    // se rehacen únicamente los sectores provisionales que sigan a la vista.
@@ -1917,6 +1937,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    const g=new T.Group()
    medir?.('construcción',t.id,t.n)
    t.destino=destino
+   if(sinEspejo)espejada.set(t.id,now+20000)
    tarea={g,t,d,q,base,provisional,catalogo,aPie:movimiento&&!movimiento.seat,pasos:construir(t,d,t.n,locales,g,prepararProgramas,cortar,calles?.modelo(t.id),catalogo)}
    return turno(x,z,now,presupuesto)
   }

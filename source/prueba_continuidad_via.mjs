@@ -8,6 +8,7 @@ const codigo=fuente.slice(fuente.indexOf('const radio=mobile?'))
  .replace('function red(){','function red(){return;')
  .replace('return {actualizar,centrar','return {activos,cache,actualizar,centrar')
 const crear=Function('mobile','performance','construir','registrar','retirar','requestIdleCallback',`
+ const telefono=false
  const {min,max,hypot,floor,abs}=Math,R={cargar:mobile?406:530,medio:214,fino:88,armado:1}
  const sectorUrbano=()=>true,sectoresNorte=new Set(),T={Group:class{userData={}}}
  const scene={userData:{},add(){}},renderer={shadowMap:{}}

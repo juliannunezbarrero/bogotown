@@ -52,6 +52,56 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
  assert.deepEqual(orden,['a','b','e','d','c']);for(const b of await Promise.all(leidas))assert.equal(b.byteLength,3)
  const una=turnos(1),x=await una();let y=false;una().then(()=>{y=true});x();x();await quieto();assert.ok(y)
 }
+// El plazo de una descarga cuenta desde que le toca el turno, y una conexión colgada suelta el suyo a los 20 s.
+{
+ const reales={setTimeout:globalThis.setTimeout,clearTimeout:globalThis.clearTimeout,timeout:AbortSignal.timeout},citas=[],plazos=[]
+ const quieto=()=>new Promise(r=>reales.setTimeout(r,5))
+ try{
+  globalThis.setTimeout=(f,ms)=>{const c={f,ms};citas.push(c);return c};globalThis.clearTimeout=c=>{if(c)c.f=null};AbortSignal.timeout=ms=>{plazos.push(ms);return new AbortController().signal}
+  const g={fetch:()=>new Promise(()=>{})},empezo=[];repartirDescargas(g,1)
+  g.fetch('a',{plazo:8000,alEmpezar:()=>empezo.push('a')});g.fetch('b',{plazo:9000,alEmpezar:()=>empezo.push('b')});await quieto()
+  assert.deepEqual([plazos,empezo],[[8000],['a']],'b todavía no gasta su plazo')
+  const c=citas.find(c=>c.ms===20000&&c.f);c.f();await quieto()
+  assert.deepEqual([plazos,empezo],[[8000,9000],['a','b']],'la colgada dejó pasar')
+ }finally{Object.assign(globalThis,{setTimeout:reales.setTimeout,clearTimeout:reales.clearTimeout});AbortSignal.timeout=reales.timeout}
+}
+// Ninguna descarga con plazo propio se salta la regla en celular.
+for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*AbortSignal\.timeout/.test(leer(f)),f)
+// Un catálogo de fotos que falla se vuelve a pedir mientras la cuadra siga puesta, cada vez más espaciado; lo de cuadras que ya no
+// están se suelta.
+{
+ const fuente=leer('ciudad.js'),trozo=fuente.slice(fuente.indexOf(' const espejada=new Map(),faltaFoto=new Map()'),fuente.indexOf(' let arriba=false\n let catalogoFoto'))
+ let ahora=0;const pedidos=[],olvidados=[],activos=new Map([['1_1',{i:1,j:1}]]),cache=new Map(),modelosFoto=new Map([['9_9',{olvidarFotos:id=>olvidados.push(id)}],['1_1',{}],['2_2',{}]]);cache.set('2_2',[])
+ const m=Function('performance','min','activos','cache','recibidos','peticiones','esperanModelo','modelosFoto','tarea','pedirModelos',trozo+'\nreturn {repetirFoto,cuidarFotos,faltaFoto}')({now:()=>ahora},Math.min,activos,cache,new Map(),new Map(),new Set(),modelosFoto,null,(id,i,j)=>{pedidos.push([ahora,id,i,j]);m.repetirFoto(id)})
+ m.repetirFoto('1_1');m.repetirFoto('8_8')
+ for(;ahora<200000;ahora+=1000)m.cuidarFotos()
+ assert.deepEqual(pedidos.map(p=>p[0]),[5000,20000,65000,125000,185000]);assert.deepEqual(pedidos[0].slice(1),['1_1',1,1]);assert.ok(!m.faltaFoto.has('8_8'))
+ assert.deepEqual([olvidados,[...modelosFoto.keys()]],[['9_9'],['1_1','2_2']])
+ const {espera}=await import('../dist/edificiosFoto.js').catch(()=>({}))
+ if(espera)assert.deepEqual([0,1,2,3,9].map(espera),[5000,15000,45000,60000,60000])
+ assert.ok(leer('autosReales.js').includes('telefono?performance.now()+60000:Infinity'))
+}
+// Volver a una cuadra que perdió su copia para los espejos la rehace una vez, aunque no cambie de nivel; en computador, nunca.
+{
+ const fuente=leer('ciudad.js'),i=fuente.indexOf(' function siguiente(x,z,now'),trozo=fuente.slice(i,fuente.indexOf(' const listo=(r=165)',i))
+ const veces=(telefono,marca)=>{
+  const q={n:2,g:{userData:{sinEspejo:marca}},d:[]},hechas=[]
+  const f=Function('telefono','activos','objetivos','construir','espejada','T','modelosFoto',`let pendientes=true,tarea=null,cargandoLocales=false,reintento=0,esperarHasta=0
+   const locales={},cache=new Map(),recibidos=new Map(),esperanModelo=new Set(),R={fino:88},medir=null,prepararProgramas=null,cortar=null,calles=null
+   function turno(){tarea=null}
+   ${trozo};return now=>{pendientes=true;siguiente(0,0,now,8,null,null)}`)(telefono,new Map([['1_1',q]]),[{id:'1_1',n:2,d:40,delante:40,prioridad:3}],()=>hechas.push(1),new Map(),{Group:class{userData={}}},new Map())
+  for(let now=1000;now<19000;now+=500)f(now)
+  return hechas.length
+ }
+ assert.deepEqual([veces(true,true),veces(true,undefined),veces(false,true)],[1,0,0])
+ const e=leer('entorno.js');assert.ok(e.includes('o.userData.sinCopias&&!lotes.has(o)&&!preparados.has(o))o.userData.sinEspejo=true'))
+}
+// Una cuadra que soltó sus copias no se copia vacía a los espejos.
+{
+ const e=leer('entorno.js'),i=e.indexOf('function activar('),j=e.indexOf('o.userData.sinCopias&&!preparados.has(o))return',i)
+ assert.ok(i>0&&j>i&&j<e.indexOf('prepararLote(o)',i),'activar() mira sinCopias antes de copiar')
+ const c=leer('ciudad.js');assert.ok(c.indexOf('prepararEspejo(g,d?')<c.indexOf('g.userData.sinCopias=true')&&c.indexOf('g.userData.sinCopias=true')<c.indexOf('soltarMalla(T,o)}'))
+}
 // Dos recargas en tres minutos y ni una más; sin dónde anotar, ninguna.
 {
  const m=new Map(),g={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}
