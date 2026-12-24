@@ -4,6 +4,7 @@ import {despejarTM} from '../dist/despejeTM.js'
 import {separarLiceo} from '../dist/revision100.js'
 import {ajustarSenderosCruces} from '../dist/crucesEspeciales.js'
 import {arbolesSinObras} from '../dist/obras.js'
+import {arbolesLibres} from '../dist/arbolesLibres.js'
 import {arbolesFueraDeObra,sustituyePredioMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 // node source/prueba_jardines.mjs
@@ -14,6 +15,7 @@ import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
 import {jardines} from '../dist/jardines.js'
 import {altura,cargarPagina,cargarRelieve} from '../dist/relieve.js'
+globalThis.arbolesLibres=arbolesLibres
 
 const raiz=new URL('../dist/',import.meta.url)
 const leer=p=>readFile(new URL(p,raiz))

@@ -48,7 +48,7 @@ const PASOS=[
  {id:'mariposa',que:'La Mariposa vista de lejos',corre:[['node','source/lejania/mariposa.mjs']],
   de:()=>['dist/casasLadera.js','source/lejania/mariposa.mjs',...celdas()],deja:()=>['dist/mariposaDatos.js']},
  {id:'arboles',que:'Copas lejanas',corre:[['node','source/lejania/arboles.mjs']],
-  de:()=>[...celdas(),'dist/arborizacion.js','source/lejania/arboles.mjs'],
+  de:()=>[...celdas(),'dist/arborizacion.js','dist/arbolesLibres.js','dist/canchasDatos.js','source/lejania/arboles.mjs'],
   deja:()=>['dist/arbolesIndice.js',...carpeta('dist/ciudad/arboles',/./)]}
 ]
 // Sellos de caché: baratos, siempre al final y en este orden.

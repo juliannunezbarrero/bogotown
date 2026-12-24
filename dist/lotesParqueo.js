@@ -8,6 +8,7 @@ import {explanada} from './predioPolicia.js'
 import {instanciarAutos} from './autosQuietos.js'
 import {autoReal} from './autosReales.js'
 import {R} from './nivelGrafico.js'
+import {dentro} from './arbolesLibres.js'
 const {sin,cos,floor,PI}=Math
 // Sobre el concreto por defecto de la cuadra y por debajo de la suela de los carros.
 const PISO=.2,RAYA=PISO+.022
@@ -30,6 +31,11 @@ export function prepararCelda(id){
   }
  }).catch(e=>{pedidas.delete(id);console.warn(e)}))
  return pedidas.get(id)
+}
+
+// El lote es para los carros: ningún árbol sale entre los cajones.
+export function arboladoOnce(id,d){
+ if(celdas[id])d[3]=d[3].filter(([x,z])=>!celdas[id].some(l=>dentro(l.suelo,x,z)))
 }
 
 // Un solo tablero para todos: cuatro diseños en una textura.
