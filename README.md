@@ -1,39 +1,39 @@
 # Bogotown
 
-Bogotá en 3D, desde el navegador. Camina, maneja, sube a TransMilenio o vuela sobre la ciudad, solo o con amigos.
+Bogotá in 3D, in your browser. Walk, drive, ride TransMilenio or fly over the city, alone or with friends.
 
-**[Jugar en bogo.town](https://bogo.town)**
+**[Play at bogo.town](https://bogo.town/en)**
 
 ![Bogotown](dist/portada-og.jpg)
 
-*Bogotown is an open source 3D Bogotá that runs in the browser. The game is available in English; the code and docs are in Spanish.*
+## What's inside
 
-## Qué hay
+- The urban area of Bogotá, about 371 km², with terrain, streets, buildings and trees made from open data.
+- Hundreds of places modeled on their own: from Parque de la 93 and the Séptima to Monserrate, El Campín, Universidad Nacional and the inside of El Dorado airport.
+- Cars, motorcycles, bikes, TransMilenio buses and a small plane.
+- Errands, taxi and delivery jobs, homes, clothes, and rooms to play with friends.
+- Any time of day, from early morning to night.
 
-- El área urbana de Bogotá, unos 371 km², con relieve, vías, predios y árboles hechos a partir de datos abiertos.
-- Cientos de lugares modelados aparte: del Parque de la 93 y la Séptima a Monserrate, El Campín, la Universidad Nacional y El Dorado por dentro.
-- Carros, motos, bicicletas, TransMilenio y una avioneta.
-- Encargos, trabajos de taxi y domicilios, casas, ropa y salas para jugar con amigos.
-- La hora que quieras, de la madrugada a la noche.
+The game is in English and Spanish. The city speaks Spanish, and so do the code and its comments.
 
-## Controles
+## Controls
 
-| Acción | Tecla |
+| Action | Key |
 | --- | --- |
-| Caminar o conducir | W A S D |
-| Trotar | Mayús |
-| Saltar o frenar | Espacio |
-| Hablar, comprar, subir o bajar | E |
-| Mapa para viajar | G |
-| Trabajar al volante | K |
-| Cambiar cámara | C |
-| Pausa y gráficos | Esc |
+| Walk or drive | W A S D |
+| Run | Shift |
+| Jump or brake | Space |
+| Talk, buy, get in or out | E |
+| Map and travel | G |
+| Work behind the wheel | K |
+| Change camera | C |
+| Pause and graphics | Esc |
 
-En el celular salen los controles en pantalla.
+On phones, the controls show up on the screen.
 
-## Correrlo en tu computador
+## Run it on your computer
 
-No hay que compilar nada. El juego son archivos estáticos en `dist/`:
+There is nothing to build. The game is a set of static files in `dist/`:
 
 ```bash
 git clone --depth 1 https://github.com/juliannunezbarrero/bogotown.git
@@ -41,25 +41,25 @@ cd bogotown
 python3 -m http.server --directory dist 8000
 ```
 
-Abre http://localhost:8000 en un navegador con WebGL 2. Va mejor con tarjeta gráfica dedicada o un Mac con Apple Silicon.
+Open http://localhost:8000 in a browser with WebGL 2. It runs better with a dedicated graphics card or a Mac with Apple Silicon.
 
-## Cómo está organizado
+## How it is organized
 
-| Carpeta | Qué hay |
+| Folder | What it has |
 | --- | --- |
-| `dist/` | El juego: módulos de JavaScript, mapa, modelos y sonidos. |
-| `source/` | Los guiones que construyen el mapa y los modelos, sus datos de partida y las pruebas. |
-| `servidor/` | Salas del multijugador (Cloudflare Workers). |
-| `servidor-datos/` | Medición anónima de rendimiento (Cloudflare Workers). |
+| `dist/` | The game: JavaScript modules, map, models and sounds. |
+| `source/` | The scripts that build the map and the models, their source data, and the tests. |
+| `servidor/` | Multiplayer rooms (Cloudflare Workers). |
+| `servidor-datos/` | Anonymous performance metrics (Cloudflare Workers). |
 
-El dibujo usa [Three.js](https://threejs.org). Lo demás es JavaScript sin framework. Para ubicarte en el código, o para que se ubique tu agente, empieza por [AGENTS.md](AGENTS.md).
+Rendering uses [Three.js](https://threejs.org). The rest is JavaScript with no framework. To find your way around the code, or to help your agent do it, start with [AGENTS.md](AGENTS.md) (in Spanish).
 
-## Contribuir
+## Contributing
 
-Los cambios entran por pull request. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Changes come in through pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) first (in Spanish).
 
-## Licencia
+## License
 
-El código es [MIT](LICENSE). Los datos del mapa, los modelos y los sonidos de terceros conservan su propia licencia: están en [CREDITOS.md](CREDITOS.md).
+The code is [MIT](LICENSE). Map data, models and sounds made by others keep their own licenses, listed in [CREDITOS.md](CREDITOS.md).
 
-Bogotown es un proyecto independiente. Las marcas y los nombres que aparecen en la ciudad son de sus dueños y no implican afiliación ni patrocinio. Si eres titular de uno y quieres que salga, abre un issue.
+Bogotown is an independent project. The brands and names you see in the city belong to their owners and do not imply any affiliation or sponsorship. If you own one and want it removed, open an issue.
