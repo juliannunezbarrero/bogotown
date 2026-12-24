@@ -219,7 +219,9 @@ export const perfilesCarro=[
  ['Padrón SITP',1,1,1,1,'bus','padron',0],['Padrón dual',1,1,1,1,'bus','dual',0],
  ['Buseta SITP',1,1,1,1,'bus','buseta',0],['Padrón GNV',1,1,1,1,'bus','padrongnv',0],
  // Los del patio del Terminal (salitreDBuses.js): se visten sobre la reserva de parqueados.
- ['Bus intermunicipal',1,1,1,1,'bus','intermunicipal',0]
+ ['Bus intermunicipal',1,1,1,1,'bus','intermunicipal',0],
+ // Una sola en circulación, fuera del reparto (createCars).
+ ['Ambulancia',1,1.1,1.5,1.12,'camion','ambulancia',0]
 ]
 // Uno por cada veinte carros, más o menos. Los del núcleo hacen el circuito del
 // carril derecho de la 15 (r=3) y paran en sus refugios; los demás solo
@@ -904,19 +906,51 @@ function ruedas(q,centros){
  return m
 }
 // Luces de malla real. La coordenada u marca el tipo (0 delantera, 1 freno,
-// 2 direccional, 3 reversa) y v el lado de la direccional.
+// 2 direccional, 3 reversa, 4 y 5 balizas de emergencia) y v el lado de la direccional.
+// Las balizas comparten un solo reloj: 1 enciende las de tipo 4, -1 las de tipo 5 y 0 ninguna.
+const baliza={value:0},destellos=[1,0,1,0,-1,0,-1,0]
+let relojBaliza=0
+// Luz roja de las balizas en la calle, de noche: una mancha que va de un lado al otro sin apagarse,
+// porque un destello de ese tamaño molesta. Aclara cada cosa según su color, como la luz: las llantas siguen negras. Alcanza para la que se maneja y la del tráfico; no hay luces de verdad.
+const manchasBaliza=[]
+let manchasUsadas=0
+function crearManchas(){
+ const g=lienzo(128,128),r=g.createRadialGradient(64,64,0,64,64,64)
+ for(const [t,v] of [[0,1],[.15,.8],[.3,.5],[.5,.21],[.75,.05],[1,0]])r.addColorStop(t,`rgb(${v*255|0},${v*255|0},${v*255|0})`)
+ g.fillStyle=r;g.fillRect(0,0,128,128)
+ const m=new T.MeshBasicMaterial({map:new T.CanvasTexture(g.canvas),transparent:true,depthWrite:false,fog:false,
+  blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor})
+ const plano=new T.PlaneGeometry(15,18).rotateX(-PI/2)
+ for(let i=0;i<2;i++){
+  const o=new T.Mesh(plano,m)
+  o.name='luz de balizas';o.visible=false;scene.add(o);manchasBaliza.push(o)
+ }
+}
+function alumbrarCalle(q){
+ const noche=clamp((hour-.35)/.4,0,1)
+ if(!noche||manchasUsadas===2)return
+ if(!manchasBaliza.length)crearManchas()
+ const o=manchasBaliza[manchasUsadas++],fase=2*PI*(relojBaliza-.18)/.96
+ o.position.copy(q.obj.position);o.quaternion.copy(q.obj.quaternion)
+ // Del lado de la baliza prendida (las de tipo 4 van a la izquierda) y por encima del andén, que si no la corta en el sardinel.
+ o.position.y+=.19;o.translateX(-2.2*cos(fase))
+ const luz=noche*(20+4*cos(2*fase))
+ o.material.color.setRGB(luz,luz*.05,luz*.04);o.visible=true
+}
 function farosReales(q){
+ q.urgencia??={value:0}
  const m=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})
  m.defines={USE_UV:1}
  m.customProgramCacheKey=()=> 'pilotos-reales'
  m.onBeforeCompile=s=>{
-  s.uniforms.encendido={value:q.luz}
-  s.fragmentShader='uniform vec3 encendido;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.uniforms.encendido={value:q.luz};s.uniforms.baliza=baliza;s.uniforms.urgencia=q.urgencia
+  s.fragmentShader='uniform vec3 encendido;uniform float baliza,urgencia;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
    float tipoLuz=floor(vUv.x+.5);
    if(tipoLuz<.5)outgoingLight*=.62+encendido.x*1.9;
    else if(tipoLuz<1.5)outgoingLight*=.46+encendido.y*1.9+.3*encendido.x;
    else if(tipoLuz<2.5)outgoingLight*=encendido.z*(vUv.y>.5?1.:-1.)>.5?2.6:.62;
-   else outgoingLight*=.8;
+   else if(tipoLuz<3.5)outgoingLight*=.8;
+   else outgoingLight=baliza*urgencia*(tipoLuz<4.5?1.:-1.)>.5?outgoingLight*3.+.14:outgoingLight*.13;
    #include <opaque_fragment>
   `)
  }
@@ -1236,6 +1270,12 @@ function mostrar(q,p,dt,conductor){
  }
  if(q.persona.visible!==conductor)q.obj.matrixWorldNeedsUpdate=true
  q.persona.visible=q.persona.matrixWorldAutoUpdate=conductor
+ if(q.real==='ambulancia'){
+  // La del tráfico va en servicio. La que se maneja las prende con la sirena (juego.js) y la parqueada las tiene apagadas.
+  const prendida=conductor&&(q!==p.seat||!!q.sirena)
+  q.urgencia.value=prendida?1:0
+  if(prendida)alumbrarCalle(q)
+ }
  if(!conductor){q.luz.set(0,0,0);return}
  const dx=q.x-q.ultimoX,dz=q.z-q.ultimoZ
  const d=dx*sin(q.a)-dz*cos(q.a)
@@ -1468,6 +1508,7 @@ function agruparSuelo(q,real,grupo){
 }
 export function mostrarAutos(p,dt){
  radioVista=Math.max(radioFijo,pedidoAutos())
+ relojBaliza=(relojBaliza+dt)%.96;baliza.value=destellos[relojBaliza/.12|0]
  camera.updateMatrixWorld()
  vistaAutos.setFromProjectionMatrix(vpAutos.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
  for(const m of lotes)m.count=0
@@ -1479,9 +1520,10 @@ export function mostrarAutos(p,dt){
  const v=p.seat?p.v||0:0
  velX=v?sin(p.a)*v:0;velZ=v?-cos(p.a)*v:0
  const montados=montarAuto(p)
- loteReal.cuadro++
+ loteReal.cuadro++;manchasUsadas=0
  for(const q of traffic)mostrar(q,p,dt,!q.tomado||q===p.seat)
  for(const q of cars)mostrar(q,p,dt,p.seat===q||!!q.guiado)
+ for(let i=manchasUsadas;i<manchasBaliza.length;i++)manchasBaliza[i].visible=false
  for(const m of lotes)m.visible=m.count>0
  // Los carros que salieron del lote en este cuadro dejan de dibujarse.
  if(loteReal.piezas){
@@ -1641,6 +1683,14 @@ export function createCars(){
   // Sin metros en el circuito: solo circula afuera (transito.js lo activa).
   if(metros===undefined){q.soloExterior=q.inactivo=true;q.obj.visible=false;q.x=q.z=1e5}
   traffic.push(q)
+ }
+ // Una ambulancia, sin consumir sorteos ni turnos de la baraja.
+ const ambulancia=perfilesCarro.findIndex(p=>p[6]==='ambulancia')
+ if(ambulancia>=0&&datosAuto('ambulancia')){
+  const q=add(0,0,0,0xf1f1ec,1,'OKZ 123',false,-1,ambulancia)
+  q.r=5;q.t=530
+  // A media lista: afuera salen primero los de adelante y rara vez todos (transito.js).
+  traffic.splice(20,0,q)
  }
  moveTraffic(0,{x:900,z:900})
  const pool=[]

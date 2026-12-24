@@ -20,7 +20,7 @@ const {PI}=Math
 export function prueba(mobile,camera=new T.OrthographicCamera(-1000,1000,1000,-1000,-2000,2000),extra={}){
  const scene=new T.Scene(),mats={solid:{},steel:{},env:null,...extra}
  let semillas=0
- const deps={telefono:false,plan,R,acabadoBus,autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,pintarBus:()=>{},datosAuto,dosTintas,teñir,T,camera,scene,mats,mobile,PI,reflejar,altura,hour:0,pick:a=>a[semillas++%a.length],clamp:T.MathUtils.clamp,V:(...p)=>new T.Vector3(...p),col:c=>new T.Color(c)}
+ const deps={telefono:false,plan,R,acabadoBus,autoReal,autoListo,ordenarAutos,apurados,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,pintarBus:()=>{},datosAuto,dosTintas,teñir,T,camera,scene,mats,mobile,PI,reflejar,altura,hour:extra.hour??0,pick:a=>a[semillas++%a.length],clamp:T.MathUtils.clamp,V:(...p)=>new T.Vector3(...p),col:c=>new T.Color(c)}
  const api=new Function(...Object.keys(deps),codigo+';return {createCars,sports,cars,traffic,mostrarAutos,moveTraffic,circuitoLigero,enlazarNivel,ubicarAuto,revestirAuto,perfilesCarro,basePatrulla,distintivosPatrulla,enlazarManiobra}')(...Object.values(deps))
  const ampliar=api.createCars()
  assert.equal(semillas,6)

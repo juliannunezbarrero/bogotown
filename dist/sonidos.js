@@ -762,12 +762,15 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    o.connect(g).connect(mezcla);o.start(t+dt);o.stop(t+dt+.55)
   }
  }
- // Sirena de patrulla: dos tonos que suben y bajan; se ubica y se apaga con la distancia
- function sirena(){
+ // Sirena: un tono que sube y baja; se ubica y se apaga con la distancia. La ambulancia tiene los suyos para no
+ // confundirse con la patrulla. Centro y recorrido en Hz, ciclos por segundo y forma del vaivén.
+ const TONOS={patrulla:[886,326,.46,'sine'],larga:[886,326,.25,'sine'],doble:[670,110,.75,'square']}
+ function sirena(tono='patrulla'){
   const c=contexto();if(!c)return {mover(){},parar(){}}
   preparar(c)
+  const [centro,recorrido,ritmo,forma]=TONOS[tono]
   const o=c.createOscillator(),lfo=c.createOscillator(),prof=c.createGain(),vol=c.createGain(),pan=c.createStereoPanner(),f=c.createBiquadFilter()
-  o.type='triangle';o.frequency.value=886;lfo.type='sine';lfo.frequency.value=.46;prof.gain.value=326
+  o.type='triangle';o.frequency.value=centro;lfo.type=forma;lfo.frequency.value=ritmo;prof.gain.value=recorrido
   f.type='lowpass';f.frequency.value=2400;vol.gain.value=0
   lfo.connect(prof).connect(o.frequency);o.connect(f).connect(vol).connect(pan).connect(mezcla)
   o.start();lfo.start()

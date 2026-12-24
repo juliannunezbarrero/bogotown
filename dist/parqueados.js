@@ -186,8 +186,8 @@ export function parqueados(crear,mobile) {
       if(!q.propio)q.propio=[q.real,q.pintura.color.getHex(),q.num,!!q.taxi]
       revestirAuto(q,s.modelo,s.color,s.placa,s.taxi,s.publico)
     }
-    // El que hizo de bus vuelve a ser carro antes de parquear en la calle.
-    else if(q.bus)revestirAuto(q,...q.propio)
+    // El que hizo de bus o de ambulancia vuelve a ser carro antes de parquear en la calle.
+    else if(q.bus||q.real==='ambulancia'&&q.propio)revestirAuto(q,...q.propio)
     const d=s.centrado?q.centroZ||0:0
     ubicarAuto(q,s.x+d*sin(s.a),s.z-d*cos(s.a),s.a)
     q.obj.visible=true
@@ -209,7 +209,7 @@ export function parqueados(crear,mobile) {
     cuposCerca(p.x,p.z,relevo+9,cercanos)
     const lista=[]
     for(const c of cercanos){
-      if(!c.modelo||c.vacio||c.auto&&(!c.ocupado||!intacto(c.auto)||c.auto===p.seat))continue
+      if(!c.modelo||c.lejano||c.vacio||c.auto&&(!c.ocupado||!intacto(c.auto)||c.auto===p.seat))continue
       const x=c.x-p.x,z=c.z-p.z,d=hypot(x,z)
       if(d>alcance(c)+(c.auto?8:0))continue
       c.orden=(d<11||x*fx+z*fz>.3*d?d:d*1.5)-(c.auto?6:0)
@@ -243,6 +243,19 @@ export function parqueados(crear,mobile) {
     }
   }
 
+  // Con la reserva agotada, el puesto de una ambulancia toma el carro de la calle más
+  // apartado de la vista: si no, quien llega cuando el puesto estaba tapado no la vería nunca.
+  function cederLejano(p,libres,fx,fz) {
+    if(!cuposCerca(p.x,p.z,radio,cercanos).some(c=>c.lejano&&!c.vacio&&!c.auto&&libre(c,p)))return
+    let mejor=null,puntos=60
+    for(const q of pool){
+      if(q===p.seat||enCupo.has(q)||!posiciones.has(q)||!intacto(q))continue
+      const x=q.x-p.x,z=q.z-p.z,d=hypot(x,z),v=x*fx+z*fz>0?d*.6:d
+      if(v>puntos){puntos=v;mejor=q}
+    }
+    if(mejor){quitar(mejor);libres.push(mejor)}
+  }
+
   function actualizar(p,dt,vecinas) {
     if (!mobile && radio !== R.parqueados) {
       // Más lejos caben más carros: la reserva crece con el área y no vuelve a bajar.
@@ -268,7 +281,7 @@ export function parqueados(crear,mobile) {
       // El viaje o tránsito devuelve el carro cuando acaba. No reasignarlo en marcha.
       if (p.seat===q||q.guiado) continue
       if (posiciones.has(q)) {
-        const distancia2=(q.x-p.x)**2+(q.z-p.z)**2,c=enCupo.get(q),relevado=c?.modelo&&c.ocupado&&intacto(q)
+        const distancia2=(q.x-p.x)**2+(q.z-p.z)**2,c=enCupo.get(q),relevado=c?.modelo&&!c.lejano&&c.ocupado&&intacto(q)
         const maximo=!intacto(q) ? 240 : relevado ? alcance(c)+9 : retencion
         // Liberar antes los cupos que ya quedaron fuera de cámara y
         // detrás del carro. Conservar los que el jugador ha movido.
@@ -281,17 +294,18 @@ export function parqueados(crear,mobile) {
     }
     if (!datos.length) return
     relevos(p,libres,fx,fz)
+    if (!libres.length) cederLejano(p,libres,fx,fz)
     if (!libres.length) return
     let puestos=0
     // Los parqueaderos sin carros quietos propios se llenan desde lejos.
     // Conservar coches ocupados, desplazados y visibles al pasar de la calle.
     const plazas=[]
     for(const c of cuposCerca(p.x,p.z,radio,cercanos)){
-      if(c.modelo||c.vacio||c.auto)continue
+      if(c.modelo&&!c.lejano||c.vacio||c.auto)continue
       c.d2=(c.x-p.x)**2+(c.z-p.z)**2
       plazas.push(c)
     }
-    if(plazas.length)plazas.sort((a,b)=>a.d2-b.d2)
+    if(plazas.length)plazas.sort((a,b)=>b.lejano-a.lejano||a.d2-b.d2)
     const calles=opciones(red,p,radio,ux*adelanto,uz*adelanto)
     const candidatos=plazas.length?plazas.concat(calles):calles
     for (const s of candidatos) {
@@ -331,7 +345,7 @@ export function parqueados(crear,mobile) {
   }
   // El que llega a un cupo que tenía carro quieto se viste como ese, para que al
   // alejarse el relevo no se note.
-  const disponible=q=>q.real&&!q.taxi&&!q.bus&&!posiciones.has(q)
+  const disponible=q=>q.real&&!q.taxi&&!q.bus&&q.real!=='ambulancia'&&!posiciones.has(q)
   function prestar(c) {
     const libres=pool.filter(disponible)
     const q=c.modelo?relevar(libres,c):libres.find(q=>q.detalles)||libres[0]

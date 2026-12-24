@@ -849,12 +849,32 @@ $('#speed').style.pointerEvents='auto';$('#speed').onclick=switchCam;$('#action'
 const botonPito=document.createElement('button')
 botonPito.className='round'
 botonPito.style.cssText='position:absolute;right:0;top:49px;width:64px;border-radius:22px;font-size:13px;font-weight:600'
-botonPito.onclick=()=>ruidos.pito(p.seat)
+botonPito.onclick=pitar
+// En la ambulancia el pito pasa por los dos tonos de la sirena y la apaga. Las balizas van con ella, también sin sonido.
+const TONOS_SIRENA=[['larga','Sirena larga'],['doble','Sirena de dos tonos']]
+let sirena=null,tonoSirena=-1,autoSirena=null
+function pitar(){
+ if(p.seat?.real!=='ambulancia')return ruidos.pito(p.seat)
+ callarSirena()
+ tonoSirena=sound||tonoSirena<0?tonoSirena+1:TONOS_SIRENA.length
+ if(tonoSirena===TONOS_SIRENA.length){apagarSirena();return say(tr('Sirena apagada'))}
+ autoSirena=p.seat;autoSirena.sirena=true
+ say(tr(sound?TONOS_SIRENA[tonoSirena][1]:'Luces prendidas · activa el sonido para oír la sirena'))
+}
+// Cada cuadro mientras está prendida. Se apaga al bajarse; al quitar el sonido sólo se calla.
+function llevarSirena(){
+ if(p.seat!==autoSirena)return apagarSirena()
+ if(!sound)return callarSirena()
+ sirena??=ruidos.sirena(TONOS_SIRENA[tonoSirena][0])
+ sirena.mover(p.x,p.z)
+}
+function callarSirena(){sirena?.parar();sirena=null}
+function apagarSirena(){callarSirena();if(autoSirena)autoSirena.sirena=false;autoSirena=null;tonoSirena=-1}
 if(mobile)$('#tools').append(botonPito)
 function updateUI(){
  let on=!!p.seat
  botonPito.hidden=!on||!!p.seat.avion
- botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):tr('Pito')
+ botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
  const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
  if(p.seat?.avion)$('#hint').innerHTML=`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`
@@ -877,7 +897,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyC')switchCam()
  if(e.code==='KeyV'){soltarVista();say(cambiarAngular()?tr('Vista panorámica'):tr('Vista normal'))}
  if(e.code==='KeyR'){volver()}
- if(e.code==='KeyB'&&p.seat&&!p.seat.avion)ruidos.pito(p.seat)
+ if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
  if(e.code==='KeyK')camello.alternar()
  if(!pruebas)return
@@ -1043,21 +1063,22 @@ function cam(dt){
   // El cuadro añade el MDT en la posición de la cámara. Sobre un tablero
   // anclar la vista al carro, no al terreno varios metros detrás de él.
   const peso=clamp(piso.offset/.65,0,1)
-  const bus=p.seat.tm||p.seat.bus
+  // El furgón de la ambulancia tapa la vía desde la cámara de un carro: va más alta, más atrás y mira más adelante.
+  const bus=p.seat.tm||p.seat.bus,furgon=p.seat.real==='ambulancia'
   if(hood){
    // ojo: la cabina del intermunicipal tiene tablero y timón, y se mira desde los ojos del conductor.
    const ojo=p.seat.bus?.ojo,lado=ojo?ojo[0]:-.32,f=ojo?-ojo[2]:p.seat.tm?9.3:p.seat.bus?p.seat.bus.puerta+.65:0
-   camera.position.set(p.x+lado*cos(p.a)+f*sin(p.a),piso.offset+piso.apoyoAuto+(ojo?ojo[1]:bus?2.44:p.seat.suv?1.63:1.34),p.z+lado*sin(p.a)-f*cos(p.a))
+   camera.position.set(p.x+lado*cos(p.a)+f*sin(p.a),piso.offset+piso.apoyoAuto+(ojo?ojo[1]:bus?2.44:furgon?1.9:p.seat.suv?1.63:1.34),p.z+lado*sin(p.a)-f*cos(p.a))
    if(peso)camera.position.y+=peso*(altura(p.x,p.z)-altura(camera.position.x,camera.position.z))
    camera.rotation.set(p.pitch-(ojo?.12:.045),-a,0,'YXZ')
   }else{
    const seguimiento=1-clamp(abs(p.aim)*1.45,0,1)
    a-=(p.arrastre||0)*seguimiento
-   let d=(bus?14:p.seat.ride?5.18:6.74)+abs(p.v)*.066+(p.empuje||0)*.038
+   let d=(bus?14:furgon?10:p.seat.ride?5.18:6.74)+abs(p.v)*.066+(p.empuje||0)*.038
    for(let r=2;r<d;r+=.41)if(piso.bloqueaCamara(p.x-r*sin(a),p.z+r*cos(a),.12)){d=r;break}
-   let y=clamp((bus?6.4:p.seat.ride?2.63:3.12)-p.pitch*6.1-(p.empuje||0)*.011,1.15,bus?9:5.82)
+   let y=clamp((bus?6.4:furgon?5.4:p.seat.ride?2.63:3.12)-p.pitch*6.1-(p.empuje||0)*.011,1.15,bus?9:furgon?8:5.82)
    camera.position.set(p.x-d*sin(a),y+piso.offset+piso.apoyoAuto,p.z+d*cos(a))
-   const ax=p.x+sin(a)*2.5,az=p.z-cos(a)*2.5
+   const frente=furgon?5.5:2.5,ax=p.x+sin(a)*frente,az=p.z-cos(a)*frente
    const base=altura(camera.position.x,camera.position.z)
    const ajuste=peso?peso*(altura(p.x,p.z)-base):0
    camera.position.y+=ajuste
@@ -1164,6 +1185,7 @@ function tick(now){
   }
   if(piso.terminal.campana()&&sound&&piso.enTerminal)ruidos.campana()
   if(sound&&!p.seat?.avion)ruidos.actualizar(dt,p,jugador.estado,f,keys.Space,traffic,hour>.55,piso.buses,entorno,piso.troncal)
+  if(autoSirena)llevarSirena()
   desgasteAutos.actualizar(dt,p)
   if(!quieta){
   vida(p,dt,now,entorno)

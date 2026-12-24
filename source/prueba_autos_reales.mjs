@@ -24,7 +24,8 @@ camera.position.set(0,2,0)
 const {cars,traffic,ampliar,mostrarAutos,ubicarAuto,perfilesCarro,scene,basePatrulla,distintivosPatrulla,revestirAuto}=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}}})
 assert.deepEqual(perfilesCarro.map(q=>q[6]).sort(),modelos.sort())
 assert.equal(peticiones.size,2)
-assert.equal(traffic.length,44)
+assert.equal(traffic.length,45)
+assert.equal(traffic.filter(q=>q.real==='ambulancia').length,1)
 assert.equal(traffic.filter(q=>q.taxi).length,6)
 assert.deepEqual(traffic.filter(q=>q.especial).map(q=>q.real).sort(),['h1','h1','sprinter','sprinter'])
 assert.ok(traffic.every(q=>q.real&&(!q.taxi||['picanto3','grandi10'].includes(q.real)&&!q.especial)))
@@ -134,6 +135,45 @@ for(const q of [taxi,especial]){
  assert.equal(q.detalles.filter(m=>m.name==='placa').length,1)
 }
 assert.ok(especial.detalles.find(m=>m.name==='placa').geometry.index.count>12)
+// La ambulancia trae balizas de los dos tipos y un solo reloj las alterna, sin otra pieza ni otro material.
+const ambulancia=todos.find(q=>q.real==='ambulancia'),luces=ambulancia.detalles.find(m=>m.name==='faro')
+const tipos=new Set(luces.geometry.attributes.uv.array.filter((_,i)=>i%2===0).map(Math.round))
+assert.ok(tipos.has(4)&&tipos.has(5))
+const programa={uniforms:{},fragmentShader:'#include <opaque_fragment>'}
+luces.material.onBeforeCompile(programa)
+const vistos=new Set()
+for(let i=0;i<60;i++){mostrarAutos(p,.016);vistos.add(programa.uniforms.baliza.value)}
+assert.deepEqual([...vistos].sort((a,b)=>a-b),[-1,0,1])
+// Van apagadas sin nadie al volante; la que se maneja las prende con la sirena y la del tráfico, siempre.
+// De noche, y sólo prendidas, alumbran la calle con dos manchas que se reparten entre todas.
+{
+ const prendidas=q=>q.urgencia.value,manchas=e=>e.scene.children.filter(m=>m.name==='luz de balizas'),yo=p.seat,enTrafico=traffic.includes(ambulancia)
+ if(enTrafico)traffic.splice(traffic.indexOf(ambulancia),1)
+ cars.push(ambulancia)
+ mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),0,'parqueada')
+ p.seat=ambulancia;mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),0,'sin sirena')
+ ambulancia.sirena=true;mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),1,'con sirena')
+ assert.equal(manchas({scene}).length,0,'de día no hay mancha')
+ ambulancia.sirena=false;p.seat=yo;cars.pop()
+ if(enTrafico){traffic.push(ambulancia);mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),1,'en servicio')}
+ const noche=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}},hour:1}),a=noche.traffic.find(q=>q.real==='ambulancia')
+ for(const q of [...noche.traffic,...noche.cars])q.obj.visible=q===a
+ const lado=new Set(),reloj=new Map(),programaNoche={uniforms:{},fragmentShader:'#include <opaque_fragment>'};a.obj.visible=true;noche.ubicarAuto(a,0,-9,0)
+ for(let i=0;i<70;i++){
+  noche.mostrarAutos({x:0,z:0,a:0,seat:null},.016)
+  const m=manchas(noche);if(!m.length)continue
+  if(!programaNoche.uniforms.baliza)a.detalles.find(m=>m.name==='faro').material.onBeforeCompile(programaNoche)
+  assert.equal(m.length,2);assert.equal(m.filter(o=>o.visible).length,1)
+  assert.ok(m[0].material.color.r>14&&m[0].material.color.r<26,'la mancha no se apaga ni encandila')
+  const x=m[0].position.x;lado.add(Math.sign(Math.round(x)))
+  if(Math.abs(x)>1.9)reloj.set(Math.sign(x),programaNoche.uniforms.baliza.value||reloj.get(Math.sign(x)))
+ }
+ assert.ok(lado.has(1)&&lado.has(-1))
+ assert.ok(reloj.get(-1)===1&&reloj.get(1)===-1,'la mancha va del lado de la baliza prendida')
+ a.tomado=true;noche.mostrarAutos({x:0,z:0,a:0,seat:null},.016)
+ assert.ok(manchas(noche).every(o=>!o.visible),'al dejarla se apaga')
+}
+assert.ok(todos.filter(q=>q!==ambulancia).every(q=>q.detalles.find(m=>m.name==='faro').geometry.attributes.uv.array.every((v,i)=>i%2||v<3.6)))
 // Las patrullas se turnan entre los modelos de la Policía, con franja,
 // letrero y baliza apoyada en el techo de cada malla.
 const patrullas=['duster1','frontier','logan2','trafic'].map(k=>{
