@@ -48,10 +48,15 @@ export function excavacionesAjenasTM(datos,pasos){
  return Object.fromEntries(Object.entries(datos).map(([id,[x,z,w,h,tiras]])=>{
   const r=[],cerca=lista=>lista.filter(([a,b,u,v,l])=>max(a,a+u*l)>x-3&&min(a,a+u*l)<x+w/4+3&&max(b,b+v*l)>z-3&&min(b,b+v*l)<z+h/4+3)
   const sin=cerca(fuera),con=cerca(quedan)
+  // Casi ninguna fila toca una caja: ésas pasan enteras, sin mirar punto por punto.
+  const aqui=cajasTM.filter(([a,b,c,d])=>c>x&&a<x+w/4&&d>z&&b<z+h/4)
+  let fila=-1,cajas=aqui
   for(let k=0;k<tiras.length;k+=2){
    const f=floor(tiras[k]/w),Z=z+(f+.5)/4;let desde=-1
+   if(f!==fila){fila=f;cajas=aqui.filter(([,b,,d])=>Z>b&&Z<d)}
+   if(!cajas.length&&!sin.length){if(tiras[k+1]>0)r.push(tiras[k],tiras[k+1]);continue}
    for(let i=tiras[k];i<=tiras[k]+tiras[k+1];i++){
-    const abierto=i<tiras[k]+tiras[k+1]&&!enCaja(x+(i-f*w+.5)/4,Z)&&!(sin.length&&pisa(sin,x+(i-f*w+.5)/4,Z)&&!pisa(con,x+(i-f*w+.5)/4,Z))
+    const X=x+(i-f*w+.5)/4,abierto=i<tiras[k]+tiras[k+1]&&!cajas.some(([a,,c])=>X>a&&X<c)&&!(sin.length&&pisa(sin,x+(i-f*w+.5)/4,Z)&&!pisa(con,x+(i-f*w+.5)/4,Z))
     if(abierto&&desde<0)desde=i
     if(!abierto&&desde>=0){r.push(desde,i-desde);desde=-1}
    }
