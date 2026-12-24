@@ -16,19 +16,18 @@ for(const [ua,dedos,si] of [
 ])assert.equal(esTelefono({userAgent:W+ua,maxTouchPoints:dedos}),si,ua)
 assert.equal(telefono,false,'las pruebas corren como computador')
 assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
-// Cada pieza de la carga nueva va detrás de `telefono`.
+// La carga de cerca a lejos es de todos. Los recortes de memoria van detrás de `telefono`: no pueden llegar al computador.
 {
  const guardada=(archivo,trozo,margen=0)=>{
   const lineas=leer(archivo).split('\n'),donde=lineas.flatMap((l,i)=>l.includes(trozo)?[i]:[])
   assert.ok(donde.length,'falta '+trozo)
   for(const i of donde)assert.ok(lineas.slice(Math.max(0,i-margen),i+1).some(l=>l.includes('telefono')),trozo+' sin `telefono`: '+lineas[i].trim())
  }
- for(const [t,m] of [['ciudad.alcanceInicial=',2],['ciudad.soloBajar=',3],['apurarAutos(true)',0],['apurarAutos(false)',0],['new MessageChannel',0],['jauria.preparar()',5],['ruidos.cargar()\u0000',0],['setInterval(()=>precompilar',0],['telefono?12:8',0]])if(!t.includes('\u0000'))guardada('juego.js',t,m)
- guardada('ciudad.js','empacar(T,o)');guardada('ciudad.js','20000:10000');guardada('cars.js','ordenarAutos(pendientesAuto)')
- assert.ok(leer('juego.js').includes('cercaInicial=telefono?265:530,faltanAutos=telefono?autosPorVer:autosPendientes'))
+ guardada('juego.js','setInterval(()=>precompilar');guardada('ciudad.js','empacar(T,o)');guardada('render.js','soltarLienzos(T)');guardada('edificiosFoto.js','hasta(1024)');guardada('edificiosFoto.js','compactar(datos')
+ assert.ok(leer('juego.js').includes('cercaInicial=telefono?265:530'),'el computador espera más ciudad antes de entrar')
  assert.ok(!leer('index.html').includes('data-auto'))
 }
-// centrar(): el computador se rinde a los 16 s o al primer fallo de la cuadra propia; el celular, sólo si deja de llegar algo.
+// centrar(): nadie se rinde mientras siga llegando algo; sin nada en 16 s, sí. Un tropiezo no tumba la carga.
 {
  const fuente=leer('ciudad.js')
  const crear=(telefono,llegada,reloj)=>Function('performance','telefono','llegada','requestAnimationFrame','pedidos',`
@@ -38,11 +37,9 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
   ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores').replace(' function pedir(t){',' function pedir(t){pedidos(t,fallos,tropezar);return;')}
   return sectores()`)({now:()=>reloj.t},telefono,llegada,r=>{reloj.t+=100;reloj.paso?.();setImmediate(r)},reloj.pedido??(()=>{}))
  const dura=async(tel,llegando,pedido)=>{const reloj={t:0,pedido},ll={cuando:0};reloj.paso=()=>{if(reloj.t<llegando)ll.cuando=reloj.t};await assert.rejects(crear(tel,ll,reloj).centrar(40,-60));return reloj.t}
- const pc=await dura(false,50000);assert.ok(pc>=16000&&pc<16300,'computador '+pc)
- const cel=await dura(true,50000);assert.ok(cel>=65000&&cel<67000,'celular '+cel)
- const quieto=await dura(true,0);assert.ok(quieto>=16000&&quieto<16300,'celular sin red '+quieto)
+ for(const tel of [false,true]){const sigue=await dura(tel,50000),quieto=await dura(tel,0);assert.ok(sigue>=65000&&sigue<67000,'llegando '+sigue);assert.ok(quieto>=16000&&quieto<16300,'sin red '+quieto)}
  const falla=(t,fallos,tropezar)=>{if(t.d===0){fallos.set(t.id,Infinity);tropezar(t.id)}}
- assert.ok(await dura(false,50000,falla)<300);assert.ok(await dura(true,0,falla)>=16000,'un tropiezo no tumba la carga')
+ for(const tel of [false,true])assert.ok(await dura(tel,0,falla)>=16000,'un tropiezo no tumba la carga')
 }
 // Tantas a la vez como se diga, contando hasta el último byte; las urgentes primero.
 {
