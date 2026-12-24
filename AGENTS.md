@@ -1,68 +1,68 @@
-# Guía rápida para agentes
+# Quick guide for agents
 
-Bogotown es Bogotá en 3D en el navegador: Three.js r178 y JavaScript a mano, sin framework ni compilación. `dist/` **es** el código del juego, no una salida de build: se edita ahí. `source/` tiene los guiones que generan datos y modelos, y las pruebas.
+Bogotown is Bogotá in 3D in the browser: Three.js r178 and hand-written JavaScript, with no framework and no build step. `dist/` **is** the game's source code, not build output: edit it there. `source/` has the scripts that generate data and models, and the tests.
 
-## Correr y probar
+## Run and test
 
 ```bash
 python3 -m http.server --directory dist 8000   # http://localhost:8000
-npm ci                                         # una vez; usa Node 24
-node source/probar.mjs                         # sólo las pruebas que tocan lo que cambiaste
-node source/probar.mjs nombre                  # las que tengan ese texto en el nombre
-node source/al_dia.mjs                         # tras cambiar dist/: rehace datos derivados y sellos de caché
-node source/probar.mjs --final                 # una vez, antes del pull request
+npm ci                                         # once; use Node 24
+node source/probar.mjs                         # only the tests that touch what you changed
+node source/probar.mjs name                    # tests with that text in their name
+node source/al_dia.mjs                         # after changing dist/: rebuilds derived data and cache stamps
+node source/probar.mjs --final                 # once, before the pull request
 ```
 
-No corras `--todo` ni las `prueba_*.mjs` en ciclo: repiten lo que no cambió. `al_dia.mjs` escribe el mapa de importación de `dist/index.html`; no lo edites a mano.
+Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change. `al_dia.mjs` writes the import map in `dist/index.html` and generates `dist/en.html`; do not edit those by hand.
 
-## Coordenadas
+## Coordinates
 
-- Metros. El origen es la Carrera 16 con Calle 93. **x** crece hacia los cerros (oriente) y **z** hacia el sur. La malla sigue las calles del Chicó: el norte geográfico queda unos 27° a la izquierda de −z.
-- De latitud y longitud: `n=(lat-4.6771797)*110585`, `e=(lon+74.0526848)*110954`, `x=-.4579*n+.889*e`, `z=-.889*n-.4579*e`.
-- La ciudad se carga por celdas de 256 m llamadas `i_j`: `i=round(x/256)`, `j=round((z+115)/256)`.
-- Rumbo `a`: 0 mira hacia −z y crece en el sentido del reloj.
-- `altura(x,z)` de `relieve.js` da la cota del suelo. Las alturas internas parten de 2.550 m sobre el mar.
+- Meters. The origin is Carrera 16 with Calle 93. **x** grows toward the mountains (east) and **z** toward the south. The grid follows the streets of Chicó: true north is about 27° to the left of −z.
+- From latitude and longitude: `n=(lat-4.6771797)*110585`, `e=(lon+74.0526848)*110954`, `x=-.4579*n+.889*e`, `z=-.889*n-.4579*e`.
+- The city loads in 256 m cells named `i_j`: `i=round(x/256)`, `j=round((z+115)/256)`.
+- Heading `a`: 0 looks toward −z and grows clockwise.
+- `altura(x,z)` in `relieve.js` returns the ground height. Internal heights start at 2,550 m above sea level.
 
-## Dónde está cada cosa (en `dist/`)
+## Where things are (in `dist/`)
 
-| Tema | Archivos |
+| Topic | Files |
 | --- | --- |
-| Arranque y cuadro principal | `juego.js`; interfaz en `index.html`, `accion.css`, `atlas.css` |
-| Carga de cuadras y niveles de detalle | `ciudad.js`, `planificador.js` (presupuesto por cuadro), `prepararProgramas.js` |
-| Datos de cada celda | `ciudad/`, `ciudad/norte/`, `ciudad/urbana/`: JSON con gzip, en decímetros |
-| Edificios y lugares propios | un módulo por sitio (`salmona.js`, `campin.js`…), registrados por celda en `sedes.js` |
-| Edificios hechos uno a uno | `edificiosFoto.js` y `edificios/`; se generan desde `source/edificios_foto/` |
-| Casas por barrio | `casas*.js` |
-| Dibujo, luz y reflejos | `render.js`, `film.js`, `reflejos.js`, `sombras.js`, `atmosfera.js`, `iluminacion.js` |
-| Cuánto se dibuja y a qué distancia | `nivelGrafico.js`, en un solo sitio |
-| Suelo, relieve y puentes | `relieve.js`, `suelos.js`, `calles.js`, `desniveles.js`, `viaductos.js` |
-| Carros, tráfico y choques | `cars.js`, `autosReales.js`, `control.js`, `choques.js`, `movilidad.js`, `transito.js` |
-| Peatones y personajes | `vida.js`, `modelosPersonas.js`, `personajes.js`, `protagonista.js` |
-| TransMilenio | archivos con `TM` en el nombre |
-| Aeropuerto El Dorado | `elDorado*.js` |
-| Avioneta | `avioneta.js` |
-| Misiones, trabajos, plata y policía | `misiones.js`, `trabajos.js`, `arsenal.js`, `economia.js`, `policia.js` |
-| Mapa y destinos | `mapa.js`, `urbana.js`, `aparicion.js` |
-| Multijugador | `multijugador.js` y `servidor/` |
-| Idiomas | `idioma.js`, `ingles.js` |
+| Startup and main loop | `juego.js`; interface in `index.html`, `accion.css`, `atlas.css` |
+| Block loading and levels of detail | `ciudad.js`, `planificador.js` (budget per frame), `prepararProgramas.js` |
+| Data for each cell | `ciudad/`, `ciudad/norte/`, `ciudad/urbana/`: gzipped JSON, in decimeters |
+| Custom buildings and places | one module per site (`salmona.js`, `campin.js`…), registered by cell in `sedes.js` |
+| Buildings made one by one | `edificiosFoto.js` and `edificios/`; generated from `source/edificios_foto/` |
+| Houses by neighborhood | `casas*.js` |
+| Rendering, light and reflections | `render.js`, `film.js`, `reflejos.js`, `sombras.js`, `atmosfera.js`, `iluminacion.js` |
+| How much is drawn and how far | `nivelGrafico.js`, all in one place |
+| Ground, terrain and bridges | `relieve.js`, `suelos.js`, `calles.js`, `desniveles.js`, `viaductos.js` |
+| Cars, traffic and collisions | `cars.js`, `autosReales.js`, `control.js`, `choques.js`, `movilidad.js`, `transito.js` |
+| Pedestrians and characters | `vida.js`, `modelosPersonas.js`, `personajes.js`, `protagonista.js` |
+| TransMilenio | files with `TM` in the name |
+| El Dorado airport | `elDorado*.js` |
+| Plane | `avioneta.js` |
+| Missions, jobs, money and police | `misiones.js`, `trabajos.js`, `arsenal.js`, `economia.js`, `policia.js` |
+| Map and destinations | `mapa.js`, `urbana.js`, `aparicion.js` |
+| Multiplayer | `multijugador.js` and `servidor/` |
+| Languages | `idioma.js`, `ingles.js` |
 
-## Agregar un edificio o un lugar
+## Add a building or a place
 
-1. Crea `dist/miLugar.js` con `export const sustituye=(id,celda)=>…`, que dice qué predios de Catastro reemplaza, y `export function* dibujar(b,t,n,d,altura,T,mats)`. `t.id` es la celda y `n` el detalle: 2 de cerca, 1 a media distancia, 0 de lejos. Usa `yield` entre piezas para no trabar el cuadro.
-2. Regístralo en la lista `conjuntos` de `sedes.js` con sus celdas.
-3. Mira un módulo parecido antes de empezar. `salmona.js` es un buen ejemplo.
-4. Escribe `source/prueba_miLugar.mjs`: que dibuje en los tres niveles y no se meta en la calzada.
+1. Create `dist/miLugar.js` with `export const sustituye=(id,celda)=>…`, which says which cadastre lots it replaces, and `export function* dibujar(b,t,n,d,altura,T,mats)`. `t.id` is the cell and `n` the level of detail: 2 up close, 1 at medium distance, 0 far away. Use `yield` between parts so the frame does not stall.
+2. Register it in the `conjuntos` list in `sedes.js` with its cells.
+3. Look at a similar module before you start. `salmona.js` is a good example.
+4. Write `source/prueba_miLugar.mjs`: check that it draws at the three levels and does not go into the road.
 
-## Reglas
+## Rules
 
-- **Fluidez primero.** Nada de trabajo largo en un cuadro. No crees objetos en funciones que corren en cada cuadro, no agregues materiales si uno de `mats` sirve y no subas distancias por fuera de `nivelGrafico.js`.
-- **A los niños no se les puede hacer daño.** No salen donde hay carros o balas, y en el aeropuerto son intocables.
-- **Textos del jugador** con `tr('…')` y su traducción en `ingles.js`. La ciudad y sus letreros quedan en español.
-- **Código y comentarios en español**, en el estilo del archivo que tocas.
-- **Archivos generados:** si el encabezado o el guion lo dice, cambia la fuente en `source/`. Las calles 72, 85, 92, 94, 100 y 116 salen de `source/ciclo/taller/` con `node source/ciclo/compilar.mjs`.
-- **Todo dato, modelo, textura o sonido nuevo** necesita licencia compatible y su línea en `CREDITOS.md`.
-- **No fusiones a `main`** ni publiques: eso lo hace quien mantiene el proyecto.
+- **Performance first.** No long work in a single frame. Do not create objects in functions that run every frame, do not add materials if one in `mats` works, and do not raise distances outside `nivelGrafico.js`.
+- **Children cannot be harmed.** They do not appear where there are cars or bullets, and in the airport nothing can touch them.
+- **Player text** goes through `tr('…')`, with its translation in `ingles.js`. The city and its signs stay in Spanish.
+- **Code and comments in Spanish**, in the style of the file you are editing.
+- **Generated files:** if the header or the script says so, change the source in `source/`. Calles 72, 85, 92, 94, 100 and 116 come from `source/ciclo/taller/` with `node source/ciclo/compilar.mjs`.
+- **Any new data, model, texture or sound** needs a compatible license and a line in `CREDITS.md`.
+- **Do not merge to `main`** or publish: the maintainer does that.
 
-## Para revisar en el navegador
+## Checking things in the browser
 
-`?lugar=centro` abre en un sitio (claves en `dist/urbana.js`), `?idioma=en` cambia el idioma, `?pruebas=1` agrega herramientas en Pausa y las teclas I, L y T, y `?avioneta=1` empieza en la pista.
+`?lugar=centro` opens at a place (keys in `dist/urbana.js`), `?idioma=en` changes the language, `?pruebas=1` adds tools in the pause menu and the keys I, L and T, and `?avioneta=1` starts on the runway.

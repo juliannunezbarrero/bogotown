@@ -1,18 +1,20 @@
-# Contribuir a Bogotown
+# Contributing to Bogotown
 
-Gracias por ayudar. Los cambios entran por pull request y los revisa y fusiona quien mantiene el proyecto.
+Thanks for helping. Changes come in through pull requests, and the maintainer reviews and merges them.
 
-1. Haz un fork y crea una rama.
-2. Cambia una sola cosa por pull request.
-3. Corre `node source/probar.mjs`. Si tocaste el mapa o los módulos de `dist/`, corre antes `node source/al_dia.mjs`.
-4. En el pull request di qué cambia, cómo lo probaste y en qué equipo. Si se ve, pon una captura del antes y el después.
+1. Fork the repo and create a branch.
+2. Change one thing per pull request.
+3. Run `node source/probar.mjs`. If you touched the map or the modules in `dist/`, run `node source/al_dia.mjs` first.
+4. In the pull request, say what changes, how you tested it and on what device. If it is something you can see, add a before and after screenshot.
 
-## Lo que hay que cuidar
+You can write issues and pull requests in English or Spanish.
 
-- **Fluidez.** La ciudad se arma mientras el jugador se mueve. Si agregas geometría, di cuánto pesa.
-- **Fuentes.** Todo dato, modelo, textura o sonido nuevo debe tener una licencia que permita usarlo y quedar en [CREDITOS.md](CREDITOS.md). No agregues fotos, mapas ni modelos sin permiso.
-- **Idioma.** El código y los comentarios van en español. Los textos que ve el jugador pasan por `tr()` y llevan su traducción en `dist/ingles.js`.
-- **Niños.** En el juego no se les puede hacer daño. No los pongas donde haya carros o balas.
-- **Archivos generados.** Varios datos de `dist/` salen de un guion de `source/`. Cambia el guion, no el resultado.
+## What to take care of
 
-Lo que aportes queda bajo la licencia MIT del proyecto.
+- **Performance.** The city is built while the player moves. If you add geometry, say how heavy it is.
+- **Sources.** Any new data, model, texture or sound needs a license that lets us use it, and a line in [CREDITS.md](CREDITS.md). Do not add photos, maps or models without permission.
+- **Language.** Code and comments are in Spanish. Text the player reads goes through `tr()` and has its translation in `dist/ingles.js`.
+- **Children.** They cannot be harmed in the game. Do not place them where there are cars or bullets.
+- **Generated files.** Some of the data in `dist/` comes from a script in `source/`. Change the script, not the result.
+
+What you contribute is released under the project's MIT license.
