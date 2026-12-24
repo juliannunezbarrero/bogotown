@@ -67,5 +67,3 @@ Bogotown is an independent project. The brands and names you see in the city bel
 ## Contact
 
 Questions, comments or ideas? Write to me at juliannunezbarrero@gmail.com.
-
-Julián Núñez
