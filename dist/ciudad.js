@@ -1513,22 +1513,19 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  const modelosFoto=new Map(),esperanModelo=new Set()
  let arriba=false
  let catalogoFoto
- function pedirModelos(id,i,j){
+ function pedirModelos(id){
   if(modelosFoto.has(id)||esperanModelo.has(id))return
   esperanModelo.add(id)
   catalogoFoto??=import('./edificiosFoto.js')
   catalogoFoto.then(async mod=>{
    if(!mod.celdasFoto.has(id))return
-   if(await mod.prepararFotos(id,()=>cuadro(ultimoX,ultimoZ,i,j)))modelosFoto.set(id,mod)
+   if(await mod.prepararFotos(id))modelosFoto.set(id,mod)
   }).catch(e=>{catalogoFoto=null;console.warn('Sin modelos de fachada',e)}).finally(()=>{esperanModelo.delete(id);pendientes=true})
  }
  const recibidos=new Map()
  const activos=new Map(),peticiones=new Map(),cache=new Map(),fallos=new Map()
  let objetivos=[],ultimoX=Infinity,ultimoZ=Infinity,proximo=0
  let pendientes=false,entorno=null,entornoVial=null,revision=0
- // Con la pantalla de carga puesta sólo se baja y se arma lo que hace falta para entrar. Lo de más allá compite por la red
- // y va adelante en la fila: la regla de abajo pone primero lo que se ve al fondo.
- let alcanceInicial=Infinity,soloBajar=false
  // Adelantar la descarga a 96 m del sector, antes del cambio a
  // nivel 2 a 88 m. Las celdas ya en caché siguen el mismo camino.
  let locales,cargandoLocales=false,reintento=0,esperarHasta=0
@@ -1659,7 +1656,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    ctrl.abort();peticiones.delete(t.id);fallos.set(t.id,performance.now()+1500)
    medir?.('tiempo agotado',t.id);red()
   },10000)
-  pedirModelos(t.id,t.i,t.j)
+  pedirModelos(t.id)
   Promise.all([descargar(t,ctrl.signal),cargarPagina(t.i*256,t.j*256-115),prepararSede(t.id),calles?.preparar(t.id),
    // Obras que dibuja una celda sobre el relieve de la página vecina: el Liceo y las gradas de la 84A frente al Andino.
    // Sin ella en memoria se armaban con la cota del horizonte y quedaban medio metro corridas.
@@ -1690,7 +1687,6 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  }
  function red(){
   for(let t of objetivos){
-   if(t.d>alcanceInicial)continue
    if(peticiones.size>=(R.cargar>530?8:t.rapido?6:4))break
    if(!recibidos.has(t.id)&&!cache.has(t.id)&&!activos.has(t.id)&&!peticiones.has(t.id)&&!(performance.now()<fallos.get(t.id)))pedir(t)
   }
@@ -1875,7 +1871,6 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   // Al iniciar o viajar, centrar() reserva turnos más amplios para preparar
   // las cuadras cercanas mientras continúan las descargas.
   if(tarea)return turno(x,z,now,presupuesto)
-  if(soloBajar)return
   siguiente(x,z,now,presupuesto,movimiento,destino)
  }
  function siguiente(x,z,now,presupuesto,movimiento,destino){
@@ -1964,8 +1959,5 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   return datos
  }
  function vecinasHasta(x,z,r){const l=[];for(const q of activos.values())if(cuadro(x,z,q.i,q.j)<r)l.push(q.d);return l}
- return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision},
-  get armando(){return !!tarea},set alcanceInicial(d){alcanceInicial=d;proximo=0},
-  // Lo lejano se va bajando, pero no se arma mientras se prepara el primer cuadro.
-  set soloBajar(si){soloBajar=si}}
+ return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision}}
 }

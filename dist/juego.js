@@ -39,11 +39,11 @@ import {iniciar,montarThree} from './chico.js'
 import {T,mats,Batch,scene,camera,renderer,setup,iniciarEncuadre,iniciarReflejos,adelantarRecortes,anticiparActores,draw,adjust,fijarResolucion,ahorrarPixeles,$,V,PI,mobile,clamp} from './render.js'
 import {build} from './barrio.js'
 import {arborizacion} from './arborizacion.js'
-import {createCars,programasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero} from './cars.js'
+import {createCars,programasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,enlazarManiobra,circuitoLigero} from './cars.js'
 import {calidadInicial,limiteAhorro,quiereReconstruccion} from './escala.js'
 import {modeloPersona,realistas} from './modelosPersonas.js'
 import {PERSONA} from './protagonista.js'
-import {prepararAutos,enlazarSubidas,apurarAutos} from './autosReales.js'
+import {prepararAutos,autosPendientes,enlazarSubidas} from './autosReales.js'
 import {crearMovilidad} from './movilidad.js'
 import {senales} from './semaforos.js'
 import {createRides,updateRides,pilotos,pose as posePiloto} from './rides.js'
@@ -335,9 +335,6 @@ mats.camara=camera;mats.renderizador=renderer
 const piso=infraestructura(T,scene,p,soloVista,mats)
 const remota=opciones.get('lugar')
 const inicialInferior=remota==='paso94'||remota==='glorieta'
-// Lo que hay que tener listo para entrar, en metros. Lo de más allá se pide al quitar la pantalla de carga.
-const cercaInicial=mobile?265:530
-ciudad.alcanceInicial=cercaInicial
 const preparandoCiudad=Promise.all([ciudad.centrar(p.x,p.z),piso.preparar(p.x,p.z)])
 const fachadas=iniciar({hayCelda:(i,j)=>i===-1&&j===-2,montar:montarThree(T,scene,mats.env,altura,mats.sonda,mats.ash),alCambiar:()=>{renderer.shadowMap.needsUpdate=true}})
 fachadas.actualizar({x:p.x,z:p.z,dx:Math.sin(p.a),dz:-Math.cos(p.a)})
@@ -518,9 +515,11 @@ const ambulantes=vendedores({T,scene,altura})
 const jauria=perros()
 const deporte=deportistas()
 const ruidos=sonidos({mobile,piso,distanciaCalle:(x,z)=>calleCercana(x,z)[0],contexto:()=>puedeSonar()?ac:null,oyente:()=>({x:p.x,z:p.z,a:p.a+(p.aim||0)})})
-// Nada suena antes del primer toque: se baja al entrar, no mientras se espera.
-let silenciado=probar
-try{silenciado||=localStorage.getItem('bogotown.sonido')==='off'}catch{}
+if(!probar){
+ let silenciado=false
+ try{silenciado=localStorage.getItem('bogotown.sonido')==='off'}catch{}
+ if(!silenciado)void ruidos.cargar()
+}
 const jugadorSalud=salud({hud:$('#hud'),say,p,alMorir:()=>{mision.fallar(tr('Misión fallida'));camello.fallar();volver()}})
 const malos=enemigos({T,scene,p,altura,salud:jugadorSalud,despejado,objetivoY,
  alDisparar:(x,z,id)=>{ruidos.disparo(id,{x,z});alarma(x,z)},
@@ -1241,7 +1240,7 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 await prepararInicio()
-let precalentado=null,arranque=performance.now(),estables=0,programas=-1,cuadrosInicio=0
+let precalentado=null,arranque=performance.now(),estables=0,programas=-1,revision=-1,texturas=-1,cuadrosInicio=0
 then=arranque
 tick(arranque)
 $('#hud').style.display='block'
@@ -1270,6 +1269,7 @@ async function prepararInicio(){
  // Adelantar mallas y programas opcionales mientras se preparan las calles.
  // Las peticiones se comparten con el juego y no bloquean el arranque.
  coches.preparar()
+ jauria.preparar()
  let terminarVariantes
  if(!soloVista)try{
   const autos=programasAutos(),marcados=anticiparActores(autos)
@@ -1283,8 +1283,7 @@ async function prepararInicio(){
   terminarVariantes=anticiparVariantes(T,scene,camera,renderer,mats.windows,calles,figuras,marcados)
  }
  catch(e){console.warn('No se pudo adelantar el enlace de materiales.',e)}
- const limite=performance.now()+10000,canal=new MessageChannel()
- apurarAutos(true)
+ const limite=performance.now()+10000
  // Resolver las fuentes de los rótulos mientras carga (1 a 4 ms cada una en juego).
  const calentar=calentarFuentes()
  // Construir la zona inicial y montar vehículos y peatones antes de
@@ -1292,7 +1291,7 @@ async function prepararInicio(){
  let entorno,personas=false,autos=false
  do{
   const ahora=performance.now()
-  ciudad.actualizar(p.x,p.z,false,12,p)
+  ciudad.actualizar(p.x,p.z,false,8,p)
   mats.iluminacion?.actualizar?.(p.x,p.z,ahora)
   const vecinas=ciudad.vecinas(p.x,p.z)
   if(entorno!==vecinas){
@@ -1304,23 +1303,17 @@ async function prepararInicio(){
   if(!personas)personas=vida(p,0,ahora,entorno,true)
   if(!autos){
    const dosRuedas=updateRides(p)
-   autos=!mostrarAutos(p,0)&&!dosRuedas&&!autosPorVer()
+   autos=!mostrarAutos(p,0)&&!dosRuedas&&!autosPendientes()
   }
   precompilar?.adelantar()
   calentar?.(3)
   if(personaje&&personas&&autos&&!gente.lista.some(q=>q.cargando&&!q.cuerpo)){
    barra.style.setProperty('--avance',.95)
-   if(ciudad.listo(cercaInicial)&&fachadas.listo()&&!mats.iluminacion?.pendientes?.()&&!precompilar?.pendientes())break
+   if(ciudad.listo(530)&&fachadas.listo()&&!mats.iluminacion?.pendientes?.()&&!precompilar?.pendientes())break
   }
   // Los assets opcionales conservan su reintento normal si falla la red.
-  // Si hay una cuadra a medio armar, seguir en cuanto el navegador atienda lo demás. Si sólo falta la red, esperar.
-  await new Promise(r=>{if(ciudad.armando){canal.port1.onmessage=r;canal.port2.postMessage(0)}else setTimeout(r,4)})
+  await new Promise(r=>setTimeout(r,4))
  }while(performance.now()<limite)
- canal.port1.close()
- ciudad.alcanceInicial=Infinity
- ciudad.soloBajar=ciudad.listo(cercaInicial)
- // Los perros no hacen falta para entrar.
- jauria.preparar()
  if(!precompilar?.paralelo&&!soloVista){
   // Las motos y el pavimento de ciclorruta también aparecen lejos de Chicó.
   // Reusar sus mallas para anticipar esos programas sin cargar otro sector.
@@ -1352,10 +1345,10 @@ async function prepararInicio(){
 function comprobarInicio(){
  adelantarRecortes()
  const n=renderer.info.programs.length
- const lista=ciudad.listo(265)&&fachadas.listo()&&!autosPorVer()
- // Lo lejano sigue llegando durante varios segundos: aquí sólo cuenta lo que está cerca.
- estables=lista&&programas===n?estables+1:0
- programas=n
+ const lista=ciudad.listo(265)&&fachadas.listo()&&!autosPendientes()&&!precompilar?.pendientes()
+ const imagenes=renderer.info.memory.textures
+ estables=lista&&programas===n&&revision===ciudad.revision&&imagenes===texturas?estables+1:0
+ programas=n;revision=ciudad.revision;texturas=imagenes
  if(++cuadrosInicio<6||estables<3&&performance.now()-arranque<6500)return false
  // Con todo cargado, crear los pipelines de Metal de lo que ya está en la
  // escena (también lo oculto por distancia) antes de quitar la pantalla.
@@ -1374,11 +1367,9 @@ function comprobarInicio(){
   }
   if(valla)gl.deleteSync(valla)
   $('#track').style.setProperty('--avance',1)
-  apurarAutos(false);ciudad.soloBajar=false
   cargaInicial.hidden=true;cargaInicial.classList.add('visto');cargaInicial.querySelector('.idiomas')?.remove()
   if(porteriaVisita)void hogar.visitar(visita)
   if(puerta)puerta.activa=true
-  if(!silenciado)void ruidos.cargar()
   if((modoVuelo==='medir'||modoVuelo==='aire'))void prepararMedicion()
   if(referencia)say(tr('Vista de referencia · Muévete para caminar'))
   uso.cargado(()=>{
