@@ -133,6 +133,7 @@ for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*Abo
  try{globalThis.fetch=async()=>{pedidos++;return {ok:false,status:404}};await assert.rejects(binario('mdt/999_999'),/Falta/);assert.equal(pedidos,1)
   globalThis.fetch=async()=>{if(pedidos++<2)throw TypeError('Load failed');return new Response(new Uint8Array(4))};assert.equal((await binario('mdt/0_0')).byteLength,4)
  }finally{globalThis.fetch=real}
+ assert.ok(leer('index.html').includes("insistir(()=>import('./juego.js')"),'un módulo que no bajó se pide otra vez')
  const j=leer('juego.js');assert.ok(/'barrio\.json','vias\.json','ciudad\/nucleo\.json'\]\.map\(f=>insistir\(/.test(j));assert.ok(leer('render.js').includes('insistir(()=>loader.loadAsync('))
 }
 // Con los gráficos perdidos no se dibuja: ese error detenía el juego aunque después volvieran.
