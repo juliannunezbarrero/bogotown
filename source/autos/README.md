@@ -17,7 +17,9 @@ como pieza aparte (`chapa`).
 | `source/autos/capturas/<clave>-*.png` | Capturas de revisión (las genera `foto.sh`). |
 
 `juntar.py` arma `dist/autos/indice.json` y `dist/autos/lejos.bin` con todos los
-modelos; es lo único que el juego carga al inicio.
+modelos. Después, `medio.mjs` escribe `dist/autos/medio.bin`: el nivel medio de los
+carros quietos, unos 280 triángulos sobre los vértices de la malla lejana. Hay que
+repetirlo si cambia una malla lejana. Los tres archivos son lo que el juego carga al inicio.
 
 ## Pasos
 

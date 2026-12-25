@@ -23,7 +23,8 @@ const camera=new T.PerspectiveCamera(71,1.6,.1,2000)
 camera.position.set(0,2,0)
 const {cars,traffic,ampliar,mostrarAutos,ubicarAuto,perfilesCarro,scene,basePatrulla,distintivosPatrulla,revestirAuto}=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}}})
 assert.deepEqual(perfilesCarro.map(q=>q[6]).sort(),modelos.sort())
-assert.equal(peticiones.size,2)
+assert.equal(peticiones.size,3)
+maximo=0
 assert.equal(traffic.length,44)
 assert.equal(traffic.filter(q=>q.taxi).length,6)
 assert.deepEqual(traffic.filter(q=>q.especial).map(q=>q.real).sort(),['h1','h1','sprinter','sprinter'])
@@ -76,7 +77,7 @@ for(const k of modelos)autoListo(k)
 for(let n=0;n<500&&!modelos.every(k=>autoListo(k));n++)await esperar(10)
 assert.ok(modelos.every(k=>autoListo(k)))
 assert.equal(maximo,2)
-assert.equal(peticiones.size,modelos.length+2)
+assert.equal(peticiones.size,modelos.length+3)
 for(const n of peticiones.values())assert.equal(n,1)
 let maxTris=0
 for(const k of modelos){
@@ -284,7 +285,7 @@ globalThis.fetch=async url=>{
 }
 const parcial=await import('../dist/autosReales.js?parcial')
 await parcial.prepararAutos()
-assert.deepEqual(solicitudes,['autos/indice.json?parcial','autos/lejos.bin?parcial'])
+assert.deepEqual(solicitudes,['autos/indice.json?parcial','autos/lejos.bin?parcial','autos/medio.bin?parcial'])
 assert.equal(parcial.autoReal('picanto3',false),null)
 globalThis.performance=reloj
 globalThis.fetch=leer
