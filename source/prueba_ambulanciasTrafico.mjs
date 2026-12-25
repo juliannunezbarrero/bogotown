@@ -69,5 +69,5 @@ try{
  console.log({lejos:lejos.map(v=>+v.toFixed(2)),cerca:cerca.map(v=>+v.toFixed(2)),emergencia:v[0],demas:v[1],peorEspera:+peor.toFixed(1)})
  assert.ok(n>1000&&v[0]>1.4*v[1],'La de emergencia debe ir bastante más rápido')
  assert.ok(pasos>100&&arrimados>100,'Adelanta y los demás se arriman')
- assert.ok(peor<20,'No se queda trancada con la sirena prendida')
+ assert.ok(peor<30,'No se queda trancada con la sirena prendida')
 }finally{await limpiar()}

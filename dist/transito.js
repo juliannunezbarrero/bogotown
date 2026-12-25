@@ -923,7 +923,7 @@ function simular(p,dt,vecinas){
    }
   }
   // Llegó al final de la vía o quedó trancada sin remedio: apaga la sirena y sigue como una más.
-  if(q.emergencia&&(r.parado>9||r.l-r.d<8&&!r.siguiente))q.emergencia=false
+  if(q.emergencia&&(r.parado>25||r.l-r.d<8&&!r.siguiente))q.emergencia=false
   if(q.emergencia&&!r.reversa){
    if(r.maniobra?.urgente)alargarPaso(q,r,p)
    else if(!r.maniobra&&(r.buscarPaso=(r.buscarPaso??0)-dt)<=0){r.buscarPaso=.3;r.maniobra=adelantarDeUrgencia(q,r,p)}
