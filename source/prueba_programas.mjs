@@ -276,6 +276,10 @@ try{
  for(const piel of [true,false])assert.ok(objetos.some(({isSkinnedMesh,material:m})=>
   !!isSkinnedMesh===piel&&m.isMeshDepthMaterial&&m.side===T.DoubleSide&&
   m.depthPacking===T.BasicDepthPacking&&!m.colorWrite))
+ // El número de gestos entra en la clave: con los dos del protagonista es otro programa.
+ for(const gestos of [0,2])assert.ok(objetos.some(({isSkinnedMesh,geometry:g,material:m})=>
+  isSkinnedMesh&&(g.morphAttributes.position?.length||0)===gestos&&m.isMeshDepthMaterial&&
+  m.side===T.DoubleSide&&m.depthPacking===T.BasicDepthPacking&&!m.colorWrite),'silueta con esqueleto y '+gestos+' gestos')
  assert.ok(objetos.some(o=>!o.isSkinnedMesh&&o.material.isMeshStandardMaterial&&o.material.map&&o.material.vertexColors))
  assert.ok(objetos.some(o=>o.isInstancedMesh&&o.instanceColor&&o.material.isMeshLambertMaterial))
  assert.ok(objetos.some(o=>!o.isSkinnedMesh&&o.material.isMeshStandardMaterial&&!o.material.map))
