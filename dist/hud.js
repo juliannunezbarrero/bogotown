@@ -16,6 +16,9 @@ const clase=(n,c,v)=>{if(n.classList.contains(c)!==v)n.classList.toggle(c,v)}
 export const metros=d=>d<1000?Math.round(d)+' m':(d/1000).toLocaleString(region,{minimumFractionDigits:1,maximumFractionDigits:1})+' km'
 export const cronometro=segundos=>{const s=Math.ceil(segundos);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
+// La misma cuenta de --u en hud.css: cuánto mide en pantalla un píxel del diseño.
+export const unidad=(ancho,alto)=>Math.max(.54,Math.min(1.15,.32+.34*Math.min(ancho/1440,alto/900)))
+
 export function tablero({T,camera,p,altura,say,mision,camello}){
  const $=id=>document.getElementById(id)
  const rumbo=$('rumbo'),cuenta=$('cuenta'),estrella=$('estrella'),meta=$('meta'),dock=$('dock'),aro=$('aro'),velocidad=$('speed'),vivas=$('borlasVivas'),calle=$('road')
@@ -28,7 +31,7 @@ export function tablero({T,camera,p,altura,say,mision,camello}){
  // Destino del letrero y su altura: se fijan con el resto de la interfaz y cada cuadro sólo se proyectan.
  let conDestino=false,flota=false,dx=0,dy=0,dz=0
  let giro=NaN,metaX=NaN,metaY=NaN,dockX=NaN,dockY=NaN,borlas=-1
- const medir=()=>{ancho=innerWidth;alto=innerHeight;u=Math.max(.58,Math.min(1.3,ancho/1440,alto/900))}
+ const medir=()=>{ancho=innerWidth;alto=innerHeight;u=unidad(ancho,alto)}
  medir();addEventListener('resize',medir)
  // Las letras del mapa se pintan en un lienzo, que no las pide solo.
  for(const peso of [400,900])document.fonts?.load(peso+' 24px "'+LETRA+'"').catch(()=>{})

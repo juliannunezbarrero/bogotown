@@ -23,7 +23,7 @@ class Nodo{
 const nodos={},id=k=>nodos[k]??=new Nodo()
 let tactil=false
 Object.assign(globalThis,{document:{getElementById:id,body:new Nodo(),fonts:{load(){return Promise.resolve()}}},innerWidth:1440,innerHeight:900,addEventListener(){},matchMedia:()=>({get matches(){return tactil}})})
-const {tablero}=await import('../dist/hud.js')
+const {tablero,unidad}=await import('../dist/hud.js')
 
 const p={x:0,z:0,a:0,aim:0,v:0,seat:null},avisos=[]
 const camera=new T.PerspectiveCamera(71,1.6,.1,1000);camera.position.set(0,2,0);camera.updateMatrixWorld()
@@ -103,5 +103,14 @@ const hoja=leer('hud.css'),pagina=leer('index.html')
 for(const [,archivo] of hoja.matchAll(/url\((letra\/[^)]+)\)/g))assert.ok(readFileSync(new URL('../dist/'+archivo,import.meta.url)).length>1e4,archivo)
 assert.match(leer('letra/londrina.txt'),/SIL Open Font License/);assert.match(readFileSync(new URL('../CREDITS.md',import.meta.url),'utf8'),/Londrina Solid/)
 assert.match(pagina,/<link rel="stylesheet" href="hud\.css">/)
+// El tamaño: la hoja y la flecha del destino usan la misma cuenta. En una ventana grande el tablero crece menos que ella, y en
+// una chica se sigue leyendo.
+const cuentaDe=k=>{const [,min,base,parte,max]=new RegExp('--'+k+':clamp\\(([.\\d]+)px,([.\\d]+)px \\+ ([.\\d]+)\\*min\\(100vw/1440,100dvh/900\\),([.\\d]+)px\\)').exec(hoja).map(Number)
+ return (w,h)=>Math.max(min,Math.min(max,base+parte*Math.min(w/1440,h/900)))}
+const u=cuentaDe('u'),m=cuentaDe('m')
+for(const [w,h] of [[731,500],[1000,640],[1440,900],[1480,870],[1920,1080],[2560,1440],[3840,2160]])assert.ok(Math.abs(u(w,h)-unidad(w,h))<1e-9,`${w} × ${h}`)
+assert.ok(124*u(1440,900)<90,'el letrero no pasa de una décima parte de la pantalla');assert.ok(300*m(1440,900)<.28*900,'ni el mapa de un poco más de la cuarta')
+for(const f of [u,m])assert.ok(f(1920,1080)/1080<f(1440,900)/900&&f(2560,1440)/1440<f(1920,1080)/1080)
+assert.ok(29*u(731,500)>=15,'la nota del letrero se lee')
 for(const k of Object.keys(nodos))assert.ok(pagina.includes('id="'+k+'"')||leer('hud.js').includes('id="'+k+'"'),'falta #'+k)
 console.log('Pórtico, flecha, tiempo, paga, borlas y avisos flotantes; sin escrituras de más.')

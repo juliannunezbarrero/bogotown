@@ -1,7 +1,8 @@
 /* Menú de pausa: la calle vista desde adentro de la buseta, con los letreros en el pórtico y la tabla de ruta colgada.
    Las medidas van en --u, el píxel del diseño de 1440 × 900 que define hud.css, igual que la letra y los colores. */
 body:has(#help:not([hidden])) #hud{visibility:hidden}
-#help{z-index:2;font-family:var(--letra);color:var(--blanco);
+/* El menú se lee quieto: va más grande que el tablero, sin llenar la ventana. */
+#help{--u:clamp(.54px,.2px + .58*min(100vw/1440,100dvh/900),1.3px);z-index:2;font-family:var(--letra);color:var(--blanco);
  --alto:calc(84*var(--u));--primero:calc(122*var(--u));--rotulo:calc(68*var(--u));--titular:calc(110*var(--u));--cifra:calc(46*var(--u));--letrita:calc(27*var(--u));--borde:calc(30*var(--u))}
 #help svg{width:auto;height:auto;stroke:none}
 
