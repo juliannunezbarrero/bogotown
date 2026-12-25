@@ -302,7 +302,8 @@ export function bebes(){
  function* revisar(entorno,px,pz,extra){
   const vistas=new Set()
   // Andenes del sector (y senderos de parque): tramos de 14 m o más.
-  for(const datos of entorno)yield* tramos(datos.paseos?datos[4].concat(datos.paseos):datos[4],px,pz,vistas,[.6,.4],extra)
+  // Por las peatonales de paseosPeatonales.js no van: varias rozan el carril del bus.
+  for(const datos of entorno)yield* tramos(datos.paseos?datos[4].concat(datos.paseos.filter(r=>!r.pisos)):datos[4],px,pz,vistas,[.6,.4],extra)
   if(abs(px)<260&&abs(pz+115)<280)yield* tramos(nucleo,px,pz,vistas,[.8,.8],extra)
   // Frente a las bancas suele pasar un sendero.
   for(const [x,z,a] of bancas){

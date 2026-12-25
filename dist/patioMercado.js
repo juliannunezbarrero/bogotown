@@ -5,11 +5,16 @@ import {cupo,registrarLote} from './cupos.js'
 import {instanciarAutos} from './autosQuietos.js'
 import {autoReal,prepararModeloAuto} from './autosReales.js'
 import {arrume} from './casasCalle.js'
-const PISO=.083,colores=[0xe9e9e6,0xe9e9e6,0xd9dadb,0x27405f,0x8e1f1f,0x3f6b4c,0xc9a23a,0xa5a9ac]
+import {camiones as deLaPlaza,arrumes,bultos} from './plazasMercadoDatos.js'
+// El asfalto de plazasMercado.js tapa el de la celda: a la cota vieja quedaban las llantas y las rayas enterradas.
+const PISO=.2,colores=[0xe9e9e6,0xe9e9e6,0xd9dadb,0x27405f,0x8e1f1f,0x3f6b4c,0xc9a23a,0xa5a9ac]
+// Los dos módulos ponen camiones en los mismos muelles: donde ya hay uno, no va el otro.
+const encimado=(x,z)=>deLaPlaza.some(c=>Math.hypot(c[0]-x,c[1]-z)<3)
+const tapada=([x,z])=>[...arrumes,...bultos].some(c=>Math.hypot(c[0]-x,c[1]-z)<1.6)
 const cuposDe={},pedidas=new Map()
 export function prepararCelda(id){
  if(!pedidas.has(id))pedidas.set(id,(async()=>{
-  const l=patios[id].camiones
+  const l=patios[id].camiones.filter(([x,z])=>!encimado(x,z))
   if(!cuposDe[id]){
    cuposDe[id]=l.map(([x,z,a,modelo],i)=>cupo(x,z,a,{modelo,color:colores[Math.abs(Math.floor(x*7+z*3))%colores.length]}))
    if(l.length)registrarLote({id:'mercado.'+id,suelo:PISO,cupos:cuposDe[id]})
@@ -29,7 +34,7 @@ export function* dibujar(b,t,n,d,altura,T,mats){
    let q=[[x-v,PISO+.022,z+u],[X-v,PISO+.022,Z+u],[X+v,PISO+.022,Z-u],[x+v,PISO+.022,z-u]];b.face('solid',q,c)
   }
   yield
-  let k=0;if(mats['carpinteria-calle'])for(const e of p.pilas){arrume(b,e,PISO,altura,T,mats);if(++k%12===0)yield}
+  let k=0;if(mats['carpinteria-calle'])for(const e of p.pilas.filter(e=>!tapada(e))){arrume(b,e,PISO,altura,T,mats);if(++k%12===0)yield}
  }
  const autos=[];for(const q of cuposDe[t.id]??[])if(q.ocupado&&autoReal(q.modelo,false))autos.push([q.x,q.z,q.a,PISO,q.modelo,q.color,0,q])
  if(autos.length)yield* instanciarAutos(b,T,mats,altura,autos,n,null,'Patio del mercado')
