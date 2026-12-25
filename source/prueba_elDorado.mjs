@@ -115,7 +115,9 @@ for(const m of instancias){
    for(const indice of pieza.index.array)assert.equal(g.index.getX(k++),base+indice)
    base+=pieza.attributes.position.count
   }
-  assert.equal(k,g.index.count)
+  // Detrás va el nivel medio (autos/medio.bin), con los mismos vértices y unos pocos puntos más.
+  const medios=(g.index.count-k)/3
+  assert.ok(medios===0||medios>150&&medios<=300,clave+': '+medios+' triángulos de nivel medio')
   continue
  }
  assert.ok(m.geometry===autoReal(clave,false).partes[parte]||

@@ -12,6 +12,7 @@ import {redAgua} from '../dist/aguaDatos.js'
 import {vadoParqueo93} from '../dist/parqueo93.js'
 import {arbolesSinObras} from '../dist/obras.js'
 import {arbolesLibres} from '../dist/arbolesLibres.js'
+import {ponerPaseos} from '../dist/paseosPeatonales.js'
 import {arbolesFueraDeObra,sustituyePredioMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 // node source/prueba_mallas.mjs
@@ -24,7 +25,7 @@ import * as T from '../dist/three.module.min.js'
 import * as moduloCanchas from '../dist/canchas.js'
 import * as moduloDesniveles from '../dist/desniveles.js'
 import {altura,cargarRelieve,cargarPagina} from '../dist/relieve.js'
-globalThis.arbolesLibres=arbolesLibres
+globalThis.arbolesLibres=arbolesLibres;globalThis.ponerPaseos=ponerPaseos
 
 globalThis.moduloCanchas=moduloCanchas
 globalThis.moduloDesniveles=moduloDesniveles
