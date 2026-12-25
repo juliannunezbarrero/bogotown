@@ -5,6 +5,7 @@ import {reflejar} from './metal.js'
 // Los vehículos trazan su reflejo a resolución completa: son curvos, están
 // cerca y se mueven; a 1/4 de resolución sus vidrios se ven en bloques.
 const reflejarAuto=(material,sonda,barniz=false)=>reflejar(material,sonda,barniz,true)
+import {ambulancias} from './ambulancias.js'
 import {autoReal,autoListo,placasReales,placasTaxi,patrullaReal,texturaTaxi,texturaServicio,texturaBus,datosAuto,dosTintas,teñir,ordenarAutos,apurados} from './autosReales.js'
 import {pintarBus} from './rotulosBus.js'
 import {plan} from './planificador.js'
@@ -1271,8 +1272,8 @@ function mostrar(q,p,dt,conductor){
  if(q.persona.visible!==conductor)q.obj.matrixWorldNeedsUpdate=true
  q.persona.visible=q.persona.matrixWorldAutoUpdate=conductor
  if(q.real==='ambulancia'){
-  // La del tráfico va en servicio. La que se maneja las prende con la sirena (juego.js) y la parqueada las tiene apagadas.
-  const prendida=conductor&&(q!==p.seat||!!q.sirena)
+  // La del tráfico las prende si va en emergencia; la que se maneja, con la sirena (juego.js); la parqueada, nunca.
+  const prendida=conductor&&!!(q===p.seat?q.sirena:q.emergencia)
   q.urgencia.value=prendida?1:0
   if(prendida)alumbrarCalle(q)
  }
@@ -1684,13 +1685,17 @@ export function createCars(){
   if(metros===undefined){q.soloExterior=q.inactivo=true;q.obj.visible=false;q.x=q.z=1e5}
   traffic.push(q)
  }
- // Una ambulancia, sin consumir sorteos ni turnos de la baraja.
+ // Las ambulancias no consumen sorteos ni turnos de la baraja. Sólo circulan afuera y cuando les toca (ambulancias.js).
  const ambulancia=perfilesCarro.findIndex(p=>p[6]==='ambulancia')
  if(ambulancia>=0&&datosAuto('ambulancia')){
-  const q=add(0,0,0,0xf1f1ec,1,'OKZ 123',false,-1,ambulancia)
-  q.r=5;q.t=530
+  ambulancias.length=0
+  for(const placa of mobile?['OKZ 123','OLM 407']:['OKZ 123','OLM 407','OBG 915']){
+   const q=add(0,0,0,0xf1f1ec,1,placa,false,-1,ambulancia)
+   q.r=5;q.t=530;q.ambulancia=q.soloExterior=q.inactivo=true;q.obj.visible=false;q.x=q.z=1e5
+   ambulancias.push(q)
+  }
   // A media lista: afuera salen primero los de adelante y rara vez todos (transito.js).
-  traffic.splice(20,0,q)
+  traffic.splice(12,0,...ambulancias)
  }
  moveTraffic(0,{x:900,z:900})
  const pool=[]

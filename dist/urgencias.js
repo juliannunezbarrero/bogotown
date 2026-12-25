@@ -1,5 +1,5 @@
 import {cupo,registrarLote} from './cupos.js'
-// Hospitales a donde lleva la ambulancia (trabajos.js) y donde hay una parqueada: nombre, punto de calzada frente a
+// Hospitales a donde lleva la ambulancia (trabajos.js) y puestos donde puede haber una parqueada: nombre, punto de calzada frente a
 // urgencias o a la entrada más cercana, y puesto [x, z, rumbo] junto al andén. Los puntos salen de las calles del mapa y
 // los puestos, de las reglas de parqueo en la vía (parqueados.js); prueba_ambulancia.mjs revisa que sigan libres.
 export const hospitales=[
@@ -23,7 +23,9 @@ export const hospitales=[
  ['Hospital de San Blas',2348.8,12099.9,[2329.5,12091.7,-2.48]],
  ['Hospital La Victoria',2198,14421.6,[2215.9,14426.7,-1.713]]
 ]
-export const parqueaderos=hospitales.map(([nombre,,,[x,z,a]])=>registrarLote({id:'urgencias.'+nombre,quieto:true,
+// Muy pocas esperan parqueadas; las demás andan en la calle (ambulancias.js).
+const conParqueada=new Set(['Clínica del Country','Clínica Shaio','Méderi','Hospital de Kennedy','Hospital El Tunal'])
+export const parqueaderos=hospitales.filter(h=>conParqueada.has(h[0])).map(([nombre,,,[x,z,a]])=>registrarLote({id:'urgencias.'+nombre,quieto:true,
  cupos:[cupo(x,z,a,{modelo:'ambulancia',color:0xf1f1ec,reservado:true,lejano:true})]}))
 // El más cercano que quede al menos a min metros: si no, tras una entrega el siguiente viaje sería de una cuadra.
 export function hospitalPara(x,z,min){

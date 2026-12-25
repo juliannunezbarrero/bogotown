@@ -73,7 +73,7 @@ try{
   const q={x:1e5,z:1e5,exterior:true,obj:{visible:false,rotation:{}},contorno:{largo:bus?6.2:2.24,centro:bus?.8:0}}
   if(bus)q.bus={servicio:'dual'}
   const deps={pasoDeRuta,offsetPuente,offset94,traffic:[q],cars:[],numeroCarriles,viasTransito94,ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:0}),
-   enCarrilTM:()=>false,cabeAuto:()=>false,permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
+   enCarrilTM:()=>false,cabeAuto:()=>false,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
   const red=new Function(...Object.keys(deps),codigo+';return {limpiarTransito,simular,colocar,construir,nodos:()=>nodos}')(...Object.values(deps))
   const datos=[[[[518,2,'Avenida Carrera 7',[[500,90],[500,0],[500,-280]],1],
                 [360,1,'Calle 90',[[410,0],[500,0],[580,0]],1]]]]
@@ -117,7 +117,7 @@ try{
  // Los giros de los conectores se regulan aparte.
  {
   const {abrir}=await cargar('ciudad'),datos=[],scene=new T.Scene()
-  const deps={traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM,permiteParqueoEnDosSentidos:()=>false}
+  const deps={traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
   const red=new Function(...Object.keys(deps),codigo+';return {construir,nodos:()=>nodos}')(...Object.values(deps))
   const p={x:-643.44,z:1347.17},m=crearMovilidad([],[])
   for(const id of ['-3_6','-2_6','-3_5','-2_5']){

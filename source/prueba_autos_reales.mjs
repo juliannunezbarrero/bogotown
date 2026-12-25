@@ -24,8 +24,8 @@ camera.position.set(0,2,0)
 const {cars,traffic,ampliar,mostrarAutos,ubicarAuto,perfilesCarro,scene,basePatrulla,distintivosPatrulla,revestirAuto}=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}}})
 assert.deepEqual(perfilesCarro.map(q=>q[6]).sort(),modelos.sort())
 assert.equal(peticiones.size,2)
-assert.equal(traffic.length,45)
-assert.equal(traffic.filter(q=>q.real==='ambulancia').length,1)
+assert.equal(traffic.length,47)
+assert.equal(traffic.filter(q=>q.real==='ambulancia'&&q.inactivo&&!q.obj.visible).length,3)
 assert.equal(traffic.filter(q=>q.taxi).length,6)
 assert.deepEqual(traffic.filter(q=>q.especial).map(q=>q.real).sort(),['h1','h1','sprinter','sprinter'])
 assert.ok(traffic.every(q=>q.real&&(!q.taxi||['picanto3','grandi10'].includes(q.real)&&!q.especial)))
@@ -155,8 +155,8 @@ assert.deepEqual([...vistos].sort((a,b)=>a-b),[-1,0,1])
  ambulancia.sirena=true;mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),1,'con sirena')
  assert.equal(manchas({scene}).length,0,'de día no hay mancha')
  ambulancia.sirena=false;p.seat=yo;cars.pop()
- if(enTrafico){traffic.push(ambulancia);mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),1,'en servicio')}
- const noche=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}},hour:1}),a=noche.traffic.find(q=>q.real==='ambulancia')
+ if(enTrafico){traffic.push(ambulancia);mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),0,'sin emergencia');ambulancia.emergencia=true;mostrarAutos(p,.016);assert.equal(prendidas(ambulancia),1,'en emergencia');ambulancia.emergencia=false}
+ const noche=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}},hour:1}),a=noche.traffic.find(q=>q.real==='ambulancia');a.emergencia=true
  for(const q of [...noche.traffic,...noche.cars])q.obj.visible=q===a
  const lado=new Set(),reloj=new Map(),programaNoche={uniforms:{},fragmentShader:'#include <opaque_fragment>'};a.obj.visible=true;noche.ubicarAuto(a,0,-9,0)
  for(let i=0;i<70;i++){

@@ -8,6 +8,7 @@ import {offset94} from './hundido.js'
 import {viasTransito94} from './sentidos94.js'
 import {pasoDeRuta} from './desniveles.js'
 import {offsetPuente} from './viaductos.js'
+import {ambulancias,darTurnos,acabarTurno,reiniciarTurnos} from './ambulancias.js'
 
 const {sin,cos,abs,min,max,atan2,hypot,ceil,floor}=Math
 const circulando=new Map(),indice=new Map(),desplazados=[]
@@ -39,6 +40,7 @@ function ocultar(q){
  q.obj.visible=false
  q.x=q.z=1e5
  circulando.delete(q)
+ if(q.ambulancia)acabarTurno(q)
 }
 export function limpiarTransito(ocupado=null){
  for(const q of traffic)if(q!==ocupado&&(q.exterior||q.desplazado===true)){
@@ -51,6 +53,7 @@ export function limpiarTransito(ocupado=null){
  exterior=desdeCentro=false;viaX=viaZ=undefined;enMarcha=0
  anterior=[];indice.clear();nodos.clear();candidatos=[];espera=serie=0;sembrando=true
  autosPorCelda.clear();posicionAuto.clear();celdasLibres.length=0
+ reiniciarTurnos()
 }
 function devolver(q){
  restablecer(q)
@@ -258,7 +261,7 @@ function posicion(r,d){
  trayectoria(r,d,i)
  const dx=despues[0]-antes[0],dz=despues[1]-antes[1],a=atan2(dx,-dz)
  const m=r.maniobra
- const ancho=centro[2]+desplazamiento(m,d)
+ const ancho=centro[2]+desplazamiento(m,d)+(r.orilla||0)
  pose[0]=(antes[0]+2*centro[0]+despues[0])/4+ancho*cos(a)
  pose[1]=(antes[1]+2*centro[1]+despues[1])/4+ancho*sin(a)
  const pendiente=centro[3]+(m?(desplazamiento(m,d+.3)-desplazamiento(m,d-.3))/.6:0)
@@ -445,7 +448,9 @@ function confluyen(r,b,distancia){
 function limite(q,r,p){
  const u=sin(q.a),v=-cos(q.a)
  r.cediendo=false;r.obstaculo=false
- let maximo=min(r.vel,p.movilidad?.regular(q,r)??Infinity)
+ const urgente=!!q.emergencia
+ let maximo=min(urgente?min(19,r.vel*1.75):r.vel,p.movilidad?.regular(q,r)??Infinity)
+ if(!urgente)maximo=min(maximo,abrirPaso(q,r,u,v))
  function ceder(t,separacion,ancho,variacion=0){
   const dx=t.x-q.x,dz=t.z-q.z
   if(abs(dx)>22||abs(dz)>22||abs((t.seat?.nivel??t.nivel??0)-(q.nivel||0))>2.4)return
@@ -479,11 +484,11 @@ function limite(q,r,p){
    const frente=dx*u+dz*v,lateral=dz*u-dx*v,giro=sin(t.a-q.a)
    // Orden común en la bisectriz, incluso si ambos ven al otro delante.
    // El de atrás abre el hueco antes de perder la separación lateral.
-   if(abs(frente)<10&&abs(lateral)<10&&cos(t.a-q.a)>.55&&
+   if(!urgente&&abs(frente)<10&&abs(lateral)<10&&cos(t.a-q.a)>.55&&
       (abs(lateral)>1.65||abs(giro)>.15)){
     const ventaja=(frente+dx*sin(t.a)-dz*cos(t.a))*.5
     if(confluyen(r,b,ventaja)){
-     if(ventaja>.2||abs(ventaja)<=.2&&r.orden>b.orden){
+     if(ventaja>.2||abs(ventaja)<=.2&&r.orden>b.orden||t.emergencia&&ventaja>-2.5){
       r.cediendo=true
       const espacio=(q.contorno?.largo??2.24)+(t.contorno?.largo??2.24)+2
       maximo=min(maximo,max(0,ventaja-espacio+min(b.v*.6,max(0,abs(lateral)-2.6)*2.5)))
@@ -492,17 +497,18 @@ function limite(q,r,p){
     }
    }
    if(abs(giro)<.57){
-    if(frente>0&&abs(lateral)<2.04+1.3*abs(giro)){
+    if(frente>0&&abs(lateral)<(urgente&&r.maniobra?1.98:2.04+1.3*abs(giro))){
      const hueco=max(5.5,(q.contorno?.largo??2.24)+(t.contorno?.largo??2.24)+1.72+(q.bus||t.bus?(t.contorno?.centro??0)-(q.contorno?.centro??0):0))
      if(t.enFila&&frente<hueco+4)q.enFila=true
-     maximo=min(maximo,max(0,(frente-hueco)*1.02))
+     // La ambulancia guarda distancia para poder abrirse a pasar.
+     maximo=min(maximo,max(0,(frente-hueco-(urgente&&!r.maniobra?7:0))*1.02))
     }
     continue
    }
    // El que ya entró al cruce conserva el paso. Al llegar juntos cede la vía menor.
    const otro=-lateral/giro,cruce=frente+otro*cos(t.a-q.a)
    if(otro< -4-(t.bus&&t.contorno?t.contorno.largo+t.contorno.centro-2.24:0)||cruce<3.4||cruce>17+extra||otro>18)continue
-   const preferencia=r.tipo>b.tipo||r.tipo===b.tipo&&r.orden<b.orden
+   const preferencia=urgente!==!!t.emergencia?urgente:r.tipo>b.tipo||r.tipo===b.tipo&&r.orden<b.orden
    if(otro<4||!preferencia&&otro<b.v*(cruce/r.vel+1.15)+4.3)
     maximo=min(maximo,max(0,(cruce-5.3-extra)*1.07))
   }
@@ -605,12 +611,107 @@ function sobrepaso(q,r,p,d){
  }
  return null
 }
+// Con una sirena encima, los demás bajan la velocidad y se arriman al borde más próximo: en doble sentido, a la
+// derecha; en una calzada de dos filas, cada fila hacia su lado, y queda paso por la mitad.
+const urgencias=[]
+function abrirPaso(q,r,u,v){
+ let tope=Infinity
+ for(const t of urgencias){
+  if(t===q||abs((t.nivel||0)-(q.nivel||0))>2.4)continue
+  const dx=t.x-q.x,dz=t.z-q.z,f=dx*u+dz*v,rumbo=cos(t.a-q.a)
+  if(abs(dx*v-dz*u)>7||!(rumbo>.7&&f<-3&&f>-48||rumbo<-.7&&f>0&&f<45))continue
+  // De lejos sólo se arriman; frenan cuando ya la tienen encima.
+  tope=min(tope,rumbo<0?5:f>-27?3.4:r.vel)
+ }
+ r.arrimar=0
+ if(tope<Infinity&&!q.bus&&!r.maniobra){
+  const s=r.pasos[r.i].s
+  if(s.unico)trayectoria(r,r.d,r.i)
+  else centro[2]=s.carril
+  const lado=s.unico&&centro[2]<-.3?-1:1
+  r.arrimar=lado*max(0,min(1.3,s.ancho-1.1-abs(centro[2])))
+ }
+ return tope
+}
+function moverOrilla(q,r,p,dt){
+ const antes=r.orilla||0,meta=r.arrimar||0
+ if(antes===meta)return
+ r.orilla=antes+max(-.7*dt,min(.7*dt,meta-antes))
+ // Si ahí hay un carro parqueado o un andén, se queda como venía.
+ if(abs(r.orilla)>abs(antes)&&!despejado(q,r,p,r.d,r.d+6,3))r.orilla=antes
+}
+// ¿Queda libre el carril por donde pasa la ambulancia, de d a fin? Mira a dónde llegan los demás mientras ella pasa.
+// Por la mitad de la vía (`mitad`) sólo estorba quien venga de frente sin arrimarse.
+function carrilLibre(q,r,p,d,fin,lateral,vel,mitad=false){
+ const [x,z,a]=posicion(r,d),u=sin(a),v=-cos(a),largo=fin-d,tiempo=largo/max(5,vel)
+ const estorba=(t,marcha)=>{
+  if(t===q||abs((t.nivel||0)-(q.nivel||0))>2.4)return false
+  const dx=t.x-x,dz=t.z-z,f=dx*u+dz*v
+  if(f<-12||f>largo+130||abs(dz*u-dx*v-lateral)>(mitad?1.95:2.1))return false
+  const rumbo=cos(t.a-a)
+  if(mitad&&rumbo>0)return false
+  return rumbo<0?f<largo+10+abs(marcha)*tiempo:f+rumbo*marcha*tiempo<largo+8
+ }
+ for(const t of circulando.keys())if(estorba(t,t.marcha||0))return false
+ return !estorba(p.seat??p,p.v||0)
+}
+// Tramo sin giros cerrados, puentes ni cambios de calzada, y donde quepa ir a `ancho` metros del eje.
+function calzadaPareja(r,d,fin,ancho){
+ let {s}=tramoEn(r,d)
+ for(let e=d;e<=fin;e+=4){
+  const {s:t}=tramoEn(r,e)
+  if(t.unico!==s.unico||t.nivelRuta||t.subterraneo!==undefined||t.ancho<ancho||t.u*s.u+t.v*s.v<.95)return false
+  s=t
+ }
+ return true
+}
+// La ambulancia en emergencia pasa por el otro carril, incluso en contravía, a quien va delante más despacio.
+function adelantarDeUrgencia(q,r,p){
+ const d=r.d,{s}=tramoEn(r,d),vel=min(19,r.vel*1.75)
+ if(s.nivelRuta||s.subterraneo!==undefined||d<r.finCarril&&!s.unico)return null
+ const u=sin(q.a),v=-cos(q.a)
+ let frente=Infinity,lenta=0
+ for(const t of circulando.keys()){
+  const dx=t.x-q.x,dz=t.z-q.z,f=dx*u+dz*v
+  if(t===q||f<6||f>32||f>=frente||abs(dx*v-dz*u)>2.2||cos(t.a-q.a)<.8||abs((t.nivel||0)-(q.nivel||0))>2.4)continue
+  frente=f;lenta=max(0,t.marcha||0)
+ }
+ if(frente===Infinity||lenta>vel-3)return null
+ const cambio=max(9,min(16,r.v*1.1)),fin=d+min(95,2*cambio+vel*(frente+9)/max(4,vel-min(lenta,3.4)))
+ if(fin>=r.l-6)return null
+ trayectoria(r,d,indiceTramo(r,d))
+ const base=centro[2],centrada=-base,orilla=s.ancho-1.15
+ // Primero un carril entero; si no, por la mitad de las dos filas o contra el borde, con los demás arrimados.
+ const lados=s.unico?abs(base)>.8?[-s.pasoCarril,s.pasoCarril,centrada]:[-orilla-base,orilla-base]:[-2*base,centrada]
+ for(const lateral of lados){
+  const borde=abs(base+lateral)+1.05
+  if(abs(lateral)<1||borde>s.ancho||!calzadaPareja(r,d,fin,borde))continue
+  if(!carrilLibre(q,r,p,d,fin,lateral,vel,lateral===centrada))continue
+  const maniobra={inicio:d,fin,cambio,lateral,borde,urgente:true}
+  if(despejado(q,{...r,maniobra},p,d+cambio,fin-cambio,2.2))return maniobra
+ }
+ return null
+}
+// Si al lado todavía va alguien, seguir por el otro carril en vez de cerrarlo.
+function alargarPaso(q,r,p){
+ const m=r.maniobra
+ if(r.d<m.fin-m.cambio-2||r.d>m.fin-m.cambio+1)return
+ const u=sin(q.a),v=-cos(q.a)
+ for(const t of circulando.keys()){
+  if(t===q||abs((t.nivel||0)-(q.nivel||0))>2.4)continue
+  const dx=t.x-q.x,dz=t.z-q.z,f=dx*u+dz*v
+  if(f<-7||f>17||abs(dz*u-dx*v+m.lateral)>2.1||cos(t.a-q.a)<.6)continue
+  const fin=m.fin+9
+  if(fin<r.l-6&&calzadaPareja(r,r.d,fin,m.borde)&&carrilLibre(q,{...r,maniobra:null},p,r.d,fin,m.lateral,r.v))m.fin=fin
+  return
+ }
+}
 function resolverBloqueo(q,r,p){
  // El bus no adelanta ni se desvía: espera.
  if(q.bus)return
  if(r.maniobra){
   const d=r.maniobra.inicio
-  if(r.d-d>.2&&r.d-d<=10&&despejado(q,r,p,r.d,d))
+  if(r.d-d>.2&&r.d-d<=(r.maniobra.urgente?16:10)&&despejado(q,r,p,r.d,d))
    r.reversa={d,retorno:{maniobra:null}}
   return
  }
@@ -737,7 +838,10 @@ function simular(p,dt,vecinas){
    construir(vecinas);p.movilidad?.reconstruir(nodos);candidatos=[];espera=0
   }
   espera-=dt
-  const cupo=traffic.length-quedanNucleo-desplazados.length
+  darTurnos(p,dt)
+  let cupo=traffic.length-quedanNucleo-desplazados.length
+  // Las ambulancias sin turno no cuentan: si no, se buscaría puesto para ellas todo el tiempo.
+  for(const q of ambulancias)if(!q.turno&&q!==p.seat&&q.exterior&&q.desplazado!==true)cupo--
   // Al avanzar, descartar propuestas viejas que ya quedaron atrás.
   if(enMarcha&&espera<=0&&!sembrando)candidatos.length=0
   if(circulando.size<cupo){
@@ -746,7 +850,7 @@ function simular(p,dt,vecinas){
    }
    let intentos=18,puestos=0
    for(const q of traffic){
-    if(q===p.seat||!q.exterior||q.desplazado===true||circulando.has(q))continue
+    if(q===p.seat||!q.exterior||q.desplazado===true||circulando.has(q)||q.ambulancia&&!q.turno)continue
     if(q.bus){
      // Solo un candidato de su corredor; sin él, el bus espera sin gastar los de los carros.
      const k=candidatos.findLastIndex(c=>!c.extra&&enCorredor(q.bus,c.s))
@@ -776,6 +880,9 @@ function simular(p,dt,vecinas){
   }
  }
  if(circulando.size)indexarTransito()
+ urgencias.length=0
+ for(const q of ambulancias)if(q.emergencia&&circulando.has(q))urgencias.push(q)
+ if(p.seat?.sirena)urgencias.push(p.seat)
  for(const [q,r] of circulando){
   if(q===p.seat||q.pool&&(q.desplazado||q.salud<=0)){circulando.delete(q);continue}
   const distancia2=(q.x-p.x)**2+(q.z-p.z)**2,rutaCorta=r.l-r.d<4
@@ -815,14 +922,21 @@ function simular(p,dt,vecinas){
     }
    }
   }
+  // Llegó al final de la vía o quedó trancada sin remedio: apaga la sirena y sigue como una más.
+  if(q.emergencia&&(r.parado>9||r.l-r.d<8&&!r.siguiente))q.emergencia=false
+  if(q.emergencia&&!r.reversa){
+   if(r.maniobra?.urgente)alargarPaso(q,r,p)
+   else if(!r.maniobra&&(r.buscarPaso=(r.buscarPaso??0)-dt)<=0){r.buscarPaso=.3;r.maniobra=adelantarDeUrgencia(q,r,p)}
+  }
   const marchaAtras=r.reversa
-  let tope=marchaAtras?2:r.maniobra?min(4.65,p.movilidad?.regular(q,r)??Infinity):min(limite(q,r,p),max(0,(r.l-r.d-2)*1.1))
+  let tope=marchaAtras?2:r.maniobra&&!r.maniobra.urgente?min(4.65,p.movilidad?.regular(q,r)??Infinity):min(limite(q,r,p),max(0,(r.l-r.d-2)*1.1))
   if(!marchaAtras&&!q.bus&&!q.enFila&&!r.maniobra&&!r.cediendo&&r.obstaculo&&r.d>=(r.explorar??0)){
    r.explorar=r.d+3
    const salida=sobrepaso(q,r,p,r.d)
    if(salida){Object.assign(r,salida);tope=min(p.movilidad?.regular(q,r)??Infinity,4.65)}
   }
-  r.v=min(r.v+dt*(q.bus?2.9:3.6+(r.orden%5)*.18),max(tope,r.v-dt*7.8))
+  if(r.orilla||r.arrimar)moverOrilla(q,r,p,dt)
+  r.v=min(r.v+dt*(q.bus?2.9:q.emergencia?5:3.6+(r.orden%5)*.18),max(tope,r.v-dt*7.8))
   const d=marchaAtras?max(marchaAtras.d,r.d-dt*r.v):min(r.l-1,r.d+min(dt*r.v,q.hastaRojo??Infinity))
   const [x,z,a,h,capa,nivelRuta]=posicion(r,d)
   if(abs(d-r.d)<.00001||!pasoLibre(q,p,x,z,a,h)){

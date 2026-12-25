@@ -11,6 +11,7 @@ import {accion} from './accion.js'
 import {infraestructura,corte94} from './pisos.js'
 import {mirada,orientar} from './mirada.js'
 import {circular} from "./rodantes.js"
+import {ambulancias} from './ambulancias.js'
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono} from './telefono.js'
@@ -868,6 +869,17 @@ function llevarSirena(){
  sirena??=ruidos.sirena(TONOS_SIRENA[tonoSirena][0])
  sirena.mover(p.x,p.z)
 }
+// Las del tráfico que van en emergencia: se oyen venir y se pierden con la distancia.
+const sirenasVecinas=new Map()
+function sirenasDelTrafico(){
+ for(const q of ambulancias){
+  const s=sirenasVecinas.get(q)
+  if(sound&&q.emergencia&&q!==p.seat&&q.obj.visible&&Math.hypot(q.x-p.x,q.z-p.z)<260){
+   if(s)s.mover(q.x,q.z)
+   else sirenasVecinas.set(q,ruidos.sirena(TONOS_SIRENA[ambulancias.indexOf(q)%2][0]))
+  }else if(s){s.parar();sirenasVecinas.delete(q)}
+ }
+}
 function callarSirena(){sirena?.parar();sirena=null}
 function apagarSirena(){callarSirena();if(autoSirena)autoSirena.sirena=false;autoSirena=null;tonoSirena=-1}
 if(mobile)$('#tools').append(botonPito)
@@ -1186,6 +1198,7 @@ function tick(now){
   if(piso.terminal.campana()&&sound&&piso.enTerminal)ruidos.campana()
   if(sound&&!p.seat?.avion)ruidos.actualizar(dt,p,jugador.estado,f,keys.Space,traffic,hour>.55,piso.buses,entorno,piso.troncal)
   if(autoSirena)llevarSirena()
+  sirenasDelTrafico()
   desgasteAutos.actualizar(dt,p)
   if(!quieta){
   vida(p,dt,now,entorno)

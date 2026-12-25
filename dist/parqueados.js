@@ -245,8 +245,10 @@ export function parqueados(crear,mobile) {
 
   // Con la reserva agotada, el puesto de una ambulancia toma el carro de la calle más
   // apartado de la vista: si no, quien llega cuando el puesto estaba tapado no la vería nunca.
-  function cederLejano(p,libres,fx,fz) {
-    if(!cuposCerca(p.x,p.z,radio,cercanos).some(c=>c.lejano&&!c.vacio&&!c.auto&&libre(c,p)))return
+  function cederLejano(p,libres,fx,fz,adelanto) {
+    // El puesto que se tiene encima no se llena a la vista: quitar otro carro por él sería moverlo en balde.
+    const encima=c=>adelanto>12&&(c.x-p.x)*fx+(c.z-p.z)*fz>0&&hypot(c.x-p.x,c.z-p.z)<52+adelanto*.62
+    if(!cuposCerca(p.x,p.z,radio,cercanos).some(c=>c.lejano&&!c.vacio&&!c.auto&&!encima(c)&&libre(c,p)))return
     let mejor=null,puntos=60
     for(const q of pool){
       if(q===p.seat||enCupo.has(q)||!posiciones.has(q)||!intacto(q))continue
@@ -294,7 +296,7 @@ export function parqueados(crear,mobile) {
     }
     if (!datos.length) return
     relevos(p,libres,fx,fz)
-    if (!libres.length) cederLejano(p,libres,fx,fz)
+    if (!libres.length) cederLejano(p,libres,fx,fz,adelanto)
     if (!libres.length) return
     let puestos=0
     // Los parqueaderos sin carros quietos propios se llenan desde lejos.
