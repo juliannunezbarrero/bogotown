@@ -41,8 +41,8 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
  for(const tel of [false,true]){const sigue=await dura(tel,50000),quieto=await dura(tel,0);assert.ok(sigue>=89000&&sigue<91000,'llegando '+sigue);assert.ok(quieto>=40000&&quieto<40400,'sin red '+quieto)}
  const falla=(t,fallos,tropezar)=>{if(t.d===0){fallos.set(t.id,Infinity);tropezar(t.id)}}
  for(const tel of [false,true])assert.ok(await dura(tel,0,falla)>=40000,'un tropiezo no tumba la carga')
- // Tres fallas seguidas de la cuadra propia en menos de 20 s son un corte corto de la red; si siguen, no hay más que esperar.
- {const insiste=(t,fallos,tropezar)=>{if(t.d===0)tropezar(t.id)};const d=await dura(false,0,insiste);assert.ok(d>20000&&d<21000,'cuadra propia '+d)}
+ // Tres fallas seguidas de la cuadra propia en menos de 30 s son un corte corto de la red; si siguen, no hay más que esperar.
+ {const insiste=(t,fallos,tropezar)=>{if(t.d===0)tropezar(t.id)};const d=await dura(false,0,insiste);assert.ok(d>30000&&d<31000,'cuadra propia '+d)}
  // Oculta cinco minutos a los 5 s de carga: al volver sigue teniendo casi todo su tiempo.
  {
   const reloj={t:0},ll={cuando:0};let oculta=false;reloj.paso=()=>{if(!oculta&&reloj.t>=5000){oculta=true;reloj.t+=300000}}
@@ -141,6 +141,8 @@ for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*Abo
  const r=leer('render.js'),trozo=r.slice(r.indexOf('export function draw('),r.indexOf('// Marcar a la gente')).replace('export ','')
  let perdido=true,dibujos=0
  const draw=Function('renderer','dibujarCuadro','let poseCuadro=0,enDibujo=false;'+trozo+'return draw')({getContext:()=>({isContextLost:()=>perdido})},()=>dibujos++)
+ const j=leer('juego.js')
+ assert.ok(j.includes('function prepararInicio(){\n exigirGraficos()')&&/canal\.port1\.close\(\)\n exigirGraficos\(\)/.test(j)&&/function comprobarInicio\(\)\{\n if\(renderer\.getContext\(\)\.isContextLost\(\)\)return false/.test(j),'sin gráficos no se quita la pantalla de carga')
  draw();assert.equal(dibujos,0);perdido=false;draw();assert.equal(dibujos,1)
 }
 // Empacar no cambia lo que se ve: misma dirección y mismo color, y al subir se sueltan las copias.

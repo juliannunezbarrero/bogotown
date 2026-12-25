@@ -1266,7 +1266,10 @@ async function prepararMedicion(){
  // &avioneta=aire: el mismo punto de partida, pero manda quien juega.
  if(modoVuelo==='aire'){medicionVuelo.cancelar();medicionVuelo=window.medicionVuelo=null}
 }
+// Sin gráficos no hay a qué entrar: seguir borraba el aviso de graficos.js y quitaba la pantalla de carga sobre un lienzo negro.
+function exigirGraficos(){if(renderer.getContext().isContextLost())throw Error('Se perdieron los gráficos')}
 async function prepararInicio(){
+ exigirGraficos()
  const estado=$('#status'),barra=$('#track')
  estado.textContent=tr('Preparando el personaje y el tráfico…')
  let personaje=!jugador.preparado
@@ -1322,6 +1325,7 @@ async function prepararInicio(){
   await new Promise(r=>{if(ciudad.armando){canal.port1.onmessage=r;canal.port2.postMessage(0)}else setTimeout(r,4)})
  }while(performance.now()<limite)
  canal.port1.close()
+ exigirGraficos()
  ciudad.alcanceInicial=Infinity
  ciudad.soloBajar=ciudad.listo(cercaInicial)
  // Los perros no hacen falta para entrar.
@@ -1355,6 +1359,7 @@ async function prepararInicio(){
  barra.style.setProperty('--avance',.98)
 }
 function comprobarInicio(){
+ if(renderer.getContext().isContextLost())return false
  adelantarRecortes()
  const n=renderer.info.programs.length
  const lista=ciudad.listo(265)&&fachadas.listo()&&!autosPorVer()

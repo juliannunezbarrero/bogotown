@@ -1694,7 +1694,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     if(ctrl.signal.aborted)return
     // Nunca abrir cuatro sectores seguidos en callbacks de red. Encolar
     // los datos y aplicar transformaciones dentro del presupuesto del juego.
-    recibidos.set(t.id,raw);fallos.delete(t.id);pendientes=true;avance=performance.now()
+    recibidos.set(t.id,raw);fallos.delete(t.id);tropiezos.delete(t.id);pendientes=true;avance=performance.now()
     medir?.('datos',t.id)
   }).catch(e=>{
    if(!ctrl.signal.aborted){console.warn(e);fallos.set(t.id,performance.now()+4200);tropezar(t.id);medir?.('error',t.id)}
@@ -1959,7 +1959,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    antes=ahora
    if(vuelta>5000)tropiezos.clear()
    if(ultimo>visto){visto=ultimo;sinAvance=0}else{sinAvance+=min(vuelta,1000);esperado+=min(vuelta,1000)}
-   return sinAvance>40000||esperado>120000||esperado>20000&&objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3)
+   return sinAvance>40000||esperado>120000||esperado>30000&&objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3)
   }
   actualizar(x,z,true,10,null,destino)
   while(!listo()){
