@@ -968,6 +968,9 @@ export function obstaculosParque(rectangulo){
  for(const [x,z,l,v] of jardines93)rectangulo(x,z,v?.83:l,v?l:.83)
  for(const z of mesas93)rectangulo(508.85,z,2.34,1.56)
  for(const [x,z] of bancas93)rectangulo(x,z,.544,2.36)
+ // Locales y vitrinas del costado sur, y la escalera que se ve tras el muro cortina: su frente queda varios
+ // metros delante del edificio del catastro.
+ for(const [x,z,w,d] of [[406.2,-129.8,5.8,1.1],[414.35,-129.8,10.48,1.1],[424.09,-129.9,10.64,1.1],[436.35,-129.8,12.44,1.1],[446.62,-129.4,7.39,1.3],[492,-129.4,17.96,1.3],[526.85,-129.3,15.5,.8]])rectangulo(x,z,w,d,0,0,false)
  for(const x of [523.35,528.65])rectangulo(x,-193,.155,2.89)
  for(const x of [524.85,527.15])rectangulo(x,-193,.76,.398)
  rectangulo(525.8,-174,4.54,4.42)

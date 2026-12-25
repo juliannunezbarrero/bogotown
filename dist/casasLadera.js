@@ -30,8 +30,10 @@ function vestir(q,{r,pisos,ficha,predio}){
   la.obrera=true;q.techo='teja';q.alerito=true;q.vuelo=0;q.puerta=toma(r,['la_pw0','la_pw1','la_pw1']);q.reja='la_vw';q.ventana='la_vw';q.tipo='panete';q.alto=['panete',toma(r,B.obrera.muros)];q.bajo=q.alto;q.zocalo=null;q.recerco=null;la.zocalo=toma(r,B.obrera.zocalos);la.garaje=false;q.placa='muro';q.muro=r()<.6?['panete',q.alto[1]]:q.muro
  }
 }
+// De lejos no se dibujan las gradas, pero la cuadra registra ahí sus choques: se arma el frente sin pintar.
+const nada=()=>{},mudo={n:1,b:{face:nada,box:nada,rod:nada},poner:nada,losa:nada,cara:nada,plano:nada}
 function frente(ctx){
- const {b,n,T,q,i,L,A,E,P,vuelo,pisos,piso,techo,antepecho,principal,altura,cara,poner,losa,plano,col,x,z,u,v}=ctx,la=q.la
+ const {choca,b,n,T,q,i,L,A,E,P,vuelo,pisos,piso,techo,antepecho,principal,altura,cara,poner,losa,plano,col,x,z,u,v}=ctx,la=q.la
  if(!la)return false
  const B=q.B,R=azar(la.sem+i*977),D=azar(la.sem+i*977+31),y1=ANDEN+PISO1,o=n===2?.035:ctx.lejos,cem=col('#e4e0d8'),lamina=q.techo!=='terraza'
  // Cota del andén en s, a f metros de la fachada, medida desde el piso de la casa.
@@ -62,6 +64,7 @@ function frente(ctx){
  const alPie=(m,s0,s1,h,f)=>{const [p0,g,p1,k,,,fam='']=piezas[m],e=(s1-s0)/2.6*(p1-p0);b.face('carpinteria'+fam,[P(s0,a(s0,f)-.03,f),P(s0,a(s0,f)+h,f),P(s1,a(s1,f)+h,f),P(s1,a(s1,f)-.03,f)],new T.Color('#ffffff'),[p0+e,1-g,p0+e,1-k,p0,1-k,p0,1-g])}
  const bajo=min(ini,fin)
  if(n&&bajo<ANDEN-.5)cara(la.base,col(la.base==='la_piedra'?'#ffffff':'#d8d4cc'),0,L,bajo-.45,ANDEN-.06,.02)
+ if(!n&&principal)frente({...ctx,...mudo})
  if(!n){if(principal&&lista.length){const e=lista.reduce((a,e)=>e.w>a.w?e:a);poner(e.m,L/2,max(e.hi,a(L/2)),o,min(L*.7,4.2),2)}}
  else for(const e of lista){
   const {t,m,w,c,lo,hi}=e
@@ -90,6 +93,8 @@ function frente(ctx){
   if(t!=='p'&&tope-lo<1.8)continue // el terreno ya tapó ese pedazo
   if(y+1.85>tope)y=max(lo,tope-1.85)
   h=min(h,tope-y);poner(m,c,y,o,w,h);
+  // Las gradas suben a una puerta cerrada: chocan enteras cuando pasan de un escalón.
+  if(e.grada&&y-lo>.35){const {g,N,d}=e.grada,l=g?N*.29:0;choca(e.s-.12-(g<0?l:0),e.e+.12+(g>0?l:0),0,g?d:d+N*.27)}
   if(n<2)continue
   if(e.grada){
    const {g,N,d}=e.grada,s0=e.s-.12,s1=e.e+.12

@@ -51,7 +51,7 @@ function modulo(q,L,principal,ancho,giro){
  return o
 }
 function frente(c){
- const {b,n,q,i,L,A,E,P,x,z,u,v,vuelo,pisos,piso,techo,principal,altura,cara,poner,losa,plano,col,lejos,andenEn}=c,m=q.me,D=q.jardin?.get(i)??0
+ const {choca,b,n,q,i,L,A,E,P,x,z,u,v,vuelo,pisos,piso,techo,principal,altura,cara,poner,losa,plano,col,lejos,andenEn}=c,m=q.me,D=q.jardin?.get(i)??0
  const blanco=col('#e4e1d8'),crudo=col('#e4e0d8'),cota=(s,o)=>altura(x+u*s+v*o,z+v*s-u*o),Q=(s,y,o)=>{const X=x+u*s+v*o,Z=z+v*s-u*o;return [X,altura(X,Z)+y,Z]}
  const nave=(q.tipo==='bloque'||q.tipo==='bodega')&&!q.hilera,tienda=q.comercio&&principal,[a0,a1]=q.puntas?.get(i)??[0,L]
  // Franja de piso del antejardín, pegada al terreno; en las esquinas se abre hasta la punta.
@@ -106,6 +106,13 @@ function frente(c){
  // --- Antejardín ---
  const hondo=s=>cota(s,D)-piso,libres=[],huecos=[...p.g.map(([s,w])=>[s-w/2-.12,s+w/2+.12]),...p.p.map(([s])=>[s-.65,s+.65])].sort((a,e)=>a[0]-e[0])
  let t=0;for(const [a,e] of huecos){if(a-t>.25)libres.push([t,a]);t=e}if(L-t>.25)libres.push([t,L])
+ // Cerrado o con reja no se entra: choca entero. En las esquinas la línea del frente sigue hasta la punta, si se dibuja.
+ if(cerrado||q.cierre!=='abierto'&&D>=1.5){
+  const s0=max(0,a0),s1=min(L,a1)
+  choca(s0,s1,0,D+.02)
+  if(a0<-.05&&(cerrado||libres[0]?.[0]===0))choca(a0,s0,D-.24,D+.02)
+  if(a1>L+.05&&(cerrado||libres.at(-1)?.[1]===L))choca(s1,a1,D-.24,D+.02)
+ }
  const muro=q.muroJardin==='igual'?q.bajo:[q.muroJardin,q.muroJardin==='panete'?q.abajo:'#ffffff'],tono=col(muro[1]),libreA=a0<-.05||a0>.05,libreE=abs(a1-L)>.05
  if(cerrado){
   const ye=2.96,pared=(m,c,l,h,o)=>plano(m,[Q(a0,l,o),Q(a0,h,o),Q(a1,h,o),Q(a1,l,o)],c,[-a0,l,-a0,h,-a1,h,-a1,l])

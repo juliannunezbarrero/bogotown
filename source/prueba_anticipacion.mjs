@@ -22,8 +22,8 @@ try{
    await pausaFotos
    return new Response(datos)
   }
-  // Parqueaderos, fichas y láminas de las casas no son cuadras.
-  if(/parqueo\/|casas\//.test(ruta))return new Response(datos)
+  // Parqueaderos, fichas y láminas de las casas y huellas de fotos no son cuadras.
+  if(/parqueo\/|casas\/|huellas\//.test(ruta))return new Response(datos)
   if(ruta.includes('mdt/')){
    if(retenido)await barrera
    return new Response(datos)

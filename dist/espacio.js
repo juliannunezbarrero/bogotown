@@ -36,11 +36,11 @@ function distancia2(x,z,s){
 }
 
 // Los predios se sirven por centroide y pueden atravesar el límite del archivo.
-// El índice de 32 m conserva las partes salientes y permite retirarlas por dueño.
+// El índice de 16 m conserva las partes salientes y permite retirarlas por dueño.
 function insertar(c,obj,x0,z0,x1,z1){
  ultimoSolido=undefined
- for(let i=floor(x0/32);i<=floor(x1/32);i++)for(let j=floor(z0/32);j<=floor(z1/32);j++){
-  const k=i*2048+j
+ for(let i=floor(x0/16);i<=floor(x1/16);i++)for(let j=floor(z0/16);j<=floor(z1/16);j++){
+  const k=i*8192+j
   if(!solidos.has(k))solidos.set(k,new Set())
   solidos.get(k).add(obj)
   if(c)c.refs.push([k,obj])
@@ -276,12 +276,14 @@ function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
   const o=obstacles[n]
   if(!(salvar&&o[3])&&(x-o[0])**2+(z-o[1])**2<(r+o[2])**2)return 1
  }
- for(let i=floor((x-r)/32);i<=floor((x+r)/32);i++)for(let j=floor((z-r)/32);j<=floor((z+r)/32);j++){
-  const clave=i*2048+j
+ for(let i=floor((x-r)/16);i<=floor((x+r)/16);i++)for(let j=floor((z-r)/16);j<=floor((z+r)/16);j++){
+  const clave=i*8192+j
   if(ultimoSolido!==clave){ultimoSolido=clave;vecindad=solidos.get(clave)}
   const bucket=vecindad
   if(!bucket)continue
   for(const o of bucket){
+   // La caja primero: descarta casi todo lo de la vecindad sin mirar nada más.
+   if(o.lados&&(x<o.x0-r||x>o.x1+r||z<o.z0-r||z>o.z1+r))continue
    if(!suelo&&!(o.nivel>0)||suelo&&o.nivel>0)continue
    // El carro quieto de un parqueadero no estorba si ya lo relevó uno de verdad.
    if(o.cupo?.fuera)continue

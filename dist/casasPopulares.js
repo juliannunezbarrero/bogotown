@@ -11,7 +11,7 @@ import {porNegocio} from './casasBase.js'
 import {barrioDe,sortear,calzadaDe,andenDe,franjasEn} from './casasBarrios.js'
 import {conjuntoDe} from './sedes.js'
 import {telefono as movil} from './telefono.js'
-const {min,max,floor,round,hypot,abs}=Math
+const {ceil,min,max,floor,round,hypot,abs}=Math
 const PISO1=2.72,PISO=2.5,ANDEN=.16,LAMINA='carpinteria',PIEL='pielPopular'
 // En celular las láminas y las pieles se decodifican a la mitad del lado: una cuarta parte de la memoria. Enteras pedían 52 MB
 // sólo para abrir la común, y la página de Safari no los devuelve. Una vez en la GPU se suelta también la copia de JavaScript.
@@ -174,6 +174,23 @@ export function pisoBarrio(id,T,mats){
   }
  }
 }
+// Rejas, muros de antejardín y gradas de cada casa, [x,z,ancho,fondo,giro], tal como quedaron dibujados.
+// ciudad.js arma la cuadra antes de registrarla en espacio.js: al pedir los choques ya están.
+const cercos=new Map()
+export function murosInstitucionales(id,rect){for(const [x,z,w,l,g] of cercos.get(id)??[])rect(x,z,w,l,g,0,false)}
+// En la ladera, un edificio largo se nivela con su puerta y la punta de arriba queda bajo tierra: ahí no hay contra qué chocar.
+const asomados=new Map()
+export const huellasCentro=predio=>asomados.get(predio)
+function asomado(ring,altura,tope){
+ if(ring.every(([x,z])=>altura(x,z)<tope))return
+ const p=[],o=[]
+ ring.forEach(([x,z],i)=>{const [X,Z]=ring[(i+1)%ring.length],k=ceil(hypot(X-x,Z-z)/3);for(let j=0;j<k;j++)p.push([x+(X-x)*j/k,z+(Z-z)*j/k])})
+ const g=p.map(([x,z])=>tope-altura(x,z))
+ p.forEach(([x,z],i)=>{const j=(i+1)%p.length;if(g[i]>=0)o.push([x,z]);if(g[i]>=0!==g[j]>=0){const t=g[i]/(g[i]-g[j]);o.push([x+(p[j][0]-x)*t,z+(p[j][1]-z)*t])}})
+ // Los puntos de cada tres metros sólo hacían falta para el corte.
+ const q=o.filter(([x,z],i)=>{const [a,b]=o[(i+o.length-1)%o.length],[c,e]=o[(i+1)%o.length];return abs((c-a)*(z-b)-(e-b)*(x-a))>.05})
+ return q.length>2?[q]:[]
+}
 export function* dibujar(b,t,n,d,altura,T,mats){
  const f=fichas[t.id];if(!f||!d)return
  material(T,mats)
@@ -202,12 +219,16 @@ export function* dibujar(b,t,n,d,altura,T,mats){
  const vecino=(x,z,id)=>{for(const p of rejilla.get(floor(x/G)+'_'+floor(z/G))??[])if(p[0]!==id&&dentro(p[3],x,z))return p}
  const vestidos=vestirCelda(t.id,d[1],vecino);yield
  const ventas=n===2?[]:null,lisa=barrioDe(t.id)?.mediaLisa
+ // ¿Cae en una calzada de la cuadra? Los cercos de conjunto se miden desde el edificio y a veces daban en la vía.
+ const enVia=(x,z)=>(d[0]??[]).some(([cm,,,r])=>{for(let i=1;i<r.length;i++){const [a,c]=r[i-1],u=r[i][0]-a,v=r[i][1]-c,t=max(0,min(1,((x-a)*u+(z-c)*v)/(u*u+v*v||1)));if(hypot(x-a-t*u,z-c-t*v)<cm*.01+.2)return true}return false})
  let k=0
+ const solidos=[]
  for(const p of d[1]){
   if(!f[p[0]]||ajeno(p[0]))continue
-  const q=vestidos.get(p[0]);casa(lote,lisa&&n===1?0:n,p,{...q,r:azarDe(q.semilla^0x2f6e2b1)},altura,T,vecino,ventas)
+  const q=vestidos.get(p[0]);casa(lote,lisa&&n===1?0:n,p,{...q,solidos,enVia,r:azarDe(q.semilla^0x2f6e2b1)},altura,T,vecino,ventas)
   if(++k%4===0)yield
  }
+ cercos.set(t.id,solidos)
  if(ventas?.length)yield* calle(lote,ventas,T,mats,altura,d)
 }
 function dentro(r,x,z){let s=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,c]=r[i],[e,g]=r[j];if((c>z)!==(g>z)&&x<(e-a)*(z-c)/(g-c)+a)s=!s}return s}
@@ -238,6 +259,7 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
  for(const i of frentes){const [x,z]=ring[i],[X,Z]=ring[(i+1)%N],l=hypot(X-x,Z-z);if(l>mayor){mayor=l;principal=i}}
  // El piso se nivela con el andén del frente principal; en pendiente, cada puerta baja a su andén.
  const [px,pz]=ring[max(0,principal)],[qx,qz]=ring[(max(0,principal)+1)%N],piso=principal<0?suma/N:(altura(px,pz)+altura(qx,qz))/2
+ {const h=asomado(ring,altura,piso+techo-.3);h?asomados.set(id,h):asomados.delete(id)}
  const corre=r()*3,plano=(m,p,c,uv)=>{const [k,E,f='']=pieles[m];b.face(PIEL+f,p,c,uv.map((v,i)=>i%2?v/E:k*128+64+v/E))}
  // En la cuesta el vecino de abajo queda más hondo: su techo también, y la medianera baja hasta él.
  const caida=r=>{let h=1e9;for(const [x,z] of r)h=min(h,altura(x,z));return min(0,h-piso)}
@@ -304,7 +326,9 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
   if(q.tipo==='obra'&&n===2&&pisos>1)for(const s of [A+.13,(A+E)/2,E-.13])if(E-A>5||s!==(A+E)/2)cara('cemento',col(gris),s-.13,s+.13,y1,techo+antepecho,vuelo+.015)
   if(L<(n?1.5:3))continue
   const andenEn=s=>min(.22,max(-1.6,altura(x+u*s,z+v*s)-piso))
-  const local={b,n,T,q,r,i,L,A,E,u,v,P,H,x,z,vuelo,pisos,piso,techo,antepecho,principal:i===principal,altura,cara,poner,losa,plano,col,lejos,andenEn,vecino,id,cotas:COTAS}
+  // Franja que choca, de s0 a s1 a lo largo del frente y de o0 a o1 hacia la calle.
+  const choca=(s0,s1,o0,o1)=>{const s=(s0+s1)/2,o=(o0+o1)/2;q.solidos.push([x+u*s+v*o,z+v*s-u*o,s1-s0,o1-o0,Math.atan2(v,u)])}
+  const local={choca,b,n,T,q,r,i,L,A,E,u,v,P,H,x,z,vuelo,pisos,piso,techo,antepecho,principal:i===principal,altura,cara,poner,losa,plano,col,lejos,andenEn,vecino,id,cotas:COTAS}
   if(n===2&&q.comercio&&i===principal)ventas?.push(local)
   // La receta puede dibujar el frente entero (devuelve true) o agregar piezas encima del común.
   if(q.B.frente?.(local)===true)continue
