@@ -242,7 +242,7 @@ async function ejecutar(){
  await preparar()
  const [{T,scene,mats},{altura,cargarRelieve,cargarPagina,asentar},{abrir,construir},
   {prepararSede},{locales},{build},{montarThree},{construir:fachada}]=await Promise.all(
-  ['render','relieve','ciudad','sedes','cerramientos','cerramientosDatos','cerramientosIndice','lotesParqueoIndice','patioMercado','patioMercadoDatos','casasIndice','casasPiezas','casasPieles','casasBarrios','casasBase','casasCalle','casasPlana','casasLadera','casasObrero','casasMedia','casasAntiguas','casasConjuntos','casasNorte','casasPopulares','locales','barrio','chico','geometria'].map(cargar))
+  ['render','relieve','ciudad','sedes','cerramientos','cerramientosDatos','cerramientosIndice','lotesParqueoIndice','patioMercado','patioMercadoDatos','casasIndice','huellasFoto','casasPiezas','casasPieles','casasBarrios','casasBase','casasCalle','casasPlana','casasLadera','casasObrero','casasMedia','casasAntiguas','casasConjuntos','casasNorte','casasPopulares','locales','barrio','chico','geometria'].map(cargar))
  await cargarRelieve()
  for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)await cargarPagina(i*768,j*768-115)
  const construirDatos=p=>leer(p).then(b=>JSON.parse(gunzipSync(b)))

@@ -24,10 +24,15 @@ export function arboladoOnce(id,d){
   return !l.some(([,,,,,A,B,C,D])=>{const u=C-A,v=D-B,t=max(0,min(1,((x-A)*u+(z-B)*v)/(u*u+v*v)));return hypot(x-A-u*t,z-B-v*t)<5})
  })
 }
-// La casa choca con su huella del catastro; aquí, los cierres. Los abiertos dejan pasar hasta la puerta.
+// La casa choca con su huella del catastro; aquí, los cierres. Los abiertos dejan pasar hasta la puerta, y la reja baja
+// sólo choca donde se dibuja: el garaje y la entrada quedan libres.
 export function murosInstitucionales(id,rect){
  for(const [c,x,z,g] of porterias)if(c===id)rect(x,z,2.4,2.4,g,0,false)
- for(const [t,,,,,x,z,X,Z] of cierres[id]??[]){if(t>5)continue;const L=hypot(X-x,Z-z);rect((x+X)/2,(z+Z)/2,L,.3,atan2(Z-z,X-x),0,false)}
+ for(const [t,,,entra,lado,x,z,X,Z] of cierres[id]??[]){
+  if(t>5)continue
+  const L=hypot(X-x,Z-z),[a,e]=entra&&tiposCierre[t]==='baja'?reparto(L,lado).v??[0,0]:[0,L];if(e-a<.1)continue
+  const s=(a+e)/2/L;rect(x+(X-x)*s,z+(Z-z)*s,e-a,.3,atan2(Z-z,X-x),0,false)
+ }
 }
 // Cancha de polvo de ladrillo del parque de la Calle 112 (el mapa la traía de asfalto).
 const polvo=[[-1711.4,-1669.1],[-1693.8,-1674.3],[-1704,-1708.6],[-1721.6,-1703.4]]
