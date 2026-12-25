@@ -5,7 +5,8 @@
 @font-face{font-family:"Londrina Solid";font-weight:400;font-display:swap;src:url(letra/londrina-400.woff2) format("woff2");unicode-range:U+0-D6,U+D8-17F,U+2000-206F,U+20AC}
 @font-face{font-family:"Londrina Solid";font-weight:900;font-display:swap;src:url(letra/londrina-900.woff2) format("woff2");unicode-range:U+0-D6,U+D8-17F,U+2000-206F,U+20AC}
 :root{--u:clamp(.58px,min(100vw/1440,100dvh/900),1.3px);--letra:"Londrina Solid","Arial Black",system-ui,sans-serif;
- --amarillo:#ffe11a;--rosa:#ff5fa2;--verde:#4beb78;--naranja:#ff922b;--azul:#45ccff;--negro:#0d0d0f;--blanco:#fffdf4}
+ --amarillo:#ffe11a;--rosa:#ff5fa2;--verde:#4beb78;--naranja:#ff922b;--azul:#45ccff;--negro:#0d0d0f;--blanco:#fffdf4;
+ --cercha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cpath d='M0 48 20 14 40 48' fill='none' stroke='%2369757a' stroke-width='5'/%3E%3Cpath d='M0 14H40M0 48H40' stroke='%23a7b1b4' stroke-width='10'/%3E%3Cpath d='M0 18H40M0 52H40' stroke='%234b565b' stroke-width='3'/%3E%3C/svg%3E")}
 
 /* Táctil o angosto: cada cosa en su sitio de siempre, sólo cambian la letra y los colores. */
 #portico,#vigas{display:contents}
@@ -40,7 +41,7 @@
 
  /* Pórtico: la cercha se repite cada 40 px y mide lo que midan los letreros. */
  #hud #portico{display:flex;inset:0;justify-content:center;align-items:flex-start;pointer-events:none}
- #vigas{display:flex;gap:calc(16*var(--u));padding:calc(60*var(--u)) calc(32*var(--u)) 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cpath d='M0 48 20 14 40 48' fill='none' stroke='%2369757a' stroke-width='5'/%3E%3Cpath d='M0 14H40M0 48H40' stroke='%23a7b1b4' stroke-width='10'/%3E%3Cpath d='M0 18H40M0 52H40' stroke='%234b565b' stroke-width='3'/%3E%3C/svg%3E") 0 calc(-14*var(--u))/calc(40*var(--u)) calc(64*var(--u)) repeat-x}
+ #vigas{display:flex;gap:calc(16*var(--u));padding:calc(60*var(--u)) calc(32*var(--u)) 0;background:var(--cercha) 0 calc(-14*var(--u))/calc(40*var(--u)) calc(64*var(--u)) repeat-x}
  #hud .cartel{position:relative;display:flex;align-items:center;gap:calc(20*var(--u));height:calc(124*var(--u));padding:0 calc(28*var(--u));border-radius:calc(9*var(--u));outline:calc(4*var(--u)) solid currentColor;outline-offset:calc(-10*var(--u));box-shadow:0 calc(14*var(--u)) calc(28*var(--u)) #00000073;
   font-family:var(--letra);font-weight:400;font-size:calc(30*var(--u));line-height:1.1;white-space:nowrap;text-align:left;text-shadow:none;letter-spacing:0}
  #hud .cartel:before,#hud .cartel:after{content:'';position:absolute;top:calc(-26*var(--u));left:calc(30*var(--u));width:calc(9*var(--u));height:calc(26*var(--u));background:#7e8a8e}

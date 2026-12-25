@@ -36,6 +36,7 @@ import {plano94} from './ramales94.js'
 import {mapa} from './mapa.js'
 import {abreviar,ejesMini,nombresMini} from './cartografia.js'
 import {TONOS,tablero} from './hud.js'
+import {menu} from './menu.js'
 import {nombreTroncal,pintarTroncal} from './viasTroncal.js'
 import {iniciar,montarThree} from './chico.js'
 import {T,mats,Batch,scene,camera,renderer,setup,iniciarEncuadre,iniciarReflejos,adelantarRecortes,anticiparActores,draw,adjust,fijarResolucion,ahorrarPixeles,$,V,PI,mobile,clamp} from './render.js'
@@ -628,7 +629,7 @@ const navegacion=mapa(p,estado=>{
 },viajar,paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
-const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
+const herramienta=()=>{const b=document.createElement('button');b.className='renglon';if(pruebas)$('#graficos').append(b);return b}
 $('#cota').hidden=!pruebas
 let contador,midiendo=false
 const medir=herramienta(),lectura=$('#lectura')
@@ -799,15 +800,15 @@ function pause(){
  contador?.reiniciar()
  paused=!paused;stop();$('#help').hidden=!paused
  $('#hud').inert=paused
- if(paused){
-  for(const d of document.querySelectorAll('#panel details'))d.open=false
-  $('#panel').scrollTop=0
-  $('#close').focus({preventScroll:true})
- }
+ if(paused)menuPausa.abrir()
  sincronizarAudio()
 }
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
+const menuPausa=menu({pausar:pause,audio,say,mapa:navegacion,mision,camello,
+ estado:()=>({vida:jugadorSalud.vida,sonido:sound,volante:!!p.seat&&!p.seat.avion}),
+ // En la vista limpia no hay tablero donde abrir la sala.
+ red:{get sala(){return red.sala},abrir(){if(clean)photo();red.abrir()}}})
 for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()=>{
  // En la avioneta o dentro de una casa no hay punto de calle al cual volver.
  if(p.seat?.avion||hogar.adentro||viajando)return

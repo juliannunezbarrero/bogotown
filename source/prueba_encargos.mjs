@@ -68,6 +68,7 @@ try{
  assert.ok(socket.url.endsWith('/sala/saladeprueba'))
  socket.onmessage({data:JSON.stringify({t:'hola',id:'qa',jugadores:[]})})
  assert.ok(red.activo)
+ assert.deepEqual(red.sala,{nombre:'saladeprueba',personas:1})
  // Quien entra se presenta y dice dónde está, sin esperar al siguiente cuadro.
  assert.deepEqual(socket.enviados.map(m=>m.t),['entrar','pos'])
  red.actualizar(.2)
@@ -81,7 +82,7 @@ try{
  red.mini(mapa,3.5)
  assert.deepEqual(traslados,[[220,220],[35,0],[220,220],[186,0]])
  assert.deepEqual(giros,[Math.PI/2,0])
- assert.equal(red.puntos().length,2)
+ assert.equal(red.puntos().length,2);assert.equal(red.sala.personas,3)
  red.actualizar(.1)
  assert.equal(red.tocar(0,1,0,-20,1,0),null)
  const golpe=red.tocar(0,1,0,20,1,0)
@@ -97,7 +98,8 @@ try{
  panel.querySelector('.salir').onclick()
  assert.equal(lista.children.length,0)
  assert.equal(red.puntos().length,0)
- assert.ok(!red.activo)
+ assert.ok(!red.activo);assert.equal(red.sala,null)
+ panel.hidden=true;red.abrir();assert.equal(panel.hidden,false,'el menú de pausa abre el panel')
  // Entrar a una sala con alguien en el mismo punto: el recién llegado queda a la
  // vista, a unos pasos. El que ya estaba no se mueve cuando llega otro.
  const mensaje=m=>socket.onmessage({data:JSON.stringify(m)}),en=(de,x,z)=>mensaje({t:'pos',de,x,z,n:0,v:0,a:0})
@@ -129,6 +131,8 @@ try{
  }
  const encargos=gente.lista.filter(q=>q.m)
  assert.equal(encargos.length,10)
+ // La lista del menú de pausa: los libres, del más cercano al más lejano.
+ {const lista=m.lista();assert.equal(lista.length,10);assert.ok(lista.every((e,i)=>e.titulo&&e.nombre&&e.pago>0&&(!i||e.dist>=lista[i-1].dist)));assert.equal(lista[0].titulo,m.cercana().titulo)}
  // Cada persona realista que pide un personaje existe en calle/ (si no, el
  // juego reintenta la carga cada 10 s y el personaje no aparece).
  const pedidas=new Set(gente.lista.map(q=>q.persona).filter(Boolean))

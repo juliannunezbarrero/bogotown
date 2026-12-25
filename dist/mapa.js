@@ -693,5 +693,5 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
    if(e.target===ultimo&&!e.shiftKey||e.target===primer&&e.shiftKey){e.preventDefault();(e.shiftKey?ultimo:primer).focus()}
   }
  },true)
- return {get marca(){return marca},indicar}
+ return {get marca(){return marca},indicar,abrir(){if(modal.hidden)alternar()},marcar:fijar,quitar(){fijar(null)}}
 }

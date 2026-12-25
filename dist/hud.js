@@ -13,7 +13,8 @@ const texto=(n,t)=>{if(n.textContent!==t)n.textContent=t}
 const ver=(n,v)=>{if(n.hidden===v)n.hidden=!v}
 const letrero=(n,c)=>{if(n.className!==c)n.className=c}
 const clase=(n,c,v)=>{if(n.classList.contains(c)!==v)n.classList.toggle(c,v)}
-const metros=d=>d<1000?Math.round(d)+' m':(d/1000).toLocaleString(region,{minimumFractionDigits:1,maximumFractionDigits:1})+' km'
+export const metros=d=>d<1000?Math.round(d)+' m':(d/1000).toLocaleString(region,{minimumFractionDigits:1,maximumFractionDigits:1})+' km'
+export const cronometro=segundos=>{const s=Math.ceil(segundos);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
 export function tablero({T,camera,p,altura,say,mision,camello}){
  const $=id=>document.getElementById(id)
@@ -55,7 +56,7 @@ export function tablero({T,camera,p,altura,say,mision,camello}){
   ver(cuenta,hay)
   if(!hay)return
   const s=Math.ceil(segundos)
-  texto(resta,s<0?tr('tarde'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))
+  texto(resta,s<0?tr('tarde'):cronometro(s))
   letrero(cuenta,'cartel '+(s<=15?'rojo':'amarillo'))
  }
  function premio(valor,abajo,paga){

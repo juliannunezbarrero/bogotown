@@ -304,6 +304,8 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   for(const q of gente){const d=disponible(q)?lejosDe(q.g.position):Infinity;if(d<dist){mejor=q;dist=d}}
   return mejor&&{titulo:tr(mejor.m.titulo),x:mejor.g.position.x,z:mejor.g.position.z,dist}
  }
+ // Todos los libres, del más cercano al más lejano, para el menú de pausa.
+ api.lista=()=>gente.filter(disponible).map(({m,nombre,g:{position:{x,z}}})=>({titulo:tr(m.titulo),nombre,pago:m.pago,x,z,dist:lejosDe({x,z})})).sort((a,b)=>a.dist-b.dist)
  Object.defineProperty(api,'libres',{get:()=>quedan()})
  api.cancelar=()=>{if(actual)cancelar()}
  api.fallar=motivo=>{if(actual)cancelar(motivo)}
