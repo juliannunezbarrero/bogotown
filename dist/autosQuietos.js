@@ -1,22 +1,45 @@
 // Carros quietos de los parqueaderos: un dibujo por modelo y sector, con la malla
 // lejana de autosReales.js. De cerca los releva un carro de verdad (parqueados.js),
 // por eso cada instancia queda vinculada a su cupo.
-import {autoReal,teñir,tintaInstancia,separarTinta} from './autosReales.js'
+import {autoReal,medioAuto,teñir,tintaInstancia,separarTinta} from './autosReales.js'
 import {offsetPuente} from './viaductos.js'
 import {vincular} from './cupos.js'
 // Sólo se empaquetan los tres acabados de la malla lejana. La malla de tráfico
 // permanece intacta.
 let plano
 const compactos=new WeakMap()
-function compacto(T,partes){
+// La malla empacada trae al final de su índice otro juego de unos 280 triángulos sobre los mismos vértices. Cada
+// dibujo escoge su tramo, sin otra malla ni otra llamada. MEDIO: metros desde los que el cambio
+// ya no se distingue con la lente normal (visto a 2560 de ancho); al apuntar con zoom se corre en proporción.
+const MEDIO=110,HOLGURA=1.06,LENTE=1.402
+function nivelar(malla,poses){
+ const {cerca,medio}=malla.geometry.userData.niveles,rango=malla.geometry.drawRange
+ const xz=new Float32Array(poses.flatMap(p=>[p[0],p[1]])),alto=poses[0][3]
+ let lejos=null
+ function escoger(camara){
+  const e=camara.matrixWorld.elements,x=e[12],y=e[13]-alto,z=e[14]
+  let d2=Infinity
+  for(let i=0;i<xz.length;i+=2)d2=Math.min(d2,(xz[i]-x)**2+(xz[i+1]-z)**2)
+  const limite=MEDIO*Math.max(1,camara.projectionMatrix.elements[5]/LENTE)
+  // La holgura evita que alterne al ir y venir sobre el límite.
+  lejos=d2+y*y>(limite*(lejos===null?1:lejos?1/HOLGURA:HOLGURA))**2
+  rango.start=lejos?cerca:0;rango.count=lejos?medio:cerca
+ }
+ malla.onBeforeRender=(_r,_e,camara)=>escoger(camara)
+ malla.onBeforeShadow=(_r,_o,camara)=>escoger(camara)
+}
+export function compacto(T,partes,medio){
  const {chapa,moldura,luna}=partes
  if(!chapa||!moldura||!luna||Object.keys(partes).length!==3)return null
  if(compactos.has(chapa))return compactos.get(chapa)
  const lista=[chapa,moldura,luna]
  if(!lista.every(g=>g.index&&g.attributes.color?.itemSize===3&&g.attributes.normal))return null
- const total=lista.reduce((n,g)=>n+g.attributes.position.count,0)
+ const propios=lista.reduce((n,g)=>n+g.attributes.position.count,0)
+ if(medio?.vertices!==propios)medio=null
+ const total=propios+(medio?medio.puntos.length/3:0)
  if(total>65535)return null
- const geo=new T.BufferGeometry(),indices=new Uint16Array(lista.reduce((n,g)=>n+g.index.count,0))
+ const geo=new T.BufferGeometry(),cerca=lista.reduce((n,g)=>n+g.index.count,0)
+ const indices=new Uint16Array(cerca+(medio?.indices.length??0))
  const acabado=new Uint8Array(total),tinte=new T.Color(0xb1c0c7)
  for(const a of ['position','normal','color'])geo.setAttribute(a,new T.BufferAttribute(new Float32Array(total*3),3))
  let base=0,k=0
@@ -35,7 +58,17 @@ function compacto(T,partes){
   for(const i of g.index.array)indices[k++]=base+i
   base=fin
  }
- geo.setIndex(new T.BufferAttribute(indices,1))
+ if(medio){
+  // El núcleo oscuro que sólo usa el nivel medio, para que no se vea el fondo entre las láminas.
+  for(let i=propios,j=0;i<total;i++,j+=3){
+   geo.attributes.position.setXYZ(i,medio.puntos[j]/1000,medio.puntos[j+1]/1000,medio.puntos[j+2]/1000)
+   geo.attributes.normal.setXYZ(i,0,1,0);geo.attributes.color.setXYZ(i,.012,.012,.012)
+  }
+  acabado.fill(2,propios)
+  indices.set(medio.indices,cerca)
+  geo.userData.niveles={cerca,medio:medio.indices.length}
+ }
+ geo.setIndex(new T.BufferAttribute(indices,1));geo.setDrawRange(0,cerca)
  geo.setAttribute('acabadoDorado',new T.BufferAttribute(acabado,1))
  compactos.set(chapa,geo)
  return geo
@@ -93,7 +126,7 @@ export function* instanciarAutos(b,T,mats,altura,autos,n,respaldo,nombre='El Dor
  const matriz=new T.Matrix4(),color=new T.Color()
  for(const {clave,cerca,poses} of grupos.values()){
   const partes=autoReal(clave,cerca).partes
-  const unido=!cerca&&compacto(T,partes)
+  const unido=!cerca&&compacto(T,partes,medioAuto(clave))
   if(unido)mats.autosDorado.compacto??=materialCompacto(T)
   for(const [parte,geometría] of Object.entries(unido?{compacto:unido}:partes)){
    const material=mats.autosDorado[parte]
@@ -114,6 +147,7 @@ export function* instanciarAutos(b,T,mats,altura,autos,n,respaldo,nombre='El Dor
     }
     if(parte==='chapa'||parte==='compacto')malla.setColorAt(i,teñir(color,c))
    }
+   if(geometría.userData.niveles)nivelar(malla,poses)
    b.g.add(malla)
   }
   yield
