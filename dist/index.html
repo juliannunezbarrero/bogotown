@@ -270,16 +270,31 @@ import './turnos.js'
 import {abrirGraficos,movil,volver} from './graficos.js'
 import {traducirPagina,tr} from './idioma.js'
 traducirPagina()
-const status=document.querySelector('#status'),sinGraficos=sigue=>{
+const status=document.querySelector('#status'),otra=' <a href="./">'+tr('Volver a intentar')+'</a>'
+const conAviso=(sigue,fin)=>{
  document.querySelector('#loading').hidden=false
- status.innerHTML=sigue?tr('Recuperando los gráficos…'):tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.')+' <a href="./">'+tr('Volver a intentar')+'</a>'
+ status.innerHTML=sigue||fin+otra
 }
-const conGL=await abrirGraficos(document.querySelector('#game'),{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'},sinGraficos)
+const sinGraficos=sigue=>conAviso(sigue&&tr('Recuperando los gráficos…'),movil?tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'):tr('El navegador cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'))
+const sinCarga=sigue=>conAviso(sigue&&tr('La carga se interrumpió. Intentando otra vez…'),navigator.onLine===false?tr('No hay conexión a internet.'):tr('No se pudo cargar la cuadra.'))
+// Safari anterior a 16.4 y otros de su época: los datos de la ciudad vienen comprimidos y no los pueden abrir.
+const viejo=typeof DecompressionStream==='undefined'
+const conGL=viejo?null:await abrirGraficos(document.querySelector('#game'),{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'},sinGraficos)
 // Medición anónima (uso.js): va aparte para que el juego no la espere ni dependa de ella.
 const uso=import('./uso.js').then(m=>{m.uso.arrancar();return m.uso}).catch(()=>{})
-if(!conGL){
+if(viejo){
+ status.textContent=tr('Este navegador es muy antiguo para el juego. Actualízalo y vuelve a abrir el enlace. En iPhone y iPad se actualiza con iOS.')
+ document.querySelector('#track').hidden=true
+}else if(!conGL){
  status.innerHTML=tr('Este navegador no tiene WebGL 2 activo. Para jugar abre el enlace en Safari o Chrome con aceleración gráfica.')+'<br><a href="portada-og.jpg">'+tr('Ver la escena en grande')+'</a>'
  document.querySelector('#track').hidden=true
-}else import('./juego.js').catch(e=>{console.error(e);uso.then(u=>u?.fallo(e));if(movil&&conGL.isContextLost())return volver(sinGraficos);status.innerHTML=tr('No se pudo cargar la cuadra.')+' <a href="./">'+tr('Volver a intentar')+'</a>'})
+}else import('./juego.js').catch(e=>{
+ console.error(e)
+ // Al salir de la página el navegador corta las descargas y eso también llega aquí. Si se fue, no alcanza a contarse como falla.
+ setTimeout(()=>uso.then(u=>u?.fallo(e)),800)
+ if(conGL.isContextLost())return volver(sinGraficos)
+ // El navegador recuerda el módulo que no bajó: pedirlo de nuevo no sirve, hay que recargar. Una sola vez.
+ volver(sinCarga,4000,1)
+})
 </script>
 </body></html>

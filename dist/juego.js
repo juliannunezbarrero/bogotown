@@ -14,6 +14,7 @@ import {circular} from "./rodantes.js"
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono} from './telefono.js'
+import {insistir} from './turnos.js'
 import {prepararProgramas,anticiparInicio,anticiparVariantes,puertaProgramas} from './prepararProgramas.js'
 import {interiorMapa,enMapa} from './cobertura.js'
 import {sectores} from './ciudad.js'
@@ -87,7 +88,7 @@ const bancoInicial=vista?fetch('vistas.json').then(r=>r.json()).catch(()=>({})):
 // Compartir la petición del personaje con el primer peatón de su tipo.
 const modeloInicial=!vista&&!paseo&&!probar?modeloPersona(realistas.length?personaDe(ropero.puesta):0).catch(()=>null):null
 const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
-const [data,roads,ids]=await Promise.all([fetch('barrio.json').then(r=>r.json()),fetch('vias.json').then(r=>r.json()),fetch("ciudad/nucleo.json").then(r=>r.json()),setup(),cargarRelieve()])
+const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
 $('#status').textContent=tr('Preparando la cuadra…')
 await new Promise(r=>requestAnimationFrame(r))
 data[0]=data[0].filter(([id])=>ids.includes(id))
@@ -1379,6 +1380,7 @@ function comprobarInicio(){
   if(valla)gl.deleteSync(valla)
   $('#track').style.setProperty('--avance',1)
   apurarAutos(false);ciudad.soloBajar=false
+  dispatchEvent(new Event('juego-listo'))
   cargaInicial.hidden=true;cargaInicial.classList.add('visto');cargaInicial.querySelector('.idiomas')?.remove()
   if(porteriaVisita)void hogar.visitar(visita)
   if(puerta)puerta.activa=true

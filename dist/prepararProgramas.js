@@ -184,7 +184,7 @@ export function prepararProgramas(T,scene,camera,renderer){
   }
  }
  function procesar(plazo){
-  if(!activo)return
+  if(!activo||renderer.getContext?.()?.isContextLost?.())return
   try{
    // Una consulta o subida no se puede interrumpir. Como máximo una
    // por fase, y no empezar la siguiente si se agotó el margen.
@@ -208,6 +208,8 @@ export function prepararProgramas(T,scene,camera,renderer){
   procesar(plazo)
   if(registrar.pendientes())programar()
  }
+ // Los programas del contexto perdido ya no existen: consultarlos apagaba la anticipación por el resto de la partida.
+ renderer.domElement?.addEventListener?.('webglcontextrestored',()=>enlace.clear())
  registrar.pendientes=()=>espejos.length+otros.length+imagenes.size+enlace.size
  // Antes del primer dibujo podemos compilar sin esperar un cuadro por
  // material. No girar en vacío si sólo falta la respuesta de la GPU.

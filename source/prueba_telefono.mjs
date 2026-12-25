@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import * as T from '../dist/three.module.min.js'
 const deFabrica=globalThis.fetch
 import {esTelefono,telefono} from '../dist/telefono.js'
-import {turnos,repartirDescargas} from '../dist/turnos.js'
+import {turnos,repartirDescargas,insistir} from '../dist/turnos.js'
 import {otraVez} from '../dist/graficos.js'
 import {empacar,soltarMalla} from '../dist/soltar.js'
 const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8'),W='Mozilla/5.0 '
@@ -27,19 +27,32 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
  assert.ok(leer('juego.js').includes('cercaInicial=telefono?265:530'),'el computador espera más ciudad antes de entrar')
  assert.ok(!leer('index.html').includes('data-auto'))
 }
-// centrar(): nadie se rinde mientras siga llegando algo; sin nada en 16 s, sí. Un tropiezo no tumba la carga.
+// centrar(): nadie se rinde mientras siga llegando o armándose algo; sin nada en 40 s, sí. Un tropiezo no tumba la carga, y el
+// tiempo con la pestaña oculta no cuenta: ahí no corre ningún cuadro, pero el reloj sigue.
 {
  const fuente=leer('ciudad.js')
- const crear=(telefono,llegada,reloj)=>Function('performance','telefono','llegada','requestAnimationFrame','pedidos',`
+ const crear=(telefono,llegada,reloj)=>Function('performance','telefono','llegada','requestAnimationFrame','pedidos','pasos',`
   const {min,max,hypot,floor,abs}=Math,mobile=false,R={cargar:300,medio:300,fino:200,armado:1}
   const sectorUrbano=()=>true,sectoresNorte=new Set(),T={Group:class{userData={}}},requestIdleCallback=undefined,globalThis={}
-  const scene={userData:{},add(){}},renderer={shadowMap:{}},liberar=()=>{},retirar=()=>{},construir=function*(){},registrar=()=>{}
-  ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores').replace(' function pedir(t){',' function pedir(t){pedidos(t,fallos,tropezar);return;')}
-  return sectores()`)({now:()=>reloj.t},telefono,llegada,r=>{reloj.t+=100;reloj.paso?.();setImmediate(r)},reloj.pedido??(()=>{}))
+  const scene={userData:{},add(){}},renderer={shadowMap:{}},liberar=()=>{},retirar=()=>{},construir=pasos??function*(){},registrar=()=>{}
+  ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores').replace(' function pedir(t){',' function pedir(t){pedidos(t,fallos,tropezar,id=>cache.set(id,[]));return;')}
+  return sectores()`)({now:()=>reloj.t},telefono,llegada,r=>{reloj.t+=100;reloj.paso?.();setImmediate(r)},reloj.pedido??(()=>{}),reloj.pasos)
  const dura=async(tel,llegando,pedido)=>{const reloj={t:0,pedido},ll={cuando:0};reloj.paso=()=>{if(reloj.t<llegando)ll.cuando=reloj.t};await assert.rejects(crear(tel,ll,reloj).centrar(40,-60));return reloj.t}
- for(const tel of [false,true]){const sigue=await dura(tel,50000),quieto=await dura(tel,0);assert.ok(sigue>=65000&&sigue<67000,'llegando '+sigue);assert.ok(quieto>=16000&&quieto<16300,'sin red '+quieto)}
+ for(const tel of [false,true]){const sigue=await dura(tel,50000),quieto=await dura(tel,0);assert.ok(sigue>=89000&&sigue<91000,'llegando '+sigue);assert.ok(quieto>=40000&&quieto<40400,'sin red '+quieto)}
  const falla=(t,fallos,tropezar)=>{if(t.d===0){fallos.set(t.id,Infinity);tropezar(t.id)}}
- for(const tel of [false,true])assert.ok(await dura(tel,0,falla)>=16000,'un tropiezo no tumba la carga')
+ for(const tel of [false,true])assert.ok(await dura(tel,0,falla)>=40000,'un tropiezo no tumba la carga')
+ // Tres fallas seguidas de la cuadra propia en menos de 20 s son un corte corto de la red; si siguen, no hay más que esperar.
+ {const insiste=(t,fallos,tropezar)=>{if(t.d===0)tropezar(t.id)};const d=await dura(false,0,insiste);assert.ok(d>20000&&d<21000,'cuadra propia '+d)}
+ // Oculta cinco minutos a los 5 s de carga: al volver sigue teniendo casi todo su tiempo.
+ {
+  const reloj={t:0},ll={cuando:0};let oculta=false;reloj.paso=()=>{if(!oculta&&reloj.t>=5000){oculta=true;reloj.t+=300000}}
+  await assert.rejects(crear(true,ll,reloj).centrar(40,-60));assert.ok(reloj.t>=338000&&reloj.t<341000,'oculta '+reloj.t)
+ }
+ // Un equipo lento que arma una cuadra durante tres minutos, sin que llegue nada, está avanzando.
+ {
+  const reloj={t:0,armados:0,pedido:(t,fallos,tropezar,llego)=>llego(t.id)};reloj.pasos=function*(){for(let k=0;k<1800;k++){reloj.t+=100;reloj.armados++;yield}}
+  await crear(false,{cuando:0},reloj).centrar(40,-60);assert.ok(reloj.armados>=1800&&reloj.t>=180000,'armó '+reloj.armados)
+ }
 }
 // Tantas a la vez como se diga, contando hasta el último byte; las urgentes primero.
 {
@@ -102,11 +115,32 @@ for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*Abo
  assert.ok(i>0&&j>i&&j<e.indexOf('prepararLote(o)',i),'activar() mira sinCopias antes de copiar')
  const c=leer('ciudad.js');assert.ok(c.indexOf('prepararEspejo(g,d?')<c.indexOf('g.userData.sinCopias=true')&&c.indexOf('g.userData.sinCopias=true')<c.indexOf('soltarMalla(T,o)}'))
 }
-// Dos recargas en tres minutos y ni una más; sin dónde anotar, ninguna.
+// Dos recargas y ni una más hasta poder jugar, aunque cada carga tarde más de un minuto en caerse; sin dónde anotar, ninguna.
+// En computador y cuando falla un módulo, una.
 {
  const m=new Map(),g={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}
- assert.deepEqual([otraVez(g,1e6),otraVez(g,1e6+5e3),otraVez(g,1e6+9e3),otraVez(g,1e6+2e5)],[true,true,false,true])
+ assert.deepEqual([otraVez(g,1e6),otraVez(g,1e6+1e5),otraVez(g,1e6+2e5),otraVez(g,1e6+3e5),otraVez(g,1e6+3e6)],[true,true,false,false,true])
+ m.clear();assert.deepEqual([otraVez(g,1e6,1),otraVez(g,1e6+1e5,1)],[true,false])
  assert.equal(otraVez({getItem(){throw 1},setItem(){throw 1}},1),false)
+}
+// Lo indispensable se vuelve a pedir si se corta la red, y sólo entonces.
+{
+ let n=0;const hasta=k=>async()=>{if(++n<k)throw TypeError('Failed to fetch');return n}
+ assert.equal(await insistir(hasta(1),[1,1]),1);n=0;assert.equal(await insistir(hasta(3),[1,1]),3);n=0
+ await assert.rejects(insistir(hasta(9),[1,1]),/Failed to fetch/);assert.equal(n,3)
+ // Un 404 no se repite: hay páginas de relieve que no existen.
+ const real=globalThis.fetch,{binario}=await import('../dist/relieve.js');let pedidos=0
+ try{globalThis.fetch=async()=>{pedidos++;return {ok:false,status:404}};await assert.rejects(binario('mdt/999_999'),/Falta/);assert.equal(pedidos,1)
+  globalThis.fetch=async()=>{if(pedidos++<2)throw TypeError('Load failed');return new Response(new Uint8Array(4))};assert.equal((await binario('mdt/0_0')).byteLength,4)
+ }finally{globalThis.fetch=real}
+ const j=leer('juego.js');assert.ok(/'barrio\.json','vias\.json','ciudad\/nucleo\.json'\]\.map\(f=>insistir\(/.test(j));assert.ok(leer('render.js').includes('insistir(()=>loader.loadAsync('))
+}
+// Con los gráficos perdidos no se dibuja: ese error detenía el juego aunque después volvieran.
+{
+ const r=leer('render.js'),trozo=r.slice(r.indexOf('export function draw('),r.indexOf('// Marcar a la gente')).replace('export ','')
+ let perdido=true,dibujos=0
+ const draw=Function('renderer','dibujarCuadro','let poseCuadro=0,enDibujo=false;'+trozo+'return draw')({getContext:()=>({isContextLost:()=>perdido})},()=>dibujos++)
+ draw();assert.equal(dibujos,0);perdido=false;draw();assert.equal(dibujos,1)
 }
 // Empacar no cambia lo que se ve: misma dirección y mismo color, y al subir se sueltan las copias.
 {
