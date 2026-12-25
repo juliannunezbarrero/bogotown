@@ -257,6 +257,18 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  api.choque=v=>{if(t&&fase==='llevar'&&v>4){golpes++;if(t!=='domicilio'&&golpes<4)say(tr('¡Uy, con cuidado!'))}}
  api.fallar=()=>{if(t)terminar(tr('Se acabó el turno'))}
  api.alternar=alternar
+ // Para los letreros del pórtico. Con `aviso` todavía no se trabaja: es la invitación a empezar.
+ api.cartel=()=>{
+  if(!t)return panel.hidden||!p.seat?null:{aviso:true,grande:tr(TIPOS[tipoDe(p.seat)].nombre),nota:tactil?tr('Toca para camellar'):tr('K para camellar')}
+  const cfg=TIPOS[t],llevar=fase==='llevar',meta=llevar?destino:origen,oficio=tr(cfg.nombre)+(racha?' · '+tr('racha {n}',{n:racha}):'')
+  const q={grande:'',nota:oficio,x:undefined,z:undefined,dist:0,segundos:llevar&&limite?limite-reloj:null,ganado:turno.ganado}
+  if(fuera>0){q.grande=tr('Vuelve al vehículo');q.nota=tr('{n} s',{n:Math.ceil(15-fuera)});return q}
+  if(fase==='pausa'){q.grande=tr('Buscando viaje');return q}
+  q.grande=llevar?destino.nombre||tr('Punto del mapa'):tr(cfg.recoger)
+  if(llevar)q.nota=tr(cfg.llevar)
+  q.x=meta.x;q.z=meta.z;q.dist=Math.hypot(meta.x-p.x,meta.z-p.z)
+  return q
+ }
  Object.defineProperty(api,'activo',{get:()=>!!t})
  api.mini=(map,scale)=>{
   api.sucio=!!t

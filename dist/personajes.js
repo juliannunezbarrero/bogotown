@@ -399,12 +399,12 @@ export function puntoMini(map,p,x,z,scale,color,clave=false){
  map.save();map.setTransform(1,0,0,1,0,0);map.translate(220,220)
  if(r<185){
   map.beginPath();map.arc(dx,dz,clave?16:13,0,Math.PI*2);map.fillStyle=color;map.fill()
-  map.lineWidth=5;map.strokeStyle=clave?'#fff':'#1c282b';map.stroke()
+  map.lineWidth=5;map.strokeStyle='#fffdf4';map.stroke()
  }else{
   map.rotate(Math.atan2(dz,dx));map.translate(190,0)
   if(clave)map.scale(1.5,1.5)
   map.beginPath();map.moveTo(14,0);map.lineTo(-9,-11);map.lineTo(-9,11);map.closePath()
-  map.fillStyle=color;map.fill();map.lineWidth=4;map.strokeStyle=clave?'#fff':'#1c282b';map.stroke()
+  map.fillStyle=color;map.fill();map.lineWidth=4;map.strokeStyle='#fffdf4';map.stroke()
  }
  map.restore()
 }

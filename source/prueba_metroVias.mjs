@@ -40,7 +40,7 @@ assert.ok(caracas>tramos*.97,'La Caracas sale con su nombre en '+caracas+' de '+
 const {nombreTroncal,pintarTroncal}=await import('../dist/viasTroncal.js')
 assert.equal(nombreTroncal(1155,7800,30),'Avenida Caracas');assert.equal(nombreTroncal(1300,7800,3),null);assert.equal(nombreTroncal(1155,7800,-3.1),null)
 const trazos=[],ctx={beginPath(){trazos.push(0)},lineTo(){trazos[trazos.length-1]++},stroke(){}}
-assert.ok(pintarTroncal(ctx,1140,7800,90).length>=2&&trazos.length>=4);assert.equal(pintarTroncal(ctx,-3000,0,90).length,0)
+assert.ok(pintarTroncal(ctx,1140,7800,90,{}).length>=2&&trazos.length>=4);assert.equal(pintarTroncal(ctx,-3000,0,90,{}).length,0)
 // La calzada nueva de la 43 Sur queda libre de pilas, frentes y edificios del metro.
 const calzada=vias=>vias.filter(v=>v[2]==='Avenida Calle 43 Sur'&&(v[0]===238||v[0]===300))
 let revisados=0

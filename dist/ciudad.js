@@ -1963,23 +1963,24 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    actualizar(x,z,false,10,null,destino)
   }
  }
- function pintar(ctx,x,z,l){
+ // Los colores los trae quien lo pide (TONOS, en hud.js).
+ function pintar(ctx,x,z,l,tonos){
   function linea(r){ctx.beginPath();for(let p of r)ctx.lineTo(...p)}
-  ctx.fillStyle='#192b33';ctx.fillRect(x-l,z-l,2*l,2*l)
+  ctx.fillStyle=tonos.fondo;ctx.fillRect(x-l,z-l,2*l,2*l)
   const vecinas=[...activos.values()].filter(q=>cuadro(x,z,q.i,q.j)<l*1.45)
   const vias=[]
   for(const {d} of vecinas){
-   for(const [k,r] of d[2])if(k<=5){linea(r);ctx.fillStyle=k===3?'#286480':'#285e50';ctx.fill()}
-   ctx.fillStyle='#354954';ctx.strokeStyle='#1d3038';ctx.lineWidth=.6
+   for(const [k,r] of d[2])if(k<=5){linea(r);ctx.fillStyle=k===3?tonos.agua:tonos.parque;ctx.fill()}
+   ctx.fillStyle=tonos.manzana;ctx.strokeStyle=tonos.borde;ctx.lineWidth=.6
    for(const [,,,r] of d[1]){linea(r);ctx.closePath();ctx.fill();ctx.stroke()}
   }
   ctx.lineCap=ctx.lineJoin='round'
   for(const {d} of vecinas)for(const [w,,nombre,r] of d[0]){
-   linea(r);ctx.lineWidth=w/50+1.2;ctx.strokeStyle='#101f27';ctx.stroke()
+   linea(r);ctx.lineWidth=w/50+1.2;ctx.strokeStyle=tonos.orilla;ctx.stroke()
    vias.push([nombre,r,w])
   }
   for(const [,r,w] of vias){
-   linea(r);ctx.lineWidth=w/50;ctx.strokeStyle=w>=450?'#abc5c7':'#8098a3';ctx.stroke()
+   linea(r);ctx.lineWidth=w/50;ctx.strokeStyle=w>=450?tonos.avenida:tonos.calle;ctx.stroke()
   }
   return vias
  }

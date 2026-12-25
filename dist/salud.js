@@ -36,6 +36,8 @@ export function salud({hud,say,p,alMorir}){
  function pintarPlata(){
   const n=arsenal.plata
   plata.textContent=pesos(n)
+  const largo=plata.textContent.length
+  plata.classList.toggle('mediana',largo>4&&largo<8);plata.classList.toggle('larga',largo>7)
   if(n!==antes){
    plata.classList.remove('sube','baja');void plata.offsetWidth
    plata.classList.add(n>antes?'sube':'baja');setTimeout(()=>plata.classList.remove('sube','baja'),600)

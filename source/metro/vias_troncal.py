@@ -85,12 +85,12 @@ export function nombreTroncal(x,z,d=Infinity){
  return nombre
 }
 // Plano del minimapa: el mismo trazo de ciudad.js, sobre las calles que ya pintó. Devuelve las vías para rotularlas.
-export function pintarTroncal(ctx,x,z,l){
+export function pintarTroncal(ctx,x,z,l,tonos){
  const vistas=viasTroncal.filter(([,,,p])=>p.some(([a,b],i)=>{
   const [c,d]=p[i-1]??p[i];return Math.min(a,c)<x+l&&Math.max(a,c)>x-l&&Math.min(b,d)<z+l&&Math.max(b,d)>z-l
  }))
  ctx.lineCap=ctx.lineJoin='round'
- for(const [grueso,tono] of [[1.2,'#101f27'],[0,'#abc5c7']])for(const [,,ancho,p] of vistas){
+ for(const [grueso,tono] of [[1.2,tonos.orilla],[0,tonos.avenida]])for(const [,,ancho,p] of vistas){
   ctx.beginPath();for(const q of p)ctx.lineTo(...q)
   ctx.lineWidth=ancho/100+grueso;ctx.strokeStyle=tono;ctx.stroke()
  }
