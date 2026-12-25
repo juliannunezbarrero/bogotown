@@ -376,7 +376,7 @@ function invadeSalida(prueba,p){
 const velocidades=[6.3,8.4,10.1,11.2]
 function colocar(q,p,{s,d,extra}){
  const r={...ruta(s,d,Math.imul(serie+1,0x9e3779b9),q.bus),corredor:q.bus}
- if(r.l-d<(q.bus?200:56))return false
+ if(r.l-d<(q.bus||q.emergencia?200:56))return false
  if(extra){
   if(q.bus)return false
   segundoCarril(r,s)
@@ -886,7 +886,8 @@ function simular(p,dt,vecinas){
  for(const [q,r] of circulando){
   if(q===p.seat||q.pool&&(q.desplazado||q.salud<=0)){circulando.delete(q);continue}
   const distancia2=(q.x-p.x)**2+(q.z-p.z)**2,rutaCorta=r.l-r.d<4
-  if(distancia2>distanciaDibujo2||distancia2>25**2&&(!fuera||distancia2>(enMarcha?88:133)**2||rutaCorta||r.parado>5)&&!enVista(q.x,q.z,p)){
+  // La que va con sirena sigue hasta que casi no se oye: si no, el sonido se corta de golpe.
+  if(distancia2>distanciaDibujo2||distancia2>25**2&&(!fuera||distancia2>(q.emergencia?235:enMarcha?88:133)**2||rutaCorta||r.parado>5)&&!enVista(q.x,q.z,p)){
    if(fuera||q.pool)ocultar(q)
    else{devolver(q);repintar=true}
    indexarAuto(q,posicionAuto.get(q))

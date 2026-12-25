@@ -788,7 +788,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
     pan.pan.setTargetAtTime(lateral(dx,dz,q.a),c.currentTime,.1)
     f.frequency.setTargetAtTime(Math.max(700,2400/(1+d/40)),c.currentTime,.1)
    },
-   parar(){vol.gain.setTargetAtTime(0,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}
+   parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
  return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}

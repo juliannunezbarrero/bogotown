@@ -877,7 +877,7 @@ function sirenasDelTrafico(){
   if(sound&&q.emergencia&&q!==p.seat&&q.obj.visible&&Math.hypot(q.x-p.x,q.z-p.z)<260){
    if(s)s.mover(q.x,q.z)
    else sirenasVecinas.set(q,ruidos.sirena(TONOS_SIRENA[ambulancias.indexOf(q)%2][0]))
-  }else if(s){s.parar();sirenasVecinas.delete(q)}
+  }else if(s){s.parar(.35);sirenasVecinas.delete(q)}
  }
 }
 function callarSirena(){sirena?.parar();sirena=null}
