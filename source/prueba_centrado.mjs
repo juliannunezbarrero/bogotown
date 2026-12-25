@@ -7,7 +7,7 @@ import {viasTransito94} from '../dist/sentidos94.js'
 
 const fuente=(await readFile(new URL('../dist/transito.js',import.meta.url),'utf8'))
  .replace(/^import .*$/gm,'').replace(/^export /gm,'')
-const deps={traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,permiteParqueoEnDosSentidos:()=>false}
+const deps={traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
 const {construir,ruta,desde,posicion,segundoCarril,extender,recortar,indiceTramo}=new Function(...Object.keys(deps),fuente+
  ';return {construir,ruta,desde:(x,z)=>nodos.get(claveNodo(x,z)).salidas[0],posicion,segundoCarril,extender,recortar,indiceTramo}')(...Object.values(deps))
 const cerca=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,a+' ≠ '+b)

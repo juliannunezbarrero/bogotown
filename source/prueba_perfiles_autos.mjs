@@ -5,11 +5,12 @@ import * as T from '../dist/three.module.min.js'
 
 // Probar la geometría final que usan los tres niveles de detalle.
 const {cars,traffic,perfilesCarro,mostrarAutos,ubicarAuto,scene,ampliar}=prueba(false)
-assert.equal(new Set(perfilesCarro.map(p=>p[6])).size,37)
+assert.equal(new Set(perfilesCarro.map(p=>p[6])).size,38)
 const activos=[...new Map([...traffic,...ampliar(130)].filter(q=>!q.taxi).map(q=>[q.perfilGeometria,q])).values()]
 // Esta escena no carga el catálogo. Los cinco buses se comprueban con
 // sus mallas reales en prueba_buses y no pueden aparecer como carros.
-const generados=perfilesCarro.filter(p=>p[5]!=='bus')
+// La ambulancia tampoco sale sin su malla (prueba_autos_reales).
+const generados=perfilesCarro.filter(p=>p[5]!=='bus'&&p[6]!=='ambulancia')
 assert.equal(generados.length,32)
 assert.deepEqual(new Set(activos.map(q=>perfilesCarro[q.perfilGeometria][6])),new Set(generados.map(p=>p[6])))
 for(const q of activos)if(q.pool){q.obj.visible=true;ubicarAuto(q,0,0,0)}

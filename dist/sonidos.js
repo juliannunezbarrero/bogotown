@@ -762,23 +762,33 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    o.connect(g).connect(mezcla);o.start(t+dt);o.stop(t+dt+.55)
   }
  }
- // Sirena de patrulla: dos tonos que suben y bajan; se ubica y se apaga con la distancia
- function sirena(){
+ // Sirena: un tono que sube y baja; se ubica y se apaga con la distancia. La ambulancia tiene los suyos para no
+ // confundirse con la patrulla. Centro y recorrido en Hz, ciclos por segundo y forma del vaivén.
+ const TONOS={patrulla:[886,326,.46,'sine'],larga:[886,326,.25,'sine'],doble:[670,110,.75,'square']}
+ function sirena(tono='patrulla'){
   const c=contexto();if(!c)return {mover(){},parar(){}}
   preparar(c)
+  const [centro,recorrido,ritmo,forma]=TONOS[tono]
+  // La de la ambulancia es de corneta: más áspera y más fuerte, para que se oiga por encima del motor.
+  const corneta=tono!=='patrulla',fuerza=corneta?.085:.05
+  let previa=null,cuando=0
   const o=c.createOscillator(),lfo=c.createOscillator(),prof=c.createGain(),vol=c.createGain(),pan=c.createStereoPanner(),f=c.createBiquadFilter()
-  o.type='triangle';o.frequency.value=886;lfo.type='sine';lfo.frequency.value=.46;prof.gain.value=326
+  o.type=corneta?'square':'triangle';o.frequency.value=centro;lfo.type=forma;lfo.frequency.value=ritmo;prof.gain.value=recorrido
   f.type='lowpass';f.frequency.value=2400;vol.gain.value=0
   lfo.connect(prof).connect(o.frequency);o.connect(f).connect(vol).connect(pan).connect(mezcla)
   o.start();lfo.start()
   return {
    mover(x,z){
     const q=oyente(),dx=x-q.x,dz=z-q.z,d=Math.hypot(dx,dz)
-    vol.gain.setTargetAtTime(.05/(1+d/20),c.currentTime,.1)
+    vol.gain.setTargetAtTime(fuerza/(1+d/20),c.currentTime,.1)
+    // Al acercarse sube el tono y al alejarse baja (Doppler), hasta casi un semitono.
+    const paso=c.currentTime-cuando
+    if(previa!==null&&paso>.05&&paso<.5)o.detune.setTargetAtTime(Math.max(-90,Math.min(90,(previa-d)/paso*5)),c.currentTime,.12)
+    if(previa===null||paso>.05){previa=d;cuando=c.currentTime}
     pan.pan.setTargetAtTime(lateral(dx,dz,q.a),c.currentTime,.1)
     f.frequency.setTargetAtTime(Math.max(700,2400/(1+d/40)),c.currentTime,.1)
    },
-   parar(){vol.gain.setTargetAtTime(0,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}
+   parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
  return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}

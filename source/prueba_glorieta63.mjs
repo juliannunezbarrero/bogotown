@@ -24,7 +24,7 @@ try{
  }
  const traffic=Array.from({length:26},()=>({x:1e5,z:1e5,a:0,exterior:true,obj:{visible:false,rotation:{}},contorno:{largo:2.24,centro:0}}))
  const deps={pasoDeRuta,offsetPuente,offset94,traffic,cars:[],numeroCarriles,viasTransito94,ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:0}),
-  enCarrilTM:()=>false,cabeAuto:()=>false,permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
+  enCarrilTM:()=>false,cabeAuto:()=>false,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
  const red=new Function(...Object.keys(deps),codigo+';return {transito,construir,nodos:()=>nodos,ruta,circulando}')(...Object.values(deps))
  red.construir(datos)
 
