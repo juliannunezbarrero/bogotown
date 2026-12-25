@@ -132,6 +132,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
  const gente=MISIONES.map(m=>personas.crear({...m.personaje,color:MORADO,m,
   activo:()=>libre(m),alHablar(){abrirCharla(this.m)}}))
  function disponible(q){return libre(q.m)}
+ const quedan=()=>MISIONES.reduce((n,m)=>n+!hechas.has(m.id),0),lejosDe=q=>Math.hypot(q.x-p.x,q.z-p.z)
 
  // ---- Marcadores ----
  function marcador(){
@@ -226,14 +227,15 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true;pintar()
  }
 
+ const segundos=s=>total>0?total:s.limite||s.duracion?reloj:null
  let ultimoPanel=''
  function pintar(dist){
   let html
   if(!actual){
-   html=`<b>${tr('Misiones')}</b><div class="obj"><span class="morado">● ${tr('{n} encargos en los puntos morados',{n:MISIONES.filter(m=>!hechas.has(m.id)).length})}</span></div>`
+   html=`<b>${tr('Misiones')}</b><div class="obj"><span class="morado">● ${tr('{n} encargos en los puntos morados',{n:quedan()})}</span></div>`
   }else{
    const s=actual.pasos[paso]
-   const seg=total>0?total:(s.limite||s.duracion)?reloj:null
+   const seg=segundos(s)
    const t=seg===null?null:Math.max(0,Math.ceil(seg))
    const tiempo=t===null?'':`<span class="tiempo${t<=15?' apurado':''}">⏱ ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</span>`
    const n=actual.pasos.length
@@ -286,6 +288,26 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   pintar(dist)
  }
 
+ // Para los letreros del pórtico: a dónde ir, cuánto falta y cuánto paga.
+ api.cartel=()=>{
+  if(!actual)return null
+  const s=actual.pasos[paso],q=s.tipo==='seguir'?seguido:destinos().reduce((a,b)=>a&&lejosDe(a)<=lejosDe(b)?a:b,null)
+  const notas=[tr(actual.titulo)]
+  if(s.aPie)notas.push(tr('a pie'))
+  if(s.tipo==='varios'&&pendientes.size>1)notas.push(tr('faltan {n}',{n:pendientes.size}))
+  return {grande:s.tipo==='carro'?tr('Consigue un carro'):s.tipo==='seguir'?tr('Sigue al carro'):tr(q.nombre),nota:notas.join(' · '),
+   x:q?.x,z:q?.z,dist:q&&lejosDe(q),segundos:segundos(s),pago:actual.pago}
+ }
+ // El encargo libre más cercano, y cuántos quedan.
+ api.cercana=()=>{
+  let mejor=null,dist=Infinity
+  for(const q of gente){const d=disponible(q)?lejosDe(q.g.position):Infinity;if(d<dist){mejor=q;dist=d}}
+  return mejor&&{titulo:tr(mejor.m.titulo),x:mejor.g.position.x,z:mejor.g.position.z,dist}
+ }
+ // Todos los libres, del más cercano al más lejano, para el menú de pausa.
+ api.lista=()=>gente.filter(disponible).map(({m,nombre,g:{position:{x,z}}})=>({titulo:tr(m.titulo),nombre,pago:m.pago,x,z,dist:lejosDe({x,z})})).sort((a,b)=>a.dist-b.dist)
+ Object.defineProperty(api,'libres',{get:()=>quedan()})
+ api.cancelar=()=>{if(actual)cancelar()}
  api.fallar=motivo=>{if(actual)cancelar(motivo)}
  Object.defineProperty(api,'activa',{get:()=>!!actual})
  // Lo llama juego.js en cada choque fuerte (v en m/s)

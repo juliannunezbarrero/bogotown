@@ -31,8 +31,9 @@ export function nombresMini(ctx,ejes,p,s,rumbo){
  if(!ejes.length)return []
  const etiquetas=[]
  ctx.save()
- ctx.font='700 24px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
- ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#15272ff5';ctx.fillStyle='#f6f9fa'
+ ctx.font='400 30px "Londrina Solid",system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+ // En negro con borde claro: las calles son blancas y el borde se pierde en ellas.
+ ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#fffdf4';ctx.fillStyle='#0d0d0f'
  const c=Math.cos(rumbo),d=Math.sin(rumbo)
  for(const e of ejes){
   const {a,b,ux,uz,l,angulo,texto}=e

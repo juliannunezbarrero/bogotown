@@ -1,0 +1,155 @@
+/* Piel del tablero: letra pintada de buseta, letreros de pórtico y calcomanías.
+   Va encima de los estilos de siempre. Los módulos meten los suyos al final de <head>, por eso todo lleva #hud delante.
+   --u es un píxel del diseño de 1440 × 900, ya reducido: el tablero sigue a la ventana, pero crece menos que ella para no
+   tapar la ciudad. --m es el del mapa, que baja menos para que se lea. hud.js repite la cuenta de --u en unidad(). */
+/* El signo × no está en la letra: se deja a la del sistema. */
+@font-face{font-family:"Londrina Solid";font-weight:400;font-display:swap;src:url(letra/londrina-400.woff2) format("woff2");unicode-range:U+0-D6,U+D8-17F,U+2000-206F,U+20AC}
+@font-face{font-family:"Londrina Solid";font-weight:900;font-display:swap;src:url(letra/londrina-900.woff2) format("woff2");unicode-range:U+0-D6,U+D8-17F,U+2000-206F,U+20AC}
+:root{--u:clamp(.54px,.32px + .34*min(100vw/1440,100dvh/900),1.15px);--m:clamp(.62px,.4px + .4*min(100vw/1440,100dvh/900),1.35px);--letra:"Londrina Solid","Arial Black",system-ui,sans-serif;
+ --amarillo:#ffe11a;--rosa:#ff5fa2;--verde:#4beb78;--naranja:#ff922b;--azul:#45ccff;--negro:#0d0d0f;--blanco:#fffdf4;
+ --cercha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cpath d='M0 48 20 14 40 48' fill='none' stroke='%2369757a' stroke-width='5'/%3E%3Cpath d='M0 14H40M0 48H40' stroke='%23a7b1b4' stroke-width='10'/%3E%3Cpath d='M0 18H40M0 52H40' stroke='%234b565b' stroke-width='3'/%3E%3C/svg%3E")}
+
+/* Táctil o angosto: cada cosa en su sitio de siempre, sólo cambian la letra y los colores. */
+#portico,#vigas{display:contents}
+#hud #place{position:absolute}
+#rumbo,#cuenta,#estrella,#aro,#borlas{display:none}
+#hud #road{font-family:var(--letra);font-weight:900;letter-spacing:.01em;text-transform:uppercase;-webkit-text-stroke:5px var(--negro);paint-order:stroke fill;text-shadow:none}
+#hud #plata{font-family:var(--letra);font-weight:900;color:var(--verde);-webkit-text-stroke:5px var(--negro);paint-order:stroke fill;text-shadow:none}
+#hud #plata.baja{color:var(--rosa)}
+#hud #speed{font-family:var(--letra);font-weight:900;color:var(--amarillo);letter-spacing:0;-webkit-text-stroke:6px var(--negro);paint-order:stroke fill;text-shadow:none}
+#hud #speed small{color:var(--blanco);letter-spacing:.02em}
+#hud #action{background:var(--amarillo);color:var(--negro);font-family:var(--letra);font-weight:900;text-transform:uppercase;letter-spacing:.02em;border:3px solid var(--negro)}
+#hud #action:hover{background:var(--blanco)}
+#hud #mini{border:4px solid var(--negro);box-shadow:0 0 0 2px var(--amarillo),0 4px 12px #0007;background:#2a2350}
+#hud #mini span{background:var(--negro);color:var(--amarillo);font-family:var(--letra);font-weight:400;letter-spacing:.03em}
+#hud .round,#hud #abrirSala,#hud #equipo,#hud #dedos #saltar{background:var(--negro);border:2px solid var(--blanco)}
+#hud #abrirSala{border-color:var(--azul);color:var(--azul);font-family:var(--letra);font-weight:400;letter-spacing:.03em;border-radius:10px}
+#hud :is(#mision,#trabajo){background:var(--negro);border:3px solid var(--amarillo);border-radius:10px}
+#hud #trabajo{border-color:var(--azul)}
+#hud :is(#mision,#trabajo) b{font-family:var(--letra);font-weight:400;letter-spacing:.02em;font-size:16px;color:var(--amarillo)}
+#hud #trabajo b{color:var(--azul)}
+#hud #vida span{font-family:var(--letra);font-weight:400;font-size:14px}#hud #vida span:first-child{color:var(--rosa)}
+#hud #vida .barra{border-color:var(--negro)}#hud #vida .barra i{background:var(--rosa)}
+#hud #toast{background:var(--negro);border:3px solid var(--amarillo);border-radius:10px;font-family:var(--letra);font-weight:400;letter-spacing:.02em}
+/* El destino que flota sobre la calle: el nodo no mide nada, sólo dice dónde. */
+#hud #meta{left:0;top:0;width:0;height:0;font-family:var(--letra);text-align:center;pointer-events:none;will-change:transform}
+#meta b{position:absolute;bottom:calc(112*var(--u));left:calc(-100*var(--u));width:calc(200*var(--u));font-size:max(20px,calc(44*var(--u)));line-height:1;font-weight:900;text-transform:uppercase;-webkit-text-stroke:calc(9*var(--u)) var(--negro);paint-order:stroke fill}
+#meta svg{position:absolute;bottom:0;left:calc(-45*var(--u));width:calc(90*var(--u));height:calc(108*var(--u));fill:var(--rosa);stroke:var(--negro);stroke-width:8;overflow:visible}
+
+@media (min-width:731px) and (pointer:fine),(min-width:731px) and (pointer:none){
+ #hud :is(#mision,#trabajo,#vida){display:none}
+ #hud button:focus-visible{box-shadow:0 0 0 calc(4*var(--u)) var(--negro),0 0 0 calc(9*var(--u)) var(--azul)}
+
+ /* Pórtico: la cercha se repite cada 40 px y mide lo que midan los letreros. */
+ #hud #portico{display:flex;inset:0;justify-content:center;align-items:flex-start;pointer-events:none}
+ #vigas{display:flex;gap:calc(16*var(--u));padding:calc(60*var(--u)) calc(32*var(--u)) 0;background:var(--cercha) 0 calc(-14*var(--u))/calc(40*var(--u)) calc(64*var(--u)) repeat-x}
+ #hud .cartel{position:relative;display:flex;align-items:center;gap:calc(20*var(--u));height:calc(124*var(--u));padding:0 calc(28*var(--u));border-radius:calc(9*var(--u));outline:calc(4*var(--u)) solid currentColor;outline-offset:calc(-10*var(--u));box-shadow:0 calc(14*var(--u)) calc(28*var(--u)) #00000073;
+  font-family:var(--letra);font-weight:400;font-size:calc(30*var(--u));line-height:1.1;white-space:nowrap;text-align:left;text-shadow:none;letter-spacing:0}
+ #hud .cartel:before,#hud .cartel:after{content:'';position:absolute;top:calc(-26*var(--u));left:calc(30*var(--u));width:calc(9*var(--u));height:calc(26*var(--u));background:#7e8a8e}
+ #hud .cartel:after{left:auto;right:calc(30*var(--u))}
+ #hud .verde{background:#0b6b41;color:var(--blanco)}#hud .amarillo{background:var(--amarillo);color:var(--negro)}
+ #hud .azul{background:#1560c4;color:var(--blanco)}#hud .rojo{background:#e5262b;color:var(--blanco)}
+ #hud button.cartel{pointer-events:auto}#hud button.cartel:hover{filter:brightness(1.1)}
+ #hud :is(#rumbo,#cuenta) b,#hud .cartel #road{display:block;font:900 calc(58*var(--u))/1 var(--letra);text-transform:uppercase;letter-spacing:0;-webkit-text-stroke:0;max-width:calc(440*var(--u));overflow:hidden;text-overflow:ellipsis}
+ #hud :is(#rumbo b,.cartel #road).largo{font-size:calc(38*var(--u))}
+ #hud :is(#rumbo,#cuenta) small{display:block;font-size:calc(29*var(--u));max-width:calc(440*var(--u));overflow:hidden;text-overflow:ellipsis}
+ #rumbo svg{display:none;flex:none;width:calc(52*var(--u));height:calc(60*var(--u));fill:currentColor;stroke:none;will-change:transform}
+ #rumbo.flechado svg{display:block}
+ #hud #cuenta{flex-direction:column;justify-content:center;gap:0;min-width:calc(190*var(--u));text-align:center}
+ #hud #cuenta b{font-size:calc(68*var(--u));line-height:.95;font-variant-numeric:tabular-nums}
+ #hud #place{position:relative;left:auto;top:auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+ #hud #place .micro{order:1;font:400 calc(29*var(--u))/1.1 var(--letra);letter-spacing:0;text-transform:none;gap:0;white-space:pre}
+ #place .micro:before{display:none}
+ #hud #cota{position:absolute;top:calc(100% + 8*var(--u));left:calc(8*var(--u));font-family:system-ui,sans-serif}
+ #hud #viajeTM{position:absolute;top:calc(100% + 12*var(--u));left:0;margin:0;white-space:normal;text-align:left;color:#fff;font:14px/1.3 system-ui,sans-serif}
+
+ /* Con un encargo el lugar deja el pórtico y pasa a una placa junto al mapa. En la avioneta, igual. */
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #place{position:absolute;left:calc(var(--mx) + 294*var(--m));bottom:calc(var(--bot) + 20*var(--m));height:auto;max-width:none;padding:calc(3*var(--u)) calc(18*var(--u)) calc(5*var(--u));
+  background:var(--amarillo);color:var(--negro);border:calc(6*var(--u)) solid var(--negro);border-radius:calc(8*var(--u));outline:0;box-shadow:none;transform:rotate(-3deg)}
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #place:before,:is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #place:after{display:none}
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #place .micro{display:none}
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #road{font-size:calc(44*var(--u));max-width:calc(300*var(--u))}
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud #road.largo{font-size:calc(28*var(--u))}
+ :is(body.encargo,body:has(#panelVuelo:not([hidden]))) #hud :is(#viajeTM,#cota){top:auto;bottom:calc(100% + 14*var(--u))}
+ body:has(#panelVuelo:not([hidden])) #vigas{background:none}
+ #hud:has(#lectura:not([hidden])) #portico{display:none}
+
+ /* Plata y estrella */
+ #hud #plata{right:calc(44*var(--u));top:calc(28*var(--u));font:900 calc(84*var(--u))/1 var(--letra);letter-spacing:0;-webkit-text-stroke-width:calc(14*var(--u));transform:rotate(3deg)}
+ #hud #plata.mediana{font-size:calc(68*var(--u));top:calc(34*var(--u))}#hud #plata.larga{font-size:calc(54*var(--u));top:calc(42*var(--u))}
+ #hud #plata.sube{transform:rotate(3deg) scale(1.14)}
+ #hud #estrella{display:flex;flex-direction:column;align-items:center;justify-content:center;right:calc(38*var(--u));top:calc(126*var(--u));width:calc(184*var(--u));height:calc(184*var(--u));padding:0;background:none;color:var(--negro);font-family:var(--letra);transform:rotate(-8deg);border-radius:50%}
+ #estrella svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;fill:var(--amarillo);stroke:var(--negro);stroke-width:6;filter:drop-shadow(0 calc(8*var(--u)) calc(10*var(--u)) #0006)}
+ #estrella b{font-size:calc(70*var(--u));line-height:.9;font-weight:900}
+ #estrella small{font-size:calc(29*var(--u));line-height:1;font-weight:900;text-transform:uppercase;color:#c4135f}
+ #hud #estrella.paga{flex-direction:column-reverse}#estrella.paga b{font-size:calc(43*var(--u));line-height:1}#estrella.paga b.largo{font-size:calc(35*var(--u))}
+ #hud #estrellas{right:calc(44*var(--u));top:calc(324*var(--u));font-size:calc(42*var(--u));line-height:1;letter-spacing:calc(2*var(--u));text-shadow:none;-webkit-text-stroke:calc(7*var(--u)) var(--negro);paint-order:stroke fill}
+ #hud #estrellas i{color:#4a4a54}#hud #estrellas i.on{color:var(--amarillo)}
+
+ /* Botones de arriba y sala en línea */
+ #hud #tools{right:auto;left:var(--mx);top:var(--top);gap:8px}
+ #hud .round{width:42px;height:42px;background:var(--negro);border:3px solid var(--blanco);color:var(--blanco);box-shadow:0 4px 10px #0005}
+ #hud .round:hover{background:var(--amarillo);color:var(--negro);border-color:var(--negro)}
+ #hud #abrirSala{top:calc(var(--top) + 54px);background:var(--negro);color:var(--azul);border:3px solid var(--azul);border-radius:9px;padding:5px 12px 6px;font:400 16px/1.1 var(--letra);letter-spacing:.03em}
+ #hud #abrirSala:hover{background:var(--azul);color:var(--negro)}
+ #hud #enLinea{top:calc(var(--top) + 98px);max-height:calc(100dvh - var(--top) - 116px - 312*var(--m));background:#0d0d0ff0;border:3px solid var(--azul);border-radius:10px}
+ #hud #marcador,#hud #toast{top:calc(204*var(--u))}
+ #hud #lectura:not(.prueba){top:var(--top)}
+ #hud #toast{padding:calc(10*var(--u)) calc(24*var(--u)) calc(12*var(--u));border-width:calc(4*var(--u));font-size:max(17px,calc(27*var(--u)));line-height:1.15;max-width:min(62vw,calc(860*var(--u)))}
+ #hud:has(#marcador:not([hidden])) #toast{top:calc(262*var(--u))}
+ #hud #chat{bottom:calc(var(--bot) + 306*var(--m))}
+
+ /* Mapa y aro */
+ #aro{display:block;left:calc(var(--mx) - 8*var(--m));bottom:calc(var(--bot) - 8*var(--m));width:calc(300*var(--m));height:calc(300*var(--m));stroke:none;pointer-events:none;filter:drop-shadow(0 calc(8*var(--m)) calc(12*var(--m)) #00000073)}
+ #aro .goma{stroke:var(--negro);stroke-width:44}#aro .filo{stroke:var(--amarillo);stroke-width:5}
+ #aro :is(#arcoVida,#arcoAuto,.riel){stroke-width:20}#aro .riel{stroke:#3a3a42}
+ #arcoVida{stroke:var(--rosa);transition:stroke-dasharray .25s}#arcoAuto{stroke:var(--naranja);transition:stroke-dasharray .25s}#arcoChaleco{stroke:var(--azul);stroke-width:7}
+ #aro g circle{fill:var(--negro)}#aro .corazon path{fill:var(--rosa)}#aro .delCarro g path{fill:var(--naranja)}
+ body:not(.driving) .delCarro{display:none}
+ #aro.baja .corazon{animation:latido .7s ease-in-out infinite alternate}#aro.baja #arcoVida{stroke:#ff3b3b}
+ #hud #mini{left:calc(var(--mx) + 39.2*var(--m));bottom:calc(var(--bot) + 39.2*var(--m));width:calc(205.6*var(--m));border:0;box-shadow:none}
+ #hud #mini:hover{box-shadow:0 0 0 calc(5*var(--m)) var(--blanco)}
+ /* El atajo va sobre la goma del aro, no encima del mapa. */
+ #hud #mini{overflow:visible}#mini canvas{border-radius:50%}
+ #hud #mini span,#hud #mini span.arriba{top:auto;bottom:calc(-36*var(--m));padding:0;background:none;font-size:max(12px,calc(20*var(--m)));line-height:1.3}
+
+ /* Velocidad y borlas */
+ #hud #speed{right:calc(44*var(--u));bottom:calc(34*var(--u));font-size:calc(62*var(--u));line-height:1;text-align:right;white-space:nowrap;-webkit-text-stroke-width:calc(12*var(--u))}
+ #hud #km{display:inline-block;font-size:calc(184*var(--u));line-height:.86;-webkit-text-stroke-width:calc(22*var(--u));transform:rotate(-4deg);transform-origin:100% 100%}
+ #hud #speed small{display:inline-block;font-size:calc(50*var(--u));margin-left:calc(14*var(--u));transform:rotate(-4deg)}
+ #hud #speed #estadoAuto{display:none}
+ #hud #speed.varado #estadoAuto{display:block;margin:0 0 calc(8*var(--u));font-size:calc(46*var(--u));color:var(--naranja);transform:none;text-transform:uppercase}
+ #borlas{display:block;width:calc(357*var(--u));height:calc(56*var(--u));margin:calc(10*var(--u)) 0 0 auto;stroke-linecap:round}
+ #borlas .cuerda{stroke:var(--negro);stroke-width:12;stroke-linecap:butt}#borlas .clara{stroke:var(--blanco);stroke-width:5}
+ #borlas .hilo{stroke:var(--negro);stroke-width:26;stroke-linecap:butt;stroke-dasharray:8 26}
+ #borlas .sombra{stroke:var(--negro);stroke-width:33;stroke-dasharray:0 34}#borlas .apagada,#borlas g path{stroke-width:23;stroke-dasharray:0 34}#borlas .apagada{stroke:#4a4a54}
+
+ /* Armas: calcomanías, la que está en la mano más grande */
+ #hud #equipo{right:calc(44*var(--u));bottom:calc(40*var(--u));flex-direction:row-reverse;align-items:flex-end;gap:calc(16*var(--u));padding:0;background:none;border:0;box-shadow:none}
+ #hud #equipo button{width:calc(84*var(--u));height:calc(84*var(--u));min-width:0;padding:0;border-radius:50%;background:var(--negro);border:calc(6*var(--u)) solid var(--blanco);color:var(--blanco);box-shadow:0 calc(8*var(--u)) calc(16*var(--u)) #0006}
+ #hud #equipo button[aria-pressed=true]{width:calc(136*var(--u));height:calc(136*var(--u));background:var(--amarillo);border-color:var(--negro);color:var(--negro)}
+ #hud #equipo svg{width:58%;height:58%;stroke-width:1.9}
+ #hud #equipo b{position:absolute;right:calc(-9*var(--u));top:calc(-14*var(--u));display:grid;place-items:center;min-width:calc(34*var(--u));height:calc(34*var(--u));border-radius:calc(17*var(--u));background:var(--rosa);color:var(--negro);font:900 calc(25*var(--u))/1 var(--letra)}
+ #hud #nombreArma{right:calc(4*var(--u));bottom:calc(100% + 22*var(--u));font:400 calc(30*var(--u))/1 var(--letra);white-space:nowrap;text-shadow:none;-webkit-text-stroke:calc(7*var(--u)) var(--negro);paint-order:stroke fill}
+
+ /* Avisos de acción: abajo al centro o junto al carro */
+ #hud #dock{bottom:calc(var(--bot) + 62*var(--u))}
+ #hud #action{position:relative;gap:calc(14*var(--u));padding:0;background:none;border:0;box-shadow:none;color:var(--blanco);font-size:calc(50*var(--u));line-height:1;letter-spacing:0;transform:rotate(-3deg);border-radius:calc(39*var(--u))}
+ #hud #action span{-webkit-text-stroke:calc(11*var(--u)) var(--negro);paint-order:stroke fill;padding-right:calc(8*var(--u))}
+ #hud #action kbd{display:grid;place-items:center;width:calc(78*var(--u));height:calc(78*var(--u));min-width:0;padding:0;border:calc(7*var(--u)) solid var(--negro);border-radius:50%;background:var(--amarillo);color:var(--negro);font:900 calc(52*var(--u))/1 var(--letra);letter-spacing:0}
+ #hud #action:hover span{color:var(--amarillo)}
+ #hud #dock.anclado{left:0;top:0;bottom:auto;transform:none;will-change:transform}
+ #hud #dock.anclado #action{position:absolute;left:calc(74*var(--u));top:calc(-104*var(--u));width:max-content}
+ #dock.anclado:before{content:'';position:absolute;left:calc(-24*var(--u));top:calc(-66*var(--u));width:calc(120*var(--u));height:calc(96*var(--u));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M100 10Q36 14 22 80M22 80 10 56M22 80 46 64' stroke='%230d0d0f' stroke-width='18'/%3E%3Cpath d='M100 10Q36 14 22 80M22 80 10 56M22 80 46 64' stroke='%23ffe11a' stroke-width='9'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%}
+
+ /* Los controles se leen al empezar y luego dejan ver la calle; siguen completos en la pausa. */
+ #hud #hint{left:50%;bottom:var(--bot);transform:translateX(-50%);padding:0;background:none;border-radius:0;gap:7px;font:400 max(14px,calc(17*var(--u)))/1 var(--letra);letter-spacing:.03em;white-space:nowrap;-webkit-text-stroke:4px var(--negro);paint-order:stroke fill}
+ #hint>*{animation:guardar .6s 14s forwards}
+ #hud #hint kbd{-webkit-text-stroke:0;background:var(--negro);border:2px solid var(--blanco);border-radius:6px;padding:3px 6px;font:400 max(13px,calc(15*var(--u)))/1 var(--letra)}#hud #hint .ancho{display:none}
+ /* Los de la avioneta son más largos: suben para no tocar la velocidad. */
+ body:has(#panelVuelo:not([hidden])) #hud #hint{bottom:calc(var(--bot) + 150*var(--u))}
+ @media(max-width:1150px){body.driving #hud #hint{display:none}}
+ @keyframes guardar{to{opacity:0;visibility:hidden}}
+ @keyframes latido{to{opacity:.35}}
+}
+@media(prefers-reduced-motion:reduce){#aro.baja .corazon{animation:none!important}}
