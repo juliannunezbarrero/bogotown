@@ -769,15 +769,22 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   const c=contexto();if(!c)return {mover(){},parar(){}}
   preparar(c)
   const [centro,recorrido,ritmo,forma]=TONOS[tono]
+  // La de la ambulancia es de corneta: más áspera y más fuerte, para que se oiga por encima del motor.
+  const corneta=tono!=='patrulla',fuerza=corneta?.085:.05
+  let previa=null,cuando=0
   const o=c.createOscillator(),lfo=c.createOscillator(),prof=c.createGain(),vol=c.createGain(),pan=c.createStereoPanner(),f=c.createBiquadFilter()
-  o.type='triangle';o.frequency.value=centro;lfo.type=forma;lfo.frequency.value=ritmo;prof.gain.value=recorrido
+  o.type=corneta?'square':'triangle';o.frequency.value=centro;lfo.type=forma;lfo.frequency.value=ritmo;prof.gain.value=recorrido
   f.type='lowpass';f.frequency.value=2400;vol.gain.value=0
   lfo.connect(prof).connect(o.frequency);o.connect(f).connect(vol).connect(pan).connect(mezcla)
   o.start();lfo.start()
   return {
    mover(x,z){
     const q=oyente(),dx=x-q.x,dz=z-q.z,d=Math.hypot(dx,dz)
-    vol.gain.setTargetAtTime(.05/(1+d/20),c.currentTime,.1)
+    vol.gain.setTargetAtTime(fuerza/(1+d/20),c.currentTime,.1)
+    // Al acercarse sube el tono y al alejarse baja (Doppler), hasta casi un semitono.
+    const paso=c.currentTime-cuando
+    if(previa!==null&&paso>.05&&paso<.5)o.detune.setTargetAtTime(Math.max(-90,Math.min(90,(previa-d)/paso*5)),c.currentTime,.12)
+    if(previa===null||paso>.05){previa=d;cuando=c.currentTime}
     pan.pan.setTargetAtTime(lateral(dx,dz,q.a),c.currentTime,.1)
     f.frequency.setTargetAtTime(Math.max(700,2400/(1+d/40)),c.currentTime,.1)
    },
