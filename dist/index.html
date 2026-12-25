@@ -266,20 +266,40 @@ h2{font-size:31px;margin:0;letter-spacing:-.04em}p{margin:13px 0;line-height:1.4
 <div id="cargando"><div id="avance"><div id="status" role="status">Cargando Bogotown…</div><div id="track"><div id="bus"><svg viewBox="0 0 168 34" aria-hidden="true"><path fill="#7d0f17" d="M78 7h14v19H78z"/><path fill="#5c0b12" d="M80 7h2v19h-2zM84 7h2v19h-2zM88 7h2v19h-2z"/><path fill="#e2202c" d="M5 4h74v23H2V8q0-4 3-4zM91 4h66q6 0 8 7l1 7v9H91z"/><path fill="#ffd23c" d="M2 21h77v2H2zM91 21h75v2H91z"/><path fill="#17303f" d="M7 8h15v8H7zM25 8h15v8H25zM54 8h20v8H54zM95 8h15v8H95zM127 8h15v8h-15zM154 8h4q3 0 4 5l.6 4H154z"/><path fill="#cfe4ea" d="M43 7h8v19h-8zM113 7h11v19h-11zM145 7h7v19h-7z"/><path fill="#17303f" d="M44 8h2.5v16H44zM47.500 8H50v16h-2.5zM114 8h4v16h-4zM119 8h4v16h-4zM146 8h5v16h-5z"/><g fill="#10191f"><circle cx="17" cy="27" r="6"/><circle cx="64" cy="27" r="6"/><circle cx="102" cy="27" r="6"/><circle cx="137" cy="27" r="6"/></g><g fill="#b9c6cb"><circle cx="17" cy="27" r="2.5"/><circle cx="64" cy="27" r="2.5"/><circle cx="102" cy="27" r="2.5"/><circle cx="137" cy="27" r="2.5"/></g><path fill="#fff3b0" d="M163 19h3v3h-3z"/></svg></div></div></div><div class="idiomas" role="group" aria-label="Idioma"><button data-idioma="es" lang="es" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fcd116" d="M0 0h30v10H0z"/><path fill="#003893" d="M0 10h30v5H0z"/><path fill="#ce1126" d="M0 15h30v5H0z"/></svg>Español</button><button data-idioma="en" lang="en" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h12.5v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0 2.6" d="M1.8 2h10M3.1 4.2h8M1.8 6.4h10M3.1 8.6h8"/></svg>English</button></div>
 <p id="fuentes">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Catastro de Bogotá · Jardín Botánico · <a href="autos/creditos.html" target="_blank" rel="noopener">Modelos 3D</a></p></div></div>
 <script type="module">
-import './turnos.js'
+import {insistir} from './turnos.js'
 import {abrirGraficos,movil,volver} from './graficos.js'
 import {traducirPagina,tr} from './idioma.js'
 traducirPagina()
-const status=document.querySelector('#status'),sinGraficos=sigue=>{
+const status=document.querySelector('#status'),otra=' <a href="./">'+tr('Volver a intentar')+'</a>'
+const conAviso=(sigue,fin)=>{
  document.querySelector('#loading').hidden=false
- status.innerHTML=sigue?tr('Recuperando los gráficos…'):tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.')+' <a href="./">'+tr('Volver a intentar')+'</a>'
+ status.innerHTML=sigue||fin+otra
 }
-const conGL=await abrirGraficos(document.querySelector('#game'),{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'},sinGraficos)
+const sinGraficos=sigue=>conAviso(sigue&&tr('Recuperando los gráficos…'),movil?tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'):tr('El navegador cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'))
+const sinCarga=sigue=>conAviso(sigue&&tr('La carga se interrumpió. Intentando otra vez…'),navigator.onLine===false?tr('No hay conexión a internet.'):tr('No se pudo cargar la cuadra.'))
+// Safari anterior a 16.4 y otros de su época: los datos de la ciudad vienen comprimidos y no los pueden abrir.
+const viejo=typeof DecompressionStream==='undefined'
+const conGL=viejo?null:await abrirGraficos(document.querySelector('#game'),{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'},sinGraficos)
 // Medición anónima (uso.js): va aparte para que el juego no la espere ni dependa de ella.
 const uso=import('./uso.js').then(m=>{m.uso.arrancar();return m.uso}).catch(()=>{})
-if(!conGL){
+if(viejo){
+ status.textContent=tr('Este navegador es muy antiguo para el juego. Actualízalo y vuelve a abrir el enlace. En iPhone y iPad se actualiza con iOS.')
+ document.querySelector('#track').hidden=true
+}else if(!conGL){
  status.innerHTML=tr('Este navegador no tiene WebGL 2 activo. Para jugar abre el enlace en Safari o Chrome con aceleración gráfica.')+'<br><a href="portada-og.jpg">'+tr('Ver la escena en grande')+'</a>'
  document.querySelector('#track').hidden=true
-}else import('./juego.js').catch(e=>{console.error(e);uso.then(u=>u?.fallo(e));if(movil&&conGL.isContextLost())return volver(sinGraficos);status.innerHTML=tr('No se pudo cargar la cuadra.')+' <a href="./">'+tr('Volver a intentar')+'</a>'})
+}else insistir(()=>import('./juego.js').catch(e=>{
+ // Sólo se insiste si no bajó un módulo («Failed to fetch dynamically imported module», «Importing a module script failed»):
+ // si el juego alcanzó a empezar, pedirlo de nuevo devuelve el mismo error.
+ if(/import/i.test(e?.message))throw e
+ return {error:e}
+}),[2000,5000]).then(r=>{if(r.error)throw r.error}).catch(e=>{
+ console.error(e)
+ // Al salir de la página el navegador corta las descargas y eso también llega aquí. Si se fue, no alcanza a contarse como falla.
+ setTimeout(()=>uso.then(u=>u?.fallo(e)),800)
+ if(conGL.isContextLost())return volver(sinGraficos)
+ // Recargar aprovecha lo que ya bajó, y si se cruzó con una publicación trae la versión completa. Una sola vez.
+ volver(sinCarga,4000,1)
+})
 </script>
 </body></html>
