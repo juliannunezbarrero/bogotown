@@ -28,8 +28,8 @@ assert.equal(enfrentados(islote.map(r=>[...r].reverse()))(20,0,-1,0,20,2.8),null
 // La ciudad de verdad: Calle 9 con Séptima, Méderi, Carrera 66, Calle 91 y Carrera 9.
 const celdas=['7_36','-1_27','-16_35','6_1','3_3','-4_-3'],auditor=fileURLToPath(new URL('auditar_andenes.mjs',import.meta.url))
 const tmp=mkdtempSync(join(tmpdir(),'remates-'))
-function auditar(ciudad){
- const p=spawnSync(process.execPath,[auditor,...celdas,...ciudad?['--ciudad',ciudad]:[]],{encoding:'utf8',maxBuffer:1e8})
+function auditar(ciudad,nivel=2){
+ const p=spawnSync(process.execPath,[auditor,...celdas,'--nivel',nivel,...ciudad?['--ciudad',ciudad]:[]],{encoding:'utf8',maxBuffer:1e8})
  assert.equal(p.status,0,p.stderr)
  return JSON.parse(p.stdout.trim().split('\n').at(-1))
 }
@@ -41,6 +41,13 @@ try{
  const fuente=readFileSync(new URL('../dist/ciudad.js',import.meta.url),'utf8')
  const danar=(a,b)=>{assert.equal(fuente.split(a).length,2,a);const f=join(tmp,'ciudad.js');writeFileSync(f,fuente.replace(a,b));return auditar(f)}
  assert.ok(danar('if(A||B)return rampa(','if(false)return rampa(').remate>0)
- assert.ok(danar('const islote=min(hs,he,hm)<2.8','const islote=false').encima>300)
+ assert.ok(danar('islote=min(hs,he,hm)<2.8','islote=false').encima>300)
+ // De lejos y a media distancia tampoco tapa la calzada, y no pesa más que el andén corrido de antes.
+ const antes=join(tmp,'antes.js');writeFileSync(antes,fuente.replace('if(A||B)return rampa(','if(false)return rampa(').replace('islote=min(hs,he,hm)<2.8','islote=false'))
+ for(const nivel of [0,1]){
+  const a=auditar(antes,nivel),b=auditar(null,nivel)
+  assert.ok(a.encima>300&&a.remate>0&&b.encima<60&&!b.remate&&!b.rotas,'Nivel '+nivel)
+  assert.ok(b.triangulos<=a.triangulos&&b.vertices<=a.vertices,'Nivel '+nivel+' pesa más: '+a.triangulos+' -> '+b.triangulos)
+ }
  console.log('Remates y separadores angostos:',bien)
 }finally{rmSync(tmp,{recursive:true,force:true})}
