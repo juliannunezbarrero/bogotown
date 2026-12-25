@@ -5,6 +5,7 @@ import {lejana} from './relieve.js'
 import {$,lighting,horaLocal,mobile} from './render.js'
 import {descomprimir} from './chico.js'
 import {tr} from './idioma.js'
+import {doble,glifo,segun} from './mando.js'
 const partida=['Balcony 93','Carrera 16',5.45,-140.25,-1.45,.13]
 const chico=[
  ['Esquina de la 93','Carrera 16',.45,4.97,-.12,.21],
@@ -277,7 +278,8 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  const tabs=crear('div',null,'escalas')
  const ciudad=crear('button',tr('Mapa')),detalle=crear('button',tr('Foto de Chicó'))
  tabs.setAttribute('role','group');tabs.setAttribute('aria-label',tr('Escala del mapa'))
- tabs.append(ciudad,detalle);panel.prepend(tabs)
+ const hombro=b=>{const k=crear('kbd',null,'solo-mando');k.dataset.b=b;return k}
+ tabs.append(hombro('LB'),ciudad,detalle,hombro('RB'));panel.prepend(tabs)
  const busqueda=crear('input')
  busqueda.type='search';busqueda.id='buscarVia';busqueda.placeholder=tr('Buscar lugar o vía');busqueda.autocomplete='off'
  busqueda.setAttribute('aria-label',tr('Buscar lugar o vía'))
@@ -311,21 +313,21 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  const ficha=crear('div',null,'fichaAtlas'),titulo=crear('b'),dist=crear('small')
  const viajarYa=crear('button',tr('Viajar')),marcar=crear('button',tr('Marcar')),quitar=crear('button','×')
  const info=crear('div')
- quitar.setAttribute('aria-label',tr('Cerrar selección'))
+ quitar.setAttribute('aria-label',tr('Cerrar selección'));viajarYa.className='viajar'
  info.append(titulo,dist);ficha.append(info,marcar,viajarYa,quitar);ficha.hidden=true
  busqueda.after(ficha)
  const verMarca=crear('button','','verMarca')
  verMarca.hidden=true;barraMapa.before(verMarca)
  let elegido=null,marca=null,pulsables=[],ventana=[],ultimoMetro=-1
- const miniTexto=$('#mini span'),rotuloMini=tr(mobile?'Mapa':'Mapa · G')
- miniTexto.textContent=rotuloMini
+ const miniTexto=$('#mini span'),rotuloMini=doble(tr(mobile?'Mapa':'Mapa · G'),tr('Mapa')+' '+glifo('↑'))
+ miniTexto.innerHTML=rotuloMini
  function seleccionarPunto(d,centrar=false){
   d=marcaDelCruce(d,marca)
   elegido=d;tooltip.hidden=true;ficha.hidden=!d
   if(d){
    titulo.textContent=titulo.title=nombreDe(d)
    dist.textContent=tr('{distancia} en línea recta',{distancia:distancia(Math.hypot(d[2]-p.x,d[3]-p.z))})
-   marcar.textContent=d===marca?tr('Quitar marca'):tr('Marcar')
+   marcar.innerHTML=glifo('X')+' '+(d===marca?tr('Quitar marca'):tr('Marcar'));viajarYa.innerHTML=glifo('Y')+' '+tr('Viajar')
    if(centrar&&!local()){cx=d[2];cz=d[3];zoom=Math.max(zoom,36);centrarVista()}
    if(panel.scrollHeight>panel.clientHeight)ficha.scrollIntoView({block:'nearest'})
   }
@@ -334,7 +336,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  }
  function fijar(d){
   marca=d;ultimoMetro=-1
-  miniTexto.textContent=rotuloMini
+  miniTexto.innerHTML=rotuloMini
   verMarca.textContent=d?'◎  '+nombreDe(d):''
   seleccionarPunto(null)
  }
@@ -459,7 +461,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  function refrescar(){if(!pendiente)pendiente=requestAnimationFrame(dibujar)}
  function alternar(){
   const abrir=modal.hidden
-  modal.hidden=!abrir;cambiar(abrir)
+  modal.hidden=!abrir;cambiar(abrir);sitio=null
   if(abrir){
    panel.scrollTop=0;arrastre=null;ventana=sectores();zoom=40;cx=p.x;cz=p.z;centrarVista();tooltip.hidden=true
    seleccionar(modo);cerrar.focus({preventScroll:true})
@@ -519,8 +521,10 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
    pin.title=nombre;pin.setAttribute('aria-label',tr('Ver {nombre}',{nombre}))
    pin.onclick=op.onclick;pines.append(pin)
    for(const e of [pin,op]){
-    e.onpointerenter=e.onfocus=()=>destacar(i)
-    e.onpointerleave=e.onblur=()=>destacar(-1)
+    e.onfocus=()=>destacar(i);e.onblur=()=>destacar(-1)
+    // Con mando, un ratón quieto bajo la lista que se desplaza no le quita el sitio al foco.
+    e.onpointerenter=()=>{if(segun(true,false))destacar(i)}
+    e.onpointerleave=()=>{if(segun(true,false))destacar(-1)}
    }
    return {pin,op,i,destino,idx}
   })
@@ -561,7 +565,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
   panel.dataset.escala=modo;tooltip.hidden=true
   ciudad.setAttribute('aria-pressed',!local());detalle.setAttribute('aria-pressed',local())
   foto.style.backgroundImage=local()?'url(ortofoto.webp)':''
-  guia.textContent=local()?tr('Selecciona una parada'):tr('Arrastra o toca una vía')
+  guia.innerHTML=local()?tr('Selecciona una parada'):doble(tr('Arrastra o toca una vía'),tr('Elige una vía o una parada'))
   controles.hidden=escala.hidden=flecha.hidden=local()
   busqueda.value='';busqueda.placeholder=local()?tr('Buscar parada'):tr('Lugar, vía o cruce (11 con 82)')
   pie.innerHTML=local()?tr('Foto aérea: SDP / IDECA'):'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Catastro Bogotá'
@@ -659,13 +663,104 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
   }
  }
  $('#mini').onclick=cerrar.onclick=alternar
+ // ---- Mando: un cursor propio sobre el mapa y un solo sitio activo a la vez ----
+ const cursor=crear('span',null,'cursorAtlas solo-mando')
+ foto.append(cursor)
+ // Lo que se recorre a los lados; «marca» sólo cuando hay una puesta.
+ const ANILLO=['lista','inicio','luz','marca']
+ let mx=0,my=0,sitio=null,fila=0,visto=''
+ function alCursor(x,z){
+  const w=foto.clientWidth,h=foto.clientHeight,s=w*zoom/ancho
+  mx=limitar(local()?(x+124)*w/256:w/2+(x-cx)*s,0,w);my=limitar(local()?(z+267)*h/308:h/2+(z-cz)*s,0,h)
+ }
+ function activar(nuevo){
+  sitio=nuevo;visto=''
+  cursor.hidden=local();cursor.classList.toggle('inactivo',sitio!=='cursor')
+  inicio.classList.toggle('foco-mando',sitio==='inicio');luz.classList.toggle('foco-mando',sitio==='luz')
+  verMarca.classList.toggle('foco-mando',sitio==='marca');busqueda.classList.toggle('foco-mando',sitio==='busqueda')
+  if(sitio==='busqueda')busqueda.focus({preventScroll:true});else busqueda.blur()
+  if(sitio!=='lista'){destacar(-1);return}
+  tooltip.hidden=true
+  if(!elementos.length)return
+  fila=limitar(fila,0,elementos.length-1)
+  const {op}=elementos[fila]
+  op.focus({preventScroll:true});destacar(fila);op.scrollIntoView({block:'nearest'})
+ }
+ busqueda.addEventListener('mando-aceptar',()=>{fila=0;if(elementos.length)activar('lista')})
+ // Una vez por cuadro con el mapa abierto. Devuelve qué leyenda corresponde.
+ function mando(dt,e){
+  if(modal.hidden)return
+  if(sitio===null){fila=0;alCursor(p.x,p.z);activar(local()?'lista':'cursor')}
+  if(e.menu){alternar();return}
+  if(e.b){
+   if(!elegido){alternar();return}
+   seleccionarPunto(null)
+  }
+  if(e.lb&&local()||e.rb&&!local()){
+   seleccionar(local()?'ciudad':'chico')
+   fila=0;alCursor(p.x,p.z);activar(local()?'lista':'cursor')
+  }
+  // Marcar y viajar piden una selección: nunca de un solo toque.
+  if(elegido&&e.x){marcar.onclick();return}
+  if(elegido&&e.y){viajarYa.onclick();return}
+  const w=foto.clientWidth,h=foto.clientHeight,f=ancho/(w*zoom)
+  if(!local()){
+   if(e.l3){centrar.onclick();alCursor(p.x,p.z);activar('cursor')}
+   if(e.lx||e.ly){
+    if(sitio!=='cursor')activar('cursor')
+    const paso=w*.8*dt,u=mx+e.lx*paso,v=my+e.ly*paso,X=cx,Z=cz
+    // Cerca del borde el mapa se corre por debajo, nunca más que lo que avanzó el cursor.
+    const sobra=(n,d,largo)=>d<0?Math.max(d*paso,Math.min(0,n-largo*.15)):d>0?Math.min(d*paso,Math.max(0,n-largo*.85)):0
+    cx+=sobra(u,e.lx,w)*f;cz+=sobra(v,e.ly,h)*f;centrarVista()
+    mx=limitar(u-(cx-X)/f,0,w);my=limitar(v-(cz-Z)/f,0,h)
+    refrescar()
+   }
+   if(e.rx||e.ry){cx+=e.rx*w*dt*f;cz+=e.ry*w*dt*f;centrarVista();refrescar()}
+   if(e.zoom)aplicarZoom(zoom*Math.exp(e.zoom*1.8*dt),mx,my)
+  }
+  if(e.dy){
+   // El buscador va encima del primer destino.
+   const n=elementos.length
+   if(sitio==='busqueda'){if(n){fila=e.dy>0?0:n-1;activar('lista')}}
+   else if(!n||sitio==='lista'&&fila===0&&e.dy<0)activar('busqueda')
+   else{if(sitio==='lista')fila=(fila+e.dy+n)%n;activar('lista')}
+  }
+  if(e.dx){
+   const largo=verMarca.hidden?3:4
+   activar(sitio==='cursor'?'lista':ANILLO[(Math.max(0,ANILLO.indexOf(sitio))+e.dx+largo)%largo])
+  }
+  if(e.a){
+   if(sitio==='busqueda')e.escribir(busqueda)
+   else if(sitio==='inicio')inicio.onclick()
+   else if(sitio==='luz')luz.onclick()
+   else if(sitio==='marca')verMarca.onclick()
+   else if(sitio==='lista'){
+    if(elementos[fila]){
+     elementos[fila].op.onclick();alCursor(elegido[2],elegido[3])
+     if(!local())activar('cursor')
+    }else if(fallo)cargar()
+   }else if(atlas){
+    const d=buscarVia(mx,my)
+    if(d)seleccionarPunto(d);else mostrarVia(mx,my,null)
+    visto=mx+' '+my+' '+cx+' '+cz+' '+zoom
+   }else if(fallo)cargar()
+  }
+  if(!local()){
+   punto(cursor,mx,my)
+   // El nombre bajo el cursor sólo se busca cuando algo se movió.
+   const ahora=sitio==='cursor'&&atlas?mx+' '+my+' '+cx+' '+cz+' '+zoom:''
+   if(ahora&&ahora!==visto){visto=ahora;mostrarVia(mx,my,buscarVia(mx,my))}
+  }
+  return (local()?'foto':'mapa')+(elegido?'Sel':'')
+ }
  const mostrarHora=()=>{luz.textContent=horaLocal>=16?tr('Ver de día'):tr('Ver al atardecer')}
  mostrarHora()
  luz.onclick=()=>{lighting(horaLocal>=16?12:17);mostrarHora()}
  modal.onclick=e=>{if(e.target===modal)alternar()}
  new ResizeObserver(refrescar).observe(foto)
  window.addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey)return
+  // Con el teclado en pantalla abierto, la tecla es para el campo: la recoge mando.js.
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#tecladoMando'))return
   const escribiendo=!modal.hidden&&e.target===busqueda
   if(escribiendo&&e.code!=='Escape'&&e.key!=='Tab'){
    if(e.code==='KeyP')e.stopImmediatePropagation()
@@ -693,5 +788,5 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
    if(e.target===ultimo&&!e.shiftKey||e.target===primer&&e.shiftKey){e.preventDefault();(e.shiftKey?ultimo:primer).focus()}
   }
  },true)
- return {get marca(){return marca},indicar}
+ return {get marca(){return marca},indicar,mando}
 }

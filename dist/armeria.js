@@ -3,6 +3,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,ARMAS,CALIBRES,CHALECO,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
+import {doble,glifo,segun} from './mando.js'
 
 // Una armería por zona. Todas venden lo mismo.
 const LOCALES=[
@@ -60,8 +61,8 @@ export function armeria({hud,say,gente,liberar,alComprar}){
     <span class="precio">${pesos(c.precio)}</span>
     <button data-balas="${k}" ${plata<c.precio?'disabled':''}>${tr('Comprar')}</button></div>`
   }).join('')
-  tienda.innerHTML=`<header><h3>${tr('Armería de {nombre}',{nombre:actual.nombre})}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${tr('Salir (E)')}</button></header>
-   <p>${tr('Cada arma trae un paquete de munición. La 9 mm sirve para la Glock, la Beretta, la Uzi y la MP5. Teclas: 2 armas cortas, 3 largas, Q para rotar.')}</p>
+  tienda.innerHTML=`<header><h3>${tr('Armería de {nombre}',{nombre:actual.nombre})}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${doble(tr('Salir (E)'),tr('Salir')+' '+glifo('B'))}</button></header>
+   <p>${doble(tr('Cada arma trae un paquete de munición. La 9 mm sirve para la Glock, la Beretta, la Uzi y la MP5. Teclas: 2 armas cortas, 3 largas, Q para rotar.'),tr('Cada arma trae un paquete de munición. La 9 mm sirve para la Glock, la Beretta, la Uzi y la MP5. Con LB cambias de arma.'))}</p>
    <h4>${tr('Protección')}</h4><div class="fila"><div><b>${tr('Chaleco antibalas')}</b>${arsenal.chaleco>0?' · '+tr('{n} %',{n:Math.round(arsenal.chaleco)}):''}<small>${tr('Absorbe el 60 % de cada bala hasta gastarse. Se pierde al caer.')}</small></div>
     <span class="precio">${pesos(CHALECO)}</span>
     <button data-chaleco ${arsenal.chaleco>=100||plata<CHALECO?'disabled':''}>${arsenal.chaleco>=100?tr('Puesto'):tr('Comprar')}</button></div>
@@ -75,7 +76,7 @@ export function armeria({hud,say,gente,liberar,alComprar}){
   for(const b of tienda.querySelectorAll('[data-arma]'))b.onclick=()=>{
    const a=ARMAS.find(q=>q.id===b.dataset.arma),error=arsenal.comprar(a.id)
    if(!error)alComprar?.()
-   say(error||tr('{arma} comprada · tecla {n} para sacarla',{arma:tr(a.nombre),n:a.clase+1}));pintar()
+   say(error||segun(tr('{arma} comprada · tecla {n} para sacarla',{arma:tr(a.nombre),n:a.clase+1}),tr('{arma} comprada · sácala con LB',{arma:tr(a.nombre)})));pintar()
   }
   for(const b of tienda.querySelectorAll('[data-balas]'))b.onclick=()=>{
    const k=b.dataset.balas,error=arsenal.comprarBalas(k)

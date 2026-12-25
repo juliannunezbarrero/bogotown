@@ -12,6 +12,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {calleCercana,bloqueo} from './espacio.js'
 import {interiorMapa} from './cobertura.js'
 import {tr} from './idioma.js'
+import {segun} from './mando.js'
 
 const TIPOS={
  taxi:{nombre:'Taxista',base:3500,metro:13,min:350,max:1300,
@@ -182,7 +183,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   fase='pausa';pausa=2.6;colocar(null)
  }
  function empezar(){
-  if(!p.seat||p.seat.avion)return say(tr('Súbete a un taxi, una moto o un carro para camellar (K).'))
+  if(!p.seat||p.seat.avion)return say(segun(tr('Súbete a un taxi, una moto o un carro para camellar (K).'),tr('Súbete a un taxi, una moto o un carro para camellar (Cruceta ↓).')))
   if(p.seat.salud===0)return say(tr('Este carro está averiado. Busca otro.'))
   if(ocupado())return say(tr('Termina primero la misión.'))
   if(buscado())return say(tr('Con la policía detrás nadie se te sube.'))
@@ -203,7 +204,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(!t){
    // Aviso para empezar: al volante, sin misión y casi quieto.
    ver=!!p.seat&&!p.seat.avion&&!ocupado()&&!buscado()&&Math.abs(p.v)<3
-   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${tactil?tr('Toca para camellar'):tr('K para camellar')}`:''
+   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar'),tr('Cruceta ↓ para camellar'))}`:''
   }else{
    const cfg=TIPOS[t],llevar=fase==='llevar'
    const resta=llevar&&limite?Math.ceil(limite-reloj):null
