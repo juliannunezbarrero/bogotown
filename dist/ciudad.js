@@ -1032,10 +1032,12 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    const mezcla=(a,d,k)=>a+(d-a)*k,fondo=base+.008,ds=libre?libre(s):9,de=libre?libre(e):9
    const hasta=d=>d<2.8?max(.21,d/2):d<5.14?max(.35,d-2.57):2.57,ws=hasta(ds),we=hasta(de)
    const F=mezcla(.287,Y+.001,m),G=mezcla(.287,Y+.001,n),S=ds<5.14?.287:mezcla(.287,fondo,m),E=de<5.14?.287:mezcla(.287,fondo,n),p=mezcla(.305,Y+.001,m),q=mezcla(.305,Y+.001,n)
-   const t=[Q(s,ws,S),Q(e,we,E),Q(e,.202,G),Q(s,.202,F)]
-   if(andenBarrio)andenBarrio(t,s,e,.202,ws,we)
-   else plano(avenida===3?'pavers':'paving',avenida===3?0xc8a693:losaAnden,t,avenida===3?2.08:2.9)
-   plano('paving',tonos[0],[Q(s,.202,F),Q(e,.202,G),Q(e,-.02,q),Q(s,-.02,p)],1.42)
+   // De lejos el sardinel hundido no se distingue de la losa: una sola cara hasta el asfalto.
+   const fino=nivel===2,c=fino?.202:-.02,t=[Q(s,ws,S),Q(e,we,E),Q(e,c,fino?G:q),Q(s,c,fino?F:p)]
+   if(andenBarrio)andenBarrio(t,s,e,c,ws,we)
+   else if(avenida===3)plano('pavers',0xc8a693,t,2.08)
+   else continua(losas,'paving',losaAnden,t,2.9)
+   if(fino)plano('paving',tonos[0],[Q(s,.202,F),Q(e,.202,G),Q(e,-.02,q),Q(s,-.02,p)],1.42)
    if(ciclos.length)proyectar(t,false)
    const punta=(a,w)=>{const [X,,Z]=Q(a,w,0),h=(X-r.x)*r.u+(Z-r.z)*r.v;return h>.15?[X-(h-.15)*r.u,Y-.006,Z-(h-.15)*r.v]:[X,Y,Z]}
    // Entra 20 cm por debajo de la calzada: a tope, las dos mallas dejaban ver puntos de cielo en la junta.
@@ -1064,12 +1066,16 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    // Rebajes y pasos de bicicleta en un separador angosto: la rampa de 2,57 m también cruzaba al carril del otro lado.
    const paso54=verde54&&!mediana127&&!garaje&&(vado||bici||M||N)?verde54(...(p=>[p[0],p[2]])(Q((s+e)/2,1.1,0))):0
    const angosto=typeof paso54==='number'&&paso54&&abs(paso54)<2.4?abs(paso54):0
-   const hs=libre?libre(s):9,he=libre?libre(e):9,hm=libre?libre((s+e)/2):9
-   const islote=min(hs,he,hm)<2.8
-   // La punta de la cuña se parte hasta que los dos extremos de la losa vean el bordillo del frente.
-   if(islote&&max(hs,he,hm)>=2.8&&e-s>.5&&!f&&!g&&!garaje){
-    const h=(s+e)*.5
-    placa(s,h,0,0,bici);placa(h,e,0,0,bici);return
+   // Justo en el corte se mira 10 cm hacia adentro de la placa.
+   const ver=(t,d)=>{const h=libre?libre(t):9;return h<2.8?h:d&&libre?libre(t+d):h}
+   const hs=ver(s,.1),he=ver(e,-.1),hm=ver((s+e)/2,0),islote=min(hs,he,hm)<2.8
+   // Donde empieza o termina el bordillo del frente la losa se parte una vez, en ese punto. De lejos no se parte:
+   // la placa entera toma el ancho menor, que tampoco pisa la calzada.
+   if(nivel===2&&islote&&max(hs,he,hm)>=2.8&&!f&&!g&&!garaje){
+    let lejos=(s+e)/2,cerca=hs<2.8===hm<2.8?e:s
+    if(hm<2.8)[lejos,cerca]=[cerca,lejos]
+    for(let k=0;k<5;k++){const h=(lejos+cerca)/2;if(libre(h)<2.8)cerca=h;else lejos=h}
+    if(lejos-s>.2&&e-lejos>.2){placa(s,lejos,0,0,bici);placa(lejos,e,0,0,bici);return}
    }
    const menor=min(hs,he,hm),mitad=h=>max(.06,(h<2.8?h:menor)/2),Ws=islote?mitad(hs):2.57,We=islote?mitad(he):2.57,cs=islote?min(.202,Ws):.202,ce=islote?min(.202,We):.202
    if(islote&&!M&&!N&&!mediana127){

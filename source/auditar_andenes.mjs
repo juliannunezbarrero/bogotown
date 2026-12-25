@@ -1,5 +1,5 @@
 // Busca losas de andén donde no van. Arma el suelo de cada celda con el generador del juego y mira sólo las caras del andén.
-//   node source/auditar_andenes.mjs [parte de] [celda ...] [--json salida.json] [--ciudad otro_ciudad.js]
+//   node source/auditar_andenes.mjs [parte de] [celda ...] [--json salida.json] [--ciudad otro_ciudad.js] [--nivel 0|1|2]
 // «encima»: puntos de la calzada (uno por metro, en el eje y a los lados) tapados por una losa a más de 3,5 cm del asfalto.
 // «remate»: calle con carros que termina contra un camino peatonal con el andén levantado de lado a lado.
 // «ciega»: lo mismo, sin camino al otro lado: es una calle ciega y su andén da la vuelta. Sólo se cuenta.
@@ -13,7 +13,7 @@ globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageDa
 const {preparar}=await import('./prueba_carga.mjs'),{sectorUrbano}=await import('../dist/urbana.js')
 const {abs,floor,hypot,max,min,round,sqrt}=Math,D=new URL('../dist/',import.meta.url)
 const arg=process.argv.slice(2),opcion=n=>{const k=arg.indexOf(n);return k<0?null:arg.splice(k,2)[1]}
-const salida=opcion('--json'),otra=opcion('--ciudad'),parte=/^\d+$/.test(arg[0])?+arg.shift():0,de=/^\d+$/.test(arg[0])?+arg.shift():1
+const salida=opcion('--json'),nivel=+(opcion('--nivel')??2),otra=opcion('--ciudad'),parte=/^\d+$/.test(arg[0])?+arg.shift():0,de=/^\d+$/.test(arg[0])?+arg.shift():1
 const fuente=String(readFileSync(otra??new URL('ciudad.js',D)))
 const inicio=' let trabajoAnden=0\n',fin=' // Esténcil pintado en los tramos largos.'
 if(fuente.split(inicio).length!==2||fuente.split(fin).length!==2)throw Error('Cambió el bucle del andén en ciudad.js')
@@ -28,7 +28,7 @@ if(!lista.length){
 }
 const alSegmento=(x,z,[a,b],[c,d])=>{const u=c-a,v=d-b,t=max(0,min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));return hypot(x-a-t*u,z-b-t*v)}
 const alEje=(x,z,r)=>{let d=1e9;for(let k=1;k<r.length;k++)d=min(d,alSegmento(x,z,r[k-1],r[k]));return d}
-const res={},total={celdas:0,encima:0,remate:0,ciega:0,borde:0,invertido:0,rotas:0}
+const res={},total={celdas:0,encima:0,remate:0,ciega:0,borde:0,invertido:0,rotas:0,triangulos:0,vertices:0}
 for(const id of lista){
  const [i,j]=id.split('_').map(Number)
  let bytes;try{bytes=readFileSync(new URL(ruta(id),D))}catch{continue}
@@ -37,8 +37,9 @@ for(const id of lista){
  const b=new Batch(new T.Group(),false),cortes=[{},{}];b.alCompletar=()=>{}
  b.marcar=k=>{for(const m in b.chunks)cortes[k][m]=[b.chunks[m].pos.length,b.chunks[m].i.length]}
  // Los turnos largos no importan aquí: se arma la celda de una vez.
- try{for(const _ of fasesSuelo(b,i,j,d,2,null)){}}catch(e){console.log('sin armar',id,String(e.message).slice(0,160));continue}
+ try{for(const _ of fasesSuelo(b,i,j,d,nivel,null)){}}catch(e){console.log('sin armar',id,String(e.message).slice(0,160));continue}
  total.celdas++
+ for(const q of Object.values(b.chunks)){total.triangulos+=q.i.length/3;total.vertices+=q.pos.length/3}
  const caras=[],anden=createHash('md5'),resto=createHash('md5')
  for(const m of Object.keys(b.chunks).sort()){
   const q=b.chunks[m],pos=Array.from(q.pos.array?q.pos.array.subarray(0,q.pos.length):q.pos),ix=q.i.array?q.i.array.subarray(0,q.i.length):q.i
@@ -80,7 +81,7 @@ for(const id of lista){
   const senda=min(1e9,...sendas.map(s=>alEje(...E,s))),tipo=senda<1?'remate':'ciega'
   total[tipo]++;hallados.push([tipo,v[2],+min(senda,99).toFixed(1),+E[0].toFixed(1),+E[1].toFixed(1),+u.toFixed(3),+q.toFixed(3),w])
  }
- res[id]={anden:anden.digest('hex'),resto:resto.digest('hex'),caras:caras.length,hallados}
+ res[id]={anden:anden.digest('hex'),resto:resto.digest('hex'),caras:caras.length,triangulos:Object.values(b.chunks).reduce((s,q)=>s+q.i.length/3,0),hallados}
  if(arg.length)for(const h of hallados)console.log(id,...h)
 }
 if(salida)writeFileSync(salida,JSON.stringify(res))
