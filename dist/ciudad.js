@@ -1868,11 +1868,13 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     }
     // A lo lejos manda lo que se ve: primero lo que falta hacia donde se mira, después mejorar lo que ya está y al
     // final lo de atrás. De la más cercana a la más lejana, las torres del fondo llegaban de últimas y, manejando,
-    // cada mejora de una cuadra cercana les quitaba el turno.
+    // cada mejora de una cuadra cercana les quitaba el turno. Pero la que está a menos de 250 m, o a 8 s, se mejora
+    // antes que lo que falta a más de 500 m (y lo que se recorre en 4 s, lo que tarda el turno en llegarle), que mientras
+    // tanto tiene su silueta: si no, llegaba con el carro encima.
     if(!sube&&d>112&&prioridad>1&&!enRuta){
-     const cx=i*256-x,cz=j*256-115-z
-     if(old>=1)prioridad=n===2?3.6:4
-     else if(d>214)prioridad=cx*fx+cz*fz>.5*hypot(cx,cz)?3.2:4.2
+     const cx=i*256-x,cz=j*256-115-z,f=cx*fx+cz*fz
+     if(old>=1)prioridad=n<2?4:d<max(250,abs(v)*8)&&f>-128?3.1:3.6
+     else if(d>214)prioridad=f>.5*hypot(cx,cz)?d<500+abs(v)*4?3:3.2:4.2
     }
     objetivos.push({i,j,id,d,delante,n,prioridad,rapido,vuelo:sube>0})
    }
