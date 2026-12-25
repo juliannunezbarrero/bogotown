@@ -3,7 +3,7 @@ import * as moduloDesniveles from '../dist/desniveles.js'
 globalThis.moduloCanchas=moduloCanchas
 globalThis.moduloDesniveles=moduloDesniveles
 globalThis.moduloCruces=await import('../dist/crucesZonas.js')
-globalThis.moduloCauces=await import('../dist/cauces.js')
+globalThis.moduloCorredores=await import('../dist/corredores.js');globalThis.moduloCauces=await import('../dist/cauces.js')
 import {troncosTM} from '../dist/estacionesTM.js'
 import {despejarTM} from '../dist/despejeTM.js'
 import {sectorUrbano} from '../dist/urbana.js'
@@ -108,7 +108,7 @@ const material=new T.MeshBasicMaterial()
 const Batch=Function('T','V','col','scene','mats',parte(render,'export class Batch','export function lighting').replace('export class','return class'))(
  T,(...p)=>new T.Vector3(...p),c=>new T.Color(c),null,new Proxy({},{get:()=>material}))
 const {abrir,suelo,asentarSector}=Function('numeroCarriles','interiorAutonorte','andenesExteriores','coberturaSuelo','sectorUrbano','ejesAnden','acabadoAnden','sendaCaracas','ejeMetro','T','altura','asignarNiveles','bordillosEnSuperficie','sustituyePredioMetro','separarLiceo','ajustarSenderosCruces','arbolesSinObras','arbolesFueraDeObra','troncosTM','despejarTM','ajustarArbolesParque','mats','redAgua',
- 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces;const sectorRural=()=>false\n'+parte(ciudad,'const {abs,','// Terminar fuera de la escena.')+';return {abrir,suelo,asentarSector}')(numeroCarriles,interiorAutonorte,andenesExteriores,coberturaSuelo,sectorUrbano,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,T,altura,asignarNiveles,bordillosEnSuperficie,sustituyePredioMetro,separarLiceo,ajustarSenderosCruces,arbolesSinObras,arbolesFueraDeObra,troncosTM,despejarTM,()=>{},{corriente:true,estanque:true},redAgua)
+ 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces,{rematesPeatonales,anotarRemates,enfrentados}=globalThis.moduloCorredores;const sectorRural=()=>false\n'+parte(ciudad,'const {abs,','// Terminar fuera de la escena.')+';return {abrir,suelo,asentarSector}')(numeroCarriles,interiorAutonorte,andenesExteriores,coberturaSuelo,sectorUrbano,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,T,altura,asignarNiveles,bordillosEnSuperficie,sustituyePredioMetro,separarLiceo,ajustarSenderosCruces,arbolesSinObras,arbolesFueraDeObra,troncosTM,despejarTM,()=>{},{corriente:true,estanque:true},redAgua)
 const terreno=[]
 for(const id of ['-2_-1','-1_-1','-1_-2']){
  const [i,j]=id.split('_').map(Number)

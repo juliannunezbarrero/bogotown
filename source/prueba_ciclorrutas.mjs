@@ -3,7 +3,7 @@ import * as moduloDesniveles from '../dist/desniveles.js'
 globalThis.moduloCanchas=moduloCanchas
 globalThis.moduloDesniveles=moduloDesniveles
 globalThis.moduloCruces=await import('../dist/crucesZonas.js')
-globalThis.moduloCauces=await import('../dist/cauces.js')
+globalThis.moduloCorredores=await import('../dist/corredores.js');globalThis.moduloCauces=await import('../dist/cauces.js')
 import {numeroCarriles} from '../dist/demarcacion.js'
 import {ejesAnden,acabadoAnden,sendaCaracas} from '../dist/corredores.js'
 import {ejeMetro} from '../dist/metroDatos.js'
@@ -24,7 +24,7 @@ const actual=ciudad.slice(desde,hasta)
 const anterior=actual.replaceAll("'old',concretoCiclo","'pavers',0xaeb2a4")
  .replace("'road',asfaltoCiclo","'road',0xc08474").replace("||m==='old'",'')
 const compilar=fuente=>Function('coberturaSuelo','numeroCarriles','ejesAnden','acabadoAnden','sendaCaracas','ejeMetro','T','altura','mats','redAgua','vadoParqueo93',
- 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces;const sectorRural=()=>false\nconst {abs,hypot,ceil,min,max,floor}=Math;\n'+fuente+'\nreturn fasesSuelo')(()=>null,numeroCarriles,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,T,()=>0,{}, {},()=>false)
+ 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces,{rematesPeatonales,anotarRemates,enfrentados}=globalThis.moduloCorredores;const sectorRural=()=>false\nconst {abs,hypot,ceil,min,max,floor}=Math;\n'+fuente+'\nreturn fasesSuelo')(()=>null,numeroCarriles,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,T,()=>0,{}, {},()=>false)
 const suelo=[compilar(anterior),compilar(actual)]
 const pavimentoViejo=new Set([0xc08474,0xaeb2a4]),pavimentoGris=new Set([0xc4c8cf,0xa2b0ce])
 const material=c=>c===0xc4c8cf?'road':'old'
