@@ -180,6 +180,13 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  m.conectar();m.soltar(RT);ejes[1]=0;m.leer();m.toque(X);assert.equal(r.saltar,n+1)
 }
 
+// --- Sin Gamepad API, o bloqueada -------------------------------------------------------------
+for(const api of [undefined,()=>{throw Error('bloqueada')}]){
+ const m=pagina();m.win.navigator={getGamepads:api}
+ m.leer();m.win.dispatchEvent(new Event('gamepadconnected'));m.leer()
+ assert.equal(m.s.f,0);assert.equal(m.registro.avisar,undefined)
+}
+
 // --- Alternar entre mando, teclado y ratón --------------------------------------------------
 {
  const m=pagina(),{s,registro:r,ejes,poner,clases}=m

@@ -106,7 +106,8 @@ export function mando(doc,a){
  function soltar(){quieto();bloquear=true}
  function conectado(){
   if(!hay)return null
-  const lista=ventana.navigator.getGamepads()
+  // Sin Gamepad API, o bloqueada por el sitio que lo enmarca, se juega igual con lo demás.
+  let lista;try{lista=ventana.navigator.getGamepads()}catch{hay=false;return null}
   let alguno=false
   for(let i=0;i<lista.length;i++){
    const g=lista[i]
