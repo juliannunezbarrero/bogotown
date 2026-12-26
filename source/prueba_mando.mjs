@@ -67,7 +67,7 @@ function pagina(){
  const s=mando(doc,a)
  const poner=(i,v=1)=>{botones[i]={pressed:v>.1,value:v}}
  return {
-  doc,win,s,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
+  doc,win,s,a,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
   conectar(){pads=[g];win.dispatchEvent(new Event('gamepadconnected'))},desconectar(){pads=[]},
   set limpia(v){clean=v},set puede(v){puede=v},
   leer(dt=1/60){s.leer(dt)},
@@ -79,6 +79,27 @@ function pagina(){
  }
 }
 const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+
+// --- L3 en la ambulancia: el mismo pito del teclado, que maneja la sirena --------------------
+{
+ const juego=readFileSync(new URL('../dist/juego.js',import.meta.url),'utf8')
+ const cuerpo=juego.slice(juego.indexOf('const TONOS_SIRENA='),juego.indexOf("if(mobile)$('#tools').append(botonPito)"))
+ // Lo que el juego le pasa al mando como «pito», y la línea de cada cuadro.
+ const pito=juego.match(/pito:(.+?)\}\)$/m)[1],cuadro=juego.match(/^ +if\(autoSirena\).*$/m)[0]
+ const m=pagina(),{a,p,registro:r}=m,tonos=[],carro={real:'ambulancia'}
+ let suenan=0
+ const ruidos={pito(){r.corneta=(r.corneta||0)+1},sirena:t=>(tonos.push(t),suenan++,{mover(){},parar(){suenan--}})}
+ const juega=Function('p','ruidos','say','tr',`let sound=true;${cuerpo};return {pito:${pito},paso(){${cuadro}}}`)(p,ruidos,()=>{},t=>t)
+ a.pito=juega.pito
+ const L3=10,apretar=()=>{m.toque(L3);juega.paso()}
+ p.seat=carro;m.conectar();m.leer()
+ apretar();assert.deepEqual([tonos.at(-1),suenan,carro.sirena],['larga',1,true])
+ apretar();assert.deepEqual([tonos.at(-1),suenan,carro.sirena],['doble',1,true])
+ // Mantenido no vuelve a cambiar.
+ m.poner(L3);m.leer();m.leer(.5);m.soltar(L3);m.leer();juega.paso();assert.deepEqual([suenan,carro.sirena],[0,false],'el tercero la apaga, una sola vez')
+ assert.deepEqual(tonos,['larga','doble']);assert.equal(r.corneta,undefined,'nunca el pito corriente')
+ p.seat={};m.leer();apretar();assert.equal(r.corneta,1,'en otro carro, el de siempre')
+}
 
 // --- Zona muerta radial, reescalada ---------------------------------------------------------
 {

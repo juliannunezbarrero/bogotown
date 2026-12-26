@@ -75,7 +75,7 @@ assert.ok(bus.z-peaton.z<12)
 const fuente=(await readFile(new URL('../dist/transito.js',import.meta.url),'utf8')).replace(/^import .*$/gm,'').replace(/^export /gm,'')
 const q={x:1e5,z:1e5,a:0,nivel:0,exterior:true,bus:{servicio:'dual'},obj:{visible:false,rotation:{}}},lista=[q]
 const deps={pasoDeRuta,offsetPuente,traffic:lista,cars:[],cabeAuto:()=>false,ubicarAuto:(v,x,z,a)=>Object.assign(v,{x,z,a,nivel:0}),offset94,enCarrilTM:()=>false,numeroCarriles,viasTransito94,
- moveTraffic:()=>{},mostrarAutos:()=>{},permiteParqueoEnDosSentidos:()=>false}
+ moveTraffic:()=>{},mostrarAutos:()=>{},ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
 const e=new Function(...Object.keys(deps),fuente+';return {simular,colocar,construir,desde:(x,z)=>nodos.get(claveNodo(x,z)).salidas[0]}')(...Object.values(deps))
 const via=(nombre,eje)=>[360,2,nombre,eje,1]
 const datos=[[[via('Avenida Carrera 7',[[500,0],[500,100],[500,200],[540,420]]),via('Avenida Calle 100',[[500,200],[500,600]]),
