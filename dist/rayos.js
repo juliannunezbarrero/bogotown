@@ -1,5 +1,6 @@
 import {iniciarIndice} from './indiceRayos.js'
 import {construirBVH} from './bvh.js'
+import {devolver} from './soltar.js'
 
 // En un sitio privado la descarga de un módulo desde un Worker puede
 // fallar aunque la página ya lo haya cargado. Entregar el código local
@@ -131,6 +132,9 @@ export function rayos(T,camera,sonda,ligero,modo,renderer){
   const filas=redimensionar?Math.ceil(alto/16)*16:reserva.image.height
   const cantidad=filas*4*ancho
   const datos=bvh.byteOffset===0&&bvh.buffer.byteLength===cantidad*4?new Float32Array(bvh.buffer):null
+  // El índice anterior de esta textura ya está en la GPU y no se vuelve a leer. En carro llega uno de varios MiB casi cada
+  // segundo, y se juntaban esperando al recolector.
+  if(reserva&&(redimensionar||datos))devolver(reserva.image.data)
   if(redimensionar){
    reserva?.dispose()
    reserva=new T.DataTexture(datos??new Float32Array(cantidad),ancho,filas,T.RGBAFormat,T.FloatType)
@@ -169,6 +173,7 @@ export function rayos(T,camera,sonda,ligero,modo,renderer){
   x0=orden.x;z0=orden.z
   sonda.totalTriangulos=orden.total
   sonda.versionRayos=orden.version
+  if(!orden.directa)devolver(bvh)
   pendiente=null
  }
  function actualizar(hora,ahora=performance.now()){
@@ -180,7 +185,7 @@ export function rayos(T,camera,sonda,ligero,modo,renderer){
    // mejora al vigente: la geometría es del mundo y cubre 175 m.
    const lejania=Math.hypot(x-pendiente.x,z-pendiente.z)
    if(lejania<24||lejania<80&&lejania<Math.hypot(x-x0,z-z0)-4)transferir(pendiente)
-   else{pendiente=null;sucio=true}
+   else{if(!pendiente.directa)devolver(pendiente.bvh);pendiente=null;sucio=true}
   }
   const distancia=Math.hypot(x-x0,z-z0)
   // Con 30 m se apagaban los rayos de toda la vista cada pocas cuadras al ir

@@ -16,7 +16,7 @@ import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
 import {llegada} from './turnos.js'
-import {empacar,soltarMalla,plegarAlSubir} from './soltar.js'
+import {devolverMalla,empacar,soltarMalla,plegarAlSubir} from './soltar.js'
 import {telefono} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {sectoresNorte} from './extensionNorte.js'
@@ -1580,7 +1580,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  g.userData.accesos=b.accesos
  return g
 }
-function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida)o.geometry.dispose();if(o.isInstancedMesh)o.dispose()}}
+function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
 const radio=mobile?406:530
 // Desde el aire no hay fachadas que tapen lo de atrás: el detalle llega más lejos que a pie.
 // Con menos de 8 GB la mitad de cuadras: cada una en detalle ocupa unos 15 MB.

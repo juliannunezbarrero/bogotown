@@ -174,11 +174,31 @@ async function probarArranque(caso){
  }
 }
 
+// En carro llega un índice nuevo casi cada segundo. Los que se reemplazan se devuelven ya: sólo quedan los de las dos texturas.
+function probarDevolucion(){
+ const cam=new T.PerspectiveCamera(),estado=new T.Vector4(),sonda={trazado:{value:estado},triangulos:{value:null}}
+ const motor=motorActual=rayos(T,cam,sonda,false,'completo'),llegados=[]
+ worker.onmessage({data:{tipo:'listo'}})
+ motor.alta(new Float32Array(33),33,new Uint16Array([0,1,2]),3);worker.recibir('alta')
+ for(let i=0,ms=0;i<6;i++){
+  cam.position.x+=40;motor.actualizar(0,ms+=500)
+  const {x,z,version,textura}=worker.recibir('construir'),caras=new Float32Array(12*2000).map((_,k)=>k%997)
+  // Como indiceRayos.js: el búfer trae las filas completas de la textura.
+  const bvh=construirBVH(caras,x,z,n=>4096*(textura.alto>=Math.ceil(n/4096)?textura.alto:Math.ceil(n/4096/16)*16)),copia=bvh.slice()
+  worker.onmessage({data:{x,z,version,total:2000,bvh}});llegados.push(bvh)
+  motor.actualizar(0,ms+=500)
+  assert.equal(estado.x,copia.length/4);assert.deepEqual(sonda.triangulos.value.image.data.subarray(0,copia.length),copia)
+ }
+ assert.deepEqual(llegados.map(b=>b.length>0),[false,false,false,false,true,true])
+ motor.dispose()
+}
+
 const previo=globalThis.Worker
 try{
  globalThis.Worker=WorkerSimulado
  probar(true)
  probar(false)
+ probarDevolucion()
  for(const caso of ['listo','fallido','ausente'])await probarArranque(caso)
  console.log('Rayos · arranque, respaldo local, altas, bajas, giros, respuestas atrasadas y saltos verificados.')
 }finally{

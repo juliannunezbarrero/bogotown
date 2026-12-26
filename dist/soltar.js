@@ -108,6 +108,16 @@ export function plegarAlSubir(T,o){
   if(f?.usage===T.StaticDrawUsage)f.sePliega=true
  }
 }
+// Una cuadra que ya salió de la escena: nadie vuelve a leer lo que armó su Batch. El recolector tardaba medio minuto en pasar.
+export function devolverMalla(g){
+ for(const a of [g.index,...Object.values(g.attributes)]){
+  const f=a?.isInterleavedBufferAttribute?a.data:a
+  // Si alguien lo recorre por turnos, que lo recoja el navegador. Al plegado no se le pide `array`: lo abriría entero.
+  if(!f||f.lectores)continue
+  for(const l of Object.values(f.plegado??{}))if(ArrayBuffer.isView(l))devolver(l)
+  if(!f.alPedir&&!f.subido&&f.array.length)soltarArreglo.call(f)
+ }
+}
 // planos.js mide los vidrios más tarde: de ésos se conservan posición, lámina e índice.
 export function soltarMalla(T,o){
  const g=o.geometry,vidrio=!!o.material?.userData?.espejo
