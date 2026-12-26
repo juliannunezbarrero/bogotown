@@ -110,7 +110,7 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
  if(celdas){cuadras.value.wrapS=cuadras.value.wrapT=T.RepeatWrapping;cuadras.value.needsUpdate=true}
  if(relieve.malla.material)Object.assign(relieve.malla.material.uniforms,orto.uniformes,uniformesNubes,uniformsCerros,luzAire,{aparece:tinte,enVuelo,cuadras,sueloLejano,cajaSuelo:{value:new T.Vector4(...sueloLejos.caja)}})
  const fundido=alturaVuelo&&relieve.fundir?.()
- let poblado=false,abierta=false,pedir=false,pidiendoSuelo=false,enPlano=0,fijo=false,espera=0
+ let poblado=false,abierta=false,pedir=false,pidiendoSuelo=false,enPlano=0,fijo=false,pronto=false,espera=0
  function desnivel(x,z){
   const h=lejana(x,z);let mayor=0
   for(let a=0;a<8;a++){
@@ -129,20 +129,37 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   if(sueloLejano.value||pidiendoSuelo||fallosSuelo>demorasSuelo.length)return
   if((proximoIntento&&performance.now()<proximoIntento)||globalThis.navigator?.onLine===false)return
   pidiendoSuelo=true
-  new T.TextureLoader().load('ciudad/lejos/suelo.webp?v='+sueloLejos.version,t=>{
+  const url='ciudad/lejos/suelo.webp?v='+sueloLejos.version
+  const preparar=t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;return t}
+  const listo=t=>{
    pidiendoSuelo=false
    reiniciarIntentos()
    globalThis.removeEventListener?.('online',reiniciarIntentos)
-   if(!pedir&&!fijo){t.dispose();return}
-   t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8
-   sueloLejano.value=t
-  },undefined,()=>{
+   if(!pedir&&!pronto){t.onUpdate?.();t.dispose();return}
+   sueloLejano.value=preparar(t)
+  },fallo=()=>{
    pidiendoSuelo=false
    const demora=demorasSuelo[fallosSuelo++]
    if(demora!==undefined)proximoIntento=performance.now()+demora
    // Tras agotar la serie, sólo una reconexión habilita nuevos intentos.
    globalThis.addEventListener?.('online',reiniciarIntentos,{once:true})
+  }
+  if(typeof createImageBitmap==='function'&&scene.userData.subirImagen)abrirSuelo(url,preparar).then(listo,fallo)
+  else new T.TextureLoader().load(url,listo,undefined,fallo)
+ }
+ // Son 23 MB abierta. Una imagen de la página se descomprime y sube entera en el cuadro que la estrena: era el tirón más largo de
+ // todos, 100 ms a los cuatro segundos de entrar. Así se abre fuera del hilo y sube por franjas; sólo se muestra ya completa.
+ // Al terminar se suelta: si se pierden los gráficos se vuelve a pedir.
+ async function abrirSuelo(url,preparar){
+  const r=await fetch(url,mobile?undefined:{priority:'low'});if(!r.ok)throw Error('Suelo lejano '+r.status)
+  const imagen=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=preparar(new T.Texture(imagen))
+  const cerrar=()=>{t.onUpdate=null;imagen.close()}
+  await new Promise(seguir=>{
+   if(scene.userData.subirImagen(t,bien=>{if(bien)cerrar();else t.onUpdate=cerrar;seguir()}))return
+   t.onUpdate=cerrar;t.needsUpdate=true;seguir()
   })
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{if(sueloLejano.value===t){t.dispose();sueloLejano.value=null}},{once:true})
+  return t
  }
  scene.add(relieve.malla)
  // El último nivel usa el mismo id catastral y paleta que el edificio cercano.
@@ -354,7 +371,7 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    cola=perfilUrbano.filter(b=>!montados.has(b)&&distancia(b)<(abierta?4600:3050))
    cola.sort((a,b)=>distancia(a)-distancia(b))
   }
-  if(pedir||fijo)pedirSuelo()
+  if(pedir||pronto)pedirSuelo()
   siguienteCasa()
   if(!cola.length||ocupado)return
   if(!datos){
@@ -389,7 +406,8 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    }
   }
   // Cuatro segundos después de entrar, para no competir con las primeras cuadras.
-  espera=sueloFijo()?espera+paso:0;fijo=espera>4;poblado=fijo&&!software
+  // El suelo se pide un poco antes: abrirlo y subirlo por franjas toma medio segundo y debe estar completo a los cuatro.
+  espera=sueloFijo()?espera+paso:0;pronto=espera>3.2;fijo=espera>4;poblado=fijo&&!software
   if(Number.isFinite(camera.position?.x)){
    acercar(camera.position.x,camera.position.z)
    reales?.actualizar(camera.position.x,camera.position.z,poblado||enVuelo.value>0)
@@ -421,8 +439,8 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   // Conservar durante una vuelta corta. En terreno plano, soltar la
   // textura (unos 30 MiB con mipmaps) y las instancias aunque no viajemos.
   enPlano=pedir?0:enPlano+paso
-  if(enPlano>8&&(sueloLejano.value&&!fijo||casas.size&&!poblado)){
-   if(!fijo){sueloLejano.value?.dispose();sueloLejano.value=null}
+  if(enPlano>8&&(sueloLejano.value&&!pronto||casas.size&&!poblado)){
+   if(!pronto){sueloLejano.value?.dispose();sueloLejano.value=null}
    if(!poblado){for(const l of casas.values())if(l)soltar(l);casas.clear()}
   }
   luz.value=hora;relieve.seleccionar(camera)

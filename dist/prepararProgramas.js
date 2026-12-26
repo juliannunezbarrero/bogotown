@@ -1,3 +1,4 @@
+import {franjas} from './franjas.js'
 // Una consulta a WebGL que espera respuesta del proceso de la GPU (isReady,
 // estado del enlace, uniforms) dura lo que ese proceso tarde en vaciar su
 // cola: 0,1 ms en reposo, 20 a 50 ms medidos si está creando pipelines de
@@ -43,6 +44,7 @@ export function prepararProgramas(T,scene,camera,renderer){
  const mapas=['map','normalMap','emissiveMap','alphaMap','roughnessMap','metalnessMap','aoMap','bumpMap']
  const lineal=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
  let pendiente=false,activo=true
+ const grandes=franjas(T,renderer)
  const props=m=>renderer.properties.has(m)?renderer.properties.get(m):null
  function retirar(){vistos.delete(this)}
  function retirarLote(){instancias.delete(this)}
@@ -86,6 +88,13 @@ export function prepararProgramas(T,scene,camera,renderer){
   textura(t)
   if(!pendiente&&imagenes.size)programar()
  }
+ // Una imagen grande que todavía nadie dibuja: sube por franjas y avisa al terminar. Devuelve false si le toca subir entera.
+ registrar.imagen=(t,listo)=>{
+  if(!activo||!grandes.subir(t,listo))return false
+  if(!pendiente)programar()
+  return true
+ }
+ scene.userData.subirImagen=registrar.imagen
  registrar.mapas=objetos=>{
   if(!activo||!renderer.initTexture)return
   for(const o of objetos)if(o.material)for(const k of mapas)textura(o.material[k])
@@ -189,6 +198,7 @@ export function prepararProgramas(T,scene,camera,renderer){
    // Una consulta o subida no se puede interrumpir. Como máximo una
    // por fase, y no empezar la siguiente si se agotó el margen.
    const ms=plazo&&!plazo.didTimeout?Math.min(1,plazo.timeRemaining()):1
+   grandes.avanzar()
    const hasta=performance.now()+ms
    if(enlace.size)completar()
    if(performance.now()<hasta)compilar()
@@ -198,7 +208,7 @@ export function prepararProgramas(T,scene,camera,renderer){
    scene.removeEventListener('childadded',alta)
    for(const [o,mat] of [...espejos,...otros])mat.removeEventListener('dispose',o.isInstancedMesh?retirarLote:retirar)
    for(const t of imagenes)t.removeEventListener('dispose',cancelar)
-   espejos.length=otros.length=0;imagenes.clear();enlace.clear();lineal.dispose()
+   espejos.length=otros.length=0;imagenes.clear();enlace.clear();grandes.cerrar();lineal.dispose()
    console.warn('No se pudo anticipar el dibujo de la calle.',e)
    return
   }
@@ -210,14 +220,14 @@ export function prepararProgramas(T,scene,camera,renderer){
  }
  // Los programas del contexto perdido ya no existen: consultarlos apagaba la anticipación por el resto de la partida.
  renderer.domElement?.addEventListener?.('webglcontextrestored',()=>enlace.clear())
- registrar.pendientes=()=>espejos.length+otros.length+imagenes.size+enlace.size
+ registrar.pendientes=()=>espejos.length+otros.length+imagenes.size+enlace.size+grandes.pendientes
  // Antes del primer dibujo podemos compilar sin esperar un cuadro por
  // material. No girar en vacío si sólo falta la respuesta de la GPU.
  registrar.adelantar=()=>{
   const hasta=performance.now()+4
   while(registrar.pendientes()){
    procesar()
-   if(performance.now()>=hasta||!espejos.length&&!otros.length&&!imagenes.size)break
+   if(performance.now()>=hasta||!espejos.length&&!otros.length&&!imagenes.size&&!grandes.pendientes)break
   }
  }
  function alta({child}){registrar(child)}

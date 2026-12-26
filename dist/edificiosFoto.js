@@ -5,7 +5,7 @@
 import {reemplazosSur} from './surVirrey.js' // floristerías del Virrey, hechas a mano encima de su modelo de fotos
 import {telefono} from './telefono.js'
 import {conPlazo} from './turnos.js'
-import {T,mats,addMat} from './render.js'
+import {T,mats,addMat,scene} from './render.js'
 // Predios con modelo a mano encima del de fotos: las floristerías, la Gobernación (salitreA.js) y la Clínica Colombia
 // (clinicaColombia.js), porque sus fotos sólo vieron dos caras,
 // y la Reina Sofía (clinicasPrivadas.js) y Posgrados (salmonaPosgrados.js); y el Teatro Patria (teatrosCiudad.js).
@@ -230,8 +230,8 @@ function letreros({id},g,avisar,cerca){
  if(g.userData.liberarLetrerosFoto)return clave
  let m=mats[clave]
  if(!m){
-  const t=new T.Texture()
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.flipY=false
+  const lamina=imagen=>{const t=new T.Texture(imagen);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.flipY=false;return t}
+  let t=lamina(),enCamino=null
   m=addMat(clave,null,{map:t,alphaTest:.45})
   const estado=m.userData
   estado.usuariosFoto=estado.cercanosFoto=0
@@ -240,21 +240,42 @@ function letreros({id},g,avisar,cerca){
    t.onUpdate=null
    t.image?.close?.()
   }
+  // Una lámina completa son hasta 15 MB y subirla de una vez detenía el cuadro 70 ms: sube aparte, por franjas, y releva a la que
+  // se está viendo cuando ya está entera.
+  function relevar(imagen,chica){
+   const nueva=lamina(imagen)
+   if(!scene.userData.subirImagen?.(nueva,bien=>{
+    enCamino=null
+    t.onUpdate?.();t.dispose()
+    t=m.map=nueva;reducida=chica
+    if(bien)soltar();else t.onUpdate=soltar
+   }))return false
+   enCamino={nueva,chica}
+   return true
+  }
+  function detener(){
+   if(!enCamino)return
+   enCamino.nueva.dispose();enCamino.nueva.image.close();enCamino=null
+  }
+  estado.detenerFoto=detener
   async function pintar(){
    const turno=++generacion
    try{
     const atlas=typeof createImageBitmap==='function'?await (archivo??=descargarAtlas(id)):null
     if(turno!==generacion||mats[clave]!==m)return
     const deCerca=estado.cercanosFoto&&!desdeArriba,tamano=deCerca?atlas?.cercano:atlas?.reducido,chica=telefono?!deCerca:!!tamano
+    if(enCamino?.chica===chica)return
+    detener()
     if(t.image&&reducida===chica)return
     const imagen=atlas?await decodificar(atlas.blob,tamano):await abrirImagen(archivoFoto(id,'webp'))
     if(mats[clave]!==m||turno!==generacion){imagen.close?.();return}
+    fallas=0
+    if(relevar(imagen,chica))return
     // Three necesita almacenamiento nuevo al cambiar las dimensiones.
     if(t.image){t.onUpdate?.();t.dispose()}
     reducida=chica
     t.image=imagen;t.needsUpdate=true
     t.onUpdate=soltar
-    fallas=0
     avisar?.(t)
    }catch(e){
     if(mats[clave]===m&&turno===generacion){
@@ -285,6 +306,7 @@ function letreros({id},g,avisar,cerca){
    return
   }
   delete mats[clave]
+  estado.detenerFoto()
   m.map.onUpdate?.();m.map.image=null
   m.map.dispose();m.dispose()
  }
