@@ -11,6 +11,7 @@ import {porNegocio} from './casasBase.js'
 import {barrioDe,sortear,calzadaDe,andenDe,franjasEn} from './casasBarrios.js'
 import {conjuntoDe} from './sedes.js'
 import {telefono as movil} from './telefono.js'
+import {devolver} from './soltar.js'
 const {ceil,min,max,floor,round,hypot,abs}=Math
 const PISO1=2.72,PISO=2.5,ANDEN=.16,LAMINA='carpinteria',PIEL='pielPopular'
 // En celular las láminas y las pieles se decodifican a la mitad del lado: una cuarta parte de la memoria. Enteras pedían 52 MB
@@ -29,6 +30,8 @@ async function leerPieles(fam){
   const q=g.getImageData(0,0,LADO*2,LADO).data
   // La primera fila de la textura es v=0: guardar de abajo hacia arriba.
   for(let y=0,o=k*LADO*LADO*4;y<LADO;y++)for(let x=0,i=(LADO-1-y)*LADO*8;x<LADO;x++,i+=4,o+=4){datos[o]=q[i];datos[o+1]=q[i+1];datos[o+2]=q[i+2];datos[o+3]=q[i+LADO*4]}
+  // Cada fila leída pesa 2 MiB: la común trae 25 y quedaban esperando al recolector en plena carga.
+  devolver(q)
   await (globalThis.scheduler?.yield?.()??new Promise(r=>setTimeout(r,0)))
  }
  b.close();return {datos,lado:LADO,n}
@@ -101,7 +104,7 @@ function materialDe(fam,T,mats){
  const blanco=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1)
  p.format=T.RGBAFormat;p.type=T.UnsignedByteType;p.colorSpace=T.SRGBColorSpace;p.wrapS=p.wrapT=T.RepeatWrapping;p.minFilter=T.LinearMipmapLinearFilter;p.magFilter=T.LinearFilter
  p.generateMipmaps=true;p.anisotropy=8;p.needsUpdate=true;blanco.needsUpdate=true
- const soltar=()=>{p.onUpdate=null;p.image.data=capas.datos=null}
+ const soltar=()=>{p.onUpdate=null;devolver(p.image.data);p.image.data=capas.datos=null}
  p.onUpdate=soltar
  subidas.push({t:p,async leer(){p.image.data=(await leerPieles(fam)).datos;p.onUpdate=soltar}})
  const m=addMat(PIEL+fam,null,{map:blanco,side:T.DoubleSide,specular:0x141414,shininess:10}),antes=m.onBeforeCompile,clave=m.customProgramCacheKey

@@ -620,6 +620,8 @@ export class Batch{
    if((i&8191)===8191)yield
   }
   g.setAttribute('normal',new T.BufferAttribute(b,4,true))
+  // La de decimales ya no la tiene nadie.
+  a.buffer.transfer?.(0)
  }
  // Las caras vecinas repiten esquinas: la misma posición, normal, color y lámina. Guardar una y apuntar el índice a ella deja cada
  // triángulo con los mismos números y en el mismo orden. Basta recordar las últimas de cada casilla: casi todas las repetidas

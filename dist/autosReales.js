@@ -302,12 +302,16 @@ async function pedir(){
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
-  const datos=await abrirMalla(await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),meta.cerca,turno),partes={}
+  const apretada=await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),datos=await abrirMalla(apretada,meta.cerca,turno),partes={}
+  if(datos!==apretada)apretada.transfer?.(0)
   comprobar(datos,0,meta.cerca)
   for(const [pieza,tabla] of Object.entries(meta.cerca)){
    await turno()
    partes[pieza]=geometria(datos,0,tabla,meta.escala,pieza==='luna'||pieza==='faro')
   }
+  // El índice era una ventana sobre la malla abierta y la retenía entera, a 16 bytes por vértice. Se copia y lo demás se devuelve.
+  for(const {index} of Object.values(partes))index.array=index.array.slice()
+  datos.transfer?.(0)
   if(conInterior(clave)){await turno();partes.moldura=agregarInterior(clave,partes.moldura,partes.luna,meta)}
   cercanos.set(clave,partes)
   reintentos.delete(clave)
