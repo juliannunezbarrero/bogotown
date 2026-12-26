@@ -595,29 +595,20 @@ export class Batch{
  static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
  static circulos=new Map()
- // 2: cabe en Int8 con error < 1e-4 por componente; 1: unitaria en Int16; 0: conservar Float32.
- static estadoNormal(estado,x,y,z){
-  const l2=x*x+y*y+z*z
-  if(!(l2<=1.02))return 0
-  if(estado<2||l2===0)return estado
-  const inv=Math.abs(l2-1)<1e-5?1:1/Math.sqrt(l2)
-  const ux=x*inv,uy=y*inv,uz=z*inv
-  return Math.abs(ux-Math.round(ux*127)/127)<1e-4&&Math.abs(uy-Math.round(uy*127)/127)<1e-4&&Math.abs(uz-Math.round(uz*127)/127)<1e-4?2:1
- }
  // Compacta normales Float32 a Int8 (4 B/v) si todas caben con error < 1e-4 por componente; si no, Int16 (8 B/v).
  static *empacarNormal(g,unitarias=false){
   const n=g.attributes.normal
   if(!n||!(n.array instanceof Float32Array)||n.itemSize!==3||n.isInterleavedBufferAttribute)return
   const a=n.array,total=n.count
-  let estado=2
+  let chica=true
   for(let i=0;i<total;i++){
-   const j=i*3
-   estado=Batch.estadoNormal(estado,a[j],a[j+1],a[j+2])
-   if(estado===0)return
-   if(unitarias&&estado<2)break
+   const j=i*3,x=a[j],y=a[j+1],z=a[j+2],l2=x*x+y*y+z*z
+   if(!(l2<=1.02))return
+   if(chica&&l2){const k=127/Math.sqrt(l2),u=x*k,v=y*k,w=z*k;chica=Math.abs(u-Math.round(u))<.0127&&Math.abs(v-Math.round(v))<.0127&&Math.abs(w-Math.round(w))<.0127}
+   if(unitarias&&!chica)break
    if((i&16383)===16383)yield
   }
-  const tope=estado===2?127:32767,b=new (estado===2?Int8Array:Int16Array)(total*4)
+  const tope=chica?127:32767,b=new (chica?Int8Array:Int16Array)(total*4)
   for(let i=0;i<total;i++){
    const j=i*3,k=i*4,x=a[j],y=a[j+1],z=a[j+2],l2=x*x+y*y+z*z
    const inv=l2===0?0:Math.abs(l2-1)<1e-5?tope:tope/Math.sqrt(l2)
@@ -632,24 +623,29 @@ export class Batch{
  static casillas=new Int32Array(4096)
  static destinos=new Uint32Array(16384)
  static *unir(o){
-  const p=o.pos.array,n=o.n.array,c=o.c.array,u=o.u?.array,total=o.pos.length/3
+  const total=o.pos.length/3
   if(total<64)return
+  // Comparar por palabras de 32 bits: dos por normal o color compactos, tres en decimales.
+  const ver=a=>new Uint32Array(a.buffer,a.byteOffset,a.byteLength>>2),p=o.pos.array,P=ver(p),U=o.u&&ver(o.u.array)
+  const datos=l=>[ver((l.lista??l).array),l.lista&&!l.ancha?2:3],[N,nn]=datos(o.n),[C,nc]=datos(o.c)
   // Se prestan mientras dura la pasada: entre turnos puede empezar otra malla.
   const lugares=Batch.casillas??new Int32Array(4096),destinos=Batch.destinos?.length>=total?Batch.destinos:new Uint32Array(Math.ceil(total*1.25))
   Batch.casillas=Batch.destinos=null
   lugares.fill(-1)
   let q=0
   for(let i=0;i<total;i++){
-   const a=3*i,b=2*i,x=p[a],y=p[a+1],z=p[a+2],nx=n[a],ny=n[a+1],nz=n[a+2]
-   const h=Math.imul(x*512|0,73856093)^Math.imul(y*512|0,19349663)^Math.imul(z*512|0,83492791)^Math.imul((nx*3+ny*5+nz*7)*64|0,2654435761)
-   const k=(h^h>>>12^h>>>24)&4095,e=lugares[k],d=3*e,f=2*e
-   if(e>=0&&p[d]===x&&p[d+1]===y&&p[d+2]===z&&n[d]===nx&&n[d+1]===ny&&n[d+2]===nz&&
-    c[d]===c[a]&&c[d+1]===c[a+1]&&c[d+2]===c[a+2]&&(!u||u[f]===u[b]&&u[f+1]===u[b+1]))destinos[i]=e
+   const a=3*i,b=nn*i,d=nc*i,f=2*i
+   const h=Math.imul(p[a]*512|0,73856093)^Math.imul(p[a+1]*512|0,19349663)^Math.imul(p[a+2]*512|0,83492791)^Math.imul(N[b]^N[b+1]>>>3,2654435761)
+   const k=(h^h>>>12^h>>>24)&4095,e=lugares[k],A=3*e,B=nn*e,D=nc*e,F=2*e
+   if(e>=0&&P[A]===P[a]&&P[A+1]===P[a+1]&&P[A+2]===P[a+2]&&N[B]===N[b]&&N[B+1]===N[b+1]&&(nn<3||N[B+2]===N[b+2])&&
+    C[D]===C[d]&&C[D+1]===C[d+1]&&(nc<3||C[D+2]===C[d+2])&&(!U||U[F]===U[f]&&U[F+1]===U[f+1]))destinos[i]=e
    else{
     if(q!==i){
-     const s=3*q,t=2*q
-     p[s]=x;p[s+1]=y;p[s+2]=z;n[s]=nx;n[s+1]=ny;n[s+2]=nz;c[s]=c[a];c[s+1]=c[a+1];c[s+2]=c[a+2]
-     if(u){u[t]=u[b];u[t+1]=u[b+1]}
+     const s=3*q,t=nn*q,v=nc*q,w=2*q
+     P[s]=P[a];P[s+1]=P[a+1];P[s+2]=P[a+2];N[t]=N[b];N[t+1]=N[b+1];C[v]=C[d];C[v+1]=C[d+1]
+     if(nn>2)N[t+2]=N[b+2]
+     if(nc>2)C[v+2]=C[d+2]
+     if(U){U[w]=U[f];U[w+1]=U[f+1]}
     }
     lugares[k]=destinos[i]=q++
    }
@@ -658,24 +654,30 @@ export class Batch{
   if(q<total){
    const indices=o.i.array
    for(let i=0;i<o.i.length;i++){indices[i]=destinos[indices[i]];if((i&65535)===65535)yield}
-   o.pos.length=o.n.length=o.c.length=3*q
+   o.pos.length=3*q
+   for(const l of [o.n,o.c])if(l.recortar)l.recortar(q);else l.length=3*q
    if(o.u)o.u.length=2*q
   }
-  Batch.casillas=lugares;Batch.destinos=destinos
+  Batch.casillas=lugares
+  // Lo grande se devuelve ya: no vale la pena guardarlo para la próxima malla enorme.
+  if(destinos.length<=65536)Batch.destinos=destinos;else destinos.buffer.transfer?.(0)
  }
  static Lista=class{
   // Sólo se reciclan listas de trabajo, nunca atributos vivos en Three.
   // Hasta dos reservas por tamaño y tipo, menos de 12 MiB en total.
   static flotantes=new Map()
   static indices=new Map()
+  static normales=new Map()
+  static colores=new Map()
   constructor(Tipo){
-   this.reservas=Tipo===Float32Array?Batch.Lista.flotantes:Batch.Lista.indices
+   const L=Batch.Lista
+   this.reservas=Tipo===Float32Array?L.flotantes:Tipo===Int16Array?L.normales:Tipo===Uint16Array?L.colores:L.indices
    this.array=this.reservas.get(48)?.pop()??new Tipo(48)
    this.length=0
   }
   devolver(){
    const datos=this.array,n=datos.length
-   if(n<=48*8192){
+   if(datos.byteLength<=48*16384){
     let libres=this.reservas.get(n)
     if(!libres)this.reservas.set(n,libres=[])
     if(libres.length<2){libres.push(datos);return}
@@ -708,14 +710,61 @@ export class Batch{
    this.length=fin
   }
   fill(valor,desde){this.array.fill(valor,desde,this.length)}
+  // `n` vértices con los mismos tres datos.
+  poner(n,x,y,z){
+   const i=this.length,d=this.reservar(3*n)
+   for(let j=i;j<this.length;j+=3){d[j]=x;d[j+1]=y;d[j+2]=z}
+  }
+ }
+ // Normales o colores que nacen en 16 bits, cuatro datos por vértice, sin pasar por un arreglo de decimales. `length` cuenta de a
+ // tres, como en las demás listas. Lo que no cabe (un color mayor que 1, una normal cuyo largo dice algo) la pasa a decimales.
+ static Compacta=class{
+  constructor(color){
+   this.color=color;this.chica=!color;this.ancha=false;this.length=0
+   this.lista=new Batch.Lista(color?Uint16Array:Int16Array)
+   this.x=this.y=this.z=NaN;this.a=this.b=this.c=0
+  }
+  // Las caras seguidas suelen repetir el dato: se calcula una vez.
+  medir(x,y,z){
+   if(this.color){
+    if(!(x>=0&&x<=1&&y>=0&&y<=1&&z>=0&&z<=1))return false
+    this.a=Math.round(x*65535);this.b=Math.round(y*65535);this.c=Math.round(z*65535)
+   }else{
+    const l2=x*x+y*y+z*z
+    if(!(Math.abs(l2-1)<2e-3||l2===0))return false
+    const k=l2===0||Math.abs(l2-1)<1e-5?1:1/Math.sqrt(l2),X=x*k,Y=y*k,Z=z*k
+    this.a=Math.round(X*32767);this.b=Math.round(Y*32767);this.c=Math.round(Z*32767)
+    // ¿Alcanza con 8 bits? Error por componente menor que 1e-4.
+    if(this.chica){const u=X*127,v=Y*127,w=Z*127;this.chica=Math.abs(u-Math.round(u))<.0127&&Math.abs(v-Math.round(v))<.0127&&Math.abs(w-Math.round(w))<.0127}
+   }
+   this.x=x;this.y=y;this.z=z
+   return true
+  }
+  poner(n,x,y,z){
+   if(!this.ancha&&(x!==this.x||y!==this.y||z!==this.z)&&!this.medir(x,y,z))this.ensanchar()
+   this.length+=3*n
+   if(this.ancha){this.lista.poner(n,x,y,z);return}
+   const {lista,a,b,c}=this,i=lista.length,d=lista.reservar(4*n)
+   for(let j=i;j<lista.length;j+=4){d[j]=a;d[j+1]=b;d[j+2]=c;d[j+3]=0}
+  }
+  push(a,b,c,d,e,f){this.poner(1,a,b,c);if(arguments.length>3)this.poner(1,d,e,f)}
+  ensanchar(){
+   if(this.ancha)return
+   const vieja=this.lista,d=vieja.array,k=this.color?65535:32767,nueva=this.lista=new Batch.Lista(Float32Array)
+   const w=nueva.reservar(this.length)
+   for(let i=0,j=0;i<this.length;i+=3,j+=4){w[i]=d[j]/k;w[i+1]=d[j+1]/k;w[i+2]=d[j+2]/k}
+   vieja.devolver();this.ancha=true
+  }
+  recortar(vertices){this.length=3*vertices;this.lista.length=(this.ancha?3:4)*vertices}
+  devolver(){this.lista.devolver()}
  }
  static lote(m,compactar=true){
   const editable=m==='grass'||m==='paving',A=Batch.Lista
   // El arbolado consulta y modifica el terreno antes de terminarlo. Sus
   // coordenadas y colores intermedios conservan la precisión de Number.
-  return {m,pos:editable?[]:new A(Float32Array),n:new A(Float32Array),
-   c:editable?[]:new A(Float32Array),u:compactar&&Batch.sinUV.has(m)?null:new A(Float32Array),i:editable?[]:new A(Uint32Array),
-   nEstado:2,cCabe:true}
+  return {m,pos:editable?[]:new A(Float32Array),n:compactar&&m!=='baldosaT'&&!Batch.suelosNormales.has(m)?new Batch.Compacta(false):new A(Float32Array),
+   c:editable?[]:compactar&&!Batch.colorExacto.has(m)?new Batch.Compacta(true):new A(Float32Array),
+   u:compactar&&Batch.sinUV.has(m)?null:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
  }
  constructor(group=scene,split=true,compactar=true){
   this.g=group;this.chunks={};this.split=split;this.compactar=compactar
@@ -758,42 +807,27 @@ export class Batch{
    // Con las tres primeras esquinas en línea, la normal sale de la otra mitad del cuadrilátero.
    if(p.length>3&&normal.lengthSq()<1e-8){normal.copy(lado);normal.cross(lado.fromArray(p[3]).sub(origen))}
    normal.normalize()
-   if(o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,normal.x,normal.y,normal.z)
   }
   const color=colores?null:col(c)
-  if(color&&o.cCabe&&!(color.r>=0&&color.r<=1&&color.g>=0&&color.g<=1&&color.b>=0&&color.b<=1))o.cCabe=false
+  const cantidad=p.length
   // Reservar una vez por cara y atributo en los lotes no editables.
   if(o.pos.array){
-   const cantidad=p.length
-   const pos=o.pos.reservar(3*cantidad),normal=o.n.reservar(3*cantidad)
-   const rgb=o.c.reservar(3*cantidad),tex=o.u?.reservar(2*cantidad)
+   const pos=o.pos.reservar(3*cantidad),tex=o.u?.reservar(2*cantidad)
    for(let j=0,k=a*3,l=a*2;j<cantidad;j++,k+=3,l+=2){
-    const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
+    const v=p[j]
     pos[k]=v[0];pos[k+1]=v[1];pos[k+2]=v[2]
-    if(n.isVector3){
-     normal[k]=n.x;normal[k+1]=n.y;normal[k+2]=n.z
-     if(norms&&o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n.x,n.y,n.z)
-    }else{
-     normal[k]=n[0];normal[k+1]=n[1];normal[k+2]=n[2]
-     if(norms&&o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n[0],n[1],n[2])
-    }
-    rgb[k]=co.r;rgb[k+1]=co.g;rgb[k+2]=co.b
-    if(colores&&o.cCabe&&!(co.r>=0&&co.r<=1&&co.g>=0&&co.g<=1&&co.b>=0&&co.b<=1))o.cCabe=false
     if(tex){tex[l]=uv[j*2];tex[l+1]=uv[j*2+1]}
    }
-  }else for(let j=0;j<p.length;j++){
-   const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
-   o.pos.push(v[0],v[1],v[2])
-   if(n.isVector3){
-    o.n.push(n.x,n.y,n.z)
-    if(norms&&o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n.x,n.y,n.z)
-   }else{
-    o.n.push(n[0],n[1],n[2])
-    if(norms&&o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n[0],n[1],n[2])
-   }
-   o.c.push(co.r,co.g,co.b)
-   if(colores&&o.cCabe&&!(co.r>=0&&co.r<=1&&co.g>=0&&co.g<=1&&co.b>=0&&co.b<=1))o.cCabe=false
-   o.u.push(uv[j*2],uv[j*2+1])
+   if(color)o.c.poner(cantidad,color.r,color.g,color.b)
+   else for(let j=0;j<cantidad;j++){const co=col(c[j]);o.c.poner(1,co.r,co.g,co.b)}
+  }else for(let j=0;j<cantidad;j++){
+   const co=color||col(c[j]),v=p[j]
+   o.pos.push(v[0],v[1],v[2]);o.c.push(co.r,co.g,co.b);o.u.push(uv[j*2],uv[j*2+1])
+  }
+  if(!norms){const {x,y,z}=this.normal;o.n.poner(cantidad,x,y,z)}
+  else for(let j=0;j<cantidad;j++){
+   const n=norms[j]
+   if(n.isVector3)o.n.poner(1,n.x,n.y,n.z);else o.n.poner(1,n[0],n[1],n[2])
   }
   o.i.push(a,a+1,a+2);if(p.length===4)o.i.push(a,a+2,a+3)
  }
@@ -830,10 +864,8 @@ export class Batch{
     n.copy(u).multiplyScalar(circulo[i]).addScaledVector(v,circulo[i+1])
     const j=o.pos.length/3,t=franja+(i/2)/N
     o.pos.push(a[0]+n.x*r,a[1]+n.y*r,a[2]+n.z*r,b[0]+n.x*s,b[1]+n.y*s,b[2]+n.z*s)
-    o.n.push(n.x,n.y,n.z,n.x,n.y,n.z)
-    o.c.push(color.r,color.g,color.b,color.r,color.g,color.b)
+    o.n.poner(2,n.x,n.y,n.z);o.c.poner(2,color.r,color.g,color.b)
     if(o.u)o.u.push(t,0,t,1)
-    if(o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n.x,n.y,n.z)
     if(i)o.i.push(j-2,j,j+1,j-2,j+1,j-1)
    }
    return
@@ -869,35 +901,29 @@ export class Batch{
    for(const [k,attr,s] of [['position','pos',3],['color','c',3],['normal','n',3],['uv','u',2],['index','i',1]]){
     const a=o[attr]
     if(!a)continue
-    const datos=a.array,src=datos??a,len=a.length
-    if(this.compactar&&k==='normal'&&!dejaNormal&&o.nEstado){
-     // Int8 sólo si todas las normales del lote caben con error < 1e-4 por componente; si no, Int16.
-     // El celular ya usaba Int8 en todo lo que no refleja (soltar.js): ahí la memoria manda.
-     // nEstado lo lleva face(); quien escribe directo en el lote puede no avisar, así que aquí se comprueba cada normal.
-     const forzar=Batch.celular&&!mat.envMap&&!mat.userData?.espejo
-     let chica=o.nEstado===2||forzar,b=null
-     for(let vuelta=0;vuelta<2&&!b;vuelta++){
-      const tope=chica?127:32767,q=new (chica?Int8Array:Int16Array)(nv*4)
-      let cabe=true,unitaria=true
-      for(let i=0;i<nv;i++){
-       const j=i*3,m=i*4,x=src[j],y=src[j+1],z=src[j+2],l2=x*x+y*y+z*z
-       if(!(l2<=1.02)){unitaria=false;break}
-       const inv=l2===0?0:Math.abs(l2-1)<1e-5?1:1/Math.sqrt(l2),u=x*inv*tope,v=y*inv*tope,w=z*inv*tope
-       const U=q[m]=Math.round(u),V=q[m+1]=Math.round(v),W=q[m+2]=Math.round(w)
-       if(chica&&!forzar&&!(Math.abs(U-u)<.0127&&Math.abs(V-v)<.0127&&Math.abs(W-w)<.0127)){cabe=false;break}
-       if(++usados>=10922){usados=0;yield}
+    if(a.lista){
+     // Un suelo que sólo se supo suelo al final recalcula sus normales: necesita decimales.
+     if(k==='normal'&&dejaNormal)a.ensanchar()
+     if(!a.ancha){
+      // Int8 si todas las normales caben casi exactas. El celular ya usaba Int8 en todo lo que no refleja: ahí la memoria manda.
+      const chica=k==='normal'&&(a.chica||Batch.celular&&!mat.envMap&&!mat.userData?.espejo)
+      const d=a.lista.array,b=new (k==='color'?Uint16Array:chica?Int8Array:Int16Array)(nv*4)
+      for(let j=0;j<b.length;j+=32768){
+       const fin=Math.min(j+32768,b.length)
+       if(chica)for(let i=j;i<fin;i++)b[i]=Math.round(d[i]*127/32767)
+       else b.set(d.subarray(j,fin),j)
+       usados+=fin-j
+       if(usados>=32768){usados=0;yield}
       }
-      if(!unitaria)break
-      if(cabe)b=q;else chica=false
-     }
-     if(b){
-      if(datos)a.devolver()
-      o[attr]=null
-      g.setAttribute(k,new T.BufferAttribute(b,4,true))
+      a.devolver();o[attr]=null
+      // El color, tres datos con paso de cuatro (8 B, alineado a 4 B): sigue siendo RGB sin alfa.
+      g.setAttribute(k,k==='color'?new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true):new T.BufferAttribute(b,4,true))
       continue
      }
     }
-    if(this.compactar&&k==='color'&&o.cCabe&&!Batch.colorExacto.has(o.m)){
+    const datos=a.lista?a.lista.array:a.array,src=datos??a,len=a.length
+    // Los lotes editables (césped y losas) llevan el color en una lista corriente hasta aquí.
+    if(this.compactar&&k==='color'&&!datos&&!Batch.colorExacto.has(o.m)){
      let b=new Uint16Array(nv*4)
      for(let i=0;i<nv;i++){
       const j=i*3,q=i*4,R=src[j],G=src[j+1],B=src[j+2]
@@ -907,9 +933,7 @@ export class Batch{
       if(++usados>=10922){usados=0;yield}
      }
      if(b){
-      if(datos)a.devolver()
       o[attr]=null
-      // Tres canales en paso de cuatro Uint16 (8 B, alineado a 4 B): conserva color RGB sin alfa.
       g.setAttribute(k,new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true))
       continue
      }

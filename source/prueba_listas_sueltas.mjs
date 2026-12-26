@@ -39,10 +39,13 @@ const [g,nacidos]=anotar(()=>{
  for(let i=0;i<CARAS;i++)for(const m of ['ladrillo','vidrio'])b.face(m,[[i,1,0],[i+1,1,0],[i+1,2,0],[i,2,0]],0x336699)
  return b.finish()
 })
-const vivas=deMallas(g),reserva=new Set([Batch.Lista.flotantes,Batch.Lista.indices].flatMap(m=>[...m.values()].flat().map(a=>a.buffer)))
+const vivas=deMallas(g),{flotantes,indices,normales,colores}=Batch.Lista
+const reserva=new Set([flotantes,indices,normales,colores].flatMap(m=>[...m.values()].flat().map(a=>a.buffer)))
+assert.ok(bytes(reserva)<12*1048576)
+// Las dos mesas de unir esquinas son fijas y chicas.
+for(const a of [Batch.casillas,Batch.destinos])if(a){assert.ok(a.byteLength<=262144);reserva.add(a.buffer)}
 const sobra=[...nacidos].filter(b=>!vivas.has(b)&&!reserva.has(b))
 assert.equal(bytes(sobra),0,'quedaron listas de trabajo ocupadas')
-assert.ok(bytes(reserva)<12*1048576)
 for(const o of g.children){
  const {position:p,normal:n,color:c,uv}=o.geometry.attributes,i=o.geometry.index
  assert.equal(p.count,CARAS*4);assert.equal(i.count,CARAS*6)

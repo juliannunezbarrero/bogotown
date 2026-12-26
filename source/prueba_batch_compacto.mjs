@@ -59,13 +59,17 @@ try{
  const gRef=await ref.construirSector('0_0',2)
  assert.equal(g.children.length,gRef.children.length,'Cantidad de mallas distinta')
 
- let maxErrNormal=0,maxErrColor=0,mallasInt8=0,mallasInt16=0,mallasColor16=0,mallasSinUV=0,mallasConUV=0,diagonalesEnSector=0
+ let maxErrNormal=0,maxErrColor=0,mallasInt8=0,mallasInt16=0,mallasExactas=0,mallasColor16=0,mallasSinUV=0,mallasConUV=0,diagonalesEnSector=0
  for(let m=0;m<g.children.length;m++){
   const o=g.children[m],oRef=gRef.children[m]
   if(!o.isMesh||o.isInstancedMesh)continue
   const geo=o.geometry,geoRef=oRef.geometry
   const pos=geo.attributes.position,posRef=geoRef.attributes.position
-  assert.equal(pos.count,posRef.count,'Vértices distintos en malla '+m)
+  // Las esquinas repetidas se unen (prueba_esquinas_unidas.mjs): cada vértice se compara con el suyo a través de los índices.
+  const I=geo.index.array,R=geoRef.index.array,suyo=new Uint32Array(pos.count).fill(0xffffffff)
+  assert.equal(I.length,R.length,'Triángulos distintos en malla '+m)
+  for(let i=0;i<I.length;i++)suyo[I[i]]=R[i]
+  assert.ok(!suyo.includes(0xffffffff),'Vértice sin triángulo en malla '+m)
 
   // Normales: comprobar tipo y error por componente respecto a Float32 normalizado.
   const nor=geo.attributes.normal,norRef=geoRef.attributes.normal
@@ -78,7 +82,7 @@ try{
   const div=es8?127:es16?32767:1,paso=es32?3:4
   let errMalla=0,errSiInt8=0
   for(let i=0;i<pos.count;i++){
-   const j=i*3,k=i*paso
+   const j=suyo[i]*3,k=i*paso
    const rx=arrRef[j],ry=arrRef[j+1],rz=arrRef[j+2]
    const l2=rx*rx+ry*ry+rz*rz
    const inv=!es32&&l2>0?1/Math.sqrt(l2):1
@@ -109,15 +113,17 @@ try{
   assert.equal(Boolean(col),Boolean(colRef),'Presencia de color distinta en malla '+m)
   if(col){
    if(col.isInterleavedBufferAttribute&&col.data.array instanceof Uint16Array)mallasColor16++
-   const cRef=colRef.array
+   const cRef=colRef.array,exacto=[...Batch.colorExacto].some(k=>mats[k]===o.material)
+   mallasExactas+=exacto
    for(let i=0;i<pos.count;i++){
-    const j=i*3
+    const j=suyo[i]*3
     const err=Math.max(
      Math.abs(col.getX(i)-cRef[j]),
      Math.abs(col.getY(i)-cRef[j+1]),
      Math.abs(col.getZ(i)-cRef[j+2])
     )
     if(err>maxErrColor)maxErrColor=err
+    if(exacto)assert.equal(err,0,'El sombreador saca datos de este color y llegó redondeado: malla '+m)
    }
   }
 
@@ -134,6 +140,7 @@ try{
  assert.ok(maxErrColor<2e-5,'Error máximo de colores excede 2e-5: '+maxErrColor)
  assert.ok(mallasInt8>=1,'Ninguna malla alineada usó Int8 en 0_0')
  assert.ok(mallasInt16>=1,'Ninguna malla diagonal usó Int16 en 0_0')
+ assert.ok(mallasExactas>=1,'No hubo vidrio que comprobar en 0_0')
  assert.ok(mallasColor16>=1,'Ninguna malla usó Uint16 en color en 0_0')
  assert.ok(diagonalesEnSector>=1,'El sector 0_0 no tuvo mallas diagonales para validar Int8 vs Int16')
  assert.ok(mallasSinUV>=1&&mallasConUV>=1,'Deben coexistir mallas con y sin UV')
