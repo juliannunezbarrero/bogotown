@@ -73,8 +73,8 @@ function comprobar(datos,base,tabla){
 }
 // Las mallas cercanas viajan apretadas, en autos/cerca (source/autos/apretar.mjs). Las de siempre siguen en autos/ con su formato: una
 // partida abierta desde antes de publicar las pide ahí y no sabe abrir éstas. Cómo van: cada dato se guarda como lo que falta para llegar a él desde otro
-// vértice de su triángulo, y por columnas; así el gzip pesa la mitad. Al abrir quedan los mismos vértices y triángulos, en el mismo
-// orden, con la tabla de siempre. Una malla sin la firma se usa tal cual.
+// vértice de su triángulo, y por columnas; así el gzip pesa la mitad. Al abrir queda el archivo original, byte por byte: el orden de
+// los vértices también cuenta, porque el reflejo y la sombra (moviles.js) se quedan con el primero de cada casilla. Una malla sin la firma se usa tal cual.
 export const firmaApretada=0x31525041 // «APR1»
 // Normal de la cara en la escala del archivo. La usan el que aprieta y el que abre: sólo sumas, productos y raíz, que dan igual en
 // todos los navegadores.
@@ -122,10 +122,38 @@ export async function abrirMalla(datos,tablas,turno=()=>{}){
     for(let q=0;q<7;q++)v8[o+9+q]=(x?v8[16*r+9+q]:0)+fuente[resto+q*NV+m]
    }
   }
+  devolverOrden(abierto,desde,nv,indices)
   vi+=nv
  }
  return abierto
 }
+// convertir.py deja los vértices de cada pieza sin repetir y ordenados por sus 16 bytes. Apretados van por orden de aparición: aquí se
+// vuelven a ordenar. La clave lleva los seis bytes de la posición y el número del vértice; los que comparten posición se ordenan aparte.
+function devolverOrden(abierto,desde,nv,indices){
+ const b=new Uint8Array(abierto,desde,nv*16),claves=new BigUint64Array(nv),k32=new Uint32Array(claves.buffer),lugar=new Uint16Array(nv)
+ const [bajo,alto]=ordenBytes
+ for(let i=0,o=0;i<nv;i++,o+=16){
+  k32[2*i+bajo]=(b[o+4]<<24|b[o+5]<<16|i)>>>0
+  k32[2*i+alto]=(b[o]<<24|b[o+1]<<16|b[o+2]<<8|b[o+3])>>>0
+ }
+ claves.sort()
+ const antes=i=>k32[2*i+bajo]&65535,misma=(i,j)=>k32[2*i+alto]===k32[2*j+alto]&&k32[2*i+bajo]>>>16===k32[2*j+bajo]>>>16
+ const menor=(x,y)=>{for(let q=6;q<16;q++){const d=b[16*x+q]-b[16*y+q];if(d)return d<0}return false}
+ const orden=new Uint16Array(nv)
+ for(let i=0;i<nv;i++){
+  const x=antes(i);let j=i
+  while(j&&misma(j-1,i)&&menor(x,orden[j-1])){orden[j]=orden[j-1];j--}
+  orden[j]=x
+ }
+ const copia=new Uint32Array(abierto.slice(desde,desde+nv*16)),v=new Uint32Array(abierto,desde,nv*4)
+ for(let i=0;i<nv;i++){
+  const o=4*orden[i],d=4*i
+  lugar[orden[i]]=i;v[d]=copia[o];v[d+1]=copia[o+1];v[d+2]=copia[o+2];v[d+3]=copia[o+3]
+ }
+ for(let i=0;i<indices.length;i++)indices[i]=lugar[indices[i]]
+}
+// En qué mitad de un entero de 64 bits queda cada palabra de 32.
+const ordenBytes=new Uint32Array(new BigUint64Array([1n]).buffer)[0]?[0,1]:[1,0]
 // La última esquina del triángulo que ya se conocía cuando nació el vértice x; si no hay, el vértice anterior.
 export function vecino(indices,t,x){
  for(let e=2;e>=0;e--)if(indices[t+e]<x)return indices[t+e]
