@@ -3,7 +3,7 @@
 import * as T from '../../dist/three.module.min.js'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {geometria,texturaTaxi,texturaServicio,texturaBus} from '../../dist/autosReales.js'
+import {abrirMalla,geometria,texturaTaxi,texturaServicio,texturaBus} from '../../dist/autosReales.js'
 const raiz=new URL('../../dist/autos/',import.meta.url)
 const archivo=new URL('indice.json',raiz),indice=JSON.parse(readFileSync(archivo))
 const hechos=new Map()
@@ -216,18 +216,18 @@ function rotulosBus(clave){
  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(tri)
  return g
 }
-const cargar=(clave,piezas=['chapa','luna'])=>{
- const meta=indice[clave],f=readFileSync(new URL(clave+'.bin',raiz)),b=f[0]===31&&f[1]===139?gunzipSync(f):f,partes={}
- for(const k of piezas)partes[k]=geometria(b.buffer,b.byteOffset,meta.cerca[k],meta.escala,k==='luna')
+const cargar=async(clave,piezas=['chapa','luna'])=>{
+ const meta=indice[clave],f=readFileSync(new URL(clave+'.bin',raiz)),c=f[0]===31&&f[1]===139?gunzipSync(f):f,b=await abrirMalla(c.buffer.slice(c.byteOffset,c.byteOffset+c.length),meta.cerca),partes={}
+ for(const k of piezas)partes[k]=geometria(b,0,meta.cerca[k],meta.escala,k==='luna')
  hechos.set(clave+'|cerca',{partes,ancho:2*meta.ejes[0]+meta.anchoRueda+.12})
  return meta
 }
 // Modelos que usa la Policía en Bogotá, según el inventario del Distrito.
-for(const clave of ['duster1','frontier','logan2','trafic'])if(indice[clave])cargar(clave).patrulla=patrulla(clave)
+for(const clave of ['duster1','frontier','logan2','trafic'])if(indice[clave])(await cargar(clave)).patrulla=patrulla(clave)
 for(const clave of ['h1','sprinter',...taxis]){
  const meta=indice[clave]
  if(!meta)continue
- cargar(clave)
+ await cargar(clave)
  const taxi=taxis.includes(clave)
  meta.tinta=taxi?tintaTaxi(clave):letreroServicio(clave)
  const g=taxi?placasTaxi(clave,texturaTaxi.corte):franjasEspecial(clave,[[.3,.14,0x1f7a3d],[.1,.05,0x8cc63f]])
@@ -238,7 +238,7 @@ for(const clave of ['h1','sprinter',...taxis]){
 }
 // Sin color por vértice: van con la placa, no con la moldura (autosReales.js).
 for(const [clave,meta] of Object.entries(indice))if(meta.bus){
- cargar(clave,['chapa','luna','moldura','faro'])
+ await cargar(clave,['chapa','luna','moldura','faro'])
  const g=rotulosBus(clave),valores=k=>Array.from(g.attributes[k].array,x=>+x.toFixed(5))
  meta.rotulo={p:valores('position'),n:valores('normal'),i:[...g.index.array],uv:valores('uv')}
 }

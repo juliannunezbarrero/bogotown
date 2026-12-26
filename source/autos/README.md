@@ -20,8 +20,9 @@ como pieza aparte (`chapa`).
 modelos. Después, `medio.mjs` escribe `dist/autos/medio.bin`: el nivel medio de los
 carros quietos, unos 280 triángulos sobre los vértices de la malla lejana. Hay que
 repetirlo si cambia una malla lejana. Los tres archivos son lo que el juego carga al inicio.
-De último, `node source/comprimir.mjs dist/autos`: las mallas se publican en gzip (pesan la mitad)
-y quedan idénticas byte por byte al abrirlas; `prueba_autos_gzip.mjs` avisa si falta.
+De último, `node source/comprimir.mjs dist/autos`: las mallas cercanas se aprietan (`apretar.mjs`) y todo se publica en
+gzip; pesan una cuarta parte. Al abrirlas, los triángulos y sus datos son idénticos y en el mismo orden; sólo cambia el
+número de cada vértice, que sigue el orden de aparición. `prueba_autos_gzip.mjs` y `prueba_autos_apretados.mjs` avisan si falta.
 
 ## Pasos
 

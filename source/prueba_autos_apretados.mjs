@@ -1,0 +1,38 @@
+// node source/prueba_autos_apretados.mjs
+// Las mallas cercanas viajan apretadas (source/autos/apretar.mjs). Al abrirlas, cada triángulo lee exactamente los mismos 16 bytes
+// por esquina, en el mismo orden.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {abrirMalla} from '../dist/autosReales.js'
+import {apretar,estaApretada} from './autos/apretar.mjs'
+const suelto=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)
+const abrir=async(b,t,turno)=>Buffer.from(await abrirMalla(suelto(b),t,turno))
+// Lo que dibuja la GPU: los datos de cada esquina de cada triángulo.
+const leido=(b,tablas)=>Buffer.concat(Object.values(tablas).flatMap(([d,nv,ni])=>Array.from({length:ni},(_,i)=>{const k=b.readUInt16LE(d+16*nv+2*i);return b.subarray(d+16*k,d+16*k+16)})))
+// Malla de mentira con lo difícil: extremos de 16 bits, triángulos sin área, posiciones repetidas y vértices en desorden.
+{
+ let s=7;const azar=n=>(s=Math.imul(s,1664525)+1013904223>>>0)%n
+ const tablas={},partes=[];let desde=0
+ for(const [pieza,nv,ni] of [['a',400,3000],['b',3,3],['c',1500,6000]]){
+  const b=Buffer.alloc(nv*16+ni*2)
+  for(let i=0;i<nv;i++){for(let q=0;q<3;q++)b.writeInt16LE([-32768,32767,azar(65536)-32768,azar(40)][azar(4)],i*16+2*q);for(let q=6;q<16;q++)b[i*16+q]=azar(256);if(i&&azar(3)===0)b.copy(b,i*16,azar(i)*16,0);if(i>5&&azar(3)===0){const k=azar(i);b.copy(b,i*16,k*16,k*16+6)}}
+  for(let i=0;i<ni;i++)b.writeUInt16LE(i<nv?nv-1-i:azar(nv),nv*16+2*i)
+  tablas[pieza]=[desde,nv,ni];partes.push(b);desde+=b.length
+ }
+ const crudo=Buffer.concat(partes),n=apretar(crudo,tablas);let turnos=0
+ assert.ok(estaApretada(n));const abierto=await abrir(n,tablas,()=>{turnos++})
+ assert.equal(turnos,3,'cede entre piezas');assert.ok(leido(abierto,tablas).equals(leido(crudo,tablas)))
+ assert.ok((await abrir(crudo,tablas)).equals(crudo),'una malla sin firma pasa igual')
+ await assert.rejects(abrir(n.subarray(0,n.length-1),tablas),/incompleta/)
+}
+// Las publicadas: apretadas, completas y con cada índice en su sitio.
+const raiz=new URL('../dist/autos/',import.meta.url),indice=JSON.parse(readFileSync(new URL('indice.json',raiz)))
+let abiertas=0
+for(const [k,m] of Object.entries(indice)){
+ const b=gunzipSync(readFileSync(new URL(k+'.bin',raiz)));assert.ok(estaApretada(b),k+' sin apretar: node source/comprimir.mjs dist/autos')
+ const a=await abrir(b,m.cerca)
+ for(const [d,nv,ni] of Object.values(m.cerca))for(let i=0;i<ni;i++)assert.ok(a.readUInt16LE(d+16*nv+2*i)<nv)
+ assert.ok(apretar(a,m.cerca).equals(b),k);abiertas++
+}
+console.log(abiertas,'mallas de autos abren idénticas')

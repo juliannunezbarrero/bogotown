@@ -71,6 +71,65 @@ function comprobar(datos,base,tabla){
  for(const [desde,nv,ni] of Object.values(tabla))
   if(base+desde+nv*16+ni*2>datos.byteLength)throw Error('Malla de auto incompleta')
 }
+// Las mallas cercanas viajan apretadas (source/autos/apretar.mjs): cada dato se guarda como lo que falta para llegar a él desde otro
+// vértice de su triángulo, y por columnas; así el gzip pesa la mitad. Al abrir quedan los mismos vértices y triángulos, en el mismo
+// orden, con la tabla de siempre. Una malla sin la firma se usa tal cual.
+export const firmaApretada=0x31525041 // «APR1»
+// Normal de la cara en la escala del archivo. La usan el que aprieta y el que abre: sólo sumas, productos y raíz, que dan igual en
+// todos los navegadores.
+export function normalCara(P,a,b,c,sale){
+ const x=P[a],y=P[a+1],z=P[a+2],u=P[b]-x,v=P[b+1]-y,w=P[b+2]-z,r=P[c]-x,s=P[c+1]-y,t=P[c+2]-z
+ const X=v*t-w*s,Y=w*r-u*t,Z=u*s-v*r,l=Math.sqrt(X*X+Y*Y+Z*Z)
+ sale[0]=l?Math.round(X/l*127):0;sale[1]=l?Math.round(Y/l*127):0;sale[2]=l?Math.round(Z/l*127):0
+}
+export async function abrirMalla(datos,tablas,turno=()=>{}){
+ if(datos.byteLength<8||new DataView(datos).getUint32(0,true)!==firmaApretada)return datos
+ const largo=new DataView(datos).getUint32(4,true),fuente=new Uint8Array(datos,8),abierto=new ArrayBuffer(largo),lista=Object.values(tablas)
+ let NV=0,NI=0,U=0
+ for(const [,nv,ni] of lista){NV+=nv;NI+=ni}
+ const repite=2*NI,puntos=repite+2*NV
+ for(let i=0;i<NV;i++)if(!(fuente[repite+i]|fuente[repite+NV+i]))U++
+ const normales=puntos+6*U,resto=normales+3*NV
+ if(fuente.length!==resto+7*NV)throw Error('Malla de auto incompleta')
+ let vi=0,ii=0,ui=0
+ const cara=[0,0,0]
+ for(const [desde,nv,ni] of lista){
+  await turno()
+  const v16=new Int16Array(abierto,desde,nv*8),v8=new Int8Array(abierto,desde,nv*16),indices=new Uint16Array(abierto,desde+nv*16,ni),P=new Int32Array(nv*3)
+  let hay=0
+  for(let t=0;t<ni;t+=3){
+   const primero=hay
+   for(let e=0;e<3;e++,ii++){
+    const k=hay-(fuente[ii]|fuente[NI+ii]<<8)
+    indices[t+e]=k;if(k===hay)hay++
+   }
+   if(hay===primero)continue
+   for(let e=0;e<3;e++){
+    const x=indices[t+e];if(x<primero||e&&x===indices[t]||e===2&&x===indices[t+1])continue
+    const r=vecino(indices,t,x),j=3*x,k=3*r,m=vi+x,d=fuente[repite+m]|fuente[repite+NV+m]<<8
+    if(d)for(let q=0;q<3;q++)P[j+q]=P[3*(x-d)+q]
+    else{
+     for(let q=0;q<3;q++){const z=fuente[puntos+2*q*U+ui]|fuente[puntos+(2*q+1)*U+ui]<<8;P[j+q]=((x?P[k+q]:0)+(z>>>1^-(z&1)))<<16>>16}
+     ui++
+    }
+    for(let q=0;q<3;q++)v16[8*x+q]=P[j+q]
+   }
+   normalCara(P,3*indices[t],3*indices[t+1],3*indices[t+2],cara)
+   for(let x=primero;x<hay;x++){
+    const r=vecino(indices,t,x),o=16*x,m=vi+x
+    for(let q=0;q<3;q++){const z=fuente[normales+q*NV+m];v8[o+6+q]=cara[q]+(z>>>1^-(z&1))}
+    for(let q=0;q<7;q++)v8[o+9+q]=(x?v8[16*r+9+q]:0)+fuente[resto+q*NV+m]
+   }
+  }
+  vi+=nv
+ }
+ return abierto
+}
+// La última esquina del triángulo que ya se conocía cuando nació el vértice x; si no hay, el vértice anterior.
+export function vecino(indices,t,x){
+ for(let e=2;e>=0;e--)if(indices[t+e]<x)return indices[t+e]
+ return x?x-1:0
+}
 // Nivel medio: índices sobre los vértices de la malla lejana y unos puntos propios, en milímetros (source/autos/medio.mjs).
 function repartirMedios(modelos,datos){
  if(datos.byteLength&1)return null
@@ -242,7 +301,7 @@ async function pedir(){
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
-  const datos=await leer('autos/'+clave+'.bin','arrayBuffer'),partes={}
+  const datos=await abrirMalla(await leer('autos/'+clave+'.bin','arrayBuffer'),meta.cerca,turno),partes={}
   comprobar(datos,0,meta.cerca)
   for(const [pieza,tabla] of Object.entries(meta.cerca)){
    await turno()

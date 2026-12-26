@@ -1,7 +1,7 @@
 """Dibuja una malla de dist/autos con el procesador, sin navegador ni GPU.
 Uso: uv run -q --with numba,numpy,pillow python -I source/autos/mirar.py <salida.jpg> <clave> [lejos] [tono=rrggbb[,rrggbb]] [giro,altura,distancia[,mira_y[,mira_z]]] ...
 giro en grados: 0 de frente, 90 costado derecho, 180 cola, 270 costado izquierdo. dentro=x,y,z,rumbo,inclinación (grados) mira desde un punto del vehículo."""
-import sys,os,json,math,gzip
+import sys,os,json,math,gzip,subprocess
 import numpy as np
 from numba import njit
 from PIL import Image
@@ -44,7 +44,7 @@ def leer(clave,lejos):
         q=json.load(open(clave));f=lambda k,n:np.array(q[k],float).reshape(-1,3,n);p=f('V',3);a=f('A',1)[...,0]
         g=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]);g/=np.maximum(np.linalg.norm(g,axis=1,keepdims=True),1e-12);n=f('N',3);n=np.where((np.abs((n*g[:,None]).sum(-1,keepdims=True))<.3),g[:,None],n)
         return {'cabina':(p,n,f('C',3),a)}
-    m=json.load(open(os.path.join(aqui,'meta',clave+'.json')));b=open(os.path.join(aqui,'lejos',clave+'.bin') if lejos else os.path.join(D,clave+'.bin'),'rb').read();r={}
+    m=json.load(open(os.path.join(aqui,'meta',clave+'.json')));b=open(os.path.join(aqui,'lejos',clave+'.bin'),'rb').read() if lejos else subprocess.run(['node',os.path.join(aqui,'apretar.mjs'),'--abrir',clave],stdout=subprocess.PIPE,check=True).stdout;r={}
     if b[:2]==b'\x1f\x8b':b=gzip.decompress(b)
     for k,(d,nv,ni) in m['lejos' if lejos else 'cerca'].items():
         q=np.frombuffer(b,np.dtype([('p','<i2',3),('n','i1',3),('x','i1'),('c','u1',3),('u','u1'),('v','u1'),('y','u1')]),nv,d);i=np.frombuffer(b,'<u2',ni,d+nv*16).reshape(-1,3).astype(int)
