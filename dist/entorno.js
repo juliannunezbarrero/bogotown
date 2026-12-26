@@ -19,6 +19,9 @@ const medias={red_bricks_04:[.126,.050,.019],red_brick:[.277,.138,.086],concrete
  cesped:[.156,.119,.049],cortezas:[.254,.180,.110]}
 
 import {plan} from './planificador.js'
+// Los arreglos a medio crecer se sueltan ya: por cada cuadra eran varios MiB
+// que se quedaban ocupados hasta que pasara el recolector.
+const soltarArreglo=a=>{a.buffer.transfer?.(0)}
 export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null){
  const solCiudad=scene.children.find(o=>o.isDirectionalLight&&o.castShadow)?.shadow
  const reloj=scene.userData?.reloj
@@ -340,6 +343,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    const plano=(a,k)=>a?.array instanceof Float32Array&&!a.isInterleavedBufferAttribute&&!a.normalized&&a.itemSize===k?a.array:null
    const xyz=plano(p,3),normales=plano(n,3),rgb=plano(color,3),textura=plano(uv,2)
    if(p.count>tabla.length){
+    soltarArreglo(tabla);soltarArreglo(propia)
     tabla=new Uint32Array(p.count)
     propia=new Uint32Array(p.count)
    }else propia.fill(0,0,p.count)
@@ -367,7 +371,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
     }
     const x=textura?textura[i*2]:uv?uv.getX(i):0,y=textura?textura[i*2+1]:uv?uv.getY(i):0
     if(dest.n===dest.d.length){
-     const nueva=new Float32Array(dest.n*2);nueva.set(dest.d);dest.d=nueva
+     const nueva=new Float32Array(dest.n*2);nueva.set(dest.d);soltarArreglo(dest.d);dest.d=nueva
     }
     const t=dest.d,j=dest.n;dest.n+=11
     t[j]=v.x;t[j+1]=v.y;t[j+2]=v.z
@@ -403,7 +407,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
     }
     ultimoId=id;ultimoBloque=bloque
     if(bloque.ni===bloque.indices.length){
-     const dobles=new Uint32Array(bloque.ni*2);dobles.set(bloque.indices);bloque.indices=dobles
+     const dobles=new Uint32Array(bloque.ni*2);dobles.set(bloque.indices);soltarArreglo(bloque.indices);bloque.indices=dobles
     }
     const j=bloque.ni,out=bloque.indices
     out[j]=vertice(bloque,a,ia)
@@ -420,7 +424,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   }
   yield
   usados=0
-  const mallas=[],familias=[[],[]],simples=[],envios=[]
+  const mallas=[],familias=[[],[]],simples=[],envios=[],sueltos=[]
   for(const bloque of bloques.values()){
    const {d,n,suelo,indices,ni}=bloque
    // Los lotes grandes copian la vista intermedia al consolidarse. Los
@@ -433,6 +437,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    const idx=indices.subarray(0,ni)
    g.setIndex(new T.BufferAttribute(agrupar?idx:new Tipo(idx),1))
    if(rayos&&!suelo)envios.push(bloque)
+   else sueltos.push(d,indices)
    g.boundingSphere=esferaCelda(d,n)
    familias[+suelo].push(g)
    usados+=ni
@@ -515,6 +520,9 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    mesh.computeBoundingSphere()
    montar(mesh)
   }
+  // Todas las mallas tienen ya su propia copia. Lo de `envios` se cede al hilo de los rayos.
+  for(const a of sueltos)soltarArreglo(a)
+  soltarArreglo(tabla);soltarArreglo(propia)
   // La copia se dibuja por primera vez en la pasada del espejo, a menudo
   // con varios MiB de una vez. Sus atributos suben por tramos en la cola
   // de fondo, sin retrasar la cuadra; la copia entra al espejo al estar lista.

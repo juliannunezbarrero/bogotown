@@ -601,10 +601,14 @@ export class Batch{
   }
   devolver(){
    const datos=this.array,n=datos.length
-   if(n>48*8192)return
-   let libres=this.reservas.get(n)
-   if(!libres)this.reservas.set(n,libres=[])
-   if(libres.length<2)libres.push(datos)
+   if(n<=48*8192){
+    let libres=this.reservas.get(n)
+    if(!libres)this.reservas.set(n,libres=[])
+    if(libres.length<2){libres.push(datos);return}
+   }
+   // Lo que no se recicla se suelta ya. Esperando al recolector se juntaban
+   // cientos de MiB de listas a medio crecer mientras se armaban las cuadras.
+   datos.buffer.transfer?.(0)
   }
   crecer(){
    let n=this.array.length*2
