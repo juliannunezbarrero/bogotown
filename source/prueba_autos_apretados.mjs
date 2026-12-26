@@ -4,10 +4,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {abrirMalla} from '../dist/autosReales.js'
+import {abrirMalla,abrirPorPiezas} from '../dist/autosReales.js'
 import {apretar,estaApretada} from './autos/apretar.mjs'
 const suelto=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)
-const abrir=async(b,t,turno)=>Buffer.from(await abrirMalla(suelto(b),t,turno))
+const abrir=(b,t)=>Buffer.from(abrirMalla(suelto(b),t))
 // Lo que dibuja la GPU: los datos de cada esquina de cada triángulo.
 const leido=(b,tablas)=>Buffer.concat(Object.values(tablas).flatMap(([d,nv,ni])=>Array.from({length:ni},(_,i)=>{const k=b.readUInt16LE(d+16*nv+2*i);return b.subarray(d+16*k,d+16*k+16)})))
 // Malla de mentira con lo difícil: extremos de 16 bits, triángulos sin área, posiciones repetidas y vértices en desorden.
@@ -20,11 +20,12 @@ const leido=(b,tablas)=>Buffer.concat(Object.values(tablas).flatMap(([d,nv,ni])=
   for(let i=0;i<ni;i++)b.writeUInt16LE(i<nv?nv-1-i:azar(nv),nv*16+2*i)
   tablas[pieza]=[desde,nv,ni];partes.push(b);desde+=b.length
  }
- const crudo=Buffer.concat(partes),n=apretar(crudo,tablas);let turnos=0
- assert.ok(estaApretada(n));const abierto=await abrir(n,tablas,()=>{turnos++})
- assert.equal(turnos,3,'cede entre piezas');assert.ok(leido(abierto,tablas).equals(leido(crudo,tablas)))
- assert.ok((await abrir(crudo,tablas)).equals(crudo),'una malla sin firma pasa igual')
- await assert.rejects(abrir(n.subarray(0,n.length-1),tablas),/incompleta/)
+ const crudo=Buffer.concat(partes),n=apretar(crudo,tablas)
+ assert.ok(estaApretada(n));const abierto=abrir(n,tablas);assert.ok(leido(abierto,tablas).equals(leido(crudo,tablas)))
+ // Por piezas: cada llamada deja lista una, y nada más.
+ const {datos,pieza}=abrirPorPiezas(suelto(n),tablas),[d,nv,ni]=tablas.b;pieza();assert.ok(Buffer.from(datos,d,nv*16+ni*2).every(x=>!x));pieza();assert.ok(Buffer.from(datos,d,nv*16+ni*2).equals(abierto.subarray(d,d+nv*16+ni*2)))
+ assert.ok(abrir(crudo,tablas).equals(crudo),'una malla sin firma pasa igual')
+ assert.throws(()=>abrir(n.subarray(0,n.length-1),tablas),/incompleta/)
 }
 // Las publicadas: completas y con lo mismo que su original, que se queda donde la buscan los lectores viejos y sin la firma nueva.
 const raiz=new URL('../dist/autos/',import.meta.url),indice=JSON.parse(readFileSync(new URL('indice.json',raiz)))
@@ -32,7 +33,7 @@ let abiertas=0
 for(const [k,m] of Object.entries(indice)){
  const b=gunzipSync(readFileSync(new URL('cerca/'+k+'.bin',raiz))),original=gunzipSync(readFileSync(new URL(k+'.bin',raiz)));assert.ok(estaApretada(b),k)
  assert.ok(!estaApretada(original),k+': un lector viejo no abre esto');assert.equal(original.length,Math.max(...Object.values(m.cerca).map(([d,nv,ni])=>Math.ceil((d+nv*16+ni*2)/4)*4)),k)
- const a=await abrir(b,m.cerca);assert.ok(a.equals(original),k+' no abre igual a su original: node source/comprimir.mjs dist/autos')
+ const a=abrir(b,m.cerca);assert.ok(a.equals(original),k+' no abre igual a su original: node source/comprimir.mjs dist/autos')
  for(const [d,nv,ni] of Object.values(m.cerca))for(let i=0;i<ni;i++)assert.ok(a.readUInt16LE(d+16*nv+2*i)<nv)
  assert.ok(apretar(a,m.cerca).equals(b),k);abiertas++
 }

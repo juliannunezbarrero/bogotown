@@ -62,20 +62,20 @@ function persona(b){
  if(!personas.abrir(n).equals(b))throw Error('La persona apretada no abre igual')
  return n
 }
-async function apretada(b,tabla){
+function apretada(b,tabla){
  const n=apretar(b,tabla)
- if(!Buffer.from(await abrirMalla(n.buffer.slice(n.byteOffset,n.byteOffset+n.length),tabla)).equals(b))throw Error('La malla apretada no abre igual: ¿sus vértices no están ordenados por bytes, como los deja convertir.py?')
+ if(!Buffer.from(abrirMalla(n.buffer.slice(n.byteOffset,n.byteOffset+n.length),tabla)).equals(b))throw Error('La malla apretada no abre igual: ¿sus vértices no están ordenados por bytes, como los deja convertir.py?')
  return n
 }
 // Copia apretada de un archivo original, si le toca: dónde va y qué lleva.
-async function copiaApretada(f,dentro){
+function copiaApretada(f,dentro){
  const carpeta=basename(dirname(f)),tabla=tablaAuto(f),en=c=>join(dirname(f),c,basename(f))
- if(tabla)return {en:en('cerca'),datos:await apretada(dentro,tabla)}
+ if(tabla)return {en:en('cerca'),datos:apretada(dentro,tabla)}
  if(carpeta==='calle'&&dentro.toString('latin1',0,4)==='glTF')return {en:en('gente'),datos:persona(dentro)}
 }
 let antes=0,despues=0,crudos=0,escritos=0,apretados=0,faltan=0
 for(const f of archivos){
- const b=readFileSync(f),dentro=esGzip(b)?gunzipSync(b):b,copia=await copiaApretada(f,dentro)
+ const b=readFileSync(f),dentro=esGzip(b)?gunzipSync(b):b,copia=copiaApretada(f,dentro)
  if(copia){
   apretados++
   if(!existsSync(copia.en)||!gunzipSync(readFileSync(copia.en)).equals(copia.datos)){

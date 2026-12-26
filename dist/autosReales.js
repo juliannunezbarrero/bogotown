@@ -83,8 +83,10 @@ export function normalCara(P,a,b,c,sale){
  const X=v*t-w*s,Y=w*r-u*t,Z=u*s-v*r,l=Math.sqrt(X*X+Y*Y+Z*Z)
  sale[0]=l?Math.round(X/l*127):0;sale[1]=l?Math.round(Y/l*127):0;sale[2]=l?Math.round(Z/l*127):0
 }
-export async function abrirMalla(datos,tablas,turno=()=>{}){
- if(datos.byteLength<8||new DataView(datos).getUint32(0,true)!==firmaApretada)return datos
+// Cada llamada a `pieza` llena la siguiente de la tabla: quien la usa decide los turnos. Una espera de más por pieza demoraba la entrada
+// al juego cerca de medio segundo, porque la pantalla de carga aguarda a los carros cercanos.
+export function abrirPorPiezas(datos,tablas){
+ if(datos.byteLength<8||new DataView(datos).getUint32(0,true)!==firmaApretada)return {datos,pieza(){}}
  const largo=new DataView(datos).getUint32(4,true),fuente=new Uint8Array(datos,8),abierto=new ArrayBuffer(largo),lista=Object.values(tablas)
  let NV=0,NI=0,U=0
  for(const [,nv,ni] of lista){NV+=nv;NI+=ni}
@@ -92,10 +94,10 @@ export async function abrirMalla(datos,tablas,turno=()=>{}){
  for(let i=0;i<NV;i++)if(!(fuente[repite+i]|fuente[repite+NV+i]))U++
  const normales=puntos+6*U,resto=normales+3*NV
  if(fuente.length!==resto+7*NV)throw Error('Malla de auto incompleta')
- let vi=0,ii=0,ui=0
+ let vi=0,ii=0,ui=0,n=0
  const cara=[0,0,0]
- for(const [desde,nv,ni] of lista){
-  await turno()
+ function pieza(){
+  const [desde,nv,ni]=lista[n++]
   const v16=new Int16Array(abierto,desde,nv*8),v8=new Int8Array(abierto,desde,nv*16),indices=new Uint16Array(abierto,desde+nv*16,ni),P=new Int32Array(nv*3)
   let hay=0
   for(let t=0;t<ni;t+=3){
@@ -125,7 +127,12 @@ export async function abrirMalla(datos,tablas,turno=()=>{}){
   devolverOrden(abierto,desde,nv,indices)
   vi+=nv
  }
- return abierto
+ return {datos:abierto,pieza}
+}
+export function abrirMalla(datos,tablas){
+ const abierta=abrirPorPiezas(datos,tablas)
+ for(const _ in tablas)abierta.pieza()
+ return abierta.datos
 }
 // convertir.py deja los vértices de cada pieza sin repetir y ordenados por sus 16 bytes. Apretados van por orden de aparición: aquí se
 // vuelven a ordenar. La clave lleva los seis bytes de la posición y el número del vértice; los que comparten posición se ordenan aparte.
@@ -330,15 +337,16 @@ async function pedir(){
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
-  const apretada=await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),datos=await abrirMalla(apretada,meta.cerca,turno),partes={}
-  if(datos!==apretada)apretada.transfer?.(0)
+  const apretada=await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),{datos,pieza:abrirPieza}=abrirPorPiezas(apretada,meta.cerca),partes={}
   comprobar(datos,0,meta.cerca)
   for(const [pieza,tabla] of Object.entries(meta.cerca)){
    await turno()
+   abrirPieza()
    partes[pieza]=geometria(datos,0,tabla,meta.escala,pieza==='luna'||pieza==='faro')
   }
   // El índice era una ventana sobre la malla abierta y la retenía entera, a 16 bytes por vértice. Se copia y lo demás se devuelve.
   for(const {index} of Object.values(partes))index.array=index.array.slice()
+  if(datos!==apretada)apretada.transfer?.(0)
   datos.transfer?.(0)
   if(conInterior(clave)){await turno();partes.moldura=agregarInterior(clave,partes.moldura,partes.luna,meta)}
   cercanos.set(clave,partes)
