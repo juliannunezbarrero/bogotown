@@ -12,6 +12,7 @@ import {redAgua} from '../dist/aguaDatos.js'
 import {vadoParqueo93} from '../dist/parqueo93.js'
 import {arbolesSinObras} from '../dist/obras.js'
 import {arbolesLibres} from '../dist/arbolesLibres.js'
+import {ponerPaseos} from '../dist/paseosPeatonales.js'
 import {arbolesFueraDeObra,sustituyePredioMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 // node source/prueba_mallas.mjs
@@ -24,12 +25,12 @@ import * as T from '../dist/three.module.min.js'
 import * as moduloCanchas from '../dist/canchas.js'
 import * as moduloDesniveles from '../dist/desniveles.js'
 import {altura,cargarRelieve,cargarPagina} from '../dist/relieve.js'
-globalThis.arbolesLibres=arbolesLibres
+globalThis.arbolesLibres=arbolesLibres;globalThis.ponerPaseos=ponerPaseos
 
 globalThis.moduloCanchas=moduloCanchas
 globalThis.moduloDesniveles=moduloDesniveles
 globalThis.moduloCruces=await import('../dist/crucesZonas.js')
-globalThis.moduloCauces=await import('../dist/cauces.js')
+globalThis.moduloCorredores=await import('../dist/corredores.js');globalThis.moduloCauces=await import('../dist/cauces.js')
 const base=new URL('../dist/',import.meta.url)
 const leer=p=>readFile(new URL(p,base))
 globalThis.fetch=async ruta=>new Response(await leer(ruta))
@@ -38,7 +39,7 @@ const extraer=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert(i>=0&&j>i);
 const Batch=Function('T','V','col','scene','mats',extraer(render,'export class Batch','export function lighting').replace('export class','return class'))(
  T,(...p)=>new T.Vector3(...p),c=>new T.Color(c),null,new Proxy({},{get:()=>new T.MeshBasicMaterial()}))
 const {abrir,suelo,asentarSector}=Function('numeroCarriles','interiorAutonorte','andenesExteriores','coberturaSuelo','sectorUrbano','ejesAnden','acabadoAnden','sendaCaracas','ejeMetro','vadoParqueo93','T','altura','asignarNiveles','bordillosEnSuperficie','sustituyePredioMetro','separarLiceo','ajustarSenderosCruces','arbolesSinObras','arbolesFueraDeObra','troncosTM','despejarTM','ajustarArbolesParque','mats','redAgua',
- 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces;const sectorRural=()=>false\n'+extraer(ciudad,'const {abs,','// Terminar fuera de la escena.')+';return {abrir,suelo,asentarSector}')(numeroCarriles,interiorAutonorte,andenesExteriores,coberturaSuelo,sectorUrbano,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,vadoParqueo93,T,altura,asignarNiveles,bordillosEnSuperficie,sustituyePredioMetro,separarLiceo,ajustarSenderosCruces,arbolesSinObras,arbolesFueraDeObra,troncosTM,despejarTM,()=>{},{corriente:true,estanque:true},redAgua)
+ 'const {canchaDe,deFutbol,pintarCanchas,pisoCancha}=globalThis.moduloCanchas;const {excavado}=globalThis.moduloDesniveles;const {cauces,quebradas,fajaDePasto,senderoARas}=globalThis.moduloCruces,{bordeSeco}=globalThis.moduloCauces,{rematesPeatonales,anotarRemates,enfrentados}=globalThis.moduloCorredores;const sectorRural=()=>false\n'+extraer(ciudad,'const {abs,','// Terminar fuera de la escena.')+';return {abrir,suelo,asentarSector}')(numeroCarriles,interiorAutonorte,andenesExteriores,coberturaSuelo,sectorUrbano,ejesAnden,acabadoAnden,sendaCaracas,ejeMetro,vadoParqueo93,T,altura,asignarNiveles,bordillosEnSuperficie,sustituyePredioMetro,separarLiceo,ajustarSenderosCruces,arbolesSinObras,arbolesFueraDeObra,troncosTM,despejarTM,()=>{},{corriente:true,estanque:true},redAgua)
 await cargarRelieve()
 const ids=['0_0','-2_-2','0_6','4_-9','-1_-2','2_0','6_10','2_5','-2_-1','1_0','4_-3','0_7']
 const duraciones=[[],[]]

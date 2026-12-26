@@ -11,6 +11,7 @@ import {enlazarNivel,cars,traffic} from './cars.js'
 import {bloqueo,calleCercana,operadorBus} from './espacio.js'
 import {objetos} from './objetos.js'
 import {chocaPilar} from './apoyos.js'
+import {rematado} from './corredores.js'
 import {interiorAutonorte,cotaSeparador,tocaDefensa,alturaDefensa} from './medianaNorte.js'
 import {carrilTM,invasionTM,realceTM,recortarSueloTM} from './carrilTM.js'
 import {transmilenio} from './transmilenio.js'
@@ -160,7 +161,9 @@ function cotaRueda(x,z){
   const bahia=suave(min(2.257-abs(x+79.84),5.135-abs(z+178.12))/.27)
   return cota+(.129-cota)*acera+.013*bahia
  }
- return cota
+ // En la rampa del remate peatonal no hay bordillo que subir.
+ const baja=rematado(x,z)
+ return baja?cota+(-.049*suave((d+.17)/2.7)-cota)*baja:cota
 }
 // Reutiliza en los tableros el asfalto y las losas ya residentes en la GPU.
 // Proyección en metros para no estirar la textura al cambiar la longitud de un tramo.

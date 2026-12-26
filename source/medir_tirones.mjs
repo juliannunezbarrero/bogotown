@@ -13,6 +13,7 @@
 //   --consulta 'calidad=maxima'  --puntos 'x,z;x,z' (recorrido a mano en vez de --via)
 //   --sal 1 (cada sombreador lleva un uniform nuevo por corrida: caché de Metal
 //   fría como en la primera visita, sin tocar la caché del Chrome real)
+//   --carro 1 (las cuadras se piden y se arman como manejando, no como a pie)
 //   --detalle 1 (quién sube cada buffer y textura, y qué malla es cada subida grande)
 //   --asignaciones 1 (muestreo de memoria asignada por función durante el recorrido)
 //
@@ -113,6 +114,12 @@ async function servir(){
  const imports=[...tocado.matchAll(/^import .*$/gm)].at(-1)
  const fin=imports.index+imports[0].length
  tocado=tocado.slice(0,fin)+'\nglobalThis.__conRenderer?.(renderer,scene)'+tocado.slice(fin)
+ // --carro 1: la ciudad recibe rumbo y velocidad, como manejando. Sin esto el recorrido le parece alguien a pie.
+ if(num('carro',0)){
+  const de=['p.seat?4.8:3.5','plan.vuelo?3:1.5):0,p,undefined,dt)']
+  if(de.some(t=>tocado.split(t).length!==2))throw new Error('No se reconoce la llamada de las cuadras')
+  tocado=tocado.replace(de[0],'4.8').replace(de[1],`plan.vuelo?3:1.5):0,{a:p.a,aim:0,v:${vel},seat:{}},undefined,dt)`)
+ }
  // Ganchos opcionales: eventos de los sectores y avisos de cuadra sin construir.
  tocado=tocado.replace('sectores(precompilar,recorte94,diagnostico?.evento,','sectores(precompilar,recorte94,diagnostico?.evento||globalThis.__eventoSector,')
   .replace('if(diagnostico&&interiorMapa(p.x,p.z,9))diagnostico.espera()','if(interiorMapa(p.x,p.z,9)){diagnostico?.espera();globalThis.__esperaCuadra?.()}')

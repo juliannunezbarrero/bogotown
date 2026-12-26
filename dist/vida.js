@@ -1149,6 +1149,14 @@ function poseReaccion(q){
   mezclarGiro(l.pie,-.08,0,0,caida)
  }
 }
+// En las vías peatonales el piso no queda siempre a la altura del andén: `pisos` lleva, a lo largo del tramo, cada
+// distancia donde cambia y su altura (paseosPeatonales.js). El escalón se sube o se baja en medio metro.
+function pisoDe({pisos,x:X,z:Z,desde},x,z){
+ const s=desde+hypot(x-X,z-Z)
+ let h=pisos[0]
+ for(let i=1;i<pisos.length&&s>pisos[i]-.25;i+=2)h+=(pisos[i+1]-h)*min(1,2*(s-pisos[i]+.25))
+ return h
+}
 function animar(q,dt,t,x,z,d){
  const g=q.g,extremo=Math.round(q.f),pl=plantillas.get(q.modelo)
  if(pl?.lejos){
@@ -1162,7 +1170,7 @@ function animar(q,dt,t,x,z,d){
  g.rotation.y+=q.nuevo?r:atan2(sin(r),cos(r))*min(1,dt*8)
  const u=sin(g.rotation.y),v=cos(g.rotation.y)
  const h=altura(x,z)
- g.position.set(x,q.suelo+h+(q===casaloma?.017*paso((z+82.1)/.36):0),z)
+ g.position.set(x,(q.pisos?pisoDe(q,x,z):q.suelo)+h+(q===casaloma?.017*paso((z+82.1)/.36):0),z)
  // Mantener la postura de reposo sin actualizar huesos, IK y sombra.
  if(!q.nuevo&&q.reaccion?.auto&&q.caida===1&&q.reaccion.t>=1&&q.reaccion.t<=7&&q.reaccion.caida)return
  q.entre+=dt
@@ -1410,7 +1418,7 @@ function aceras(vecinas,p){
      // Una ruta no puede salir del segmento [a,b] más el ancho máximo
      // del andén (2,11 m) y el segundo caminante de una pareja (0,87 m).
      const X1=x+a*u,X2=x+b*u,Z1=z+a*v,Z2=z+b*v
-     grupo.push({x,z,u,v,a,b,ancho,pareja,semilla,inicio:tiempo,rutas:null,
+     grupo.push({x,z,u,v,a,b,ancho,pareja,semilla,inicio:tiempo,rutas:null,pisos:r.pisos,
       x0:min(X1,X2)-3,x1:max(X1,X2)+3,z0:min(Z1,Z2)-3,z1:max(Z1,Z2)+3})
     }
   }
@@ -1441,11 +1449,12 @@ function pasoOcupado(x,z,u,v){
  // donde empieza el recorte de la rampa (7 cm), antes de que floten.
  return hueco94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35)||carrilParalelo(x,z,u,v)||enCorredor(x,z)
 }
-function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio}){
+function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio,pisos}){
  const {A,B,start,fin,ancho:linea}=rutaPeatonal(x,z,u,v,a,b,ancho,bloqueo,pasoOcupado)
  if(fin-start<5.5)return []
  const T=semilla%4,f=(semilla%919)/460,vel=pareja?1.09+semilla%5*.042:1.03+(semilla%13)*.04
  const base={inicio,suelo:.289,tipo:T,x:A+start*u,z:B+start*v,u:A+fin*u,v:B+fin*v,len:fin-start,f,vel}
+ if(pisos){base.pisos=pisos;base.desde=start}
  if(!pareja||base.len<9)return [base]
  // En una pareja ambos caminantes deben caber en toda la longitud del andén.
  const paso=linea>1.35?-.87:.87,dx=-v*paso,dz=u*paso
