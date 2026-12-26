@@ -632,34 +632,24 @@ export class Batch{
   const total=o.pos.length/3
   if(total<64)return
   // Comparar por palabras de 32 bits: dos por normal o color compactos, tres en decimales.
-  const ver=a=>new Uint32Array(a.buffer,a.byteOffset,a.byteLength>>2),p=o.pos.array,P=ver(p),U=o.u&&ver(o.u.array)
+  const ver=a=>new Uint32Array(a.buffer,a.byteOffset,a.byteLength>>2),P=ver(o.pos.array),U=o.u?ver(o.u.array):null
   const datos=l=>[ver((l.lista??l).array),l.lista&&!l.ancha?2:3],[N,nn]=datos(o.n),[C,nc]=datos(o.c)
   // Se prestan mientras dura la pasada: entre turnos puede empezar otra malla.
   const lugares=Batch.casillas??new Int32Array(4096),destinos=Batch.destinos?.length>=total?Batch.destinos:new Uint32Array(Math.ceil(total*1.25))
   Batch.casillas=Batch.destinos=null
   lugares.fill(-1)
+  // La vuelta por vértice va en funciones corrientes: dentro de un generador el motor no la optimiza y tarda cuatro veces más.
   let q=0
-  for(let i=0;i<total;i++){
-   const a=3*i,b=nn*i,d=nc*i,f=2*i
-   const h=Math.imul(p[a]*512|0,73856093)^Math.imul(p[a+1]*512|0,19349663)^Math.imul(p[a+2]*512|0,83492791)^Math.imul(N[b]^N[b+1]>>>3,2654435761)
-   const k=(h^h>>>12^h>>>24)&4095,e=lugares[k],A=3*e,B=nn*e,D=nc*e,F=2*e
-   if(e>=0&&P[A]===P[a]&&P[A+1]===P[a+1]&&P[A+2]===P[a+2]&&N[B]===N[b]&&N[B+1]===N[b+1]&&(nn<3||N[B+2]===N[b+2])&&
-    C[D]===C[d]&&C[D+1]===C[d+1]&&(nc<3||C[D+2]===C[d+2])&&(!U||U[F]===U[f]&&U[F+1]===U[f+1]))destinos[i]=e
-   else{
-    if(q!==i){
-     const s=3*q,t=nn*q,v=nc*q,w=2*q
-     P[s]=P[a];P[s+1]=P[a+1];P[s+2]=P[a+2];N[t]=N[b];N[t+1]=N[b+1];C[v]=C[d];C[v+1]=C[d+1]
-     if(nn>2)N[t+2]=N[b+2]
-     if(nc>2)C[v+2]=C[d+2]
-     if(U){U[w]=U[f];U[w+1]=U[f+1]}
-    }
-    lugares[k]=destinos[i]=q++
-   }
-   if((i&16383)===16383)yield
+  for(let i=0;i<total;i+=16384){
+   if(i)yield
+   q=Batch.unirTramo(P,N,nn,C,nc,U,lugares,destinos,i,Math.min(i+16384,total),q)
   }
   if(q<total){
-   const indices=o.i.array
-   for(let i=0;i<o.i.length;i++){indices[i]=destinos[indices[i]];if((i&65535)===65535)yield}
+   const indices=o.i.array,ni=o.i.length
+   for(let i=0;i<ni;i+=65536){
+    if(i)yield
+    Batch.apuntar(indices,destinos,i,Math.min(i+65536,ni))
+   }
    o.pos.length=3*q
    for(const l of [o.n,o.c])if(l.recortar)l.recortar(q);else l.length=3*q
    if(o.u)o.u.length=2*q
@@ -668,6 +658,30 @@ export class Batch{
   // Lo grande se devuelve ya: no vale la pena guardarlo para la próxima malla enorme.
   if(destinos.length<=65536)Batch.destinos=destinos;else destinos.buffer.transfer?.(0)
  }
+ static unirTramo(P,N,nn,C,nc,U,lugares,destinos,desde,hasta,q){
+  for(let i=desde;i<hasta;i++){
+   const a=3*i,b=nn*i,d=nc*i,f=2*i,x=P[a],y=P[a+1],z=P[a+2]
+   // Los bits altos de la mantisa son los que cambian de una esquina a otra.
+   const h=Math.imul(x>>>9,73856093)^Math.imul(y>>>9,19349663)^Math.imul(z>>>9,83492791)^Math.imul(N[b]^N[b+1]>>>3,2654435761)
+   const k=(h^h>>>12^h>>>24)&4095,e=lugares[k]
+   if(e>=0){
+    const A=3*e,B=nn*e,D=nc*e,F=2*e
+    if(P[A]===x&&P[A+1]===y&&P[A+2]===z&&N[B]===N[b]&&N[B+1]===N[b+1]&&(nn<3||N[B+2]===N[b+2])&&
+     C[D]===C[d]&&C[D+1]===C[d+1]&&(nc<3||C[D+2]===C[d+2])&&(U===null||U[F]===U[f]&&U[F+1]===U[f+1])){destinos[i]=e;continue}
+   }
+   if(q!==i){
+    const s=3*q,t=nn*q,v=nc*q
+    P[s]=x;P[s+1]=y;P[s+2]=z;N[t]=N[b];N[t+1]=N[b+1];C[v]=C[d];C[v+1]=C[d+1]
+    if(nn>2)N[t+2]=N[b+2]
+    if(nc>2)C[v+2]=C[d+2]
+    if(U!==null){U[2*q]=U[f];U[2*q+1]=U[f+1]}
+   }
+   lugares[k]=destinos[i]=q++
+  }
+  return q
+ }
+ static aOcho(d,b,desde,hasta){for(let i=desde;i<hasta;i++)b[i]=Math.round(d[i]*127/32767)}
+ static apuntar(indices,destinos,desde,hasta){for(let i=desde;i<hasta;i++)indices[i]=destinos[indices[i]]}
  static Lista=class{
   // Sólo se reciclan listas de trabajo, nunca atributos vivos en Three.
   // Hasta dos reservas por tamaño y tipo, menos de 12 MiB en total.
@@ -916,7 +930,7 @@ export class Batch{
       const d=a.lista.array,b=new (k==='color'?Uint16Array:chica?Int8Array:Int16Array)(nv*4)
       for(let j=0;j<b.length;j+=32768){
        const fin=Math.min(j+32768,b.length)
-       if(chica)for(let i=j;i<fin;i++)b[i]=Math.round(d[i]*127/32767)
+       if(chica)Batch.aOcho(d,b,j,fin)
        else b.set(d.subarray(j,fin),j)
        usados+=fin-j
        if(usados>=32768){usados=0;yield}

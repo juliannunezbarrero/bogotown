@@ -35,13 +35,18 @@ export function compactar(e){
    if(q[0]===7)for(let j=15;j<18;j++)columnas[j].push(q[j])
   }
  }
- if(!columnas.every(c=>c.every(Number.isInteger)))return e
  // El tipo y el material de cada cara, y las medidas de los predios chicos, caben en un byte.
- e.columnas=columnas.map(c=>{
+ const enteras=[]
+ for(const c of columnas){
   let menor=0,mayor=0
-  for(const v of c){if(v<menor)menor=v;if(v>mayor)mayor=v}
-  return (menor>=-128&&mayor<128?Int8Array:menor>=-32768&&mayor<32768?Int16Array:Int32Array).from(c)
- })
+  for(let i=0;i<c.length;i++){
+   const v=c[i]
+   if(!Number.isInteger(v))return e
+   if(v<menor)menor=v;else if(v>mayor)mayor=v
+  }
+  enteras.push(new (menor>=-128&&mayor<128?Int8Array:menor>=-32768&&mayor<32768?Int16Array:Int32Array)(c))
+ }
+ e.columnas=enteras
  delete e.caras
  return e
 }
