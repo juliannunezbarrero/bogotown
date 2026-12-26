@@ -1,7 +1,7 @@
 // Radio de emisoras reales de Bogotá al volante, con una rueda para elegirlas. Cada una se oye en vivo desde
 // su propio servidor, en un solo <audio> fuera del AudioContext: algunas no mandan CORS.
 import {tr} from './idioma.js'
-const {abs,atan2,sin,cos,hypot,round,floor,random,PI}=Math
+const {abs,atan2,sin,cos,hypot,round,floor,random,max,min,PI}=Math
 const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',RTVC='https://streaming.rtvc.gov.co/'
 // Las de streamtheworld publican en Triton (XML) la canción que suena.
 const TRITON=m=>'https://np.tritondigital.com/public/nowplaying?mountName='+m+'&numberToFetch=1&eventType=track'
@@ -49,7 +49,8 @@ export function sortear(c,azar){
 // Título y artista por separado, o null si no hay canción, si empezó hace más de 10 minutos o si sólo repite la
 // emisora. Triton llega en XML y Radio.co en JSON; «ahora», en milisegundos. Son textos de terceros: sólo van a
 // textContent.
-const VIGENCIA=6e5,LARGO=80
+// LARGO sólo es un límite de seguridad: lo que no cabe gira.
+const VIGENCIA=6e5,LARGO=160
 const llano=t=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
 const recortar=t=>t.length>LARGO?t.slice(0,LARGO-1)+'…':t
 export function leerCancion(texto,emisora,ahora){
@@ -85,7 +86,8 @@ export const tinta=color=>{
  const [r,g,b]=[1,3,5].map(i=>lineal(parseInt(color.slice(i,i+2),16)))
  return .2126*r+.7152*g+.0722*b<.33?'color-mix(in srgb,'+color+',#fff 40%)':color
 }
-const poner=(nodo,texto)=>{if(nodo.textContent!==texto)nodo.textContent=texto}
+// Escribe sólo si cambia, y dice si cambió.
+const poner=(nodo,texto)=>{if(nodo.textContent===texto)return false;nodo.textContent=texto;return true}
 const guardar=i=>{try{localStorage.setItem(CLAVE,i<0?'apagada':EMISORAS[i][0])}catch{}}
 
 // La radio entre emisoras, como quien mueve el dial: soplo de 300 a 5000 Hz cuyo volumen y brillo derivan al
@@ -140,6 +142,8 @@ export function*ruidoDeRadio(ac,corto=false){
 const VOLUMEN=.07,ENTRADA=.04,SALIDA=.15,ESPERA=.25
 // La canción se pregunta cada CADA con un LIMITE por pedido; CARTEL es lo que dura a la vista.
 const CADA=25e3,LIMITE=5e3,CARTEL=4e3
+// Lo que gira espera PAUSA para que se lea el comienzo; con ello el aviso dura una vuelta, hasta TOPE.
+const PAUSA=1300,TOPE=12e3
 
 export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new WeakMap(),contexto=()=>null,pedir=(url,op)=>fetch(url,op),cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
  const audio=doc.createElement('audio')
@@ -152,7 +156,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // buscando: todavía no suena. avisando: el aviso está a la vista.
  let buscando=false,avisando=false,reloj=0,ruido=null,borrador=null,tejido=null,fuente=null,volumen=null
  // cancion: la que suena ahora, sin historial. errores: fallos seguidos al preguntarla en la emisora conErrores.
- let cancion=null,sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
+ let vuelta=0,cancion=null,sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
 
  function leer(){
   let v=null
@@ -219,22 +223,31 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   fuente.stop(t+espera+SALIDA);fuente=null
  }
  // Con canción, la emisora queda de rótulo sobre ella; sin canción, su nombre grande con el estado debajo.
+ // Devuelve lo que tarda una vuelta de lo que gira, o 0.
  function mostrar(i,estado='',c=null){
   const [nombre,color,,archivo]=EMISORAS[i],ruta='emisoras/'+archivo+'.webp'
   // Mientras llega el logo sale el nombre solo.
   if(logoAviso.getAttribute('src')!==ruta){logoAviso.hidden=true;logoAviso.setAttribute('src',ruta)}
   // Sólo si cambia: reescribir lo mismo haría que el lector de pantalla lo repitiera.
-  poner(nombreAviso,nombre);poner(tituloAviso,c?.titulo??'');poner(estadoAviso,c?c.artista:estado)
+  const cambio=poner(nombreAviso,nombre)|escribir(rotuloTitulo,c?.titulo??'')|escribir(rotuloArtista,c?c.artista:estado),estaba=avisando
   aviso.classList[c?'add':'remove']('conCancion');aviso.style.setProperty('--tinta',tinta(color))
   // Aparece en el mismo cuadro; sólo al irse se desvanece.
   clearTimeout(reloj);avisando=true;aviso.style.transition='none';aviso.classList.add('visible')
+  if(cambio||!estaba)medirAviso()
+  return vuelta
  }
- function ocultar(){avisando=false;aviso.style.transition='';aviso.classList.remove('visible')}
+ // Al irse se queda quieto donde va; los giros se quitan cuando ya no se ve.
+ function ocultar(){
+  avisando=false;aviso.style.transition='';aviso.classList.remove('visible')
+  for(const r of enAviso)for(const a of r.giros)a.pause()
+ }
  function buscar(i){buscando=true;pintarCancion();mostrar(i,tr('Sintonizando…'));prender()}
  // Ya suena: queda el nombre un momento, como los demás avisos.
  function sono(i){
   if(!buscando)return
-  buscando=false;apagar(ESPERA);pintarCancion();mostrar(i,'',cancion);reloj=setTimeout(ocultar,cancion?CARTEL:2310)
+  buscando=false;apagar(ESPERA);pintarCancion()
+  const dura=mostrar(i,'',cancion)
+  reloj=setTimeout(ocultar,cancion?cartel(dura):2310)
  }
  function callar(){buscando=false;apagar();clearTimeout(reloj);ocultar()}
 
@@ -242,14 +255,17 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // En la rueda sólo va la de la emisora marcada, si es la que está sonando.
  function pintarCancion(){
   const c=marcada===sonando&&!buscando?cancion:null
-  poner(tituloRueda,c?.titulo??'');poner(artistaRueda,c?.artista??'')
+  if((escribir(giraTitulo,c?.titulo??'')|escribir(giraArtista,c?.artista??''))&&abierta)girar(enRueda)
  }
+ // Una vuelta completa y un momento más para volver a leer el comienzo.
+ const cartel=dura=>min(TOPE,max(CARTEL,dura+500))
  // Canción nueva: a la rueda y, unos segundos, al aviso.
  function estrenar(i,c){
   if(c?.titulo===cancion?.titulo&&c?.artista===cancion?.artista)return
   cancion=c;pintarCancion()
   if(!c||buscando)return
-  mostrar(i,'',c);reloj=setTimeout(ocultar,CARTEL)
+  const dura=mostrar(i,'',c)
+  reloj=setTimeout(ocultar,cartel(dura))
  }
  // Un solo reloj y un solo pedido a la vez: mientras se pide, el reloj lo corta; después espera al siguiente.
  function consultar(i,v){
@@ -349,6 +365,49 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   anotar();sincronizar()
  }
 
+ // ---- Lo que no cabe, gira ----
+ // Como en los radios de carro. Cada rótulo es una caja con una cinta: el texto y, para dar la vuelta, su copia.
+ const vista=doc.defaultView
+ function rotulo(caja,dosLineas=false){
+  const cinta=doc.createElement('span'),texto=doc.createElement('span'),copia=doc.createElement('span')
+  copia.setAttribute('aria-hidden','true');cinta.append(texto,copia);caja.append(cinta);caja.hidden=true
+  return {caja,cinta,texto,copia,dosLineas,giros:[]}
+ }
+ function escribir(r,texto){r.caja.hidden=!texto;return poner(r.texto,texto)}
+ function detener(grupo){
+  for(const r of grupo){
+   for(const a of r.giros)a.cancel()
+   r.giros.length=0;r.caja.classList.remove('gira');poner(r.copia,'')
+  }
+ }
+ // Mide una vez y pone a girar lo que se desborda; devuelve lo que tarda la vuelta, en ms, o 0. Arrancan juntos y a
+ // la misma velocidad: el corto espera al largo.
+ function girar(grupo){
+  detener(grupo)
+  if(vista?.matchMedia('(prefers-reduced-motion:reduce)').matches)return 0
+  const largos=grupo.filter(({caja,dosLineas})=>dosLineas?caja.scrollHeight>caja.clientHeight+1:caja.scrollWidth>caja.clientWidth)
+  if(!largos.length)return 0
+  for(const r of largos){r.caja.classList.add('gira');poner(r.copia,'  •  '+r.texto.textContent)}
+  // 45 px/s en 720p, y en proporción con la pantalla.
+  const rapidez=max(40,vista?min(vista.innerWidth,vista.innerHeight)/16:0)
+  const pasos=largos.map(r=>r.copia.getBoundingClientRect().width),dura=PAUSA+max(...pasos)/rapidez*1000
+  largos.forEach((r,i)=>{
+   const anda=pasos[i]/rapidez*1000,ini=PAUSA/dura,fin=(PAUSA+anda)/dura,borde=min(500,anda/4)/dura
+   const inicio={transform:'translateX(0)'},final={transform:'translateX(-'+pasos[i]+'px)'},opciones={duration:dura,iterations:Infinity}
+   // El borde izquierdo sólo se desvanece mientras hay letras escondidas: en la pausa, la primera va entera.
+   const quieto={maskPosition:'-1.2em 0',maskSize:'calc(100% + 1.2em) 100%'},andando={maskPosition:'0em 0',maskSize:'calc(100% + 0em) 100%'}
+   r.giros.push(r.cinta.animate([inicio,{...inicio,offset:ini},{...final,offset:fin},final],opciones),
+    r.caja.animate([quieto,{...quieto,offset:ini},{...andando,offset:ini+borde},{...andando,offset:fin-borde},{...quieto,offset:fin},quieto],opciones))
+  })
+  return dura
+ }
+ // Con la rueda abierta el aviso no se ve: no gira.
+ function medirAviso(){
+  if(abierta){detener(enAviso);vuelta=0}
+  else if(avisando)vuelta=girar(enAviso)
+ }
+ vista?.addEventListener('resize',()=>{if(abierta)girar(enRueda);medirAviso()})
+
  // ---- Rueda ----
  // Con clic basta, salvo para un segundo dedo (el otro va en el gas): ése no produce clic.
  const alTocar=(nodo,f)=>{nodo.onclick=f;nodo.onpointerup=e=>{if(e.isPrimary===false)f(e)}}
@@ -370,6 +429,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  const titulo=doc.createElement('span'),marcaRueda=doc.createElement('b'),dialRueda=doc.createElement('small')
  const debajo=doc.createElement('small'),tituloRueda=doc.createElement('b'),artistaRueda=doc.createElement('small')
  titulo.append(marcaRueda,' ',dialRueda);debajo.append(tituloRueda,artistaRueda);centro.append(titulo,debajo)
+ const giraTitulo=rotulo(tituloRueda,true),giraArtista=rotulo(artistaRueda),enRueda=[giraTitulo,giraArtista]
  rueda.append(...botones,centro)
  alTocar(rueda,e=>{if(e.target===rueda)cerrar()})
  doc.body.append(rueda)
@@ -379,8 +439,10 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.
  const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),tituloAviso=doc.createElement('strong'),estadoAviso=doc.createElement('small')
  aviso.id='avisoRadio';aviso.setAttribute('role','status')
- logoAviso.alt='';logoAviso.onload=()=>{logoAviso.hidden=false};logoAviso.onerror=()=>{logoAviso.hidden=true}
+ logoAviso.alt='';logoAviso.onload=()=>{logoAviso.hidden=false;medirAviso()};logoAviso.onerror=()=>{logoAviso.hidden=true}
  textos.append(nombreAviso,tituloAviso,estadoAviso);aviso.append(logoAviso,textos)
+ const rotuloTitulo=rotulo(tituloAviso),rotuloArtista=rotulo(estadoAviso),enAviso=[rotuloTitulo,rotuloArtista]
+ aviso.ontransitionend=()=>{if(!avisando)detener(enAviso)}
 
  // Se piden al subirse o al abrir la rueda, nunca al arrancar. Si uno falla queda su nombre en texto.
  function cargarLogos(){
@@ -405,6 +467,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   cargarLogos()
   abierta=true;apuntada=false
   marcar(actual<0?N:actual);rueda.hidden=false
+  medirAviso();girar(enRueda)
   return true
  }
  function apuntar(x,y){
@@ -415,7 +478,10 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  function cerrar(){
   clearTimeout(sostenida);sostenida=0
+  const estaba=abierta
   abierta=porTecla=false;rueda.hidden=true
+  // Cerrada no queda nada girando en ella, y el aviso, si sigue, vuelve a empezar.
+  if(estaba){detener(enRueda);medirAviso()}
  }
  function confirmar(){
   if(!abierta)return

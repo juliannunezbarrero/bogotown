@@ -65,7 +65,6 @@ body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
 #avisoRadio b{font-size:max(18px,1.9vmin);font-weight:850;letter-spacing:-.02em}
 #avisoRadio strong{font-size:max(15px,1.6vmin);font-weight:650}
 #avisoRadio small{font-size:max(12px,1.2vmin);color:#b9c4c2}
-#avisoRadio :is(strong,small):empty{display:none}
 /* Con canción, la emisora pasa a rótulo, como «Bogotá / Distrito capital». */
 #avisoRadio.conCancion b{font-size:max(10px,1.05vmin);font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta)}
 @media(max-width:610px){#avisoRadio{bottom:auto;top:40%}}
@@ -73,4 +72,8 @@ body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
 @media(pointer:coarse) and (max-height:480px){#avisoRadio{bottom:auto;top:10px;left:calc(50% - 57px);max-width:max(180px,calc(100vw - 530px))}}
 /* Si es angosto, arriba no cabe: va sobre «Bajar». */
 @media(pointer:coarse) and (max-height:480px) and (max-width:760px){#avisoRadio{left:50%;top:auto;bottom:calc(var(--bot) + 70px);max-width:calc(100vw - 390px)}}
+/* Lo que no cabe gira (radio.js): en una línea, con su copia detrás y los bordes desvanecidos. */
+#rueda output>small .gira,#avisoRadio .gira{display:block;white-space:nowrap;text-overflow:clip;text-align:left;-webkit-mask:linear-gradient(90deg,#0000,#000 1.2em,#000 calc(100% - 1.2em),#0000) -1.2em 0/calc(100% + 1.2em) 100% no-repeat;mask:linear-gradient(90deg,#0000,#000 1.2em,#000 calc(100% - 1.2em),#0000) -1.2em 0/calc(100% + 1.2em) 100% no-repeat}
+.gira>span{display:inline-block}
+.gira [aria-hidden]{white-space:pre}
 @media(prefers-reduced-motion:reduce){#rueda button,#avisoRadio{transition:none}}

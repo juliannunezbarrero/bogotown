@@ -50,8 +50,14 @@ class Nodo extends EventTarget{
  append(...h){for(const n of h){if(typeof n==='object')n.padre=this;this.hijos.push(n)}}
  remove(){this.padre.hijos.splice(this.padre.hijos.indexOf(this),1)}
  focus(){this.enfocado=true}
+ // Para lo que gira: medidas que pone la prueba y animaciones que sólo se anotan. «scrollWidth» es un número fijo.
+ animate(cuadros,opciones){const a={cuadros,opciones,estado:'corre',cancel(){a.estado='quitada'},pause(){a.estado='quieta'}};(this.animaciones??=[]).push(a);return a}
+ getBoundingClientRect(){return {width:this.ancho??0}}
+ get vivas(){return (this.animaciones??[]).filter(a=>a.estado!=='quitada')}
 }
-function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,sinAudio=false,azar,memoria}={}){
+// El texto de un rótulo está en el primer nieto de su caja.
+const hondo=n=>n.hijos[0]?hondo(n.hijos[0]):n.textContent
+function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,sinAudio=false,azar,memoria,reducido=false}={}){
  const ac=sinAudio?undefined:contextoFalso()
  const audio={src:'',cargas:0,pausas:0,tocadas:[],canPlayType:()=>hlsNativo?'maybe':'',
   removeAttribute(){this.src=''},load(){this.cargas++},pause(){this.pausas++},
@@ -59,6 +65,8 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
  const doc=new EventTarget(),p={seat:null},dichos=[],hls={pedidas:0,vivas:[]}
  doc.createElement=tag=>tag==='audio'?audio:new Nodo(tag)
  doc.body=new Nodo('body')
+ let alCambiar
+ doc.defaultView={innerWidth:1280,innerHeight:720,matchMedia:()=>({matches:reducido}),addEventListener:(e,f)=>{alCambiar=f}}
  class Hls{
   static isSupported(){return !sinHls}
   static Events={ERROR:'error'}
@@ -72,13 +80,15 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
  const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,azar,memoria,contexto:()=>ac,pedir:red.pedir,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
  const rueda=doc.body.hijos[0],botones=rueda.hijos.filter(n=>n.tag==='button'),centro=rueda.hijos.find(n=>n.tag==='output')
  return {
-  radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,red,
+  radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,red,redimensionar:()=>alCambiar(),
+  // Las cajas que giran: canción y artista, en la rueda y en el aviso.
+  get cajas(){return {rueda:centro.hijos[1].hijos,aviso:radio.aviso.hijos[1].hijos.slice(1)}},
   // En el centro de la rueda: el nombre grande y, debajo, la canción.
   get nombre(){return centro.hijos[0].hijos.map(n=>n.textContent??n).join('').trim()},
-  get cancion(){return centro.hijos[1].hijos.map(n=>n.textContent).filter(Boolean).join(' · ')},
+  get cancion(){return centro.hijos[1].hijos.map(hondo).filter(Boolean).join(' · ')},
   // Estáticas sonando, y lo que dice el aviso: '' si no se ve.
   get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
-  get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(n=>n.textContent).filter(Boolean).join(' · '):''},
+  get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(hondo).filter(Boolean).join(' · '):''},
   // El soplo se hace por partes, una por turno del reloj.
   // Por defecto el del garaje, que usa la última elegida.
   subir(c={garaje:{}}){p.seat=c;radio.sincronizar();for(let i=0;i<30;i++)pasar(1)},
@@ -427,7 +437,7 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(lee(triton('Rafa Perez - Si No','Rafa Perez')),'Si No · Rafa Perez')
  assert.equal(lee(triton('Soy Rafa Perez','Rafa Perez')),'Soy Rafa Perez · Rafa Perez','sin guion no se toca')
  assert.equal(lee(triton('Sin artista')),'Sin artista')
- assert.equal(lee(triton('x'.repeat(200),'y'.repeat(200))).length,80+3+80)
+ assert.equal(lee(triton('x'.repeat(200),'y'.repeat(200))).length,160+3+160)
 }
 {
  elegida('LOS40')
@@ -490,6 +500,69 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(x.aviso,'La X 103.9 · Kris Kross - Jump','manda la hora del servidor')
  assert.ok(x.radio.aviso.classList.contains('conCancion'))
 }
+// --- Lo que no cabe, gira --------------------------------------------------------------------
+{
+ // Una caja que se desborda: el texto pide «pide» px y sólo hay «hay»; la copia mide «paso».
+ // Como en el navegador, la caja escondida no mide nada.
+ const mide=(caja,medidas)=>{for(const [k,v] of Object.entries(medidas))Object.defineProperty(caja,k,{configurable:true,get:()=>caja.hidden?0:v})}
+ const estrecha=(caja,pide,hay,paso)=>{mide(caja,{scrollWidth:pide,clientWidth:hay});caja.hijos[0].hijos[1].ancho=paso}
+ const vivas=cajas=>cajas.flatMap(c=>[...c.vivas,...c.hijos[0].vivas])
+ elegida('LOS40')
+ const m=pagina(),artista='Celia Cruz, Los Fabulosos Cadillacs'
+ m.red.respuesta=triton('Vasos vacíos',artista)
+ m.subir()
+ const {rueda:[titulo,autor],aviso:[tituloA,autorA]}=m.cajas
+ m.audio.onplaying();await responder()
+ assert.equal(vivas([tituloA,autorA]).length,0,'lo que cabe no se mueve');pasar(4e3);assert.equal(m.aviso,'')
+ // En la rueda: sólo el artista se desborda; la copia va oculta al lector y el texto se lee una vez.
+ estrecha(autor,400,200,450)
+ m.radio.abrir()
+ assert.equal(vivas([titulo]).length,0);assert.equal(vivas([autor]).length,2,'la cinta y el desvanecido')
+ const [cinta]=autor.hijos,[texto,copia]=cinta.hijos,[mueve]=cinta.vivas
+ assert.equal(texto.textContent,artista);assert.equal(copia.textContent,'  •  '+artista);assert.equal(copia.getAttribute('aria-hidden'),'true')
+ assert.equal(m.cancion,'Vasos vacíos · '+artista)
+ assert.equal(mueve.opciones.duration,1300+450/45*1e3,'pausa y 45 px/s en 720p')
+ assert.equal(mueve.opciones.iterations,Infinity)
+ assert.equal(mueve.cuadros[1].offset,1300/mueve.opciones.duration,'quieto durante la pausa')
+ assert.equal(mueve.cuadros.at(-1).transform,'translateX(-450px)')
+ // Cerrada, no queda nada vivo.
+ m.radio.cerrar();assert.equal(vivas([titulo,autor]).length,0);assert.equal(copia.textContent,'')
+ // El título va en dos líneas: sólo gira si no cabe en ellas. Los dos largos arrancan juntos y duran lo mismo.
+ mide(titulo,{scrollWidth:900,clientWidth:300,scrollHeight:40,clientHeight:40})
+ m.radio.abrir();assert.equal(vivas([titulo]).length,0,'cabe en dos líneas');m.radio.cerrar()
+ mide(titulo,{scrollHeight:90});titulo.hijos[0].hijos[1].ancho=900
+ m.radio.abrir()
+ const a=titulo.hijos[0].vivas[0],b=autor.hijos[0].vivas[0]
+ assert.equal(a.opciones.duration,b.opciones.duration);assert.equal(a.opciones.duration,1300+900/45*1e3)
+ assert.ok(b.cuadros[2].offset<a.cuadros[2].offset,'misma velocidad: el corto llega antes y espera')
+ assert.equal(a.cuadros[1].offset,b.cuadros[1].offset)
+ // Cambiar de tamaño vuelve a medir, sin acumular.
+ m.redimensionar();assert.equal(vivas([titulo,autor]).length,4)
+ // Otra emisora marcada: nada gira.
+ m.radio.apuntar(-1,0);assert.equal(vivas([titulo,autor]).length,0);m.radio.cerrar()
+ // El aviso: dura una vuelta, con tope; al irse se queda quieto y luego se quita.
+ for(const [paso,dura] of [[180,1300+4e3+500],[2000,12e3],[45,4e3]]){
+  estrecha(autorA,400,200,paso)
+  m.red.respuesta=triton('Otra '+paso,artista);pasar(25e3);await responder()
+  assert.equal(vivas([autorA]).length,2,'paso '+paso)
+  pasar(dura-1);assert.notEqual(m.aviso,'');pasar(1);assert.equal(m.aviso,'','dura '+dura)
+  assert.ok(vivas([autorA]).every(x=>x.estado==='quieta'))
+  m.radio.aviso.ontransitionend();assert.equal(vivas([autorA]).length,0)
+ }
+ // Con la rueda abierta el aviso no se ve, y no gira.
+ estrecha(autorA,400,200,2000);m.red.respuesta=triton('Con rueda',artista);pasar(25e3);await responder()
+ m.radio.abrir();assert.equal(vivas([autorA]).length,0);m.radio.cerrar();assert.equal(vivas([autorA]).length,2)
+}
+{
+ // Con «reducir movimiento» no gira nada: quedan los puntos suspensivos.
+ elegida('LOS40')
+ const m=pagina({reducido:true});m.red.respuesta=triton('Vasos vacíos','Celia Cruz');m.subir()
+ const {rueda:[,autor]}=m.cajas
+ Object.assign(autor,{scrollWidth:400,clientWidth:200})
+ m.audio.onplaying();await responder();m.radio.abrir()
+ assert.equal(autor.vivas.length+autor.hijos[0].vivas.length,0)
+}
+
 // El texto en el color de la emisora se lee sobre el fondo oscurecido, hasta con el cielo detrás: 4,5 a 1.
 {
  const luz=c=>[.2126,.7152,.0722].reduce((s,k,i)=>{const v=c[i]/255;return s+k*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)
@@ -504,4 +577,4 @@ const responder=async()=>{await respuestas();await respuestas()}
 }
 assert.deepEqual(EMISORAS.filter(e=>!e[4]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
 
-console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos, emisora de cada carro y canción')
+console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos, emisora de cada carro, canción y giro')
