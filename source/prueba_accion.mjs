@@ -335,3 +335,21 @@ test('un obstáculo sólido protege a los actores detrás y un impacto solo cuen
     assert.deepEqual(daños,[corta.daño,larga.daño])
   }
 })
+
+test('con el gatillo del mando hundido, cambiar de arma no dispara la nueva hasta volver a apretarlo', async () => {
+  const autos=ARMAS.filter(a=>a.auto&&a.clase===2).slice(0,2)
+  for(const a of autos)if(!arsenal.tiene(a.id)){arsenal.sumar(a.precio);assert.equal(arsenal.comprar(a.id),null)}
+  const {jugador,controles,impactos,avanzar}=await escena()
+  // Como mando.js: gatillos() en cada cuadro.
+  const cuadros=(n,rt)=>{for(let i=0;i<n;i++){jugador.gatillos(rt,false);avanzar()}}
+  while(!controles.nombreArma.textContent.startsWith(autos[0].nombre))jugador.tecla('KeyQ')
+  cuadros(40,true)
+  assert.ok(impactos.length>1,'la automática repite con RT hundido')
+  jugador.tecla('KeyQ')
+  assert.ok(controles.nombreArma.textContent.startsWith(autos[1].nombre))
+  const antes=impactos.length
+  cuadros(40,true)
+  assert.equal(impactos.length,antes)
+  cuadros(2,false);cuadros(40,true)
+  assert.ok(impactos.length>antes+1)
+})
