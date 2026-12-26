@@ -7,6 +7,11 @@ import {telefono} from './telefono.js'
 export const conPlazo=ms=>telefono?{plazo:ms}:{signal:AbortSignal.timeout(ms)}
 // Última descarga que terminó: mientras sigan llegando, ciudad.js no da la carga por perdida.
 export const llegada={cuando:0}
+// Para lo que el juego no puede dejar de tener: un corte corto de la red no tumba la carga, se vuelve a pedir.
+export async function insistir(pedir,esperas=[1000,3000,6000,10000]){
+ for(const ms of esperas)try{return await pedir()}catch{await new Promise(r=>setTimeout(r,ms))}
+ return pedir()
+}
 export function turnos(maximo){
  let activos=0;const colas=[[],[],[]]
  const soltar=()=>{activos--;const q=colas.find(c=>c.length);q?.shift()()}

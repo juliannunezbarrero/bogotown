@@ -86,6 +86,10 @@ export default {
  "Ver la escena en grande":"See the scene full size",
  "No se pudo cargar la cuadra.":"The block could not be loaded.",
  "Recuperando los gráficos…":"Recovering graphics…",
+ "El navegador cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.":"Your browser closed the game's graphics. Close other tabs and try again.",
+ "La carga se interrumpió. Intentando otra vez…":"Loading was interrupted. Trying again…",
+ "No hay conexión a internet.":"No internet connection.",
+ "Este navegador es muy antiguo para el juego. Actualízalo y vuelve a abrir el enlace. En iPhone y iPad se actualiza con iOS.":"This browser is too old for the game. Update it and open the link again. On iPhone and iPad it updates with iOS.",
  "El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.":"Your phone closed the game's graphics. Close other tabs and try again.",
  "Volver a intentar":"Try again",
  // Misiones

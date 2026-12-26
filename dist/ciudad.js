@@ -1758,7 +1758,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     if(ctrl.signal.aborted)return
     // Nunca abrir cuatro sectores seguidos en callbacks de red. Encolar
     // los datos y aplicar transformaciones dentro del presupuesto del juego.
-    recibidos.set(t.id,raw);fallos.delete(t.id);pendientes=true;avance=performance.now()
+    recibidos.set(t.id,raw);fallos.delete(t.id);tropiezos.delete(t.id);pendientes=true;avance=performance.now()
     medir?.('datos',t.id)
   }).catch(e=>{
    if(!ctrl.signal.aborted){console.warn(e);fallos.set(t.id,performance.now()+4200);tropezar(t.id);medir?.('error',t.id)}
@@ -1806,7 +1806,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    // La subida a la GPU ya usó su cupo de este cuadro.
    if(porTurnos&&paso.value!==undefined&&paso.value===scene.userData.pausaSubida)return
    if(porTurnos){
-    const ahora=performance.now()
+    const ahora=avance=performance.now()
     // Cada paso es indivisible. Reservar su coste habitual antes de
     // empezar el siguiente, con un paso de progreso incluso sin margen.
     tarea.coste=min(.65,max(.20,.68*(tarea.coste??.20)+.32*(ahora-tiempo)))
@@ -2013,11 +2013,20 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  }
  const listo=(r=165)=>objetivos.length&&objetivos.every(t=>t.d>r||activos.get(t.id)?.n===t.n)
  async function centrar(x,z){
-  // Rendirse sólo si en 16 s no llegó nada, o si la cuadra donde se está parado falla tres veces. Con mala señal cada archivo
-  // tarda, pero mientras sigan llegando no hay por qué mostrar un error.
-  const destino={x,z},empezo=performance.now()
-  avance=empezo;tropiezos.clear()
-  const perdida=()=>performance.now()-max(avance,llegada.cuando)>16000||performance.now()-empezo>120000||objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3)
+  // Rendirse sólo si en 40 s no llegó ni se armó nada (una descarga colgada se suelta a los 20 s: que alcance otro intento),
+  // o si la cuadra donde se está parado sigue fallando. Mientras algo avance no hay por qué mostrar un error.
+  const destino={x,z}
+  let antes=avance=performance.now(),visto=avance,sinAvance=0,esperado=0
+  tropiezos.clear()
+  // El tiempo se suma vuelta a vuelta y cada una cuenta un segundo como mucho: con la pestaña oculta o el celular bloqueado
+  // no hay vueltas, pero el reloj sigue. Al volver, la carga se daba por perdida sin haber podido avanzar.
+  const perdida=()=>{
+   const ahora=performance.now(),vuelta=ahora-antes,ultimo=max(avance,llegada.cuando)
+   antes=ahora
+   if(vuelta>5000)tropiezos.clear()
+   if(ultimo>visto){visto=ultimo;sinAvance=0}else{sinAvance+=min(vuelta,1000);esperado+=min(vuelta,1000)}
+   return sinAvance>40000||esperado>120000||esperado>30000&&objetivos.some(t=>t.d===0&&tropiezos.get(t.id)>=3)
+  }
   actualizar(x,z,true,10,null,destino)
   while(!listo()){
    if(perdida())throw Error('No se pudo preparar el sector')
