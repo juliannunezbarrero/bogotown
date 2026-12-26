@@ -16,7 +16,7 @@ import {join} from 'node:path'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {spawnSync} from 'node:child_process'
 import {basename,dirname} from 'node:path'
-import {apretar,ordenar} from './autos/apretar.mjs'
+import {apretar} from './autos/apretar.mjs'
 import {abrirMalla} from '../dist/autosReales.js'
 import * as personas from './personas/apretar.mjs'
 const args=process.argv.slice(2),revisar=args.includes('--revisar')
@@ -64,7 +64,7 @@ function persona(b){
 }
 async function apretada(b,tabla){
  const n=apretar(b,tabla)
- if(!Buffer.from(await abrirMalla(n.buffer.slice(n.byteOffset,n.byteOffset+n.length),tabla)).equals(ordenar(b,tabla)))throw Error('La malla apretada no abre igual')
+ if(!Buffer.from(await abrirMalla(n.buffer.slice(n.byteOffset,n.byteOffset+n.length),tabla)).equals(b))throw Error('La malla apretada no abre igual: ¿sus vértices no están ordenados por bytes, como los deja convertir.py?')
  return n
 }
 // Copia apretada de un archivo original, si le toca: dónde va y qué lleva.

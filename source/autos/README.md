@@ -22,8 +22,8 @@ modelos. Después, `medio.mjs` escribe `dist/autos/medio.bin`: el nivel medio de
 carros quietos, unos 280 triángulos sobre los vértices de la malla lejana. Hay que
 repetirlo si cambia una malla lejana. Los tres archivos son lo que el juego carga al inicio.
 De último, `node source/comprimir.mjs dist/autos`: todo se publica en gzip, y de cada malla cercana sale una copia apretada
-en `dist/autos/cerca/` (`apretar.mjs`), que pesa la mitad y es la que pide el juego. Al abrirla, los triángulos y sus datos son
-idénticos y en el mismo orden; sólo cambia el número de cada vértice, que sigue el orden de aparición. La original se queda en
+en `dist/autos/cerca/` (`apretar.mjs`), que pesa la mitad y es la que pide el juego. Al abrirla sale el archivo original, byte
+por byte; para eso los vértices tienen que estar ordenados por sus bytes, como los deja `convertir.py`. La original se queda en
 `dist/autos/`: de ella sale la copia, y la usan las partidas abiertas desde antes. `prueba_autos_gzip.mjs` y
 `prueba_autos_apretados.mjs` avisan si falta algo.
 

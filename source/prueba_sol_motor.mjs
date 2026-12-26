@@ -2,12 +2,14 @@
 // registra la geometría que recibe cada llamada en el límite con WebGL.
 import * as T from '../dist/three.module.min.js'
 import {solGradual} from '../dist/solGradual.js'
+import {profundidadInvertida} from '../dist/profundidad.js'
 import assert from 'node:assert/strict'
 const canvas=Object.assign(new EventTarget(),{width:640,height:480,style:{}})
-let contador=300
+let contador=300,recorte=null
+const reloj={LOWER_LEFT_EXT:1,ZERO_TO_ONE_EXT:'invertida',NEGATIVE_ONE_TO_ONE_EXT:'corriente',clipControlEXT(_,modo){recorte=modo}}
 const gl=new Proxy({
  canvas,getContextAttributes:()=>({alpha:false,antialias:false}),
- getExtension:()=>null, getShaderPrecisionFormat:()=>({precision:23}),
+ getExtension:n=>n==='EXT_clip_control'?reloj:null, getShaderPrecisionFormat:()=>({precision:23}),
  createTexture:()=>({}),createFramebuffer:()=>({}),createRenderbuffer:()=>({}),createBuffer:()=>({}),
  getParameter(k){
   if(k===gl.VERSION)return 'WebGL 2.0'
@@ -82,3 +84,24 @@ assert.equal(llamadas.get('vistaFijo'),300)
 assert.ok(!llamadas.has('vistaBus'))
 assert.equal(llamadas.get('solBus'),g.index.count)
 assert.ok(llamadas.get('solFijo')>300&&llamadas.get('solFijo')<g.index.count)
+
+// Una pérdida de gráficos con el motor real: three estrena `shadowMap`. Quien lo envolvía debe seguir al nuevo; si no, el sol se
+// dibuja con la profundidad al revés de la vista (toda la calle en sombra) y sin lo que la cámara no alcanzaba a ver.
+const pintar=profundidadInvertida(T,renderer),modos=new Map(),contar=renderer.renderBufferDirect
+renderer.renderBufferDirect=(camara,...a)=>{contar(camara,...a);modos.set(camara===cam?'vista':'sol',recorte)}
+function cuadro(){
+ llamadas.clear();modos.clear();restauraciones=0
+ edificio.geometry=parte;bus.visible=false;renderer.shadowMap.needsUpdate=true
+ sol.dibujar(()=>pintar(cam,()=>renderer.render(scene,cam)),cam,()=>{restauraciones++;edificio.geometry=g;bus.visible=true})
+ return {restauraciones,llamadas:Object.fromEntries(llamadas),modos:Object.fromEntries(modos)}
+}
+const sano=cuadro()
+assert.deepEqual(sano.modos,{sol:'corriente',vista:'invertida'});assert.equal(sano.restauraciones,1)
+for(let i=0;i<2;i++){
+ const viejo=renderer.shadowMap
+ canvas.dispatchEvent(new Event('webglcontextlost'));canvas.dispatchEvent(new Event('webglcontextrestored'))
+ assert.notEqual(renderer.shadowMap,viejo)
+ assert.deepEqual(cuadro(),sano,'al volver, el sol se dibuja igual que antes de perder los gráficos')
+ assert.deepEqual(cuadro(),sano)
+}
+console.log('Tras perder los gráficos',JSON.stringify(sano))

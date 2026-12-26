@@ -1,10 +1,11 @@
 // Aprieta la malla cercana de un auto antes del gzip, sin perder nada. Lo abre abrirMalla, en dist/autosReales.js.
-// Los vértices se renumeran por orden de aparición en los triángulos (la malla es la misma) y cada dato se guarda como la diferencia
-// con el de otro vértice del mismo triángulo; la normal, con la de la cara. Los triángulos conservan su orden.
+// Los vértices se renumeran por orden de aparición en los triángulos y cada dato se guarda como la diferencia con el de otro vértice
+// del mismo triángulo; la normal, con la de la cara. Los triángulos conservan su orden. El orden original de los vértices no hace falta
+// guardarlo: convertir.py los deja ordenados por sus bytes, y al abrir se ordenan otra vez.
 // La original se queda en dist/autos/<clave>.bin; la apretada va a dist/autos/cerca/<clave>.bin (source/comprimir.mjs).
 import {firmaApretada,normalCara,vecino} from '../../dist/autosReales.js'
 export const estaApretada=b=>b.length>=8&&b.readUInt32LE(0)===firmaApretada
-// La misma malla con los vértices en orden de aparición: lo que debe salir al abrir.
+// La misma malla con los vértices en orden de aparición.
 export function ordenar(b,tablas){
  const s=Buffer.alloc(b.length),usado=new Uint8Array(b.length)
  for(const [desde,nv,ni] of Object.values(tablas)){
