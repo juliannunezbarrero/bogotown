@@ -17,7 +17,7 @@ export const EMISORAS=[
  ['La X 103.9','#ffffff','https://s5.radio.co/s980fc5249/listen','lax',-7.8,'https://public.radio.co/api/v2/s980fc5249/track/current'],
  // Su señal conserva el nombre de la emisora que había antes en el 99.9.
  ['Caracol Estéreo 99.9','#ff8a3d',SWT+'WRADIO.mp3','caracolestereo',-13.2,TRITON('WRADIO')],
- ['LOS40','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40',-13.3,TRITON('LOS40_COLOMBIA')],
+ ['LOS40 100.4','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40',-13.3,TRITON('LOS40_COLOMBIA')],
  ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra',-9.0,TRITON('VIBRA')],
  ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega',-11.5],
  ['La FM 94.9','#3d9cf5','https://mdstrm.com/audio/632c9b23d1dcd7027f32f7fe/icecast.audio','lafm',-21.0],
@@ -31,10 +31,10 @@ export const EMISORAS=[
  ['El Sol 105.4','#ffe600','https://mdstrm.com/audio/632c9b89aa9ace684913b815/icecast.audio','elsol',-7.8],
  // La del reproductor de ejercito.mil.co.
  ['Colombia Estéreo 93.4','#ff483e','https://radiolatina.info/8154/stream','colombiaestereo',-20.1],
- ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7],
+ ['Radio Nacional 95.9','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7],
  ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal',-11.9],
  ['LAUD 90.4','#c8373d','https://listas.udistrital.edu.co:8443/laud','laud',-11.6],
- ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4]
+ ['Radiónica 99.1','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4]
 ]
 // Qué oye el dueño de cada carro. Las claves son los modelos de control.js y cuatro clases que mandan sobre el
 // modelo: deportivo, taxi, moto y bus. Quedan en índices de EMISORAS.
@@ -184,7 +184,8 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  function leer(){
   let v=null
   try{v=localStorage.getItem(CLAVE)}catch{}
-  const i=EMISORAS.findIndex(e=>e[0]===v)
+  // Por el nombre sin dial: quien la guardó cuando no lo llevaba no la pierde.
+  const i=v?EMISORAS.findIndex(e=>partir(e[0])[1]===partir(v)[1]):-1
   if(i>=0||v==='apagada')return i
   // La primera vez: en el computador una al azar; en el celular apagada, por los datos.
   if(movil)return -1

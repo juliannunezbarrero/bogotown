@@ -101,9 +101,9 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
 const elegida=nombre=>{guardado={'bogotown.radio':nombre}}
 
 // --- Las emisoras y la rueda ----------------------------------------------------------------
-assert.deepEqual(EMISORAS.map(e=>e[0]),['Radioacktiva 97.9','La X 103.9','Caracol Estéreo 99.9','LOS40','Vibra 104.9',
+assert.deepEqual(EMISORAS.map(e=>e[0]),['Radioacktiva 97.9','La X 103.9','Caracol Estéreo 99.9','LOS40 100.4','Vibra 104.9',
  'La Mega 90.9','La FM 94.9','Caracol Radio 100.9','Blu Radio 89.9','Radio Uno 88.9','La Kalle 96.9','Candela 101.9',
- 'Olímpica 105.9','Tropicana 102.9','El Sol 105.4','Colombia Estéreo 93.4','Radio Nacional','Radio UNAL 98.5','LAUD 90.4','Radiónica'])
+ 'Olímpica 105.9','Tropicana 102.9','El Sol 105.4','Colombia Estéreo 93.4','Radio Nacional 95.9','Radio UNAL 98.5','LAUD 90.4','Radiónica 99.1'])
 // Un color por emisora, salvo que se repitan lejos: nunca dos vecinas iguales en la rueda.
 for(const [i,[nombre,color]] of EMISORAS.entries())assert.notEqual(color,EMISORAS[(i+1)%N][1],'vecinas iguales: '+nombre)
 for(const [nombre,,url,logo] of EMISORAS){
@@ -150,6 +150,12 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  elegida('W Radio')
  const m=pagina({azar:()=>.01});m.subir();assert.equal(m.suena,0)
  const c=pagina({movil:true,azar:()=>.01});c.subir();assert.equal(c.audio.tocadas.length,0)
+}
+
+// Guardada sin dial, de cuando no lo llevaba: sigue siendo la misma.
+for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]){
+ elegida(antes)
+ const m=pagina({movil:true,hlsNativo:true,sinHls:true});m.subir();await respuestas();assert.equal(m.suena,ahora,antes)
 }
 
 // --- Suena arriba, se corta al bajarse, en pausa y sin sonido -------------------------------
@@ -226,7 +232,7 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
 {
  elegida('LOS40')
  const m=pagina({hlsNativo:true});assert.equal(m.radio.aviso.atributos.role,'status');assert.equal(m.aviso,'')
- m.subir();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
+ m.subir();assert.equal(m.aviso,'LOS40 100.4 · Sintonizando…');assert.equal(m.estaticas,1)
  const [corta]=m.ac.fuentes,f=m.ac.fuentes.at(-1);assert.ok(f.loop);assert.ok(f.g.gain.tope<m.audio.volume/3,'bien por debajo de la emisora')
  assert.deepEqual(corta.g.gain.rampas[0],[f.g.gain.tope,.04],'entra en 40 ms')
  const d=f.buffer.getChannelData(),salto=i=>Math.abs(d[i]-d[(i+d.length-1)%d.length])
@@ -236,10 +242,10 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  assert.ok(f.punto>=0&&f.punto<f.buffer.duration);assert.ok(f.buffer.entradas.includes(Math.round(f.punto*16000))||f.punto===0);assert.ok(Math.abs(f.playbackRate.value-1)<=.06)
  // El primero fue el corto; el completo ya lo reemplazó.
  const g=m.ac.fuentes.at(-1)
- m.audio.onplaying();assert.equal(m.estaticas,0);assert.equal(g.hasta,.4,'se queda un cuarto de segundo y sale en 0,15');assert.equal(m.aviso,'LOS40');pasar(2310);assert.equal(m.aviso,'')
+ m.audio.onplaying();assert.equal(m.estaticas,0);assert.equal(g.hasta,.4,'se queda un cuarto de segundo y sale en 0,15');assert.equal(m.aviso,'LOS40 100.4');pasar(2310);assert.equal(m.aviso,'')
  // Se corta a mitad.
  m.audio.readyState=4;m.audio.onstalled();assert.equal(m.aviso,'','stalled con audio guardado no avisa');assert.equal(m.estaticas,0)
- m.audio.onwaiting();m.audio.onwaiting();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
+ m.audio.onwaiting();m.audio.onwaiting();assert.equal(m.aviso,'LOS40 100.4 · Sintonizando…');assert.equal(m.estaticas,1)
  m.audio.onplaying();assert.equal(m.estaticas,0)
  m.audio.readyState=2;m.audio.onstalled();assert.equal(m.estaticas,1);m.audio.onplaying()
  assert.equal(m.ac.buffers,2,'el corto y el completo, reutilizados')
@@ -264,15 +270,15 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  m.subir();await respuestas();assert.equal(m.estaticas,0);assert.equal(m.aviso,'','sin gesto no queda pegado')
  for(let i=0;i<3;i++)m.radio.sincronizar()
  assert.equal(m.estaticas,0)
- const s=pagina({sinAudio:true});s.subir();assert.equal(s.aviso,'LOS40 · Sintonizando…','sin AudioContext sólo el aviso')
- s.audio.onplaying();assert.equal(s.aviso,'LOS40');s.bajar();assert.equal(s.aviso,'')
+ const s=pagina({sinAudio:true});s.subir();assert.equal(s.aviso,'LOS40 100.4 · Sintonizando…','sin AudioContext sólo el aviso')
+ s.audio.onplaying();assert.equal(s.aviso,'LOS40 100.4');s.bajar();assert.equal(s.aviso,'')
 }
 
 // --- Si falla pasa a la siguiente; si fallan todas se apaga ---------------------------------
 {
  elegida('LOS40')
  const m=pagina({hlsNativo:true});m.subir()
- m.audio.onerror();assert.equal(m.suena,4);assert.match(m.dichos.at(-1),/LOS40 no responde.*Vibra/)
+ m.audio.onerror();assert.equal(m.suena,4);assert.match(m.dichos.at(-1),/LOS40 100\.4 no responde.*Vibra/)
  pasar(9999);assert.equal(m.suena,4);pasar(1);assert.equal(m.suena,5,'a los 10 s sin arrancar')
  m.audio.onplaying();pasar(60000);assert.equal(m.suena,5,'sonando no hay plazo')
  m.audio.onwaiting();pasar(5000);m.audio.onwaiting();pasar(5000);assert.equal(m.suena,6,'trabada 10 s')
@@ -337,12 +343,12 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  m.radio.sincronizar();for(let i=0;i<30;i++)pasar(1)
  assert.equal(m.ac.buffers,1);assert.equal(m.ac.fuentes.length,0,'a pie no suena')
  m.p.seat={garaje:{}};m.radio.sincronizar()
- assert.equal(m.estaticas,1);assert.equal(m.ac.fuentes[0].buffer.duration,7);assert.equal(m.aviso,'LOS40 · Sintonizando…')
+ assert.equal(m.estaticas,1);assert.equal(m.ac.fuentes[0].buffer.duration,7);assert.equal(m.aviso,'LOS40 100.4 · Sintonizando…')
  assert.equal(m.ac.buffers,1)
  // Si el primer gesto es el de subirse, suena en el mismo turno una corta, y luego se cruza con la completa.
  const s=pagina();s.p.seat={garaje:{}};s.radio.sincronizar()
  assert.equal(s.estaticas,1);const [corta]=s.ac.fuentes;assert.equal(corta.buffer.duration,.5);assert.equal(corta.punto,0)
- assert.equal(s.aviso,'LOS40 · Sintonizando…')
+ assert.equal(s.aviso,'LOS40 100.4 · Sintonizando…')
  for(let i=0;i<30;i++)pasar(1)
  assert.equal(s.estaticas,1);assert.ok(corta.parada);assert.equal(s.ac.fuentes.at(-1).buffer.duration,7)
  assert.equal(s.ac.fuentes.at(-1).g.gain.rampas[0][1],.15,'cruzadas, sin salto')
@@ -480,17 +486,17 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(m.red.pedidos.length,1);assert.equal(m.red.horas,1)
  const {url,op}=m.red.pedidos[0]
  assert.match(url,/mountName=LOS40_COLOMBIA&/);assert.equal(op.credentials,'omit');assert.equal(op.referrerPolicy,'no-referrer');assert.ok(op.signal)
- assert.equal(m.aviso,'LOS40 · We built this city · Starship');pasar(4e3);assert.equal(m.aviso,'')
+ assert.equal(m.aviso,'LOS40 100.4 · We built this city · Starship');pasar(4e3);assert.equal(m.aviso,'')
  // En la rueda, sólo bajo la que suena.
- m.radio.abrir();assert.equal(m.nombre,'LOS40');assert.equal(m.cancion,'We built this city · Starship')
- m.radio.apuntar(-1,0);assert.notEqual(m.nombre,'LOS40');assert.equal(m.cancion,'');assert.equal(m.red.pedidos.length,1,'las demás no se preguntan')
+ m.radio.abrir();assert.equal(m.nombre,'LOS40 100.4');assert.equal(m.cancion,'We built this city · Starship')
+ m.radio.apuntar(-1,0);assert.notEqual(m.nombre,'LOS40 100.4');assert.equal(m.cancion,'');assert.equal(m.red.pedidos.length,1,'las demás no se preguntan')
  const a=3*2*Math.PI/(N+1);m.radio.apuntar(Math.sin(a),-Math.cos(a));assert.equal(m.cancion,'We built this city · Starship')
  // Un solo reloj: aunque «playing» se repita, a los 25 s hay un solo pedido más.
  m.audio.onplaying();m.audio.onplaying();pasar(21e3);await responder();assert.equal(m.red.pedidos.length,2)
  assert.equal(m.aviso,'','la misma canción no se anuncia otra vez')
  m.red.respuesta=triton(html,'Otro');await otra()
  assert.equal(m.red.pedidos.length,3);assert.equal(m.cancion,html+' · Otro','con la rueda abierta se actualiza, como texto')
- assert.equal(m.aviso,'LOS40 · '+html+' · Otro');assert.equal(m.red.horas,1,'la hora, una sola vez')
+ assert.equal(m.aviso,'LOS40 100.4 · '+html+' · Otro');assert.equal(m.red.horas,1,'la hora, una sola vez')
  m.radio.cerrar()
  // Vieja o vacía: sólo el nombre.
  m.red.respuesta=triton('Vieja','Alguien',900);await otra();m.radio.abrir();assert.equal(m.cancion,'');m.radio.cerrar()
