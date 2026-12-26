@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import {preparar} from './prueba_carga.mjs'
 import {arboladoOnce,dibujar,murosInstitucionales,sectoresChapinero,sustituye} from '../dist/chapinero.js'
 
-const {T,cargar,construirSector,limpiar}=await preparar()
+const {T,mats,cargar,construirSector,limpiar}=await preparar(),{Batch}=await cargar('render')
 const originales=new Map(),conteos=new Map()
 const iglesia=2219161142
 try{
@@ -63,7 +63,9 @@ try{
   for(const o of g.children){
    assert.ok(o.material?.isMaterial,id+' material')
    const {position,uv,normal}=o.geometry.attributes
-   for(const a of [position,uv,normal])assert.ok(a.array.every(Number.isFinite),id+' geometría del sector')
+   // Los materiales lisos (Batch.sinUV) no leen uv y la cuadra no lo guarda.
+   if(!uv)assert.ok(!o.material.map&&!o.material.normalMap&&[...Batch.sinUV].some(m=>mats[m]===o.material),id+' sólo lo liso va sin uv')
+   for(const a of uv?[position,uv,normal]:[position,normal])assert.ok(a.array.every(Number.isFinite),id+' geometría del sector')
    assert.ok(Number.isFinite(o.geometry.boundingSphere.radius),id+' esfera')
    o.geometry.dispose()
   }
