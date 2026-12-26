@@ -13,6 +13,7 @@ import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
+import {doble,glifo,segun} from './leyendas.js'
 
 const LUGARES={
  parque93:{x:393,z:-139.2,nombre:'Parque de la 93'},
@@ -79,7 +80,7 @@ const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // (En los mapas el destino viaja como '#ffdb61' y cartografia.colorMapa lo pinta turquesa.)
 const MORADO=0xb05cff,DESTINO=0x64f5e0
 
-export function misiones({T,scene,p,altura,say,hud,gente:personas}){
+export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  let guardado={}
  try{guardado=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
  let hechas=new Set((Array.isArray(guardado.hechas)?guardado.hechas:[]).filter(id=>MISIONES.some(m=>m.id===id)))
@@ -165,7 +166,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   api.sucio=true
  }
  function texto(s){
-  if(s.tipo==='carro')return tr('Consigue un carro (E junto a uno)')
+  if(s.tipo==='carro')return segun(tr('Consigue un carro (E junto a uno)'),tr('Consigue un carro (Y junto a uno)'))
   if(s.tipo==='varios')return tr('{texto} · faltan {n}',{texto:tr(s.texto)||tr('Pasa por todos los puntos'),n:pendientes.size})
   return tr(s.texto)||tr('Llega a {lugar}',{lugar:tr(lugar(s.lugar).nombre)})
  }
@@ -173,7 +174,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
  // ---- Diálogos ----
  function abrirCharla(m){
   charla=gente[MISIONES.indexOf(m)]
-  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p><div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')}</button><button class="si">${tr('Acepto (E)')}</button></div>`
+  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p><div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')} ${glifo('B')}</button><button class="si">${doble(tr('Acepto (E)'),tr('Acepto')+' '+glifo('A'))}</button></div>`
   cuadro.hidden=false
   cuadro.querySelector('.si').onclick=e=>{e.stopPropagation();aceptar()}
   cuadro.querySelector('.no').onclick=e=>{e.stopPropagation();cerrarCharla()}
@@ -221,7 +222,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   let extra=''
   hechas.add(m.id)
   if(hechas.size>=MISIONES.length){hechas.clear();extra=tr(' · ¡Hiciste todos los encargos! Vuelven a empezar.')}
-  guardar();arsenal.sumar(pago);anotar(m.id,'logros')
+  guardar();arsenal.sumar(pago);anotar(m.id,'logros');alCompletar?.(m.id)
   say(tr('¡Misión cumplida! +{plata}',{plata:pesos(pago)})+extra)
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true;pintar()
  }

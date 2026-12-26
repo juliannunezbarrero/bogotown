@@ -10,6 +10,7 @@ import {sueloDePie} from './personajes.js'
 import {cars} from './cars.js'
 import {semilla,iniciarCaida,posarCaida,libreParaCaer,personaJugador} from './enemigos.js'
 import {tr,sinIdioma} from './idioma.js'
+import {doble,glifo,segun} from './leyendas.js'
 
 const opciones=new URLSearchParams(location.search)
 const SERVIDOR='wss://salas.bogo.town'
@@ -137,7 +138,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   if(marcador.innerHTML!==html)marcador.innerHTML=html
   if(partida.resta<=0||lider.bajas>=partida.meta){
    const empate=t.length>1&&t[1].bajas===lider.bajas
-   final.innerHTML=`${empate?tr('Empate'):tr('Ganó {nombre}',{nombre:esc(lider.nombre.replace(' (tú)',''))})}<ol>${t.map(j=>`<li>${esc(visible(j))} · ${tr('{n} bajas',{n:j.bajas})}</li>`).join('')}</ol><button>${tr('Seguir jugando')}</button>`
+   final.innerHTML=`${empate?tr('Empate'):tr('Ganó {nombre}',{nombre:esc(lider.nombre.replace(' (tú)',''))})}<ol>${t.map(j=>`<li>${esc(visible(j))} · ${tr('{n} bajas',{n:j.bajas})}</li>`).join('')}</ol><button>${tr('Seguir jugando')} ${glifo('A')}</button>`
    final.querySelector('button').onclick=()=>{final.hidden=true}
    final.hidden=false
    partida=null;marcador.hidden=true
@@ -149,10 +150,12 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
  // Enter abre la caja, Enter envía, Esc cierra. Los mensajes se desvanecen solos.
  const RAPIDAS=[tr('¡Voy por ti!'),'😂','GG',tr('¡Ayuda!'),tr('¿Dónde están?'),tr('Nos vemos en el Parque de la 93')]
  const chat=document.createElement('div')
- chat.id='chat';chat.innerHTML=`<ul></ul><form hidden><input maxlength="120" placeholder="${tr('Escribe y presiona Enter · Esc para cerrar')}" autocomplete="off"><div class="rapidas"></div></form>`
+ chat.id='chat';chat.innerHTML=`<ul></ul><form hidden><input maxlength="120" autocomplete="off"><div class="rapidas"></div></form>`
  hud.appendChild(chat)
  const lista=chat.querySelector('ul'),form=chat.querySelector('form'),caja=form.querySelector('input')
  for(const r of RAPIDAS){const b=document.createElement('button');b.type='button';b.textContent=r;b.onclick=()=>{mandar(r);cerrarChat()};form.querySelector('.rapidas').appendChild(b)}
+ // Con mando no hay Esc: un botón para cerrar.
+ const sinChat=document.createElement('button');sinChat.type='button';sinChat.className='cerrar solo-mando';sinChat.innerHTML=tr('Cerrar')+' '+glifo('B');sinChat.onclick=()=>cerrarChat();form.querySelector('.rapidas').appendChild(sinChat)
  estilo.textContent+=`#chat{left:var(--mx);bottom:calc(var(--bot) + clamp(148px,15vw,216px) + 41px);width:min(380px,70vw);pointer-events:none;font-size:13px}
   #chat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
   #chat li{background:#0b1518c4;border-radius:10px;padding:4px 9px;width:fit-content;max-width:100%;text-shadow:0 1px 2px #000;transition:opacity 1s;overflow-wrap:anywhere}
@@ -163,7 +166,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   @media(pointer:coarse),(max-width:730px){#chat{bottom:auto;top:calc(var(--top) + 193px);width:min(300px,60vw);font-size:11px}#chat input{font-size:16px}}
   @media(max-height:550px){#chat{top:calc(var(--top) + 48px);left:50%;transform:translateX(-50%);width:42vw}#chat ul{max-height:18vh;overflow:hidden;justify-content:flex-end}}`
  // Botón para abrir el chat en celulares (sin tecla Enter a la mano)
- const abrirChat=document.createElement('button');abrirChat.className='abrir';abrirChat.textContent='💬 Chat (Enter)';abrirChat.hidden=true
+ const abrirChat=document.createElement('button');abrirChat.className='abrir';abrirChat.innerHTML=doble('💬 Chat (Enter)','💬 Chat');abrirChat.hidden=true
  abrirChat.onclick=e=>{e.stopPropagation();mostrarChat()}
  chat.appendChild(abrirChat)
  function linea(quien,texto,color){
@@ -183,7 +186,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
  function mostrarChat(){
   if(!yo)return
   liberar?.()
-  form.hidden=false;caja.value='';caja.focus()
+  form.hidden=false;caja.value='';caja.placeholder=segun(tr('Escribe y presiona Enter · Esc para cerrar'),tr('Elige una frase'));caja.focus()
  }
  function cerrarChat(){form.hidden=true;caja.blur()}
  form.onsubmit=e=>{e.preventDefault();mandar(caja.value);cerrarChat()}
@@ -354,12 +357,24 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   if(o.claveAuto===clave)return o.auto
   if(o.auto){scene.remove(o.auto);o.auto.traverse(q=>{if(q.userData.pinturaPropia)q.material.dispose()})}
   o.auto=null;o.claveAuto=clave
-  const armado=q=>q.obj?.children.some(c=>c.name==='chapa')
+  const armado=q=>q.detalles?.length>0
   const fuente=cars.find(q=>!!q.sport===cs&&q.id===ci&&armado(q))||cars.find(q=>!!q.sport===cs&&armado(q))
-  if(!fuente)return null
+  // Sin un carro armado todavía se reintenta en el siguiente cuadro
+  if(!fuente){o.claveAuto='';return null}
   const copia=fuente.obj.clone()
+  copia.visible=true
   copia.traverse(q=>{
-   if(q.isMesh){q.matrixAutoUpdate=true;q.frustumCulled=false}
+   // El carro de origen apaga el detalle y deja de recalcular matrices cuando
+   // queda lejos: la copia heredaba eso y solo se le veía la sombra del piso.
+   q.matrixWorldAutoUpdate=true
+   // Los ejes del deportivo son grupos que el origen también apaga de lejos
+   if(!q.isMesh)q.visible=true
+   else{
+    q.matrixAutoUpdate=true;q.frustumCulled=false
+    // Se ven el detalle y la sombra de contacto; las siluetas lejanas, no
+    const tipo=q.userData.pieza
+    q.visible=!tipo||tipo==='detalle'
+   }
    if(q.name==='chapa'&&cc>=0){q.material=q.material.clone();q.material.color.setHex(cc);q.userData.pinturaPropia=true}
    if(q.name==='persona')q.visible=true
    // El vidrio del juego usa un sombreado propio que no sirve en una copia

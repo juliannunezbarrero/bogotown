@@ -50,7 +50,7 @@ Open http://localhost:8000 in a browser with WebGL 2. It runs better with a dedi
 | `dist/` | The game: JavaScript modules, map, models and sounds. |
 | `source/` | The scripts that build the map and the models, their source data, and the tests. |
 | `servidor/` | Multiplayer rooms (Cloudflare Workers). |
-| `servidor-datos/` | Anonymous performance metrics (Cloudflare Workers). |
+| `servidor-datos/` | Usage and performance metrics (Cloudflare Workers). |
 
 Rendering uses [Three.js](https://threejs.org). The rest is JavaScript with no framework. To find your way around the code, or to help your agent do it, start with [AGENTS.md](AGENTS.md).
 

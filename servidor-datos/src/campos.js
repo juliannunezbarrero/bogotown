@@ -2,6 +2,8 @@
 // dist/uso.js arma estos mismos campos; source/prueba_uso.mjs revisa que coincidan.
 const uno=(...lista)=>({lista}),numero=(min,max,entero=true)=>({min,max,entero})
 const MEGAPIXELES=uno('menos de 1','1 a 2','2 a 3','3 a 4','4 a 6','6 a 9','9 o más')
+// Nombres de equipo que arma rotulo() en dist/uso.js.
+const ROTULO={patron:/^[\p{L}\p{N} .,()+_-]{1,60}$/u},UUID=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 export const CAMPOS={
  id:{patron:/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/},
  envio:numero(1,12),
@@ -36,11 +38,30 @@ export const CAMPOS={
  errores:numero(0,9999),
  // Texto libre: corto, sin direcciones ni caracteres de control.
  error:{patron:/^(?!.*:\/\/)[^\p{C}]{0,140}$/u},
+ // Al azar y guardado en el navegador del jugador: dice que volvió, no quién es.
+ jugador:{patron:UUID},
+ origen:uno('X','Instagram','Facebook','TikTok','LinkedIn','WhatsApp','YouTube','Reddit','GitHub','Google','otro buscador','otro sitio','directo','el mismo juego'),
+ modelo:ROTULO,
+ tarjeta:ROTULO,
+ etapa:uno('bajando el juego','abriendo la ciudad','armando la cuadra','calles y tráfico','últimos detalles','listo'),
+ eventos:{eventos:70},
  en_linea:numero(0,1),
  cierre:numero(0,1)
 }
+CAMPOS.zona_mas=CAMPOS.zona
+// Cada evento es [segundo de juego, qué, cuál].
+const EVENTOS={
+ 'viaje':CAMPOS.zona,
+ 'vehículo':uno('carro','deportivo','taxi','ambulancia','bus','articulado','moto','bicicleta','avioneta','TransMilenio de pasajero'),
+ 'sala':uno('entró','salió'),
+ // Mensaje, archivo y línea, y el camino. Sin direcciones.
+ 'error':{patron:/^(?!.*:\/\/)[^\p{C}]{1,320}$/u},
+ 'encargo':{patron:/^[\w-]{1,24}$/}
+}
+const SEGUNDO=numero(0,604800)
+const evento=e=>Array.isArray(e)&&e.length===3&&sirve(SEGUNDO,e[0])&&Object.hasOwn(EVENTOS,e[1])&&sirve(EVENTOS[e[1]],e[2])
 const OBLIGATORIOS=['id','envio','version','cargo']
-const sirve=(c,v)=>c.lista?c.lista.includes(v):c.patron?typeof v==='string'&&c.patron.test(v):Number.isFinite(v)&&v>=c.min&&v<=c.max&&(!c.entero||Number.isInteger(v))
+const sirve=(c,v)=>c.eventos?Array.isArray(v)&&v.length<=c.eventos&&v.every(evento):c.lista?c.lista.includes(v):c.patron?typeof v==='string'&&c.patron.test(v):Number.isFinite(v)&&v>=c.min&&v<=c.max&&(!c.entero||Number.isInteger(v))
 // La fila lista para guardar, en el orden de CAMPOS, o null si algún valor no es de los esperados.
 export function validar(datos){
  if(!datos||typeof datos!=='object'||Array.isArray(datos))return null
@@ -48,7 +69,7 @@ export function validar(datos){
  for(const [nombre,campo] of Object.entries(CAMPOS)){
   const v=Object.hasOwn(datos,nombre)?datos[nombre]??null:null
   if(v===null?OBLIGATORIOS.includes(nombre):!sirve(campo,v))return null
-  fila.push(v)
+  fila.push(v!==null&&campo.eventos?JSON.stringify(v):v)
  }
  return fila
 }

@@ -27,6 +27,8 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  document.head.appendChild(estiloMira)
  let listo=false,cam3=tercera,arma=0,combo=0,fase=-1,mirando=false,mantener=false,disparo=false
  let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false
+ // Gatillos del mando, aparte del ratón para que soltar uno no anule al otro.
+ let gatillo=false,apretado=false,apunta=false
  const llevado=[0,0,0,0],direccion=new T.Vector3(),pos=new T.Vector3()
  const estado={x:p.x,y:0,z:p.z,a:rumbo,suelo:0,velocidad:0,salto:0,vertical:0,arma:0,ataque:-1,apuntar:false,visible:false,pitch:0,combo:0}
  const sueloCam=(x,z)=>altura(x,z)+piso.nivelCamara(x,z)
@@ -44,7 +46,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  }
  function reticula(){
   mira.hidden=!!p.seat||!arma&&fase<0||estatica
-  mira.classList.toggle('foco',mirando)
+  mira.classList.toggle('foco',mirando||apunta)
   mira.classList.toggle('acierto',acierto>0)
   mira.classList.toggle('emite',fase>=0&&fase<.45)
  }
@@ -89,7 +91,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
    nueva=sel.clase===clase?deClase[(deClase.indexOf(sel)+1)%deClase.length]:deClase[0]
   }
   if(nueva===sel&&typeof i!=='object')return
-  activar();sel=nueva;arma=sel.clase;fase=-1;disparo=false;mantener=false;temblor=0;UI()
+  activar();sel=nueva;arma=sel.clase;fase=-1;disparo=false;mantener=gatillo=false;temblor=0;UI()
   if(sel.calibre)say(tr('{arma} · {n} balas de {calibre}',{arma:sel.nombre,n:arsenal.balas(sel.calibre),calibre:tr(CALIBRES[sel.calibre].nombre)}))
   sonido(5)
  }
@@ -108,7 +110,14 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(!habilitado()||p.seat||estatica)return
   activar();mantener=true;recien=true
  }
- function detener(){mantener=mirando=recien=false;golpear.classList.remove('held');saltar.classList.remove('held')}
+ // Se llama en cada cuadro; el golpe o tiro suelto sale al apretar.
+ function gatillos(dispara,apuntando){
+  apunta=apuntando
+  if(dispara===apretado)return
+  apretado=dispara;gatillo=dispara&&habilitado()&&!p.seat&&!estatica
+  if(gatillo){activar();recien=true}
+ }
+ function detener(){mantener=mirando=recien=gatillo=apunta=false;golpear.classList.remove('held');saltar.classList.remove('held')}
  function reiniciar(){
   detener();seg.reiniciar();fis.reiniciar();fx.limpiar();acierto=0;fase=-1;temblor=0;vel=0;rumbo=anteriorA=p.a
   anteriorX=p.x;anteriorZ=p.z;reticula()
@@ -157,14 +166,14 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   anteriorX=p.x;anteriorZ=p.z
   vel=dt>0&&dist<2?min(6,dist/dt):0
   if(!p.seat&&!piso.perfilSalto)fis.paso(dt)
-  if((fase>=0||mantener||recien)&&(p.seat||!habilitado())){detener();fase=-1}
-  if(!p.seat&&(recien||mantener&&sel.auto)&&fase<0){
+  if((fase>=0||mantener||gatillo||recien)&&(p.seat||!habilitado())){detener();fase=-1}
+  if(!p.seat&&(recien||(mantener||gatillo)&&sel.auto)&&fase<0){
    if(arsenal.usar(sel.calibre)){fase=0;combo=1-combo;disparo=false}
-   else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=false;sonido(-1)}
+   else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=gatillo=false;sonido(-1)}
    recien=false
   }
   if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
-  const apuntar=arma!==0&&(mirando||mantener||fase>=0)
+  const apuntar=arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
   let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a
   if(vel<.16&&fase<0&&!apuntar&&Math.abs(atan2(sin(p.a-rumbo),cos(p.a-rumbo)))<.56)objetivo=rumbo
   const giro=atan2(sin(objetivo-rumbo),cos(objetivo-rumbo))
@@ -228,12 +237,12 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   acierto=max(0,acierto-dt)
   estado.fasePaso=avatar?.actualizar(dt,estado)
   // Mira telescópica: clic derecho con el Remington 700 acerca 4x
-  const zoomMeta=sel.id==='r700'&&mirando&&!p.seat?4:1
+  const zoomMeta=sel.id==='r700'&&(mirando||apunta)&&!p.seat?4:1
   zoom+=(zoomMeta-zoom)*(1-exp(-dt*14))
   if(Math.abs(zoom-zoomMeta)<.01)zoom=zoomMeta
   if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
   mirilla.hidden=zoom<2
-  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando,velocidad:vel,dt})
+  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando||apunta,velocidad:vel,dt})
   fx.actualizar(dt)
   if(fase>=0&&!disparo&&fase>=(arma?.25:.39)){
    disparo=true;impacto()
@@ -245,5 +254,5 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   reticula()
  }
  UI()
- return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get estado(){return estado}}
+ return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get estado(){return estado}}
 }

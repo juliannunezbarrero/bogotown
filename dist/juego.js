@@ -1,5 +1,5 @@
 import {R,ritmo,FIJAS,calidadGuardada} from './nivelGrafico.js'
-import {uso} from './uso.js'
+import {uso,claseVehiculo} from './uso.js'
 import {sereno} from './luzDelDia.js'
 import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
@@ -10,6 +10,7 @@ import {superficiesSalto} from './salto.js'
 import {accion} from './accion.js'
 import {infraestructura,corte94} from './pisos.js'
 import {mirada,orientar} from './mirada.js'
+import {mandoListo,segun,doble,glifo} from './leyendas.js'
 import {circular} from "./rodantes.js"
 import {ambulancias} from './ambulancias.js'
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
@@ -89,8 +90,9 @@ const bancoInicial=vista?fetch('vistas.json').then(r=>r.json()).catch(()=>({})):
 // Compartir la petición del personaje con el primer peatón de su tipo.
 const modeloInicial=!vista&&!paseo&&!probar?modeloPersona(realistas.length?personaDe(ropero.puesta):0).catch(()=>null):null
 const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
+uso.etapa('abriendo la ciudad')
 const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
-$('#status').textContent=tr('Preparando la cuadra…')
+$('#status').textContent=tr('Preparando la cuadra…');uso.etapa('armando la cuadra')
 await new Promise(r=>requestAnimationFrame(r))
 data[0]=data[0].filter(([id])=>ids.includes(id))
 const anteriores=new Set(scene.children)
@@ -402,6 +404,8 @@ $('#track').style.setProperty('--avance',.9)
 const view=$('#game'),cargaInicial=$('#loading')
 let keys={},fwd=0,right=0,paused=false,clean=false,stick=null,hood=false,sound=false,ac
 let raton
+// Hasta que aparezca un mando (leyendas.js), uno que no pide nada.
+let joy={f:0,side:0,correr:false,freno:false,vuelo:null,leer(){},soltar(){}}
 const {sin,cos,hypot,abs,min,max}=Math
 let lastMsg=0,timeout,ultimoChoque=-1000
 function say(str){
@@ -424,6 +428,7 @@ function audio(){
  if(sound)void ruidos.cargar()
  sincronizarAudio()
  try{localStorage.setItem('bogotown.sonido',sound?'on':'off')}catch{}
+ $('#sonidoMando').textContent=tr(sound?'Silenciar':'Activar sonido')
  $('#sound').setAttribute('aria-label',tr(sound?'Silenciar':'Activar sonido'))
  $('#wave').setAttribute('d',sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'m16 10 5 5m0-5-5 5')
 }
@@ -445,7 +450,7 @@ function sonidoInicial(e){
  if(sound&&ac.state!=='running')sincronizarAudio()
 }
 for(const evento of ['pointerdown','pointerup','keydown'])addEventListener(evento,sonidoInicial,true)
-function stop(){jugador?.detener();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+function stop(){jugador?.detener();joy.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 let viajando=false
 const tercera=opciones.get('camara')==='3'||opciones.get('camara')!=='1'&&
  (!inicio||zonaInicial||enCasa||paradasUrbanas.some(([clave])=>clave===remota)||paradasNorte.some(([clave])=>clave===remota)||remota==='bonnaventto'||['superficie94','salida94','puente94','panorama','quebrada','virrey','deprimido94','viaducto','pasarela','transmilenio','glorieta','paso94','diagonal92','estacion100'].includes(remota))
@@ -533,7 +538,7 @@ const malos=enemigos({T,scene,p,altura,salud:jugadorSalud,despejado,objetivoY,
  alGolpear:(e,muerto,primera)=>{if(e.policia)ley.crimen(muerto?'bajaPolicia':primera?'policia':'herida')}})
 const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigos:malos,ruidos,
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
-const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente})
+const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
@@ -625,7 +630,7 @@ const prediosChico=[null,data[0]]
 const navegacion=mapa(p,estado=>{
  paused=estado;stop()
  sincronizarAudio()
-},viajar,paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
+},(x,z,...mas)=>{uso.viaje(x,z);return viajar(x,z,...mas)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
 const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
@@ -790,9 +795,12 @@ horaControl.oninput=()=>{
 }
 horaControl.onchange=aplicarHora
 function pause(){
- if(paused)aplicarHora()
+ if(paused){aplicarHora();$('#sinMando').hidden=true}
  else{
-  horaControl.value=horaLocal
+  // Lo que con mando sólo vive en la interfaz, repetido en la pausa.
+  $('#salaMando').hidden=!$('#abrirSala');$('#chatMando').hidden=$('#chat .abrir')?.hidden!==false
+  $('#cancelarMando').hidden=!$('#mision')?.classList.contains('activa')
+  horaControl.value=horaLocal;$('#zoomMando').value=escalaMini
   indicarHora(horaLocal)
  }
  mostrarFiltro()
@@ -808,6 +816,12 @@ function pause(){
 }
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
+$('#sonidoMando').onclick=audio
+$('#zoomMando').oninput=e=>{escalaMini=Number(e.target.value)}
+$('#mapaMando').onclick=()=>{pause();$('#mini').click()}
+$('#salaMando').onclick=()=>{pause();if($('#enLinea').hidden)$('#abrirSala').click()}
+$('#chatMando').onclick=()=>{pause();$('#chat .abrir').click()}
+$('#cancelarMando').onclick=()=>{pause();$('#mision').click()}
 for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()=>{
  // En la avioneta o dentro de una casa no hay punto de calle al cual volver.
  if(p.seat?.avion||hogar.adentro||viajando)return
@@ -890,12 +904,18 @@ function updateUI(){
  botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
  const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
- if(p.seat?.avion)$('#hint').innerHTML=`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`
- else $('#hint').innerHTML=controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
+ // Cada glifo viaja con su texto; «menos» es lo que se quita primero si no cabe.
+ const punta=(boton,texto,menos)=>'<span class="par'+(menos?' menos':'')+'">'+boton.split(' ').map(glifo).join('')+texto+'</span>'
+ const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
+ const botones=p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+punta('Y',tr('Bajar'))
+  :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+punta('Y',tr('Bajar'))
+  :punta('L',tr('Mover'))+punta('A',tr('Correr'))+punta('X',tr('Saltar'))+punta('RT',tr('Atacar'))+punta('LB',tr('Arma'),true)
+ $('#hint').innerHTML=doble(teclas,botones)
  $('#action span').textContent=tr(on?'Bajar':'Subir al carro')
  document.body.classList.toggle('driving',on);$('#speed').hidden=$('#pedals').hidden=!on
 }
 updateUI()
+function panorama(){soltarVista();say(cambiarAngular()?tr('Vista panorámica'):tr('Vista normal'))}
 addEventListener('keydown',e=>{
  if(!cargaInicial.hidden)return
  if(e.code==='Escape'&&raton.escapeReciente)return
@@ -908,7 +928,7 @@ addEventListener('keydown',e=>{
  if(!p.seat)jugador.tecla(e.code)
  if(e.code==='KeyE'||e.code==='KeyF')use()
  if(e.code==='KeyC')switchCam()
- if(e.code==='KeyV'){soltarVista();say(cambiarAngular()?tr('Vista panorámica'):tr('Vista normal'))}
+ if(e.code==='KeyV')panorama()
  if(e.code==='KeyR'){volver()}
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
@@ -929,6 +949,14 @@ raton=mirada(view,{
   orientar(p,dx,dy,tactil)
  }
 })
+mandoListo.then(m=>{joy=m.mando(document,{p,
+ disponible:()=>cargaInicial.hidden&&!viajando,limpia:()=>clean,
+ avisar:()=>{$('#sinMando').hidden=true;say(tr('Mando conectado · Los controles están en la pausa (Menu)'))},
+ incompatible:()=>say(tr('Este navegador no reconoce los botones de tu mando')),
+ desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
+ interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
+ mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
+ usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
 function stickMove(e){
@@ -1121,6 +1149,7 @@ function tick(now){
  const inicioTick=medicionVuelo?performance.now():0
  // Desde lo alto no se distinguen carros ni peatones. Su reloj se detiene hasta bajar.
  const quieta=sinVida||!!avioneta?.lejosDeLaCalle()
+ joy.leer(dt)
  if(!paused&&!viajando){
   if(cargaInicial.hidden)plan.empezar(now)
   const medirCuadro=(midiendo||diagnostico||recorrido?.registrar)&&cargaInicial.hidden
@@ -1132,21 +1161,22 @@ function tick(now){
   if(recorrido&&cargaInicial.hidden)recorrido(larga?inicioCuadro:now)
   let gas=Number(!!(keys.KeyW||keys.ArrowUp))-Number(!!(keys.KeyS||keys.ArrowDown))
   let s=Number(!!keys.KeyD)-Number(!!keys.KeyA),turn=Number(!!keys.ArrowRight)-Number(!!keys.ArrowLeft)
-  if(gas||s||turn||fwd||right)soltarVista()
+  if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
   if(!p.seat)p.a+=turn*dt*1.95
-  let f=clamp(gas+(p.seat?0:fwd),-1,1),side=clamp(s+right+(p.seat?turn:0),-1,1)
+  let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
   let it=Math.ceil(dt/.016)
-  p.seat?.leer?.(keys)
+  p.seat?.leer?.(keys,joy.vuelo)
+  const freno=keys.Space||joy.freno
   if(!quieta)p.movilidad.avanzar(p,dt)
   // Incorporar las caras visibles antes de que el tráfico consulte el rojo.
   // La segunda llamada sólo procesa cambios de sectores durante este cuadro.
   lucesCruce(p)
   for(let i=0;i<it;i++){
-   if(step(dt/it,f,side,keys.Space,keys.ShiftLeft||keys.ShiftRight||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
+   if(step(dt/it,f,side,freno,keys.ShiftLeft||keys.ShiftRight||joy.correr||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
      if(diagnostico&&interiorMapa(p.x,p.z,9))diagnostico.espera()
      if(now-lastMsg>3300){
-      say(interiorMapa(p.x,p.z,9)?tr('Cargando la siguiente cuadra…'):tr('Límite del mapa · G para viajar'));lastMsg=now
+      say(interiorMapa(p.x,p.z,9)?tr('Cargando la siguiente cuadra…'):segun(tr('Límite del mapa · G para viajar'),tr('Límite del mapa · Cruceta ↑ para viajar')));lastMsg=now
      }
    }
    if(!quieta&&!zonaExterior(p.x,p.z))moveTraffic(dt/it,p,i===it-1)
@@ -1197,7 +1227,7 @@ function tick(now){
   circular(p,dt,zonaExterior(p.x,p.z),rutaLigera,muestraLigera,blocked,posePiloto,circuitoLigero,!cargaInicial.hidden)
   }
   if(piso.terminal.campana()&&sound&&piso.enTerminal)ruidos.campana()
-  if(sound&&!p.seat?.avion)ruidos.actualizar(dt,p,jugador.estado,f,keys.Space,traffic,hour>.55,piso.buses,entorno,piso.troncal)
+  if(sound&&!p.seat?.avion)ruidos.actualizar(dt,p,jugador.estado,f,freno,traffic,hour>.55,piso.buses,entorno,piso.troncal)
   if(autoSirena)llevarSirena()
   sirenasDelTrafico()
   desgasteAutos.actualizar(dt,p)
@@ -1246,7 +1276,7 @@ function tick(now){
    }
    if($('#hud').style.display!=='none')mini()
    traerAvioneta(p.x,p.z)
-   if(red.activo)uso.enLinea()
+   uso.sala(red.activo);uso.vehiculo(piso.enBus?'TransMilenio de pasajero':claseVehiculo(p.seat))
    uiTime=now
   }
   if(cargaInicial.hidden&&!document.hidden)uso.cuadro(now,p.x,p.z)
@@ -1306,7 +1336,7 @@ function exigirGraficos(){if(renderer.getContext().isContextLost())throw Error('
 async function prepararInicio(){
  exigirGraficos()
  const estado=$('#status'),barra=$('#track')
- estado.textContent=tr('Preparando el personaje y el tráfico…')
+ estado.textContent=tr('Preparando el personaje y el tráfico…');uso.etapa('calles y tráfico')
  let personaje=!jugador.preparado
  jugador.preparado?.then(()=>{personaje=true})
  if(hypot(p.x,p.z+115)<760)precompilar?.mapas(conjunto)
@@ -1390,7 +1420,7 @@ async function prepararInicio(){
   const seguir=plazo=>{if(!calentar(Math.max(0,plazo.timeRemaining()-2)))requestIdleCallback(seguir)}
   requestIdleCallback(seguir)
  }
- estado.textContent=tr('Preparando la vista…')
+ estado.textContent=tr('Preparando la vista…');uso.etapa('últimos detalles')
  barra.style.setProperty('--avance',.98)
 }
 function comprobarInicio(){

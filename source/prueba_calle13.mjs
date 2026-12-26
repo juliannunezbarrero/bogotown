@@ -7,7 +7,8 @@ import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
 const dist=new URL('../dist/',import.meta.url),{hypot,max,min,abs,floor,ceil,cos,sin}=Math
-globalThis.fetch=async r=>new Response(await readFile(new URL(String(r).split('?')[0],dist)))
+// Lo que no existe responde 404, como en el sitio: un error de red haría que el juego insistiera.
+globalThis.fetch=async r=>{const b=await readFile(new URL(String(r).split('?')[0],dist)).catch(()=>null);return new Response(b,{status:b?200:404})}
 const {altura,cargarPagina,cargarRelieve}=await import('../dist/relieve.js');await cargarRelieve()
 const A=await import('../dist/calle13.js').catch(()=>null);assert.ok(A,'La 13 no tiene módulo')
 const D=await import('../dist/calle13Datos.js'),{obstaculosObrasMetro}=await import('../dist/metroObras.js')

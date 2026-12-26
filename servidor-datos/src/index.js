@@ -1,13 +1,13 @@
-// Recibe la medición anónima del juego (dist/uso.js) y la guarda en D1: una fila por partida, que cada envío
+// Recibe la medición del juego (dist/uso.js) y la guarda en D1: una fila por partida, que cada envío
 // de la misma partida pone al día. Sólo recibe: no hay ninguna ruta para leer. Se consulta con source/uso.mjs.
-// No guarda la dirección IP ni el agente de usuario. La IP sólo pasa por el freno de abuso, en memoria.
+// No guarda la dirección IP ni el agente de usuario completo. La IP sólo pasa por el freno de abuso, en memoria.
 import {CAMPOS,validar} from './campos.js'
 
-const ORIGENES=new Set(['https://bogo.town','https://www.bogo.town']),MAXIMO=4096
+const ORIGENES=new Set(['https://bogo.town','https://www.bogo.town']),MAXIMO=8192
 const columnas=Object.keys(CAMPOS)
 // envio va de 1 a 12 y sólo entra si es mayor que el guardado: ese es el tope por partida, y un aviso atrasado no pisa al nuevo.
-const GUARDAR=`INSERT INTO sesiones (dia,pais,${columnas}) VALUES (date('now','-5 hours'),?,${columnas.map(()=>'?')})
- ON CONFLICT (id) DO UPDATE SET ${columnas.filter(c=>c!=='id').map(c=>c+'=excluded.'+c)} WHERE excluded.envio>sesiones.envio`
+const GUARDAR=`INSERT INTO sesiones (dia,hora,creada,ultimo_aviso,pais,${columnas}) VALUES (date('now','-5 hours'),CAST(strftime('%H','now','-5 hours') AS INTEGER),unixepoch(),unixepoch(),?,${columnas.map(()=>'?')})
+ ON CONFLICT (id) DO UPDATE SET ${columnas.filter(c=>c!=='id').map(c=>c+'=excluded.'+c)},ultimo_aviso=excluded.ultimo_aviso WHERE excluded.envio>sesiones.envio`
 
 const responder=estado=>new Response(null,{status:estado})
 
