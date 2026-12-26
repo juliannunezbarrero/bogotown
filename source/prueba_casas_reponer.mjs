@@ -41,5 +41,18 @@ try{
  t.onUpdate(t);p.onUpdate(p);hayRed=false;citas.length=0
  lienzo.dispatchEvent(new Event('webglcontextrestored'));await un(20);hayRed=true;citas.at(-1)[0]();await un(60)
  assert.deepEqual(puestas(),[true,true])
+ // Uno que falla siempre (un archivo roto en el servidor) no deja sin turno a los que van detrás.
+ const todas=[mats.carpinteria.map,mats['carpinteria-calle'].map,p],vivas=()=>todas.filter(x=>x.version>0&&(x===p?p.image.data?.length>0:x.image.width>0)).length,pedir=globalThis.fetch
+ for(const x of todas)x.onUpdate?.(x)
+ let roto=null
+ globalThis.fetch=async u=>{roto??=u;if(u===roto){pedidos.push(u);throw Error('404')}return pedir(u)}
+ pedidos.length=citas.length=0
+ lienzo.dispatchEvent(new Event('webglcontextrestored'));await un(30)
+ assert.equal(vivas(),0);assert.equal(pedidos.length,1)
+ citas.at(-1)[0]();await un(80)
+ assert.equal(vivas(),2,'los dos de atrás vuelven')
+ const van=citas.length;pedidos.length=0;citas.at(-1)[0]();await un(20)
+ assert.deepEqual(pedidos,[roto],'después sólo se insiste con el roto');assert.equal(citas.length,van+1);assert.equal(citas.at(-1)[1],15000)
+ globalThis.fetch=pedir;citas.at(-1)[0]();await un(40);assert.equal(vivas(),3)
  console.log('Láminas y pieles de casas · se reponen al volver la red o en el siguiente intento, sin ráfagas')
 }finally{globalThis.setTimeout=esperar;console.warn=warn;await rm(tmp,{recursive:true,force:true})}
