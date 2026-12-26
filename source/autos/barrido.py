@@ -7,7 +7,7 @@ claves=sys.argv[1:] or sorted(json.load(open(os.path.join(dist,'indice.json'))))
 filas=[]
 for k in claves:
  m=json.load(open(os.path.join(aqui,'meta',k+'.json')))
- c=open(os.path.join(dist,k+'.bin'),'rb').read();l=open(os.path.join(aqui,'lejos',k+'.bin'),'rb').read()
+ c=open(os.path.join(dist,k+'.bin'),'rb').read();c=gzip.decompress(c) if c[:2]==b'\x1f\x8b' else c;l=open(os.path.join(aqui,'lejos',k+'.bin'),'rb').read()
  vc=sum(v[1] for v in m['cerca'].values());vl=sum(v[1] for v in m['lejos'].values())
  avisos=[]
  if m['tris'][0]>14000:avisos.append('cerca>14k')
