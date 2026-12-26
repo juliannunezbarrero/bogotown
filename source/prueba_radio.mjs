@@ -202,6 +202,46 @@ for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]
  elegida('Radiónica');const v=pagina({hlsNativo:true});v.subir();v.radio.tecla();v.radio.soltarTecla();assert.equal(v.suena,0)
 }
 
+// --- Elegir en la rueda, como en GTA V ------------------------------------------------------
+{
+ elegida('LOS40 100.4')
+ const m=pagina();m.subir();m.radio.abrir()
+ const marcada=()=>m.botones.findIndex(b=>b.atributos['aria-pressed']==='true')
+ const hacia=(i,grados=0,r=1)=>{const a=i*2*Math.PI/(N+1)+grados*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)]}
+ const inclinar=(i,segundos,grados,r)=>{for(let t=0;t<segundos-1e-9;t+=1/60)m.radio.palanca(...hacia(i,grados,r),1/60)}
+ const soltar=()=>inclinar(marcada(),.5,0,0)
+ // Temblor de 8 grados, con palanca y con ratón: ni se mueve.
+ for(const g of [8,-8,8,-8]){inclinar(3,.3,g);m.radio.apuntar(...hacia(3,g));assert.equal(marcada(),3,'temblor '+g)}
+ // Soltar no la cambia, ni de vuelta al centro pasando por otro lado.
+ soltar();assert.equal(marcada(),3)
+ m.radio.palanca(...hacia(3,0,1),1/60)
+ for(const r of [.86,.72,.55,.3,0]){m.radio.palanca(...hacia(12,0,r),1/60);assert.equal(marcada(),3,'de vuelta, '+r)}
+ // Poco inclinada no cuenta.
+ inclinar(9,1,0,.6);assert.equal(marcada(),3)
+ // Camina por el lado corto, sin saltar, y llega a cada una de las 21 y ahí se queda.
+ for(let i=0;i<=N;i++){
+  soltar();inclinar(i,1.2);assert.equal(marcada(),i,'llega a '+i)
+  soltar();assert.equal(marcada(),i,'y ahí para: '+i)
+ }
+ // Media rueda en menos de medio segundo, de a una por cuadro como mucho.
+ soltar();inclinar(0,1.2);soltar()
+ let t=0,antes=marcada()
+ while(marcada()!==10&&t<2){
+  m.radio.palanca(...hacia(10),1/60);t+=1/60
+  assert.ok((marcada()-antes+N+1)%(N+1)<=1,'de a una y por el lado corto');antes=marcada()
+ }
+ assert.ok(t<.5,'media rueda en '+t.toFixed(2)+' s')
+ // La última vecina espera más: da tiempo a soltar.
+ soltar();inclinar(11,.1);assert.equal(marcada(),10);inclinar(11,.06);assert.equal(marcada(),11)
+ // La rueda del ratón: de a una, sin que el evento siga.
+ const girar=(deltaY,deltaMode=0)=>{const e=new Event('wheel',{cancelable:true});Object.assign(e,{deltaY,deltaMode});m.doc.dispatchEvent(e);return e}
+ assert.ok(girar(100).defaultPrevented);assert.equal(marcada(),12);girar(100);assert.equal(marcada(),13)
+ girar(-100);assert.equal(marcada(),12);girar(3,1);assert.equal(marcada(),13,'en líneas');girar(400);assert.equal(marcada(),14)
+ girar(20);girar(20);assert.equal(marcada(),14);girar(20);assert.equal(marcada(),15,'panel táctil: juntando')
+ m.radio.confirmar();assert.equal(m.suena,15)
+ assert.ok(!girar(100).defaultPrevented,'cerrada no la toca')
+}
+
 // --- Táctil: botón, emisora, fuera y apagar -------------------------------------------------
 {
  elegida('apagada')

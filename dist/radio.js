@@ -1,7 +1,7 @@
 // Radio de emisoras reales de Bogotá al volante, con una rueda para elegirlas. Cada una se oye en vivo desde
 // su propio servidor, en un solo <audio> fuera del AudioContext: algunas no mandan CORS.
 import {tr} from './idioma.js'
-const {abs,atan2,sin,cos,hypot,round,floor,random,max,min,PI}=Math
+const {abs,atan2,sin,cos,hypot,round,floor,random,max,min,sign,PI}=Math
 const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',RTVC='https://streaming.rtvc.gov.co/'
 // Las de streamtheworld publican en Triton (XML) la canción que suena.
 const TRITON=m=>'https://np.tritondigital.com/public/nowplaying?mountName='+m+'&numberToFetch=1&eventType=track'
@@ -65,6 +65,10 @@ export const volumenDe=i=>min(1,BASE*10**((OBJETIVO-EMISORAS[i][4])/20))
 export const tieneRadio=c=>!!c&&!c.avion&&c.tipo!=='bike'&&c.tipo!=='ebike'
 // Casilla de la rueda en esa dirección, desde arriba y como el reloj. La última apaga.
 export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILLAS
+// Para elegir como en GTA V: la marcada no se mueve hasta que se apunte a más de HOLGURA casillas de su centro. Con
+// la palanca además camina hasta allá, RAPIDO segundos por casilla y FINO en la última, para poder parar justo. La
+// palanca cuenta desde INCLINADA; si va de vuelta al centro (cae más de CAIDA por segundo) no mueve nada.
+const HOLGURA=.8,RAPIDO=.03,FINO=.14,INCLINADA=.7,CAIDA=.8
 // Nueve de cada diez veces suena una de las del dueño; la otra, o si no tiene gustos anotados, cualquiera.
 export function sortear(c,azar){
  const gusto=GUSTOS[c.sport?'deportivo':c.taxi?'taxi':c.ride?'moto':c.bus?'bus':c.real]
@@ -180,6 +184,8 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  let buscando=false,avisando=false,reloj=0,ruido=null,borrador=null,tejido=null,fuente=null,volumen=null
  // cancion: la que suena ahora, sin historial. errores: fallos seguidos al preguntarla en la emisora conErrores.
  let vuelta=0,cancion=null,sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
+ // pico: lo más inclinada que venía la palanca. tramo: tiempo juntado para el siguiente paso. giro: rueda del ratón.
+ let pico=0,tramo=0,giro=0
 
  function leer(){
   let v=null
@@ -489,16 +495,36 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  function desplegar(){
   if(!tieneRadio(p.seat))return false
   cargarLogos()
-  abierta=true;apuntada=false
+  abierta=true;apuntada=false;pico=tramo=giro=0
   marcar(actual<0?N:actual);rueda.hidden=false
   medirAviso();girar(enRueda)
   return true
  }
+ // Casillas, con signo y por el lado corto, desde la marcada hasta donde se apunta.
+ function lejos(x,y){
+  const d=atan2(x,-y)/(2*PI)*CASILLAS-marcada
+  return d-CASILLAS*round(d/CASILLAS)
+ }
+ // El ratón salta directo.
  function apuntar(x,y){
   if(!abierta)return
-  const i=casilla(x,y)
   apuntada=true
-  if(i!==marcada)marcar(i)
+  if(abs(lejos(x,y))>HOLGURA)marcar(casilla(x,y))
+ }
+ function paso(d){apuntada=true;marcar((marcada+d+CASILLAS)%CASILLAS)}
+ // La palanca del mando, en cada cuadro.
+ function palanca(x,y,dt){
+  if(!abierta)return
+  const r=hypot(x,y)
+  pico=max(r,pico-CAIDA*dt)
+  const d=r<INCLINADA||r<pico-.1?0:lejos(x,y)
+  if(abs(d)<=HOLGURA){tramo=0;return}
+  const pide=abs(d)>1.5?RAPIDO:FINO
+  tramo+=dt
+  if(tramo<pide)return
+  // Lo que sobra cuenta para el siguiente, sin adelantar más de un paso.
+  tramo=min(tramo-pide,pide)
+  paso(sign(d))
  }
  function cerrar(){
   clearTimeout(sostenida);sostenida=0
@@ -530,11 +556,19 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   const r=hypot(rx,ry)
   if(r<25)return
   // Como una palanca: se recorta para que devolverse cueste poco.
-  if(r>80){rx*=80/r;ry*=80/r}
+  if(r>170){rx*=170/r;ry*=170/r}
   apuntar(rx,ry)
  })
+ // Con la rueda abierta, la del ratón pasa de a una; un panel táctil, cada 50 px.
+ doc.addEventListener('wheel',e=>{
+  if(!abierta)return
+  e.preventDefault();e.stopPropagation()
+  giro+=e.deltaY*(e.deltaMode?33:1)
+  if(abs(giro)<50)return
+  paso(sign(giro));giro=rx=ry=0
+ },{capture:true,passive:false})
  return {
-  sincronizar,abrir:desplegar,apuntar,confirmar,cerrar,tecla,soltarTecla,siguiente,boton,aviso,
+  sincronizar,abrir:desplegar,apuntar,palanca,confirmar,cerrar,tecla,soltarTecla,siguiente,boton,aviso,
   hay:()=>tieneRadio(p.seat),
   // El navegador pidió un gesto: con este se intenta otra vez.
   gesto(){if(sinGesto){sinGesto=false;sincronizar()}},

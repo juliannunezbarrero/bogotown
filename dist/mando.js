@@ -204,7 +204,7 @@ export function mando(doc,a){
    if(!a.radio.abierta)rueda=false
    else if(!a.radio.hay()){rueda=false;a.radio.cerrar()}
    else if(!hundido(IZQ)){rueda=false;a.radio.confirmar()}
-   else if(hypot(der.x,der.y)>.5)a.radio.apuntar(der.x,der.y)
+   else a.radio.palanca(der.x,der.y,dt)
   }
   if(r&&!a.radio?.abierta)a.mirar(der.x*r*1300*dt,der.y*r*850*dt)
   if(nuevo[VISTA])a.camara()

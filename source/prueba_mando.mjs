@@ -141,7 +141,7 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  const m=pagina(),{s,p,registro:r,ejes,poner,soltar}=m
  const radio={abierta:false,abre:0,cierra:0,confirma:0,salta:0,donde:null,hay:()=>!!p.seat&&!p.seat.avion&&p.seat.tipo!=='bike',
   siguiente(){this.salta++},
-  abrir(){this.abre++;return this.abierta=true},apuntar(x,y){this.donde=[x,y]},
+  abrir(){this.abre++;return this.abierta=true},palanca(x,y,dt){this.donde=[x,y];this.dt=dt},
   confirmar(){this.confirma++;this.abierta=false},cerrar(){this.cierra++;this.abierta=false}}
  m.a.radio=radio
  const veces=()=>r.interfaz||0
@@ -160,9 +160,9 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  m.limpia=false;assert.equal(veces(),n);assert.equal(radio.abre,0)
  // Sostenida: abre una vez, el stick derecho elige sin mover la cámara y los gatillos y la dirección siguen.
  n=veces();poner(IZQ);m.leer(.1);m.leer(.1);assert.equal(radio.abre,0);m.leer(.1);assert.equal(radio.abre,1);m.leer(1);assert.equal(radio.abre,1)
- delete r.mirar;ejes[2]=1;ejes[0]=1;poner(RT);m.leer()
- assert.deepEqual(radio.donde,[1,0]);assert.equal(r.mirar,undefined);cerca(s.f,1);cerca(s.side,1)
- ejes[2]=0;radio.donde=null;m.leer();assert.equal(radio.donde,null,'con el stick suelto se queda donde estaba')
+ delete r.mirar;ejes[2]=1;ejes[0]=1;poner(RT);m.leer(.016)
+ assert.deepEqual(radio.donde,[1,0]);assert.equal(radio.dt,.016,'camina con el reloj del juego');assert.equal(r.mirar,undefined);cerca(s.f,1);cerca(s.side,1)
+ ejes[2]=0;m.leer();assert.deepEqual(radio.donde,[0,0],'suelto también se le avisa: la rueda decide')
  soltar(IZQ);soltar(RT);ejes[0]=0;m.leer();assert.equal(radio.confirma,1);assert.equal(veces(),n,'sostener no toca la interfaz')
  ejes[2]=1;m.leer();assert.ok(r.mirar,'cerrada, la cámara vuelve');ejes[2]=0;m.leer()
  // Bajarse, pausar o desconectar el mando: se cierra sin confirmar.
