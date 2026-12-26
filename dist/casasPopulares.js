@@ -75,6 +75,8 @@ async function reponer(){
  }catch(e){
   console.warn('Sin láminas de casas',e)
   cita=setTimeout(reponer,min(60000,5000*3**fallas++))
+  // Al final de la fila: uno que falle siempre no deja sin turno a los de atrás.
+  faltan.delete(q);faltan.add(q)
   break
  }
  leyendo=false
