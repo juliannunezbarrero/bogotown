@@ -46,6 +46,7 @@ class Nodo extends EventTarget{
    classList:{add:c=>clases.add(c),remove:c=>clases.delete(c),contains:c=>clases.has(c)}})
  }
  setAttribute(k,v){this.atributos[k]=v}
+ removeAttribute(k){delete this.atributos[k]}
  getAttribute(k){return this.atributos[k]??null}
  append(...h){for(const n of h){if(typeof n==='object')n.padre=this;this.hijos.push(n)}}
  remove(){this.padre.hijos.splice(this.padre.hijos.indexOf(this),1)}
@@ -82,13 +83,13 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
  return {
   radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,red,redimensionar:()=>alCambiar(),
   // Las cajas que giran: canción y artista, en la rueda y en el aviso.
-  get cajas(){return {rueda:centro.hijos[1].hijos,aviso:radio.aviso.hijos[1].hijos.slice(1)}},
+  get cajas(){return {rueda:centro.hijos[1].hijos,aviso:radio.aviso.hijos[2].hijos.slice(1)}},
   // En el centro de la rueda: el nombre grande y, debajo, la canción.
   get nombre(){return centro.hijos[0].hijos.map(n=>n.textContent??n).join('').trim()},
   get cancion(){return centro.hijos[1].hijos.map(hondo).filter(Boolean).join(' · ')},
   // Estáticas sonando, y lo que dice el aviso: '' si no se ve.
   get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
-  get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(hondo).filter(Boolean).join(' · '):''},
+  get aviso(){const a=radio.aviso,[,,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(hondo).filter(Boolean).join(' · '):''},
   // El soplo se hace por partes, una por turno del reloj.
   // Por defecto el del garaje, que usa la última elegida.
   subir(c={garaje:{}}){p.seat=c;radio.sincronizar();for(let i=0;i<30;i++)pasar(1)},
@@ -242,18 +243,74 @@ for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]
  assert.ok(!girar(100).defaultPrevented,'cerrada no la toca')
 }
 
-// --- Táctil: botón, emisora, fuera y apagar -------------------------------------------------
+// --- Táctil: manteniendo el botón, la rueda --------------------------------------------------
+const tocar=b=>{b.onpointerdown();b.onpointerup({});b.onclick()}
 {
  elegida('apagada')
  const m=pagina({movil:true});m.subir()
- m.radio.boton.onclick();assert.ok(m.radio.abierta);assert.ok(m.botones[OFF].enfocado)
+ const {boton,aviso}=m.radio
+ const mantener=()=>{boton.onpointerdown();pasar(400);boton.onpointerup({});boton.onclick()}
+ boton.onpointerdown();pasar(399);assert.ok(!m.radio.abierta);pasar(1);assert.ok(m.radio.abierta);assert.ok(m.botones[OFF].enfocado)
+ // El clic de soltar no dispara además el toque corto.
+ boton.onpointerup({});boton.onclick();assert.ok(m.radio.abierta);assert.ok(!aviso.classList.contains('selector'))
+ let menu=false;boton.oncontextmenu({preventDefault:()=>{menu=true}});assert.ok(menu,'sin menú contextual')
  m.botones[2].onclick();assert.equal(m.suena,2);assert.ok(m.rueda.hidden)
- m.radio.boton.onclick();m.rueda.onclick({target:m.rueda});assert.ok(m.rueda.hidden);assert.equal(m.suena,2,'tocar fuera sólo cierra')
- m.radio.boton.onclick();m.rueda.onclick({target:m.botones[0]});assert.ok(!m.rueda.hidden)
+ mantener();m.rueda.onclick({target:m.rueda});assert.ok(!m.rueda.hidden,'el clic de soltar el toque largo no la cierra')
+ m.rueda.onpointerdown({target:m.rueda});m.rueda.onclick({target:m.rueda});assert.ok(m.rueda.hidden);assert.equal(m.suena,2,'tocar fuera sólo cierra')
+ mantener();m.rueda.onclick({target:m.botones[0]});assert.ok(!m.rueda.hidden)
  // Segundo dedo (el otro va en el gas): no produce clic.
  m.botones[1].onpointerup({isPrimary:false});assert.equal(m.suena,1);assert.ok(m.rueda.hidden)
- m.radio.boton.onclick();m.botones[OFF].onclick();assert.equal(m.audio.src,'');assert.equal(guardado['bogotown.radio'],'apagada')
+ mantener();m.botones[OFF].onclick();assert.equal(m.audio.src,'');assert.equal(guardado['bogotown.radio'],'apagada')
  assert.equal(m.dichos.at(-1),'Radio apagada')
+}
+
+// --- Táctil: el selector de flechas ----------------------------------------------------------
+{
+ elegida('LOS40')
+ const m=pagina({movil:true});m.subir();m.audio.onplaying();pasar(3000)
+ const {aviso,boton}=m.radio,[anterior,,,posterior,poder]=aviso.hijos
+ const abierto=()=>aviso.classList.contains('selector')&&aviso.classList.contains('visible')
+ // Un toque lo abre y otro lo cierra, sin abrir la rueda.
+ tocar(boton);assert.ok(abierto());assert.ok(!m.radio.abierta);assert.equal(m.aviso,'LOS40 100.4')
+ tocar(boton);assert.equal(m.aviso,'')
+ // Se esconde solo a los 5 s; tocarlo vuelve a contar.
+ tocar(boton);pasar(4900);aviso.onpointerdown({target:aviso,clientX:0});aviso.onpointerup({clientX:0});pasar(4900);assert.ok(abierto());pasar(100);assert.equal(m.aviso,'')
+ // Toques seguidos: el nombre cambia ya, suena la estática y sólo se conecta la última.
+ tocar(boton)
+ const antes=m.audio.tocadas.length
+ posterior.onclick();assert.equal(m.aviso,'Vibra 104.9 · Sintonizando…');assert.equal(m.audio.src,'');assert.equal(m.estaticas,1)
+ pasar(200);m.radio.sincronizar();posterior.onclick();pasar(200);posterior.onpointerup({isPrimary:false});assert.equal(m.aviso,'La FM 94.9 · Sintonizando…')
+ pasar(399);m.radio.sincronizar();assert.equal(m.audio.tocadas.length,antes,'todavía ninguna')
+ pasar(1);assert.equal(m.audio.tocadas.length,antes+1);assert.equal(m.suena,6);assert.equal(guardado['bogotown.radio'],'La FM 94.9')
+ m.audio.onplaying();pasar(3000);assert.equal(m.aviso,'La FM 94.9','abierto, no se va con la canción');assert.equal(m.estaticas,0)
+ // Deslizar: a la izquierda, la siguiente; a la derecha, la anterior. Un roce no.
+ const desliza=dx=>{aviso.onpointerdown({target:aviso,clientX:100});aviso.onpointerup({clientX:100+dx})}
+ desliza(-60);assert.equal(m.aviso,'Caracol Radio 100.9 · Sintonizando…');desliza(60);desliza(60);desliza(20)
+ pasar(400);assert.equal(m.suena,5)
+ // El botón de apagar: calla y corta, y al prender vuelve a la última.
+ const dichos=m.dichos.length
+ poder.onclick();assert.equal(m.dichos.length,dichos,'la pastilla ya lo dice');assert.equal(m.audio.src,'');assert.equal(guardado['bogotown.radio'],'apagada');assert.equal(m.estaticas,0)
+ m.radio.sincronizar();assert.ok(abierto());assert.equal(m.aviso,'Radio apagada');assert.equal(poder.atributos['aria-label'],'Prender la radio')
+ poder.onclick();assert.equal(m.suena,5);assert.equal(poder.atributos['aria-label'],'Apagar la radio')
+ // Apagada, las flechas la prenden.
+ poder.onclick();posterior.onclick();pasar(400);assert.equal(m.suena,6)
+ // En pausa no conecta, y el selector se cierra.
+ posterior.onclick();m.estado.puede=false;m.radio.cerrar();m.radio.sincronizar();assert.equal(m.aviso,'');assert.equal(m.estaticas,0)
+ pasar(1000);assert.equal(m.audio.src,'')
+ m.estado.puede=true;m.radio.sincronizar();assert.equal(m.suena,7)
+ // Dan la vuelta sin pasar por «apagada».
+ tocar(boton)
+ for(let i=0;i<N-7;i++)posterior.onclick()
+ assert.equal(m.aviso,'Radioacktiva 97.9 · Sintonizando…');anterior.onclick();assert.equal(m.aviso,'Radiónica 99.1 · Sintonizando…')
+}
+
+// La primera vez conecta dentro del mismo toque: el iPhone exige el gesto para empezar a sonar.
+{
+ elegida('apagada')
+ const m=pagina({movil:true});m.subir();tocar(m.radio.boton)
+ const [,,,posterior]=m.radio.aviso.hijos
+ posterior.onclick();assert.equal(m.suena,0)
+ posterior.onclick();assert.equal(m.audio.src,'','las siguientes ya esperan');pasar(400);assert.equal(m.suena,1)
 }
 
 // --- Logos: no se piden al arrancar ---------------------------------------------------------
@@ -393,7 +450,7 @@ for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]
  assert.equal(s.estaticas,1);assert.ok(corta.parada);assert.equal(s.ac.fuentes.at(-1).buffer.duration,7)
  assert.equal(s.ac.fuentes.at(-1).g.gain.rampas[0][1],.15,'cruzadas, sin salto')
  // Sin logo todavía, el nombre solo; aparece de golpe y al irse se desvanece.
- const [logo]=s.radio.aviso.hijos;assert.ok(logo.hidden);logo.onload();assert.ok(!logo.hidden)
+ const [,logo]=s.radio.aviso.hijos;assert.ok(logo.hidden);logo.onload();assert.ok(!logo.hidden)
  assert.equal(s.radio.aviso.style.transition,'none')
  s.audio.onplaying();pasar(2310);assert.equal(s.radio.aviso.style.transition,'')
 }

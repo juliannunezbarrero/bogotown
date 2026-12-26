@@ -36,7 +36,7 @@ body.driving #accion73{display:none}
 }
 @media(min-width:731px) and (max-width:900px) and (pointer:fine){#hint{display:none}#action kbd{display:inline-block}}
 /* Radio al volante: la rueda (radio.js) y su botón en el celular. Las casillas van en círculo desde arriba. */
-#botonRadio{right:calc(var(--mx) + 120px);bottom:calc(var(--bot) + 106px);width:56px;border-radius:22px;font-size:13px;font-weight:600}
+#botonRadio{right:calc(var(--mx) + 120px);bottom:calc(var(--bot) + 106px);width:56px;border-radius:22px;font-size:13px;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* En pantallas grandes la rueda crece con ellas. */
 #rueda{position:fixed;inset:0;z-index:1;--r:min(43vmin,max(270px,32.5vmin));background:radial-gradient(circle,#071114d9 var(--r),#07111466 calc(var(--r)*1.7));touch-action:none}
 /* Con la rueda abierta estorban «Bajar», la barra de controles y el aviso de la emisora: se ocultan. */
@@ -73,6 +73,20 @@ body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
 @media(pointer:coarse) and (max-height:480px){#avisoRadio{bottom:auto;top:10px;left:calc(50% - 57px);max-width:max(180px,calc(100vw - 530px))}}
 /* Si es angosto, arriba no cabe: va sobre «Bajar». */
 @media(pointer:coarse) and (max-height:480px) and (max-width:760px){#avisoRadio{left:50%;top:auto;bottom:calc(var(--bot) + 70px);max-width:calc(100vw - 390px)}}
+/* El selector táctil: la misma pastilla, con sus controles y de ancho fijo para que no salte al cambiar. */
+#avisoRadio button{display:none}
+#avisoRadio.selector{width:min(420px,calc(100vw - 24px));max-width:none;gap:4px;padding:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+#avisoRadio.selector.visible{pointer-events:auto}
+#avisoRadio.selector button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:#ffffff1f;color:#fff}
+#avisoRadio:not(.visible) button{visibility:hidden;transition:visibility .3s}
+#avisoRadio button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#avisoRadio.selector button:last-child{margin-left:4px}
+#avisoRadio.selector>span{flex:1;margin-left:4px}
+#avisoRadio.selector img[hidden]{display:block;visibility:hidden}
+#avisoRadio.selector:not(.conCancion) b{font-size:16px;line-height:1.15;white-space:normal}
+/* Celular acostado: debajo de la barra de arriba y encima de los demás avisos, sin tapar el mapa ni la plata. */
+@media(pointer:coarse) and (max-height:480px){#avisoRadio.selector{top:57px;bottom:auto;left:50%;width:min(420px,calc(100vw - 240px));max-width:none}
+ body:has(>#hud>#avisoRadio.selector.visible) #toast{top:152px}}
 /* Lo que no cabe gira (radio.js): en una línea, con su copia detrás y los bordes desvanecidos. */
 #rueda output>small .gira,#avisoRadio .gira{display:block;white-space:nowrap;text-overflow:clip;text-align:left;-webkit-mask:linear-gradient(90deg,#0000,#000 1.2em,#000 calc(100% - 1.2em),#0000) -1.2em 0/calc(100% + 1.2em) 100% no-repeat;mask:linear-gradient(90deg,#0000,#000 1.2em,#000 calc(100% - 1.2em),#0000) -1.2em 0/calc(100% + 1.2em) 100% no-repeat}
 .gira>span{display:inline-block}

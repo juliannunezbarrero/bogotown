@@ -1,5 +1,5 @@
-// Radio de emisoras reales de Bogotá al volante, con una rueda para elegirlas. Cada una se oye en vivo desde
-// su propio servidor, en un solo <audio> fuera del AudioContext: algunas no mandan CORS.
+// Radio de emisoras reales de Bogotá al volante, con una rueda para elegirlas; en pantalla táctil, además, un
+// selector de flechas. Cada una se oye en vivo desde su propio servidor, en un solo <audio> fuera del AudioContext: algunas no mandan CORS.
 import {tr} from './idioma.js'
 const {abs,atan2,sin,cos,hypot,round,floor,random,max,min,sign,PI}=Math
 const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',RTVC='https://streaming.rtvc.gov.co/'
@@ -172,6 +172,9 @@ const VOLUMEN=.07,ENTRADA=.04,SALIDA=.15,ESPERA=.25
 const CADA=25e3,LIMITE=5e3,CARTEL=4e3
 // Lo que gira espera PAUSA para que se lea el comienzo; con ello el aviso dura una vuelta, hasta TOPE.
 const PAUSA=1300,TOPE=12e3
+// Táctil: LARGA es lo que se mantiene el botón para abrir la rueda; DIAL, la espera para conectar después de la
+// última flecha; SELECTOR, lo que dura abierto sin tocarlo.
+const LARGA=400,DIAL=400,SELECTOR=5e3
 
 export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new WeakMap(),contexto=()=>null,pedir=(url,op)=>fetch(url,op),cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
  const audio=doc.createElement('audio')
@@ -186,6 +189,9 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  let vuelta=0,cancion=null,sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
  // pico: lo más inclinada que venía la palanca. tramo: tiempo juntado para el siguiente paso. giro: rueda del ratón.
  let pico=0,tramo=0,giro=0
+ // El selector táctil. ultima: la que vuelve al prender. espera: el dial todavía se está moviendo.
+ // sonado: el <audio> ya tocó alguna vez.
+ let selector=false,oculta=0,espera=0,ultima=-1,larga=0,fueLarga=false,desliza=null,sonado=false
 
  function leer(){
   let v=null
@@ -261,13 +267,26 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   // Sólo si cambia: reescribir lo mismo haría que el lector de pantalla lo repitiera.
   const cambio=poner(nombreAviso,nombre)|escribir(rotuloTitulo,c?.titulo??'')|escribir(rotuloArtista,c?c.artista:estado),estaba=avisando
   aviso.classList[c?'add':'remove']('conCancion');aviso.style.setProperty('--tinta',tinta(color))
-  // Aparece en el mismo cuadro; sólo al irse se desvanece.
-  clearTimeout(reloj);avisando=true;aviso.style.transition='none';aviso.classList.add('visible')
+  asomar()
   if(cambio||!estaba)medirAviso()
   return vuelta
  }
+ // Aparece en el mismo cuadro; sólo al irse se desvanece.
+ function asomar(){
+  if(!selector)aviso.classList.remove('selector')
+  else poder.setAttribute('aria-label',tr(actual<0?'Prender la radio':'Apagar la radio'))
+  clearTimeout(reloj);avisando=true;aviso.style.transition='none';aviso.classList.add('visible')
+ }
+ // Sólo con el selector: apagada no hay aviso que mostrar.
+ function apagada(){
+  poner(nombreAviso,APAGAR[0]);escribir(rotuloTitulo,'');escribir(rotuloArtista,'')
+  logoAviso.hidden=true;logoAviso.removeAttribute('src')
+  aviso.classList.remove('conCancion');asomar();medirAviso()
+ }
  // Al irse se queda quieto donde va; los giros se quitan cuando ya no se ve.
  function ocultar(){
+  // Con el selector abierto se queda.
+  if(selector)return
   avisando=false;aviso.style.transition='';aviso.classList.remove('visible')
   for(const r of enAviso)for(const a of r.giros)a.pause()
  }
@@ -330,7 +349,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  function abrir(i){
   const v=vez,url=EMISORAS[i][2]
-  sonando=i;audio.volume=volumenDe(i)
+  sonando=ultima=i;sonado=true;audio.volume=volumenDe(i)
   // Al cambiar de emisora se vuelve a intentar.
   if(i!==conErrores){conErrores=i;errores=0}
   const esperar=()=>{
@@ -382,16 +401,18 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
    carro=c;cerrar();boton.hidden=!tieneRadio(c)
    if(tieneRadio(c)){cargarLogos();subirse()}
   }
-  const quiere=!sinGesto&&actual>=0&&tieneRadio(c)&&puede()?actual:-1
+  const suena=!sinGesto&&actual>=0&&tieneRadio(c)&&puede()
+  if(espera&&!suena){clearTimeout(espera);espera=0}
+  const quiere=suena&&!espera?actual:-1
   // Al saltar de una caída a la siguiente no pasa por aquí: la estática sigue sin cortarse.
-  if(quiere<0&&avisando)callar()
+  if(quiere<0&&!espera&&(buscando||avisando&&!selector)){callar();if(selector&&actual<0)apagada()}
   if(quiere===sonando)return
   if(sonando>=0)cortar()
   if(quiere>=0)abrir(quiere)
  }
  function elegir(i){
   sinGesto=false;elegida=i;guardar(i)
-  if(i!==actual){actual=i;fallos=0;if(i<0)say(tr('Radio apagada'))}
+  if(i!==actual){actual=i;fallos=0;if(i<0&&!selector)say(tr('Radio apagada'))}
   anotar();sincronizar()
  }
 
@@ -461,16 +482,51 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  titulo.append(marcaRueda,' ',dialRueda);debajo.append(tituloRueda,artistaRueda);centro.append(titulo,debajo)
  const giraTitulo=rotulo(tituloRueda,true),giraArtista=rotulo(artistaRueda),enRueda=[giraTitulo,giraArtista]
  rueda.append(...botones,centro)
- alTocar(rueda,e=>{if(e.target===rueda)cerrar()})
+ // El fondo sólo cierra si ahí empezó la pulsación: al soltar el toque largo del botón también le llega un clic.
+ let enFondo=false
+ rueda.onpointerdown=e=>{enFondo=e.target===rueda}
+ alTocar(rueda,e=>{if(e.target===rueda&&enFondo)cerrar()})
  doc.body.append(rueda)
  const boton=doc.createElement('button')
  boton.type='button';boton.id='botonRadio';boton.className='round';boton.hidden=true;boton.textContent=tr('Radio')
- alTocar(boton,()=>{if(desplegar())botones[marcada].focus({preventScroll:true})})
+ // Un toque abre o cierra el selector; mantenido, la rueda. El clic que llega al soltar ya no cuenta.
+ const tocado=()=>{
+  if(fueLarga){fueLarga=false;return}
+  if(selector)cerrarSelector();else abrirSelector()
+ }
+ boton.onpointerdown=()=>{
+  fueLarga=false;clearTimeout(larga)
+  larga=setTimeout(()=>{fueLarga=true;cerrarSelector();if(desplegar())botones[marcada].focus({preventScroll:true})},LARGA)
+ }
+ boton.onpointerup=e=>{clearTimeout(larga);if(e.isPrimary===false)tocado()}
+ boton.onpointercancel=()=>clearTimeout(larga)
+ boton.oncontextmenu=e=>e.preventDefault()
+ boton.onclick=tocado
  // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.
  const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),tituloAviso=doc.createElement('strong'),estadoAviso=doc.createElement('small')
  aviso.id='avisoRadio';aviso.setAttribute('role','status')
  logoAviso.alt='';logoAviso.onload=()=>{logoAviso.hidden=false;medirAviso()};logoAviso.onerror=()=>{logoAviso.hidden=true}
- textos.append(nombreAviso,tituloAviso,estadoAviso);aviso.append(logoAviso,textos)
+ textos.append(nombreAviso,tituloAviso,estadoAviso)
+ // Los controles del selector van en la misma pastilla; sin él no se ven.
+ const control=(nombre,trazo,f)=>{
+  const b=doc.createElement('button')
+  b.type='button';b.setAttribute('aria-label',nombre)
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+trazo+'"/></svg>'
+  alTocar(b,f)
+  return b
+ }
+ const anterior=control(tr('Emisora anterior'),'M14.5 6l-6 6 6 6',()=>girarDial(-1))
+ const posterior=control(tr('Emisora siguiente'),'M9.5 6l6 6-6 6',()=>girarDial(1))
+ const poder=control(tr('Apagar la radio'),'M12 4v8M7.8 6.9a7.5 7.5 0 1 0 8.4 0',()=>encender()),controles=[anterior,posterior,poder]
+ aviso.append(anterior,logoAviso,textos,posterior,poder)
+ // También se pasa deslizando a los lados.
+ aviso.onpointerdown=e=>{desliza=controles.includes(e.target)?null:e.clientX;aplazar()}
+ aviso.onpointerup=e=>{
+  const dx=desliza===null?0:e.clientX-desliza
+  desliza=null
+  if(selector&&abs(dx)>40)girarDial(dx<0?1:-1)
+ }
+ aviso.onpointercancel=()=>{desliza=null}
  const rotuloTitulo=rotulo(tituloAviso),rotuloArtista=rotulo(estadoAviso),enAviso=[rotuloTitulo,rotuloArtista]
  aviso.ontransitionend=()=>{if(!avisando)detener(enAviso)}
 
@@ -528,6 +584,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  function cerrar(){
   clearTimeout(sostenida);sostenida=0
+  clearTimeout(larga);clearTimeout(espera);espera=0;cerrarSelector()
   const estaba=abierta
   abierta=porTecla=false;rueda.hidden=true
   // Cerrada no queda nada girando en ella, y el aviso, si sigue, vuelve a empezar.
@@ -538,6 +595,37 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   const i=marcada,cambia=apuntada
   cerrar()
   if(cambia)elegir(i<N?i:-1)
+ }
+ // ---- Selector táctil ----
+ function aplazar(){clearTimeout(oculta);if(selector)oculta=setTimeout(cerrarSelector,SELECTOR)}
+ function abrirSelector(){
+  if(!tieneRadio(p.seat))return
+  cargarLogos()
+  selector=true;aviso.classList.add('selector')
+  if(actual<0)apagada()
+  else{mostrar(actual,buscando?tr('Sintonizando…'):'',buscando?null:cancion);medirAviso()}
+  aplazar()
+ }
+ function cerrarSelector(){
+  if(!selector)return
+  selector=false;clearTimeout(oculta);clearTimeout(reloj);ocultar()
+ }
+ // Las flechas cambian de una vez el nombre y el logo, dan la vuelta y no pasan por «apagada»; se conecta sólo la
+ // última, y mientras tanto suena la estática.
+ function girarDial(d){
+  if(!tieneRadio(p.seat))return
+  const base=actual<0?ultima:actual,i=base<0?(d>0?0:N-1):(base+d+N)%N
+  // La primera vez se conecta ya, dentro del toque: el iPhone no deja empezar a sonar después.
+  const ya=sinGesto||!sonado
+  sinGesto=false;elegida=actual=i;guardar(i);fallos=0;anotar()
+  cortar();buscar(i);aplazar()
+  clearTimeout(espera);espera=0
+  if(ya)sincronizar();else espera=setTimeout(()=>{espera=0;sincronizar()},DIAL)
+ }
+ function encender(){
+  clearTimeout(espera);espera=0;aplazar()
+  if(actual<0)return elegir(ultima<0?sortear(p.seat,azar):ultima)
+  ultima=actual;elegir(-1);apagada()
  }
  // Q: un toque pasa a la siguiente; sostenida abre la rueda y el ratón elige por dirección.
  function tecla(){
