@@ -37,6 +37,7 @@ import {arbolesSinObras,dibujarObras} from './obras.js'
 import {despejarTM} from './despejeTM.js'
 import {canchaDe,deFutbol,pintarCanchas,pisoCancha} from './canchas.js'
 import {arbolesLibres} from './arbolesLibres.js'
+import {ponerPaseos} from './paseosPeatonales.js'
 const {abs,hypot,ceil,min,max,floor}=Math
 const metros=path=>{for(const p of path){p[0]/=10;p[1]/=10}}
 // Puntos en metros, sobre los espacios libres del andén. Se incorporan
@@ -153,6 +154,7 @@ function abrir(d,id){
   d[6]=(d[6]||[]).filter(([x,z])=>!(x>385&&x<433&&z<-116&&z>-132))
  }
  d[3]=arbolesLibres(id,d)
+ ponerPaseos(id,d)
  d.ids=ids
  return d
 }

@@ -1,5 +1,6 @@
 // Plazas de mercado: trazado en metros del juego. Se edita a mano.
 // Huellas y linderos: © colaboradores de OpenStreetMap (ODbL) y Catastro de Bogotá, cotejados con la aérea.
+import * as corabastos from './corabastosGente.js'
 const {cos,sin,PI,hypot,atan2}=Math
 export const marco=(x,z,f)=>(u,v)=>[x+u*cos(f)-v*sin(f),z+u*sin(f)+v*cos(f)]
 export const rect=(x,z,f,l,w)=>{const p=marco(x,z,f);return [p(-l/2,-w/2),p(l/2,-w/2),p(l/2,w/2),p(-l/2,w/2)]}
@@ -102,6 +103,8 @@ for(const [i,b] of bodegas.entries())for(const s of [1,-1]){
   camiones.push([...p,giroCo+(fila?PI/2:0)+(s>0?PI:0)+(fuera?0:PI),m,[0xe8e8e4,0x2f5f9e,0xe8e8e4,0xb4312b,0x2e6b4b,0xd9dadb,0xc9a12c][Math.floor(suerte(b[2],k,s)*7)]])
  }
 }
+// Los patios: camiones descargando y más carga (source/peatones/corabastos.mjs).
+arrumes.push(...corabastos.arrumes);bultos.push(...corabastos.bultos)
 
 // ---------- Plazas de barrio: conservan la huella de su predio ----------
 export const plazasBarrio=[[2218296937,'restrepo'],[2205763194,'kennedy'],[2212173434,'ferias'],[2220873272,'cruces']]
@@ -127,5 +130,6 @@ export const gentePlazas=[
  ...bodegas.flatMap((b,i)=>{
   const s=i%2?1:-1,a=enBodega(b,s,-32,2.6),c=enBodega(b,s,32,2.6),f=giroCo+(s>0?PI:0)
   return [camina([...a,...c],i,true),...[-19,1].map((u,k)=>{const [x,z]=enBodega(b,-s,u+(i%3),1.9);return {x,z,a:PI-f,modelo:venden[(i+k)%8],gesto:'atiende'}}),(([x,z])=>({x,z,a:-f,modelo:compran[i%5],gesto:'escoge'}))(enBodega(b,-s,1+(i%3),3.3))]
- })
+ }),
+ ...corabastos.gente
 ]

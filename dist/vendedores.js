@@ -944,7 +944,9 @@ export function vendedores({altura:a}){
   if(repaso<=0){
    repaso=.4
    const cerca=[]
-   for(const q of puestosPlaza){const d=hypot(q.px-p.x,q.pz-p.z);q.d=d-(q.persona?6:0)-(q.f.zorra?18:0);if(d<RADIO_PERSONA+(q.persona?8:0))cerca.push(q)}
+   const madrugada=horaLocal>=0&&horaLocal<9
+   // Quien trabaja de madrugada no llega más tarde; el que ya estaba a la vista se queda hasta que uno se aleje.
+   for(const q of puestosPlaza){if(q.f.madrugada&&!madrugada&&!q.persona)continue;const d=hypot(q.px-p.x,q.pz-p.z);q.d=d-(q.persona?6:0)-(q.f.zorra?18:0);if(d<RADIO_PERSONA+(q.persona?8:0))cerca.push(q)}
    elegidos=new Set(cerca.sort((a,b)=>a.d-b.d).slice(0,GENTE))
    for(const q of puestosPlaza)if(q.persona&&!elegidos.has(q)){if(q.zorra>=0){lote.deleteInstance(q.zorra);q.zorra=-1}retirarFlorista(q)}
   }
