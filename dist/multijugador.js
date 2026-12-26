@@ -357,12 +357,24 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   if(o.claveAuto===clave)return o.auto
   if(o.auto){scene.remove(o.auto);o.auto.traverse(q=>{if(q.userData.pinturaPropia)q.material.dispose()})}
   o.auto=null;o.claveAuto=clave
-  const armado=q=>q.obj?.children.some(c=>c.name==='chapa')
+  const armado=q=>q.detalles?.length>0
   const fuente=cars.find(q=>!!q.sport===cs&&q.id===ci&&armado(q))||cars.find(q=>!!q.sport===cs&&armado(q))
-  if(!fuente)return null
+  // Sin un carro armado todavía se reintenta en el siguiente cuadro
+  if(!fuente){o.claveAuto='';return null}
   const copia=fuente.obj.clone()
+  copia.visible=true
   copia.traverse(q=>{
-   if(q.isMesh){q.matrixAutoUpdate=true;q.frustumCulled=false}
+   // El carro de origen apaga el detalle y deja de recalcular matrices cuando
+   // queda lejos: la copia heredaba eso y solo se le veía la sombra del piso.
+   q.matrixWorldAutoUpdate=true
+   // Los ejes del deportivo son grupos que el origen también apaga de lejos
+   if(!q.isMesh)q.visible=true
+   else{
+    q.matrixAutoUpdate=true;q.frustumCulled=false
+    // Se ven el detalle y la sombra de contacto; las siluetas lejanas, no
+    const tipo=q.userData.pieza
+    q.visible=!tipo||tipo==='detalle'
+   }
    if(q.name==='chapa'&&cc>=0){q.material=q.material.clone();q.material.color.setHex(cc);q.userData.pinturaPropia=true}
    if(q.name==='persona')q.visible=true
    // El vidrio del juego usa un sombreado propio que no sirve en una copia

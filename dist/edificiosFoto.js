@@ -21,8 +21,8 @@ const materiales=['concretoFoto','ladrilloFoto','solid','glass','steel']
 // primero los predios (sólo matrices numéricas) y luego los avisos y el atlas.
 // Dar oportunidad de dibujar entre grupos, sin publicar sectores incompletos.
 const ceder=()=>globalThis.scheduler?.yield?.()??new Promise(r=>setTimeout(r,0))
-// En celular cada predio guarda sus caras en columnas de enteros. Como filas de JavaScript una sola cuadra pasaba de 10 MB, y se
-// quedan en memoria mientras se juega. Mismo orden que las columnas del archivo: 8 datos de toda cara, 7 más de las
+// Cada predio guarda sus caras en columnas de enteros. Como filas de JavaScript una sola cuadra pasaba de 10 MB, y se
+// quedan en memoria mientras se juega: en la Autopista eran 180 MB. Mismo orden que las columnas del archivo: 8 datos de toda cara, 7 más de las
 // oblicuas (tipo 6 y 7) y 3 de las que traen normal (tipo 7).
 export function compactar(e){
  let columnas=e.columnas
@@ -47,7 +47,7 @@ export async function leerCatalogo(texto,turno=ceder){
  if(texto.startsWith(compacto))texto=inicio+texto.slice(compacto.length)
  if(texto.length<2*paso||!texto.startsWith(inicio)){
   const datos=JSON.parse(texto)
-  if(telefono)for(const id in datos.edificios)compactar(datos.edificios[id])
+  for(const id in datos.edificios)compactar(datos.edificios[id])
   return datos
  }
  const fin=texto.lastIndexOf('},"avisos":')
@@ -63,7 +63,12 @@ export async function leerCatalogo(texto,turno=ceder){
    if(i>=desde&&i<fin)hasta=i+1
   }
   const grupo=JSON.parse('{'+texto.slice(desde,hasta)+'}')
-  for(const id of Object.keys(grupo))datos.edificios[id]=telefono?compactar(grupo[id]):grupo[id]
+  // Un predio grande tarda un par de milisegundos: no juntar varios en el mismo cuadro.
+  let empezo=performance.now()
+  for(const id of Object.keys(grupo)){
+   if(performance.now()-empezo>2){await turno();empezo=performance.now()}
+   datos.edificios[id]=compactar(grupo[id])
+  }
   desde=hasta+1
   if(desde<fin)await turno()
  }

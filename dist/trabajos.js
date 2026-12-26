@@ -2,6 +2,8 @@
 // volante se empieza a trabajar con el vehículo que se tenga:
 //  taxi        carreras de taxi: recoger a un pasajero y llevarlo
 //  moto o bici domicilios contra el reloj: recoger el pedido y entregarlo
+//  ambulancia  recoger a un paciente y llevarlo a urgencias contra el reloj;
+//              de vez en cuando, una encomienda, que en Bogotá también se ha visto
 //  otro carro  viajes de plataforma (pagan más en un deportivo)
 // Los destinos salen al azar alrededor del jugador, en cualquier parte de la
 // ciudad: paradas con nombre cuando hay una a buena distancia y, si no, un
@@ -13,6 +15,7 @@ import {calleCercana,bloqueo} from './espacio.js'
 import {interiorMapa} from './cobertura.js'
 import {tr} from './idioma.js'
 import {segun} from './leyendas.js'
+import {hospitalPara} from './urgencias.js'
 
 const TIPOS={
  taxi:{nombre:'Taxista',base:3500,metro:13,min:350,max:1300,
@@ -23,11 +26,24 @@ const TIPOS={
   recoger:'Recoge el pedido',llevar:'Entrega el pedido',
   sube:['Pedido listo: va para {d}. ¡Que llegue caliente!','Sale un corrientazo para {d}.','Dos hamburguesas para {d}. ¡Vuele!'],
   llega:['¡Qué rapidez! Gracias.','Por fin, tenía un hambre…','Gracias, parce.']},
+ // desde: a qué distancia espera el paciente; min: lo menos que queda el hospital.
+ ambulancia:{nombre:'Conductor de ambulancia',base:6000,metro:14,min:450,desde:[150,420],reloj:true,hospital:true,
+  recoger:'Recoge al paciente',llevar:'Lleva al paciente',espera:'¡Por aquí! Gracias por venir.',
+  sinClientes:'No hay emergencias por aquí. Prueba en otra calle.',abandono:'Otra ambulancia recogió al paciente',
+  tarde:'llegó tarde: media paga',rapido:'bono por rapidez',
+  sube:['Paciente a bordo. Vamos para {d}.','Está estable, pero no hay tiempo que perder: {d}.','Avisé a urgencias: nos esperan en {d}.'],
+  llega:['Ya lo están atendiendo. Gracias.','Paciente entregado en urgencias.','Quedó en buenas manos.']},
  app:{nombre:'Conductor de plataforma',base:3000,metro:11,min:350,max:1300,
   recoger:'Recoge al usuario',llevar:'Lleva al usuario',
   sube:['¿Viaje para {d}? Hágale.','Buenas. Voy para {d}.','A {d}, y si puede sin tanto hueco.'],
   llega:['Gracias, le pongo cinco estrellas.','Aquí me quedo, gracias.','Listo, buen viaje.']}
 }
+// Encargo ocasional de la ambulancia: sin reloj, pero los golpes se descuentan.
+const ENCOMIENDA={nombre:'Conductor de ambulancia',base:8000,metro:12,min:450,max:1300,desde:[150,420],
+ recoger:'Recoge la encomienda',llevar:'Entrega la encomienda',espera:'¡Acá, acá! Es un paquetico no más.',
+ sinClientes:TIPOS.ambulancia.sinClientes,abandono:'Se quedaron con la encomienda',
+ sube:['Es un paquetico para {d}. Usted que va sin trancón…','Va para {d}. Si preguntan, es material médico.','Me hace el cruce hasta {d}, ¿sí? Es delicado.'],
+ llega:['¡Llegó en ambulancia! Qué servicio.','Uy, pensé que le había pasado algo a alguien.','Gracias, y aquí no ha pasado nada.']}
 const PERSONAS=['mujer05','hombre12','oficina05','mujer11']
 const CLAVE='bogotown.trabajos',AZUL=0x35d0ff,COLOR='#35d0ff'
 const RADIO=10,QUIETO=1.3
@@ -38,7 +54,8 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  try{registro=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
  const totales={viajes:registro.viajes|0,ganado:registro.ganado||0,racha:registro.racha|0}
  // t: tipo; fase: 'recoger' | 'llevar' | 'pausa'
- let t=null,fase='',origen=null,destino=null,racha=0,turno={viajes:0,ganado:0},reloj=0,limite=0,golpes=0,fuera=0,pausa=0,ajuste=0,carro=null,recorrido=0
+ let t=null,fase='',origen=null,destino=null,racha=0,turno={viajes:0,ganado:0},reloj=0,limite=0,golpes=0,fuera=0,pausa=0,ajuste=0,carro=null,recorrido=0,encomienda=false
+ const oficio=()=>encomienda?ENCOMIENDA:TIPOS[t]
  const api={sucio:false}
 
  const tactil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
@@ -65,7 +82,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
 
  // Una persona de cuatro, que se mueve de recogida en entrega.
  const clientes=PERSONAS.map(persona=>gente.crear({nombre:'Cliente',modelo:1,persona,x:0,z:0,color:AZUL,ver:false,
-  etiqueta:tr('Saludar'),activo(){return this.ver},alHablar(){say(tr('Estoy esperando a que llegue mi viaje.'))}}))
+  etiqueta:tr('Saludar'),activo(){return this.ver},alHablar(){say(tr(oficio()?.espera||'Estoy esperando a que llegue mi viaje.'))}}))
  let cliente=null
  function parar(q,x,z){
   q.x=x;q.z=z;q.g.position.set(x,altura(x,z),z)
@@ -81,7 +98,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  aro.rotation.x=-Math.PI/2;aro.position.y=.4
  marca.add(columna,aro);marca.visible=false;scene.add(marca)
 
- const tipoDe=c=>c.ride?'domicilio':c.taxi?'taxi':'app'
+ const tipoDe=c=>c.ride?'domicilio':c.taxi?'taxi':c.real==='ambulancia'?'ambulancia':'app'
  const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(totales))}catch{}}
 
  // Punto de calzada libre entre rmin y rmax metros de (cx, cz).
@@ -108,6 +125,10 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  }
  // Destino: una parada con nombre a buena distancia o un rumbo al azar.
  function elegirDestino(desde,cfg){
+  if(cfg.hospital){
+   const [nombre,x,z]=hospitalPara(desde.x,desde.z,cfg.min)
+   return {x,z,x0:x,z0:z,nombre,propio:true,fijo:true,intentos:0}
+  }
   const lejos=paradas.map(([nombre,,x,z])=>({nombre,x,z,d:Math.hypot(x-desde.x,z-desde.z)}))
    .filter(q=>q.d>=cfg.min&&q.d<=cfg.max*1.25&&interiorMapa(q.x,q.z,12))
   if(lejos.length&&Math.random()<.6){
@@ -139,12 +160,15 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   api.sucio=true
  }
  function nuevoViaje(){
-  const cfg=TIPOS[t]
-  origen=puntoVia(p.x,p.z,70,280)
-  if(!origen)return terminar(tr('No hay clientes por aquí. Prueba en otra calle.'))
+  // El primer viaje del turno siempre es un paciente.
+  encomienda=t==='ambulancia'&&turno.viajes>0&&Math.random()<.35
+  const cfg=oficio()
+  const sinClientes=cfg.sinClientes||'No hay clientes por aquí. Prueba en otra calle.'
+  origen=puntoVia(p.x,p.z,...(cfg.desde||[70,280]))
+  if(!origen)return terminar(tr(sinClientes))
   destino=elegirDestino(origen,cfg)
-  if(!destino)return terminar(tr('No hay clientes por aquí. Prueba en otra calle.'))
-  ajustar(destino)
+  if(!destino)return terminar(tr(sinClientes))
+  if(!destino.fijo)ajustar(destino)
   fase='recoger';golpes=0;ajuste=0
   cliente=azar(clientes);ocultar()
   const a=anden(origen)
@@ -153,20 +177,20 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   say(tr('{oficio} · {tarea} a {n} m',{oficio:tr(cfg.nombre),tarea:tr(cfg.recoger),n:Math.round(Math.hypot(origen.x-p.x,origen.z-p.z))}))
  }
  function recoger(){
-  const cfg=TIPOS[t]
+  const cfg=oficio()
   fase='llevar';reloj=0;recorrido=Math.hypot(destino.x-origen.x,destino.z-origen.z)
   // Domicilios: el tiempo sale de la distancia y de lo que corre el vehículo.
-  limite=cfg.reloj?24+recorrido/(carro.tipo==='moto'?7.5:4.2):0
+  limite=cfg.reloj?24+recorrido/(carro.tipo==='moto'||t==='ambulancia'?7.5:4.2):0
   ocultar();colocar(destino)
   say(tr(azar(cfg.sube),{d:nombreDe(destino)}))
  }
  function entregar(){
-  const cfg=TIPOS[t]
+  const cfg=oficio()
   let pago=cfg.base+cfg.metro*recorrido,nota=''
   if(t==='app'&&carro.sport){pago*=1.5;nota=' · '+tr('viaje de lujo')}
   if(cfg.reloj){
-   if(reloj>limite){pago*=.5;nota=' · '+tr('llegó frío: media paga')}
-   else if(reloj<limite*.7){pago+=3000;nota=' · '+tr('propina por rápido')}
+   if(reloj>limite){pago*=.5;nota=' · '+tr(cfg.tarde||'llegó frío: media paga')}
+   else if(reloj<limite*.7){pago+=3000;nota=' · '+tr(cfg.rapido||'propina por rápido')}
   }else{
    if(golpes){pago*=Math.max(.4,1-.15*golpes);nota=' · '+tr('menos por los golpes')}
    else if(reloj<12+recorrido/9){pago*=1.2;nota=' · '+tr('propina')}
@@ -177,7 +201,8 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   arsenal.sumar(pago)
   turno.viajes++;turno.ganado+=pago
   totales.viajes++;totales.ganado+=pago;totales.racha=Math.max(totales.racha,racha);guardar()
-  const a=destino.fijo&&anden(destino)
+  // El paciente entra a urgencias; no se queda en el andén.
+  const a=!cfg.hospital&&destino.fijo&&anden(destino)
   if(a&&cliente)parar(cliente,a.x,a.z)
   say('+'+pesos(pago)+nota+(bono?' · '+tr('racha ×{n}',{n:racha}):'')+' · '+tr(azar(cfg.llega)))
   fase='pausa';pausa=2.6;colocar(null)
@@ -193,7 +218,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  function terminar(motivo){
   const plata=pesos(turno.ganado)
   const hecho=!turno.viajes?'':' · '+(turno.viajes===1?tr('Turno: 1 viaje, {plata}',{plata}):tr('Turno: {n} viajes, {plata}',{n:turno.viajes,plata}))
-  t=null;fase='';origen=destino=carro=null;ocultar();colocar(null)
+  t=null;encomienda=false;fase='';origen=destino=carro=null;ocultar();colocar(null)
   say((motivo||tr('Dejaste de camellar'))+hecho);pintar()
  }
  function alternar(){if(t)terminar();else empezar()}
@@ -204,9 +229,9 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(!t){
    // Aviso para empezar: al volante, sin misión y casi quieto.
    ver=!!p.seat&&!p.seat.avion&&!ocupado()&&!buscado()&&Math.abs(p.v)<3
-   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar'),tr('Cruceta ↓ para camellar'))}`:''
+   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(tipoDe(p.seat)==='ambulancia'?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar'))}`:''
   }else{
-   const cfg=TIPOS[t],llevar=fase==='llevar'
+   const cfg=oficio(),llevar=fase==='llevar'
    const resta=llevar&&limite?Math.ceil(limite-reloj):null
    const tiempo=resta===null?'':`<span class="tiempo${resta<=12?' apurado':''}">⏱ ${resta<0?tr('tarde'):Math.floor(resta/60)+':'+String(resta%60).padStart(2,'0')}</span>`
    const obj=fase==='pausa'?tr('Buscando el siguiente viaje…'):fuera>0?tr('Vuelve al vehículo ({n} s)',{n:Math.ceil(15-fuera)}):
@@ -224,7 +249,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(p.seat!==carro){
    // Otro vehículo del mismo oficio sirve; si no, hay 15 s para volver.
    if(p.seat&&tipoDe(p.seat)===t&&fase!=='llevar'){carro=p.seat;fuera=0}
-   else{fuera+=dt;if(fuera>15)return terminar(fase==='llevar'?tr('Dejaste botado al cliente'):tr('Dejaste el vehículo'))}
+   else{fuera+=dt;if(fuera>15)return terminar(fase==='llevar'?tr(oficio().abandono||'Dejaste botado al cliente'):tr('Dejaste el vehículo'))}
   }else fuera=0
   if(carro.salud===0)return terminar(tr('Se te varó el vehículo'))
   const k=1+.12*Math.sin(now/260)
@@ -272,7 +297,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  }
  api.totales=totales
  // Para pruebas: en qué va el turno.
- api.estado=()=>({tipo:t,fase,origen,destino,racha,turno,limite,reloj,cliente:cliente?.ver?[cliente.x,cliente.z]:null})
+ api.estado=()=>({tipo:t,encomienda,fase,origen,destino,racha,turno,limite,reloj,cliente:cliente?.ver?[cliente.x,cliente.z]:null})
  globalThis.__camello=api
  return api
 }
