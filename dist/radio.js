@@ -482,14 +482,11 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  titulo.append(marcaRueda,' ',dialRueda);debajo.append(tituloRueda,artistaRueda);centro.append(titulo,debajo)
  const giraTitulo=rotulo(tituloRueda,true),giraArtista=rotulo(artistaRueda),enRueda=[giraTitulo,giraArtista]
  rueda.append(...botones,centro)
- // El fondo sólo cierra si ahí empezó la pulsación: al soltar el toque largo del botón también le llega un clic.
- let enFondo=false
- rueda.onpointerdown=e=>{enFondo=e.target===rueda}
- alTocar(rueda,e=>{if(e.target===rueda&&enFondo)cerrar()})
+ alTocar(rueda,e=>{if(e.target===rueda)cerrar()})
  doc.body.append(rueda)
  const boton=doc.createElement('button')
  boton.type='button';boton.id='botonRadio';boton.className='round';boton.hidden=true;boton.textContent=tr('Radio')
- // Un toque abre o cierra el selector; mantenido, la rueda. El clic que llega al soltar ya no cuenta.
+ // Un toque abre o cierra el selector; mantenido, la rueda. Si tras mantenerlo aún llega un clic al botón, no cuenta.
  const tocado=()=>{
   if(fueLarga){fueLarga=false;return}
   if(selector)cerrarSelector();else abrirSelector()
@@ -500,6 +497,8 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  boton.onpointerup=e=>{clearTimeout(larga);if(e.isPrimary===false)tocado()}
  boton.onpointercancel=()=>clearTimeout(larga)
+ // Sin esto, al soltar el toque largo el navegador hace clic en lo que la rueda dejó bajo el dedo: una ficha o el fondo.
+ boton.ontouchend=e=>{if(fueLarga){fueLarga=false;e.preventDefault()}}
  boton.oncontextmenu=e=>e.preventDefault()
  boton.onclick=tocado
  // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.

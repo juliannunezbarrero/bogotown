@@ -245,23 +245,31 @@ for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]
 
 // --- Táctil: manteniendo el botón, la rueda --------------------------------------------------
 const tocar=b=>{b.onpointerdown();b.onpointerup({});b.onclick()}
+// Como el navegador: al soltar el dedo, si nadie canceló el «touchend», el clic cae en lo que haya quedado debajo.
+const soltar=(boton,debajo)=>{
+ let cancelado=false
+ boton.onpointerup({isPrimary:true});boton.ontouchend?.({preventDefault:()=>{cancelado=true}})
+ if(!cancelado)debajo.onclick({target:debajo})
+}
 {
  elegida('apagada')
  const m=pagina({movil:true});m.subir()
  const {boton,aviso}=m.radio
- const mantener=()=>{boton.onpointerdown();pasar(400);boton.onpointerup({});boton.onclick()}
+ const mantener=(debajo=m.rueda)=>{boton.onpointerdown();pasar(400);soltar(boton,debajo)}
  boton.onpointerdown();pasar(399);assert.ok(!m.radio.abierta);pasar(1);assert.ok(m.radio.abierta);assert.ok(m.botones[OFF].enfocado)
- // El clic de soltar no dispara además el toque corto.
- boton.onpointerup({});boton.onclick();assert.ok(m.radio.abierta);assert.ok(!aviso.classList.contains('selector'))
+ // Al soltar, ni toque corto ni elegir la ficha que quedó bajo el dedo.
+ soltar(boton,m.botones[6]);assert.ok(m.radio.abierta,'la ficha bajo el dedo no se elige');assert.equal(guardado['bogotown.radio'],'apagada');assert.ok(!aviso.classList.contains('selector'))
  let menu=false;boton.oncontextmenu({preventDefault:()=>{menu=true}});assert.ok(menu,'sin menú contextual')
  m.botones[2].onclick();assert.equal(m.suena,2);assert.ok(m.rueda.hidden)
- mantener();m.rueda.onclick({target:m.rueda});assert.ok(!m.rueda.hidden,'el clic de soltar el toque largo no la cierra')
- m.rueda.onpointerdown({target:m.rueda});m.rueda.onclick({target:m.rueda});assert.ok(m.rueda.hidden);assert.equal(m.suena,2,'tocar fuera sólo cierra')
+ mantener();assert.ok(!m.rueda.hidden,'el clic de soltar el toque largo no la cierra')
+ m.rueda.onclick({target:m.rueda});assert.ok(m.rueda.hidden);assert.equal(m.suena,2,'tocar fuera sólo cierra')
  mantener();m.rueda.onclick({target:m.botones[0]});assert.ok(!m.rueda.hidden)
  // Segundo dedo (el otro va en el gas): no produce clic.
  m.botones[1].onpointerup({isPrimary:false});assert.equal(m.suena,1);assert.ok(m.rueda.hidden)
  mantener();m.botones[OFF].onclick();assert.equal(m.audio.src,'');assert.equal(guardado['bogotown.radio'],'apagada')
  assert.equal(m.dichos.at(-1),'Radio apagada')
+ // Después del toque largo, el clic del lector de pantalla en el botón sigue valiendo.
+ mantener();m.rueda.onclick({target:m.rueda});boton.onclick();assert.ok(aviso.classList.contains('selector'))
 }
 
 // --- Táctil: el selector de flechas ----------------------------------------------------------
