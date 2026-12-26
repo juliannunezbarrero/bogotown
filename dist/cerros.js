@@ -158,9 +158,14 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    if(scene.userData.subirImagen(t,bien=>{if(bien)cerrar();else t.onUpdate=cerrar;seguir()}))return
    t.onUpdate=cerrar;t.needsUpdate=true;seguir()
   })
-  renderer.domElement.addEventListener('webglcontextrestored',()=>{if(sueloLejano.value===t){t.dispose();sueloLejano.value=null}},{once:true})
   return t
  }
+ // Una sola escucha para todas: en celular el suelo se suelta y se vuelve a pedir en cada viaje, y con una por textura se
+ // quedaban todas en memoria. Ya cerrada, la imagen mide cero.
+ renderer?.domElement?.addEventListener?.('webglcontextrestored',()=>{
+  const t=sueloLejano.value
+  if(t?.image&&!t.image.width){t.dispose();sueloLejano.value=null}
+ })
  scene.add(relieve.malla)
  // El último nivel usa el mismo id catastral y paleta que el edificio cercano.
  // Mientras el polígono real esté en escena, se omite su volumen simplificado.

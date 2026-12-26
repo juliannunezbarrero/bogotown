@@ -305,13 +305,14 @@ intentosEn(1000000,7)
 // Con la imagen abierta aparte y subida por franjas: se muestra sólo completa, no más tarde que antes, y tras perder los
 // gráficos sin red se vuelve a pedir con los mismos intentos espaciados.
 {
- const lienzo=new EventTarget(),escena2=new T.Scene(),red2=new EventTarget(),malla2=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial())
+ const lienzo=new EventTarget(),escuchar=lienzo.addEventListener;let escuchas=0;lienzo.addEventListener=function(...a){escuchas++;return escuchar.apply(this,a)}
+ const escena2=new T.Scene(),red2=new EventTarget(),malla2=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial())
  red2.navigator={onLine:true}
  let ahora2=0,hay=true,peticiones=0,terminar=null,cerradas=0
  escena2.userData.subirImagen=(t,listo)=>{assert.deepEqual([t.flipY,t.anisotropy,t.colorSpace],[false,8,T.SRGBColorSpace]);terminar=listo;return true}
  const crear2=montar({globalThis:red2,performance:{now:()=>ahora2},scene:escena2,camera:{position:new T.Vector3(-3450,12,12330),layers:new T.Layers()},mobile:false,software:true,
   topografia:()=>({malla:malla2,seleccionar(){}}),renderer:{domElement:lienzo},binario:()=>new Promise(()=>{}),
-  fetch:async()=>{peticiones++;if(!hay)throw Error('sin red');return {ok:true,blob:async()=>({})}},createImageBitmap:async()=>({width:1750,height:3350,close(){cerradas++}})})
+  fetch:async()=>{peticiones++;if(!hay)throw Error('sin red');return {ok:true,blob:async()=>({})}},createImageBitmap:async()=>({width:1750,height:3350,close(){cerradas++;this.width=this.height=0}})})
  const cuadro=crear2({revision:0,activos:new Map()},()=>true),u=malla2.material.uniforms
  const correr=async(seg,paso=.05)=>{for(let q=0;q<seg;q+=paso){ahora2+=paso*1000;cuadro(0,paso);await new Promise(setImmediate)}}
  await correr(3);assert.equal(peticiones,0,'No compite con las primeras cuadras')
@@ -324,4 +325,15 @@ intentosEn(1000000,7)
  await correr(3);assert.equal(peticiones,3)
  hay=true;red2.dispatchEvent(new Event('online'));await correr(.3);assert.equal(peticiones,4);terminar(true);await correr(3)
  assert.ok(u.sueloLejano.value);assert.equal(u.aparece.value,1);console.warn=aviso
+ // En celular se suelta en lo plano y se vuelve a pedir en cada cerro: ninguna textura retirada deja su escucha puesta.
+ const antes=escuchas,ojo2={position:new T.Vector3(-3450,12,12330),layers:new T.Layers()},malla3=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial());let botadas=0
+ const viajar=montar({globalThis:red2,performance:{now:()=>ahora2},scene:escena2,camera:ojo2,lejana:ladera,topografia:()=>({malla:malla3,seleccionar(){}}),renderer:{domElement:lienzo},
+  binario:()=>new Promise(()=>{}),fetch:async()=>({ok:true,blob:async()=>({})}),createImageBitmap:async()=>({width:1750,height:3350,close(){this.width=this.height=0}})})({revision:0,activos:new Map()})
+ const andar2=async seg=>{for(let q=0;q<seg;q+=.1){ahora2+=100;viajar(0,.1);await new Promise(setImmediate)}}
+ for(let v=0;v<4;v++){
+  terminar=null;ojo2.position.set(1842,252,-3903);await andar2(1);assert.ok(terminar,'En el cerro se pide');terminar(true);await andar2(.3)
+  const t=malla3.material.uniforms.sueloLejano.value;assert.ok(t);t.addEventListener('dispose',()=>botadas++)
+  ojo2.position.set(-3450,12,12330);await andar2(10);assert.equal(malla3.material.uniforms.sueloLejano.value,null)
+ }
+ assert.equal(botadas,4);assert.equal(escuchas,antes+1,'Una sola escucha por más viajes que haga')
 }
