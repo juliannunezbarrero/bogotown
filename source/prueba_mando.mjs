@@ -59,11 +59,11 @@ function pagina(){
  let pads=[]
  const botones=Array.from({length:17},()=>({pressed:false,value:0})),ejes=[0,0,0,0]
  const g={connected:true,mapping:'standard',index:0,buttons:botones,axes:ejes}
- win.navigator={getGamepads:()=>pads};win.innerWidth=1280;win.innerHeight=720
+ win.navigator={getGamepads:()=>{registro.consultas=(registro.consultas||0)+1;return pads}};win.innerWidth=1280;win.innerHeight=720
  const p={seat:null}
  let clean=false,puede=true
  const contar=k=>()=>{registro[k]=(registro[k]||0)+1}
- const a={p,disponible:()=>puede,limpia:()=>clean,avisar:contar('avisar'),desconectado:contar('desconectado'),
+ const a={p,disponible:()=>puede,limpia:()=>clean,avisar:contar('avisar'),incompatible:contar('incompatible'),desconectado:contar('desconectado'),
   atacar:(x,y)=>{registro.ataca=x;registro.apunta=y},mirar:(x,y)=>{registro.mirar=[x,y]},enMapa:()=>'mapa',
   saltar:contar('saltar'),arma:contar('arma'),usar:contar('usar'),camara:contar('camara'),pausa:contar('pausa'),mapa:contar('mapa'),
   camello:contar('camello'),pito:contar('pito'),panorama:contar('panorama'),interfaz:contar('interfaz')}
@@ -202,6 +202,16 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  m.leer();m.toque(X);assert.equal(r.saltar,2)
  // El mismo mando visto dos veces no repite la pulsación.
  otro.axes[1]=0;m.pads=[g,otro];m.leer();m.poner(X);poner(X,1);m.leer();m.leer();m.leer();assert.equal(r.saltar,3)
+}
+
+// --- Mando que el navegador no reconoce ---------------------------------------------------------
+{
+ const m=pagina(),{registro:r,g}=m
+ g.mapping='';m.puede=false;m.conectar();m.leer();assert.equal(r.incompatible,undefined,'cargando no se vería el aviso')
+ m.puede=true;m.poner(X);m.ejes[1]=-1;m.leer();m.leer();assert.equal(r.incompatible,1);assert.equal(r.saltar,undefined);assert.equal(m.s.f,0)
+ assert.equal(r.consultas,1,'no se busca en cada cuadro')
+ m.conectar();m.leer();assert.equal(r.incompatible,1,'se avisa una sola vez')
+ g.mapping='standard';m.conectar();m.leer();assert.equal(r.avisar,1)
 }
 
 // --- Alternar entre mando, teclado y ratón --------------------------------------------------

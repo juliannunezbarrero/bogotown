@@ -918,6 +918,7 @@ raton=mirada(view,{
 mandoListo.then(m=>{joy=m.mando(document,{p,
  disponible:()=>cargaInicial.hidden&&!viajando,limpia:()=>clean,
  avisar:()=>{$('#sinMando').hidden=true;say(tr('Mando conectado · Los controles están en la pausa (Menu)'))},
+ incompatible:()=>say(tr('Este navegador no reconoce los botones de tu mando')),
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
  mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),

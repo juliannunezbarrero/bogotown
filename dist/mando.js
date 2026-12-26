@@ -44,7 +44,7 @@ export function mando(doc,a){
  // antes: botón hundido. bloqueado: se ignora hasta soltarlo. nuevo: se hundió en este cuadro.
  // heredado: venía hundido al abrirse el menú.
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
- let hay=true,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
+ let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
  const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
@@ -125,7 +125,8 @@ export function mando(doc,a){
   // Si se fue el que mandaba, este cuadro queda sin mando: suelta todo y pausa aunque haya otro.
   if(!actual&&activo>=0){activo=-1;return null}
   if(otro){activo=otro.index;return otro}
-  hay=alguno
+  // Uno que no es estándar no va a serlo después: se avisa una vez y no se vuelve a buscar hasta que llegue otro.
+  hay=false;if(alguno)raro??=true
   return null
  }
  function palanca(x,y,sale){
@@ -144,6 +145,7 @@ export function mando(doc,a){
     antes.fill(0);bloqueado.fill(0);bloquear=false
     if(jugando)a.desconectado()
    }
+   if(raro&&a.disponible()){raro=false;a.incompatible()}
    return
   }
   if(doc.hidden||!doc.hasFocus()||!a.disponible()){soltar();leyenda(null);return}
@@ -342,7 +344,7 @@ export function mando(doc,a){
 // La carga es anterior al juego: idioma, créditos y «Volver a intentar» se atienden desde aquí.
 export function mandoCarga(doc){
  const carga=doc.querySelector('#loading'),estado=doc.querySelector('#status'),nada=()=>{}
- const m=mando(doc,{p:{},disponible:()=>true,limpia:()=>false,avisar:nada,desconectado:nada,atacar:nada,pausa:nada})
+ const m=mando(doc,{p:{},disponible:()=>true,limpia:()=>false,avisar:nada,incompatible:nada,desconectado:nada,atacar:nada,pausa:nada})
  let jugado=false,abierto=false
  function paso(){
   if(carga.hidden)jugado=true
