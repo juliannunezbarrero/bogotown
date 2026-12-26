@@ -22,6 +22,7 @@ import {muros,murosGLSL,camposMuro,conPatina} from './patina.js'
 import {conCortina} from './muroCortina.js'
 import {soltarLienzos} from './soltar.js'
 import {telefono} from './telefono.js'
+import {insistir} from './turnos.js'
 import {brillo,darBrillo,orientarCielo,corregirAlbedo,hojaClara,destelloGLSL} from './brillo.js'
 import * as T from './three.module.min.js';
 export {T}
@@ -321,7 +322,7 @@ export async function setup(){
  const files='red_brick red_bricks_04 red_bricks_04N concrete_wall_004 concrete_pavement_02 concrete_pavement_02N concrete_floor_02 red_brick_pavers asphalt_02 asphalt_02N cesped cortezas oak ash arbolado sky ao wooden_lounge lebombo variacion_suelo granos_asfalto'.split(' ')
  let n=0
  await Promise.all(files.map(async k=>{
-  const t=tex[k]=await loader.loadAsync(k+(k==='sky'?'.jpg?cumulos':k=='ao'?'.png':k==='asphalt_02'||k==='asphalt_02N'?'.webp?v=2':'.webp'))
+  const t=tex[k]=await insistir(()=>loader.loadAsync(k+(k==='sky'?'.jpg?cumulos':k=='ao'?'.png':k==='asphalt_02'||k==='asphalt_02N'?'.webp?v=2':'.webp'))).catch(()=>{throw Error('Falta la imagen '+k)})
   if(!k.endsWith('N')&&k!=='ao'&&k!=='variacion_suelo'&&k!=='granos_asfalto')t.colorSpace=T.SRGBColorSpace
   if(!['ash','oak','arbolado','ao','sky'].includes(k))t.wrapS=t.wrapT=T.RepeatWrapping
   if(k!=='variacion_suelo'&&k!=='arbolado')t.anisotropy=maxAniso
@@ -483,6 +484,8 @@ let poseCuadro=0,enDibujo=false
  }
 }
 export function draw(medirFase,detalle,avioneta){
+ // Con los gráficos perdidos crear un programa o un destino falla, y ese error detenía el juego aunque después volvieran.
+ if(renderer.getContext().isContextLost?.())return
  poseCuadro++;enDibujo=true
  try{dibujarCuadro(medirFase,detalle,avioneta)}finally{enDibujo=false}
 }
