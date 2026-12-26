@@ -193,8 +193,8 @@ function cercar({b,n:nivel,q,T,ring,altura,piso,H,plano,col,vecino,id}){
  for(let i=0;i<n;i++){
   const t=-G.largo+i*W,e=t+W,A=F(t,O),E=F(e,O);if([A,E].some(([x,z])=>x<x0-1.32||x>x1+1.32||z<z0-1.32||z>z1+1.32)||vecino(...F(t+W/2,O),id)||[t,t+W/2,e].some(s=>q.enVia(...F(s,O))))continue
   const cota=min(altura(...A),altura(...E))-piso,y=min(1.2,max(-1.2,cota))
-  // Donde la ladera sube más de lo que se corrige, el cerco queda enterrado: ahí no choca.
-  if(cota-y<1)q.solidos.push([...F(t+W/2,O/2),W,O+.04,giro])
+  // Donde la ladera sube o baja más de lo que se corrige, el cerco queda enterrado o en el aire: ahí no choca.
+  if(Math.abs(cota-y)<1)q.solidos.push([...F(t+W/2,O/2),W,O+.04,giro])
   if(nivel<2)continue
   const Y=y+.58,h=y+1.1+.16*k.clave[4],pared=(m,c,l,a,o)=>plano(m,g>0?[D(t,l,o),D(t,a,o),D(e,a,o),D(e,l,o)]:[D(e,l,o),D(e,a,o),D(t,a,o),D(t,l,o)],c,g>0?[-t,l,-t,a,-e,a,-e,l]:[e,l,e,a,t,a,t,l]),sobre=(m,c,y,a,o)=>plano(m,[D(t,y,a),D(t,y,o),D(e,y,o),D(e,y,a)],c,[t,0,t,o-a,e,o-a,e,0])
   pared(mm,cM,y-.35,Y,O);sobre('cemento',tapa,Y,O-.14,O+.02);pared('co_seto',blanco,y,h,O-.25);sobre('co_seto',blanco,h,O-.95,O-.25)
