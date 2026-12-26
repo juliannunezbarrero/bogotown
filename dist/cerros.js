@@ -5,7 +5,7 @@ import {arbolesIndice} from './arbolesIndice.js'
 import {selloColores} from './lejosColores.js'
 import {aspectoEdificio} from './edificios.js'
 import {torresLejanas,relevados} from './torresLejanas.js'
-import {material,lote,repartir,copas,CAPA_LEJANA} from './lejania.js'
+import {material,lote,repartir,copas,quedanCasas,CAPA_LEJANA} from './lejania.js'
 import {ortoAerea,ortoGLSL,verdorGLSL} from './ortoAerea.js'
 import {fachadasLejanas,material as materialFachada} from './fachadasLejanas.js'
 import {torresReales} from './torresReales.js'
@@ -411,10 +411,11 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   muralA.value=casasV.value>.5?casasA.value:560;muralF.value=casasV.value>.5?casasF.value:120
   // Cinco segundos después de empezar, para no competir con las primeras cuadras.
   if(mural<5&&(mural+=paso)>=5)import('./mariposaLejana.js').then(m=>{const malla=m.mariposaLejana(T,lejana,{alcance:muralA,franja:muralF});malla.layers.set(CAPA_LEJANA);scene.add(malla)}).catch(console.warn)
+  revisar()
   if(medias)medias.entero.visible=cota>(medias.entero.visible?24:32)
   for(const l of medias?[medias,...casas.values()]:casas.values())if(l){
    if(l!==medias)l.entero.visible=aparece.value>0
-   for(const m of l.partes)m.visible=poblado&&!l.entero.visible&&cercana(m,1250)
+   for(const m of l.partes)m.visible=poblado&&!l.entero.visible&&cercana(m,1250)&&quedanCasas(m,ahora.value)
   }
   for(const l of arboledas.values())if(l)for(const m of l.partes)m.visible=cercana(m,1500)
   // Conservar durante una vuelta corta. En terreno plano, soltar la
@@ -424,7 +425,6 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    if(!fijo){sueloLejano.value?.dispose();sueloLejano.value=null}
    if(!poblado){for(const l of casas.values())if(l)soltar(l);casas.clear()}
   }
-  revisar()
   luz.value=hora;relieve.seleccionar(camera)
  }
 }

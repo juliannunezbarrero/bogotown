@@ -33,7 +33,8 @@ const {perfilUrbano}=await import('../dist/perfilUrbano.js'),{lejosIndice,sueloL
 function montar(poner){
  const base={torresLejanas,relevados,globalThis,performance,requestAnimationFrame:setImmediate,T,topografia:()=>({malla:new T.Group(),seleccionar(){}}),fondo:null,binario,lejana:()=>0,
   aspectoEdificio,perfilUrbano:[],lejosIndice:[],sueloLejos,arbolesIndice:[],selloColores:'',software:false,mobile:true,renderer:null,enVuelo:{value:0},mats:{},torresReales,...lejania,...poner}
- return Function(...Object.keys(base),src+';return cerros')(...Object.values(base))
+ // Function resuelve las importaciones dinámicas desde esta prueba.
+ return Function(...Object.keys(base),src.replaceAll("import('./","import('../dist/")+';return cerros')(...Object.values(base))
 }
 const esperar=async(listo,girar=()=>{})=>{const t=performance.now();while(!listo()){assert.ok(performance.now()-t<20000,'No llegó');girar();await new Promise(r=>setTimeout(r,1))}}
 const malla=(escena,nombre)=>escena.children.filter(o=>o.name===nombre)
@@ -226,6 +227,22 @@ const vecinos=deLejos().filter(p=>!p.includes('suelo'))
 assert.ok(vecinos.length>=2&&vecinos.length<=18,'Pocos bloques: '+vecinos.length)
 assert.ok(casas().every(o=>!o.visible),'En lo plano se dibujan teselas, no bloques enteros')
 for(const o of mundo.children)if(/tesela/.test(o.name)){assert.equal(o.layers.mask,1<<lejania.CAPA_LEJANA,'Fuera de los reflejos');assert.ok(o.geometry.boundingSphere.radius<700)}
+// Al relevar todas las casas, la tesela dura hasta el último píxel del fundido.
+{
+ const teselas=malla(mundo,'Casas lejanas · tesela').filter(o=>o.visible),ids=[]
+ for(const nombre of vecinos)if(nombre.startsWith('lejos/')){
+  const d=new DataView(await binario(nombre))
+  for(let k=9;k<d.byteLength;k+=13)ids.push(d.getUint32(k,true))
+ }
+ activos.set('-13_48',{d:{ids}});ciudadAlta.revision++;fijo(0,0)
+ for(let i=0;i<4;i++)fijo(0,.1)
+ fijo(0,.05)
+ assert.ok(teselas.every(o=>o.visible),'A los 0,45 s el shader aún no ha terminado (0,45 × 2,222 < 1)')
+ fijo(0,.01)
+ assert.ok(teselas.every(o=>!o.visible),'Ninguna casa pendiente')
+ activos.clear();ciudadAlta.revision++;fijo(0,0)
+ assert.ok(teselas.every(o=>o.visible),'Al soltar la cuadra vuelven en el mismo cuadro')
+}
 // Las copas de una celda se retiran con su cuadra.
 {
  const copa=malla(mundo,'Copas lejanas · tesela')[0],datos=copa.geometry.attributes.lugar,k=datos.offset/8,x=datos.data.array[datos.offset],z=datos.data.array[datos.offset+2]
