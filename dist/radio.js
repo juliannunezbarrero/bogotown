@@ -1,0 +1,303 @@
+// Radio de emisoras reales de Bogotá al volante, con una rueda para elegirlas. Cada una se oye en vivo desde
+// su propio servidor, en un solo <audio> fuera del AudioContext: algunas no mandan CORS.
+import {tr} from './idioma.js'
+const {atan2,sin,cos,hypot,round,floor,random,PI}=Math
+const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',RTVC='https://streaming.rtvc.gov.co/'
+// [nombre, color, dirección, logo en emisoras/]. El color sale del logo; los logos son marcas de sus dueños (CREDITS.md).
+export const EMISORAS=[
+ ['Radioacktiva 97.9','#24e4b4',SWT+'RADIO_ACTIVA.mp3','radioacktiva'],
+ ['La X 103.9','#ffffff','https://s5.radio.co/s980fc5249/listen','lax'],
+ ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega'],
+ ['LOS40','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40'],
+ ['Olímpica 105.9','#ff7a00',SWT+'OLP_BOGOTA.mp3','olimpica'],
+ ['Tropicana 102.9','#ee1f2a',SWT+'TROPICANA.mp3','tropicana'],
+ ['Candela 101.9','#ffa51f',SWT+'CANDELAESTEREO.mp3','candela'],
+ ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra'],
+ ['W Radio','#e8414a',SWT+'WRADIO.mp3','wradio'],
+ ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal'],
+ ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica'],
+ ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional']
+]
+const N=EMISORAS.length,CASILLAS=N+1,PLAZO=1e4,SOSTENIDA=250,CLAVE='bogotown.radio'
+export const tieneRadio=c=>!!c&&!c.avion&&c.tipo!=='bike'&&c.tipo!=='ebike'
+// Casilla de la rueda en esa dirección, desde arriba y como el reloj. La última apaga.
+export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILLAS
+const guardar=i=>{try{localStorage.setItem(CLAVE,i<0?'apagada':EMISORAS[i][0])}catch{}}
+
+// La radio entre emisoras, como quien mueve el dial: soplo de 300 a 5000 Hz cuyo volumen y brillo derivan al
+// azar, con alguna caída o subida de señal y un silbido de sintonía de vez en cuando. A esa banda le bastan 16 kHz.
+// Entera tarda de 15 a 35 ms en hacerse: va por partes, con un respiro en cada «yield».
+const HZ=16000,DURA=7,EMPALME=HZ/10
+export function*ruidoDeRadio(ac){
+ const n=HZ*DURA,d=new Float32Array(n+EMPALME)
+ // Pasaaltos fijo a 300 Hz y pasabajos que se mueve entre 2200 y 5000 Hz, ambos de segundo orden.
+ const w=2*PI*300/HZ,q=sin(w)/1.414,k=cos(w),b=(1+k)/2/(1+q),a1=-2*k/(1+q),a2=(1-q)/(1+q)
+ let x1=0,x2=0,y1=0,y2=0,z1=0,z2=0,c0=0,c1=0,c2=0
+ let ini=0,fin=0,nivel0=1,nivel=1,corte0=3500,corte=3500
+ for(let i=0;i<d.length;i++){
+  if(i===fin){
+   // Cada tramo dura de 0,2 a 0,9 s y termina en un volumen y un brillo nuevos.
+   const s=random()
+   ini=i;fin=i+round(HZ*(.2+.7*random()));nivel0=nivel;corte0=corte
+   nivel=s<.12?.2+.25*random():s<.22?1.35+.3*random():.65+.55*random();corte=2200+2800*random()
+  }
+  const u=(1-cos(PI*(i-ini)/(fin-ini)))/2
+  if(!(i&63)){
+   const v=2*PI*(corte0+(corte-corte0)*u)/HZ,p=sin(v)/1.414,m=cos(v)
+   c0=(1-m)/2/(1+p);c1=-2*m/(1+p);c2=(1-p)/(1+p)
+  }
+  const x=random()*2-1,y=b*(x-2*x1+x2)-a1*y1-a2*y2,z=c0*(y+2*y1+y2)-c1*z1-c2*z2
+  x2=x1;x1=x;y2=y1;y1=y;z2=z1;z1=z
+  d[i]=z*.6*(nivel0+(nivel-nivel0)*u)
+  if((i&8191)===8191)yield
+ }
+ // De uno a tres silbidos por vuelta: cuándo, qué tono, hacia dónde barre y cuánto dura, al azar.
+ for(let r=1+floor(random()*3);r--;){
+  const largo=round(HZ*(.35+random())),desde=EMPALME+floor(random()*(n-EMPALME-largo))
+  const paso=(random()<.5?.45+.2*random():1.5+random())**(1/largo),alto=.04+.05*random()
+  let f=700+1600*random(),fase=0
+  for(let i=0;i<largo;i++){
+   const e=sin(PI*i/largo);fase+=2*PI*f/HZ;f*=paso
+   d[desde+i]+=sin(fase)*alto*e*e
+  }
+  yield
+ }
+ // La cola se funde con el comienzo: el bucle empalma sin salto.
+ for(let i=0;i<EMPALME;i++){const t=i/EMPALME*PI/2;d[i]=d[i]*sin(t)+d[n+i]*cos(t)}
+ const buffer=ac.createBuffer(1,n,HZ)
+ buffer.getChannelData(0).set(d.subarray(0,n))
+ return buffer
+}
+// Volumen de la estática: bien por debajo de la emisora. Entra y sale en 0,15 s para que no chasquee.
+const VOLUMEN=.07,RAMPA=.15
+
+export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
+ const audio=doc.createElement('audio')
+ // Bajo, para que se oigan el motor y el pito.
+ audio.preload='none';audio.volume=.35
+ // actual: la elegida, -1 apagada. sonando: la que tiene puesta el <audio>. vez: descarta respuestas viejas.
+ let actual=leer(),sonando=-1,vez=0,plazo=0,fallos=0,sinGesto=false,hls=null,carro=null
+ let abierta=false,porTecla=false,apuntada=false,marcada=-1,sostenida=0,rx=0,ry=0,conLogos=false
+ // buscando: todavía no suena. avisando: el aviso está a la vista.
+ let buscando=false,avisando=false,reloj=0,ruido=null,tejido=null,fuente=null,volumen=null
+
+ function leer(){
+  let v=null
+  try{v=localStorage.getItem(CLAVE)}catch{}
+  const i=EMISORAS.findIndex(e=>e[0]===v)
+  if(i>=0||v==='apagada')return i
+  // La primera vez: en el computador una al azar; en el celular apagada, por los datos.
+  if(movil)return -1
+  const azar=floor(random()*N);guardar(azar);return azar
+ }
+ // ---- Mientras no suena: aviso y estática ----
+ function prender(){
+  const ac=contexto()
+  if(!ac||fuente)return
+  if(!ruido)return tejer(ac)
+  const t=ac.currentTime
+  fuente=ac.createBufferSource();fuente.buffer=ruido;fuente.loop=true
+  volumen=ac.createGain();volumen.gain.setValueAtTime(0,t);volumen.gain.linearRampToValueAtTime(VOLUMEN,t+RAMPA)
+  // Cada vez suena distinta: entra por un punto al azar y a un paso un poco distinto.
+  fuente.playbackRate.value=.94+.12*random()
+  fuente.connect(volumen);volumen.connect(ac.destination);fuente.start(0,random()*DURA)
+ }
+ // El soplo se hace una sola vez, una parte en cada turno para no dar un tirón.
+ function tejer(ac){
+  if(tejido)return
+  tejido=ruidoDeRadio(ac)
+  const paso=()=>{
+   const {value,done}=tejido.next()
+   if(!done)return setTimeout(paso,0)
+   ruido=value
+   if(buscando)prender()
+  }
+  setTimeout(paso,0)
+ }
+ function apagar(){
+  if(!fuente)return
+  const t=contexto().currentTime
+  volumen.gain.cancelScheduledValues(t);volumen.gain.setValueAtTime(volumen.gain.value,t);volumen.gain.linearRampToValueAtTime(0,t+RAMPA)
+  fuente.stop(t+RAMPA);fuente=null
+ }
+ function mostrar(i,estado){
+  const [nombre,,,archivo]=EMISORAS[i],ruta='emisoras/'+archivo+'.webp'
+  if(logoAviso.getAttribute('src')!==ruta){logoAviso.hidden=false;logoAviso.setAttribute('src',ruta)}
+  nombreAviso.textContent=nombre;estadoAviso.textContent=estado
+  clearTimeout(reloj);avisando=true;aviso.classList.add('visible')
+ }
+ function ocultar(){avisando=false;aviso.classList.remove('visible')}
+ function buscar(i){buscando=true;mostrar(i,tr('Sintonizando…'));prender()}
+ // Ya suena: queda el nombre un momento, como los demás avisos.
+ function sono(i){
+  if(!buscando)return
+  buscando=false;apagar();mostrar(i,'');reloj=setTimeout(ocultar,2310)
+ }
+ function callar(){buscando=false;apagar();clearTimeout(reloj);ocultar()}
+
+ // ---- Sonido ----
+ function cortar(){
+  vez++;clearTimeout(plazo);plazo=0;sonando=-1
+  hls?.destroy();hls=null
+  audio.onplaying=audio.onwaiting=audio.onstalled=audio.onerror=audio.onended=null
+  // Pausar no basta: sin quitar la dirección seguiría descargando.
+  audio.pause();audio.removeAttribute('src');audio.load()
+ }
+ function abrir(i){
+  const v=vez,url=EMISORAS[i][2]
+  sonando=i
+  const esperar=()=>{
+   if(v!==vez)return
+   plazo||=setTimeout(()=>caer(v),PLAZO);buscar(i)
+  }
+  const tocar=()=>audio.play()?.catch(e=>{
+   if(v!==vez)return
+   // Sin un gesto del jugador el navegador no deja sonar: no es culpa de la emisora.
+   if(e.name==='NotAllowedError'){cortar();callar();sinGesto=true}else caer(v)
+  })
+  audio.onplaying=()=>{
+   if(v!==vez)return
+   clearTimeout(plazo);plazo=0;fallos=0;sono(i)
+  }
+  audio.onwaiting=esperar
+  // «stalled» también llega con audio de sobra guardado: sólo cuenta si ya no hay qué oír.
+  audio.onstalled=()=>{if(audio.readyState<3)esperar()}
+  audio.onerror=audio.onended=()=>caer(v)
+  esperar()
+  const directo=()=>{audio.src=url;tocar()}
+  // hls.js va primero: Chromium dice «maybe» al HLS nativo y con estas dos emisoras no lo sabe leer.
+  // El nativo queda para donde hls.js no corre, como un iPhone sin MediaSource.
+  if(url.endsWith('.m3u8'))cargarHls().then(Hls=>{
+   if(v!==vez)return
+   if(!Hls.isSupported())return audio.canPlayType('application/vnd.apple.mpegurl')?directo():caer(v)
+   hls=new Hls()
+   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)caer(v)})
+   hls.loadSource(url);hls.attachMedia(audio);tocar()
+  }).catch(()=>caer(v))
+  else directo()
+ }
+ // No respondió: se pasa a la siguiente. Si ya van todas, se apaga.
+ function caer(v){
+  if(v!==vez)return
+  const mala=sonando
+  cortar()
+  if(++fallos>=N){actual=-1;fallos=0;say(tr('Ninguna emisora responde. Radio apagada'))}
+  else{actual=(mala+1)%N;say(tr('{mala} no responde. Va {otra}',{mala:EMISORAS[mala][0],otra:EMISORAS[actual][0]}))}
+  sincronizar()
+ }
+ // Se llama en cada cuadro y al cambiar lo que decide si suena. No crea nada si todo sigue igual.
+ function sincronizar(){
+  const c=p.seat
+  if(c!==carro){
+   carro=c;cerrar();boton.hidden=!tieneRadio(c)
+   if(tieneRadio(c))cargarLogos()
+  }
+  const quiere=!sinGesto&&actual>=0&&tieneRadio(c)&&puede()?actual:-1
+  // Al saltar de una caída a la siguiente no pasa por aquí: la estática sigue sin cortarse.
+  if(quiere<0&&avisando)callar()
+  if(quiere===sonando)return
+  if(sonando>=0)cortar()
+  if(quiere>=0)abrir(quiere)
+ }
+ function elegir(i){
+  sinGesto=false;guardar(i)
+  if(i!==actual){actual=i;fallos=0;if(i<0)say(tr('Radio apagada'))}
+  sincronizar()
+ }
+
+ // ---- Rueda ----
+ // Con clic basta, salvo para un segundo dedo (el otro va en el gas): ése no produce clic.
+ const alTocar=(nodo,f)=>{nodo.onclick=f;nodo.onpointerup=e=>{if(e.isPrimary===false)f(e)}}
+ // «Radio apagada» lleva el signo de apagado; su nombre sale al centro.
+ const APAGADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.8 6.9a7.5 7.5 0 1 0 8.4 0"/></svg>'
+ const APAGAR=[tr('Radio apagada'),'#b0b8ba'],rueda=doc.createElement('div'),centro=doc.createElement('output')
+ rueda.id='rueda';rueda.hidden=true
+ rueda.setAttribute('role','dialog');rueda.setAttribute('aria-label',tr('Radio'))
+ const botones=[...EMISORAS,APAGAR].map(([nombre,color],i)=>{
+  const b=doc.createElement('button'),[,marca,dial='']=nombre.match(/^(.*?)(?: (\d+\.\d))?$/)
+  b.type='button';b.setAttribute('aria-label',nombre)
+  b.innerHTML=i===N?APAGADO:'<span>'+marca+'</span><small>'+dial+'</small>'
+  b.style.setProperty('--color',color)
+  b.style.setProperty('--x',sin(i*2*PI/CASILLAS));b.style.setProperty('--y',-cos(i*2*PI/CASILLAS))
+  alTocar(b,()=>{cerrar();elegir(i<N?i:-1)})
+  return b
+ })
+ rueda.append(...botones,centro)
+ alTocar(rueda,e=>{if(e.target===rueda)cerrar()})
+ doc.body.append(rueda)
+ const boton=doc.createElement('button')
+ boton.type='button';boton.id='botonRadio';boton.className='round';boton.hidden=true;boton.textContent=tr('Radio')
+ alTocar(boton,()=>{if(desplegar())botones[marcada].focus({preventScroll:true})})
+ // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.
+ const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),estadoAviso=doc.createElement('small')
+ aviso.id='avisoRadio';aviso.setAttribute('role','status')
+ logoAviso.alt='';logoAviso.onerror=()=>{logoAviso.hidden=true}
+ textos.append(nombreAviso,estadoAviso);aviso.append(logoAviso,textos)
+
+ // Se piden al subirse o al abrir la rueda, nunca al arrancar. Si uno falla queda su nombre en texto.
+ function cargarLogos(){
+  if(conLogos)return
+  conLogos=true
+  EMISORAS.forEach(([,,,logo],i)=>{
+   const img=doc.createElement('img')
+   img.alt='';img.onload=()=>botones[i].classList.add('conLogo');img.onerror=()=>img.remove()
+   img.src='emisoras/'+logo+'.webp';botones[i].append(img)
+  })
+ }
+ function marcar(i){
+  marcada=i
+  for(let j=0;j<CASILLAS;j++)botones[j].setAttribute('aria-pressed',String(j===i))
+  const [nombre,color]=EMISORAS[i]||APAGAR
+  centro.textContent=nombre;rueda.style.setProperty('--color',color)
+ }
+ function desplegar(){
+  if(!tieneRadio(p.seat))return false
+  cargarLogos()
+  abierta=true;apuntada=false
+  marcar(actual<0?N:actual);rueda.hidden=false
+  return true
+ }
+ function apuntar(x,y){
+  if(!abierta)return
+  const i=casilla(x,y)
+  apuntada=true
+  if(i!==marcada)marcar(i)
+ }
+ function cerrar(){
+  clearTimeout(sostenida);sostenida=0
+  abierta=porTecla=false;rueda.hidden=true
+ }
+ function confirmar(){
+  if(!abierta)return
+  const i=marcada,cambia=apuntada
+  cerrar()
+  if(cambia)elegir(i<N?i:-1)
+ }
+ // Q: un toque pasa a la siguiente; sostenida abre la rueda y el ratón elige por dirección.
+ function tecla(){
+  if(abierta||sostenida||!tieneRadio(p.seat))return
+  rx=ry=0
+  sostenida=setTimeout(()=>{sostenida=0;porTecla=desplegar()},SOSTENIDA)
+ }
+ const siguiente=()=>elegir((actual+1)%N)
+ function soltarTecla(){
+  if(sostenida){cerrar();siguiente()}
+  else if(porTecla)confirmar()
+ }
+ doc.addEventListener('mousemove',e=>{
+  if(!porTecla)return
+  rx+=e.movementX;ry+=e.movementY
+  const r=hypot(rx,ry)
+  if(r<25)return
+  // Como una palanca: se recorta para que devolverse cueste poco.
+  if(r>80){rx*=80/r;ry*=80/r}
+  apuntar(rx,ry)
+ })
+ return {
+  sincronizar,abrir:desplegar,apuntar,confirmar,cerrar,tecla,soltarTecla,siguiente,boton,aviso,
+  hay:()=>tieneRadio(p.seat),
+  // El navegador pidió un gesto: con este se intenta otra vez.
+  gesto(){if(sinGesto){sinGesto=false;sincronizar()}},
+  get abierta(){return abierta}
+ }
+}

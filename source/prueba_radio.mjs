@@ -1,0 +1,273 @@
+// node source/prueba_radio.mjs. Radio al volante con <audio>, página y reloj simulados, sin red.
+import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
+import {mock} from 'node:test'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio} from '../dist/radio.js'
+const N=EMISORAS.length,OFF=N
+mock.timers.enable({apis:['setTimeout']})
+const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
+let guardado={}
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>guardado[k]??null,setItem:(k,v)=>{guardado[k]=String(v)}}})
+
+// AudioContext de mentira: cuenta lo que queda sonando.
+function contextoFalso(){
+ const ac={currentTime:0,sampleRate:8000,destination:{},buffers:0,fuentes:[],
+  createBuffer(c,n,hz){this.buffers++;const d=new Float32Array(n);return {duration:n/hz,getChannelData:()=>d}},
+  createBufferSource(){const f={loop:false,buffer:null,parada:false,playbackRate:{value:1},connect(g){this.g=g},start(cuando,punto){this.punto=punto},stop(){this.parada=true}};this.fuentes.push(f);return f},
+  createGain(){const gain={value:0,tope:0,setValueAtTime(){},cancelScheduledValues(){},linearRampToValueAtTime(v){this.tope=Math.max(this.tope,v);this.value=v}};return {gain,connect(){}}}}
+ return ac
+}
+
+// --- Página de mentira ----------------------------------------------------------------------
+class Nodo extends EventTarget{
+ constructor(tag){
+  super()
+  const clases=new Set(),estilo={}
+  Object.assign(this,{tag,hijos:[],atributos:{},hidden:false,estilo,style:{setProperty:(k,v)=>{estilo[k]=v}},
+   classList:{add:c=>clases.add(c),remove:c=>clases.delete(c),contains:c=>clases.has(c)}})
+ }
+ setAttribute(k,v){this.atributos[k]=v}
+ getAttribute(k){return this.atributos[k]??null}
+ append(...h){for(const n of h){n.padre=this;this.hijos.push(n)}}
+ remove(){this.padre.hijos.splice(this.padre.hijos.indexOf(this),1)}
+ focus(){this.enfocado=true}
+}
+function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,sinAudio=false}={}){
+ const ac=sinAudio?undefined:contextoFalso()
+ const audio={src:'',cargas:0,pausas:0,tocadas:[],canPlayType:()=>hlsNativo?'maybe':'',
+  removeAttribute(){this.src=''},load(){this.cargas++},pause(){this.pausas++},
+  play(){this.tocadas.push(this.src);return play?play():Promise.resolve()}}
+ const doc=new EventTarget(),p={seat:null},dichos=[],hls={pedidas:0,vivas:[]}
+ doc.createElement=tag=>tag==='audio'?audio:new Nodo(tag)
+ doc.body=new Nodo('body')
+ class Hls{
+  static isSupported(){return !sinHls}
+  static Events={ERROR:'error'}
+  constructor(){hls.vivas.push(this)}
+  on(e,f){this.fallar=f}
+  loadSource(u){this.url=u}
+  attachMedia(){}
+  destroy(){this.destruida=true}
+ }
+ const estado={puede:true}
+ const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,contexto:()=>ac,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
+ const rueda=doc.body.hijos[0],botones=rueda.hijos.filter(n=>n.tag==='button'),centro=rueda.hijos.find(n=>n.tag==='output')
+ return {
+  radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,
+  // Estáticas sonando, y lo que dice el aviso: '' si no se ve.
+  get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
+  get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(n=>n.textContent).filter(Boolean).join(' · '):''},
+  // El soplo se hace por partes, una por turno del reloj.
+  subir(c={}){p.seat=c;radio.sincronizar();for(let i=0;i<30;i++)pasar(1)},
+  bajar(){p.seat=null;radio.sincronizar()},
+  raton(x,y){const e=new Event('mousemove');Object.assign(e,{movementX:x,movementY:y});doc.dispatchEvent(e)},
+  // La emisora puesta en el <audio>, o -1.
+  get suena(){return EMISORAS.findIndex(e=>e[2]===audio.src)}
+ }
+}
+const elegida=nombre=>{guardado={'bogotown.radio':nombre}}
+
+// --- Las emisoras y la rueda ----------------------------------------------------------------
+assert.deepEqual(EMISORAS.map(e=>e[0]),['Radioacktiva 97.9','La X 103.9','La Mega 90.9','LOS40','Olímpica 105.9','Tropicana 102.9',
+ 'Candela 101.9','Vibra 104.9','W Radio','Radio UNAL 98.5','Radiónica','Radio Nacional'])
+assert.equal(new Set(EMISORAS.map(e=>e[1])).size,N,'un color por emisora')
+for(const [nombre,,url,logo] of EMISORAS){
+ assert.match(url,/^https:\/\//,nombre)
+ assert.ok(existsSync(new URL('../dist/emisoras/'+logo+'.webp',import.meta.url)),'falta el logo de '+nombre)
+}
+// Desde arriba y como el reloj: el centro de cada casilla cae en la suya.
+for(let i=0;i<=N;i++){const a=i*2*Math.PI/(N+1);assert.equal(casilla(Math.sin(a),-Math.cos(a)),i,'casilla '+i)}
+assert.equal(casilla(-.3,-1),OFF);assert.equal(casilla(.1,-1),0)
+for(const c of [{},{tipo:'moto',ride:true},{bus:{}},{tm:true}])assert.ok(tieneRadio(c))
+for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:true}])assert.ok(!tieneRadio(c))
+
+// --- La primera vez -------------------------------------------------------------------------
+{
+ guardado={}
+ const m=pagina();m.subir();await respuestas()
+ // Las de HLS salen por hls.js: no dejan dirección en el audio.
+ assert.ok(m.suena>=0||m.hls.vivas.length===1,'en el computador suena una al azar');assert.ok(EMISORAS.some(e=>e[0]===guardado['bogotown.radio']))
+ guardado={}
+ const c=pagina({movil:true});c.subir()
+ assert.equal(c.audio.tocadas.length,0,'en el celular arranca apagada')
+ guardado={}
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('bloqueado')}})
+ assert.doesNotThrow(()=>pagina().subir(),'sin almacenamiento también funciona')
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>guardado[k]??null,setItem:(k,v)=>{guardado[k]=String(v)}}})
+}
+
+// --- Suena arriba, se corta al bajarse, en pausa y sin sonido -------------------------------
+{
+ elegida('LOS40')
+ const m=pagina()
+ m.radio.sincronizar();assert.equal(m.audio.tocadas.length,0,'a pie no suena')
+ assert.ok(m.radio.boton.hidden,'a pie no hay botón')
+ m.subir();assert.equal(m.suena,3);assert.equal(m.audio.volume,.35);assert.equal(m.radio.boton.hidden,false)
+ m.radio.sincronizar();assert.equal(m.audio.tocadas.length,1,'cada cuadro no vuelve a cargar')
+ const cargas=m.audio.cargas
+ m.bajar();assert.equal(m.audio.src,'','sin dirección: deja de descargar');assert.equal(m.audio.cargas,cargas+1);assert.ok(m.radio.boton.hidden)
+ m.subir();assert.equal(m.suena,3)
+ m.estado.puede=false;m.radio.sincronizar();assert.equal(m.audio.src,'','pausa')
+ m.estado.puede=true;m.radio.sincronizar();assert.equal(m.suena,3,'retoma en vivo')
+ for(const c of [{avion:true},{tipo:'bike'},{tipo:'ebike'}]){m.subir(c);assert.equal(m.audio.src,'');assert.ok(m.radio.boton.hidden)}
+}
+
+// --- Q: toque o sostenida -------------------------------------------------------------------
+{
+ elegida('LOS40')
+ const m=pagina()
+ m.radio.tecla();pasar(300);assert.ok(!m.radio.abierta,'a pie Q no es de la radio')
+ m.subir()
+ m.radio.tecla();pasar(100);m.radio.soltarTecla()
+ assert.equal(m.suena,4,'toque: la siguiente');assert.equal(m.aviso,'Olímpica 105.9 · Sintonizando…');assert.equal(guardado['bogotown.radio'],'Olímpica 105.9')
+ pasar(500);assert.ok(!m.radio.abierta)
+ m.radio.tecla();pasar(250);assert.ok(m.radio.abierta&&!m.rueda.hidden)
+ assert.equal(m.botones.length,N+1);assert.equal(m.botones[4].atributos['aria-pressed'],'true');assert.equal(m.botones[OFF].atributos['aria-label'],'Radio apagada')
+ m.raton(3,3);assert.equal(m.centro.textContent,'Olímpica 105.9','un roce no elige')
+ m.raton(200,0);assert.equal(m.centro.textContent,EMISORAS[casilla(1,0)][0])
+ assert.equal(m.suena,4,'hasta soltar no cambia')
+ m.radio.soltarTecla();assert.equal(m.suena,casilla(1,0));assert.ok(m.rueda.hidden&&!m.radio.abierta)
+ // Abrir y soltar sin mover no cambia nada.
+ const veces=m.audio.tocadas.length
+ m.radio.tecla();pasar(250);m.radio.soltarTecla();assert.equal(m.audio.tocadas.length,veces)
+ // Pausa o perder el foco (cerrar) y bajarse: no cambia nada.
+ for(const fuera of [()=>m.radio.cerrar(),()=>m.bajar()]){
+  m.subir();const antes=guardado['bogotown.radio']
+  m.radio.tecla();pasar(250);m.raton(0,200);fuera();assert.ok(m.rueda.hidden);m.radio.soltarTecla()
+  assert.equal(guardado['bogotown.radio'],antes)
+ }
+ // Con la última, el toque da la vuelta.
+ elegida('Radio Nacional');const v=pagina({hlsNativo:true});v.subir();v.radio.tecla();v.radio.soltarTecla();assert.equal(v.suena,0)
+}
+
+// --- Táctil: botón, emisora, fuera y apagar -------------------------------------------------
+{
+ elegida('apagada')
+ const m=pagina({movil:true});m.subir()
+ m.radio.boton.onclick();assert.ok(m.radio.abierta);assert.ok(m.botones[OFF].enfocado)
+ m.botones[2].onclick();assert.equal(m.suena,2);assert.ok(m.rueda.hidden)
+ m.radio.boton.onclick();m.rueda.onclick({target:m.rueda});assert.ok(m.rueda.hidden);assert.equal(m.suena,2,'tocar fuera sólo cierra')
+ m.radio.boton.onclick();m.rueda.onclick({target:m.botones[0]});assert.ok(!m.rueda.hidden)
+ // Segundo dedo (el otro va en el gas): no produce clic.
+ m.botones[1].onpointerup({isPrimary:false});assert.equal(m.suena,1);assert.ok(m.rueda.hidden)
+ m.radio.boton.onclick();m.botones[OFF].onclick();assert.equal(m.audio.src,'');assert.equal(guardado['bogotown.radio'],'apagada')
+ assert.equal(m.dichos.at(-1),'Radio apagada')
+}
+
+// --- Logos: no se piden al arrancar ---------------------------------------------------------
+{
+ elegida('apagada')
+ const m=pagina(),imagenes=()=>m.botones.flatMap(b=>b.hijos)
+ m.radio.sincronizar();assert.equal(imagenes().length,0)
+ m.subir();assert.equal(imagenes().length,N);m.bajar();m.subir();assert.equal(imagenes().length,N,'una sola vez')
+ const [bien,mal]=imagenes();assert.equal(bien.alt,'');assert.equal(bien.src,'emisoras/radioacktiva.webp')
+ bien.onload();assert.ok(m.botones[0].classList.contains('conLogo'))
+ mal.onerror();assert.equal(m.botones[1].hijos.length,0);assert.ok(!m.botones[1].classList.contains('conLogo'),'sin logo queda el nombre')
+ assert.match(m.botones[1].innerHTML,/La X/)
+}
+
+// --- Mientras no suena: «Sintonizando…» y estática ------------------------------------------
+{
+ elegida('LOS40')
+ const m=pagina({hlsNativo:true});assert.equal(m.radio.aviso.atributos.role,'status');assert.equal(m.aviso,'')
+ m.subir();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
+ const [f]=m.ac.fuentes;assert.ok(f.loop);assert.ok(f.g.gain.tope<m.audio.volume/3,'bien por debajo de la emisora')
+ const d=f.buffer.getChannelData(),salto=i=>Math.abs(d[i]-d[(i+d.length-1)%d.length])
+ let mayor=0;for(let i=1;i<d.length;i++)mayor=Math.max(mayor,salto(i))
+ assert.ok(d.every(v=>Math.abs(v)<3)&&d.some(v=>v),'hay ruido y no revienta')
+ assert.ok(f.buffer.duration>=6&&f.buffer.duration<=8);assert.ok(salto(0)<=mayor,'el empalme no salta')
+ assert.ok(f.punto>=0&&f.punto<f.buffer.duration);assert.ok(Math.abs(f.playbackRate.value-1)<=.06)
+ m.audio.onplaying();assert.equal(m.estaticas,0);assert.equal(m.aviso,'LOS40');pasar(2310);assert.equal(m.aviso,'')
+ // Se corta a mitad.
+ m.audio.readyState=4;m.audio.onstalled();assert.equal(m.aviso,'','stalled con audio guardado no avisa');assert.equal(m.estaticas,0)
+ m.audio.onwaiting();m.audio.onwaiting();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
+ m.audio.onplaying();assert.equal(m.estaticas,0)
+ m.audio.readyState=2;m.audio.onstalled();assert.equal(m.estaticas,1);m.audio.onplaying()
+ assert.equal(m.ac.buffers,1,'un solo buffer, reutilizado')
+ // Una caída salta a la siguiente sin cortar la estática.
+ m.radio.tecla();m.radio.soltarTecla();const viejo=m.audio.onplaying,sonando=m.ac.fuentes.at(-1)
+ m.radio.tecla();m.radio.soltarTecla();viejo();assert.equal(m.aviso,'Tropicana 102.9 · Sintonizando…','la anterior no apaga la actual');assert.ok(!sonando.parada)
+ m.audio.onerror();assert.equal(m.aviso,'Candela 101.9 · Sintonizando…');assert.equal(m.ac.fuentes.at(-1),sonando);assert.ok(!sonando.parada)
+ // Para siempre que deja de sonar.
+ const sigue=()=>{assert.equal(m.estaticas,1);assert.match(m.aviso,/Sintonizando/)}
+ const calla=()=>{assert.equal(m.estaticas,0);assert.equal(m.aviso,'')}
+ sigue();m.bajar();calla();m.subir();sigue()
+ m.estado.puede=false;m.radio.sincronizar();calla();m.estado.puede=true;m.radio.sincronizar();sigue()
+ m.radio.abrir();m.radio.apuntar(Math.sin(12*2*Math.PI/13),-Math.cos(12*2*Math.PI/13));m.radio.confirmar();calla()
+ assert.equal(m.dichos.at(-1),'Radio apagada')
+ m.radio.tecla();m.radio.soltarTecla();sigue()
+ for(let i=0;i<N;i++)pasar(1e4)
+ assert.match(m.dichos.at(-1),/Ninguna/);calla()
+}
+{
+ elegida('LOS40')
+ const m=pagina({play:()=>Promise.reject(Object.assign(Error(),{name:'NotAllowedError'}))})
+ m.subir();await respuestas();assert.equal(m.estaticas,0);assert.equal(m.aviso,'','sin gesto no queda pegado')
+ for(let i=0;i<3;i++)m.radio.sincronizar()
+ assert.equal(m.estaticas,0)
+ const s=pagina({sinAudio:true});s.subir();assert.equal(s.aviso,'LOS40 · Sintonizando…','sin AudioContext sólo el aviso')
+ s.audio.onplaying();assert.equal(s.aviso,'LOS40');s.bajar();assert.equal(s.aviso,'')
+}
+
+// --- Si falla pasa a la siguiente; si fallan todas se apaga ---------------------------------
+{
+ elegida('LOS40')
+ const m=pagina({hlsNativo:true});m.subir()
+ m.audio.onerror();assert.equal(m.suena,4);assert.match(m.dichos.at(-1),/LOS40 no responde.*Olímpica/)
+ pasar(9999);assert.equal(m.suena,4);pasar(1);assert.equal(m.suena,5,'a los 10 s sin arrancar')
+ m.audio.onplaying();pasar(60000);assert.equal(m.suena,5,'sonando no hay plazo')
+ m.audio.onwaiting();pasar(5000);m.audio.onwaiting();pasar(5000);assert.equal(m.suena,6,'trabada 10 s')
+ assert.equal(guardado['bogotown.radio'],'LOS40','el salto no cambia lo que eligió el jugador')
+ m.audio.onplaying()
+ m.audio.onended();assert.equal(m.suena,7)
+ for(let i=0;i<N-1;i++)m.audio.onerror?.()
+ assert.equal(m.audio.src,'');assert.match(m.dichos.at(-1),/Ninguna/)
+ const veces=m.audio.tocadas.length
+ for(let i=0;i<20;i++){m.radio.sincronizar();pasar(20000)}
+ assert.equal(m.audio.tocadas.length,veces,'apagada, sin bucle')
+ m.radio.tecla();m.radio.soltarTecla();assert.equal(m.suena,0,'el jugador puede volver a prender')
+}
+
+// --- Respuestas tardías ---------------------------------------------------------------------
+{
+ elegida('LOS40')
+ const pendientes=[]
+ const m=pagina({play:()=>new Promise((bien,mal)=>pendientes.push(mal))});m.subir()
+ const viejoError=m.audio.onerror,viejaEspera=m.audio.onwaiting
+ m.radio.tecla();m.radio.soltarTecla();assert.equal(m.suena,4)
+ pendientes[0](Object.assign(Error(),{name:'NotSupportedError'}));await respuestas()
+ viejoError();viejaEspera();assert.equal(m.suena,4,'lo de la emisora anterior no toca la actual')
+ assert.equal(m.dichos.filter(t=>/no responde/.test(t)).length,0)
+ // Falta un gesto: no es una emisora caída.
+ pendientes[1](Object.assign(Error(),{name:'NotAllowedError'}));await respuestas()
+ assert.equal(m.audio.src,'');pasar(30000);m.radio.sincronizar();assert.equal(m.audio.tocadas.length,2,'espera el gesto')
+ m.radio.gesto();assert.equal(m.suena,4)
+ assert.equal(m.dichos.filter(t=>/no responde/.test(t)).length,0)
+ // Un rechazo de verdad sí salta.
+ pendientes[2](Object.assign(Error(),{name:'NotSupportedError'}));await respuestas()
+ assert.equal(m.suena,5)
+}
+
+// --- HLS: hls.js primero, y sólo al sintonizarlas --------------------------------------------
+{
+ elegida('Radio Nacional')
+ const n=pagina({hlsNativo:true});n.subir();await respuestas()
+ assert.equal(n.hls.vivas.length,1,'aunque diga «maybe», va por hls.js');assert.equal(n.audio.src,'')
+ // Sin hls.js (iPhone sin MediaSource): el nativo; y si tampoco hay, a la siguiente.
+ const i=pagina({hlsNativo:true,sinHls:true});i.subir();await respuestas()
+ assert.equal(i.hls.vivas.length,0);assert.equal(i.suena,11)
+ const s=pagina({sinHls:true});s.subir();await respuestas();assert.equal(s.suena,0)
+ elegida('LOS40')
+ const m=pagina();m.subir();await respuestas();assert.equal(m.hls.pedidas,0,'las directas no la piden')
+ elegida('Radiónica')
+ const h=pagina();h.subir();await respuestas()
+ assert.equal(h.hls.pedidas,1);assert.equal(h.hls.vivas[0].url,EMISORAS[10][2]);assert.equal(h.audio.tocadas.length,1)
+ h.radio.tecla();h.radio.soltarTecla();assert.ok(h.hls.vivas[0].destruida);await respuestas()
+ assert.equal(h.hls.vivas.length,2)
+ h.hls.vivas[1].fallar(null,{fatal:false});assert.equal(h.hls.vivas.length,2,'un tropiezo no salta')
+ h.hls.vivas[1].fallar(null,{fatal:true});assert.ok(h.hls.vivas[1].destruida);assert.equal(h.suena,0)
+ // Se baja antes de que llegue la librería: no se crea nada.
+ elegida('Radiónica')
+ const t=pagina();t.subir();t.bajar();await respuestas();assert.equal(t.hls.vivas.length,0)
+}
+console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS y logos')

@@ -30,5 +30,28 @@ The data was reprojected, cropped and simplified. Data derived from OpenStreetMa
 - **Sports car engine:** [Generic V8 Engine Sound](https://opengameart.org/content/generic-v8-engine-sound) by DerMeehdrescher / Meehdrescher Studios. Our adaptation, `dist/calle/v8.bin`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
+- **HLS playback:** [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (light build, unmodified, from npm), [Apache 2.0](dist/hls.txt).
+- **Radio stations:** the in-car radio links to each station's own live stream and plays it from their servers; nothing is recorded or redistributed. Names and trademarks belong to their owners. No permission has been requested.
 
 Third party models were reduced, split into parts and recolored for the game.
+
+## Radio station logos
+
+The logos in `dist/emisoras/` are trademarks of their owners and are **not** covered by the MIT license. They are used only to identify each station in a prototype. No permission has been requested.
+
+All were cropped, scaled and placed on the same dark round background, keeping their proportions and shapes. Some had a flat background removed or some colors changed, as listed below.
+
+| Station | File | Source | Color changes |
+| --- | --- | --- | --- |
+| Radioacktiva | `radioacktiva.webp` | <https://www.radioacktiva.com/wp-content/uploads/2026/10/200_200_radioacktiva_favicon.png> | Grey square background removed. |
+| La X | `lax.webp` | <https://www.laxmasmusica.com/static/images/img-logo-la-x.07aaa82a2b0a.svg> | Black changed to the common dark background color. |
+| La Mega | `lamega.webp` | <https://loyalty-imagenes.canalrcn.com/loyalty/images/strapi/la_mega_1_30feef1266.png> | Purple lightened by 7% to reach 3:1 contrast. |
+| LOS40 | `los40.webp` | <https://los40.com/resizer/v2/GK2KKIIM7NEUTNLLOGO633NBGA.PNG?auth=8ab964727c5d6da835fad72c3b880c3aed4e7adc663c5a914a7eb390520506d3&width=1200&quality=100> | Light background removed; blue lightened by 22%. |
+| Olímpica | `olimpica.webp` | <https://strapi-aws-s3-images-olimpica-stereo-bucket.s3.us-east-1.amazonaws.com/logo_olimpica_stereo_179b80381a.webp> | None. |
+| Tropicana | `tropicana.webp` | <https://www.tropicanafm.com/wp-content/uploads/2026/02/cropped-favicon-tropicana-270x270.png> | Red square background removed (the red is now the ring). |
+| Candela | `candela.webp` | <https://uploads.candelaestereo.com/1/2019/02/logo-candela-512.png> | Blue background removed; white unified to pure white. |
+| Vibra | `vibra.webp` | <https://uploads.vibra.co/1/2023/11/logo-vibra-header.png> | White unified to pure white. |
+| W Radio | `wradio.webp` | <https://www.wradio.com.co/pf/resources/wradio-colombia/img/logow.svg> | Black ("RADIO" and the orbit) changed to white; both reds lightened; the 20th anniversary mark next to the logo cut off. |
+| Radio UNAL | `unal.webp` | <http://radio.unal.edu.co/fileadmin/_processed_/0/3/csm_2021.06.03_RADIO_UNAL_Identificador_Amarillo_f582116fe7.png> | None. |
+| Radiónica | `radionica.webp` | <https://www.radionica.rocks/themes/custom/radionica_barrio/logo.svg> | None. |
+| Radio Nacional | `nacional.webp` | <https://radionacional-v3.s3.amazonaws.com/s3fs-public/Favicon-Radio-Nacional.svg> | None. |

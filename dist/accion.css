@@ -35,3 +35,24 @@ body.driving #accion73{display:none}
  #toast{top:20%}
 }
 @media(min-width:731px) and (max-width:900px) and (pointer:fine){#hint{display:none}#action kbd{display:inline-block}}
+/* Radio al volante: la rueda (radio.js) y su botón en el celular. Las casillas van en círculo desde arriba. */
+#botonRadio{right:calc(var(--mx) + 120px);bottom:calc(var(--bot) + 106px);width:56px;border-radius:22px;font-size:13px;font-weight:600}
+#rueda{position:fixed;inset:0;z-index:1;--r:min(39vmin,270px);background:radial-gradient(circle,#071114d9 var(--r),#07111466 calc(var(--r)*1.7));touch-action:none}
+/* Con la rueda abierta estorban «Bajar», la barra de controles y el aviso de la emisora: se ocultan. */
+body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
+#rueda button{position:absolute;left:calc(50% + var(--x)*var(--r));top:calc(50% + var(--y)*var(--r));translate:-50% -50%;width:calc(var(--r)*.41);height:calc(var(--r)*.41);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;border-radius:50%;border:3px solid var(--color);background:#16161c;font-size:clamp(9px,calc(var(--r)*.06),14px);font-weight:700;line-height:1.15;transition:scale .1s}
+/* Con este tamaño la elegida, agrandada y con su aro, no toca a las vecinas. */
+#rueda button[aria-pressed=true]{box-shadow:0 0 0 5px var(--color);scale:1.12;z-index:1}
+#rueda svg{width:48%;height:48%;color:#d5dcdd}
+#rueda img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#rueda .conLogo span,#rueda .conLogo small{display:none}
+#rueda output{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--r)*1.3);text-align:center;font-size:clamp(18px,calc(var(--r)*.14),34px);font-weight:750;line-height:1.15;text-shadow:0 2px 8px #000;pointer-events:none}
+#rueda output:after{content:'';display:block;width:56px;height:6px;margin:10px auto 0;border-radius:3px;background:var(--color)}
+/* Aviso de la emisora: arriba al centro; en vertical, bajo los demás avisos. */
+#avisoRadio{left:50%;top:calc(18% - 54px);translate:-50% 0;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;min-height:52px;border-radius:30px;background:#091315d9;white-space:nowrap;opacity:0;transition:opacity .3s}
+#avisoRadio.visible{opacity:1}
+#avisoRadio img{width:40px;height:40px;border-radius:50%}
+#avisoRadio b,#avisoRadio small{display:block}
+#avisoRadio small{font-size:12px;color:#b9c4c2}
+@media(max-width:610px){#avisoRadio{top:40%}}
+@media(prefers-reduced-motion:reduce){#rueda button,#avisoRadio{transition:none}}
