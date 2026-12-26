@@ -1,5 +1,5 @@
 {
-  // Medición anónima de Bogotown: recibe un resumen por partida y lo guarda en D1.
+  // Medición de Bogotown: recibe un resumen por partida y lo guarda en D1.
   // La base ya existe (creada el 24-dic-2026).
   // Migrar:    cd servidor-datos && npx wrangler d1 migrations apply bogotown-datos --remote
   // Desplegar: cd servidor-datos && npx wrangler deploy

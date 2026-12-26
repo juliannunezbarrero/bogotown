@@ -80,7 +80,7 @@ const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // (En los mapas el destino viaja como '#ffdb61' y cartografia.colorMapa lo pinta turquesa.)
 const MORADO=0xb05cff,DESTINO=0x64f5e0
 
-export function misiones({T,scene,p,altura,say,hud,gente:personas}){
+export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  let guardado={}
  try{guardado=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
  let hechas=new Set((Array.isArray(guardado.hechas)?guardado.hechas:[]).filter(id=>MISIONES.some(m=>m.id===id)))
@@ -222,7 +222,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas}){
   let extra=''
   hechas.add(m.id)
   if(hechas.size>=MISIONES.length){hechas.clear();extra=tr(' · ¡Hiciste todos los encargos! Vuelven a empezar.')}
-  guardar();arsenal.sumar(pago);anotar(m.id,'logros')
+  guardar();arsenal.sumar(pago);anotar(m.id,'logros');alCompletar?.(m.id)
   say(tr('¡Misión cumplida! +{plata}',{plata:pesos(pago)})+extra)
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true;pintar()
  }
