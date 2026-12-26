@@ -342,6 +342,10 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    // cada componente en esa ruta, conservando los formatos de otros modelos.
    const plano=(a,k)=>a?.array instanceof Float32Array&&!a.isInterleavedBufferAttribute&&!a.normalized&&a.itemSize===k?a.array:null
    const xyz=plano(p,3),normales=plano(n,3),rgb=plano(color,3),textura=plano(uv,2)
+   // Camino rápido para los atributos compactos de Batch (Int8/Int16 en normales y Uint16 en color).
+   const normalesEmp=!normales&&(n.array instanceof Int8Array||n.array instanceof Int16Array)&&!n.isInterleavedBufferAttribute&&n.normalized&&n.itemSize===4?n.array:null
+   const rgb16=!rgb&&color.isInterleavedBufferAttribute&&color.data.array instanceof Uint16Array&&color.data.stride===4&&color.offset===0&&color.normalized&&color.itemSize===3?color.data.array:null
+   const br=base.r/65535,bg=base.g/65535,bb=base.b/65535
    if(p.count>tabla.length){
     soltarArreglo(tabla);soltarArreglo(propia)
     tabla=new Uint32Array(p.count)
@@ -355,8 +359,9 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    function vertice(dest,v,i){
     if(propia[i]===dest.id)return tabla[i]
     const j3=3*i
-    if(normales){
-     const x=normales[j3],y=normales[j3+1],z=normales[j3+2]
+    if(normales||normalesEmp){
+     const s=normales?j3:4*i,arr=normales||normalesEmp
+     const x=arr[s],y=arr[s+1],z=arr[s+2]
      if(nx!==x||ny!==y||nz!==z){
       normal.set(nx=x,ny=y,nz=z)
       if(local)normal.normalize()
@@ -376,6 +381,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
     const t=dest.d,j=dest.n;dest.n+=11
     t[j]=v.x;t[j+1]=v.y;t[j+2]=v.z
     if(rgb){t[j+3]=base.r*rgb[j3];t[j+4]=base.g*rgb[j3+1];t[j+5]=base.b*rgb[j3+2]}
+    else if(rgb16){const j4=4*i;t[j+3]=br*rgb16[j4];t[j+4]=bg*rgb16[j4+1];t[j+5]=bb*rgb16[j4+2]}
     else{t[j+3]=base.r*color.getX(i);t[j+4]=base.g*color.getY(i);t[j+5]=base.b*color.getZ(i)}
     t[j+6]=x;t[j+7]=y;t[j+8]=tipo===7&&y<0&&y>=-15?0:tipo
     t[j+9]=luzX;t[j+10]=luzY

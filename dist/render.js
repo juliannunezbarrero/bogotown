@@ -587,8 +587,24 @@ function dibujarCuadro(medirFase,detalle,avioneta){
 export class Batch{
  // Desde el aire no miden ni un píxel a más de 450 m, y cada uno es otra llamada de dibujo (encuadre.js).
  static menudos=new Set(['paint','senalSitp','senalVia','escaparates','difusorVirrey','warm','vidrioSitp'])
+ // Materiales sin mapa ni lectura de UV: no se guarda ni se sube el atributo uv (8 bytes menos por vértice).
+ static sinUV=new Set(['solid','paint','steel','warm','hilo','difusorVirrey'])
+ // Suelos cuyas normales se recalculan al apoyar el sector en el relieve (ciudad.js): conservan Float32 hasta entonces.
+ static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
  static circulos=new Map()
+ // Compacta normales Float32 a Int8 (4 B/v) o Int16 (8 B/v, reflejos y suelos) normalizados.
+ static *empacarNormal(g,precisa=false){
+  const n=g.attributes.normal
+  if(!n||!(n.array instanceof Float32Array)||n.itemSize!==3||n.isInterleavedBufferAttribute)return
+  const a=n.array,total=n.count,tope=precisa?32767:127,b=new (precisa?Int16Array:Int8Array)(total*4)
+  for(let i=0;i<total;i++){
+   const j=i*3,k=i*4,x=a[j],y=a[j+1],z=a[j+2],inv=tope/(Math.hypot(x,y,z)||1)
+   b[k]=Math.round(x*inv);b[k+1]=Math.round(y*inv);b[k+2]=Math.round(z*inv)
+   if((i&8191)===8191)yield
+  }
+  g.setAttribute('normal',new T.BufferAttribute(b,4,true))
+ }
  static Lista=class{
   // Sólo se reciclan listas de trabajo, nunca atributos vivos en Three.
   // Hasta dos reservas por tamaño y tipo, menos de 12 MiB en total.
@@ -635,15 +651,15 @@ export class Batch{
   }
   fill(valor,desde){this.array.fill(valor,desde,this.length)}
  }
- static lote(m){
+ static lote(m,compactar=true){
   const editable=m==='grass'||m==='paving',A=Batch.Lista
   // El arbolado consulta y modifica el terreno antes de terminarlo. Sus
   // coordenadas y colores intermedios conservan la precisión de Number.
   return {m,pos:editable?[]:new A(Float32Array),n:new A(Float32Array),
-   c:editable?[]:new A(Float32Array),u:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
+   c:editable?[]:new A(Float32Array),u:compactar&&Batch.sinUV.has(m)?null:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
  }
- constructor(group=scene,split=true){
-  this.g=group;this.chunks={};this.split=split
+ constructor(group=scene,split=true,compactar=true){
+  this.g=group;this.chunks={};this.split=split;this.compactar=compactar
   this.origen=V();this.lado=V();this.normal=V()
  }
  face(m,p,c,uv=Batch.uv,norms=null){
@@ -674,7 +690,7 @@ export class Batch{
   const tam=agrupar?96:64
   const dividir=this.split&&(!agrupar||m==='solid'||m==='oak'||m==='ash')
   const key=dividir?m+'_'+Math.floor(A[0]/tam+.5)+'_'+Math.floor(A[2]/tam+.5):m
-  const o=this.chunks[key]??=Batch.lote(m),a=o.pos.length/3
+  const o=this.chunks[key]??=Batch.lote(m,this.compactar),a=o.pos.length/3
   // Las caras planas comparten una normal y normalmente un color. Los
   // vectores de trabajo pertenecen al lote y no se guardan en las mallas.
   if(!norms){
@@ -689,14 +705,14 @@ export class Batch{
   if(o.pos.array){
    const cantidad=p.length
    const pos=o.pos.reservar(3*cantidad),normal=o.n.reservar(3*cantidad)
-   const rgb=o.c.reservar(3*cantidad),tex=o.u.reservar(2*cantidad)
+   const rgb=o.c.reservar(3*cantidad),tex=o.u?.reservar(2*cantidad)
    for(let j=0,k=a*3,l=a*2;j<cantidad;j++,k+=3,l+=2){
     const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
     pos[k]=v[0];pos[k+1]=v[1];pos[k+2]=v[2]
     if(n.isVector3){normal[k]=n.x;normal[k+1]=n.y;normal[k+2]=n.z}
     else{normal[k]=n[0];normal[k+1]=n[1];normal[k+2]=n[2]}
     rgb[k]=co.r;rgb[k+1]=co.g;rgb[k+2]=co.b
-    tex[l]=uv[j*2];tex[l+1]=uv[j*2+1]
+    if(tex){tex[l]=uv[j*2];tex[l+1]=uv[j*2+1]}
    }
   }else for(let j=0;j<p.length;j++){
    const co=color||col(c[j]),v=p[j],n=norms?norms[j]:this.normal
@@ -769,14 +785,55 @@ export class Batch{
  *terminar(){
   let usados=0
   for(const o of Object.values(this.chunks)){
-   const g=new T.BufferGeometry(),Tipo=o.pos.length/3>65535?Uint32Array:Uint16Array
+   const mat=(this.materiales??mats)[o.m]
+   if(!mat)throw Error(o.m)
+   const g=new T.BufferGeometry(),nv=o.pos.length/3,Tipo=nv>65535?Uint32Array:Uint16Array
+   const refleja=!!(mat.envMap||mat.userData?.espejo)
+   const dejaNormal=!this.compactar||o.m==='baldosaT'||Batch.suelosNormales.has(o.m)||!!mat.userData?.normalesSuelo
    for(const [k,attr,s] of [['position','pos',3],['color','c',3],['normal','n',3],['uv','u',2],['index','i',1]]){
-    const a=o[attr],datos=a.array,Clase=k==='index'?Tipo:Float32Array
+    const a=o[attr]
+    if(!a)continue
+    const datos=a.array,src=datos??a,len=a.length
+    if(this.compactar&&k==='normal'&&!dejaNormal){
+     // Conservar Float32 si alguna normal codifica magnitud extra (p. ej. luz en el módulo del vector).
+     let unitaria=true
+     for(let i=0;i<len;i+=3){const x=src[i],y=src[i+1],z=src[i+2];if(!(x*x+y*y+z*z<=1.02)){unitaria=false;break}}
+     if(unitaria){
+      const tope=refleja?32767:127,b=new (refleja?Int16Array:Int8Array)(nv*4)
+      for(let i=0;i<nv;i++){
+       const j=i*3,q=i*4,x=src[j],y=src[j+1],z=src[j+2],inv=tope/(Math.hypot(x,y,z)||1)
+       b[q]=Math.round(x*inv);b[q+1]=Math.round(y*inv);b[q+2]=Math.round(z*inv)
+       if(++usados>=10922){usados=0;yield}
+      }
+      if(datos)a.devolver()
+      o[attr]=null
+      g.setAttribute(k,new T.BufferAttribute(b,4,true))
+      continue
+     }
+    }
+    if(this.compactar&&k==='color'){
+     let cabe=true
+     for(let i=0;i<len;i++){const v=src[i];if(!(v>=0&&v<=1)){cabe=false;break}}
+     if(cabe){
+      const b=new Uint16Array(nv*4)
+      for(let i=0;i<nv;i++){
+       const j=i*3,q=i*4
+       b[q]=Math.round(src[j]*65535);b[q+1]=Math.round(src[j+1]*65535);b[q+2]=Math.round(src[j+2]*65535)
+       if(++usados>=10922){usados=0;yield}
+      }
+      if(datos)a.devolver()
+      o[attr]=null
+      // Tres canales en paso de cuatro Uint16 (8 B, alineado a 4 B): conserva color RGB sin alfa.
+      g.setAttribute(k,new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true))
+      continue
+     }
+    }
+    const Clase=k==='index'?Tipo:Float32Array
     let array=datos
-    if(datos?.length!==a.length||datos?.constructor!==Clase){
-     array=new Clase(a.length)
-     for(let j=0;j<a.length;j+=32768){
-      const fin=Math.min(j+32768,a.length)
+    if(datos?.length!==len||datos?.constructor!==Clase){
+     array=new Clase(len)
+     for(let j=0;j<len;j+=32768){
+      const fin=Math.min(j+32768,len)
       if(datos)array.set(datos.subarray(j,fin),j)
       else for(let i=j;i<fin;i++)array[i]=a[i]
       usados+=fin-j
@@ -792,10 +849,9 @@ export class Batch{
     }
     else g.setAttribute(k,atributo)
    }
-   const mesh=new T.Mesh(g,(this.materiales??mats)[o.m])
+   const mesh=new T.Mesh(g,mat)
    // También los avisos propios de cada calle: un material para dos o tres rectángulos.
    mesh.userData.menudo=Batch.menudos.has(o.m)||!!this.materiales&&Object.hasOwn(this.materiales,o.m)&&(g.index?.count??Infinity)<=72
-   if(!mesh.material)throw Error(o.m)
    mesh.receiveShadow=true
    mesh.castShadow=this.split&&!['road','paint','paving','old','pavers','grass','hilo'].includes(o.m)
    if(o.m==='grass')mats.grass.vegetacion?.registrar(mesh,this.g,o.macizos,o.inicioRaices)

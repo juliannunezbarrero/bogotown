@@ -338,7 +338,7 @@ const interp=(a,b,t)=>a+(b-a)*t
 function modelo(id,detalle){
  const [Y,R,W,A,P,Q,C,capo,base,cola]=modelos[id]
  const suv=id===1,taxi=id===2,corto=suv||taxi
- const batch=new Batch(new T.Group(),false)
+ const batch=new Batch(new T.Group(),false,false)
  const pintura='chapa',mate='moldura',luna='luna'
  const bajo=suv?.207:.168,del=-2.295,tras=2.249
  const ejes=[taxi?-1.442:-1.387,taxi?1.465:1.369]
@@ -1081,7 +1081,7 @@ const avanceCabina={van:.2,minibus:.28,microvan:.05,camion:.02}
 const conductores=[]
 function pilotoReal(id){
  if(conductores[id])return conductores[id]
- const b=new Batch(new T.Group(),false),[Y,,W,A,,,C,,h]=modelos[id]
+ const b=new Batch(new T.Group(),false,false),[Y,,W,A,,,C,,h]=modelos[id]
  habitaculo(b,Y,W,h,A,C,id)
  const ocupante=b.chunks.persona
  ocupante.m='solid';b.chunks={persona:ocupante}
