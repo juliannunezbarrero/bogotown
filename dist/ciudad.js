@@ -1537,7 +1537,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
   const recalcular=m===mats.grass||m===mats.road||m===mats.adoquinUsaquen||m===mats.old||m===mats.paving||!!m.userData?.normalesSuelo
   if(!o.isInstancedMesh){
    yield* asentarSector(o.geometry,recalcular)
-   if(recalcular&&!o.userData.geometriaCompartida)yield* Batch.empacarNormal(o.geometry,true)
+   if(recalcular&&!telefono&&!o.userData.geometriaCompartida)yield* Batch.empacarNormal(o.geometry,true)
   }
   o.matrixAutoUpdate=false;o.updateMatrix()
   // Ya es definitiva: a la cola de subida, en paralelo con el resto de la cuadra.

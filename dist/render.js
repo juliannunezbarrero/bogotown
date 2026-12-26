@@ -830,7 +830,8 @@ export class Batch{
     const datos=a.array,src=datos??a,len=a.length
     if(this.compactar&&k==='normal'&&!dejaNormal&&o.nEstado){
      // Int8 sólo si todas las normales del lote caben con error < 1e-4 por componente; si no, Int16.
-     const tope=o.nEstado===2?127:32767,b=new (o.nEstado===2?Int8Array:Int16Array)(nv*4)
+     // El celular ya usaba Int8 en todo lo que no refleja (soltar.js): ahí la memoria manda.
+     const chica=o.nEstado===2||Batch.celular&&!mat.envMap&&!mat.userData?.espejo,tope=chica?127:32767,b=new (chica?Int8Array:Int16Array)(nv*4)
      for(let i=0;i<nv;i++){
       const j=i*3,q=i*4,x=src[j],y=src[j+1],z=src[j+2],l2=x*x+y*y+z*z
       const inv=l2===0?0:Math.abs(l2-1)<1e-5?tope:tope/Math.sqrt(l2)
@@ -916,3 +917,5 @@ export function lighting(h){
  sun.intensity=reloj.rumbo.y>.01?luz.sol:0
  sun.color.setRGB(...luz.colorSol)
 }
+// El celular guarda en 8 bits todas las normales que no reflejan (Batch.terminar).
+Batch.celular=telefono

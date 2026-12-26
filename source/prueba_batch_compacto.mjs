@@ -18,7 +18,7 @@ const batchF32=batchReal.replace(
 assert.notEqual(batchF32,batchReal,'No se pudo desactivar compactar en Batch')
 // Constantes mínimas de render.js para ejecutar onBeforeCompile de los materiales en prueba_carga.
 const entornoShader='const levels={value:0},radioCopas={value:476},muros=new Set(),vidrioGLSL="",camposMuro="",murosGLSL="",conectar=()=>{},conPatina=s=>s,conCortina=s=>s,solMovil={instalar(){}};\n'
-const ciudadF32=ciudad.replace(/if\(recalcular&&!o\.userData\.geometriaCompartida\)yield\* Batch\.empacarNormal\([^)]*\)/,'')
+const ciudadF32=ciudad.replace(/if\(recalcular&&!telefono&&!o\.userData\.geometriaCompartida\)yield\* Batch\.empacarNormal\([^)]*\)/,'')
 assert.notEqual(ciudadF32,ciudad,'No se encontró Batch.empacarNormal en dist/ciudad.js')
 
 const MAPAS=['map','normalMap','alphaMap','aoMap','bumpMap','emissiveMap','lightMap','roughnessMap','metalnessMap','specularMap','displacementMap','gradientMap']
