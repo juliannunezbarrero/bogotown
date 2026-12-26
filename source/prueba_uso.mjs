@@ -121,7 +121,7 @@ assert.ok(evento(3,'error','juego.js:640 · algo'));assert.equal(evento(3,'error
 {const pasos=[...leer('dist/juego.js').matchAll(/uso\.etapa\('([^']+)'\)/g)].map(m=>m[1]);assert.deepEqual(['bajando el juego',...pasos,'listo'],CAMPOS.etapa.lista)}
 
 // ---- El servicio ----
-const db=new DatabaseSync(':memory:');for(const f of ['0001_sesiones','0002_entender'])db.exec(leer(`servidor-datos/migrations/${f}.sql`))
+const db=new DatabaseSync(':memory:');for(const f of ['0001_sesiones','0002_entender','0003_fecha_exacta'])db.exec(leer(`servidor-datos/migrations/${f}.sql`))
 const DATOS={prepare:sql=>{const q=db.prepare(sql);let v=[];const r={bind(...a){v=a;return r},run:async()=>q.run(...v)};return r}}
 const w=navegador();{const m=medicion(w);m.arrancar();m.cargado(ajustes)}
 const bueno=w.envios[1]
@@ -137,9 +137,14 @@ for(const [estado,cuerpo,como] of [[403,bueno,{origen:'https://otro.com'}],[403,
  assert.equal(await pedir(cuerpo,como),estado,JSON.stringify([cuerpo,como])?.slice(0,160))
 assert.equal(filas().length,0,'nada de lo rechazado se guarda')
 assert.equal(await pedir({...bueno,ip:'1.2.3.4',nombre:'Ana'}),204);assert.equal(await pedir(bueno,{origen:'https://www.bogo.town'}),204)
-{const f=filas();assert.equal(f.length,1);assert.equal(f[0].pais,'CO');assert.equal(f[0].hora,(new Date().getUTCHours()+19)%24);assert.equal(f[0].eventos,'[]');assert.match(f[0].dia,/^\d{4}-\d\d-\d\d$/);assert.deepEqual(Object.keys(f[0]).sort(),['dia','hora','pais',...Object.keys(CAMPOS)].sort());assert.ok(!JSON.stringify(f).includes('Ana'))}
+{const f=filas();assert.equal(f.length,1);assert.equal(f[0].pais,'CO');assert.equal(f[0].hora,(new Date().getUTCHours()+19)%24);assert.equal(f[0].eventos,'[]');assert.match(f[0].dia,/^\d{4}-\d\d-\d\d$/);assert.deepEqual(Object.keys(f[0]).sort(),['dia','hora','creada','ultimo_aviso','pais',...Object.keys(CAMPOS)].sort());assert.ok(!JSON.stringify(f).includes('Ana'))}
 // Cada envío pone al día la misma fila; el atrasado, el repetido y el 13 no.
-await pedir({...bueno,envio:5,jugado_s:300});await pedir({...bueno,envio:3,jugado_s:100});await pedir({...bueno,envio:5,jugado_s:1});await pedir({...bueno,envio:13,jugado_s:999})
+// La fecha exacta es la del primer aviso; la del último avanza sólo con uno nuevo.
+const ahora=()=>Math.floor(Date.now()/1000),cerca=(t,b)=>assert.ok(Math.abs(t-b)<=5,t+' ≠ '+b),atrasar=()=>db.exec('UPDATE sesiones SET creada=1000,ultimo_aviso=2000')
+{const [f]=filas();cerca(f.creada,ahora());cerca(f.ultimo_aviso,ahora())}
+atrasar();await pedir({...bueno,envio:5,jugado_s:300});{const [f]=filas();assert.equal(f.creada,1000);cerca(f.ultimo_aviso,ahora())}
+atrasar();await pedir({...bueno,envio:3,jugado_s:100});{const [f]=filas();assert.deepEqual([f.creada,f.ultimo_aviso],[1000,2000])}
+await pedir({...bueno,envio:5,jugado_s:1});await pedir({...bueno,envio:13,jugado_s:999})
 assert.deepEqual(filas().map(f=>[f.envio,f.jugado_s]),[[5,300]])
 assert.equal(await pedir(bueno,{env:{DATOS,FRENO:{limit:async()=>({success:false})}}}),429)
 assert.equal(await pedir(bueno,{env:{DATOS:{prepare(){throw Error('caída')}}}}),503)

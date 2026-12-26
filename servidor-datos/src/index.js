@@ -6,8 +6,8 @@ import {CAMPOS,validar} from './campos.js'
 const ORIGENES=new Set(['https://bogo.town','https://www.bogo.town']),MAXIMO=8192
 const columnas=Object.keys(CAMPOS)
 // envio va de 1 a 12 y sólo entra si es mayor que el guardado: ese es el tope por partida, y un aviso atrasado no pisa al nuevo.
-const GUARDAR=`INSERT INTO sesiones (dia,hora,pais,${columnas}) VALUES (date('now','-5 hours'),CAST(strftime('%H','now','-5 hours') AS INTEGER),?,${columnas.map(()=>'?')})
- ON CONFLICT (id) DO UPDATE SET ${columnas.filter(c=>c!=='id').map(c=>c+'=excluded.'+c)} WHERE excluded.envio>sesiones.envio`
+const GUARDAR=`INSERT INTO sesiones (dia,hora,creada,ultimo_aviso,pais,${columnas}) VALUES (date('now','-5 hours'),CAST(strftime('%H','now','-5 hours') AS INTEGER),unixepoch(),unixepoch(),?,${columnas.map(()=>'?')})
+ ON CONFLICT (id) DO UPDATE SET ${columnas.filter(c=>c!=='id').map(c=>c+'=excluded.'+c)},ultimo_aviso=excluded.ultimo_aviso WHERE excluded.envio>sesiones.envio`
 
 const responder=estado=>new Response(null,{status:estado})
 
