@@ -301,3 +301,27 @@ entregarSuelo()
 for(let i=0;i<20;i++)conFallo(0,.1)
 assert.equal(suelo.material.uniforms.aparece.value,1)
 intentosEn(1000000,7)
+
+// Con la imagen abierta aparte y subida por franjas: se muestra sólo completa, no más tarde que antes, y tras perder los
+// gráficos sin red se vuelve a pedir con los mismos intentos espaciados.
+{
+ const lienzo=new EventTarget(),escena2=new T.Scene(),red2=new EventTarget(),malla2=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial())
+ red2.navigator={onLine:true}
+ let ahora2=0,hay=true,peticiones=0,terminar=null,cerradas=0
+ escena2.userData.subirImagen=(t,listo)=>{assert.deepEqual([t.flipY,t.anisotropy,t.colorSpace],[false,8,T.SRGBColorSpace]);terminar=listo;return true}
+ const crear2=montar({globalThis:red2,performance:{now:()=>ahora2},scene:escena2,camera:{position:new T.Vector3(-3450,12,12330),layers:new T.Layers()},mobile:false,software:true,
+  topografia:()=>({malla:malla2,seleccionar(){}}),renderer:{domElement:lienzo},binario:()=>new Promise(()=>{}),
+  fetch:async()=>{peticiones++;if(!hay)throw Error('sin red');return {ok:true,blob:async()=>({})}},createImageBitmap:async()=>({width:1750,height:3350,close(){cerradas++}})})
+ const cuadro=crear2({revision:0,activos:new Map()},()=>true),u=malla2.material.uniforms
+ const correr=async(seg,paso=.05)=>{for(let q=0;q<seg;q+=paso){ahora2+=paso*1000;cuadro(0,paso);await new Promise(setImmediate)}}
+ await correr(3);assert.equal(peticiones,0,'No compite con las primeras cuadras')
+ await correr(.5);assert.equal(peticiones,1);assert.ok(terminar);assert.equal(u.sueloLejano.value,null,'A medio subir no se muestra')
+ terminar(true);await correr(.1);assert.ok(u.sueloLejano.value);assert.equal(cerradas,1);assert.equal(u.aparece.value,0,'Aparece cuando siempre, a los cuatro segundos')
+ await correr(3);assert.equal(u.aparece.value,1)
+ const aviso=console.warn;console.warn=()=>{};hay=false;terminar=null
+ lienzo.dispatchEvent(new Event('webglcontextrestored'))
+ assert.equal(u.sueloLejano.value,null);await correr(4);assert.equal(peticiones,2,'Un intento, no uno por cuadro')
+ await correr(3);assert.equal(peticiones,3)
+ hay=true;red2.dispatchEvent(new Event('online'));await correr(.3);assert.equal(peticiones,4);terminar(true);await correr(3)
+ assert.ok(u.sueloLejano.value);assert.equal(u.aparece.value,1);console.warn=aviso
+}
