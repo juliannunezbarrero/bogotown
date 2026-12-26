@@ -71,6 +71,7 @@ function pagina(){
  const poner=(i,v=1)=>{botones[i]={pressed:v>.1,value:v}}
  return {
   doc,win,s,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
+  set pads(v){pads=v},g,
   conectar(){pads=[g];win.dispatchEvent(new Event('gamepadconnected'))},desconectar(){pads=[]},
   set limpia(v){clean=v},set puede(v){puede=v},
   leer(dt=1/60){s.leer(dt)},
@@ -185,6 +186,22 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  const m=pagina();m.win.navigator={getGamepads:api}
  m.leer();m.win.dispatchEvent(new Event('gamepadconnected'));m.leer()
  assert.equal(m.s.f,0);assert.equal(m.registro.avisar,undefined)
+}
+
+// --- Dos mandos: uno quieto no tapa al que se usa ----------------------------------------------
+{
+ const m=pagina(),{s,registro:r,g}=m
+ const otro={connected:true,mapping:'standard',index:1,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}
+ const poner=(i,v)=>{otro.buttons[i]={pressed:!!v,value:v}}
+ m.conectar();m.pads=[g,otro];m.leer()
+ poner(X,1);m.leer();assert.equal(r.saltar,1,'el segundo mando responde al primer botón');poner(X,0);m.leer()
+ otro.axes[1]=-1;m.leer();cerca(s.f,1)
+ // Se va el quieto: nada cambia. Se va el que se usa: suelta y pausa aunque quede otro, y ese otro sirve.
+ m.pads=[null,otro];m.leer();cerca(s.f,1);assert.equal(r.desconectado,undefined)
+ m.pads=[g,otro];m.leer();cerca(s.f,1);m.pads=[g];m.leer();assert.equal(s.f,0);assert.equal(r.desconectado,1)
+ m.leer();m.toque(X);assert.equal(r.saltar,2)
+ // El mismo mando visto dos veces no repite la pulsación.
+ otro.axes[1]=0;m.pads=[g,otro];m.leer();m.poner(X);poner(X,1);m.leer();m.leer();m.leer();assert.equal(r.saltar,3)
 }
 
 // --- Alternar entre mando, teclado y ratón --------------------------------------------------

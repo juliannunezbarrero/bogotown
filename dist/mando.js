@@ -44,7 +44,7 @@ export function mando(doc,a){
  // antes: botón hundido. bloqueado: se ignora hasta soltarlo. nuevo: se hundió en este cuadro.
  // heredado: venía hundido al abrirse el menú.
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
- let hay=true,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
+ let hay=true,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
  const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
@@ -104,17 +104,27 @@ export function mando(doc,a){
  }
  // Lo que siga hundido no vuelve a actuar hasta soltarlo.
  function soltar(){quieto();bloquear=true}
+ function aprieta(g){
+  for(let i=0;i<g.buttons.length;i++)if(g.buttons[i].pressed)return true
+  return false
+ }
  function conectado(){
   if(!hay)return null
   // Sin Gamepad API, o bloqueada por el sitio que lo enmarca, se juega igual con lo demás.
   let lista;try{lista=ventana.navigator.getGamepads()}catch{hay=false;return null}
-  let alguno=false
+  let alguno=false,actual=null,otro=null
   for(let i=0;i<lista.length;i++){
    const g=lista[i]
    if(!g?.connected)continue
-   if(g.mapping==='standard')return g
-   alguno=true
+   if(g.mapping!=='standard'){alguno=true;continue}
+   if(g.index===activo)actual=g
+   else if(!otro||!aprieta(otro)&&aprieta(g))otro=g
   }
+  // Manda el último en el que se apretó algo. Si es uno solo que el sistema muestra dos veces, no salta de uno a otro.
+  if(actual&&!(otro&&aprieta(otro)&&!aprieta(actual)))return actual
+  // Si se fue el que mandaba, este cuadro queda sin mando: suelta todo y pausa aunque haya otro.
+  if(!actual&&activo>=0){activo=-1;return null}
+  if(otro){activo=otro.index;return otro}
   hay=alguno
   return null
  }
