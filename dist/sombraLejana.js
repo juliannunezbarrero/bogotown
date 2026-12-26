@@ -1,4 +1,5 @@
 import {altura} from './relieve.js'
+import {soloProfundidad} from './soloProfundidad.js'
 // Sombra solar de toda la ciudad cargada, a continuación del mapa cercano.
 //
 // Un segundo mapa de profundidad del sol, ortográfico, guarda sólo lo que no se
@@ -329,6 +330,7 @@ export function sombraLejana(T,renderer,scene,camera,mats){
   try{
    renderer.shadowMap.needsUpdate=false
    renderer.autoClear=false
+   if(objetivo===frente||objetivo===fondo)soloProfundidad(renderer,objetivo)
    renderer.setRenderTarget(objetivo)
    if(limpiar)renderer.clear(false,true,false)
    if(escenaActual)renderer.render(escenaActual,camara)

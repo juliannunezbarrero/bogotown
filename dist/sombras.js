@@ -1,5 +1,6 @@
 import {R,alcanceSombra} from './nivelGrafico.js'
 import {penumbraGLSL} from './penumbra.js'
+import {soloProfundidad} from './soloProfundidad.js'
 import {instalarEnTodos,uniformsLejana,mundoLejano} from './sombraLejana.js'
 
 // El mapa de la ciudad se mueve a saltos de texel. La transición, en cambio,
@@ -256,6 +257,7 @@ export function sombras(T,renderer,camera,sun,ligero,hardware=false){
   const anterior=renderer.getRenderTarget(),pendiente=renderer.shadowMap.needsUpdate
   try{
    renderer.shadowMap.needsUpdate=false
+   soloProfundidad(renderer,destino)
    renderer.setRenderTarget(destino)
    renderer.render(escena,ojo)
    iniciado=true
