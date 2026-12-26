@@ -1,4 +1,5 @@
 import {plan} from './planificador.js'
+import {soltarArreglo} from './soltar.js'
 // Subir a la GPU los atributos de las mallas nuevas en tramos pequeños, fuera
 // de draw. Cada atributo se copia por partes a un buffer propio; cuando Three
 // crea el suyo en el primer dibujo, el contenido pasa de un buffer a otro
@@ -68,7 +69,16 @@ export function repartirSubidas(T,scene,renderer){
   gl.bufferSubData(gl.COPY_WRITE_BUFFER,e.hecho,e.arr,desde,n)
   gl.bindBuffer(gl.COPY_WRITE_BUFFER,null)
   e.hecho+=n*k;enCuadro+=n*k
-  if(e.hecho>=e.bytes)e.listo=true
+  if(e.hecho>=e.bytes){
+   e.listo=true
+   // Ya está entero en la GPU y su dueño sabe rehacerlo: queda un arreglo vacío como seña para cuando Three pida su buffer.
+   if(e.fuente.sinCopia){
+    entradas.delete(e.arr)
+    soltarArreglo.call(e.fuente)
+    e.arr=e.fuente.array
+    entradas.set(e.arr,e)
+   }
+  }
   return n*k
  }
  // Three crea el buffer del atributo: copiar dentro de la GPU lo ya subido.

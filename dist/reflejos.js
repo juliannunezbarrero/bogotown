@@ -211,7 +211,7 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
    renderer.setRenderTarget(previo,cara,nivel)
   }
  }
- const restaurar=()=>{fallo=false;for(const h of hechos)h.edad=Infinity;refrescar=relojCubo();seguir.restaurar()}
+ const restaurar=()=>{fallo=false;for(const h of hechos)h.edad=Infinity;refrescar=relojCubo();seguir.restaurar();barrio.restaurar()}
  renderer.domElement.addEventListener('webglcontextrestored',restaurar)
  actualizar.dispose=()=>{
   renderer.domElement.removeEventListener('webglcontextrestored',restaurar)

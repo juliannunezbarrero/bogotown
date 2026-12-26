@@ -9,6 +9,7 @@ import {aireSimpleGLSL,luzAire} from './atmosfera.js'
 import {esMovil} from './moviles.js'
 import {luzReflejo} from './luzDelDia.js'
 import {lejana,uniformsLejana,solLejanoGLSL} from './sombraLejana.js'
+import {soltarAlSubir} from './soltar.js'
 import {brillo} from './brillo.js'
 
 // Color medio, lineal, de las texturas que la copia no lee. El color de vértice
@@ -22,6 +23,8 @@ import {plan} from './planificador.js'
 // Los arreglos a medio crecer se sueltan ya: por cada cuadra eran varios MiB
 // que se quedaban ocupados hasta que pasara el recolector.
 const soltarArreglo=a=>{a.buffer.transfer?.(0)}
+// Fuera de prepararLote: una función nacida allá deja vivo todo lo de allá mientras exista la copia.
+const aliasColor={get(){return this._colorsTexture}}
 export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null){
  const solCiudad=scene.children.find(o=>o.isDirectionalLight&&o.castShadow)?.shadow
  const reloj=scene.userData?.reloj
@@ -521,8 +524,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    // Three r178 crea la clave con _colorsTexture y la contrasta con
    // colorTexture. Sin el alias, null !== undefined invalida cada dibujo
    // (también en los lotes que no se recortan).
-   if(!('colorTexture' in mesh)&&'_colorsTexture' in mesh)
-    Object.defineProperty(mesh,'colorTexture',{get(){return this._colorsTexture}})
+   if(!('colorTexture' in mesh)&&'_colorsTexture' in mesh)Object.defineProperty(mesh,'colorTexture',aliasColor)
    mesh.computeBoundingSphere()
    montar(mesh)
   }
@@ -532,7 +534,8 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   // La copia se dibuja por primera vez en la pasada del espejo, a menudo
   // con varios MiB de una vez. Sus atributos suben por tramos en la cola
   // de fondo, sin retrasar la cuadra; la copia entra al espejo al estar lista.
-  for(const m of mallas)scene.userData.encolarSubida?.(null,m.geometry)
+  // Nadie vuelve a leerla: no queda otra copia en JavaScript. Si se pierden los gráficos se rehace desde la escena (restaurar).
+  for(const m of mallas){soltarAlSubir(T,m.geometry);scene.userData.encolarSubida?.(null,m.geometry)}
   return {mallas,simples,envios}
  }
  // Preparar la nueva copia dentro del presupuesto de generación de la
@@ -822,6 +825,12 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   else v.set(0,0,0,1)
   const elegido=n?Math.min(alcance,Math.max(cerca,radio)):cerca
   if(elegido!==radioActivo)ubicar(elegido)
+ }
+ // Gráficos recuperados: las copias ya no tienen con qué volver a subir. Se rehacen como al llegar de un viaje.
+ actualizar.restaurar=()=>{
+  for(const o of [...enCurso.keys(),...preparados.keys(),...lotes.keys()])retirar(o)
+  retirar(fijos)
+  prevX=prevZ=Infinity
  }
  actualizar.dispose=()=>{
   scene.removeEventListener('childadded',alta);scene.removeEventListener('childremoved',baja)

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict'
 import * as T from '../dist/three.module.min.js'
 import {repartirSubidas} from '../dist/subidas.js'
+import {soltarAlSubir} from '../dist/soltar.js'
 
 const vivos=new Set(),domElement=new EventTarget(),llamadas=[]
 const gl={
@@ -99,6 +100,24 @@ function tresSube(atributo,destino){
  assert.deepEqual(llamadas.map(l=>l[0]),['datos'])
  assert.equal(new Float32Array(b.datos.buffer)[0],123)
  vivos.delete(b);g.dispose()
+}
+// 5. Lo que su dueño sabe rehacer se suelta de JavaScript al terminar de subir, antes de que Three lo pida, y llega igual.
+{
+ const g=geo(50000),pos=g.attributes.position,antes=new Uint8Array(pos.array.buffer.slice(0)),cuenta=pos.count
+ soltarAlSubir(T,g)
+ q.encolar(null,g)
+ while(!q.lista(g)){assert.equal(pos.array.length,cuenta*3,'a medio subir no se suelta');q.comenzar()}
+ assert.equal(pos.array.length,0,'ya no ocupa JavaScript');assert.equal(pos.count,cuenta)
+ assert.ok(q.lista(g))
+ llamadas.length=0
+ const b=tresSube(pos,gl.ARRAY_BUFFER)
+ assert.deepEqual(llamadas.map(l=>l[0]),['reserva','copia'])
+ assert.deepEqual(b.datos,antes)
+ // El índice espera al primer dibujo: lo suelta Three al subirlo.
+ assert.equal(g.index.array.length,50000);g.index.onUploadCallback();assert.equal(g.index.array.length,0)
+ assert.ok(g.index.array instanceof Uint32Array)
+ vivos.delete(b);g.dispose()
+ assert.equal(vivos.size,0)
 }
 // 4. Atributos dinámicos y pequeños: no se tocan. Pérdida de contexto.
 {

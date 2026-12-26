@@ -82,6 +82,19 @@ assert.notDeepEqual(visibles(),primera)
 cam.position.x-=68
 lotes(0)
 assert.deepEqual(visibles(),primera)
+// La copia no guarda sus arreglos después de subir. Al recuperar los gráficos se rehace idéntica desde la escena.
+{
+ const atributos=m=>[m.geometry.index,...Object.values(m.geometry.attributes)],datos=m=>atributos(m).map(a=>[...a.array])
+ const antes=datos(lote)
+ for(const a of atributos(lote)){a.onUploadCallback();assert.equal(a.array.length,0,'se suelta al subir')}
+ lotes(0);assert.equal(copia.children[0],lote)
+ lotes.restaurar()
+ assert.equal(copia.children.length,0)
+ lotes(0)
+ assert.equal(copia.children.length,1);assert.notEqual(copia.children[0],lote)
+ assert.deepEqual(datos(copia.children[0]),antes)
+ assert.deepEqual(plaza.children.map((o,i)=>copia.children[0].getVisibleAt(i)),primera)
+}
 nubes.remove(plaza)
 assert.equal(copia.children.length,0)
 lotes.dispose()

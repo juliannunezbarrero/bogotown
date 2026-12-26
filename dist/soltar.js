@@ -1,6 +1,6 @@
 // En celular la memoria manda: iOS cobra a la página lo que tiene en JavaScript más lo que tiene en la GPU, y la cierra al pasar
-// de su tope. Lo que ya subió a la GPU no se guarda otra vez. En computador no se usa. Si se pierden los gráficos, el
-// celular vuelve a cargar (graficos.js), porque ya no quedan copias para rehacerlos.
+// de su tope. Lo que ya subió a la GPU no se guarda otra vez. Si se pierden los gráficos, el celular vuelve a cargar
+// (graficos.js), porque ya no quedan copias para rehacerlos. En computador sólo se suelta lo que se puede rehacer: soltarAlSubir.
 // Los lienzos de los letreros se pintan una vez. Tras subirlos se deja de sostenerlos: si alguien piensa volver a pintar uno,
 // lo tiene agarrado y sigue vivo; si no, el navegador lo recoge.
 export function soltarLienzo(t){
@@ -47,6 +47,25 @@ export function* empacar(T,o,paso=4096){
  }
 }
 function vaciar(){this.array=new this.array.constructor(0)}
+// Devuelve ya la memoria de un arreglo que nadie más tiene, sin esperar al recolector: los de trabajo se juntaban por cientos
+// de MiB y hacían el pico. Donde no exista `transfer`, lo recoge el navegador cuando pueda.
+export function devolver(arreglo){
+ if(arreglo.buffer.byteLength>=16384)arreglo.buffer.transfer?.(0)
+}
+// Para mallas que nadie vuelve a leer y que se rehacen si se pierden los gráficos. `sinCopia` le dice a subidas.js que suelte
+// el arreglo apenas termine de subirlo por tramos, sin esperar al primer dibujo; los pequeños los suelta Three al subirlos.
+export function soltarAlSubir(T,g){
+ for(const a of [g.index,...Object.values(g.attributes)]){
+  const fuente=a?.isInterleavedBufferAttribute?a.data:a
+  if(!fuente||fuente.sinCopia||fuente.usage!==T.StaticDrawUsage)continue
+  fuente.sinCopia=true
+  fuente.onUpload(soltarArreglo)
+ }
+}
+export function soltarArreglo(){
+ const a=this.array
+ if(a.length){this.array=new a.constructor(0);devolver(a)}
+}
 // planos.js mide los vidrios más tarde: de ésos se conservan posición, lámina e índice.
 export function soltarMalla(T,o){
  const g=o.geometry,vidrio=!!o.material?.userData?.espejo
