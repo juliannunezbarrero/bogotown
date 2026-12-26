@@ -30,7 +30,7 @@ export const EMISORAS=[
  ['Tropicana 102.9','#ee1f2a',SWT+'TROPICANA.mp3','tropicana',-13.2,TRITON('TROPICANA')],
  ['El Sol 105.4','#ffe600','https://mdstrm.com/audio/632c9b89aa9ace684913b815/icecast.audio','elsol',-7.8],
  // La del reproductor de ejercito.mil.co.
- ['Colombia Estéreo 93.4','#ff483e','https://radiolatina.info/8154/stream','colombiaestereo',-20.1],
+ ['Colombia Estéreo 93.4','#c9a227','https://radiolatina.info/8154/stream','colombiaestereo',-20.1],
  ['Radio Nacional 95.9','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7],
  ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal',-11.9],
  ['LAUD 90.4','#c8373d','https://listas.udistrital.edu.co:8443/laud','laud',-11.6],
