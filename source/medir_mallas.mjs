@@ -69,7 +69,8 @@ async function preparar(){
  lote=sustituir(lote,'  const colores=Array.isArray(c)','  if(this.omitir)return\n  const colores=Array.isArray(c)')
  lote=sustituir(lote,'for(const o of Object.values(this.chunks))','for(const [clave,o] of Object.entries(this.chunks))')
  const banco=lote.includes('(this.materiales??mats)[o.m]')?'(this.materiales??mats)':'mats'
- lote=sustituir(lote,'const mesh=new T.Mesh(g,'+banco+'[o.m])','const mesh=new T.Mesh(g,'+banco+'[o.m]||addMat(o.m));mesh.userData.medicion=[o.m,this.etapas.map(([e,p])=>[e,p[clave]||0])]')
+ const malla=lote.includes('new T.Mesh(g,mat)')?'mat':banco+'[o.m]'
+ lote=sustituir(lote,'const mesh=new T.Mesh(g,'+malla+')','const mesh=new T.Mesh(g,'+malla+'||addMat(o.m));mesh.userData.medicion=[o.m,this.etapas.map(([e,p])=>[e,p[clave]||0])]')
  lote=sustituir(lote,'  this.chunks={}\n  return this.g','  this.chunks={};this.etapas=[]\n  return this.g')
  const render=`
  import * as T from './three.module.min.js'
