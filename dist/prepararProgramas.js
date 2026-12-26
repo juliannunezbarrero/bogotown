@@ -446,8 +446,10 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
   const rt=renderer.getRenderTarget(),o=objeto,g=geometria,m=material
   // Camino rápido: la misma malla con el mismo programa, destino, geometría
   // y material que en sus últimos dibujos (hasta cuatro pasadas).
-  const v=o.__pipelines
-  if(v)for(let i=0;i<v.length;i+=4)if(v[i]===p&&v[i+1]===rt&&v[i+2]===g&&v[i+3]===m)return true
+  // Las copias de la sombra lejana cambian de geometría en cada tanda.
+  // El id único de Three evita que retengan los arreglos de cuadras retiradas.
+  const v=o.__pipelines,id=g?.id??g
+  if(v)for(let i=0;i<v.length;i+=4)if(v[i]===p&&v[i+1]===rt&&v[i+2]===id&&v[i+3]===m)return true
   // El dibujo de prueba pasa, pero la combinación sólo queda lista cuando
   // su valla confirma que el proceso de la GPU ya creó el pipeline.
   if(calentando&&!anotarCalentando)return true
@@ -456,7 +458,7 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
    listos.add(k)
    const w=v||(o.__pipelines=[])
    if(w.length>=16)w.splice(0,4)
-   w.push(p,rt,g,m)
+   w.push(p,rt,id,m)
    return true
   }
   let e=cola.get(k)
