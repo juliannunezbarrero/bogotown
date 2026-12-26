@@ -270,8 +270,10 @@ function letreros({id},g,avisar,cerca){
  estado.usuariosFoto++
  if(cerca)estado.cercanosFoto++
  if(estado.usuariosFoto===1||cerca&&estado.cercanosFoto===1)estado.actualizarFoto()
- g.userData.liberarLetrerosFoto=()=>{
-  delete g.userData.liberarLetrerosFoto
+ // El material sobrevive al cambio de nivel. Si capturamos g aquí, el cierre
+ // de pintar también conserva la primera cuadra con todas sus mallas.
+ g.userData.liberarLetrerosFoto=function(){
+  delete this.liberarLetrerosFoto
   if(cerca)estado.cercanosFoto--
   if(--estado.usuariosFoto){
    if(cerca&&!estado.cercanosFoto)estado.actualizarFoto()
