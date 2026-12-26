@@ -1,5 +1,5 @@
 import {R,ritmo,FIJAS,calidadGuardada} from './nivelGrafico.js'
-import {uso} from './uso.js'
+import {uso,claseVehiculo} from './uso.js'
 import {sereno} from './luzDelDia.js'
 import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
@@ -90,8 +90,9 @@ const bancoInicial=vista?fetch('vistas.json').then(r=>r.json()).catch(()=>({})):
 // Compartir la petición del personaje con el primer peatón de su tipo.
 const modeloInicial=!vista&&!paseo&&!probar?modeloPersona(realistas.length?personaDe(ropero.puesta):0).catch(()=>null):null
 const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
+uso.etapa('abriendo la ciudad')
 const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
-$('#status').textContent=tr('Preparando la cuadra…')
+$('#status').textContent=tr('Preparando la cuadra…');uso.etapa('armando la cuadra')
 await new Promise(r=>requestAnimationFrame(r))
 data[0]=data[0].filter(([id])=>ids.includes(id))
 const anteriores=new Set(scene.children)
@@ -537,7 +538,7 @@ const malos=enemigos({T,scene,p,altura,salud:jugadorSalud,despejado,objetivoY,
  alGolpear:(e,muerto,primera)=>{if(e.policia)ley.crimen(muerto?'bajaPolicia':primera?'policia':'herida')}})
 const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigos:malos,ruidos,
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
-const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente})
+const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
@@ -629,7 +630,7 @@ const prediosChico=[null,data[0]]
 const navegacion=mapa(p,estado=>{
  paused=estado;stop()
  sincronizarAudio()
-},viajar,paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
+},(x,z,...mas)=>{uso.viaje(x,z);return viajar(x,z,...mas)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
 const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
@@ -1275,7 +1276,7 @@ function tick(now){
    }
    if($('#hud').style.display!=='none')mini()
    traerAvioneta(p.x,p.z)
-   if(red.activo)uso.enLinea()
+   uso.sala(red.activo);uso.vehiculo(piso.enBus?'TransMilenio de pasajero':claseVehiculo(p.seat))
    uiTime=now
   }
   if(cargaInicial.hidden&&!document.hidden)uso.cuadro(now,p.x,p.z)
@@ -1335,7 +1336,7 @@ function exigirGraficos(){if(renderer.getContext().isContextLost())throw Error('
 async function prepararInicio(){
  exigirGraficos()
  const estado=$('#status'),barra=$('#track')
- estado.textContent=tr('Preparando el personaje y el tráfico…')
+ estado.textContent=tr('Preparando el personaje y el tráfico…');uso.etapa('calles y tráfico')
  let personaje=!jugador.preparado
  jugador.preparado?.then(()=>{personaje=true})
  if(hypot(p.x,p.z+115)<760)precompilar?.mapas(conjunto)
@@ -1419,7 +1420,7 @@ async function prepararInicio(){
   const seguir=plazo=>{if(!calentar(Math.max(0,plazo.timeRemaining()-2)))requestIdleCallback(seguir)}
   requestIdleCallback(seguir)
  }
- estado.textContent=tr('Preparando la vista…')
+ estado.textContent=tr('Preparando la vista…');uso.etapa('últimos detalles')
  barra.style.setProperty('--avance',.98)
 }
 function comprobarInicio(){
