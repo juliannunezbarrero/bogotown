@@ -54,7 +54,7 @@ export function salud({hud,say,p,alMorir}){
  function dañar(n,causa,choque=false){
   if(muerto||!(n>0))return
   if(!choque&&arsenal.chaleco>0)n-=arsenal.gastarChaleco(n*.6)
-  vida=Math.max(0,vida-n);ultimo=reloj
+  vida=Math.max(0,vida-n);ultimo=reloj;p.dolor=1
   rojo.style.transition='none';rojo.style.opacity=Math.min(1,.35+n/60)
   requestAnimationFrame(()=>{rojo.style.transition='';rojo.style.opacity=0})
   pintar()

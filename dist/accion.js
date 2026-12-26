@@ -26,7 +26,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   '#mirilla i,#mirilla b{position:absolute;left:50%;top:50%;background:#000c;transform:translate(-50%,-50%)}#mirilla i{width:74vmin;height:1.5px}#mirilla b{width:1.5px;height:74vmin}'
  document.head.appendChild(estiloMira)
  let listo=false,cam3=tercera,arma=0,combo=0,fase=-1,mirando=false,mantener=false,disparo=false
- let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false
+ let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false,pausaGolpe=0,postura=null
  // Gatillos del mando, aparte del ratón para que soltar uno no anule al otro.
  let gatillo=false,apretado=false,apunta=false
  const llevado=[0,0,0,0],direccion=new T.Vector3(),pos=new T.Vector3()
@@ -172,7 +172,12 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
    else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=gatillo=false;sonido(-1)}
    recien=false
   }
-  if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
+  if(pausaGolpe>0)pausaGolpe-=dt
+  else if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
+  if(p.dolor>0){
+   if(p.dolor===1)temblor=Math.max(temblor,.022)
+   p.dolor=Math.max(0,p.dolor-dt*3)
+  }
   const apuntar=arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
   let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a
   if(vel<.16&&fase<0&&!apuntar&&Math.abs(atan2(sin(p.a-rumbo),cos(p.a-rumbo)))<.56)objetivo=rumbo
@@ -181,7 +186,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(Math.abs(anteriorA-p.a)>2.95)rumbo=objetivo
   anteriorA=p.a
   const suelo=altura(p.x,p.z)+piso.offset+piso.apoyo()+fis.apoyo
-  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar})
+  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,dolor:p.dolor||0,coche:null,montar:null,escalon:0},postura?.())
  }
  // retrato(camera): otra cámara mira al jugador, que se dibuja aunque se juegue en primera persona.
  let retrato=null
@@ -213,7 +218,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const tx=pos.x,ty=pos.y,tz=pos.z
   let delito=false
   if(!pared&&objetivo){
-   delito=objetivo.golpe(sel.daño)==='delito'
+   delito=objetivo.golpe(sel.daño,arma?0:combo?1:-1)==='delito'
    acierto=.18
   }
   if(arma){
@@ -230,6 +235,8 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   }else fx.impacto(pared||objetivo?tx:x+.36*u,pared||objetivo?ty:y,pared||objetivo?tz:z+.36*w,0)
   if(!objetivo||pared)piso.reaccion(p.x,p.z,tx,ty,tz,arma,u,w)
   sonido(arma,arma?sel.id:null);temblor=sel.retroceso
+  // Al conectar un puñetazo el brazo se frena un instante y la cámara lo acusa.
+  if(!arma&&objetivo&&!pared){pausaGolpe=.075;temblor=.028}
  }
  function animar(dt){
   if(!cam3&&!retrato||!listo||p.seat||estatica)estado.visible=false
@@ -254,5 +261,5 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   reticula()
  }
  UI()
- return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get estado(){return estado}}
+ return {get figura(){return avatar?.raiz},marcha:fis,preparado,abordar(f){postura=f},vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get estado(){return estado}}
 }

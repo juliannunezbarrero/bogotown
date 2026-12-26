@@ -107,7 +107,7 @@ export function vehiculoAccion(piso){
  if(!bus)return closest(piso?.offset||0,piso?.buses)
  return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&!bus.tomado?bus:null
 }
-export function enter(piso,alTomar){
+export function enter(piso,alTomar,elegido){
  let p=actor,c=p.seat
  if(c?.avion){
   if(!c.puedeBajar())return 'Detén la avioneta en tierra para bajar'
@@ -116,7 +116,9 @@ export function enter(piso,alTomar){
  }
  if(c){
   if(abs(p.v)>1.05)return 'Frena para poder bajar'
-  const puertas=c.tm?[6.69,4.35,1.76,8.5]:c.bus?[c.bus.puerta,0,-2,2]:c.ride?[0,-.5,.5,-1,1]:[0,-1,1,-2,2]
+  // En el camión y la ambulancia la cabina va sobre el eje delantero.
+  const cabina=c.real==='nhr'||c.real==='ambulancia'?-c.dimensiones.z:0
+  const puertas=c.tm?[6.69,4.35,1.76,8.5]:c.bus?[c.bus.puerta,0,-2,2]:c.ride?[0,-.5,.5,-1,1]:[cabina,0,-1,1,-2,2]
   for(const side of c.bus?[1,-1]:[-1,1])for(const d of puertas){
    let x=c.x+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*cos(c.a)+d*sin(c.a),z=c.z+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*sin(c.a)-d*cos(c.a)
    if(blocked(x,z,.31,null,true,c.nivel||0)||piso&&!piso.permiteAuto(x,z,c.a,c))continue
@@ -131,7 +133,7 @@ export function enter(piso,alTomar){
   return 'Acércate a un espacio libre'
  }
  if(piso?.enBus&&!piso.enCabina)return 'Baja en la próxima estación, o ve hasta la cabina para manejar'
- c=vehiculoAccion(piso)
+ c=elegido||vehiculoAccion(piso)
  if(!c)return 'Acércate a un vehículo'
  if(c.avion){c.subir();return ''}
  if(c.ride){
@@ -259,8 +261,15 @@ export function step(dt,f,s,brake,run,piso,marcha){
   }
  }else{
   // A pie: caminata a 1,7 m/s y, con Shift (o la palanca a fondo), carrera a 5,25 m/s.
-  let speed=(run?5.25:1.7)*dt/max(1,hypot(f,s))
-  let x=p.x+speed*(sin(p.a)*f+cos(p.a)*s),z=p.z+speed*(-cos(p.a)*f+sin(p.a)*s)
+  // El cuerpo tarda en coger velocidad y en frenar. Tras un salto de sitio arranca quieto.
+  if(!p.paso||hypot(p.x-p.paso.px,p.z-p.paso.pz)>.5)p.paso={x:0,z:0,px:p.x,pz:p.z}
+  const paso=p.paso,speed=(run?5.25:1.7)/max(1,hypot(f,s))
+  const vx=speed*(sin(p.a)*f+cos(p.a)*s),vz=speed*(-cos(p.a)*f+sin(p.a)*s)
+  // Al saltar y en el aire responde al instante: el alcance para trepar depende de la velocidad.
+  const respuesta=marcha?.pendiente||marcha?.enVuelo?1:1-Math.exp(-dt*(hypot(vx,vz)>hypot(paso.x,paso.z)?9:14))
+  paso.x+=(vx-paso.x)*respuesta;paso.z+=(vz-paso.z)*respuesta
+  if(!f&&!s&&hypot(paso.x,paso.z)<.08)paso.x=paso.z=0
+  let x=p.x+paso.x*dt,z=p.z+paso.z*dt
   const cruce=marcha?.iniciar(dt,x-p.x,z-p.z)
   if(cruce){x=p.x+cruce.u*cruce.paso;z=p.z+cruce.w*cruce.paso}
   const libre=marcha?.libre||piso?.libre||blocked
@@ -269,7 +278,9 @@ export function step(dt,f,s,brake,run,piso,marcha){
   const hz=sx===x&&z===p.z?hx:libre(sx,z,.29)
   if(hx===2||hz===2)hit=2
   let walk=hypot(hx?0:x-p.x,hz?0:z-p.z)
-  if(!hx)p.x=x;if(!hz)p.z=z
+  if(!hx)p.x=x;else paso.x=0
+  if(!hz)p.z=z;else paso.z=0
+  paso.px=p.x;paso.pz=p.z
   p.velocidad=dt?walk/dt:0
   p.bob+=walk*4
   piso?.actualizarPiso()

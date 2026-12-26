@@ -1,5 +1,7 @@
 // El rig local de calle/*.bin mira hacia +Z. Su brazo derecho queda en -X.
 // El único cambio de referencia se hace en la raíz.
+import {crearMontada} from './montar.js'
+import {crearSentada} from './sentarse.js'
 import {modeloPersona,escenaEditable,realistas} from './modelosPersonas.js'
 import {mergeGeometries} from './BufferGeometryUtils.js'
 import {crearCarrera,apoyoSuela} from './carrera.js'
@@ -682,17 +684,19 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
   return {k,i,muslo,tibia,pie,A:hypot(a.y,a.z),B:hypot(b.y,b.z),alfa:atan2(a.z,-a.y),beta:atan2(b.z,-b.y),
    h:hueso('UpperArm_'+s),c:hueso('LowerArm_'+s),mano,eje:new T.Vector3(-d.y,d.x,0).normalize()}
  })
+ const montada=crearMontada(T),sentada=crearSentada(T)
  const equipo=sinEquipo?null:brazosEquipo(T,lados,m,armasReales),carrera=crearCarrera(T,cadera,lados,m)
  const v=new T.Vector3(),inv=new T.Quaternion(),objetivo=new T.Quaternion(),euler=new T.Euler()
- const reposo=[cadera,espalda,torso,cabeza].map(b=>({b,q:b.quaternion.clone()}))
+ // Las tibias también: montarse las gira en los tres ejes y la marcha sólo repone uno.
+ const reposo=[cadera,espalda,torso,cabeza,...lados.map(l=>l.tibia)].map(b=>({b,q:b.quaternion.clone()}))
  const origen=cadera.position.clone(),alturaCadera=origen.y,tobillo=carrera.suela
  // Al caminar el pie rueda sobre la suela medida o, en casual-man, sobre los
  // pivotes calibrados.
  const contactoPaso=apoyoSuela(m.perfil??[[m.pasoTalon,-tobillo],[m.pasoPunta,-tobillo]])
  const pose={pecho:new T.Vector3()}
- let tiempo=0,mira=0,aire=0,trepa=0,descenso=0,aterrizaje=0,alturaPrevia=-1
+ let tiempo=0,mira=0,aire=0,trepa=0,descenso=0,aterrizaje=0,alturaPrevia=-1,impulso=0,ladeo=0,velocidadPrevia=null,rumboPrevio=null
  raiz.add(g)
- return (dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0})=>{
+ return (dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,dolor=0,coche=null,montar=null})=>{
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
   if(descenso<-.5&&salto<=0)aterrizaje=min(1,-descenso*.2)
@@ -716,6 +720,13 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    rodilla=alta?paso((o.fase-.22)/.61):0
    pose.agarre=peso*paso((o.distancia+.15)/.36)*paso((o.t-.035)/.09)
   }
+  if(dt>0){
+   const cambio=velocidadPrevia==null?0:(velocidad-velocidadPrevia)/dt
+   const giroRumbo=rumboPrevio==null?0:atan2(sin(a-rumboPrevio),cos(a-rumboPrevio))/dt
+   impulso+=(max(-.1,min(.13,cambio*.011))-impulso)*(1-exp(-dt*8))
+   ladeo+=(max(-.11,min(.11,giroRumbo*velocidad*.0065))-ladeo)*(1-exp(-dt*9))
+   velocidadPrevia=velocidad;rumboPrevio=a
+  }
   const zancada=carrera.avanzar(dt,velocidad)
   const {andar,correr,ciclo,fase,ritmo,intensidad}=zancada,ang=fase*2*PI
   const pesoCarrera=correr*(1-aire)*(1-peso)
@@ -728,12 +739,13 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
   origen.copy(cadera.position)
   cadera.position.x+=zancada.x*pesoCarrera;cadera.position.z+=zancada.z*pesoCarrera
   cadera.rotateX(zancada.pitch*pesoCarrera);cadera.rotateY(zancada.yaw*pesoCarrera);cadera.rotateZ(zancada.roll*pesoCarrera)
-  const golpe=arma?pulso(ataque,0,.25,.28,.78):pulso(ataque,.11,.39,.44,.88)
+  const golpe=arma?pulso(ataque,0,.25,.28,.78):pulso(ataque,.13,.34,.45,.9)
+  const carga=arma?0:pulso(ataque,0,.1,.13,.3),estocada=arma?0:.075*golpe-.03*carga,lado0=combo?-1:1
   const guardia=pulso(ataque,0,.18,.6,1)
   const apuntado=arma?max(mira,guardia,golpe):0
-  const giro=arma?.24*apuntado:(combo?-1:1)*(.62*golpe-.14*guardia)
+  const giro=arma?.24*apuntado:lado0*(.62*golpe-.14*guardia-.22*carga)
   // Tronco total (pelvis + espalda) de ~5° trotando a ~8° a 5.25 m/s.
-  const inclinar=mezcla(.04*andar+mezcla(.075,.12,intensidad)*pesoCarrera+.13*aire+.36*trepa+.16*aterrizaje+.11*golpe,
+  const inclinar=mezcla(.04*andar+mezcla(.075,.12,intensidad)*pesoCarrera+.13*aire+.36*trepa+.16*aterrizaje+.14*golpe+impulso*(1-aire),
    alta?.72+.13*rodilla:.77,peso)
   if(peso){
    cadera.rotateX(peso*(alta?.21+.27*rodilla:.39))
@@ -741,6 +753,11 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    cadera.rotateY(peso*(alta?-.16*rodilla:.57*lado))
   }
   const contragiro=-1.83*zancada.yaw*pesoCarrera
+  const giroCadera=arma?0:.3*giro*(1-andar)
+  cadera.rotateY(giroCadera);espalda.rotateY(-giroCadera)
+  espalda.rotateZ(ladeo*(1-aire)*(1-peso))
+  const sacudida=sin(PI*min(1,dolor*1.15))
+  espalda.rotateX(-.2*sacudida);torso.rotateY(.22*sacudida);cabeza.rotateX(-.36*sacudida)
   espalda.rotateX(inclinar*.58);torso.rotateX(inclinar*.42)
   espalda.rotateY(giro*.48+contragiro*.45);torso.rotateY(giro*.52+contragiro*.55)
   torso.rotateZ(.043*(andar-pesoCarrera)*sin(ang+.4)-1.42*zancada.roll*pesoCarrera+.07*giro)
@@ -751,7 +768,7 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
   // Parado, la pierna está casi recta: los 4 mm que baja el clip Idle
   // doblaban la rodilla 13°. Se conserva un tercio del vaivén.
   const quieto=alturaCadera+.3*(origen.y-alturaCadera)
-  let y=mezcla(mezcla(quieto,origen.y-.015,andar),zancada.y,pesoCarrera)-.087*aterrizaje
+  let y=mezcla(mezcla(quieto,origen.y-.015,andar),zancada.y,pesoCarrera)-.087*aterrizaje-(arma?0:.028*guardia*(1-andar))
   y=mezcla(y,alturaCadera-.011,aire)
   inv.copy(cadera.quaternion).invert()
   huella(0,0,salto,0,.48+.1*salto,.4+.12*salto,.34/(1+2*salto))
@@ -770,6 +787,7 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    v.copy(l.muslo.position).applyQuaternion(cadera.quaternion)
    l.z=z+pivote*(1-cos(r))-bajo*sin(r)-v.z
    l.y=altura-v.y;l.r=r
+   if(!arma)l.z+=(l.i?-.1:.12)*guardia*(1-andar)-estocada*(1-andar)
    const limite=l.y+Math.sqrt(max(0,(l.A+l.B-.001)**2-l.z*l.z))
    y=min(y,mezcla(mezcla(limite,carrera.alcance(l),pesoCarrera),alturaCadera+.154,aire))
    huella(l.i+1,mezcla(l.k*m.huellaX,pieCarrera.x,pesoCarrera),salto,mezcla(z,pieCarrera.z,pesoCarrera)+m.huellaZ,
@@ -790,6 +808,7 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    cadera.position.x-=peso*(alta?.025:.155*lado)
   }
   cadera.position.y=y
+  cadera.position.z+=estocada*(1-andar)
   for(const l of lados){
    const {i,k,A,B}=l,d=y-l.y,L=hypot(d,l.z),a=atan2(l.z,d)
    const u=l.alfa-a-acos(max(-1,min(1,(A*A+L*L-B*B)/(2*A*L))))
@@ -828,8 +847,9 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    let flex=mezcla(.31+.12*andar-.12*swing+.062*cos(tiempo*1.61+k),mezcla(1.47,1.53,intensidad)-.3*bombeo+.1*sin(ang-.24+i*PI),correr)
    brazo=mezcla(brazo,.03+k*.76,aire);flex=mezcla(flex,1.25,aire)
    brazo=mezcla(brazo,-1.03,trepa);flex=mezcla(flex,.53,trepa)
-   brazo=mezcla(brazo,.19-.3*golpe,cubrir)
-   flex=mezcla(flex,1.94,cubrir)
+   const recoger=arma?0:(combo?i:1-i)*carga
+   brazo=mezcla(brazo,.19-.3*golpe,cubrir)+.42*recoger
+   flex=mezcla(flex,1.94,cubrir)+.3*recoger
    h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr),k*(-.61+.062*correr+.31*aire+.13*cubrir),'XZY')
    euler.set(-PI/2+.088-(arma?pitch:0)+.12*retroceso,0,-k*(arma?.72:.883),'XZY')
    objetivo.setFromEuler(euler).premultiply(inv)
@@ -844,6 +864,8 @@ function animaciones(T,{scene,clips,clone,medidas:m},raiz,armasReales,sinEquipo)
    for(const l of lados)if(alta||l.k===lado)cerrar[l.i]*=1-pose.agarre
   }
   equipo?.(arma,apuntado,pitch,ataque,ritmo,correr,aire,ang,inv,modelo,pose)
+  if(coche)sentada({raiz,cadera,espalda,cabeza,lados},coche)
+  if(montar)montada({raiz,cadera,espalda,cabeza,lados},montar)
   return fase
  }
 }
@@ -873,7 +895,7 @@ export function protagonista(T,scene,{persona,armasReales,sinEquipo=false}={}){
   ultimo=estado
   raiz.visible=!!animar&&estado.visible!==false
   if(!raiz.visible)return
-  raiz.position.set(estado.x,estado.y,estado.z)
+  raiz.position.set(estado.x,estado.y+(estado.escalon||0),estado.z)
   raiz.rotation.y=PI-estado.a
   return animar(min(.1,dt),estado)
  }

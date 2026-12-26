@@ -488,6 +488,9 @@ function build(spec,paint,buildId){
   pedalear(0)
  }
  root.userData.cadera=hip
+ // Dónde quedan cadera, manos y pies de quien la monta.
+ root.userData.puestos={cadera:[hip,sz],mano:[hx,handleY+.035,handleZ+.04],
+  pie:moto?[px+.03,crank[1]+.115,crank[2]+.03]:[px,crank[1]+.091,crank[2]+.09]}
  root.userData.articular=(r,peso,apoyo,alzar)=>articular(tramos,r,peso,apoyo,alzar)
  Object.assign(root.userData,{ride:true,build:buildId,wheels,rider,pedalear,real:real?spec.malla:null})
  // Su sombra se dibuja en cada cuadro con los demás actores (sombras.js). El

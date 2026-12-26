@@ -3,7 +3,7 @@
 const {abs,atan,cos,exp,hypot,max,min,sin,tan}=Math
 const limitar=(x,a,b)=>min(b,max(a,x))
 const acercar=(actual,meta,rapidez,dt)=>actual+(meta-actual)*(1-exp(-rapidez*dt))
-const radio=.22,paso=.28,distanciaMinima=1.22,distanciaTecho=.8
+const radio=.22,paso=.28,distanciaMinima=1.22,distanciaTecho=.8,miradaMinima=-.4
 
 export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
  const posicion=new T.Vector3()
@@ -28,6 +28,8 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
  }
 
  function colocar(dt,p,estado){
+  // La cámara no baja más la vista de lo que puede subir: el personaje se saldría del cuadro.
+  if(p.pitch<miradaMinima)p.pitch=miradaMinima
   const {x,z,a,pitch}=p
   const fx=sin(a),fz=-cos(a),rx=-fz,rz=fx
   const lente=tan(camera.fov*Math.PI/360)/camera.zoom
@@ -36,13 +38,13 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
   // Acercar la vista y despejar la retícula sólo al levantar el arma.
   const objetivo=estado.apuntar?1:0
   mira=iniciado?acercar(mira,objetivo,11,dt):objetivo
-  const inclinacion=limitar(pitch-.255+.085*mira,-1.38,1.43)
+  const inclinacion=limitar(pitch-.255+.085*mira,-.66,1.43)
   const pendiente=tan(atan((.68+.14*mira)*lente)-limitar(inclinacion,-.65,1.2))
   // Bajo techo la cámara no sube más que el cielo raso: se acerca por el
   // mismo eje, así el encuadre no cambia al entrar a un bus.
   const tope=min(3.75,techo()),cubierto=tope<3.7,minima=cubierto?distanciaTecho:distanciaMinima
   let deseada=(2.10-.59*objetivo+avance*.12)/lente
-  if(cubierto&&pendiente>0)deseada=min(deseada,max(1.25,tope/pendiente))
+  if(pendiente>0)deseada=min(deseada,max(1.25,tope/pendiente))
   const perfil=objetivo*limitar(.34*lente*camera.aspect,.32/deseada,.40)
   const saltoSuave=max(0,estado.salto+limitar(estado.vertical*.04,-.12,.12))
   if(!iniciado){

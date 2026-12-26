@@ -210,17 +210,21 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   }
   if(!mejor)return null
   let usado=false
-  return {t:mejor.t,golpe(daño){
+  return {t:mejor.t,golpe(daño,puno=0){
    if(usado||!vivo(mejor.e))return
    usado=true
-   return golpear(mejor.e,daño)
+   return golpear(mejor.e,daño,puno)
   }}
  }
- function golpear(e,daño){
+ function golpear(e,daño,puno=0){
   if(!vivo(e)||!(daño>0))return
   const primera=e.vida===e.vidaMax
   e.vida=Math.max(0,e.vida-daño)
-  e.herido=.28;e.revisar=0
+  e.herido=.45;e.puno=puno;e.revisar=0
+  if(puno){
+   const d=Math.hypot(e.x-p.x,e.z-p.z)||1,x=e.x+(e.x-p.x)/d*.28,z=e.z+(e.z-p.z)/d*.28
+   if(libreParaCaer(x,z)){e.x=x;e.z=z}
+  }
   e.rastroX=p.x;e.rastroZ=p.z
   alGolpear?.(e,e.vida===0,primera)
   e.espera=Math.min(e.espera,.35)
@@ -389,7 +393,11 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    else{
     if(e.av.raiz)e.av.raiz.rotation.x=0
     torcer(e.av,e.tor);levantarPie(e)
-    if(e.herido)huesos(e.av)?.torso.rotateX(-.19*sin(PI*e.herido/.28))
+    if(e.herido){
+     const s=sin(PI*e.herido/.45),torso=huesos(e.av)?.torso,cabeza=e.av.raiz?.getObjectByName?.('Head')
+     torso?.rotateX(-.34*s);torso?.rotateY(-e.puno*.4*s)
+     cabeza?.rotateX(-.55*s);cabeza?.rotateY(-e.puno*.65*s)
+    }
    }
   }
   for(let i=trazos.length-1;i>=0;i--){

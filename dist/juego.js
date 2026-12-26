@@ -52,6 +52,9 @@ import {crearMovilidad} from './movilidad.js'
 import {senales} from './semaforos.js'
 import {createRides,updateRides,pilotos,pose as posePiloto} from './rides.js'
 import {actor as p,vehiculoAccion,ocupado,step,reset,blocked,enter} from './control.js'
+import {crearAbordaje} from './abordaje.js'
+import {crearPuerta} from './puertaAuto.js'
+import {crearCamaraAuto} from './camaraAuto.js'
 import {misiones} from './misiones.js'
 import {trabajos} from './trabajos.js'
 import {COMIDAS,taller} from './economia.js'
@@ -466,15 +469,15 @@ function contacto(x,y,z,tx,ty,tz,r=0){
   if(q.pose!=='guardia'||!q.g?.visible||q.agente)continue
   const P=q.g.position
   const t=entradaCilindro(x-P.x,y-P.y,z-P.z,tx-x,ty-y,tz-z,.4+r,1.78*q.g.scale.y)
-  if(t<=1&&(!elegido||t<elegido.t))elegido={t,golpe:d=>malos.golpear(ley.incorporar(q),d)}
+  if(t<=1&&(!elegido||t<elegido.t))elegido={t,golpe:(d,puno)=>malos.golpear(ley.incorporar(q),d,puno)}
  }
  // La gente de la terminal responde igual que los peatones.
  const viajero=piso.terminal.tocar(x,y,z,tx,ty,tz,r)
  if(viajero&&(!elegido||viajero.t<elegido.t))elegido=viajero
  if(elegido&&(elegido===persona||elegido===viajero)){
   const golpe=elegido.golpe
-  elegido.golpe=d=>{
-   const tipo=golpe(d)
+  elegido.golpe=(d,puno)=>{
+   const tipo=golpe(d,puno)
    if(tipo){ley.crimen(tipo);return 'delito'}
   }
  }
@@ -827,8 +830,10 @@ for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()
  if(p.seat?.avion||hogar.adentro||viajando)return
  try{sessionStorage.setItem('bogotown.regreso',[p.x,p.z,Math.atan2(Math.sin(p.a),Math.cos(p.a)),.09].map(n=>n.toFixed(3)).join())}catch{}
 })
+const camaraAuto=crearCamaraAuto((x,z,r)=>piso.bloqueaCamara(x,z,r))
+const abordaje=crearAbordaje({p,entrar:c=>subirOBajar(c),abrirPuerta:c=>crearPuerta(T,c)})
 function use(){
- if(paused||viajando||jugador.marcha.enVuelo||jugador.salto>.025)return
+ if(paused||viajando||abordaje.activo||jugador.marcha.enVuelo||jugador.salto>.025)return
  // Adentro de la casa E solo sirve para lo de la casa.
  if(hogar.usar()){uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
@@ -837,16 +842,33 @@ function use(){
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
  if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
+ if(cerca&&!piso.enBus&&abordaje.iniciar(cerca)){soltarVista();jugador.abordar(abordaje.postura);return}
+ subirOBajar(cerca)
+}
+// Al subir o bajar la vista viaja hasta la nueva cámara en vez de saltar.
+const desdeCamara=new T.Vector3(),giroDesde=new T.Quaternion()
+let cambioCamara=1
+function suavizarCambio(dt){
+ if(cambioCamara>=1)return
+ cambioCamara=Math.min(1,cambioCamara+dt/.8)
+ if(camera.position.distanceToSquared(desdeCamara)>900)return
+ const s=cambioCamara*cambioCamara*(3-2*cambioCamara)
+ camera.position.lerpVectors(desdeCamara,camera.position,s)
+ camera.quaternion.slerp(giroDesde,1-s)
+}
+function subirOBajar(cerca){
  const robo=ocupado(cerca)
- soltarVista();const anterior=p.seat,msg=enter(piso,bajarConductor)
+ soltarVista();const anterior=p.seat,msg=enter(piso,bajarConductor,cerca)
  if(msg){say(tr(msg));return}
  ruidos.puerta(anterior||p.seat,!anterior)
+ desdeCamara.copy(camera.position);giroDesde.copy(camera.quaternion);cambioCamara=0
  if(robo)ley.crimen('robo')
  if(anterior){
   piso.bajar(anterior)
   if(!anterior.avion&&!anterior.ride&&!anterior.tm&&!anterior.bus){ultimoAuto=anterior;hogar.estacionar(anterior)}
  }
  jugador.reiniciar();suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()
+ if(anterior&&!piso.enBus&&abordaje.bajar(anterior))jugador.abordar(abordaje.postura)
 }
 // Interior del bus que se maneja: se descarga la primera vez que se mira desde el puesto (cabinaBus.js).
 let cabina=null,pidiendoCabina=false
@@ -1116,8 +1138,9 @@ function cam(dt){
    const seguimiento=1-clamp(abs(p.aim)*1.45,0,1)
    a-=(p.arrastre||0)*seguimiento
    let d=(bus?14:furgon?10:p.seat.ride?5.18:6.74)+abs(p.v)*.066+(p.empuje||0)*.038
-   for(let r=2;r<d;r+=.41)if(piso.bloqueaCamara(p.x-r*sin(a),p.z+r*cos(a),.12)){d=r;break}
+   d=camaraAuto.distancia(dt,p.x,p.z,a,d)
    let y=clamp((bus?6.4:furgon?5.4:p.seat.ride?2.63:3.12)-p.pitch*6.1-(p.empuje||0)*.011,1.15,bus?9:furgon?8:5.82)
+   if(!bus&&!furgon)y=camaraAuto.alto(dt,p.x-d*sin(a),p.z+d*cos(a),y)
    camera.position.set(p.x-d*sin(a),y+piso.offset+piso.apoyoAuto,p.z+d*cos(a))
    const frente=furgon?5.5:2.5,ax=p.x+sin(a)*frente,az=p.z-cos(a)*frente
    const base=altura(camera.position.x,camera.position.z)
@@ -1165,6 +1188,8 @@ function tick(now){
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
+  const guia=abordaje.controlar(dt,!!(gas||s||fwd||right||joy.f||joy.side))
+  if(guia){f=guia.f;side=guia.s}
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
@@ -1173,7 +1198,7 @@ function tick(now){
   // La segunda llamada sólo procesa cambios de sectores durante este cuadro.
   lucesCruce(p)
   for(let i=0;i<it;i++){
-   if(step(dt/it,f,side,freno,keys.ShiftLeft||keys.ShiftRight||joy.correr||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
+   if(step(dt/it,f,side,freno,keys.ShiftLeft||keys.ShiftRight||joy.correr||guia?.correr||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
      if(diagnostico&&interiorMapa(p.x,p.z,9))diagnostico.espera()
      if(now-lastMsg>3300){
       say(interiorMapa(p.x,p.z,9)?tr('Cargando la siguiente cuadra…'):segun(tr('Límite del mapa · G para viajar'),tr('Límite del mapa · Cruceta ↑ para viajar')));lastMsg=now
@@ -1211,6 +1236,7 @@ function tick(now){
   plan.gastar(performance.now()-inicioCuadras)
   medirFase?.('Cuadras')
   camera.position.y+=altura(camera.position.x,camera.position.z)
+  suavizarCambio(dt)
   jugador.animar(dt)
   if(p.seat&&hood)camera.rotation.x+=p.seat.obj.rotation.x
   cabinaPropia(dt)

@@ -1103,6 +1103,24 @@ function huir(q,a,dt){
  q.espera=a.ritmo<.1||fin-f<.001||!!bloqueo(q.x+(q.u-q.x)*fase,q.z+(q.v-q.z)*fase,.28,null,true,q.nivel||0)
  if(!q.espera)q.f=siguiente
 }
+const latigazo=r=>r?.puno?paso(r.t/.06)*Math.exp(-Math.max(0,r.t-.06)*5.5):0
+// Un puñetazo echa atrás la cabeza y el pecho hacia el lado contrario al brazo que pega.
+function recibirPuno(q){
+ const l=latigazo(q.reaccion)
+ if(!l){
+  if(q.pechoBase){q.pecho.quaternion.copy(q.pechoBase);q.pechoBase=null}
+  return
+ }
+ const lado=q.reaccion.puno
+ q.pecho??=q.g.getObjectByName('Chest')
+ if(q.pecho){
+  q.pechoBase??=q.pecho.quaternion.clone()
+  q.pecho.quaternion.copy(q.pechoBase)
+  q.pecho.rotateX(-.42*l);q.pecho.rotateY(-lado*.5*l)
+ }
+ q.cabeza.rotateX(-.8*l);q.cabeza.rotateY(-lado*.75*l);q.cabeza.rotateZ(lado*.28*l)
+ for(const b of q.brazos){b.h.rotateX(.55*l);b.h.rotateZ(-b.k*.4*l)}
+}
 const sobresaltoDe=r=>r?paso(r.t/.095)*(1-paso((r.t-.13)/.58)):0
 // La cadera del sobresalto se mueve en animar antes del IK: las rodillas ceden
 // y los pies no se hunden ni resbalan.
@@ -1122,6 +1140,7 @@ function poseReaccion(q){
  const caida=r?.caida?paso((r.t-.12)/duracion)*(golpe?1-paso((r.t-7)/.93):1):0
  const sale=(q.conductor||q.guion)&&q.edad<.62?1-paso(q.edad/.62):0
  q.caida=caida
+ recibirPuno(q)
  if(!sobresalto&&!caida&&!sale)return
  q.cadera.position.y-=.33*sale
  mezclarGiro(q.cadera,.28,0,0,sale)
@@ -1132,7 +1151,7 @@ function poseReaccion(q){
  mezclarGiro(q.cabeza,.21,.17,0,caida)
  for(let i=0;i<2;i++){
   const b=q.brazos[i],l=q.piernas[i]
-  const peso=max(sobresalto,sale)
+  const peso=max(sobresalto*(r?.puno?.4:1),sale)
   mezclarGiro(b.h,sale?-1.12:-1.42+i*.38,b.k*.12,-b.k*.45,peso)
   ponerPose.setFromAxisAngle(b.eje,sale?-1.08:-1.39)
   b.c.quaternion.slerp(ponerPose,peso)
@@ -1354,13 +1373,13 @@ export function tocarPeaton(x,y,z,tx,ty,tz,radio=0){
  const g=peaton.g,L=hypot(u,w)
  const dx=L>1e-5?u/L:-sin(g.rotation.y),dz=L>1e-5?w/L:-cos(g.rotation.y)
  let usado=false
- return {t,golpe(danio){
+ return {t,golpe(danio,puno=0){
   if(usado||peaton.g!==g||!g.visible||peaton.reaccion?.caida||!(danio>0))return
   usado=true
   const primera=(peaton.salud??100)===100
   peaton.salud=max(0,(peaton.salud??100)-danio)
   const caida=peaton.salud===0
-  peaton.reaccion={t:0,caida,dx,dz,a:atan2(-dx,-dz),dist:caida?.7:.46,recorrido:0}
+  peaton.reaccion={t:0,caida,dx,dz,a:atan2(-dx,-dz),dist:caida?(puno?1.05:.7):puno?.68:.46,recorrido:0,puno}
   if(caida)peaton.alarma=null
   else alarmar(peaton,x,z)
   return caida?'bajaPeaton':primera?'peaton':'herida'

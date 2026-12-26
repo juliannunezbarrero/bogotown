@@ -300,7 +300,7 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
   llevar(h){if(previo!=null){y+=h;previo+=h;base+=h}},
   get salto(){return max(0,y-base)},get vertical(){return v},
   get apoyo(){return apoyo},get aire(){return max(0,y-base-apoyo)},
-  get gesto(){return gesto},get trepando(){return trepa>0},get enVuelo(){return vuelo},
+  get gesto(){return gesto},get trepando(){return trepa>0},get pendiente(){return buffer>0},get enVuelo(){return vuelo},
   reiniciar(){y=v=buffer=base=apoyo=trepa=borde=0;previo=gesto=cruce=null;vuelo=puedeTrepar=conApoyo=false}
  }
 }
