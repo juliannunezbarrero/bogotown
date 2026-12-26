@@ -60,6 +60,8 @@ body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
 /* Aviso de la emisora: arriba al centro, justo encima de los demás avisos; en vertical, debajo de ellos. */
 #avisoRadio{left:50%;bottom:calc(82% + 8px);translate:-50% 0;display:flex;align-items:center;gap:12px;padding:6px 22px 6px 6px;min-height:52px;border-radius:40px;background:#091315d9;white-space:nowrap;width:max-content;max-width:min(calc(100vw - 24px),max(380px,44vmin));opacity:0;transition:opacity .3s}
 #avisoRadio.visible{opacity:1}
+/* En la avioneta, debajo de los instrumentos y de sus avisos. */
+body:has(#panelVuelo:not([hidden])) #avisoRadio{bottom:auto;top:calc(72px + min(520px,46vw)*.377)}
 #avisoRadio img{width:max(44px,4.4vmin);height:max(44px,4.4vmin);border-radius:50%}
 #avisoRadio span{min-width:0;line-height:1.2}
 #avisoRadio b,#avisoRadio strong,#avisoRadio small{display:block;overflow:hidden;text-overflow:ellipsis}

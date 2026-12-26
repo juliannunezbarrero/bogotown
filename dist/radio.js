@@ -36,8 +36,8 @@ export const EMISORAS=[
  ['LAUD 90.4','#c8373d','https://listas.udistrital.edu.co:8443/laud','laud',-11.6],
  ['Radiónica 99.1','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4]
 ]
-// Qué oye el dueño de cada carro. Las claves son los modelos de control.js y cuatro clases que mandan sobre el
-// modelo: deportivo, taxi, moto y bus. Quedan en índices de EMISORAS.
+// Qué oye el dueño de cada carro. Las claves son los modelos de control.js y cinco clases que mandan sobre el
+// modelo: avioneta, deportivo, taxi, moto y bus. Quedan en índices de EMISORAS.
 export const GUSTOS={}
 for(const [claves,logos] of [
  ['taxi ambulancia','olimpica candela caracolradio lakalle radiouno elsol'],
@@ -51,7 +51,8 @@ for(const [claves,logos] of [
  ['nhr n300 kangoo h1 trafic ducato sprinter','candela olimpica nacional lakalle radiouno'],
  ['moto','lamega radioacktiva'],
  ['deportivo','los40 lax'],
- ['bus','olimpica candela tropicana lakalle radiouno elsol']
+ ['bus','olimpica candela tropicana lakalle radiouno elsol'],
+ ['avioneta','caracolradio nacional lax']
 ]){
  const gusto=logos.split(' ').map(logo=>EMISORAS.findIndex(e=>e[3]===logo))
  for(const clave of claves.split(' '))GUSTOS[clave]=gusto
@@ -62,7 +63,8 @@ const N=EMISORAS.length,CASILLAS=N+1,PLAZO=1e4,SOSTENIDA=250,CLAVE='bogotown.rad
 // en el iPhone el navegador ignora audio.volume y suenan como vienen.
 const BASE=.35,OBJETIVO=-13
 export const volumenDe=i=>min(1,BASE*10**((OBJETIVO-EMISORAS[i][4])/20))
-export const tieneRadio=c=>!!c&&!c.avion&&c.tipo!=='bike'&&c.tipo!=='ebike'
+// Bicicletas no. Una avioneta estrellada, tampoco.
+export const tieneRadio=c=>!!c&&c.tipo!=='bike'&&c.tipo!=='ebike'&&!c.averiada
 // Casilla de la rueda en esa dirección, desde arriba y como el reloj. La última apaga.
 export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILLAS
 // Para elegir como en GTA V: la marcada no se mueve hasta que se apunte a más de HOLGURA casillas de su centro. Con
@@ -71,7 +73,7 @@ export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILL
 const HOLGURA=.8,RAPIDO=.03,FINO=.14,INCLINADA=.7,CAIDA=.8
 // Nueve de cada diez veces suena una de las del dueño; la otra, o si no tiene gustos anotados, cualquiera.
 export function sortear(c,azar){
- const gusto=GUSTOS[c.sport?'deportivo':c.taxi?'taxi':c.ride?'moto':c.bus?'bus':c.real]
+ const gusto=GUSTOS[c.avion?'avioneta':c.sport?'deportivo':c.taxi?'taxi':c.ride?'moto':c.bus?'bus':c.real]
  return gusto&&azar()<.9?gusto[floor(azar()*gusto.length)]:floor(azar()*N)
 }
 // Título y artista por separado, o null si no hay canción, si empezó hace más de 10 minutos o si sólo repite la
@@ -401,6 +403,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
    carro=c;cerrar();boton.hidden=!tieneRadio(c)
    if(tieneRadio(c)){cargarLogos();subirse()}
   }
+  else if(c?.averiada)cerrar()
   const suena=!sinGesto&&actual>=0&&tieneRadio(c)&&puede()
   if(espera&&!suena){clearTimeout(espera);espera=0}
   const quiere=suena&&!espera?actual:-1

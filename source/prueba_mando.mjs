@@ -185,15 +185,15 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
 // --- Cruceta izquierda: la rueda de la radio -------------------------------------------------
 {
  const m=pagina(),{s,p,registro:r,ejes,poner,soltar}=m
- const radio={abierta:false,abre:0,cierra:0,confirma:0,salta:0,donde:null,hay:()=>!!p.seat&&!p.seat.avion&&p.seat.tipo!=='bike',
+ const radio={abierta:false,abre:0,cierra:0,confirma:0,salta:0,donde:null,hay:()=>!!p.seat&&p.seat.tipo!=='bike',
   siguiente(){this.salta++},
   abrir(){this.abre++;return this.abierta=true},palanca(x,y,dt){this.donde=[x,y];this.dt=dt},
   confirmar(){this.confirma++;this.abierta=false},cerrar(){this.cierra++;this.abierta=false}}
  m.a.radio=radio
  const veces=()=>r.interfaz||0
  m.conectar();m.leer()
- // A pie, en avioneta y sin radio, como siempre: al hundir.
- for(const seat of [null,{avion:true},{tipo:'bike'}]){
+ // A pie y sin radio, como siempre: al hundir.
+ for(const seat of [null,{tipo:'bike'}]){
   p.seat=seat;m.leer();const n=veces();poner(IZQ);m.leer();assert.equal(veces(),n+1);m.leer(1);soltar(IZQ);m.leer();assert.equal(veces(),n+1)
  }
  assert.equal(radio.abre,0);assert.equal(radio.salta,0)
@@ -216,6 +216,14 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  for(const fuera of [()=>{p.seat=null;m.leer()},()=>s.soltar(),()=>{m.puede=false;m.leer();m.puede=true},()=>{m.desconectar();m.leer();m.conectar()}]){
   abrir();const c=radio.confirma,i=veces();fuera();assert.ok(!radio.abierta);soltar(IZQ);m.leer();assert.equal(radio.confirma,c);assert.equal(veces(),i)
  }
+ // En la avioneta igual, y con la rueda abierta se sigue volando: la derecha elige, lo demás manda el avión.
+ p.seat={avion:true};m.leer();const [a0,sal]=[radio.abre,radio.salta]
+ poner(IZQ);m.leer(.1);soltar(IZQ);m.leer();assert.equal(radio.salta,sal+1)
+ poner(IZQ);m.leer(.1);m.leer(.2);assert.equal(radio.abre,a0+1)
+ delete r.mirar;Object.assign(ejes,[1,-1,1,0]);poner(RT);poner(RB);m.leer()
+ assert.deepEqual(radio.donde,[1,0]);assert.equal(r.mirar,undefined)
+ cerca(s.vuelo.gas,1);assert.ok(s.vuelo.cabeceo&&s.vuelo.alabeo);assert.equal(s.vuelo.timon,1)
+ Object.assign(ejes,[0,0,0,0]);soltar(RT);soltar(RB);soltar(IZQ);m.leer();assert.equal(veces(),n)
  // La cerró el dedo: soltar no confirma.
  abrir();radio.abierta=false;const c=radio.confirma;m.leer();soltar(IZQ);m.leer();assert.equal(radio.confirma,c)
  // La que se abrió sin el mando no la cierra el mando.

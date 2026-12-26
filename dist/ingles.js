@@ -84,7 +84,7 @@ export default {
  "Emisora siguiente":"Next station",
  "Apagar la radio":"Turn the radio off",
  "Prender la radio":"Turn the radio on",
- "Radio al volante (mantén: rueda)":"Car radio (hold: wheel)",
+ "Radio en carro o avioneta (mantén: rueda)":"Radio in car or plane (hold: wheel)",
  "Radio (mantén: rueda)":"Radio (hold: wheel)",
  "Ninguna emisora responde. Radio apagada":"No station is answering. Radio off",
  "{mala} no responde. Va {otra}":"{mala} is not answering. Trying {otra}",

@@ -128,8 +128,8 @@ for(const [i,[nombre,,,,lufs]] of EMISORAS.entries()){
 // Desde arriba y como el reloj: el centro de cada casilla cae en la suya.
 for(let i=0;i<=N;i++){const a=i*2*Math.PI/(N+1);assert.equal(casilla(Math.sin(a),-Math.cos(a)),i,'casilla '+i)}
 assert.equal(casilla(-.3,-1),OFF);assert.equal(casilla(.1,-1),0)
-for(const c of [{},{tipo:'moto',ride:true},{bus:{}},{tm:true}])assert.ok(tieneRadio(c))
-for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:true}])assert.ok(!tieneRadio(c))
+for(const c of [{},{tipo:'moto',ride:true},{bus:{}},{tm:true},{avion:true}])assert.ok(tieneRadio(c))
+for(const c of [null,{avion:true,averiada:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:true}])assert.ok(!tieneRadio(c))
 
 // --- La primera vez -------------------------------------------------------------------------
 {
@@ -172,7 +172,7 @@ for(const [antes,ahora] of [['LOS40',3],['Radio Nacional',16],['Radiónica',19]]
  m.subir();assert.equal(m.suena,3)
  m.estado.puede=false;m.radio.sincronizar();assert.equal(m.audio.src,'','pausa')
  m.estado.puede=true;m.radio.sincronizar();assert.equal(m.suena,3,'retoma en vivo')
- for(const c of [{avion:true},{tipo:'bike'},{tipo:'ebike'}]){m.subir(c);assert.equal(m.audio.src,'');assert.ok(m.radio.boton.hidden)}
+ for(const c of [{avion:true,averiada:true},{tipo:'bike'},{tipo:'ebike'}]){m.subir(c);assert.equal(m.audio.src,'');assert.ok(m.radio.boton.hidden)}
 }
 
 // --- Q: toque o sostenida -------------------------------------------------------------------
@@ -479,7 +479,7 @@ const soltar=(boton,debajo)=>{
  const control=readFileSync(new URL('../dist/control.js',import.meta.url),'utf8')
  const modelos=[...control.match(/const POR_MODELO=\{([^}]*)\}/)[1].matchAll(/(\w+):\[/g)].map(m=>m[1])
  assert.ok(modelos.length>30)
- for(const k of [...modelos,'taxi','moto','bus','deportivo'])assert.ok(GUSTOS[k],'sin grupo: '+k)
+ for(const k of [...modelos,'taxi','moto','bus','deportivo','avioneta'])assert.ok(GUSTOS[k],'sin grupo: '+k)
  for(const [clave,gusto] of Object.entries(GUSTOS)){
   assert.ok(gusto.length>=2&&gusto.length<=6,'entre 2 y 6: '+clave)
   for(const i of gusto)assert.ok(EMISORAS[i],'emisora mal escrita en '+clave)
@@ -544,6 +544,18 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
  const {m}=escena(),sirena=m.ac.createBufferSource();sirena.start()
  m.subir(c);assert.equal(m.suena,GUSTOS.taxi[0]);assert.equal(m.estaticas,2,'la estática suena con la sirena')
  m.audio.onplaying();toque(m);assert.equal(m.estaticas,2);m.bajar();assert.equal(sirena.parada,false);assert.equal(m.estaticas,1,'queda la sirena')
+}
+{
+ // La avioneta: oye lo suyo, se anota una sola vez sin placa y estrellada calla y cierra la rueda.
+ assert.deepEqual(GUSTOS.avioneta.map(i=>EMISORAS[i][3]),['caracolradio','nacional','lax'])
+ elegida('LOS40')
+ const e=escena(),{m}=e,c={avion:true,ride:false,tipo:'avioneta'}
+ m.subir(c);assert.equal(m.suena,GUSTOS.avioneta[0]);assert.equal(m.radio.boton.hidden,false);assert.ok(m.radio.hay())
+ toque(m);const dejada=m.suena;assert.equal(dejada,GUSTOS.avioneta[0]+1)
+ m.bajar();assert.equal(m.audio.src,'');m.subir(c);assert.equal(m.suena,dejada);assert.equal(e.anotados,1)
+ assert.ok(m.radio.abrir());c.averiada=true;m.radio.sincronizar()
+ assert.equal(m.audio.src,'');assert.ok(!m.radio.abierta&&!m.radio.hay());toque(m);assert.equal(m.audio.src,'')
+ c.averiada=false;m.radio.sincronizar();assert.equal(m.suena,dejada,'repuesta, vuelve la misma')
 }
 {
  // Apagada: el computador la prende al robar; el celular no.
