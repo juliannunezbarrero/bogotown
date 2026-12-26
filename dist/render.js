@@ -591,6 +591,8 @@ export class Batch{
  static sinUV=new Set(['solid','paint','steel','warm','hilo','difusorVirrey'])
  // El vidrio saca de vColor.r la semilla de cada cuarto (81.3*room): redondear a 16 bits apaga o corre ventanas.
  static colorExacto=new Set(['glass'])
+ // Fachadas y torres ubican ladrillo y placas con dot(posición, normal): a 13 km del origen 16 bits los corren 25 cm.
+ static normalExacta=new Set(['urbano'])
  // Suelos cuyas normales se recalculan al apoyar el sector en el relieve (ciudad.js): conservan Float32 hasta entonces.
  static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
@@ -826,7 +828,7 @@ export class Batch{
    const mat=(this.materiales??mats)[o.m]
    if(!mat)throw Error(o.m)
    const g=new T.BufferGeometry(),nv=o.pos.length/3,Tipo=nv>65535?Uint32Array:Uint16Array
-   const dejaNormal=!this.compactar||o.m==='baldosaT'||Batch.suelosNormales.has(o.m)||!!mat.userData?.normalesSuelo
+   const dejaNormal=!this.compactar||o.m==='baldosaT'||Batch.normalExacta.has(o.m)||Batch.suelosNormales.has(o.m)||!!mat.userData?.normalesSuelo
    for(const [k,attr,s] of [['position','pos',3],['color','c',3],['normal','n',3],['uv','u',2],['index','i',1]]){
     const a=o[attr]
     if(!a)continue
