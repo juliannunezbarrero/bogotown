@@ -65,7 +65,7 @@ for(const {lindero:r,puertas=[]} of colegios){
  // Una portería en el borde de la celda también despeja los árboles de la vecina.
  for(const [x,z] of puertas)for(const u of [-6,6])for(const v of [-6,6])celdasColegios.add(celdaDe([x+u,z+v]))
  const X=r.map(p=>p[0]),Z=r.map(p=>p[1])
- for(let x=min(...X);x<=max(...X);x+=8)for(let z=min(...Z);z<=max(...Z);z+=8)if(dentro(r,x,z))celdasColegios.add(celdaDe([x,z]))
+ for(let x=min(...X);x<=max(...X);x+=8)for(let z=min(...Z);z<=max(...Z);z+=8){const id=celdaDe([x,z]);if(!celdasColegios.has(id)&&dentro(r,x,z))celdasColegios.add(id)}
 }
 // Una cancha o un edificio se asoma a la celda vecina, que puede ser de otra página del relieve. En el borde
 // norte del mapa la página de más allá no existe: ahí basta la propia.
