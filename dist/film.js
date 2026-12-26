@@ -122,6 +122,35 @@ vec4 previo(vec2 uv){
  return c;
 }`
 
+// Chrome no deja pasar las órdenes del cuadro siguiente hasta que la GPU acaba éste, y la GPU no empieza la vista
+// hasta recibirla entera: trabajaban por turnos, unos 12 ms el que entrega y 10 la GPU. Entregarla por tramos los
+// pone a trabajar a la vez. El corte cae entre dos mallas y la pasada sigue sobre el mismo color y la misma
+// profundidad, que se guardan y se cargan completos: la imagen no cambia.
+export function porTramos(renderer,camera,tramos=4){
+ const gl=renderer.getContext(),directo=renderer.renderBufferDirect
+ if(typeof gl?.flush!=='function'||!directo)return null
+ let abierta=false,van=0,antes=0,paso=0,corte=0
+ renderer.renderBufferDirect=function(cam,sala,geometria,material,malla,grupo){
+  // El mapa del sol también se pinta dentro de la vista, con su cámara y sin escena: ese no se corta.
+  if(abierta&&cam===camera&&sala&&++van===corte){
+   corte=corte+paso<antes?corte+paso:0
+   gl.flush()
+  }
+  return directo.call(this,cam,sala,geometria,material,malla,grupo)
+ }
+ return {
+  // Los dibujos del cuadro anterior dicen dónde cortar éste. Con pocos no hay nada que repartir.
+  empezar(){
+   const partes=Math.min(tramos,Math.floor(van/80))
+   antes=van;van=0
+   paso=corte=partes>1?Math.ceil(antes/partes):0
+   abierta=true
+   gl.flush()
+  },
+  acabar(){abierta=false;gl.flush()}
+ }
+}
+
 export function film(renderer,camera,mobile,sun,{hemi}={}){
  const llaves=new URLSearchParams(globalThis.location?.search)
  const alReves=profundidadInvertida(T,renderer)
@@ -150,6 +179,8 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
   renderer.domElement.addEventListener?.('webglcontextlost',()=>{consola.soltar();liberar()})
  }
  const secuencia=secuenciaTemporal(consola?ocho:undefined)
+ // El celular no: guardar y volver a cargar la pantalla en cada corte gasta memoria y batería. ?tramos=0, para comparar.
+ const entrega=mobile||llaves.get('tramos')==='0'?null:porTramos(renderer,camera)
  const fragmentShader=`
  varying vec2 st;
  uniform sampler2D frameTex,depthTex;
@@ -579,8 +610,9 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
     try{
     const escena=()=>renderer.info?.contarVista?renderer.info.contarVista(city,camera):renderer.render(city,camera)
     const vista=()=>detalle?detalle.vista(renderer,escena):escena()
+    entrega?.empezar()
     alReves?alReves(camera,vista):vista()
-    }finally{reponer()}
+    }finally{entrega?.acabar();reponer()}
     }finally{fin?.()}
    }finally{
     if(activo)secuencia.restaurar(camera)

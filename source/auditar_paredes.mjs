@@ -52,15 +52,17 @@ if(!franja&&!solo){
   }
   return cola.length>=900
  }
+ // espacio.js guarda la caja y las esquinas de cada polígono seguidas en el arreglo de su cuadra.
+ function* ladosDe({lados:p,desde,hasta}){for(let k=desde+4,j=hasta-2;k<hasta;j=k,k+=2)yield {x:p[k],z:p[k+1],dx:p[j]-p[k],dz:p[j+1]-p[k+1]}}
  const nucleo=(x,z)=>x>=-99&&x<=104&&z>=-237&&z<=8 // barrio.js dibuja y choca aparte
  function revisar(q){
   // (a) Bordes de cada sólido con espacio libre al lado y nada dibujado a un metro.
-  const c=espacio.celdas.get(q.i*256+q.j),vistos=new Set(c.refs.map(r=>r[1]))
+  const c=espacio.celdas.get(q.i*256+q.j),vistos=new Set(c.objetos)
   for(const o of vistos){
    if(!o.lados||o.agua||o.nivel)continue
    let largo=0,total=0,X=0,Z=0,mejor=-1,donde='adentro',fuera=null,via=99
-   for(const s of o.lados){
-    const l=Math.sqrt(s.l2);if(l<.05)continue
+   for(const s of ladosDe(o)){
+    const l=hypot(s.dx,s.dz);if(l<.05)continue
     const n=max(1,Math.round(l/.5)),u=s.dx/l,v=s.dz/l
     for(let k=0;k<n;k++){
      const x=s.x+s.dx*(k+.5)/n,z=s.z+s.dz*(k+.5)/n;total+=l/n
@@ -73,7 +75,7 @@ if(!franja&&!solo){
      if(p>mejor){mejor=p;X=x;Z=z;donde=w;fuera=[x-lado*v*.6,z+lado*u*.6]}
     }
    }
-   if(largo>=1.5&&llega(...fuera))a.push({id:q.id,via:+via.toFixed(1),x:+X.toFixed(1),z:+Z.toFixed(1),largo:+largo.toFixed(1),total:+total.toFixed(1),caja:[o.x0,o.z0,o.x1,o.z1].map(v=>+v.toFixed(1)),lugar:donde,predio:q.d[1].find(p=>p[3].length===o.lados.length&&p[3][0][0]===o.lados[0].x&&p[3][0][1]===o.lados[0].z)?.[0]??0,bajo:!!o.bajo})
+   if(largo>=1.5&&llega(...fuera))a.push({id:q.id,via:+via.toFixed(1),x:+X.toFixed(1),z:+Z.toFixed(1),largo:+largo.toFixed(1),total:+total.toFixed(1),caja:[...o.lados.subarray(o.desde,o.desde+4)].map(v=>+v.toFixed(1)),lugar:donde,predio:q.d[1].find(p=>2*p[3].length===o.hasta-o.desde-4&&p[3][0][0]===o.lados[o.desde+4]&&p[3][0][1]===o.lados[o.desde+5])?.[0]??0,bajo:!!o.bajo})
   }
   // (b) Lo dibujado de la rodilla a la cabeza por donde el cuerpo pasa.
   const libres=new Map()

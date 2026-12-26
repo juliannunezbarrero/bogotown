@@ -1,3 +1,4 @@
+import {franjas} from './franjas.js'
 // Una consulta a WebGL que espera respuesta del proceso de la GPU (isReady,
 // estado del enlace, uniforms) dura lo que ese proceso tarde en vaciar su
 // cola: 0,1 ms en reposo, 20 a 50 ms medidos si está creando pipelines de
@@ -43,6 +44,7 @@ export function prepararProgramas(T,scene,camera,renderer){
  const mapas=['map','normalMap','emissiveMap','alphaMap','roughnessMap','metalnessMap','aoMap','bumpMap']
  const lineal=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
  let pendiente=false,activo=true
+ const grandes=franjas(T,renderer)
  const props=m=>renderer.properties.has(m)?renderer.properties.get(m):null
  function retirar(){vistos.delete(this)}
  function retirarLote(){instancias.delete(this)}
@@ -86,6 +88,13 @@ export function prepararProgramas(T,scene,camera,renderer){
   textura(t)
   if(!pendiente&&imagenes.size)programar()
  }
+ // Una imagen grande que todavía nadie dibuja: sube por franjas y avisa al terminar. Devuelve false si le toca subir entera.
+ registrar.imagen=(t,listo)=>{
+  if(!activo||!grandes.subir(t,listo))return false
+  if(!pendiente)programar()
+  return true
+ }
+ scene.userData.subirImagen=registrar.imagen
  registrar.mapas=objetos=>{
   if(!activo||!renderer.initTexture)return
   for(const o of objetos)if(o.material)for(const k of mapas)textura(o.material[k])
@@ -189,6 +198,7 @@ export function prepararProgramas(T,scene,camera,renderer){
    // Una consulta o subida no se puede interrumpir. Como máximo una
    // por fase, y no empezar la siguiente si se agotó el margen.
    const ms=plazo&&!plazo.didTimeout?Math.min(1,plazo.timeRemaining()):1
+   grandes.avanzar()
    const hasta=performance.now()+ms
    if(enlace.size)completar()
    if(performance.now()<hasta)compilar()
@@ -198,7 +208,7 @@ export function prepararProgramas(T,scene,camera,renderer){
    scene.removeEventListener('childadded',alta)
    for(const [o,mat] of [...espejos,...otros])mat.removeEventListener('dispose',o.isInstancedMesh?retirarLote:retirar)
    for(const t of imagenes)t.removeEventListener('dispose',cancelar)
-   espejos.length=otros.length=0;imagenes.clear();enlace.clear();lineal.dispose()
+   espejos.length=otros.length=0;imagenes.clear();enlace.clear();grandes.cerrar();lineal.dispose()
    console.warn('No se pudo anticipar el dibujo de la calle.',e)
    return
   }
@@ -210,14 +220,14 @@ export function prepararProgramas(T,scene,camera,renderer){
  }
  // Los programas del contexto perdido ya no existen: consultarlos apagaba la anticipación por el resto de la partida.
  renderer.domElement?.addEventListener?.('webglcontextrestored',()=>enlace.clear())
- registrar.pendientes=()=>espejos.length+otros.length+imagenes.size+enlace.size
+ registrar.pendientes=()=>espejos.length+otros.length+imagenes.size+enlace.size+grandes.pendientes
  // Antes del primer dibujo podemos compilar sin esperar un cuadro por
  // material. No girar en vacío si sólo falta la respuesta de la GPU.
  registrar.adelantar=()=>{
   const hasta=performance.now()+4
   while(registrar.pendientes()){
    procesar()
-   if(performance.now()>=hasta||!espejos.length&&!otros.length&&!imagenes.size)break
+   if(performance.now()>=hasta||!espejos.length&&!otros.length&&!imagenes.size&&!grandes.pendientes)break
   }
  }
  function alta({child}){registrar(child)}
@@ -432,7 +442,7 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
   let f=porPrograma.get(p.id)
   if(f===undefined){
    const usados=p.getAttributes?.()||g.attributes
-   f=Object.keys(usados).sort().map(k=>{const a=g.attributes[k];return a?k+a.itemSize+(a.array?.constructor.name[0]||'')+(a.normalized?'n':'')+(a.isInterleavedBufferAttribute?'@'+a.data.stride+'+'+a.offset:''):k+'-'}).join(',')+(g.morphAttributes.position?'|m':'')
+   f=Object.keys(usados).sort().map(k=>{const a=g.attributes[k],d=a?.isInterleavedBufferAttribute?a.data:a;return a?k+a.itemSize+((d.plegado?.Tipo??d.array?.constructor)?.name[0]||'')+((d.plegado?.Tipo??d.array)?.BYTES_PER_ELEMENT||'')+(a.normalized?'n':'')+(a.isInterleavedBufferAttribute?'@'+a.data.stride+'+'+a.offset:''):k+'-'}).join(',')+(g.morphAttributes.position?'|m':'')
    porPrograma.set(p.id,f)
   }
   return f
@@ -446,8 +456,10 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
   const rt=renderer.getRenderTarget(),o=objeto,g=geometria,m=material
   // Camino rápido: la misma malla con el mismo programa, destino, geometría
   // y material que en sus últimos dibujos (hasta cuatro pasadas).
-  const v=o.__pipelines
-  if(v)for(let i=0;i<v.length;i+=4)if(v[i]===p&&v[i+1]===rt&&v[i+2]===g&&v[i+3]===m)return true
+  // Las copias de la sombra lejana cambian de geometría en cada tanda.
+  // El id único de Three evita que retengan los arreglos de cuadras retiradas.
+  const v=o.__pipelines,id=g?.id??g
+  if(v)for(let i=0;i<v.length;i+=4)if(v[i]===p&&v[i+1]===rt&&v[i+2]===id&&v[i+3]===m)return true
   // El dibujo de prueba pasa, pero la combinación sólo queda lista cuando
   // su valla confirma que el proceso de la GPU ya creó el pipeline.
   if(calentando&&!anotarCalentando)return true
@@ -456,7 +468,7 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
    listos.add(k)
    const w=v||(o.__pipelines=[])
    if(w.length>=16)w.splice(0,4)
-   w.push(p,rt,g,m)
+   w.push(p,rt,id,m)
    return true
   }
   let e=cola.get(k)

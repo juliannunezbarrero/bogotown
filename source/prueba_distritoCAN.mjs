@@ -12,7 +12,7 @@ const esperado={
  '-10_20':2,'-10_21':3,'-11_20':1,'-11_21':1,'-9_21':1,'-18_20':4,
  '-17_20':1,'-17_21':0,'-11_22':0
 }
-const {T,cargar,mats,limpiar}=await preparar()
+const {T,cargar,mats,limpiar}=await preparar(),{Batch}=await cargar('render')
 let total=0
 const coste=[]
 try{
@@ -83,7 +83,10 @@ try{
    assert.ok(g.children.length)
    for(const o of g.children){
     assert.ok(o.material?.isMaterial)
-    for(const nombre of ['position','uv','normal'])assert.ok(o.geometry.attributes[nombre].array.every(Number.isFinite),`${id} ${nombre}`)
+    // Los materiales lisos (Batch.sinUV) no leen uv y la cuadra no lo guarda.
+    const liso=!o.geometry.attributes.uv
+    if(liso)assert.ok(!o.material.map&&!o.material.normalMap&&[...Batch.sinUV].some(m=>mats[m]===o.material),id+' sólo lo liso va sin uv')
+    for(const nombre of liso?['position','normal']:['position','uv','normal'])assert.ok(o.geometry.attributes[nombre].array.every(Number.isFinite),`${id} ${nombre}`)
     o.geometry.dispose()
    }
   }

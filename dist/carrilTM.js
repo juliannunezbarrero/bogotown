@@ -33,11 +33,43 @@ function normales(puntos,direcciones){
  })
 }
 
+// Cuadro de una losa y sus cuatro aristas [p,q,r], para recortar el suelo que queda debajo.
+function losaDe(a,b,[u,v],[U,V],ancho){
+ const puntos=[
+  [a[0]-ancho*u,a[1]-ancho*v],[a[0]+ancho*u,a[1]+ancho*v],
+  [b[0]+ancho*U,b[1]+ancho*V],[b[0]-ancho*U,b[1]-ancho*V],
+ ]
+ const xs=puntos.map(p=>p[0]),zs=puntos.map(p=>p[1])
+ const [x,z,X,Z]=[min(...xs)-rangoMascara,min(...zs)-rangoMascara,max(...xs)+rangoMascara,max(...zs)+rangoMascara]
+ const aristas=puntos.map(([x,z],i)=>{
+  const [dx,dz]=direccion(puntos[i],puntos[(i+1)%4])
+  return [dz,-dx,dx*z-dz*x]
+ })
+ return {x,z,X,Z,aristas}
+}
+
+// La red entera queda en memoria desde el arranque, y sus 60.000 segmentos eran otros tantos objetos. Cada tramo recto de vía es una
+// fila de `piezas`: a, b, sus normales, largo, distancia de ruta, semiancho, escala en cada punta, carriles, partes y marcas. De cada
+// segmento sólo se guarda su código (fila y parte); abrir() vuelve a hacer las mismas cuentas al dibujar la losa.
+const fila=16,partesMax=4096
+function abrir(codigo){
+ const j=codigo%partesMax,k=(codigo-j)/partesMax*fila,[a,b,A,B,u,v,U,V,largo,desde,ancho,escalaA,escalaB,carriles,partes,marcas]=piezas.subarray(k,k+fila)
+ const t=j/partes,f=(j+1)/partes
+ return {p:[mezcla(a,A,t),mezcla(b,B,t)],q:[mezcla(a,A,f),mezcla(b,B,f)],ancho,carriles,s:desde+largo*t,f:desde+largo*f,
+  normalA:[mezcla(u,U,t),mezcla(v,V,t)],normalB:[mezcla(u,U,f),mezcla(v,V,f)],lisa:!!(marcas&1),escala:mezcla(escalaA,escalaB,(t+f)/2),faldon:!!(marcas&2)}
+}
+// Un tramo sin pasos bajos es una sola losa, de punta a punta.
+function abrirLosa(codigo,entera){
+ if(!entera){const e=abrir(codigo);return losaDe(e.p,e.q,e.normalA,e.normalB,e.ancho)}
+ const k=(codigo-codigo%partesMax)/partesMax*fila,d=piezas
+ return losaDe([d[k],d[k+1]],[d[k+2],d[k+3]],[d[k+4],d[k+5]],[d[k+6],d[k+7]],d[k+10])
+}
+
 function preparar(){
- const bloques=new Map(),indice=new Map(),bordes=new Map(),sectores=new Map(),visitados=new Set()
- function registrar(seg){
-  const {x,z,X,Z,ancho}=seg
-  const l=24
+ const bloques=new Map(),indice=new Map(),bordes=new Map(),sectores=new Map(),visitados=new Set(),piezas=[],ejes=[]
+ function registrar(x,z,X,Z,dx,dz,largo,ancho){
+  const l=24,seg=ejes.length
+  ejes.push(x,z,dx,dz,largo,ancho)
   for(let i=celda(min(x,X)-ancho,l);i<=celda(max(x,X)+ancho,l);i++){
    for(let j=celda(min(z,Z)-ancho,l);j<=celda(max(z,Z)+ancho,l);j++){
     const k=clave(i,j)
@@ -46,23 +78,13 @@ function preparar(){
    }
   }
  }
- function registrarLosa(a,b,[u,v],[U,V],ancho){
-  const puntos=[
-   [a[0]-ancho*u,a[1]-ancho*v],[a[0]+ancho*u,a[1]+ancho*v],
-   [b[0]+ancho*U,b[1]+ancho*V],[b[0]-ancho*U,b[1]-ancho*V],
-  ]
-  const xs=puntos.map(p=>p[0]),zs=puntos.map(p=>p[1])
-  const [x,z,X,Z]=[min(...xs)-rangoMascara,min(...zs)-rangoMascara,max(...xs)+rangoMascara,max(...zs)+rangoMascara]
-  const aristas=puntos.map(([x,z],i)=>{
-   const [dx,dz]=direccion(puntos[i],puntos[(i+1)%4])
-   return [dz,-dx,dx*z-dz*x]
-  })
-  const losa={x,z,X,Z,aristas}
+ function registrarLosa(codigo,entera,a,b,normalA,normalB,ancho){
+  const {x,z,X,Z}=losaDe(a,b,normalA,normalB,ancho)
   for(let i=celda(x+128,256);i<=celda(X+128,256);i++){
    for(let j=celda(z+243,256);j<=celda(Z+243,256);j++){
     const k=clave(i,j)
     if(!sectores.has(k))sectores.set(k,[])
-    sectores.get(k).push(losa)
+    sectores.get(k).push(2*codigo+entera)
    }
   }
  }
@@ -101,31 +123,34 @@ function preparar(){
     // largo de la vía. Guardar ese componente para invertir la malla.
     const sesgoA=u*dx+v*dz,sesgoB=U*dx+V*dz
     const partes=ceil(largo/5.2),rumbo=Math.atan2(dx,-dz)
-    const tramosBajos=new Set()
+    if(partes>=partesMax)throw Error('Tramo de TransMilenio demasiado largo')
+    const tramosBajos=new Set(),pieza=piezas.length/fila*partesMax
+    piezas.push(a[0],a[1],b[0],b[1],u,v,U,V,largo,desde,ancho,escalas?escalas[i]:1,escalas?escalas[i+1]:1,carriles,partes,(lisa?1:0)+(faldon?2:0))
     for(let j=0;j<partes;j++){
      const t=(j+.5)/partes
      if(pasoDeRuta(mezcla(a[0],b[0],t),mezcla(a[1],b[1],t),rumbo,true)<-.065)tramosBajos.add(j)
     }
     if(!tramosBajos.size){
-     registrar({x:a[0],z:a[1],X:b[0],Z:b[1],dx,dz,largo,ancho:ancho*(escalas?(escalas[i]+escalas[i+1])/2:1)})
-     registrarLosa(a,b,normalesEje[i],normalesEje[i+1],ancho)
+     registrar(a[0],a[1],b[0],b[1],dx,dz,largo,ancho*(escalas?(escalas[i]+escalas[i+1])/2:1))
+     registrarLosa(pieza,1,a,b,normalesEje[i],normalesEje[i+1],ancho)
     }
+    // Cada segmento empieza en la junta donde acaba el anterior.
+    let q=null,normalB
     for(let j=0;j<partes;j++){
-     if(tramosBajos.has(j))continue
+     if(tramosBajos.has(j)){q=null;continue}
      const t=j/partes,f=(j+1)/partes
      const punto=k=>[mezcla(a[0],b[0],k),mezcla(a[1],b[1],k)]
-     const p=punto(t),q=punto(f)
-     const normalA=[mezcla(u,U,t),mezcla(v,V,t)],normalB=[mezcla(u,U,f),mezcla(v,V,f)]
+     const p=q??punto(t),normalA=q?normalB:[mezcla(u,U,t),mezcla(v,V,t)]
+     q=punto(f);normalB=[mezcla(u,U,f),mezcla(v,V,f)]
      if(tramosBajos.size){
-      registrar({x:p[0],z:p[1],X:q[0],Z:q[1],dx,dz,largo:largo/partes,ancho})
-      registrarLosa(p,q,normalA,normalB,ancho)
+      registrar(p[0],p[1],q[0],q[1],dx,dz,largo/partes,ancho)
+      registrarLosa(pieza+j,0,p,q,normalA,normalB,ancho)
      }
      const ix=celda((p[0]+q[0])*.5,ladoCelda),iz=celda((p[1]+q[1])*.5,ladoCelda)
      const k=clave(ix,iz)
      if(!bloques.has(k))bloques.set(k,{segmentos:[],caja:[Infinity,Infinity,-Infinity,-Infinity]})
      const {segmentos,caja}=bloques.get(k)
-     const e={p,q,ancho,carriles,s:desde+largo*t,f:desde+largo*f,normalA,normalB,lisa,escala:escalas?mezcla(escalas[i],escalas[i+1],(t+f)/2):1,faldon}
-     segmentos.push(e)
+     let conBloques=0
      // La malla y el apoyo deben terminar juntos, incluso donde el eje
      // sigue en la Autonorte pero el borde sale hacia una vía transversal.
      // En puntas de retorno, normales() limita el inglete. La losa se
@@ -137,10 +162,11 @@ function preparar(){
       const X=q[0]+ancho*normalB[0],Z=q[1]+ancho*normalB[1]
       if(interiorAutonorte(x,z)&&interiorAutonorte(X,Z)&&interiorAutonorte((x+X)/2,(z+Z)/2)&&
         !ensanchado(x,z)&&!ensanchado(X,Z)&&!ensanchado((x+X)/2,(z+Z)/2)){
-       e.bloques=true
+       conBloques=1
+       const s=desde+largo*t
        // Índice local de la banda de concreto. Compartir el tramo en
        // las juntas y no ampliar la búsqueda de todos los buses.
-       const tramo={x:p[0],z:p[1],dx,dz,largo:e.f-e.s,ancho,s:e.s,
+       const tramo={x:p[0],z:p[1],dx,dz,largo:desde+largo*f-s,ancho,s,
         sesgoA:mezcla(sesgoA,sesgoB,t),sesgoB:mezcla(sesgoA,sesgoB,f)}
        for(let u=celda(min(x,X)-.32,24);u<=celda(max(x,X)+.32,24);u++)
         for(let v=celda(min(z,Z)-.32,24);v<=celda(max(z,Z)+.32,24);v++){
@@ -150,6 +176,7 @@ function preparar(){
         }
       }
      }
+     segmentos.push(2*(pieza+j)+conBloques)
      caja[0]=min(caja[0],p[0]-4,q[0]-4);caja[1]=min(caja[1],p[1]-4,q[1]-4)
      caja[2]=max(caja[2],p[0]+4,q[0]+4);caja[3]=max(caja[3],p[1]+4,q[1]+4)
     }
@@ -157,21 +184,31 @@ function preparar(){
    ini=fin
   }
  }
- return {bloques:[...bloques.values()],indice,bordes,sectores}
+ return {bloques:Array.from(bloques.values(),b=>({segmentos:Uint32Array.from(b.segmentos),caja:b.caja})),indice,bordes,sectores,piezas:Float64Array.from(piezas),ejes:Float64Array.from(ejes)}
 }
 
-const {bloques,indice,bordes,sectores}=preparar()
+const {bloques,indice,bordes,sectores,piezas,ejes}=preparar()
+function segmento(codigo){
+ const e=abrir(floor(codigo/2))
+ e.bloques=codigo%2===1
+ return e
+}
 // Losas a ras, para las pruebas.
-export const losasTM=()=>bloques.flatMap(b=>b.segmentos)
+export const losasTM=()=>bloques.flatMap(b=>Array.from(b.segmentos,segmento))
 
 function distanciaEje(s,x,z){
  const u=x-s.x,v=z-s.z,t=max(0,min(s.largo,u*s.dx+v*s.dz))
  return (u-t*s.dx)**2+(v-t*s.dz)**2
 }
+// Lo mismo para un eje del índice: x, z, dirección, largo y semiancho seguidos en `ejes`.
+function distanciaIndice(k,x,z){
+ const u=x-ejes[k],v=z-ejes[k+1],dx=ejes[k+2],dz=ejes[k+3],t=max(0,min(ejes[k+4],u*dx+v*dz))
+ return (u-t*dx)**2+(v-t*dz)**2
+}
 
 export function enCarrilTM(x,z){
  const cercanos=indice.get(clave(celda(x,24),celda(z,24)))
- return cercanos?.some(s=>distanciaEje(s,x,z)<busqueda**2)??false
+ return cercanos?.some(k=>distanciaIndice(k,x,z)<busqueda**2)??false
 }
 
 export function invasionTM(x,z,radioExtra=0){
@@ -179,7 +216,7 @@ export function invasionTM(x,z,radioExtra=0){
  for(let i=celda(x-r,24);i<=celda(x+r,24);i++){
   for(let j=celda(z-r,24);j<=celda(z+r,24);j++){
    const cercanos=indice.get(clave(i,j))
-   if(cercanos?.some(s=>distanciaEje(s,x,z)<(s.ancho+r)**2))return true
+   if(cercanos?.some(k=>distanciaIndice(k,x,z)<(ejes[k+5]+r)**2))return true
   }
  }
  return false
@@ -243,15 +280,15 @@ function texturaRecorte(T,losas,i,j){
 export function recortarSueloTM(T,mats){
  const suelos=['paving','old','pavers'].map(n=>mats[n]).filter(Boolean)
  return (g,i,j)=>{
-  const losas=sectores.get(clave(i,j))
-  if(!losas||g.userData.liberarCorteTM)return
+  const codigos=sectores.get(clave(i,j))
+  if(!codigos||g.userData.liberarCorteTM)return
   const objetos=g.children.filter(o=>{
    if(!o.material)return false
    const m=o.material
    return suelos.includes(m)||suelos.includes(recorteBase(m))&&recortesDe(m).length===1&&recortesDe(m)[0].tipo==='paso94'
   })
   if(!objetos.length)return
-  const recorte=texturaRecorte(T,losas,i,j)
+  const recorte=texturaRecorte(T,codigos.map(c=>abrirLosa(floor(c/2),c%2)),i,j)
   if(!recorte)return
   const {textura,mapa}=recorte,variantes=new Map()
   for(const o of objetos){
@@ -290,7 +327,8 @@ function malla(T,bloque,altura,material){
   }
   indices.push(b,b+1,b+2,b,b+2,b+3)
  }
- for(const e of bloque.segmentos){
+ for(const codigo of bloque.segmentos){
+  const e=segmento(codigo)
   const w=e.ancho,d=e.f-e.s,r=1/e.escala
   const cota=(p,n,u)=>altura(p[0]+u*n[0],p[1]+u*n[1])
   const losa=floor((e.s+e.f)/9.6)

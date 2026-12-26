@@ -24,11 +24,13 @@ try{
  for(const id of ids){
   const texto=gunzipSync(await readFile(new URL('../dist/edificios/'+id+'.bin',import.meta.url))).toString()
   const datos=await leerCatalogo(texto,()=>{pausas++})
-  // Las caras quedan en columnas de enteros: rehacer las filas y comparar con el archivo. El texto dice lo mismo que el
+  // Las caras quedan en columnas de enteros, las mismas del archivo. El texto dice lo mismo que el
   // recorrido por valores y tarda una fracción; el recorrido sólo hace falta para decir en qué se diferencian.
   const leido=JSON.parse(texto);leido.edificios??=leido.fachadas;delete leido.fachadas
+  // Publicado por columnas: por filas pesaba un tercio más en la descarga (source/edificios_foto/compilar.py).
+  for(const [codigo,e] of Object.entries(leido.edificios))assert.ok(e.columnas?.length===18&&!e.caras,id+' '+codigo+' por columnas')
   for(const [codigo,e] of Object.entries(datos.edificios)){
-   if(e.caras){sueltos++;continue}
+   if(!e.columnas.some(ArrayBuffer.isView)){sueltos++;continue}
    assert.ok(e.columnas.every(ArrayBuffer.isView),id+' '+codigo+' en enteros');compactos++
    if(compactos%5===1){
     const original=leido.edificios[codigo],caras=(edificio,n)=>{
@@ -38,16 +40,9 @@ try{
     for(const n of [0,1,2]){const a=caras({...original},n);assert.ok(a.length>2);assert.ok(a===caras({...e},n),id+' '+codigo+' se dibuja igual, nivel '+n)}
     dibujados++
    }
-   const [tipo]=e.columnas;let oblicua=0,normal=0
-   e.caras=Array.from(tipo,(k,i)=>{
-    const q=[];for(let j=0;j<8;j++)q.push(e.columnas[j][i])
-    if(k>=6){for(let j=8;j<15;j++)q.push(e.columnas[j][oblicua]);oblicua++}
-    if(k===7){for(let j=15;j<18;j++)q.push(e.columnas[j][normal]);normal++}
-    return q
-   })
-   delete e.columnas
+   e.columnas=e.columnas.map(c=>Array.from(c))
   }
-  const ordenar=c=>JSON.stringify(Object.entries(c.edificios).map(([k,{caras,...resto}])=>[k,caras,resto]))+JSON.stringify([c.avisos,c.atlas])
+  const ordenar=c=>JSON.stringify(Object.entries(c.edificios).map(([k,{columnas,...resto}])=>[k,columnas,resto]))+JSON.stringify([c.avisos,c.atlas])
   if(ordenar(datos)!==ordenar(leido)){assert.deepEqual(datos,leido,id);assert.fail(id+': mismo contenido en otro orden')}
  }
  assert.ok(pausas>0)

@@ -1,4 +1,5 @@
 import {plan} from './planificador.js'
+import {soltarArreglo,plegar,desplegarAlPedir,devolver} from './soltar.js'
 // Subir a la GPU los atributos de las mallas nuevas en tramos pequeños, fuera
 // de draw. Cada atributo se copia por partes a un buffer propio; cuando Three
 // crea el suyo en el primer dibujo, el contenido pasa de un buffer a otro
@@ -57,6 +58,19 @@ export function repartirSubidas(T,scene,renderer){
   e.buffer=b
   return true
  }
+ // Ya está entero en la GPU: si su dueño sabe rehacerlo se suelta, y si se repite se pliega. Queda un arreglo vacío como seña
+ // para cuando Three pida su buffer.
+ function aligerar(e){
+  const f=e.fuente
+  if(!e.listo||!e.arr.length||!f.sinCopia&&!(f.sePliega&&plegar(f)))return
+  entradas.delete(e.arr)
+  if(f.sinCopia)soltarArreglo.call(f)
+  else{devolver(e.arr);f.array=new e.arr.constructor(0)}
+  e.arr=f.array
+  entradas.set(e.arr,e)
+ }
+ // El arreglo con que se busca su entrada. Uno plegado y ya entregado a Three no tiene, y pedirlo lo desplegaría.
+ const deEntrada=a=>{const f=origen(a);return f?.alPedir?undefined:f?.array}
  // Escribir hasta `bytes` de una entrada. Devuelve los bytes escritos.
  function escribir(e,bytes){
   if(e.listo||!entradas.has(e.arr))return 0
@@ -68,7 +82,7 @@ export function repartirSubidas(T,scene,renderer){
   gl.bufferSubData(gl.COPY_WRITE_BUFFER,e.hecho,e.arr,desde,n)
   gl.bindBuffer(gl.COPY_WRITE_BUFFER,null)
   e.hecho+=n*k;enCuadro+=n*k
-  if(e.hecho>=e.bytes)e.listo=true
+  if(e.hecho>=e.bytes){e.listo=true;aligerar(e)}
   return n*k
  }
  // Three crea el buffer del atributo: copiar dentro de la GPU lo ya subido.
@@ -87,13 +101,15 @@ export function repartirSubidas(T,scene,renderer){
   if(e.hecho<e.bytes){
    const k=fuente.BYTES_PER_ELEMENT
    gl.bufferSubData(objetivo,e.hecho,fuente,e.hecho/k,(e.bytes-e.hecho)/k)
+   e.listo=true;aligerar(e)
   }
   soltar(e)
+  if(e.fuente.plegado)desplegarAlPedir(e.fuente)
  }
  if(apto){
   gl.bufferData=bufferData
   renderer.domElement.addEventListener('webglcontextlost',()=>{
-   for(const e of entradas.values())e.buffer=null
+   for(const e of entradas.values()){e.buffer=null;if(e.fuente.plegado)desplegarAlPedir(e.fuente)}
    entradas.clear();cola.length=0
   })
  }
@@ -109,7 +125,7 @@ export function repartirSubidas(T,scene,renderer){
   const nuevas=[]
   if(!apto||!g||!g.attributes&&!g.array)return nuevas
   for(const a of atributos(g)){
-   const fuente=origen(a),arr=fuente?.array
+   const fuente=origen(a),arr=deEntrada(a)
    if(!arr?.byteLength||arr.byteLength<minimo||entradas.has(arr)||subidos.has(arr)||fuente.isGLBufferAttribute)continue
    // Los atributos que cambian a menudo los sube Three con sus rangos.
    if(fuente.usage!==T.StaticDrawUsage)continue
@@ -122,7 +138,7 @@ export function repartirSubidas(T,scene,renderer){
     g.removeEventListener('dispose',liberar)
     delete g.userData.__subida
     for(const a of [g.index,...Object.values(g.attributes)]){
-     const e=entradas.get(origen(a)?.array)
+     const e=entradas.get(deEntrada(a))
      if(e)soltar(e)
     }
    })
@@ -144,7 +160,7 @@ export function repartirSubidas(T,scene,renderer){
   for(const g of geometrias){
    registrar(g)
    for(const a of atributos(g)){
-    const e=entradas.get(origen(a)?.array)
+    const e=entradas.get(deEntrada(a))
     if(!e)continue
     while(!e.listo&&entradas.has(e.arr)){
      const libre=cupo()
@@ -152,6 +168,8 @@ export function repartirSubidas(T,scene,renderer){
      escribir(e,Math.min(tramo,libre))
      yield
     }
+    // Pudo terminar de subir antes de que se marcara para plegar.
+    aligerar(e)
    }
   }
  }
@@ -160,7 +178,7 @@ export function repartirSubidas(T,scene,renderer){
  // Lista cuando todo lo registrado de la geometría ya está en la GPU.
  function lista(g){
   for(const a of atributos(g)){
-   const e=entradas.get(origen(a)?.array)
+   const e=entradas.get(deEntrada(a))
    if(e&&!e.listo)return false
   }
   return true

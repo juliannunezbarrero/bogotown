@@ -7,7 +7,7 @@ import {
  bordesSeptima,celdasSeptimaPeatonal,ciclorutaOriginal,dibujar,murosInstitucionales
 } from '../dist/septimaPeatonal.js'
 
-const {T,cargar,construirSector,limpiar}=await preparar()
+const {T,mats,cargar,construirSector,limpiar}=await preparar(),{Batch}=await cargar('render')
 const cantidad=[],colores=new Map(),pasos=[],colisiones=[]
 const forma=(a,b,[x,z])=>(b[0]-a[0])*(z-a[2])-(b[2]-a[2])*(x-a[0])
 const cubre=({p},q)=>p.every((a,i)=>forma(a,p[(i+1)%p.length],q)<=.00001)
@@ -77,7 +77,9 @@ try{
   for(const o of g.children){
    const {position,uv,normal}=o.geometry.attributes
    assert.ok(o.material?.isMaterial)
-   assert.ok([position,uv,normal].every(({array})=>array.every(Number.isFinite)))
+   // Los materiales lisos (Batch.sinUV) no leen uv: sin mapa que mover, la cuadra no lo guarda.
+   if(!uv)assert.ok(!o.material.map&&!o.material.normalMap&&[...Batch.sinUV].some(m=>mats[m]===o.material),id+' sólo lo liso va sin uv')
+   assert.ok([position,uv,normal].filter(a=>a!==uv||uv).every(({array})=>array.every(Number.isFinite)))
    assert.ok(Number.isFinite(o.geometry.boundingSphere.radius))
    if(o.material.userData.sueloSeptima){
     const t=o.material.map

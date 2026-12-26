@@ -13,7 +13,6 @@ function apta(o,g){
 export function solGradual(T,renderer,scene,sun){
  const grupos=new Map(),pendientes=new Set(),cambios=[]
  const mundo=new T.Frustum(),local=new T.Frustum(),vp=new T.Matrix4(),m=new T.Matrix4(),identidad=new T.Matrix4()
- const mapas=renderer.shadowMap
  const datos={mapas:0,originales:0,enviados:0,bytesIndices:0,preparados:0}
  // Limitar la memoria de índices, también al viajar entre distritos.
  const limite=12*1024*1024
@@ -129,7 +128,8 @@ export function solGradual(T,renderer,scene,sun){
  // Sustituir los índices sólo dentro de esa visita y restaurarlos incluso
  // si falla un material. No cambiar la vista, los reflejos ni renderer.clear.
  function dibujar(vista,principal,restaurarVista){
-  const normal=mapas.render
+  // Al recuperar los gráficos three estrena `shadowMap`: no guardar el de antes.
+  const mapas=renderer.shadowMap,normal=mapas.render
   mapas.render=function(luces,escena,camara){
    // El trazado de los vidrios visita la misma escena antes de la
    // cámara principal con las sombras desactivadas. No consumir su turno.

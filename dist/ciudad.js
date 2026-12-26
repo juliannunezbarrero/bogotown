@@ -16,7 +16,7 @@ import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
 import {llegada} from './turnos.js'
-import {empacar,soltarMalla} from './soltar.js'
+import {devolverMalla,empacar,soltarMalla,plegarAlSubir} from './soltar.js'
 import {telefono} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {sectoresNorte} from './extensionNorte.js'
@@ -281,8 +281,10 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    if(o&&fila.B&&igual(A,fila.B)&&igual(D,fila.C)){
     const i=fila.i,j=o.pos.length/3,k=3*i
     o.pos.push(B[0],B[1],B[2],C[0],C[1],C[2])
-    if(local)o.u.push(local[2],local[3],local[4],local[5])
-    else o.u.push(B[0]/rep,B[2]/rep,C[0]/rep,C[2]/rep)
+    if(o.u){
+     if(local)o.u.push(local[2],local[3],local[4],local[5])
+     else o.u.push(B[0]/rep,B[2]/rep,C[0]/rep,C[2]/rep)
+    }
     o.n.push(0,1,0,0,1,0)
     o.c.push(o.c[k],o.c[k+1],o.c[k+2],o.c[k],o.c[k+1],o.c[k+2])
     o.i.push(i,j,j+1,i,j+1,i+1)
@@ -306,7 +308,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
   const vertice=(i,x,z)=>{
    if(q[i])return q[i]-1
    const n=o.pos.length/3
-   o.pos.push(x,y,z);o.n.push(0,1,0);o.c.push(color.r,color.g,color.b);o.u.push(x/rep,z/rep+v0)
+   o.pos.push(x,y,z);o.n.push(0,1,0);o.c.push(color.r,color.g,color.b);if(o.u)o.u.push(x/rep,z/rep+v0)
    q[i]=n+1
    return n
   }
@@ -611,7 +613,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    if(p[2]!==undefined)return p[2]
    const i=lote.pos.length/3
    lote.pos.push(p[0],h,p[1]);lote.n.push(0,1,0)
-   lote.c.push(color.r,color.g,color.b);lote.u.push(p[0]/rep,p[1]/rep+corrido)
+   lote.c.push(color.r,color.g,color.b);if(lote.u)lote.u.push(p[0]/rep,p[1]/rep+corrido)
    return p[2]=i
   }
   const l=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2
@@ -1532,7 +1534,11 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
   o.castShadow=n===2&&!m.userData?.sinSombra&&m!==mats.corriente&&m!==mats.estanque&&m!==mats.piscina&&!m.userData?.sueloSeptima&&!m.userData?.normalesSuelo&&![mats.senalSitp,mats.vidrioSitp,mats.road,mats.adoquinUsaquen,mats.paint,mats.ladrilloVirrey,mats.pavers,mats.old,mats.grass,mats.paving].includes(m)
   o.receiveShadow=n>0
   // Las instancias llegan apoyadas en el relieve por su matriz.
-  if(!o.isInstancedMesh)yield* asentarSector(o.geometry,m===mats.grass||m===mats.road||m===mats.adoquinUsaquen||m===mats.old||m===mats.paving||!!m.userData?.normalesSuelo)
+  const recalcular=m===mats.grass||m===mats.road||m===mats.adoquinUsaquen||m===mats.old||m===mats.paving||!!m.userData?.normalesSuelo
+  if(!o.isInstancedMesh){
+   yield* asentarSector(o.geometry,recalcular)
+   if(recalcular&&!telefono&&!o.userData.geometriaCompartida)yield* Batch.empacarNormal(o.geometry,true)
+  }
   o.matrixAutoUpdate=false;o.updateMatrix()
   // Ya es definitiva: a la cola de subida, en paralelo con el resto de la cuadra.
   if(!o.userData.geometriaCompartida){
@@ -1551,6 +1557,8 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  }
  if(telefono)g.userData.sinCopias=true
  if(telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida){yield* empacar(T,o);soltarMalla(T,o)}
+ // En computador, después de que la copia de los espejos leyó: subir y plegar por turnos.
+ if(!telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida&&Batch.grupoDe?.get(o)===g)plegarAlSubir(T,o)
  // Subir los atributos por tramos dentro de los turnos de la cuadra. Al
  // publicarla, Three los copia dentro de la GPU en vez de transferirlos en draw.
  if(scene.userData.subirGeometrias){
@@ -1572,7 +1580,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  g.userData.accesos=b.accesos
  return g
 }
-function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida)o.geometry.dispose();if(o.isInstancedMesh)o.dispose()}}
+function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
 const radio=mobile?406:530
 // Desde el aire no hay fachadas que tapen lo de atrás: el detalle llega más lejos que a pie.
 // Con menos de 8 GB la mitad de cuadras: cada una en detalle ocupa unos 15 MB.

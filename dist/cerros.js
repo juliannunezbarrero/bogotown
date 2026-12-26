@@ -5,7 +5,7 @@ import {arbolesIndice} from './arbolesIndice.js'
 import {selloColores} from './lejosColores.js'
 import {aspectoEdificio} from './edificios.js'
 import {torresLejanas,relevados} from './torresLejanas.js'
-import {material,lote,repartir,copas,CAPA_LEJANA} from './lejania.js'
+import {material,lote,repartir,copas,quedanCasas,CAPA_LEJANA} from './lejania.js'
 import {ortoAerea,ortoGLSL,verdorGLSL} from './ortoAerea.js'
 import {fachadasLejanas,material as materialFachada} from './fachadasLejanas.js'
 import {torresReales} from './torresReales.js'
@@ -110,7 +110,7 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
  if(celdas){cuadras.value.wrapS=cuadras.value.wrapT=T.RepeatWrapping;cuadras.value.needsUpdate=true}
  if(relieve.malla.material)Object.assign(relieve.malla.material.uniforms,orto.uniformes,uniformesNubes,uniformsCerros,luzAire,{aparece:tinte,enVuelo,cuadras,sueloLejano,cajaSuelo:{value:new T.Vector4(...sueloLejos.caja)}})
  const fundido=alturaVuelo&&relieve.fundir?.()
- let poblado=false,abierta=false,pedir=false,pidiendoSuelo=false,enPlano=0,fijo=false,espera=0
+ let poblado=false,abierta=false,pedir=false,pidiendoSuelo=false,enPlano=0,fijo=false,pronto=false,espera=0
  function desnivel(x,z){
   const h=lejana(x,z);let mayor=0
   for(let a=0;a<8;a++){
@@ -129,21 +129,43 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   if(sueloLejano.value||pidiendoSuelo||fallosSuelo>demorasSuelo.length)return
   if((proximoIntento&&performance.now()<proximoIntento)||globalThis.navigator?.onLine===false)return
   pidiendoSuelo=true
-  new T.TextureLoader().load('ciudad/lejos/suelo.webp?v='+sueloLejos.version,t=>{
+  const url='ciudad/lejos/suelo.webp?v='+sueloLejos.version
+  const preparar=t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;return t}
+  const listo=t=>{
    pidiendoSuelo=false
    reiniciarIntentos()
    globalThis.removeEventListener?.('online',reiniciarIntentos)
-   if(!pedir&&!fijo){t.dispose();return}
-   t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8
-   sueloLejano.value=t
-  },undefined,()=>{
+   if(!pedir&&!pronto){t.onUpdate?.();t.dispose();return}
+   sueloLejano.value=preparar(t)
+  },fallo=()=>{
    pidiendoSuelo=false
    const demora=demorasSuelo[fallosSuelo++]
    if(demora!==undefined)proximoIntento=performance.now()+demora
    // Tras agotar la serie, sólo una reconexión habilita nuevos intentos.
    globalThis.addEventListener?.('online',reiniciarIntentos,{once:true})
-  })
+  }
+  if(typeof createImageBitmap==='function'&&scene.userData.subirImagen)abrirSuelo(url,preparar).then(listo,fallo)
+  else new T.TextureLoader().load(url,listo,undefined,fallo)
  }
+ // Son 23 MB abierta. Una imagen de la página se descomprime y sube entera en el cuadro que la estrena: era el tirón más largo de
+ // todos, 100 ms a los cuatro segundos de entrar. Así se abre fuera del hilo y sube por franjas; sólo se muestra ya completa.
+ // Al terminar se suelta: si se pierden los gráficos se vuelve a pedir.
+ async function abrirSuelo(url,preparar){
+  const r=await fetch(url,mobile?undefined:{priority:'low'});if(!r.ok)throw Error('Suelo lejano '+r.status)
+  const imagen=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),t=preparar(new T.Texture(imagen))
+  const cerrar=()=>{t.onUpdate=null;imagen.close()}
+  await new Promise(seguir=>{
+   if(scene.userData.subirImagen(t,bien=>{if(bien)cerrar();else t.onUpdate=cerrar;seguir()}))return
+   t.onUpdate=cerrar;t.needsUpdate=true;seguir()
+  })
+  return t
+ }
+ // Una sola escucha para todas: en celular el suelo se suelta y se vuelve a pedir en cada viaje, y con una por textura se
+ // quedaban todas en memoria. Ya cerrada, la imagen mide cero.
+ renderer?.domElement?.addEventListener?.('webglcontextrestored',()=>{
+  const t=sueloLejano.value
+  if(t?.image&&!t.image.width){t.dispose();sueloLejano.value=null}
+ })
  scene.add(relieve.malla)
  // El último nivel usa el mismo id catastral y paleta que el edificio cercano.
  // Mientras el polígono real esté en escena, se omite su volumen simplificado.
@@ -354,7 +376,7 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    cola=perfilUrbano.filter(b=>!montados.has(b)&&distancia(b)<(abierta?4600:3050))
    cola.sort((a,b)=>distancia(a)-distancia(b))
   }
-  if(pedir||fijo)pedirSuelo()
+  if(pedir||pronto)pedirSuelo()
   siguienteCasa()
   if(!cola.length||ocupado)return
   if(!datos){
@@ -389,7 +411,8 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
    }
   }
   // Cuatro segundos después de entrar, para no competir con las primeras cuadras.
-  espera=sueloFijo()?espera+paso:0;fijo=espera>4;poblado=fijo&&!software
+  // El suelo se pide un poco antes: abrirlo y subirlo por franjas toma medio segundo y debe estar completo a los cuatro.
+  espera=sueloFijo()?espera+paso:0;pronto=espera>3.2;fijo=espera>4;poblado=fijo&&!software
   if(Number.isFinite(camera.position?.x)){
    acercar(camera.position.x,camera.position.z)
    reales?.actualizar(camera.position.x,camera.position.z,poblado||enVuelo.value>0)
@@ -411,20 +434,21 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   muralA.value=casasV.value>.5?casasA.value:560;muralF.value=casasV.value>.5?casasF.value:120
   // Cinco segundos después de empezar, para no competir con las primeras cuadras.
   if(mural<5&&(mural+=paso)>=5)import('./mariposaLejana.js').then(m=>{const malla=m.mariposaLejana(T,lejana,{alcance:muralA,franja:muralF});malla.layers.set(CAPA_LEJANA);scene.add(malla)}).catch(console.warn)
+  // Antes de escoger qué se ve: quedanCasas lee lo que revisar() acaba de marcar.
+  revisar()
   if(medias)medias.entero.visible=cota>(medias.entero.visible?24:32)
   for(const l of medias?[medias,...casas.values()]:casas.values())if(l){
    if(l!==medias)l.entero.visible=aparece.value>0
-   for(const m of l.partes)m.visible=poblado&&!l.entero.visible&&cercana(m,1250)
+   for(const m of l.partes)m.visible=poblado&&!l.entero.visible&&cercana(m,1250)&&quedanCasas(m,ahora.value)
   }
   for(const l of arboledas.values())if(l)for(const m of l.partes)m.visible=cercana(m,1500)
   // Conservar durante una vuelta corta. En terreno plano, soltar la
   // textura (unos 30 MiB con mipmaps) y las instancias aunque no viajemos.
   enPlano=pedir?0:enPlano+paso
-  if(enPlano>8&&(sueloLejano.value&&!fijo||casas.size&&!poblado)){
-   if(!fijo){sueloLejano.value?.dispose();sueloLejano.value=null}
+  if(enPlano>8&&(sueloLejano.value&&!pronto||casas.size&&!poblado)){
+   if(!pronto){sueloLejano.value?.dispose();sueloLejano.value=null}
    if(!poblado){for(const l of casas.values())if(l)soltar(l);casas.clear()}
   }
-  revisar()
   luz.value=hora;relieve.seleccionar(camera)
  }
 }

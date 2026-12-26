@@ -172,12 +172,18 @@ with ThreadPoolExecutor(8) as ex:T=list(ex.map(resolver,J))
 C=collections.defaultdict(list)
 for i,c,r in T:C[celda[i][0]].append((i,c,r))
 tot=collections.Counter()
+# Por columnas y no por filas: el mismo contenido pesa un tercio menos en gzip y se lee sin crear una lista por cara.
+def columnas(caras):
+    C=[[] for _ in range(18)]
+    for q in caras:
+        for j,v in enumerate(q):C[j].append(v)
+    return C
 for k,L in sorted(C.items()):
     S=[];ed={}
     for i,c,r in L:
         s=letreros(c,r);[t.update(id=i) for t in s];S+=s
         F=sorted((x for x in map(cara,r['caras']) if x[0]>1e-4),key=lambda x:-x[0]);n0=sum(a>=1.6 for a,_ in F);n1=sum(a>=.2 for a,_ in F);m=c['marco']
-        ed[i]=dict(o=m['origen'],d=m['derecha'],f=m['fondo'],cortes=[n0,n1],caras=[q for _,q in F],logos=[]);tot['n0']+=n0*2;tot['n1']+=n1*2;tot['n2']+=len(F)*2
+        ed[i]=dict(o=m['origen'],d=m['derecha'],f=m['fondo'],cortes=[n0,n1],columnas=columnas([q for _,q in F]),logos=[]);tot['n0']+=n0*2;tot['n1']+=n1*2;tot['n2']+=len(F)*2
     ancho,alto=atlas(k,S) if S else (0,0)
     for t in S:
         g=t['g'];u=[t['x']/ancho,(t['x']+t['w'])/ancho];v=[1-(t['y']+t['h'])/alto,1-t['y']/alto]

@@ -100,6 +100,12 @@ function medir(caras,ring){
  const lados=mirar(caras,u,v,total,cima),vistos=lados.filter(q=>q.muro),n=vistos.reduce((k,q)=>k+q.area,0)
  return {cajas,lados,muro:n?[0,1,2].map(e=>vistos.reduce((k,q)=>k+q.muro[e]*q.area,0)/n):null,techo:techo[3]?techo.slice(0,3).map(k=>k/techo[3]):null,vidrio:lados.reduce((k,q)=>k+q.vidrio,0)/4,alto:cima}
 }
+// El archivo guarda las caras por columnas (source/edificios_foto/compilar.py): 8 datos de toda cara, 7 más de las oblicuas y 3 de la normal.
+function filas({caras,columnas:C},n){
+ if(caras)return caras
+ let oblicua=0
+ return Array.from({length:n},(_,i)=>{const q=[];for(let j=0;j<8;j++)q.push(C[j][i]);if(q[0]>=6){for(let j=8;j<15;j++)q.push(C[j][oblicua]);oblicua++}return q})
+}
 const salida={},colores={},cuenta={fotos:0,torres:0,iguales:0,fallos:0}
 for(const [celda,archivo] of celdas){
  const foto=RAIZ+'dist/edificios/'+celda+'.bin',datos=existsSync(foto)?JSON.parse(leer(foto)):null
@@ -110,7 +116,7 @@ for(const [celda,archivo] of celdas){
   const ring=crudo.map(([x,z])=>[x/10,z/10]),caras=[],e=datos?.edificios[id]
   if(ring.length<3)continue
   if(e){
-   const {o,d:D,f:F,cortes,caras:lista}=e,P=(x,y,z)=>[o[0]+(D[0]*x+F[0]*z)*.01,.16+y*.01,o[1]+(D[1]*x+F[1]*z)*.01]
+   const {o,d:D,f:F,cortes}=e,lista=filas(e,cortes[0]),P=(x,y,z)=>[o[0]+(D[0]*x+F[0]*z)*.01,.16+y*.01,o[1]+(D[1]*x+F[1]*z)*.01]
    for(let i=0;i<cortes[0];i++){
     const q=lista[i],k=q[0],m=MATERIALES[q[1]];lineal.set(q[2]);const c={r:lineal.r,g:lineal.g,b:lineal.b}
     if(k<6){const [,,,a0,a1,b0,b1,e]=q

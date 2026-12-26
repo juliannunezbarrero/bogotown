@@ -3,7 +3,7 @@
 Cada predio tiene un módulo `<id>.js` y una ficha `<id>.json` con el tamaño y la posición del lote y los logos en SVG. Las fotos no se guardan aquí.
 
 - `revisar.mjs` ejecuta un módulo y comprueba tamaño, triángulos, partes sueltas y vidrio.
-- `compilar.py` revisa todos los módulos y publica `dist/edificios/<celda>.bin` y `<celda>.webp`, y actualiza la lista de celdas de `dist/edificiosFoto.js`. Necesita Pillow, Node y Google Chrome.
+- `compilar.py` revisa todos los módulos y publica `dist/edificios/<celda>.bin` y `<celda>.webp`, y actualiza la lista de celdas de `dist/edificiosFoto.js`. Necesita Pillow, Node y Google Chrome. Las caras van por columnas. Después, `node source/comprimir.mjs dist/edificios` aprieta el gzip sin cambiar el contenido.
 
 Para agregar una calle: carpeta nueva junto a `carrera15/`, `compilar.py`, `node source/versionar_celdas.mjs` y `python3 source/versionar_modulos.py`, en ese orden.
 

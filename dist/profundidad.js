@@ -16,7 +16,7 @@ export function profundidadInvertida(T,renderer){
  const pedida=new URLSearchParams(globalThis.location?.search).get('profundidad')
  if(pedida==='directa'||!renderer.extensions?.get?.('EXT_clip_control')||!renderer.state?.buffers?.depth?.setReversed)return null
  precisa=true
- const gl=renderer.getContext(),mapas=renderer.shadowMap,vistos=new WeakSet()
+ const gl=renderer.getContext(),vistos=new WeakSet()
  let activa=false,factor=0,unidades=0
  const ajustar=gl.polygonOffset.bind(gl)
  // Acercar una calcomanía es sumar profundidad, no restarla.
@@ -28,13 +28,19 @@ export function profundidadInvertida(T,renderer){
   // setReversed recuerda el valor de borrado ya invertido y al volver lo deja en 0.
   activa=v;z.setReversed(v);z.setClear(1);ajustar(v?-factor:factor,v?-unidades:unidades)
  }
- // El mapa del sol se dibuja desde dentro de renderer.render.
- const sombras=mapas.render
- mapas.render=function(...a){
-  if(!activa)return sombras.apply(this,a)
-  poner(false)
-  try{return sombras.apply(this,a)}finally{poner(true)}
+ // El mapa del sol se dibuja desde dentro de renderer.render. Tras perder el contexto three estrena también `shadowMap`: sin
+ // envolver el nuevo, el sol quedaba dibujado al revés y todo amanecía en sombra.
+ function envolver(){
+  const mapas=renderer.shadowMap,sombras=mapas.render
+  mapas.render=function(...a){
+   if(!activa)return sombras.apply(this,a)
+   poner(false)
+   try{return sombras.apply(this,a)}finally{poner(true)}
+  }
  }
+ envolver()
+ // three escucha primero, desde que se crea.
+ renderer.domElement?.addEventListener?.('webglcontextrestored',envolver)
  // three ordena con la profundidad proyectada: aquí crece hacia la cámara.
  const base=(a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder
  const opacos=(a,b)=>base(a,b)||a.material.id-b.material.id||b.z-a.z||a.id-b.id

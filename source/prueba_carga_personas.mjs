@@ -46,7 +46,7 @@ try{
  globalThis.fetch=async url=>{
   if(typeof url==='string'&&url.startsWith('calle/'))url=new URL(url,dist)
   if(url.protocol!=='file:')return fetchReal(url)
-  const nombre=url.pathname.split('/').pop(),datos=await readFile(new URL('calle/'+nombre,dist))
+  const ruta=url.pathname.split('/calle/').pop(),nombre=ruta.split('/').pop(),datos=await readFile(new URL('calle/'+ruta,dist))
   archivos.add(nombre);lecturas++;comprimidos+=datos.byteLength
   return new Response(datos)
  }

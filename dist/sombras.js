@@ -1,5 +1,6 @@
 import {R,alcanceSombra} from './nivelGrafico.js'
 import {penumbraGLSL} from './penumbra.js'
+import {soloProfundidad,cotaDirecta,cota} from './soloProfundidad.js'
 import {instalarEnTodos,uniformsLejana,mundoLejano} from './sombraLejana.js'
 
 // El mapa de la ciudad se mueve a saltos de texel. La transición, en cambio,
@@ -51,17 +52,22 @@ const filtroSol=profundidadSol+`
  }
 `
 
-// Se reutiliza la misma pasada de profundidad D24 del sol. Se conserva la
-// salida RGBA original para los reflejos y materiales externos al barrio.
-function prepararSol(T,renderer,sh){
+// Se reutiliza la misma pasada de profundidad D24 del sol. En celular
+// (`comparar`) se conserva la salida RGBA original para los reflejos y los
+// materiales externos al barrio; en computador todos leen la cota directa.
+let revisarSol=null
+function prepararSol(T,renderer,sh,comparar){
  const {x,y}=sh.mapSize
  if(sh.map||!renderer.capabilities.isWebGL2||renderer.shadowMap.type!==T.PCFSoftShadowMap||
     Math.max(x,y)>renderer.capabilities.maxTextureSize||
-    new URLSearchParams(globalThis.location?.search).get('pcf')==='manual')return null
+    new URLSearchParams(globalThis.location?.search).get('pcf')==='manual'||
+    !comparar&&!(renderer.properties?.get&&renderer.initRenderTarget))return null
  const gl=renderer.getContext(),previo=renderer.getRenderTarget()
  const profundidad=new T.DepthTexture(x,y,T.UnsignedIntType)
- profundidad.minFilter=profundidad.magFilter=T.LinearFilter
- profundidad.compareFunction=T.LessEqualCompare
+ if(comparar){
+  profundidad.minFilter=profundidad.magFilter=T.LinearFilter
+  profundidad.compareFunction=T.LessEqualCompare
+ }
  const mapa=new T.WebGLRenderTarget(x,y,{
   depthTexture:profundidad,minFilter:T.NearestFilter,magFilter:T.NearestFilter
  })
@@ -78,6 +84,11 @@ function prepararSol(T,renderer,sh){
  if(!completo)return null
  // Three sólo actualiza la proyección al crear su propio mapa.
  sh.camera.updateProjectionMatrix()
+ if(!comparar){
+  revisarSol=cotaDirecta(renderer,mapa)
+  renderer.setRenderTarget(previo)
+  T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment.replace('unpackRGBAToDepth( texture2D( depths, uv ) )',cota('texture2D( depths, uv )'))
+ }
  return mapa
 }
 const locales=`
@@ -104,7 +115,7 @@ const receptores=new Set(['road','paint','pavers','ladrilloVirrey','paving','gra
 const penumbraArquitectura=new Set(['brick','ladrilloFoto','clay','urbano','travertino','rojo93','adoquinUsaquen'])
 export function sombras(T,renderer,camera,sun,ligero,hardware=false){
  const opciones=new URLSearchParams(globalThis.location?.search)
- const mapaSol=hardware&&prepararSol(T,renderer,sun.shadow)
+ const mapaPropio=(hardware||!ligero)&&prepararSol(T,renderer,sun.shadow,hardware),mapaSol=hardware&&mapaPropio
  const {camera:camaraSol}=sun.shadow
  const volumenSol={value:new T.Vector2(camaraSol.right-camaraSol.left,camaraSol.far-camaraSol.near)}
  const penumbra=opciones.get('sol')!=='fijo'&&opciones.get('pcf')!=='manual'
@@ -161,13 +172,14 @@ export function sombras(T,renderer,camera,sun,ligero,hardware=false){
   const luces=suave?(local?movilSuave:fijoSuave):(local?movil:fijo)
   shader.fragmentShader=filtro+(local?locales:'')+shader.fragmentShader.replace('#include <lights_fragment_begin>',luces)
   if(suave)shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',
-   '#include <shadowmap_pars_fragment>\n'+(mapaSol?'#define PROFUNDIDAD_SOL\n':'')+penumbraGLSL)
+   '#include <shadowmap_pars_fragment>\n'+(mapaSol?'#define PROFUNDIDAD_SOL\n':'')+penumbraGLSL())
  }
  // Una vista de la geometría ya simplificada de cada reflejo. Conserva la
  // matriz y el esqueleto por referencia, sin volver a animar ni copiar huesos.
  let activo=true
  function preparar(proyectar=true){
   ampliar()
+  revisarSol?.()
   activo=proyectar
   if(!activo){u.hayActores.value=0;return}
   vista.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
@@ -244,7 +256,7 @@ export function sombras(T,renderer,camera,sun,ligero,hardware=false){
  }
  function dibujar(){
   // La primera vista reflejada aún no tiene sombra de ciudad para leer.
-  if(mapaSol&&!sun.shadow.map){sun.shadow.map=mapaSol;renderer.shadowMap.needsUpdate=true}
+  if(mapaPropio&&!sun.shadow.map){sun.shadow.map=mapaPropio;renderer.shadowMap.needsUpdate=true}
   if(iniciado&&!u.hayActores.value)return
   centro.copy(camera.position);centro.y-=1
   dir.subVectors(sun.position,sun.target.position).normalize()
@@ -256,6 +268,7 @@ export function sombras(T,renderer,camera,sun,ligero,hardware=false){
   const anterior=renderer.getRenderTarget(),pendiente=renderer.shadowMap.needsUpdate
   try{
    renderer.shadowMap.needsUpdate=false
+   soloProfundidad(renderer,destino)
    renderer.setRenderTarget(destino)
    renderer.render(escena,ojo)
    iniciado=true

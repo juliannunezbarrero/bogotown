@@ -1,19 +1,23 @@
 // Verificar ambas distribuciones con el cargador y las mallas del juego.
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
-import {gzipSync} from 'node:zlib'
+import {readFile,readdir} from 'node:fs/promises'
+import {gzipSync,gunzipSync} from 'node:zlib'
 import {join} from 'node:path'
 const base=new URL('../dist/',import.meta.url)
 const modelos=Object.keys(JSON.parse(await readFile(new URL('autos/indice.json',base))))
 const original=globalThis.fetch
+// La red no comprime los .bin: si uno queda crudo, el jugador baja el doble. Se arregla con source/comprimir.mjs.
+const esGzip=d=>d[0]===31&&d[1]===139&&d[2]===8
+for(const c of ['','cerca/'])for(const n of (await readdir(new URL('autos/'+c,base))).filter(n=>n.endsWith('.bin')).map(n=>c+n))assert.ok(esGzip(await readFile(new URL('autos/'+n,base))),n+' sin comprimir: node source/comprimir.mjs dist/autos')
 try{
  const a=await import('../dist/autosReales.js?original')
  const b=await import('../dist/autosReales.js?comprimido')
- const leer=async ruta=>new Response(await readFile(new URL(ruta,base)))
+ const crudo=d=>esGzip(d)?gunzipSync(d):d
+ const leer=async ruta=>new Response(crudo(await readFile(new URL(ruta,base))))
  const compacto=async ruta=>{
   const nombre=new URL(ruta,base)
   if(!nombre.pathname.endsWith('.bin'))return leer(ruta)
-  const datos=process.argv[2]?await readFile(join(process.argv[2],nombre.pathname.split('/').pop())):gzipSync(await readFile(nombre))
+  const datos=process.argv[2]?await readFile(join(process.argv[2],nombre.pathname.split('/autos/').pop())):gzipSync(crudo(await readFile(nombre)))
   return new Response(datos)
  }
  globalThis.fetch=leer

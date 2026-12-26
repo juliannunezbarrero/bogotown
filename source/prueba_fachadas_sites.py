@@ -6,10 +6,7 @@ import sys
 import tarfile
 
 
-def verificar(datos, referencia):
-    if 'fachadas' in datos:
-        assert 'edificios' not in datos
-        datos['edificios'] = datos.pop('fachadas')
+def por_filas(datos):
     for predio in datos['edificios'].values():
         if 'columnas' not in predio:  # gzip original si ya era más pequeño
             continue
@@ -25,7 +22,14 @@ def verificar(datos, referencia):
                 fila.extend(col[normal] for col in columnas[15:])
                 normal += 1
             filas.append(fila)
-    assert datos == referencia
+    return datos
+
+
+def verificar(datos, referencia):
+    if 'fachadas' in datos:
+        assert 'edificios' not in datos
+        datos['edificios'] = datos.pop('fachadas')
+    assert por_filas(datos) == referencia
 
 
 if __name__ == '__main__':
@@ -41,7 +45,7 @@ if __name__ == '__main__':
                 assert archivo == ruta.read_bytes(), ruta
                 continue
             rutas.remove(ruta)
-            original = json.loads(gzip.decompress(ruta.read_bytes()))
+            original = por_filas(json.loads(gzip.decompress(ruta.read_bytes())))
             verificar(json.loads(gzip.decompress(archivo)), original)
             sectores += 1
             predios += len(original['edificios'])

@@ -286,6 +286,29 @@ try{
    mats[key].userData.repintarFoto();await iniciada();g.userData.liberarLetrerosFoto()
    await espera();assert.equal(cerradas,3);assert.equal(original.version,0)
    g.userData.liberarCalle?.();for(const o of g.children)o.geometry.dispose()
+   // Con subida por franjas la lámina nueva releva a la que se ve sólo cuando ya está completa.
+   const {scene}=await cargar('render');let terminar=null,nueva=null
+   scene.userData.subirImagen=(t,listo)=>{if(t.image.width<1024)return false;nueva=t;terminar=listo;return true}
+   try{
+    cerradas=0
+    const lejos=await construirSector(id,1,null,null,null,mod,calles.modelo(id)),chica=mats[key].map
+    await espera();assert.equal(chica.image.width,512);chica.onUpdate()
+    const junto=await construirSector(id,2,null,null,null,mod,calles.modelo(id))
+    await espera();assert.equal(nueva.image.width,2032)
+    assert.equal(mats[key].map,chica,'La anterior se sigue viendo mientras sube la nueva')
+    assert.deepEqual([nueva.flipY,nueva.anisotropy,nueva.colorSpace],[chica.flipY,chica.anisotropy,chica.colorSpace])
+    // Volver a pedir lo mismo no empieza de nuevo.
+    const primera=nueva;await mats[key].userData.actualizarFoto();assert.equal(nueva,primera);assert.equal(soltar,null)
+    let sueltas=0;chica.addEventListener('dispose',()=>sueltas++)
+    terminar(true);assert.equal(mats[key].map,nueva);assert.equal(sueltas,1);assert.equal(cerradas,2,'La imagen abierta se suelta al terminar')
+    // La cuadra se va a mitad de la subida: se sueltan las dos.
+    junto.userData.liberarLetrerosFoto();await espera();assert.equal(mats[key].map.image.width,512);mats[key].map.onUpdate()
+    const otra=await construirSector(id,2,null,null,null,mod,calles.modelo(id));await espera()
+    let botada=0;nueva.addEventListener('dispose',()=>botada++);cerradas=0
+    for(const q of [lejos,otra]){q.userData.liberarLetrerosFoto();q.userData.liberarCalle?.();for(const o of q.children)o.geometry.dispose()}
+    assert.equal(botada,1);assert.equal(cerradas,1);assert.equal(mats[key],undefined)
+    for(const o of junto.children)o.geometry.dispose();junto.userData.liberarCalle?.()
+   }finally{delete scene.userData.subirImagen}
   }finally{delete globalThis.createImageBitmap}
  }
  assert.equal(perfiles.size,0)

@@ -2,6 +2,7 @@
 // para medir las franjas y el rótulo nunca se lanzan durante la partida.
 import * as T from '../../dist/three.module.min.js'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {geometria,texturaTaxi,texturaServicio,texturaBus} from '../../dist/autosReales.js'
 const raiz=new URL('../../dist/autos/',import.meta.url)
 const archivo=new URL('indice.json',raiz),indice=JSON.parse(readFileSync(archivo))
@@ -216,7 +217,7 @@ function rotulosBus(clave){
  return g
 }
 const cargar=(clave,piezas=['chapa','luna'])=>{
- const meta=indice[clave],b=readFileSync(new URL(clave+'.bin',raiz)),partes={}
+ const meta=indice[clave],f=readFileSync(new URL(clave+'.bin',raiz)),b=f[0]===31&&f[1]===139?gunzipSync(f):f,partes={}
  for(const k of piezas)partes[k]=geometria(b.buffer,b.byteOffset,meta.cerca[k],meta.escala,k==='luna')
  hechos.set(clave+'|cerca',{partes,ancho:2*meta.ejes[0]+meta.anchoRueda+.12})
  return meta

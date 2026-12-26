@@ -9,6 +9,8 @@ import {aireSimpleGLSL,luzAire} from './atmosfera.js'
 import {esMovil} from './moviles.js'
 import {luzReflejo} from './luzDelDia.js'
 import {lejana,uniformsLejana,solLejanoGLSL} from './sombraLejana.js'
+import {soltarAlSubir,desplegar} from './soltar.js'
+import {cota} from './soloProfundidad.js'
 import {brillo} from './brillo.js'
 
 // Color medio, lineal, de las texturas que la copia no lee. El color de vértice
@@ -19,7 +21,12 @@ const medias={red_bricks_04:[.126,.050,.019],red_brick:[.277,.138,.086],concrete
  cesped:[.156,.119,.049],cortezas:[.254,.180,.110]}
 
 import {plan} from './planificador.js'
-export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null){
+// Los arreglos a medio crecer se sueltan ya: por cada cuadra eran varios MiB
+// que se quedaban ocupados hasta que pasara el recolector.
+const soltarArreglo=a=>{a.buffer.transfer?.(0)}
+// Fuera de prepararLote: una función nacida allá deja vivo todo lo de allá mientras exista la copia.
+const aliasColor={get(){return this._colorsTexture}}
+export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null,enlazar=null){
  const solCiudad=scene.children.find(o=>o.isDirectionalLight&&o.castShadow)?.shadow
  const reloj=scene.userData?.reloj
  const u={
@@ -84,7 +91,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    vec2 uv=abs(q.xy-.5);
    float borde=max(uv.x,uv.y);
    if(haySol<.5||borde>=.49||q.z<=.0||q.z>=1.)return lejos;
-   float fondo=unpackRGBAToDepth(texture2D(profundidad,q.xy));
+   float fondo=${cota('texture2D(profundidad,q.xy)')};
    float sombra=smoothstep(.00012,.00044,q.z-fondo);
    return mix(1.-sombra*.96,lejos,smoothstep(.355,.49,borde));
   }
@@ -325,13 +332,20 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   // Ceder también por número de celdas en fachadas muy fragmentadas.
   const carasPorPaso=multiple?768:2048,indicesPorPaso=multiple?4096:8192
   const umbral=ligero?.009:.0025
+  // Normal y color de una cuadra pueden estar plegados (soltar.js): se abren sólo mientras se lee la malla.
+  const desplegado=a=>{
+   const f=a?.isInterleavedBufferAttribute?a.data:a
+   if(!f?.plegado)return a
+   const arr=desplegar(f)
+   return f===a?new T.BufferAttribute(arr,a.itemSize,a.normalized):new T.InterleavedBufferAttribute(new T.InterleavedBuffer(arr,f.stride),a.itemSize,a.offset,a.normalized)
+  }
   function* leer(o){
    if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh)return
    const g=o.geometry,m=o.material
    if(!g.index||!g.attributes.position||!m?.color||!m.visible||m.isShadowMaterial||m.userData?.sinReflejo)return
    const tipo=clase(m),mat=o.matrixWorld,[fr,fg,fb]=aporte.get(m)??uno
    const base={r:m.color.r*fr,g:m.color.g*fg,b:m.color.b*fb}
-   const {position:p,normal:n,color:color,uv}=g.attributes
+   const {position:p,uv}=g.attributes,n=desplegado(g.attributes.normal),color=desplegado(g.attributes.color)
    if(!n||!color||(!tipo&&(m.transparent||m.alphaTest>0)))return
    const idx=g.index.array
    const local=mat.equals(identidad)
@@ -339,7 +353,12 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    // cada componente en esa ruta, conservando los formatos de otros modelos.
    const plano=(a,k)=>a?.array instanceof Float32Array&&!a.isInterleavedBufferAttribute&&!a.normalized&&a.itemSize===k?a.array:null
    const xyz=plano(p,3),normales=plano(n,3),rgb=plano(color,3),textura=plano(uv,2)
+   // Camino rápido para los atributos compactos de Batch (Int8/Int16 en normales y Uint16 en color).
+   const normalesEmp=!normales&&(n.array instanceof Int8Array||n.array instanceof Int16Array)&&!n.isInterleavedBufferAttribute&&n.normalized&&n.itemSize===4?n.array:null
+   const rgb16=!rgb&&color.isInterleavedBufferAttribute&&color.data.array instanceof Uint16Array&&color.data.stride===4&&color.offset===0&&color.normalized&&color.itemSize===3?color.data.array:null
+   const br=base.r/65535,bg=base.g/65535,bb=base.b/65535
    if(p.count>tabla.length){
+    soltarArreglo(tabla);soltarArreglo(propia)
     tabla=new Uint32Array(p.count)
     propia=new Uint32Array(p.count)
    }else propia.fill(0,0,p.count)
@@ -351,8 +370,9 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    function vertice(dest,v,i){
     if(propia[i]===dest.id)return tabla[i]
     const j3=3*i
-    if(normales){
-     const x=normales[j3],y=normales[j3+1],z=normales[j3+2]
+    if(normales||normalesEmp){
+     const s=normales?j3:4*i,arr=normales||normalesEmp
+     const x=arr[s],y=arr[s+1],z=arr[s+2]
      if(nx!==x||ny!==y||nz!==z){
       normal.set(nx=x,ny=y,nz=z)
       if(local)normal.normalize()
@@ -367,11 +387,12 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
     }
     const x=textura?textura[i*2]:uv?uv.getX(i):0,y=textura?textura[i*2+1]:uv?uv.getY(i):0
     if(dest.n===dest.d.length){
-     const nueva=new Float32Array(dest.n*2);nueva.set(dest.d);dest.d=nueva
+     const nueva=new Float32Array(dest.n*2);nueva.set(dest.d);soltarArreglo(dest.d);dest.d=nueva
     }
     const t=dest.d,j=dest.n;dest.n+=11
     t[j]=v.x;t[j+1]=v.y;t[j+2]=v.z
     if(rgb){t[j+3]=base.r*rgb[j3];t[j+4]=base.g*rgb[j3+1];t[j+5]=base.b*rgb[j3+2]}
+    else if(rgb16){const j4=4*i;t[j+3]=br*rgb16[j4];t[j+4]=bg*rgb16[j4+1];t[j+5]=bb*rgb16[j4+2]}
     else{t[j+3]=base.r*color.getX(i);t[j+4]=base.g*color.getY(i);t[j+5]=base.b*color.getZ(i)}
     t[j+6]=x;t[j+7]=y;t[j+8]=tipo===7&&y<0&&y>=-15?0:tipo
     t[j+9]=luzX;t[j+10]=luzY
@@ -403,7 +424,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
     }
     ultimoId=id;ultimoBloque=bloque
     if(bloque.ni===bloque.indices.length){
-     const dobles=new Uint32Array(bloque.ni*2);dobles.set(bloque.indices);bloque.indices=dobles
+     const dobles=new Uint32Array(bloque.ni*2);dobles.set(bloque.indices);soltarArreglo(bloque.indices);bloque.indices=dobles
     }
     const j=bloque.ni,out=bloque.indices
     out[j]=vertice(bloque,a,ia)
@@ -420,7 +441,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   }
   yield
   usados=0
-  const mallas=[],familias=[[],[]],simples=[],envios=[]
+  const mallas=[],familias=[[],[]],simples=[],envios=[],sueltos=[]
   for(const bloque of bloques.values()){
    const {d,n,suelo,indices,ni}=bloque
    // Los lotes grandes copian la vista intermedia al consolidarse. Los
@@ -433,6 +454,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    const idx=indices.subarray(0,ni)
    g.setIndex(new T.BufferAttribute(agrupar?idx:new Tipo(idx),1))
    if(rayos&&!suelo)envios.push(bloque)
+   else sueltos.push(d,indices)
    g.boundingSphere=esferaCelda(d,n)
    familias[+suelo].push(g)
    usados+=ni
@@ -510,15 +532,18 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    // Three r178 crea la clave con _colorsTexture y la contrasta con
    // colorTexture. Sin el alias, null !== undefined invalida cada dibujo
    // (también en los lotes que no se recortan).
-   if(!('colorTexture' in mesh)&&'_colorsTexture' in mesh)
-    Object.defineProperty(mesh,'colorTexture',{get(){return this._colorsTexture}})
+   if(!('colorTexture' in mesh)&&'_colorsTexture' in mesh)Object.defineProperty(mesh,'colorTexture',aliasColor)
    mesh.computeBoundingSphere()
    montar(mesh)
   }
+  // Todas las mallas tienen ya su propia copia. Lo de `envios` se cede al hilo de los rayos.
+  for(const a of sueltos)soltarArreglo(a)
+  soltarArreglo(tabla);soltarArreglo(propia)
   // La copia se dibuja por primera vez en la pasada del espejo, a menudo
   // con varios MiB de una vez. Sus atributos suben por tramos en la cola
   // de fondo, sin retrasar la cuadra; la copia entra al espejo al estar lista.
-  for(const m of mallas)scene.userData.encolarSubida?.(null,m.geometry)
+  // Nadie vuelve a leerla: no queda otra copia en JavaScript. Si se pierden los gráficos se rehace desde la escena (restaurar).
+  for(const m of mallas){soltarAlSubir(T,m.geometry);scene.userData.encolarSubida?.(null,m.geometry)}
   return {mallas,simples,envios}
  }
  // Preparar la nueva copia dentro del presupuesto de generación de la
@@ -632,7 +657,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   }
   lotes.delete(o)
  }
- const lejanas=gemelas(T,copia,u,acabado.fragmentShader,frente,poniente,clase,aporte)
+ const lejanas=gemelas(T,copia,u,acabado.fragmentShader,frente,poniente,clase,aporte,enlazar)
  function incluir(o){
   if(!ligero&&lejanas.incluir(o))return
   if(o.userData.soloSubida||esMovil(o)||o.isLight||o.isInstancedMesh)return
@@ -808,6 +833,12 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   else v.set(0,0,0,1)
   const elegido=n?Math.min(alcance,Math.max(cerca,radio)):cerca
   if(elegido!==radioActivo)ubicar(elegido)
+ }
+ // Gráficos recuperados: las copias ya no tienen con qué volver a subir. Se rehacen como al llegar de un viaje.
+ actualizar.restaurar=()=>{
+  for(const o of [...enCurso.keys(),...preparados.keys(),...lotes.keys()])retirar(o)
+  retirar(fijos)
+  prevX=prevZ=Infinity
  }
  actualizar.dispose=()=>{
   scene.removeEventListener('childadded',alta);scene.removeEventListener('childremoved',baja)

@@ -71,6 +71,101 @@ function comprobar(datos,base,tabla){
  for(const [desde,nv,ni] of Object.values(tabla))
   if(base+desde+nv*16+ni*2>datos.byteLength)throw Error('Malla de auto incompleta')
 }
+// Las mallas cercanas viajan apretadas, en autos/cerca (source/autos/apretar.mjs). Las de siempre siguen en autos/ con su formato: una
+// partida abierta desde antes de publicar las pide ahí y no sabe abrir éstas. Cómo van: cada dato se guarda como lo que falta para llegar a él desde otro
+// vértice de su triángulo, y por columnas; así el gzip pesa la mitad. Al abrir queda el archivo original, byte por byte: el orden de
+// los vértices también cuenta, porque el reflejo y la sombra (moviles.js) se quedan con el primero de cada casilla. Una malla sin la firma se usa tal cual.
+export const firmaApretada=0x31525041 // «APR1»
+// Normal de la cara en la escala del archivo. La usan el que aprieta y el que abre: sólo sumas, productos y raíz, que dan igual en
+// todos los navegadores.
+export function normalCara(P,a,b,c,sale){
+ const x=P[a],y=P[a+1],z=P[a+2],u=P[b]-x,v=P[b+1]-y,w=P[b+2]-z,r=P[c]-x,s=P[c+1]-y,t=P[c+2]-z
+ const X=v*t-w*s,Y=w*r-u*t,Z=u*s-v*r,l=Math.sqrt(X*X+Y*Y+Z*Z)
+ sale[0]=l?Math.round(X/l*127):0;sale[1]=l?Math.round(Y/l*127):0;sale[2]=l?Math.round(Z/l*127):0
+}
+// Cada llamada a `pieza` llena la siguiente de la tabla: quien la usa decide los turnos. Una espera de más por pieza demoraba la entrada
+// al juego cerca de medio segundo, porque la pantalla de carga aguarda a los carros cercanos.
+export function abrirPorPiezas(datos,tablas){
+ if(datos.byteLength<8||new DataView(datos).getUint32(0,true)!==firmaApretada)return {datos,pieza(){}}
+ const largo=new DataView(datos).getUint32(4,true),fuente=new Uint8Array(datos,8),abierto=new ArrayBuffer(largo),lista=Object.values(tablas)
+ let NV=0,NI=0,U=0
+ for(const [,nv,ni] of lista){NV+=nv;NI+=ni}
+ const repite=2*NI,puntos=repite+2*NV
+ for(let i=0;i<NV;i++)if(!(fuente[repite+i]|fuente[repite+NV+i]))U++
+ const normales=puntos+6*U,resto=normales+3*NV
+ if(fuente.length!==resto+7*NV)throw Error('Malla de auto incompleta')
+ let vi=0,ii=0,ui=0,n=0
+ const cara=[0,0,0]
+ function pieza(){
+  const [desde,nv,ni]=lista[n++]
+  const v16=new Int16Array(abierto,desde,nv*8),v8=new Int8Array(abierto,desde,nv*16),indices=new Uint16Array(abierto,desde+nv*16,ni),P=new Int32Array(nv*3)
+  let hay=0
+  for(let t=0;t<ni;t+=3){
+   const primero=hay
+   for(let e=0;e<3;e++,ii++){
+    const k=hay-(fuente[ii]|fuente[NI+ii]<<8)
+    indices[t+e]=k;if(k===hay)hay++
+   }
+   if(hay===primero)continue
+   for(let e=0;e<3;e++){
+    const x=indices[t+e];if(x<primero||e&&x===indices[t]||e===2&&x===indices[t+1])continue
+    const r=vecino(indices,t,x),j=3*x,k=3*r,m=vi+x,d=fuente[repite+m]|fuente[repite+NV+m]<<8
+    if(d)for(let q=0;q<3;q++)P[j+q]=P[3*(x-d)+q]
+    else{
+     for(let q=0;q<3;q++){const z=fuente[puntos+2*q*U+ui]|fuente[puntos+(2*q+1)*U+ui]<<8;P[j+q]=((x?P[k+q]:0)+(z>>>1^-(z&1)))<<16>>16}
+     ui++
+    }
+    for(let q=0;q<3;q++)v16[8*x+q]=P[j+q]
+   }
+   normalCara(P,3*indices[t],3*indices[t+1],3*indices[t+2],cara)
+   for(let x=primero;x<hay;x++){
+    const r=vecino(indices,t,x),o=16*x,m=vi+x
+    for(let q=0;q<3;q++){const z=fuente[normales+q*NV+m];v8[o+6+q]=cara[q]+(z>>>1^-(z&1))}
+    for(let q=0;q<7;q++)v8[o+9+q]=(x?v8[16*r+9+q]:0)+fuente[resto+q*NV+m]
+   }
+  }
+  devolverOrden(abierto,desde,nv,indices)
+  vi+=nv
+ }
+ return {datos:abierto,pieza}
+}
+export function abrirMalla(datos,tablas){
+ const abierta=abrirPorPiezas(datos,tablas)
+ for(const _ in tablas)abierta.pieza()
+ return abierta.datos
+}
+// convertir.py deja los vértices de cada pieza sin repetir y ordenados por sus 16 bytes. Apretados van por orden de aparición: aquí se
+// vuelven a ordenar. La clave lleva los seis bytes de la posición y el número del vértice; los que comparten posición se ordenan aparte.
+function devolverOrden(abierto,desde,nv,indices){
+ const b=new Uint8Array(abierto,desde,nv*16),claves=new BigUint64Array(nv),k32=new Uint32Array(claves.buffer),lugar=new Uint16Array(nv)
+ const [bajo,alto]=ordenBytes
+ for(let i=0,o=0;i<nv;i++,o+=16){
+  k32[2*i+bajo]=(b[o+4]<<24|b[o+5]<<16|i)>>>0
+  k32[2*i+alto]=(b[o]<<24|b[o+1]<<16|b[o+2]<<8|b[o+3])>>>0
+ }
+ claves.sort()
+ const antes=i=>k32[2*i+bajo]&65535,misma=(i,j)=>k32[2*i+alto]===k32[2*j+alto]&&k32[2*i+bajo]>>>16===k32[2*j+bajo]>>>16
+ const menor=(x,y)=>{for(let q=6;q<16;q++){const d=b[16*x+q]-b[16*y+q];if(d)return d<0}return false}
+ const orden=new Uint16Array(nv)
+ for(let i=0;i<nv;i++){
+  const x=antes(i);let j=i
+  while(j&&misma(j-1,i)&&menor(x,orden[j-1])){orden[j]=orden[j-1];j--}
+  orden[j]=x
+ }
+ const copia=new Uint32Array(abierto.slice(desde,desde+nv*16)),v=new Uint32Array(abierto,desde,nv*4)
+ for(let i=0;i<nv;i++){
+  const o=4*orden[i],d=4*i
+  lugar[orden[i]]=i;v[d]=copia[o];v[d+1]=copia[o+1];v[d+2]=copia[o+2];v[d+3]=copia[o+3]
+ }
+ for(let i=0;i<indices.length;i++)indices[i]=lugar[indices[i]]
+}
+// En qué mitad de un entero de 64 bits queda cada palabra de 32.
+const ordenBytes=new Uint32Array(new BigUint64Array([1n]).buffer)[0]?[0,1]:[1,0]
+// La última esquina del triángulo que ya se conocía cuando nació el vértice x; si no hay, el vértice anterior.
+export function vecino(indices,t,x){
+ for(let e=2;e>=0;e--)if(indices[t+e]<x)return indices[t+e]
+ return x?x-1:0
+}
 // Nivel medio: índices sobre los vértices de la malla lejana y unos puntos propios, en milímetros (source/autos/medio.mjs).
 function repartirMedios(modelos,datos){
  if(datos.byteLength&1)return null
@@ -242,12 +337,17 @@ async function pedir(){
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
-  const datos=await leer('autos/'+clave+'.bin','arrayBuffer'),partes={}
+  const apretada=await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),{datos,pieza:abrirPieza}=abrirPorPiezas(apretada,meta.cerca),partes={}
   comprobar(datos,0,meta.cerca)
   for(const [pieza,tabla] of Object.entries(meta.cerca)){
    await turno()
+   abrirPieza()
    partes[pieza]=geometria(datos,0,tabla,meta.escala,pieza==='luna'||pieza==='faro')
   }
+  // El índice era una ventana sobre la malla abierta y la retenía entera, a 16 bytes por vértice. Se copia y lo demás se devuelve.
+  for(const {index} of Object.values(partes))index.array=index.array.slice()
+  if(datos!==apretada)apretada.transfer?.(0)
+  datos.transfer?.(0)
   if(conInterior(clave)){await turno();partes.moldura=agregarInterior(clave,partes.moldura,partes.luna,meta)}
   cercanos.set(clave,partes)
   reintentos.delete(clave)

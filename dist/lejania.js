@@ -13,6 +13,23 @@ export const TESELA=512
 import {radioCopas} from './nivelGrafico.js'
 import {ortoGLSL} from './ortoAerea.js'
 const cuantos=8,tonos=20
+const velocidad=(1/SEGUNDOS).toFixed(3),ritmo=Math.fround(velocidad)
+// Sólo para edificios: las copas también dependen de la distancia a cada cámara.
+// Si todos se retiran, recordar el último hasta que cambie el búfer compartido.
+export function quedanCasas(m,ahora){
+ const g=m.geometry,{data,offset}=g.attributes.cambio,u=m.userData
+ if(u.versionCambio!==data.version){
+  let ultimo=0
+  for(let i=offset,fin=i+g.instanceCount;i<fin;i++){
+   const t=data.array[i]
+   if(t>=0){ultimo=Infinity;break}
+   ultimo=Math.max(ultimo,-t)
+  }
+  u.ultimoRetiro=ultimo;u.versionCambio=data.version
+ }
+ // El shader recibe flotantes de 32 bits y usa la velocidad redondeada a tres decimales.
+ return Math.fround(Math.fround(ahora)-u.ultimoRetiro)*ritmo<=1
+}
 export function material(T,{sombraNubesGLSL,aireSimpleGLSL,uniformes,arbol=0,radioArbol=476}){
  return new T.ShaderMaterial({uniforms:{...uniformes,arbol:{value:arbol},radioCopas},
   vertexShader:sombraNubesGLSL+`
@@ -28,7 +45,7 @@ export function material(T,{sombraNubesGLSL,aireSimpleGLSL,uniformes,arbol=0,rad
    void main(){
     distancia=length(lugar.xz-cameraPosition.xz);
     // cambio>0: a la vista desde ese instante. cambio<0: retirándose desde ese instante.
-    float t=clamp((ahora-abs(cambio))*${(1/SEGUNDOS).toFixed(3)},0.,1.);
+    float t=clamp((ahora-abs(cambio))*${velocidad},0.,1.);
     fundido=cambio>0.?t:1.-t;
     float atras=cambio<0.?1.:0.;
     // La copa cercana se deshace con el mismo patrón entre ${radioArbol-48} y ${radioArbol} m (render.js):
