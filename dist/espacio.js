@@ -43,28 +43,35 @@ function insertar(c,obj,x0,z0,x1,z1){
   const k=i*8192+j
   if(!solidos.has(k))solidos.set(k,new Set())
   solidos.get(k).add(obj)
-  if(c)c.refs.push([k,obj])
+  if(c){c.claves.push(k);c.objetos.push(obj)}
  }
 }
 function poligono(c,ring,agua,nivel=0,bajo=false,cupo=null){
  if(ring.length<3)return
  let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity
- const lados=[]
- for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-  const [x,z]=ring[i]
-  x0=min(x0,x);z0=min(z0,z);x1=max(x1,x);z1=max(z1,z)
-  lados.push(segmento(x,z,...ring[j]))
- }
- insertar(c,{lados,agua,nivel,bajo,cupo,x0,z0,x1,z1},x0,z0,x1,z1)
+ for(const [x,z] of ring){x0=min(x0,x);z0=min(z0,z);x1=max(x1,x);z1=max(z1,z)}
+ // Todas las esquinas del sector van en un solo arreglo de números: como un objeto por lado, sólo los de una vista eran 98.000. Primero
+ // la caja y luego cada esquina; un lado va de una esquina a la anterior.
+ const {puntos}=c,desde=puntos.length
+ puntos.push(x0,z0,x1,z1)
+ for(const [x,z] of ring)puntos.push(x,z)
+ const obj={lados:null,desde,hasta:puntos.length,agua,nivel,bajo,cupo}
+ c.poligonos.push(obj)
+ insertar(c,obj,x0,z0,x1,z1)
 }
+const lejosDeCaja=({lados:p,desde:k},x,z,r)=>x<p[k]-r||x>p[k+2]+r||z<p[k+1]-r||z>p[k+3]+r
 function toca(o,x,z,r){
  if(o.radio)return (x-o.x)**2+(z-o.z)**2<(o.radio+r)**2
  if(!o.lados)return distancia2(x,z,o)<r*r
- if(x<o.x0-r||x>o.x1+r||z<o.z0-r||z>o.z1+r)return false
+ if(lejosDeCaja(o,x,z,r))return false
+ const p=o.lados,hasta=o.hasta
  let dentro=false
- for(const s of o.lados){
-  if(distancia2(x,z,s)<r*r)return true
-  if((s.z>z)!==(s.z+s.dz>z)&&x<s.x+s.dx*(z-s.z)/s.dz)dentro=!dentro
+ for(let k=o.desde+4,j=hasta-2;k<hasta;j=k,k+=2){
+  // Las mismas cuentas de segmento() y distancia2(), con las esquinas a la mano.
+  const sx=p[k],sz=p[k+1],dx=p[j]-sx,dz=p[j+1]-sz,l2=dx*dx+dz*dz
+  const a=x-sx,b=z-sz,t=l2?max(0,min(1,(a*dx+b*dz)/l2)):0
+  if((a-t*dx)**2+(b-t*dz)**2<r*r)return true
+  if((sz>z)!==(sz+dz>z)&&x<sx+dx*(z-sz)/dz)dentro=!dentro
  }
  return dentro
 }
@@ -78,7 +85,7 @@ export function registrar(id,[vias,predios,zonas,arboles]){
  }
  retirar(id)
  bicis.registrar(id,zonas)
- const c={ejes:[],bloquesViales:[],calzadas:new Map(),refs:[]}
+ const c={ejes:[],bloquesViales:[],calzadas:new Map(),claves:[],objetos:[],puntos:[],poligonos:[]}
  celdas.set(codigo(id),c)
  // El catastro corta la vía en el lindero del aeropuerto. El pavimento
  // interior ya lo dibuja elDoradoAire. Registrar sólo su eje de colisión
@@ -154,15 +161,18 @@ export function registrar(id,[vias,predios,zonas,arboles]){
   const radio=max(.085,min(.26,h*.018))
   insertar(c,{x,z,radio},x-radio,z-radio,x+radio,z+radio)
  }
+ const lados=Float64Array.from(c.puntos)
+ for(const o of c.poligonos)o.lados=lados
+ c.puntos=c.poligonos=null
 }
 export function retirar(id){
  ultimoSolido=undefined
  bicis.retirar(id)
  const key=codigo(id),c=celdas.get(key)
  if(!c)return
- for(const [k,obj] of c.refs){
-  const bucket=solidos.get(k)
-  bucket.delete(obj)
+ for(let i=0;i<c.claves.length;i++){
+  const k=c.claves[i],bucket=solidos.get(k)
+  bucket.delete(c.objetos[i])
   if(!bucket.size)solidos.delete(k)
  }
  celdas.delete(key)
@@ -283,7 +293,7 @@ function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
   if(!bucket)continue
   for(const o of bucket){
    // La caja primero: descarta casi todo lo de la vecindad sin mirar nada más.
-   if(o.lados&&(x<o.x0-r||x>o.x1+r||z<o.z0-r||z>o.z1+r))continue
+   if(o.lados&&lejosDeCaja(o,x,z,r))continue
    if(!suelo&&!(o.nivel>0)||suelo&&o.nivel>0)continue
    // El carro quieto de un parqueadero no estorba si ya lo relevó uno de verdad.
    if(o.cupo?.fuera)continue
