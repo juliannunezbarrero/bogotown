@@ -105,7 +105,7 @@ for(const [nombre,x,z,a,nivel=0] of comparar?casos:[...casos,norte,norte9,ruta15
   for(const q of traffic)if(!q.exterior)ubicarAuto(q,1e5,1e5,0)
  })
  const {zonaExterior,transito,rutaLigera,muestraLigera}=cargar(codigo,{pasoDeRuta,offsetPuente,traffic,cars,moveTraffic,mostrarAutos:()=>{},ubicarAuto,cabeAuto,enCarrilTM,offset94,
-  numeroCarriles,viasTransito94,permiteParqueoEnDosSentidos},comparar?'transito':'zonaExterior,transito,rutaLigera,muestraLigera')
+  ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},numeroCarriles,viasTransito94,permiteParqueoEnDosSentidos},comparar?'transito':'zonaExterior,transito,rutaLigera,muestraLigera')
  function simular15(dt){
   const fuera=zonaExterior(p.x,p.z)
   const cerca=fuera?[...sectores.values()].filter(s=>Math.hypot(Math.max(0,Math.abs(p.x-s.x)-128),Math.max(0,Math.abs(p.z-s.z)-128))<260).map(s=>s.d):null
