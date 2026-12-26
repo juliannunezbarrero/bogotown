@@ -48,6 +48,8 @@ export function excavacionesAjenasTM(datos,pasos){
  return Object.fromEntries(Object.entries(datos).map(([id,[x,z,w,h,tiras]])=>{
   const r=[],cerca=lista=>lista.filter(([a,b,u,v,l])=>max(a,a+u*l)>x-3&&min(a,a+u*l)<x+w/4+3&&max(b,b+v*l)>z-3&&min(b,b+v*l)<z+h/4+3)
   const sin=cerca(fuera),con=cerca(quedan)
+  // Casi ninguna celda toca una caja ni una obra retirada: queda igual, sin mirarla punto por punto. Cada tira cabe en su fila.
+  if(!sin.length&&!cajasTM.some(([a,b,c,d])=>x+w/4>a&&x<c&&z+h/4>b&&z<d)&&tiras.every((n,k)=>k%2||n%w+tiras[k+1]<=w))return [id,[x,z,w,h,tiras.slice()]]
   for(let k=0;k<tiras.length;k+=2){
    const f=floor(tiras[k]/w),Z=z+(f+.5)/4;let desde=-1
    for(let i=tiras[k];i<=tiras[k]+tiras[k+1];i++){
