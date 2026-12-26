@@ -3,7 +3,6 @@
 // más policia01) cumple el contrato de source/personas/CONTRATO.md
 // 5.1 y un presupuesto de peso, sin abrir el juego. Lee el GLB a mano y luego
 // lo carga con el GLTFLoader del juego (imágenes simuladas).
-import {abrir} from './personas/apretar.mjs'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
@@ -29,7 +28,7 @@ const COMPONENTES={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Arr
 const TAMANOS={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}
 
 function glb(datos){
- datos=abrir(datos)
+ if(datos[0]===31)datos=gunzipSync(datos)
  assert.equal(datos.toString('latin1',0,4),'glTF')
  let json,bin
  for(let o=12;o<datos.length;){

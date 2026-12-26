@@ -36,7 +36,7 @@ try{
  assert.ok(Object.values(bordillos).flat().length>200)
  // El índice corresponde a la malla empacada, y la cabina se mira desde los ojos del conductor.
  const ficha=e.autosReales.datosAuto('intermunicipal'),raizAutos=new URL('../dist/autos/',import.meta.url)
- assert.equal(gunzipSync(await readFile(new URL('intermunicipal.bin',raizAutos))).readUInt32LE(4),max(...Object.values(ficha.cerca).map(([d,v,i])=>Math.ceil((d+v*16+i*2)/4)*4)),'falta source/autos/juntar.py')
+ assert.equal(gunzipSync(await readFile(new URL('intermunicipal.bin',raizAutos))).length,max(...Object.values(ficha.cerca).map(([d,v,i])=>Math.ceil((d+v*16+i*2)/4)*4)),'falta source/autos/juntar.py')
  assert.ok(ficha.bus.ojo[1]>ficha.bus.puesto[1]+.6&&/import\('\.\/cabinaBus\.js'\)/.test(await readFile(new URL('../dist/juego.js',import.meta.url),'utf8')),'la cabina se ve al manejar')
  const ir=(x,z,a=0)=>Object.assign(p,{x,z,a,v:0,aim:0,steer:0,seat:null})
  const recorridos=JSON.parse(await readFile(new URL('salitre/datos/salidas_terminal.json',import.meta.url)))

@@ -71,7 +71,8 @@ function comprobar(datos,base,tabla){
  for(const [desde,nv,ni] of Object.values(tabla))
   if(base+desde+nv*16+ni*2>datos.byteLength)throw Error('Malla de auto incompleta')
 }
-// Las mallas cercanas viajan apretadas (source/autos/apretar.mjs): cada dato se guarda como lo que falta para llegar a él desde otro
+// Las mallas cercanas viajan apretadas, en autos/cerca (source/autos/apretar.mjs). Las de siempre siguen en autos/ con su formato: una
+// partida abierta desde antes de publicar las pide ahí y no sabe abrir éstas. Cómo van: cada dato se guarda como lo que falta para llegar a él desde otro
 // vértice de su triángulo, y por columnas; así el gzip pesa la mitad. Al abrir quedan los mismos vértices y triángulos, en el mismo
 // orden, con la tabla de siempre. Una malla sin la firma se usa tal cual.
 export const firmaApretada=0x31525041 // «APR1»
@@ -301,7 +302,7 @@ async function pedir(){
  const clave=cola.shift(),meta=indice[clave]
  activas++
  try{
-  const datos=await abrirMalla(await leer('autos/'+clave+'.bin','arrayBuffer'),meta.cerca,turno),partes={}
+  const datos=await abrirMalla(await leer('autos/cerca/'+clave+'.bin','arrayBuffer'),meta.cerca,turno),partes={}
   comprobar(datos,0,meta.cerca)
   for(const [pieza,tabla] of Object.entries(meta.cerca)){
    await turno()

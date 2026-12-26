@@ -1,17 +1,18 @@
 // node source/prueba_personas_apretadas.mjs
-// Las personas viajan apretadas (source/personas/apretar.mjs). Al abrirlas sale un GLB completo y volver a apretarlo da los mismos bytes.
+// Las personas viajan apretadas en dist/calle/gente (source/personas/apretar.mjs). Al abrirlas sale, byte por byte, el GLB que sigue
+// en dist/calle para las partidas que quedaron abiertas desde antes.
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {abrirPersona} from '../dist/modelosPersonas.js'
+import {abrirPersona,realistas} from '../dist/modelosPersonas.js'
 import {abrir,apretar,estaApretada} from './personas/apretar.mjs'
 const calle=new URL('../dist/calle/',import.meta.url),suelto=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)
 let n=0
 for(const f of readdirSync(calle).filter(f=>/^[a-z-]+(\d\d)?\.bin$/.test(f))){
- const crudo=readFileSync(new URL(f,calle));if(crudo[0]!==31)continue
- const b=gunzipSync(crudo);assert.notEqual(b.toString('latin1',0,4),'glTF',f+' sin apretar: node source/comprimir.mjs dist/calle')
- if(!estaApretada(b))continue
- const g=abrir(crudo);assert.equal(g.toString('latin1',0,4),'glTF');assert.equal(g.readUInt32LE(8),g.length,f)
+ const viejo=readFileSync(new URL(f,calle)),original=viejo[0]===31?gunzipSync(viejo):viejo;assert.ok(!estaApretada(original),f+': un lector viejo no abre esto')
+ if(original.toString('latin1',0,4)!=='glTF')continue
+ const crudo=readFileSync(new URL('gente/'+f,calle)),b=gunzipSync(crudo);assert.ok(estaApretada(b),f)
+ const g=abrir(crudo);assert.ok(g.equals(original),f+' al día: node source/comprimir.mjs dist/calle')
  assert.ok(apretar(g).equals(b),f)
  const nj=g.readUInt32LE(12),J=JSON.parse(g.toString('utf8',20,20+nj)),base=28+nj
  for(const {primitives} of J.meshes)for(const p of primitives){
@@ -24,6 +25,7 @@ for(const f of readdirSync(calle).filter(f=>/^[a-z-]+(\d\d)?\.bin$/.test(f))){
  n++
 }
 assert.ok(n>=27)
+for(const [k] of realistas)assert.ok(readdirSync(new URL('gente/',calle)).includes(k+'.bin'),'Falta '+k)
 const glb=abrir(readFileSync(new URL('hombre07.bin',calle)));assert.ok(Buffer.from(abrirPersona(suelto(glb))).equals(glb),'un GLB suelto pasa igual')
 // -0 y un dato que no es decimal corto: se conservan bit a bit.
 {

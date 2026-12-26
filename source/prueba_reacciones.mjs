@@ -1,4 +1,3 @@
-import {abrir} from './personas/apretar.mjs'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
@@ -12,7 +11,7 @@ globalThis.self=globalThis
 globalThis.createImageBitmap=async()=>({width:128,height:128})
 const dist=new URL('../dist/',import.meta.url)
 const fuente=(await readFile(new URL('vida.js',dist),'utf8')).replace(/^import .*$/gm,'').replace(/^export /gm,'')
-const bytes=abrir(await readFile(new URL('calle/casual-man.bin',dist)))
+const bytes=gunzipSync(await readFile(new URL('calle/casual-man.bin',dist)))
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 
 function escenario(bloqueo=()=>false){

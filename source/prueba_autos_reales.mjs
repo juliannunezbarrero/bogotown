@@ -40,7 +40,7 @@ assert.ok(van.semilargo>3.4&&taxi.semilargo<2)
 const p={x:0,z:0}
 taxi.obj.visible=true
 ubicarAuto(taxi,0,-164,0);mostrarAutos(p,.016)
-assert.ok(peticiones.has('autos/picanto3.bin'))
+assert.ok(peticiones.has('autos/cerca/picanto3.bin'))
 assert.ok(!taxi.cerca&&!taxi.detalles)
 ubicarAuto(taxi,0,-85,0);mostrarAutos(p,.016)
 // Los modelos reales van en un lote por pieza (carrocería, bajos y vidrio)
@@ -63,7 +63,7 @@ camera.rotation.y=Math.PI;mostrarAutos(p,.016)
 assert.equal(lotes().length,0)
 camera.rotation.y=0
 ubicarAuto(taxi,0,-46,0);mostrarAutos(p,.016)
-assert.ok(peticiones.has('autos/picanto3.bin'))
+assert.ok(peticiones.has('autos/cerca/picanto3.bin'))
 assert.ok(!taxi.cerca&&taxi.lejos.every(m=>m.visible))
 // La descarga del estacionado cercano debe tomar la segunda plaza libre
 // aun cuando se recorra primero el tráfico lejano.
@@ -71,8 +71,8 @@ const estacionado=cars.find(q=>q.real!==taxi.real&&q.real!==van.real)
 van.obj.visible=estacionado.obj.visible=true
 ubicarAuto(van,0,-128,0);ubicarAuto(estacionado,0,-8,0)
 mostrarAutos(p,.016)
-assert.ok(peticiones.has('autos/'+estacionado.real+'.bin'))
-assert.ok(!peticiones.has('autos/'+van.real+'.bin'))
+assert.ok(peticiones.has('autos/cerca/'+estacionado.real+'.bin'))
+assert.ok(!peticiones.has('autos/cerca/'+van.real+'.bin'))
 van.obj.visible=estacionado.obj.visible=false
 for(const k of modelos)autoListo(k)
 for(let n=0;n<500&&!modelos.every(k=>autoListo(k));n++)await esperar(10)
@@ -294,8 +294,8 @@ const reloj=globalThis.performance
 globalThis.performance={now:()=>tic}
 globalThis.fetch=async (url,{signal})=>{
  assert.ok(signal instanceof AbortSignal)
- if(url==='autos/picanto3.bin'&&++veces===1)return new Response(new Uint8Array(3))
- if(url==='autos/h1.bin'){fallos++;return new Response(null,{status:503})}
+ if(url==='autos/cerca/picanto3.bin'&&++veces===1)return new Response(new Uint8Array(3))
+ if(url==='autos/cerca/h1.bin'){fallos++;return new Response(null,{status:503})}
  return leer(url)
 }
 await recarga.prepararAutos()

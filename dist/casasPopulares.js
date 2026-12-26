@@ -62,14 +62,28 @@ export function sustituye(id,celda){return !!fichas[celda]?.[id]}
 export const hayLamina=fam=>!!(listas[fam]?.imagen&&listas[fam].capas)
 // Cada familia trae, además de lo común, su propia lámina y sus propias pieles: sólo se cargan en sus celdas.
 function material(T,mats){for(const fam in listas)materialDe(fam,T,mats)}
-// Si se pierden los gráficos ya no hay copia que volver a subir: se leen otra vez los archivos. Mientras llegan no se sube nada.
-const subidas=[]
-globalThis.document?.getElementById?.('game')?.addEventListener('webglcontextrestored',()=>{
- for(const {t,leer} of subidas){
-  t.onUpdate=null;t.version=0
-  leer().then(()=>{t.needsUpdate=true}).catch(e=>console.warn('Sin láminas de casas',e))
+// Si se pierden los gráficos ya no hay copia que volver a subir: se leen otra vez los archivos, de a uno. Mientras llegan no se
+// sube nada. Lo que falle queda anotado: se reintenta a los 5, 15 y 45 s, luego cada minuto, y de una vez al volver la conexión.
+const subidas=[],faltan=new Set()
+let leyendo=false,fallas=0,cita
+async function reponer(){
+ if(leyendo)return
+ leyendo=true;clearTimeout(cita)
+ for(const q of faltan)try{
+  await q.leer();q.t.needsUpdate=true
+  faltan.delete(q);fallas=0
+ }catch(e){
+  console.warn('Sin láminas de casas',e)
+  cita=setTimeout(reponer,min(60000,5000*3**fallas++))
+  break
  }
+ leyendo=false
+}
+globalThis.document?.getElementById?.('game')?.addEventListener('webglcontextrestored',()=>{
+ for(const q of subidas){q.t.onUpdate=null;q.t.version=0;faltan.add(q)}
+ fallas=0;reponer()
 })
+globalThis.addEventListener?.('online',()=>{if(faltan.size){fallas=0;reponer()}})
 function materialDe(fam,T,mats){
  const {imagen,capas}=listas[fam]
  if(imagen&&!mats[LAMINA+fam]){
