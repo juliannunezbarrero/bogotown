@@ -446,9 +446,10 @@ export function conjunto(hospitales){
    }
   },
   murosInstitucionales(id,poner){
-   for(const c of hospitales){
-    for(const m of c.muros??[])if(deCelda(m[0],m[1])===id)poner(...m)
-    for(const [x,z,g] of c.ambulancias??[])if(deCelda(x,z)===id)poner(x,z,2.05,4.9,g)
+   // Todo lo pone la celda que dibuja: repartido por posición, lo que caía en una vecina sin hospital no chocaba.
+   for(const c of hospitales)if(c.celda===id){
+    for(const m of c.muros??[])poner(...m)
+    for(const [x,z,g] of c.ambulancias??[])poner(x,z,2.05,4.9,g)
    }
   },
   // Árboles: fuera los del censo que atraviesan lo construido y dentro los que se ven en la foto.

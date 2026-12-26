@@ -109,7 +109,7 @@ async function caminar(){
    export {T};export const scene=new T.Scene(),mats={},renderer={},mobile=true,addMat=()=>{};export class Batch{}`,
   'barrio.js':'export const walls=[],obstacles=[],nearRoad=()=>[100,""]',
   'cars.js':'export const cars=[],traffic=[],ubicarAuto=()=>{},enlazarNivel=()=>{}',
-  'autosReales.js':'export const autoReal=()=>null,autoListo=()=>false,placasReales=()=>null,datosAuto=()=>undefined,prepararModeloAuto=async()=>{},teñir=()=>{},tintaInstancia=()=>0,separarTinta=()=>[]',
+  'autosReales.js':'export const autoReal=()=>null,medioAuto=()=>null,autoListo=()=>false,placasReales=()=>null,datosAuto=()=>undefined,prepararModeloAuto=async()=>{},teñir=()=>{},tintaInstancia=()=>0,separarTinta=()=>[]',
  }
  const hooks=registerHooks({load(url,context,siguiente){
   const stub=stubs[url.split('/').at(-1)]

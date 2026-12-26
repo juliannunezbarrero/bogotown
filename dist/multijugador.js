@@ -10,7 +10,7 @@ import {sueloDePie} from './personajes.js'
 import {cars} from './cars.js'
 import {semilla,iniciarCaida,posarCaida,libreParaCaer,personaJugador} from './enemigos.js'
 import {tr,sinIdioma} from './idioma.js'
-import {doble,glifo,segun} from './mando.js'
+import {doble,glifo,segun} from './leyendas.js'
 
 const opciones=new URLSearchParams(location.search)
 const SERVIDOR='wss://salas.bogo.town'

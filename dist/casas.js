@@ -13,7 +13,7 @@ import {ropero,PINTAS,TIENDAS} from './ropero.js'
 import {cars,perfilesCarro} from './cars.js'
 import {ubicarAuto} from './espacio.js'
 import {tr,idioma} from './idioma.js'
-import {doble,glifo} from './mando.js'
+import {doble,glifo} from './leyendas.js'
 
 const {sin,cos,hypot,PI}=Math
 // portero: dónde se para. garaje: primer cupo sobre la calzada (x, z, rumbo) y

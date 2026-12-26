@@ -14,7 +14,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {calleCercana,bloqueo} from './espacio.js'
 import {interiorMapa} from './cobertura.js'
 import {tr} from './idioma.js'
-import {segun} from './mando.js'
+import {segun} from './leyendas.js'
 import {hospitalPara} from './urgencias.js'
 
 const TIPOS={
@@ -229,8 +229,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(!t){
    // Aviso para empezar: al volante, sin misión y casi quieto.
    ver=!!p.seat&&!p.seat.avion&&!ocupado()&&!buscado()&&Math.abs(p.v)<3
-   const amb=ver&&tipoDe(p.seat)==='ambulancia'
-   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(amb?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar')+(amb?' · '+tr('L3: sirena'):''))}`:''
+   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(tipoDe(p.seat)==='ambulancia'?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar'))}`:''
   }else{
    const cfg=oficio(),llevar=fase==='llevar'
    const resta=llevar&&limite?Math.ceil(limite-reloj):null

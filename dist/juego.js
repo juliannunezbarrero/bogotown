@@ -1,5 +1,5 @@
 import {R,ritmo,FIJAS,calidadGuardada} from './nivelGrafico.js'
-import {uso} from './uso.js'
+import {uso,claseVehiculo} from './uso.js'
 import {sereno} from './luzDelDia.js'
 import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
@@ -10,12 +10,13 @@ import {superficiesSalto} from './salto.js'
 import {accion} from './accion.js'
 import {infraestructura,corte94} from './pisos.js'
 import {mirada,orientar} from './mirada.js'
-import {mando,segun,doble,glifo} from './mando.js'
+import {mandoListo,segun,doble,glifo} from './leyendas.js'
 import {circular} from "./rodantes.js"
 import {ambulancias} from './ambulancias.js'
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono} from './telefono.js'
+import {insistir} from './turnos.js'
 import {prepararProgramas,anticiparInicio,anticiparVariantes,puertaProgramas} from './prepararProgramas.js'
 import {interiorMapa,enMapa} from './cobertura.js'
 import {sectores} from './ciudad.js'
@@ -90,8 +91,9 @@ const bancoInicial=vista?fetch('vistas.json').then(r=>r.json()).catch(()=>({})):
 // Compartir la petición del personaje con el primer peatón de su tipo.
 const modeloInicial=!vista&&!paseo&&!probar?modeloPersona(realistas.length?personaDe(ropero.puesta):0).catch(()=>null):null
 const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
-const [data,roads,ids]=await Promise.all([fetch('barrio.json').then(r=>r.json()),fetch('vias.json').then(r=>r.json()),fetch("ciudad/nucleo.json").then(r=>r.json()),setup(),cargarRelieve()])
-$('#status').textContent=tr('Preparando la cuadra…')
+uso.etapa('abriendo la ciudad')
+const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
+$('#status').textContent=tr('Preparando la cuadra…');uso.etapa('armando la cuadra')
 await new Promise(r=>requestAnimationFrame(r))
 data[0]=data[0].filter(([id])=>ids.includes(id))
 const anteriores=new Set(scene.children)
@@ -402,7 +404,9 @@ const horizonte=cerros(ciudad,()=>!mobile&&cargaInicial.hidden,vuelo||conAvionet
 $('#track').style.setProperty('--avance',.9)
 const view=$('#game'),cargaInicial=$('#loading')
 let keys={},fwd=0,right=0,paused=false,clean=false,stick=null,hood=false,sound=false,ac
-let raton,joy
+let raton
+// Hasta que aparezca un mando (leyendas.js), uno que no pide nada.
+let joy={f:0,side:0,correr:false,freno:false,vuelo:null,leer(){},soltar(){}}
 const {sin,cos,hypot,abs,min,max}=Math
 let lastMsg=0,timeout,ultimoChoque=-1000
 function say(str){
@@ -450,7 +454,7 @@ function sonidoInicial(e){
  if(sound&&ac.state!=='running')sincronizarAudio()
 }
 for(const evento of ['pointerdown','pointerup','keydown'])addEventListener(evento,e=>{sonidoInicial(e);radio.gesto()},true)
-function stop(){jugador?.detener();radio.cerrar();joy?.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+function stop(){jugador?.detener();radio.cerrar();joy.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 let viajando=false
 const tercera=opciones.get('camara')==='3'||opciones.get('camara')!=='1'&&
  (!inicio||zonaInicial||enCasa||paradasUrbanas.some(([clave])=>clave===remota)||paradasNorte.some(([clave])=>clave===remota)||remota==='bonnaventto'||['superficie94','salida94','puente94','panorama','quebrada','virrey','deprimido94','viaducto','pasarela','transmilenio','glorieta','paso94','diagonal92','estacion100'].includes(remota))
@@ -538,7 +542,7 @@ const malos=enemigos({T,scene,p,altura,salud:jugadorSalud,despejado,objetivoY,
  alGolpear:(e,muerto,primera)=>{if(e.policia)ley.crimen(muerto?'bajaPolicia':primera?'policia':'herida')}})
 const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigos:malos,ruidos,
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
-const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente})
+const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
@@ -630,7 +634,7 @@ const prediosChico=[null,data[0]]
 const navegacion=mapa(p,estado=>{
  paused=estado;stop()
  sincronizarAudio()
-},viajar,paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
+},(x,z,...mas)=>{uso.viaje(x,z);return viajar(x,z,...mas)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
 const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
@@ -959,13 +963,14 @@ raton=mirada(view,{
   orientar(p,dx,dy,tactil)
  }
 })
-joy=mando(document,{p,radio,
+mandoListo.then(m=>{joy=m.mando(document,{p,radio,
  disponible:()=>cargaInicial.hidden&&!viajando,limpia:()=>clean,
  avisar:()=>{$('#sinMando').hidden=true;say(tr('Mando conectado · Los controles están en la pausa (Menu)'))},
+ incompatible:()=>say(tr('Este navegador no reconoce los botones de tu mando')),
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
  mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
- usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})
+ usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
 function stickMove(e){
@@ -1286,7 +1291,7 @@ function tick(now){
    }
    if($('#hud').style.display!=='none')mini()
    traerAvioneta(p.x,p.z)
-   if(red.activo)uso.enLinea()
+   uso.sala(red.activo);uso.vehiculo(piso.enBus?'TransMilenio de pasajero':claseVehiculo(p.seat))
    uiTime=now
   }
   if(cargaInicial.hidden&&!document.hidden)uso.cuadro(now,p.x,p.z)
@@ -1341,9 +1346,12 @@ async function prepararMedicion(){
  // &avioneta=aire: el mismo punto de partida, pero manda quien juega.
  if(modoVuelo==='aire'){medicionVuelo.cancelar();medicionVuelo=window.medicionVuelo=null}
 }
+// Sin gráficos no hay a qué entrar: seguir borraba el aviso de graficos.js y quitaba la pantalla de carga sobre un lienzo negro.
+function exigirGraficos(){if(renderer.getContext().isContextLost())throw Error('Se perdieron los gráficos')}
 async function prepararInicio(){
+ exigirGraficos()
  const estado=$('#status'),barra=$('#track')
- estado.textContent=tr('Preparando el personaje y el tráfico…')
+ estado.textContent=tr('Preparando el personaje y el tráfico…');uso.etapa('calles y tráfico')
  let personaje=!jugador.preparado
  jugador.preparado?.then(()=>{personaje=true})
  if(hypot(p.x,p.z+115)<760)precompilar?.mapas(conjunto)
@@ -1397,6 +1405,7 @@ async function prepararInicio(){
   await new Promise(r=>{if(ciudad.armando){canal.port1.onmessage=r;canal.port2.postMessage(0)}else setTimeout(r,4)})
  }while(performance.now()<limite)
  canal.port1.close()
+ exigirGraficos()
  ciudad.alcanceInicial=Infinity
  ciudad.soloBajar=ciudad.listo(cercaInicial)
  // Los perros no hacen falta para entrar.
@@ -1426,10 +1435,11 @@ async function prepararInicio(){
   const seguir=plazo=>{if(!calentar(Math.max(0,plazo.timeRemaining()-2)))requestIdleCallback(seguir)}
   requestIdleCallback(seguir)
  }
- estado.textContent=tr('Preparando la vista…')
+ estado.textContent=tr('Preparando la vista…');uso.etapa('últimos detalles')
  barra.style.setProperty('--avance',.98)
 }
 function comprobarInicio(){
+ if(renderer.getContext().isContextLost())return false
  adelantarRecortes()
  const n=renderer.info.programs.length
  const lista=ciudad.listo(265)&&fachadas.listo()&&!autosPorVer()
@@ -1455,6 +1465,7 @@ function comprobarInicio(){
   if(valla)gl.deleteSync(valla)
   $('#track').style.setProperty('--avance',1)
   apurarAutos(false);ciudad.soloBajar=false
+  dispatchEvent(new Event('juego-listo'))
   cargaInicial.hidden=true;cargaInicial.classList.add('visto');cargaInicial.querySelector('.idiomas')?.remove()
   if(porteriaVisita)void hogar.visitar(visita)
   if(puerta)puerta.activa=true

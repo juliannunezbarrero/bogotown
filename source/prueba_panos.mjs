@@ -81,7 +81,7 @@ async function preparar(){
  ${parte('export class Batch','export function lighting')}
  `
  const modulos=['three.core.min','three.module.min','barrio','parqueo93','cupos','autosQuietos','jardines14a','explanada93','frente93Amarilla','frenteActividad','detalleSur','aceraSur','detalleNorte','esquinaSur','sur17',
-  'dieciseis','avenida','occidente','norte','frentes','metal','brillo','luzDelDia','sombraLejana','optica','arborizacion','casasBarrios','casasPiezas','casasPieles','casasBase','casasCalle','casasPlana','casasLadera','casasObrero','casasMedia','casasAntiguas','casasConjuntos','casasNorte','casasIndice','patina','corredores','corredoresDatos','relieve','urbana','fachadasNorte','norteDatos','semaforos','semaforosDatos','glorieta63','nivelGrafico','movilidad']
+  'turnos','telefono','dieciseis','avenida','occidente','norte','frentes','metal','brillo','luzDelDia','sombraLejana','optica','arborizacion','casasBarrios','casasPiezas','casasPieles','casasBase','casasCalle','casasPlana','casasLadera','casasObrero','casasMedia','casasAntiguas','casasConjuntos','casasNorte','casasIndice','huellasFoto','patina','corredores','corredoresDatos','relieve','urbana','fachadasNorte','norteDatos','semaforos','semaforosDatos','glorieta63','nivelGrafico','movilidad']
  await Promise.all([
   writeFile(join(tmp,'render.js'),gfx),writeFile(join(tmp,'package.json'),'{"type":"module"}'),
   ...modulos.map(n=>copyFile(new URL(n+'.js',base),join(tmp,n+'.js')))

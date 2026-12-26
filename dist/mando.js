@@ -2,18 +2,12 @@
 // propio y no escribe en las teclas: soltar uno no anula al otro. Se lee una vez por cuadro,
 // también en pausa y con menús abiertos.
 import {tr} from './idioma.js'
+import {usando,usar,glifo} from './leyendas.js'
 import {mandoTeclado} from './mandoTeclado.js'
 const {abs,hypot,max,min}=Math
 const A=0,B=1,X=2,Y=3,LB=4,RB=5,LT=6,RT=7,VISTA=8,MENU=9,L3=10,R3=11,ARRIBA=12,ABAJO=13,IZQ=14,DER=15
 // Zona muerta de las palancas; con teclado o ratón deben pasar de DESPIERTA, y así la deriva no cuenta.
 const ZONA=.15,DESPIERTA=.35
-
-// ---- Leyendas según lo último que se usó: body.mando ----
-// Las fijas van con las dos versiones y el CSS muestra una. Los textos sueltos se eligen con segun().
-let usando=false
-export const segun=(teclas,botones)=>usando?botones:teclas
-export const glifo=b=>'<kbd class="solo-mando" data-b="'+b+'"></kbd>'
-export const doble=(teclas,botones)=>'<span class="solo-teclas">'+teclas+'</span><span class="solo-mando">'+botones+'</span>'
 
 // Paneles que toman el mando, del que va encima al de debajo: el panel, lo que lo cierra y el foco inicial.
 const MENUS=[
@@ -42,6 +36,8 @@ export function zonaMuerta(x,y,sale){
  return sale
 }
 
+// De la página y no de cada mando(): la carga y el juego tienen el suyo y comparten el panel de créditos.
+let vuelta=null
 export function mando(doc,a){
  const ventana=doc.defaultView,p=a.p
  // px, py: dónde estaba la palanca la última vez que contó como entrada.
@@ -50,19 +46,19 @@ export function mando(doc,a){
  // antes: botón hundido. bloqueado: se ignora hasta soltarlo. nuevo: se hundió en este cuadro.
  // heredado: venía hundido al abrirse el menú.
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
- let hay=true,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
+ let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  // sosten: lo que falta para que la cruceta izquierda abra la rueda de la radio. rueda: la abrió el mando.
  let sosten=0,rueda=false
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
- const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos'),papel=creditos.querySelector('iframe')
+ const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
  mapa.escribir=campo=>teclado.abrir(campo)
  ventana.addEventListener('gamepadconnected',()=>{hay=true})
 
  function modo(mando){
   camino=0
   if(usando===mando&&doc.body.classList.contains('mando')===mando)return
-  usando=mando;doc.body.classList.toggle('mando',mando)
+  usar(mando);doc.body.classList.toggle('mando',mando)
  }
  doc.addEventListener('keydown',e=>{
   modo(false)
@@ -79,16 +75,17 @@ export function mando(doc,a){
  // También al soltar la tecla: el mapa se queda con algunas al hundirlas.
  doc.addEventListener('keyup',otro,true)
  // Con mando, los créditos se abren dentro del juego: el navegador puede bloquear otra pestaña.
- let vuelta=null
  function abrirCreditos(src){
   if(creditos.hidden)vuelta=doc.activeElement
+  let papel=creditos.querySelector('iframe')
+  if(!papel){papel=doc.createElement('iframe');papel.title=tr('Créditos y datos');creditos.append(papel)}
   papel.src=src;creditos.hidden=false
  }
  // El foco regresa a quien los abrió.
  function cerrarCreditos(){creditos.hidden=true;vuelta?.focus()}
  doc.addEventListener('click',e=>{
   const enlace=usando&&e.target.closest?.('a[href="datos.html"],a[href="autos/creditos.html"]')
-  if(enlace){e.preventDefault();abrirCreditos(enlace.getAttribute('href'))}
+  if(enlace&&!e.defaultPrevented){e.preventDefault();abrirCreditos(enlace.getAttribute('href'))}
  },true)
  creditos.onclick=e=>{
   const b=e.target.closest('button')
@@ -112,17 +109,29 @@ export function mando(doc,a){
  }
  // Lo que siga hundido no vuelve a actuar hasta soltarlo.
  function soltar(){quieto();bloquear=true}
+ function aprieta(g){
+  for(let i=0;i<g.buttons.length;i++)if(g.buttons[i].pressed)return true
+  return false
+ }
  function conectado(){
   if(!hay)return null
-  const lista=ventana.navigator.getGamepads()
-  let alguno=false
+  // Sin Gamepad API, o bloqueada por el sitio que lo enmarca, se juega igual con lo demás.
+  let lista;try{lista=ventana.navigator.getGamepads()}catch{hay=false;return null}
+  let alguno=false,actual=null,otro=null
   for(let i=0;i<lista.length;i++){
    const g=lista[i]
    if(!g?.connected)continue
-   if(g.mapping==='standard')return g
-   alguno=true
+   if(g.mapping!=='standard'){alguno=true;continue}
+   if(g.index===activo)actual=g
+   else if(!otro||!aprieta(otro)&&aprieta(g))otro=g
   }
-  hay=alguno
+  // Manda el último en el que se apretó algo. Si es uno solo que el sistema muestra dos veces, no salta de uno a otro.
+  if(actual&&!(otro&&aprieta(otro)&&!aprieta(actual)))return actual
+  // Si se fue el que mandaba, este cuadro queda sin mando: suelta todo y pausa aunque haya otro.
+  if(!actual&&activo>=0){activo=-1;return null}
+  if(otro){activo=otro.index;return otro}
+  // Uno que no es estándar no va a serlo después: se avisa una vez y no se vuelve a buscar hasta que llegue otro.
+  hay=false;if(alguno)raro??=true
   return null
  }
  function palanca(x,y,sale){
@@ -141,6 +150,7 @@ export function mando(doc,a){
     antes.fill(0);bloqueado.fill(0);bloquear=false
     if(jugando)a.desconectado()
    }
+   if(raro&&a.disponible()){raro=false;a.incompatible()}
    return
   }
   if(doc.hidden||!doc.hasFocus()||!a.disponible()){soltar();leyenda(null);return}
@@ -299,7 +309,7 @@ export function mando(doc,a){
    if(nuevo[B]){teclado.cerrar();return}
   }else if(raiz===creditos){
    if(nuevo[MENU]){cerrarCreditos();return}
-   papel.contentWindow?.scrollBy(0,der.y*900*dt)
+   creditos.querySelector('iframe')?.contentWindow?.scrollBy(0,der.y*900*dt)
   }else if(nuevo[MENU]){a.pausa();return}
   if(nuevo[B]){
    // En la pausa, primero se cierra la sección abierta.
@@ -353,14 +363,17 @@ export function mando(doc,a){
 // La carga es anterior al juego: idioma, créditos y «Volver a intentar» se atienden desde aquí.
 export function mandoCarga(doc){
  const carga=doc.querySelector('#loading'),estado=doc.querySelector('#status'),nada=()=>{}
- const m=mando(doc,{p:{},disponible:()=>true,limpia:()=>false,avisar:nada,desconectado:nada,atacar:nada,pausa:nada})
- let jugado=false,abierto=false
+ const m=mando(doc,{p:{},disponible:()=>true,limpia:()=>false,avisar:nada,incompatible:nada,desconectado:nada,atacar:nada,pausa:nada})
+ let jugado=false,abierto=false,andando=false
+ // Sólo gasta cuadros con la portada a la vista.
  function paso(){
-  if(carga.hidden)jugado=true
+  andando=!carga.hidden
+  if(!andando)jugado=true
   // Al viajar también sale la portada, pero ahí no hay nada que elegir salvo que falle.
   if(!carga.hidden&&(!jugado||estado.querySelector('a'))){abierto=true;m.leer(1/60)}
   else if(abierto){abierto=false;m.salir()}
-  doc.defaultView.requestAnimationFrame(paso)
+  if(andando)doc.defaultView.requestAnimationFrame(paso)
  }
+ new MutationObserver(()=>{if(!andando)paso()}).observe(carga,{attributes:true,attributeFilter:['hidden']})
  paso()
 }

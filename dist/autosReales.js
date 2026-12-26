@@ -7,7 +7,7 @@ import {conPlazo} from './turnos.js'
 import * as T from './three.module.min.js'
 import {mergeGeometries} from './BufferGeometryUtils.js'
 import {agregarInterior,conInterior} from './interiorAuto.js'
-let indice=null,lejos=null
+let indice=null,lejos=null,medios=null
 const cercanos=new Map(),hechos=new Map(),reintentos=new Map()
 const lineal=c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)
 const colores=Float32Array.from({length:256},(_,i)=>lineal(i/255))
@@ -71,14 +71,31 @@ function comprobar(datos,base,tabla){
  for(const [desde,nv,ni] of Object.values(tabla))
   if(base+desde+nv*16+ni*2>datos.byteLength)throw Error('Malla de auto incompleta')
 }
+// Nivel medio: índices sobre los vértices de la malla lejana y unos puntos propios, en milímetros (source/autos/medio.mjs).
+function repartirMedios(modelos,datos){
+ if(datos.byteLength&1)return null
+ const n=new Uint16Array(datos,0),salida=new Map()
+ let i=0
+ for(const clave of Object.keys(modelos)){
+  if(i+3>n.length)return null
+  const vertices=n[i],puntos=n[i+1]*3,cuantos=n[i+2],k=i+3+puntos
+  if(k+cuantos>n.length)return null
+  if(cuantos)salida.set(clave,{vertices,puntos:new Int16Array(datos,(i+3)*2,puntos),indices:n.subarray(k,k+cuantos)})
+  i=k+cuantos
+ }
+ return i===n.length?salida:null
+}
+export const medioAuto=clave=>medios?.get(clave)
 export async function prepararAutos(){
  try{
   // La tabla y la malla comparten desplazamientos. Renovar las dos juntas
   // con la versión del módulo, incluso si el navegador conserva la anterior.
   const version=new URL(import.meta.url).search
-  const [modelos,datos]=await Promise.all([leer('autos/indice.json'+version,'json'),leer('autos/lejos.bin'+version,'arrayBuffer')])
+  // El nivel medio de los carros quietos es opcional: sin él siguen con la malla lejana.
+  const [modelos,datos,medio]=await Promise.all([leer('autos/indice.json'+version,'json'),leer('autos/lejos.bin'+version,'arrayBuffer'),
+   leer('autos/medio.bin'+version,'arrayBuffer').catch(()=>null)])
   for(const m of Object.values(modelos))comprobar(datos,m.baseLejos,m.lejos)
-  indice=modelos;lejos=datos
+  indice=modelos;lejos=datos;medios=medio&&repartirMedios(modelos,medio)
  }catch(e){
   // Sin mallas el tráfico usa las carrocerías generadas en cars.js.
   console.warn('autos reales no disponibles',e);indice=null

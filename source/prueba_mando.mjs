@@ -1,7 +1,10 @@
 // node source/prueba_mando.mjs. Mando, teclado, ratón y páginas simulados, sin navegador.
 import assert from 'node:assert/strict'
-import {readFileSync,readdirSync} from 'node:fs'
-import {mando,zonaMuerta,segun,doble,glifo} from '../dist/mando.js'
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {mando,mandoCarga,zonaMuerta} from '../dist/mando.js'
+import {segun,doble,glifo} from '../dist/leyendas.js'
 const cerca=(a,b,que)=>assert.ok(Math.abs(a-b)<1e-6,(que||'')+' '+a+' ≠ '+b)
 
 // --- Página de mentira ----------------------------------------------------------------------
@@ -46,7 +49,7 @@ function pagina(){
   querySelector:s=>nodos.get(s)??null})
  const panel=(sel,o={})=>{const n=nodo({tag:'div',raiz:true,id:sel.slice(1),...o});n.hidden=true;nodos.set(sel,n);return n}
  const leyenda=panel('#leyenda'),creditos=panel('#creditos'),iframe=nodo({tag:'iframe'}),caja=panel('#tecladoMando')
- creditos.poner(iframe)
+ creditos.append=n=>creditos.poner(n);doc.createElement=()=>(registro.iframes=(registro.iframes||0)+1,iframe)
  // El teclado pinta con innerHTML: aquí basta con sacar de él sus teclas.
  Object.defineProperty(caja,'innerHTML',{set(h){
   caja.vaciar()
@@ -55,12 +58,12 @@ function pagina(){
  }})
  let pads=[]
  const botones=Array.from({length:17},()=>({pressed:false,value:0})),ejes=[0,0,0,0]
- const g={connected:true,mapping:'standard',buttons:botones,axes:ejes}
- win.navigator={getGamepads:()=>pads};win.innerWidth=1280;win.innerHeight=720
+ const g={connected:true,mapping:'standard',index:0,buttons:botones,axes:ejes}
+ win.navigator={getGamepads:()=>{registro.consultas=(registro.consultas||0)+1;return pads}};win.innerWidth=1280;win.innerHeight=720
  const p={seat:null}
  let clean=false,puede=true
  const contar=k=>()=>{registro[k]=(registro[k]||0)+1}
- const a={p,disponible:()=>puede,limpia:()=>clean,avisar:contar('avisar'),desconectado:contar('desconectado'),
+ const a={p,disponible:()=>puede,limpia:()=>clean,avisar:contar('avisar'),incompatible:contar('incompatible'),desconectado:contar('desconectado'),
   atacar:(x,y)=>{registro.ataca=x;registro.apunta=y},mirar:(x,y)=>{registro.mirar=[x,y]},enMapa:()=>'mapa',
   saltar:contar('saltar'),arma:contar('arma'),usar:contar('usar'),camara:contar('camara'),pausa:contar('pausa'),mapa:contar('mapa'),
   camello:contar('camello'),pito:contar('pito'),panorama:contar('panorama'),interfaz:contar('interfaz')}
@@ -68,6 +71,7 @@ function pagina(){
  const poner=(i,v=1)=>{botones[i]={pressed:v>.1,value:v}}
  return {
   doc,win,s,a,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
+  set pads(v){pads=v},g,
   conectar(){pads=[g];win.dispatchEvent(new Event('gamepadconnected'))},desconectar(){pads=[]},
   set limpia(v){clean=v},set puede(v){puede=v},
   leer(dt=1/60){s.leer(dt)},
@@ -80,25 +84,46 @@ function pagina(){
 }
 const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 
-// --- L3 en la ambulancia: el mismo pito del teclado, que maneja la sirena --------------------
+// --- Sólo en computador, y sólo cuando aparece un control -------------------------------------
 {
- const juego=readFileSync(new URL('../dist/juego.js',import.meta.url),'utf8')
- const cuerpo=juego.slice(juego.indexOf('const TONOS_SIRENA='),juego.indexOf("if(mobile)$('#tools').append(botonPito)"))
- // Lo que el juego le pasa al mando como «pito», y la línea de cada cuadro.
- const pito=juego.match(/pito:(.+?)\}\)$/m)[1],cuadro=juego.match(/^ +if\(autoSirena\).*$/m)[0]
- const m=pagina(),{a,p,registro:r}=m,tonos=[],carro={real:'ambulancia'}
- let suenan=0
- const ruidos={pito(){r.corneta=(r.corneta||0)+1},sirena:t=>(tonos.push(t),suenan++,{mover(){},parar(){suenan--}})}
- const juega=Function('p','ruidos','say','tr',`let sound=true;${cuerpo};return {pito:${pito},paso(){${cuadro}}}`)(p,ruidos,()=>{},t=>t)
- a.pito=juega.pito
- const L3=10,apretar=()=>{m.toque(L3);juega.paso()}
- p.seat=carro;m.conectar();m.leer()
- apretar();assert.deepEqual([tonos.at(-1),suenan,carro.sirena],['larga',1,true])
- apretar();assert.deepEqual([tonos.at(-1),suenan,carro.sirena],['doble',1,true])
- // Mantenido no vuelve a cambiar.
- m.poner(L3);m.leer();m.leer(.5);m.soltar(L3);m.leer();juega.paso();assert.deepEqual([suenan,carro.sirena],[0,false],'el tercero la apaga, una sola vez')
- assert.deepEqual(tonos,['larga','doble']);assert.equal(r.corneta,undefined,'nunca el pito corriente')
- p.seat={};m.leer();apretar();assert.equal(r.corneta,1,'en otro carro, el de siempre')
+ const dir=mkdtempSync(join(tmpdir(),'mando-')),quieto=()=>new Promise(r=>setTimeout(r,20))
+ try{
+  writeFileSync(join(dir,'package.json'),'{"type":"module"}')
+  const probar=async(nombre,{ua,dedos=0,grueso=false,fino=true,ya=false,api=()=>ya?[{}]:[null,null],sinApi=false},baja)=>{
+   const sitio=join(dir,nombre.replace(/\W/g,''));mkdirSync(sitio)
+   for(const f of ['leyendas.js','telefono.js'])copyFileSync(new URL('../dist/'+f,import.meta.url),join(sitio,f))
+   writeFileSync(join(sitio,'mando.js'),'globalThis.bajadas=(globalThis.bajadas||0)+1')
+   const win=new EventTarget(),antes=Object.getOwnPropertyDescriptor(globalThis,'navigator')
+   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:ua,maxTouchPoints:dedos,...!sinApi&&{getGamepads:api}}})
+   Object.assign(globalThis,{bajadas:0,HTMLElement:class{},addEventListener:win.addEventListener.bind(win),matchMedia:q=>({matches:q==='(pointer:coarse)'?grueso:fino})})
+   try{
+    const {mandoListo}=await import(join(sitio,'leyendas.js'));let llego=false;mandoListo.then(()=>{llego=true})
+    await quieto();assert.equal(bajadas,ya&&baja?1:0,nombre+': antes de que aparezca un control')
+    win.dispatchEvent(new Event('gamepadconnected'));win.dispatchEvent(new Event('gamepadconnected'));await quieto()
+    assert.equal(bajadas,baja?1:0,nombre);assert.equal(llego,baja,nombre)
+   }finally{
+    for(const k of ['bajadas','HTMLElement','addEventListener','matchMedia'])delete globalThis[k]
+    Object.defineProperty(globalThis,'navigator',antes)
+   }
+  }
+  const MAC='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+  await probar('iPhone',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false},false)
+  await probar('iPhone con raton y control ya conectados',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:true,ya:true},false)
+  // Con teclado y trackpad el iPad también tiene puntero fino: sigue siendo tableta.
+  await probar('iPad que dice ser Mac',{ua:MAC,dedos:5,grueso:true,fino:true},false)
+  await probar('Android',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:false},false)
+  await probar('Android con raton',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:true},false)
+  await probar('tableta Android en modo escritorio',{ua:'Mozilla/5.0 (X11; Linux x86_64)',dedos:5,grueso:true,fino:false},false)
+  await probar('portatil tactil',{ua:WIN,dedos:10,grueso:true,fino:true},true)
+  await probar('Mac',{ua:MAC},true)
+  await probar('Windows con control ya conectado',{ua:WIN,ya:true},true)
+  await probar('sin Gamepad API',{ua:WIN,sinApi:true},true)
+  await probar('Gamepad API que lanza error',{ua:WIN,api(){throw Error('bloqueada')}},true)
+ }finally{rmSync(dir,{recursive:true,force:true})}
+ // Nadie más puede pedir mando.js: un import fijo lo bajaría en todos.
+ const dist=new URL('../dist/',import.meta.url)
+ for(const f of readdirSync(dist).filter(f=>f.endsWith('.js')&&!f.endsWith('.min.js')||/^(index|en)\.html$/.test(f)))
+  if(f!=='leyendas.js')assert.doesNotMatch(readFileSync(new URL(f,dist),'utf8'),/(?:from|import\()\s*['"]\.\/mando\.js/,f+' baja mando.js sin preguntar')
 }
 
 // --- Zona muerta radial, reescalada ---------------------------------------------------------
@@ -195,6 +220,42 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  abrir();radio.abierta=false;const c=radio.confirma;m.leer();soltar(IZQ);m.leer();assert.equal(radio.confirma,c)
  // La que se abrió sin el mando no la cierra el mando.
  radio.abierta=true;const k=radio.cierra;m.leer();s.soltar();assert.ok(radio.abierta);assert.equal(radio.cierra,k);assert.equal(radio.confirma,c)
+}
+
+// --- Sin Gamepad API, o bloqueada -------------------------------------------------------------
+for(const api of [undefined,()=>{throw Error('bloqueada')}]){
+ const m=pagina();m.win.navigator={getGamepads:api}
+ m.leer();m.win.dispatchEvent(new Event('gamepadconnected'));m.leer()
+ assert.equal(m.s.f,0);assert.equal(m.registro.avisar,undefined)
+}
+
+// --- Dos mandos: uno quieto no tapa al que se usa ----------------------------------------------
+{
+ const m=pagina(),{s,registro:r,g}=m
+ const otro={connected:true,mapping:'standard',index:1,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}
+ const poner=(i,v)=>{otro.buttons[i]={pressed:!!v,value:v}}
+ m.conectar();m.pads=[g,otro];m.leer()
+ poner(X,1);m.leer();assert.equal(r.saltar,1,'el segundo mando responde al primer botón');poner(X,0);m.leer()
+ otro.axes[1]=-1;m.leer();cerca(s.f,1)
+ // Se va el quieto: nada cambia. Se va el que se usa: suelta y pausa aunque quede otro, y ese otro sirve.
+ m.pads=[null,otro];m.leer();cerca(s.f,1);assert.equal(r.desconectado,undefined)
+ m.pads=[g,otro];m.leer();cerca(s.f,1);m.pads=[g];m.leer();assert.equal(s.f,0);assert.equal(r.desconectado,1)
+ m.leer();m.toque(X);assert.equal(r.saltar,2)
+ // El mismo mando visto dos veces no repite la pulsación.
+ otro.axes[1]=0;m.pads=[g,otro];m.leer();m.poner(X);poner(X,1);m.leer();m.leer();m.leer();assert.equal(r.saltar,3)
+ // Mientras el que manda tenga algo hundido, el otro no se mete.
+ m.soltar(X);poner(X,0);m.leer();poner(RT,1);m.leer();m.poner(Y);m.leer();assert.equal(r.usar,undefined);assert.equal(r.ataca,true)
+ poner(RT,0);m.leer();assert.equal(r.usar,1)
+}
+
+// --- Mando que el navegador no reconoce ---------------------------------------------------------
+{
+ const m=pagina(),{registro:r,g}=m
+ g.mapping='';m.puede=false;m.conectar();m.leer();assert.equal(r.incompatible,undefined,'cargando no se vería el aviso')
+ m.puede=true;m.poner(X);m.ejes[1]=-1;m.leer();m.leer();assert.equal(r.incompatible,1);assert.equal(r.saltar,undefined);assert.equal(m.s.f,0)
+ assert.equal(r.consultas,1,'no se busca en cada cuadro')
+ m.conectar();m.leer();assert.equal(r.incompatible,1,'se avisa una sola vez')
+ g.mapping='standard';m.conectar();m.leer();assert.equal(r.avisar,1)
 }
 
 // --- Alternar entre mando, teclado y ratón --------------------------------------------------
@@ -324,6 +385,30 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  let bajo=0;iframe.contentWindow={scrollBy:(x,y)=>bajo+=y}
  m.ejes[3]=1;m.leer(.1);assert.ok(bajo>0);m.ejes[3]=0
  m.toque(B);assert.equal(creditos.hidden,true)
+}
+
+// --- La carga y el juego, cada uno con su mando() en la misma página ---------------------------
+{
+ const m=pagina(),{doc,win,nodo,creditos,iframe,registro:r}=m,cuadros=[]
+ let avisar;globalThis.MutationObserver=class{constructor(f){avisar=f}observe(){}}
+ win.requestAnimationFrame=f=>cuadros.push(f)
+ const cuadro=()=>{for(const f of cuadros.splice(0))f()}
+ const carga=m.panel('#loading'),estado=m.panel('#status'),idioma=nodo({});carga.poner(idioma);carga.hidden=false
+ m.conectar();mandoCarga(doc);cuadro();assert.equal(cuadros.length,1)
+ m.poner(A);cuadro();m.soltar(A);cuadro();assert.equal(doc.activeElement,idioma);assert.equal(idioma.clics,1,'la portada se maneja con el mando')
+ // Con la portada cerrada no queda pidiendo cuadros; si vuelve a salir por una falla, atiende el enlace.
+ carga.hidden=true;avisar();cuadro();cuadro();assert.equal(cuadros.length,0,'jugando no gasta cuadros')
+ carga.hidden=false;const otra=nodo({tag:'a'});carga.poner(otra);estado.poner(otra);avisar();assert.equal(cuadros.length,1)
+ carga.hidden=true;cuadro();assert.equal(cuadros.length,0)
+ // Créditos: se abren una vez y el foco vuelve al enlace, los cierre quien los cierre.
+ const enlace=nodo({tag:'a',raiz:true}),cerrar=nodo({clase:'cerrar'});enlace.atributos.href='datos.html'
+ let cargas=0;Object.defineProperty(iframe,'src',{set(){cargas++}})
+ enlace.closest=()=>enlace;enlace.focus();m.toque(X)
+ const e=new Event('click',{cancelable:true});Object.defineProperty(e,'target',{value:enlace});doc.dispatchEvent(e)
+ assert.equal(creditos.hidden,false);assert.equal(cargas,1)
+ cerrar.focus();creditos.onclick({target:{closest:()=>cerrar}})
+ assert.equal(creditos.hidden,true);assert.equal(doc.activeElement,enlace,'el foco vuelve al enlace')
+ delete globalThis.MutationObserver
 }
 
 // --- Cursor del mapa: el código real de mapa.js ---------------------------------------------

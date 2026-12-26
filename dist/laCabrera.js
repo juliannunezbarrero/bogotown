@@ -20,6 +20,8 @@ export function murosInstitucionales(id,rect){
  for(const [,x,z,X,Z] of muros[id]??[]){const l=hypot(X-x,Z-z);rect((x+X)/2,(z+Z)/2,l,.3,atan2(Z-z,X-x),0,false)}
  for(const e of Object.values(edificios[id]??{}))for(const {x,z,u,v,D,L,i} of frentes(e)){
   if(D<1.2)continue
+  // La escalinata sube a una puerta cerrada: choca desde el tercer peldaño. Los dos primeros llegan a la rodilla.
+  if(e[1].e&&i===principal(e)&&D>=2.4){const [a,c]=puertas(L).at(-1),o=max(.4,D-1.1);rect(x+u*(a+c)/2+v*o/2,z+v*(a+c)/2-u*o/2,c-a,o,atan2(v,u),0,false)}
   for(const [a,c] of verdes(L,i===principal(e)))rect(x+u*(a+c)/2+v*(D-.5),z+v*(a+c)/2-u*(D-.5),c-a,.8,atan2(v,u))
  }
 }

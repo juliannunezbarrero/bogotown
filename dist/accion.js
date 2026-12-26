@@ -91,7 +91,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
    nueva=sel.clase===clase?deClase[(deClase.indexOf(sel)+1)%deClase.length]:deClase[0]
   }
   if(nueva===sel&&typeof i!=='object')return
-  activar();sel=nueva;arma=sel.clase;fase=-1;disparo=false;mantener=false;temblor=0;UI()
+  activar();sel=nueva;arma=sel.clase;fase=-1;disparo=false;mantener=gatillo=false;temblor=0;UI()
   if(sel.calibre)say(tr('{arma} · {n} balas de {calibre}',{arma:sel.nombre,n:arsenal.balas(sel.calibre),calibre:tr(CALIBRES[sel.calibre].nombre)}))
   sonido(5)
  }

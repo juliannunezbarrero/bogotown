@@ -100,6 +100,10 @@ export default {
  "Ver la escena en grande":"See the scene full size",
  "No se pudo cargar la cuadra.":"The block could not be loaded.",
  "Recuperando los gráficos…":"Recovering graphics…",
+ "El navegador cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.":"Your browser closed the game's graphics. Close other tabs and try again.",
+ "La carga se interrumpió. Intentando otra vez…":"Loading was interrupted. Trying again…",
+ "No hay conexión a internet.":"No internet connection.",
+ "Este navegador es muy antiguo para el juego. Actualízalo y vuelve a abrir el enlace. En iPhone y iPad se actualiza con iOS.":"This browser is too old for the game. Update it and open the link again. On iPhone and iPad it updates with iOS.",
  "El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.":"Your phone closed the game's graphics. Close other tabs and try again.",
  "Volver a intentar":"Try again",
  // Misiones
@@ -216,7 +220,6 @@ export default {
  "Pito":"Horn",
  "Sirena":"Siren",
  "B: sirena":"B: siren",
- "L3: sirena":"L3: siren",
  "Sirena larga":"Long siren",
  "Sirena de dos tonos":"Two-tone siren",
  "Sirena apagada":"Siren off",
@@ -771,5 +774,6 @@ export default {
  "Súbete a un taxi, una moto o un carro para camellar (Cruceta ↓).":"Get on a motorcycle or in a taxi or car to start working (D-pad ↓).",
  "Cruceta ↓ para camellar":"D-pad ↓ to work",
  "Elige una frase":"Pick a phrase",
+ "Este navegador no reconoce los botones de tu mando":"This browser doesn't recognize your controller's buttons",
  "Mando conectado · Los controles están en la pausa (Menu)":"Controller connected · Controls are in the pause menu (Menu)",
 }
