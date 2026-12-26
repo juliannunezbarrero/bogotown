@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import * as T from '../dist/three.module.min.js'
 import {repartirSubidas} from '../dist/subidas.js'
-import {soltarAlSubir} from '../dist/soltar.js'
+import {soltarAlSubir,plegarAlSubir} from '../dist/soltar.js'
 
 const vivos=new Set(),domElement=new EventTarget(),llamadas=[]
 const gl={
@@ -118,6 +118,30 @@ function tresSube(atributo,destino){
  assert.ok(g.index.array instanceof Uint32Array)
  vivos.delete(b);g.dispose()
  assert.equal(vivos.size,0)
+}
+// 6. Normal y color de una cuadra quedan plegados al terminar de subir. Three recibe los mismos bytes, copiados en la GPU, y al
+// perder los gráficos los vuelve a pedir idénticos, los haya dibujado ya o no.
+for(const dibujada of [true,false]){
+ const g=geo(50000),n=50000
+ const caras=(Tipo,w,k)=>new Tipo(n*w).map((_,i)=>Math.floor(i/w/4)%k*(i%w+1))
+ g.setAttribute('normal',new T.BufferAttribute(caras(Int16Array,4,6),4,true))
+ g.setAttribute('color',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(caras(Uint16Array,4,90),4),3,0,true))
+ const {normal,color,position}=g.attributes,fuentes=[normal,color.data],antes=fuentes.map(f=>f.array.slice())
+ // La cola pudo subirlos antes de marcarlos.
+ q.encolar(null,g);while(!q.lista(g))q.comenzar()
+ assert.ok(fuentes.every(f=>f.array.length))
+ plegarAlSubir(T,{geometry:g});for(const _ of q.subir([g]));
+ assert.deepEqual(fuentes.map(f=>f.array.length),[0,0]);assert.equal(position.array.length,n*3)
+ for(const f of fuentes)assert.ok(f.plegado.valores.byteLength+f.plegado.veces.byteLength<n*8*.4)
+ assert.ok(q.lista(g))
+ if(dibujada)for(const [i,f] of fuentes.entries()){
+  llamadas.length=0;const b=tresSube(f,gl.ARRAY_BUFFER);assert.deepEqual(llamadas.map(l=>l[0]),['reserva','copia'])
+  assert.deepEqual(b.datos,new Uint8Array(antes[i].buffer))
+ }
+ q.encolar(null,g);assert.ok(q.lista(g),'no se vuelve a registrar')
+ domElement.dispatchEvent(new Event('webglcontextlost'))
+ for(const [i,f] of fuentes.entries())assert.deepEqual(tresSube(f,gl.ARRAY_BUFFER).datos,new Uint8Array(antes[i].buffer))
+ g.dispose();vivos.clear()
 }
 // 4. Atributos dinámicos y pequeños: no se tocan. Pérdida de contexto.
 {

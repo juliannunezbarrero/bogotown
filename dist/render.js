@@ -594,6 +594,8 @@ export class Batch{
  // Suelos cuyas normales se recalculan al apoyar el sector en el relieve (ciudad.js): conservan Float32 hasta entonces.
  static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
+ // En qué grupo nació cada malla. Una plantilla que se guarda y se vuelve a usar no nace en la cuadra que la muestra.
+ static grupoDe=new WeakMap()
  static circulos=new Map()
  // Compacta normales Float32 a Int8 (4 B/v) si todas caben con error < 1e-4 por componente; si no, Int16 (8 B/v).
  static *empacarNormal(g,unitarias=false){
@@ -966,6 +968,7 @@ export class Batch{
    mesh.castShadow=this.split&&!['road','paint','paving','old','pavers','grass','hilo'].includes(o.m)
    if(o.m==='grass')mats.grass.vegetacion?.registrar(mesh,this.g,o.macizos,o.inicioRaices)
    this.g.add(mesh)
+   Batch.grupoDe.set(mesh,this.g)
   }
   this.chunks={}
   return this.g

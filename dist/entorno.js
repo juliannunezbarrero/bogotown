@@ -9,7 +9,7 @@ import {aireSimpleGLSL,luzAire} from './atmosfera.js'
 import {esMovil} from './moviles.js'
 import {luzReflejo} from './luzDelDia.js'
 import {lejana,uniformsLejana,solLejanoGLSL} from './sombraLejana.js'
-import {soltarAlSubir} from './soltar.js'
+import {soltarAlSubir,desplegar} from './soltar.js'
 import {cota} from './soloProfundidad.js'
 import {brillo} from './brillo.js'
 
@@ -332,13 +332,20 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   // Ceder también por número de celdas en fachadas muy fragmentadas.
   const carasPorPaso=multiple?768:2048,indicesPorPaso=multiple?4096:8192
   const umbral=ligero?.009:.0025
+  // Normal y color de una cuadra pueden estar plegados (soltar.js): se abren sólo mientras se lee la malla.
+  const desplegado=a=>{
+   const f=a?.isInterleavedBufferAttribute?a.data:a
+   if(!f?.plegado)return a
+   const arr=desplegar(f)
+   return f===a?new T.BufferAttribute(arr,a.itemSize,a.normalized):new T.InterleavedBufferAttribute(new T.InterleavedBuffer(arr,f.stride),a.itemSize,a.offset,a.normalized)
+  }
   function* leer(o){
    if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh)return
    const g=o.geometry,m=o.material
    if(!g.index||!g.attributes.position||!m?.color||!m.visible||m.isShadowMaterial||m.userData?.sinReflejo)return
    const tipo=clase(m),mat=o.matrixWorld,[fr,fg,fb]=aporte.get(m)??uno
    const base={r:m.color.r*fr,g:m.color.g*fg,b:m.color.b*fb}
-   const {position:p,normal:n,color:color,uv}=g.attributes
+   const {position:p,uv}=g.attributes,n=desplegado(g.attributes.normal),color=desplegado(g.attributes.color)
    if(!n||!color||(!tipo&&(m.transparent||m.alphaTest>0)))return
    const idx=g.index.array
    const local=mat.equals(identidad)

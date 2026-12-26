@@ -442,7 +442,7 @@ export function puertaProgramas(renderer,camera,plazo=4000,precalentar=false){
   let f=porPrograma.get(p.id)
   if(f===undefined){
    const usados=p.getAttributes?.()||g.attributes
-   f=Object.keys(usados).sort().map(k=>{const a=g.attributes[k];return a?k+a.itemSize+(a.array?.constructor.name[0]||'')+(a.array?.BYTES_PER_ELEMENT||'')+(a.normalized?'n':'')+(a.isInterleavedBufferAttribute?'@'+a.data.stride+'+'+a.offset:''):k+'-'}).join(',')+(g.morphAttributes.position?'|m':'')
+   f=Object.keys(usados).sort().map(k=>{const a=g.attributes[k];return a?k+a.itemSize+((a.plegado?.Tipo??a.array?.constructor)?.name[0]||'')+((a.plegado?.Tipo??a.array)?.BYTES_PER_ELEMENT||'')+(a.normalized?'n':'')+(a.isInterleavedBufferAttribute?'@'+a.data.stride+'+'+a.offset:''):k+'-'}).join(',')+(g.morphAttributes.position?'|m':'')
    porPrograma.set(p.id,f)
   }
   return f

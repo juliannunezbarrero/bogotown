@@ -66,6 +66,48 @@ export function soltarArreglo(){
  const a=this.array
  if(a.length){this.array=new a.constructor(0);devolver(a)}
 }
+// En una cuadra la normal y el color se repiten de un vértice al siguiente. Ya en la GPU, JavaScript los guarda plegados: cada
+// valor una vez y cuántos vértices seguidos lo llevan. Al desplegar sale el mismo arreglo, bit a bit. Soltarlos del todo no
+// sirve: traerlos de la GPU para una copia de los espejos detiene el cuadro más de 11 ms, y al perder los gráficos no habría
+// con qué volver a subirlos.
+export function plegar(f){
+ const a=f.array,n=f.count,w=(f.stride??f.itemSize)*a.BYTES_PER_ELEMENT/4
+ if(!Number.isInteger(w)||a.byteOffset%4||a.byteLength!==n*w*4)return false
+ const u=new Uint32Array(a.buffer,a.byteOffset,n*w),veces=new Uint8Array(n)
+ let t=0
+ for(let i=0;i<n;){
+  const tope=Math.min(n,i+255)
+  let j=i+1
+  tramo:for(;j<tope;j++)for(let k=0;k<w;k++)if(u[j*w+k]!==u[i*w+k])break tramo
+  veces[t++]=j-i;i=j
+ }
+ if(t*(4*w+1)>.7*a.byteLength)return false
+ const valores=new Uint32Array(t*w)
+ for(let s=0,i=0;s<t;i+=veces[s++])for(let k=0;k<w;k++)valores[s*w+k]=u[i*w+k]
+ f.plegado={valores,veces:veces.slice(0,t),Tipo:a.constructor}
+ return true
+}
+export function desplegar(f){
+ const {valores,veces,Tipo}=f.plegado,w=valores.length/veces.length,b=new ArrayBuffer(f.count*w*4),u=new Uint32Array(b)
+ for(let s=0,i=0;s<veces.length;s++)for(let v=veces[s];v>0;v--)for(let k=0;k<w;k++)u[i++]=valores[s*w+k]
+ return new Tipo(b)
+}
+// Si Three lo vuelve a pedir (se recuperaron los gráficos), se despliega en ese momento y no se guarda.
+export function desplegarAlPedir(f){
+ let hilo
+ f.alPedir=true
+ Object.defineProperty(f,'array',{configurable:true,enumerable:true,
+  get(){let a=hilo?.deref();if(!a)hilo=new WeakRef(a=desplegar(f));return a},
+  set(a){f.plegado=null;f.alPedir=false;Object.defineProperty(f,'array',{configurable:true,enumerable:true,writable:true,value:a})}})
+}
+// Normal y color de una malla de cuadra, cuando ya los leyó la copia de los espejos: subidas.js los pliega al terminar de subir.
+export function plegarAlSubir(T,o){
+ const {normal,color}=o.geometry.attributes
+ for(const a of [normal,color]){
+  const f=a?.isInterleavedBufferAttribute?a.data:a
+  if(f?.usage===T.StaticDrawUsage)f.sePliega=true
+ }
+}
 // planos.js mide los vidrios más tarde: de ésos se conservan posición, lámina e índice.
 export function soltarMalla(T,o){
  const g=o.geometry,vidrio=!!o.material?.userData?.espejo

@@ -16,7 +16,7 @@ import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
 import {llegada} from './turnos.js'
-import {empacar,soltarMalla} from './soltar.js'
+import {empacar,soltarMalla,plegarAlSubir} from './soltar.js'
 import {telefono} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {sectoresNorte} from './extensionNorte.js'
@@ -1557,6 +1557,8 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  }
  if(telefono)g.userData.sinCopias=true
  if(telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida){yield* empacar(T,o);soltarMalla(T,o)}
+ // En computador, después de que la copia de los espejos leyó: subir y plegar por turnos.
+ if(!telefono)for(const o of g.children)if(o.isMesh&&!o.isInstancedMesh&&!o.userData.geometriaCompartida&&Batch.grupoDe?.get(o)===g)plegarAlSubir(T,o)
  // Subir los atributos por tramos dentro de los turnos de la cuadra. Al
  // publicarla, Three los copia dentro de la GPU en vez de transferirlos en draw.
  if(scene.userData.subirGeometrias){
