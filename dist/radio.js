@@ -46,8 +46,9 @@ export function sortear(c,azar){
  const gusto=GUSTOS[c.sport?'deportivo':c.taxi?'taxi':c.ride?'moto':c.bus?'bus':c.real]
  return gusto&&azar()<.9?gusto[floor(azar()*gusto.length)]:floor(azar()*N)
 }
-// «Artista – Canción», o '' si no la hay, si empezó hace más de 10 minutos o si sólo repite la emisora. Triton llega
-// en XML y Radio.co en JSON; «ahora», en milisegundos. Son textos de terceros: sólo van a textContent.
+// Título y artista por separado, o null si no hay canción, si empezó hace más de 10 minutos o si sólo repite la
+// emisora. Triton llega en XML y Radio.co en JSON; «ahora», en milisegundos. Son textos de terceros: sólo van a
+// textContent.
 const VIGENCIA=6e5,LARGO=80
 const llano=t=>t.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
 const recortar=t=>t.length>LARGO?t.slice(0,LARGO-1)+'…':t
@@ -55,17 +56,17 @@ export function leerCancion(texto,emisora,ahora){
  let titulo,artista,desde
  if(texto[0]==='{'){
   const d=JSON.parse(texto).data
-  titulo=d?.title;desde=Date.parse(d?.start_time)
+  titulo=d?.title;artista=d?.track_artist;desde=Date.parse(d?.start_time)
  }else{
   const n=new DOMParser().parseFromString(texto,'text/xml').querySelector('nowplaying-info')
-  if(!n)return ''
+  if(!n)return null
   const de={}
   for(const q of n.querySelectorAll('property'))de[q.getAttribute('name')]=q.textContent
   titulo=de.cue_title;artista=de.track_artist_name;desde=n.getAttribute('timestamp')*1000
  }
  titulo=String(titulo??'').trim();artista=String(artista??'').trim()
  const propios=[emisora,emisora.replace(/ \d+\.\d$/,'')].map(llano)
- if(!titulo||propios.includes(llano(titulo))||!(abs(ahora-desde)<VIGENCIA))return ''
+ if(!titulo||propios.includes(llano(titulo))||!(abs(ahora-desde)<VIGENCIA))return null
  if(propios.includes(llano(artista)))artista=''
  if(artista){
   // Olímpica repite el artista dentro del título.
@@ -73,8 +74,18 @@ export function leerCancion(texto,emisora,ahora){
    titulo.startsWith(artista)?titulo.slice(artista.length).match(/^\s*[-–]\s*(.*)$/):null
   if(resto?.[1])titulo=resto[1]
  }
- return artista?recortar(artista)+' – '+recortar(titulo):recortar(titulo)
+ // Algunas pegan los artistas con una coma («Randy,J Balvin»); la de los millares se queda.
+ return {titulo:recortar(titulo),artista:recortar(artista.replace(/,(?=[^\s\d])/g,', '))}
 }
+// El nombre y, si lo trae, el dial.
+const partir=nombre=>nombre.match(/^(.*?)(?: (\d+\.\d))?$/)
+// Para texto sobre el fondo oscuro: el color de la emisora, aclarado si no llega a 4,5 a 1.
+const lineal=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4
+export const tinta=color=>{
+ const [r,g,b]=[1,3,5].map(i=>lineal(parseInt(color.slice(i,i+2),16)))
+ return .2126*r+.7152*g+.0722*b<.33?'color-mix(in srgb,'+color+',#fff 40%)':color
+}
+const poner=(nodo,texto)=>{if(nodo.textContent!==texto)nodo.textContent=texto}
 const guardar=i=>{try{localStorage.setItem(CLAVE,i<0?'apagada':EMISORAS[i][0])}catch{}}
 
 // La radio entre emisoras, como quien mueve el dial: soplo de 300 a 5000 Hz cuyo volumen y brillo derivan al
@@ -141,7 +152,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // buscando: todavía no suena. avisando: el aviso está a la vista.
  let buscando=false,avisando=false,reloj=0,ruido=null,borrador=null,tejido=null,fuente=null,volumen=null
  // cancion: la que suena ahora, sin historial. errores: fallos seguidos al preguntarla en la emisora conErrores.
- let cancion='',sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
+ let cancion=null,sondeo=0,pedido=null,errores=0,conErrores=-1,hora=null
 
  function leer(){
   let v=null
@@ -207,13 +218,14 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.setValueAtTime(v,t+espera);g.linearRampToValueAtTime(0,t+espera+SALIDA)
   fuente.stop(t+espera+SALIDA);fuente=null
  }
- function mostrar(i,estado){
-  const [nombre,,,archivo]=EMISORAS[i],ruta='emisoras/'+archivo+'.webp'
+ // Con canción, la emisora queda de rótulo sobre ella; sin canción, su nombre grande con el estado debajo.
+ function mostrar(i,estado='',c=null){
+  const [nombre,color,,archivo]=EMISORAS[i],ruta='emisoras/'+archivo+'.webp'
   // Mientras llega el logo sale el nombre solo.
   if(logoAviso.getAttribute('src')!==ruta){logoAviso.hidden=true;logoAviso.setAttribute('src',ruta)}
   // Sólo si cambia: reescribir lo mismo haría que el lector de pantalla lo repitiera.
-  if(nombreAviso.textContent!==nombre)nombreAviso.textContent=nombre
-  if(estadoAviso.textContent!==estado)estadoAviso.textContent=estado
+  poner(nombreAviso,nombre);poner(tituloAviso,c?.titulo??'');poner(estadoAviso,c?c.artista:estado)
+  aviso.classList[c?'add':'remove']('conCancion');aviso.style.setProperty('--tinta',tinta(color))
   // Aparece en el mismo cuadro; sólo al irse se desvanece.
   clearTimeout(reloj);avisando=true;aviso.style.transition='none';aviso.classList.add('visible')
  }
@@ -222,22 +234,22 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // Ya suena: queda el nombre un momento, como los demás avisos.
  function sono(i){
   if(!buscando)return
-  buscando=false;apagar(ESPERA);pintarCancion();mostrar(i,cancion);reloj=setTimeout(ocultar,cancion?CARTEL:2310)
+  buscando=false;apagar(ESPERA);pintarCancion();mostrar(i,'',cancion);reloj=setTimeout(ocultar,cancion?CARTEL:2310)
  }
  function callar(){buscando=false;apagar();clearTimeout(reloj);ocultar()}
 
  // ---- Artista y canción ----
  // En la rueda sólo va la de la emisora marcada, si es la que está sonando.
  function pintarCancion(){
-  const t=marcada===sonando&&!buscando?cancion:''
-  if(debajo.textContent!==t)debajo.textContent=t
+  const c=marcada===sonando&&!buscando?cancion:null
+  poner(tituloRueda,c?.titulo??'');poner(artistaRueda,c?.artista??'')
  }
  // Canción nueva: a la rueda y, unos segundos, al aviso.
- function estrenar(i,t){
-  if(t===cancion)return
-  cancion=t;pintarCancion()
-  if(!t||buscando)return
-  mostrar(i,t);reloj=setTimeout(ocultar,CARTEL)
+ function estrenar(i,c){
+  if(c?.titulo===cancion?.titulo&&c?.artista===cancion?.artista)return
+  cancion=c;pintarCancion()
+  if(!c||buscando)return
+  mostrar(i,'',c);reloj=setTimeout(ocultar,CARTEL)
  }
  // Un solo reloj y un solo pedido a la vez: mientras se pide, el reloj lo corta; después espera al siguiente.
  function consultar(i,v){
@@ -253,7 +265,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
    if(v!==vez)return
    estrenar(i,leerCancion(texto,EMISORAS[i][0],Date.now()+desfase));errores=0
   }).catch(()=>{
-   if(v===vez&&++errores>=3)estrenar(i,'')
+   if(v===vez&&++errores>=3)estrenar(i,null)
   }).finally(()=>{
    if(v!==vez)return
    clearTimeout(sondeo);pedido=null
@@ -264,7 +276,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // ---- Sonido ----
  function cortar(){
   vez++;clearTimeout(plazo);plazo=0;sonando=-1
-  clearTimeout(sondeo);sondeo=0;pedido?.abort();pedido=null;cancion='';pintarCancion()
+  clearTimeout(sondeo);sondeo=0;pedido?.abort();pedido=null;cancion=null;pintarCancion()
   hls?.destroy();hls=null
   audio.onplaying=audio.onwaiting=audio.onstalled=audio.onerror=audio.onended=null
   // Pausar no basta: sin quitar la dirección seguiría descargando.
@@ -346,7 +358,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  rueda.id='rueda';rueda.hidden=true
  rueda.setAttribute('role','dialog');rueda.setAttribute('aria-label',tr('Radio'))
  const botones=[...EMISORAS,APAGAR].map(([nombre,color],i)=>{
-  const b=doc.createElement('button'),[,marca,dial='']=nombre.match(/^(.*?)(?: (\d+\.\d))?$/)
+  const b=doc.createElement('button'),[,marca,dial='']=partir(nombre)
   b.type='button';b.setAttribute('aria-label',nombre)
   b.innerHTML=i===N?APAGADO:'<span>'+marca+'</span><small>'+dial+'</small>'
   b.style.setProperty('--color',color)
@@ -354,8 +366,10 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   alTocar(b,()=>{cerrar();elegir(i<N?i:-1)})
   return b
  })
- const titulo=doc.createElement('span'),debajo=doc.createElement('small')
- centro.append(titulo,debajo)
+ // Arriba la emisora con su dial; debajo, lo que suena.
+ const titulo=doc.createElement('span'),marcaRueda=doc.createElement('b'),dialRueda=doc.createElement('small')
+ const debajo=doc.createElement('small'),tituloRueda=doc.createElement('b'),artistaRueda=doc.createElement('small')
+ titulo.append(marcaRueda,' ',dialRueda);debajo.append(tituloRueda,artistaRueda);centro.append(titulo,debajo)
  rueda.append(...botones,centro)
  alTocar(rueda,e=>{if(e.target===rueda)cerrar()})
  doc.body.append(rueda)
@@ -363,10 +377,10 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  boton.type='button';boton.id='botonRadio';boton.className='round';boton.hidden=true;boton.textContent=tr('Radio')
  alTocar(boton,()=>{if(desplegar())botones[marcada].focus({preventScroll:true})})
  // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.
- const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),estadoAviso=doc.createElement('small')
+ const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),tituloAviso=doc.createElement('strong'),estadoAviso=doc.createElement('small')
  aviso.id='avisoRadio';aviso.setAttribute('role','status')
  logoAviso.alt='';logoAviso.onload=()=>{logoAviso.hidden=false};logoAviso.onerror=()=>{logoAviso.hidden=true}
- textos.append(nombreAviso,estadoAviso);aviso.append(logoAviso,textos)
+ textos.append(nombreAviso,tituloAviso,estadoAviso);aviso.append(logoAviso,textos)
 
  // Se piden al subirse o al abrir la rueda, nunca al arrancar. Si uno falla queda su nombre en texto.
  function cargarLogos(){
@@ -382,7 +396,9 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   marcada=i
   for(let j=0;j<CASILLAS;j++)botones[j].setAttribute('aria-pressed',String(j===i))
   const [nombre,color]=EMISORAS[i]||APAGAR
-  titulo.textContent=nombre;rueda.style.setProperty('--color',color);pintarCancion()
+  const [,marca,dial='']=partir(nombre)
+  poner(marcaRueda,marca);poner(dialRueda,dial)
+  rueda.style.setProperty('--color',color);rueda.style.setProperty('--tinta',tinta(color));pintarCancion()
  }
  function desplegar(){
   if(!tieneRadio(p.seat))return false

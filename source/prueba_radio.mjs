@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {mock} from 'node:test'
-import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio,leerCancion} from '../dist/radio.js'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio,leerCancion,tinta} from '../dist/radio.js'
 const N=EMISORAS.length,OFF=N
 mock.timers.enable({apis:['setTimeout']})
 const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
@@ -47,7 +47,7 @@ class Nodo extends EventTarget{
  }
  setAttribute(k,v){this.atributos[k]=v}
  getAttribute(k){return this.atributos[k]??null}
- append(...h){for(const n of h){n.padre=this;this.hijos.push(n)}}
+ append(...h){for(const n of h){if(typeof n==='object')n.padre=this;this.hijos.push(n)}}
  remove(){this.padre.hijos.splice(this.padre.hijos.indexOf(this),1)}
  focus(){this.enfocado=true}
 }
@@ -74,8 +74,8 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
  return {
   radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,red,
   // En el centro de la rueda: el nombre grande y, debajo, la canción.
-  get nombre(){return centro.hijos[0].textContent},
-  get cancion(){return centro.hijos[1].textContent||''},
+  get nombre(){return centro.hijos[0].hijos.map(n=>n.textContent??n).join('').trim()},
+  get cancion(){return centro.hijos[1].hijos.map(n=>n.textContent).filter(Boolean).join(' · ')},
   // Estáticas sonando, y lo que dice el aviso: '' si no se ve.
   get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
   get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(n=>n.textContent).filter(Boolean).join(' · '):''},
@@ -408,21 +408,24 @@ const segundos=()=>Math.floor(Date.now()/1000)
 const triton=(titulo,artista,hace=0)=>'<?xml version="1.0"?><nowplaying-info-list><nowplaying-info mountName="X" timestamp="'+(segundos()-hace)+'" type="track">'+
  '<property name="cue_time_duration"><![CDATA[60]]></property><property name="cue_title"><![CDATA['+titulo+']]></property>'+
  (artista===undefined?'':'<property name="track_artist_name"><![CDATA['+artista+']]></property>')+'</nowplaying-info></nowplaying-info-list>'
-const radioco=(titulo,hace=0)=>JSON.stringify({data:{title:titulo,start_time:new Date(Date.now()-hace*1000).toISOString()}})
+const radioco=(titulo,hace=0,artista)=>JSON.stringify({data:{title:titulo,track_artist:artista,start_time:new Date(Date.now()-hace*1000).toISOString()}})
 const responder=async()=>{await respuestas();await respuestas()}
 {
- const lee=(t,e='LOS40')=>leerCancion(t,e,Date.now())
- assert.equal(lee(triton('We built this city','Starship')),'Starship – We built this city')
- assert.equal(lee(radioco('Kris Kross - Jump'),'La X 103.9'),'Kris Kross - Jump')
+ const lee=(t,e='LOS40')=>{const c=leerCancion(t,e,Date.now());return c?[c.titulo,c.artista].filter(Boolean).join(' · '):''}
+ assert.equal(lee(triton('We built this city','Starship')),'We built this city · Starship')
+ assert.equal(lee(radioco('Kris Kross - Jump'),'La X 103.9'),'Kris Kross - Jump','sin artista aparte, como llega')
+ assert.equal(lee(radioco('Kris Kross - Jump',0,'Kris Kross'),'La X 103.9'),'Jump · Kris Kross')
+ assert.equal(lee(triton('Anaranjado','Jowell & Randy,J Balvin')),'Anaranjado · Jowell & Randy, J Balvin')
+ assert.equal(lee(triton('Because the Night','10,000 Maniacs')),'Because the Night · 10,000 Maniacs')
  assert.equal(lee('<?xml version="1.0"?><nowplaying-info-list></nowplaying-info-list>'),'')
  assert.equal(lee('{"data":null}'),'');assert.equal(lee(radioco('')),'')
  assert.equal(lee(triton('Start me up','The Rolling Stones',7200)),'','de hace dos horas')
  assert.equal(lee(radioco('Vieja - Canción',660)),'');assert.notEqual(lee(radioco('Nueva - Canción',540)),'')
  assert.equal(lee(triton('Del futuro','Alguien',-660)),'')
  assert.equal(lee(triton('Olimpica',''),'Olímpica 105.9'),'','el nombre de la emisora')
- assert.equal(lee(triton('Tormentos- rodolfo aicardi','rodolfo aicardi'),'Olímpica 105.9'),'rodolfo aicardi – Tormentos')
- assert.equal(lee(triton('Rafa Perez - Si No','Rafa Perez')),'Rafa Perez – Si No')
- assert.equal(lee(triton('Soy Rafa Perez','Rafa Perez')),'Rafa Perez – Soy Rafa Perez','sin guion no se toca')
+ assert.equal(lee(triton('Tormentos- rodolfo aicardi','rodolfo aicardi'),'Olímpica 105.9'),'Tormentos · rodolfo aicardi')
+ assert.equal(lee(triton('Rafa Perez - Si No','Rafa Perez')),'Si No · Rafa Perez')
+ assert.equal(lee(triton('Soy Rafa Perez','Rafa Perez')),'Soy Rafa Perez · Rafa Perez','sin guion no se toca')
  assert.equal(lee(triton('Sin artista')),'Sin artista')
  assert.equal(lee(triton('x'.repeat(200),'y'.repeat(200))).length,80+3+80)
 }
@@ -436,17 +439,17 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(m.red.pedidos.length,1);assert.equal(m.red.horas,1)
  const {url,op}=m.red.pedidos[0]
  assert.match(url,/mountName=LOS40_COLOMBIA&/);assert.equal(op.credentials,'omit');assert.equal(op.referrerPolicy,'no-referrer');assert.ok(op.signal)
- assert.equal(m.aviso,'LOS40 · Starship – We built this city');pasar(4e3);assert.equal(m.aviso,'')
+ assert.equal(m.aviso,'LOS40 · We built this city · Starship');pasar(4e3);assert.equal(m.aviso,'')
  // En la rueda, sólo bajo la que suena.
- m.radio.abrir();assert.equal(m.nombre,'LOS40');assert.equal(m.cancion,'Starship – We built this city')
+ m.radio.abrir();assert.equal(m.nombre,'LOS40');assert.equal(m.cancion,'We built this city · Starship')
  m.radio.apuntar(-1,0);assert.notEqual(m.nombre,'LOS40');assert.equal(m.cancion,'');assert.equal(m.red.pedidos.length,1,'las demás no se preguntan')
- const a=3*2*Math.PI/(N+1);m.radio.apuntar(Math.sin(a),-Math.cos(a));assert.equal(m.cancion,'Starship – We built this city')
+ const a=3*2*Math.PI/(N+1);m.radio.apuntar(Math.sin(a),-Math.cos(a));assert.equal(m.cancion,'We built this city · Starship')
  // Un solo reloj: aunque «playing» se repita, a los 25 s hay un solo pedido más.
  m.audio.onplaying();m.audio.onplaying();pasar(21e3);await responder();assert.equal(m.red.pedidos.length,2)
  assert.equal(m.aviso,'','la misma canción no se anuncia otra vez')
  m.red.respuesta=triton(html,'Otro');await otra()
- assert.equal(m.red.pedidos.length,3);assert.equal(m.cancion,'Otro – '+html,'con la rueda abierta se actualiza, como texto')
- assert.equal(m.aviso,'LOS40 · Otro – '+html);assert.equal(m.red.horas,1,'la hora, una sola vez')
+ assert.equal(m.red.pedidos.length,3);assert.equal(m.cancion,html+' · Otro','con la rueda abierta se actualiza, como texto')
+ assert.equal(m.aviso,'LOS40 · '+html+' · Otro');assert.equal(m.red.horas,1,'la hora, una sola vez')
  m.radio.cerrar()
  // Vieja o vacía: sólo el nombre.
  m.red.respuesta=triton('Vieja','Alguien',900);await otra();m.radio.abrir();assert.equal(m.cancion,'');m.radio.cerrar()
@@ -485,6 +488,19 @@ const responder=async()=>{await respuestas();await respuestas()}
  const x=pagina();x.red.desfase=36e5;x.red.respuesta=radioco('Kris Kross - Jump',-3600)
  x.subir();x.audio.onplaying();await responder()
  assert.equal(x.aviso,'La X 103.9 · Kris Kross - Jump','manda la hora del servidor')
+ assert.ok(x.radio.aviso.classList.contains('conCancion'))
+}
+// El texto en el color de la emisora se lee sobre el fondo oscurecido, hasta con el cielo detrás: 4,5 a 1.
+{
+ const luz=c=>[.2126,.7152,.0722].reduce((s,k,i)=>{const v=c[i]/255;return s+k*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),fondo=luz([44,53,55])
+ for(const [nombre,color] of [...EMISORAS,['Radio apagada','#b0b8ba']]){
+  const t=tinta(color),mezcla=t.match(/^color-mix\(in srgb,(#\w+),#fff 40%\)$/)
+  const c=mezcla?rgb(mezcla[1]).map(v=>v*.6+255*.4):rgb(t)
+  assert.ok((luz(c)+.05)/(fondo+.05)>=4.5,'no se lee: '+nombre)
+ }
+ assert.equal(tinta('#ffffff'),'#ffffff','las claras quedan como son')
+ assert.match(tinta('#ee1f2a'),/^color-mix/)
 }
 assert.deepEqual(EMISORAS.filter(e=>!e[4]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
 
