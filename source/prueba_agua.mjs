@@ -112,14 +112,15 @@ try{
  // Un río que viene como línea y como lámina no lleva los bordillos de la línea en medio del agua (el Fucha con Boyacá).
  {
   const g=await construirSector('-23_27',2),solido=[],tono=new T.Color(0x827e70)
-  for(const m of g.children)if(m.material===mats.solid){const {position:p,color:c}=m.geometry.attributes;for(let j=0;j<p.count;j+=4){const x=p.getX(j),z=p.getZ(j);if(c&&Math.hypot(x+6010,z-6741)<30&&Math.abs(c.getX(j)-tono.r)+Math.abs(c.getY(j)-tono.g)+Math.abs(c.getZ(j)-tono.b)<.03)solido.push([x,z])}m.geometry.dispose()}
+  for(const m of g.children)if(m.material===mats.solid){const {position:p,color:c}=m.geometry.attributes;for(let j=0;j<p.count;j++){const x=p.getX(j),z=p.getZ(j);if(c&&Math.hypot(x+6010,z-6741)<30&&Math.abs(c.getX(j)-tono.r)+Math.abs(c.getY(j)-tono.g)+Math.abs(c.getZ(j)-tono.b)<.03)solido.push([x,z])}m.geometry.dispose()}
   assert.ok(!solido.length,'Bordillos sobre el agua del Fucha: '+solido.length+' '+solido[0])
   // Y los que dan a tierra se quedan: en Torca la lámina sobresale menos de medio metro de la línea.
   const {bordeSeco}=await cargar('cauces'),r=[[0,0],[10,0],[10,5],[0,5]]
   assert.ok(bordeSeco([r],5,5.1)&&!bordeSeco([r],5,4.9))
   const t=await construirSector('-9_-31',2);let orilla=0
-  for(const m of t.children){if(m.material===mats.solid&&m.geometry.attributes.color){const c=m.geometry.attributes.color;for(let j=0;j<c.count;j++)if(Math.abs(c.getX(j)-tono.r)+Math.abs(c.getY(j)-tono.g)+Math.abs(c.getZ(j)-tono.b)<.004)orilla++}m.geometry?.dispose()}
-  assert.ok(orilla>=230,'Bordillos de Torca: '+orilla)
+  for(const m of t.children){if(m.material===mats.solid&&m.geometry.attributes.color){const c=m.geometry.attributes.color,I=m.geometry.index;for(let q=0;q<I.count;q++){const j=I.getX(q);if(Math.abs(c.getX(j)-tono.r)+Math.abs(c.getY(j)-tono.g)+Math.abs(c.getZ(j)-tono.b)<.004)orilla++}}m.geometry?.dispose()}
+  // Por esquina de triángulo: las caras vecinas comparten vértices.
+  assert.ok(orilla>=345,'Bordillos de Torca: '+orilla)
  }
  // Junto a un cauce hondo el pasto va ceñido al talud: ni tapa los senderos ni deja salir el piso base.
  {
