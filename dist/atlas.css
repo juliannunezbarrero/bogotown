@@ -97,7 +97,7 @@
 .cursorAtlas:before,.cursorAtlas:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 0 1px #061417}
 .cursorAtlas:before{width:44px;height:2px}.cursorAtlas:after{width:2px;height:44px}
 .cursorAtlas.inactivo{opacity:.35;border-style:dashed}
-.escalas{align-items:center;gap:4px}
+body.mando .escalas{align-items:center;gap:4px}
 body.mando #paradas button.actual{outline:3px solid var(--lime);outline-offset:-3px}
 body.mando #barrio{padding-bottom:58px}
 body.mando #atlas{max-height:calc(100dvh - 72px)}
