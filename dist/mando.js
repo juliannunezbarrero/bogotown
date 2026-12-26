@@ -36,6 +36,8 @@ export function zonaMuerta(x,y,sale){
  return sale
 }
 
+// De la página y no de cada mando(): la carga y el juego tienen el suyo y comparten el panel de créditos.
+let vuelta=null
 export function mando(doc,a){
  const ventana=doc.defaultView,p=a.p
  // px, py: dónde estaba la palanca la última vez que contó como entrada.
@@ -71,10 +73,9 @@ export function mando(doc,a){
  // También al soltar la tecla: el mapa se queda con algunas al hundirlas.
  doc.addEventListener('keyup',otro,true)
  // Con mando, los créditos se abren dentro del juego: el navegador puede bloquear otra pestaña.
- let vuelta=null,papel=null
  function abrirCreditos(src){
   if(creditos.hidden)vuelta=doc.activeElement
-  papel??=creditos.querySelector('iframe')
+  let papel=creditos.querySelector('iframe')
   if(!papel){papel=doc.createElement('iframe');papel.title=tr('Créditos y datos');creditos.append(papel)}
   papel.src=src;creditos.hidden=false
  }
@@ -82,7 +83,7 @@ export function mando(doc,a){
  function cerrarCreditos(){creditos.hidden=true;vuelta?.focus()}
  doc.addEventListener('click',e=>{
   const enlace=usando&&e.target.closest?.('a[href="datos.html"],a[href="autos/creditos.html"]')
-  if(enlace){e.preventDefault();abrirCreditos(enlace.getAttribute('href'))}
+  if(enlace&&!e.defaultPrevented){e.preventDefault();abrirCreditos(enlace.getAttribute('href'))}
  },true)
  creditos.onclick=e=>{
   const b=e.target.closest('button')
@@ -290,7 +291,7 @@ export function mando(doc,a){
    if(nuevo[B]){teclado.cerrar();return}
   }else if(raiz===creditos){
    if(nuevo[MENU]){cerrarCreditos();return}
-   papel?.contentWindow?.scrollBy(0,der.y*900*dt)
+   creditos.querySelector('iframe')?.contentWindow?.scrollBy(0,der.y*900*dt)
   }else if(nuevo[MENU]){a.pausa();return}
   if(nuevo[B]){
    // En la pausa, primero se cierra la sección abierta.
@@ -345,13 +346,16 @@ export function mando(doc,a){
 export function mandoCarga(doc){
  const carga=doc.querySelector('#loading'),estado=doc.querySelector('#status'),nada=()=>{}
  const m=mando(doc,{p:{},disponible:()=>true,limpia:()=>false,avisar:nada,incompatible:nada,desconectado:nada,atacar:nada,pausa:nada})
- let jugado=false,abierto=false
+ let jugado=false,abierto=false,andando=false
+ // Sólo gasta cuadros con la portada a la vista.
  function paso(){
-  if(carga.hidden)jugado=true
+  andando=!carga.hidden
+  if(!andando)jugado=true
   // Al viajar también sale la portada, pero ahí no hay nada que elegir salvo que falle.
   if(!carga.hidden&&(!jugado||estado.querySelector('a'))){abierto=true;m.leer(1/60)}
   else if(abierto){abierto=false;m.salir()}
-  doc.defaultView.requestAnimationFrame(paso)
+  if(andando)doc.defaultView.requestAnimationFrame(paso)
  }
+ new MutationObserver(()=>{if(!andando)paso()}).observe(carga,{attributes:true,attributeFilter:['hidden']})
  paso()
 }

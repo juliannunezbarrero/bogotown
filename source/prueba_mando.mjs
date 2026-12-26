@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {mando,zonaMuerta} from '../dist/mando.js'
+import {mando,mandoCarga,zonaMuerta} from '../dist/mando.js'
 import {segun,doble,glifo} from '../dist/leyendas.js'
 const cerca=(a,b,que)=>assert.ok(Math.abs(a-b)<1e-6,(que||'')+' '+a+' ≠ '+b)
 
@@ -49,7 +49,7 @@ function pagina(){
   querySelector:s=>nodos.get(s)??null})
  const panel=(sel,o={})=>{const n=nodo({tag:'div',raiz:true,id:sel.slice(1),...o});n.hidden=true;nodos.set(sel,n);return n}
  const leyenda=panel('#leyenda'),creditos=panel('#creditos'),iframe=nodo({tag:'iframe'}),caja=panel('#tecladoMando')
- creditos.append=n=>creditos.poner(n);doc.createElement=()=>iframe
+ creditos.append=n=>creditos.poner(n);doc.createElement=()=>(registro.iframes=(registro.iframes||0)+1,iframe)
  // El teclado pinta con innerHTML: aquí basta con sacar de él sus teclas.
  Object.defineProperty(caja,'innerHTML',{set(h){
   caja.vaciar()
@@ -341,6 +341,30 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  let bajo=0;iframe.contentWindow={scrollBy:(x,y)=>bajo+=y}
  m.ejes[3]=1;m.leer(.1);assert.ok(bajo>0);m.ejes[3]=0
  m.toque(B);assert.equal(creditos.hidden,true)
+}
+
+// --- La carga y el juego, cada uno con su mando() en la misma página ---------------------------
+{
+ const m=pagina(),{doc,win,nodo,creditos,iframe,registro:r}=m,cuadros=[]
+ let avisar;globalThis.MutationObserver=class{constructor(f){avisar=f}observe(){}}
+ win.requestAnimationFrame=f=>cuadros.push(f)
+ const cuadro=()=>{for(const f of cuadros.splice(0))f()}
+ const carga=m.panel('#loading'),estado=m.panel('#status'),idioma=nodo({});carga.poner(idioma);carga.hidden=false
+ m.conectar();mandoCarga(doc);cuadro();assert.equal(cuadros.length,1)
+ m.poner(A);cuadro();m.soltar(A);cuadro();assert.equal(doc.activeElement,idioma);assert.equal(idioma.clics,1,'la portada se maneja con el mando')
+ // Con la portada cerrada no queda pidiendo cuadros; si vuelve a salir por una falla, atiende el enlace.
+ carga.hidden=true;avisar();cuadro();cuadro();assert.equal(cuadros.length,0,'jugando no gasta cuadros')
+ carga.hidden=false;const otra=nodo({tag:'a'});carga.poner(otra);estado.poner(otra);avisar();assert.equal(cuadros.length,1)
+ carga.hidden=true;cuadro();assert.equal(cuadros.length,0)
+ // Créditos: se abren una vez y el foco vuelve al enlace, los cierre quien los cierre.
+ const enlace=nodo({tag:'a',raiz:true}),cerrar=nodo({clase:'cerrar'});enlace.atributos.href='datos.html'
+ let cargas=0;Object.defineProperty(iframe,'src',{set(){cargas++}})
+ enlace.closest=()=>enlace;enlace.focus();m.toque(X)
+ const e=new Event('click',{cancelable:true});Object.defineProperty(e,'target',{value:enlace});doc.dispatchEvent(e)
+ assert.equal(creditos.hidden,false);assert.equal(cargas,1)
+ creditos.onclick({target:{closest:()=>cerrar}})
+ assert.equal(creditos.hidden,true);assert.equal(doc.activeElement,enlace,'el foco vuelve al enlace')
+ delete globalThis.MutationObserver
 }
 
 // --- Cursor del mapa: el código real de mapa.js ---------------------------------------------
