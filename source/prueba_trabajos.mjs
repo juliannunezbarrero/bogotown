@@ -21,7 +21,7 @@ const job=trabajos({T,p,gente,hud,say,scene:new T.Scene(),altura:()=>0,buscado:(
 Math.random=()=>.5
 globalThis.road=()=>[-4,'Calle',0]
 function arrive(v){p.x=v.x;p.z=v.z;job.actualizar(.03,16)}
-for(const seat of [{taxi:true},{ride:true,tipo:'moto'},{ride:true,tipo:'bike'},{sport:true},{}]){
+for(const seat of [{taxi:true},{ride:true,tipo:'moto'},{ride:true,tipo:'bike'},{real:'ambulancia'},{sport:true},{}]){
  p.seat=seat;p.x=p.z=0;job.alternar();const start=arsenal.plata
  assert.equal(job.estado().fase,'recoger')
  arrive(job.estado().origen)
@@ -35,6 +35,17 @@ for(const seat of [{taxi:true},{ride:true,tipo:'moto'},{ride:true,tipo:'bike'},{
  job.actualizar(2.7,60);assert.equal(job.estado().fase,'recoger')
  stars=1;job.actualizar(.04,90);assert.equal(job.activo,false);stars=0
 }
+// Ambulancia: primero un paciente; después puede salir una encomienda, sin reloj y a un destino que no es hospital.
+p.x=p.z=0;p.seat={real:'ambulancia'};Math.random=()=>.3;job.alternar()
+assert.equal(job.estado().encomienda,false)
+arrive(job.estado().origen);const hospital=job.estado().destino.nombre;arrive(job.estado().destino)
+assert.equal(job.estado().cliente,null)
+job.actualizar(2.7,60);assert.equal(job.estado().encomienda,true)
+arrive(job.estado().origen);assert.equal(job.estado().limite,0);assert.notEqual(job.estado().destino.nombre,hospital)
+const previo=arsenal.plata;arrive(job.estado().destino);assert.ok(arsenal.plata>previo)
+job.alternar();assert.equal(job.estado().encomienda,false)
+p.seat={taxi:true};job.alternar();assert.equal(job.estado().encomienda,false);job.alternar()
+Math.random=()=>.5
 p.x=p.z=0;p.seat={taxi:true};job.alternar();mission=true;job.actualizar(.04,112);assert.equal(job.activo,false);mission=false
 p.x=p.z=0;job.alternar();p.seat=null;for(let i=0;i<301;i++)job.actualizar(.05,120);assert.equal(job.activo,false)
 console.log('fin de turno por misión, policía y abandono OK')

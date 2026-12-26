@@ -6,6 +6,7 @@ import {separarLiceo} from '../dist/revision100.js'
 import {ajustarSenderosCruces} from '../dist/crucesEspeciales.js'
 import {arbolesSinObras,obstaculosObras} from '../dist/obras.js'
 import {arbolesLibres} from '../dist/arbolesLibres.js'
+import {ponerPaseos} from '../dist/paseosPeatonales.js'
 import {arbolesFueraDeObra,sustituyePredioMetro,obstaculosMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 // node source/prueba_parque.mjs
@@ -22,7 +23,7 @@ import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
 import {carriles} from '../dist/carriles.js'
 import {obstaculosEje93} from '../dist/eje93.js'
-globalThis.arbolesLibres=arbolesLibres
+globalThis.arbolesLibres=arbolesLibres;globalThis.ponerPaseos=ponerPaseos
 const leer=p=>readFile(new URL('../dist/'+p,import.meta.url))
 const js=async n=>(await leer(n+'.js')).toString().replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'')
 const {parque,obstaculosParque,ajustarArbolesParque}=new Function('T','mats',

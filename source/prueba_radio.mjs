@@ -537,6 +537,15 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
  assert.equal(e.veces,antes);assert.equal(e.anotados,anotados)
 }
 {
+ // La ambulancia lleva radio, oye lo del taxi y la radio sólo calla lo suyo: la sirena usa el mismo AudioContext.
+ const c={real:'ambulancia'}
+ assert.ok(tieneRadio(c));assert.equal(GUSTOS.ambulancia,GUSTOS.taxi)
+ elegida('apagada')
+ const {m}=escena(),sirena=m.ac.createBufferSource();sirena.start()
+ m.subir(c);assert.equal(m.suena,GUSTOS.taxi[0]);assert.equal(m.estaticas,2,'la estática suena con la sirena')
+ m.audio.onplaying();toque(m);assert.equal(m.estaticas,2);m.bajar();assert.equal(sirena.parada,false);assert.equal(m.estaticas,1,'queda la sirena')
+}
+{
  // Apagada: el computador la prende al robar; el celular no.
  for(const movil of [false,true]){
   guardado={'bogotown.radio':'apagada'}

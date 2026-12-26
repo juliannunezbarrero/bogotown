@@ -40,7 +40,7 @@ export const EMISORAS=[
 // modelo: deportivo, taxi, moto y bus. Quedan en índices de EMISORAS.
 export const GUSTOS={}
 for(const [claves,logos] of [
- ['taxi','olimpica candela caracolradio lakalle radiouno elsol'],
+ ['taxi ambulancia','olimpica candela caracolradio lakalle radiouno elsol'],
  ['prado150 fortuner','caracolradio lax caracolestereo bluradio lafm'],
  ['modely dolphin','radionica unal laud'],
  ['picanto3 swift grandi10 twingo hb20','los40 lamega'],

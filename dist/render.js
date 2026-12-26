@@ -498,6 +498,7 @@ export function anticiparActores(materiales=[]){
 }
 // Histéresis sobre el terreno, no sobre la cota de Bogotá. Conservar los
 // destinos y los programas WebGL al cruzar el umbral evita recompilar al bajar.
+// El mapa lejano sigue a cualquier altura: es el que da las sombras de los edificios.
 let alto=false
 function sombrasDeVuelo(altura){
  const fuera=altura>=(alto?55:75)
@@ -509,11 +510,8 @@ function sombrasDeVuelo(altura){
   sh.autoUpdate=!alto
   sh.needsUpdate=!alto
   last.set(Infinity,0,0)
-  if(alto){
-   // Las lecturas de materiales externos también quedan fuera del mapa.
-   sh.matrix.set(0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,1)
-   if(lejos){lejos.lejana.ajuste.value[0]=0;lejos.lejana.caja.value[3]=0}
-  }else lejos?.rehacer()
+  // Las lecturas de materiales externos también quedan fuera del mapa.
+  if(alto)sh.matrix.set(0,0,0,2,0,0,0,2,0,0,0,2,0,0,0,1)
  }
  if(alto){
   // Cambiar la hora en crucero también debe mover el sol y los reflejos.
@@ -557,9 +555,9 @@ function dibujarCuadro(medirFase,detalle,avioneta){
  if(avioneta&&!alto)avioneta.proyectar(solMovil)
  // El entorno ya usa sampler2DShadow en su primer dibujo. Preparar su
  // textura de profundidad antes de que el cubo o los espejos la enlacen.
- if(solMovil.lejos&&!alto){lejos??=sombraLejana(T,renderer,scene,camera,mats);lejos.actualizar()}
+ if(solMovil.lejos){lejos??=sombraLejana(T,renderer,scene,camera,mats);lejos.actualizar()}
  medirFase?.('Escena')
- // Arriba no se distinguen los reflejos de la calle, y capturarlos cuesta 3 ms de GPU: una vuelta cada 20 s.
+ // Arriba no se distinguen los reflejos de la calle, y capturarlos cuesta de 10 a 12 ms por cuadro: una vuelta cada 20 s.
  if(alto?enAlto++%1200<120:!(enAlto=0))sondaLocal(hour,detalle)
  medirFase?.('Reflejos')
  if(!alto)solMovil.dibujar()
