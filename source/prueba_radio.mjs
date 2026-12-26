@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {mock} from 'node:test'
-import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio} from '../dist/radio.js'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio,leerCancion} from '../dist/radio.js'
 const N=EMISORAS.length,OFF=N
 mock.timers.enable({apis:['setTimeout']})
 const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
@@ -17,6 +17,25 @@ function contextoFalso(){
   createGain(){const gain={value:0,tope:0,rampas:[],setValueAtTime(){},cancelScheduledValues(){},linearRampToValueAtTime(v,t){this.rampas.push([v,t]);this.tope=Math.max(this.tope,v);this.value=v}};return {gain,connect(){}}}}
  return ac
 }
+
+// La red de mentira: «respuesta» es el texto que llega, un Error, o null para un pedido que no contesta.
+function redFalsa(){
+ const red={pedidos:[],horas:0,desfase:0,respuesta:null}
+ red.pedir=(url,op)=>{
+  if(op.method==='HEAD'){red.horas++;return Promise.resolve({headers:{get:()=>new Date(Date.now()+red.desfase).toUTCString()}})}
+  red.pedidos.push({url,op})
+  const r=red.respuesta
+  if(r===null)return new Promise((_,no)=>op.signal.addEventListener('abort',()=>no(Error('cortado'))))
+  return r instanceof Error?Promise.reject(r):Promise.resolve({ok:true,text:()=>Promise.resolve(r)})
+ }
+ return red
+}
+// De DOMParser, lo justo para la respuesta de Triton.
+globalThis.DOMParser=class{parseFromString(t){
+ const n=t.match(/<nowplaying-info [^>]*timestamp="(\d+)"[^>]*>(.*?)<\/nowplaying-info>/s)
+ const de=[...(n?.[2]??'').matchAll(/<property name="(\w+)"><!\[CDATA\[(.*?)\]\]><\/property>/gs)].map(([,k,v])=>({getAttribute:()=>k,textContent:v}))
+ return {querySelector:()=>n&&{getAttribute:()=>n[1],querySelectorAll:()=>de}}
+}}
 
 // --- Página de mentira ----------------------------------------------------------------------
 class Nodo extends EventTarget{
@@ -49,11 +68,14 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
   attachMedia(){}
   destroy(){this.destruida=true}
  }
- const estado={puede:true}
- const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,azar,memoria,contexto:()=>ac,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
+ const estado={puede:true},red=redFalsa()
+ const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,azar,memoria,contexto:()=>ac,pedir:red.pedir,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
  const rueda=doc.body.hijos[0],botones=rueda.hijos.filter(n=>n.tag==='button'),centro=rueda.hijos.find(n=>n.tag==='output')
  return {
-  radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,
+  radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,red,
+  // En el centro de la rueda: el nombre grande y, debajo, la canción.
+  get nombre(){return centro.hijos[0].textContent},
+  get cancion(){return centro.hijos[1].textContent||''},
   // Estáticas sonando, y lo que dice el aviso: '' si no se ve.
   get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
   get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(n=>n.textContent).filter(Boolean).join(' · '):''},
@@ -124,8 +146,8 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  pasar(500);assert.ok(!m.radio.abierta)
  m.radio.tecla();pasar(250);assert.ok(m.radio.abierta&&!m.rueda.hidden)
  assert.equal(m.botones.length,N+1);assert.equal(m.botones[4].atributos['aria-pressed'],'true');assert.equal(m.botones[OFF].atributos['aria-label'],'Radio apagada')
- m.raton(3,3);assert.equal(m.centro.textContent,'Olímpica 105.9','un roce no elige')
- m.raton(200,0);assert.equal(m.centro.textContent,EMISORAS[casilla(1,0)][0])
+ m.raton(3,3);assert.equal(m.nombre,'Olímpica 105.9','un roce no elige')
+ m.raton(200,0);assert.equal(m.nombre,EMISORAS[casilla(1,0)][0])
  assert.equal(m.suena,4,'hasta soltar no cambia')
  m.radio.soltarTecla();assert.equal(m.suena,casilla(1,0));assert.ok(m.rueda.hidden&&!m.radio.abierta)
  // Abrir y soltar sin mover no cambia nada.
@@ -381,4 +403,89 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
  m.bajar();m.subir();assert.equal(m.suena,7);m.bajar();m.subir(a);assert.equal(m.suena,4)
 }
 
-console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos y la emisora de cada carro')
+// --- Artista y canción ----------------------------------------------------------------------
+const segundos=()=>Math.floor(Date.now()/1000)
+const triton=(titulo,artista,hace=0)=>'<?xml version="1.0"?><nowplaying-info-list><nowplaying-info mountName="X" timestamp="'+(segundos()-hace)+'" type="track">'+
+ '<property name="cue_time_duration"><![CDATA[60]]></property><property name="cue_title"><![CDATA['+titulo+']]></property>'+
+ (artista===undefined?'':'<property name="track_artist_name"><![CDATA['+artista+']]></property>')+'</nowplaying-info></nowplaying-info-list>'
+const radioco=(titulo,hace=0)=>JSON.stringify({data:{title:titulo,start_time:new Date(Date.now()-hace*1000).toISOString()}})
+const responder=async()=>{await respuestas();await respuestas()}
+{
+ const lee=(t,e='LOS40')=>leerCancion(t,e,Date.now())
+ assert.equal(lee(triton('We built this city','Starship')),'Starship – We built this city')
+ assert.equal(lee(radioco('Kris Kross - Jump'),'La X 103.9'),'Kris Kross - Jump')
+ assert.equal(lee('<?xml version="1.0"?><nowplaying-info-list></nowplaying-info-list>'),'')
+ assert.equal(lee('{"data":null}'),'');assert.equal(lee(radioco('')),'')
+ assert.equal(lee(triton('Start me up','The Rolling Stones',7200)),'','de hace dos horas')
+ assert.equal(lee(radioco('Vieja - Canción',660)),'');assert.notEqual(lee(radioco('Nueva - Canción',540)),'')
+ assert.equal(lee(triton('Del futuro','Alguien',-660)),'')
+ assert.equal(lee(triton('Olimpica',''),'Olímpica 105.9'),'','el nombre de la emisora')
+ assert.equal(lee(triton('Tormentos- rodolfo aicardi','rodolfo aicardi'),'Olímpica 105.9'),'rodolfo aicardi – Tormentos')
+ assert.equal(lee(triton('Rafa Perez - Si No','Rafa Perez')),'Rafa Perez – Si No')
+ assert.equal(lee(triton('Soy Rafa Perez','Rafa Perez')),'Rafa Perez – Soy Rafa Perez','sin guion no se toca')
+ assert.equal(lee(triton('Sin artista')),'Sin artista')
+ assert.equal(lee(triton('x'.repeat(200),'y'.repeat(200))).length,80+3+80)
+}
+{
+ elegida('LOS40')
+ const m=pagina(),html='<img src=x onerror=alert(1)>'
+ const otra=async()=>{pasar(25e3);await responder()}
+ m.red.respuesta=triton('We built this city','Starship')
+ m.subir();assert.equal(m.red.pedidos.length,0,'mientras no suena no se pregunta')
+ m.audio.onplaying();await responder()
+ assert.equal(m.red.pedidos.length,1);assert.equal(m.red.horas,1)
+ const {url,op}=m.red.pedidos[0]
+ assert.match(url,/mountName=LOS40_COLOMBIA&/);assert.equal(op.credentials,'omit');assert.equal(op.referrerPolicy,'no-referrer');assert.ok(op.signal)
+ assert.equal(m.aviso,'LOS40 · Starship – We built this city');pasar(4e3);assert.equal(m.aviso,'')
+ // En la rueda, sólo bajo la que suena.
+ m.radio.abrir();assert.equal(m.nombre,'LOS40');assert.equal(m.cancion,'Starship – We built this city')
+ m.radio.apuntar(-1,0);assert.notEqual(m.nombre,'LOS40');assert.equal(m.cancion,'');assert.equal(m.red.pedidos.length,1,'las demás no se preguntan')
+ const a=3*2*Math.PI/(N+1);m.radio.apuntar(Math.sin(a),-Math.cos(a));assert.equal(m.cancion,'Starship – We built this city')
+ // Un solo reloj: aunque «playing» se repita, a los 25 s hay un solo pedido más.
+ m.audio.onplaying();m.audio.onplaying();pasar(21e3);await responder();assert.equal(m.red.pedidos.length,2)
+ assert.equal(m.aviso,'','la misma canción no se anuncia otra vez')
+ m.red.respuesta=triton(html,'Otro');await otra()
+ assert.equal(m.red.pedidos.length,3);assert.equal(m.cancion,'Otro – '+html,'con la rueda abierta se actualiza, como texto')
+ assert.equal(m.aviso,'LOS40 · Otro – '+html);assert.equal(m.red.horas,1,'la hora, una sola vez')
+ m.radio.cerrar()
+ // Vieja o vacía: sólo el nombre.
+ m.red.respuesta=triton('Vieja','Alguien',900);await otra();m.radio.abrir();assert.equal(m.cancion,'');m.radio.cerrar()
+ // Pausar corta el pedido en vuelo y no queda nada preguntando.
+ m.red.respuesta=null;await otra();const vuelo=m.red.pedidos.at(-1).op.signal;assert.ok(!vuelo.aborted)
+ m.estado.puede=false;m.radio.sincronizar();assert.ok(vuelo.aborted);await responder()
+ const van=m.red.pedidos.length;for(let i=0;i<4;i++)await otra();assert.equal(m.red.pedidos.length,van)
+ // A los 5 s sin respuesta se corta solo.
+ m.estado.puede=true;m.radio.sincronizar();m.audio.onplaying();const lento=m.red.pedidos.at(-1).op.signal
+ pasar(4999);assert.ok(!lento.aborted);pasar(1);assert.ok(lento.aborted);await responder()
+}
+{
+ // La respuesta que llega tarde, de la emisora anterior, se ignora.
+ elegida('LOS40')
+ const m=pagina()
+ m.red.respuesta=triton('Tarde','Vieja');m.subir();m.audio.onplaying()
+ m.radio.tecla();m.radio.soltarTecla();await responder()
+ assert.equal(m.suena,4);assert.equal(m.aviso,'Olímpica 105.9 · Sintonizando…');m.radio.abrir();assert.equal(m.cancion,'')
+}
+{
+ // Tres fallos seguidos y se deja de preguntar, sin tocar el audio; al cambiar de emisora, otra vez.
+ elegida('LOS40')
+ const m=pagina()
+ m.red.respuesta=Error('sin red');m.subir();m.audio.onplaying();await responder()
+ for(let i=0;i<5;i++){pasar(25e3);await responder()}
+ assert.equal(m.red.pedidos.length,3);assert.equal(m.suena,3);assert.deepEqual(m.dichos,[])
+ m.estado.puede=false;m.radio.sincronizar();m.estado.puede=true;m.radio.sincronizar();m.audio.onplaying()
+ assert.equal(m.red.pedidos.length,3,'pausar no es cambiar de emisora')
+ m.radio.tecla();m.radio.soltarTecla();m.audio.onplaying();assert.equal(m.red.pedidos.length,4)
+}
+{
+ // Las que no publican la canción no se preguntan; La X va por Radio.co y con el reloj del equipo atrasado.
+ elegida('La Mega 90.9')
+ const m=pagina();m.subir();m.audio.onplaying();assert.equal(m.red.pedidos.length,0);assert.equal(m.red.horas,0)
+ elegida('La X 103.9')
+ const x=pagina();x.red.desfase=36e5;x.red.respuesta=radioco('Kris Kross - Jump',-3600)
+ x.subir();x.audio.onplaying();await responder()
+ assert.equal(x.aviso,'La X 103.9 · Kris Kross - Jump','manda la hora del servidor')
+}
+assert.deepEqual(EMISORAS.filter(e=>!e[4]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
+
+console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos, emisora de cada carro y canción')

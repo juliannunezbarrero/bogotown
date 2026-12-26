@@ -48,11 +48,18 @@ body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
 #rueda .conLogo span,#rueda .conLogo small{display:none}
 #rueda output{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--r)*1.3);text-align:center;font-size:clamp(18px,calc(var(--r)*.14),34px);font-weight:750;line-height:1.15;text-shadow:0 2px 8px #000;pointer-events:none}
 #rueda output:after{content:'';display:block;width:56px;height:6px;margin:10px auto 0;border-radius:3px;background:var(--color)}
+/* Artista y canción cuelgan bajo la barra, sin mover el nombre: hasta dos líneas, dentro del círculo. */
+#rueda output small{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;width:calc(var(--r)*1.15);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:clamp(11px,calc(var(--r)*.065),15px);font-weight:500;line-height:1.25}
 /* Aviso de la emisora: arriba al centro; en vertical, bajo los demás avisos. */
-#avisoRadio{left:50%;top:calc(18% - 54px);translate:-50% 0;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;min-height:52px;border-radius:30px;background:#091315d9;white-space:nowrap;opacity:0;transition:opacity .3s}
+#avisoRadio{left:50%;top:calc(18% - 54px);translate:-50% 0;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;min-height:52px;border-radius:30px;background:#091315d9;white-space:nowrap;width:max-content;max-width:min(calc(100vw - 24px),380px);opacity:0;transition:opacity .3s}
 #avisoRadio.visible{opacity:1}
 #avisoRadio img{width:40px;height:40px;border-radius:50%}
-#avisoRadio b,#avisoRadio small{display:block}
+#avisoRadio span{min-width:0}
+#avisoRadio b,#avisoRadio small{display:block;overflow:hidden;text-overflow:ellipsis}
 #avisoRadio small{font-size:12px;color:#b9c4c2}
 @media(max-width:610px){#avisoRadio{top:40%}}
+/* Celular acostado: va entre el nombre del barrio y «Jugar en línea»; debajo salen los demás avisos. */
+@media(pointer:coarse) and (max-height:480px){#avisoRadio{left:calc(50% - 57px);max-width:max(180px,calc(100vw - 530px))}}
+/* Si es angosto, arriba no cabe: va sobre «Bajar». */
+@media(pointer:coarse) and (max-height:480px) and (max-width:760px){#avisoRadio{left:50%;top:auto;bottom:calc(var(--bot) + 70px);max-width:calc(100vw - 390px)}}
 @media(prefers-reduced-motion:reduce){#rueda button,#avisoRadio{transition:none}}

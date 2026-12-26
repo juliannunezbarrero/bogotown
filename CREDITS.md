@@ -32,6 +32,7 @@ The data was reprojected, cropped and simplified. Data derived from OpenStreetMa
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 - **HLS playback:** [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (light build, unmodified, from npm), [Apache 2.0](dist/hls.txt).
 - **Radio stations:** the in-car radio links to each station's own live stream and plays it from their servers; nothing is recorded or redistributed. Names and trademarks belong to their owners. No permission has been requested.
+- **Now playing:** while a station plays, the song title and artist are queried live from Triton Digital (`np.tritondigital.com`) and Radio.co (`public.radio.co`). They are not stored.
 
 Third party models were reduced, split into parts and recolored for the game.
 
