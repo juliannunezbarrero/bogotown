@@ -78,7 +78,6 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
   for(const g of grupos.values()){
    if(++pasos%256===0)yield
    if(g.r-g.l<.36||g.h-g.b<.36||g.area<.52)continue
-   g.panos=new Float32Array(g.panos)
    // Extremos de cada paño en el mundo. Son constantes en todas las vistas.
    g.x0=g.z*g.l-g.c*g.x;g.z0=-g.x*g.l-g.c*g.z
    g.x1=g.z*g.r-g.c*g.x;g.z1=-g.x*g.r-g.c*g.z
@@ -124,13 +123,31 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
    tramos.push(caja.expandByScalar(.001))
    if((i&1023)===1008)yield
   }
-  return {lista,vecinos,tramos}
+  // Guardarlos en columnas: como un objeto por vidrio, con sus decimales sueltos y su propio arreglo de paños, en la
+  // Autopista eran 41.000 objetos y 20 MB. Mismos números y mismo orden.
+  const medidas=new Float64Array(lista.length*7),desde=new Uint32Array(lista.length+1),frente=lista.map(g=>g.f)
+  for(let i=0;i<lista.length;i++)desde[i+1]=desde[i]+lista[i].panos.length
+  const panos=new Float32Array(desde[lista.length])
+  for(let i=0,k=0;i<lista.length;i++,k+=7){
+   const g=lista[i]
+   medidas[k]=g.x;medidas[k+1]=g.z;medidas[k+2]=g.c;medidas[k+3]=g.l;medidas[k+4]=g.r;medidas[k+5]=g.b;medidas[k+6]=g.h
+   panos.set(g.panos,desde[i])
+   if((i&1023)===1023)yield
+  }
+  return {vidrios:{total:lista.length,doble:lista[0].doble,medidas,desde,panos,frente},vecinos,tramos}
+ }
+ // El vidrio que se está mirando. Uno solo para todos: no crear objetos en cada cuadro.
+ const g={x:.1,z:.1,c:.1,l:.1,r:.1,b:.1,h:.1,x0:.1,z0:.1,x1:.1,z1:.1,doble:false,panos:null,desde:0,hasta:0,f:null}
+ function mirar(v,i){
+  const m=v.medidas,k=i*7
+  g.x=m[k];g.z=m[k+1];g.c=m[k+2];g.l=m[k+3];g.r=m[k+4];g.b=m[k+5];g.h=m[k+6]
+  g.doble=v.doble;g.panos=v.panos;g.desde=v.desde[i];g.hasta=v.desde[i+1];g.f=v.frente[i]
  }
  function quitar(mesh){listos.delete(mesh);if(lotes.delete(mesh))revision++}
  // Comprobar el impacto sólo en las cajas que cruza el eje de visión.
  // En la base (tangente, altura) el orden de cada cara es antihorario.
- function impacto(panos,u,y){
-  for(let i=0;i<panos.length;i+=6){
+ function impacto({panos,desde,hasta},u,y){
+  for(let i=desde;i<hasta;i+=6){
    const a=panos[i]-u,b=panos[i+1]-y,c=panos[i+2]-u,f=panos[i+3]-y
    if(a*f-b*c<-.00001)continue
    const e=panos[i+4]-u,h=panos[i+5]-y
@@ -173,6 +190,9 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
  }
  function proyectar(g,dist,signo,ojo){
   const m=pv.elements
+  // Extremos del vidrio en el mundo.
+  g.x0=g.z*g.l-g.c*g.x;g.z0=-g.x*g.l-g.c*g.z
+  g.x1=g.z*g.r-g.c*g.x;g.z1=-g.x*g.r-g.c*g.z
   let x0=1,x1=-1,y0=1,y1=-1,detras=0
   for(let j=0;j<2;j++){
    const x=j?g.x1:g.x0,z=j?g.z1:g.z0
@@ -199,7 +219,7 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
     const y=camera.position.y+ry[k]*t
     if(y<g.b||y>g.h)continue
     const u=ojo+(rx[k]*g.z-rz[k]*g.x)*t
-    if(u<g.l||u>g.r||!impacto(g.panos,u,y))continue
+    if(u<g.l||u>g.r||!impacto(g,u,y))continue
     prof[k]=t;dueno[k]=g.f
    }
   }
@@ -296,12 +316,12 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
   preparar();paso++
   let centro=null,primero=Infinity
   for(const lote of lotes.values()){
-   const {mesh,lista,caja,tramos}=lote
+   const {mesh,vidrios,caja,tramos}=lote
    lote.visible=mesh.visible&&mesh.parent?.visible!==false
    if(!lote.visible||(caja&&!vista.intersectsBox(caja)))continue
-   for(let i=0;i<lista.length;i++){
+   for(let i=0;i<vidrios.total;i++){
     if(!(i&15)&&tramos.length&&!vista.intersectsBox(tramos[i>>4])){i+=15;continue}
-    const g=lista[i]
+    mirar(vidrios,i)
     const d=g.x*p.x+g.z*p.z+g.c,dist=abs(d)
     if(dist<.16||(!g.doble&&d<0))continue
     const f=g.f,area=f.area*escala,signo=d<0?-1:1
@@ -313,7 +333,7 @@ export function planos(T,camera,lienzo={width:707,height:1240},cupos=3){
      const t=dist/frente,y=p.y+t*dir.y
      if(t<primero&&y>=g.b&&y<=g.h){
       const u=ojo+t*(dir.x*g.z-dir.z*g.x)
-      if(u>=g.l&&u<=g.r&&impacto(g.panos,u,y)){
+      if(u>=g.l&&u<=g.r&&impacto(g,u,y)){
        centro=f;primero=t
       }
      }

@@ -36,7 +36,12 @@ export function compactar(e){
   }
  }
  if(!columnas.every(c=>c.every(Number.isInteger)))return e
- e.columnas=columnas.map(c=>c.every(v=>v>=-32768&&v<=32767)?Int16Array.from(c):Int32Array.from(c))
+ // El tipo y el material de cada cara, y las medidas de los predios chicos, caben en un byte.
+ e.columnas=columnas.map(c=>{
+  let menor=0,mayor=0
+  for(const v of c){if(v<menor)menor=v;if(v>mayor)mayor=v}
+  return (menor>=-128&&mayor<128?Int8Array:menor>=-32768&&mayor<32768?Int16Array:Int32Array).from(c)
+ })
  delete e.caras
  return e
 }

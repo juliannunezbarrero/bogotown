@@ -110,12 +110,14 @@ function preparar(){
      registrar({x:a[0],z:a[1],X:b[0],Z:b[1],dx,dz,largo,ancho:ancho*(escalas?(escalas[i]+escalas[i+1])/2:1)})
      registrarLosa(a,b,normalesEje[i],normalesEje[i+1],ancho)
     }
+    // Cada segmento empieza en la junta donde acaba el anterior: compartirla, son 59.000 en toda la red. Nadie las modifica.
+    let q=null,normalB
     for(let j=0;j<partes;j++){
-     if(tramosBajos.has(j))continue
+     if(tramosBajos.has(j)){q=null;continue}
      const t=j/partes,f=(j+1)/partes
      const punto=k=>[mezcla(a[0],b[0],k),mezcla(a[1],b[1],k)]
-     const p=punto(t),q=punto(f)
-     const normalA=[mezcla(u,U,t),mezcla(v,V,t)],normalB=[mezcla(u,U,f),mezcla(v,V,f)]
+     const p=q??punto(t),normalA=q?normalB:[mezcla(u,U,t),mezcla(v,V,t)]
+     q=punto(f);normalB=[mezcla(u,U,f),mezcla(v,V,f)]
      if(tramosBajos.size){
       registrar({x:p[0],z:p[1],X:q[0],Z:q[1],dx,dz,largo:largo/partes,ancho})
       registrarLosa(p,q,normalA,normalB,ancho)
