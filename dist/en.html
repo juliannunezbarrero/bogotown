@@ -297,7 +297,7 @@ body.mando #action kbd.solo-mando{display:inline-block}
 </details>
 <div id="alPie"><button id="reset">Volver a empezar</button><a href="datos.html" target="_blank" rel="noopener">Créditos y datos</a></div>
 </article></div>
-<div id="creditos" role="dialog" aria-modal="true" aria-label="Créditos y datos" hidden><div><button data-src="datos.html">Créditos y datos</button><button data-src="autos/creditos.html">Modelos 3D</button><button class="cerrar">Cerrar <kbd class="solo-mando" data-b="B"></kbd></button></div><iframe title="Créditos y datos"></iframe></div>
+<div id="creditos" role="dialog" aria-modal="true" aria-label="Créditos y datos" hidden><div><button data-src="datos.html">Créditos y datos</button><button data-src="autos/creditos.html">Modelos 3D</button><button class="cerrar">Cerrar <kbd class="solo-mando" data-b="B"></kbd></button></div></div>
 <div id="tecladoMando" role="group" aria-label="Teclado en pantalla" hidden></div>
 <div id="leyenda" class="solo-mando" hidden></div>
 <div id="loading"><div id="portada"><img class="ciudad" src="portada.webp?v=1" alt=""><h1 id="letrero"><picture><source media="(max-aspect-ratio:1/1)" srcset="logo-alto.svg?v=1"><img src="logo.svg?v=1" alt="Bogotown"></picture></h1><img class="torres" src="portada-torres.webp?v=1" alt=""></div>
@@ -307,9 +307,9 @@ body.mando #action kbd.solo-mando{display:inline-block}
 import './turnos.js'
 import {abrirGraficos,movil,volver} from './graficos.js'
 import {traducirPagina,tr} from './idioma.js'
-import {mandoCarga} from './mando.js'
+import {mandoListo} from './leyendas.js'
 traducirPagina()
-mandoCarga(document)
+mandoListo.then(m=>m.mandoCarga(document)).catch(e=>console.warn('Mando',e))
 const status=document.querySelector('#status'),sinGraficos=sigue=>{
  document.querySelector('#loading').hidden=false
  status.innerHTML=sigue?tr('Recuperando los gráficos…'):tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.')+' <a href="./">'+tr('Volver a intentar')+'</a>'

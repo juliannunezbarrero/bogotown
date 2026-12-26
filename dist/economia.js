@@ -6,7 +6,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
-import {doble,glifo} from './mando.js'
+import {doble,glifo} from './leyendas.js'
 
 // Por tipo de puesto (vendedores.js): qué se compra, precio y vida que da.
 export const COMIDAS={

@@ -1,7 +1,10 @@
 // node source/prueba_mando.mjs. Mando, teclado, ratón y páginas simulados, sin navegador.
 import assert from 'node:assert/strict'
-import {readFileSync,readdirSync} from 'node:fs'
-import {mando,zonaMuerta,segun,doble,glifo} from '../dist/mando.js'
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {mando,zonaMuerta} from '../dist/mando.js'
+import {segun,doble,glifo} from '../dist/leyendas.js'
 const cerca=(a,b,que)=>assert.ok(Math.abs(a-b)<1e-6,(que||'')+' '+a+' ≠ '+b)
 
 // --- Página de mentira ----------------------------------------------------------------------
@@ -46,7 +49,7 @@ function pagina(){
   querySelector:s=>nodos.get(s)??null})
  const panel=(sel,o={})=>{const n=nodo({tag:'div',raiz:true,id:sel.slice(1),...o});n.hidden=true;nodos.set(sel,n);return n}
  const leyenda=panel('#leyenda'),creditos=panel('#creditos'),iframe=nodo({tag:'iframe'}),caja=panel('#tecladoMando')
- creditos.poner(iframe)
+ creditos.append=n=>creditos.poner(n);doc.createElement=()=>iframe
  // El teclado pinta con innerHTML: aquí basta con sacar de él sus teclas.
  Object.defineProperty(caja,'innerHTML',{set(h){
   caja.vaciar()
@@ -55,7 +58,7 @@ function pagina(){
  }})
  let pads=[]
  const botones=Array.from({length:17},()=>({pressed:false,value:0})),ejes=[0,0,0,0]
- const g={connected:true,mapping:'standard',buttons:botones,axes:ejes}
+ const g={connected:true,mapping:'standard',index:0,buttons:botones,axes:ejes}
  win.navigator={getGamepads:()=>pads};win.innerWidth=1280;win.innerHeight=720
  const p={seat:null}
  let clean=false,puede=true
@@ -79,6 +82,47 @@ function pagina(){
  }
 }
 const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+
+// --- Sólo en computador, y sólo cuando aparece un control -------------------------------------
+{
+ const dir=mkdtempSync(join(tmpdir(),'mando-')),quieto=()=>new Promise(r=>setTimeout(r,20))
+ try{
+  writeFileSync(join(dir,'package.json'),'{"type":"module"}')
+  const probar=async(nombre,{ua,dedos=0,grueso=false,fino=true,ya=false,api=()=>ya?[{}]:[null,null],sinApi=false},baja)=>{
+   const sitio=join(dir,nombre.replace(/\W/g,''));mkdirSync(sitio)
+   for(const f of ['leyendas.js','telefono.js'])copyFileSync(new URL('../dist/'+f,import.meta.url),join(sitio,f))
+   writeFileSync(join(sitio,'mando.js'),'globalThis.bajadas=(globalThis.bajadas||0)+1')
+   const win=new EventTarget(),antes=Object.getOwnPropertyDescriptor(globalThis,'navigator')
+   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:ua,maxTouchPoints:dedos,...!sinApi&&{getGamepads:api}}})
+   Object.assign(globalThis,{bajadas:0,HTMLElement:class{},addEventListener:win.addEventListener.bind(win),matchMedia:q=>({matches:q==='(pointer:coarse)'?grueso:fino})})
+   try{
+    const {mandoListo}=await import(join(sitio,'leyendas.js'));let llego=false;mandoListo.then(()=>{llego=true})
+    await quieto();assert.equal(bajadas,ya&&baja?1:0,nombre+': antes de que aparezca un control')
+    win.dispatchEvent(new Event('gamepadconnected'));win.dispatchEvent(new Event('gamepadconnected'));await quieto()
+    assert.equal(bajadas,baja?1:0,nombre);assert.equal(llego,baja,nombre)
+   }finally{
+    for(const k of ['bajadas','HTMLElement','addEventListener','matchMedia'])delete globalThis[k]
+    Object.defineProperty(globalThis,'navigator',antes)
+   }
+  }
+  const MAC='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+  await probar('iPhone',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false},false)
+  await probar('iPhone con control ya conectado',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false,ya:true},false)
+  // Con teclado y trackpad el iPad también tiene puntero fino: sigue siendo tableta.
+  await probar('iPad que dice ser Mac',{ua:MAC,dedos:5,grueso:true,fino:true},false)
+  await probar('Android',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:false},false)
+  await probar('tableta Android en modo escritorio',{ua:'Mozilla/5.0 (X11; Linux x86_64)',dedos:5,grueso:true,fino:false},false)
+  await probar('portatil tactil',{ua:WIN,dedos:10,grueso:true,fino:true},true)
+  await probar('Mac',{ua:MAC},true)
+  await probar('Windows con control ya conectado',{ua:WIN,ya:true},true)
+  await probar('sin Gamepad API',{ua:WIN,sinApi:true},true)
+  await probar('Gamepad API que lanza error',{ua:WIN,api(){throw Error('bloqueada')}},true)
+ }finally{rmSync(dir,{recursive:true,force:true})}
+ // Nadie más puede pedir mando.js: un import fijo lo bajaría en todos.
+ const dist=new URL('../dist/',import.meta.url)
+ for(const f of readdirSync(dist).filter(f=>f.endsWith('.js')&&!f.endsWith('.min.js')||/^(index|en)\.html$/.test(f)))
+  if(f!=='leyendas.js')assert.doesNotMatch(readFileSync(new URL(f,dist),'utf8'),/(?:from|import\()\s*['"]\.\/mando\.js/,f+' baja mando.js sin preguntar')
+}
 
 // --- Zona muerta radial, reescalada ---------------------------------------------------------
 {

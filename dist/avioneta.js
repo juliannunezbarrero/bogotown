@@ -6,7 +6,7 @@ import {tableroVuelo} from './tableroAvioneta.js'
 import {motorAvioneta} from './motorAvioneta.js'
 import {explosion} from './explosion.js'
 import {tr,region} from './idioma.js'
-import {segun} from './mando.js'
+import {segun} from './leyendas.js'
 const {sin,cos,atan2,hypot,abs,min,max,exp,sqrt,PI}=Math
 const clip=(x,a,b)=>min(b,max(a,x)),giro=a=>atan2(sin(a),cos(a)),G=9.81
 

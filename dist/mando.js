@@ -2,18 +2,12 @@
 // propio y no escribe en las teclas: soltar uno no anula al otro. Se lee una vez por cuadro,
 // también en pausa y con menús abiertos.
 import {tr} from './idioma.js'
+import {usando,usar,glifo} from './leyendas.js'
 import {mandoTeclado} from './mandoTeclado.js'
 const {abs,hypot,max,min}=Math
 const A=0,B=1,X=2,Y=3,LB=4,RB=5,LT=6,RT=7,VISTA=8,MENU=9,L3=10,R3=11,ARRIBA=12,ABAJO=13,IZQ=14,DER=15
 // Zona muerta de las palancas; con teclado o ratón deben pasar de DESPIERTA, y así la deriva no cuenta.
 const ZONA=.15,DESPIERTA=.35
-
-// ---- Leyendas según lo último que se usó: body.mando ----
-// Las fijas van con las dos versiones y el CSS muestra una. Los textos sueltos se eligen con segun().
-let usando=false
-export const segun=(teclas,botones)=>usando?botones:teclas
-export const glifo=b=>'<kbd class="solo-mando" data-b="'+b+'"></kbd>'
-export const doble=(teclas,botones)=>'<span class="solo-teclas">'+teclas+'</span><span class="solo-mando">'+botones+'</span>'
 
 // Paneles que toman el mando, del que va encima al de debajo: el panel, lo que lo cierra y el foco inicial.
 const MENUS=[
@@ -53,14 +47,14 @@ export function mando(doc,a){
  let hay=true,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
- const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos'),papel=creditos.querySelector('iframe')
+ const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
  mapa.escribir=campo=>teclado.abrir(campo)
  ventana.addEventListener('gamepadconnected',()=>{hay=true})
 
  function modo(mando){
   camino=0
   if(usando===mando&&doc.body.classList.contains('mando')===mando)return
-  usando=mando;doc.body.classList.toggle('mando',mando)
+  usar(mando);doc.body.classList.toggle('mando',mando)
  }
  doc.addEventListener('keydown',e=>{
   modo(false)
@@ -77,9 +71,11 @@ export function mando(doc,a){
  // También al soltar la tecla: el mapa se queda con algunas al hundirlas.
  doc.addEventListener('keyup',otro,true)
  // Con mando, los créditos se abren dentro del juego: el navegador puede bloquear otra pestaña.
- let vuelta=null
+ let vuelta=null,papel=null
  function abrirCreditos(src){
   if(creditos.hidden)vuelta=doc.activeElement
+  papel??=creditos.querySelector('iframe')
+  if(!papel){papel=doc.createElement('iframe');papel.title=tr('Créditos y datos');creditos.append(papel)}
   papel.src=src;creditos.hidden=false
  }
  // El foco regresa a quien los abrió.
@@ -281,7 +277,7 @@ export function mando(doc,a){
    if(nuevo[B]){teclado.cerrar();return}
   }else if(raiz===creditos){
    if(nuevo[MENU]){cerrarCreditos();return}
-   papel.contentWindow?.scrollBy(0,der.y*900*dt)
+   papel?.contentWindow?.scrollBy(0,der.y*900*dt)
   }else if(nuevo[MENU]){a.pausa();return}
   if(nuevo[B]){
    // En la pausa, primero se cierra la sección abierta.

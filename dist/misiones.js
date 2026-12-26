@@ -13,7 +13,7 @@ import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
-import {doble,glifo,segun} from './mando.js'
+import {doble,glifo,segun} from './leyendas.js'
 
 const LUGARES={
  parque93:{x:393,z:-139.2,nombre:'Parque de la 93'},

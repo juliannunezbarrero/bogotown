@@ -10,7 +10,7 @@ import {superficiesSalto} from './salto.js'
 import {accion} from './accion.js'
 import {infraestructura,corte94} from './pisos.js'
 import {mirada,orientar} from './mirada.js'
-import {mando,segun,doble,glifo} from './mando.js'
+import {mandoListo,segun,doble,glifo} from './leyendas.js'
 import {circular} from "./rodantes.js"
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
@@ -400,7 +400,9 @@ const horizonte=cerros(ciudad,()=>!mobile&&cargaInicial.hidden,vuelo||conAvionet
 $('#track').style.setProperty('--avance',.9)
 const view=$('#game'),cargaInicial=$('#loading')
 let keys={},fwd=0,right=0,paused=false,clean=false,stick=null,hood=false,sound=false,ac
-let raton,joy
+let raton
+// Hasta que aparezca un mando (leyendas.js), uno que no pide nada.
+let joy={f:0,side:0,correr:false,freno:false,vuelo:null,leer(){},soltar(){}}
 const {sin,cos,hypot,abs,min,max}=Math
 let lastMsg=0,timeout,ultimoChoque=-1000
 function say(str){
@@ -445,7 +447,7 @@ function sonidoInicial(e){
  if(sound&&ac.state!=='running')sincronizarAudio()
 }
 for(const evento of ['pointerdown','pointerup','keydown'])addEventListener(evento,sonidoInicial,true)
-function stop(){jugador?.detener();joy?.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+function stop(){jugador?.detener();joy.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 let viajando=false
 const tercera=opciones.get('camara')==='3'||opciones.get('camara')!=='1'&&
  (!inicio||zonaInicial||enCasa||paradasUrbanas.some(([clave])=>clave===remota)||paradasNorte.some(([clave])=>clave===remota)||remota==='bonnaventto'||['superficie94','salida94','puente94','panorama','quebrada','virrey','deprimido94','viaducto','pasarela','transmilenio','glorieta','paso94','diagonal92','estacion100'].includes(remota))
@@ -913,13 +915,13 @@ raton=mirada(view,{
   orientar(p,dx,dy,tactil)
  }
 })
-joy=mando(document,{p,
+mandoListo.then(m=>{joy=m.mando(document,{p,
  disponible:()=>cargaInicial.hidden&&!viajando,limpia:()=>clean,
  avisar:()=>{$('#sinMando').hidden=true;say(tr('Mando conectado · Los controles están en la pausa (Menu)'))},
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
  mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
- usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:()=>ruidos.pito(p.seat)})
+ usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:()=>ruidos.pito(p.seat)})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
 function stickMove(e){

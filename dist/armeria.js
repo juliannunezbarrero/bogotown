@@ -3,7 +3,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,ARMAS,CALIBRES,CHALECO,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
-import {doble,glifo,segun} from './mando.js'
+import {doble,glifo,segun} from './leyendas.js'
 
 // Una armería por zona. Todas venden lo mismo.
 const LOCALES=[

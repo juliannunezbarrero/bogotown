@@ -12,7 +12,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {calleCercana,bloqueo} from './espacio.js'
 import {interiorMapa} from './cobertura.js'
 import {tr} from './idioma.js'
-import {segun} from './mando.js'
+import {segun} from './leyendas.js'
 
 const TIPOS={
  taxi:{nombre:'Taxista',base:3500,metro:13,min:350,max:1300,

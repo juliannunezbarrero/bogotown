@@ -4,7 +4,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
-import {doble,glifo} from './mando.js'
+import {doble,glifo} from './leyendas.js'
 import {ropero,PINTAS,TIENDAS,pinta,personaDe} from './ropero.js'
 
 const ROSA=0xff5fa2,TONO='#ff5fa2'
