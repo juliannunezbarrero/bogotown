@@ -729,8 +729,25 @@ export class Batch{
   const axis=V(...b).sub(V(...a)).normalize(),u=V(0,0,1).cross(axis)
   if(u.lengthSq()<.001)u.set(1,0,0).cross(axis)
   u.normalize()
-  const v=axis.cross(u),n=V(),h=V()
-  const A=[],B=[],C=[],D=[],p=[A,B,C,D],normales=[n,h,h,n],uv=[0,0,0,0,0,1,0,1]
+  const v=axis.cross(u),n=V()
+  // En una cuadra sin divisiones cada lado del tubo comparte la arista
+  // anterior. Mantener la costura final (otra UV) y el orden de los triángulos.
+  // Los filtros de fachada necesitan recibir cada cara por separado.
+  if(!this.split&&this.g.userData?.calleFija&&this.face===Batch.prototype.face&&!Array.isArray(c)&&
+     (m==='trunk'||m==='solid'||m==='steel'||m==='hilo')){
+   const o=this.chunks[m]??=Batch.lote(m),color=col(c)
+   for(let i=0;i<circulo.length;i+=2){
+    n.copy(u).multiplyScalar(circulo[i]).addScaledVector(v,circulo[i+1])
+    const j=o.pos.length/3,t=franja+(i/2)/N
+    o.pos.push(a[0]+n.x*r,a[1]+n.y*r,a[2]+n.z*r,b[0]+n.x*s,b[1]+n.y*s,b[2]+n.z*s)
+    o.n.push(n.x,n.y,n.z,n.x,n.y,n.z)
+    o.c.push(color.r,color.g,color.b,color.r,color.g,color.b)
+    o.u.push(t,0,t,1)
+    if(i)o.i.push(j-2,j,j+1,j-2,j+1,j-1)
+   }
+   return
+  }
+  const h=V(),A=[],B=[],C=[],D=[],p=[A,B,C,D],normales=[n,h,h,n],uv=[0,0,0,0,0,1,0,1]
   const punto=(salida,o,d,radio)=>{
    salida[0]=o[0]+d.x*radio;salida[1]=o[1]+d.y*radio;salida[2]=o[2]+d.z*radio
   }
