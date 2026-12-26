@@ -20,7 +20,7 @@ try{
  // --- Red: caminos reales por los nodos del tráfico, respetando sentidos ---
  const autos=Array.from({length:30},()=>({x:1e5,z:1e5,a:0,exterior:true,obj:{visible:false,rotation:{}},contorno:{largo:2.24,centro:0}}))
  const deps={pasoDeRuta:()=>null,offsetPuente:()=>0,offset94:()=>0,traffic:autos,cars:[],numeroCarriles,viasTransito94,ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:0}),
-  enCarrilTM:()=>false,cabeAuto:()=>false,permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
+  enCarrilTM:()=>false,cabeAuto:()=>false,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
  const red=new Function(...Object.keys(deps),codigo+';return {transito,construir,nodos:()=>nodos}')(...Object.values(deps))
  red.construir(datos)
  const nodos=[...red.nodos().values()],cerca=(x,z)=>nodos.reduce((m,n)=>hypot(n.x-x,n.z-z)<hypot(m.x-x,m.z-z)?n:m)
