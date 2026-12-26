@@ -786,14 +786,15 @@ export class Batch{
   // Los filtros de fachada necesitan recibir cada cara por separado.
   if(!this.split&&this.g.userData?.calleFija&&this.face===Batch.prototype.face&&!Array.isArray(c)&&
      (m==='trunk'||m==='solid'||m==='steel'||m==='hilo')){
-   const o=this.chunks[m]??=Batch.lote(m),color=col(c)
+   const o=this.chunks[m]??=Batch.lote(m,this.compactar),color=col(c)
    for(let i=0;i<circulo.length;i+=2){
     n.copy(u).multiplyScalar(circulo[i]).addScaledVector(v,circulo[i+1])
     const j=o.pos.length/3,t=franja+(i/2)/N
     o.pos.push(a[0]+n.x*r,a[1]+n.y*r,a[2]+n.z*r,b[0]+n.x*s,b[1]+n.y*s,b[2]+n.z*s)
     o.n.push(n.x,n.y,n.z,n.x,n.y,n.z)
     o.c.push(color.r,color.g,color.b,color.r,color.g,color.b)
-    o.u.push(t,0,t,1)
+    if(o.u)o.u.push(t,0,t,1)
+    if(o.nEstado)o.nEstado=Batch.estadoNormal(o.nEstado,n.x,n.y,n.z)
     if(i)o.i.push(j-2,j,j+1,j-2,j+1,j-1)
    }
    return
@@ -831,30 +832,46 @@ export class Batch{
     if(this.compactar&&k==='normal'&&!dejaNormal&&o.nEstado){
      // Int8 sólo si todas las normales del lote caben con error < 1e-4 por componente; si no, Int16.
      // El celular ya usaba Int8 en todo lo que no refleja (soltar.js): ahí la memoria manda.
-     const chica=o.nEstado===2||Batch.celular&&!mat.envMap&&!mat.userData?.espejo,tope=chica?127:32767,b=new (chica?Int8Array:Int16Array)(nv*4)
-     for(let i=0;i<nv;i++){
-      const j=i*3,q=i*4,x=src[j],y=src[j+1],z=src[j+2],l2=x*x+y*y+z*z
-      const inv=l2===0?0:Math.abs(l2-1)<1e-5?tope:tope/Math.sqrt(l2)
-      b[q]=Math.round(x*inv);b[q+1]=Math.round(y*inv);b[q+2]=Math.round(z*inv)
-      if(++usados>=10922){usados=0;yield}
+     // nEstado lo lleva face(); quien escribe directo en el lote puede no avisar, así que aquí se comprueba cada normal.
+     const forzar=Batch.celular&&!mat.envMap&&!mat.userData?.espejo
+     let chica=o.nEstado===2||forzar,b=null
+     for(let vuelta=0;vuelta<2&&!b;vuelta++){
+      const tope=chica?127:32767,q=new (chica?Int8Array:Int16Array)(nv*4)
+      let cabe=true,unitaria=true
+      for(let i=0;i<nv;i++){
+       const j=i*3,m=i*4,x=src[j],y=src[j+1],z=src[j+2],l2=x*x+y*y+z*z
+       if(!(l2<=1.02)){unitaria=false;break}
+       const inv=l2===0?0:Math.abs(l2-1)<1e-5?1:1/Math.sqrt(l2),u=x*inv*tope,v=y*inv*tope,w=z*inv*tope
+       const U=q[m]=Math.round(u),V=q[m+1]=Math.round(v),W=q[m+2]=Math.round(w)
+       if(chica&&!forzar&&!(Math.abs(U-u)<.0127&&Math.abs(V-v)<.0127&&Math.abs(W-w)<.0127)){cabe=false;break}
+       if(++usados>=10922){usados=0;yield}
+      }
+      if(!unitaria)break
+      if(cabe)b=q;else chica=false
      }
-     if(datos)a.devolver()
-     o[attr]=null
-     g.setAttribute(k,new T.BufferAttribute(b,4,true))
-     continue
+     if(b){
+      if(datos)a.devolver()
+      o[attr]=null
+      g.setAttribute(k,new T.BufferAttribute(b,4,true))
+      continue
+     }
     }
     if(this.compactar&&k==='color'&&o.cCabe){
-     const b=new Uint16Array(nv*4)
+     let b=new Uint16Array(nv*4)
      for(let i=0;i<nv;i++){
-      const j=i*3,q=i*4
-      b[q]=Math.round(src[j]*65535);b[q+1]=Math.round(src[j+1]*65535);b[q+2]=Math.round(src[j+2]*65535)
+      const j=i*3,q=i*4,R=src[j],G=src[j+1],B=src[j+2]
+      // Un color fuera de 0 a 1 daría la vuelta: esa malla conserva sus decimales.
+      if(!(R>=0&&R<=1&&G>=0&&G<=1&&B>=0&&B<=1)){b=null;break}
+      b[q]=Math.round(R*65535);b[q+1]=Math.round(G*65535);b[q+2]=Math.round(B*65535)
       if(++usados>=10922){usados=0;yield}
      }
-     if(datos)a.devolver()
-     o[attr]=null
-     // Tres canales en paso de cuatro Uint16 (8 B, alineado a 4 B): conserva color RGB sin alfa.
-     g.setAttribute(k,new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true))
-     continue
+     if(b){
+      if(datos)a.devolver()
+      o[attr]=null
+      // Tres canales en paso de cuatro Uint16 (8 B, alineado a 4 B): conserva color RGB sin alfa.
+      g.setAttribute(k,new T.InterleavedBufferAttribute(new T.InterleavedBuffer(b,4),3,0,true))
+      continue
+     }
     }
     const Clase=k==='index'?Tipo:Float32Array
     let array=datos
