@@ -47,10 +47,11 @@ const guardar=i=>{try{localStorage.setItem(CLAVE,i<0?'apagada':EMISORAS[i][0])}c
 
 // La radio entre emisoras, como quien mueve el dial: soplo de 300 a 5000 Hz cuyo volumen y brillo derivan al
 // azar, con alguna caída o subida de señal y un silbido de sintonía de vez en cuando. A esa banda le bastan 16 kHz.
-// Entera tarda de 15 a 35 ms en hacerse: va por partes, con un respiro en cada «yield».
+// Entera tarda de 15 a 35 ms en hacerse: va por partes, con un respiro en cada «yield». «corto» es medio segundo
+// parejo y sin silbidos, que se hace de una vez. buffer.entradas: desde dónde se puede entrar sin caer en un bajón.
 const HZ=16000,DURA=7,EMPALME=HZ/10
-export function*ruidoDeRadio(ac){
- const n=HZ*DURA,d=new Float32Array(n+EMPALME)
+export function*ruidoDeRadio(ac,corto=false){
+ const n=HZ*(corto?.5:DURA),d=new Float32Array(n+EMPALME),entradas=[]
  // Pasaaltos fijo a 300 Hz y pasabajos que se mueve entre 2200 y 5000 Hz, ambos de segundo orden.
  const w=2*PI*300/HZ,q=sin(w)/1.414,k=cos(w),b=(1+k)/2/(1+q),a1=-2*k/(1+q),a2=(1-q)/(1+q)
  let x1=0,x2=0,y1=0,y2=0,z1=0,z2=0,c0=0,c1=0,c2=0
@@ -59,8 +60,9 @@ export function*ruidoDeRadio(ac){
   if(i===fin){
    // Cada tramo dura de 0,2 a 0,9 s y termina en un volumen y un brillo nuevos.
    const s=random()
-   ini=i;fin=i+round(HZ*(.2+.7*random()));nivel0=nivel;corte0=corte
-   nivel=s<.12?.2+.25*random():s<.22?1.35+.3*random():.65+.55*random();corte=2200+2800*random()
+   ini=i;fin=corto?d.length:i+round(HZ*(.2+.7*random()));nivel0=nivel;corte0=corte
+   nivel=corto?1:s<.12?.2+.25*random():s<.22?1.35+.3*random():.65+.55*random();corte=corto?3500:2200+2800*random()
+   if(i>=EMPALME&&i<n&&nivel0>=.65&&nivel>=.65)entradas.push(i)
   }
   const u=(1-cos(PI*(i-ini)/(fin-ini)))/2
   if(!(i&63)){
@@ -73,7 +75,7 @@ export function*ruidoDeRadio(ac){
   if((i&8191)===8191)yield
  }
  // De uno a tres silbidos por vuelta: cuándo, qué tono, hacia dónde barre y cuánto dura, al azar.
- for(let r=1+floor(random()*3);r--;){
+ for(let r=corto?0:1+floor(random()*3);r--;){
   const largo=round(HZ*(.35+random())),desde=EMPALME+floor(random()*(n-EMPALME-largo))
   const paso=(random()<.5?.45+.2*random():1.5+random())**(1/largo),alto=.04+.05*random()
   let f=700+1600*random(),fase=0
@@ -87,10 +89,12 @@ export function*ruidoDeRadio(ac){
  for(let i=0;i<EMPALME;i++){const t=i/EMPALME*PI/2;d[i]=d[i]*sin(t)+d[n+i]*cos(t)}
  const buffer=ac.createBuffer(1,n,HZ)
  buffer.getChannelData(0).set(d.subarray(0,n))
+ buffer.entradas=entradas.length?entradas:[0]
  return buffer
 }
-// Volumen de la estática: bien por debajo de la emisora. Entra y sale en 0,15 s para que no chasquee.
-const VOLUMEN=.07,RAMPA=.15
+// Volumen de la estática: bien por debajo de la emisora. Entra en 40 ms y sale en 0,15 s para que no chasquee.
+// Al sonar la emisora se queda ESPERA más: «playing» llega hasta 0,2 s antes de que se oiga.
+const VOLUMEN=.07,ENTRADA=.04,SALIDA=.15,ESPERA=.25
 
 export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new WeakMap(),contexto=()=>null,cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
  const audio=doc.createElement('audio')
@@ -101,7 +105,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  let elegida=leer(),actual=elegida,sonando=-1,vez=0,plazo=0,fallos=0,sinGesto=false,hls=null,carro=null
  let abierta=false,porTecla=false,apuntada=false,marcada=-1,sostenida=0,rx=0,ry=0,conLogos=false
  // buscando: todavía no suena. avisando: el aviso está a la vista.
- let buscando=false,avisando=false,reloj=0,ruido=null,tejido=null,fuente=null,volumen=null
+ let buscando=false,avisando=false,reloj=0,ruido=null,borrador=null,tejido=null,fuente=null,volumen=null
 
  function leer(){
   let v=null
@@ -130,16 +134,23 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
 
  // ---- Mientras no suena: aviso y estática ----
- function prender(){
+ function prender(entrada=ENTRADA){
   const ac=contexto()
   if(!ac||fuente)return
-  if(!ruido)return tejer(ac)
-  const t=ac.currentTime
-  fuente=ac.createBufferSource();fuente.buffer=ruido;fuente.loop=true
-  volumen=ac.createGain();volumen.gain.setValueAtTime(0,t);volumen.gain.linearRampToValueAtTime(VOLUMEN,t+RAMPA)
+  if(!ruido)tejer(ac)
+  // Si todavía se está haciendo, suena ya uno corto.
+  const buffer=ruido||(borrador??=deUnaVez(ac)),t=ac.currentTime
+  fuente=ac.createBufferSource();fuente.buffer=buffer;fuente.loop=true
+  volumen=ac.createGain();volumen.gain.setValueAtTime(0,t);volumen.gain.linearRampToValueAtTime(VOLUMEN,t+entrada)
   // Cada vez suena distinta: entra por un punto al azar y a un paso un poco distinto.
   fuente.playbackRate.value=.94+.12*random()
-  fuente.connect(volumen);volumen.connect(ac.destination);fuente.start(0,random()*DURA)
+  fuente.connect(volumen);volumen.connect(ac.destination);fuente.start(0,buffer.entradas[floor(random()*buffer.entradas.length)]/HZ)
+ }
+ function deUnaVez(ac){
+  const g=ruidoDeRadio(ac,true)
+  let r
+  do r=g.next();while(!r.done)
+  return r.value
  }
  // El soplo se hace una sola vez, una parte en cada turno para no dar un tirón.
  function tejer(ac){
@@ -148,29 +159,32 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   const paso=()=>{
    const {value,done}=tejido.next()
    if(!done)return setTimeout(paso,0)
-   ruido=value
-   if(buscando)prender()
+   ruido=value;borrador=null
+   // Si estaba sonando el corto, se cruza con el completo.
+   if(buscando){apagar();prender(SALIDA)}
   }
   setTimeout(paso,0)
  }
- function apagar(){
+ function apagar(espera=0){
   if(!fuente)return
-  const t=contexto().currentTime
-  volumen.gain.cancelScheduledValues(t);volumen.gain.setValueAtTime(volumen.gain.value,t);volumen.gain.linearRampToValueAtTime(0,t+RAMPA)
-  fuente.stop(t+RAMPA);fuente=null
+  const t=contexto().currentTime,g=volumen.gain,v=g.value
+  g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.setValueAtTime(v,t+espera);g.linearRampToValueAtTime(0,t+espera+SALIDA)
+  fuente.stop(t+espera+SALIDA);fuente=null
  }
  function mostrar(i,estado){
   const [nombre,,,archivo]=EMISORAS[i],ruta='emisoras/'+archivo+'.webp'
-  if(logoAviso.getAttribute('src')!==ruta){logoAviso.hidden=false;logoAviso.setAttribute('src',ruta)}
+  // Mientras llega el logo sale el nombre solo.
+  if(logoAviso.getAttribute('src')!==ruta){logoAviso.hidden=true;logoAviso.setAttribute('src',ruta)}
   nombreAviso.textContent=nombre;estadoAviso.textContent=estado
-  clearTimeout(reloj);avisando=true;aviso.classList.add('visible')
+  // Aparece en el mismo cuadro; sólo al irse se desvanece.
+  clearTimeout(reloj);avisando=true;aviso.style.transition='none';aviso.classList.add('visible')
  }
- function ocultar(){avisando=false;aviso.classList.remove('visible')}
+ function ocultar(){avisando=false;aviso.style.transition='';aviso.classList.remove('visible')}
  function buscar(i){buscando=true;mostrar(i,tr('Sintonizando…'));prender()}
  // Ya suena: queda el nombre un momento, como los demás avisos.
  function sono(i){
   if(!buscando)return
-  buscando=false;apagar();mostrar(i,'');reloj=setTimeout(ocultar,2310)
+  buscando=false;apagar(ESPERA);mostrar(i,'');reloj=setTimeout(ocultar,2310)
  }
  function callar(){buscando=false;apagar();clearTimeout(reloj);ocultar()}
 
@@ -226,6 +240,8 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  // Se llama en cada cuadro y al cambiar lo que decide si suena. No crea nada si todo sigue igual.
  function sincronizar(){
+  // El soplo se va haciendo apenas hay contexto de audio, aunque se vaya a pie.
+  if(!tejido){const ac=contexto();if(ac)tejer(ac)}
   const c=p.seat
   if(c!==carro){
    carro=c;cerrar();boton.hidden=!tieneRadio(c)
@@ -270,7 +286,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  // El aviso de la emisora. «status» lo anuncia a los lectores de pantalla.
  const aviso=doc.createElement('div'),logoAviso=doc.createElement('img'),textos=doc.createElement('span'),nombreAviso=doc.createElement('b'),estadoAviso=doc.createElement('small')
  aviso.id='avisoRadio';aviso.setAttribute('role','status')
- logoAviso.alt='';logoAviso.onerror=()=>{logoAviso.hidden=true}
+ logoAviso.alt='';logoAviso.onload=()=>{logoAviso.hidden=false};logoAviso.onerror=()=>{logoAviso.hidden=true}
  textos.append(nombreAviso,estadoAviso);aviso.append(logoAviso,textos)
 
  // Se piden al subirse o al abrir la rueda, nunca al arrancar. Si uno falla queda su nombre en texto.

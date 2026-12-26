@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {mock} from 'node:test'
-import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear} from '../dist/radio.js'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio} from '../dist/radio.js'
 const N=EMISORAS.length,OFF=N
 mock.timers.enable({apis:['setTimeout']})
 const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
@@ -13,8 +13,8 @@ Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getIte
 function contextoFalso(){
  const ac={currentTime:0,sampleRate:8000,destination:{},buffers:0,fuentes:[],
   createBuffer(c,n,hz){this.buffers++;const d=new Float32Array(n);return {duration:n/hz,getChannelData:()=>d}},
-  createBufferSource(){const f={loop:false,buffer:null,parada:false,playbackRate:{value:1},connect(g){this.g=g},start(cuando,punto){this.punto=punto},stop(){this.parada=true}};this.fuentes.push(f);return f},
-  createGain(){const gain={value:0,tope:0,setValueAtTime(){},cancelScheduledValues(){},linearRampToValueAtTime(v){this.tope=Math.max(this.tope,v);this.value=v}};return {gain,connect(){}}}}
+  createBufferSource(){const f={loop:false,buffer:null,parada:false,playbackRate:{value:1},connect(g){this.g=g},start(cuando,punto){this.punto=punto},stop(cuando){this.parada=true;this.hasta=cuando}};this.fuentes.push(f);return f},
+  createGain(){const gain={value:0,tope:0,rampas:[],setValueAtTime(){},cancelScheduledValues(){},linearRampToValueAtTime(v,t){this.rampas.push([v,t]);this.tope=Math.max(this.tope,v);this.value=v}};return {gain,connect(){}}}}
  return ac
 }
 
@@ -172,19 +172,22 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  elegida('LOS40')
  const m=pagina({hlsNativo:true});assert.equal(m.radio.aviso.atributos.role,'status');assert.equal(m.aviso,'')
  m.subir();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
- const [f]=m.ac.fuentes;assert.ok(f.loop);assert.ok(f.g.gain.tope<m.audio.volume/3,'bien por debajo de la emisora')
+ const [corta]=m.ac.fuentes,f=m.ac.fuentes.at(-1);assert.ok(f.loop);assert.ok(f.g.gain.tope<m.audio.volume/3,'bien por debajo de la emisora')
+ assert.deepEqual(corta.g.gain.rampas[0],[f.g.gain.tope,.04],'entra en 40 ms')
  const d=f.buffer.getChannelData(),salto=i=>Math.abs(d[i]-d[(i+d.length-1)%d.length])
  let mayor=0;for(let i=1;i<d.length;i++)mayor=Math.max(mayor,salto(i))
  assert.ok(d.every(v=>Math.abs(v)<3)&&d.some(v=>v),'hay ruido y no revienta')
  assert.ok(f.buffer.duration>=6&&f.buffer.duration<=8);assert.ok(salto(0)<=mayor,'el empalme no salta')
- assert.ok(f.punto>=0&&f.punto<f.buffer.duration);assert.ok(Math.abs(f.playbackRate.value-1)<=.06)
- m.audio.onplaying();assert.equal(m.estaticas,0);assert.equal(m.aviso,'LOS40');pasar(2310);assert.equal(m.aviso,'')
+ assert.ok(f.punto>=0&&f.punto<f.buffer.duration);assert.ok(f.buffer.entradas.includes(Math.round(f.punto*16000))||f.punto===0);assert.ok(Math.abs(f.playbackRate.value-1)<=.06)
+ // El primero fue el corto; el completo ya lo reemplazó.
+ const g=m.ac.fuentes.at(-1)
+ m.audio.onplaying();assert.equal(m.estaticas,0);assert.equal(g.hasta,.4,'se queda un cuarto de segundo y sale en 0,15');assert.equal(m.aviso,'LOS40');pasar(2310);assert.equal(m.aviso,'')
  // Se corta a mitad.
  m.audio.readyState=4;m.audio.onstalled();assert.equal(m.aviso,'','stalled con audio guardado no avisa');assert.equal(m.estaticas,0)
  m.audio.onwaiting();m.audio.onwaiting();assert.equal(m.aviso,'LOS40 · Sintonizando…');assert.equal(m.estaticas,1)
  m.audio.onplaying();assert.equal(m.estaticas,0)
  m.audio.readyState=2;m.audio.onstalled();assert.equal(m.estaticas,1);m.audio.onplaying()
- assert.equal(m.ac.buffers,1,'un solo buffer, reutilizado')
+ assert.equal(m.ac.buffers,2,'el corto y el completo, reutilizados')
  // Una caída salta a la siguiente sin cortar la estática.
  m.radio.tecla();m.radio.soltarTecla();const viejo=m.audio.onplaying,sonando=m.ac.fuentes.at(-1)
  m.radio.tecla();m.radio.soltarTecla();viejo();assert.equal(m.aviso,'Tropicana 102.9 · Sintonizando…','la anterior no apaga la actual');assert.ok(!sonando.parada)
@@ -271,6 +274,40 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  elegida('Radiónica')
  const t=pagina();t.subir();t.bajar();await respuestas();assert.equal(t.hls.vivas.length,0)
 }
+// --- La estática no se hace esperar ----------------------------------------------------------
+{
+ elegida('LOS40')
+ // Se va haciendo a pie, apenas hay contexto: al subirse ya está la completa, sin relojes de por medio.
+ const m=pagina()
+ m.radio.sincronizar();for(let i=0;i<30;i++)pasar(1)
+ assert.equal(m.ac.buffers,1);assert.equal(m.ac.fuentes.length,0,'a pie no suena')
+ m.p.seat={garaje:{}};m.radio.sincronizar()
+ assert.equal(m.estaticas,1);assert.equal(m.ac.fuentes[0].buffer.duration,7);assert.equal(m.aviso,'LOS40 · Sintonizando…')
+ assert.equal(m.ac.buffers,1)
+ // Si el primer gesto es el de subirse, suena en el mismo turno una corta, y luego se cruza con la completa.
+ const s=pagina();s.p.seat={garaje:{}};s.radio.sincronizar()
+ assert.equal(s.estaticas,1);const [corta]=s.ac.fuentes;assert.equal(corta.buffer.duration,.5);assert.equal(corta.punto,0)
+ assert.equal(s.aviso,'LOS40 · Sintonizando…')
+ for(let i=0;i<30;i++)pasar(1)
+ assert.equal(s.estaticas,1);assert.ok(corta.parada);assert.equal(s.ac.fuentes.at(-1).buffer.duration,7)
+ assert.equal(s.ac.fuentes.at(-1).g.gain.rampas[0][1],.15,'cruzadas, sin salto')
+ // Sin logo todavía, el nombre solo; aparece de golpe y al irse se desvanece.
+ const [logo]=s.radio.aviso.hijos;assert.ok(logo.hidden);logo.onload();assert.ok(!logo.hidden)
+ assert.equal(s.radio.aviso.style.transition,'none')
+ s.audio.onplaying();pasar(2310);assert.equal(s.radio.aviso.style.transition,'')
+}
+{
+ // Nunca entra en un bajón: el arranque de cada entrada suena al menos a media fuerza del promedio.
+ const ac={createBuffer:(c,n)=>{const d=new Float32Array(n);return {getChannelData:()=>d}}}
+ const fuerza=(d,a,n)=>{let e=0;for(let i=0;i<n;i++)e+=d[(a+i)%d.length]**2;return Math.sqrt(e/n)}
+ for(let vuelta=0;vuelta<5;vuelta++){
+  const g=ruidoDeRadio(ac);let r;do r=g.next();while(!r.done)
+  const d=r.value.getChannelData(),media=fuerza(d,0,d.length)
+  assert.ok(r.value.entradas.length>0)
+  for(const e of r.value.entradas)assert.ok(fuerza(d,e,1600)>media*.4,'entrada casi muda en '+e)
+ }
+}
+
 // --- La emisora de cada carro ----------------------------------------------------------------
 {
  const control=readFileSync(new URL('../dist/control.js',import.meta.url),'utf8')
