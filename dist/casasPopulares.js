@@ -11,7 +11,8 @@ import {porNegocio} from './casasBase.js'
 import {barrioDe,sortear,calzadaDe,andenDe,franjasEn} from './casasBarrios.js'
 import {conjuntoDe} from './sedes.js'
 import {telefono as movil} from './telefono.js'
-import {devolver} from './soltar.js'
+// Copia de la de soltar.js: este módulo puede llegar tarde a una partida abierta desde antes de publicar, que tiene la vieja.
+const devolver=a=>{if(a.buffer.byteLength>=16384)a.buffer.transfer?.(0)}
 const {ceil,min,max,floor,round,hypot,abs}=Math
 const PISO1=2.72,PISO=2.5,ANDEN=.16,LAMINA='carpinteria',PIEL='pielPopular'
 // En celular las láminas y las pieles se decodifican a la mitad del lado: una cuarta parte de la memoria. Enteras pedían 52 MB

@@ -64,6 +64,12 @@ scene.matrixAutoUpdate=false
 // La geometría usa los destinos de film y sombras, con su propia profundidad.
 // Al lienzo sólo se envía un rectángulo ya suavizado que cubre la pantalla.
 export const renderer=new T.WebGLRenderer({canvas:$('#game'),antialias:false,depth:false,stencil:false,powerPreference:'high-performance'})
+// El color de las cuadras son tres datos de 16 bits con paso de cuatro. Direct3D no tiene ese formato y Chrome en Windows lo convertía
+// en el procesador al estrenar cada malla. Declarar los cuatro, que ya están en el búfer: el sombreador sigue leyendo tres.
+if(!telefono){
+ const gl=renderer.getContext(),declarar=gl.vertexAttribPointer?.bind(gl)
+ if(declarar)gl.vertexAttribPointer=(i,n,tipo,normal,paso,desde)=>declarar(i,n===3&&paso===8&&tipo===gl.UNSIGNED_SHORT?4:n,tipo,normal,paso,desde)
+}
 const gl=renderer.getContext(),di=gl.getExtension('WEBGL_debug_renderer_info')
 export const software=di&&/swiftshader|llvmpipe/i.test(gl.getParameter(di.UNMASKED_RENDERER_WEBGL))
 brillo.activo&&=!mobile&&!software

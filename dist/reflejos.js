@@ -64,6 +64,8 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
  // Sólo pide el enlace, que sigue en paralelo. El destino lineal es el de los espejos: cambia la clave del programa.
  const lineal=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
  const enlazar=renderer.compile&&renderer.extensions.has('KHR_parallel_shader_compile')?malla=>{
+  // Con los gráficos perdidos crear un programa falla, y cortaría la entrada de lo lejano a la escena.
+  if(renderer.getContext().isContextLost())return
   const previo=renderer.getRenderTarget(),cara=renderer.getActiveCubeFace(),nivel=renderer.getActiveMipmapLevel()
   try{renderer.setRenderTarget(lineal);renderer.compile(malla,camera,copia)}
   finally{renderer.setRenderTarget(previo,cara,nivel)}
@@ -218,7 +220,12 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
    renderer.setRenderTarget(previo,cara,nivel)
   }
  }
- const restaurar=()=>{fallo=false;for(const h of hechos)h.edad=Infinity;refrescar=relojCubo();seguir.restaurar();barrio.restaurar()}
+ const restaurar=()=>{
+  fallo=false
+  // `capas` sólo se estrenaba al cambiar de tamaño: al volver los gráficos los vidrios se quedaban sin reflejo.
+  if(mesas[0].width>2)renderer.initRenderTarget(capas)
+  for(const h of hechos)h.edad=Infinity;refrescar=relojCubo();seguir.restaurar();barrio.restaurar()
+ }
  renderer.domElement.addEventListener('webglcontextrestored',restaurar)
  actualizar.dispose=()=>{
   renderer.domElement.removeEventListener('webglcontextrestored',restaurar)

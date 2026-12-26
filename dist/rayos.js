@@ -77,8 +77,10 @@ export function rayos(T,camera,sonda,ligero,modo,renderer){
  // WebGL2 mantiene las filas contiguas. Usar la unidad de reserva de
  // Three evita consultar al controlador cinco parámetros por cada tira.
  // El respaldo conserva la API pública si cambia la versión de Three.
- const gl=renderer?.getContext?.(),cache=renderer?.state
+ const gl=renderer?.getContext?.()
  function escribir(fila,filas){
+  // Al recuperar los gráficos Three estrena `state`: no guardar el de antes.
+  const cache=renderer.state
   const tex=renderer.properties?.get(reserva)?.__webglTexture
   if(!gl||!tex||!cache?.activeTexture||!cache.bindTexture||!cache.unbindTexture){
    renderer.copyTextureToTexture(tira,reserva,null,destino.set(0,fila))
