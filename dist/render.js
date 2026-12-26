@@ -793,7 +793,7 @@ export class Batch{
    u:compactar&&Batch.sinUV.has(m)?null:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
  }
  constructor(group=scene,split=true,compactar=true){
-  this.g=group;this.chunks={};this.split=split;this.compactar=compactar
+  this.g=group;this.chunks={};this.split=split;this.compactar=compactar&&Batch.compacto!==false
   this.origen=V();this.lado=V();this.normal=V()
  }
  face(m,p,c,uv=Batch.uv,norms=null){
@@ -883,7 +883,7 @@ export class Batch{
   // En una cuadra sin divisiones cada lado del tubo comparte la arista
   // anterior. Mantener la costura final (otra UV) y el orden de los triángulos.
   // Los filtros de fachada necesitan recibir cada cara por separado.
-  if(!this.split&&this.g?.userData?.calleFija&&this.face===caraPropia&&!Array.isArray(c)&&
+  if(this.compactar&&!this.split&&this.g?.userData?.calleFija&&this.face===caraPropia&&!Array.isArray(c)&&
      (m==='trunk'||m==='solid'||m==='steel'||m==='hilo')){
    const o=this.chunks[m]??=Batch.lote(m,this.compactar),color=col(c)
    for(let i=0;i<circulo.length;i+=2){
@@ -931,8 +931,8 @@ export class Batch{
      // Un suelo que sólo se supo suelo al final recalcula sus normales: necesita decimales.
      if(k==='normal'&&dejaNormal)a.ensanchar()
      if(!a.ancha){
-      // Int8 si todas las normales caben casi exactas. El celular ya usaba Int8 en todo lo que no refleja: ahí la memoria manda.
-      const chica=k==='normal'&&(a.chica||Batch.celular&&!mat.envMap&&!mat.userData?.espejo)
+      // Int8 si todas las normales caben casi exactas.
+      const chica=k==='normal'&&a.chica
       const d=a.lista.array,b=new (k==='color'?Uint16Array:chica?Int8Array:Int16Array)(nv*4)
       for(let j=0;j<b.length;j+=32768){
        const fin=Math.min(j+32768,b.length)
@@ -1028,5 +1028,6 @@ export function lighting(h){
  sun.intensity=reloj.rumbo.y>.01?luz.sol:0
  sun.color.setRGB(...luz.colorSol)
 }
-// El celular guarda en 8 bits todas las normales que no reflejan (Batch.terminar).
-Batch.celular=telefono
+// El celular sigue armando con decimales y empaca al final (soltar.js). Medido en un iPhone: compactar desde que nace subía el pico
+// de la carga unos 100 MB, y ahí un pico cierra la página.
+Batch.compacto=!telefono
