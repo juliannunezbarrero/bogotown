@@ -70,7 +70,7 @@ function pagina(){
  const s=mando(doc,a)
  const poner=(i,v=1)=>{botones[i]={pressed:v>.1,value:v}}
  return {
-  doc,win,s,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
+  doc,win,s,a,p,registro,nodos,nodo,panel,leyenda,creditos,iframe,caja,ejes,poner,clases,
   set pads(v){pads=v},g,
   conectar(){pads=[g];win.dispatchEvent(new Event('gamepadconnected'))},desconectar(){pads=[]},
   set limpia(v){clean=v},set puede(v){puede=v},
@@ -180,6 +180,54 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  m.leer();assert.equal(r.ataca,false,'sigue hundido: no vuelve a disparar')
  m.desconectar();m.leer();assert.equal(s.f,0);assert.equal(r.desconectado,1,'jugando con mando: avisa y pausa');assert.ok(!m.clases.has('mando'))
  m.conectar();m.soltar(RT);ejes[1]=0;m.leer();m.toque(X);assert.equal(r.saltar,n+1)
+}
+
+// --- Cruceta izquierda: la rueda de la radio -------------------------------------------------
+{
+ const m=pagina(),{s,p,registro:r,ejes,poner,soltar}=m
+ const radio={abierta:false,abre:0,cierra:0,confirma:0,salta:0,donde:null,hay:()=>!!p.seat&&p.seat.tipo!=='bike',
+  siguiente(){this.salta++},
+  abrir(){this.abre++;return this.abierta=true},palanca(x,y,dt){this.donde=[x,y];this.dt=dt},
+  confirmar(){this.confirma++;this.abierta=false},cerrar(){this.cierra++;this.abierta=false}}
+ m.a.radio=radio
+ const veces=()=>r.interfaz||0
+ m.conectar();m.leer()
+ // A pie y sin radio, como siempre: al hundir.
+ for(const seat of [null,{tipo:'bike'}]){
+  p.seat=seat;m.leer();const n=veces();poner(IZQ);m.leer();assert.equal(veces(),n+1);m.leer(1);soltar(IZQ);m.leer();assert.equal(veces(),n+1)
+ }
+ assert.equal(radio.abre,0);assert.equal(radio.salta,0)
+ p.seat={};m.leer()
+ // Toque corto: la siguiente emisora, al soltar. La interfaz no se toca, ni oculta.
+ let n=veces()
+ for(const oculta of [false,true]){
+  m.limpia=oculta;const k=radio.salta;poner(IZQ);m.leer(.1);assert.equal(radio.salta,k);soltar(IZQ);m.leer();assert.equal(radio.salta,k+1)
+ }
+ m.limpia=false;assert.equal(veces(),n);assert.equal(radio.abre,0)
+ // Sostenida: abre una vez, el stick derecho elige sin mover la cámara y los gatillos y la dirección siguen.
+ n=veces();poner(IZQ);m.leer(.1);m.leer(.1);assert.equal(radio.abre,0);m.leer(.1);assert.equal(radio.abre,1);m.leer(1);assert.equal(radio.abre,1)
+ delete r.mirar;ejes[2]=1;ejes[0]=1;poner(RT);m.leer(.016)
+ assert.deepEqual(radio.donde,[1,0]);assert.equal(radio.dt,.016,'camina con el reloj del juego');assert.equal(r.mirar,undefined);cerca(s.f,1);cerca(s.side,1)
+ ejes[2]=0;m.leer();assert.deepEqual(radio.donde,[0,0],'suelto también se le avisa: la rueda decide')
+ soltar(IZQ);soltar(RT);ejes[0]=0;m.leer();assert.equal(radio.confirma,1);assert.equal(veces(),n,'sostener no toca la interfaz')
+ ejes[2]=1;m.leer();assert.ok(r.mirar,'cerrada, la cámara vuelve');ejes[2]=0;m.leer()
+ // Bajarse, pausar o desconectar el mando: se cierra sin confirmar.
+ const abrir=()=>{p.seat={};m.leer();poner(IZQ);m.leer(.1);m.leer(.2);assert.ok(radio.abierta)}
+ for(const fuera of [()=>{p.seat=null;m.leer()},()=>s.soltar(),()=>{m.puede=false;m.leer();m.puede=true},()=>{m.desconectar();m.leer();m.conectar()}]){
+  abrir();const c=radio.confirma,i=veces();fuera();assert.ok(!radio.abierta);soltar(IZQ);m.leer();assert.equal(radio.confirma,c);assert.equal(veces(),i)
+ }
+ // En la avioneta igual, y con la rueda abierta se sigue volando: la derecha elige, lo demás manda el avión.
+ p.seat={avion:true};m.leer();const [a0,sal]=[radio.abre,radio.salta]
+ poner(IZQ);m.leer(.1);soltar(IZQ);m.leer();assert.equal(radio.salta,sal+1)
+ poner(IZQ);m.leer(.1);m.leer(.2);assert.equal(radio.abre,a0+1)
+ delete r.mirar;Object.assign(ejes,[1,-1,1,0]);poner(RT);poner(RB);m.leer()
+ assert.deepEqual(radio.donde,[1,0]);assert.equal(r.mirar,undefined)
+ cerca(s.vuelo.gas,1);assert.ok(s.vuelo.cabeceo&&s.vuelo.alabeo);assert.equal(s.vuelo.timon,1)
+ Object.assign(ejes,[0,0,0,0]);soltar(RT);soltar(RB);soltar(IZQ);m.leer();assert.equal(veces(),n)
+ // La cerró el dedo: soltar no confirma.
+ abrir();radio.abierta=false;const c=radio.confirma;m.leer();soltar(IZQ);m.leer();assert.equal(radio.confirma,c)
+ // La que se abrió sin el mando no la cierra el mando.
+ radio.abierta=true;const k=radio.cierra;m.leer();s.soltar();assert.ok(radio.abierta);assert.equal(radio.cierra,k);assert.equal(radio.confirma,c)
 }
 
 // --- Sin Gamepad API, o bloqueada -------------------------------------------------------------

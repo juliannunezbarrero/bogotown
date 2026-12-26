@@ -67,6 +67,7 @@ import {enemigos} from './enemigos.js'
 import {sonidos} from './sonidos.js'
 import {tableroTM} from './tableroBus.js'
 import {policia} from './policia.js'
+import {radioAlVolante,tieneRadio} from './radio.js'
 import {precargaGeometria} from './precargaGeometria.js'
 import {plan} from './planificador.js'
 import {calentarFuentes} from './fuentes.js'
@@ -412,7 +413,10 @@ function say(str){
  clearTimeout(timeout);let t=$('#toast');t.textContent=str;t.style.opacity=1;timeout=setTimeout(()=>t.style.opacity=0,2310)
 }
 const puedeSonar=()=>sound&&!paused&&!viajando&&!document.hidden
+const radio=radioAlVolante(document,{p,puede:puedeSonar,say,movil:mobile,contexto:()=>ac})
+$('#hud').append(radio.aviso)
 function sincronizarAudio(){
+ radio.sincronizar()
  if(!ac)return
  const activo=puedeSonar()
  if(!activo)ruidos.detenerAviso()
@@ -449,8 +453,8 @@ function sonidoInicial(e){
  }
  if(sound&&ac.state!=='running')sincronizarAudio()
 }
-for(const evento of ['pointerdown','pointerup','keydown'])addEventListener(evento,sonidoInicial,true)
-function stop(){jugador?.detener();joy.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+for(const evento of ['pointerdown','pointerup','keydown'])addEventListener(evento,e=>{sonidoInicial(e);radio.gesto()},true)
+function stop(){jugador?.detener();radio.cerrar();joy.soltar();keys={};fwd=right=0;stick=null;raton?.soltar();$('#stick').style.transform='none';document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 let viajando=false
 const tercera=opciones.get('camara')==='3'||opciones.get('camara')!=='1'&&
  (!inicio||zonaInicial||enCasa||paradasUrbanas.some(([clave])=>clave===remota)||paradasNorte.some(([clave])=>clave===remota)||remota==='bonnaventto'||['superficie94','salida94','puente94','panorama','quebrada','virrey','deprimido94','viaducto','pasarela','transmilenio','glorieta','paso94','diagonal92','estacion100'].includes(remota))
@@ -800,6 +804,7 @@ function pause(){
   // Lo que con mando sólo vive en la interfaz, repetido en la pausa.
   $('#salaMando').hidden=!$('#abrirSala');$('#chatMando').hidden=$('#chat .abrir')?.hidden!==false
   $('#cancelarMando').hidden=!$('#mision')?.classList.contains('activa')
+  $('#interfazMando').textContent=tr(clean?'Mostrar la interfaz':'Ocultar la interfaz')
   horaControl.value=horaLocal;$('#zoomMando').value=escalaMini
   indicarHora(horaLocal)
  }
@@ -817,6 +822,7 @@ function pause(){
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
 $('#sonidoMando').onclick=audio
+$('#interfazMando').onclick=()=>{pause();photo()}
 $('#zoomMando').oninput=e=>{escalaMini=Number(e.target.value)}
 $('#mapaMando').onclick=()=>{pause();$('#mini').click()}
 $('#salaMando').onclick=()=>{pause();if($('#enLinea').hidden)$('#abrirSala').click()}
@@ -898,17 +904,22 @@ function sirenasDelTrafico(){
 function callarSirena(){sirena?.parar();sirena=null}
 function apagarSirena(){callarSirena();if(autoSirena)autoSirena.sirena=false;autoSirena=null;tonoSirena=-1}
 if(mobile)$('#tools').append(botonPito)
+// La radio va junto al velocímetro: al lado del pito se dibuja la plata.
+if(mobile)$('#hud').append(radio.boton)
 function updateUI(){
  let on=!!p.seat
+ // Aquí y no sólo por cuadro: al subirse todavía es el gesto del jugador, que el celular exige para sonar.
+ radio.sincronizar()
+ const conRadio=tieneRadio(p.seat)
  botonPito.hidden=!on||!!p.seat.avion
  botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
- const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
+ const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>${conRadio?`<kbd>Q</kbd><span>${tr('Radio')}</span>`:''}`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
  // Cada glifo viaja con su texto; «menos» es lo que se quita primero si no cabe.
  const punta=(boton,texto,menos)=>'<span class="par'+(menos?' menos':'')+'">'+boton.split(' ').map(glifo).join('')+texto+'</span>'
- const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
- const botones=p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+punta('Y',tr('Bajar'))
-  :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+punta('Y',tr('Bajar'))
+ const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span><kbd>Q</kbd><span>${tr('Radio')}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
+ const botones=p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+(conRadio?punta('←',tr('Radio')):'')+punta('Y',tr('Bajar'))
+  :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+(conRadio?punta('←',tr('Radio')):'')+punta('Y',tr('Bajar'))
   :punta('L',tr('Mover'))+punta('A',tr('Correr'))+punta('X',tr('Saltar'))+punta('RT',tr('Atacar'))+punta('LB',tr('Arma'),true)
  $('#hint').innerHTML=doble(teclas,botones)
  $('#action span').textContent=tr(on?'Bajar':'Subir al carro')
@@ -926,6 +937,7 @@ addEventListener('keydown',e=>{
  if(e.repeat)return
  if((!mobile||matchMedia('(any-pointer:fine)').matches)&&/^(Key[WASD]|Arrow(Left|Right|Up|Down))$/.test(e.code))raton.tomar()
  if(!p.seat)jugador.tecla(e.code)
+ else if(e.code==='KeyQ')radio.tecla()
  if(e.code==='KeyE'||e.code==='KeyF')use()
  if(e.code==='KeyC')switchCam()
  if(e.code==='KeyV')panorama()
@@ -938,18 +950,20 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyT')alternarFiltro()
  if(e.code==='KeyL')alternarLuz()
 })
-addEventListener('keyup',e=>keys[e.code]=false)
+addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')radio.soltarTecla()})
 addEventListener('blur',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();sincronizarAudio()})
 raton=mirada(view,{
  disponible:()=>!paused&&!viajando&&cargaInicial.hidden&&!document.hidden&&!gente.ocupado&&!hogar.ocupado,
  limpia:()=>clean,cambiar:updateUI,pausar:pause,
  mover(dx,dy,tactil){
+  // Con la rueda abierta el ratón elige emisora y la cámara se queda quieta.
+  if(radio.abierta)return
   soltarVista()
   orientar(p,dx,dy,tactil)
  }
 })
-mandoListo.then(m=>{joy=m.mando(document,{p,
+mandoListo.then(m=>{joy=m.mando(document,{p,radio,
  disponible:()=>cargaInicial.hidden&&!viajando,limpia:()=>clean,
  avisar:()=>{$('#sinMando').hidden=true;say(tr('Mando conectado · Los controles están en la pausa (Menu)'))},
  incompatible:()=>say(tr('Este navegador no reconoce los botones de tu mando')),
@@ -1150,6 +1164,7 @@ function tick(now){
  // Desde lo alto no se distinguen carros ni peatones. Su reloj se detiene hasta bajar.
  const quieta=sinVida||!!avioneta?.lejosDeLaCalle()
  joy.leer(dt)
+ radio.sincronizar()
  if(!paused&&!viajando){
   if(cargaInicial.hidden)plan.empezar(now)
   const medirCuadro=(midiendo||diagnostico||recorrido?.registrar)&&cargaInicial.hidden

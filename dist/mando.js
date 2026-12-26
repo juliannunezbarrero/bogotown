@@ -47,6 +47,8 @@ export function mando(doc,a){
  // heredado: venía hundido al abrirse el menú.
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
  let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
+ // sosten: lo que falta para que la cruceta izquierda abra la rueda de la radio. rueda: la abrió el mando.
+ let sosten=0,rueda=false
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
  const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
@@ -102,6 +104,8 @@ export function mando(doc,a){
   s.f=s.side=vuelo.gas=vuelo.timon=vuelo.cabeceo=vuelo.alabeo=0
   s.correr=s.freno=vuelo.freno=false
   a.atacar(false,false)
+  sosten=0
+  if(rueda){rueda=false;a.radio.cerrar()}
  }
  // Lo que siga hundido no vuelve a actuar hasta soltarlo.
  function soltar(){quieto();bloquear=true}
@@ -197,11 +201,25 @@ export function mando(doc,a){
   a.atacar(!carro&&(rt>.25||!!hundido(B)),apunta)
   // Respuesta cuadrática: fina cerca del centro. En píxeles de ratón por segundo.
   const r=hypot(der.x,der.y)*(apunta?.4:1)
-  if(r)a.mirar(der.x*r*1300*dt,der.y*r*850*dt)
+  // En un vehículo con radio, la cruceta izquierda es la de la radio, como en GTA V: un toque pasa a la siguiente
+  // y sostenida abre la rueda. Ocultar la interfaz queda en la pausa.
+  if(nuevo[IZQ]){if(a.radio?.hay())sosten=.25;else a.interfaz()}
+  if(sosten){
+   if(!hundido(IZQ)){sosten=0;a.radio.siguiente()}
+   else if(!a.radio.hay())sosten=0
+   else if((sosten-=dt)<=0){sosten=0;rueda=a.radio.abrir()}
+  }
+  if(rueda){
+   // La pudieron cerrar el dedo o la pausa.
+   if(!a.radio.abierta)rueda=false
+   else if(!a.radio.hay()){rueda=false;a.radio.cerrar()}
+   else if(!hundido(IZQ)){rueda=false;a.radio.confirmar()}
+   else a.radio.palanca(der.x,der.y,dt)
+  }
+  if(r&&!a.radio?.abierta)a.mirar(der.x*r*1300*dt,der.y*r*850*dt)
   if(nuevo[VISTA])a.camara()
   if(nuevo[R3])a.panorama()
   if(nuevo[ABAJO])a.camello()
-  if(nuevo[IZQ])a.interfaz()
   if(carro){if(nuevo[L3]&&!avion)a.pito()}
   else{
    if(nuevo[X])a.saltar()
