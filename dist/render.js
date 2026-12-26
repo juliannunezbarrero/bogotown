@@ -626,6 +626,43 @@ export class Batch{
   }
   g.setAttribute('normal',new T.BufferAttribute(b,4,true))
  }
+ // Las caras vecinas repiten esquinas: la misma posición, normal, color y lámina. Guardar una y apuntar el índice a ella deja cada
+ // triángulo con los mismos números y en el mismo orden. Basta recordar las últimas de cada casilla: casi todas las repetidas
+ // salen seguidas, y lo que viene después (copiar, apoyar, subir, reflejar) trabaja con menos vértices.
+ static casillas=new Int32Array(4096)
+ static destinos=new Uint32Array(16384)
+ static *unir(o){
+  const p=o.pos.array,n=o.n.array,c=o.c.array,u=o.u?.array,total=o.pos.length/3
+  if(total<64)return
+  // Se prestan mientras dura la pasada: entre turnos puede empezar otra malla.
+  const lugares=Batch.casillas??new Int32Array(4096),destinos=Batch.destinos?.length>=total?Batch.destinos:new Uint32Array(Math.ceil(total*1.25))
+  Batch.casillas=Batch.destinos=null
+  lugares.fill(-1)
+  let q=0
+  for(let i=0;i<total;i++){
+   const a=3*i,b=2*i,x=p[a],y=p[a+1],z=p[a+2],nx=n[a],ny=n[a+1],nz=n[a+2]
+   const h=Math.imul(x*512|0,73856093)^Math.imul(y*512|0,19349663)^Math.imul(z*512|0,83492791)^Math.imul((nx*3+ny*5+nz*7)*64|0,2654435761)
+   const k=(h^h>>>12^h>>>24)&4095,e=lugares[k],d=3*e,f=2*e
+   if(e>=0&&p[d]===x&&p[d+1]===y&&p[d+2]===z&&n[d]===nx&&n[d+1]===ny&&n[d+2]===nz&&
+    c[d]===c[a]&&c[d+1]===c[a+1]&&c[d+2]===c[a+2]&&(!u||u[f]===u[b]&&u[f+1]===u[b+1]))destinos[i]=e
+   else{
+    if(q!==i){
+     const s=3*q,t=2*q
+     p[s]=x;p[s+1]=y;p[s+2]=z;n[s]=nx;n[s+1]=ny;n[s+2]=nz;c[s]=c[a];c[s+1]=c[a+1];c[s+2]=c[a+2]
+     if(u){u[t]=u[b];u[t+1]=u[b+1]}
+    }
+    lugares[k]=destinos[i]=q++
+   }
+   if((i&16383)===16383)yield
+  }
+  if(q<total){
+   const indices=o.i.array
+   for(let i=0;i<o.i.length;i++){indices[i]=destinos[indices[i]];if((i&65535)===65535)yield}
+   o.pos.length=o.n.length=o.c.length=3*q
+   if(o.u)o.u.length=2*q
+  }
+  Batch.casillas=lugares;Batch.destinos=destinos
+ }
  static Lista=class{
   // Sólo se reciclan listas de trabajo, nunca atributos vivos en Three.
   // Hasta dos reservas por tamaño y tipo, menos de 12 MiB en total.
@@ -825,8 +862,10 @@ export class Batch{
   for(const o of Object.values(this.chunks)){
    const mat=(this.materiales??mats)[o.m]
    if(!mat)throw Error(o.m)
-   const g=new T.BufferGeometry(),nv=o.pos.length/3,Tipo=nv>65535?Uint32Array:Uint16Array
    const dejaNormal=!this.compactar||o.m==='baldosaT'||Batch.suelosNormales.has(o.m)||!!mat.userData?.normalesSuelo
+   // Los suelos no: sus normales se vuelven a calcular por vértice sobre el relieve.
+   if(!dejaNormal&&o.pos.array)yield* Batch.unir(o)
+   const g=new T.BufferGeometry(),nv=o.pos.length/3,Tipo=nv>65535?Uint32Array:Uint16Array
    for(const [k,attr,s] of [['position','pos',3],['color','c',3],['normal','n',3],['uv','u',2],['index','i',1]]){
     const a=o[attr]
     if(!a)continue
