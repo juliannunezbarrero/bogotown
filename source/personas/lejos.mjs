@@ -5,6 +5,7 @@
 // sus copias tienen a dónde ir en su misma isla. Los bordes abiertos no se mueven.
 // Uso: node source/personas/lejos.mjs [triángulos=1300] [clave ...]
 // Escribe dist/calle/<clave>.lejos.bin (Uint16, little-endian).
+import {abrir} from './apretar.mjs'
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 
@@ -15,7 +16,7 @@ if(!claves.length)claves=readdirSync(calle).filter(f=>/^[a-z]+\d+\.bin$/.test(f)
 
 function leer(clave){
  let d=readFileSync(new URL(clave+'.bin',calle))
- if(d[0]===0x1f)d=gunzipSync(d)
+ d=abrir(d)
  const n=d.readUInt32LE(12),j=JSON.parse(d.subarray(20,20+n)),bin=d.subarray(28+n)
  if(!j.asset?.extras?.realista)return null
  const acc=i=>{

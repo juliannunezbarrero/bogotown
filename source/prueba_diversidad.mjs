@@ -1,3 +1,4 @@
+import {abrir} from './personas/apretar.mjs'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
@@ -19,7 +20,7 @@ const perfiles=new Set(),pieles=new Set(),proporciones=[]
 let programa
 const glb=['casual-man','casual-woman','business-man','business-woman']
 for(const [tipo,nombre] of glb.entries()){
- const datos=gunzipSync(await leer('calle/'+nombre+'.bin'))
+ const datos=abrir(await leer('calle/'+nombre+'.bin'))
  const g=await new GLTFLoader().parseAsync(datos.buffer.slice(datos.byteOffset,datos.byteOffset+datos.byteLength),'')
  const cortes=g.asset.extras.patronPrenda
  assert.ok(cortes.length>1&&cortes.every(([i],j)=>j?i>cortes[j-1][0]:i===0))
@@ -67,7 +68,7 @@ for(let tipo=0;tipo<4;tipo++){
  const elegidas=new Set()
  for(let semilla=0;semilla<4096;semilla++)elegidas.add(personaDe(tipo,Math.imul(semilla,2654435761)>>>7))
  assert.deepEqual([...elegidas].sort(),deClase)
- const datos=gunzipSync(await leer('calle/'+deClase[0]+'.bin'))
+ const datos=abrir(await leer('calle/'+deClase[0]+'.bin'))
  const g=await new GLTFLoader().parseAsync(datos.buffer.slice(datos.byteOffset,datos.byteOffset+datos.byteLength),'')
  const modelo=unir(g,mergeGeometries),m=g.scene.getObjectByProperty('isSkinnedMesh',true)
  assert.ok(modelo.realista&&modelo.maps[0]===m.material.map,deClase[0])

@@ -1,4 +1,5 @@
 // node source/prueba_interiorBus.mjs
+import {abrir} from './personas/apretar.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -116,7 +117,7 @@ assert.deepEqual(puertasBus,carroceriaBus.flatMap(c=>c.puertas))
 // aro con el timón centrado y girado, la cadera en el sillón y nada entra en el
 // tablero ni en el respaldo. Se hace aquí la misma cuenta del sombreador.
 {
- const calle=new URL('../dist/calle/',import.meta.url),bytes=n=>{const b=readFileSync(new URL(n,calle));return b[0]===0x1f&&b[1]===0x8b?gunzipSync(b):b}
+ const calle=new URL('../dist/calle/',import.meta.url),bytes=n=>{const b=readFileSync(new URL(n,calle));return abrir(b)}
  async function cargar(clave){
   const d=bytes(clave+'.bin'),n=d.readUInt32LE(12),j=JSON.parse(d.subarray(20,20+n)),bin=d.subarray(28+n)
   const leer=i=>{

@@ -2,7 +2,8 @@
 //   node source/comprimir.mjs dist/autos dist/edificios              las carpetas o archivos que se le pasen
 //   node source/comprimir.mjs --revisar dist/autos dist/edificios    no escribe; sale con 1 si alguno quedó crudo o por filas
 // Los catálogos de dist/edificios que vengan con las caras por filas (de una rama vieja) pasan a columnas: mismos datos,
-// un tercio menos. Las mallas cercanas de dist/autos se aprietan además con source/autos/apretar.mjs (la mitad). Repetirlo no cambia nada; correrlo también después de unir ramas que toquen estos archivos.
+// un tercio menos. Las mallas cercanas de dist/autos se aprietan además con source/autos/apretar.mjs (la mitad), y las
+// personas de dist/calle con source/personas/apretar.mjs (un 14 % menos). En dist/calle sólo se tocan las personas. Repetirlo no cambia nada; correrlo también después de unir ramas que toquen estos archivos.
 // La red no comprime los .bin al servirlos (viajan tal cual están en el disco): tienen que ir comprimidos desde aquí.
 // Correrlo después de source/autos/{juntar.py,medio.mjs}, que los escriben crudos, y de source/edificios_foto/compilar.py. Sólo sirve para archivos cuyo lector
 // reconozca la firma gzip. Con libdeflate-gzip instalado (brew install libdeflate) quedan un 5 a 13 % más pequeños que con zlib.
@@ -14,6 +15,7 @@ import {spawnSync} from 'node:child_process'
 import {basename,dirname} from 'node:path'
 import {apretar,estaApretada,ordenar} from './autos/apretar.mjs'
 import {abrirMalla} from '../dist/autosReales.js'
+import * as personas from './personas/apretar.mjs'
 const args=process.argv.slice(2),revisar=args.includes('--revisar')
 const archivos=args.filter(a=>a!=='--revisar').flatMap(a=>statSync(a).isDirectory()?readdirSync(a).map(n=>join(a,n)):[a]).filter(f=>f.endsWith('.bin'))
 const esGzip=b=>b[0]===31&&b[1]===139&&b[2]===8
@@ -52,6 +54,11 @@ function tablaAuto(f){
  if(!tablas.has(d))tablas.set(d,basename(d)==='autos'?JSON.parse(readFileSync(join(d,'indice.json'))):{})
  return tablas.get(d)[basename(f,'.bin')]?.cerca
 }
+function persona(b){
+ const n=personas.apretar(b)
+ if(!personas.abrir(n).equals(b))throw Error('La persona apretada no abre igual')
+ return n
+}
 async function apretada(b,tabla){
  const n=apretar(b,tabla)
  if(!Buffer.from(await abrirMalla(n.buffer.slice(n.byteOffset,n.byteOffset+n.length),tabla)).equals(ordenar(b,tabla)))throw Error('La malla apretada no abre igual')
@@ -59,8 +66,9 @@ async function apretada(b,tabla){
 }
 let antes=0,despues=0,crudos=0,escritos=0
 for(const f of archivos){
- const b=readFileSync(f),dentro=esGzip(b)?gunzipSync(b):b,filas=porFilas(dentro),tabla=tablaAuto(f),suelta=!!tabla&&!estaApretada(dentro)
- const crudo=revisar?dentro:filas?porColumnas(dentro):suelta?await apretada(dentro,tabla):dentro,rehacer=dentro===b||filas||suelta
+ const b=readFileSync(f),dentro=esGzip(b)?gunzipSync(b):b,filas=porFilas(dentro),tabla=tablaAuto(f),glb=basename(dirname(f))==='calle'&&dentro.toString('latin1',0,4)==='glTF',suelta=glb||!!tabla&&!estaApretada(dentro)
+ if(!glb&&basename(dirname(f))==='calle'&&!personas.estaApretada(dentro))continue
+ const crudo=revisar?dentro:filas?porColumnas(dentro):glb?persona(dentro):suelta?await apretada(dentro,tabla):dentro,rehacer=dentro===b||filas||suelta
  if(rehacer)crudos++
  antes+=b.length
  if(revisar)continue

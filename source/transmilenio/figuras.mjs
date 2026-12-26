@@ -3,6 +3,7 @@
 // pesa más que el cuerpo, los párpados y labios no se mueven, el interior de la
 // boca se quita y los demás bordes abiertos también se simplifican.
 //   node source/transmilenio/figuras.mjs [clave ...] → dist/calle/<clave>.{medio,grupo}.bin
+import {abrir} from '../personas/apretar.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 
@@ -12,7 +13,7 @@ const claves=process.argv.length>2?process.argv.slice(2):['hombre20','mujer14','
 
 function leer(clave){
  let d=readFileSync(new URL(clave+'.bin',calle))
- if(d[0]===0x1f)d=gunzipSync(d)
+ d=abrir(d)
  const n=d.readUInt32LE(12),j=JSON.parse(d.subarray(20,20+n)),bin=d.subarray(28+n)
  if(!j.asset?.extras?.realista)return null
  const acc=i=>{
