@@ -6,6 +6,7 @@ import {idEstacion,estacion69} from '../dist/estacion69.js'
 import {perfilNorte,vestirNorte} from '../dist/fachadasNorte.js'
 import {arbolesSinObras} from '../dist/obras.js'
 import {arbolesLibres} from '../dist/arbolesLibres.js'
+import {ponerPaseos} from '../dist/paseosPeatonales.js'
 import {arbolesFueraDeObra,sustituyePredioMetro} from '../dist/metro.js'
 import {asignarNiveles,bordillosEnSuperficie} from '../dist/desniveles.js'
 // node source/prueba_portales.mjs
@@ -16,7 +17,7 @@ import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
 import {altura,cargarRelieve,cargarPagina} from '../dist/relieve.js'
 import {aspectoTorre,azoteaTorre} from '../dist/torres.js'
-globalThis.arbolesLibres=arbolesLibres
+globalThis.arbolesLibres=arbolesLibres;globalThis.ponerPaseos=ponerPaseos
 const base=new URL('../dist/',import.meta.url)
 const leer=p=>readFile(new URL(p,base))
 globalThis.fetch=async ruta=>new Response(await leer(ruta))
