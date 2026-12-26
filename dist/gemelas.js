@@ -4,8 +4,10 @@
 import {R} from './nivelGrafico.js'
 const GRUPOS=/^(Viaductos viales|Pasos inferiores viales)/
 const LEJOS=[[/^(Casas lejanas|Perfil |Panorámica|Torres en el horizonte|Fachadas lejanas)/,'ciudad'],[/^Copas lejanas/,'arboles']]
-export function gemelas(T,copia,u,fragmento,frente,poniente,clase,aporte){
- const todas=new Map(),materiales=new Map()
+// enlazar(malla): adelanta el programa. Lo lejano suele verse primero en un vidrio, y ahí nadie lo había pedido: se enlazaba dentro
+// de ese cuadro (45 ms).
+export function gemelas(T,copia,u,fragmento,frente,poniente,clase,aporte,enlazar=null){
+ const todas=new Map(),materiales=new Map(),enlazados=new WeakMap()
  const vert=`uniform vec3 base,frente,poniente,solRef,cieloRef,sueloRef;uniform vec2 faseSolar;uniform float tipoFijo;uniform mat4 vistaSol;
  varying vec3 rgb,directa,coord,proyeccion,rayoSecundario;
  void main(){
@@ -40,6 +42,10 @@ export function gemelas(T,copia,u,fragmento,frente,poniente,clase,aporte){
   c.matrixAutoUpdate=c.matrixWorldAutoUpdate=false;c.matrixWorld=o.matrixWorld
   c.frustumCulled=o.frustumCulled;c.renderOrder=o.renderOrder;c.layers.set(capa);c.visible=false
   copia.add(c);todas.set(o,{c,pieza})
+  // El programa cambia si la malla va por instancias.
+  if(!enlazar||Array.isArray(m)||!m.visible)return
+  const antes=enlazados.get(m)|0,bit=o.isInstancedMesh?2:1
+  if(!(antes&bit)){enlazados.set(m,antes|bit);enlazar(c)}
  }
  function incluir(o){
   const n=o.name||''

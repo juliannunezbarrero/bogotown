@@ -61,7 +61,14 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
  const multiple=renderer.extensions.has('WEBGL_multi_draw')
  const modo=ajustes.get('rayos')
  const trazador=rayos(T,camera,sonda,ligero,modo,renderer)
- const barrio=entorno(T,scene,copia,camera,mats,paredes,ligero,multiple,trazador)
+ // Sólo pide el enlace, que sigue en paralelo. El destino lineal es el de los espejos: cambia la clave del programa.
+ const lineal=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
+ const enlazar=renderer.compile&&renderer.extensions.has('KHR_parallel_shader_compile')?malla=>{
+  const previo=renderer.getRenderTarget(),cara=renderer.getActiveCubeFace(),nivel=renderer.getActiveMipmapLevel()
+  try{renderer.setRenderTarget(lineal);renderer.compile(malla,camera,copia)}
+  finally{renderer.setRenderTarget(previo,cara,nivel)}
+ }:null
+ const barrio=entorno(T,scene,copia,camera,mats,paredes,ligero,multiple,trazador,enlazar)
  // Un muro claro al sol devuelve 2,3 y una nube más: con 8 bits el espejo los
  // recortaba en 1 y el rayo y el cielo no. El alfa (distancia) también gana
  // precisión: a 8 bits su escalón medía tanto como la tolerancia que decide
@@ -215,7 +222,7 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
  renderer.domElement.addEventListener('webglcontextrestored',restaurar)
  actualizar.dispose=()=>{
   renderer.domElement.removeEventListener('webglcontextrestored',restaurar)
-  seguir.dispose();barrio.dispose();trazador?.dispose();cubo.dispose();for(const m of mesas)m.dispose();capas.dispose()
+  seguir.dispose();barrio.dispose();trazador?.dispose();lineal.dispose();cubo.dispose();for(const m of mesas)m.dispose();capas.dispose()
   sonda.value=mats.env;espejos.imagen.value=null;espejos.peso.value.fill(0)
  }
  return actualizar

@@ -26,7 +26,7 @@ import {plan} from './planificador.js'
 const soltarArreglo=a=>{a.buffer.transfer?.(0)}
 // Fuera de prepararLote: una función nacida allá deja vivo todo lo de allá mientras exista la copia.
 const aliasColor={get(){return this._colorsTexture}}
-export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null){
+export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,rayos=null,enlazar=null){
  const solCiudad=scene.children.find(o=>o.isDirectionalLight&&o.castShadow)?.shadow
  const reloj=scene.userData?.reloj
  const u={
@@ -650,7 +650,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
   }
   lotes.delete(o)
  }
- const lejanas=gemelas(T,copia,u,acabado.fragmentShader,frente,poniente,clase,aporte)
+ const lejanas=gemelas(T,copia,u,acabado.fragmentShader,frente,poniente,clase,aporte,enlazar)
  function incluir(o){
   if(!ligero&&lejanas.incluir(o))return
   if(o.userData.soloSubida||esMovil(o)||o.isLight||o.isInstancedMesh)return
