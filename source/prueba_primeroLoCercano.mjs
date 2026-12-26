@@ -18,8 +18,8 @@ const espera=()=>new Promise(r=>setTimeout(r,0))
 {
  const fuente=leer('autosReales.js'),codigo=fuente.slice(fuente.indexOf('const cola=[],avisos'),fuente.indexOf('// Para una escena fija')).replaceAll('export ','')
  const orden=[],sueltos=[],indice=Object.fromEntries([...'abcdefgh'].map(k=>[k,{cerca:{}}]))
- const m=Function('leer','indice','comprobar','geometria','conInterior','agregarInterior','cercanos','reintentos',codigo+'\nreturn {autoListo,ordenarAutos,apurarAutos}')(
-  f=>{orden.push(f[6]);return new Promise(r=>sueltos.push(r))},indice,()=>{},()=>{},()=>false,()=>{},new Map(),new Map())
+ const m=Function('leer','indice','abrirMalla','comprobar','geometria','conInterior','agregarInterior','cercanos','reintentos',codigo+'\nreturn {autoListo,ordenarAutos,apurarAutos}')(
+  f=>{orden.push(f[6]);return new Promise(r=>sueltos.push(r))},indice,d=>d,()=>{},()=>{},()=>false,()=>{},new Map(),new Map())
  for(const k of 'abcdefgh')m.autoListo(k)
  assert.equal(orden.join(''),'ab')
  m.ordenarAutos([...'hgc'].map(real=>({real})));m.apurarAutos(true)
