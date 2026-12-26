@@ -589,6 +589,8 @@ export class Batch{
  static menudos=new Set(['paint','senalSitp','senalVia','escaparates','difusorVirrey','warm','vidrioSitp'])
  // Materiales sin mapa ni lectura de UV: no se guarda ni se sube el atributo uv (8 bytes menos por vértice).
  static sinUV=new Set(['solid','paint','steel','warm','hilo','difusorVirrey'])
+ // El vidrio saca de vColor.r la semilla de cada cuarto (81.3*room): redondear a 16 bits apaga o corre ventanas.
+ static colorExacto=new Set(['glass'])
  // Suelos cuyas normales se recalculan al apoyar el sector en el relieve (ciudad.js): conservan Float32 hasta entonces.
  static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
@@ -856,7 +858,7 @@ export class Batch{
       continue
      }
     }
-    if(this.compactar&&k==='color'&&o.cCabe){
+    if(this.compactar&&k==='color'&&o.cCabe&&!Batch.colorExacto.has(o.m)){
      let b=new Uint16Array(nv*4)
      for(let i=0;i<nv;i++){
       const j=i*3,q=i*4,R=src[j],G=src[j+1],B=src[j+2]
