@@ -6,6 +6,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
+import {doble,glifo} from './leyendas.js'
 
 // Por tipo de puesto (vendedores.js): qué se compra, precio y vida que da.
 export const COMIDAS={
@@ -82,7 +83,7 @@ export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
   const notaAuto=!c?tr('Trae el carro: parquéalo a menos de {n} m y vuelve.',{n:CERCA}):estado>=100?tr('Tu carro está como nuevo.'):tr('Tu carro está al {n} %.',{n:estado})
   const notaLey=!estrellas?tr('Nadie te está buscando.'):!c?tr('Sin carro no hay nada que pintar.'):visto?tr('Aquí no, que me cierran el taller. Piérdelos primero.'):estrellas===1?tr('Te buscan con 1 estrella.'):tr('Te buscan con {n} estrellas.',{n:estrellas})
   const precioPintura=PINTURA*Math.max(1,estrellas)
-  caja.innerHTML=`<header><h3>${tr('Taller de {nombre}',{nombre:actual.nombre})}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${tr('Salir (E)')}</button></header>
+  caja.innerHTML=`<header><h3>${tr('Taller de {nombre}',{nombre:actual.nombre})}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${doble(tr('Salir (E)'),tr('Salir')+' '+glifo('B'))}</button></header>
    <p>${tr('Latonería, pintura y cero preguntas.')}</p>
    <div class="fila"><div><b>${tr('Arreglar el carro')}</b><small>${notaAuto}</small></div><span>${pesos(ARREGLO)}</span>
     <button data-op="arreglo" ${!c||estado>=100||plata<ARREGLO?'disabled':''}>${tr('Arreglar')}</button></div>

@@ -21,7 +21,7 @@ const zonas=new Map()
 const {cargar,limpiar}=await preparar()
 try{
 const sedes=await cargar('sedes')
-assert.equal(sedes.prepararSede('1_1'),undefined)
+assert.equal(sedes.prepararSede('-1_7'),undefined) // una cuadra sin sitios propios ni huellas de fotos
 for(const [nombre] of casos)assert.equal(sedes[nombre],undefined)
 for(const archivo of await readdir(base)){
  if(!/^-?\d+_-?\d+\.bin$/.test(archivo))continue

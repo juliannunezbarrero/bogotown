@@ -4,6 +4,7 @@
 import {celdasCerramientos} from './cerramientosIndice.js'
 import {celdasParqueo} from './lotesParqueoIndice.js'
 import {celdasCasas} from './casasIndice.js'
+import {celdasHuellas,huellasFoto,traerHuellas} from './huellasFoto.js'
 import {registrarLote} from './cupos.js'
 export let plazasUnicentro,interior127
 // Franjas de la Avenida La Esperanza donde la losa junto al bordillo va en pasto.
@@ -369,7 +370,8 @@ export function* dibujarConjuntos(b,t,n,d,altura,T,mats){
 }
 // Devuelve las huellas que sustituyen la colisión de un predio completo.
 export function murosSector(id,rect){
- let huellas
+ // Los edificios de fotos chocan por su modelo; los módulos de cada sitio mandan sobre él.
+ let huellas=celdasHuellas.has(id)?predio=>huellasFoto(predio,id):undefined
  for(const {mod} of enCelda.get(id)??[]){
   mod.obstaculosTerrazas?.(id,rect)
   mod.murosInstitucionales?.(id,rect)
@@ -447,7 +449,8 @@ export function prepararSede(id){
  if(sedesNorte.has(id))return sedesNorte.get(id)
  const base=prepararBase(id)
  const locales=conjuntos.filter(([zona])=>zona(id))
- if(!locales.length&&!colonial(id)&&!oriental(id)&&!residencial(id))return base
+ const conHuellas=celdasHuellas.has(id)
+ if(!conHuellas&&!locales.length&&!colonial(id)&&!oriental(id)&&!residencial(id))return base
  const deps=[base]
  if(locales.length)deps.push(Promise.all(locales.map(async ([,cargar,dibujo,lista])=>{
   const mod=await cargar()
@@ -475,6 +478,7 @@ export function prepararSede(id){
  if(colonial(id))deps.push(resolver('usaquen',()=>import('./hacienda.js')))
  if(oriental(id))deps.push(resolver('santa-fe',()=>import('./santafe.js')))
  if(residencial(id))deps.push(resolver('bonaventto',()=>import('./bonnaventto.js')))
+ if(conHuellas)deps.push(traerHuellas(id))
  const promesa=Promise.all(deps).then(([especial,primero])=>especial||primero).catch(e=>{sedesNorte.delete(id);throw e})
  sedesNorte.set(id,promesa)
  return promesa

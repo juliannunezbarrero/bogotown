@@ -14,7 +14,7 @@
 #atlas :is(input,button):focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .escalas{grid-area:1/1;justify-self:center;display:flex;padding:3px;border-radius:30px;background:#091921}
 .escalas button{border-radius:22px;padding:8px 24px;font-size:14px;font-weight:650;background:none;color:#d1deda}
-.escalas button:hover{color:white;background:#2b4144}
+:where(body:not(.mando)) .escalas button:hover{color:white;background:#2b4144}
 .escalas button[aria-pressed=true]{color:#11252a;background:var(--lime)}
 #columna{grid-area:2/1;padding:0;width:min(100%,max(325px,calc(94dvh - 171px)));margin:0 auto}
 #atlas[data-escala=chico] #columna{width:min(100%,max(285px,calc(78dvh - 145px)))}
@@ -26,7 +26,7 @@
 #atlas[data-escala=chico] canvas{pointer-events:none}
 .puntosAtlas{position:absolute;inset:0;pointer-events:none}
 .puntosAtlas .pin{width:25px;height:25px;background:#78ebd3;color:#102a37;border:2px solid #15313d;padding:0;pointer-events:auto;scale:1}
-.puntosAtlas .pin.foco,.puntosAtlas .pin:hover{background:white;box-shadow:0 0 0 3px #75eece66,0 2px 10px #0008}
+.puntosAtlas .pin.foco,:where(body:not(.mando)) .puntosAtlas .pin:hover{background:white;box-shadow:0 0 0 3px #75eece66,0 2px 10px #0008}
 #aqui{transform:translate(-50%,-50%) rotate(var(--rumbo,0rad));box-shadow:0 0 0 7px #378afa54,0 1px 7px #0009}
 #aqui:after{content:'';position:absolute;top:-12px;border:5px solid transparent;border-top:0;border-bottom:8px solid white}
 .estadoAtlas,.viaAtlas,.metrosAtlas,.norteAtlas{position:absolute;z-index:3;pointer-events:none;font-size:12px;font-weight:600;text-shadow:0 1px 3px #0009}
@@ -39,7 +39,7 @@
 .barraMapa,.controlesAtlas,.accionesAtlas{display:flex;align-items:center;gap:6px}
 .barraMapa{justify-content:space-between;margin-top:10px;min-height:32px;font-size:13px;color:#dae5e1}
 .controlesAtlas button{width:33px;height:33px;border-radius:50%;background:#263d48;font-size:20px;line-height:1}
-.controlesAtlas button:hover,.accionesAtlas button:hover,#luz:hover{background:#375665}
+:where(body:not(.mando)) .controlesAtlas button:hover,:where(body:not(.mando)) .accionesAtlas button:hover,:where(body:not(.mando)) #luz:hover{background:#375665}
 #columna .pie{margin-top:4px}
 #itinerario{grid-area:1/2/3/3;padding:6px 0 0;display:flex;flex-direction:column;min-height:0;min-width:0}
 #itinerario h2{margin:12px 0 16px}
@@ -77,7 +77,7 @@
 
 #atlas[data-escala=ciudad] .pin{display:grid;width:22px;height:22px;background:transparent;box-shadow:none;border:0}
 #atlas[data-escala=ciudad] .pin:before{content:'';width:10px;height:10px;border-radius:50% 50% 50% 1px;transform:rotate(-45deg);border:3px solid #7debd4;background:#153c47;box-shadow:0 0 0 1.5px #10252e}
-#atlas[data-escala=ciudad] .pin:is(.foco,:hover):before{border-color:white;background:#2abfa7}
+#atlas[data-escala=ciudad] .pin.foco:before,:where(body:not(.mando)) #atlas[data-escala=ciudad] .pin:hover:before{border-color:white;background:#2abfa7}
 .fichaAtlas{display:flex;align-items:center;gap:6px;margin-top:10px;padding:11px;border:1px solid #74e9cf66;background:#183a40;border-radius:12px}
 .fichaAtlas div{flex:1;min-width:0}
 .fichaAtlas b,.fichaAtlas small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,10 +86,19 @@
 .fichaAtlas button,.verMarca{border-radius:8px;background:#30535a;padding:9px;font-size:13px;font-weight:650}
 .fichaAtlas button:nth-of-type(2){background:#76ead1;color:#0a292e}
 .fichaAtlas button:last-child{background:transparent;padding:4px;font-size:19px}
-.fichaAtlas button:hover,.verMarca:hover{filter:brightness(1.14)}
+:where(body:not(.mando)) .fichaAtlas button:hover,:where(body:not(.mando)) .verMarca:hover{filter:brightness(1.14)}
 .verMarca{max-width:100%;margin-top:7px;color:#76ead1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mini:hover{border-color:#76ead1}
+:where(body:not(.mando)) #mini:hover{border-color:#76ead1}
 @media(max-width:710px){
  .fichaAtlas{padding:7px;gap:4px}
  .fichaAtlas button{padding:8px}
 }
+.cursorAtlas{position:absolute;z-index:4;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #76ead1;border-radius:50%;box-shadow:0 0 0 2px #061417,inset 0 0 0 2px #061417;pointer-events:none}
+.cursorAtlas:before,.cursorAtlas:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 0 1px #061417}
+.cursorAtlas:before{width:44px;height:2px}.cursorAtlas:after{width:2px;height:44px}
+.cursorAtlas.inactivo{opacity:.35;border-style:dashed}
+body.mando .escalas{align-items:center;gap:4px}
+body.mando #paradas button.actual{outline:3px solid var(--lime);outline-offset:-3px}
+body.mando #barrio{padding-bottom:58px}
+body.mando #atlas{max-height:calc(100dvh - 72px)}
+body.mando #columna{width:min(100%,max(220px,calc(100dvh - 264px)))}

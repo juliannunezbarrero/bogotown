@@ -28,7 +28,7 @@ export const renderer={shadowMap:{}},addMat=()=>{}
 export class Batch{constructor(g){this.g=g}box(){}rod(){}face(){}finish(){}}`,
  'barrio.js':'export const walls=[],obstacles=[],nearRoad=()=>[100,""]',
  'cars.js':'export const cars=[],traffic=[],ubicarAuto=()=>{}',
- 'autosReales.js':'export const autoReal=()=>null,autoListo=()=>false,placasReales=()=>null,datosAuto=()=>undefined,prepararModeloAuto=async()=>{},teñir=()=>{},tintaInstancia=()=>0,separarTinta=()=>[]'
+ 'autosReales.js':'export const autoReal=()=>null,medioAuto=()=>null,autoListo=()=>false,placasReales=()=>null,datosAuto=()=>undefined,prepararModeloAuto=async()=>{},teñir=()=>{},tintaInstancia=()=>0,separarTinta=()=>[]'
 }
 let fallas=0
 const comprobar=(ok,msg)=>{if(propia)assert.ok(ok,msg);else if(!ok){fallas++;console.log('  partida:',msg)}}

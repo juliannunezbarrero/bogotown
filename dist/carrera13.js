@@ -575,7 +575,11 @@ export function* carrera13(b,t,n,d){
  if(t.id==='1_3'){yield* sueloMedio(b);yield* muebles(b,M);yield* oriente(b);yield* sueloNorte(b);yield* muebles(b,N)}
  else{yield* sueloSur(b,t.id);yield* muebles(b,S,t.id)}
 }
-export function obstaculosTerrazas(id,rect){if(/^1_[345]$/.test(id))obstaculos13(rect,id)}
+export function obstaculosTerrazas(id,rect){
+ if(/^1_[345]$/.test(id))obstaculos13(rect,id)
+ // Vallas de obra de la acera norte de la Calle 85 (calle85.js).
+ if(id==='1_4')for(const [x,z,X,Z] of [[111.2,824.5,147.5,825.75],[147.6,823.95,210,826.12]])rect((x+X)/2,(z+Z)/2,hypot(X-x,Z-z),.3,Math.atan2(Z-z,X-x),0,false)
+}
 // Los avisos genéricos de estos predios, y las franjas de jardín que quedan bajo el piso nuevo, sobran.
 export function arboladoOnce(id,d){
  if(!/^1_[345]$/.test(id))return

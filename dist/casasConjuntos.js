@@ -184,15 +184,19 @@ function casona(f){
  }
 }
 // Cerramiento: murete, reja y seto en una sola línea frente a todo el bloque, aunque la fachada haga dientes.
-function cercar({b,q,T,ring,altura,piso,H,plano,col,vecino,id}){
+function cercar({b,n:nivel,q,T,ring,altura,piso,H,plano,col,vecino,id}){
  const k=q.co,{M,G}=k;if(k.modo==='casa'||k.modo==='casona'||!M.lado||M.llena<.6||G.largo<5)return
  const g=M.lado,O=1.24,[mm,cm]=k.modo==='fila'&&q.alto[0]==='panete'?['panete','#8d5a50']:q.alto,cM=col(cm),tapa=col('#d2ccbf'),blanco=col('#ffffff'),[a0,g0,e0,k0,,,fam]=piezas[k.e.reja]
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const [x,z] of ring){x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}
  const F=(s,o)=>[G.cx+G.ux*s-G.uz*g*(G.medio+o),G.cz+G.uz*s+G.ux*g*(G.medio+o)],D=(s,y,o)=>{const [x,z]=F(s,o);return [x,H(y),z]}
- const n=max(1,round(G.largo*2/7.5)),W=G.largo*2/n
+ const n=max(1,round(G.largo*2/7.5)),W=G.largo*2/n,giro=Math.atan2(G.uz,G.ux)
  for(let i=0;i<n;i++){
-  const t=-G.largo+i*W,e=t+W,A=F(t,O),E=F(e,O);if([A,E].some(([x,z])=>x<x0-1.32||x>x1+1.32||z<z0-1.32||z>z1+1.32)||vecino(...F(t+W/2,O),id))continue
-  const y=min(1.2,max(-1.2,min(altura(...A),altura(...E))-piso)),Y=y+.58,h=y+1.1+.16*k.clave[4],pared=(m,c,l,a,o)=>plano(m,g>0?[D(t,l,o),D(t,a,o),D(e,a,o),D(e,l,o)]:[D(e,l,o),D(e,a,o),D(t,a,o),D(t,l,o)],c,g>0?[-t,l,-t,a,-e,a,-e,l]:[e,l,e,a,t,a,t,l]),sobre=(m,c,y,a,o)=>plano(m,[D(t,y,a),D(t,y,o),D(e,y,o),D(e,y,a)],c,[t,0,t,o-a,e,o-a,e,0])
+  const t=-G.largo+i*W,e=t+W,A=F(t,O),E=F(e,O);if([A,E].some(([x,z])=>x<x0-1.32||x>x1+1.32||z<z0-1.32||z>z1+1.32)||vecino(...F(t+W/2,O),id)||[t,t+W/2,e].some(s=>q.enVia(...F(s,O))))continue
+  const cota=min(altura(...A),altura(...E))-piso,y=min(1.2,max(-1.2,cota))
+  // Donde la ladera sube o baja más de lo que se corrige, el cerco queda enterrado o en el aire: ahí no choca.
+  if(Math.abs(cota-y)<1)q.solidos.push([...F(t+W/2,O/2),W,O+.04,giro])
+  if(nivel<2)continue
+  const Y=y+.58,h=y+1.1+.16*k.clave[4],pared=(m,c,l,a,o)=>plano(m,g>0?[D(t,l,o),D(t,a,o),D(e,a,o),D(e,l,o)]:[D(e,l,o),D(e,a,o),D(t,a,o),D(t,l,o)],c,g>0?[-t,l,-t,a,-e,a,-e,l]:[e,l,e,a,t,a,t,l]),sobre=(m,c,y,a,o)=>plano(m,[D(t,y,a),D(t,y,o),D(e,y,o),D(e,y,a)],c,[t,0,t,o-a,e,o-a,e,0])
   pared(mm,cM,y-.35,Y,O);sobre('cemento',tapa,Y,O-.14,O+.02);pared('co_seto',blanco,y,h,O-.25);sobre('co_seto',blanco,h,O-.95,O-.25)
 for(let j=0;j<3;j++){const p=t+(g>0?j:j+1)*W/3,r=t+(g>0?j+1:j)*W/3;b.face('carpinteria'+fam,[D(p,Y,O-.06),D(p,Y+1.7,O-.06),D(r,Y+1.7,O-.06),D(r,Y,O-.06)],blanco,[e0,1-g0,e0,1-k0,a0,1-k0,a0,1-g0])}
  }
@@ -200,7 +204,7 @@ for(let j=0;j<3;j++){const p=t+(g>0?j:j+1)*W/3,r=t+(g>0?j+1:j)*W/3;b.face('carpi
 // Cubierta a dos aguas sobre cualquier huella: se parte por la cumbrera y cada muro sube hasta su faldón.
 function techar(c){
  const {b,n,T,q,ring,col,plano,H,techo,vecino,id,pisos}=c,k=q.co;if(!k)return
- if(n===2)cercar(c)
+ cercar(c)
  if(!k.aguas||!n)return
  const {G}=k,y0=techo+ANTEPECHO+TAPA,N=ring.length,w=(x,z)=>(z-G.cz)*G.ux-(x-G.cx)*G.uz,s=(x,z)=>(x-G.cx)*G.ux+(z-G.cz)*G.uz,m=q.techo,C=col(m==='teja'?'#f2e6dc':q.lona)
  for(const g of [1,-1]){

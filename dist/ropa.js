@@ -4,6 +4,7 @@
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
+import {doble,glifo} from './leyendas.js'
 import {ropero,PINTAS,TIENDAS,pinta,personaDe} from './ropero.js'
 
 const ROSA=0xff5fa2,TONO='#ff5fa2'
@@ -52,7 +53,7 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
     <button class="ver" data-ver="${q.id}" ${vista===q.id?'disabled':''}>${vista===q.id?tr('Puesta'):tr('Probar')}</button>
     <button data-pinta="${q.id}" ${tiene?(puesta?'disabled':''):plata<q.precio?'disabled':''}>${tiene?(puesta?tr('Comprada'):tr('Ponérmela')):tr('Comprar')}</button></div>`
   }
-  caja.innerHTML=`<header><h3>${t.nombre}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${tr('Salir (E)')}</button></header>
+  caja.innerHTML=`<header><h3>${t.nombre}</h3><span class="plata">${pesos(plata)}</span><button class="salir">${doble(tr('Salir (E)'),tr('Salir')+' '+glifo('B'))}</button></header>
    <p>${tr(t.lema)} ${tr('Lo que compres queda en el ropero de tu casa.')}</p>${filas}`
   caja.querySelector('.salir').onclick=cerrar
   for(const b of caja.querySelectorAll('[data-ver]'))b.onclick=()=>{
