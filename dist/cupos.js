@@ -13,16 +13,17 @@
 //   reservado        nadie llega a parquear ahí.
 //   publico          placa blanca de servicio público.
 //   escaso           patio muy lleno: sólo unos pocos de estos se relevan a la vez (parqueados.js).
+//   lejano           con modelo pero sin carro quieto dibujado: el de verdad se pone desde lejos, como en la calle.
 // lote.quieto: nadie entra ni sale por su cuenta (parqueaderos.js no lo recorre).
 export const lotes=new Map()
 export const paso=48
 const rejilla=new Map(),clave=(i,j)=>i*4096+j
 export const vacios=new Set()
 let serie=0
-export function cupo(x,z,a,{ocupado=true,modelo=null,color=0xc8cacb,taxi=false,reservado=false,publico=false,escaso=false,placa}={}){
+export function cupo(x,z,a,{ocupado=true,modelo=null,color=0xc8cacb,taxi=false,reservado=false,publico=false,escaso=false,lejano=false,placa}={}){
  const n=++serie,h=Math.imul(Math.round(x*10)*73856093^Math.round(z*10)*19349663,2654435761)>>>0
  const L='BCDFGHJKLMNPRSTVWXZ',letra=k=>L[(h>>>k)%L.length]
- return {id:'cupo'+n,x,z,a,u:Math.sin(a),v:-Math.cos(a),ocupado,modelo,color,taxi,reservado,publico,escaso,
+ return {id:'cupo'+n,x,z,a,u:Math.sin(a),v:-Math.cos(a),ocupado,modelo,color,taxi,reservado,publico,escaso,lejano,
   // La placa sale del sitio: el mismo carro la conserva al ir y volver.
   placa:placa??(taxi?'STWV'[h%4]:'JKLMNGFH'[h%8])+letra(5)+letra(11)+' '+(100+(h>>>9)%900),
   privado:true,vacio:!ocupado,fuera:!ocupado,auto:null,previo:null,robado:false,mallas:[],lote:null}

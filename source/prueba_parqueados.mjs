@@ -201,6 +201,29 @@ try {
   assert.deepEqual([elegido.x,elegido.z,elegido.a],[destino.x+9,destino.z+5,.2])
   transito.limpiarTransito()
   parqueo.limpiar()
+
+  // La ambulancia del hospital: si su puesto estaba tapado cuando se agotó la reserva,
+  // la recibe al despejarse, y el carro que la prestó vuelve a ser el que era.
+  await (await importar('autosReales')).prepararAutos()
+  for(const q of pool)q.real??='twingo'
+  const {parqueaderos:urgencias}=await importar('urgencias'),puesto=urgencias[0].cupos[0]
+  const visita={x:puesto.x-3,z:puesto.z+46,a:0},cuadras=await cargar(visita.x,visita.z),estorbo=cars[0]
+  const ambulancias=()=>pool.filter(q=>q.obj.visible&&q.real==='ambulancia')
+  ubicarAuto(estorbo,puesto.x,puesto.z,puesto.a);estorbo.obj.visible=true
+  parqueo.actualizar(visita,0,cuadras)
+  assert.equal(ambulancias().length,0)
+  assert.ok(pool.every(q=>q.obj.visible),'La calle debe agotar la reserva')
+  ubicarAuto(estorbo,puesto.x+500,puesto.z,puesto.a)
+  parqueo.actualizar(visita,.5,cuadras)
+  assert.equal(ambulancias().length,1,'La ambulancia debe recibir su puesto al despejarse')
+  assert.ok(Math.hypot(puesto.auto.x-puesto.x,puesto.auto.z-puesto.z)<.01&&puesto.auto.num===puesto.placa)
+  const quietos=pool.map(q=>q.x+','+q.z)
+  for(let i=0;i<5;i++)parqueo.actualizar(visita,.5,cuadras)
+  assert.deepEqual(pool.map(q=>q.x+','+q.z),quietos,'Una vez puesta, no se mueve nada más')
+  const otra={x:405,z:1103,a:0};parqueo.limpiar()
+  parqueo.actualizar(otra,.5,await cargar(otra.x,otra.z))
+  assert.equal(ambulancias().length,0,'Lejos del hospital no quedan ambulancias en la calle')
+  parqueo.limpiar()
   assert.ok(pool.every(q=>!q.obj.visible && q.salud===100))
   console.log(Object.fromEntries(cuentas),{conParqueo,sinParqueo,pasoEntreParqueados})
 } finally {

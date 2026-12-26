@@ -163,7 +163,9 @@ export function crearMovilidad(trafico,estacionados){
    // Comprometerse a pasar en amarillo no da vía libre en el siguiente cruce.
    if(!q.pasar)rojo=distancia
   }
-  if(rojo<Infinity){
+  // En emergencia se pasa el rojo, pero bajando la velocidad; los demás le ceden el cruce (transito.js).
+  if(rojo<Infinity&&q.emergencia)tope=min(tope,rojo<18?7:Infinity)
+  else if(rojo<Infinity){
    q.hastaRojo=max(0,rojo)
    tope=min(tope,aproximacion(rojo))
   }
