@@ -1,8 +1,8 @@
 // node source/prueba_radio.mjs. Radio al volante con <audio>, página y reloj simulados, sin red.
 import assert from 'node:assert/strict'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {mock} from 'node:test'
-import {radioAlVolante,EMISORAS,casilla,tieneRadio} from '../dist/radio.js'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear} from '../dist/radio.js'
 const N=EMISORAS.length,OFF=N
 mock.timers.enable({apis:['setTimeout']})
 const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
@@ -32,7 +32,7 @@ class Nodo extends EventTarget{
  remove(){this.padre.hijos.splice(this.padre.hijos.indexOf(this),1)}
  focus(){this.enfocado=true}
 }
-function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,sinAudio=false}={}){
+function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,sinAudio=false,azar,memoria}={}){
  const ac=sinAudio?undefined:contextoFalso()
  const audio={src:'',cargas:0,pausas:0,tocadas:[],canPlayType:()=>hlsNativo?'maybe':'',
   removeAttribute(){this.src=''},load(){this.cargas++},pause(){this.pausas++},
@@ -50,7 +50,7 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
   destroy(){this.destruida=true}
  }
  const estado={puede:true}
- const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,contexto:()=>ac,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
+ const radio=radioAlVolante(doc,{p,puede:()=>estado.puede&&puede(),say:t=>dichos.push(t),movil,azar,memoria,contexto:()=>ac,cargarHls:()=>{hls.pedidas++;return Promise.resolve(Hls)}})
  const rueda=doc.body.hijos[0],botones=rueda.hijos.filter(n=>n.tag==='button'),centro=rueda.hijos.find(n=>n.tag==='output')
  return {
   radio,audio,doc,p,dichos,hls,estado,rueda,botones,centro,ac,
@@ -58,7 +58,8 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
   get estaticas(){return ac.fuentes.filter(f=>!f.parada).length},
   get aviso(){const a=radio.aviso,[,t]=a.hijos;return a.classList.contains('visible')?t.hijos.map(n=>n.textContent).filter(Boolean).join(' · '):''},
   // El soplo se hace por partes, una por turno del reloj.
-  subir(c={}){p.seat=c;radio.sincronizar();for(let i=0;i<30;i++)pasar(1)},
+  // Por defecto el del garaje, que usa la última elegida.
+  subir(c={garaje:{}}){p.seat=c;radio.sincronizar();for(let i=0;i<30;i++)pasar(1)},
   bajar(){p.seat=null;radio.sincronizar()},
   raton(x,y){const e=new Event('mousemove');Object.assign(e,{movementX:x,movementY:y});doc.dispatchEvent(e)},
   // La emisora puesta en el <audio>, o -1.
@@ -86,7 +87,7 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  guardado={}
  const m=pagina();m.subir();await respuestas()
  // Las de HLS salen por hls.js: no dejan dirección en el audio.
- assert.ok(m.suena>=0||m.hls.vivas.length===1,'en el computador suena una al azar');assert.ok(EMISORAS.some(e=>e[0]===guardado['bogotown.radio']))
+ assert.ok(m.suena>=0||m.hls.vivas.length===1,'en el computador suena una al azar');assert.equal(guardado['bogotown.radio'],undefined,'lo sorteado no se guarda')
  guardado={}
  const c=pagina({movil:true});c.subir()
  assert.equal(c.audio.tocadas.length,0,'en el celular arranca apagada')
@@ -270,4 +271,77 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  elegida('Radiónica')
  const t=pagina();t.subir();t.bajar();await respuestas();assert.equal(t.hls.vivas.length,0)
 }
-console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS y logos')
+// --- La emisora de cada carro ----------------------------------------------------------------
+{
+ const control=readFileSync(new URL('../dist/control.js',import.meta.url),'utf8')
+ const modelos=[...control.match(/const POR_MODELO=\{([^}]*)\}/)[1].matchAll(/(\w+):\[/g)].map(m=>m[1])
+ assert.ok(modelos.length>30)
+ for(const k of [...modelos,'taxi','moto','bus','deportivo'])assert.ok(GUSTOS[k],'sin grupo: '+k)
+ for(const gusto of Object.values(GUSTOS))for(const i of gusto)assert.ok(EMISORAS[i],'emisora '+i)
+ // Con el azar repartido por igual: 90 de cada 100 salen del grupo y 10 de cualquiera.
+ const dados=(...v)=>()=>v.shift()
+ let delGrupo=0
+ for(let i=0;i<100;i++)if(GUSTOS.picanto3.includes(sortear({real:'picanto3'},dados((i+.5)/100,.5,.99))))delGrupo++
+ assert.equal(delGrupo,90)
+ assert.equal(sortear({real:'picanto3'},dados(.95,0)),0,'la décima: cualquiera de las 12')
+ assert.equal(sortear({real:'otro'},dados(.99)),N-1,'sin grupo, cualquiera')
+ // La clase manda sobre el modelo.
+ for(const [c,clave] of [[{sport:true},'deportivo'],[{taxi:true,real:'picanto3'},'taxi'],[{ride:true,tipo:'moto'},'moto'],[{bus:{},real:'h1'},'bus']])
+  assert.equal(sortear(c,dados(0,0)),GUSTOS[clave][0],clave)
+}
+// Un WeakMap que cuenta anotaciones nuevas, y un azar que se deja fijar y contar.
+function escena(opciones={}){
+ const memoria=new WeakMap(),poner=memoria.set.bind(memoria),dado={veces:0,valor:0,anotados:0,m:null,memoria}
+ memoria.set=(k,v)=>{dado.anotados++;return poner(k,v)}
+ // Con 0 sale la primera del grupo.
+ dado.m=pagina({memoria,azar:()=>{dado.veces++;return dado.valor},...opciones})
+ return dado
+}
+const toque=m=>{m.radio.tecla();m.radio.soltarTecla()}
+const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Math.cos(N*2*Math.PI/(N+1)));m.radio.confirmar()}
+{
+ // Robado, repetido, parqueado y garaje.
+ elegida('Vibra 104.9')
+ const e=escena(),{m}=e,a={real:'picanto3',num:'ABC123',tomado:true},b={real:'mazda3',num:'DEF456'},moto={ride:true,tipo:'moto'}
+ const subir=c=>{m.bajar();m.subir(c);return m.suena}
+ assert.equal(subir(a),3,'con conductor: la de su dueño');assert.equal(guardado['bogotown.radio'],'Vibra 104.9','sorteada: no se guarda')
+ assert.equal(subir(b),1,'parqueado: también');assert.equal(subir({garaje:{},real:'mazda3',num:'G1'}),7,'el del garaje, la elegida')
+ assert.equal(subir(a),3);toque(m);assert.equal(m.suena,4);assert.equal(guardado['bogotown.radio'],'Olímpica 105.9')
+ assert.equal(subir(b),1,'cada uno la suya');assert.equal(subir(a),4,'la que dejó')
+ assert.equal(subir({garaje:{},num:'G2'}),4,'y el garaje, la última elegida')
+ const veces=e.veces
+ m.estado.puede=false;m.radio.sincronizar();m.estado.puede=true;m.radio.sincronizar();assert.equal(m.suena,4)
+ assert.equal(subir(a),4,'bajarse y volver');assert.equal(e.veces,veces,'nada vuelve a sortear')
+ // Apagada también se queda.
+ apagar(m);assert.equal(m.suena,-1);subir(b);toque(m);assert.equal(subir(a),-1);assert.equal(e.veces,veces)
+ // El mismo objeto con otra placa es otro carro; la moto sin placa se reconoce por objeto.
+ a.num='XYZ999';assert.equal(subir(a),3)
+ assert.equal(subir(moto),2);toque(m);assert.equal(subir(a),3);assert.equal(subir(moto),3)
+ // Miles de subidas a los mismos carros no anotan nada nuevo, ni cada cuadro reescribe.
+ const anotados=e.anotados,nota=e.memoria.get(a)
+ for(let i=0;i<3000;i++){const c=[a,b,moto][i%3];m.bajar();m.p.seat=c;m.radio.sincronizar();m.radio.sincronizar()}
+ assert.equal(e.anotados,anotados);assert.equal(e.memoria.get(a),nota,'se sobrescribe la misma')
+ assert.deepEqual(Object.keys(nota),['placa','emisora'])
+ // TransMilenio: como siempre, sin sorteo ni anotación.
+ const antes=e.veces;assert.equal(subir({tm:true,bus:{},num:'TM1'}),EMISORAS.findIndex(x=>x[0]===guardado['bogotown.radio']))
+ assert.equal(e.veces,antes);assert.equal(e.anotados,anotados)
+}
+{
+ // Apagada: el computador la prende al robar; el celular no.
+ for(const movil of [false,true]){
+  guardado={'bogotown.radio':'apagada'}
+  const {m}=escena({movil})
+  m.subir({real:'picanto3',num:'A'});assert.equal(m.suena,movil?-1:3);assert.equal(guardado['bogotown.radio'],'apagada')
+  elegida('LOS40');const e=escena({movil});e.m.subir({real:'mazda3',num:'B'});assert.equal(e.m.suena,1,'prendida: sí aplica')
+ }
+}
+{
+ // Un salto por emisora caída queda en el carro, pero no es una elección.
+ elegida('Vibra 104.9')
+ const {m}=escena(),a={real:'picanto3',num:'A'}
+ m.subir(a);assert.equal(m.suena,3);m.audio.onerror();assert.equal(m.suena,4)
+ assert.equal(guardado['bogotown.radio'],'Vibra 104.9')
+ m.bajar();m.subir();assert.equal(m.suena,7);m.bajar();m.subir(a);assert.equal(m.suena,4)
+}
+
+console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos y la emisora de cada carro')

@@ -18,10 +18,31 @@ export const EMISORAS=[
  ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica'],
  ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional']
 ]
+// Qué oye el dueño de cada carro, por índice en EMISORAS. Las claves son los modelos de control.js y cuatro
+// clases que mandan sobre el modelo: deportivo, taxi, moto y bus.
+export const GUSTOS={}
+for(const [claves,...emisoras] of [
+ ['taxi',4,6,8],
+ ['prado150 fortuner',8,1],
+ ['modely dolphin',10,9],
+ ['picanto3 swift grandi10 twingo hb20',3,2],
+ ['mazda3 polo',1,0],
+ ['logan2 symbol corsa',5,7,4],
+ ['duster1 sportage4 tucson cx5 corollacross vitara ecosport spin',7,3,8],
+ ['hilux8 frontier ranger nhr n300 kangoo h1 trafic ducato sprinter',6,4,11],
+ ['moto',2,0],
+ ['deportivo',3,1],
+ ['bus',4,6,5]
+])for(const clave of claves.split(' '))GUSTOS[clave]=emisoras
 const N=EMISORAS.length,CASILLAS=N+1,PLAZO=1e4,SOSTENIDA=250,CLAVE='bogotown.radio'
 export const tieneRadio=c=>!!c&&!c.avion&&c.tipo!=='bike'&&c.tipo!=='ebike'
 // Casilla de la rueda en esa dirección, desde arriba y como el reloj. La última apaga.
 export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILLAS
+// Nueve de cada diez veces suena una de las del dueño; la otra, o si no tiene gustos anotados, cualquiera.
+export function sortear(c,azar){
+ const gusto=GUSTOS[c.sport?'deportivo':c.taxi?'taxi':c.ride?'moto':c.bus?'bus':c.real]
+ return gusto&&azar()<.9?gusto[floor(azar()*gusto.length)]:floor(azar()*N)
+}
 const guardar=i=>{try{localStorage.setItem(CLAVE,i<0?'apagada':EMISORAS[i][0])}catch{}}
 
 // La radio entre emisoras, como quien mueve el dial: soplo de 300 a 5000 Hz cuyo volumen y brillo derivan al
@@ -71,12 +92,13 @@ export function*ruidoDeRadio(ac){
 // Volumen de la estática: bien por debajo de la emisora. Entra y sale en 0,15 s para que no chasquee.
 const VOLUMEN=.07,RAMPA=.15
 
-export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
+export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new WeakMap(),contexto=()=>null,cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
  const audio=doc.createElement('audio')
  // Bajo, para que se oigan el motor y el pito.
  audio.preload='none';audio.volume=.35
- // actual: la elegida, -1 apagada. sonando: la que tiene puesta el <audio>. vez: descarta respuestas viejas.
- let actual=leer(),sonando=-1,vez=0,plazo=0,fallos=0,sinGesto=false,hls=null,carro=null
+ // elegida: la última que escogió el jugador, la única que se guarda. actual: la de este carro, -1 apagada.
+ // sonando: la que tiene puesta el <audio>. vez: descarta respuestas viejas.
+ let elegida=leer(),actual=elegida,sonando=-1,vez=0,plazo=0,fallos=0,sinGesto=false,hls=null,carro=null
  let abierta=false,porTecla=false,apuntada=false,marcada=-1,sostenida=0,rx=0,ry=0,conLogos=false
  // buscando: todavía no suena. avisando: el aviso está a la vista.
  let buscando=false,avisando=false,reloj=0,ruido=null,tejido=null,fuente=null,volumen=null
@@ -88,8 +110,25 @@ export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHl
   if(i>=0||v==='apagada')return i
   // La primera vez: en el computador una al azar; en el celular apagada, por los datos.
   if(movil)return -1
-  const azar=floor(random()*N);guardar(azar);return azar
+  return floor(azar()*N)
  }
+
+ // ---- La emisora de cada carro ----
+ // Se anota en memoria, nunca en el navegador: una sola anotación por carro, que se va con él.
+ function anotar(){
+  if(!tieneRadio(carro)||carro.tm)return
+  let a=memoria.get(carro)
+  if(!a)memoria.set(carro,a={})
+  a.placa=carro.num;a.emisora=actual
+ }
+ // Al subirse: el conocido sigue como quedó; el del garaje o el TransMilenio, con la elegida; uno ajeno, con la de
+ // su dueño, salvo en el celular con la radio apagada. Con otra placa, el mismo objeto es otro carro.
+ function subirse(){
+  const a=memoria.get(carro)
+  actual=a&&a.placa===carro.num?a.emisora:carro.garaje||carro.tm||movil&&elegida<0?elegida:sortear(carro,azar)
+  fallos=0;anotar()
+ }
+
  // ---- Mientras no suena: aviso y estática ----
  function prender(){
   const ac=contexto()
@@ -182,7 +221,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHl
   const mala=sonando
   cortar()
   if(++fallos>=N){actual=-1;fallos=0;say(tr('Ninguna emisora responde. Radio apagada'))}
-  else{actual=(mala+1)%N;say(tr('{mala} no responde. Va {otra}',{mala:EMISORAS[mala][0],otra:EMISORAS[actual][0]}))}
+  else{actual=(mala+1)%N;anotar();say(tr('{mala} no responde. Va {otra}',{mala:EMISORAS[mala][0],otra:EMISORAS[actual][0]}))}
   sincronizar()
  }
  // Se llama en cada cuadro y al cambiar lo que decide si suena. No crea nada si todo sigue igual.
@@ -190,7 +229,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHl
   const c=p.seat
   if(c!==carro){
    carro=c;cerrar();boton.hidden=!tieneRadio(c)
-   if(tieneRadio(c))cargarLogos()
+   if(tieneRadio(c)){cargarLogos();subirse()}
   }
   const quiere=!sinGesto&&actual>=0&&tieneRadio(c)&&puede()?actual:-1
   // Al saltar de una caída a la siguiente no pasa por aquí: la estática sigue sin cortarse.
@@ -200,9 +239,9 @@ export function radioAlVolante(doc,{p,puede,say,movil,contexto=()=>null,cargarHl
   if(quiere>=0)abrir(quiere)
  }
  function elegir(i){
-  sinGesto=false;guardar(i)
+  sinGesto=false;elegida=i;guardar(i)
   if(i!==actual){actual=i;fallos=0;if(i<0)say(tr('Radio apagada'))}
-  sincronizar()
+  anotar();sincronizar()
  }
 
  // ---- Rueda ----
