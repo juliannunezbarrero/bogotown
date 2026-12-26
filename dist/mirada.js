@@ -80,7 +80,7 @@ export function mirada(view,{disponible,mover,cambiar,pausar,limpia}){
  function terminar(e){if(arrastre?.id===e.pointerId)arrastre=null}
  for(const tipo of ['lostpointercapture','pointercancel','pointerup'])view.addEventListener(tipo,terminar)
  return {
-  tomar,soltar,
+  tomar,soltar,rotar,
   get activa(){return modo==='capturado'||modo==='limitado'},
   get mirando(){return !!arrastre||performance.now()-reciente<850},
   get escapeReciente(){return performance.now()-escape<180}

@@ -1,7 +1,7 @@
 #accion73{inset:0;--activo:#ffdd69;pointer-events:none}
 #equipo{position:absolute;right:var(--mx);bottom:var(--bot);display:flex;align-items:center;gap:6px;background:#0e1b20d9;border:1px solid #ffffff47;border-radius:16px;padding:6px;box-shadow:0 3px 11px #0002}
 #equipo button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;color:#e8f0f1;border-radius:10px;height:44px;min-width:49px;background:#ffffff0c;padding:6px 10px}
-#equipo button:hover{background:#ffffff20}
+:where(body:not(.mando)) #equipo button:hover{background:#ffffff20}
 #equipo button[aria-pressed=true]{background:var(--activo);color:#142126}
 #equipo svg{width:25px;height:25px;stroke-width:1.6}
 #equipo b{font-size:12px;font-weight:600}
