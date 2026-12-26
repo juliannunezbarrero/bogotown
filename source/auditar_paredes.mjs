@@ -75,7 +75,7 @@ if(!franja&&!solo){
      if(p>mejor){mejor=p;X=x;Z=z;donde=w;fuera=[x-lado*v*.6,z+lado*u*.6]}
     }
    }
-   if(largo>=1.5&&llega(...fuera))a.push({id:q.id,via:+via.toFixed(1),x:+X.toFixed(1),z:+Z.toFixed(1),largo:+largo.toFixed(1),total:+total.toFixed(1),caja:[...o.lados.subarray(o.desde,o.desde+4)].map(v=>+v.toFixed(1)),lugar:donde,predio:q.d[1].find(p=>p[3].length===o.lados.length&&p[3][0][0]===o.lados[0].x&&p[3][0][1]===o.lados[0].z)?.[0]??0,bajo:!!o.bajo})
+   if(largo>=1.5&&llega(...fuera))a.push({id:q.id,via:+via.toFixed(1),x:+X.toFixed(1),z:+Z.toFixed(1),largo:+largo.toFixed(1),total:+total.toFixed(1),caja:[...o.lados.subarray(o.desde,o.desde+4)].map(v=>+v.toFixed(1)),lugar:donde,predio:q.d[1].find(p=>2*p[3].length===o.hasta-o.desde-4&&p[3][0][0]===o.lados[o.desde+4]&&p[3][0][1]===o.lados[o.desde+5])?.[0]??0,bajo:!!o.bajo})
   }
   // (b) Lo dibujado de la rodilla a la cabeza por donde el cuerpo pasa.
   const libres=new Map()

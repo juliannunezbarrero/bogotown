@@ -434,6 +434,7 @@ export function cerros(ciudad,sueloFijo=()=>false,alturaVuelo=null){
   muralA.value=casasV.value>.5?casasA.value:560;muralF.value=casasV.value>.5?casasF.value:120
   // Cinco segundos después de empezar, para no competir con las primeras cuadras.
   if(mural<5&&(mural+=paso)>=5)import('./mariposaLejana.js').then(m=>{const malla=m.mariposaLejana(T,lejana,{alcance:muralA,franja:muralF});malla.layers.set(CAPA_LEJANA);scene.add(malla)}).catch(console.warn)
+  // Antes de escoger qué se ve: quedanCasas lee lo que revisar() acaba de marcar.
   revisar()
   if(medias)medias.entero.visible=cota>(medias.entero.visible?24:32)
   for(const l of medias?[medias,...casas.values()]:casas.values())if(l){
