@@ -5,21 +5,23 @@ const {abs,atan2,sin,cos,hypot,round,floor,random,max,min,PI}=Math
 const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',RTVC='https://streaming.rtvc.gov.co/'
 // Las de streamtheworld publican en Triton (XML) la canción que suena.
 const TRITON=m=>'https://np.tritondigital.com/public/nowplaying?mountName='+m+'&numberToFetch=1&eventType=track'
-// [nombre, color, dirección, logo en emisoras/, dónde se pregunta la canción]. El color sale del logo; los logos
-// son marcas de sus dueños (CREDITS.md). Las que no traen la última no la publican: sólo va su nombre.
+// [nombre, color, dirección, logo en emisoras/, sonoridad, dónde se pregunta la canción]. El color sale del logo;
+// los logos son marcas de sus dueños (CREDITS.md). Las que no traen la última no la publican: sólo va su nombre.
+// La sonoridad es la integrada, en LUFS, medida el 2026-12-25 con «ffmpeg -t 70 -i <dirección> -af ebur128 -f null -»
+// y otra muestra de 50 s en otro momento. Hay que repetirla si una emisora suena más o menos que las demás.
 export const EMISORAS=[
- ['Radioacktiva 97.9','#24e4b4',SWT+'RADIO_ACTIVA.mp3','radioacktiva',TRITON('RADIO_ACTIVA')],
- ['La X 103.9','#ffffff','https://s5.radio.co/s980fc5249/listen','lax','https://public.radio.co/api/v2/s980fc5249/track/current'],
- ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega'],
- ['LOS40','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40',TRITON('LOS40_COLOMBIA')],
- ['Olímpica 105.9','#ff7a00',SWT+'OLP_BOGOTA.mp3','olimpica',TRITON('OLP_BOGOTA')],
- ['Tropicana 102.9','#ee1f2a',SWT+'TROPICANA.mp3','tropicana',TRITON('TROPICANA')],
- ['Candela 101.9','#ffa51f',SWT+'CANDELAESTEREO.mp3','candela',TRITON('CANDELAESTEREO')],
- ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra',TRITON('VIBRA')],
- ['W Radio','#e8414a',SWT+'WRADIO.mp3','wradio',TRITON('WRADIO')],
- ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal'],
- ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica'],
- ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional']
+ ['Radioacktiva 97.9','#24e4b4',SWT+'RADIO_ACTIVA.mp3','radioacktiva',-12.3,TRITON('RADIO_ACTIVA')],
+ ['La X 103.9','#ffffff','https://s5.radio.co/s980fc5249/listen','lax',-7.8,'https://public.radio.co/api/v2/s980fc5249/track/current'],
+ ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega',-11.5],
+ ['LOS40','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40',-13.3,TRITON('LOS40_COLOMBIA')],
+ ['Olímpica 105.9','#ff7a00',SWT+'OLP_BOGOTA.mp3','olimpica',-14.3,TRITON('OLP_BOGOTA')],
+ ['Tropicana 102.9','#ee1f2a',SWT+'TROPICANA.mp3','tropicana',-13.2,TRITON('TROPICANA')],
+ ['Candela 101.9','#ffa51f',SWT+'CANDELAESTEREO.mp3','candela',-16.6,TRITON('CANDELAESTEREO')],
+ ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra',-9.0,TRITON('VIBRA')],
+ ['W Radio','#e8414a',SWT+'WRADIO.mp3','wradio',-13.2,TRITON('WRADIO')],
+ ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal',-11.9],
+ ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4],
+ ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7]
 ]
 // Qué oye el dueño de cada carro, por índice en EMISORAS. Las claves son los modelos de control.js y cuatro
 // clases que mandan sobre el modelo: deportivo, taxi, moto y bus.
@@ -38,6 +40,11 @@ for(const [claves,...emisoras] of [
  ['bus',4,6,5]
 ])for(const clave of claves.split(' '))GUSTOS[clave]=emisoras
 const N=EMISORAS.length,CASILLAS=N+1,PLAZO=1e4,SOSTENIDA=250,CLAVE='bogotown.radio'
+// Todas al mismo volumen: cada una se corrige desde su sonoridad hasta OBJETIVO, con BASE para la que ya esté ahí,
+// bajo para que se oigan el motor y el pito. No pasa por el AudioContext (algunas no mandan CORS y quedarían mudas);
+// en el iPhone el navegador ignora audio.volume y suenan como vienen.
+const BASE=.35,OBJETIVO=-13
+export const volumenDe=i=>min(1,BASE*10**((OBJETIVO-EMISORAS[i][4])/20))
 export const tieneRadio=c=>!!c&&!c.avion&&c.tipo!=='bike'&&c.tipo!=='ebike'
 // Casilla de la rueda en esa dirección, desde arriba y como el reloj. La última apaga.
 export const casilla=(x,y)=>(round(atan2(x,-y)/(2*PI)*CASILLAS)+CASILLAS)%CASILLAS
@@ -147,8 +154,7 @@ const PAUSA=1300,TOPE=12e3
 
 export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new WeakMap(),contexto=()=>null,pedir=(url,op)=>fetch(url,op),cargarHls=()=>import('./hls.light.min.mjs').then(m=>m.default)}){
  const audio=doc.createElement('audio')
- // Bajo, para que se oigan el motor y el pito.
- audio.preload='none';audio.volume=.35
+ audio.preload='none'
  // elegida: la última que escogió el jugador, la única que se guarda. actual: la de este carro, -1 apagada.
  // sonando: la que tiene puesta el <audio>. vez: descarta respuestas viejas.
  let elegida=leer(),actual=elegida,sonando=-1,vez=0,plazo=0,fallos=0,sinGesto=false,hls=null,carro=null
@@ -274,7 +280,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   // La hora la da el servidor del juego, una sola vez: el reloj del equipo puede estar mal y las emisoras no dejan
   // leer su «Date» desde el navegador. Si no se consigue, se usa la del equipo.
   hora??=pedir(import.meta.url,{method:'HEAD',cache:'no-store'}).then(r=>Date.parse(r.headers.get('date'))-Date.now()||0).catch(()=>0)
-  const dato=pedir(EMISORAS[i][4],{signal:corte.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+  const dato=pedir(EMISORAS[i][5],{signal:corte.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
    .then(r=>{if(!r.ok)throw Error(r.status);return r.text()})
   // Un fallo no toca el audio ni se avisa.
   Promise.all([dato,hora]).then(([texto,desfase])=>{
@@ -300,7 +306,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
  }
  function abrir(i){
   const v=vez,url=EMISORAS[i][2]
-  sonando=i
+  sonando=i;audio.volume=volumenDe(i)
   // Al cambiar de emisora se vuelve a intentar.
   if(i!==conErrores){conErrores=i;errores=0}
   const esperar=()=>{
@@ -315,7 +321,7 @@ export function radioAlVolante(doc,{p,puede,say,movil,azar=random,memoria=new We
   audio.onplaying=()=>{
    if(v!==vez)return
    clearTimeout(plazo);plazo=0;fallos=0;sono(i)
-   if(EMISORAS[i][4]&&!sondeo&&errores<3)consultar(i,v)
+   if(EMISORAS[i][5]&&!sondeo&&errores<3)consultar(i,v)
   }
   audio.onwaiting=esperar
   // «stalled» también llega con audio de sobra guardado: sólo cuenta si ya no hay qué oír.

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {mock} from 'node:test'
-import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio,leerCancion,tinta} from '../dist/radio.js'
+import {radioAlVolante,EMISORAS,casilla,tieneRadio,GUSTOS,sortear,ruidoDeRadio,leerCancion,tinta,volumenDe} from '../dist/radio.js'
 const N=EMISORAS.length,OFF=N
 mock.timers.enable({apis:['setTimeout']})
 const pasar=ms=>mock.timers.tick(ms),respuestas=()=>new Promise(r=>setImmediate(r))
@@ -61,7 +61,7 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
  const ac=sinAudio?undefined:contextoFalso()
  const audio={src:'',cargas:0,pausas:0,tocadas:[],canPlayType:()=>hlsNativo?'maybe':'',
   removeAttribute(){this.src=''},load(){this.cargas++},pause(){this.pausas++},
-  play(){this.tocadas.push(this.src);return play?play():Promise.resolve()}}
+  alTocar:[],play(){this.tocadas.push(this.src);this.alTocar.push(this.volume);return play?play():Promise.resolve()}}
  const doc=new EventTarget(),p={seat:null},dichos=[],hls={pedidas:0,vivas:[]}
  doc.createElement=tag=>tag==='audio'?audio:new Nodo(tag)
  doc.body=new Nodo('body')
@@ -108,6 +108,20 @@ for(const [nombre,,url,logo] of EMISORAS){
  assert.match(url,/^https:\/\//,nombre)
  assert.ok(existsSync(new URL('../dist/emisoras/'+logo+'.webp',import.meta.url)),'falta el logo de '+nombre)
 }
+// Todas a la misma sonoridad: la medida de cada una más su corrección da lo mismo, sin topar en 1.
+for(const [i,[nombre,,,,lufs]] of EMISORAS.entries()){
+ assert.ok(lufs<-5&&lufs>-30,'falta la medida de '+nombre)
+ const v=volumenDe(i)
+ assert.ok(v>0&&v<1,'topa: '+nombre)
+ assert.ok(Math.abs(lufs+20*Math.log10(v/.35)+13)<1e-9,'suena distinto: '+nombre)
+}
+{
+ // El volumen ya está puesto cuando la nueva empieza, también en las de HLS.
+ elegida('La X 103.9')
+ const m=pagina();m.subir()
+ for(let i=1;i<N;i++){assert.equal(m.audio.volume,volumenDe(i),EMISORAS[i][0]);m.radio.siguiente();await respuestas()}
+ assert.deepEqual(m.audio.alTocar,m.audio.tocadas.map((_,j)=>volumenDe((j+1)%N)))
+}
 // Desde arriba y como el reloj: el centro de cada casilla cae en la suya.
 for(let i=0;i<=N;i++){const a=i*2*Math.PI/(N+1);assert.equal(casilla(Math.sin(a),-Math.cos(a)),i,'casilla '+i)}
 assert.equal(casilla(-.3,-1),OFF);assert.equal(casilla(.1,-1),0)
@@ -135,7 +149,7 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  const m=pagina()
  m.radio.sincronizar();assert.equal(m.audio.tocadas.length,0,'a pie no suena')
  assert.ok(m.radio.boton.hidden,'a pie no hay botón')
- m.subir();assert.equal(m.suena,3);assert.equal(m.audio.volume,.35);assert.equal(m.radio.boton.hidden,false)
+ m.subir();assert.equal(m.suena,3);assert.equal(m.audio.volume,volumenDe(3));assert.equal(m.radio.boton.hidden,false)
  m.radio.sincronizar();assert.equal(m.audio.tocadas.length,1,'cada cuadro no vuelve a cargar')
  const cargas=m.audio.cargas
  m.bajar();assert.equal(m.audio.src,'','sin dirección: deja de descargar');assert.equal(m.audio.cargas,cargas+1);assert.ok(m.radio.boton.hidden)
@@ -575,6 +589,6 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(tinta('#ffffff'),'#ffffff','las claras quedan como son')
  assert.match(tinta('#ee1f2a'),/^color-mix/)
 }
-assert.deepEqual(EMISORAS.filter(e=>!e[4]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
+assert.deepEqual(EMISORAS.filter(e=>!e[5]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
 
 console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos, emisora de cada carro, canción y giro')
