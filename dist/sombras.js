@@ -23,8 +23,9 @@ const ciudad=`
 `
 // Con la sombra lejana, lo que queda fuera del mapa cercano (o no lo recibe,
 // como las cuadras de detalle bajo) lee el segundo mapa en vez de un valor fijo.
+// Al subir en la avioneta el mapa cercano baja de intensidad y el lejano ocupa su lugar.
 const conLejana=codigo=>codigo.replace('float limite=smoothstep(37.,52.,max(plano.x,plano.y));',
-  'float limite=receiveShadow?smoothstep(37.,52.,max(plano.x,plano.y)):ajusteLejano.x;')
+  'float limite=receiveShadow?max(smoothstep(37.,52.,max(plano.x,plano.y)),(1.-directionalLightShadow.shadowIntensity)*ajusteLejano.x):ajusteLejano.x;')
  .replace('if(receiveShadow&&directLight.visible','if(directLight.visible')
  .replace('if(limite<1.)solCalle','if(limite<1.&&receiveShadow)solCalle')
  .replace('solCalle=mix(solCalle,.84,limite);','if(limite>0.)solCalle=mix(solCalle,sombraDeLejos('+mundoLejano+'),limite);')

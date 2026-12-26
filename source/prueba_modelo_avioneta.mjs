@@ -152,7 +152,7 @@ g.position.set(20,17,-2);g.updateMatrixWorld();assert.equal(silueta.matrixWorld.
 console.log({cerca:{llamadas:a.llamadas,triangulos:a.triangulos},lejos:{llamadas:b.llamadas,triangulos:b.triangulos},MiB:+(bytes/1024**2).toFixed(1),armadoMs:tiempos.map(t=>+t.toFixed(1)),turnosMs:turnos.map(t=>+t.toFixed(1)),carasMal:mal+'/'+total,tapados})
 
 {
-// El mapa cercano y el lejano se suspenden juntos. Un cambio de hora en
+// El mapa cercano se suspende y el lejano sigue. Un cambio de hora en
 // vuelo debe orientar la luz sin volver a dibujar el mapa de la ciudad.
 
 const fuente=readFileSync(new URL('../dist/render.js',import.meta.url),'utf8')
@@ -170,8 +170,9 @@ assert.ok(sun.shadow.intensity>0&&sun.shadow.intensity<1)
 assert.equal(cambiar(75),true)
 assert.equal(sun.shadow.autoUpdate,false)
 assert.equal(sun.shadow.needsUpdate,false)
-assert.equal(lejos.lejana.ajuste.value[0],0)
-assert.equal(lejos.lejana.caja.value[3],0)
+assert.equal(lejos.lejana.ajuste.value[0],1)
+assert.equal(lejos.lejana.caja.value[3],1)
+assert.match(fuente,/^ if\(solMovil\.lejos\)\{.*lejos\.actualizar\(\)\}$/m,'la sombra lejana no se rehace en vuelo')
 reloj.rumbo.set(0,1,0)
 renderer.shadowMap.needsUpdate=true
 assert.equal(cambiar(60),true)
@@ -180,8 +181,10 @@ assert.equal(sun.position.y,137)
 assert.equal(renderer.shadowMap.needsUpdate,false)
 assert.equal(cambiar(54),false)
 assert.equal(cambiar(0),false)
-assert.equal(recargas,1)
+assert.equal(recargas,0)
 assert.equal(sun.shadow.autoUpdate,true)
 assert.equal(sun.shadow.needsUpdate,true)
 assert.equal(sun.shadow.intensity,1)
+// Al apagarse el cercano, el lejano ocupa su lugar en los dos sombreadores. Si no, queda un hueco al sol alrededor de la cámara.
+for(const f of ['sombras','sombraLejana'])assert.ok(readFileSync(new URL(`../dist/${f}.js`,import.meta.url),'utf8').includes('(1.-directionalLightShadow.shadowIntensity)*ajusteLejano.x'),f)
 }
