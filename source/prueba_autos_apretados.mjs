@@ -1,6 +1,6 @@
 // node source/prueba_autos_apretados.mjs
 // Las mallas cercanas viajan apretadas (source/autos/apretar.mjs). Al abrirlas, cada triángulo lee exactamente los mismos 16 bytes
-// por esquina, en el mismo orden.
+// por esquina, en el mismo orden. Las originales siguen en dist/autos con el formato de siempre, para las partidas ya abiertas.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -26,12 +26,13 @@ const leido=(b,tablas)=>Buffer.concat(Object.values(tablas).flatMap(([d,nv,ni])=
  assert.ok((await abrir(crudo,tablas)).equals(crudo),'una malla sin firma pasa igual')
  await assert.rejects(abrir(n.subarray(0,n.length-1),tablas),/incompleta/)
 }
-// Las publicadas: apretadas, completas y con cada índice en su sitio.
+// Las publicadas: completas y con lo mismo que su original, que se queda donde la buscan los lectores viejos y sin la firma nueva.
 const raiz=new URL('../dist/autos/',import.meta.url),indice=JSON.parse(readFileSync(new URL('indice.json',raiz)))
 let abiertas=0
 for(const [k,m] of Object.entries(indice)){
- const b=gunzipSync(readFileSync(new URL(k+'.bin',raiz)));assert.ok(estaApretada(b),k+' sin apretar: node source/comprimir.mjs dist/autos')
- const a=await abrir(b,m.cerca)
+ const b=gunzipSync(readFileSync(new URL('cerca/'+k+'.bin',raiz))),original=gunzipSync(readFileSync(new URL(k+'.bin',raiz)));assert.ok(estaApretada(b),k)
+ assert.ok(!estaApretada(original),k+': un lector viejo no abre esto');assert.equal(original.length,Math.max(...Object.values(m.cerca).map(([d,nv,ni])=>Math.ceil((d+nv*16+ni*2)/4)*4)),k)
+ const a=await abrir(b,m.cerca);assert.ok(leido(a,m.cerca).equals(leido(original,m.cerca)),k+' al día: node source/comprimir.mjs dist/autos')
  for(const [d,nv,ni] of Object.values(m.cerca))for(let i=0;i<ni;i++)assert.ok(a.readUInt16LE(d+16*nv+2*i)<nv)
  assert.ok(apretar(a,m.cerca).equals(b),k);abiertas++
 }

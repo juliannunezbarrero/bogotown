@@ -1,7 +1,6 @@
 // node source/prueba_continuidad_peatones.mjs [dist de referencia]
 // Marcha y mallas del juego sobre sus aceras. Sin GPU, tráfico ni mobiliario.
 // Se aísla la admisión reutilizando una misma plantilla con esqueletos distintos.
-import {abrir} from './personas/apretar.mjs'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
@@ -20,7 +19,7 @@ const dist=new URL('../dist/',import.meta.url),ref=process.argv[2]
 const fuente=(await readFile(new URL('vida.js',ref?pathToFileURL(resolve(ref)+'/'):dist),'utf8'))
  .replace(/^import .*$/gm,'').replace(/^export /gm,'')
 const archivo=await readFile(new URL('calle/hombre07.bin',dist))
-const bytes=abrir(archivo)
+const bytes=archivo[0]===31?gunzipSync(archivo):archivo
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
 const ciclas=carriles(),sectores=[]
 for(let i=-1;i<=4;i++)for(let j=-3;j<=1;j++){

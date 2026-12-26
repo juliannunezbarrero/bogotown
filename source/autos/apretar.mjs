@@ -1,11 +1,8 @@
 // Aprieta la malla cercana de un auto antes del gzip, sin perder nada. Lo abre abrirMalla, en dist/autosReales.js.
 // Los vértices se renumeran por orden de aparición en los triángulos (la malla es la misma) y cada dato se guarda como la diferencia
 // con el de otro vértice del mismo triángulo; la normal, con la de la cara. Los triángulos conservan su orden.
-//   node source/autos/apretar.mjs --abrir <clave>    escribe por la salida la malla abierta de dist/autos (mirar.py)
-import {readFileSync,writeSync} from 'node:fs'
-import {pathToFileURL} from 'node:url'
-import {gunzipSync} from 'node:zlib'
-import {abrirMalla,firmaApretada,normalCara,vecino} from '../../dist/autosReales.js'
+// La original se queda en dist/autos/<clave>.bin; la apretada va a dist/autos/cerca/<clave>.bin (source/comprimir.mjs).
+import {firmaApretada,normalCara,vecino} from '../../dist/autosReales.js'
 export const estaApretada=b=>b.length>=8&&b.readUInt32LE(0)===firmaApretada
 // La misma malla con los vértices en orden de aparición: lo que debe salir al abrir.
 export function ordenar(b,tablas){
@@ -51,9 +48,4 @@ export function apretar(crudo,tablas){
  }
  const cabeza=Buffer.alloc(8);cabeza.writeUInt32LE(firmaApretada,0);cabeza.writeUInt32LE(b.length,4)
  return Buffer.concat([cabeza,indices,repite,...puntos.flatMap(l=>[Buffer.from(l.map(v=>v&255)),Buffer.from(l.map(v=>v>>8))]),normales,resto])
-}
-if(process.argv[2]==='--abrir'&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const raiz=new URL('../../dist/autos/',import.meta.url),b=gunzipSync(readFileSync(new URL(process.argv[3]+'.bin',raiz))),tabla=JSON.parse(readFileSync(new URL('indice.json',raiz)))[process.argv[3]].cerca
- const s=Buffer.from(await abrirMalla(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),tabla))
- for(let i=0;i<s.length;)i+=writeSync(1,s,i)
 }

@@ -8,7 +8,7 @@ const modelos=Object.keys(JSON.parse(await readFile(new URL('autos/indice.json',
 const original=globalThis.fetch
 // La red no comprime los .bin: si uno queda crudo, el jugador baja el doble. Se arregla con source/comprimir.mjs.
 const esGzip=d=>d[0]===31&&d[1]===139&&d[2]===8
-for(const n of (await readdir(new URL('autos/',base))).filter(n=>n.endsWith('.bin')))assert.ok(esGzip(await readFile(new URL('autos/'+n,base))),n+' sin comprimir: node source/comprimir.mjs dist/autos')
+for(const c of ['','cerca/'])for(const n of (await readdir(new URL('autos/'+c,base))).filter(n=>n.endsWith('.bin')).map(n=>c+n))assert.ok(esGzip(await readFile(new URL('autos/'+n,base))),n+' sin comprimir: node source/comprimir.mjs dist/autos')
 try{
  const a=await import('../dist/autosReales.js?original')
  const b=await import('../dist/autosReales.js?comprimido')
@@ -17,7 +17,7 @@ try{
  const compacto=async ruta=>{
   const nombre=new URL(ruta,base)
   if(!nombre.pathname.endsWith('.bin'))return leer(ruta)
-  const datos=process.argv[2]?await readFile(join(process.argv[2],nombre.pathname.split('/').pop())):gzipSync(crudo(await readFile(nombre)))
+  const datos=process.argv[2]?await readFile(join(process.argv[2],nombre.pathname.split('/autos/').pop())):gzipSync(crudo(await readFile(nombre)))
   return new Response(datos)
  }
  globalThis.fetch=leer

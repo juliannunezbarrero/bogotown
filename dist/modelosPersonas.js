@@ -40,7 +40,7 @@ export function personaDe(tipo,semilla=0){
 // adicional (~300 KB), compartida con misiones y avatares.
 let siguiente
 async function descargar(archivo,priority){
- const r=await fetch(new URL('./calle/'+archivo+'.bin',import.meta.url),{priority})
+ const r=await fetch(new URL('./calle/gente/'+archivo+'.bin',import.meta.url),{priority})
  if(!r.ok)throw Error(archivo+' '+r.status)
  return r.arrayBuffer()
 }
@@ -52,7 +52,8 @@ export function anticiparPersona(tipo){
   if(siguiente===reserva)reserva.reloj=setTimeout(()=>{if(siguiente===reserva)siguiente=null},5000)
  })
 }
-// Las personas viajan apretadas (source/personas/apretar.mjs): índices, posiciones, normales y láminas como diferencias entre enteros,
+// Las personas viajan apretadas, en calle/gente (source/personas/apretar.mjs). Las de siempre siguen en calle/ para las partidas
+// abiertas desde antes de publicar, que no saben abrir éstas. Cómo van: índices, posiciones, normales y láminas como diferencias entre enteros,
 // por columnas. Aquí se rehace el mismo GLB, byte por byte. Uno sin la firma se usa tal cual.
 export const firmaPersona=0x31524550 // «PER1»
 // Orden en que aparecen los vértices en los triángulos y, para cada uno, de cuál conocido sale: otra esquina de su triángulo o el anterior.
