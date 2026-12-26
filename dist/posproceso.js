@@ -17,6 +17,7 @@ import * as T from './three.module.min.js'
 import {uniformsLejana,solLejanoGLSL} from './sombraLejana.js'
 import {propioGLSL} from './propio.js'
 import {uniformesAire} from './atmosfera.js'
+import {cota} from './soloProfundidad.js'
 
 const vertice='void main(){gl_Position=vec4(position.xy,0.,1.);}'
 // Límite de la zona útil en texeles: la reserva puede ser mayor que la vista.
@@ -55,7 +56,7 @@ export const composicionGLSL=`
  }
  vec3 luces(vec2 uv){return textureLod(lucesTex,min(uv*utilLuces.xy,utilLuces.zw),0.).rgb;}`
 
-// Mapa de sombras cercano de Three (profundidad empaquetada en RGBA) y, fuera
+// Mapa de sombras cercano de Three (la forma de leer su cota la pone `pase`) y, fuera
 // de él, el lejano de sombraLejana.js.
 const solGLSL=`
  #include <packing>
@@ -374,7 +375,8 @@ export function posproceso(renderer,u,{camera,sun,hemi,dibujar,propio}){
   mapaSol:{value:null},vistaASol:{value:new T.Matrix4()},vistaAMundo:{value:camera.matrixWorld},haySol:{value:0},
   solVista:u.solVista,frustum:u.frustum,mapaLejano:uniformsLejana.mapaLejano,matrizLejana:uniformsLejana.matrizLejana,ajusteLejano:uniformsLejana.ajusteLejano
  }
- const pase=(fragmentShader,uniforms,mas={})=>new T.ShaderMaterial({vertexShader:vertice,fragmentShader,uniforms,depthTest:false,depthWrite:false,...mas})
+ const delSol='textureLod(mapaSol,q.xy,0.)'
+ const pase=(codigo,uniforms,mas={})=>new T.ShaderMaterial({vertexShader:vertice,fragmentShader:codigo.replace(`unpackRGBAToDepth(${delSol})`,cota(delSol)),uniforms,depthTest:false,depthWrite:false,...mas})
  const v4=()=>({value:new T.Vector4()})
  const ocluir=pase('#include <common>\n'+oclusionGLSL,{...comun,frameTex:u.frameTex,depthTex:u.depthTex,stepUV:u.stepUV,distances:u.distances,muestra:u.muestra,
   arriba:{value:new T.Vector3()},luzCielo:{value:new T.Color()},luzSuelo:{value:new T.Color()},luzSol:{value:new T.Color()},

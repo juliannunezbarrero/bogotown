@@ -1,9 +1,10 @@
-// Sombra de una fuente solar de tamaño finito, reutilizando el RGBA del sol.
-export const penumbraGLSL=`
+// Sombra de una fuente solar de tamaño finito, reutilizando el mapa del sol.
+import {cota} from './soloProfundidad.js'
+export const penumbraGLSL=()=>`
 uniform vec2 volumenSol;
 
 float separacionSol(sampler2D mapa,vec2 texel,vec2 pixel,vec3 receptor,vec2 pendiente){
- float z=unpackRGBAToDepth(texture2D(mapa,(pixel+.5)*texel));
+ float z=${cota('texture2D(mapa,(pixel+.5)*texel)')};
  return receptor.z+dot(pixel-receptor.xy,pendiente)-z;
 }
 

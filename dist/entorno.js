@@ -10,6 +10,7 @@ import {esMovil} from './moviles.js'
 import {luzReflejo} from './luzDelDia.js'
 import {lejana,uniformsLejana,solLejanoGLSL} from './sombraLejana.js'
 import {soltarAlSubir} from './soltar.js'
+import {cota} from './soloProfundidad.js'
 import {brillo} from './brillo.js'
 
 // Color medio, lineal, de las texturas que la copia no lee. El color de vértice
@@ -90,7 +91,7 @@ export function entorno(T,scene,copia,camera,mats,planos,ligero,multiple=false,r
    vec2 uv=abs(q.xy-.5);
    float borde=max(uv.x,uv.y);
    if(haySol<.5||borde>=.49||q.z<=.0||q.z>=1.)return lejos;
-   float fondo=unpackRGBAToDepth(texture2D(profundidad,q.xy));
+   float fondo=${cota('texture2D(profundidad,q.xy)')};
    float sombra=smoothstep(.00012,.00044,q.z-fondo);
    return mix(1.-sombra*.96,lejos,smoothstep(.355,.49,borde));
   }

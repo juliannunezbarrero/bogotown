@@ -13,7 +13,7 @@ raiz = Path(__file__).resolve().parent.parent
 partes = subprocess.check_output(['node', '--input-type=module', '-e', """
 import * as T from './dist/three.module.min.js';
 import {penumbraGLSL} from './dist/penumbra.js';
-console.log(JSON.stringify([T.ShaderChunk.packing,T.ShaderChunk.shadowmap_pars_fragment,penumbraGLSL]));
+console.log(JSON.stringify([T.ShaderChunk.packing,T.ShaderChunk.shadowmap_pars_fragment,penumbraGLSL()]));
 """], cwd=raiz)
 packing, pcfsoft, penumbra = json.loads(partes)
 ctx = gl.create_standalone_context(backend='egl')
