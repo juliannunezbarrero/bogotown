@@ -31,7 +31,7 @@ The data was reprojected, cropped and simplified. Data derived from OpenStreetMa
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 - **HLS playback:** [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (light build, unmodified, from npm), [Apache 2.0](dist/hls.txt).
-- **Radio stations:** the in-car radio links to each station's own live stream and plays it from their servers; nothing is recorded or redistributed. Names and trademarks belong to their owners. No permission has been requested.
+- **Radio stations:** the in-car radio links to each station's own live stream and plays it from their servers; nothing is recorded or redistributed. Names and trademarks belong to their owners. No permission has been requested. The Colombia Estéreo stream (`radiolatina.info`) is the one used by the player on the Colombian Army's own site, `ejercito.mil.co`.
 - **Now playing:** while a station plays, the song title and artist are queried live from Triton Digital (`np.tritondigital.com`) and Radio.co (`public.radio.co`). They are not stored.
 
 Third party models were reduced, split into parts and recolored for the game.
@@ -52,7 +52,15 @@ All were cropped, scaled and placed on the same dark round background, keeping t
 | Tropicana | `tropicana.webp` | <https://www.tropicanafm.com/wp-content/uploads/2026/02/cropped-favicon-tropicana-270x270.png> | Red square background removed (the red is now the ring). |
 | Candela | `candela.webp` | <https://uploads.candelaestereo.com/1/2019/02/logo-candela-512.png> | Blue background removed; white unified to pure white. |
 | Vibra | `vibra.webp` | <https://uploads.vibra.co/1/2023/11/logo-vibra-header.png> | White unified to pure white. |
-| W Radio | `wradio.webp` | <https://www.wradio.com.co/pf/resources/wradio-colombia/img/logow.svg> | Black ("RADIO" and the orbit) changed to white; both reds lightened; the 20th anniversary mark next to the logo cut off. |
 | Radio UNAL | `unal.webp` | <http://radio.unal.edu.co/fileadmin/_processed_/0/3/csm_2021.06.03_RADIO_UNAL_Identificador_Amarillo_f582116fe7.png> | None. |
 | Radiónica | `radionica.webp` | <https://www.radionica.rocks/themes/custom/radionica_barrio/logo.svg> | None. |
 | Radio Nacional | `nacional.webp` | <https://radionacional-v3.s3.amazonaws.com/s3fs-public/Favicon-Radio-Nacional.svg> | None. |
+| Caracol Estéreo | `caracolestereo.webp` | Not a logo: no current official one was found, so the name is set in [Noto Sans](https://fonts.google.com/noto) (SIL OFL 1.1). | — |
+| La FM | `lafm.webp` | <https://files.lafm.com.co/media/logos/2025/10/23/210528/logo-fm-white.svg> | None. |
+| Caracol Radio | `caracolradio.webp` | <https://caracol.com.co/pf/resources/dist/caracol-colombia/img/ser-cl1.svg> | Black changed to white; red lightened. |
+| Blu Radio | `bluradio.webp` | <https://caracol-brightspot.s3.us-west-2.amazonaws.com/b9/a4/71d37f034c09a3ac4f2ddbf830c4/logo-bluradio-dk-blanco-38.png> | None (white; enlarged from 76 px). |
+| Radio Uno | `radiouno.webp` | <https://loyalty-imagenes.canalrcn.com/loyalty/images/strapi/Radio_Uno_Logo_ae6c01544d.png> | The slogan below the logo removed. |
+| La Kalle | `lakalle.webp` | <https://lakalle.bluradio.com/apple-touch-icon.png> | None (the station's icon, without its full name). |
+| El Sol | `elsol.webp` | <https://loyalty-imagenes.canalrcn.com/loyalty/images/strapi/elsol_Logoradio_f3b717a4bf.png> | None. |
+| Colombia Estéreo | `colombiaestereo.webp` | <https://cdn.colombia.com/canales/colombia-stereo-emisora-del-ejercito-nacional-1246.jpg> (a directory listing, not an official file; the same wordmark hangs in the station's studio in a photo on `ejercito.mil.co`) | Only the two words kept; "Colombia" changed to white, strokes thickened, "estéreo" enlarged. |
+| LAUD | `laud.webp` | <https://laud.udistrital.edu.co/sites/default/files/LOGO%20BLANCO%20%281%29.png> | The frequency and the university name removed. |

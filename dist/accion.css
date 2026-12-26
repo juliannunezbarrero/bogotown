@@ -38,12 +38,13 @@ body.driving #accion73{display:none}
 /* Radio al volante: la rueda (radio.js) y su botón en el celular. Las casillas van en círculo desde arriba. */
 #botonRadio{right:calc(var(--mx) + 120px);bottom:calc(var(--bot) + 106px);width:56px;border-radius:22px;font-size:13px;font-weight:600}
 /* En pantallas grandes la rueda crece con ellas. */
-#rueda{position:fixed;inset:0;z-index:1;--r:min(39vmin,max(270px,28vmin));background:radial-gradient(circle,#071114d9 var(--r),#07111466 calc(var(--r)*1.7));touch-action:none}
+#rueda{position:fixed;inset:0;z-index:1;--r:min(43vmin,max(270px,30vmin));background:radial-gradient(circle,#071114d9 var(--r),#07111466 calc(var(--r)*1.7));touch-action:none}
 /* Con la rueda abierta estorban «Bajar», la barra de controles y el aviso de la emisora: se ocultan. */
 body:has(>#rueda:not([hidden])) :is(#dock,#avisoRadio){visibility:hidden}
-#rueda button{position:absolute;left:calc(50% + var(--x)*var(--r));top:calc(50% + var(--y)*var(--r));translate:-50% -50%;width:calc(var(--r)*.41);height:calc(var(--r)*.41);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;border-radius:50%;border:3px solid var(--color);background:#16161c;font-size:clamp(9px,calc(var(--r)*.06),14px);font-weight:700;line-height:1.15;transition:scale .1s}
+#rueda button{position:absolute;left:calc(50% + var(--x)*var(--r));top:calc(50% + var(--y)*var(--r));translate:-50% -50%;width:max(44px,calc(var(--r)*.26));height:max(44px,calc(var(--r)*.26));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;border-radius:50%;border:3px solid var(--color);background:#16161c;font-size:clamp(8px,calc(var(--r)*.038),14px);font-weight:700;line-height:1.15;transition:scale .1s}
 /* Con este tamaño la elegida, agrandada y con su aro, no toca a las vecinas. */
-#rueda button[aria-pressed=true]{box-shadow:0 0 0 5px var(--color);scale:1.12;z-index:1}
+#rueda button[aria-pressed=true]{box-shadow:0 0 0 4px var(--color);scale:1.1;z-index:1}
+@media(max-height:480px){#rueda button[aria-pressed=true]{box-shadow:0 0 0 2px var(--color);scale:1.06}}
 #rueda svg{width:48%;height:48%;color:#d5dcdd}
 #rueda img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 #rueda .conLogo span,#rueda .conLogo small{display:none}

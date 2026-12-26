@@ -34,7 +34,7 @@ function redFalsa(){
 globalThis.DOMParser=class{parseFromString(t){
  const n=t.match(/<nowplaying-info [^>]*timestamp="(\d+)"[^>]*>(.*?)<\/nowplaying-info>/s)
  const de=[...(n?.[2]??'').matchAll(/<property name="(\w+)"><!\[CDATA\[(.*?)\]\]><\/property>/gs)].map(([,k,v])=>({getAttribute:()=>k,textContent:v}))
- return {querySelector:()=>n&&{getAttribute:()=>n[1],querySelectorAll:()=>de}}
+ return {querySelector:()=>n&&{getAttribute:k=>n[0].match(new RegExp(' '+k+'="([^"]*)"'))?.[1]??null,querySelectorAll:()=>de}}
 }}
 
 // --- Página de mentira ----------------------------------------------------------------------
@@ -101,9 +101,11 @@ function pagina({movil=false,puede=()=>true,hlsNativo=false,sinHls=false,play,si
 const elegida=nombre=>{guardado={'bogotown.radio':nombre}}
 
 // --- Las emisoras y la rueda ----------------------------------------------------------------
-assert.deepEqual(EMISORAS.map(e=>e[0]),['Radioacktiva 97.9','La X 103.9','La Mega 90.9','LOS40','Olímpica 105.9','Tropicana 102.9',
- 'Candela 101.9','Vibra 104.9','W Radio','Radio UNAL 98.5','Radiónica','Radio Nacional'])
-assert.equal(new Set(EMISORAS.map(e=>e[1])).size,N,'un color por emisora')
+assert.deepEqual(EMISORAS.map(e=>e[0]),['Radioacktiva 97.9','La X 103.9','Caracol Estéreo 99.9','LOS40','Vibra 104.9',
+ 'La Mega 90.9','La FM 94.9','Caracol Radio 100.9','Blu Radio 89.9','Radio Uno 88.9','La Kalle 96.9','Candela 101.9',
+ 'Olímpica 105.9','Tropicana 102.9','El Sol 105.4','Colombia Estéreo 93.4','Radio Nacional','Radio UNAL 98.5','LAUD 90.4','Radiónica'])
+// Un color por emisora, salvo que se repitan lejos: nunca dos vecinas iguales en la rueda.
+for(const [i,[nombre,color]] of EMISORAS.entries())assert.notEqual(color,EMISORAS[(i+1)%N][1],'vecinas iguales: '+nombre)
 for(const [nombre,,url,logo] of EMISORAS){
  assert.match(url,/^https:\/\//,nombre)
  assert.ok(existsSync(new URL('../dist/emisoras/'+logo+'.webp',import.meta.url)),'falta el logo de '+nombre)
@@ -143,6 +145,13 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>guardado[k]??null,setItem:(k,v)=>{guardado[k]=String(v)}}})
 }
 
+{
+ // Guardada una que ya no está: como si no hubiera elegido.
+ elegida('W Radio')
+ const m=pagina({azar:()=>.01});m.subir();assert.equal(m.suena,0)
+ const c=pagina({movil:true,azar:()=>.01});c.subir();assert.equal(c.audio.tocadas.length,0)
+}
+
 // --- Suena arriba, se corta al bajarse, en pausa y sin sonido -------------------------------
 {
  elegida('LOS40')
@@ -166,11 +175,11 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  m.radio.tecla();pasar(300);assert.ok(!m.radio.abierta,'a pie Q no es de la radio')
  m.subir()
  m.radio.tecla();pasar(100);m.radio.soltarTecla()
- assert.equal(m.suena,4,'toque: la siguiente');assert.equal(m.aviso,'Olímpica 105.9 · Sintonizando…');assert.equal(guardado['bogotown.radio'],'Olímpica 105.9')
+ assert.equal(m.suena,4,'toque: la siguiente');assert.equal(m.aviso,'Vibra 104.9 · Sintonizando…');assert.equal(guardado['bogotown.radio'],'Vibra 104.9')
  pasar(500);assert.ok(!m.radio.abierta)
  m.radio.tecla();pasar(250);assert.ok(m.radio.abierta&&!m.rueda.hidden)
  assert.equal(m.botones.length,N+1);assert.equal(m.botones[4].atributos['aria-pressed'],'true');assert.equal(m.botones[OFF].atributos['aria-label'],'Radio apagada')
- m.raton(3,3);assert.equal(m.nombre,'Olímpica 105.9','un roce no elige')
+ m.raton(3,3);assert.equal(m.nombre,'Vibra 104.9','un roce no elige')
  m.raton(200,0);assert.equal(m.nombre,EMISORAS[casilla(1,0)][0])
  assert.equal(m.suena,4,'hasta soltar no cambia')
  m.radio.soltarTecla();assert.equal(m.suena,casilla(1,0));assert.ok(m.rueda.hidden&&!m.radio.abierta)
@@ -184,7 +193,7 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
   assert.equal(guardado['bogotown.radio'],antes)
  }
  // Con la última, el toque da la vuelta.
- elegida('Radio Nacional');const v=pagina({hlsNativo:true});v.subir();v.radio.tecla();v.radio.soltarTecla();assert.equal(v.suena,0)
+ elegida('Radiónica');const v=pagina({hlsNativo:true});v.subir();v.radio.tecla();v.radio.soltarTecla();assert.equal(v.suena,0)
 }
 
 // --- Táctil: botón, emisora, fuera y apagar -------------------------------------------------
@@ -236,14 +245,14 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  assert.equal(m.ac.buffers,2,'el corto y el completo, reutilizados')
  // Una caída salta a la siguiente sin cortar la estática.
  m.radio.tecla();m.radio.soltarTecla();const viejo=m.audio.onplaying,sonando=m.ac.fuentes.at(-1)
- m.radio.tecla();m.radio.soltarTecla();viejo();assert.equal(m.aviso,'Tropicana 102.9 · Sintonizando…','la anterior no apaga la actual');assert.ok(!sonando.parada)
- m.audio.onerror();assert.equal(m.aviso,'Candela 101.9 · Sintonizando…');assert.equal(m.ac.fuentes.at(-1),sonando);assert.ok(!sonando.parada)
+ m.radio.tecla();m.radio.soltarTecla();viejo();assert.equal(m.aviso,'La Mega 90.9 · Sintonizando…','la anterior no apaga la actual');assert.ok(!sonando.parada)
+ m.audio.onerror();assert.equal(m.aviso,'La FM 94.9 · Sintonizando…');assert.equal(m.ac.fuentes.at(-1),sonando);assert.ok(!sonando.parada)
  // Para siempre que deja de sonar.
  const sigue=()=>{assert.equal(m.estaticas,1);assert.match(m.aviso,/Sintonizando/)}
  const calla=()=>{assert.equal(m.estaticas,0);assert.equal(m.aviso,'')}
  sigue();m.bajar();calla();m.subir();sigue()
  m.estado.puede=false;m.radio.sincronizar();calla();m.estado.puede=true;m.radio.sincronizar();sigue()
- m.radio.abrir();m.radio.apuntar(Math.sin(12*2*Math.PI/13),-Math.cos(12*2*Math.PI/13));m.radio.confirmar();calla()
+ m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Math.cos(N*2*Math.PI/(N+1)));m.radio.confirmar();calla()
  assert.equal(m.dichos.at(-1),'Radio apagada')
  m.radio.tecla();m.radio.soltarTecla();sigue()
  for(let i=0;i<N;i++)pasar(1e4)
@@ -263,7 +272,7 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
 {
  elegida('LOS40')
  const m=pagina({hlsNativo:true});m.subir()
- m.audio.onerror();assert.equal(m.suena,4);assert.match(m.dichos.at(-1),/LOS40 no responde.*Olímpica/)
+ m.audio.onerror();assert.equal(m.suena,4);assert.match(m.dichos.at(-1),/LOS40 no responde.*Vibra/)
  pasar(9999);assert.equal(m.suena,4);pasar(1);assert.equal(m.suena,5,'a los 10 s sin arrancar')
  m.audio.onplaying();pasar(60000);assert.equal(m.suena,5,'sonando no hay plazo')
  m.audio.onwaiting();pasar(5000);m.audio.onwaiting();pasar(5000);assert.equal(m.suena,6,'trabada 10 s')
@@ -305,17 +314,17 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  assert.equal(n.hls.vivas.length,1,'aunque diga «maybe», va por hls.js');assert.equal(n.audio.src,'')
  // Sin hls.js (iPhone sin MediaSource): el nativo; y si tampoco hay, a la siguiente.
  const i=pagina({hlsNativo:true,sinHls:true});i.subir();await respuestas()
- assert.equal(i.hls.vivas.length,0);assert.equal(i.suena,11)
- const s=pagina({sinHls:true});s.subir();await respuestas();assert.equal(s.suena,0)
+ assert.equal(i.hls.vivas.length,0);assert.equal(i.suena,16)
+ const s=pagina({sinHls:true});s.subir();await respuestas();assert.equal(s.suena,17)
  elegida('LOS40')
  const m=pagina();m.subir();await respuestas();assert.equal(m.hls.pedidas,0,'las directas no la piden')
  elegida('Radiónica')
  const h=pagina();h.subir();await respuestas()
- assert.equal(h.hls.pedidas,1);assert.equal(h.hls.vivas[0].url,EMISORAS[10][2]);assert.equal(h.audio.tocadas.length,1)
- h.radio.tecla();h.radio.soltarTecla();assert.ok(h.hls.vivas[0].destruida);await respuestas()
+ assert.equal(h.hls.pedidas,1);assert.equal(h.hls.vivas[0].url,EMISORAS[19][2]);assert.equal(h.audio.tocadas.length,1)
+ h.botones[16].onclick();assert.ok(h.hls.vivas[0].destruida);await respuestas()
  assert.equal(h.hls.vivas.length,2)
  h.hls.vivas[1].fallar(null,{fatal:false});assert.equal(h.hls.vivas.length,2,'un tropiezo no salta')
- h.hls.vivas[1].fallar(null,{fatal:true});assert.ok(h.hls.vivas[1].destruida);assert.equal(h.suena,0)
+ h.hls.vivas[1].fallar(null,{fatal:true});assert.ok(h.hls.vivas[1].destruida);assert.equal(h.suena,17)
  // Se baja antes de que llegue la librería: no se crea nada.
  elegida('Radiónica')
  const t=pagina();t.subir();t.bajar();await respuestas();assert.equal(t.hls.vivas.length,0)
@@ -360,13 +369,20 @@ for(const c of [null,{avion:true},{tipo:'bike',ride:true},{tipo:'ebike',ride:tru
  const modelos=[...control.match(/const POR_MODELO=\{([^}]*)\}/)[1].matchAll(/(\w+):\[/g)].map(m=>m[1])
  assert.ok(modelos.length>30)
  for(const k of [...modelos,'taxi','moto','bus','deportivo'])assert.ok(GUSTOS[k],'sin grupo: '+k)
- for(const gusto of Object.values(GUSTOS))for(const i of gusto)assert.ok(EMISORAS[i],'emisora '+i)
+ for(const [clave,gusto] of Object.entries(GUSTOS)){
+  assert.ok(gusto.length>=2&&gusto.length<=6,'entre 2 y 6: '+clave)
+  for(const i of gusto)assert.ok(EMISORAS[i],'emisora mal escrita en '+clave)
+ }
+ const oye=clave=>GUSTOS[clave].map(i=>EMISORAS[i][3])
+ assert.deepEqual(oye('taxi'),['olimpica','candela','caracolradio','lakalle','radiouno','elsol'])
+ assert.deepEqual(oye('mazda3'),['lax','radioacktiva','caracolestereo']);assert.deepEqual(oye('fortuner'),['caracolradio','lax','caracolestereo','bluradio','lafm'])
+ assert.ok(oye('modely').includes('laud')&&oye('ranger').includes('colombiaestereo')&&!oye('h1').includes('colombiaestereo'))
  // Con el azar repartido por igual: 90 de cada 100 salen del grupo y 10 de cualquiera.
  const dados=(...v)=>()=>v.shift()
  let delGrupo=0
  for(let i=0;i<100;i++)if(GUSTOS.picanto3.includes(sortear({real:'picanto3'},dados((i+.5)/100,.5,.99))))delGrupo++
  assert.equal(delGrupo,90)
- assert.equal(sortear({real:'picanto3'},dados(.95,0)),0,'la décima: cualquiera de las 12')
+ assert.equal(sortear({real:'picanto3'},dados(.95,0)),0,'la décima: cualquiera')
  assert.equal(sortear({real:'otro'},dados(.99)),N-1,'sin grupo, cualquiera')
  // La clase manda sobre el modelo.
  for(const [c,clave] of [[{sport:true},'deportivo'],[{taxi:true,real:'picanto3'},'taxi'],[{ride:true,tipo:'moto'},'moto'],[{bus:{},real:'h1'},'bus']])
@@ -388,8 +404,8 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
  const e=escena(),{m}=e,a={real:'picanto3',num:'ABC123',tomado:true},b={real:'mazda3',num:'DEF456'},moto={ride:true,tipo:'moto'}
  const subir=c=>{m.bajar();m.subir(c);return m.suena}
  assert.equal(subir(a),3,'con conductor: la de su dueño');assert.equal(guardado['bogotown.radio'],'Vibra 104.9','sorteada: no se guarda')
- assert.equal(subir(b),1,'parqueado: también');assert.equal(subir({garaje:{},real:'mazda3',num:'G1'}),7,'el del garaje, la elegida')
- assert.equal(subir(a),3);toque(m);assert.equal(m.suena,4);assert.equal(guardado['bogotown.radio'],'Olímpica 105.9')
+ assert.equal(subir(b),1,'parqueado: también');assert.equal(subir({garaje:{},real:'mazda3',num:'G1'}),4,'el del garaje, la elegida')
+ assert.equal(subir(a),3);toque(m);assert.equal(m.suena,4);assert.equal(guardado['bogotown.radio'],'Vibra 104.9')
  assert.equal(subir(b),1,'cada uno la suya');assert.equal(subir(a),4,'la que dejó')
  assert.equal(subir({garaje:{},num:'G2'}),4,'y el garaje, la última elegida')
  const veces=e.veces
@@ -399,7 +415,7 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
  apagar(m);assert.equal(m.suena,-1);subir(b);toque(m);assert.equal(subir(a),-1);assert.equal(e.veces,veces)
  // El mismo objeto con otra placa es otro carro; la moto sin placa se reconoce por objeto.
  a.num='XYZ999';assert.equal(subir(a),3)
- assert.equal(subir(moto),2);toque(m);assert.equal(subir(a),3);assert.equal(subir(moto),3)
+ assert.equal(subir(moto),5);toque(m);assert.equal(subir(a),3);assert.equal(subir(moto),6)
  // Miles de subidas a los mismos carros no anotan nada nuevo, ni cada cuadro reescribe.
  const anotados=e.anotados,nota=e.memoria.get(a)
  for(let i=0;i<3000;i++){const c=[a,b,moto][i%3];m.bajar();m.p.seat=c;m.radio.sincronizar();m.radio.sincronizar()}
@@ -420,11 +436,11 @@ const apagar=m=>{m.radio.abrir();m.radio.apuntar(Math.sin(N*2*Math.PI/(N+1)),-Ma
 }
 {
  // Un salto por emisora caída queda en el carro, pero no es una elección.
- elegida('Vibra 104.9')
+ elegida('La X 103.9')
  const {m}=escena(),a={real:'picanto3',num:'A'}
  m.subir(a);assert.equal(m.suena,3);m.audio.onerror();assert.equal(m.suena,4)
- assert.equal(guardado['bogotown.radio'],'Vibra 104.9')
- m.bajar();m.subir();assert.equal(m.suena,7);m.bajar();m.subir(a);assert.equal(m.suena,4)
+ assert.equal(guardado['bogotown.radio'],'La X 103.9')
+ m.bajar();m.subir();assert.equal(m.suena,1);m.bajar();m.subir(a);assert.equal(m.suena,4)
 }
 
 // --- Artista y canción ----------------------------------------------------------------------
@@ -451,6 +467,7 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(lee(triton('Rafa Perez - Si No','Rafa Perez')),'Si No · Rafa Perez')
  assert.equal(lee(triton('Soy Rafa Perez','Rafa Perez')),'Soy Rafa Perez · Rafa Perez','sin guion no se toca')
  assert.equal(lee(triton('Sin artista')),'Sin artista')
+ assert.equal(lee(triton('Pausa','Cuña').replace('type="track"','type="ad"'),'Caracol Radio 100.9'),'','una pausa comercial no es canción')
  assert.equal(lee(triton('x'.repeat(200),'y'.repeat(200))).length,160+3+160)
 }
 {
@@ -491,7 +508,7 @@ const responder=async()=>{await respuestas();await respuestas()}
  const m=pagina()
  m.red.respuesta=triton('Tarde','Vieja');m.subir();m.audio.onplaying()
  m.radio.tecla();m.radio.soltarTecla();await responder()
- assert.equal(m.suena,4);assert.equal(m.aviso,'Olímpica 105.9 · Sintonizando…');m.radio.abrir();assert.equal(m.cancion,'')
+ assert.equal(m.suena,4);assert.equal(m.aviso,'Vibra 104.9 · Sintonizando…');m.radio.abrir();assert.equal(m.cancion,'')
 }
 {
  // Tres fallos seguidos y se deja de preguntar, sin tocar el audio; al cambiar de emisora, otra vez.
@@ -589,6 +606,6 @@ const responder=async()=>{await respuestas();await respuestas()}
  assert.equal(tinta('#ffffff'),'#ffffff','las claras quedan como son')
  assert.match(tinta('#ee1f2a'),/^color-mix/)
 }
-assert.deepEqual(EMISORAS.filter(e=>!e[5]).map(e=>e[3]),['lamega','unal','radionica','nacional'])
+assert.deepEqual(EMISORAS.filter(e=>!e[5]).map(e=>e[3]),['lamega','lafm','bluradio','radiouno','lakalle','elsol','colombiaestereo','nacional','unal','laud','radionica'])
 
 console.log('radio: rueda, teclado y toque, corte, aviso y estática, fallos, respuestas tardías, HLS, logos, emisora de cada carro, canción y giro')

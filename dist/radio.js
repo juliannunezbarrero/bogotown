@@ -7,38 +7,55 @@ const SWT='https://playerservices.streamtheworld.com/api/livestream-redirect/',R
 const TRITON=m=>'https://np.tritondigital.com/public/nowplaying?mountName='+m+'&numberToFetch=1&eventType=track'
 // [nombre, color, dirección, logo en emisoras/, sonoridad, dónde se pregunta la canción]. El color sale del logo;
 // los logos son marcas de sus dueños (CREDITS.md). Las que no traen la última no la publican: sólo va su nombre.
+// Agregar o cambiar una emisora es una fila: la rueda se reparte sola y los gustos van por el nombre del logo.
 // La sonoridad es la integrada, en LUFS, medida el 2026-12-25 con «ffmpeg -t 70 -i <dirección> -af ebur128 -f null -»
-// y otra muestra de 50 s en otro momento. Hay que repetirla si una emisora suena más o menos que las demás.
+// en dos muestras de 45 a 70 s. Hay que repetirla si una emisora suena más o menos que las demás.
+// El orden es el de la rueda de GTA V: rock, pop, hip hop, hablada, country, latina, clásicos, hablada, jazz y
+// mundo, experimental e indie.
 export const EMISORAS=[
  ['Radioacktiva 97.9','#24e4b4',SWT+'RADIO_ACTIVA.mp3','radioacktiva',-12.3,TRITON('RADIO_ACTIVA')],
  ['La X 103.9','#ffffff','https://s5.radio.co/s980fc5249/listen','lax',-7.8,'https://public.radio.co/api/v2/s980fc5249/track/current'],
- ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega',-11.5],
+ // Su señal conserva el nombre de la emisora que había antes en el 99.9.
+ ['Caracol Estéreo 99.9','#ff8a3d',SWT+'WRADIO.mp3','caracolestereo',-13.2,TRITON('WRADIO')],
  ['LOS40','#6b7ff0',SWT+'LOS40_COLOMBIA.mp3','los40',-13.3,TRITON('LOS40_COLOMBIA')],
+ ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra',-9.0,TRITON('VIBRA')],
+ ['La Mega 90.9','#b4e448','https://mdstrm.com/audio/632c9ae6660fef03fe3855fe/icecast.audio','lamega',-11.5],
+ ['La FM 94.9','#3d9cf5','https://mdstrm.com/audio/632c9b23d1dcd7027f32f7fe/icecast.audio','lafm',-21.0],
+ ['Caracol Radio 100.9','#e8414a',SWT+'CARACOL_RADIO.mp3','caracolradio',-12.7,TRITON('CARACOL_RADIO')],
+ ['Blu Radio 89.9','#00b4f0',SWT+'BLURADIO.mp3','bluradio',-20.1],
+ ['Radio Uno 88.9','#ffdd00','https://mdstrm.com/audio/632c9bbcaa9ace684913b81b/icecast.audio','radiouno',-9.7],
+ ['La Kalle 96.9','#a531ff',SWT+'LA_KALLE.mp3','lakalle',-15.9],
+ ['Candela 101.9','#ffc933',SWT+'CANDELAESTEREO.mp3','candela',-16.6,TRITON('CANDELAESTEREO')],
  ['Olímpica 105.9','#ff7a00',SWT+'OLP_BOGOTA.mp3','olimpica',-14.3,TRITON('OLP_BOGOTA')],
  ['Tropicana 102.9','#ee1f2a',SWT+'TROPICANA.mp3','tropicana',-13.2,TRITON('TROPICANA')],
- ['Candela 101.9','#ffa51f',SWT+'CANDELAESTEREO.mp3','candela',-16.6,TRITON('CANDELAESTEREO')],
- ['Vibra 104.9','#b45ae0',SWT+'VIBRA.mp3','vibra',-9.0,TRITON('VIBRA')],
- ['W Radio','#e8414a',SWT+'WRADIO.mp3','wradio',-13.2,TRITON('WRADIO')],
+ ['El Sol 105.4','#ffe600','https://mdstrm.com/audio/632c9b89aa9ace684913b815/icecast.audio','elsol',-7.8],
+ // La del reproductor de ejercito.mil.co.
+ ['Colombia Estéreo 93.4','#ff483e','https://radiolatina.info/8154/stream','colombiaestereo',-20.1],
+ ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7],
  ['Radio UNAL 98.5','#f5c518','https://radio.unal.edu.co/streaming/bogota/;stream.mp3','unal',-11.9],
- ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4],
- ['Radio Nacional','#24b4c0',RTVC+'Radio_Radionacional/Radionacional.stream/playlist.m3u8','nacional',-14.7]
+ ['LAUD 90.4','#c8373d','https://listas.udistrital.edu.co:8443/laud','laud',-11.6],
+ ['Radiónica','#e43090',RTVC+'Radio_Radionica/Radionica.stream/playlist.m3u8','radionica',-21.4]
 ]
-// Qué oye el dueño de cada carro, por índice en EMISORAS. Las claves son los modelos de control.js y cuatro
-// clases que mandan sobre el modelo: deportivo, taxi, moto y bus.
+// Qué oye el dueño de cada carro. Las claves son los modelos de control.js y cuatro clases que mandan sobre el
+// modelo: deportivo, taxi, moto y bus. Quedan en índices de EMISORAS.
 export const GUSTOS={}
-for(const [claves,...emisoras] of [
- ['taxi',4,6,8],
- ['prado150 fortuner',8,1],
- ['modely dolphin',10,9],
- ['picanto3 swift grandi10 twingo hb20',3,2],
- ['mazda3 polo',1,0],
- ['logan2 symbol corsa',5,7,4],
- ['duster1 sportage4 tucson cx5 corollacross vitara ecosport spin',7,3,8],
- ['hilux8 frontier ranger nhr n300 kangoo h1 trafic ducato sprinter',6,4,11],
- ['moto',2,0],
- ['deportivo',3,1],
- ['bus',4,6,5]
-])for(const clave of claves.split(' '))GUSTOS[clave]=emisoras
+for(const [claves,logos] of [
+ ['taxi','olimpica candela caracolradio lakalle radiouno elsol'],
+ ['prado150 fortuner','caracolradio lax caracolestereo bluradio lafm'],
+ ['modely dolphin','radionica unal laud'],
+ ['picanto3 swift grandi10 twingo hb20','los40 lamega'],
+ ['mazda3 polo','lax radioacktiva caracolestereo'],
+ ['logan2 symbol corsa','tropicana vibra olimpica'],
+ ['duster1 sportage4 tucson cx5 corollacross vitara ecosport spin','vibra los40 caracolradio bluradio lafm'],
+ ['hilux8 frontier ranger','candela olimpica nacional lakalle radiouno colombiaestereo'],
+ ['nhr n300 kangoo h1 trafic ducato sprinter','candela olimpica nacional lakalle radiouno'],
+ ['moto','lamega radioacktiva'],
+ ['deportivo','los40 lax'],
+ ['bus','olimpica candela tropicana lakalle radiouno elsol']
+]){
+ const gusto=logos.split(' ').map(logo=>EMISORAS.findIndex(e=>e[3]===logo))
+ for(const clave of claves.split(' '))GUSTOS[clave]=gusto
+}
 const N=EMISORAS.length,CASILLAS=N+1,PLAZO=1e4,SOSTENIDA=250,CLAVE='bogotown.radio'
 // Todas al mismo volumen: cada una se corrige desde su sonoridad hasta OBJETIVO, con BASE para la que ya esté ahí,
 // bajo para que se oigan el motor y el pito. No pasa por el AudioContext (algunas no mandan CORS y quedarían mudas);
@@ -67,7 +84,7 @@ export function leerCancion(texto,emisora,ahora){
   titulo=d?.title;artista=d?.track_artist;desde=Date.parse(d?.start_time)
  }else{
   const n=new DOMParser().parseFromString(texto,'text/xml').querySelector('nowplaying-info')
-  if(!n)return null
+  if(!n||n.getAttribute('type')==='ad')return null
   const de={}
   for(const q of n.querySelectorAll('property'))de[q.getAttribute('name')]=q.textContent
   titulo=de.cue_title;artista=de.track_artist_name;desde=n.getAttribute('timestamp')*1000
