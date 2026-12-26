@@ -784,7 +784,7 @@ export class Batch{
   // En una cuadra sin divisiones cada lado del tubo comparte la arista
   // anterior. Mantener la costura final (otra UV) y el orden de los triángulos.
   // Los filtros de fachada necesitan recibir cada cara por separado.
-  if(!this.split&&this.g.userData?.calleFija&&this.face===Batch.prototype.face&&!Array.isArray(c)&&
+  if(!this.split&&this.g?.userData?.calleFija&&this.face===caraPropia&&!Array.isArray(c)&&
      (m==='trunk'||m==='solid'||m==='steel'||m==='hilo')){
    const o=this.chunks[m]??=Batch.lote(m,this.compactar),color=col(c)
    for(let i=0;i<circulo.length;i+=2){
@@ -911,6 +911,8 @@ export class Batch{
   return this.g
  }
 }
+// La de la clase, tal como nació: quien ponga otra en su lugar recibe los tubos cara por cara.
+const caraPropia=Batch.prototype.face
 
 export function lighting(h){
  if(h===horaLocal)return

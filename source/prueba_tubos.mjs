@@ -27,4 +27,14 @@ try{
  b.face=()=>caras++
  b.rod('solid',0,[0,0,0],[0,1,0],.1)
  assert.equal(caras,7)
+ // El monte de Monserrate (monserrateMonte.js) presta rod a un objeto que sólo tiene face: con la vía corta reventaba.
+ caras=0
+ Batch.prototype.rod.apply({face:()=>caras++},['trunk',0,[0,0,0],[0,1,0],.1])
+ assert.equal(caras,7)
+ // Quien cambia la face de la clase para mirar las caras (auditar_paredes_mundo.mjs) también recibe las de los tubos.
+ const propia=Batch.prototype.face,espiado=new Batch(new T.Group(),false)
+ espiado.g.userData.calleFija=true;caras=0
+ Batch.prototype.face=()=>caras++
+ try{espiado.rod('solid',0,[0,0,0],[0,1,0],.1)}finally{Batch.prototype.face=propia}
+ assert.equal(caras,7)
 }finally{await limpiar()}
