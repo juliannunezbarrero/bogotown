@@ -53,7 +53,8 @@ export function murosInstitucionales(id,rect,anillos){
   const ring=(anillos??guardados.get(id))?.get(+k);if(!ring||!f[2].length)continue
   const q=disponer(+k,f,ring);if(!conCierre(q))continue
   const i=f[2][0][0],[x,z]=ring[i],[X,Z]=ring[(i+1)%ring.length],u=(X-x)/q.L,v=(Z-z)/q.L,o=q.D-.15
-  for(const [a,e] of cierre(q).tramos)rect(x+u*(a+e)/2+v*o,z+v*(a+e)/2-u*o,e-a,.24,Math.atan2(v,u))
+  // El portón y la puerta se dibujan cerrados: la línea choca completa.
+  rect(x+u*q.L/2+v*o,z+v*q.L/2-u*o,q.L,.24,Math.atan2(v,u))
  }
 }
 const guardados=new Map()

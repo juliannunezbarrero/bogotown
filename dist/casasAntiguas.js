@@ -55,14 +55,16 @@ const vestir=reparto=>function(q,{r,pisos,ficha,lote,predio}){
  vestidos[modo](q,s,pisos,ficha[1],this)
 }
 // --- Frentes ---
+const nada=()=>{},mudo={n:1,b:{face:nada,box:nada,rod:nada},poner:nada,losa:nada,cara:nada,plano:nada}
 // Antejardín con reja: sólo donde quedan casi dos metros de andén hasta el bordillo.
 function antejardin(c,libres){
- const {b,n,q,L,P,poner,cara,plano,col,andenEn}=c,a=q.an,o=1.12
+ const {choca,b,n,q,L,P,poner,cara,plano,col,andenEn}=c,a=q.an,o=1.12
  if(!n||L<5||a.aire<2.9)return
  const pie=a.alta?.12:.42,alto=a.alta?1.75:.8,muro=q.muro[0]==='panete'?q.muro:['an_ingles','#ffffff'],tramos=[];let s=.05
  for(const [f,w] of libres.sort((e,g)=>e[0]-g[0])){if(f-w/2-s>.5)tramos.push([s,f-w/2,0]);if(a.alta)tramos.push([max(s,f-w/2),min(L-.05,f+w/2),1]);s=max(s,f+w/2)}
  if(L-.05-s>.5)tramos.push([s,L-.05,0])
  for(const [e,f,puerta] of tramos){
+  choca(e,f,0,o+.02)
   const y=ANDEN+andenEn((e+f)/2),m=n===2?max(1,round((f-e)/2.6)):1,g=(f-e)/m
   if(!puerta){
    cara(muro[0],col(muro[1]).multiplyScalar(.92),e,f,y-.35,y+pie,o)
@@ -197,7 +199,10 @@ const frentes={ingles,soledad,cruces,edificio}
 function frente(c){
  const m=c.q.an?.modo;if(!m)return
  c.q.alerito=false // el alero lo hace el tejado propio
- frentes[m](c);return true
+ frentes[m](c)
+ // De lejos la reja no se dibuja, pero choca desde que se registra la cuadra.
+ if(!c.n&&c.principal&&c.q.an.reja)frentes[m]({...c,...mudo})
+ return true
 }
 // --- Techos ---
 // Tejado de dos o cuatro aguas sobre cualquier huella: la altura es el menor de varios planos inclinados.
