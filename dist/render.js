@@ -591,6 +591,8 @@ export class Batch{
  static sinUV=new Set(['solid','paint','steel','warm','hilo','difusorVirrey'])
  // El vidrio saca de vColor.r la semilla de cada cuarto (81.3*room): redondear a 16 bits apaga o corre ventanas.
  static colorExacto=new Set(['glass'])
+ // Fachadas y torres ubican ladrillo y placas con dot(posición, normal): a 13 km del origen 16 bits los corren 25 cm.
+ static normalExacta=new Set(['urbano'])
  // Suelos cuyas normales se recalculan al apoyar el sector en el relieve (ciudad.js): conservan Float32 hasta entonces.
  static suelosNormales=new Set(['grass','road','adoquinUsaquen','old','paving'])
  static uv=[0,0,1,0,1,1,0,1]
@@ -764,7 +766,7 @@ export class Batch{
   const editable=m==='grass'||m==='paving',A=Batch.Lista
   // El arbolado consulta y modifica el terreno antes de terminarlo. Sus
   // coordenadas y colores intermedios conservan la precisión de Number.
-  return {m,pos:editable?[]:new A(Float32Array),n:compactar&&m!=='baldosaT'&&!Batch.suelosNormales.has(m)?new Batch.Compacta(false):new A(Float32Array),
+  return {m,pos:editable?[]:new A(Float32Array),n:compactar&&m!=='baldosaT'&&!Batch.normalExacta.has(m)&&!Batch.suelosNormales.has(m)?new Batch.Compacta(false):new A(Float32Array),
    c:editable?[]:compactar&&!Batch.colorExacto.has(m)?new Batch.Compacta(true):new A(Float32Array),
    u:compactar&&Batch.sinUV.has(m)?null:new A(Float32Array),i:editable?[]:new A(Uint32Array)}
  }

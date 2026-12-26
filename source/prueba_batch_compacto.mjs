@@ -160,6 +160,18 @@ try{
  assert.ok(porMat.get(mats.steel).attributes.color.array instanceof Float32Array,'Color HDR debe quedarse en Float32')
  for(const geo of porMat.values())geo.dispose()
 
+ // Las fachadas de `urbano` y el color del vidrio llegan con los mismos bits, y sus esquinas repetidas se siguen uniendo.
+ for(const [m,k] of [...[...Batch.normalExacta].map(m=>[m,'normal']),...[...Batch.colorExacto].map(m=>[m,'color'])]){
+  const [unida,suelta]=[true,false].map(compactar=>{
+   const g=new T.Group(),b=new Batch(g,false,compactar)
+   for(let i=0;i<60;i++){const a=i%3*.37,c=Math.cos(a),s=Math.sin(a),P=(x,y)=>[x*c-3e3,y,x*s+13e3];b.face(m,[P(i,0),P(i+3,0),P(i+3,3),P(i,3)],new T.Color(.1+i%3*.137,.3,.7),[0,0,0,0,0,0,0,0])}
+   b.finish();return g.children[0].geometry
+  })
+  const x=unida.attributes[k],y=suelta.attributes[k],I=unida.index.array,R=suelta.index.array
+  assert.ok(x.array instanceof Float32Array&&x.itemSize===3,m);assert.ok(unida.attributes.position.count<suelta.attributes.position.count,m+' se sigue uniendo')
+  for(let i=0;i<I.length;i++)for(let j=0;j<3;j++)assert.equal(x.array[3*I[i]+j],y.array[3*R[i]+j],m+' '+k)
+ }
+
  console.log({mallasInt8,mallasInt16,mallasColor16,diagonalesEnSector,mallasSinUV,mallasConUV,maxErrNormal:+maxErrNormal.toExponential(2),maxErrColor:+maxErrColor.toExponential(2)})
 }finally{
  await comp.limpiar()
