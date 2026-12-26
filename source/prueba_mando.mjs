@@ -108,10 +108,11 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
   }
   const MAC='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
   await probar('iPhone',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false},false)
-  await probar('iPhone con control ya conectado',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false,ya:true},false)
+  await probar('iPhone con raton y control ya conectados',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:true,ya:true},false)
   // Con teclado y trackpad el iPad también tiene puntero fino: sigue siendo tableta.
   await probar('iPad que dice ser Mac',{ua:MAC,dedos:5,grueso:true,fino:true},false)
   await probar('Android',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:false},false)
+  await probar('Android con raton',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:true},false)
   await probar('tableta Android en modo escritorio',{ua:'Mozilla/5.0 (X11; Linux x86_64)',dedos:5,grueso:true,fino:false},false)
   await probar('portatil tactil',{ua:WIN,dedos:10,grueso:true,fino:true},true)
   await probar('Mac',{ua:MAC},true)
@@ -202,6 +203,9 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  m.leer();m.toque(X);assert.equal(r.saltar,2)
  // El mismo mando visto dos veces no repite la pulsación.
  otro.axes[1]=0;m.pads=[g,otro];m.leer();m.poner(X);poner(X,1);m.leer();m.leer();m.leer();assert.equal(r.saltar,3)
+ // Mientras el que manda tenga algo hundido, el otro no se mete.
+ m.soltar(X);poner(X,0);m.leer();poner(RT,1);m.leer();m.poner(Y);m.leer();assert.equal(r.usar,undefined);assert.equal(r.ataca,true)
+ poner(RT,0);m.leer();assert.equal(r.usar,1)
 }
 
 // --- Mando que el navegador no reconoce ---------------------------------------------------------
@@ -362,7 +366,7 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  enlace.closest=()=>enlace;enlace.focus();m.toque(X)
  const e=new Event('click',{cancelable:true});Object.defineProperty(e,'target',{value:enlace});doc.dispatchEvent(e)
  assert.equal(creditos.hidden,false);assert.equal(cargas,1)
- creditos.onclick({target:{closest:()=>cerrar}})
+ cerrar.focus();creditos.onclick({target:{closest:()=>cerrar}})
  assert.equal(creditos.hidden,true);assert.equal(doc.activeElement,enlace,'el foco vuelve al enlace')
  delete globalThis.MutationObserver
 }
