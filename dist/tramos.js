@@ -131,7 +131,8 @@ function* montar(tramo,items){
    for(let i=-v/2;i<v/2;i+=.6)punto(i,0,.28)
   }else if(tipo==='bandera'){
    tubo(acero,[0,.17,0],[0,5.28,0],.039);punto(0,0,.08)
-   lienzos??=new Batch(grupo,false)
+   // Sin compactar: materialTela mueve la bandera leyendo uv, que «solid» ya no guarda.
+   lienzos??=new Batch(grupo,false,false)
    for(let i=0;i<8;i++)for(let [k,c] of [0xf3c73b,0x25449b,rojo].entries()){
     const f=(i,h)=>p(i*.212,5.17-h-i*.031+.056*Math.sin(i*.84),.116*Math.sin(i*.82))
     const top=[0,.52,.78][k],bottom=[.52,.78,1.04][k]
