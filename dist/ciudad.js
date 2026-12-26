@@ -5,7 +5,7 @@ import {sectorUrbano,sectorRural,alcanceCelda} from './urbana.js'
 import {completar85} from './frentes85.js'
 import {troncosTM} from './estacionesTM.js'
 import {ejeMetro} from './metroDatos.js'
-import {ejesAnden,acabadoAnden,sendaCaracas} from './corredores.js'
+import {ejesAnden,acabadoAnden,sendaCaracas,rematesPeatonales,anotarRemates,enfrentados} from './corredores.js'
 import {redAgua} from './aguaDatos.js'
 import {bordeSeco} from './cauces.js'
 import {cauces,quebradas,fajaDePasto,senderoARas} from './crucesZonas.js'
@@ -37,6 +37,7 @@ import {arbolesSinObras,dibujarObras} from './obras.js'
 import {despejarTM} from './despejeTM.js'
 import {canchaDe,deFutbol,pintarCanchas,pisoCancha} from './canchas.js'
 import {arbolesLibres} from './arbolesLibres.js'
+import {ponerPaseos} from './paseosPeatonales.js'
 const {abs,hypot,ceil,min,max,floor}=Math
 const metros=path=>{for(const p of path){p[0]/=10;p[1]/=10}}
 // Puntos en metros, sobre los espacios libres del andén. Se incorporan
@@ -153,6 +154,7 @@ function abrir(d,id){
   d[6]=(d[6]||[]).filter(([x,z])=>!(x>385&&x<433&&z<-116&&z>-132))
  }
  d[3]=arbolesLibres(id,d)
+ ponerPaseos(id,d)
  d.ids=ids
  return d
 }
@@ -905,6 +907,9 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
   if(++trabajoAnden<cupoAnden)return false
   trabajoAnden=0;return true
  }
+ // Donde la calle termina contra un camino peatonal el andén baja hasta el piso en vez de cerrarla de lado a lado.
+ const remates=rematesPeatonales(vias,zonas,X,Z),alFrente=enfrentados(bordes)
+ anotarRemates(i+'_'+j,remates)
  for(const r of bordes)yield* tramo(r,function*(l,P,banda,x,z,u,v,k){
   // El giro termina cerca de la esquina. Las juntas de vados y losas
   // vuelven a ser transversales al eje en los tramos rectos.
@@ -984,8 +989,9 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
   const losas={},biseles={}
   // En la avenida: 1 quita los sardineles de colores, 2 también la baldosa del barrio y 3 pone el andén en ladrillo.
   const avenida=verde54?.sinPintar?.(x+u*l/2,z+v*l/2)??0
-  const andenBarrio=barrio?.conAnden&&!acabado&&!centro&&!(avenida>1)?(t,s,e,w)=>barrio.anden(b,t,x,z,u,v,s,e,w):null
-  function pisoAnden(t,s,e,w,guia){
+  const andenBarrio=barrio?.conAnden&&!acabado&&!centro&&!(avenida>1)?(t,s,e,w,Ws,We)=>barrio.anden(b,t,x,z,u,v,s,e,w,Ws,We):null
+  // Ws y We: fondo de la losa en cada extremo, menor que 2,57 m en los islotes angostos.
+  function pisoAnden(t,s,e,w,guia,Ws=2.57,We=2.57){
    if(andenZona===1&&w<1.3){
     const a=junta(s,1.45),d=junta(e,1.45)
     plano('paving',0x9ea6ad,[t[0],t[1],d,a],2.4);plano(nivel===2?'pavers':'paving',nivel===2?0xc99c8a:0xdc8a76,[a,d,t[2],t[3]],2.08) // de lejos, el mismo tono sin otra malla
@@ -993,7 +999,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    }
    if(andenZona){
     plano('paving',andenZona===1?0x9ea6ad:0xb4bac0,t,2.9)
-    if(nivel!==2||andenZona===1)return
+    if(nivel!==2||andenZona===1||Ws<2.57)return
     for(let k=ceil((origenJuntas+s+.13)/3);k*3<origenJuntas+e-.13;k++){
      const q=[junta(k*3-origenJuntas-.12,2.57),junta(k*3-origenJuntas+.12,2.57),junta(k*3-origenJuntas+.12,w),junta(k*3-origenJuntas-.12,w)]
      for(const r of q)r[1]+=.012
@@ -1001,21 +1007,57 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
     }
     return
    }
-   if(andenBarrio)return andenBarrio(t,s,e,w)
+   if(andenBarrio)return andenBarrio(t,s,e,w,Ws,We)
    if(!acabado)return avenida===3?plano('pavers',0xc8a693,t,2.08):continua(losas,'paving',losaAnden,t,2.9)
    const canal=acabado.tipo+(guia&&acabado.guia&&!mediana85?5:0)
    const a=(fase+s)/2.9,d=(fase+e)/2.9,b=12288+canal
-   const v=b+2.57/2.9,h=b+w/2.9
+   const v=b+Ws/2.9,V=b+We/2.9,h=b+w/2.9
    if(losas.canal!==canal){losas.B=null;losas.canal=canal}
-   continua(losas,'paving',0xffffff,t,2.9,[a,v,d,v,d,h,a,h])
+   continua(losas,'paving',0xffffff,t,2.9,[a,v,d,V,d,h,a,h])
   }
   let contador=k,drenaje=0
+  // Un islote más angosto que las dos franjas de 2,57 m: cada una llega sólo hasta la mitad, no hasta la calzada del otro lado.
+  const finales=remates.filter(r=>abs((r.x-x)*v-(r.z-z)*u)<r.w+.6&&(r.x-x)*u+(r.z-z)*v>-r.w-.6&&(r.x-x)*u+(r.z-z)*v<l+r.w+.6),libre=alFrente(x,z,u,v,l,finales.length?5.14:2.8)
+  // Cuánto ha bajado el andén en el remate: 0 junto a la calle, 1 desde los 30 grados de la punta redonda.
+  function bajada(s){
+   for(const r of finales){
+    const a=x+s*u-r.x,d=z+s*v-r.z,h=a*r.u+d*r.v,L=hypot(a,d)
+    if(h>.02&&L<r.w+.6&&u*d-v*a>.5*L)return [min(1,2*h/r.w),r]
+   }
+   return null
+  }
+  // El sardinel se hunde hasta el asfalto y la losa cae hasta el piso de la peatonal. Si detrás corre el andén
+  // de otra calle, sube hasta él como cualquier rampa de esquina: caer dejaría una zanja contra su respaldo.
+  // Detrás, el asfalto llena la punta redonda, que quedaba en el piso de base.
+  function rampa(s,e,m,n,r){
+   const local=!centro&&barrio?.punta&&barrio.calzada(r.nombre,r.clase),Y=local?barrio.cota(r.u):.185
+   const mezcla=(a,d,k)=>a+(d-a)*k,fondo=base+.008,ds=libre?libre(s):9,de=libre?libre(e):9
+   const hasta=d=>d<2.8?max(.21,d/2):d<5.14?max(.35,d-2.57):2.57,ws=hasta(ds),we=hasta(de)
+   const F=mezcla(.287,Y+.001,m),G=mezcla(.287,Y+.001,n),S=ds<5.14?.287:mezcla(.287,fondo,m),E=de<5.14?.287:mezcla(.287,fondo,n),p=mezcla(.305,Y+.001,m),q=mezcla(.305,Y+.001,n)
+   // De lejos el sardinel hundido no se distingue de la losa: una sola cara hasta el asfalto.
+   const fino=nivel===2,c=fino?.202:-.02,t=[Q(s,ws,S),Q(e,we,E),Q(e,c,fino?G:q),Q(s,c,fino?F:p)]
+   if(andenBarrio)andenBarrio(t,s,e,c,ws,we)
+   else if(avenida===3)plano('pavers',0xc8a693,t,2.08)
+   else continua(losas,'paving',losaAnden,t,2.9)
+   if(fino)plano('paving',tonos[0],[Q(s,.202,F),Q(e,.202,G),Q(e,-.02,q),Q(s,-.02,p)],1.42)
+   if(ciclos.length)proyectar(t,false)
+   const punta=(a,w)=>{const [X,,Z]=Q(a,w,0),h=(X-r.x)*r.u+(Z-r.z)*r.v;return h>.15?[X-(h-.15)*r.u,Y-.006,Z-(h-.15)*r.v]:[X,Y,Z]}
+   // Entra 20 cm por debajo de la calzada: a tope, las dos mallas dejaban ver puntos de cielo en la junta.
+   const relleno=[Q(s,-.02,Y),Q(e,-.02,Y),punta(e,-.02),punta(s,-.02)]
+   if(local)barrio.punta(b,local,relleno,r)
+   else plano('road',0xbcbcbf,relleno,6.3)
+   if(!nivel||m===1&&n===1)return
+   b.face('solid',[Q(s,-.02,.087),Q(s,-.02,p),Q(e,-.02,q),Q(e,-.02,.087)],caraBorde)
+   if(ds===9&&de===9)b.face('solid',[Q(e,2.57,-.09),Q(e,2.57,E),Q(s,2.57,S),Q(s,2.57,-.09)],caraFondo)
+  }
   function placa(s,e,f,g,bici=false,garaje=false,tactilLocal=false){
    const M=paralelas.length&&!f?perfil(s):null,N=paralelas.length&&!g?perfil(e):null
    if((M||N)&&!f&&!g&&e-s>.83&&(M?.tras!==N?.tras||abs(M.a-N.a)>.43)){
     const h=(s+e)*.5
     placa(s,h,0,0);placa(h,e,0,0);return
    }
+   const A=finales.length?bajada(s+.01):null,B=finales.length?bajada(e-.01):null
+   if(A||B)return rampa(s,e,A?.[0]??0,B?.[0]??0,(A??B)[1])
    const vado=f||g,m=M?.rebaje||0,n=N?.rebaje||0,p=.305-.103*f-m*.129,q=.305-.103*g-n*.129
    // El acceso peatonal termina en plano, la franja ciclista continúa
    // hasta la cota del sendero del separador y no tropieza con el respaldo.
@@ -1026,26 +1068,47 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    // Rebajes y pasos de bicicleta en un separador angosto: la rampa de 2,57 m también cruzaba al carril del otro lado.
    const paso54=verde54&&!mediana127&&!garaje&&(vado||bici||M||N)?verde54(...(p=>[p[0],p[2]])(Q((s+e)/2,1.1,0))):0
    const angosto=typeof paso54==='number'&&paso54&&abs(paso54)<2.4?abs(paso54):0
-   if(angosto){
+   // Justo en el corte se mira 10 cm hacia adentro de la placa.
+   const ver=(t,d)=>{const h=libre?libre(t):9;return h<2.8?h:d&&libre?libre(t+d):h}
+   const hs=ver(s,.1),he=ver(e,-.1),hm=ver((s+e)/2,0),islote=min(hs,he,hm)<2.8
+   // Donde empieza o termina el bordillo del frente la losa se parte una vez, en ese punto. De lejos no se parte:
+   // la placa entera toma el ancho menor, que tampoco pisa la calzada.
+   if(nivel===2&&islote&&max(hs,he,hm)>=2.8&&!f&&!g&&!garaje){
+    let lejos=(s+e)/2,cerca=hs<2.8===hm<2.8?e:s
+    if(hm<2.8)[lejos,cerca]=[cerca,lejos]
+    for(let k=0;k<5;k++){const h=(lejos+cerca)/2;if(libre(h)<2.8)cerca=h;else lejos=h}
+    if(lejos-s>.2&&e-lejos>.2){placa(s,lejos,0,0,bici);placa(lejos,e,0,0,bici);return}
+   }
+   const menor=min(hs,he,hm),mitad=h=>max(.06,(h<2.8?h:menor)/2),Ws=islote?mitad(hs):2.57,We=islote?mitad(he):2.57,cs=islote?min(.202,Ws):.202,ce=islote?min(.202,We):.202
+   if(islote&&!M&&!N&&!mediana127){
+    if(max(Ws,We)>.21){
+     const t=[Q(s,Ws,F),Q(e,We,G),Q(e,ce,G),Q(s,cs,F)]
+     if(vado||bici||garaje||andenZona===1){plano('paving',losaAnden,t,2.9);if(ciclos.length)proyectar(t,bici)}
+     else{pisoAnden(t,s,e,.202,false,Ws,We);if(ciclos.length)proyectar(t,false)}
+    }
+   }else if(angosto){
     const t=[Q(s,angosto,F),Q(e,angosto,G),Q(e,.202,G),Q(s,.202,F)]
     plano('paving',losaAnden,t,2.9);if(ciclos.length)proyectar(t,bici)
    }else if(mediana127){
     // Un separador angosto trae su medio ancho, negativo si es de concreto: la franja de 2,57 m montaba en el carril del otro lado.
     const W=typeof mediana127==='number'?abs(mediana127):2.57,Y=W<2.57?.287:.25
     const [M,C,R]=mediana127<0?verde54.duro?.(x+u*(s+e)/2,z+v*(s+e)/2)??['paving',losaAnden,4]:['grass',0x99c67c,4]
-    plano(M,C,[Q(s,W,Y),Q(e,W,Y),Q(e,.202,.287),Q(s,.202,.287)],R)
+    plano(M,C,[Q(s,min(W,Ws),islote?.287:Y),Q(e,min(W,We),islote?.287:Y),Q(e,ce,.287),Q(s,cs,.287)],R)
    }else if(M||N){
-    const seccion=(t,r,a,b)=>{
+    const seccion=(t,r,a,b,W)=>{
+     // En un islote las dos mitades se encuentran a ras en el centro.
+     if(islote)return [[.202,a],[r&&!r.tras?r.a:.841,r&&!r.tras?a:.287],[1.48,.287],[W,.287]].map(([w,y])=>w<W?Q(t,w,y):Q(t,W,.287))
      const h=bici?a+(b-a)*1.278/2.368:.287
      if(!r&&a===.287&&b===.287)return [Q(t,.202,a),junta(t,.841),junta(t,1.48),Q(t,2.57,b)]
      return [Q(t,.202,a),r?Q(t,r.a,a):Q(t,.841,(a+h)*.5),r?Q(t,r.b,b):Q(t,1.48,h),Q(t,2.57,b)]
     }
-    const a=seccion(s,M,F,S),d=seccion(e,N,G,E)
+    const a=seccion(s,M,F,S,Ws),d=seccion(e,N,G,E,We)
     // Si el eje coincide con el borde longitudinal, mantener el
     // asfalto coloreado hasta el otro costado sin cortar la pintura.
     const asfalto=m>.57||n>.57
     for(let k=1;k<4;k++){
      const t=[a[k],d[k],d[k-1],a[k-1]]
+     if(islote&&hypot(a[k][0]-a[k-1][0],a[k][2]-a[k-1][2])+hypot(d[k][0]-d[k-1][0],d[k][2]-d[k-1][2])<.01)continue
      plano(avenida===3?'pavers':'paving',avenida===3?0xc8a693:losaAnden,t,avenida===3?2.08:2.9)
      proyectar(t,asfalto)
     }
@@ -1108,7 +1171,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    // las coordenadas compartidas incluso cuando una esquina cambia de ancho.
    const U=(fase+s)/1.42,V=(fase+e)/1.42
    if(!garaje||!f||!g){
-    const tapa=[Q(s,.202,F),Q(e,.202,G),Q(e,a,q),Q(s,a,p)]
+    const tapa=[Q(s,cs,F),Q(e,ce,G),Q(e,min(a,ce-.01),q),Q(s,min(a,cs-.01),p)]
     const corte=obra94?.recortarCruce94(tapa)
     if(corte)tramoRecortado('paving',color,corte,1.42)
     else b.face('paving',tapa,color,uvSardinel(U,V,.202,a))
@@ -1124,8 +1187,8 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    const borde94=obra94?.recortarCruce94(sardinel),respaldo94=obra94?.recortarCruce94(respaldo)
    if(borde94)tramoRecortado('solid',caraBorde,borde94,1)
    else b.face('solid',sardinel,pintura?color:caraBorde)
-   if(barrio&&nivel===2&&!vado&&!bici&&!M&&!N&&!mediana127&&!verde54?.sinPintar?.(x+u*(s+e)/2,z+v*(s+e)/2))barrio.sardinel(b,Q,x,z,u,v,s,e)
-   if(mediana127||angosto)return
+   if(barrio&&nivel===2&&!vado&&!bici&&!M&&!N&&!mediana127&&min(cs,ce)>.2&&!verde54?.sinPintar?.(x+u*(s+e)/2,z+v*(s+e)/2))barrio.sardinel(b,Q,x,z,u,v,s,e)
+   if(mediana127||angosto||islote)return
    // El respaldo de la franja no va por dentro de un carril de TransMilenio: ahí la losa ya la recortó.
    if(red.zonaTM&&red.invasionTM&&[s,(s+e)/2,e].some(t=>{const [x,,z]=Q(t,2.57,0);return red.invasionTM(x,z,.4)}))return
    // El respaldo que cae en el vano no se ve, pero sigue dando sombra: una franja oscura en el muro de la zanja.
@@ -1192,6 +1255,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    const [x,,z]=P(p,q,0)
    for(const [A,B,C,H] of capas){
     const u=B[0]-A[0],v=B[1]-A[1],a=C[0]-A[0],d=C[1]-A[1],det=u*d-v*a
+    if(abs(det)<1e-6)continue
     const t=((p-A[0])*d-(q-A[1])*a)/det,m=((q-A[1])*u-(p-A[0])*v)/det
     if(t<-.001||m<-.001||t+m>1.001)continue
     h=max(h,A[2]+t*(B[2]-A[2])+m*(C[2]-A[2])+H-altura(x,z))
@@ -1868,11 +1932,13 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     }
     // A lo lejos manda lo que se ve: primero lo que falta hacia donde se mira, después mejorar lo que ya está y al
     // final lo de atrás. De la más cercana a la más lejana, las torres del fondo llegaban de últimas y, manejando,
-    // cada mejora de una cuadra cercana les quitaba el turno.
+    // cada mejora de una cuadra cercana les quitaba el turno. Pero la que está a menos de 250 m, o a 8 s, se mejora
+    // antes que lo que falta a más de 500 m (y lo que se recorre en 4 s, lo que tarda el turno en llegarle), que mientras
+    // tanto tiene su silueta: si no, llegaba con el carro encima.
     if(!sube&&d>112&&prioridad>1&&!enRuta){
-     const cx=i*256-x,cz=j*256-115-z
-     if(old>=1)prioridad=n===2?3.6:4
-     else if(d>214)prioridad=cx*fx+cz*fz>.5*hypot(cx,cz)?3.2:4.2
+     const cx=i*256-x,cz=j*256-115-z,f=cx*fx+cz*fz
+     if(old>=1)prioridad=n<2?4:d<max(250,abs(v)*8)&&f>-128?3.1:3.6
+     else if(d>214)prioridad=f>.5*hypot(cx,cz)?d<500+abs(v)*4?3:3.2:4.2
     }
     objetivos.push({i,j,id,d,delante,n,prioridad,rapido,vuelo:sube>0})
    }

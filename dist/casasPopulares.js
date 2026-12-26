@@ -161,8 +161,12 @@ export function pisoBarrio(id,T,mats){
   // Las carreras y las calles van a cota distinta: donde se cruzan no pelean por el mismo plano.
   cota:u=>abs(u)>.7071?.198:.191,
   pista(b,m,q,s,e,a,d,fase){const f=giro(fase+s),g=f+e-s;b.face(PIEL+(pieles[m][2]??''),q,'#ffffff',uvDe(m,[d,f,d,g,a,g,a,f]))},
-  anden(b,q,x,z,u,v,s,e,w){
-   const [m,t]=andenDe(B,x+u*(s+e)/2,z+v*(s+e)/2,u,v),f=giro(x*u+z*v+s),g=f+e-s;b.face(PIEL+(pieles[m][2]??''),q,new T.Color(t,t,t),uvDe(m,[f,2.57,g,2.57,g,w,f,w]))
+  // Lo mismo en la punta redonda de una calle que termina en un camino peatonal.
+  punta(b,m,q,{x,z,u,v,sentido:k}){
+   const o=x*u+z*v,f=giro(o*k);b.face(PIEL+(pieles[m][2]??''),q,'#ffffff',uvDe(m,q.flatMap(([X,,Z])=>[((Z-z)*u-(X-x)*v)*k,f+(X*u+Z*v-o)*k])))
+  },
+  anden(b,q,x,z,u,v,s,e,w,Ws=2.57,We=2.57){
+   const [m,t]=andenDe(B,x+u*(s+e)/2,z+v*(s+e)/2,u,v),f=giro(x*u+z*v+s),g=f+e-s;b.face(PIEL+(pieles[m][2]??''),q,new T.Color(t,t,t),uvDe(m,[f,Ws,g,We,g,w,f,w]))
   },
   sardinel(b,Q,x,z,u,v,s,e){
    const c=franjasEn(x+u*(s+e)/2,z+v*(s+e)/2);if(!c)return

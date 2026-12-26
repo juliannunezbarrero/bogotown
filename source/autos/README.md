@@ -67,7 +67,7 @@ expresión coincida. Los objetos de una misma regla se unen. Piezas:
 - `luna`: vidrios. Opción `"color":"273946"` (tono del juego). Espejos: `"uv":3.5`.
 - `rin`: solo las cuatro ruedas de rodadura (rin, llanta, freno). La rueda de
   repuesto y el timón van a `moldura`. De aquí salen ejes, vía y radio.
-- `faro`: luces. `"luz"`: 0 delantera, 1 freno y posición trasera, 2 direccional, 3 reversa.
+- `faro`: luces. `"luz"`: 0 delantera, 1 freno y posición trasera, 2 direccional, 3 reversa, 4 y 5 balizas que se alternan.
 - `omitir`: descarta el objeto (cubiertas transparentes de faros, motor, bajos invisibles).
 
 Opciones de regla: `"color":"rrggbb"` fija el color (si no, sale del material o
@@ -202,6 +202,25 @@ El de la Sprinter se rehace igual con `sprinter_lejos.py`, que se corre **despu�
   `dist/autosReales.js`). No hay material, textura ni llamada de dibujo nuevos.
 - Sin nombres ni logos de empresas. El rutero lleva el destino.
 - `mirar.py` dibuja cualquier malla de `dist/autos` con el procesador.
+
+## Ambulancia (hecha por código)
+
+`ambulancia.py` arma la ambulancia de furgón sobre camión liviano; tampoco sale de una malla bajada. Referencia: las que
+compró el Distrito en 2022, en fotos de bogota.gov.co, con sus franjas amarilla y roja y placa amarilla. Las medidas son
+estimadas a ojo: 5,3 m de largo con el peldaño, 2,25 de ancho con espejos, 2,86 de alto con la barra y 2,46 entre ejes.
+
+```
+uv run -q --with numpy,scipy,shapely python -I source/autos/ambulancia.py
+python3 source/autos/juntar.py <todas las claves de dist/autos/indice.json, en su orden>
+uv run -q --with numba,numpy,pillow python -I source/autos/mirar.py salida.jpg ambulancia tono=f1f1ec 320,2,8.5,1.35,.2
+```
+
+- Rótulos del numeral 13 de ambulancias terrestres (Resolución 3100 de 2019): «ambulancia» en todos los lados y el techo,
+  al revés adelante; TAB, municipio y estrella de la vida. Van en la malla como letras de trazo, sin textura.
+- Sin escudos ni logos de entidades. La estrella va sin la vara de Esculapio.
+- Las balizas son luces de tipo 4 y 5 en la pieza `faro`. Comparten un reloj en `dist/cars.js` y no suman material ni
+  llamadas de dibujo. De lejos quedan fijas.
+- Circula una sola, puesta en `createCars`; con peso 0 no entra al reparto ni cambia el de los demás.
 
 ### Cabina del conductor
 

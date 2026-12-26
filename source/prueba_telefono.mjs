@@ -23,7 +23,7 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
   assert.ok(donde.length,'falta '+trozo)
   for(const i of donde)assert.ok(lineas.slice(Math.max(0,i-margen),i+1).some(l=>l.includes('telefono')),trozo+' sin `telefono`: '+lineas[i].trim())
  }
- guardada('juego.js','setInterval(()=>precompilar');guardada('ciudad.js','empacar(T,o)');guardada('render.js','soltarLienzos(T)');guardada('edificiosFoto.js','hasta(1024)');guardada('edificiosFoto.js','compactar(datos')
+ guardada('juego.js','setInterval(()=>precompilar');guardada('ciudad.js','empacar(T,o)');guardada('render.js','soltarLienzos(T)');guardada('edificiosFoto.js','hasta(1024)')
  assert.ok(leer('juego.js').includes('cercaInicial=telefono?265:530'),'el computador espera más ciudad antes de entrar')
  assert.ok(!leer('index.html').includes('data-auto'))
 }

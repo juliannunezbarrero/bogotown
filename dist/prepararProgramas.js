@@ -340,7 +340,9 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  // y usa profundidad básica. El esqueleto del peatón cambia el programa.
  const actores=new T.Group()
  const siluetaMovil=()=>new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
- actores.add(new T.Mesh(geo,siluetaMovil()),new T.SkinnedMesh(geo,siluetaMovil()))
+ actores.add(new T.Mesh(geo,siluetaMovil()),new T.SkinnedMesh(geo,siluetaMovil()),
+  // El protagonista lleva dos gestos, y su número cambia la clave del programa.
+  new T.SkinnedMesh(gestos,siluetaMovil()))
  // Material.copy serializa userData y no copia el código propio.
  const copiar=m=>{
   const datos=m.userData;m.userData={}

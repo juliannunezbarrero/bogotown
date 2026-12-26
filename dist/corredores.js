@@ -383,3 +383,77 @@ export function amoblar(b,estilo,x,z,nx,nz,y,via){
   }
  }
 }
+
+// Remates de calle: donde una vía con carros termina justo sobre un camino peatonal (sendas 6 y 8 de la celda).
+// Cada uno: extremo x,z, rumbo de salida u,v y semiancho w. El contorno del asfalto le da la vuelta a esa punta.
+const cercaDe=(x,z,r,d)=>{
+ for(let k=1;k<r.length;k++){
+  const [a,b]=r[k-1],u=r[k][0]-a,v=r[k][1]-b,t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)))
+  if((x-a-t*u)**2+(z-b-t*v)**2<d*d)return true
+ }
+ return false
+}
+export function rematesPeatonales(vias,zonas,X,Z){
+ const sendas=zonas.filter(q=>q[0]===6||q[0]===8),lista=[]
+ if(!sendas.length)return lista
+ for(const via of vias)if(!via[6])for(const fin of [0,1]){
+  const r=via[3],n=r.length-1,[x,z]=r[fin?n:0],w=via[0]/100
+  // En el límite de la celda la calle sigue en la vecina.
+  if(Math.min(x-X,X+256-x,z-Z,Z+256-z)<.25)continue
+  if(!sendas.some(q=>cercaDe(x,z,q[1],1))||vias.some(o=>o!==via&&cercaDe(x,z,o[3],o[0]/100+.2)))continue
+  let k=fin?n-1:1
+  while(r[k]&&Math.hypot(x-r[k][0],z-r[k][1])<.5)k+=fin?-1:1
+  if(!r[k])continue
+  const l=Math.hypot(x-r[k][0],z-r[k][1])
+  const u=(x-r[k][0])/l,v=(z-r[k][1])/l,a=x+u*(w+2.57),d=z+v*(w+2.57)
+  // junto: detrás corre el andén de otra calle y la rampa vuelve a subir.
+  lista.push({x,z,u,v,w,nombre:via[2],clase:via[1],sentido:fin?1:-1,junto:vias.some(o=>o!==via&&cercaDe(a,d,o[3],o[0]/100+2.57))})
+ }
+ return lista
+}
+const rematesCelda=new Map()
+export function anotarRemates(id,lista){lista.length?rematesCelda.set(id,lista):rematesCelda.delete(id)}
+// De 0 (andén levantado) a 1 (rampa a ras) para las ruedas.
+export function rematado(x,z){
+ const lista=rematesCelda.get(Math.floor((x+128)/256)+'_'+Math.floor((z+243)/256))
+ if(lista)for(const r of lista){
+  const a=x-r.x,d=z-r.z,h=a*r.u+d*r.v,L=Math.hypot(a,d)
+  if(!r.junto&&h>0&&L<r.w+3.3)return Math.min(1,2*h/L)
+ }
+ return 0
+}
+// Para un tramo de bordillo, distancia desde cada punto hasta el bordillo que lo mira del otro lado del andén.
+// Devuelve null si no hay ninguno dentro del alcance: es lo normal y no cuesta nada más.
+export function enfrentados(bordes){
+ const lado=16,casillas=new Map()
+ for(const r of bordes)for(let k=1;k<r.length;k++){
+  const [a,b]=r[k-1],[c,d]=r[k],l=Math.hypot(c-a,d-b)
+  if(l<.02)continue
+  const s={a,b,u:(c-a)/l,v:(d-b)/l,l}
+  for(let i=Math.floor(Math.min(a,c)/lado);i<=Math.floor(Math.max(a,c)/lado);i++)for(let j=Math.floor(Math.min(b,d)/lado);j<=Math.floor(Math.max(b,d)/lado);j++){
+   const q=i*65536+j,lista=casillas.get(q)
+   if(lista)lista.push(s);else casillas.set(q,[s])
+  }
+ }
+ return (x,z,u,v,l,alcance)=>{
+  const X=x+u*l,Z=z+v*l,cerca=new Set()
+  for(let i=Math.floor((Math.min(x,X)-alcance)/lado);i<=Math.floor((Math.max(x,X)+alcance)/lado);i++)for(let j=Math.floor((Math.min(z,Z)-alcance)/lado);j<=Math.floor((Math.max(z,Z)+alcance)/lado);j++)for(const s of casillas.get(i*65536+j)??[]){
+   // Sentido contrario y a lo largo del mismo tramo, del lado del andén.
+   if(s.u*u+s.v*v>-.2)continue
+   const a=s.a-x,b=s.b-z,t0=a*u+b*v,t1=t0+(s.u*u+s.v*v)*s.l,w0=b*u-a*v,w1=w0+(s.v*u-s.u*v)*s.l
+   if(Math.max(t0,t1)>0&&Math.min(t0,t1)<l&&Math.max(w0,w1)>-.06&&Math.min(w0,w1)<alcance)cerca.add(s)
+  }
+  if(!cerca.size)return null
+  return t=>{
+   let m=9
+   for(const s of cerca){
+    const a=s.a-x-t*u,b=s.b-z-t*v,p=s.u*u+s.v*v,h=-(a*u+b*v)/p
+    if(h<-.01||h>s.l+.01)continue
+    const w=(b*u-a*v)+(s.v*u-s.u*v)*h
+    // Un separador de una sola raya guarda sus dos bordes en la misma línea. En una esquina aguda no cuenta el vecino.
+    if(w>(p<-.985?-.06:.02)&&w<alcance&&w<m)m=w
+   }
+   return m
+  }
+ }
+}

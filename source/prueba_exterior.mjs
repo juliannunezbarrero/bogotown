@@ -21,7 +21,7 @@ function entorno(cars=[]){
  })
  const ubicarAuto=(v,x,z,a)=>Object.assign(v,{x,z,a,nivel:offset94(x,z,a,v.subterraneo?-5.8:0)})
  const deps={pasoDeRuta,offsetPuente,traffic,cars,cabeAuto,ubicarAuto,offset94,enCarrilTM:()=>false,numeroCarriles,viasTransito94,moveTraffic:()=>{},mostrarAutos:()=>{},
-  permiteParqueoEnDosSentidos:()=>false}
+  ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
  const api=new Function(...Object.keys(deps),fuente+
   ';return {simular,colocar,construir,ruta,zonaExterior,limpiarTransito,desde:(x,z)=>nodos.get(claveNodo(x,z)).salidas[0]}')(...Object.values(deps))
  return {...api,q,cabeAuto,traffic}

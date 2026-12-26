@@ -30,7 +30,7 @@ export const carrilParalelo=()=>false`,
 }
 try{
  await Promise.all([
-  ...['vendedores','plazasVirrey','plazasMercadoDatos','centrosRevisadosGente','BufferGeometryUtils','sanVictorinoGente','calle19Gente','calle34Gente','norteOrientalGente','iglesiasPueblosDatos','justiciaDatos','sanAndresitosAnden','centrosRestantesGente','three.module.min','three.core.min'].map(n=>copyFile(new URL(n+'.js',base),join(tmp,n+'.js'))),
+  ...['vendedores','plazasVirrey','plazasMercadoDatos','corabastosGente','centrosRevisadosGente','BufferGeometryUtils','sanVictorinoGente','calle19Gente','calle34Gente','norteOrientalGente','iglesiasPueblosDatos','justiciaDatos','sanAndresitosAnden','centrosRestantesGente','three.module.min','three.core.min'].map(n=>copyFile(new URL(n+'.js',base),join(tmp,n+'.js'))),
   ...Object.entries(stubs).map(([n,s])=>writeFile(join(tmp,n),s))
  ])
  const cargar=n=>import(pathToFileURL(join(tmp,n+'.js')))
