@@ -3,6 +3,11 @@
 const q=new URLSearchParams(globalThis.location?.search)
 export const conSliders=q.has('sliders')
 const movil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
+// Calidad Baja, para computadores modestos. Cambia cosas que se crean al cargar (sombras, suavizado,
+// distancias), así que se decide aquí y escogerla o dejarla recarga el juego.
+let elegida=null
+try{elegida=globalThis.localStorage?.getItem('bogota.calidad')}catch{}
+export const baja=!movil&&(q.get('calidad')||elegida)==='baja'
 // Android flojo: las tarjetas que se quedan sin gráficos o casi nunca logran entrar (partidas de dic-2026): Adreno 610 y sus hermanas
 // menores, PowerVR Rogue y SGX, las demás PowerVR con 4 GB, y las Mali-T y la G31. Llevan menos de todo lo que ocupa memoria de GPU.
 export const flojo=(tarjeta,memoria=8)=>/Adreno\D*(?:[34]\d\d|5[01]\d|61[0-2])\b|PowerVR (?:Rogue|SGX)|Mali-(?:T\d|G31\b)/i.test(tarjeta)||/PowerVR/i.test(tarjeta)&&memoria<=4
@@ -20,14 +25,14 @@ export const ligero=q.has('ligero')?q.get('ligero')!=='0':/Android/.test(globalT
 const corto=movil||!globalThis.document||(globalThis.navigator?.deviceMemory??8)<8
 // Lo único que la regla de abajo mueve: cuántos espejos, hasta dónde son exactos, el vidrio más chico que
 // recibe uno (px de una pantalla de 1080) y qué parte de la resolución se dibuja.
-const PASOS=movil?[{espejos:ligero?1:3,exacto:250,tamano:43,vista:1}]:[
+const PASOS=movil?[{espejos:ligero?1:3,exacto:250,tamano:43,vista:1}]:baja?[{espejos:3,exacto:110,tamano:80,vista:1}]:[
  ...corto?[]:[{espejos:26,exacto:350,tamano:37,vista:1}],
  {espejos:16,exacto:250,tamano:43,vista:1},
  {espejos:16,exacto:250,tamano:43,vista:.86},
  {espejos:10,exacto:160,tamano:60,vista:.86},
  {espejos:6,exacto:110,tamano:80,vista:.75}]
 // El paso en que se queda cada calidad del menú. Automática no está: la mueve la regla. El celular tiene un solo paso.
-export const FIJAS=movil?{}:{fluida:PASOS.length-1,equilibrada:PASOS.findIndex(p=>p.vista<1),alta:0}
+export const FIJAS=movil?{}:{fluida:PASOS.length-1,equilibrada:PASOS.findIndex(p=>p.vista<1),alta:0,baja:0}
 // Lo que muestra el menú: lo elegido o, para quien venía del botón de resolución, lo que más se le parece.
 export const calidadGuardada=(elegida,resolucion)=>elegida==='alta'||elegida in FIJAS?elegida:resolucion==='maxima'?'alta':'auto'
 export const R={...PASOS[0],
@@ -44,6 +49,10 @@ export const R={...PASOS[0],
  autos:corto?42:120,autosVidrio:corto?42:44,sombraAutos:corto?23:119,
  // Parqueados en la calle, y árboles con volumen antes de pasar a lámina.
  parqueados:164,copas:movil?366:476}
+// En celular, menos carros parqueados: es memoria de la gráfica.
+if(movil)R.parqueados=60
+// Baja usa las distancias del celular.
+if(baja)Object.assign(R,{baja:1,cargar:406,medio:214,fino:88,autos:42,autosVidrio:42,sombraAutos:23,parqueados:60})
 // ?alcances=cargar:800,fino:200 prueba otros valores sin panel (source/medir_tirones.mjs --consulta).
 for(const par of (q.get('alcances')||'').split(',')){const [k,v]=par.split(':');if(k in R&&Number.isFinite(+v))R[k]=+v}
 export const radioCopas={value:R.copas}

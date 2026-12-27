@@ -25,7 +25,17 @@ const LUGARES={
  alameda:{x:744.4,z:-116.6,nombre:'la alameda'},
  museo:{x:944,z:-45,nombre:'el Museo del Chicó'},
  oficina93:{x:389.27,z:-140.2,nombre:'la oficina del jefe'},
- sigma:{x:-272,z:-552,nombre:'el edificio Sigma'}
+ sigma:{x:-272,z:-552,nombre:'el edificio Sigma'},
+ americas:{x:-5345,z:10146,nombre:'Plaza de las Américas'},
+ plazuela:{x:-4630.5,z:10151.8,nombre:'la Plazuela de las Américas'},
+ punta:{x:3085,z:11716,nombre:'Punta del Este'},
+ andino:{x:563,z:1023,nombre:'el Andino'},
+ gimnasio:{x:575,z:1966,nombre:'el Gimnasio Moderno'},
+ monserrate:{x:2954.4,z:7730.2,nombre:'el teleférico de Monserrate'},
+ mirador:{x:2608.7,z:-1181.2,nombre:'el mirador de La Calera'},
+ peaje:{x:4823.3,z:-829.9,nombre:'el peaje de Los Patios'},
+ suba:{x:-6672.5,z:-2144.5,nombre:'Suba, en la Calle 127'},
+ usaquen:{x:283.5,z:-3484,nombre:'la Calle 127 en Usaquén'}
 }
 const ir=(lugar,extra={})=>({tipo:'ir',lugar,...extra})
 const carro=()=>({tipo:'carro'})
@@ -72,7 +82,64 @@ const MISIONES=[
  {id:'vigilancia',titulo:'Vigilancia',pago:24000,
   personaje:{nombre:'Detective Rojas',modelo:2,persona:'hombre07',x:-76,z:-223.53},
   frase:'Necesito que siga a un carro sin que lo pille. Ni muy cerca ni muy lejos. Un minuto, y me cuenta para dónde va.',
-  pasos:[carro(),{tipo:'seguir',duracion:60,texto:'Sigue al carro marcado sin acercarte mucho'}]}
+  pasos:[carro(),{tipo:'seguir',duracion:60,texto:'Sigue al carro marcado sin acercarte mucho'}]},
+ // Encargos largos o delicados: pagan mucho más.
+ {id:'mudanza',titulo:'Trasteo en Kennedy',pago:45000,limite:170,sinChoques:true,
+  personaje:{nombre:'Doña Marta',modelo:1,persona:'mujer09',x:-5341,z:10141},
+  frase:'Me estoy trasteando para la Plazuela y la loza va atrás. Menos de tres minutos y sin un solo golpe, por favor.',
+  pasos:[carro(),ir('plazuela',{texto:'Lleva las cajas a la Plazuela sin chocar'})]},
+ {id:'caminata',titulo:'Mandado al centro comercial',pago:35000,
+  personaje:{nombre:'Don Álvaro',modelo:0,persona:'hombre03',x:-4636,z:10153},
+  frase:'Mijo, se me olvidó pagar un recibo en Plaza de las Américas. Vaya a pie, que allá no hay dónde parquear.',
+  pasos:[ir('americas',{aPie:true,texto:'Llega a pie a Plaza de las Américas'})]},
+ {id:'largo',titulo:'Del Sur a la montaña',pago:110000,domicilio:true,limite:900,
+  personaje:{nombre:'Yesid',modelo:0,persona:'repartidor01',x:-5345,z:10139},
+  frase:'Tengo un pedido grande para Punta del Este, al otro lado de la ciudad. Paga buenísimo si llega el carro entero.',
+  pasos:[carro(),ir('punta',{texto:'Entrega el pedido en Punta del Este'})]},
+ {id:'persecucion',titulo:'El carro sospechoso',pago:60000,
+  personaje:{nombre:'Sargento Ruiz',modelo:2,persona:'hombre07',x:-5355,z:10152},
+  frase:'Ese carro lleva toda la tarde dando vueltas al centro comercial. Sígalo minuto y medio sin que lo note.',
+  pasos:[carro(),{tipo:'seguir',duracion:90,texto:'Sigue al carro marcado sin acercarte mucho'}]},
+ {id:'teleferico',titulo:'Turistas al teleférico',pago:90000,domicilio:true,limite:480,
+  personaje:{nombre:'Paola',modelo:1,persona:'mujer05',x:3089,z:11730},
+  frase:'Mis primos quieren subir a Monserrate antes de que cierren. ¿Los lleva al teleférico sin estrellarnos?',
+  pasos:[carro(),ir('monserrate',{texto:'Lleva a los primos al teleférico'})]},
+ {id:'torres',titulo:'Regreso a Kennedy',pago:120000,limite:900,
+  personaje:{nombre:'Don Ramiro',modelo:0,persona:'hombre12',x:3079,z:11727},
+  frase:'Dejé las llaves del negocio donde mi hija, en la Plazuela. Cruzar toda la ciudad no es gratis: yo le reconozco.',
+  pasos:[carro(),ir('plazuela',{texto:'Llega a la Plazuela de las Américas'})]},
+ {id:'calera',titulo:'Atardecer en La Calera',pago:80000,limite:360,
+  personaje:{nombre:'Camila',modelo:3,persona:'oficinaf04',x:561,z:1027},
+  frase:'Quiero ver el atardecer desde La Calera y me quedan seis minutos de sol. ¿Arrancamos?',
+  pasos:[carro(),ir('mirador',{texto:'Sube al mirador de La Calera'})]},
+ {id:'peaje',titulo:'Sobre para el peaje',pago:55000,limite:200,
+  personaje:{nombre:'Don Efraín',modelo:2,persona:'oficina06',x:2607,z:-1178},
+  frase:'Mi compadre me espera en el peaje de Los Patios con una plata prestada. No lo haga esperar.',
+  pasos:[carro(),ir('peaje',{texto:'Lleva el sobre al peaje de Los Patios'})]},
+ {id:'ronda',titulo:'Ronda de cobros',pago:75000,limite:330,
+  personaje:{nombre:'Don Jairo',modelo:0,persona:'hombre17',x:574,z:1969},
+  frase:'Hoy toca cobrar en el Andino, el parque de la 93 y el Virrey. En el orden que quiera, pero antes de que cierren.',
+  pasos:[carro(),{tipo:'varios',lugares:['andino','parque93','virrey'],texto:'Haz los 3 cobros'}]},
+ {id:'suba',titulo:'Viaje hasta Suba',pago:150000,domicilio:true,sinChoques:true,limite:900,
+  personaje:{nombre:'Doña Lucía',modelo:3,persona:'mujer14',x:578,z:1964},
+  frase:'Mi nieta se gradúa en Suba y no confío en cualquiera. Lléveme sin un solo golpe y le pago como se merece.',
+  pasos:[carro(),ir('suba',{texto:'Lleva a Doña Lucía a Suba sin chocar'})]},
+ {id:'vueltas',titulo:'Piques del norte',pago:85000,limite:150,
+  personaje:{nombre:'La Mona',modelo:1,persona:'mujer05',x:99,z:433},
+  frase:'El Flaco es un principiante. Virrey, Andino, Gimnasio Moderno y Unilago en dos minutos y medio. ¿Puede?',
+  pasos:[carro(),ir('andino',{texto:'Anillo 1: el Andino'}),ir('gimnasio',{texto:'Anillo 2: el Gimnasio Moderno'}),ir('unilago',{texto:'Meta: Unilago'})]},
+ {id:'turista',titulo:'Guía por un día',pago:100000,domicilio:true,limite:720,
+  personaje:{nombre:'Mister Jones',modelo:2,persona:'oficina05',x:560,z:1020},
+  frase:'Good morning! Quiero conocer Monserrate, pero sin afanes y sin golpes. Pago en efectivo.',
+  pasos:[carro(),ir('monserrate',{texto:'Lleva al turista al teleférico de Monserrate'})]},
+ {id:'farmacia',titulo:'Domicilio: la droga',pago:65000,domicilio:true,limite:300,
+  personaje:{nombre:'Doña Nubia',modelo:1,persona:'mujer09',x:-115,z:293},
+  frase:'Mi mamá está en Usaquén sin la droga de la tensión. Es urgente, mijo, muévalo.',
+  pasos:[carro(),ir('usaquen',{texto:'Entrega la droga en Usaquén'})]},
+ {id:'museo',titulo:'El cuadro del museo',pago:70000,sinChoques:true,limite:240,
+  personaje:{nombre:'Profesora Elena',modelo:3,persona:'oficinaf04',x:944,z:-37},
+  frase:'Hay que llevar este cuadro al Gimnasio Moderno. Vale más que los dos juntos: ni un raspón.',
+  pasos:[carro(),ir('gimnasio',{texto:'Lleva el cuadro sin chocar'})]}
 ]
 const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // Un color por significado, igual en la calle y en los mapas: morado quien da un encargo,
@@ -108,6 +175,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   #charla b{color:#d3adff;font-size:16px}#charla p{margin:6px 0 12px}#charla p [lang=es]{font-size:.88em;opacity:.68}#charla .subtitulo{font-style:normal}#charla .pago{font-size:13px;opacity:.85}
   #charla .botones{display:flex;gap:10px;justify-content:flex-end;align-items:center}
   #charla button{padding:8px 16px;border-radius:20px;background:#ffffff1f;font-weight:600}#charla button.si{background:#b05cff;color:#fff}
+  #mision[hidden]{display:none}
   @media(pointer:coarse),(max-width:730px){
    #mision{right:var(--mx);top:calc(var(--top) + 132px);width:min(250px,calc(100vw - 166px));font-size:12px;padding:8px 10px}
    #mision b{font-size:13px}
@@ -240,6 +308,8 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
    const n=actual.pasos.length
    html=`<b>${tr(actual.titulo)}</b><div class="obj">${texto(s)}</div><div class="meta"><span>${n>1?tr('Paso {n} de {total}',{n:paso+1,total:n}):''}${n>1&&dist!=null?' · ':''}${dist!=null?Math.round(dist)+' m':''}</span>${tiempo}</div>`
   }
+  // Sin misión en marcha no hay letrero: los encargos se miran en el mapa.
+  if(panel.hidden===!!actual)panel.hidden=!actual
   if(html!==ultimoPanel){panel.classList.toggle('activa',!!actual);panel.innerHTML=html;ultimoPanel=html}
  }
 
@@ -311,6 +381,9 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   if(actual)return destinos().map(d=>({...d,nombre:tr(d.nombre),color:'#ffdb61',clave:true}))
   return gente.filter(disponible).map(q=>({x:q.g.position.x,z:q.g.position.z,nombre:q.nombre,color:'#b05cff'}))
  }
+
+ // Los encargos libres, para la sección Misiones del mapa: [nombre, pago, x, z, rumbo, inclinación].
+ api.lista=()=>gente.filter(disponible).map(q=>[tr(q.m.titulo)+' · '+q.nombre,pesos(q.m.pago),q.g.position.x,q.g.position.z+3,0,.1])
 
  pintar()
  return api

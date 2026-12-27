@@ -387,9 +387,9 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  const cuadros=[],doc={createElement:crearEl}
  const fuente=readFileSync(new URL('../dist/mapa.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'')
  const nada=()=>{}
- const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','mobile','horaLocal','lighting','rotular',
+ const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','mobile','horaLocal','lighting','rotular','trazarRuta',
   fuente+'\nreturn mapa')($,doc,{addEventListener:nada},class{observe(){}},f=>cuadros.push(f),1,()=>Promise.reject(Error('sin red')),{warn:nada},
-  t=>t,doble,glifo,(a)=>a,false,12,nada,nada)
+  t=>t,doble,glifo,(a)=>a,false,12,nada,nada,nada)
  const p={x:0,z:0,a:0}
  const api=mapa(p,nada,nada,[['Parque','Calle 93',30,40,0,0]])
  $('#barrio').hidden=true

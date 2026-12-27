@@ -1,0 +1,114 @@
+{
+ "nombre": "BMW S 1000 RR",
+ "archivo": "s1000rr/s1000rr.glb",
+ "autor": "lsalcedo",
+ "licencia": "CC BY 4.0",
+ "fuente": "https://sketchfab.com/3d-models/a182dd8acd07492f8f87bcc88637ddbb",
+ "frente": "-Y",
+ "largo": 2.05,
+ "ruedas": 2,
+ "familia": 0,
+ "estilo": "moto",
+ "placas": [
+  [
+   0.72,
+   1
+  ]
+ ],
+ "conductor": [
+  0,
+  0,
+  0
+ ],
+ "perfil": [
+  0.857,
+  0.16,
+  0.166
+ ],
+ "montura": {
+  "asiento": [
+   0.84,
+   0.24
+  ],
+  "manillar": [
+   1.0,
+   -0.3,
+   0.33
+  ],
+  "pies": [
+   0.36,
+   0.14,
+   0.19
+  ],
+  "parrilla": [
+   0.98,
+   0.78
+  ]
+ },
+ "quitar": "^Object_8",
+ "piezas": [
+  [
+   "^lejos_chapa",
+   "moldura",
+   {
+    "reducir": 0,
+    "trisLejos": 240,
+    "color": "1d3f8f"
+   }
+  ],
+  [
+   "^lejos_oscuro",
+   "moldura",
+   {
+    "color": "222326",
+    "reducir": 0,
+    "trisLejos": 140
+   }
+  ],
+  [
+   "^rin_",
+   "rin",
+   {
+    "tris": 3200,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro0_",
+   "faro",
+   {
+    "luz": 0,
+    "color": "f4f1e6",
+    "tris": 300,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro1_",
+   "faro",
+   {
+    "luz": 1,
+    "color": "c81e1e",
+    "tris": 250,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|.*(glass|vidrio)",
+   "luna",
+   {
+    "color": "2b3440",
+    "tris": 250,
+    "lejos": 0
+   }
+  ],
+  [
+   ".",
+   "moldura",
+   {
+    "tris": 6000,
+    "lejos": 0
+   }
+  ]
+ ]
+}

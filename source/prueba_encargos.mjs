@@ -149,17 +149,17 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
   assert.ok(gente.hablar()&&gente.hablar(),q.nombre+' '+(q.m?.id||'paso'))
  }
  const encargos=gente.lista.filter(q=>q.m)
- assert.equal(encargos.length,10)
+ assert.equal(encargos.length,24)
  // Cada persona realista que pide un personaje existe en calle/ (si no, el
  // juego reintenta la carga cada 10 s y el personaje no aparece).
  const pedidas=new Set(gente.lista.map(q=>q.persona).filter(Boolean))
  assert.ok(pedidas.size>=10)
  for(const n of pedidas)await access(new URL('calle/'+n+'.bin',raiz))
- assert.equal(m.puntos().length,10)
+ assert.equal(m.puntos().length,24)
  aceptar(encargos[1]);p.seat={salud:100};m.actualizar(.1,1);m.actualizar(76,2)
- assert.equal(m.puntos().length,10);assert.equal(arsenal.plata,0)
+ assert.equal(m.puntos().length,24);assert.equal(arsenal.plata,0)
  aceptar(encargos.find(q=>q.m.id==='tinto'));m.choque(5)
- assert.equal(m.puntos().length,10)
+ assert.equal(m.puntos().length,24)
  let esperado=0
  for(const q of encargos){
   assert.ok(q.activo(),q.m.id)
@@ -169,7 +169,7 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
     traffic.splice(0,traffic.length,{x:p.x+25,z:p.z,obj:{visible:true}})
     p.seat={salud:q.m.id==='abuela'?50:100}
    }else if(paso.tipo==='seguir'){
-    m.actualizar(59,30);assert.equal(arsenal.plata,esperado)
+    m.actualizar(paso.duracion-1,30);assert.equal(arsenal.plata,esperado)
     m.actualizar(1,31);continue
    }else{
     for(const meta of m.puntos().reverse()){
@@ -185,8 +185,8 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
   esperado+=q.m.id==='abuela'?15400:q.m.pago
   assert.equal(arsenal.plata,esperado,q.m.id)
  }
- assert.equal(m.puntos().length,10)
- console.log('Diez encargos, salud, pagos, chat y minimapa de la sala')
+ assert.equal(m.puntos().length,24)
+ console.log('Todos los encargos, salud, pagos, chat y minimapa de la sala')
  {
   const p={x:0,y:1,z:0}
   const scene=new T.Scene(),gente=personajes({T,scene,p,altura:()=>0})

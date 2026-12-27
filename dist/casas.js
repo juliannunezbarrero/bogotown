@@ -30,7 +30,15 @@ export const CASAS=[
  {id:'lagartos',nombre:'Penthouse en Los Lagartos',corto:'Penthouse de Los Lagartos',lugar:'Calle 119 · junto al Club Los Lagartos',precio:1200000,cupos:6,
   nota:'Último piso en edificio de ladrillo, a una cuadra del club, con seis cupos al frente.',
   portero:{nombre:'Don Hipólito',modelo:2,persona:'vigilante01',x:-4410,z:-1368.5},
-  garaje:{x:-4401.7,z:-1360.3,a:-1.4244,paso:6.2}}
+  garaje:{x:-4401.7,z:-1360.3,a:-1.4244,paso:6.2}},
+ {id:'plazuela',nombre:'Apartamento en la Plazuela de las Américas',corto:'Apartamento de la Plazuela',lugar:'Kennedy · Calle 22 Sur',precio:300000,cupos:2,
+  nota:'En el conjunto de ladrillo de la II etapa, con dos cupos.',
+  portero:{nombre:'Don Wilson',modelo:2,persona:'vigilante01',x:-4634.4,z:10158},
+  garaje:{x:-4629.1,z:10156.8,a:2.172,paso:6.4}},
+ {id:'punta',nombre:'Apartamento en Punta del Este',corto:'Apartamento de Punta del Este',lugar:'San Cristóbal · Calle 13 Sur',precio:700000,cupos:4,
+  nota:'En las torres frente a la montaña, con cuatro cupos.',
+  portero:{nombre:'Don Fabio',modelo:2,persona:'vigilante01',x:3115,z:11733.9},
+  garaje:{x:3111.3,z:11731.8,a:1.077,paso:6.4}}
 ]
 const CLAVE='bogotown.casas',AZUL=0x4cc9f0,TONO='#4cc9f0',VENTA='#9fb3bd'
 const casaDe=id=>CASAS.find(c=>c.id===id)
@@ -51,7 +59,9 @@ function leer(){
     color:Number.isInteger(r.color)?r.color:null}
   })
  }
- return {propias,ultima:propias.includes(d.ultima)?d.ultima:propias.at(-1)||null,garajes}
+ // Dónde duerme cada vehículo comprado en el concesionario: nombre → casa.
+ const vehiculos=Object.fromEntries(Object.entries(d.vehiculos||{}).filter(([,id])=>propias.includes(id)))
+ return {propias,ultima:propias.includes(d.ultima)?d.ultima:propias.at(-1)||null,garajes,vehiculos}
 }
 export function puertaVisita(id){
  const c=casaDe(id)
@@ -76,7 +86,11 @@ const enFrase=c=>idioma==='en'?tr(c.corto):c.corto[0].toLowerCase()+c.corto.slic
 // auto(): último carro que manejó el jugador. curar(n): vida. vestir: lo hace ropero.alCambiar en ropa.js.
 // mundo: lo que necesitan los interiores ({T,scene,mats,altura,piso,camera,renderer,jugador,invalidar})
 // y puede(), que devuelve por qué no se puede entrar ahora (policía, combate) o nada.
-export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}){
+// flota(): los vehículos comprados (concesionario.js). Ocupan cupo igual que los parqueados.
+// Edificio de ladrillo al atardecer para la tarjeta de venta (dibujo propio).
+const FACHADA='<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#3a2352" d="M0 120V86l40-22 36 20 44-30 40 34V120zM260 120V74l38 18 42-34 60 40v22z"/><path fill="#8c3b2e" d="M140 120V30h120v90z"/><path fill="#6d2a22" d="M134 24h132v9H134z"/><g fill="#ffd98a"><path d="M154 42h20v14h-20zM190 42h20v14h-20zM226 42h20v14h-20zM154 66h20v14h-20zM226 66h20v14h-20zM190 66h20v14h-20z"/></g><path fill="#241433" d="M150 90h44v30h-44z"/><path fill="#e9e3f5" d="M204 92h46v28h-46z"/><path stroke="#9a90b5" stroke-width="2" d="M204 99h46M204 106h46M204 113h46"/></svg>'
+
+export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo,flota}){
  const estado=leer()
  const estilo=document.createElement('style')
  estilo.textContent=`#casa{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:84vh;overflow:auto;pointer-events:auto;
@@ -93,7 +107,14 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
   #casa .salir,#casa .suave{background:#ffffff26;color:#fff;min-width:0}
   #casa.lado{left:auto;right:max(14px,env(safe-area-inset-right));transform:translateY(-50%);width:min(430px,94vw)}
   #fundido{position:fixed;inset:0;background:#05080a;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:30;display:grid;place-items:center;color:#cfe7ef;font:600 15px system-ui;letter-spacing:.04em}
-  @media(max-width:710px){#casa{font-size:12px;padding:12px}#casa.lado{left:50%;right:auto;transform:translate(-50%,-50%)}}`
+  #casa .fachada{position:relative;height:120px;margin:4px 0 12px;border-radius:16px;overflow:hidden;background:linear-gradient(#2b1d5e,#ff6a5c 78%,#ffc15a)}
+  #casa .fachada svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+  #casa .fachada span{position:absolute;left:10px;top:10px;padding:3px 11px;border-radius:999px;background:#fff;color:#1a1030;font-weight:800;font-size:12px}
+  #casa .rasgos{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}#casa .rasgos span{padding:6px 11px;border-radius:999px;background:#ffffff14;font-size:12px}
+  #casa .compra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:#ffffff0f;border:1px solid #ffffff1c}
+  #casa .compra small{display:block;opacity:.65;font-size:11px;text-transform:uppercase;letter-spacing:.1em}#casa .compra b{font-size:24px}
+  #casa .compra button{padding:11px 18px;border-radius:13px;font-weight:800}
+  @media(max-width:710px){#casa .fachada{height:84px}#casa .compra b{font-size:18px}#casa{font-size:12px;padding:12px}#casa.lado{left:50%;right:auto;transform:translate(-50%,-50%)}}`
  document.head.appendChild(estilo)
  const caja=document.createElement('div')
  caja.id='casa';caja.hidden=true
@@ -302,13 +323,36 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
     if(!lista[i]&&dd<distancia){mejor=i;distancia=dd}
    }
    if(!cerca)continue
-   if(mejor<0){say(tr('Garaje lleno: saca un carro o libera un cupo en la portería'));continue}
+   if(mejor<0||libres(casa)<1){say(tr('Garaje lleno: saca un carro o libera un cupo en la portería'));continue}
    const r=registro(usado)
    lista[mejor]=r;vivos.set(r,usado);usado.garaje=r;guardar()
    colocar(usado,cupo(casa,mejor))
    say(tr('{carro} guardado en el garaje · cupo {i} de {n}',{carro:nombreAuto(r),i:mejor+1,n:casa.cupos}))
    if(actual||modo)pintar()
   }
+ }
+
+ // ---- Cupos ----
+ const comprados=id=>Object.values(estado.vehiculos).filter(v=>v===id).length
+ const libres=c=>c.cupos-estado.garajes[c.id].filter(Boolean).length-comprados(c.id)
+ // Primero la casa donde se vive; después, cualquiera con espacio.
+ const hueco=()=>[casaDe(estado.ultima),...CASAS].find(c=>c&&propia(c)&&libres(c)>0)||null
+ function alojar(nombre){
+  const c=hueco()
+  if(!c)return false
+  estado.vehiculos[nombre]=c.id;guardar();return true
+ }
+ // Los comprados antes de tener garaje se acomodan en cuanto haya dónde.
+ function repartir(){
+  for(const v of flota?.()?.tuyos()||[])if(!estado.vehiculos[v.nombre]&&!alojar(v.nombre))break
+ }
+ function quitar(nombre){delete estado.vehiculos[nombre];guardar();repartir()}
+ function filasFlota(c){
+  repartir()
+  const lista=(flota?.()?.tuyos()||[]).filter(v=>estado.vehiculos[v.nombre]===c.id)
+  if(!lista.length)return `<p>${tr('Lo que compres en el concesionario se guarda aquí.')}</p>`
+  return lista.map(v=>`<div class="fila"><div><b>${v.nombre}</b><small>${tr('Se vende por {plata}',{plata:pesos(v.venta)})}</small></div>
+   <button data-sacar="${v.nombre}">${tr('Sacar')}</button><button class="suave" data-vender="${v.nombre}">${tr('Vender')}</button></div>`).join('')
  }
 
  // ---- Portería ----
@@ -319,12 +363,13 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
   if(modo){pintarAdentro(c,estado.garajes[c.id]);return}
   if(!propia(c)){
    caja.innerHTML=`${cabeza}<p>${tr(c.lugar)}. ${tr(c.nota)}</p>
-    <div class="fila"><div><b>${tr('Comprar esta casa')}</b><small>${c.cupos===1?tr('Ropero, garaje de 1 cupo y punto de reaparición.'):tr('Ropero, garaje de {n} cupos y punto de reaparición.',{n:c.cupos})}</small></div>
-     <span>${pesos(c.precio)}</span><button data-op="comprar" ${plata<c.precio?'disabled':''}>${plata<c.precio?tr('Te faltan {plata}',{plata:pesos(c.precio-plata)}):tr('Comprar')}</button></div>`
+    <div class="oferta"><div class="fachada">${FACHADA}<span>${tr('Se vende')}</span></div>
+     <div class="rasgos"><span>🚗 ${c.cupos===1?tr('Garaje: 1 cupo'):tr('Garaje: {n} cupos',{n:c.cupos})}</span><span>👕 ${tr('Ropero')}</span><span>📍 ${tr('Reapareces aquí')}</span></div>
+     <div class="compra"><div><small>${tr('Precio')}</small><b>${pesos(c.precio)}</b></div><button data-op="comprar" ${plata<c.precio?'disabled':''}>${plata<c.precio?tr('Te faltan {plata}',{plata:pesos(c.precio-plata)}):tr('Comprar esta casa')}</button></div></div>`
    caja.querySelector('.salir').onclick=cerrar
    caja.querySelector('[data-op=comprar]').onclick=()=>{
     if(propia(c)||!arsenal.pagar(c.precio))return pintar()
-    estado.propias.push(c.id);estado.ultima=c.id;guardar();alPagar?.()
+    estado.propias.push(c.id);estado.ultima=c.id;guardar();alPagar?.();repartir()
     say(tr('¡{casa} es tuyo! Parquea al frente para guardar el carro.',{casa:tr(c.corto)}));pintar()
    }
    return
@@ -334,7 +379,8 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
   caja.innerHTML=`${cabeza}<p>${tr(c.lugar)}. ${tr('Aquí reapareces si te tumban y aquí queda guardado tu avance.')}</p>
    ${c.interior&&mundo?`<div class="fila"><div><b>${tr('Subir al apartamento')}</b><small>${tr('Cama, clóset y llaves del garaje.')}</small></div><span></span><button data-op="entrar">${tr('Entrar')}</button></div>`:''}
    <div class="fila"><div><b>${tr('Descansar')}</b><small>${tr('Recupera toda la vida.')}</small></div><span></span><button data-op="descansar">${tr('Descansar')}</button></div>
-   <h4>${tr('Garaje · {i} de {n}',{i:lista.filter(Boolean).length,n:c.cupos})}</h4>${filasGaraje(c,lista)}
+   <h4>${tr('Tus vehículos')}</h4>${filasFlota(c)}
+   <h4>${tr('Garaje · {i} de {n}',{i:c.cupos-libres(c),n:c.cupos})}</h4>${filasGaraje(c,lista)}
    <h4>${tr('Ropero · {i} de {n} pintas',{i:tengo,n:PINTAS.length})}</h4>${filasRopa()}`
   caja.querySelector('[data-op=descansar]').onclick=()=>{curar?.(100);say(tr('Descansaste · vida al 100 % y partida guardada'))}
   const subir=caja.querySelector('[data-op=entrar]')
@@ -357,12 +403,23 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
   if(modo==='ropero')caja.innerHTML=`${cabeza(tr('Clóset'))}<p>${tr('Lo que compras en las tiendas de ropa queda colgado aquí.')}</p>
    <h4>${tr('Ropero · {i} de {n} pintas',{i:ropero.propias().length,n:PINTAS.length})}</h4>${filasRopa()}`
   else caja.innerHTML=`${cabeza(tr('Llaves del garaje'))}<p>${tr(c.lugar)}. ${tr('Parquea al frente y bájate para guardar un carro.')}</p>
-   <h4>${tr('Garaje · {i} de {n}',{i:lista.filter(Boolean).length,n:c.cupos})}</h4>${filasGaraje(c,lista)}`
+   <h4>${tr('Tus vehículos')}</h4>${filasFlota(c)}
+   <h4>${tr('Garaje · {i} de {n}',{i:c.cupos-libres(c),n:c.cupos})}</h4>${filasGaraje(c,lista)}`
   enlazar(c)
  }
  function enlazar(c){
   caja.querySelector('.salir').onclick=()=>modo?cerrarAdentro():cerrar()
   for(const b of caja.querySelectorAll('[data-cupo]'))b.onclick=()=>soltar(c,+b.dataset.cupo,tr('Cupo liberado: el carro queda en la calle'))
+  for(const b of caja.querySelectorAll('[data-vender]'))b.onclick=()=>{
+   if(flota().vender(b.dataset.vender))quitar(b.dataset.vender)
+   pintar()
+  }
+  for(const b of caja.querySelectorAll('[data-sacar]'))b.onclick=()=>{
+   // Sale al primer cupo del frente que no tenga un carro parqueado.
+   const i=Math.max(0,estado.garajes[c.id].findIndex(r=>!r))
+   if(!flota().sacar(b.dataset.sacar,cupo(c,i)))return say(tr('No puedes sacar el que estás manejando'))
+   say(tr('Ya está afuera: {nombre}',{nombre:b.dataset.sacar}));if(modo)cerrarAdentro();else cerrar()
+  }
   for(const b of caja.querySelectorAll('[data-pinta]'))b.onclick=()=>{
    const error=ropero.poner(b.dataset.pinta)
    say(error?tr(error):tr('Te cambiaste de ropa'));pintar()
@@ -373,6 +430,12 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
 
  return {
   estacionar(c){revisar(c)},
+  hueco,alojar,quitar,
+  cupos(){
+   repartir()
+   const mias=CASAS.filter(propia)
+   return {total:mias.reduce((s,c)=>s+c.cupos,0),usados:mias.reduce((s,c)=>s+c.cupos-libres(c),0)}
+  },
   actualizar(dt){
    if(estado.propias.length&&(reloj-=dt)<=0){reloj=.35;revisar()}
    sistema?.actualizar(dt)

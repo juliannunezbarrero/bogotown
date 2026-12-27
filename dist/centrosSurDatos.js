@@ -161,6 +161,8 @@ export const jardineras=[
 ]
 // Plazoletas de ladrillo: contorno, sobre el andén.
 export const plazoletas=[
+ // Plazoleta de la entrada de la rotonda de Plaza de las Américas, con sus banderas y letras.
+ {p:franja(americas.portal,0,26,.3,13)},
  {p:[[-2757.5,11823],[-2738,11816.5],[-2729,11820],[-2716,11838],[-2723,11849],[-2720,11855],[-2723.5,11863],[-2715,11860.5],[-2709.5,11866],[-2736,11880],[-2747,11846],[-2753,11841.5],[-2759,11841]]},
  // Plaza del Tunal (OSM 686495706), en dos partes: están en celdas distintas.
  {p:[[-2660,13630.5],[-2646,13629],[-2612.6,13627.2],[-2590,13626],[-2578,13614.5],[-2600,13589.5],[-2605,13585.5],[-2645,13589],[-2670,13619]]},

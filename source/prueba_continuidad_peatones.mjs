@@ -29,7 +29,7 @@ for(let i=-1;i<=4;i++)for(let j=-3;j<=1;j++){
 }
 const no=()=>false
 function escenario(mobile,bloqueo=no){
- const scene=new T.Scene(),deps={T,scene,mobile,hour:0,altura:()=>0,cars:[{sport:true}],bloqueo,
+ const scene=new T.Scene(),deps={R:{},T,scene,mobile,hour:0,altura:()=>0,cars:[{sport:true}],bloqueo,
   rutaPeatonal,carrilParalelo:ciclas.paralelo,enCorredor:no,hueco94:no,excavado:no,invasionTM:no,bloqueoTM:no,museoTM:null,personaDe:()=>0}
  return new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`
   mergeGeo=mergeGeometries

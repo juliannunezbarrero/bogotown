@@ -99,7 +99,8 @@ for(const k of modelos){
 // El intermunicipal no se reparte: sólo aparece vistiendo un carro de la reserva.
 assert.ok(revestirAuto(pool.at(-1),'intermunicipal',dosTonos(0xf0f0ec,0x2458a6),'SXT 318'))
 assert.ok(pool.at(-1).bus.destino&&pool.at(-1).semilargo>6.3)
-const todos=[...new Map([...pool,...traffic,taxi].map(q=>[q.real,q])).values()]
+// Los del concesionario sólo están entre los carros parqueados.
+const todos=[...new Map([...pool,...traffic,...cars.filter(q=>q.venta),taxi].map(q=>[q.real,q])).values()]
 assert.equal(todos.length,modelos.length)
 for(const q of todos){
  q.obj.visible=true

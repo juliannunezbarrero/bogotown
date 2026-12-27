@@ -102,3 +102,8 @@ body.mando #paradas button.actual{outline:3px solid var(--lime);outline-offset:-
 body.mando #barrio{padding-bottom:58px}
 body.mando #atlas{max-height:calc(100dvh - 72px)}
 body.mando #columna{width:min(100%,max(220px,calc(100dvh - 264px)))}
+.seccionesAtlas{display:flex;gap:8px;margin:0 0 10px}
+.seccionesAtlas button{flex:1;padding:9px;border-radius:11px;border:1px solid #ffffff30;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.seccionesAtlas button[aria-pressed=true]{background:#b05cff;border-color:#b05cff;color:#fff}
+#atlas[data-escala=ciudad][data-seccion=misiones] .pin:before{border-color:#d9b3ff;background:#7b2fd0}
+#atlas[data-seccion=misiones] #paradas small{color:#8dff9c;font-weight:700}

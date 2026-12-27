@@ -2,6 +2,7 @@ import {cargarPaisaje,paisajeSonoro} from './paisajeSonoro.js'
 import {coberturaEn} from './sueloPintado.js'
 import {sonidosTM} from './sonidosTM.js'
 import {sonidoTerminal} from './sonidoTerminal.js'
+import {vozMotor,bucleMotor,regimen,cambiar} from './motores.js'
 // Mezcla de calle en Web Audio. El banco es opcional y nunca bloquea el juego.
 // Sus cortes se producen con source/mezcla_calle.py.
 let descarga
@@ -192,7 +193,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  function preparar(c){
   if(ac===c)return
   detenerAviso()
-  ac=c;bucles=[];v8=null
+  ac=c;bucles=[];v8=null;propioSint=null;pieMotor=0
   // Limitar suavemente los picos de disparos y choques simultáneos, sin
   // realzar los sonidos de fondo entre eventos.
   mezcla=c.createWaveShaper()
@@ -504,7 +505,45 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   }
   v8=null
  }
- function deportivo(t,v,acelerar,vivo,reversa){
+ // El motor sintetizado del vehículo que se conduce, y el silbido del turbo si lo tiene.
+ let propioSint=null,pieMotor=0,vozActual=null
+ function apagarSint(t){
+  if(!propioSint)return
+  for(const canal of propioSint){canal.vol.setTargetAtTime(0,t,.026);canal.parar(t+.14)}
+  propioSint=null
+ }
+ function sintetico(t,v,acelerar,vivo,vmax,voz){
+  if(!propioSint){
+   propioSint=[bucle(bucleMotor(ac,voz.timbre),mezcla,'lowpass',900)]
+   if(voz.silbido)propioSint.push(bucle(ruido,mezcla,'bandpass',2600,9))
+  }
+  const [motorPropio,silbido]=propioSint
+  let hz,carga=acelerar,brillo
+  if(voz.electrico){
+   hz=(70+v*19)*voz.tono;brillo=5000
+  }else{
+   const anterior=marcha
+   if(t>=cambio)marcha=cambiar(v,vmax,marcha)
+   if(marcha!==anterior)cambio=t+.13
+   carga*=1-limitar((cambio-t)/.065)
+   const rpm=regimen(v,vmax,marcha,pieMotor,voz,t)
+   hz=rpm*voz.cil/120*voz.tono
+   brillo=420+hz*3.2+carga*2200
+  }
+  motorPropio.velocidad.setTargetAtTime(hz/100,t,.055)
+  motorPropio.hz.setTargetAtTime(Math.min(9000,brillo),t,.08)
+  // Con el acelerador sostenido el motor se mantiene arriba; al soltar baja sin apagarse.
+  const parado=voz.electrico?limitar(v/3+acelerar):1
+  motorPropio.vol.setTargetAtTime(vivo?voz.nivel*(.5+.5*Math.max(carga,pieMotor*.85))*parado:0,t,.06)
+  if(silbido){
+   silbido.hz.setTargetAtTime(1800+v*55+1200*pieMotor,t,.15)
+   silbido.vol.setTargetAtTime(vivo?voz.silbido*pieMotor*limitar(.25+v/vmax):0,t,.12)
+  }
+  propio.escape.vol.setTargetAtTime(0,t,.05)
+  propio.rueda.vol.setTargetAtTime(.092*limitar(v/22),t,.07)
+  propio.rueda.hz.setTargetAtTime(440+v*24,t,.1)
+ }
+ function deportivo(t,v,acelerar,vivo,reversa,tono=1){
   if(!v8)v8=muestrasV8.map(b=>bucle(b,mezcla,'lowpass',1500))
   const anterior=marcha
   // Relaciones más largas a fondo. Al levantar el pie no cambia de
@@ -526,22 +565,28 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   acelera.vol.setTargetAtTime(nivel*pie,t,.052)
   retiene.vol.setTargetAtTime(nivel*(1-pie)*.85,t,.075)
   for(const canal of v8){
-   canal.velocidad.setTargetAtTime(rpm/5570,t,.065)
+   canal.velocidad.setTargetAtTime(rpm/5570*tono,t,.065)
    canal.hz.setTargetAtTime(1100+rpm*.42+gas*1600,t,.09)
   }
   // Un fondo grave y un poco de rodadura. La capa de ralentí se
   // retira progresivamente para no duplicar el tono del escape.
-  rodar(propio,t,.65+.000098*rpm,vivo?.119*(1-.9*vueltas):0,285+rpm*.045,
+  rodar(propio,t,(.65+.000098*rpm)*tono,vivo?.119*(1-.9*vueltas):0,285+rpm*.045,
    .092*limitar(v/22),440+v*32)
  }
  let velocidadAnterior=0,empuje=0
  function conducir(t,dt,p,gas,freno){
   const q=p.seat,v=Math.abs(p.v),moto=q.tipo==='moto',pedal=bici(q)
   const acelerar=gas*p.v>=0&&!freno?Math.abs(gas):0
-  if(q.sport&&muestrasV8)deportivo(t,v,acelerar,q.salud!==0,p.v<0)
+  const voz=vozActual,vmax=q.vmax||21
+  pieMotor+=(acelerar-pieMotor)*(1-Math.exp(-dt*(acelerar>pieMotor?3:5)))
+  if(voz?.v8&&muestrasV8){
+   // La caja de la toma llega a 31 m/s: los más rápidos la estiran.
+   deportivo(t,v*Math.min(1,31/vmax),acelerar,q.salud!==0,p.v<0,voz.tono)
+  }else if(voz?.timbre)sintetico(t,v,acelerar,q.salud!==0,vmax,voz)
   else{
    // Histéresis para no alternar dos marchas en una pendiente.
-   const limites=[0,6.5,12,18,Infinity]
+   const tope=Math.max(1,vmax/21),limites=[0,6.5*tope,12*tope,18*tope,Infinity]
+   const tono=voz?.tono??1,claro=voz?.brillo??1
    if(v>limites[marcha+1]){marcha++;cambio=t+.14}
    if(marcha&&v<limites[marcha]-1.6)marcha--
    // Al llegar al límite de velocidad se mantiene el régimen sin
@@ -550,9 +595,10 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    velocidadAnterior=v
    empuje+=(avance-empuje)*(1-Math.exp(-dt*3))
    const carga=acelerar*limitar((t-cambio+.065)/.065)
-   const rpm=(.48+v*[.235,.124,.091,.067][marcha]+.29*carga)*(moto?1.41:q.sport?1.18:q.suv?.88:1)
-   const fuerza=pedal||q.salud===0?0:.151+.031*rpm+(.055+.056*empuje)*carga
-   rodar(propio,t,rpm,fuerza,(moto?1240:510)+(260+240*empuje)*carga+180*rpm,
+   const giro=.48+v*[.235,.124,.091,.067][marcha]/tope+.29*carga+.55*pieMotor*limitar(1-v/8)
+   const rpm=giro*(pedal?1:tono)
+   const fuerza=pedal||q.salud===0?0:.151+.031*rpm+(.055+.056*empuje)*carga+.03*pieMotor
+   rodar(propio,t,rpm,fuerza,((moto?1240:510)+(260+240*empuje)*carga+180*rpm)*claro,
     (pedal?.026:.098)*limitar(v/(pedal?9:19)),(pedal?845:480)+v*39)
   }
   const derrape=limitar(Math.max(freno||gas*p.v<0?(v-2)/9:0,(v*Math.abs(p.steer)-8)/7))
@@ -668,7 +714,8 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   const t=c.currentTime
   abordo=piso?.enBus??null
   if(vehiculo!==p.seat){
-   apagarV8(t)
+   apagarV8(t);apagarSint(t)
+   pieMotor=0;vozActual=p.seat&&!bici(p.seat)?vozMotor(p.seat):null
    velocidadAnterior=Math.abs(p.v);empuje=0
    vehiculo=p.seat;apoyoDesde=0;marcha=cambio=paso=0;aire=false;faseAnterior=null
    if(!vehiculo){

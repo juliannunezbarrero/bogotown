@@ -26,13 +26,13 @@ export function reset(){
   detenerGolpe(q)
   const [x,z,a,bahia]=places[i]
   Object.assign(q,{bahia,salud:100,desplazado:false,contacto:0,apoyo:0,inclinacionVial:undefined})
-  if(q.pool){q.obj.visible=false;return}
+  if(q.pool||q.venta){q.obj.visible=false;return}
   ubicarAuto(q,x,z,a);q.obj.visible=true
  })
  for(let i=rides.length-1;i>=0;i--)if(rides[i].delTrafico)devolverPiloto(actor,i)
  for(const q of rides){
   Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null})
-  q.obj.visible=true
+  q.obj.visible=!q.oculto
   poseRide(q)
  }
  Object.assign(actor,origin)
@@ -175,18 +175,22 @@ function dinamica(p,c,dt,f,s,freno){
  const propio=bus?POR_BUS[c.real]:bici?null:rendimiento(c)
  const maxSpeed=propio?propio[0]:bus?16.7:c.ride?(bici?10:21):c.sport?28:van?17:c.suv?20:19
  const potencia=propio?propio[1]:bus?3.65:c.ride?(bici?2.65:6.2):c.sport?9.2:van?4.45:c.suv?5.7:6.6
- const friccion=(bici?.46:c.ride?.72:.95)+.006*p.v*p.v
+ // Los súper van perfilados: frena menos el aire y frenan más las pastillas.
+ const veloz=maxSpeed>40
+ c.vmax=maxSpeed
+ const friccion=(bici?.46:c.ride?.72:.95)+(veloz?.0022:.006)*p.v*p.v
  const gravedad=clip(9.81*sin(c.inclinacionVial??c.obj.rotation.x),-4.25,4.25)
  const opuesto=f*p.v<0,detener=freno||opuesto
  const fuerza=detener?0:f*(f<0?(bici?1.9:4.6):potencia)*(1-.28*velocidad/maxSpeed)
- const retencion=freno?(bici?6:c.ride?9:van?10:14):opuesto?abs(f)*(bici?4.8:van?7:10):0
+ const retencion=freno?(bici?6:c.ride?9:van?10:14)*(veloz?1.35:1):opuesto?abs(f)*(bici?4.8:van?7:10):0
  const siguiente=p.v+(fuerza-((f||velocidad>.55)&&!freno?gravedad:0))*dt
  p.v=clip(Math.sign(siguiente)*max(0,abs(siguiente)-(retencion+friccion)*dt),-(bici?1.7:c.ride||bus?3:7),maxSpeed)
  if(detener&&anterior*p.v<=0)p.v=0
- const ritmo=s*p.steer<=0?10.6:(c.ride?10:8.7)/(1+.036*velocidad)
+ // Con las flechas táctiles (p.flechas) el volante llega antes y cierra un poco más: el dedo no anticipa como en teclado.
+ const ritmo=(s*p.steer<=0?10.6:(c.ride?10:8.7)/(1+.036*velocidad))*(p.flechas?2.4:1)
  p.steer+=(s-p.steer)*(1-Math.exp(-ritmo*dt))
  const agarre=propio?propio[2]:bus?3.9:bici?3.6:c.ride?6.7:c.sport?9:van?5.2:c.suv?6.4:7.4
- const curva=(c.ride?.66:.69)/batalla
+ const curva=(c.ride?.66:.69)*(p.flechas?1.2:1)/batalla
  const k=p.steer*curva/hypot(1,curva*p.v*p.v/agarre)
  p.volante=Math.atan(k*batalla)
  const lateral=p.v*p.v*k,acel=clip((p.v-anterior)/max(.001,dt),-10,8)
@@ -200,8 +204,8 @@ function soltar(p){
  p.balance=p.empuje=p.arrastre=p.volante=0
 }
 // Cada modelo anda distinto: [velocidad máxima en m/s, potencia, agarre].
-// Lo que más corre es un carro (el deportivo y después el Tesla); las motos
-// grandes quedan entre los sedanes rápidos y los carros de ciudad.
+// Los súper carros y las motos de alto cilindraje corren dos y tres veces lo que
+// un carro o una moto corrientes; el que más, el Chiron.
 const POR_MODELO={
  // Ciudad y entrada
  picanto3:[15.5,4.9,7.2],twingo:[14.5,4.5,7],grandi10:[16,5.1,7.2],hb20:[17,5.5,7.4],dolphin:[17.5,6.8,7.3],
@@ -216,12 +220,16 @@ const POR_MODELO={
  hilux8:[19.5,5.6,5.9],frontier:[19.5,5.5,5.9],ranger:[20.5,6,6],
  // Carga y pasajeros
  kangoo:[16.5,4.6,5.6],h1:[17,4.5,5.3],trafic:[16.5,4.3,5.2],ducato:[15.5,4,5],n300:[13.5,3.6,4.8],
- nhr:[13.5,3.2,4.6],sprinter:[15,3.5,4.6]
+ nhr:[13.5,3.2,4.6],sprinter:[15,3.5,4.6],
+ // Súper carros del concesionario.
+ gtr:[62,21,10.2],gt3:[63,21,10.6],p1:[68,23,10.6],sf90:[68,23,10.6],veneno:[70,23,10.4],chiron:[75,24,10.2]
 }
 const POR_MOTO={'Honda PCX 160':[18.5,5.9,6.6],'Motoneta':[18.5,5.9,6.6],'Yamaha YBR 125':[17.5,5.4,6.6],'Street 150':[17.5,5.4,6.6],'Trail':[20,6.2,6.9],
  'Honda Super Cub':[15.5,4.7,6.3],'Motoneta clásica':[15.5,4.7,6.3],'Naked 200':[21,6.6,6.9],'Naked 150':[23,7.2,7.1],
- 'Rappi reparto en moto':[17.5,5.3,6.4],'Bajaj Pulsar 135':[21,6.6,6.9],'Yamaha FZ16':[23,7.2,7.1]}
-const DEPORTIVO=[31,10.4,9.2],TAXI=[17.5,5.6,7.2]
+ 'Rappi reparto en moto':[17.5,5.3,6.4],'Bajaj Pulsar 135':[21,6.6,6.9],'Yamaha FZ16':[23,7.2,7.1],
+ 'Kawasaki Z1000':[52,18,9.6],'Yamaha MT-09':[50,17.5,9.6],'BMW S 1000 RR':[62,21,10.2],'Ducati Panigale V4':[62,21.5,10.2],
+ 'Suzuki Hayabusa':[65,20,9.8],'Kawasaki Ninja H2':[68,23,10],'Yamaha YZF-R1':[61,20.5,10.2]}
+const DEPORTIVO=[46,15,9.6],TAXI=[17.5,5.6,7.2]
 // El de carretera pesa 16 toneladas: arranca despacio y sólo corre en recta larga.
 const POR_BUS={intermunicipal:[22,2.4,3.4]}
 function rendimiento(c){

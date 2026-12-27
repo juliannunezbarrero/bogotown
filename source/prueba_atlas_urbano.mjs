@@ -11,8 +11,8 @@ const leer=p=>readFile(new URL('../dist/'+p,import.meta.url))
 const src=(await leer('mapa.js')).toString().replace(/^import .*$/gm,'').split('export function mapa')[0]
 class Lineas{moveTo(){}lineTo(){}rect(){}}
 const ctx=new Proxy({createImageData:(w,h)=>({data:new Uint8Array(w*h*4)})},{get:(o,k)=>o[k]||(()=>{})})
-const preparar=Function('document','Path2D','interiorMapa','lejana','bloquesPintados',src+';return prepararAtlas')(
- {createElement:()=>({getContext:()=>ctx})},Lineas,interiorMapa,()=>0,bloquesPintados)
+const preparar=Function('document','Path2D','interiorMapa','lejana','bloquesPintados','mobile',src+';return prepararAtlas')(
+ {createElement:()=>({getContext:()=>ctx})},Lineas,interiorMapa,()=>0,bloquesPintados,false)
 const [base,norte,ciudad]=await Promise.all(['atlas','atlasNorte','urbana/atlas'].map(async n=>JSON.parse(gunzipSync(await leer('ciudad/'+n+'.bin')))))
 for(const parte of [norte,ciudad])for(let k=0;k<2;k++)for(const v of parte[k])base[k].push(v)
 const atlas=await preparar(base,ciudad[2])

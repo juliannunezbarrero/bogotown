@@ -21,6 +21,7 @@ try{
  const fijas=['cartografia','three.module.min','three.core.min','GLTFLoader','SkeletonUtils','BufferGeometryUtils','arsenal','idioma','carrera']
  const stubs={
   desniveles:`export {excavado} from '${new URL('desniveles.js',dist).href}'`,
+  nivelGrafico:"export const R={}",
   render:"import * as T from './three.module.min.js';export {T};export const scene=new T.Scene(),mobile=false,hour=0",
   coupe:'export const prepararCupe=()=>{}',relieve:'export const altura=()=>0',carrilTM:'export const invasionTM=()=>false',pisoTM:'export const bloqueoTM=()=>false',
   hundido:'export const hueco94=()=>false',cierreBavaria:'export const enCorredor=()=>false',carriles:'export const rutaPeatonal=()=>null',

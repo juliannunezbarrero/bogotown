@@ -5,6 +5,7 @@ import {lejana} from './relieve.js'
 import {$,lighting,horaLocal,mobile} from './render.js'
 import {descomprimir} from './chico.js'
 import {tr} from './idioma.js'
+import {trazarRuta} from './ruta.js'
 import {doble,glifo,segun} from './leyendas.js'
 const partida=['Balcony 93','Carrera 16',5.45,-140.25,-1.45,.13]
 const chico=[
@@ -15,6 +16,7 @@ const chico=[
 // Los únicos lugares con punto en el mapa: sitios conocidos en zonas trabajadas a detalle. Los
 // demás conservan su enlace directo (?lugar=…) y salen sólo al buscarlos por nombre.
 const conPunto=new Set([
+ 'Plaza de las Américas · Kennedy','Punta del Este · San Cristóbal','Plazuela de las Américas · II etapa',
  'Aeropuerto El Dorado · Fontibón','Avioneta · El Dorado, aviación general','Avioneta · pista de Guaymaral',
  'Plaza de Bolívar · La Candelaria','Acceso a Monserrate · Santa Fe','Teleférico y funicular de Monserrate','Sendero de Monserrate',
   'Monserrate · estación del teleférico','Santuario de Monserrate · Santa Fe','Santuario de Guadalupe · Santa Fe','Museo Nacional · Santa Fe',
@@ -50,7 +52,7 @@ async function prepararAtlas([vias,zonas,lugares],barrios){
  const red=new Map(),nombres=new Map(),ejes=Array.from({length:4},()=>new Path2D())
  const fondo=document.createElement('canvas')
  const g=fondo.getContext('2d',{alpha:false})
- fondo.width=fondo.height=2304
+ fondo.width=fondo.height=mobile?1152:2304
  g.scale(fondo.width/ancho,fondo.height/ancho)
  g.translate(mitad,mitad-medioZ)
  g.fillStyle='#203234';g.fillRect(-mitad,medioZ-mitad,ancho,ancho)
@@ -271,7 +273,7 @@ const nombreDe=d=>traducir(d[0]),zonaDe=d=>traducir(d[1])
 // En inglés una vía genérica («Vía de servicio») aparece también por su traducción.
 const viaTraducida=(via,q)=>{const s=tr(via);return s!==via&&normalizar(s).includes(q)}
 
-export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
+export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],ruta=null,encargos=null){
  const modal=$('#barrio'),foto=$('#vistaMapa'),list=$('#paradas'),aqui=$('#aqui')
  const panel=$('#atlas'),luz=$('#luz'),cerrar=$('#cerrarMapa'),pie=$('#columna .pie')
  modal.setAttribute('aria-label',tr('Mapa de Bogotá'))
@@ -284,6 +286,11 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  busqueda.type='search';busqueda.id='buscarVia';busqueda.placeholder=tr('Buscar lugar o vía');busqueda.autocomplete='off'
  busqueda.setAttribute('aria-label',tr('Buscar lugar o vía'))
  list.before(busqueda)
+ // Dos secciones: los lugares de la ciudad y las misiones que se pueden tomar.
+ const secciones=crear('div',null,'seccionesAtlas')
+ const verLugares=crear('button',tr('Lugares')),verMisiones=crear('button',tr('Misiones'))
+ secciones.setAttribute('role','group');secciones.append(verLugares,verMisiones);busqueda.before(secciones)
+ let enMisiones=false
  const barra=crear('div',null,'accionesAtlas'),inicio=crear('button',tr('Volver al inicio'))
  luz.before(barra);barra.append(inicio,luz)
  const canvas=crear('canvas'),g=canvas.getContext('2d'),pines=crear('div',null,'puntosAtlas')
@@ -336,6 +343,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  }
  function fijar(d){
   marca=d;ultimoMetro=-1
+  ruta?.pedir()?.then(refrescar)
   miniTexto.innerHTML=rotuloMini
   verMarca.textContent=d?'◎  '+nombreDe(d):''
   seleccionarPunto(null)
@@ -387,6 +395,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
   aqui.style.setProperty('--rumbo',(p.a+(p.aim||0))+'rad')
   const ocupados=aqui.hidden?[]:[[px,py,17,17]]
   if(!local())ocupados.push([22,24,15,21],[50,h-18,48,14])
+  if(!local())trazarRuta(g,ruta?.puntos(),p,proyectar,4)
   pulsables=[]
   const registrar=(x,y,d,r,nombre,ex,ez)=>pulsables.push({x,y,d,r,nombre,ex,ez})
   for(const d of new Set([elegido,marca])){
@@ -492,11 +501,12 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
  function filtrar(){
   const q=nombreVia(normalizar(busqueda.value))
   const coincidencias=[]
-  const datos=local()?chico:((q?atlas?.lugares:atlas?.visibles)||[])
+  const misiones=enMisiones&&!local()
+  const datos=local()?chico:misiones?(encargos?.()||[]):((q?atlas?.lugares:atlas?.visibles)||[])
   datos.forEach((d,i)=>{
    if(!q||normalizar(d[0]+' '+d[1]).includes(q)||normalizar(nombreDe(d)+' '+zonaDe(d)).includes(q))coincidencias.push([d,i])
   })
-  if(q&&!local()&&atlas){
+  if(q&&!local()&&!misiones&&atlas){
    const esquina=cruce(q,atlas.calles,p.x,p.z,datos)
    if(esquina&&!coincidencias.some(([d])=>d===esquina))coincidencias.unshift([esquina,-1])
    const barrios=atlas.barrios.filter(d=>normalizar(d[0]).includes(q))
@@ -528,7 +538,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
    }
    return {pin,op,i,destino,idx}
   })
-  if(!elementos.length)list.append(crear('p',q?tr('Sin coincidencias.'):fallo?tr('No se pudo cargar la red vial.'):tr('Cargando el mapa…'),'sinParadas'))
+  if(!elementos.length)list.append(crear('p',misiones&&!q?tr('No hay misiones libres ahora. Termina la que tienes.'):q?tr('Sin coincidencias.'):fallo?tr('No se pudo cargar la red vial.'):tr('Cargando el mapa…'),'sinParadas'))
   if(fallo&&!local()){
    const reintento=crear('button',tr('Reintentar'))
    reintento.onclick=cargar;list.append(reintento)
@@ -567,12 +577,17 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[]){
   foto.style.backgroundImage=local()?'url(ortofoto.webp)':''
   guia.innerHTML=local()?tr('Selecciona una parada'):doble(tr('Arrastra o toca una vía'),tr('Elige una vía o una parada'))
   controles.hidden=escala.hidden=flecha.hidden=local()
+  secciones.hidden=local()
+  panel.dataset.seccion=enMisiones&&!local()?'misiones':'lugares'
+  verLugares.setAttribute('aria-pressed',!enMisiones);verMisiones.setAttribute('aria-pressed',enMisiones)
   busqueda.value='';busqueda.placeholder=local()?tr('Buscar parada'):tr('Lugar, vía o cruce (11 con 82)')
   pie.innerHTML=local()?tr('Foto aérea: SDP / IDECA'):'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Catastro Bogotá'
   mensaje(local()||atlas?'':tr('Cargando vías…'))
   if(!local()&&!atlas)cargar()
   filtrar()
  }
+ verLugares.onclick=()=>{enMisiones=false;seleccionar(modo)}
+ verMisiones.onclick=()=>{enMisiones=true;seleccionar(modo)}
  const relativo=e=>{
   const r=foto.getBoundingClientRect()
   return [e.clientX-r.left,e.clientY-r.top]

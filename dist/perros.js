@@ -6,6 +6,7 @@
 // son una InstancedMesh; la raza sale del tinte, la escala, el ancho y el largo
 // de las patas. Las correas son una sola LineSegments y las sombras de contacto
 // otra InstancedMesh: tres dibujos más una persona por escena cercana.
+import {R} from './nivelGrafico.js'
 import {T,scene,mobile} from './render.js'
 import {altura} from './relieve.js'
 import {bloqueo,calleCercana} from './espacio.js'
@@ -14,7 +15,7 @@ import {modeloPersona,escenaEditable,personaDe} from './modelosPersonas.js'
 import {sueloDePie} from './personajes.js'
 const {sin,cos,atan2,hypot,min,max,abs,floor,sqrt,PI}=Math
 const envolver=a=>atan2(sin(a),cos(a)),limitar=(x,a,b)=>max(a,min(b,x))
-const MAX=mobile?6:12,RADIO=mobile?42:62,DUENOS=mobile?1:3
+const MAX=R.baja?2:mobile?6:12,RADIO=mobile||R.baja?42:62,DUENOS=mobile||R.baja?1:3
 // Razas del norte: [cruz m, largo de patas, ancho, color sRGB, cuánto tiñe].
 // El tinte sobre el pelaje del pastor conserva sus sombras; 0 deja el pastor.
 const RAZAS={

@@ -769,6 +769,8 @@ function moverSemaforo(q,dt,reloj,p,t){
 }
 
 // ---------------------------------------------------------------------------
+// Los tipos de puesto que venden algo de comer (economia.js).
+const COMESTIBLES=new Set(['tinto','frutas','parrilla','helados','chaza','obleas'])
 export function vendedores({altura:a}){
  altura=a
  let lote=null,ids=null
@@ -1102,7 +1104,21 @@ export function vendedores({altura:a}){
   }
   return oido
  }
- const api={actualizar,estado,mostrar,cercano,alarmar}
+ // Dónde se puede comprar comida, para el mapa. La lista se rehace sólo cuando cambian los puestos.
+ let comidas=[],firma=''
+ function puntos(){
+  const nueva=lugares.size+'/'+periodo+'/'+activos.size
+  if(nueva!==firma){
+   firma=nueva;comidas=[]
+   for(const l of lugares.values()){
+    if(l.estado==='no')continue
+    const modelo=elegir(l,periodo),tipo=Object.keys(TIPOS).find(k=>TIPOS[k].includes(modelo))
+    if(COMESTIBLES.has(tipo))comidas.push(l.pos??l)
+   }
+  }
+  return comidas
+ }
+ const api={actualizar,estado,mostrar,cercano,alarmar,puntos}
  globalThis.__vendedores=api
  return api
 }

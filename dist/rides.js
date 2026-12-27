@@ -17,7 +17,15 @@ const modelos=[
  {nombre:'Motoneta clásica',real:'Honda Super Cub',tipo:'moto',color:0x902c24,carga:false,forma:'classic',malla:'crypton'},
  {nombre:'Rappi reparto en moto',tipo:'moto',color:0x272a28,carga:true,forma:'rappi',malla:'boxer'},
  {nombre:'Naked 200',real:'Bajaj Pulsar 135',tipo:'moto',color:0x8c1c22,carga:false,forma:'street',malla:'pulsar'},
- {nombre:'Naked 150',real:'Yamaha FZ16',tipo:'moto',color:0x1b4f8f,carga:false,forma:'street',malla:'fz'}
+ {nombre:'Naked 150',real:'Yamaha FZ16',tipo:'moto',color:0x1b4f8f,carga:false,forma:'street',malla:'fz'},
+ // Alto cilindraje: corren más que el carro deportivo (POR_MOTO en control.js).
+ {nombre:'Z1000',real:'Kawasaki Z1000',tipo:'moto',color:0x1d1f24,carga:false,forma:'street',malla:'z1000'},
+ {nombre:'MT-09',real:'Yamaha MT-09',tipo:'moto',color:0x8c1014,carga:false,forma:'street',malla:'mt09'},
+ {nombre:'S 1000 RR',real:'BMW S 1000 RR',tipo:'moto',color:0x1d3f8f,carga:false,forma:'street',malla:'s1000rr'},
+ {nombre:'Panigale V4',real:'Ducati Panigale V4',tipo:'moto',color:0xa30f14,carga:false,forma:'street',malla:'panigale'},
+ {nombre:'Hayabusa',real:'Suzuki Hayabusa',tipo:'moto',color:0x8b8d91,carga:false,forma:'street',malla:'hayabusa'},
+ {nombre:'Ninja H2',real:'Kawasaki Ninja H2',tipo:'moto',color:0x17181b,carga:false,forma:'street',malla:'ninjah2'},
+ {nombre:'YZF-R1',real:'Yamaha YZF-R1',tipo:'moto',color:0x14245c,carga:false,forma:'street',malla:'r1'}
 ]
 // Materiales de las mallas reales: uno por pieza y uno por color de pintura.
 const reales=new Map()
@@ -572,7 +580,7 @@ export function createRides(){
   const {real}=obj.userData
   const semibatalla=real?datosAuto(real).ejes[3]:spec.tipo==='bike'?.54:.655
   // Andén oriental de la carrera 16, con la salida hacia la calzada.
-  const origen={x:4.7,z:[-127,-129.6,-132.2,-144,-146.8,-149.6,-152.4,-155.2,-158,-160.8][i],a:-1.26}
+  const origen={x:4.7,z:[-127,-129.6,-132.2,-144,-146.8,-149.6,-152.4,-155.2,-158,-160.8,-163.6,-166.4,-169.2,-172,-174.8,-177.6,-180.4][i],a:-1.26}
   const q={ride:true,id:i,spec:i,modelo:real&&spec.real||spec.nombre,pendiente:real,tipo:spec.tipo,carga:spec.carga,dimensiones:{x:.05,z:-semibatalla,w:semibatalla},origen,...origen,obj,color:paint,tomado:false}
   obj.userData.auto=true;pose(q)
   scene.add(obj);rides.push(q)
@@ -629,9 +637,9 @@ export function updateRides(player){
   const q=rides[i]
   const d=q.tomado?-1:Math.hypot(q.x-player.x,q.z-player.z)
   if(q.delTrafico&&d>=190){devolverPiloto(player,i);continue}
-  q.obj.visible=!q.ocultaCapo&&d<190
+  q.obj.visible=!q.oculto&&!q.ocultaCapo&&d<190
   mostrarPiloto(q)
-  considerar(q,d)
+  if(!q.oculto)considerar(q,d)
  }
  for(const q of player.movilidad?.ligeros??[])considerar(q,q.activo?Math.hypot(q.x-player.x,q.z-player.z):Infinity)
  for(const q of ajenas)considerar(q,q.obj.visible?Math.hypot(q.x-player.x,q.z-player.z):Infinity)

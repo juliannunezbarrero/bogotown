@@ -40,6 +40,7 @@ const TIPOS={
   llega:['Gracias, le pongo cinco estrellas.','Aquí me quedo, gracias.','Listo, buen viaje.']}
 }
 // Encargo ocasional de la ambulancia: sin reloj, pero los golpes se descuentan.
+const ICONOS={taxi:'🚕',domicilio:'🛵',ambulancia:'🚑',app:'🚗'}
 const ENCOMIENDA={nombre:'Conductor de ambulancia',base:8000,metro:12,min:450,max:1300,desde:[150,420],
  recoger:'Recoge la encomienda',llevar:'Entrega la encomienda',espera:'¡Acá, acá! Es un paquetico no más.',
  sinClientes:TIPOS.ambulancia.sinClientes,abandono:'Se quedaron con la encomienda',
@@ -66,12 +67,19 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   #trabajo b{display:block;font-size:15px;color:#7fe2ff}#trabajo .obj{margin-top:4px}
   #trabajo .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;opacity:.85}
   #trabajo .tiempo.apurado{color:#ff7a6b;font-weight:700}
-  #trabajo:not(.activo){width:auto;padding:8px 13px;font-size:13px}#trabajo:not(.activo) b{font-size:13px;display:inline}
+  #trabajo:not(.activo){display:flex;align-items:center;gap:11px;width:auto;max-width:min(360px,calc(100vw - 30px));padding:8px 8px 8px 10px;border-radius:999px;border-color:#ffffff24;background:#0f0b2ae6}
+  #trabajo .ico{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#ffffff14;font-size:20px}
+  #trabajo:not(.activo) .txt{min-width:0}#trabajo:not(.activo) b{font-size:14px;color:#fff}
+  #trabajo small{display:block;font-size:11px;opacity:.7;line-height:1.25}
+  #trabajo .cta{display:flex;align-items:center;gap:6px;flex:none;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#ff8a3d,#ff3d81);color:#fff;font-weight:800;font-size:13px}
+  #trabajo .cta kbd{padding:1px 6px;border-radius:5px;background:#fff;color:#1a1030;font:inherit;font-size:11px}
+  #trabajo[hidden]{display:none}
   #hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 122px)}
   #hud:has(#trabajo:not([hidden])) #mision{display:none}
   @media(pointer:coarse),(max-width:730px){
    #trabajo{right:var(--mx);top:calc(var(--top) + 132px);max-width:calc(100vw - 166px);width:min(250px,calc(100vw - 166px));font-size:12px;padding:8px 10px}
    #trabajo b{font-size:13px}
+   #trabajo:not(.activo){padding:6px}#trabajo:not(.activo) small{display:none}#trabajo .ico{width:30px;height:30px;font-size:16px}
    #hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 156px)}
    #hud:has(#enLinea:not([hidden])) #trabajo,#hud:has(#lectura:not([hidden])) #trabajo{display:none}}
   @media(pointer:coarse) and (max-height:480px){#trabajo{top:calc(var(--top) + 96px)}#hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 113px)}}`
@@ -209,7 +217,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   fase='pausa';pausa=2.6;colocar(null)
  }
  function empezar(){
-  if(!p.seat||p.seat.avion)return say(segun(tr('Súbete a un taxi, una moto o un carro para camellar (K).'),tr('Súbete a un taxi, una moto o un carro para camellar (Cruceta ↓).')))
+  if(!p.seat||p.seat.avion)return say(segun(tr('Súbete a un taxi, una moto o un carro para trabajar (K).'),tr('Súbete a un taxi, una moto o un carro para trabajar (Cruceta ↓).')))
   if(p.seat.salud===0)return say(tr('Este carro está averiado. Busca otro.'))
   if(ocupado())return say(tr('Termina primero la misión.'))
   if(buscado())return say(tr('Con la policía detrás nadie se te sube.'))
@@ -220,7 +228,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   const plata=pesos(turno.ganado)
   const hecho=!turno.viajes?'':' · '+(turno.viajes===1?tr('Turno: 1 viaje, {plata}',{plata}):tr('Turno: {n} viajes, {plata}',{n:turno.viajes,plata}))
   t=null;encomienda=false;fase='';origen=destino=carro=null;ocultar();colocar(null)
-  say((motivo||tr('Dejaste de camellar'))+hecho);pintar()
+  say((motivo||tr('Terminaste tu turno'))+hecho);pintar()
  }
  function alternar(){if(t)terminar();else empezar()}
 
@@ -230,7 +238,8 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(!t){
    // Aviso para empezar: al volante, sin misión y casi quieto.
    ver=!!p.seat&&!p.seat.avion&&!ocupado()&&!buscado()&&Math.abs(p.v)<3
-   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(tipoDe(p.seat)==='ambulancia'?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar'))}`:''
+   const tipo=ver?tipoDe(p.seat):''
+   html=ver?`<span class="ico">${ICONOS[tipo]||'💼'}</span><span class="txt"><b>${tr(TIPOS[tipo].nombre)}</b><small>${tr('Gana plata con este vehículo')}${tipo==='ambulancia'&&!tactil?' · '+tr('B: sirena'):''}</small></span><span class="cta">${segun(tactil?tr('Empezar'):'<kbd>K</kbd> '+tr('Empezar'),tr('Cruceta ↓'))}</span>`:''
   }else{
    const cfg=oficio(),llevar=fase==='llevar'
    const resta=llevar&&limite?Math.ceil(limite-reloj):null
@@ -246,7 +255,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  api.actualizar=(dt,now)=>{
   if(!t){pintar();return}
   if(buscado())return terminar(tr('¡Con la policía encima se acabó el turno!'))
-  if(ocupado())return terminar(tr('Dejaste el camello por la misión'))
+  if(ocupado())return terminar(tr('Dejaste el turno por la misión'))
   if(p.seat!==carro){
    // Otro vehículo del mismo oficio sirve; si no, hay 15 s para volver.
    if(p.seat&&tipoDe(p.seat)===t&&fase!=='llevar'){carro=p.seat;fuera=0}
@@ -284,6 +293,8 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  api.choque=v=>{if(t&&fase==='llevar'&&v>4){golpes++;if(t!=='domicilio'&&golpes<4)say(tr('¡Uy, con cuidado!'))}}
  api.fallar=()=>{if(t)terminar(tr('Se acabó el turno'))}
  api.alternar=alternar
+ // A dónde hay que ir ahora: a recoger o a entregar.
+ Object.defineProperty(api,'meta',{get:()=>!t||fase==='pausa'?null:fase==='recoger'?origen:destino})
  Object.defineProperty(api,'activo',{get:()=>!!t})
  api.mini=(map,scale)=>{
   api.sucio=!!t

@@ -1,3 +1,4 @@
+import {R} from './nivelGrafico.js'
 import {museoTM,interior127,andenVerde} from './sedes.js'
 import {prepararCupe} from './coupe.js'
 import {altura} from './relieve.js'
@@ -1264,7 +1265,7 @@ function crear(q){
 // Conservamos el orden de las rutas (desempate de visibilidad) y un margen
 // que cubre el radio de retirada incluso después de avanzar otros 12 m.
 const caminantes=new Map(),proximas=[],cerca=[],visibles=[]
-const limite=mobile?8:16,rad=mobile?46:69
+const limite=R.baja?6:mobile?8:16,rad=mobile||R.baja?46:69
 // A 5,25 m/s hay más de tres segundos para decodificar antes del radio
 // de dibujo. Nunca ampliar la espera de la pantalla inicial por ese margen.
 const anticipo=rad+20,proteger=mobile?30:44

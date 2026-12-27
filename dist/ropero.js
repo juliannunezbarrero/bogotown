@@ -7,8 +7,12 @@
 import {arsenal,pesos} from './arsenal.js'
 import {PERSONA} from './protagonista.js'
 
+// El jugador escoge hombre o mujer antes de empezar; vale desde la siguiente carga.
+let escogido=''
+try{escogido=localStorage.getItem('bogotown.genero')}catch{}
+export const genero=escogido==='mujer'?'mujer':'hombre'
 // tienda: en cuál almacén se consigue (ver TIENDAS). grupo: título dentro del catálogo.
-export const PINTAS=[
+const DE_HOMBRE=[
  {id:PERSONA,nombre:'Buzo café y pantalón oscuro',nota:'La de siempre',precio:0},
  // El Baratillo de Unilago
  {id:'obrero01',nombre:'Camisa de jean y jean claro',tienda:'unilago',grupo:'Ropa de calle',precio:16000},
@@ -26,8 +30,26 @@ export const PINTAS=[
  {id:'hombre03',nombre:'Blazer de paño',tienda:'andino',grupo:'Oficina',precio:85000},
  {id:'oficina05',nombre:'Traje negro con corbata',tienda:'andino',grupo:'De gala',precio:140000}
 ]
+const DE_MUJER=[
+ {id:'mujer07',nombre:'Chaqueta café y jean',nota:'La de siempre',precio:0},
+ // El Baratillo de Unilago
+ {id:'mujer08',nombre:'Camiseta vinotinto y jean',tienda:'unilago',grupo:'Ropa de calle',precio:16000},
+ {id:'mujer04',nombre:'Buzo negro y cargo verde',tienda:'unilago',grupo:'Ropa de calle',precio:18000},
+ {id:'enfermera01',nombre:'Uniforme de enfermera',tienda:'unilago',grupo:'Dotaciones',precio:40000},
+ // Bulevar Niza
+ {id:'mujer09',nombre:'Cárdigan largo y pantalón negro',tienda:'niza',grupo:'Casual',precio:34000},
+ {id:'mujer14',nombre:'Saco de punto beige',tienda:'niza',grupo:'Casual',precio:38000},
+ {id:'mujer05',nombre:'Blazer rosado con jean',tienda:'niza',grupo:'Casual',precio:48000},
+ // Centro Andino
+ {id:'oficinaf01',nombre:'Sastre negro',tienda:'andino',grupo:'Oficina',precio:70000},
+ {id:'oficinaf04',nombre:'Sastre de rayas',tienda:'andino',grupo:'Oficina',precio:85000},
+ {id:'mujer11',nombre:'Vestido café y botas',tienda:'andino',grupo:'De gala',precio:140000}
+]
+export const PINTAS=genero==='mujer'?DE_MUJER:DE_HOMBRE
+// El cuerpo de partida: su cabeza se conserva con cualquier pinta.
+export const BASE=genero==='mujer'?'mujer07':PERSONA
 // Persona que se dibuja con esa pinta puesta.
-export const personaDe=id=>id&&id!==PERSONA?PERSONA+'+'+id:PERSONA
+export const personaDe=id=>id&&id!==BASE?BASE+'+'+id:BASE
 // Vendedor en el andén, frente al almacén.
 export const TIENDAS=[
  {id:'unilago',nombre:'El Baratillo',lugar:'Unilago',lema:'Ropa de calle y dotaciones, al precio que es.',
@@ -43,12 +65,14 @@ export const pinta=id=>PINTAS.find(q=>q.id===id)
 function crear(){
  let d={}
  try{d=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
- const propias=new Set((Array.isArray(d.pintas)?d.pintas:[]).filter(pinta))
- propias.add(PERSONA)
- let puesta=propias.has(d.puesta)?d.puesta:PERSONA
+ // Lo comprado de los dos roperos se conserva; lo puesto se recuerda por separado.
+ const propias=new Set((Array.isArray(d.pintas)?d.pintas:[]).filter(id=>[...DE_HOMBRE,...DE_MUJER].some(q=>q.id===id)))
+ propias.add(BASE)
+ const campo=genero==='mujer'?'puestaMujer':'puesta'
+ let puesta=propias.has(d[campo])&&pinta(d[campo])?d[campo]:BASE
  const oyentes=new Set()
  function guardar(){
-  try{localStorage.setItem(CLAVE,JSON.stringify({pintas:[...propias],puesta}))}catch{}
+  try{localStorage.setItem(CLAVE,JSON.stringify({...d,pintas:[...propias],[campo]:puesta}))}catch{}
   for(const f of oyentes)f(puesta)
  }
  return {

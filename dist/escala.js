@@ -3,8 +3,8 @@ import {LENTO} from './nivelGrafico.js'
 // de píxeles puede ser menor que el DPR incluso en un monitor de escritorio.
 // vista3d (opcional): en resolución nativa fija, el escalador no toca el
 // lienzo sino la vista 3D (film.js la reescala a la pantalla).
-export function resolucion(software,mobile,redimensionar,vista3d=null){
- const maxima=software?.65:mobile?1.14:1.18
+export function resolucion(software,mobile,redimensionar,vista3d=null,baja=false){
+ const maxima=software?.65:baja?.75:mobile?1.14:1.18
  const escalas=[1,.92,.84,.76],escalas3d=[1,.9,.82,.75]
  let nivel=0,lentas=0,rapidas=0,fija=false
  let cuadros=0,tiempo=0,demorados=0,recuperar=5,trasSubida=false

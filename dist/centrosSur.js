@@ -210,6 +210,23 @@ function* centroMayor(k){
 // hacia Mundo Aventura y alas de ladrillo con teja.
 const ARENA='#b39c80',TEJA='#8c3f34'
 const anillo=p=>{const q=horario(p);return [...q,q[0]]}
+// «Yo ♥ Plaza» en letras de bloque: cada tramo seguido de una fila es una caja.
+const GLIFOS={Y:'10001 10001 01010 00100 00100 00100 00100',O:'01110 10001 10001 10001 10001 10001 01110','♥':'01010 11111 11111 11111 01110 00100 00000',P:'11110 10001 10001 11110 10000 10000 10000',L:'10000 10000 10000 10000 10000 10000 11111',A:'01110 10001 10001 11111 10001 10001 10001',Z:'11111 00001 00010 00100 01000 10000 11111'}
+function letras(k,c,s0,sal){
+ const px=.27,colores=['#d8307a','#2f9bb8','#cf2733','#7a3fa0','#2f9a4a','#e4702a','#c92f6e','#4c9e35']
+ // Sobre la placa oscura que las sostiene; s decrece hacia la derecha de quien mira.
+ k.panel(c,s0-13.9,s0+.3,0,.75,'#2c2e31','solid',sal+.3)
+ let s=s0
+ ;[...'YO♥PLAZA'].forEach((letra,i)=>{
+  GLIFOS[letra].split(' ').forEach((fila,j)=>{
+   for(const t of fila.matchAll(/1+/g)){
+    const a=s-t.index*px,z=a-t[0].length*px,h=.75+(6-j)*px
+    k.prisma([en(c,a,sal+.25),en(c,z,sal+.25),en(c,z,sal-.1),en(c,a,sal-.1)],h,h+px,colores[i])
+   }
+  })
+  s-=1.72+(i===1||i===2?.3:0)
+ })
+}
 function* americas(k){
  const {n}=k,Q=D.americas,H=Q.alto,lad='#b0603f',glass=n?'glass':'solid'
  k.cinta(anillo(Q.borde),-1.2,H,0,lad,LAD);k.losa(horario(Q.borde),H,'#8b8a86');yield
@@ -226,15 +243,28 @@ function* americas(k){
  // Rotonda de ladrillo y puerta de la esquina.
  {const c=Q.rotonda,L=largo(c);k.ventanas(c,3,L-2,5.4,6.9,6.2,3);k.ventanas(c,8,L-20,1.2,3.4,12.4,4.4,'#8fa0a6');if(n)k.cinta(c,8.6,9.25,.35,'#8d5a42','solid',true)
   {const t=[...tramo(c,34,L),...Q.portal.slice(1,3)],e=desplaza(t,-1),f=desplaza(t,-9);k.cinta([...f].reverse(),H,H+1.5,0,lad,LAD);for(let i=1;i<t.length;i++)k.b.face('solid',[k.P(e[i],H+.05),k.P(e[i-1],H+.05),k.P(f[i-1],H+1.5),k.P(f[i],H+1.5)],TEJA)}yield
-  const e=Q.portal,l=largo(e);k.cinta(e,0,8.2,.8,'#a39a8c','solid',true);k.vidriera(e,8,22,.05,5.4,{pv:2,ph:2.7,sal:.9});k.cancel(e,15,6,2.8,1.02);k.logo(e,15,6.9,1.7,M.plazaAmericas,.95);k.cinta(tramo(e,6,24),5.5,5.8,2.2,'#6b655c','solid',true);yield}
+  const e=Q.portal,l=largo(e);k.cinta(e,0,8.2,.8,lad,LAD,true);k.vidriera(e,8,22,.05,5.4,{pv:2,ph:2.7,sal:.9,col:'#2c3438',marco:'#24262a'});k.cancel(e,15,6,2.8,1.02);k.logo(e,l-4,4.6,1.5,M.plazaAmericas,.95)
+  // Marquesina oscura sobre columnas negras que se abren como árboles.
+  k.cinta(tramo(e,3,l-1),6.3,6.9,5.2,'#3b2f27','solid',true)
+  if(n){for(const x of [6,14,22,l-4]){const pie=en(e,x,5.2);k.rod(pie,pie,0,3.2,.16,'#1e2022');for(const [ds,d] of [[-1.8,5.6],[1.8,5.6],[0,3],[0,6]])k.rod(pie,en(e,x+ds,d),3.2,6.35,.09,'#1e2022')}
+   for(const [a,z,h] of [[12,24,9.9],[17,l-2,10.6]]){k.rod(en(e,a,-3),en(e,z,-3),h,h,.55,'#c6ccd0');for(const x of [a,z])k.rod(en(e,x,-3),en(e,x,-3),9,h,.55,'#c6ccd0')}
+   yield
+   // Banderas y el letrero de colores de la plazoleta.
+   for(const [x,color] of [[1,'#f2c62f'],[2.6,'#2a4a9c'],[4.2,'#c3282f']]){const pie=en(e,x,11);k.rod(pie,pie,0,9,.07,'#d5d8da');k.panel([en(e,x+1.1,11),en(e,x,11)],0,1.1,6.4,8.9,color,'solid',0)}
+   letras(k,e,17.5,10);yield}}
  // Calle 3 Sur: placa gris con el nombre, marco volado de vidrio, rueda de chicago de adorno y cuerpo color arena.
- {const c=Q.norte,L=largo(c);k.panel(c,0,L,0,4.2,'#232528','solid',.12);k.cinta(tramo(c,.1,8.4),4.2,16.6,.7,'#a7a8a9','solid',true);k.vidriera(c,1,7.6,5,11.6,{pv:2.2,ph:2.2,sal:.74});k.logo(c,4.2,14.2,3,M.plazaAmericas,.76)
+ {const c=Q.norte,L=largo(c);k.panel(c,0,L,0,4.2,'#232528','solid',.12);for(const x of [12,19,26])k.panel(c,x,x+5,.2,3.6,'#dfe3e5','solid',.2);k.cinta(tramo(c,.1,8.4),4.2,16.6,.7,'#a7a8a9','solid',true);k.vidriera(c,1,7.6,5,11.6,{pv:2.2,ph:2.2,sal:.74});k.logo(c,4.2,14.2,3,M.plazaAmericas,.76)
   k.cinta(tramo(c,8.8,L-1),4.2,17.4,1.6,'#8f9193','solid',true);k.vidriera(c,9.8,L-2,5,16.6,{pv:1.7,ph:3.9,sal:1.64,col:'#6d8089',marco:'#3a3e41'});if(n)for(let s=3;s<L-2;s+=5.4)k.cinta(tramo(c,s,s+.7),0,4.2,.6,'#2f3133','solid',false);k.cancel(c,17,7,2.8,.2);yield
-  const t=Q.torre,l=largo(t);k.cinta(t,0,17.6,.08,ARENA,LAD);k.losa(horario([...t,en(t,l,-9),en(t,0,-9)]),17.6,'#8f8c86')
+  // Valla roja sobre los ductos, a un costado de la fachada de ladrillo.
+  const t=Q.torre,l=largo(t);if(n){for(let h=7;h<15.5;h+=1.6)k.rod(en(t,l-6.6,.5),en(t,l-.4,.5),h,h,.7,'#b9bfc3');k.panel(t,l-5.4,l-1.4,7.4,14.6,'#b9242b','solid',1.3);k.panel(t,l-5,l-1.8,10,12.4,'#e8e6e1','solid',1.36);k.ventanas(t,8,l-8,15.7,16.8,3.4,1.3);yield}k.cinta(t,0,17.6,.08,ARENA,LAD);k.losa(horario([...t,en(t,l,-9),en(t,0,-9)]),17.6,'#8f8c86')
   for(const [a,z] of [[3,11.5],[16,24.5]])k.vidriera(t,a,z,9,15,{pv:2.1,ph:2});k.ventanas(t,1,l-1,6.2,7.8,3.6,1.9);for(const [a,z] of [[1.5,5],[7,16],[18,27]])k.panel(t,a,z,.1,3.8,a<2?'#2b2e31':'#8fa3ac',glass,.1);yield
   const w=Q.ala;k.ventanas(w,3,largo(w)-2,8.5,11.5,7,4.6);k.ventanas(w,2,largo(w)-2,.6,3.4,7,5.2,'#8fa3ac');yield
   k.cinta(Q.rueda,0,16,.06,'#8f7d68',LAD);k.panel(Q.rueda,3,9,.1,3.4,'#2b2e31','solid',.1)
-  if(n){const r=Q.rueda,m=largo(r)/2,p=en(r,m,1.2);k.rod(p,p,4.6,18,.12,'#6b2f33');for(let i=0;i<(n===2?7:4);i++){const h=5.4+i*(n===2?2:3.6),q=en(r,m,1.2+(i%2?.5:-.1));k.rod(q,q,h,h+.55,.55,'#3f8f3c');k.rod(q,q,h+.55,h+1.15,.62,'#b5283a')}yield}}
+  // Rueda de chicago de frente a la calle: dos apoyos, aro, radios y cabinas.
+  if(n){const r=Q.rueda,m=largo(r)/2,N=n===2?10:8,R=4.8,cy=10.6,pt=(a,d=R)=>[en(r,m+d*cos(a),1.4),cy+d*sin(a)]
+   const [eje]=pt(0,0);for(const x of [-3,3])k.rod(en(r,m+x,1.4),eje,0,cy,.17,'#4a4d52')
+   for(let i=0;i<N;i++){const a=i*2*Math.PI/N,[p,h]=pt(a),[q,g]=pt(a+2*Math.PI/N);k.rod(p,q,h,g,.09,'#5d6167');k.rod(eje,p,cy,h,.05,'#7b8086');k.rod(p,p,h-1.15,h-.55,.62,'#b5283a');k.rod(p,p,h-.55,h-.15,.66,'#3f8f3c')}
+   yield}}
  // Calle 8 Sur: cuerpo color arena con el nombre y ala de ladrillo con teja.
  {const c=Q.esquina,L=largo(c);k.logo(c,9,9.6,2.6,M.plazaAmericas,.14);k.panel(c,L-7,L-2,1,6.4,'#d2473a','solid',.12);k.vidriera(Q.oriente,6,20,6,10.6,{pv:2.2,ph:2.3});k.ventanas(Q.oriente,24,48,1,3.6,8,5)
   const t=Q.teja,l=largo(t);k.ventanas(t,3,l-10,5.6,7.2,8,3.2);k.ventanas(t,3,l-12,.9,3.2,12,3);k.panel(t,l-13,l-2,1,4,'#39444a',glass,.08);k.panel(t,l-13,l-2,4,4.7,'#e2a91f','solid',.2);yield

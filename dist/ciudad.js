@@ -1585,7 +1585,7 @@ const radio=mobile?406:530
 // Desde el aire no hay fachadas que tapen lo de atrás: el detalle llega más lejos que a pie.
 // Con menos de 8 GB la mitad de cuadras: cada una en detalle ocupa unos 15 MB.
 const corto=(globalThis.navigator?.deviceMemory??8)<8
-const radioVuelo=mobile?406:corto?700:1000,medioVuelo=mobile?214:1100,finoVuelo=mobile?88:corto?250:450
+const radioVuelo=mobile||R.baja?406:corto?700:1000,medioVuelo=mobile||R.baja?214:1100,finoVuelo=mobile||R.baja?88:corto?250:450
 const cuadro=(x,z,i,j)=>hypot(max(0,abs(x-i*256)-128),max(0,abs(z+115-j*256)-128))
 export function sectores(prepararProgramas,cortar,medir,calles){
  // El catálogo es opcional. Si llega tarde, mantener la cuadra visible

@@ -61,6 +61,8 @@ function enCeldas(lista){
 }
 const filasDorado=[[10,11],[8,12],[6,13],[5,13],[5,13],[5,12],[5,12],[5,13],[5,13],[6,13],[6,13],[6,13],[6,13],[6,14],[6,14],[7,14],[7,14],[7,14],[7,14],[7,15],[8,15],[8,11],[8,11],[8,11],[9,9]]
 const conjuntos=[
+ // Conjuntos Punta del Este (San Cristóbal) y Plazuela de las Américas.
+ [enCeldas('12_46 12_47 -18_40'),()=>import('./conjuntosSur.js'),'dibujar'],
  // Portería y silos de la antigua fábrica de Bavaria.
  [enCeldas('-24_31 -24_32 -23_31 -23_32'),()=>import('./predioObras.js'),'dibujar'],
  // Rejas, muros y porterías de predios (source/predios/cerramientos). Las celdas salen de sus datos.
@@ -243,7 +245,7 @@ const conjuntos=[
  // Altavista, El Ensueño, Milenio Plaza, Gran Plaza Bosa y Mi Centro El Porvenir.
  [enCeldas('-37_55 3_69 3_70 4_69 -21_58 -21_57 -22_58 -35_41 -35_42 -36_54 -45_43 -44_43 -36_41 -37_54 -22_57 -36_42'),()=>import('./centrosRestantes.js'),'dibujar'],
  // Centro Mayor, Plaza de las Américas, Galerías, Ciudad Tunal y Paseo Villa del Río.
- [enCeldas('-10_47 -10_48 -10_54 -11_47 -1_18 -20_39 -20_40 -21_39 -23_51 -2_18'),()=>import('./centrosSur.js'),'dibujar'],
+ [enCeldas('-10_47 -10_48 -10_54 -11_47 -1_18 -20_39 -20_40 -21_39 -21_40 -23_51 -2_18'),()=>import('./centrosSur.js'),'dibujar'],
  // Plaza Central, Multiplaza, El Edén, Mallplaza NQS y Tintal Plaza.
  [enCeldas('-15_30 -23_25 -23_27 -1_30 -33_34 -15_31 -16_30 -33_35'),()=>import('./centrosOccidente.js'),'dibujar'],
  // Colegio Agustiniano, Parque Sauzalito y conjuntos al sur de La Esperanza.

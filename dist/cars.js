@@ -222,6 +222,8 @@ export const perfilesCarro=[
  ['Buseta SITP',1,1,1,1,'bus','buseta',0],['Padrón GNV',1,1,1,1,'bus','padrongnv',0],
  // Los del patio del Terminal (salitreDBuses.js): se visten sobre la reserva de parqueados.
  ['Bus intermunicipal',1,1,1,1,'bus','intermunicipal',0],
+ // Súper carros del concesionario (concesionario.js): peso 0, no entran al reparto.
+ ...[['Nissan GT-R','gtr'],['Porsche 911 GT3','gt3'],['McLaren P1','p1'],['Ferrari SF90 XX','sf90'],['Lamborghini Veneno','veneno'],['Bugatti Chiron','chiron']].map(([n,k])=>[n,0,1,1,1,'sedan',k,0]),
  // Una sola en circulación, fuera del reparto (createCars).
  ['Ambulancia',1,1.1,1.5,1.12,'camion','ambulancia',0]
 ]
@@ -1669,6 +1671,14 @@ export function createCars(){
   [-51,-227.04,PI/2+.004,0x25344e,1,'LZM 569'],[62,-226.69,PI/2+.004,0xc1bdb2,0,'DUT 130']
  ]
  cars.splice(cars.length-1,0,...borde.map(row=>add(...row)))
+ // Los del concesionario esperan ocultos hasta que se compren.
+ for(const [clave,color] of [['gtr',0xe0b000],['gt3',0xc4380c],['p1',0xb8860b],['sf90',0xb3100a],['veneno',0x8a3416],['chiron',0x14161c]]){
+  const perfil=perfilesCarro.findIndex(p=>p[6]===clave)
+  if(perfil<0||!autoReal(clave,false))continue
+  const q=add(0,0,0,color,0,'BOG '+(901+cars.length%90),false,-1,perfil)
+  q.venta=clave;q.oculto=true;q.obj.visible=false;q.x=q.z=1e5
+  cars.splice(cars.length-1,0,q)
+ }
  // Cada ruta parte de separaciones en metros. Los colores adicionales
  // no avanzan la semilla de la ciudad. Conservar las seis extracciones
  // originales también mantiene el arbolado y las fachadas reproducibles.
@@ -1680,7 +1690,8 @@ export function createCars(){
  ]
  const tonos=[0x31343a,0xd7d6d2,0xa4a5a9,0xd8d8d5,0x334f66,0x742324,0x272930,0xefe9de,0x496056]
  let sorteos=6
- for(const [r,metros] of rutas)for(const d of metros){
+ // En Baja circula uno de cada dos.
+ for(const [r,metros] of rutas)for(const d of R.baja?metros.filter((_,i)=>i%2===0):metros){
   // Por cada veinte vehículos en circulación, tres taxis y dos vans.
   // Separar los turnos de los pesos de ventas y de los cupos de parqueo.
   const i=traffic.length,j=i%20,taxi=j===0||j===7||j===13

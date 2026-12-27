@@ -31,7 +31,7 @@ export const ARMAS=[
 ]
 export const CHALECO=40000
 const CLAVE='bogotown.arsenal'
-export const pesos=n=>'$'+Math.round(n).toLocaleString(region)
+export const pesos=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString(region)
 const faltan=n=>tr('Te faltan {plata}',{plata:pesos(n)})
 
 function crear(){

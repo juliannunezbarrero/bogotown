@@ -38,6 +38,16 @@ assert.equal(topeEspejos,26)
  assert.equal(n.paso,3)
 }
 {
+ // Baja, elegida en un computador: distancias cortas, pocos espejos y un solo paso.
+ globalThis.document={};globalThis.location={search:'?calidad=baja'}
+ const n=await import('../dist/nivelGrafico.js?baja')
+ delete globalThis.document;delete globalThis.location
+ assert.equal(n.baja,true)
+ assert.deepEqual([n.R.cargar,n.R.medio,n.R.fino,n.R.espejos],[406,214,88,3])
+ const m=n.ritmo(null,almacen);for(let t=0;t<60000;t+=45)m.cuadro(45)
+ assert.equal(m.paso,0)
+}
+{
  const {gemelas}=await import('../dist/gemelas.js')
  const copia=new T.Scene(),escena=new T.Scene(),eje=new T.Vector3(0,1,0)
  const g=gemelas(T,copia,{},'void main(){}',eje,eje,()=>0,new Map())

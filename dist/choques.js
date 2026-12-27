@@ -194,7 +194,7 @@ function impactoUrbano(p,x,z,a,dt,cola=false){
   p.impacto=max(p.impacto||0,min(6.5,fuerza*.74))
  }
  if(m.ligeros)for(const q of m.ligeros)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true)
- if(m.monturas)for(const q of m.monturas)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true,true)
+ if(m.monturas)for(const q of m.monturas)if(!q.oculto&&abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true,true)
  if(m.peatones)for(const q of m.peatones)if(abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
  p.v-=Math.sign(p.v)*min(abs(p.v)*.55,resistencia)
 }

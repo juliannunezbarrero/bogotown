@@ -74,7 +74,7 @@ function simulacion(codigo,mobile){
   else consultas+=r.n
   return r.ruta
  }
- const deps={cierre,tocaSolido,esperaPaso,T,interior127,mobile,museoTM:undefined,excavado,hueco94,enCorredor,invasionTM,bloqueoTM,carrilParalelo,rutaPeatonal:process.env.PROBAR_A_FONDO?rutaPeatonal:rutaUnica,bloqueo:(x,z,r)=>{consultas++;return bloqueo(x,z,r,null,false)}}
+ const deps={R:{},cierre,tocaSolido,esperaPaso,T,interior127,mobile,museoTM:undefined,excavado,hueco94,enCorredor,invasionTM,bloqueoTM,carrilParalelo,rutaPeatonal:process.env.PROBAR_A_FONDO?rutaPeatonal:rutaUnica,bloqueo:(x,z,r)=>{consultas++;return bloqueo(x,z,r,null,false)}}
  const paso=new Function(...Object.keys(deps),codigo+`
   return (datos,p,dt)=>{
    const lista=aceras(datos,p)

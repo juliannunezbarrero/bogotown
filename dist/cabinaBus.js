@@ -208,11 +208,11 @@ export function cuerpo(T,modelo){
  // Origen en el piso, a plomo con la cadera y +z hacia el parabrisas; de ahí la media vuelta de la raíz.
  g.position.set(CADERA[0],PISO,CADERA[2]);g.rotation.y=PI
  const aro={y:TIMON.y-PISO,z:CADERA[2]-TIMON.z},eje=new T.Vector3(0,cos(TIMON.c),sin(TIMON.c)),R=V(),M=V(),F=V(),N1=V()
- let antes=9
+ let antes=9,alza=0
  function posar(giro){
   if(abs(giro-antes)<.0015)return
   antes=giro;for(const x of q)x.identity()
-  lugar.set(0,CADERA[1]-PISO,0)
+  lugar.set(0,CADERA[1]-PISO+alza,0)
   const largo=pos[6].length()+pos[7].length(),falta=aro.z-.03-(pos[5].z+pos[2].z)-.80*largo,inclina=max(-.03,min(.23,falta/(pos[2].y+pos[5].y)))
   girar(1,inclina*.6,.03*giro);girar(2,inclina*.5+.02,.04*giro)
   for(let i=0;i<5;i++)mundo(i)
@@ -229,6 +229,10 @@ export function cuerpo(T,modelo){
   }
   for(const [i,h] of huesos.entries()){const p=PADRE[i];h.quaternion.copy(p<0?W[i]:aux.copy(W[p]).invert().multiply(W[i]));if(p<0)h.position.copy(P[0])}
  }
+ // Quien es más bajo se sienta sobre un cojín: así sus ojos quedan donde está la cámara.
+ posar(0)
+ const falta=OJO[1]-PISO-.095-P[4].y
+ if(falta>.05){alza=falta;antes=9;posar(0)}
  return {g,malla,posar,cabeza:()=>P[4]}
 }
 

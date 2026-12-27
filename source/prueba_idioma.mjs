@@ -39,7 +39,7 @@ const pagina=leer('index.html'),cuerpo=pagina.slice(pagina.indexOf('<body')).rep
 const entidad=s=>s.replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&').trim()
 for(const s of [...[...cuerpo.matchAll(/>([^<]+)</g)].map(m=>m[1]),...[...cuerpo.matchAll(/(?:aria-label|title|placeholder)="([^"]+)"/g)].map(m=>m[1])].map(entidad))
  if(/\p{L}{2}/u.test(s)&&!IGUAL.test(s))exige(s,'index.html')
-assert.equal([...cuerpo.matchAll(/data-idioma="(es|en)"/g)].length,4,'el selector va en la pausa y en la carga')
+assert.equal([...cuerpo.matchAll(/data-idioma="(es|en)"/g)].length,6,'el selector va en la pausa, en la carga y en el panel de inicio')
 
 // Los encargos se escriben como datos y se traducen al mostrarlos.
 for(const m of leer('misiones.js').matchAll(/\b(?:titulo|frase|texto):'((?:\\.|[^'\\\n])*)'/g))exige(limpio(m[1]),'misiones.js')

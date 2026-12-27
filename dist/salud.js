@@ -1,10 +1,12 @@
 // Vida del jugador. Baja con los choques fuertes y con los disparos (según el
 // arma); se recupera sola después de un rato sin daño. Al llegar a cero se
-// pierde el 10 % de la plata (la cuenta del hospital) y se vuelve al inicio.
+// paga la cuenta del hospital (10 % de la plata y no menos de HOSPITAL, aunque
+// quede en deuda) y se vuelve al inicio.
 import {arsenal,ARMAS,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 
 const ESPERA=7,RECUPERA=3 // segundos sin daño antes de curar, puntos por segundo
+const HOSPITAL=30000 // lo mínimo que cobra el hospital; sin plata, queda debiendo
 
 export function salud({hud,say,p,alMorir}){
  let vida=100,ultimo=-1e9,muerto=false,reloj=0
@@ -22,9 +24,10 @@ export function salud({hud,say,p,alMorir}){
   #caida small{font:500 15px system-ui;letter-spacing:0;text-transform:none;opacity:.85}
   #plata{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 54px);font:800 24px system-ui;color:#7dff9b;
   text-shadow:0 2px 0 #0b3a1a,0 0 8px #000c;letter-spacing:.02em;transition:transform .2s}
-  #plata.sube{transform:scale(1.18)}#plata.baja{color:#ff8a7a}
-  @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 168px);width:112px}}
-  @media(max-width:360px),(max-height:480px){#vida{top:calc(var(--top) + 140px);width:96px}}`
+  #plata.sube{transform:scale(1.18)}#plata.baja,#plata.deuda{color:#ff8a7a}
+  @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 206px);width:150px}}
+  @media(max-width:360px){#vida{top:calc(var(--top) + 140px);width:96px}}
+  @media(max-height:480px){#vida{top:calc(var(--top) + 186px);width:130px}}`
  document.head.appendChild(estilo)
  const caja=document.createElement('div')
  caja.id='vida';caja.innerHTML='<span>♥</span><div class="barra"><i></i><u></u></div><span class="n">100</span>'
@@ -35,7 +38,7 @@ export function salud({hud,say,p,alMorir}){
  let antes=arsenal.plata
  function pintarPlata(){
   const n=arsenal.plata
-  plata.textContent=pesos(n)
+  plata.textContent=pesos(n);plata.classList.toggle('deuda',n<0)
   if(n!==antes){
    plata.classList.remove('sube','baja');void plata.offsetWidth
    plata.classList.add(n>antes?'sube':'baja');setTimeout(()=>plata.classList.remove('sube','baja'),600)
@@ -62,12 +65,12 @@ export function salud({hud,say,p,alMorir}){
  }
  function morir(causa){
   muerto=true
-  const cuenta=Math.round(arsenal.plata*.1/100)*100
-  if(cuenta)arsenal.sumar(-cuenta)
+  const cuenta=Math.max(HOSPITAL,Math.round(arsenal.plata*.1/100)*100)
+  arsenal.sumar(-cuenta)
   arsenal.gastarChaleco(100)
   caida.textContent=tr('Quedaste fuera de combate')
   const razon=document.createElement('small')
-  razon.textContent=(causa||'')+(cuenta?' · '+tr('El hospital te cobró {plata}',{plata:pesos(cuenta)}):'')
+  razon.textContent=(causa||'')+' · '+tr('El hospital te cobró {plata}',{plata:pesos(cuenta)})
   caida.appendChild(razon)
   caida.style.opacity=1
   setTimeout(()=>{

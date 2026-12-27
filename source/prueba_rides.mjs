@@ -10,9 +10,9 @@ const juego=await readFile(new URL('../dist/juego.js',import.meta.url),'utf8')
 const catalogo=rides.match(/const modelos=\[([\s\S]*?)\n\]/)?.[1]
 assert.ok(catalogo)
 const modelos=Function('return ['+catalogo+']')()
-assert.equal(modelos.length,10)
+assert.equal(modelos.length,17)
 assert.equal(modelos.filter(x=>x.tipo==='bike').length,3)
-assert.equal(modelos.filter(x=>x.tipo==='moto').length,7)
+assert.equal(modelos.filter(x=>x.tipo==='moto').length,14)
 assert.equal(modelos.filter(x=>x.carga).length,2)
 assert.ok(modelos.some(x=>x.nombre==='Rappi reparto en bicicleta'))
 assert.ok(modelos.some(x=>x.nombre==='Rappi reparto en moto'))
@@ -31,7 +31,7 @@ await writeFile(runtimePath,runtime)
 // Primera pasada sin las mallas reales: todos usan la versión generada.
 const {createRides,pose}=await import(pathToFileURL(runtimePath).href+'?v='+Date.now())
 const flota=createRides()
-assert.equal(flota.length,10)
+assert.equal(flota.length,17)
 assert.ok(flota.every(q=>!q.pendiente))
 for(const q of flota){
  let count=0;q.obj.traverseVisible(o=>{if(o.isMesh)count++})
@@ -53,7 +53,7 @@ await prepararAutos()
 const real=await import(pathToFileURL(runtimePath).href+'?real='+Date.now())
 await unlink(runtimePath)
 const reales=real.createRides()
-assert.equal(reales.length,10)
+assert.equal(reales.length,17)
 for(const q of reales)assert.equal(q.pendiente,modelos[q.id].malla)
 for(const q of reales){
  const spec=modelos[q.id],ficha=datosAuto(spec.malla)
@@ -80,7 +80,7 @@ for(const q of reales){
  assert.ok(q.obj.userData.wheels[0].rotation.x<rueda,q.modelo+' rueda animada')
  q.obj.updateMatrixWorld(true);q.obj.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite),q.modelo+' pose válida'))
 }
-console.log({modelos:flota.length,bicicletas:3,motos:7,reales:reales.length,limiteMallasEstacionado:10,texturasRappi:true})
+console.log({modelos:flota.length,bicicletas:3,motos:14,reales:reales.length,limiteMallasEstacionado:10,texturasRappi:true})
 
 // Con todas las descargas ya resueltas, incluso tres solicitudes simultáneas
 // sólo montan una malla por cuadro. Las ruedas nuevas siguen al piloto.

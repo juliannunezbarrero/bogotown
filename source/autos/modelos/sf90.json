@@ -1,0 +1,120 @@
+{
+ "nombre": "Ferrari SF90 XX Stradale",
+ "archivo": "sf90/sf90.glb",
+ "autor": "Ddiaz Design",
+ "licencia": "CC BY 4.0",
+ "fuente": "https://sketchfab.com/3d-models/2c80c667232544649328cf3589921bcd",
+ "frente": "-Y",
+ "largo": 4.85,
+ "placas": [
+  [
+   0.45,
+   -1
+  ],
+  [
+   0.65,
+   1
+  ]
+ ],
+ "conductor": [
+  0,
+  0,
+  0
+ ],
+ "familia": 0,
+ "estilo": "sedan",
+ "color": "b3100a",
+ "perfil": [
+  0.743,
+  0.186,
+  0.068
+ ],
+ "soldar": 0,
+ "pintura": "Paint|^phong1",
+ "vidrio": "Window|MIRROR|GLASS",
+ "luces": "LightA|RED_GLASS",
+ "dentro": "Interior|SeatBelt|Engine",
+ "piezas": [
+  [
+   "^lejos_chapa",
+   "chapa",
+   {
+    "reducir": 0,
+    "trisLejos": 520
+   }
+  ],
+  [
+   "^lejos_luna",
+   "luna",
+   {
+    "color": "1f2933",
+    "reducir": 0,
+    "trisLejos": 160
+   }
+  ],
+  [
+   "^rin_",
+   "rin",
+   {
+    "tris": 4200,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro0_",
+   "faro",
+   {
+    "luz": 0,
+    "color": "e8eaee",
+    "tris": 450,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro1_",
+   "faro",
+   {
+    "luz": 1,
+    "color": "b5141a",
+    "tris": 350,
+    "lejos": 0
+   }
+  ],
+  [
+   "^dentro_",
+   "moldura",
+   {
+    "color": "151517",
+    "tris": 1800,
+    "lejos": 0,
+    "angulo": 60
+   }
+  ],
+  [
+   "^pieza_[^|]*\\|.*(Window|MIRROR|GLASS)",
+   "luna",
+   {
+    "color": "222c36",
+    "tris": 500,
+    "lejos": 0
+   }
+  ],
+  [
+   "^pieza_[^|]*\\|.*(Paint|^phong1)",
+   "chapa",
+   {
+    "tris": 5600,
+    "lejos": 0
+   }
+  ],
+  [
+   ".",
+   "moldura",
+   {
+    "tris": 4800,
+    "lejos": 0
+   }
+  ]
+ ],
+ "minimo": 0.018
+}

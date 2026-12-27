@@ -1,8 +1,11 @@
-import {R,ritmo,FIJAS,calidadGuardada} from './nivelGrafico.js'
+import {R,ritmo,FIJAS,calidadGuardada,baja} from './nivelGrafico.js'
 import {uso,claseVehiculo} from './uso.js'
 import {sereno} from './luzDelDia.js'
+import {guia,trazarRuta} from './ruta.js'
 import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
+import {omitirPanel} from './panelInicio.js'
+import {miMusica} from './miMusica.js'
 import {offsetPuente} from './viaductos.js'
 import {paradasUrbanas} from './urbana.js'
 import {nombrePaso} from './desniveles.js'
@@ -62,6 +65,7 @@ import {COMIDAS,taller} from './economia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {personajes,puntoMini} from './personajes.js'
 import {armeria} from './armeria.js'
+import {concesionario} from './concesionario.js'
 import {ropero,personaDe} from './ropero.js'
 import {ropa} from './ropa.js'
 import {casas,llegadaCasa,puertaVisita} from './casas.js'
@@ -249,6 +253,9 @@ for(const [clave,nombre,zona] of [
 if(conAvioneta)paradasCiudad.push(['Avioneta · El Dorado, aviación general','Calle 26',-8190.5,2628.6,.776,.06])
 if(conAvioneta)paradasCiudad.push(['Avioneta · pista de Guaymaral','Calle 235',-8895.7,-12464.6,-.544,.06])
 paradasCiudad.push(
+ ['Plaza de las Américas · Kennedy','Carrera 71D # 6-94 Sur',-5345,10146,.85,.2],
+ ['Punta del Este · San Cristóbal','Calle 13 Sur # 14-61 Este',3085,11716,2.45,.35],
+ ['Plazuela de las Américas · II etapa','Calle 22 Sur # 69-59',-4630.5,10151.8,-2.2,.12],
  ['Santuario de Monserrate · Santa Fe','Cerro de Monserrate',3377.9,7245.1,-.45,.13],
  ['Santuario de Guadalupe · Santa Fe','Cerro de Guadalupe',4151,8495,.57,.4],
  ['Guadalupe · redondel y parqueadero','Vía al Cerro de Guadalupe',4264,8480,-.5,.06],
@@ -355,7 +362,9 @@ const piso=infraestructura(T,scene,p,soloVista,mats)
 const remota=opciones.get('lugar')
 const inicialInferior=remota==='paso94'||remota==='glorieta'
 // Lo que hay que tener listo para entrar, en metros. Lo de más allá se pide al quitar la pantalla de carga.
-const cercaInicial=telefono?265:530
+let cercaInicial=telefono?265:530
+// Baja entra con menos ciudad lista, como el celular: menos trabajo seguido antes de poder jugar.
+if(baja)cercaInicial=265
 ciudad.alcanceInicial=cercaInicial
 // Programas que hacen falta al entrar o al rato de jugar. En celular se piden desde aquí, de a uno, mientras se arman las
 // cuadras: sin enlace en paralelo, pedidos todos al final eran varios segundos de carga sin nada más que hacer.
@@ -604,11 +613,12 @@ function comer(puesto){
  say(tr('Compraste {comida} · +{vida} de vida',{comida:tr(c.nombre),vida:c.vida}));return true
 }
 const tienda=armeria({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra()})
+const garaje=concesionario({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra(),monturas:p.movilidad.monturas,autos:cars,bloqueo:blocked,pose:posePiloto,ubicar:ubicarAuto,jugador:p,T,scene,altura,casa:()=>hogar})
 const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,sonido:(i,id)=>id?ruidos.disparo(id):i===-1?ruidos.vacio():ruidos.gesto(i),
  habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
 const vestuario=ropa({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),vestir:id=>jugador.vestir(id),alComprar:()=>ruidos.compra()})
-const hogar=casas({parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
+const hogar=casas({flota:()=>garaje,parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
  mundo:{T,scene,mats,altura,piso,camera,renderer,jugador,invalidar:()=>suavizado.invalidar(),
   puede:()=>viajando||jugadorSalud.muerto?tr('Espera a llegar'):ley.estrellas?tr('Con la policía detrás no te dejan subir'):null}})
 async function viajar(x,z,a,pitch,nombre,reinicio=false,tablero=0){
@@ -673,10 +683,35 @@ async function aCabecera(){
  finally{avioneta.reponer();avioneta.c.subir();hood=false;uiTime=-1e4;updateUI();viajando=false;$('#loading').hidden=true;stop();sincronizarAudio()}
 }
 const prediosChico=[null,data[0]]
+// La ruta por las calles: primero el pasajero o la entrega del turno; si no, el punto marcado en el mapa.
+const puestosMapa=()=>ambulantes.puntos().map(q=>({x:q.x,z:q.z,nombre:'Comida',color:'#ff9f43'}))
+const rutaGps=guia(async()=>{
+ const r=await fetch('ciudad/red_vial.bin')
+ if(!r.ok)throw Error('red_vial HTTP '+r.status)
+ const flujo=new Blob([await r.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'))
+ return new Response(flujo).arrayBuffer()
+})
+// Con una misión en marcha, su destino más cercano. Se mira dos veces por segundo, no en cada cuadro.
+let destinoMision=null,miradaMision=-1e9
+function metaRuta(){
+ if(mision.activa){
+  const ahora=performance.now()
+  if(ahora-miradaMision>500){
+   miradaMision=ahora;destinoMision=null
+   let cerca=Infinity
+   for(const d of mision.puntos()){const m=Math.hypot(d.x-p.x,d.z-p.z);if(m<cerca){cerca=m;destinoMision={x:d.x,z:d.z}}}
+  }
+  if(destinoMision)return destinoMision
+ }
+ return camello.meta??(navegacion.marca?{x:navegacion.marca[2],z:navegacion.marca[3]}:null)
+}
 const navegacion=mapa(p,estado=>{
  paused=estado;stop()
  sincronizarAudio()
-},(x,z,...mas)=>{uso.viaje(x,z);return viajar(x,z,...mas)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)])
+},(x,z,...mas)=>{uso.viaje(x,z);return viajar(x,z,...mas)},paradasCiudad,()=>enEncargo()?[...puestosMapa(),...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...puestosMapa(),...mision.puntos(),...tienda.puntos(),...garaje.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)],{
+ puntos:()=>rutaGps.puntos,
+ pedir:()=>rutaGps.actualizar(p,metaRuta())
+},()=>mision.lista())
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
 const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
@@ -744,23 +779,31 @@ let guardada,elegida
 try{guardada=localStorage.getItem(preferencia);elegida=localStorage.getItem(claveCalidad)}catch{}
 // Las pruebas y los enlaces con ?calidad= mandan sobre lo elegido.
 if(probar||['maxima','auto','reconstruida'].includes(opciones.get('calidad')))elegida=null
+if(baja)elegida='baja'
 const maxima=calidadInicial(opciones.get('calidad'),guardada,mac)
 let fija=false,reconstruida=quiereReconstruccion(opciones.get('calidad'),guardada)
 let calidad=calidadGuardada(elegida,opciones.get('calidad')||guardada)
 selector('calidad',calidad,{auto:tr('Se ajusta sola a tu equipo.'),alta:tr('La mejor imagen. Pide un equipo potente.'),
- ...'fluida' in FIJAS&&{fluida:tr('Más fluidez, con menos detalle en la imagen y los reflejos.'),equilibrada:tr('Un punto medio entre fluidez e imagen.')}},v=>{
+ ...'fluida' in FIJAS&&{baja:tr('Para equipos modestos: se ve menos lejos y con menos detalle. Recarga el juego.'),fluida:tr('Más fluidez, con menos detalle en la imagen y los reflejos.'),equilibrada:tr('Un punto medio entre fluidez e imagen.')}},v=>{
  try{
   localStorage.setItem(claveCalidad,v)
   // La resolución se guarda como siempre: escala.js la lee antes de crear el lienzo.
   if(v==='auto')localStorage.removeItem(preferencia)
-  else localStorage.setItem(preferencia,v==='alta'?'maxima':'reconstruida')
+  else localStorage.setItem(preferencia,v==='alta'?'maxima':v==='baja'?'auto':'reconstruida')
  }catch{}
+ // Entrar o salir de Baja se aplica al volver a cargar, sin un ?calidad= que mande sobre lo elegido.
+ if(v==='baja'!==baja){
+  const url=new URL(location.href);url.searchParams.delete('calidad')
+  omitirPanel()
+  if(url.href===location.href)location.reload();else location.replace(url)
+  return
+ }
  ponerCalidad(v)
 })
 function ponerCalidad(v){
  calidad=v;marcha.fijar(FIJAS[v]);reconstruida=v!=='alta'
  // Sin historial para reconstruir la vista, Fluida y Equilibrada usan la resolución automática.
- configurarResolucion(v==='alta'||(v==='auto'?mac:suavizado.admiteReconstruccion))
+ configurarResolucion(v==='alta'||v!=='baja'&&(v==='auto'?mac:suavizado.admiteReconstruccion))
 }
 // Ahorro de batería: 30 cuadros por segundo y menos píxeles. En automático
 // se activa cuando el equipo no está conectado a la corriente.
@@ -874,6 +917,8 @@ $('#mapaMando').onclick=()=>{pause();$('#mini').click()}
 $('#salaMando').onclick=()=>{pause();if($('#enLinea').hidden)$('#abrirSala').click()}
 $('#chatMando').onclick=()=>{pause();$('#chat .abrir').click()}
 $('#cancelarMando').onclick=()=>{pause();$('#mision').click()}
+addEventListener('cambio-idioma',omitirPanel)
+miMusica({enCarro:()=>!!p.seat&&!p.seat.avion,soltar:stop})
 for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()=>{
  // En la avioneta o dentro de una casa no hay punto de calle al cual volver.
  if(p.seat?.avion||hogar.adentro||viajando)return
@@ -965,6 +1010,12 @@ function updateUI(){
  $('#hint').innerHTML=doble(teclas,botones)
  $('#action span').textContent=tr(on?'Bajar':'Subir al carro')
  document.body.classList.toggle('driving',on);$('#speed').hidden=$('#pedals').hidden=!on
+ // En pantalla táctil, al manejar la palanca se cambia por dos flechas. La avioneta sigue con palanca.
+ const flechas=on&&!p.seat.avion
+ if(flechas!==document.body.classList.contains('flechas')){
+  document.body.classList.toggle('flechas',flechas);p.flechas=flechas&&matchMedia('(pointer:coarse)').matches
+  right=fwd=0;stick=null;keys.KeyA=keys.KeyD=false;$('#stick').style.transform='none'
+ }
 }
 updateUI()
 function panorama(){soltarVista();say(cambiarAngular()?tr('Vista panorámica'):tr('Vista normal'))}
@@ -1021,7 +1072,7 @@ addEventListener('resize',()=>{zonaPad=null})
 pad.onpointerdown=e=>{zonaPad=null;stick=e.pointerId;pad.setPointerCapture(stick);stickMove(e)}
 pad.onpointermove=stickMove
 pad.onlostpointercapture=()=>{right=fwd=0;stick=null;$('#stick').style.transform='none'}
-for(let [id,code] of [['go','KeyW'],['back','KeyS']]){
+for(let [id,code] of [['go','KeyW'],['back','KeyS'],['izquierda','KeyA'],['derecha','KeyD']]){
  let b=$('#'+id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[code]=true;b.classList.add('held')}
  b.onlostpointercapture=()=>{keys[code]=false;b.classList.remove('held')}
 }
@@ -1050,7 +1101,7 @@ $('#mini').addEventListener('wheel',e=>{
  escalaMini=clamp(escalaMini*Math.exp(-clamp(e.deltaY,-120,120)*.0025),.55,1.5)
 },{passive:false})
 const norteMini=$('#norteMini'),atajoMini=$('#mini span')
-let rumboMini,tramosMini=[],etiquetasMini=[],ultimaMarca
+let rumboMini,tramosMini=[],etiquetasMini=[],ultimaMarca,rutaMini
 function orientarMini(a){
  if(a===rumboMini)return
  rumboMini=a
@@ -1073,10 +1124,10 @@ function mini(){
  const u=cos(rumboMini),v=sin(rumboMini)
  // Repintar también el primer cuadro tras salir de la sala para borrar las marcas.
  if(!p.seat&&!mision.sucio&&!camello.sucio&&!red.activo&&!conJugadores&&!ley.estrellas&&zoomMini===scale&&revisionMini===ciudad.revision&&
-    p.x===miniX&&p.z===miniZ&&marca===ultimaMarca&&
+    p.x===miniX&&p.z===miniZ&&marca===ultimaMarca&&rutaGps.version===rutaMini&&
     !etiquetasMini.some(q=>(q.ux*u+q.uz*v<0)!==q.inverso))return
  conJugadores=red.activo||ley.estrellas>0
- miniX=p.x;miniZ=p.z;ultimaMarca=marca
+ miniX=p.x;miniZ=p.z;ultimaMarca=marca;rutaMini=rutaGps.version
  const xp=Math.round(p.x*scale),zp=Math.round(p.z*scale)
  if(revisionMini!==ciudad.revision||zoomMini!==scale||abs(xp-mapX)>79||abs(zp-mapZ)>79){
   revisionMini=ciudad.revision;zoomMini=scale;mapX=xp;mapZ=zp
@@ -1111,11 +1162,14 @@ function mini(){
   map.restore()
  }
  map.restore()
+ trazarRuta(map,rutaGps.puntos,p,(x,z)=>[220+(x-p.x)*scale,220+(z-p.z)*scale],9)
  etiquetasMini=nombresMini(map,tramosMini,p,scale,rumboMini)
  const encargo=enEncargo()
- if(!encargo){tienda.mini(map,p,scale);mecanica.mini(map,p,scale);vestuario.mini(map,p,scale);hogar.mini(map,p,scale)}
+ if(!encargo){tienda.mini(map,p,scale);garaje.mini(map,p,scale);mecanica.mini(map,p,scale);vestuario.mini(map,p,scale);hogar.mini(map,p,scale)}
  if(!encargo||mision.activa)mision.mini(map,scale)
  else mision.sucio=false
+ // Los puestos donde se compra comida (sólo los que caben en el círculo).
+ for(const q of ambulantes.puntos())if(Math.hypot(q.x-p.x,q.z-p.z)*scale<185)puntoMini(map,p,q.x,q.z,scale,'#ff9f43')
  camello.mini(map,scale);red.mini(map,scale);ley.mini(map,scale,puntoMini)
  if(marca)navegacion.indicar(map,scale)
 }
@@ -1306,7 +1360,7 @@ function tick(now){
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
   }
-  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
+  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);rutaGps.actualizar(p,metaRuta(),now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
   if(now-uiTime>90){
    const volando=p.seat?.avion

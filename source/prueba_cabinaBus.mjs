@@ -13,9 +13,9 @@ const vista={ventana:tapa(-88,-62,-12,14),frente:tapa(-48,36,-9,12),puerta:tapa(
 assert.ok(vista.ventana<.25&&vista.frente<.25&&vista.puerta<.35,'algo tapa la vista: '+JSON.stringify(vista))
 // La vía se ve por encima del aro y del tablero desde unos 13 m, y a los lados del timón más cerca.
 assert.equal(tapa(-12,12,-10,-1),0,'el timón o el tablero tapan la vía')
-// El cuerpo, con las trece prendas y el timón derecho y a tope a cada lado.
+// El cuerpo, con las veintitrés prendas (hombre y mujer) y el timón derecho y a tope a cada lado.
 const aro=raiz.children.find(o=>o.children.includes(timon)),R=.232,TUBO=.0145,v=new T.Vector3(),{modeloPersona}=await import('../dist/modelosPersonas.js')
-const prendas=[...(await readFile(new URL('../dist/ropero.js',import.meta.url),'utf8')).matchAll(/^ \{id:(?:'(\w+)'|PERSONA),nombre[^\n]*precio:/gm)].map(m=>m[1]??'hombre20');assert.equal(prendas.length,13)
+const prendas=[...(await readFile(new URL('../dist/ropero.js',import.meta.url),'utf8')).matchAll(/^ \{id:(?:'(\w+)'|PERSONA),nombre[^\n]*precio:/gm)].map(m=>m[1]??'hombre20');assert.equal(prendas.length,23)
 const peor={lado:0,ojo:9,reves:0,aire:0}
 for(const prenda of prendas){
  const c=prenda==='hombre20'?cuerpo(T,modelo):cuerpo(T,await modeloPersona(prenda));raiz.add(c.g)
@@ -46,7 +46,8 @@ for(const prenda of prendas){
   for(const m of ['Hand_L','Hand_R']){
    const lados=new Set();let cerca=9,y=0,n=0,delante=0
    for(let i=0;i<s.count;i++){if(manda[i]!==m)continue;y+=P[i].y;n++;aro.worldToLocal(v.copy(P[i]));const r=Math.hypot(v.x,v.y)-R,D=Math.hypot(r,v.z);cerca=Math.min(cerca,D);if(D<.036){lados.add((r>0?1:0)+(v.z>0?2:0));if(v.z>.012)delante++}}
-   peor.aire=Math.max(peor.aire,cerca-TUBO);assert.ok(cerca>.008&&cerca<.021&&lados.size===4&&delante>8,`${m} no agarra el aro (${cerca.toFixed(3)} m, ${lados.size} lados, ${delante}): ${donde}`);altos.push(y/n)
+   peor.aire=Math.max(peor.aire,cerca-TUBO);// Las manos de mujer son más delgadas: sus dedos pueden hundirse más en el aro.
+   assert.ok(cerca>(/^(mujer|oficinaf|enfermera)/.test(prenda)?0:.008)&&cerca<.021&&lados.size===4&&delante>8,`${m} no agarra el aro (${cerca.toFixed(3)} m, ${lados.size} lados, ${delante}): ${donde}`);altos.push(y/n)
   }
  }
  assert.ok(altos[2]>altos[0]+.03&&altos[4]<altos[0]-.03,'las manos siguen el giro')

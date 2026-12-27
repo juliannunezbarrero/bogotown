@@ -16,7 +16,7 @@ const bytes=gunzipSync(await readFile(new URL('calle/casual-man.bin',dist)))
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 
 function escenario(bloqueo=()=>false){
- const scene=new T.Scene(),deps={cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t}
+ const scene=new T.Scene(),deps={R:{},cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t}
  const copia={...gltf,scene:clone(gltf.scene)}
  copia.scene.traverse(m=>{if(m.isSkinnedMesh)m.geometry=m.geometry.clone()})
  const sim=new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`

@@ -16,8 +16,8 @@ const chico=await import('../dist/nivelGrafico.js?chico')
 globalThis.matchMedia=()=>({matches:true})
 const celular=await import('../dist/nivelGrafico.js?celular')
 delete globalThis.document;delete globalThis.matchMedia
-assert.deepEqual(pc.FIJAS,{fluida:4,equilibrada:2,alta:0})
-assert.deepEqual(chico.FIJAS,{fluida:3,equilibrada:1,alta:0})
+assert.deepEqual(pc.FIJAS,{fluida:4,equilibrada:2,alta:0,baja:0})
+assert.deepEqual(chico.FIJAS,{fluida:3,equilibrada:1,alta:0,baja:0})
 assert.deepEqual(celular.FIJAS,{})
 
 const inicio=juego.indexOf('const marcha=ritmo('),fin=juego.indexOf('\nif(diagnostico)diagnostico.configuracion')
@@ -26,14 +26,14 @@ const trozo=juego.slice(inicio,fin)
 function abrir({nivel=pc,guardado={},mac=true,url='',bateria=true,admite=true,probar=false}={}){
  const localStorage=almacen(guardado),estado={vista:1,ahorro:false,fija:false,reconstruye:null}
  const notas={calidad:{},ahorro:{},ciclovia:{}}
- let radios=['auto','fluida','equilibrada','alta'].map(v=>['calidad',v]).concat(['auto','si','no'].map(v=>['ahorro',v]),['real','siempre','no'].map(v=>['ciclovia',v])).map(([name,value])=>{
+ let radios=['auto','baja','fluida','equilibrada','alta'].map(v=>['calidad',v]).concat(['auto','si','no'].map(v=>['ahorro',v]),['real','siempre','no'].map(v=>['ciclovia',v])).map(([name,value])=>{
   const r={name,value,checked:false,closest:()=>({querySelector:()=>notas[name]}),parentNode:{remove(){radios=radios.filter(q=>q!==r)}}};return r})
  const navigator={platform:mac?'MacIntel':'Win32',...bateria&&{getBattery:()=>Promise.resolve({charging:true,addEventListener(){}})}}
  new Function('ritmo','suavizado','sereno','opciones','localStorage','navigator','document','mobile','probar','larga','FIJAS','calidadGuardada','calidadInicial','quiereReconstruccion',
-  'limiteAhorro','fijarResolucion','ahorrarPixeles','adjust','contador','cargaInicial','say','tr','modoCiclovia','ciclo','claveCiclovia',trozo+'\nreturn marcha')(
+  'limiteAhorro','fijarResolucion','ahorrarPixeles','adjust','contador','cargaInicial','say','tr','modoCiclovia','ciclo','claveCiclovia','baja','location','omitirPanel',trozo+'\nreturn marcha')(
   f=>nivel.ritmo(f,localStorage),{parte:v=>{estado.vista=v},permitirReconstruccion:v=>{estado.reconstruye=v},invalidar(){},admiteReconstruccion:admite},{value:[0,0,0]},
   new URLSearchParams(url),localStorage,navigator,{querySelectorAll:s=>radios.filter(r=>s.includes('='+r.name))},nivel===celular,probar,false,nivel.FIJAS,nivel.calidadGuardada,
-  calidadInicial,quiereReconstruccion,limiteAhorro,v=>{estado.fija=v},v=>{estado.ahorro=v},()=>{},null,{hidden:true},()=>{},t=>t,'real',{modo(){}},'bogotown.ciclovia')
+  calidadInicial,quiereReconstruccion,limiteAhorro,v=>{estado.fija=v},v=>{estado.ahorro=v},()=>{},null,{hidden:true},()=>{},t=>t,'real',{modo(){}},'bogotown.ciclovia',!!nivel.baja,{href:'http://juego/'+(url&&'?'+url),reload(){estado.recargas=1},replace(u){estado.recargas=1;estado.destino=String(u)}},()=>{})
  return {estado,localStorage,notas,opciones:n=>radios.filter(r=>r.name===n).map(r=>r.value),
   marcada:n=>{const m=radios.filter(r=>r.name===n&&r.checked);assert.equal(m.length,1,'siempre hay una opción marcada');return m[0].value},
   // El navegador desmarca las demás del grupo.
@@ -65,6 +65,10 @@ for(const [v,espera] of Object.entries(VALORES)){
  assert.deepEqual(b.ver(),{fija:false,reconstruye:false,espejos:26,vista:1},'automática vuelve a lo de siempre')
  assert.equal(b.localStorage.getItem('bogota.resolucion'),null)
 }
+// Baja se guarda sin reconstrucción y recarga el juego, sin el ?calidad= del enlace.
+{const a=abrir({mac:false});a.elegir('calidad','baja')
+ assert.equal(a.estado.recargas,1);assert.equal(a.localStorage.getItem('bogota.calidad'),'baja');assert.equal(a.localStorage.getItem('bogota.resolucion'),'auto')
+ const b=abrir({url:'calidad=auto'});b.elegir('calidad','baja');assert.equal(b.estado.destino,'http://juego/')}
 // Sin historial para reconstruir, nativa sería más pesada: queda la automática.
 {const a=abrir({admite:false});a.elegir('calidad','fluida');assert.equal(a.estado.fija,false);a.elegir('calidad','auto');assert.equal(a.estado.fija,true)}
 // Un enlace y las pruebas mandan sobre lo guardado.

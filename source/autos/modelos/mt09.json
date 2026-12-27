@@ -1,0 +1,125 @@
+{
+ "nombre": "Yamaha MT-09 (malla: moto de tres cilindros basada en ella)",
+ "archivo": "mt09/mt09.glb",
+ "autor": "Jamie Hamel-Smith",
+ "licencia": "CC BY 4.0",
+ "fuente": "https://sketchfab.com/3d-models/0897a975845647919728095d117a6255",
+ "frente": "+Y",
+ "largo": 2.08,
+ "ruedas": 2,
+ "familia": 0,
+ "estilo": "moto",
+ "placas": [
+  [
+   0.72,
+   1
+  ]
+ ],
+ "conductor": [
+  0,
+  0,
+  0
+ ],
+ "perfil": [
+  0.855,
+  0.149,
+  0.149
+ ],
+ "montura": {
+  "asiento": [
+   0.84,
+   0.24
+  ],
+  "manillar": [
+   1.0,
+   -0.3,
+   0.33
+  ],
+  "pies": [
+   0.36,
+   0.14,
+   0.19
+  ],
+  "parrilla": [
+   0.98,
+   0.78
+  ]
+ },
+ "rueda": "Tire|Wheel|Rotor|Disc|Rim",
+ "luces": "LED|Projector|Lens|Light",
+ "piezas": [
+  [
+   "^lejos_chapa",
+   "chapa",
+   {
+    "reducir": 0,
+    "trisLejos": 240
+   }
+  ],
+  [
+   "^lejos_oscuro",
+   "moldura",
+   {
+    "color": "222326",
+    "reducir": 0,
+    "trisLejos": 140
+   }
+  ],
+  [
+   "^rin_",
+   "rin",
+   {
+    "tris": 3600,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro0_",
+   "faro",
+   {
+    "luz": 0,
+    "color": "f4f1e6",
+    "tris": 300,
+    "lejos": 0
+   }
+  ],
+  [
+   "^faro1_",
+   "faro",
+   {
+    "luz": 1,
+    "color": "c81e1e",
+    "tris": 250,
+    "lejos": 0
+   }
+  ],
+  [
+   "\\|.*(glass|vidrio)",
+   "luna",
+   {
+    "color": "2b3440",
+    "tris": 250,
+    "lejos": 0
+   }
+  ],
+  [
+   "^pieza_.*\\|.*Red",
+   "chapa",
+   {
+    "tris": 3500,
+    "lejos": 0
+   }
+  ],
+  [
+   ".",
+   "moldura",
+   {
+    "tris": 8000,
+    "lejos": 0
+   }
+  ]
+ ],
+ "quitar": "Chain_(Inner|Outer|Roll)|Cable|Engine_Bolt|SMD|PCB|outer_link",
+ "minimo": 0.042,
+ "soldar": 0.004
+}
