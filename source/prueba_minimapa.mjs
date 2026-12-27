@@ -25,7 +25,7 @@ const red={activo:false,mini(ctx,escala){
 }}
 let patrullas=0
 const puntoMini=()=>{patrullas++}
-const ley={estrellas:0,mini(ctx,scale,punto){
+const ley={estrellas:0,radar(ctx,proyectar,escala){assert.equal(ctx,map);assert.ok(escala>0);assert.equal(proyectar(p.x,p.z).length,2)},mini(ctx,scale,punto){
  assert.equal(ctx,map)
  if(ley.estrellas)punto()
 }}

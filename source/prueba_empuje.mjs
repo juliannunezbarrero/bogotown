@@ -338,6 +338,20 @@ try {
   assert.ok(arbol.choque, 'El tronco debe frenar el carro')
   assert.ok(arbol.zMin > z-11 && arbol.zMin < z-6, 'El carro debe quedar frente al tronco')
 
+  // Al saltar de un carro en marcha queda libre el asiento y se conserva
+  // la velocidad del vehículo. El motor de choques se encarga de frenarlo.
+  const libreEnMarcha=comenzar()
+  conducir(1.5)
+  const antesSalida=p.v
+  assert.ok(antesSalida>3)
+  assert.equal(control.enter(piso,undefined,true),'')
+  assert.equal(p.seat,null)
+  assert.ok(Math.abs(libreEnMarcha.vzGolpe+antesSalida)<.001)
+  const zInicial=libreEnMarcha.z
+  piso.bajar(libreEnMarcha)
+  control.step(.01,0,0,false,false,piso)
+  assert.ok(libreEnMarcha.z<zInicial&&Math.abs(libreEnMarcha.vzGolpe)<antesSalida)
+
   const salidas = []
   const alTomar = (...datos) => salidas.push(datos)
   function situar(X,Z,a=0,inferior=false) {

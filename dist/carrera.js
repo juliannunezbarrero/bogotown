@@ -63,7 +63,7 @@ export function crearCarrera(T,cadera,lados,{talon,punta,perfil}=zapatoViejo){
  let velocidadMedia=null
 
  // desde: fase de quien ya venía caminando en otra malla (figurasSala.js). Sigue el mismo paso, a la misma velocidad.
- function avanzar(dt,velocidad,desde){
+ function avanzar(dt,velocidad,suspension=0,lateral=0,frontal=1,desde){
   velocidad=max(0,velocidad)
   velocidadMedia??=desde===undefined?0:velocidad
   velocidadMedia+=(velocidad-velocidadMedia)*(1-exp(-dt*(velocidad>velocidadMedia?13:10)))
@@ -74,7 +74,7 @@ export function crearCarrera(T,cadera,lados,{talon,punta,perfil}=zapatoViejo){
   const ciclo=escala*mezcla(zancadaCaminar(v),zancadaCorrer(v),correr)
   // Cada ciclo cubre dos pasos. Durante el apoyo, cada metro que avanza
   // la raíz resta un metro en la trayectoria de la suela.
-  const fase=((desde??estado.fase)+velocidad*dt/ciclo)%1
+  const fase=((desde??estado.fase)+velocidad*dt*(1-suspension)/ciclo)%1
   // Apoyo de cada pie como fracción del ciclo: 0.40 trotando (vuelo corto)
   // a 0.30 a 5.25 m/s (contacto ≈0.19 s). La cadera baja al 45% del apoyo.
   const apoyo=mezcla(.4,.3,s),angulo=((fase+.75)%1)*vuelta
@@ -110,9 +110,11 @@ export function crearCarrera(T,cadera,lados,{talon,punta,perfil}=zapatoViejo){
    const retroceso=base*(1-cos(r))-bajo*sin(r),giro=.064*k
    // Arranque y frenada del tobillo con la rodilla aún flexionada.
    pie.subir=q>0?alto*arco**1.56*(1-q)+.8*q*exp(-9*q)+.6*(1-q)*exp(-11*(1-q)):0
-   pie.x=k*(ancho+.013*arco*arco)+retroceso*sin(giro)
+   // En desplazamiento lateral abrir la zancada sin cruzar las rodillas.
+   const lado=max(-ancho*.82,min(.24,-k*z*lateral))
+   pie.x=k*(ancho+.013*arco*arco+lado)+retroceso*sin(giro)
    pie.y=base*sin(r)-bajo*cos(r)+pie.subir
-   pie.z=z+retroceso*cos(giro)
+   pie.z=z*frontal+retroceso*cos(giro)
    pie.r=r;pie.giro=giro;pie.vuelo=q
    pie.brazo=cos(p*vuelta+.59)
   }

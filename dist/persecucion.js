@@ -1,7 +1,7 @@
 // Un solo recorrido compartido por las patrullas. La distancia acumulada
 // permite seguir curvas a otra velocidad sin buscar rutas en toda la ciudad.
 export function rutaPolicial(p,cabeAuto,despejado){
- const ruta=[]
+ const radioVision=85,ruta=[]
  let serie=0
  function limpiar(){ruta.length=0;serie++}
  function registrar(){
@@ -58,7 +58,7 @@ export function rutaPolicial(p,cabeAuto,despejado){
   r.vision-=dt
   if(r.vision<=0){
    r.vision=.2
-   r.ve=distancia<85&&despejado(q)
+   r.ve=distancia<radioVision&&despejado(q)
   }
   // La segunda unidad suele tener a la primera en su línea de visión.
   // Recibe su aviso, pero la radio por sí sola no renueva la búsqueda.
@@ -69,7 +69,10 @@ export function rutaPolicial(p,cabeAuto,despejado){
   const v=p.seat&&contacto?Math.abs(p.v):0
   const margen=r.apoyo?17:contacto?7:1
   const hueco=r.meta-r.s-margen
-  let objetivo=Math.min(19+estrellas*1.5,v+.9*(hueco-.5*v))
+  // Acortar la distancia en rectas con contacto visual. Mantener
+  // separación entre unidades y conservar el frenado antes de curvas.
+  const presion=r.ve&&!r.apoyo?Math.min(.22,estrellas*.055):0
+  let objetivo=Math.min(19+estrellas*1.5,v+(.9+presion)*(hueco-(.5-presion)*v))
   r.sondeo-=dt
   if(r.sondeo<=0){
    r.sondeo=.15
@@ -84,7 +87,7 @@ export function rutaPolicial(p,cabeAuto,despejado){
    }
   }
   objetivo=Math.max(0,Math.min(objetivo,r.limite,Math.sqrt(16*Math.max(0,hueco))))
-  r.v=Math.max(r.v-9*dt,Math.min(objetivo,r.v+4.8*dt))
+  r.v=Math.max(r.v-9*dt,Math.min(objetivo,r.v+(4.8+presion*6)*dt))
   // Revalidar el barrido incluso entre sondeos, también en cuadros largos.
   let paso=Math.min(r.v*dt,hueco)
   while(paso>0){
@@ -101,5 +104,5 @@ export function rutaPolicial(p,cabeAuto,despejado){
   r.parado=detener&&Math.abs(q.nivel)<.4&&r.v<.8?r.parado+dt:0
   return r.parado>(contacto?(p.seat?1.4:.35):2)
  }
- return {registrar,salida,avanzar,limpiar}
+ return {radioVision,registrar,salida,avanzar,limpiar}
 }

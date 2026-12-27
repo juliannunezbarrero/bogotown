@@ -1102,7 +1102,16 @@ export function vendedores({altura:a}){
   }
   return oido
  }
- const api={actualizar,estado,mostrar,cercano,alarmar}
+ function puntos(){
+  const lista=[]
+  for(const {vendedor,l} of activos.values())if(vendedor?.cuerpo&&l.pos){
+   const modelo=elegir(l,periodo)
+   const tipo=Object.keys(TIPOS).find(k=>TIPOS[k].includes(modelo))
+   if(tipo)lista.push({tipo,x:l.pos.x,z:l.pos.z})
+  }
+  return lista
+ }
+ const api={actualizar,estado,mostrar,cercano,alarmar,puntos}
  globalThis.__vendedores=api
  return api
 }

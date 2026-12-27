@@ -1,9 +1,36 @@
 // Probar misiones, cambios de vida e invitaciones sin conectarse a una sala pública.
+import {parrilla} from '../dist/parrilla.js'
 import assert from 'node:assert/strict'
 import {mkdtemp,writeFile,copyFile,rm,access} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import * as T from '../dist/three.module.min.js'
+// Simular el ritmo, el adelantamiento y la retirada de los tres rivales.
+for(const circuito of [true,false]){
+ const scene=new T.Scene(),modelo=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial())
+ modelo.name='chapa'
+ const carrera=parrilla(circuito,T,scene,()=>0,()=>({detalles:[modelo]}))
+ const inicio=circuito?{x:393,z:-139.2}:{x:100.1,z:1460}
+ carrera.actualizar(inicio,0,0)
+ assert.equal(carrera.puesto,1)
+ assert.equal(carrera.vuelta(),1)
+ assert.equal(scene.children.length,3)
+ for(let i=0;i<180;i++)carrera.actualizar(inicio,1/30,0)
+ assert.equal(carrera.puesto,4)
+ assert.ok(carrera.rivales.every(q=>q.g.visible&&q.s>0))
+ if(circuito){
+  carrera.actualizar(inicio,0,5)
+  assert.equal(carrera.vuelta(),2)
+  assert.equal(carrera.puesto,1)
+ }
+ for(let i=0;i<3600;i++)carrera.actualizar(inicio,1/30,circuito?5:0)
+ assert.ok(carrera.rivales.every(q=>!q.g.visible&&Number.isFinite(q.x)&&Number.isFinite(q.z)))
+ assert.equal(carrera.puesto,4)
+ carrera.retirar()
+ assert.equal(scene.children.length,0)
+ modelo.geometry.dispose();modelo.material.dispose()
+}
 const tmp=await mkdtemp(join(tmpdir(),'bogota-encargos-'))
 const raiz=new URL('../dist/',import.meta.url)
 class Elemento extends EventTarget{
@@ -58,15 +85,16 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  // orienta a la calle: sin calles ni sedes cargadas queda sobre el terreno.
  await writeFile(join(tmp,'espacio.js'),'export const calleCercana=()=>[Infinity],enSala=[],tocaAuto=()=>false,ubicarAuto=(c,x,z,a)=>Object.assign(c,{x,z,a})')
  await writeFile(join(tmp,'sedes.js'),'export const apoyoAndino=()=>0,apoyoRosa=()=>0,apoyoUnilago=()=>0,apoyoNoroccidente=()=>0,apoyoSantaAna=()=>0')
- for(const n of ['idioma','salto','cartografia','arsenal','personajes','misiones','salud','multijugador','enemigos','figurasSala']){
+ for(const n of ['idioma','salto','cartografia','arsenal','personajes','parrilla','misiones','salud','multijugador','enemigos','figurasSala']){
   await copyFile(new URL(n+'.js',raiz),join(tmp,n+'.js'))
  }
  const [{arsenal},{personajes},{misiones},{salud},{multijugador}]=await Promise.all(
-  ['arsenal','personajes','misiones','salud','multijugador'].map(n=>import(join(tmp,n+'.js'))))
+  ['arsenal','personajes','misiones','salud','multijugador'].map(n=>import(pathToFileURL(join(tmp,n+'.js')))))
  const p={x:0,z:0,seat:null,v:0,a:0},hud=new Elemento(),avisos=[]
  const ctx={T,p,hud,altura:()=>0,scene:new T.Scene(),piso:{offset:0,apoyo:()=>0},say:t=>avisos.push(t)}
- const {traffic}=await import(join(tmp,'cars.js'))
- const gente=personajes(ctx),vida=salud(ctx),m=misiones({...ctx,gente})
+ const {traffic}=await import(pathToFileURL(join(tmp,'cars.js')))
+ const ley={estrellas:0,crimen(tipo){assert.equal(tipo,'fuga');this.estrellas=2}}
+ const gente=personajes(ctx),vida=salud(ctx),m=misiones({...ctx,gente,ley})
  const red=multijugador({...ctx,salud:vida})
  const panel=hud.children.find(h=>h.id==='enLinea')
  assert.equal(socket,undefined)
@@ -121,7 +149,7 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  en('beto',x0,z0);assert.deepEqual([p.x,p.z],[x0,z0])
  // El que se sube a un carro sale en ESE carro, a la vista, y al bajarse el carro queda libre para otro. Antes se copiaba
  // uno cualquiera de la calle y, si estaba lejos, la copia salía invisible.
- const autos=await import(join(tmp,'cars.js')),{motos}=await import(join(tmp,'rides.js'))
+ const autos=await import(pathToFileURL(join(tmp,'cars.js'))),{motos}=await import(pathToFileURL(join(tmp,'rides.js')))
  mensaje({t:'f',de:'ana',ve:'c/h1/b01005/KRY 416/0',b:3});en('ana',x0+4,z0,1);red.actualizar(.02)
  assert.equal(autos.invitados.length,1)
  const suyo=autos.invitados[0]
@@ -137,7 +165,9 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  await new Promise(r=>programar(r,2300))
  assert.ok(socket.enviados.length&&socket.enviados.every(m=>m.t==='p'&&m.d[5]===0))
  panel.querySelector('.salir').onclick()
- vida.choque(12);assert.ok(vida.vida<100)
+ vida.caida(4.1);assert.equal(vida.vida,100)
+ vida.caida(10);assert.ok(Math.abs(vida.vida-77.68)<.001)
+ vida.choque(12);assert.ok(vida.vida<77)
  for(let n=0;n<30;n++)vida.actualizar(1)
  assert.equal(vida.vida,100)
  // En un vehículo un choque no acaba con uno: a 32 km/h no duele y a 100 quita cerca de la cuarta parte.
@@ -149,44 +179,75 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
   assert.ok(gente.hablar()&&gente.hablar(),q.nombre+' '+(q.m?.id||'paso'))
  }
  const encargos=gente.lista.filter(q=>q.m)
- assert.equal(encargos.length,10)
+ assert.equal(encargos.length,18)
+ assert.equal(m.disponibles().filter(q=>q.bono).length,5)
  // Cada persona realista que pide un personaje existe en calle/ (si no, el
  // juego reintenta la carga cada 10 s y el personaje no aparece).
  const pedidas=new Set(gente.lista.map(q=>q.persona).filter(Boolean))
  assert.ok(pedidas.size>=10)
  for(const n of pedidas)await access(new URL('calle/'+n+'.bin',raiz))
- assert.equal(m.puntos().length,10)
+ assert.equal(m.puntos().length,16)
  aceptar(encargos[1]);p.seat={salud:100};m.actualizar(.1,1);m.actualizar(76,2)
- assert.equal(m.puntos().length,10);assert.equal(arsenal.plata,0)
+ assert.equal(m.puntos().length,16);assert.equal(arsenal.plata,0)
  aceptar(encargos.find(q=>q.m.id==='tinto'));m.choque(5)
- assert.equal(m.puntos().length,10)
+ assert.equal(m.puntos().length,16)
+ // Los errores de modalidad y los abandonos no pagan ni consumen el reto.
+ aceptar(encargos.find(q=>q.m.id==='orientacion'));p.seat={ride:true};m.actualizar(.1,0)
+ assert.ok(!m.activa)
+ aceptar(encargos.find(q=>q.m.id==='circuito93'));p.seat={salud:100};m.actualizar(.1,0)
+ p.seat=null;m.actualizar(.1,0)
+ assert.ok(!m.activa);assert.equal(arsenal.plata,0)
  let esperado=0
  for(const q of encargos){
+  if(q.m.capitulo)assert.deepEqual(m.disponibles().filter(d=>d.capitulo).map(d=>d.capitulo),[q.m.capitulo])
   assert.ok(q.activo(),q.m.id)
   aceptar(q)
   for(const paso of q.m.pasos){
    if(paso.tipo==='carro'){
+    m.buscarCarro=()=>({x:p.x+5,z:p.z})
+    assert.equal(m.guia().x,p.x+5)
     traffic.splice(0,traffic.length,{x:p.x+25,z:p.z,obj:{visible:true}})
     p.seat={salud:q.m.id==='abuela'?50:100}
+    if(q.m.id==='fuga')assert.equal(ley.estrellas,0)
+   }else if(paso.tipo==='interceptar'){
+    assert.equal(m.guia(),traffic[0])
+    traffic[0].x=p.x+12;m.actualizar(3,1)
+    traffic[0].x=p.x+21;m.actualizar(.1,2)
+    traffic[0].x=p.x+12;m.actualizar(2,3)
+    assert.equal(m.guia(),traffic[0])
+    m.actualizar(2,4);assert.notEqual(m.guia(),traffic[0])
+    continue
    }else if(paso.tipo==='seguir'){
+    assert.equal(m.guia(),traffic[0])
     m.actualizar(59,30);assert.equal(arsenal.plata,esperado)
     m.actualizar(1,31);continue
    }else{
     for(const meta of m.puntos().reverse()){
+     assert.ok(Number.isFinite(m.guia().x)&&Number.isFinite(m.guia().z))
      assert.equal(meta.color,'#ffdb61')
      Object.assign(p,{x:meta.x,z:meta.z})
-     if(paso.aPie){p.seat={ride:true};m.actualizar(.1,20);assert.equal(arsenal.plata,esperado);p.seat=null}
+     if(q.m.id==='fuga'){
+      assert.equal(ley.estrellas,2)
+      if(paso.lugar==='virrey'){m.actualizar(.1,20);assert.ok(m.activa);ley.estrellas=0}
+     }
+     if(paso.aPie&&q.m.id!=='orientacion'){p.seat={ride:true};m.actualizar(.1,20);assert.equal(arsenal.plata,esperado);p.seat=null}
      m.actualizar(.1,30)
     }
     continue
    }
    m.actualizar(.1,30)
   }
-  esperado+=q.m.id==='abuela'?15400:q.m.pago
+  assert.ok(!m.activa,q.m.id)
+  esperado+=q.m.id==='abuela'?15400:q.m.pago*(q.m.oro?1.25:1)
   assert.equal(arsenal.plata,esperado,q.m.id)
  }
- assert.equal(m.puntos().length,10)
- console.log('Diez encargos, salud, pagos, chat y minimapa de la sala')
+ assert.equal(m.puntos().length,16)
+ // Completar después del umbral del bono da solamente la tarifa normal.
+ const relevo=encargos.find(q=>q.m.id==='orientacion')
+ aceptar(relevo);m.actualizar(83,0)
+ for(const paso of relevo.m.pasos){Object.assign(p,{x:m.guia().x,z:m.guia().z});m.actualizar(.1,0)}
+ assert.equal(arsenal.plata,esperado+relevo.m.pago)
+ console.log('Quince encargos, persecuciones, bonos, pagos, chat y minimapa de la sala')
  {
   const p={x:0,y:1,z:0}
   const scene=new T.Scene(),gente=personajes({T,scene,p,altura:()=>0})

@@ -1,3 +1,4 @@
+import {efectosVista} from './preferenciasVista.js'
 // Pasadas reducidas del posproceso: oclusión con rebote de color, haces de
 // sol, resplandor en pirámide e iris. film.js las compone con una sola lectura
 // por efecto.
@@ -380,7 +381,7 @@ export function posproceso(renderer,u,{camera,sun,hemi,dibujar,propio}){
  const v4=()=>({value:new T.Vector4()})
  const ocluir=pase('#include <common>\n'+oclusionGLSL,{...comun,frameTex:u.frameTex,depthTex:u.depthTex,stepUV:u.stepUV,distances:u.distances,muestra:u.muestra,
   arriba:{value:new T.Vector3()},luzCielo:{value:new T.Color()},luzSuelo:{value:new T.Color()},luzSol:{value:new T.Color()},
-  fase:{value:0},fuerza:{value:2.1},rebote:{value:.36},radio:{value:3.6}},{defines:{CORTES:1,PASOS:4}})
+  fase:{value:0},fuerza:{value:2.28},rebote:{value:.36},radio:{value:3.6}},{defines:{CORTES:1,PASOS:5}})
  const limpiar=pase(limpiarGLSL,{...propio?.uniforms,cruda:{value:null},previa:{value:null},utilPrevia:v4(),stepUV:u.stepUV,frustum:u.frustum,anterior:null,
   valido:{value:0},memoria:{value:.8},paso:comun.paso,ultimo:comun.ultimo})
  const destellos=pase(destellosGLSL(hacesGLSL),{...comun,origen:u.frameTex,depthTex:u.depthTex,distances:u.distances,util:v4(),umbral:{value:new T.Vector2(1.05,.45)},
@@ -443,7 +444,7 @@ export function posproceso(renderer,u,{camera,sun,hemi,dibujar,propio}){
   comun.paso.value=paso
   comun.limite.value.set(w-1,h-1);comun.ultimo.value.set(a-1,b-1)
   comun.mapaSol.value=sun.shadow.map?.texture??null;comun.haySol.value=comun.mapaSol.value?(sun.shadow.intensity??1):0
-  const quiereAo=opciones.ao>0||todo,quiereLuces=opciones.brillo>0||opciones.rayos>0||opciones.iris>0||opciones.velo>0||todo
+  const quiereAo=opciones.ao*efectosVista.ao.value>0||todo,quiereLuces=opciones.brillo>0||opciones.rayos>0||opciones.iris>0||opciones.velo>0||todo
   // Sin un cuadro anterior que reproyectar se calcula todo.
   const tocaAo=quiereAo
   const tocaLuces=quiereLuces&&(cuadro&1||!valido||!conLuces||!quiereAo)

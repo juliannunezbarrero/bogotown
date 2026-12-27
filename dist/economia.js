@@ -61,7 +61,7 @@ export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
  hud.appendChild(caja)
 
  let actual=null,oferta=null
- const mecanicos=TALLERES.map(d=>gente.crear({...d,color:VERDE,etiqueta:tr('Entrar al taller'),alHablar(){abrir(this)}}))
+ const mecanicos=TALLERES.map(d=>gente.crear({...d,local:'taller',color:VERDE,etiqueta:tr('Entrar al taller'),alHablar(){abrir(this)}}))
  const panel={get q(){return actual},e:cerrar,raton:true,cerrar(){caja.hidden=true;actual=oferta=null}}
  function abrir(q){actual=q;pintar();caja.hidden=false;gente.abrir(panel);liberar?.()}
  function cerrar(){gente.soltar(panel);panel.cerrar()}

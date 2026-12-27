@@ -42,7 +42,7 @@ for(let h=8;h<=17;h+=.5){
 const js=await readFile(new URL('../dist/juego.js',import.meta.url),'utf8')
 const controles={'#hora':{setAttribute(k,v){this[k]=v}},'#horaTexto':{},'#luz':{}}
 const llamadas=[]
-const montar=Function('$','lighting','horizonte','draw','tr','let horaLocal=16,hour=0,paused=true,avioneta=null;'+js.slice(js.indexOf('const horaControl='),js.indexOf('function pause()')))
+const montar=Function('$','lighting','horizonte','draw','tr','let horaLocal=16,hour=0,paused=true,avioneta=null;'+js.slice(js.indexOf('const horaControl='),js.indexOf('function listarRetos()')))
 montar(id=>controles[id],h=>llamadas.push(h),()=>{},()=>llamadas.push('dibujar'),tr)
 for(const h of [15,14.5,12,10.5]){
  controles['#hora'].valueAsNumber=h

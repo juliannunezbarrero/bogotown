@@ -2,7 +2,7 @@
 import {bloqueo as blocked,calleCercana,ubicarAuto} from './espacio.js'
 import {cars,traffic} from './cars.js'
 import {rides,pose as poseRide,devolverPiloto} from './rides.js'
-import {conducir,inercia,detenerGolpe} from './choques.js'
+import {conducir,inercia,detenerGolpe,soltarEnMarcha} from './choques.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {apoyoMonumento,apoyoRosa,apoyoAndino,apoyoUnilago,apoyoNoroccidente,apoyoSantaAna,pisoMuelle} from './sedes.js'
 export {blocked}
@@ -21,7 +21,7 @@ let places
 export function reset(){
  if(!places)places=cars.map(q=>[q.x,q.z,q.a,!!q.bahia])
  if(actor.seat?.tm)actor.seat.devolver(actor.seat)
- actor.seat=null;actor.impacto=0;actor.vehiculoPrevio=null;soltar(actor)
+ actor.puerta=null;actor.seat=null;actor.impacto=0;actor.vehiculoPrevio=null;soltar(actor)
  cars.forEach((q,i)=>{
   detenerGolpe(q)
   const [x,z,a,bahia]=places[i]
@@ -108,7 +108,7 @@ export function vehiculoAccion(piso){
  if(!bus)return closest(piso?.offset||0,piso?.buses)
  return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&!bus.tomado?bus:null
 }
-export function enter(piso,alTomar){
+export function enter(piso,alTomar,enMarcha=false){
  let p=actor,c=p.seat
  if(c?.avion){
   if(!c.puedeBajar())return 'Detén la avioneta en tierra para bajar'
@@ -116,7 +116,7 @@ export function enter(piso,alTomar){
   return ''
  }
  if(c){
-  if(abs(p.v)>1.05)return 'Frena para poder bajar'
+  if(abs(p.v)>1.05&&(!enMarcha||c.bus||c.tm||c.ride))return 'Frena para poder bajar'
   const puertas=c.tm?[6.69,4.35,1.76,8.5]:c.bus?[c.bus.puerta,0,-2,2]:c.ride?[0,-.5,.5,-1,1]:[0,-1,1,-2,2]
   for(const side of c.bus?[1,-1]:[-1,1])for(const d of puertas){
    let x=c.x+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*cos(c.a)+d*sin(c.a),z=c.z+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*sin(c.a)-d*cos(c.a)
@@ -126,6 +126,7 @@ export function enter(piso,alTomar){
    if(c.tm){c.v=0;c.ocultaCapo=false}
    else if(!c.ride)ubicarAuto(c,c.x,c.z,c.a)
    c.obj.visible=true
+   if(abs(p.v)>1.05)soltarEnMarcha(c,p.v)
    Object.assign(p,{seat:null,x,z,a:c.a-side*1.21,pitch:-.12,v:0,steer:0,aim:0})
    return ''
   }
@@ -145,6 +146,14 @@ export function enter(piso,alTomar){
    c.activo=false;c.marcha=0;c.ruta=null;c.origenLigero=null;c.delTrafico=true
    rides.push(c)
    alTomar?.(c.x,c.z,c.a,c.nivel||0)
+  }
+  // El piloto de una moto levantada no debe heredar la pose de caída.
+  if(c.vuelco){
+   const datos=c.obj.userData
+   if(c.vuelco.articulado)datos.articular(c.vuelco,0,0,0)
+   datos.rider.position.set(0,0,0)
+   datos.rider.rotation.set(0,0,0)
+   datos.rider.scale.setScalar(1)
   }
   c.vuelco=null;c.tomado=true;c.nivel=piso?.offset||0;poseRide(c)
   Object.assign(p,{seat:c,x:c.x,z:c.z,a:c.a,pitch:0,steer:0,aim:0,v:0});return ''
@@ -166,7 +175,7 @@ export function enter(piso,alTomar){
 }
 // La batalla manda a baja velocidad. En carretera se limita la aceleración
 // lateral y se filtra el volante para poder corregir el rumbo con teclado.
-function dinamica(p,c,dt,f,s,freno){
+function dinamica(p,c,dt,f,s,freno,agua=0){
  const bici=c.ride&&(c.tipo==='bike'||c.tipo==='ebike')
  const bus=c.tm||c.bus
  const van=!c.ride&&(bus||c.especial||c.semilargo>2.62)
@@ -174,35 +183,58 @@ function dinamica(p,c,dt,f,s,freno){
  const velocidad=abs(p.v),anterior=p.v
  const propio=bus?POR_BUS[c.real]:bici?null:rendimiento(c)
  const maxSpeed=propio?propio[0]:bus?16.7:c.ride?(bici?10:21):c.sport?28:van?17:c.suv?20:19
+ const asistencia=!bus&&!c.ride
+ const estado=asistencia?clip((c.salud??100)/50,0,1):1
  const potencia=propio?propio[1]:bus?3.65:c.ride?(bici?2.65:6.2):c.sport?9.2:van?4.45:c.suv?5.7:6.6
- const friccion=(bici?.46:c.ride?.72:.95)+.006*p.v*p.v
+ let friccion=(bici?.46:c.ride?.72:.95)+.006*p.v*p.v
  const gravedad=clip(9.81*sin(c.inclinacionVial??c.obj.rotation.x),-4.25,4.25)
  const opuesto=f*p.v<0,detener=freno||opuesto
- const fuerza=detener?0:f*(f<0?(bici?1.9:4.6):potencia)*(1-.28*velocidad/maxSpeed)
+ // Al cerrar el volante, soltar el acelerador antes de frenar progresivamente.
+ const cerrar=asistencia?clip((abs(p.steer)-.32)/.68,0,1):0
+ const correccion=clip((velocidad-7.3)*cerrar/3,0,1)
+ const fuerza=detener?0:(.42+.58*estado)*(1-correccion)*f*(f<0?(bici?1.9:4.6):potencia)*(1-.28*velocidad/maxSpeed)
+ if(!detener)friccion+=correccion*5.8
  const retencion=freno?(bici?6:c.ride?9:van?10:14):opuesto?abs(f)*(bici?4.8:van?7:10):0
- const siguiente=p.v+(fuerza-((f||velocidad>.55)&&!freno?gravedad:0))*dt
- p.v=clip(Math.sign(siguiente)*max(0,abs(siguiente)-(retencion+friccion)*dt),-(bici?1.7:c.ride||bus?3:7),maxSpeed)
+ // La pendiente actúa también durante el frenado. A mayor velocidad,
+ // una película de agua resta más adherencia al neumático.
+ const suelo=1-agua*(.24+.17*min(1,velocidad/25))
+ const traccion=min(potencia,9.8)*suelo
+ const motor=clip(fuerza,-traccion,traccion)
+ const frenada=min(retencion,9.4+1.8*max(0,1-velocidad/6))
+ const siguiente=p.v+(motor-((f||velocidad>.55)?gravedad:0))*dt
+ p.v=clip(Math.sign(siguiente)*max(0,abs(siguiente)-(frenada*suelo+friccion)*dt),-(bici?1.7:c.ride||bus?3:7),maxSpeed)
  if(detener&&anterior*p.v<=0)p.v=0
- const ritmo=s*p.steer<=0?10.6:(c.ride?10:8.7)/(1+.036*velocidad)
+ const ritmo=asistencia?(s*p.steer<=0?18:15/(1+.02*velocidad)):s*p.steer<=0?10.6:(c.ride?10:8.7)/(1+.036*velocidad)
  p.steer+=(s-p.steer)*(1-Math.exp(-ritmo*dt))
  const agarre=propio?propio[2]:bus?3.9:bici?3.6:c.ride?6.7:c.sport?9:van?5.2:c.suv?6.4:7.4
- const curva=(c.ride?.66:.69)/batalla
- const k=p.steer*curva/hypot(1,curva*p.v*p.v/agarre)
+ const curva=(asistencia?.85:c.ride?.66:.69)/batalla
+ // Elipse de adherencia. El ABS reserva margen para corregir el rumbo.
+ const uso=min(asistencia?.61:.93,(detener?frenada:abs(motor)/suelo)/10)
+ const lateralMax=agarre*(asistencia?1.54:1)*suelo*Math.sqrt(1-uso*uso)
+ const k=p.steer*curva/hypot(1,curva*p.v*p.v/lateralMax)
  p.volante=Math.atan(k*batalla)
  const lateral=p.v*p.v*k,acel=clip((p.v-anterior)/max(.001,dt),-10,8)
- const filtro=1-Math.exp(-dt*6)
- p.balance+=(lateral-p.balance)*filtro
- p.empuje+=(acel-p.empuje)*filtro
+ // Dos resortes amortiguados, con pasos de hasta 8,3 ms. La carrocería
+ // de una camioneta tarda más en asentarse que la de un deportivo.
+ const omega=c.sport?17:van||c.suv?10:13
+ const pasos=max(1,Math.ceil(dt*120)),h=dt/pasos
+ for(let i=0;i<pasos;i++){
+  p.vBalance+=h*omega*(omega*(lateral-p.balance)-1.36*p.vBalance)
+  p.vEmpuje+=h*omega*(omega*(acel-p.empuje)-1.48*p.vEmpuje)
+  p.balance+=h*p.vBalance
+  p.empuje+=h*p.vEmpuje
+ }
  p.arrastre+=(clip(k*p.v*.14,-.16,.16)-p.arrastre)*(1-Math.exp(-dt*5))
  return k*p.v*dt
 }
 function soltar(p){
- p.balance=p.empuje=p.arrastre=p.volante=0
+ p.vBalance=p.vEmpuje=p.balance=p.empuje=p.arrastre=p.volante=0
 }
 // Cada modelo anda distinto: [velocidad máxima en m/s, potencia, agarre].
 // Lo que más corre es un carro (el deportivo y después el Tesla); las motos
 // grandes quedan entre los sedanes rápidos y los carros de ciudad.
 const POR_MODELO={
+ sparkgt:[17.8,5.9,7.2],stepway:[19.2,6.1,6.7],aveofamily:[18.7,5.8,6.9],
  // Ciudad y entrada
  picanto3:[15.5,4.9,7.2],twingo:[14.5,4.5,7],grandi10:[16,5.1,7.2],hb20:[17,5.5,7.4],dolphin:[17.5,6.8,7.3],
  swift:[18.5,6.4,7.9],polo:[18.5,6.2,7.8],
@@ -218,7 +250,9 @@ const POR_MODELO={
  kangoo:[16.5,4.6,5.6],h1:[17,4.5,5.3],trafic:[16.5,4.3,5.2],ducato:[15.5,4,5],n300:[13.5,3.6,4.8],
  nhr:[13.5,3.2,4.6],sprinter:[15,3.5,4.6]
 }
-const POR_MOTO={'Honda PCX 160':[18.5,5.9,6.6],'Motoneta':[18.5,5.9,6.6],'Yamaha YBR 125':[17.5,5.4,6.6],'Street 150':[17.5,5.4,6.6],'Trail':[20,6.2,6.9],
+const POR_MOTO={
+ 'AKT NKD 125':[17,5.2,6.6],'Yamaha XTZ 150':[20.5,6.5,6.8],'Bajaj Pulsar NS200':[23.5,7.35,7.1],
+ 'Honda PCX 160':[18.5,5.9,6.6],'Motoneta':[18.5,5.9,6.6],'Yamaha YBR 125':[17.5,5.4,6.6],'Street 150':[17.5,5.4,6.6],'Trail':[20,6.2,6.9],
  'Honda Super Cub':[15.5,4.7,6.3],'Motoneta clásica':[15.5,4.7,6.3],'Naked 200':[21,6.6,6.9],'Naked 150':[23,7.2,7.1],
  'Rappi reparto en moto':[17.5,5.3,6.4],'Bajaj Pulsar 135':[21,6.6,6.9],'Yamaha FZ16':[23,7.2,7.1]}
 const DEPORTIVO=[31,10.4,9.2],TAXI=[17.5,5.6,7.2]
@@ -226,9 +260,9 @@ const DEPORTIVO=[31,10.4,9.2],TAXI=[17.5,5.6,7.2]
 const POR_BUS={intermunicipal:[22,2.4,3.4]}
 function rendimiento(c){
  // La reserva de parqueados reutiliza un mismo objeto para distintos modelos.
- return c.sport?DEPORTIVO:c.ride?POR_MOTO[c.modelo]||null:c.taxi?TAXI:POR_MODELO[c.real]||null
+ return c.sport?DEPORTIVO:c.ride?POR_MOTO[c.modelo]||null:c.taxi?TAXI:POR_MODELO[c.real||c.claveLocal]||null
 }
-export function step(dt,f,s,brake,run,piso,marcha){
+export function step(dt,f,s,brake,run,piso,marcha,agua=0,postura){
  let p=actor,c=p.seat,hit=0
  if(c?.avion)return c.paso(dt)
  inercia(dt,p,piso)
@@ -236,7 +270,7 @@ export function step(dt,f,s,brake,run,piso,marcha){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
-  const giro=dinamica(p,c,dt,f,s,brake),a=p.a+giro
+  const giro=dinamica(p,c,dt,f,s,brake,agua),a=p.a+giro
   const x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
   // Entre dos monturas se conserva la separación. Un automóvil transmite
   // parte de su impulso al piloto una vez confirmado el movimiento.
@@ -260,8 +294,19 @@ export function step(dt,f,s,brake,run,piso,marcha){
   }
  }else{
   // A pie: caminata a 1,7 m/s y, con Shift (o la palanca a fondo), carrera a 5,25 m/s.
-  let speed=(run?5.25:1.7)*dt/max(1,hypot(f,s))
-  let x=p.x+speed*(sin(p.a)*f+cos(p.a)*s),z=p.z+speed*(-cos(p.a)*f+sin(p.a)*s)
+  const bajo=postura?.agachado||0,apuntar=postura?.apuntar
+  const normal=apuntar?1.54:run?5.25:1.7
+  const speed=(normal+((apuntar ? .83 : 1.04)-normal)*bajo)/max(1,hypot(f,s))
+  const vx=speed*(sin(p.a)*f+cos(p.a)*s),vz=speed*(-cos(p.a)*f+sin(p.a)*s)
+  const pasoPie=marcha?.desplazar?.(dt,vx,vz,agua)
+  let x=p.x+dt*(pasoPie?.x??vx),z=p.z+dt*(pasoPie?.z??vz)
+  const salida=p.puerta
+  if(salida&&!salida.entra&&salida.v){
+   // El momento pasa a los pasos de recuperación, con el mismo barrido
+   // de obstáculos que usa el jugador a pie.
+   const ds=dt*clip(salida.v,-7,7)*Math.exp(-3.6*salida.t)
+   x+=sin(salida.a)*ds;z-=cos(salida.a)*ds
+  }
   const cruce=marcha?.iniciar(dt,x-p.x,z-p.z)
   if(cruce){x=p.x+cruce.u*cruce.paso;z=p.z+cruce.w*cruce.paso}
   const paso=marcha?.libre||piso?.libre||blocked
@@ -269,14 +314,15 @@ export function step(dt,f,s,brake,run,piso,marcha){
   const hx=libre(x,p.z,.29),sx=hx?p.x:x
   // Al detenerse o desplazarse solo en X, ambas consultas son idénticas.
   const hz=sx===x&&z===p.z?hx:libre(sx,z,.29)
+  marcha?.chocar?.(hx,hz)
   if(hx===2||hz===2)hit=2
   let walk=hypot(hx?0:x-p.x,hz?0:z-p.z)
   if(!hx)p.x=x;if(!hz)p.z=z
   p.velocidad=dt?walk/dt:0
-  p.bob+=walk*4
+  if(!marcha?.enVuelo)p.bob+=walk*(p.velocidad>2.3?3.82:6.7)
   piso?.actualizarPiso()
   const norte=piso?.sinAnden?.(p.x,p.z)
-  let target=(norte?1.642+Math.max(.188,piso.apoyo?.()??.188):calleCercana(p.x,p.z)[0]<0?1.83:1.955)+(walk>.0001?.029*sin(p.bob):0)
+  let target=(norte?1.642+Math.max(.188,piso.apoyo?.()??.188):calleCercana(p.x,p.z)[0]<0?1.83:1.955)+(walk>.0001&&!marcha?.enVuelo?.023*sin(p.bob):0)
   if(p.x>106&&p.x<110&&p.z>14&&p.z<29)target+=apoyoEsquina15(p.x,p.z)
   else if(p.x>409&&p.x<556&&p.z>968&&p.z<1111)target+=apoyoAndino(p.x,p.z)
   else if(p.x>200&&p.x<470&&p.z>1190&&p.z<1300)target+=apoyoRosa(p.x,p.z)

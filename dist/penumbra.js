@@ -63,7 +63,10 @@ float sombraConPenumbra(sampler2D mapa,vec2 lado,float intensidad,float sesgo,ve
  float s=areaSol(mapa,texel,q+a,receptor,pendiente)+areaSol(mapa,texel,q-a,receptor,pendiente)
         +areaSol(mapa,texel,q+b,receptor,pendiente)+areaSol(mapa,texel,q-b,receptor,pendiente)
         +areaSol(mapa,texel,q+c,receptor,pendiente)+areaSol(mapa,texel,q-c,receptor,pendiente);
- float filtro=mix(centro,(s+centro*1.8)/7.8,smoothstep(1.,2.4,radio));
+ // Dos posiciones interiores suavizan el segundo contorno a contraluz.
+ vec2 interior=vec2(-.38,.14)*radio;
+ s+=areaSol(mapa,texel,q+interior,receptor,pendiente)+areaSol(mapa,texel,q-interior,receptor,pendiente);
+ float filtro=mix(centro,(s+centro*1.4)/9.4,smoothstep(1.,2.4,radio));
  return mix(1.,filtro,intensidad);
 }
 `

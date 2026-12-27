@@ -39,6 +39,42 @@ for(const persona of [undefined,0]){
   assert.equal(cuerpo.morphTargetInfluences.length,2)
  }else assert.ok(triangulos>9000&&triangulos<=11000,'Protagonista sin arma '+triangulos)
  assert.equal(scene.getObjectByName('Cordillera'),undefined)
+ // En la transición del carro, bajar la pelvis y mantener todas las
+ // transformaciones finitas, también en la recuperación a pie.
+ const dePie=punto('Hips').y
+ for(let i=0;i<=60;i++){
+  const t=i/60
+  actualizar({puerta:{flexion:1-t,alcance:Math.sin(Math.PI*t),tropiezo:Math.sin(Math.PI*t)**2,lado:-1}})
+  if(!i)assert.ok(punto('Hips').y<dePie-.25)
+  for(const hueso of cuerpo.skeleton.bones)assert.ok(hueso.matrixWorld.elements.every(Number.isFinite))
+ }
+ actualizar()
+ assert.ok(Math.abs(punto('Hips').y-dePie)<.04)
+ // En un giro de 90 grados se alternan los apoyos y ambos vuelven al piso.
+ const basePie=['Foot_L','Foot_R'].map(n=>punto(n).y)
+ for(const clase of [1,2]){
+  for(let i=0;i<40;i++)actualizar({arma:clase,modelo:indices[clase-1],agachado:Math.min(1,i/18),apuntar:true})
+  assert.ok(punto('Hips').y<dePie-.28)
+  for(const [i,pie] of ['Foot_L','Foot_R'].entries())assert.ok(Math.abs(punto(pie).y-basePie[i])<.025)
+  if(clase===1)assert.ok(punto('Hand_L').distanceTo(punto('Hand_R'))<.16)
+  for(let i=0;i<45;i++)actualizar({arma:clase,modelo:indices[clase-1],agachado:1,apuntar:true,velocidad:.83,lateral:1,frontal:0,pitch:.25,ataque:i/45})
+  for(const hueso of cuerpo.skeleton.bones)assert.ok(hueso.matrixWorld.elements.every(Number.isFinite))
+ }
+ for(let i=0;i<60;i++)actualizar()
+ const elevados=[0,0]
+ for(let cuadro=0;cuadro<100;cuadro++){
+  actualizar({a:Math.min(1,cuadro/48)*Math.PI/2})
+  const alturas=['Foot_L','Foot_R'].map((n,i)=>punto(n).y-basePie[i])
+  for(let i=0;i<2;i++)elevados[i]=Math.max(elevados[i],alturas[i])
+  assert.ok(Math.min(...alturas)<.022)
+  if(cuadro===99)assert.ok(alturas.every(h=>Math.abs(h)<.015))
+ }
+ assert.ok(elevados.every(h=>h>.032))
+ for(const lateral of [-1,1])for(let i=0;i<60;i++){
+  actualizar({velocidad:4,lateral,frontal:0,apuntar:true,arma:1})
+  for(const hueso of cuerpo.skeleton.bones)assert.ok(hueso.matrixWorld.elements.every(Number.isFinite))
+ }
+ for(let i=0;i<90;i++)actualizar()
  const {malla:suela,lados}=suelas(scene)
  for(const velocidad of [0,2.41,5.25]){
   let tope=-Infinity,base=Infinity,suelo=Infinity,frente=Infinity,atras=-Infinity

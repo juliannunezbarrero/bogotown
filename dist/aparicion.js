@@ -77,7 +77,8 @@ export function aparicion({calle,eje,cabe,bloqueado}){
    for(let k=0;k<8&&holgado;k++)holgado=!bloqueado(x+1.1*Math.cos(k*Math.PI/4),z+1.1*Math.sin(k*Math.PI/4),.3)
    if(!holgado)continue
    const q=cupe(x,z,9)
-   if(q)return {x,z,a:mirar(x,z,q),cupe:q}
+   // Preferir un punto dentro del alcance de interacción con la puerta.
+   if(q&&(n>=intentos*.75||Math.hypot(q.x-x,q.z-z)<5.35))return {x,z,a:mirar(x,z,q),cupe:q}
   }
   return null
  }

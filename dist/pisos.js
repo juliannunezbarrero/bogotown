@@ -297,19 +297,22 @@ export function infraestructura(T,scene,p,estatica,mats={}){
    rotation.x+=peso*(atan(plano.frente)-rotation.x)
    rotation.z+=peso*(atan(plano.lado*cos(rotation.x))-rotation.z)
   }else if(h<=-.0001){
-   const dx=sin(a)*1.34,dz=-cos(a)*1.34
-   const frente=capa<0?pasoDeRuta(x+dx,z+dz,a):nivelVial(x+dx,z+dz,a,h)
-   const cola=capa<0?pasoDeRuta(x-dx,z-dz,a):nivelVial(x-dx,z-dz,a,h)
+   // El desnivel es relativo al terreno. Sumar pendientes antes de
+   // convertirlas en ángulos y medirlas en los ejes de cada vehículo.
+   const u=sin(a),v=cos(a),xf=x+u*f,zf=z-v*f,xr=x-u*r,zr=z+v*r
+   const lateral=tan(rotation.z)/cos(rotation.x)
+   const frente=capa<0?pasoDeRuta(xf,zf,a):nivelVial(xf,zf,a,h)
+   const cola=capa<0?pasoDeRuta(xr,zr,a):nivelVial(xr,zr,a,h)
    position.y+=h
-   if(abs(frente-cola)<.87)rotation.x+=atan((frente-cola)/2.68)
+   if(abs(frente-cola)<.325*(f+r))rotation.x=atan(tan(rotation.x)+(frente-cola)/(f+r))
    // Alabeo: ubicarAuto lo toma del MDT bajo las ruedas; dentro de un paso
    // la calzada tiene sección plana (desniveles.js) y el desnivel cambia de
    // un lado al otro justo en lo que el terreno se inclina. Sin esto el carro
    // se ladeaba 35-40° en la ladera de El Refugio.
-   const lx=cos(a)*.9,lz=sin(a)*.9
+   const ancho=max(.35,via),lx=v*ancho,lz=u*ancho
    const der=capa<0?pasoDeRuta(x+lx,z+lz,a):nivelVial(x+lx,z+lz,a,h)
    const izq=capa<0?pasoDeRuta(x-lx,z-lz,a):nivelVial(x-lx,z-lz,a,h)
-   if(abs(der-izq)<1.6)rotation.z+=atan((der-izq)/1.8)
+   if(abs(der-izq)<1.78*ancho)rotation.z=atan((lateral+(der-izq)/(2*ancho))*cos(rotation.x))
   }
   if(p.seat!==c&&!c.desplazado&&!c.ride)return
   c.inclinacionVial=rotation.x

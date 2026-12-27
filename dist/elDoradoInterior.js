@@ -52,11 +52,12 @@ export function interiorDorado(T,scene,altura,mats){
    if(dentro){
     if(dentro.y!==dentro.meta||abs(dentro.y-y)>.8)return null
     const i=dentro.paradas.indexOf(dentro.y),n=dentro.paradas.length;let s=dentro.sentido;if(i+s<0||i+s>=n)s=-s
-    return {texto:(s>0?'Subir a ':'Bajar a ')+nombres[i+s],usar(){dentro.sentido=s;dentro.meta=dentro.paradas[i+s]}}
+    const [px,pz]=aMundo(dentro.u,dentro.v)
+    return {x:px,z:pz,texto:(s>0?'Subir a ':'Bajar a ')+nombres[i+s],usar(){dentro.sentido=s;dentro.meta=dentro.paradas[i+s]}}
    }
    for(const a of ascensores){
     const d=(u-a.u)*a.n[0]+(v-a.v)*a.n[1]-SEMI,l=abs((u-a.u)*a.n[1]-(v-a.v)*a.n[0]),i=a.paradas.findIndex(h=>abs(h-y)<.4)
-    if(d>0&&d<2.6&&l<1.7&&i>=0&&a.meta!==a.paradas[i]&&a.y===a.meta)return {texto:'Llamar ascensor',usar(){a.meta=a.paradas[i]}}
+    if(d>0&&d<2.6&&l<1.7&&i>=0&&a.meta!==a.paradas[i]&&a.y===a.meta){const [px,pz]=aMundo(a.u+a.n[0]*SEMI,a.v+a.n[1]*SEMI);return {x:px,z:pz,texto:'Llamar ascensor',usar(){a.meta=a.paradas[i]}}}
    }
    return null
   },

@@ -1,3 +1,4 @@
+import {clima} from './clima.js'
 import {brillo,darBrillo,rugosidadAsfalto} from './brillo.js'
 
 export const tiposSuelo={road:1,grass:2,paving:3,old:4,pavers:5}
@@ -452,16 +453,48 @@ export function variarSuelos(mats,textura,chunks,triple=false,granos){
    normal=normalize(normal-g*(escala*(1.-smoothstep(.003,.009,sqrt(huella2)))));
   }
  }`)
+   // Las juntas hundidas del andén reciben la luz desde un ángulo distinto.
+   // Usar la luminancia ya filtrada evita otra lectura del mapa de color.
+   if(tipo===3||tipo===5){
+    s.uniforms.aguaVia=clima
+    s.fragmentShader='uniform float aguaVia;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',`
+     #include <normal_fragment_maps>
+     {
+      float alto=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11));
+      vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);
+      vec3 u=cross(dy,normal),v=cross(normal,dx);
+      float det=dot(dx,u);
+      vec3 grad=.038*(dFdx(alto)*u+dFdy(alto)*v);
+      float cerca=1.-smoothstep(.016,.105,max(length(dx),length(dy)));
+      normal=normalize(normal-cerca*sign(det)*grad*inversesqrt(max(1.e-24,det*det+10.*dot(grad,grad))));
+      diffuseColor.rgb*=1.-aguaVia*(.29+.23*campoSuelo.g);
+     }
+    `)
+   }
+   if(normales){
+    s.uniforms.aguaVia=clima
+    s.fragmentShader='uniform float aguaVia;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',`
+     // En los bajos el agua tapa el grano. El mapa permanece fijo al suelo.
+     float rugosidadLocal=texture2D(variacionSuelo,vW.xz/8.7).g-.5;
+     float charco=aguaVia*smoothstep(-.14,.21,campoSuelo.g-.6*campoSuelo.r+.32*rugosidadLocal+.25*tramaVia.bache);
+     diffuseColor.rgb*=1.-.29*aguaVia-.23*charco;
+     #include <normal_fragment_maps>
+     normal=normalize(mix(normal,nonPerturbedNormal,.84*charco));
+    `)
+   }
    if(normales&&brillo.activo){
     s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',normales)
-    darBrillo(s,chunks,key,'',rugosidadAsfalto)
+    darBrillo(s,chunks,key,'',rugosidadAsfalto+`
+     rugosidadB=mix(clamp(rugosidadB+.24*rugosidadLocal,.35,.96),.21,.38*aguaVia+.62*charco);
+     rasanteB=mix(rasanteB,.83,charco);
+    `)
    }else if(normales){
     const directa=chunks.lights_phong_pars_fragment
      .replace('float specularShininess;','float rugosidad;')
      .replace('BRDF_BlinnPhong(', 'brilloVia(')
      .replace('material.specularShininess','material.rugosidad')
     const material=chunks.lights_phong_fragment.replace('material.specularShininess = shininess;',
-     'material.rugosidad = rugosidadVia(campoSuelo)+.07*tramaVia.arreglo;')
+     'material.rugosidad = rugosidadVia(campoSuelo)+.07*tramaVia.arreglo; material.rugosidad=mix(clamp(material.rugosidad+.24*rugosidadLocal,.35,.96),.26,.38*aguaVia+.62*charco);')
     s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',normales)
      .replace('#include <lights_phong_pars_fragment>',asfaltoGLSL+directa)
      .replace('#include <lights_phong_fragment>',material)

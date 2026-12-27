@@ -27,13 +27,13 @@ const mapa=cargar(espacio.slice(espacio.indexOf('const patrullas='),espacio.inde
 const {bloqueo,cabeAuto,patrullas}=mapa
 enlazarManiobra(cabeAuto,patrullas)
 const {conducir}=cargar(leer('choques'),{cars,traffic,bloqueo,chocaPilar:()=>false},'conducir')
-let cambios=0,liberados=0,compartidos=0,sirenas=0,avatares=0,angulo=0,llegaron=0
+let angosta=false,cambios=0,liberados=0,compartidos=0,sirenas=0,avatares=0,angulo=0,llegaron=0
 const personas=new Set()
 const panel={classList:{toggle(){}},set hidden(v){cambios++}}
 const document={createElement:()=>panel,head:{appendChild(){}}}
 let multa=0,accesible=false,disparos=0,linea=true,ocultarApoyo=false
 const arsenal={plata:100000,sumar:n=>{multa+=n}}
-const {policia}=cargar(leer('policia'),{tr,...mapa,rutaPolicial,arsenal,pesos:String,basePatrulla,distintivosPatrulla,calleCercana:()=>[-3,'Prueba',angulo],document},'policia')
+const {policia}=cargar(leer('policia'),{tr,...mapa,rutaPolicial,arsenal,pesos:String,basePatrulla,distintivosPatrulla,calleCercana:x=>[angosta?Math.abs(x)-2:-3,'Prueba',angulo],document},'policia')
 const scene=new T.Scene(),p={x:0,z:0}
 const {enemigos}=cargar(leer('enemigos'),{tr,protagonista:(T,scene,{persona}={})=>{
  avatares++;personas.add(persona);const raiz=new T.Group();scene.add(raiz)
@@ -225,16 +225,24 @@ assert.equal(api.estrellas,0)
 assert.equal(patrullas.length,0)
 ocultarApoyo=true
 arrancar(13,'peaton')
+rodar(13)
+const reten=patrullas.find(q=>q.reten)
+assert.ok(reten&&reten.bajaron&&p.z-reten.z>20)
+assert.equal(cabeAuto(reten.x,reten.z,p.a,{}),1)
+assert.equal(cabeAuto(-Math.sign(reten.x)*3.65,reten.z,p.a,{}),0)
+// En una calzada estrecha no debe colocarse el retén.
+angosta=true
+arrancar(13,'peaton')
 rodar(23)
 assert.equal(patrullas.length,2)
 assert.ok(patrullas[0].seguimiento.ve&&!patrullas[1].seguimiento.ve)
-assert.ok(patrullas.every(q=>!q.bajaron&&q.seguimiento.v>10))
+assert.ok(patrullas.filter(q=>!q.reten).every(q=>!q.bajaron&&q.seguimiento.v>10))
 assert.ok(patrullas[1].z-patrullas[0].z>=8)
 assert.ok(patrullas[1].z-patrullas[0].z<23)
 p.v=0;rodar(7)
 assert.ok(patrullas.every(q=>q.bajaron))
 assert.ok(patrullas[1].z-patrullas[0].z>=8)
-ocultarApoyo=false
+ocultarApoyo=false;angosta=false
 
 // Una vía elevada no puede soltar policías al nivel de la calle.
 arrancar()

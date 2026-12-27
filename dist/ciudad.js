@@ -18,6 +18,7 @@ import {T,Batch,scene,mats,mobile,renderer} from './render.js'
 import {llegada} from './turnos.js'
 import {devolverMalla,empacar,soltarMalla,plegarAlSubir} from './soltar.js'
 import {telefono} from './telefono.js'
+import {agregarMarlene} from './marlene.js'
 import {descomprimir} from './chico.js'
 import {sectoresNorte} from './extensionNorte.js'
 import {altura,cargarPagina,revisionRelieve} from './relieve.js'
@@ -87,6 +88,7 @@ function abrir(d,id){
   if(via[2]==='Calle 90'&&via[0]===518&&via[3].every(([x,z])=>Math.abs(x)<=128&&Math.abs(z-289)<1))via[0]=368
  }
  for(const predio of d[1])metros(predio[3])
+ if(id==='-53_53')agregarMarlene(d)
  if(d[1].some(p=>sustituyePredioMetro(p[0])))d[1]=d[1].filter(p=>!sustituyePredioMetro(p[0]))
  for(const zona of d[2])metros(zona[1])
  for(const p of d[3]){p[0]/=10;p[1]/=10}

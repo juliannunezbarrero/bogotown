@@ -189,6 +189,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
  }
  function activar(e,si){
   e.activo=si;e.vida=e.vidaMax;e.caida=0;e.tumbo=null;e.ataque=-1;e.espera=1.2+Math.random();e.suelo=null
+  e.radioVision=e.policia?75:ALCANCE
   e.ve=false;e.revisar=0;e.rastroX=p.x;e.rastroZ=p.z;e.esquiva=0;e.herido=0;e.cobertura=null
   e.vel=0;e.tor=0;e.giro=null;e.salir=null;e.atasco=0;e.mejor=Infinity
   if(e.av.raiz)e.av.raiz.rotation.x=0
@@ -355,7 +356,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   for(let i=0;i<lista.length;i++){
    cursor=(cursor+1)%lista.length
    const e=lista[cursor]
-   if(vivo(e)&&!e.salir&&e.revisar<=0&&Math.hypot(p.x-e.x,p.z-e.z)<(e.policia?75:ALCANCE)){
+   if(vivo(e)&&!e.salir&&e.revisar<=0&&Math.hypot(p.x-e.x,p.z-e.z)<(e.radioVision??ALCANCE)){
     observar(e);break
    }
   }
@@ -369,7 +370,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    if(e.vida>0){
     if(e.ataque>=0){e.ataque+=dt/Math.max(e.arma.cadencia,.08);if(e.ataque>=1)e.ataque=-1}
     e.revisar-=dt;e.herido=max(0,e.herido-dt)
-    if(d>=(e.policia?75:ALCANCE))e.ve=false
+    if(d>=(e.radioVision??ALCANCE))e.ve=false
     const rx=e.ve?dx:e.rastroX-e.x,rz=e.ve?dz:e.rastroZ-e.z
     perseguir(e,dt,Math.hypot(rx,rz)||1e-3,rx,rz)
     orientar(e,dt,atan2(rx,-rz))

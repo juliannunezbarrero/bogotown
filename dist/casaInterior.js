@@ -100,6 +100,7 @@ export function interiorCasa({T,scene,mats,altura,piso,p,camera,renderer,jugador
    piso.instalar();jugador.reiniciar();invalidar?.()
   },
   // El uso al alcance: {id,etiqueta} o null.
+  get origen(){return actual?.g.position},
   cercano(){
    if(!actual)return null
    const [u,v]=local()

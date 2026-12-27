@@ -22,14 +22,19 @@ await prepararAutos()
 const camera=new T.PerspectiveCamera(71,1.6,.1,2000)
 camera.position.set(0,2,0)
 const {cars,traffic,ampliar,mostrarAutos,ubicarAuto,perfilesCarro,scene,basePatrulla,distintivosPatrulla,revestirAuto}=prueba(false,camera,{env:new T.CubeTexture(),sonda:{value:{}}})
-assert.deepEqual(perfilesCarro.map(q=>q[6]).sort(),modelos.sort())
+const locales=['sparkgt','stepway','aveofamily']
+assert.deepEqual(perfilesCarro.map(q=>q[6]).sort(),[...modelos,...locales].sort())
+for(const clave of locales)for(const lista of [cars,traffic]){
+ const q=lista.find(q=>q.claveLocal===clave)
+ assert.ok(q?.contorno&&q.semiancho>.65&&q.semiancho<1.1&&q.semilargo>1.5&&q.semilargo<2.5,clave)
+}
 assert.equal(peticiones.size,3)
 maximo=0
 assert.equal(traffic.length,47)
 assert.equal(traffic.filter(q=>q.real==='ambulancia'&&q.inactivo&&!q.obj.visible).length,3)
 assert.equal(traffic.filter(q=>q.taxi).length,6)
 assert.deepEqual(traffic.filter(q=>q.especial).map(q=>q.real).sort(),['h1','h1','sprinter','sprinter'])
-assert.ok(traffic.every(q=>q.real&&(!q.taxi||['picanto3','grandi10'].includes(q.real)&&!q.especial)))
+assert.ok(traffic.every(q=>(q.real||locales.includes(q.claveLocal))&&(!q.taxi||['picanto3','grandi10'].includes(q.real)&&!q.especial)))
 assert.deepEqual([...new Set(traffic.filter(q=>q.taxi).map(q=>q.real))].sort(),['grandi10','picanto3'])
 const pool=ampliar(140),privados=perfilesCarro.filter(p=>!['h1','sprinter'].includes(p[6]))
 const longitud=privados.reduce((n,p)=>n+p[7],0)
@@ -99,7 +104,7 @@ for(const k of modelos){
 // El intermunicipal no se reparte: sólo aparece vistiendo un carro de la reserva.
 assert.ok(revestirAuto(pool.at(-1),'intermunicipal',dosTonos(0xf0f0ec,0x2458a6),'SXT 318'))
 assert.ok(pool.at(-1).bus.destino&&pool.at(-1).semilargo>6.3)
-const todos=[...new Map([...pool,...traffic,taxi].map(q=>[q.real,q])).values()]
+const todos=[...new Map([...pool,...traffic,taxi].filter(q=>q.real).map(q=>[q.real,q])).values()]
 assert.equal(todos.length,modelos.length)
 for(const q of todos){
  q.obj.visible=true

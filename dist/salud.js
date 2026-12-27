@@ -83,6 +83,10 @@ export function salud({hud,say,p,alMorir}){
   dañar,
   // Sin argumento llena la vida; con n, suma esos puntos.
   curar(n=100){if(!muerto){vida=Math.min(100,vida+n);pintar()}},
+  // Energía que queda tras absorber el equivalente a unos 3,26 m de caída.
+  caida(v){
+   if(v>8)dañar((v*v-64)*.62,tr('Caída desde altura'),true)
+  },
   // p.impacto es la velocidad del golpe en m/s. No duele por debajo de 7 m/s (~25 km/h) a pie ni de 9 (~32 km/h) en un vehículo,
   // que recibe casi todo: a 80 km/h quita unos 19 puntos y a 100, unos 26.
   choque(v){

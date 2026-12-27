@@ -291,6 +291,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   const d=fase==='recoger'?origen:destino
   puntoMini(map,p,d.x,d.z,scale,COLOR)
  }
+ api.guia=()=>!t||fase==='pausa'?null:fase==='recoger'?origen:destino
  api.puntos=()=>{
   if(!t||fase==='pausa')return []
   const d=fase==='recoger'?origen:destino

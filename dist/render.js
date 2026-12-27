@@ -1,3 +1,6 @@
+import {detalleMaterial} from './detalleMaterial.js'
+import {efectosVista} from './preferenciasVista.js'
+import {clima} from './clima.js'
 import {cine,LENTE} from './lente.js'
 import {radioCopas,ligero} from './nivelGrafico.js'
 import {relojSolar,leerHora,prepararCielo} from './cielo.js'
@@ -340,6 +343,8 @@ function ladrilloVirrey(){
 export let texturasListas=Promise.resolve()
 export async function setup(){
  anticiparActores()
+ const detalle=new URLSearchParams(globalThis.location?.search).get('texturas')
+ const superficies=detalle==='1'||(detalle!=='0'&&!mobile&&!software)?detalleMaterial(T,loader,maxAniso):null
  const gi=new URLSearchParams(globalThis.location?.search).get('gi')
  const luz=gi==='0'?null:prepararLuz(T,gi)
  const files='red_brick red_bricks_04 red_bricks_04N concrete_wall_004 concrete_pavement_02 concrete_pavement_02N concrete_floor_02 red_brick_pavers asphalt_02 asphalt_02N cesped cortezas oak ash arbolado sky ao wooden_lounge lebombo variacion_suelo granos_asfalto'.split(' ')
@@ -462,6 +467,7 @@ export async function setup(){
  outgoingLight*=.99;
  `,{lightGround:tex.ao})
  variarSuelos(mats,tex.variacion_suelo,T.ShaderChunk,new URLSearchParams(globalThis.location?.search).get('asfalto')==='triple',tex.granos_asfalto)
+ if(superficies)(await superficies)(mats,clima,efectosVista.ao,brillo.activo)
  const briznas=addMat('briznas',null,{side:T.DoubleSide})
  mats.grass.vegetacion=vegetacion(T,scene,briznas,mobile||software)
 }
@@ -1031,8 +1037,10 @@ export class Batch{
 // La de la clase, tal como nació: quien ponga otra en su lugar recibe los tubos cara por cara.
 const caraPropia=Batch.prototype.face
 
+let lluviaAnterior=-1
 export function lighting(h){
- if(h===horaLocal)return
+ if(h===horaLocal&&lluviaAnterior===clima.value)return
+ lluviaAnterior=clima.value
  horaLocal=h
  hour=reloj.fijar(h)
  levels.value=hour
@@ -1041,6 +1049,9 @@ export function lighting(h){
  cielo?.cambiar(reloj.rumbo,hour)
  suavizado.invalidar()
  luz=luzDelDia(hour,reloj.rumbo.y)
+ luz.sol*=1-.79*clima.value
+ luz.cielo*=1+.34*clima.value*luz.claridad
+ luz.densidad+=.0012*clima.value
  iluminarReflejos({...luz,sol:luz.sol*solAqui})
  // El suelo devuelve bastante menos luz que el cielo. Los aleros y la cara
  // inferior de los balcones conservan rebote cálido sin lavar los muros.

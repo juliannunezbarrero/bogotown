@@ -93,6 +93,16 @@ for(const libre of [true,false]){
 const fuente=readFileSync(new URL('../dist/control.js',import.meta.url),'utf8')
 const modelo=new Function(fuente.slice(fuente.indexOf('const {cos'),fuente.indexOf('export const actor'))+
  fuente.slice(fuente.indexOf('function dinamica'),fuente.indexOf('export function step'))+';return {dinamica,soltar}')()
+// Acelerando con la dirección cerrada debe ser posible doblar en la ciudad.
+{
+ const p={v:13,steer:0},c={obj:new T.Group()}
+ modelo.soltar(p)
+ let giro=0
+ for(let i=0;i<105;i++)giro+=modelo.dinamica(p,c,1/60,1,1,false)
+ assert.ok(giro>1.52&&p.v<10)
+ for(let i=0;i<15;i++)modelo.dinamica(p,c,1/60,1,0,false)
+ assert.ok(p.steer<.02)
+}
 function maniobra(c,hz){
  const p={v:0,steer:0};modelo.soltar(p);c.obj=new T.Group()
  for(let i=0;i<3*hz;i++)modelo.dinamica(p,c,1/hz,1,0,false)
@@ -110,6 +120,33 @@ for(const c of [{},{sport:true},{especial:true},{ride:true,tipo:'bike'},{ride:tr
 }
 assert.ok(maniobra({sport:true},60).v>maniobra({},60).v)
 assert.ok(maniobra({especial:true},60).v<maniobra({},60).v)
+
+// Frenada desde 54 km/h, con la misma pendiente y el mismo vehículo.
+function frenada(agua,hz,pendiente=0){
+ const p={v:15,steer:0},c={obj:{},inclinacionVial:pendiente}
+ modelo.soltar(p)
+ let metros=0
+ for(let i=0;i<5*hz&&p.v>0;i++){
+  const antes=p.v
+  modelo.dinamica(p,c,1/hz,0,0,true,agua)
+  metros+=(antes+p.v)/2/hz
+ }
+ assert.equal(p.v,0)
+ for(let i=0;i<hz;i++)modelo.dinamica(p,c,1/hz,0,0,true,agua)
+ assert.ok(Math.abs(p.empuje)<.02)
+ return metros
+}
+const seco=frenada(0,120),lluvia=frenada(1,120)
+assert.ok(seco<frenada(.42,120)&&frenada(.42,120)<lluvia)
+assert.ok(frenada(0,120,-.1)>seco&&frenada(0,120,.1)<seco)
+assert.ok(Math.abs(lluvia-frenada(1,30))<.1)
+function curva(freno,agua){
+ const p={v:17,steer:1}
+ modelo.soltar(p)
+ return modelo.dinamica(p,{obj:{},inclinacionVial:0},1/60,0,1,freno,agua)
+}
+assert.ok(curva(true,0)<curva(false,0)&&curva(false,1)<curva(false,0))
+console.log({seco,lluvia})
 
 // El piloto queda junto al chasis, a veces en otro carril. El carro
 // que viene detrás debe verlo y el puente debe seguir libre.

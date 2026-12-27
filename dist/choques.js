@@ -96,6 +96,11 @@ function aplicar(){
  }
  return fuerza
 }
+export function soltarEnMarcha(q,v){
+ q.desplazado=true
+ q.vxGolpe=v*sin(q.a);q.vzGolpe=-v*cos(q.a)
+ rodando.add(q)
+}
 export function detenerGolpe(q){
  rodando.delete(q);q.vxGolpe=q.vzGolpe=0
 }

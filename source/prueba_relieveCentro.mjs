@@ -8,6 +8,17 @@ const nada=new Proxy(function(){},{get:(_,k)=>k===Symbol.toPrimitive?()=>0:nada,
 globalThis.createImageBitmap=async()=>({width:2048,height:512,close(){}})
 globalThis.OffscreenCanvas=class{constructor(w,h){this.width=w;this.height=h}getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const inicio=performance.now(),{construirSector,limpiar,cargar}=await preparar(false),{altura,cargarPagina}=await cargar('relieve'),{asignarNiveles}=await cargar('desniveles'),R=await cargar('render')
+// Las dos caras del horizonte comparten la diagonal NE-SO.
+const {fondo,lejana,cargarRelieve}=await cargar('relieve')
+if(!fondo)await cargarRelieve()
+const cotas=(await cargar('relieve')).fondo
+for(const [i,j] of [[490,410],[372,548],[395,335]]){
+ const k=j*701+i,x=(i-400)*48,z=(j-432)*48
+ for(const [t,u,a,b,c,d] of [[.25,.25,.5,.25,.25,0],[.5,.5,0,.5,.5,0],[.75,.75,0,.25,.25,.5]]){
+  const h=cotas[k]*a+cotas[k+1]*b+cotas[k+701]*c+cotas[k+702]*d
+  if(Math.abs(lejana(x+48*t,z+48*u)-h)>1e-5)throw Error('Cota del horizonte fuera de la cara')
+ }
+}
 const {abs,floor,hypot,max,min}=Math,fallas=[],falla=(bien,t)=>{if(!bien)fallas.push(t)}
 for(let x=-1100;x<2700;x+=380)for(let z=6700;z<10400;z+=380)await cargarPagina(x,z).catch(()=>{})
 // Cota sobre 2.550 en las baldosas de 2 m de IDECA: mediana de un cuadro de 8 m.

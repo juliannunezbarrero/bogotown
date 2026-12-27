@@ -97,7 +97,7 @@ function motivo(ficha,f){
   if(!mejor||cambios.length<mejor.length)mejor=cambios
  }
  const suyo=larga(f,ficha.cpu||ficha.ms)
- if(suyo&&mejor&&!hay('--todo')&&!hay('--final')&&!nombres.length&&!mejor.some(k=>suyo.test(k.slice(2))||k.slice(2)===f)){pospuestas.push(nombre(f));return ''}
+ if(suyo&&mejor&&!hay('--todo')&&!hay('--final')&&!nombres.length&&!mejor.some(k=>suyo.test(k.slice(2).replaceAll('\\','/'))||k.slice(2).replaceAll('\\','/')===f)){pospuestas.push(nombre(f));return ''}
  return mejor?'cambió '+mejor[0].slice(2)+(mejor.length>1?' y '+(mejor.length-1)+' más':''):'otra versión de node'
 }
 

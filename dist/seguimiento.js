@@ -9,6 +9,7 @@ const radio=.22,paso=.28,distanciaMinima=1.22,distanciaTecho=.8
 
 export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
  const posicion=new T.Vector3()
+ let hundimiento=0
  let holgura=LARGO,iniciado=false,suelo=0,distancia=0,hombro=0,mira=0,alcance=1,lateral=0
 
  // Barrido desde el avatar con el mismo índice que usa el movimiento a pie.
@@ -48,7 +49,9 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
   let deseada=(2.10-.59*objetivo+avance*.12)/lente
   if(cubierto&&pendiente>0)deseada=min(deseada,max(1.25,tope/pendiente))
   const perfil=objetivo*limitar(.34*lente*camera.aspect,.32/deseada,.40)
-  const saltoSuave=max(0,estado.salto+limitar(estado.vertical*.04,-.12,.12))
+  // Amortiguar el contacto sin sacudir la retícula ni inclinar el horizonte.
+  hundimiento=iniciado?max(hundimiento*exp(-10*dt),limitar(((estado.impactoSuelo||0)-2)*.018,0,.115)):0
+  const saltoSuave=max(0,estado.salto+limitar(estado.vertical*.04,-.12,.12))-hundimiento*(1-mira)
   if(!iniciado){
    iniciado=true
    distancia=deseada;hombro=perfil;lateral=perfil;alcance=1
@@ -61,7 +64,8 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
   suelo=acercar(suelo,estado.suelo+saltoSuave,estado.salto>0?13:17,dt)
 
   // El brazo de la cámara pasa sobre el respaldo o la reja al bajar.
-  const ojos=estado.suelo+estado.salto+1.64,alto=suelo+limitar(distancia*pendiente,.48,tope)
+  const bajar=estado.descenso||0
+  const ojos=estado.suelo+estado.salto+1.64-bajar,alto=suelo+limitar(distancia*pendiente-bajar,.48,tope)
   const proyectar=l=>barrer(x,z,distancia*(rx*l-fx),distancia*(rz*l-fz),ojos,alto)
   let libre=proyectar(hombro),perfilLibre=hombro
   // Si la pared corta el brazo, estrechar el encuadre antes de acercar
@@ -91,10 +95,10 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
   if(cine&&camera.aspect>=1)holgura=alcance<.985||holgura<LARGO-.01?LARGO*barrer(x,z,-LARGO*fx,-LARGO*fz,ojos,suelo+limitar(LARGO*pendiente,.48,tope)):LARGO
   // Una cámara recortada o que se aleja de una pared también baja.
   // Comprobar el segmento real antes de mostrar la tercera persona.
-  const bajo=suelo+limitar(fondo*pendiente,.48,tope)
+  const bajo=suelo+limitar(fondo*pendiente-bajar,.48,tope)
   if(fondo<minima||alcance<.999&&
      barrer(x,z,fondo*(rx*lateral-fx),fondo*(rz*lateral-fz),ojos,bajo)<1){
-   camera.position.set(x,estado.suelo+estado.salto+1.63-altura(x,z),z)
+   camera.position.set(x,estado.suelo+estado.salto+1.63-bajar-altura(x,z),z)
    camera.rotation.set(pitch,-a,0,'YXZ')
    return false
   }

@@ -223,8 +223,14 @@ export const perfilesCarro=[
  // Los del patio del Terminal (salitreDBuses.js): se visten sobre la reserva de parqueados.
  ['Bus intermunicipal',1,1,1,1,'bus','intermunicipal',0],
  // Una sola en circulación, fuera del reparto (createCars).
- ['Ambulancia',1,1.1,1.5,1.12,'camion','ambulancia',0]
+ ['Ambulancia',1,1.1,1.5,1.12,'camion','ambulancia',0],
+ // Carrocerías locales generadas en dos niveles. Cupos fijos en Chicó,
+ // fuera de la reserva que intercambia archivos binarios de otros barrios.
+ ['Chevrolet Spark GT',0,.864,.975,.855,'micro','sparkgt',0],
+ ['Renault Sandero Stepway',1,.934,.953,.921,'crossover','stepway',0],
+ ['Chevrolet Aveo Family',0,.945,.96,1.002,'sedan','aveofamily',0]
 ]
+const locales=['sparkgt','stepway','aveofamily'].map(k=>perfilesCarro.findIndex(p=>p[6]===k))
 // Uno por cada veinte carros, más o menos. Los del núcleo hacen el circuito del
 // carril derecho de la 15 (r=3) y paran en sus refugios; los demás solo
 // circulan afuera, cada uno por su corredor (ver transito.js).
@@ -278,8 +284,24 @@ function aplicarPerfil(p,perfil,definicion,inicioRuedas,finRuedas,pieza,platon){
    const parteAlta=clamp((y-techo)/.48,0,1),trasera=clamp((z-.31)/(definicion[1]?1.17:.61),0,1)
    // Llevar la luneta hasta el portón en compactos y acortar la cabina
    // en la camioneta. El contorno de rueda permanece sobre su eje.
-   pz+=parteAlta*trasera*remate
-   py+=parteAlta*trasera*caida
+   // Portón casi vertical del Spark, techo alto del Stepway y baúl
+   // corto separado de la cabina del Aveo. Mantener los bajos y los ejes.
+   const clave=definicion[6]
+   if(clave==='sparkgt'){
+    pz+=parteAlta*trasera*.66
+    py+=parteAlta*(.038-.085*trasera)
+    px*=1-.035*parteAlta
+   }else if(clave==='stepway'){
+    pz+=parteAlta*trasera*.13
+    py+=.068*parteAlta
+    px*=1+.027*clamp(1-abs(y-.67)*4,0,1)
+   }else if(clave==='aveofamily'){
+    pz-=parteAlta*trasera*.145
+    py-=.042*parteAlta*trasera
+   }else{
+    pz+=parteAlta*trasera*remate
+    py+=parteAlta*trasera*caida
+   }
    if(estilo==='sedan'&&z>1.15)py-=.073*clamp((z-1.15)/.9,0,1)*clamp((y-.54)/.31,0,1)
    if(compacto)py+=.062*parteAlta
    if(alto)py+=.045*parteAlta
@@ -1601,9 +1623,10 @@ export function createCars(){
  let places=[[2.06,-135.85,0,0x8c1720,1],[-2.21,-178,PI,0xc2c4c4,0],[2.22,-203,0,0x1e3040,1],[-2.62,-85,PI,0x263440,1],[2.39,-55,0,0xd8d7d1,0],[-2.57,-29,PI,0x474842,0],[-87.02,-119,0,0x82201e,0],[-91.38,-174,PI,0x2a3743,1],[-92.52,-78,PI,0xdddddc,1],[-71,-227.04,PI/2,0x4d5d66,1],[52,-1.87,-PI/2,0xe7e3db,0],[34,-226.81,PI/2,0x315477,0]]
  let code=['KRY 416','DMP 893','JWN 932','LHN 135','CCX 183','VFR 307','MSL 825','KVM 052','NRM 870','JFN 548','DAT 319','HMT 818']
  let proximoPerfil=0,proximoTaxi=0
- function add(x,z,a,C,suv,num,taxi=false,servicio=-1,fijo=-1){
+ function add(x,z,a,C,suv,num,taxi=false,servicio=-1,fijo=-1,variante=-1){
   if(taxisPrueba&&fijo<0){taxi=true;C=0xf8ba00}
-  const perfil=fijo>=0?fijo:taxi?perfilesTaxi[proximoTaxi++%perfilesTaxi.length]:servicio>=0?perfilServicio[servicio]:baraja[proximoPerfil++*pasoBaraja%baraja.length]
+  const perfilBase=fijo>=0?fijo:taxi?perfilesTaxi[proximoTaxi++%perfilesTaxi.length]:servicio>=0?perfilServicio[servicio]:baraja[proximoPerfil++*pasoBaraja%baraja.length]
+  const perfil=variante>=0&&!taxi?locales[variante]:perfilBase
   const id=taxi?2:perfilesCarro[perfil][1],obj=new Vehiculo()
   const perfilGeometria=perfil
   suv=id===1
@@ -1615,6 +1638,7 @@ export function createCars(){
   const especial=!taxi&&(real?especiales.has(real):servicio>=0)
   pintura.color.setHex(especial?blancoServicio:C)
   const q={x,z,a,id,taxi,especial,suv,perfilGeometria,dimensiones,obj,pintura,num,rodadura:0,frenada:0,cerca:false,real,grupo}
+  if(!real&&!taxi){q.modelo=perfilesCarro[perfil][0];q.claveLocal=perfilesCarro[perfil][6]}
   cantidades[grupo]=(cantidades[grupo]||0)+1
   obj.userData.auto=true
   // La sonda y el mapa de sombras reutilizan esta silueta incluso cuando
@@ -1628,6 +1652,15 @@ export function createCars(){
    q.semiancho=base.ancho/2
    q.semilargo=base.largo/2
    q.centroZ=base.centroZ
+  }
+  if(variante>=0&&!real&&!taxi){
+   // Medir la envolvente una vez por geometría sin incluir la sombra.
+   if(!partes.chapa.boundingBox)partes.chapa.computeBoundingBox()
+   const {min:lo,max:hi}=partes.chapa.boundingBox
+   q.semiancho=(hi.x-lo.x)/2
+   q.semilargo=(hi.z-lo.z)/2
+   q.centroZ=(hi.z+lo.z)/2
+   q.sombra.scale.set(q.semiancho*3.08/2.92,q.semilargo*2.58/5.93,1)
   }
   if(real){q.sombra.scale.set(base.ancho*1.54/2.92,base.largo*1.29/5.93,1);if(datosAuto(real)?.bus)q.sombra.position.z=base.centroZ}
   fijarPiezas(obj)
@@ -1668,7 +1701,7 @@ export function createCars(){
   [-54,-3.05,-PI/2+.0105,0xf2f0e9,0,'HAD 325'],[72,-1.67,-PI/2+.0105,0x333034,1,'KLN 857'],
   [-51,-227.04,PI/2+.004,0x25344e,1,'LZM 569'],[62,-226.69,PI/2+.004,0xc1bdb2,0,'DUT 130']
  ]
- cars.splice(cars.length-1,0,...borde.map(row=>add(...row)))
+ cars.splice(cars.length-1,0,...borde.map((row,i)=>add(...row,false,-1,-1,i>=1&&i<=3?i-1:-1)))
  // Cada ruta parte de separaciones en metros. Los colores adicionales
  // no avanzan la semilla de la ciudad. Conservar las seis extracciones
  // originales también mantiene el arbolado y las fachadas reproducibles.
@@ -1686,7 +1719,7 @@ export function createCars(){
   const i=traffic.length,j=i%20,taxi=j===0||j===7||j===13
   const servicio=j===4?0:j===16?1:-1
   const color=taxi?0xf8ba00:sorteos>0?(sorteos--,pick(tonos)):tonos[(i*7+(i>>2))%tonos.length]
-  const q=add(0,0,0,color,!taxi&&i%2,['WKL','GVR','HBF','SXP','MJE'][i%5]+' '+(108+i*21),taxi,servicio)
+  const q=add(0,0,0,color,!taxi&&i%2,['WKL','GVR','HBF','SXP','MJE'][i%5]+' '+(108+i*21),taxi,servicio,-1,[2,9,15].indexOf(i))
   q.r=r;q.t=r>=4?d:d/escalasCircuito[r]
   traffic.push(q)
  }

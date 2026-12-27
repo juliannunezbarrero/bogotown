@@ -77,7 +77,8 @@ test('Techo bajo, caída libre, reinicio durante el vuelo y pendiente',()=>{
  const cuesta=mundo(100,x=>x*.4)
  cuesta.m.pedir()
  cuesta.avanzar(.4,1.7)
- assert.ok(Math.abs(cuesta.y()-1.396)<.001)
+ const impulso=3.94+.16*1.7/5.25
+ assert.ok(Math.abs(cuesta.y()-(.3+impulso*.4-9.81*.4**2/2))<.001)
 })
 test('Las piezas rotadas nacen con el sector y desaparecen al descargarlo',()=>{
  const indice=superficiesSalto(),grupo=new Group(),escena=new Scene()
@@ -216,6 +217,47 @@ test('Se puede retroceder durante el cruce y reiniciar sin arrastrar el impulso'
    avanzar(.36,-1.7)
    avanzar(.8)
    assert.ok(p.x<.35&&!m.enVuelo)
+  }
+ }
+})
+
+test('Inercia, corrección aérea y contacto único a distintas tasas de cuadros',()=>{
+ for(const hz of [30,60,120]){
+  const {m,p}=mundo(hz),dt=1/hz
+  function mover(x,z){
+   const v=m.desplazar(dt,x,z)
+   m.iniciar(dt,v.x*dt,v.z*dt)
+   p.x+=v.x*dt;p.z+=v.z*dt
+   m.terminar()
+   return v
+  }
+  assert.ok(mover(5.25,0).x<1)
+  for(let i=0;i<hz;i++)mover(5.25,0)
+  m.pedir();mover(5.25,0)
+  const inicio=p.x
+  for(let i=0;i<hz/3;i++)mover(0,0)
+  assert.ok(p.x-inicio>1.6&&m.vertical>0)
+  assert.ok(mover(-5.25,0).x>4)
+  for(let i=0;i<hz&&m.enVuelo;i++)mover(0,0)
+  assert.ok(Math.abs(m.aterrizar()-4.1)<.001)
+  assert.equal(m.aterrizar(),0)
+  m.chocar(true,false)
+  assert.equal(mover(0,0).x,0)
+ }
+})
+test('Margen al abandonar una cornisa, sin doble salto y con caída libre',()=>{
+ for(const t of [.05,.15]){
+  const {m,piso,avanzar}=mundo(120)
+  piso.offset=5;avanzar(.1);piso.offset=0;avanzar(t)
+  m.pedir();avanzar(.02)
+  assert.equal(m.vertical>0,t<.09)
+  if(t<.09){
+   const v=m.vertical
+   m.pedir();avanzar(.02)
+   assert.ok(m.vertical<v)
+  }else{
+   avanzar(1.3)
+   assert.ok(Math.abs(m.aterrizar()-Math.sqrt(2*9.81*5))<.001)
   }
  }
 })

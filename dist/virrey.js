@@ -1,3 +1,4 @@
+import {efectosVista} from './preferenciasVista.js'
 import {plan} from './planificador.js'
 import {ejeVirrey as eje} from './cauces.js'
 import {altura,cargarPagina} from './relieve.js'
@@ -225,6 +226,7 @@ export function materialAgua(T,reloj,tipo=0,sonda=null){
  m.customProgramCacheKey=()=>'agua-superficial-'+tipo+(entorno?'-entorno':'')
  m.onBeforeCompile=s=>{
   s.uniforms.corrienteVirrey=reloj
+  s.uniforms.causticasAgua=efectosVista.causticas
   s.uniforms.ondasAgua={value:mapa}
   // Es la misma sonda de los vidrios. Su valor cambia con el cielo y
   // las capturas existentes, sin añadir cámaras ni renderizar reflejos.
@@ -237,6 +239,7 @@ export function materialAgua(T,reloj,tipo=0,sonda=null){
    uvRio=${lago?'vec2(1.-smoothstep(.74,.94,abs(normal.y)),0.)':'uv'};`)
   s.fragmentShader=`
    uniform float corrienteVirrey;
+   uniform float causticasAgua;
    uniform sampler2D ondasAgua;
    ${entorno?'uniform samplerCube entornoAgua;':''}
    varying vec2 uvRio;
@@ -266,6 +269,13 @@ export function materialAgua(T,reloj,tipo=0,sonda=null){
    float fresnel=.073+.81*f2*f2*rasante;
    float luzAgua=(1.-.50*orilla)*(1.-.72*sombra);
    diffuseColor.rgb*=luzAgua*(.97+.28*largo.y+.21*corto.x);
+   // Concentración aparente de la luz en el lecho. Las dos ondas deforman
+   // la red de cáusticas y su huella en pantalla evita aliasing a distancia.
+   vec2 fondoRio=flujo*5.2+largo*2.4+corto.yx*1.35;
+   float pliegueRio=sin(fondoRio.x+sin(fondoRio.y))+sin(fondoRio.y+sin(fondoRio.x*.73));
+   float focoRio=1.-smoothstep(.015,.19,abs(pliegueRio));
+   float cercaRio=1.-smoothstep(.18,1.25,length(fwidth(fondoRio)));
+   diffuseColor.rgb+=vec3(.067,.106,.081)*focoRio*cercaRio*luzAgua*causticasAgua*(1.-rasante);
    ${lago?`
    diffuseColor.rgb+=vec3(.21,.26,.28)*uvRio.x*(1.+corto.x);
    fresnel*=1.-.68*uvRio.x;`:`

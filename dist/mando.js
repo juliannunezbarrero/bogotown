@@ -23,9 +23,8 @@ function leyendaDe(cual){
  if(cual==='pausa')return menu()+linea('R',tr('Desplazar'))
  if(cual==='carga')return linea('A',tr('Elegir'))+linea('↕',tr('Mover'))
  if(cual==='teclado')return linea('A',tr('Elegir'))+linea('X',tr('Borrar'))+linea('Y',tr('Espacio'))+linea('Menu',tr('Aceptar'))+linea('B',tr('Cerrar'))
- const foto=cual.startsWith('foto')
- return (foto?'':linea('L',tr('Mover'))+linea('RT LT',tr('Zoom')))+linea('A',tr('Elegir'))+linea('↕',tr('Destinos'))+
-  linea('LB RB',tr('Vista'))+(foto?'':linea('L3',tr('Mi posición')))+
+ return linea('L',tr('Mover'))+linea('RT LT',tr('Zoom'))+linea('A',tr('Elegir'))+linea('↕',tr('Destinos'))+
+  linea('LB RB',tr('Vista'))+linea('L3',tr('Mi posición'))+
   (cual.endsWith('Sel')?linea('X',tr('Marcar'))+linea('Y',tr('Viajar')):'')+linea('B',tr('Cerrar'))
 }
 
@@ -204,6 +203,7 @@ export function mando(doc,a){
   if(nuevo[IZQ])a.interfaz()
   if(carro){if(nuevo[L3]&&!avion)a.pito()}
   else{
+   if(nuevo[L3])a.agachar?.()
    if(nuevo[X])a.saltar()
    if(nuevo[LB])a.arma()
   }
@@ -297,6 +297,8 @@ export function mando(doc,a){
    // En la pausa, primero se cierra la sección abierta.
    const abierta=foco?.closest('details[open]')
    if(abierta){abierta.open=false;resaltar(abierta.querySelector('summary'))}
+   else if(raiz.id==='help'&&raiz.classList.contains('desdeInicio'))doc.querySelector('#volverInicio')?.click()
+   else if(raiz.id==='loading'&&doc.querySelector('#confirmarInicio')?.hidden===false)doc.querySelector('#cancelarInicio')?.click()
    else if(cerrar)doc.querySelector(cerrar)?.click()
    return
   }
@@ -316,7 +318,11 @@ export function mando(doc,a){
    if(!e)return
   }
   // El stick derecho desplaza los textos largos.
-  if(der.y)(raiz.querySelector('#panel')||raiz).scrollBy(0,der.y*900*dt)
+  if(der.y){
+   const panel=raiz.querySelector('#panel'),opciones=raiz.querySelector('#opcionesPausa')
+   const destino=opciones&&opciones.scrollHeight>opciones.clientHeight?opciones:panel||raiz
+   destino.scrollBy(0,der.y*900*dt)
+  }
   if(mueve){
    const lateral=abs(mueve)===1
    if(foco.type==='range'&&lateral){

@@ -392,6 +392,10 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
    const q=sistema.cercano()
    return q&&!propia(dentro)&&(q.id==='cama'||q.id==='llaves')?tr('Solo para propietarios'):q?.etiqueta?tr(q.etiqueta):null
   },
+  get objetivo(){
+   const q=sistema?.cercano(),o=sistema?.origen
+   return q&&o?{x:o.x+q.u,y:o.y,z:o.z+q.v}:null
+  },
   get adentro(){return !!sistema?.adentro},
   get lugar(){return sistema?.adentro?tr(sistema.adentro.nombre)+' · '+tr(sistema.adentro.piso):''},
   get ocupado(){return !!modo||cambiando},

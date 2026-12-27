@@ -1354,7 +1354,7 @@ export function tocarPeaton(x,y,z,tx,ty,tz,radio=0){
  const g=peaton.g,L=hypot(u,w)
  const dx=L>1e-5?u/L:-sin(g.rotation.y),dz=L>1e-5?w/L:-cos(g.rotation.y)
  let usado=false
- return {t,golpe(danio){
+ return {t,peaton,golpe(danio){
   if(usado||peaton.g!==g||!g.visible||peaton.reaccion?.caida||!(danio>0))return
   usado=true
   const primera=(peaton.salud??100)===100

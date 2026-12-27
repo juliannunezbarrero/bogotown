@@ -369,8 +369,8 @@ export function desgaste(T, scene) {
   function actualizar(dt, p) {
     dt = max(0, dt || 0)
     for (const [c, e] of heridos) {
-      if (c.salud >= 100 || c.reincorporar || !autos.some(lista => lista.includes(c)) ||
-          hypot(c.x - e.x, c.z - e.z) > 20) { retirar(c, e); continue }
+      if (c.salud >= 100 || (p.seat !== c && (c.reincorporar || !autos.some(lista => lista.includes(c)) ||
+          hypot(c.x - e.x, c.z - e.z) > 20))) { retirar(c, e); continue }
       e.x = c.x; e.z = c.z
       e.destello *= exp(-dt * 23)
       e.brillo.value.w = e.destello < .016 ? 0 : e.destello
@@ -411,5 +411,13 @@ export function desgaste(T, scene) {
     else c.salud = 100
   }
 
-  return {tocarAuto, actualizar, limpiar, reparar}
+  function choque(c, velocidad, reversa) {
+    if (!c || c.ride || c.bus || c.tm || c.avion || c.salud === 0 || velocidad <= 3) return
+    const lado = reversa ? 1 : -1
+    const z = (c.centroZ || 0) + lado * ((c.semilargo || 2.18) - .12)
+    punto.set(0, c.suv ? .68 : .51, z)
+    normal.set(0, 0, lado)
+    golpear(c, punto, normal, Math.round((velocidad - 3) ** 1.52))
+  }
+  return {tocarAuto, actualizar, limpiar, reparar, choque}
 }

@@ -978,6 +978,7 @@ function carpinteria(f,{pieza,panel,cornisa,L,n,entrada,inicio,ancho,paso,planta
 export function edificios(b,datos,nivel,locales=[],sector,suelo,diferir=false){
  preparar()
  for(const [id,pisos,perfil,ring,frentes] of datos){
+   if(id>=3800091000&&id<3800091004)continue
    if(ring.length<3)continue
    if(id>=54597533&&id<=54618125){
      const colegio=dibujarLiceo(b,id,pisos,ring,nivel,T,diferir&&datos.length===1)

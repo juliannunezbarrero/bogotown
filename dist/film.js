@@ -1,3 +1,4 @@
+import {efectosVista} from './preferenciasVista.js'
 // Composición de la vista principal. Orden: color HDR, oclusión, aire, haces y
 // resplandor, exposición y curva, viñeta, historial y presentación. La interfaz
 // permanece fuera del filtro. En escritorio la oclusión, el resplandor y los
@@ -164,6 +165,17 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
  const screen=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,0,2)
  screen.matrixAutoUpdate=eye.matrixAutoUpdate=false
  const u={frameTex:{value:target.texture},depthTex:{value:target.depthTexture},stepUV:{value:new T.Vector2()},frustum:{value:new T.Vector2()},distances:{value:alReves?new T.Vector2(camera.far,camera.near):new T.Vector2(camera.near,camera.far)},fondoZ:{value:alReves?0:1},hour:{value:0},solVista:{value:new T.Vector3()}}
+ // Ruido de valores periódico. El filtrado trilineal interpola las ocho
+ // esquinas de cada celda de niebla con una lectura por paso.
+ const datos=new Uint8Array(32**3)
+ let semilla=231
+ for(let i=0;i<datos.length;i++){semilla=(Math.imul(1664525,semilla)+1013904223)>>>0;datos[i]=semilla>>>24}
+ const volumen=new T.Data3DTexture(datos,32,32,32)
+ volumen.format=T.RedFormat;volumen.minFilter=volumen.magFilter=T.LinearFilter
+ volumen.wrapS=volumen.wrapT=volumen.wrapR=T.RepeatWrapping;volumen.needsUpdate=true
+ u.volumenNube={value:volumen};u.vientoNube={value:0}
+ u.haloLocal=efectosVista.resplandor;u.colorCine=efectosVista.cine
+ u.nieblaLocal=efectosVista.niebla;u.oclusionLocal=efectosVista.ao
  const medir=fotometro()
  u.exposicion={value:1}
  const posicion=new T.Vector3(),giro=new T.Quaternion()
@@ -198,6 +210,9 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
   return distances.x*distances.y/(distances.y-d*(distances.y-distances.x));
  }
  vec3 view(vec2 tc){return vec3((tc*2.-1.+muestra)*frustum,1.)*zAt(tc);}
+ uniform highp sampler3D volumenNube;
+ uniform float vientoNube,nieblaLocal,oclusionLocal,haloLocal,colorCine;
+ uniform float lluviaAire;
  ${aireGLSL}
  #ifdef CONSOLA
  uniform vec3 colorVelo;
@@ -310,21 +325,40 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
     }
    }
    #endif
-   if(hayAo>.5)f=mix(factorLuz(pixel,p.z),vec3(1.),smoothstep(.9,2.6,l)*.7);
+   if(hayAo*oclusionLocal>.5)f=mix(factorLuz(pixel,p.z),vec3(1.),smoothstep(.9,2.6,l)*.7);
    c*=f;
   #elif !defined(LIGERO)
-  c*=mix(occlusion(p,noise),1.,smoothstep(.48,1.8,l)*.62);
+  if(oclusionLocal>.5)c*=mix(occlusion(p,noise),1.,smoothstep(.48,1.8,l)*.62);
   #endif
+  // La capa de nubes también cubre el cielo detrás de los cerros.
+  if(lluviaAire>0.){
+   float gris=dot(c,luma);
+   c=mix(c,vec3(.89,.96,1.04)*gris,lluviaAire*mix(.12,.84,smoothstep(100.,1500.,p.z)));
+  }
   // Perspectiva aérea. El cielo ya trae la suya.
   if(p.z<max(distances.x,distances.y)*.98){
    vec3 rayo=giroMundo*vec3(p.xy,-p.z);
    float metros=length(rayo);
-   c=aplicarAire(c,rayo/metros,metros);
+   vec3 rumboNube=rayo/metros;
+   c=aplicarAire(c,rumboNube,metros);
+   if(nieblaLocal>.5&&metros>6.){
+    float tramo=min(metros,420.),columna=0.;
+    const int pasosNube=${mobile?3:6};
+    for(int j=0;j<pasosNube;j++){
+     vec3 sitio=ojoMundo+rumboNube*(tramo*(float(j)+.5)/float(pasosNube));
+     float vapor=texture(volumenNube,(sitio+vec3(vientoNube,0.,0.))/vec3(1440.,480.,1440.)).r;
+     columna+=smoothstep(.21,.84,vapor)*exp(-max(0.,sitio.y)/87.);
+    }
+    float espesor=columna/float(pasosNube)*tramo*(.00038+.00145*lluviaAire);
+    float solBajo=pow(max(0.,dot(rumboNube,solMundo)),8.)*(1.-lluviaAire);
+    vec3 luzNube=mix(vec3(.029,.042,.076),vec3(.56,.66,.77)+vec3(.44,.27,.14)*solBajo,smoothstep(-.13,.12,solMundo.y));
+    c=mix(c,luzNube,(1.-exp(-espesor))*smoothstep(6.,26.,metros)*(1.-smoothstep(900.,3800.,metros)));
+   }
   }
   #ifdef CONSOLA
    if(hayLuces>.5){
     vec4 g=anterior*vec4((st*2.-1.)*frustum,-1.,0.);
-    c+=luces(edad>.5&&g.w>0.?.5+.5*g.xy/g.w:st);
+    c+=haloLocal*luces(edad>.5&&g.w>0.?.5+.5*g.xy/g.w:st);
    }
    // Velo de la lente hacia el sol visible.
    vec2 aSol=(st-solEn)*vec2(frustum.x/frustum.y,1.);
@@ -336,13 +370,15 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
   // Usar la cruz HDR ya leída para el filtro. Así el resplandor
   // conserva la respuesta al brillo sin cuatro lecturas extra por píxel.
   vec3 glow=brillo(ca)+brillo(cb)+brillo(cc)+brillo(cd);
-  c+=glow*mix(.005,.009,hour)*smoothstep(.012,.10,l);
+  c+=haloLocal*glow*mix(.005,.009,hour)*smoothstep(.012,.10,l);
   `}
   #endif
   #ifdef CONSOLA
    vec3 hdr=c;
   #endif
-  c=revelar(c);
+  // Mantener la curva HDR incluso con el acabado cinematográfico desactivado.
+  c=clamp(c,vec3(0.),vec3(32.));
+  c=mix(graded(c*exposicion),revelar(c),colorCine);
   vec2 ray=st-.5;
   c*=1.-.17*dot(ray,ray);
   #ifdef COMPONER
@@ -544,6 +580,7 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
   rt.scissorTest=rt.width!==w||rt.height!==h
  }
  function renderFilm(city,hour,detalle){
+  u.vientoNube.value=(performance.now()*.0017)%1440
   // La vista 3D puede rasterizarse por debajo del lienzo. La presentación
   // la lleva a la resolución nativa; la interfaz no pasa por aquí.
   const W=renderer.domElement.width,H=renderer.domElement.height

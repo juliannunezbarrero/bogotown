@@ -56,7 +56,7 @@ function evento(destino, tipo, detalles) {
 
 async function escena({contacto, tercera = false, p = {x: 4.53, z: -141.53, a: 0, pitch: 0, seat: null}} = {}) {
   const controles = Object.fromEntries(
-    ['equipo', 'mira', 'golpear', 'saltar', 'nombreArma', 'tocarAtaque', 'ojos', 'accion73', 'game']
+    ['equipo', 'mira', 'golpear', 'saltar', 'agachar', 'apuntarTactil', 'nombreArma', 'tocarAtaque', 'ojos', 'accion73', 'game']
       .map(id => [id, new Control()])
   )
   const armas = Array.from({length: 3}, () => new Control())
@@ -121,8 +121,8 @@ test('el salto tiene la misma altura y duración a 30, 60 y 120 FPS', () => {
       pico = Math.max(pico, salto.salto)
       cuadros++
     } while (salto.salto > 0 && cuadros < fps * 2)
-    assert.ok(pico > 1.09 && pico < 1.10)
-    assert.ok(Math.abs(cuadros / fps - .812) <= 1 / fps)
+    assert.ok(Math.abs(pico - 3.94**2/(2*9.81)) < .002)
+    assert.ok(Math.abs(cuadros / fps - 2*3.94/9.81) <= 1 / fps)
     assert.equal(salto.vertical, 0)
   }
 })
@@ -160,7 +160,7 @@ test('el avatar sigue al jugador al caminar, saltar y alternar la cámara', asyn
   const pisoAvatar = avatar.position.y
   jugador.tecla('Space')
   avanzar(17)
-  assert.ok(jugador.salto > .9)
+  assert.ok(Math.abs(jugador.salto-(3.94*17*dt-4.905*(17*dt)**2))<.001)
   assert.ok(Math.abs(avatar.position.y - pisoAvatar - jugador.salto) < 1e-9)
 
   controles.ojos.onclick()
@@ -278,7 +278,7 @@ test('los botones táctiles saltan y dejan de repetir al perder la captura', asy
   assert.ok(dedo.defaultPrevented)
   controles.saltar.onlostpointercapture()
   avanzar(20)
-  assert.ok(jugador.salto > 1)
+  assert.ok(Math.abs(jugador.salto-(3.94*20*dt-4.905*(20*dt)**2))<.001)
   assert.equal(controles.saltar.clases.has('held'), false)
 
   controles.golpear.onpointerdown(dedo)
@@ -352,6 +352,30 @@ test('con el gatillo del mando hundido, cambiar de arma no dispara la nueva hast
   assert.equal(impactos.length,antes)
   cuadros(2,false);cuadros(40,true)
   assert.ok(impactos.length>antes+1)
+})
+
+test('agacharse, apuntar y levantarse al saltar', async () => {
+  const {jugador, controles, avanzar, camera} = await escena({tercera: true})
+  avanzar(30)
+  const altura = camera.position.y
+  jugador.tecla('KeyZ')
+  avanzar(5)
+  assert.ok(jugador.estado.agachado > 0 && jugador.estado.agachado < 1)
+  avanzar(30)
+  assert.equal(jugador.estado.agachado, 1)
+  assert.ok(camera.position.y < altura - .30)
+  jugador.tecla('Digit2')
+  controles.apuntarTactil.onclick({detail: 0})
+  avanzar(20)
+  assert.ok(jugador.estado.apuntar)
+  assert.equal(jugador.estado.agachado, 1)
+  jugador.tecla('Space')
+  avanzar(22)
+  assert.equal(jugador.estado.agachado, 0)
+  assert.equal(controles.agachar.atributos.get('aria-pressed'), 'false')
+  jugador.detener()
+  avanzar()
+  assert.equal(jugador.estado.apuntar, false)
 })
 
 test('al montarse va la misma persona, nunca el piloto simple, y al bajar queda de pie', async () => {

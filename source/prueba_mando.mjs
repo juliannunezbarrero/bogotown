@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
+import {pathToFileURL} from 'node:url'
 import {join} from 'node:path'
 import {mando,mandoCarga,zonaMuerta} from '../dist/mando.js'
 import {segun,doble,glifo} from '../dist/leyendas.js'
@@ -97,7 +98,7 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
    Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:ua,maxTouchPoints:dedos,...!sinApi&&{getGamepads:api}}})
    Object.assign(globalThis,{bajadas:0,HTMLElement:class{},addEventListener:win.addEventListener.bind(win),matchMedia:q=>({matches:q==='(pointer:coarse)'?grueso:fino})})
    try{
-    const {mandoListo}=await import(join(sitio,'leyendas.js'));let llego=false;mandoListo.then(()=>{llego=true})
+    const {mandoListo}=await import(pathToFileURL(join(sitio,'leyendas.js')));let llego=false;mandoListo.then(()=>{llego=true})
     await quieto();assert.equal(bajadas,ya&&baja?1:0,nombre+': antes de que aparezca un control')
     win.dispatchEvent(new Event('gamepadconnected'));win.dispatchEvent(new Event('gamepadconnected'));await quieto()
     assert.equal(bajadas,baja?1:0,nombre);assert.equal(llego,baja,nombre)
@@ -377,7 +378,7 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  const lienzo=new Proxy({},{get:(o,k)=>k==='measureText'?()=>({width:10}):k in o?o[k]:()=>{}})
  const crearEl=()=>{
   const clases=new Set(),hijos=[]
-  const el={hidden:false,style:{setProperty(){}},dataset:{},hijos,clientWidth:400,clientHeight:400,scrollHeight:0,value:'',
+  const el={hidden:false,style:{setProperty(){}},dataset:{},children:hijos,hijos,clientWidth:400,clientHeight:400,scrollHeight:0,value:'',
    classList:{add:c=>clases.add(c),remove:c=>clases.delete(c),toggle:(c,v)=>v?clases.add(c):clases.delete(c),contains:c=>clases.has(c)},
    setAttribute(){},append:(...h)=>hijos.push(...h),prepend:(...h)=>hijos.unshift(...h),before(){},after(){},replaceChildren(){hijos.length=0},
    addEventListener(){},getContext:()=>lienzo,focus(){},blur(){},scrollIntoView(){},querySelector:()=>null}
@@ -399,6 +400,10 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  const cursor=$('#vistaMapa').hijos.find(n=>n.hidden===false&&n.style&&n!==$('#aqui')&&n.classList)
  const paso=(cambios,dt=.1)=>{const que=api.mando(dt,{...e,...cambios});pintar();return que}
  assert.equal(paso({}),'mapa')
+ assert.equal(paso({rb:true}),'mapa')
+ assert.equal($('#itinerario').hidden,true)
+ assert.equal(paso({lb:true}),'mapa')
+ assert.equal($('#itinerario').hidden,false)
  const mira=()=>{const q=$('#vistaMapa').hijos.filter(n=>n.style.left).at(-1);return [parseFloat(q.style.left),parseFloat(q.style.top)]}
  const aqui=()=>[parseFloat($('#aqui').style.left),parseFloat($('#aqui').style.top)]
  assert.deepEqual(mira(),[200,200],'al abrir el cursor está sobre el jugador')

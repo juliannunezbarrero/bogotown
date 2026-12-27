@@ -201,6 +201,34 @@ export function reposo(T,g,c,mix,r){
 }
 export function personajes({T,scene,p,altura}){
  let deps
+ // Los locales de la misma clase comparten una sola placa esmaltada.
+ const placas=new Map()
+ function distintivo(tipo,color){
+  if(!placas.has(tipo)){
+   const c=document.createElement('canvas')
+   c.width=c.height=128
+   const ctx=c.getContext('2d'),tinta='#'+color.toString(16).padStart(6,'0')
+   const esmalte=ctx.createLinearGradient(0,8,0,120)
+   esmalte.addColorStop(0,'#344557');esmalte.addColorStop(.6,'#142031');esmalte.addColorStop(1,'#0a101c')
+   ctx.lineCap=ctx.lineJoin='round'
+   ctx.beginPath();ctx.arc(64,64,54,0,2*Math.PI)
+   ctx.fillStyle=esmalte;ctx.fill()
+   ctx.strokeStyle='#07111c';ctx.lineWidth=13;ctx.stroke()
+   ctx.strokeStyle=tinta;ctx.lineWidth=7;ctx.stroke()
+   const trazos={
+    armas:'M41 64 A23 23 0 1 0 87 64 A23 23 0 1 0 41 64 M64 30V49 M64 79V98 M30 64H49 M79 64H98 M63 64H65',
+    taller:'M61 58 A21 21 0 0 1 83 32 L72 44 L83 55 L96 43 A21 21 0 0 1 72 68 L48 94 A9 9 0 0 1 35 81 Z',
+    ropa:'M52 37 Q64 57 76 37 L99 51 L89 67 L81 62 L81 92 L47 92 L47 62 L39 67 L29 51 Z'
+   }
+   ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.stroke(new Path2D(trazos[tipo]))
+   const textura=new T.CanvasTexture(c)
+   textura.colorSpace=T.SRGBColorSpace
+   placas.set(tipo,new T.SpriteMaterial({map:textura,alphaTest:.32,transparent:false,fog:false}))
+  }
+  const placa=new T.Sprite(placas.get(tipo))
+  placa.scale.setScalar(.78)
+  return placa
+ }
  async function vestir(q){
   q.cargando=true
   try{
@@ -316,14 +344,15 @@ export function personajes({T,scene,p,altura}){
    if(d<mejor){mejor=d;a=b}
   }
   if(!Number.isFinite(mejor))return
-  q.g.rotation.y=a+(azar(q.semilla^0x9e37)()-.5)*.6
+  q.g.rotation.y=q.fachada?a:a+(azar(q.semilla^0x9e37)()-.5)*.6
   q.orientado=true
  }
  // datos: {nombre,modelo,persona?,x,z,a?,color,activo:()=>bool,...}
  function crear(datos){
   const g=new T.Group()
-  const marca=new T.Mesh(new T.OctahedronGeometry(.32),new T.MeshBasicMaterial({color:datos.color,fog:false}))
-  marca.scale.y=1.5;marca.position.y=2.45;marca.userData.sinPiso=true;g.add(marca)
+  const marca=datos.local?distintivo(datos.local,datos.color):new T.Mesh(new T.OctahedronGeometry(.32),new T.MeshBasicMaterial({color:datos.color,fog:false}))
+  if(!datos.local)marca.scale.y=1.5
+  marca.position.y=2.45;marca.userData.sinPiso=true;g.add(marca)
   g.position.set(datos.x,sueloDePie(altura,datos.x,datos.z),datos.z)
   if(datos.a!=null)g.rotation.y=datos.a
   g.userData.figuraSol=true
@@ -364,10 +393,13 @@ export function personajes({T,scene,p,altura}){
      g.position.y=q.piso==null?regla:altura(q.x,q.z)+q.piso
     }
     if(!q.orientado)orientar(q)
-    if(!q.cuerpo&&!q.cargando&&now>=(q.reintentar??0))vestir(q)
+    if(q.fachada&&!q.local3d){q.local3d=q.fachada(T);g.add(q.local3d)}
+    if(!q.fachada&&!q.cuerpo&&!q.cargando&&now>=(q.reintentar??0))vestir(q)
    }
+   if(q.local3d)q.local3d.visible=d<160
    q.marca.position.y=max(2.45,(q.alto||0)+.62)+.12*Math.sin(now/300)
-   q.marca.rotation.y=now/600
+   if(!q.local)q.marca.rotation.y=now/600
+   else q.marca.visible=!q.fachada&&d<105
    if(q.cuerpo){
     q.cuerpo.visible=d<160
     // Lejos basta con animar a ratos.
@@ -388,7 +420,7 @@ export function personajes({T,scene,p,altura}){
   if(abierto&&abierto.q!==cerca){abierto.cerrar();abierto=null}
   return cerca
  }
- return {crear,actualizar,lista,abrir,soltar,hablar,etiqueta,get ocupado(){return !!abierto?.raton}}
+ return {crear,actualizar,lista,abrir,soltar,hablar,etiqueta,get objetivo(){return cerca?.g.position},get ocupado(){return !!abierto?.raton}}
 }
 
 // Punto o flecha en el minimapa (440×440, jugador en el centro)

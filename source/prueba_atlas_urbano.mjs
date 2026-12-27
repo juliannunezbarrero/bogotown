@@ -15,7 +15,19 @@ const preparar=Function('document','Path2D','interiorMapa','lejana','bloquesPint
  {createElement:()=>({getContext:()=>ctx})},Lineas,interiorMapa,()=>0,bloquesPintados)
 const [base,norte,ciudad]=await Promise.all(['atlas','atlasNorte','urbana/atlas'].map(async n=>JSON.parse(gunzipSync(await leer('ciudad/'+n+'.bin')))))
 for(const parte of [norte,ciudad])for(let k=0;k<2;k++)for(const v of parte[k])base[k].push(v)
+const [suplemento,sitios]=JSON.parse(gunzipSync(await leer('ciudad/sitios.bin')))
+assert.ok(suplemento.length>500&&sitios.length>2500)
+for(const via of suplemento)base[0].push(via)
 const atlas=await preparar(base,ciudad[2])
+for(const [nombre,tipo,x,z] of sitios){
+ assert.ok(nombre&&tipo&&interiorMapa(x,z,8),nombre)
+ const acceso=atlas.proyectar(x,z)
+ assert.ok(acceso&&Math.hypot(x-acceso[2],z-acceso[3])<=115,nombre)
+}
+for(const [,nombre,[[x,z],[u,v]]] of suplemento){
+ const punto=atlas.proyectar((x+u)/2,(z+v)/2)
+ assert.ok(punto&&Math.hypot(punto[2]-(x+u)/2,punto[3]-(z+v)/2)<.01,nombre)
+}
 for(const [tag,,,x,z,a,,tablero] of paradasUrbanas){
  if(tag==='monserrate'){
   const dx=2961.58-x,dz=7702.16-z

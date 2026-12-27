@@ -34,7 +34,7 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
  hud.appendChild(caja)
 
  let actual=null,probada=null
- const vendedores=TIENDAS.map(t=>gente.crear({...t.vendedor,tienda:t,color:ROSA,etiqueta:tr('Entrar a {lugar}',{lugar:t.nombre}),alHablar(){abrir(this)}}))
+ const vendedores=TIENDAS.map(t=>gente.crear({...t.vendedor,tienda:t,local:'ropa',color:ROSA,etiqueta:tr('Entrar a {lugar}',{lugar:t.nombre}),alHablar(){abrir(this)}}))
  const panel={get q(){return actual},e:cerrar,raton:true,cerrar(){
   caja.hidden=true;actual=null
   // Al salir sin comprar se vuelve a la pinta propia

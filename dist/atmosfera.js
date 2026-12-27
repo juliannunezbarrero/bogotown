@@ -1,3 +1,4 @@
+import {clima} from './clima.js'
 // Aire de Bogotá, a 2.600 m. Un solo modelo para el cielo que se hornea al
 // cambiar la hora y para el velo que separa cada plano de la ciudad.
 //
@@ -16,6 +17,7 @@ const pedida=Number(opciones.get('bruma')?.trim()||BRUMA),bruma=pedida>=0&&pedid
 
 // Compartidos por referencia con film.js, cerros.js y nubes.js.
 export const uniformesAire={
+ lluviaAire:clima,
  aireCielo:{value:null},
  // xy: hacia el occidente, donde la sabana es más húmeda. z: tarde. w: fuerza.
  aireDatos:{value:null},
@@ -59,6 +61,7 @@ const aireNuevo=`
    float monte=smoothstep(6.,46.,ojoMundo.y+dir.y*metros)*smoothstep(3000.,6000.,metros)*(1.-smoothstep(110.,240.,ojoMundo.y));
    tau=mix(tau,metros*aireDatos.w*(vec3(.000005,.0000095,.0000175)+vec3(.000023,.000025,.0000275)*capa)+aireDatos.w*max(0.,metros-15500.)*.00028,monte);
   }
+  tau+=vec3(.00165*lluviaAire*metros*aireDatos.w);
   vec3 paso=exp(-tau);
   // El color del aire es el del cielo en ese mismo rumbo, a mip grueso: a
   // distancia infinita la ciudad termina exactamente en el horizonte.

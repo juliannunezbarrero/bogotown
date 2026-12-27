@@ -403,7 +403,10 @@ export function comidaCerca(u,v,y){
  for(const [u0,v0,u1,v1,n,cara,nombre,,tipo] of locales){
   if(tipo!=='cafe'&&tipo!=='comida'||abs(cota(n)-y)>.6)continue
   const d=cara==='n'?v0-v:cara==='s'?v-v1:u-u1,s=cara==='e'?v:u,[a,b]=cara==='e'?[v0,v1]:[u0,u1]
-  if(d>-.4&&d<1.9&&s>a&&s<b)return {tipo:cartas[nombre]??'cafeDorado',local:nombre}
+  if(d>-.4&&d<1.9&&s>a&&s<b){
+   const [x,z]=aMundo(cara==='e'?u1:u,cara==='n'?v0:cara==='s'?v1:v)
+   return {tipo:cartas[nombre]??'cafeDorado',local:nombre,x,z}
+  }
  }
  return null
 }

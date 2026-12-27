@@ -10,9 +10,9 @@ const juego=await readFile(new URL('../dist/juego.js',import.meta.url),'utf8')
 const catalogo=rides.match(/const modelos=\[([\s\S]*?)\n\]/)?.[1]
 assert.ok(catalogo)
 const modelos=Function('return ['+catalogo+']')()
-assert.equal(modelos.length,10)
+assert.equal(modelos.length,13)
 assert.equal(modelos.filter(x=>x.tipo==='bike').length,3)
-assert.equal(modelos.filter(x=>x.tipo==='moto').length,7)
+assert.equal(modelos.filter(x=>x.tipo==='moto').length,10)
 assert.equal(modelos.filter(x=>x.carga).length,2)
 assert.ok(modelos.some(x=>x.nombre==='Rappi reparto en bicicleta'))
 assert.ok(modelos.some(x=>x.nombre==='Rappi reparto en moto'))
@@ -20,18 +20,18 @@ assert.match(control,/for\(const c of rides\)/)
 assert.match(control,/poseRide\(c\)/)
 assert.match(juego,/createRides\(\)/)
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
-const three=pathToFileURL(new URL('../dist/three.module.min.js',import.meta.url).pathname).href
+const three=new URL('../dist/three.module.min.js',import.meta.url).href
 const runtime=rides
  .replace("import {T,scene} from './render.js'","import * as T from '"+three+"';const scene=new T.Scene()")
  .replace("import {ubicarAuto} from './cars.js'","const ubicarAuto=(q,x,z,a)=>{q.x=x;q.z=z;q.a=a;q.obj.position.set(x,0,z);q.obj.rotation.set(0,-a,0,'YXZ')}")
- .replace("from './autosReales.js'","from '"+pathToFileURL(new URL('../dist/autosReales.js',import.meta.url).pathname).href+"'")
- .replace("from './jinete.js'","from '"+pathToFileURL(new URL('../dist/jinete.js',import.meta.url).pathname).href+"'")
+ .replace("from './autosReales.js'","from '"+new URL('../dist/autosReales.js',import.meta.url).href+"'")
+ .replace("from './jinete.js'","from '"+new URL('../dist/jinete.js',import.meta.url).href+"'")
 const runtimePath=join(tmpdir(),'rides-three-'+process.pid+'.mjs')
 await writeFile(runtimePath,runtime)
 // Primera pasada sin las mallas reales: todos usan la versión generada.
 const {createRides,pose}=await import(pathToFileURL(runtimePath).href+'?v='+Date.now())
 const flota=createRides()
-assert.equal(flota.length,10)
+assert.equal(flota.length,13)
 assert.ok(flota.every(q=>!q.pendiente))
 for(const q of flota){
  let count=0;q.obj.traverseVisible(o=>{if(o.isMesh)count++})
@@ -53,7 +53,7 @@ await prepararAutos()
 const real=await import(pathToFileURL(runtimePath).href+'?real='+Date.now())
 await unlink(runtimePath)
 const reales=real.createRides()
-assert.equal(reales.length,10)
+assert.equal(reales.length,13)
 for(const q of reales)assert.equal(q.pendiente,modelos[q.id].malla)
 for(const q of reales){
  const spec=modelos[q.id],ficha=datosAuto(spec.malla)
@@ -75,12 +75,21 @@ for(const q of reales){
  assert.ok(!q.obj.userData.rider.visible,q.modelo+' piloto oculto estacionado')
  if(q.carga){const labels=[];q.obj.traverseVisible(o=>{if(o.isMesh&&o.material.map)labels.push(o)});assert.ok(labels.length,q.modelo+' cajón de Rappi a la vista')}
  q.tomado=true;real.pose(q);assert.ok(q.obj.userData.rider.visible,q.modelo+' piloto al montar')
+ if(q.tipo==='moto'){
+  const piloto=q.obj.userData.rider
+  for(const pieza of piloto.children){
+   pieza.geometry.computeBoundingBox()
+   const caja=pieza.geometry.boundingBox
+   assert.ok(caja.max.y-ficha.montura.asiento[0]<.88&&caja.min.y>0,q.modelo+' escala del piloto')
+  }
+  assert.equal(piloto.scale.y,1)
+ }
  const rueda=q.obj.userData.wheels[0].rotation.x
  q.x+=.2;q.z-=1;real.pose(q)
  assert.ok(q.obj.userData.wheels[0].rotation.x<rueda,q.modelo+' rueda animada')
  q.obj.updateMatrixWorld(true);q.obj.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite),q.modelo+' pose válida'))
 }
-console.log({modelos:flota.length,bicicletas:3,motos:7,reales:reales.length,limiteMallasEstacionado:10,texturasRappi:true})
+console.log({modelos:flota.length,bicicletas:3,motos:10,reales:reales.length,limiteMallasEstacionado:10,texturasRappi:true})
 
 // Con todas las descargas ya resueltas, incluso tres solicitudes simultáneas
 // sólo montan una malla por cuadro. Las ruedas nuevas siguen al piloto.

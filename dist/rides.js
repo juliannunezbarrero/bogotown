@@ -17,7 +17,11 @@ const modelos=[
  {nombre:'Motoneta clásica',real:'Honda Super Cub',tipo:'moto',color:0x902c24,carga:false,forma:'classic',malla:'crypton'},
  {nombre:'Rappi reparto en moto',tipo:'moto',color:0x272a28,carga:true,forma:'rappi',malla:'boxer'},
  {nombre:'Naked 200',real:'Bajaj Pulsar 135',tipo:'moto',color:0x8c1c22,carga:false,forma:'street',malla:'pulsar'},
- {nombre:'Naked 150',real:'Yamaha FZ16',tipo:'moto',color:0x1b4f8f,carga:false,forma:'street',malla:'fz'}
+ {nombre:'Naked 150',real:'Yamaha FZ16',tipo:'moto',color:0x1b4f8f,carga:false,forma:'street',malla:'fz'},
+ // Variantes de calle sobre bastidores compatibles con la montura del piloto.
+ {nombre:'AKT NKD 125',tipo:'moto',color:0x202630,carga:false,forma:'street',malla:'boxer',kit:'nkd'},
+ {nombre:'Yamaha XTZ 150',tipo:'moto',color:0x1642bc,carga:false,forma:'trail',malla:'xr150',kit:'xtz'},
+ {nombre:'Bajaj Pulsar NS200',tipo:'moto',color:0xa11f2a,carga:false,forma:'street',malla:'pulsar',kit:'ns'}
 ]
 // Materiales de las mallas reales: uno por pieza y uno por color de pintura.
 const reales=new Map()
@@ -330,6 +334,36 @@ function build(spec,paint,buildId){
  // Asiento, puños y pies: a lo largo, media separación de manos y de pies.
  const sz=real?M.asiento[1]:.165,hx=real?M.manillar[2]:.264,px=real?M.pies[2]:.138
  const pivot=[0,saddle,.165],stem=[0,handleY,handleZ],neck=[0,handleY-.15,handleZ-.055],crank=real?[0,M.pies[0],M.pies[1]]:[0,.314,.05]
+ // Estas piezas se compactan con el bastidor y sobreviven al cambio de detalle.
+ if(spec.kit==='nkd'){
+  // Parrilla tubular cromada y defensas de motor.
+  for(const s of [-1,1]){
+   rod(bright,[s*.135,saddle-.13,.37],[s*.135,saddle+.015,.71],.014)
+   rod(bright,[s*.135,saddle+.015,.58],[s*.135,saddle+.015,.89],.012)
+   rod(bright,[s*.204,.32,-.12],[s*.204,.58,-.24],.018)
+   rod(bright,[s*.204,.58,-.24],[s*.082,.63,-.24],.018)
+   rod(bright,[s*.204,.32,-.12],[s*.095,.32,-.12],.018)
+  }
+  for(let i=0;i<5;i++)rod(bright,[-.135,saddle+.015,.61+i*.07],[.135,saddle+.015,.61+i*.07],.01)
+ }else if(spec.kit==='xtz'){
+  // Guardamanos, pico alto, cubrecárter y equipaje lateral.
+  oval(body,0,.85,-half-.09,.099,.036,.237,.06)
+  box(steel,0,.27,-.095,.285,.051,.34).rotation.x=.12
+  for(const s of [-1,1]){
+   oval(body,s*hx,handleY+.045,handleZ-.044,.12,.052,.035)
+   box(rubber,s*.232,saddle-.135,.508,.17,.28,.385)
+   box(steel,s*.232,saddle+.005,.508,.181,.038,.4)
+   box(bright,s*.232,saddle-.047,.705,.123,.024,.01)
+  }
+ }else if(spec.kit==='ns'){
+  // Quilla y tomas laterales con dos aletas en el depósito.
+  for(const s of [-1,1]){
+   box(body,s*.132,.31,-.09,.064,.122,.36).rotation.x=.21
+   oval(body,s*.161,saddle-.12,-.207,.047,.117,.168,.48)
+   for(const h of [.10,.145])box(rubber,s*.205,saddle-h,-.225,.014,.02,.13).rotation.x=.39
+  }
+  box(helmet,0,handleY+.026,handleZ-.184,.19,.155,.034).rotation.x=-.42
+ }
  // Maleta de reparto. Ribetes y dos bandas reflectivas en tres caras.
  function maleta(cy,cz,k=1){
   const coral=mat(0xff4937),strap=mat(0x1d1d25)
@@ -455,16 +489,18 @@ function build(spec,paint,buildId){
   tramos.push(tramo)
  }
  parent=rider
- const hip=saddle+.082,shoulder=hip+(moto||city?.46:.417),lean=moto||city?.131:.262
- const back=sz-lean,headY=shoulder+.183,headZ=back-.065
+ const hip=saddle+.082,shoulder=hip+(moto?.405:city?.46:.417)
+ // Postura compacta con las manos y los pies sujetos a la montura real.
+ const lean=moto?Math.min(.245,Math.max(.135,(sz-handleZ)*.38)):city?.131:.262
+ const back=sz-lean,headY=shoulder+(moto?.163:.183),headZ=back-.065
  oval(denim,0,hip,sz,.172,.112,.155)
- oval(jacket,0,(hip+shoulder)/2,sz-lean*.5,.192,.293,.143,-Math.atan2(lean,shoulder-hip))
- oval(jacket,0,shoulder-.045,back,.21,.128,.131)
+ oval(jacket,0,(hip+shoulder)/2,sz-lean*.5,.18,moto?.256:.293,.133,-Math.atan2(lean,shoulder-hip))
+ oval(jacket,0,shoulder-.045,back,moto?.192:.21,.115,.124)
  rod(skin,[0,shoulder-.04,back],[0,headY-.05,headZ],.068)
  oval(skin,0,headY,headZ,.103,.129,.113)
- oval(helmet,0,headY+.056,headZ+.014,.128,moto?.144:.097,.15)
+ oval(helmet,0,headY+.056,headZ+.014,.118,moto?.13:.097,.15)
  if(moto){
-  oval(steel,0,headY+.019,headZ-.065,.127,.076,.115)
+  oval(steel,0,headY+.019,headZ-.065,.119,.071,.107)
   oval(helmet,0,headY-.058,headZ-.063,.121,.045,.108)
  }else{
   oval(helmet,0,headY+.063,headZ-.105,.115,.016,.094)
@@ -572,7 +608,7 @@ export function createRides(){
   const {real}=obj.userData
   const semibatalla=real?datosAuto(real).ejes[3]:spec.tipo==='bike'?.54:.655
   // Andén oriental de la carrera 16, con la salida hacia la calzada.
-  const origen={x:4.7,z:[-127,-129.6,-132.2,-144,-146.8,-149.6,-152.4,-155.2,-158,-160.8][i],a:-1.26}
+  const origen={x:4.7,z:[-127,-129.6,-132.2,-144,-146.8,-149.6,-152.4,-155.2,-158,-160.8,-163.6,-166.4,-169.2][i],a:-1.26}
   const q={ride:true,id:i,spec:i,modelo:real&&spec.real||spec.nombre,pendiente:real,tipo:spec.tipo,carga:spec.carga,dimensiones:{x:.05,z:-semibatalla,w:semibatalla},origen,...origen,obj,color:paint,tomado:false}
   obj.userData.auto=true;pose(q)
   scene.add(obj);rides.push(q)
@@ -667,7 +703,7 @@ export function pintarPilotos(ligeros,camara,dt,telefono){
 export function pilotos(mobile){
  // La primera parte también se usa en móvil. Alternar los tres tipos de
  // bicicleta y dejar los modelos de reparto en ambos grupos.
- const flota=[7,0,4,3,1,8,5,2,6,9,7,4,3]
+ const flota=[7,0,10,3,1,12,11,2,6,9,7,4,8]
  return flota.slice(0,mobile?8:13).map((id,i)=>{
   const spec=modelos[id],obj=build(spec,spec.color,id)
   const real=obj.userData.real,mitad=real?datosAuto(real).ejes[3]:spec.tipo==='bike'?.54:.655

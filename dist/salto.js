@@ -74,9 +74,31 @@ export function superficiesSalto(){
 
 // El pie viaja en coordenadas del mundo, incluso si cambia el piso que
 // queda debajo. El apoyo y el vuelo se comunican por separado al esqueleto.
-const gravedad=13.3,impulso=5.4,alcance=1.68,cuerpo=1.72
+const gravedad=9.81,impulso=3.94,alcance=1.68,cuerpo=1.72
 export function movimiento(p={x:0,z:0},altura=()=>0,piso){
  let y=0,v=0,buffer=0,base=0,apoyo=0,vuelo=false,origen=0,trepa=0,objetivo=0
+ let margen=0,impacto=0,recuperacion=0
+ const velocidad={x:0,z:0}
+ // Acotar el cambio del vector completo conserva la inercia en diagonales.
+ // El control aéreo sólo corrige el impulso inicial, incluso al soltar Shift.
+ function desplazar(dt,x,z,agua=0){
+  const dx=x-velocidad.x,dz=z-velocidad.z,d=hypot(dx,dz)
+  const frenar=x*dx+z*dz<=0||velocidad.x*x+velocidad.z*z<0
+  const aceleracion=vuelo?(x||z?3.6:.65):(frenar?24:16)*(1-.21*agua)*(1-.54*recuperacion)
+  // Al saltar desde parado con dirección, el último apoyo impulsa hacia
+  // delante. En el aire sigue rigiendo el límite de corrección normal.
+  const arranque=buffer>0&&!vuelo&&hypot(velocidad.x,velocidad.z)<.25?2.4:0
+  const t=d?min(1,(arranque+aceleracion*dt)/d):1
+  velocidad.x+=dx*t;velocidad.z+=dz*t
+  return velocidad
+ }
+ function chocar(hx,hz){
+  // Durante el apoyo de la mano se conserva el impulso hasta que los
+  // pies despejan el borde. El barrido sigue impidiendo cruzarlo antes.
+  if(vuelo&&gesto&&!gesto.trepar&&v>0&&tiempo<.38)return
+  if(hx)velocidad.x=0
+  if(hz)velocidad.z=0
+ }
  let previo=null,puedeTrepar=false,borde=0,gesto=null
  let tiempo=0,conApoyo=false
  let duracion=.23,proximo=0,ultimoU=0,ultimoW=0,ultimoRadio=0,cruce=null
@@ -115,9 +137,10 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
    conApoyo=true
    // La defensa de la Autonorte sobresale 55 cm. Basta el impulso corto
    // sin doblar el torso ni buscar el borde con la mano.
-   if(!trepar&&tiempo<.12){
-    const pico=min(1.097,desnivel+.235)
-    v=min(v,Math.sqrt(max(0,2*gravedad*(origen+pico-y))))
+   if(tiempo<.12){
+    // En el despegue asistido ajustar la altura al borde sin variar la gravedad.
+    const pico=min(1.09,desnivel+(desnivel<.72?.235:.155))
+    v=Math.sqrt(max(0,2*gravedad*(origen+pico-y)))
    }
    if(desnivel<.72)return
    // Situar las palmas sobre el centro de una baranda o sobre los
@@ -155,8 +178,11 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
   base=suelo()
   if(previo==null)y=base
   if(dt<=0)return
-  if(buffer>0&&!vuelo){
-   origen=y;v=impulso;buffer=0;vuelo=true;puedeTrepar=true
+  margen=max(0,margen-dt)
+  recuperacion=max(0,recuperacion-dt*3.6)
+  if(buffer>0&&(!vuelo||margen>0)){
+   const carrera=min(1,hypot(dx,dz)/(dt*5.25))
+   origen=y;v=impulso+.16*carrera;buffer=margen=0;vuelo=true;puedeTrepar=true
    tiempo=proximo=0;gesto=null;conApoyo=false
   }
   buffer=max(0,buffer-dt)
@@ -235,7 +261,7 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
     // Sólo iniciar la trepa al empujar contra el borde cerca del punto más alto.
     // Nunca se acumulan impulsos en el aire ni se atraviesa un techo.
     const meta=h+q.cima
-    if(puedeTrepar&&v> -2.4&&!trepa&&y-origen>.75&&meta-origen>1.045&&meta-origen<=alcance&&
+    if(puedeTrepar&&v> -2.4&&!trepa&&y-origen>(gesto?.trepar?.56:.75)&&meta-origen>1.045&&meta-origen<=alcance&&
        q.techo-q.cima>=cuerpo&&hypot(x-p.x,z-p.z)>.00001&&
        !piso.libre(x,z,r,{salvar:true})){
      objetivo=meta+(gesto?.trepar ? .045 : .085)
@@ -245,7 +271,9 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
     if(diferencia>.018)return 1
    }
   }
-  return piso.libre(x,z,r,{salvar,salir:vuelo&&y-base>.99})
+  // La baranda virtual de la pasarela mide 99 cm. Al recoger las
+  // rodillas se ganan 30 cm sobre la trayectoria de la pelvis.
+  return piso.libre(x,z,r,{salvar,salir:vuelo&&puedeTrepar&&y-base+.30>.99})
  }
  function terminar(){
   if(vuelo&&v<0&&previo!=null)piso?.recibirSalto?.(previo,y)
@@ -276,10 +304,18 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
    }
   }
   if(!vuelo&&y-destino>.23){
-   vuelo=true;v=0;puedeTrepar=false
+   vuelo=true;v=0;puedeTrepar=false;margen=.095;tiempo=0
   }
   if(!vuelo||y<=destino&&v<=0){
-   y=destino;cruce=null;v=trepa=0;vuelo=puedeTrepar=false
+   if(vuelo&&v<0){
+    // Descontar el tramo integrado por debajo del piso en este subpaso.
+    const golpe=Math.sqrt(max(0,v*v-2*gravedad*max(0,destino-y)))
+    impacto=max(impacto,golpe)
+    recuperacion=min(1,max(0,(golpe-3)/6))
+    const conservar=1-.42*recuperacion
+    velocidad.x*=conservar;velocidad.z*=conservar
+   }
+   margen=0;y=destino;cruce=null;v=trepa=0;vuelo=puedeTrepar=false
   }
   if(gesto){
    const dx=gesto.x-p.x,dz=gesto.z-p.z
@@ -293,15 +329,16 @@ export function movimiento(p={x:0,z:0},altura=()=>0,piso){
   previo=y
  }
  return {
-  iniciar,libre,terminar,
-  pedir(){if(!vuelo||v< -3.4)buffer=.15},
+  iniciar,libre,terminar,desplazar,chocar,
+  aterrizar(){const valor=impacto;impacto=0;return valor},
+  pedir(){if(!vuelo||margen>0||v< -2.5)buffer=.15},
   paso(dt){iniciar(dt);terminar()},
   // Lo que sube o baja el vehículo que lleva al jugador no es una caída.
   llevar(h){if(previo!=null){y+=h;previo+=h;base+=h}},
   get salto(){return max(0,y-base)},get vertical(){return v},
   get apoyo(){return apoyo},get aire(){return max(0,y-base-apoyo)},
   get gesto(){return gesto},get trepando(){return trepa>0},get enVuelo(){return vuelo},
-  reiniciar(){y=v=buffer=base=apoyo=trepa=borde=0;previo=gesto=cruce=null;vuelo=puedeTrepar=conApoyo=false}
+  reiniciar(){velocidad.x=velocidad.z=impacto=recuperacion=margen=y=v=buffer=base=apoyo=trepa=borde=0;previo=gesto=cruce=null;vuelo=puedeTrepar=conApoyo=false}
  }
 }
 

@@ -12,13 +12,14 @@ import {tr} from './idioma.js'
 
 const UMBRAL=[0,1,110,240,400,600]          // calor mínimo para 1..5 estrellas
 // Un único cargo por impacto. La gravedad prima sobre el número de balas.
-const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,policia:245,bajaPolicia:400}
+const DELITO={atraco:85,fuga:110,disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,policia:245,bajaPolicia:400}
 const ARMAS_NIVEL=[null,['beretta92'],['beretta92','glock17'],['glock17','mp5'],['mp5','galil'],['galil','galil']]
 
 export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCapturar,armado,despejado,accesible=()=>true}){
  const guardias=[]
  const ruta=rutaPolicial(p,cabeAuto,despejado)
  let avisoX=p.x,avisoZ=p.z,refuerzo=false,desdeAviso=0
+ let proximoCierre=8
  let calor=0,estrellas=0,sinVer=0,espera=4,captura=0,llego=false
 
  // ---- Interfaz: estrellas bajo la plata ----
@@ -61,7 +62,7 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   sinVer=0;pintar()
  }
  function limpiar(motivo){
-  ruta.limpiar()
+  ruta.limpiar();proximoCierre=8
   calor=0;estrellas=0;sinVer=0;captura=0;llego=false;espera=4
   refuerzo=false;desdeAviso=0
   for(const e of guardias){
@@ -154,7 +155,7 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
  }
  function agente(x,z,arma,nivel){
   const e=enemigos.crear({nombre:'Policía',persona:'policia01',x,z,arma,vida:80+nivel*15,precision:.75+nivel*.07,color:'#5ab1ff'})
-  e.persigue=true;e.policia=true
+  e.persigue=true;e.policia=true;e.radioVision=75
   e.parar=()=>estrellas<=2&&!p.seat?1.6:p.seat?6:9
   e.dispara=()=>estrellas>=3||!!p.seat||!!armado?.()
   return e
@@ -168,11 +169,35 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   guardias.push(e)
   return e
  }
- function nuevaPatrulla(enMarcha,segunda){
+ // Verificar un corredor continuo delante del jugador. El retén se
+ // desplaza hacia un borde para dejar al menos un carril de escape.
+ function reten(){
   const fuente=basePatrulla()
   if(!fuente)return false
-  let punto=enMarcha?ruta.salida(fuente,segunda):null,rumbo=punto?.a??0,llegada=0
-  if(!enMarcha){
+  const u=Math.sin(p.a),v=Math.cos(p.a),caja={contorno:fuente.contorno}
+  const distancia=Math.min(95,Math.max(48,p.v*4.3))
+  for(let d=6;d<distancia;d+=5){
+   if(calleCercana(p.x+d*u,p.z-d*v)[0]>-.65)return false
+  }
+  for(let d=distancia;d<distancia+24;d+=6){
+   const X=p.x+u*d,Z=p.z-v*d
+   const [borde,,eje]=calleCercana(X,Z)
+   if(!(borde<-.9)||Math.abs(Math.cos(eje-p.a))<.94)continue
+   for(const lado of [1,-1]){
+    const a=p.a+lado*1.08,x=X+lado*v*.95,z=Z+lado*u*.95
+    const libreX=X-lado*v*3.65,libreZ=Z-lado*u*3.65
+    if(calleCercana(libreX,libreZ)[0]>-1.1||cabeAuto(libreX,libreZ,p.a,caja,0))continue
+    if(calleCercana(x+lado*v*2,z+lado*u*2)[0]>-.45||cabeAuto(x,z,a,caja,0)||p.movilidad?.invade(caja,x,z,a,true,0))continue
+    return nuevaPatrulla(false,false,{x,z,a,reten:true},fuente)
+   }
+  }
+  return false
+ }
+ function nuevaPatrulla(enMarcha,segunda,cierre,modelo){
+  const fuente=modelo||basePatrulla()
+  if(!fuente)return false
+  let punto=enMarcha?ruta.salida(fuente,segunda):cierre,rumbo=punto?.a??0,llegada=0
+  if(!enMarcha&&!cierre){
    // Para la llegada a pie, preferir un punto con vía libre para frenar.
    busca:for(let i=0;i<6;i++){
     const q=puntoDeCalle(26,60,fuente)
@@ -283,7 +308,15 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   // Una baja pide un relevo al último lugar comunicado, incluso sin testigos
   // vivos. Si el jugador se oculta, el aviso no se repite indefinidamente.
   const enMarcha=!!p.seat&&Math.abs(p.v)>2
-  if(enMarcha&&visto&&!enRuta)espera=Math.min(espera,2)
+  if(enMarcha&&visto&&!enRuta)espera=Math.min(espera,1)
+  if(enMarcha&&estrellas>=2&&visto&&p.v>6&&!p.seat.avion&&Math.abs(p.nivel||0)<.35){
+   proximoCierre-=dt
+   if(proximoCierre<=0&&patrullas.length<6&&!patrullas.some(q=>q.reten)){
+    const colocado=reten()
+    proximoCierre=colocado?32-3*estrellas:1.25
+    if(colocado)say(tr('Bloqueo policial adelante'))
+   }
+  }
   // Un equipo a pie no debe impedir que salga la primera unidad móvil.
   // Con dos en ruta basta, incluso a cinco estrellas.
   const falta=enMarcha?enRuta<Math.min(2,estrellas):equipos<estrellas
@@ -305,12 +338,38 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   pintar()
  }
 
+ // Radio potencial de detección. Las paredes todavía cortan la visión.
+ function radar(g,proyectar,s,plano=1){
+  if(!estrellas)return
+  g.save()
+  function disco(x,z,radio,ve,color){
+   const [u,v]=proyectar(x,z),r=radio*s
+   if(r>0){
+    g.beginPath();g.ellipse(u,v,r,r*plano,0,0,Math.PI*2)
+    g.fillStyle=color+'14';g.fill()
+    g.setLineDash(ve?[]:[5,5]);g.strokeStyle=color+'bf';g.lineWidth=1.8;g.stroke()
+   }
+   g.setLineDash([]);g.beginPath();g.arc(u,v,5,0,Math.PI*2)
+   g.fillStyle=color;g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke()
+  }
+  for(const q of patrullas){
+   const busca=!q.bajaron&&q.seguimiento
+   disco(q.g.position.x,q.g.position.z,busca?ruta.radioVision:0,busca?.ve,q.reten?'#ff694c':busca?.ve?'#ff526a':'#519aff')
+  }
+  for(const e of enemigos.lista)if(e.policia&&!e.salir&&enemigos.vivo(e))disco(e.x,e.z,e.radioVision||75,e.ve,e.ve?'#ff526a':'#519aff')
+  if(sinVer>.2){
+   const [x,y]=proyectar(avisoX,avisoZ)
+   g.strokeStyle='#ffbd59';g.lineWidth=2.5;g.beginPath()
+   g.moveTo(x-6,y-6);g.lineTo(x+6,y+6);g.moveTo(x-6,y+6);g.lineTo(x+6,y-6);g.stroke()
+  }
+  g.restore()
+ }
  return {
-  crimen,limpiar,actualizar,incorporar,
+  crimen,limpiar,actualizar,incorporar,radar,
   get estrellas(){return estrellas},
   // Para el taller: hay policías cerca que todavía te siguen el rastro
   get visto(){return estrellas>0&&sinVer<3},
   // Para el minimapa: patrullas en azul
-  mini(map,scale,punto){for(const q of patrullas)punto(map,p,q.g.position.x,q.g.position.z,scale,'#3d7dff')}
+  mini(map,scale,punto){for(const q of patrullas)punto(map,p,q.g.position.x,q.g.position.z,scale,q.reten?'#ff694c':'#3d7dff')}
  }
 }

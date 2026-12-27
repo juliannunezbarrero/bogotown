@@ -470,8 +470,9 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   faseAnterior=fase??null
   if(estado.salto>0){
    aire=true;paso=0
-  }else if(aire){
-   pisada(t,1.38);pisada(t+.067,.57)
+  }else if(aire||estado.impactoSuelo>1){
+   const impacto=limitar((estado.impactoSuelo??4)/8)
+   pisada(t,.81+impacto);pisada(t+.088-.044*impacto,.29+.56*impacto)
    aire=false;apoyoDesde=t+.16
   }else if(v>.12&&t>=apoyoDesde){
    const g=.67+.083*v

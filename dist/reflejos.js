@@ -1,3 +1,4 @@
+import {efectosVista} from './preferenciasVista.js'
 import {R,ligero as flojo} from './nivelGrafico.js'
 import {rayos} from './rayos.js'
 import {camaraEspejo} from './camaraEspejo.js'
@@ -203,9 +204,14 @@ export function reflejos(T,scene,renderer,camera,mats,software,mobile){
    detalle?.('Cubo')
    if(sonda.ojo)sonda.ojo.value.w=T.MathUtils.smoothstep(rapidez,3,12)
    sonda.value=cubo.texture
+   if(!efectosVista.reflejos.value){
+    espejos.peso.value.fill(0)
+    for(const h of hechos)h.edad=Infinity
+    return
+   }
    paredes.elegir(ahora,rapidez)
    const {width,height}=renderer.domElement
-   const maximo=Math.max(1,Math.round(Math.min(ligero?448:848,.68*Math.max(width,height))*R.nitidez*.01))
+   const maximo=Math.max(1,Math.round(Math.min(ligero?448:960,.74*Math.max(width,height))*R.nitidez*.01))
    try{
     turno++
     for(const pared of paredes.todos())captar(pared,maximo,rapidez,hour)

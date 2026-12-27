@@ -11,6 +11,7 @@
 // Opciones: limite (total), sinChoques y domicilio (paga según el carro).
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
+import {parrilla} from './parrilla.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
@@ -31,6 +32,11 @@ const ir=(lugar,extra={})=>({tipo:'ir',lugar,...extra})
 const carro=()=>({tipo:'carro'})
 // modelo: 0 casual hombre, 1 casual mujer, 2 ejecutivo, 3 ejecutiva. persona: archivo
 // de una persona realista (calle/*.bin); sin ella sale una de la clase `modelo`.
+const vuelta=()=>[
+ ir({x:517,z:-138.7,nombre:'Calle 93'},{texto:'Cruza la Calle 93 hacia la 11'}),
+ ir({x:544.9,z:-212,nombre:'Carrera 11'},{texto:'Gira por la 11 hacia la 93B'}),
+ ir({x:389,z:-230,nombre:'Calle 93B'},{texto:'Sigue por la 93B hasta la 13'}),
+ ir({x:358.4,z:-159,nombre:'Carrera 13'},{texto:'Baja por la 13 y regresa al parque'})]
 const MISIONES=[
  {id:'paseo',titulo:'Primer paseo',pago:5000,
   personaje:{nombre:'Don Hernando',modelo:0,persona:'hombre03',x:-8.9,z:-164.5},
@@ -72,7 +78,44 @@ const MISIONES=[
  {id:'vigilancia',titulo:'Vigilancia',pago:24000,
   personaje:{nombre:'Detective Rojas',modelo:2,persona:'hombre07',x:-76,z:-223.53},
   frase:'Necesito que siga a un carro sin que lo pille. Ni muy cerca ni muy lejos. Un minuto, y me cuenta para dónde va.',
-  pasos:[carro(),{tipo:'seguir',duracion:60,texto:'Sigue al carro marcado sin acercarte mucho'}]}
+  pasos:[carro(),{tipo:'seguir',duracion:60,texto:'Sigue al carro marcado sin acercarte mucho'}]},
+ {id:'circuito93',titulo:'Dos vueltas al parque',pago:36000,limite:175,oro:115,motor:true,
+  personaje:{nombre:'Valeria',modelo:1,persona:'mujer07',x:419,z:-147.8},
+  frase:'Dos vueltas al Parque de la 93. Sigue los ocho controles en orden y cruza la meta antes de que se acabe el tiempo.',
+  vueltas:2,pasos:[carro(),ir('parque93',{texto:'Cruza la salida de la 93'}),...vuelta(),ir('parque93',{texto:'Comienza la segunda vuelta'}),...vuelta(),ir('parque93',{texto:'Cruza la meta de la 93'})]},
+ {id:'sprint15',titulo:'Sprint de la Quince',pago:32000,limite:160,oro:100,motor:true,
+  personaje:{nombre:'Nico',modelo:0,persona:'hombre04',x:91,z:1514},
+  frase:'De Unilago al Virrey por la Quince. Pasa por los controles y mejora tu marca para llevarte el bono.',
+  vueltas:1,pasos:[carro(),ir({x:100.1,z:1460,nombre:'Unilago'},{texto:'Toma la Quince hacia el norte'}),
+   ir({x:109.1,z:949.5,nombre:'Carrera 15'},{texto:'Sigue por la Quince hasta el control'}),
+   ir('virrey',{texto:'Meta en el Virrey'})]},
+ {id:'rastreo',titulo:'A la caza del mensajero',pago:42000,limite:140,oro:85,motor:true,
+  personaje:{nombre:'Sofía',modelo:1,persona:'mujer08',x:377,z:-148},
+  frase:'Alcanza el carro marcado y mantente a menos de 15 metros durante cuatro segundos. Después lleva el informe al parque.',
+  pasos:[carro(),{tipo:'interceptar',texto:'Alcanza el carro y mantén la distancia por debajo de 15 m'},ir('parque93',{texto:'Entrega el informe en la 93'})]},
+ {id:'fuga',titulo:'Sin dejar rastro',pago:54000,limite:335,oro:245,motor:true,
+  personaje:{nombre:'Ramiro',modelo:0,persona:'hombre12',x:41,z:-235.6},
+  frase:'Al subir al carro te buscará la policía. Pasa por la Torre de la 90 y llega al Virrey sin estrellas. Si te capturan, hay multa.',
+  pasos:[carro(),ir('torre90',{texto:'Evade las patrullas y pasa por la Torre de la 90'}),ir('virrey',{texto:'Pierde las estrellas y llega al Virrey'})]},
+ {id:'orientacion',titulo:'Relevo a pie',pago:18000,limite:115,oro:82,
+  personaje:{nombre:'Luisa',modelo:1,persona:'mujer11',x:498,z:-148},
+  frase:'Corre a las terrazas, recoge el testigo y vuelve al costado sur del parque. Todo el recorrido es a pie.',
+  pasos:[ir('terrazas',{aPie:true,texto:'Recoge el testigo en las terrazas'}),ir('parque93',{aPie:true,texto:'Entrega el testigo al sur del parque'})]},
+ {id:'onda1',capitulo:1,titulo:'La cinta escondida',pago:12000,
+  personaje:{nombre:'Lina',modelo:1,persona:'mujer08',x:-8.9,z:-144.8},
+  frase:'Anoche silenciaron la emisora del barrio. En el parque de la Noventa y Tres escondí la grabación.',
+  respuesta:'¿En el parque? Listo, voy a pie. Si alguien me sigue, le aviso.',
+  pasos:[ir('parque93',{aPie:true,texto:'Recoge la cinta a pie en el Parque de la 93'})]},
+ {id:'onda2',capitulo:2,anterior:'onda1',titulo:'Dos copias',pago:25000,limite:235,
+  personaje:{nombre:'Lina',modelo:1,persona:'mujer08',x:401,z:-148.45},
+  frase:'Se oye una placa en la cinta. Hay dos copias de respaldo. Toca recogerlas antes de que las borren.',
+  respuesta:'Yo paso por la torre y por el Virrey. Usted consiga una antena.',
+  pasos:[{tipo:'varios',lugares:['torre90','virrey'],texto:'Recoge las copias en la Torre de la 90 y el Virrey'}]},
+ {id:'onda3',capitulo:3,anterior:'onda2',titulo:'Al aire',pago:48000,limite:195,
+  personaje:{nombre:'Mateo',modelo:0,persona:'hombre12',x:94.9,z:432.1},
+  frase:'Ya tengo la prueba. Lleva la cinta a la antena de la calle cien. Hoy nos van a escuchar.',
+  respuesta:'Voy en carro. Cuando llegue a la antena, abra el micrófono y cuéntelo todo.',
+  pasos:[carro(),ir('calle100',{texto:'Lleva la cinta a la antena de la Calle 100'})]}
 ]
 const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // Un color por significado, igual en la calle y en los mapas: morado quien da un encargo,
@@ -80,9 +123,12 @@ const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // (En los mapas el destino viaja como '#ffdb61' y cartografia.colorMapa lo pinta turquesa.)
 const MORADO=0xb05cff,DESTINO=0x64f5e0
 
-export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
+export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar,ley,donante,cine}){
+ let carrera=null
  let guardado={}
  try{guardado=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+ const marcas=guardado.marcas&&typeof guardado.marcas==='object'?guardado.marcas:{}
+ let transcurrido=0,distanciaInicial=0,contacto=0
  let hechas=new Set((Array.isArray(guardado.hechas)?guardado.hechas:[]).filter(id=>MISIONES.some(m=>m.id===id)))
  if(hechas.size>=MISIONES.length)hechas.clear()
  let actual=null,paso=0,reloj=0,total=0,aviso=false,charla=null,pendientes=null,seguido=null,lejos=0
@@ -129,10 +175,14 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  hud.appendChild(cuadro)
 
  // ---- Disponibilidad ----
- const libre=m=>!actual&&!hechas.has(m.id)
- const gente=MISIONES.map(m=>personas.crear({...m.personaje,color:MORADO,m,
+ const libre=m=>!actual&&!hechas.has(m.id)&&(!m.anterior||hechas.has(m.anterior))
+ const gente=MISIONES.map(m=>personas.crear({...m.personaje,color:m.capitulo?0xffbd59:MORADO,m,
   activo:()=>libre(m),alHablar(){abrirCharla(this.m)}}))
  function disponible(q){return libre(q.m)}
+ api.disponibles=()=>gente.filter(disponible).map(({m})=>({
+  capitulo:m.capitulo,nombre:m.personaje.nombre,titulo:tr(m.titulo),pago:pesos(m.pago),x:m.personaje.x,z:m.personaje.z,
+  bono:m.oro?tr('Bono de {plata} en {n} s',{plata:pesos(m.pago/4),n:m.oro}):''
+ }))
 
  // ---- Marcadores ----
  function marcador(){
@@ -150,7 +200,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  const flecha=new T.Mesh(new T.ConeGeometry(.7,1.4,4),new T.MeshBasicMaterial({color:0xff4d3d,fog:false}))
  flecha.rotation.x=Math.PI;flecha.visible=false;scene.add(flecha)
 
- function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({hechas:[...hechas]}))}catch{}}
+ function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify({hechas:[...hechas],marcas}))}catch{}}
  const lugar=k=>typeof k==='string'?LUGARES[k]:k
  // Lugares activos del paso (para marcadores, minimapa y mapa grande)
  function destinos(){
@@ -160,6 +210,19 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   if(s.tipo==='varios')return [...pendientes].map(lugar)
   return []
  }
+ api.guia=()=>{
+  const s=actual?.pasos[paso]
+  if(!s)return null
+  if(s.tipo==='seguir'||s.tipo==='interceptar')return seguido
+  if(s.tipo==='carro')return api.buscarCarro?.()
+  if(s.tipo==='ir')return lugar(s.lugar)
+  let mejor=null,d=Infinity
+  for(const id of pendientes){
+   const q=lugar(id),r=(q.x-p.x)**2+(q.z-p.z)**2
+   if(r<d){d=r;mejor=q}
+  }
+  return mejor
+ }
  function colocarMetas(){
   const lista=destinos()
   metas.forEach((g,i)=>{const d=lista[i];g.visible=!!d;if(d){g.position.set(d.x,altura(d.x,d.z),d.z)}})
@@ -167,6 +230,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  }
  function texto(s){
   if(s.tipo==='carro')return segun(tr('Consigue un carro (E junto a uno)'),tr('Consigue un carro (Y junto a uno)'))
+  if(s.tipo==='interceptar')return tr(s.texto)+' · '+Math.floor(contacto)+' / 4 s'
   if(s.tipo==='varios')return tr('{texto} · faltan {n}',{texto:tr(s.texto)||tr('Pasa por todos los puntos'),n:pendientes.size})
   return tr(s.texto)||tr('Llega a {lugar}',{lugar:tr(lugar(s.lugar).nombre)})
  }
@@ -174,26 +238,45 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  // ---- Diálogos ----
  function abrirCharla(m){
   charla=gente[MISIONES.indexOf(m)]
-  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p><div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')} ${glifo('B')}</button><button class="si">${doble(tr('Acepto (E)'),tr('Acepto')+' '+glifo('A'))}</button></div>`
+  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p>${m.oro?'<p>'+tr('Bono de {plata} en {n} s',{plata:pesos(m.pago/4),n:m.oro})+'</p>':''}<div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')} ${glifo('B')}</button><button class="si">${doble(tr('Acepto (E)'),tr('Acepto')+' '+glifo('A'))}</button></div>`
   cuadro.hidden=false
   cuadro.querySelector('.si').onclick=e=>{e.stopPropagation();aceptar()}
   cuadro.querySelector('.no').onclick=e=>{e.stopPropagation();cerrarCharla()}
   personas.abrir(dialogo)
+  if(m.capitulo)cine?.abrir(m,charla,cuadro)
  }
- const dialogo={get q(){return charla},e(){aceptar()},cerrar(){charla=null;cuadro.hidden=true}}
+ const dialogo={get raton(){return !!charla?.m.capitulo},get q(){return charla},e(){aceptar()},cerrar(){cine?.cerrar();charla=null;cuadro.hidden=true}}
  function cerrarCharla(){personas.soltar(dialogo);dialogo.cerrar()}
  function aceptar(){
   const q=charla;if(!q)return
   cerrarCharla()
-  actual=q.m;paso=0;total=actual.limite||0;anotar(actual.id,'inicios');iniciarPaso()
+  transcurrido=0;actual=q.m;paso=0;total=actual.limite||0;anotar(actual.id,'inicios');iniciarPaso()
   if(actual)say(tr(actual.titulo)+' · '+texto(actual.pasos[0]))
  }
 
  // ---- Pasos ----
  function iniciarPaso(){
   const s=actual.pasos[paso]
+  distanciaInicial=0
   aviso=false;reloj=s.limite||s.duracion||0;lejos=0
   if(s.tipo==='varios')pendientes=new Set(s.lugares)
+  if(actual.vueltas&&paso===2){
+   carrera=parrilla(actual.vueltas===2,T,scene,altura,donante,traffic)
+   carrera.actualizar(p,0,0)
+  }
+  if(actual.id==='fuga'&&paso===1)ley.crimen('fuga')
+  if(s.tipo==='interceptar'){
+   contacto=0
+   let mejor=Infinity
+   for(const c of traffic){
+    if(c===p.seat||c.tomado||c.desplazado||c.obj?.visible===false||c.bus)continue
+    const d=Math.hypot(c.x-p.x,c.z-p.z)
+    if(d<18||d>105)continue
+    const valor=Math.abs(d-45)+(c.marcha>1?0:25)
+    if(valor<mejor){mejor=valor;seguido=c}
+   }
+   if(!seguido)return cancelar(tr('No hay carros que seguir por aquí. Intenta en una calle con tráfico.'))
+  }
   if(s.tipo==='seguir'){
    // El carro del tráfico más cercano que no sea el propio
    seguido=traffic.filter(c=>c!==p.seat&&c.obj?.visible!==false).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]||null
@@ -201,7 +284,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   }
   colocarMetas();pintar()
  }
- function limpiarPaso(){seguido=null;flecha.visible=false}
+ function limpiarPaso(){carrera?.retirar();carrera=null;seguido=null;flecha.visible=false}
  function avanzar(){
   paso++
   if(paso>=actual.pasos.length)return completar()
@@ -219,26 +302,45 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   let pago=m.pago
   if(m.domicilio&&p.seat){const salud=p.seat.salud??100;pago*=.4+.6*salud/100}
   pago=Math.round(pago/100)*100
-  let extra=''
+  const bono=m.oro&&transcurrido<=m.oro?m.pago/4:0
+  pago+=bono
+  const tiempo=Math.round(transcurrido*10)/10
+  const record=!marcas[m.id]||tiempo<marcas[m.id]
+  if(record)marcas[m.id]=tiempo
+  let extra=' · '+tr(record?'Mejor tiempo {n} s':'Tiempo {n} s',{n:tiempo})
+  if(carrera)extra=' · '+tr('Posición')+' '+carrera.puesto+'/4'+extra
+  if(bono)extra+=' · '+tr('Bono incluido {plata}',{plata:pesos(bono)})
   hechas.add(m.id)
-  if(hechas.size>=MISIONES.length){hechas.clear();extra=tr(' · ¡Hiciste todos los encargos! Vuelven a empezar.')}
+  if(hechas.size>=MISIONES.length){hechas.clear();extra+=tr(' · ¡Hiciste todos los encargos! Vuelven a empezar.')}
   guardar();arsenal.sumar(pago);anotar(m.id,'logros');alCompletar?.(m.id)
   say(tr('¡Misión cumplida! +{plata}',{plata:pesos(pago)})+extra)
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true;pintar()
+  if(m.capitulo)cine?.epilogo(m.capitulo)
  }
 
  let ultimoPanel=''
  function pintar(dist){
   let html
   if(!actual){
-   html=`<b>${tr('Misiones')}</b><div class="obj"><span class="morado">● ${tr('{n} encargos en los puntos morados',{n:MISIONES.filter(m=>!hechas.has(m.id)).length})}</span></div>`
+   html=`<b>${tr('Misiones')}</b><div class="obj"><span class="morado">● ${tr('{n} encargos en los puntos morados',{n:MISIONES.filter(m=>!m.capitulo&&libre(m)).length})}</span></div>`
   }else{
    const s=actual.pasos[paso]
    const seg=total>0?total:(s.limite||s.duracion)?reloj:null
    const t=seg===null?null:Math.max(0,Math.ceil(seg))
    const tiempo=t===null?'':`<span class="tiempo${t<=15?' apurado':''}">⏱ ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</span>`
    const n=actual.pasos.length
-   html=`<b>${tr(actual.titulo)}</b><div class="obj">${texto(s)}</div><div class="meta"><span>${n>1?tr('Paso {n} de {total}',{n:paso+1,total:n}):''}${n>1&&dist!=null?' · ':''}${dist!=null?Math.round(dist)+' m':''}</span>${tiempo}</div>`
+   // El indicador avanza con el trayecto, los puntos entregados o el
+   // tiempo de seguimiento. Actualizar sólo por puntos porcentuales.
+   if(dist!=null&&!distanciaInicial)distanciaInicial=Math.max(1,dist)
+   const fraccion=s.tipo==='varios'?1-pendientes.size/s.lugares.length:
+    s.tipo==='interceptar'?contacto/4:s.tipo==='seguir'?1-reloj/s.duracion:s.tipo==='ir'&&distanciaInicial?1-dist/distanciaInicial:0
+   const progreso=Math.floor(100*(paso+Math.max(0,Math.min(1,fraccion)))/n)
+   html=`<b>${tr(actual.titulo)}</b><div class="obj">${texto(s)}</div><div class="meta"><span>${n>1&&!carrera?tr('Paso {n} de {total}',{n:paso+1,total:n}):''}${n>1&&!carrera&&dist!=null?' · ':''}${dist!=null?Math.round(dist)+' m':''}</span>${tiempo}</div><span class="progreso"><i style="width:${progreso}%"></i></span>`
+  }
+  if(carrera)html+='<div class="puestos"><span>'+tr('Posición')+'<strong>'+carrera.puesto+'/4</strong></span><span>'+tr('Vuelta')+'<strong>'+carrera.vuelta()+'/'+actual.vueltas+'</strong></span></div>'
+  if(actual){
+   const mejor=Number(marcas[actual.id])
+   html+='<div class="meta"><span>'+pesos(actual.pago+(actual.oro&&transcurrido<=actual.oro?actual.pago/4:0))+'</span><span>'+(mejor?tr('Mejor tiempo {n} s',{n:mejor}):'')+'</span></div>'
   }
   if(html!==ultimoPanel){panel.classList.toggle('activa',!!actual);panel.innerHTML=html;ultimoPanel=html}
  }
@@ -246,18 +348,30 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  api.actualizar=(dt,now)=>{
   if(!actual){pintar();return}
   const s=actual.pasos[paso]
+  transcurrido+=dt
   const k=1+.12*Math.sin(now/260)
   for(const g of metas){g.userData.aro.scale.set(k,k,k);g.userData.columna.material.opacity=.2+.1*Math.sin(now/400)}
   if(actual.limite){total-=dt;if(total<=0)return cancelar(tr('Se acabó el tiempo. Vuelve donde {nombre} para reintentar.',{nombre:actual.personaje.nombre}))}
   let dist=null
   // Solo se exige carro después del paso en que se consigue
   const requiereCarro=!s.aPie&&actual.pasos.slice(0,paso).some(q=>q.tipo==='carro')
+  if(actual.id==='orientacion'&&p.seat)return cancelar(tr('El relevo se corre a pie.'))
+  if(actual.motor&&paso>0&&!p.seat)return cancelar(tr('Abandonaste el vehículo.'))
+  if(actual.motor&&p.seat?.salud===0)return cancelar(tr('Se te varó el vehículo'))
+  if(carrera)carrera.actualizar(p,dt,paso-2)
   if(s.tipo==='carro'){
+   if(actual.motor&&p.seat&&(p.seat.ride||p.seat.bus||p.seat.tm||p.seat.avion))return cancelar(tr('Para este reto necesitas un carro.'))
    if(p.seat){paso++;say(tr('¡Listo! {texto}',{texto:texto(actual.pasos[paso])}));iniciarPaso();return}
-  }else if(s.tipo==='seguir'){
+  }else if(s.tipo==='seguir'||s.tipo==='interceptar'){
    if(!seguido||!traffic.includes(seguido)||seguido.obj?.visible===false)return cancelar(tr('Le perdiste el rastro al carro.'))
    dist=Math.hypot(seguido.x-p.x,seguido.z-p.z)
    flecha.visible=true;flecha.position.set(seguido.x,altura(seguido.x,seguido.z)+3.2+.25*Math.sin(now/200),seguido.z)
+   if(s.tipo==='interceptar'){
+    if(seguido.tomado||seguido.desplazado||dist>140)return cancelar(tr('Le perdiste el rastro al carro.'))
+    contacto=dist<=15?contacto+dt:0
+    if(contacto>=4){limpiarPaso();return avanzar()}
+    pintar(dist);return
+   }
    if(dist<7)return cancelar(tr('Te pegaste mucho: el del carro te pilló.'))
    if(dist>75){lejos+=dt;if(!aviso){say(tr('¡Te estás quedando! Acércate al carro'));aviso=true}if(lejos>6)return cancelar(tr('Le perdiste el rastro al carro.'))}
    else{lejos=0;aviso=false}
@@ -268,6 +382,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
    const lista=s.tipo==='varios'?[...pendientes]:[s.lugar]
    dist=Math.min(...lista.map(q=>{const d=lugar(q);return Math.hypot(d.x-p.x,d.z-p.z)}))
    if(s.limite){reloj-=dt;if(reloj<=0)return cancelar(tr('Se acabó el tiempo. Vuelve donde {nombre} para reintentar.',{nombre:actual.personaje.nombre}))}
+   if(actual.id==='fuga'&&paso===2&&ley.estrellas){pintar(dist);return}
    if(requiereCarro&&!p.seat){if(!aviso){say(tr('Vuelve a un carro para seguir'));aviso=true}}
    else if(s.aPie&&p.seat&&dist<RADIO){if(!aviso){say(tr('Esta misión es a pie: bájate del carro'));aviso=true}}
    else{
@@ -297,19 +412,24 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  api.mini=(map,scale)=>{
   api.sucio=false
   if(!actual){
-   for(const q of gente)if(disponible(q))puntoMini(map,p,q.g.position.x,q.g.position.z,scale,'#b05cff')
+   for(const q of gente)if(disponible(q))puntoMini(map,p,q.g.position.x,q.g.position.z,scale,q.m.capitulo?'#ffbd59':'#b05cff',!!q.m.capitulo)
    return
   }
+  if(carrera)for(const r of carrera.rivales)if(r.g.visible)puntoMini(map,p,r.x,r.z,scale,r.color)
   for(const d of destinos())puntoMini(map,p,d.x,d.z,scale,'#ffdb61',true)
   const s=actual.pasos[paso]
-  if(s.tipo==='seguir'&&seguido)puntoMini(map,p,seguido.x,seguido.z,scale,'#ff4d3d')
+  if((s.tipo==='seguir'||s.tipo==='interceptar')&&seguido)puntoMini(map,p,seguido.x,seguido.z,scale,'#ff4d3d')
   api.sucio=true
  }
 
  // Puntos para el plano grande de la ciudad (G)
  api.puntos=()=>{
+  if(actual&&['seguir','interceptar','carro'].includes(actual.pasos[paso]?.tipo)){
+   const q=api.guia()
+   return q?[{x:q.x,z:q.z,nombre:tr('Destino'),color:'#ffdb61',clave:true}]:[]
+  }
   if(actual)return destinos().map(d=>({...d,nombre:tr(d.nombre),color:'#ffdb61',clave:true}))
-  return gente.filter(disponible).map(q=>({x:q.g.position.x,z:q.g.position.z,nombre:q.nombre,color:'#b05cff'}))
+  return gente.filter(disponible).map(q=>({x:q.g.position.x,z:q.g.position.z,nombre:q.m.capitulo?tr(q.m.titulo):q.nombre,color:q.m.capitulo?'#ffbd59':'#b05cff',clave:!!q.m.capitulo}))
  }
 
  pintar()
