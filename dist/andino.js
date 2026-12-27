@@ -93,8 +93,8 @@ function insignia(T,mats){
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  mats.oroAndino=new T.MeshPhongMaterial({map,emissiveMap:map,emissive:0x8e6935,alphaTest:.4,specular:0xfbdc8a,shininess:32})
 }
-// Directorio dibujado en una única textura local. La valla editorial
-// cambia con las campañas del centro, aquí lleva una composición original.
+// Directorio dibujado en una única textura local. La valla de la esquina
+// cambia con las campañas del centro y lleva su propia imagen.
 function comercio82(T,mats){
  if(mats.vitrinas82)return
  const c=document.createElement('canvas');c.width=512;c.height=800
@@ -119,21 +119,13 @@ function comercio82(T,mats){
  }
  g.fillStyle='#212863';g.font='bold 43px Arial';letrero(g,'CINE COLOMBIA',256,418)
  g.shadowBlur=0;g.shadowOffsetY=0
- const fondo=g.createLinearGradient(0,472,511,750)
- fondo.addColorStop(0,'#f3dddb');fondo.addColorStop(.54,'#bac0dc');fondo.addColorStop(1,'#eed7b8')
- g.fillStyle=fondo;g.fillRect(0,452,512,316)
- g.fillStyle='#393345';g.font='36px Georgia';letrero(g,'KÉRASTASE',151,525,246)
- g.font='16px Arial';letrero(g,'P A R I S',151,554)
- g.font='21px Georgia';letrero(g,'ELIXIR ULTIME',151,644)
- for(let k=0;k<3;k++){
-  const x=305+k*69,y=563+Math.cos(k*3)*43
-  const brillo=g.createLinearGradient(x,0,x+56,0)
-  brillo.addColorStop(0,'#7c441d');brillo.addColorStop(.45,'#ffce6e');brillo.addColorStop(1,'#b9712e')
-  g.fillStyle=brillo;g.fillRect(x,y,56,137);g.fillRect(x+9,y-30,38,29)
-  g.fillStyle='#423138';letrero(g,'K',x+28,y+42)
- }
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  mats.vitrinas82=new T.MeshPhongMaterial({map,emissiveMap:map,emissive:0x65635d,alphaTest:.41})
+ // La campaña de la esquina es una foto: no cabe con detalle en el directorio.
+ const campana=typeof globalThis.document?.createElementNS==='function'?
+  new T.TextureLoader().load(new URL('./vallaAndino.webp',import.meta.url).href):new T.Texture()
+ campana.colorSpace=T.SRGBColorSpace;campana.anisotropy=4
+ mats.vallaAndino=new T.MeshPhongMaterial({color:0xb8b8b8,map:campana,emissiveMap:campana,emissive:0x65635d,alphaTest:.41})
  const vidrio=new T.MeshPhongMaterial({vertexColors:true,envMap:mats.env,reflectivity:.72,
   transparent:true,opacity:.32,depthWrite:false,specular:0x404348,shininess:65})
  vidrio.onBeforeCompile=shader=>{
@@ -351,7 +343,7 @@ function* fasesAndino(T,mats,b,id,ring,nivel){
   }
   if(i===28){
    caja(0x242329,m,5.24,.04,L*.97,6.53,.52)
-   emblema(m,5.31,L*.94,6.37,.584,455,765)
+   pa('vallaAndino',0xffffff,m,5.31,L*.94,6.37,.584,1,[1,0,1,1,0,1,0,0])
   }
   if(L<4)continue
   const n=Math.ceil(L/1.92)

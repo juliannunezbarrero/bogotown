@@ -31,6 +31,7 @@ The data was reprojected, cropped and simplified. Data derived from OpenStreetMa
 - **Textures and skies:** [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com), CC0.
 - **Sports car engine:** [Generic V8 Engine Sound](https://opengameart.org/content/generic-v8-engine-sound) by DerMeehdrescher / Meehdrescher Studios. Our adaptation, `dist/calle/v8.bin`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
+- **Juliana Sanchez billboard at Andino** (`dist/vallaAndino.webp`): campaign photo and logo © Juliana Sanchez, supplied by the brand. All rights reserved, not covered by the MIT license.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 
 Third party models were reduced, split into parts and recolored for the game.
