@@ -2,7 +2,7 @@
 import {bloqueo as blocked,calleCercana,ubicarAuto} from './espacio.js'
 import {cars,traffic} from './cars.js'
 import {rides,pose as poseRide,devolverPiloto} from './rides.js'
-import {conducir,inercia,detenerGolpe} from './choques.js'
+import {conducir,inercia,detenerGolpe,rebotar} from './choques.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {apoyoMonumento,apoyoRosa,apoyoAndino,apoyoUnilago,apoyoNoroccidente,apoyoSantaAna,pisoMuelle} from './sedes.js'
 export {blocked}
@@ -198,6 +198,14 @@ function dinamica(p,c,dt,f,s,freno){
 }
 function soltar(p){
  p.balance=p.empuje=p.arrastre=p.volante=0
+ p.bache=p.bacheVel=p.bacheLado=p.rebote=p.giroGolpe=0
+}
+// Resorte de la suspensión después de pisar una mata. Sólo mueve el dibujo.
+function suspension(p,dt){
+ if(!p.bache&&!p.bacheVel)return
+ p.bacheVel-=(190*p.bache+11*p.bacheVel)*dt
+ p.bache=max(-.05,p.bache+p.bacheVel*dt)
+ if(abs(p.bache)<.0005&&abs(p.bacheVel)<.005)p.bache=p.bacheVel=0
 }
 // Cada modelo anda distinto: [velocidad máxima en m/s, potencia, agarre].
 // Lo que más corre es un carro (el deportivo y después el Tesla); las motos
@@ -236,7 +244,14 @@ export function step(dt,f,s,brake,run,piso,marcha){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
-  const giro=dinamica(p,c,dt,f,s,brake),a=p.a+giro
+  // Durante el rebote el motor no empuja contra lo que acaba de golpear.
+  if(p.rebote>0){
+   p.rebote-=dt
+   if(f*p.v<0)f=0
+   p.v*=Math.exp(-3.2*dt);p.giroGolpe*=Math.exp(-4*dt)
+  }else p.giroGolpe=0
+  suspension(p,dt)
+  const giro=dinamica(p,c,dt,f,s,brake)+p.giroGolpe*dt,a=p.a+giro
   const x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
   // Entre dos monturas se conserva la separación. Un automóvil transmite
   // parte de su impulso al piloto una vez confirmado el movimiento.
@@ -246,8 +261,18 @@ export function step(dt,f,s,brake,run,piso,marcha){
    else{p.x=x;p.z=z;p.a=a}
    return hit
   }
-  hit=c.ride&&p.movilidad?.invade(c,x,z,a)?1:conducir(p,x,z,a,piso,dt)
-  if(hit){p.v=0;soltar(p);ubicarAuto(c,p.x,p.z,p.a)}
+  const entreMotos=c.ride&&p.movilidad?.invade(c,x,z,a)
+  hit=entreMotos?1:conducir(p,x,z,a,piso,dt)
+  if(hit){
+   // Un segundo tope mientras retrocede (hay algo detrás) lo deja quieto.
+   const golpe=hit===1&&!entreMotos&&!(p.rebote>0)?rebotar(p,x,z,a,piso):null,v=p.v
+   p.v=0;soltar(p);ubicarAuto(c,p.x,p.z,p.a)
+   if(golpe){
+    p.v=golpe.v;p.giroGolpe=golpe.giro;p.rebote=.5
+    // Clavada de trompa: el mismo canal que inclina el carro al frenar.
+    p.empuje=-clip(v*1.1,-14,14)
+   }
+  }
   else{
    p.x=x;p.z=z;p.a=a
    if(c.ride){c.x=x;c.z=z;c.a=a;poseRide(c)}else ubicarAuto(c,x,z,a)
@@ -256,6 +281,10 @@ export function step(dt,f,s,brake,run,piso,marcha){
    if(c.inclinacionVial==null)c.inclinacionVial=c.obj.rotation.x
    c.obj.rotation.x+=p.empuje*(c.ride?.0021:c.sport?.0016:.0027)
    c.obj.rotation.z+=(c.ride?-Math.atan(p.balance/9.81)*.76:p.balance*(c.sport?.002:c.suv?.005:.0037))
+   if(p.bache){
+    c.obj.position.y+=max(0,p.bache)
+    c.obj.rotation.x+=p.bache*.35;c.obj.rotation.z-=p.bacheLado*p.bache*.5
+   }
    if(c.wheels)for(let w of c.wheels)w.rotation.x-=dt*p.v/.357
   }
  }else{

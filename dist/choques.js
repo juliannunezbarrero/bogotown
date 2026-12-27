@@ -1,9 +1,10 @@
 // Los automóviles del jugador y los desplazados usan el suelo libre. Los
 // autónomos siguen validando sus carriles en espacio.cabeAuto.
 import {cars,traffic,ubicarAuto} from './cars.js'
-import {bloqueo} from './espacio.js'
+import {bloqueo,roce} from './espacio.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {chocaPilar} from './apoyos.js'
+import {posteEn} from './postes.js'
 const {sin,cos,abs,min,max,hypot,exp}=Math
 const listas=[cars,traffic],rodando=new Set(),plan=new Map()
 // Semidimensiones en metros. En dos ruedas cuentan el manubrio y los
@@ -11,7 +12,21 @@ const listas=[cars,traffic],rodando=new Set(),plan=new Map()
 const ancho=c=>c.ride?(c.tipo==='bike'?.34:.42):c.sport?.99:c.semiancho?c.semiancho*c.obj.scale.x:c.taxi?.85:c.suv?.957:.917
 const largo=c=>c.ride?(c.tipo==='bike'?.93:1.04):c.semilargo&&!c.sport?c.semilargo*c.obj.scale.z:c.taxi?2.04:c.bahia?2.07:2.27
 const centro=c=>c.centroZ&&!c.sport?c.centroZ*c.obj.scale.z:0
-const apoyos=[0,1,-1,.5,-.5]
+const apoyos=[0,1,-1,.5,-.5],apoyosTM=[-5.84,-4,-2,0,2,4,6,8,9.35]
+// Un poste que el carro ya tenía encima antes de moverse (se cargó el sector o
+// estaba parqueado contra él) no lo deja atrapado: cuenta otra vez al salir.
+function encima(c,o){
+ const r=ancho(c)-.018+o.radio,l=largo(c)-ancho(c)+.018,k=centro(c),u=sin(c.a),v=-cos(c.a)
+ for(const t of apoyos)if((c.x+u*(t*l-k)-o.x)**2+(c.z+v*(t*l-k)-o.z)**2<r*r)return true
+ return false
+}
+function encimaArticulado(c,o){
+ for(const t of apoyosTM){
+  const g=t<0?c.b:c.a
+  if((c.x+t*sin(g)-o.x)**2+(c.z-t*cos(g)-o.z)**2<(1.26+o.radio)**2)return true
+ }
+ return false
+}
 // A la ciclovía no se entra con motor. Quien ya estaba adentro cuando abrió puede salir.
 const cerrada=(c,x,z)=>cierre.dentro&&c.tipo!=='bike'&&(c.nivel||0)<1&&cierre.dentro(x,z)&&!cierre.dentro(c.x,c.z)
 function fijo(c,x,z,a,piso){
@@ -23,8 +38,10 @@ function fijo(c,x,z,a,piso){
  for(const t of apoyos){
   const X=x+t*u,Z=z+t*v
   if(cerrada(c,X,Z))return 1
-  const hit=bloqueo(X,Z,r,c,true,nivel,true)
+  const hit=bloqueo(X,Z,r,c,true,nivel,true,null,false,true)
   if(hit)return hit
+  const poste=abs(nivel)<.58&&posteEn(X,Z,r,encima,c)
+  if(poste){roce.tronco=poste;return 1}
   if(chocaPilar(X,Z,r,nivel))return 1
  }
  return 0
@@ -204,21 +221,55 @@ function conducirArticulado(p,c,x,z,a,dt,piso){
  const b=c.b+p.v*dt*sin(a-c.b)/4.42
  const angulo=Math.atan2(sin(a-b),cos(a-b))
  if(abs(angulo)>.67)return 1
- for(const t of [-5.84,-4,-2,0,2,4,6,8,9.35]){
+ for(const t of apoyosTM){
   const rumbo=t<0?b:a,X=x+t*sin(rumbo),Z=z-t*cos(rumbo)
-  const hit=cerrada(c,X,Z)?1:bloqueo(X,Z,1.26,c,true,c.nivel)
-  if(hit||chocaPilar(X,Z,1.26,c.nivel)||!piso.permiteAuto(X,Z,rumbo,c)){
+  const hit=cerrada(c,X,Z)?1:bloqueo(X,Z,1.26,c,true,c.nivel,false,null,false,true)
+  if(hit||abs(c.nivel||0)<.58&&posteEn(X,Z,1.26,encimaArticulado,c)||chocaPilar(X,Z,1.26,c.nivel)||!piso.permiteAuto(X,Z,rumbo,c)){
    if(hit!==2)p.impacto=max(p.impacto||0,abs(p.v))
    return hit||1
   }
  }
  impactoUrbano(p,x,z,a,dt,false)
  impactoUrbano(p,x,z,b,dt,true)
+ pasarPorEncima(p,c,x,z,a,dt)
  c.x=x;c.z=z;c.a=a;c.b=b;c.v=p.v
  return 0
 }
+// Las matas ceden: un solo golpe de suspensión al tocarlas, y frenan mientras
+// están debajo.
+function pasarPorEncima(p,c,x,z,a,dt){
+ const q=roce.cede
+ if(!q){c.cede=c.cedeAntes=null;return}
+ const v=abs(p.v),liviano=c.ride?1.5:c.bus||c.tm?.45:1
+ // Entre dos matas pegadas el contacto alterna: cada una golpea una sola vez.
+ if(c.cede!==q&&c.cedeAntes!==q){
+  c.cedeAntes=c.cede;c.cede=q
+  const salto=min(1.9,.5+v*.12)*(.7+.1*q.mata)
+  p.bacheVel=min(2.2,(p.bacheVel||0)+salto*liviano)
+  // La rueda que sube es la del lado de lo que se pisa.
+  p.bacheLado=max(-1,min(1,((q.x-x)*cos(a)+(q.z-z)*sin(a))/ancho(c)))
+  p.roce=max(p.roce||0,v)
+  p.v*=1-min(.3,.05*q.mata*liviano)
+ }
+ p.v*=exp(-dt*.35*q.mata)
+}
+// Velocidad con la que el choque devuelve el carro. Contra un tronco o un poste
+// rebota más que contra un muro. De refilón, si corriéndose un poco habría paso, no rebota.
+export function rebotar(p,x,z,a,piso){
+ const c=p.seat,v=abs(p.v),tronco=roce.tronco,sentido=Math.sign(p.v)
+ if(v<1.6||c.tm)return null
+ if(!tronco)for(const g of [-.35,.35]){
+  const A=a+g
+  if(!fijo(c,x+sentido*.3*sin(A),z-sentido*.3*cos(A),a,piso))return null
+ }
+ const e=(tronco?.34:.22)*(c.bus?.4:c.ride?.6:1)
+ // Un tronco fuera del centro empuja la punta hacia el otro lado.
+ const lado=tronco?max(-1,min(1,((tronco.x-x)*cos(a)+(tronco.z-z)*sin(a))/ancho(c))):0
+ return {v:-sentido*min(4.2,.5+v*e),giro:-sentido*lado*min(.9,v*.07)*(c.bus?.3:1)}
+}
 export function conducir(p,x,z,a,piso,dt){
  const c=p.seat
+ roce.cede=roce.tronco=null
  if(c.tm)return conducirArticulado(p,c,x,z,a,dt,piso)
  if(p.v===0)return 0
  plan.clear()
@@ -237,5 +288,6 @@ export function conducir(p,x,z,a,piso,dt){
   c.contacto=.22
  }else c.contacto=max(0,(c.contacto||0)-dt)
  impactoUrbano(p,x,z,a,dt)
+ pasarPorEncima(p,c,x,z,a,dt)
  return 0
 }

@@ -31,6 +31,7 @@ const espera=()=>new Promise(r=>setTimeout(r,0))
 {
  const fuente=leer('ciudad.js'),pedidas=[]
  const crear=Function('performance','construir','registrar','anotar',`
+ const montarPostes=()=>{}
   const {min,max,hypot,floor,abs}=Math,mobile=true,telefono=true,llegada={cuando:0},R={cargar:1500,medio:1500,fino:400,armado:1}
   const sectorUrbano=()=>true,sectoresNorte=new Set(),T={Group:class{userData={}}},requestIdleCallback=undefined
   const scene={userData:{},add(){}},renderer={shadowMap:{}},liberar=()=>{},retirar=()=>{}

@@ -56,9 +56,10 @@ function poligono(c,ring,agua,nivel=0,bajo=false,cupo=null){
  const {puntos}=c,desde=puntos.length
  puntos.push(x0,z0,x1,z1)
  for(const [x,z] of ring)puntos.push(x,z)
- const obj={lados:null,desde,hasta:puntos.length,agua,nivel,bajo,cupo}
+ const obj={cede:null,tronco:null,lados:null,desde,hasta:puntos.length,agua,nivel,bajo,cupo}
  c.poligonos.push(obj)
  insertar(c,obj,x0,z0,x1,z1)
+ return obj
 }
 const lejosDeCaja=({lados:p,desde:k},x,z,r)=>x<p[k]-r||x>p[k+2]+r||z<p[k+1]-r||z>p[k+3]+r
 function toca(o,x,z,r){
@@ -134,7 +135,7 @@ export function registrar(id,[vias,predios,zonas,arboles]){
  const rectangulo=(x,z,ancho,largo,giro=0,nivel=0,bajo=min(ancho,largo)<=2.6,cupo=null,elevado=false)=>{
   const u=Math.cos(giro),v=Math.sin(giro),a=ancho*.5,l=largo*.5
   const p=(s,d)=>[x+u*s-v*d,z+v*s+u*d]
-  poligono(c,[p(-a,-l),p(a,-l),p(a,l),p(-a,l)],elevado,nivel,bajo,cupo)
+  poligono(c,[p(-a,-l),p(a,-l),p(a,l),p(-a,l)],elevado,nivel,bajo,cupo).tronco=max(a,l)<=POSTE?{x,z}:null
  }
  const huellaCampus=murosSector(id,rectangulo)
  obstaculosEje93(rectangulo,id)
@@ -158,9 +159,9 @@ export function registrar(id,[vias,predios,zonas,arboles]){
  if(id==='4_5')obstaculosLiceo(rectangulo)
  if(id==='2_0')obstaculosParque(rectangulo)
  for(const [tipo,ring] of zonas)if(tipo===3)poligono(c,ring,true)
- for(const [x,z,h] of arboles){
+ for(const [x,z,h,tipo] of arboles){
   const radio=max(.085,min(.26,h*.018))
-  insertar(c,{x,z,radio},x-radio,z-radio,x+radio,z+radio)
+  insertar(c,{x,z,radio,cede:tipo===ARBUSTO&&h<=ALTO_MATA?{x,z,mata:h}:null},x-radio,z-radio,x+radio,z+radio)
  }
  const lados=Float64Array.from(c.puntos)
  for(const o of c.poligonos)o.lados=lados
@@ -268,8 +269,14 @@ const vecinos=[[0,0],[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]
 let paredes=0
 // 0 libre, 1 obstáculo, 2 borde de la ciudad o sector todavía sin cargar.
 let colisionBus
+// Lo último que tocó un vehículo: la mata que cede y el tronco o poste que lo detuvo.
+export const roce={cede:null,tronco:null}
+// Hasta esta altura (m) un arbusto cede ante el carro. Los más altos ya tienen leño que lo para.
+const ARBUSTO=8,ALTO_MATA=3
+// Semiancho máximo (m) de un obstáculo rectangular que se comporta como poste y no como muro.
+const POSTE=.4
 export function operadorBus(fn){colisionBus=fn}
-function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
+function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false,pisar=false){
  // El contorno sigue la unión de sectores cargados, incluidas las prolongaciones.
  const k=tile(x-r,z-r)
  if(!celdas.has(k))return 2
@@ -285,7 +292,10 @@ function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
  const barrio=abs(x)<300&&abs(z+115)<300
  if(barrio)for(let n=fijos;n<obstacles.length;n++){
   const o=obstacles[n]
-  if(!(salvar&&o[3])&&(x-o[0])**2+(z-o[1])**2<(r+o[2])**2)return 1
+  if(!(salvar&&o[3])&&(x-o[0])**2+(z-o[1])**2<(r+o[2])**2){
+   if(pisar)roce.tronco=o.punto??={x:o[0],z:o[1]}
+   return 1
+  }
  }
  for(let i=floor((x-r)/16);i<=floor((x+r)/16);i++)for(let j=floor((z-r)/16);j<=floor((z+r)/16);j++){
   const clave=i*8192+j
@@ -300,6 +310,10 @@ function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
    if(o.cupo?.fuera)continue
    if(o.fijo&&!barrio||salvar&&o.bajo)continue
    if(!toca(o,x,z,r))continue
+   if(pisar){
+    if(o.cede){roce.cede=o.cede;continue}
+    if(o.radio||o.tronco)roce.tronco=o.tronco??o
+   }
    if(o.agua&&(soloFijos||!vehiculo&&pisoMuelle?.(x,z,r)!=null||calleCercana(x,z)[0]<=0))continue
    return 1
   }
@@ -369,8 +383,8 @@ export function tocaAuto(q,x,z,r){
  const m=q.contorno
  return abs(dx*u+dz*v)<(m?.ancho??.98)+r&&abs(dx*v-dz*u+(m?.centro??0))<(m?.largo??2.24)+r
 }
-export function bloqueo(x,z,r,except=null,checkCars=true,nivel=except?.nivel||0,soloFijos=false,cache=null,salvar=false){
- const hit=bloqueoFijo(x,z,r,nivel,soloFijos,false,salvar)
+export function bloqueo(x,z,r,except=null,checkCars=true,nivel=except?.nivel||0,soloFijos=false,cache=null,salvar=false,pisar=false){
+ const hit=bloqueoFijo(x,z,r,nivel,soloFijos,false,salvar,pisar)
  if(hit)return hit
  if(cierre.solidos&&nivel<1&&tocaSolido(x,z,r))return 1
  if(checkCars&&(colisionBus?.(x,z,r,nivel,except)||patrullas.length&&tocaPatrulla(x,z,r,nivel,except)||ajenos.length&&tocaAjeno(x,z,r,nivel)))return 1

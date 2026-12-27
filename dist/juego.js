@@ -1205,6 +1205,8 @@ function tick(now){
    ultimoChoque=now;ruidos.choque(p.impacto,p.golpeUrbano)
    jugadorSalud.choque(p.impacto);mision.choque(p.impacto);camello.choque(p.impacto)
   }
+  if(p.roce>1.2)ruidos.hojas?.(p.roce)
+  p.roce=0
   if(p.golpeUrbano){
    const golpe=p.golpeUrbano
    if(golpe.caida&&!golpe.parqueada&&golpe.fuerza>=7&&!red.activo)ley.crimen('peaton')
@@ -1232,7 +1234,7 @@ function tick(now){
   medirFase?.('Cuadras')
   camera.position.y+=altura(camera.position.x,camera.position.z)
   jugador.animar(dt)
-  if(p.seat&&hood)camera.rotation.x+=p.seat.obj.rotation.x
+  if(p.seat&&hood){camera.rotation.x+=p.seat.obj.rotation.x;camera.position.y+=p.bache||0}
   cabinaPropia(dt)
   const prioritaria=actualizarNucleo(p.x,p.z)
   horizonte(hour,dt)

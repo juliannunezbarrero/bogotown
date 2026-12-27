@@ -27,6 +27,7 @@ import {edificios,preparar as prepararMuros} from './edificios.js'
 import {eje93} from './eje93.js'
 import {separadores} from './separadores.js'
 import {arborizacion} from './arborizacion.js'
+import {montarPostes,desmontarPostes} from './postes.js'
 import {enCebra94,recortarCruce94,sustituyeCruce94,vadosCalle94,sobreCalzada94} from './cruces94.js'
 import {asignarNiveles,bordillosEnSuperficie,excavado} from './desniveles.js'
 import {arbolesFueraDeObra,dibujarMetro,sustituyePredioMetro} from './metro.js'
@@ -1580,7 +1581,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  g.userData.accesos=b.accesos
  return g
 }
-function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
+function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();desmontarPostes(g);scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
 const radio=mobile?406:530
 // Desde el aire no hay fachadas que tapen lo de atrás: el detalle llega más lejos que a pie.
 // Con menos de 8 GB la mitad de cuadras: cada una en detalle ocupa unos 15 MB.
@@ -1803,7 +1804,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    const paso=pasos.next()
    if(paso.done){
     if(q)liberar(q.g);else{registrar(t.id,d);entorno=entornoVial=null;revision++}
-    scene.add(g)
+    scene.add(g);montarPostes(g)
     medir?.('visible',t.id,t.n)
     avance=performance.now()
     activos.set(t.id,{g,n:t.n,i:t.i,j:t.j,d,provisional,catalogo:tarea.catalogo})

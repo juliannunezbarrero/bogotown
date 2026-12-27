@@ -13,6 +13,7 @@ import {franjasEn,barrioDe,celdaDe} from './casasBarrios.js'
 import {brillo} from './brillo.js'
 import {entornoNorteVia} from './fachadasNorte.js'
 import {semaforo} from './semaforos.js'
+import {anotarPoste} from './postes.js'
 import {haySemaforo,sobraSemaforo} from './semaforosDatos.js'
 import {control63} from './glorieta63.js'
 
@@ -546,6 +547,7 @@ export function paraderoSitp(b,x,z,nx,nz,{
  if(poste){
   const [s,d]=poste,alto=nivel===2?2.33:2.31
   const i=Math.max(0,viaSitp(via))
+  anotarPoste(b,P(s,0,d)[0],P(s,0,d)[2],.041)
   b.rod('solid',metal,P(s,-.11,d),P(s,alto+.29,d),.041,.041,nivel===2?6:4)
   caja(remate,s,alto,d,.57,1.006,.079)
   placa(s,alto,d-.047,.548,.987,fichasSitp[i])
@@ -650,6 +652,7 @@ function placaVia(b,C,fx,fz,a,h,ficha){
 function senalVial(b,x,y,z,fx,fz,ficha,dorso,nivel){
  materialesVia()
  b.rod('solid',0xb7bcbb,[x,y-.2,z],[x,y+2.73,z],.03,.03,nivel===2?6:4)
+ anotarPoste(b,x,z,.03)
  placaVia(b,[x+fx*.041,y+2.4,z+fz*.041],fx,fz,.6,.6,ficha)
  placaVia(b,[x+fx*.036,y+2.4,z+fz*.036],-fx,-fz,.6,.6,dorso)
 }
@@ -676,6 +679,7 @@ function nombreVia(b,C,fx,fz,texto){
 function placaCalle(b,x,y,z,a,c,nivel){
  materialesVia()
  b.rod('solid',0xb7bcbb,[x,y-.2,z],[x,y+2.52,z],.03,.03,nivel===2?6:4)
+ anotarPoste(b,x,z,.03)
  nombreVia(b,[x,y+2.91,z],-a.v,a.u,a.nombre)
  nombreVia(b,[x,y+2.645,z],-c.v,c.u,c.nombre)
 }
@@ -1188,6 +1192,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
      // 10,4 m, gris RAL 7004, brazo de 1,7 m y luminaria LED plana. En el
      // centro histórico (candelariaCalles.js) queda el poste de concreto.
      poste(ral7004,P(0,.12),P(0,10.42),.105,.064)
+     anotarPoste(b,x,z,.15)
      b.rod('solid',ral7004,P(0,10.05),P(0,10.62,-.62),.046,.04,4)
      b.rod('solid',ral7004,P(0,10.62,-.62),P(0,10.74,-1.72),.04,.036,4)
      caja(0x737875,0,10.75,-2.03,.31,.085,.66)
@@ -1202,6 +1207,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
      // tanto, transformador y cesta de plástico amarrada con zunchos.
      const h=11.2,semilla=Math.abs(Math.round(x*3.7+z*1.3))
      poste(0x72716b,P(0,.12),P(0,h),.16,.08)
+     anotarPoste(b,x,z,.16)
      // Los vecinos pintan el pie del poste con las franjas del sardinel.
      const tiras=nivel===2&&franjasEn(x,z)
      if(tiras)for(let k=0;k<4;k++)poste(tiras[k%tiras.length],P(0,.3+k*.42),P(0,.72+k*.42),.168-.003*k)
@@ -1455,6 +1461,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
    const y=yield* medirAcera(X,Z,u,v,.13,.13)
    if(!y)continue
    b.rod('solid',0x9b978c,[X,y-.05,Z],[X,y+.6,Z],.12,.11,6)
+   anotarPoste(b,X,Z,.12)
    b.rod('solid',0x5b6163,[X,y+.47,Z],[X,y+.53,Z],.117,.117,6)
    b.rod('solid',0xa6a296,[X,y+.6,Z],[X,y+.66,Z],.11,.05,6)
    puestos.push([X,Z])

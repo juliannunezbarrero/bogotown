@@ -11,7 +11,7 @@ try{
  const render=await readFile(new URL('render.js',dist),'utf8')
  const barrio=await readFile(new URL('barrio.js',dist),'utf8')
  const parte=(a,d)=>render.slice(render.indexOf(a),render.indexOf(d))
- const modulos=['parqueo93','cupos','calzadaCerrada','autosQuietos','jardines14a','explanada93','three.core.min','three.module.min','frente93Amarilla','frenteActividad','detalleSur','aceraSur',
+ const modulos=['parqueo93','cupos','calzadaCerrada','postes','autosQuietos','jardines14a','explanada93','three.core.min','three.module.min','frente93Amarilla','frenteActividad','detalleSur','aceraSur',
   'detalleNorte','esquinaSur','sur17','turnos','telefono','dieciseis','avenida','occidente','norte','frentes','metal','brillo','luzDelDia','sombraLejana','soloProfundidad','optica','arborizacion','casasBarrios','casasPiezas','casasPieles','casasBase','casasCalle','casasPlana','casasLadera','casasObrero','casasMedia','casasAntiguas','casasConjuntos','casasNorte','casasIndice','huellasFoto','patina','corredores','corredoresDatos','relieve','urbana','fachadasNorte','norteDatos','semaforos','semaforosDatos','glorieta63','nivelGrafico','movilidad']
  await Promise.all([
   writeFile(join(tmp,'package.json'),'{"type":"module"}'),

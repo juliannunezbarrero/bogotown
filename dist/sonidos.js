@@ -416,6 +416,15 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   pulso(mezcla,t+.052,.24,.3*g,760,180)
   if(fuerza>6)pulso(mezcla,t+.12,.49,.19*g,6200,1100)
  }
+ // Ramas y hojas bajo el carro al pisar una mata.
+ function hojas(v){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime,g=.25+.75*limitar(v/14)
+  pulso(exterior,t,.26,.3*g,2600,700)
+  pulso(exterior,t+.05,.2,.16*g,4200,1500)
+  pulso(exterior,t,.13,.3*g,92,48,'sine')
+ }
  function puerta(q,subir){
   const c=contexto();if(!c)return
   preparar(c)
@@ -791,5 +800,5 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ return {cargar,actualizar,campana,detenerAviso,puerta,choque,hojas,pito,gesto,disparo,vacio,compra,sirena}
 }

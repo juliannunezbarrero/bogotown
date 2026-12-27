@@ -4,6 +4,7 @@
 // que sigue la fase del cruce, de modo que ninguna contradice al tráfico.
 import {centroSemaforo} from './semaforosDatos.js'
 import {control63} from './glorieta63.js'
+import {anotarPoste,montarPostes} from './postes.js'
 import {fase,verdePeatonal,planSemaforo} from './movilidad.js'
 const {abs,sin,cos,round,floor,atan2}=Math
 const amarillo=0xe3af32,negro=0x1b1e1f
@@ -44,6 +45,7 @@ export function semaforo(b,x,z,nx,nz,via,pasos,nivel,caras){
  const caja=(c,[X,y,Z],w,h,d,g=ang)=>b.box('solid',c,X,y,Z,w,h,d,g)
  const R=r<4.4&&!clase?0:r<5.6?4.5:r<6.6?5.5:6.5,alto=R?5.55:3.8
  tubo(amarillo,P(0,.1),P(0,alto),.057)
+ anotarPoste(b,x,z,.06)
  // Cuatro franjas negras de 25 cm separadas 25 cm desde el andén, que
  // queda unos 20 cm sobre el terreno. Desde 88 m ya no se distinguen.
  if(nivel===2)for(let k=0;k<4;k++)tubo(negro,P(0,.2+k*.5),P(0,.45+k*.5),.061)
@@ -148,6 +150,7 @@ export function senales(T,scene,altura,m){
  // El mismo modelo en instancias, con la interfaz del lote. Cada pieza se
  // asienta en su propio terreno, igual que los vértices de un sector.
  const dibujo={
+  g:tubos,
   rod(_,c,a,b,r){
    const ya=a[1]+altura(a[0],a[2]),yb=b[1]+altura(b[0],b[2])
    eje.set(b[0]-a[0],yb-ya,b[2]-a[2])
@@ -268,6 +271,7 @@ export function senales(T,scene,altura,m){
   {
    postes=m.postes
    tubos.count=cajas.count=dinamicas.length=0
+   tubos.userData.postes=[]
    dinamicas.lineas?.clear()
    for(const e of pendientes){
     if(e.peatonal){
@@ -291,6 +295,7 @@ export function senales(T,scene,altura,m){
      }
     }
    }
+   montarPostes(tubos)
    for(const o of [tubos,cajas]){
     subir(o.instanceMatrix,o.count)
     subir(o.instanceColor,o.count)

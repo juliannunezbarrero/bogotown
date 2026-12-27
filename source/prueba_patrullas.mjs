@@ -26,7 +26,7 @@ const mapa=cargar(espacio.slice(espacio.indexOf('const patrullas='),espacio.inde
 },'bloqueo,cabeAuto,patrullas')
 const {bloqueo,cabeAuto,patrullas}=mapa
 enlazarManiobra(cabeAuto,patrullas)
-const {conducir}=cargar(leer('choques'),{cars,traffic,bloqueo,chocaPilar:()=>false},'conducir')
+const {conducir}=cargar(leer('choques'),{cars,traffic,bloqueo,roce:{},posteEn:()=>null,chocaPilar:()=>false},'conducir')
 let cambios=0,liberados=0,compartidos=0,sirenas=0,avatares=0,angulo=0,llegaron=0
 const personas=new Set()
 const panel={classList:{toggle(){}},set hidden(v){cambios++}}
