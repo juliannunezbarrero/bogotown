@@ -9,8 +9,9 @@ import {cierre,esperaPaso} from './calzadaCerrada.js'
 const {abs,atan2,ceil,cos,hypot,max,min,sin,sqrt}=Math
 export const rango=400
 const calzada=.188,espera=12.5,entrada=560,salida=680,crucero=8.6,pasoLimite=8
-// `cada` da un bus por carril cada 280 m; con 1,2 queda en unos 340 m.
-const holgura=1.2
+// `cada` da un bus por carril cada 280 m; con 0,9 queda en unos 250 m y la espera media en el andén baja de 58 a 44 s.
+// Con 0,7 ya se traban los cruces de Polo y el CAN.
+const holgura=.9
 const limitar=(x,a,b)=>min(b,max(a,x))
 const dif=(a,b)=>atan2(sin(a-b),cos(a-b))
 
