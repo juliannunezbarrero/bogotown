@@ -39,6 +39,7 @@ import {vida,muestraPersona,bajarConductor,tocarPeaton,alarmaPeatones} from './v
 import {perros,anticipoPerro} from './perros.js'
 import {deportistas} from './deportistas.js'
 import {desgaste,humoCompartido} from './desgaste.js'
+import {drenarChoques} from './choques.js'
 import {plano94} from './ramales94.js'
 import {mapa} from './mapa.js'
 import {ejesMini,nombresMini} from './cartografia.js'
@@ -510,6 +511,7 @@ let viajando=false
 const tercera=opciones.get('camara')==='3'||opciones.get('camara')!=='1'&&
  (!inicio||zonaInicial||enCasa||paradasUrbanas.some(([clave])=>clave===remota)||paradasNorte.some(([clave])=>clave===remota)||remota==='bonnaventto'||['superficie94','salida94','puente94','panorama','quebrada','virrey','deprimido94','viaducto','pasarela','transmilenio','glorieta','paso94','diagonal92','estacion100'].includes(remota))
 const desgasteAutos=desgaste(T,scene,patrullas)
+const aplicarChoqueAuto=(c,x,z,nx,nz,v)=>desgasteAutos.chocar(c,x,c.obj.position.y+(c.suv?.72:.6),z,nx,nz,v)
 const restos=crearRestos(T,scene,humoCompartido)
 restos.estrenar(true);addEventListener('juego-listo',()=>restos.estrenar(false),{once:true})
 // Mantener un solo blanco por acción, incluidos los jugadores de la sala.
@@ -1289,6 +1291,7 @@ function tick(now){
    }
    if(!quieta&&!zonaExterior(p.x,p.z))moveTraffic(dt/it,p,i===it-1)
   }
+  drenarChoques(aplicarChoqueAuto)
   if(p.impacto>2.3&&now-ultimoChoque>320){
    ultimoChoque=now;ruidos.choque(p.impacto,p.golpeUrbano)
    // Chispas contra un carro, polvo contra un muro: se ve dónde fue.

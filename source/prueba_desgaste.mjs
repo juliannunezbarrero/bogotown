@@ -12,7 +12,7 @@ try {
   await Promise.all([
     ...['three.core.min.js', 'three.module.min.js', 'desgaste.js'].map(nombre => copyFile(new URL(nombre, base), join(tmp, nombre))),
     writeFile(join(tmp, 'package.json'), '{"type":"module"}'),
-    writeFile(join(tmp, 'cars.js'), 'export const cars = [], traffic = []')
+    writeFile(join(tmp, 'cars.js'), 'export const cars = [], traffic = []; export const ubicarAuto = (q, x, z, a) => { q.x = x; q.z = z; q.a = a; q.obj?.position.set(x, q.obj.position.y, z) }')
   ])
   const [T, {cars, traffic}, {desgaste}] = await Promise.all(['three.module.min','cars','desgaste'].map(importar))
   const scene = new T.Scene(), fx = desgaste(T, scene)
@@ -131,7 +131,66 @@ try {
   assert.equal(primer.salud,100)
   assert.equal(scene.getObjectByName('Humo de avería'),undefined)
   assert.equal(primer.m.material,chapa)
-  console.log('Pruebas superadas de contacto, daño local progresivo, humo y reciclaje de autos.')
+
+  // Choques directos con chocar(): umbral, abolladura, enfriamiento, humo y reparación.
+  const chocado = crear(cars, x + 30, z, y)
+  assert.equal(fx.chocar(chocado, chocado.x, y + .6, chocado.z - 2.25, 0, -1, 3.2), 0, 'Un roce lento no daña el carro')
+  assert.equal(chocado.salud, 100)
+  assert.equal(chocado.m.material, chapa)
+
+  const d1 = fx.chocar(chocado, chocado.x, y + .6, chocado.z - 2.25, 0, -1, 12)
+  assert.ok(d1 > 15 && chocado.salud < 85)
+  const sc = shader(chocado.m.material)
+  assert.ok(sc.uniforms.desgastePunto.value[0].z < -2.15, 'La abolladura del choque se pega al frente real')
+  assert.ok(sc.uniforms.desgasteNormal.value[0].w > .04)
+  assert.equal(fx.chocar(chocado, chocado.x, y + .6, chocado.z - 2.25, 0, -1, 15), 0, 'El enfriamiento evita sumar el mismo golpe')
+
+  fx.actualizar(.35, {x: chocado.x, z: chocado.z})
+  const d2 = fx.chocar(chocado, chocado.x, y + .6, chocado.z - 2.25, 0, -1, 25)
+  assert.ok(d2 > 40 && chocado.salud < 46, 'Dos choques fuertes llevan el carro a echar humo')
+  fx.actualizar(.09, {x: chocado.x, z: chocado.z})
+  assert.ok(scene.getObjectByName('Humo de avería').geometry.instanceCount >= 1)
+  fx.reparar(chocado)
+  assert.equal(chocado.salud, 100)
+  assert.equal(chocado.m.material, chapa)
+
+  // Integración con choques.js: choque contra pared y choque carro contra carro.
+  await Promise.all([
+    copyFile(new URL('choques.js', base), join(tmp, 'choques.js')),
+    writeFile(join(tmp, 'espacio.js'), 'export let pared = false; export const fijarPared = v => { pared = v }; export const bloqueo = () => pared ? 1 : 0'),
+    writeFile(join(tmp, 'calzadaCerrada.js'), 'export const cierre = {}; export const chocaCuerpo = () => false'),
+    writeFile(join(tmp, 'apoyos.js'), 'export const chocaPilar = () => false')
+  ])
+  const [{conducir, drenarChoques}, espacio] = await Promise.all([
+    import(pathToFileURL(join(tmp, 'choques.js'))),
+    import(pathToFileURL(join(tmp, 'espacio.js')))
+  ])
+  const propio = crear(cars, x + 50, z, y)
+  propio.a = 0
+  const afectado = crear(traffic, x + 50, z - 4.4, y)
+  afectado.a = 0
+  const jugador = {seat: propio, v: 14, x: propio.x, z: propio.z, a: 0, impacto: 0}
+  assert.equal(conducir(jugador, propio.x, propio.z - .3, 0, null, .016), 0)
+  const eventos = []
+  drenarChoques((c, gx, gz, nx, nz, v) => {
+    eventos.push({c, gx, gz, nx, nz, v})
+    fx.chocar(c, gx, c.obj.position.y + .6, gz, nx, nz, v)
+  })
+  assert.equal(eventos.length, 2, 'Un choque carro contra carro registra daño para ambos vehículos')
+  assert.ok(propio.salud < 100 && afectado.salud < 100, 'Tanto el carro propio como el chocado pierden salud')
+  assert.notEqual(propio.m.material, chapa)
+  assert.notEqual(afectado.m.material, chapa)
+
+  // Choque contra pared: daña el carro propio.
+  fx.actualizar(.4, {x: propio.x, z: propio.z})
+  const saludAntes = propio.salud
+  espacio.fijarPared(true)
+  jugador.v = 12
+  assert.equal(conducir(jugador, propio.x, propio.z - .2, 0, null, .016), 1)
+  drenarChoques((c, gx, gz, nx, nz, v) => fx.chocar(c, gx, c.obj.position.y + .6, gz, nx, nz, v))
+  assert.ok(propio.salud < saludAntes, 'Chocar contra un muro reduce la salud del carro propio')
+
+  console.log('Pruebas superadas de contacto, daño local progresivo, choques, humo y reciclaje de autos.')
 } finally {
   await rm(tmp, {recursive:true,force:true})
 }
