@@ -24,16 +24,19 @@ for(let i=0;i<EMISORAS.length;i++){
  assert.ok(!e.logo.includes('http'),`El logo de ${e.nombre} no debe depender de recursos externos`)
 }
 
-// 2. Vehículos compatibles con radio.
+// 2. Vehículos compatibles con radio (sin TransMilenio ni SITP).
 assert.equal(tieneRadio(null),false)
 assert.equal(tieneRadio({ride:true,tipo:'bike'}),false)
 assert.equal(tieneRadio({ride:true,tipo:'moto'}),false)
 assert.equal(tieneRadio({avion:true}),false)
+assert.equal(tieneRadio({tm:true}),false)
+assert.equal(tieneRadio({bus:{servicio:'zonal'}}),false)
+assert.equal(tieneRadio({bus:{servicio:'dual'}}),false)
+assert.equal(tieneRadio({bus:{}}),false)
 assert.equal(tieneRadio({taxi:true}),true)
 assert.equal(tieneRadio({suv:true}),true)
 assert.equal(tieneRadio({sport:true}),true)
-assert.equal(tieneRadio({bus:{}}),true)
-assert.equal(tieneRadio({tm:true}),true)
+assert.equal(tieneRadio({bus:{servicio:'intermunicipal'}}),true)
 
 // 3. Selección contextual por vehículo y hora del día.
 const vistasMañana=new Set()

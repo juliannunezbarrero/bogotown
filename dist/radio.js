@@ -2,7 +2,8 @@
 // Usa señales HTTPS públicas en vivo bajo demanda (sin descargar nada al inicio).
 import {tr} from './idioma.js'
 
-export const tieneRadio=c=>!!c&&!c.ride&&!c.avion
+// TransMilenio y SITP (zonal/dual) son vehículos del distrito y no llevan radio; los intermunicipales sí.
+export const tieneRadio=c=>!!c&&!c.ride&&!c.avion&&!c.tm&&!(c.bus&&c.bus.servicio!=='intermunicipal')
 
 // Quita la cabecera ID3v2 de los segmentos AAC de Radiónica para decodificarlos con Web Audio.
 export function quitarId3(buf){
@@ -155,7 +156,7 @@ export function emisoraParaVehiculo(c,hora=12){
   else lista=[1,2,4]
  }else if(c?.sport){
   lista=[3,5]
- }else if(c?.bus||c?.tm){
+ }else if(c?.bus){
   lista=h>=5&&h<10?[6,7,1]:[0,2,4]
  }else if(c?.suv||c?.especial){
   lista=h>=5&&h<9.5?[6,7,4]:[4,0,2,1]
