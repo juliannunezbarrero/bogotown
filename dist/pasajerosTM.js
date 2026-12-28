@@ -21,7 +21,7 @@ import {PISO_BUS,conductorBus,puestosBus} from './interiorArticulado.js'
 const {abs,atan2,cos,exp,floor,hypot,max,min,sin,sqrt,PI}=Math
 const giro=a=>atan2(sin(a),cos(a))
 export const SEPARA=.40
-const ESPERA=1,CAMINA=2,SUBE=3,BORDO=4,OCUPA=5,BAJA=6,SALE=7,SEVA=8,ALISTA=9
+const ESPERA=1,CAMINA=2,SUBE=3,BORDO=4,OCUPA=5,BAJA=6,SALE=7,SEVA=8,ALISTA=9,ARTISTA=11
 const RADIO=130,CUPO=58,CUPO_FUERA=54,CUPO_BUS=80,PASILLO=-.3
 const lineal=h=>[h>>16,h>>8&255,h&255].map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4})
 const tela=(l,k=1)=>l.map(h=>[...lineal(h).map(v=>v*k),1])
@@ -72,7 +72,7 @@ export function pasajerosTM(T,scene,altura,opciones={}){
    sup:r()<.16?PROPIO:ARRIBA[floor(r()*ARRIBA.length)],inf:r()<.2?PROPIO:ABAJO[floor(r()*ABAJO.length)],
    morral:r()<.36,bolso:BOLSOS[floor(r()*BOLSOS.length)],celular:r()<.42,curioso:r()<.55,ritmo:.85+.3*r(),
    estado:0,st:null,lugar:null,ruta:null,i:0,fin:0,v:0,vel:(1.12+.3*r())*(mayor?.86:1),t:0,traba:0,meta:null,pieza:null,dx:0,dz:0,
-   bus:null,puesto:null,puerta:null,paso:0,tramo:null,marco:null,lx:0,ly:0,lz:0,enLista:q.enLista||false,d2:0,
+   bus:null,puesto:null,puerta:null,robado:false,seBaja:false,paso:0,tramo:null,marco:null,lx:0,ly:0,lz:0,enLista:q.enLista||false,d2:0,
    revisa:0,afuera:false,activo:false,R:null,s:0,l:0,g:1,seg:0,par:null,boca:-1})
   return q
  }
@@ -426,7 +426,12 @@ export function pasajerosTM(T,scene,altura,opciones={}){
  function embarcar(q,b,p){q.bus=b;q.puesto=p;p.quien=q;b.gente.push(q)}
  function acomodar(q){
   const p=q.puesto;q.lx=p.x;q.ly=p.y;q.lz=p.z;q.a=PI-p.a;q.estado=OCUPA;q.v=0;q.tramo=null;q.marco=q.bus.marcos[p.cuerpo];q.cuerpo=p.cuerpo
-  posar(q,p.sentado?(q.celular?POSE.sentadoCelular:POSE.sentado):(q.id&1?POSE.baranda:POSE.barandaZurda))
+  posar(q,poseBus(q))
+ }
+ // Sentado o agarrado de la baranda; con las manos arriba mientras dura un atraco.
+ function poseBus(q){
+  if(q.bus.susto)return q.puesto.sentado?POSE.sentadoManos:POSE.manosArriba
+  return q.puesto.sentado?(q.celular?POSE.sentadoCelular:POSE.sentado):q.id&1?POSE.baranda:POSE.barandaZurda
  }
  const aLocal=(E,x,z)=>{const u=x-E[12],v=z-E[14],l=E[0]*E[0]+E[2]*E[2],k=E[8]*E[8]+E[10]*E[10];return [(u*E[0]+v*E[2])/l,(u*E[8]+v*E[10])/k]}
  // Bajan entre 2 y 6, menos si la estación o la salida ya están más llenas que de costumbre.
@@ -563,6 +568,15 @@ export function pasajerosTM(T,scene,altura,opciones={}){
    if(q.estado===BORDO){
     if(q.pose<ANDA)posar(q,POSE.marcha)
     if(recorrer(q,dt))acomodar(q)
+   }else if(q.estado===ARTISTA){
+    if(q.tramo){
+     if(q.pose<ANDA)posar(q,POSE.marcha)
+     if(recorrer(q,dt)){
+      q.tramo=null;q.v=0
+      if(q.seBaja){morir(q);continue}
+      q.a=q.rumbo;posar(q,q.gesto)
+     }
+    }
    }else if(q.estado===ALISTA){
     if((q.t-=dt)<0&&q.tramo){if(q.pose<ANDA)posar(q,POSE.marcha);if(recorrer(q,dt)){q.tramo=null;q.v=0;posar(q,q.id&1?POSE.baranda:POSE.parado)}}
    }else if(q.estado===BAJA){
@@ -649,13 +663,13 @@ export function pasajerosTM(T,scene,altura,opciones={}){
  function elegir(p){
   // Todas las visibles, de cerca a lejos; el orden casi no cambia entre cuadros.
   let n=0
-  for(let i=0;i<cand.length;i++){const q=cand[i];if(q.calle?figuras.calle.includes(q):q.vivo&&(q.st||q.bus?.dibuja))cand[n++]=q;else{q.enLista=false;if(!q.vivo&&!q.calle&&q.estado!==CONDUCE)libres.push(q)}}
+  for(let i=0;i<cand.length;i++){const q=cand[i];if(q.calle?figuras.calle.includes(q):q.vivo&&(q.st||q.bus?.dibuja&&!q.bus.oculto))cand[n++]=q;else{q.enLista=false;if(!q.vivo&&!q.calle&&q.estado!==CONDUCE)libres.push(q)}}
   cand.length=n
   for(const st of activas)for(const l of [st.gente,st.fuera])for(const q of l)if(!q.enLista){q.enLista=true;cand.push(q)}
   // Gente de la calle que trae otro módulo (chapineroVida.js): la misma lista y el mismo dibujo, con su propio cupo.
   const calle=figuras.calle??[]
   for(const q of calle)if(!q.enLista){q.enLista=true;cand.push(q)}
-  for(const b of buses.values())if(b.dibuja)for(const q of b.conductor?[...b.gente,b.conductor]:b.gente){
+  for(const b of buses.values())if(b.dibuja&&!b.oculto)for(const q of b.conductor?[...b.gente,b.conductor]:b.gente){
    const E=q.marco=b.marcos[q.cuerpo??0]
    q.x=E[12]+E[0]*q.lx+E[4]*q.ly+E[8]*q.lz;q.y=E[13]+E[1]*q.lx+E[5]*q.ly+E[9]*q.lz;q.z=E[14]+E[2]*q.lx+E[6]*q.ly+E[10]*q.lz
    if(!q.enLista){q.enLista=true;cand.push(q)}
@@ -734,6 +748,65 @@ export function pasajerosTM(T,scene,altura,opciones={}){
   }
   return false
  }
+ // ---- Turno del jugador (conductorTM.js) ----------------------------------------
+ // Cuántos faltan por bajar y por subir en la detención de ese bus; null mientras no casan las puertas.
+ const paso={bajan:0,suben:0,vacio:false}
+ function embarque(bus){
+  const b=buses.get(bus);if(!b)return null
+  for(const st of activas){
+   const par=st.pares.get(bus.turno);if(!par)continue
+   paso.bajan=paso.suben=0;paso.vacio=!!par.vacio
+   for(const q of b.gente)if(q.estado===BAJA)paso.bajan++
+   for(const q of st.gente)if(q.estado===SUBE&&q.par===par)paso.suben++
+   return paso
+  }
+  return null
+ }
+ // Deja libre un puesto: su dueño camina a otro.
+ function correr(b,p){
+  const q=p.quien;if(!q)return
+  if(q.estado!==OCUPA){p.quien=null;return}
+  const n=libreCerca(b,{zl:p.z,cuerpo:p.cuerpo})
+  if(!n){morir(q);return}
+  p.quien=null;q.puesto=n;n.quien=q;q.estado=BORDO;q.paso=0;q.v=0
+  q.tramo=[[PASILLO,q.lz]]
+  if(n.cuerpo!==p.cuerpo)q.tramo.push([0,p.cuerpo?.2:-.2,n.cuerpo])
+  q.tramo.push([PASILLO,n.z],[n.x,n.z])
+ }
+ // Quien canta o vende: entra por la puerta de al lado, se planta en el pasillo y no cuenta como pasajero.
+ function artista(bus,{m=0,z=-3.05,gesto=POSE.guitarra,ritmo=1,puerta=-1.76}={}){
+  const b=buses.get(bus);if(!b)return null
+  const cuerpo=z>0?1:0,p=b.puestos.reduce((a,o)=>o.cuerpo===cuerpo&&!o.sentado&&abs(o.x)<.2&&(!a||abs(o.z-z)<abs(a.z-z))?o:a,null)
+  if(p)correr(b,p)
+  const q=nacer(),x=p?.x??.1
+  Object.assign(q,{m:m%K,bus:b,puesto:p,cuerpo,marco:b.marcos[cuerpo],lx:-.75,ly:PISO_BUS,lz:puerta,estado:ARTISTA,gesto,ritmo,morral:false,celular:false,seBaja:false,
+   rumbo:2.55,tramo:[[PASILLO,puerta],[PASILLO,p?.z??z],[x,p?.z??z]],paso:0,pose:POSE.marcha})
+  if(p)p.quien=q
+  b.gente.push(q);return q
+ }
+ function despedir(q,puerta=-1.76){
+  if(!q?.vivo||q.seBaja)return
+  q.seBaja=true;q.v=0;q.paso=0;q.tramo=[[PASILLO,q.lz],[PASILLO,puerta],[-.95,puerta]]
+ }
+ function asustar(bus,si){
+  const b=buses.get(bus);if(!b||!!b.susto===si)return
+  b.susto=si
+  for(const q of b.gente)if(q.estado===OCUPA)posar(q,poseBus(q))
+ }
+ // Un pasajero de pie deja de serlo: en su lugar aparece quien atraca (enemigos.js). Devuelve dónde estaba.
+ function relevo(bus,z=-3){
+  const b=buses.get(bus);let q=null
+  if(b)for(const o of b.gente)if(o.estado===OCUPA&&!o.puesto.sentado&&(!q||abs(o.lz-z)<abs(q.lz-z)))q=o
+  const lugar={cuerpo:q?.cuerpo??(z>0?1:0),x:q?.lx??.1,z:q?.lz??z}
+  if(q)morir(q)
+  return lugar
+ }
+ // El pasajero más cercano a z que todavía no han robado.
+ function victima(bus,z){
+  const b=buses.get(bus);let q=null
+  if(b)for(const o of b.gente)if(o.estado===OCUPA&&!o.robado&&(!q||abs(o.lz-z)<abs(q.lz-z)))q=o
+  return q
+ }
  const estado=()=>{
   const n={estaciones:activas.length,personas:0,esperan:0,caminan:0,llegan:0,seVan:0,suben:0,bajan:0,buses:buses.size,ocupantes:0}
   for(const s of activas)for(const q of s.gente){n.personas++;if(q.estado===ESPERA)n.esperan++;else if(q.estado===CAMINA)n.caminan++;else if(q.estado===SUBE)n.suben++;else if(q.estado===SALE)n.bajan++}
@@ -741,7 +814,7 @@ export function pasajerosTM(T,scene,altura,opciones={}){
   for(const b of buses.values())for(const q of b.gente){n.ocupantes++;if(q.estado===BAJA)n.bajan++;else if(q.estado===BORDO)n.suben++}
   return {...n,ms:+ms.toFixed(3),peorMs:+peorMs.toFixed(3),...figuras.estado?.()}
  }
- return {actualizar,bloqueo,estado,figuras,get ocioso(){return !activas.length&&!buses.size},activas,tarjetas,buses,cruzando:afuera.cruzando,cuenta,registrar,marcos,mallas:figuras.mallas,
+ return {actualizar,bloqueo,estado,figuras,get ocioso(){return !activas.length&&!buses.size},activas,tarjetas,buses,cruzando:afuera.cruzando,cuenta,registrar,marcos,mallas:figuras.mallas,embarque,artista,despedir,asustar,relevo,victima,
   usarPuestos(l){lugaresBus=l},invitar(l){invitados=l}}
 }
 
@@ -753,13 +826,15 @@ export function ocupantesBus(gente,{puestos,alcance=60,maximo=4}={}){
  function actualizar(p,dt,vehiculos=[],hora=.5){
   cerca.length=0
   for(const v of vehiculos){
-   if(v.disponible===false||'modelo' in v&&!v.modelo?.grupo.visible)continue
+   if(v.disponible===false||'modelo' in v&&!v.modelo?.grupo.visible&&!v.servicio)continue
    const d=hypot(v.x-p.x,v.z-p.z)-(gente.buses.get(v)?.dibuja?6:0)
    if(d<alcance+14){v.dTM=d;cerca.push(v)}
   }
   cerca.sort((a,b)=>a.dTM-b.dTM)
   for(const b of gente.buses.values())b.dibuja=false
-  for(let i=0;i<cerca.length&&i<maximo+1;i++){const b=gente.registrar(cerca[i],hora);b.dibuja=i<maximo&&cerca[i].dTM<alcance}
+  for(let i=0;i<cerca.length&&i<maximo+1;i++){const b=gente.registrar(cerca[i],hora);b.dibuja=i<maximo&&cerca[i].dTM<alcance
+   // Desde el parabrisas el bus propio no se dibuja: su gente sigue viajando, sin verse.
+   b.oculto=!!cerca[i].servicio&&!cerca[i].modelo?.grupo.visible}
  }
  return {actualizar,cuantos:v=>gente.buses.get(v)?.gente.length??0}
 }

@@ -267,8 +267,9 @@ function buscarCalle(x,z,auto,nivel=0){
 const vecinos=[[0,0],[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]
 let paredes=0
 // 0 libre, 1 obstáculo, 2 borde de la ciudad o sector todavía sin cargar.
-let colisionBus
-export function operadorBus(fn){colisionBus=fn}
+let colisionBus,soloBuses
+// `buses` mira los articulados sin los muros de las estaciones (ocupaTroncal).
+export function operadorBus(fn,buses=fn){colisionBus=fn;soloBuses=buses}
 function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
  // El contorno sigue la unión de sectores cargados, incluidas las prolongaciones.
  const k=tile(x-r,z-r)
@@ -394,6 +395,11 @@ export function tocaVehiculo(x,z,r,except=null,nivel=0){
  if(patrullas.length&&tocaPatrulla(x,z,r,nivel,except)||ajenos.length&&tocaAjeno(x,z,r,nivel)||enSala.length&&tocaSala(x,z,r,nivel))return true
  for(const list of candidatos(null,x,z,r))for(const q of list)if(q!==except&&abs((q.nivel||0)-nivel)<=2.4&&tocaAuto(q,x,z,r))return true
  return false
+}
+// Carril de TransMilenio en un turno (conductorTM.js): la flota pasa por ahí, así que solo estorban los demás vehículos.
+export function ocupaTroncal(x,z,r,except,nivel=0){
+ if(!celdas.has(tile(x,z)))return 2
+ return soloBuses?.(x,z,r,nivel,except)||tocaVehiculo(x,z,r,except,nivel)?1:0
 }
 export function cabeAuto(x,z,a,c,nivel=c?.nivel||0,listas=vehiculos,cerca=null){
  const u=sin(a),v=cos(a)

@@ -73,6 +73,7 @@ import {multijugador} from './multijugador.js'
 import {enemigos} from './enemigos.js'
 import {sonidos} from './sonidos.js'
 import {tableroTM} from './tableroBus.js'
+import {PISO_BUS} from './interiorArticulado.js'
 import {policia} from './policia.js'
 import {precargaGeometria} from './precargaGeometria.js'
 import {plan} from './planificador.js'
@@ -584,7 +585,8 @@ function disparoJugador(x,y,z,tx,ty,tz,delito){
  red.tiro(x,y,z,tx,ty,tz)
  let oido=alarma(p.x,p.z)
  if(hypot(tx-p.x,tz-p.z)>28&&alarmaPeatones(tx,tz,10))oido=true
- if(!delito&&!red.activo&&(oido||ley.estrellas))ley.crimen('disparo')
+ // Defender a los pasajeros de un atraco no es delito.
+ if(!delito&&!red.activo&&!camello.troncal?.defendiendo&&(oido||ley.estrellas))ley.crimen('disparo')
  if(!ley.estrellas)return
  const centro=scene.userData.oficiosCentro
  if(centro)for(const q of centro){
@@ -620,7 +622,8 @@ p.movilidad.armados=malos.lista
 const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigos:malos,ruidos,
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
 const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
-const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
+const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas,
+ traerTroncal:soloVista?null:()=>import('./conductorTM.js').then(m=>m.conductorTM({T,scene,p,hud:$('#hud'),say,piso,altura,malos,ley,salud:jugadorSalud,ruidos,Batch,ocupado:()=>mision.activa,hora:()=>horaLocal<0?12:horaLocal,alCambiar:()=>updateUI()}))})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
 const mecanica=taller({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),auto:()=>ultimoAuto,reparar:c=>desgasteAutos.reparar(c),ley,alPagar:()=>ruidos.compra()})
@@ -927,16 +930,20 @@ function use(){
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
  if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
  const robo=ocupado(cerca)
- soltarVista();const anterior=p.seat,msg=enter(piso,bajarConductor)
+ soltarVista();const anterior=p.seat,capo=hood,msg=enter(piso,bajarConductor)
  if(msg){say(tr(msg));return}
  ruidos.puerta(anterior||p.seat,!anterior)
  if(robo)ley.crimen('robo')
  if(anterior){
-  piso.bajar(anterior)
+  // En un turno de TransMilenio se para del puesto y sigue en el bus.
+  if(anterior.servicio){piso.levantar(anterior);capoTurno=capo}
+  else piso.bajar(anterior)
   if(!anterior.avion&&!anterior.ride&&!anterior.tm&&!anterior.bus){ultimoAuto=anterior;hogar.estacionar(anterior)}
  }
  jugador.reiniciar();suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()
+ if(capoTurno&&p.seat?.servicio){capoTurno=false;switchCam()}
 }
+let capoTurno=false
 // Interior del bus que se maneja: se descarga la primera vez que se mira desde el puesto (cabinaBus.js).
 let cabina=null,pidiendoCabina=false
 function cabinaPropia(dt){
@@ -948,6 +955,21 @@ function cabinaPropia(dt){
  // Los ojos van fijos al bus, que se apoya más alto que el terreno y cabecea; si no, la cámara queda en el pecho.
  if(q&&hood)camera.position.set(...q.bus.ojo).applyQuaternion(q.obj.quaternion).add(q.obj.position)
  cabina?.actualizar(q&&hood?q:null,p,dt,!!q)
+}
+// Espejo del conductor: en un turno, mientras se mantiene Q se ve el salón desde la cabina.
+let espejo=false
+function mirarEspejo(){
+ const q=p.seat?.servicio?p.seat:null,si=!!q&&!!q.modelo&&!!(keys.KeyQ||joy.espejo)
+ if(q)q.ocultaCapo=hood&&!si
+ if(si===espejo)return
+ espejo=si;suavizado.invalidar()
+ const bus=camello.troncal?.bus
+ if(bus)bus.mira=si
+}
+function camaraEspejo(){
+ const g=p.seat.modelo.grupo
+ camera.position.set(-.1,PISO_BUS+1.72,-8.75).applyQuaternion(g.quaternion).add(g.position)
+ camera.rotation.set(-.13-g.rotation.x,-p.a+PI,0,'YXZ')
 }
 function switchCam(){if(p.seat?.avion){p.seat.cambiarVista();return}if(!p.seat){jugador.alternar();return}if(p.seat){suavizado.invalidar();hood=!hood;p.aim=p.pitch=0;if(p.seat.ride||p.seat.tm)p.seat.ocultaCapo=hood;p.seat.obj.visible=!hood}}
 $('#speed').style.pointerEvents='auto';$('#speed').onclick=switchCam;$('#action').onclick=use
@@ -992,15 +1014,15 @@ function updateUI(){
  botonPito.hidden=!on||!!p.seat.avion
  botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
- const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
+ const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span>${p.seat.servicio?`<kbd>Q</kbd><span>${tr('Ver el salón')}</span>`:''}<kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
  // Cada glifo viaja con su texto; «menos» es lo que se quita primero si no cabe.
  const punta=(boton,texto,menos)=>'<span class="par'+(menos?' menos':'')+'">'+boton.split(' ').map(glifo).join('')+texto+'</span>'
  const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
  const botones=p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+punta('Y',tr('Bajar'))
-  :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+punta('Y',tr('Bajar'))
+  :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+(p.seat.servicio?punta('LB',tr('Ver el salón')):'')+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+punta('Y',tr('Bajar'))
   :punta('L',tr('Mover'))+punta('A',tr('Correr'))+punta('X',tr('Saltar'))+punta('RT',tr('Atacar'))+punta('LB',tr('Arma'),true)
  $('#hint').innerHTML=doble(teclas,botones)
- $('#action span').textContent=tr(on?'Bajar':'Subir al carro')
+ $('#action span').textContent=p.seat?.servicio?tr('Levantarse'):tr(on?'Bajar':'Subir al carro')
  document.body.classList.toggle('driving',on);$('#speed').hidden=$('#pedals').hidden=!on
 }
 updateUI()
@@ -1022,6 +1044,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
  if(e.code==='KeyK')camello.alternar()
+ if(p.seat&&(e.code==='Digit1'||e.code==='Digit2'))camello.troncal?.opcion(+e.code.at(-1))
  if(!pruebas)return
  if(e.code==='KeyI')rendimiento()
  if(e.code==='KeyT')alternarFiltro()
@@ -1045,7 +1068,7 @@ mandoListo.then(m=>{joy=m.mando(document,{p,
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
  mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
- usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})}).catch(e=>console.warn('Mando',e))
+ usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar,opcion:n=>camello.troncal?.opcion(n)})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
 function stickMove(e){
@@ -1170,7 +1193,7 @@ function mini(){
 // un cambio de superficie (andén, pasarela, losa) no suba la vista de golpe.
 let ojoNivel=null
 function cam(dt){
- enfocar(acercarLente(lenteActual(),lentePara({sentado:!!p.seat,cabina:hood,vuela:!!p.seat?.avion,tercera:jugador.cam3,interior:(piso.techoCamara??Infinity)<6,holgura:jugador.holgura,velocidad:p.v}),dt))
+ enfocar(acercarLente(lenteActual(),lentePara({sentado:!!p.seat,cabina:hood||espejo,vuela:!!p.seat?.avion,tercera:jugador.cam3,interior:(piso.techoCamara??Infinity)<6,holgura:jugador.holgura,velocidad:p.v}),dt))
  // Ver desde 8 cm deja 25 cm de precisión a 600 m: desde el aire el pasto y las fachadas se pelean con
  // lo que tienen detrás y titilan. Lejos del suelo sólo está cerca el propio avión. Cada cambio borra el
  // historial del suavizado (temporal.js): entre 16 y 22 m se queda como estaba.
@@ -1221,8 +1244,11 @@ function cam(dt){
    const entera=d
    d=detras.medir(d,(r,g)=>piso.bloqueaCamara(p.x-r*sin(a+g),p.z+r*cos(a+g),.12),dt)
    let y=clamp((plano?plano.y:bus?6.4:furgon?5.4:p.seat.ride?2.63:3.12)-p.pitch*(plano?8:6.1)-(p.empuje||0)*.011,plano?.8:1.15,bus?9:furgon?8:5.82)+(1-d/entera)*1.1+(bus||furgon?0:1.35*detras.alzar(r=>tocaVehiculo(p.x-r*sin(a),p.z+r*cos(a),.3,p.seat,p.seat.nivel||0),entera,dt))
+   // En los túneles y deprimidos de la troncal la cámara baja y mira más lejos: arriba está la losa.
+   const hondo=p.seat.tm?clamp((-1.5-piso.offset)/2.5,0,1):0
+   y+=hondo*(min(y,4.05)-y)
    camera.position.set(p.x-d*sin(a),y+piso.offset+piso.apoyoAuto,p.z+d*cos(a))
-   const frente=plano?4:furgon?5.5:2.5,ax=p.x+sin(a)*frente,az=p.z-cos(a)*frente
+   const frente=(plano?4:furgon?5.5:2.5)+hondo*22,ax=p.x+sin(a)*frente,az=p.z-cos(a)*frente
    const base=altura(camera.position.x,camera.position.z)
    const ajuste=peso?peso*(altura(p.x,p.z)-base):0
    camera.position.y+=ajuste
@@ -1305,6 +1331,7 @@ function tick(now){
   p.nivel=piso.offset
   // Si ya se construyeron puentes o estaciones en este cuadro, ceder
   // parte del tiempo de la cuadra. Mantener un mínimo para que avance.
+  mirarEspejo()
   const inicioPiso=performance.now()
   piso.actualizar(dt,horaLocal<0?.5:horaLocal/24)
   const excesoPiso=Math.max(0,performance.now()-inicioPiso-.5)
@@ -1324,6 +1351,7 @@ function tick(now){
   jugador.animar(dt)
   if(p.seat&&hood)camera.rotation.x+=p.seat.obj.rotation.x
   cabinaPropia(dt)
+  if(espejo)camaraEspejo()
   const prioritaria=actualizarNucleo(p.x,p.z)
   horizonte(hour,dt)
   const entorno=ciudad.vecinas(p.x,p.z)
@@ -1381,7 +1409,7 @@ function tick(now){
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
    else if(cerca){
     const quitar=!cerca.ride?'Quitar carro':cerca.tipo==='bike'?'Quitar bicicleta':'Quitar moto'
-    informar('#action span',cerca.avion?tr('Subir a la avioneta'):cerca.tm?tr('Manejar TransMilenio'):cerca.bus?tr(cerca.bus.servicio==='intermunicipal'?'Manejar bus intermunicipal':'Manejar SITP'):ocupado(cerca)?tr(quitar):cerca.ride?tr('Subir a {modelo}',{modelo:tr(cerca.modelo)}):tr('Subir al carro'))
+    informar('#action span',cerca.avion?tr('Subir a la avioneta'):cerca.tm?tr(cerca.servicio?'Volver al volante':'Manejar TransMilenio'):cerca.bus?tr(cerca.bus.servicio==='intermunicipal'?'Manejar bus intermunicipal':'Manejar SITP'):ocupado(cerca)?tr(quitar):cerca.ride?tr('Subir a {modelo}',{modelo:tr(cerca.modelo)}):tr('Subir al carro'))
    }
    if(p.seat){
     const estado=p.seat.salud??100
@@ -1405,7 +1433,7 @@ function tick(now){
   precarga?.avanzar(prioritaria,anticipando)
   // El suavizado y la oclusión siguen a lo que avanza con la cámara.
   // En la cámara de capó no se ve: buscarlo costaba en toda la pantalla.
-  const carroPropio=hood?null:p.seat?.obj
+  const carroPropio=hood||espejo?null:p.seat?.obj
   if(carroPropio&&p.seat.avion)suavizado.propio(p.seat.vista?null:carroPropio,5.7,1.5,4.1,1.45,1)
   else if(carroPropio){const q=p.seat,moto=q.tipo==='bike'||q.tipo==='moto';suavizado.propio(carroPropio,moto?.55:q.semiancho||1.05,moto?.9:.77,q.semilargo||(moto?1.25:2.45),moto?.91:.74,q.centroZ||0)}
   else suavizado.propio(jugador.estado.visible?jugador.figura:null,.62,.9,.62,1,0,true)

@@ -49,7 +49,7 @@ export function mando(doc,a){
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
  let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
- const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
+ const s={f:0,side:0,correr:false,freno:false,espejo:false,vuelo,leer,soltar}
  const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
  mapa.escribir=campo=>teclado.abrir(campo)
  ventana.addEventListener('gamepadconnected',()=>{hay=true})
@@ -101,7 +101,7 @@ export function mando(doc,a){
 
  function quieto(){
   s.f=s.side=vuelo.gas=vuelo.timon=vuelo.cabeceo=vuelo.alabeo=0
-  s.correr=s.freno=vuelo.freno=false
+  s.correr=s.freno=s.espejo=vuelo.freno=false
   a.atacar(false,false)
  }
  // Lo que siga hundido no vuelve a actuar hasta soltarlo.
@@ -189,6 +189,8 @@ export function mando(doc,a){
   s.side=avion?0:izq.x
   s.correr=!carro&&!!hundido(A)
   s.freno=carro&&!avion&&!!hundido(RB)
+  // Turno de TransMilenio: LB mira el salón por el espejo y X y B responden a lo que pasa a bordo.
+  s.espejo=carro&&!avion&&!!hundido(LB)
   // Palanca hacia atrás sube la nariz, como la flecha abajo.
   vuelo.gas=avion?rt-lt:0
   vuelo.cabeceo=avion?izq.y:0
@@ -203,7 +205,11 @@ export function mando(doc,a){
   if(nuevo[R3])a.panorama()
   if(nuevo[ABAJO])a.camello()
   if(nuevo[IZQ])a.interfaz()
-  if(carro){if(nuevo[L3]&&!avion)a.pito()}
+  if(carro){
+   if(nuevo[L3]&&!avion)a.pito()
+   if(nuevo[X])a.opcion?.(1)
+   if(nuevo[B])a.opcion?.(2)
+  }
   else{
    if(nuevo[X])a.saltar()
    if(nuevo[LB])a.arma()

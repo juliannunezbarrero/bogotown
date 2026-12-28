@@ -27,14 +27,14 @@ export function esperaPaso(x,z,u,v,largo,todos=false){
  return d
 }
 // El jugador, a pie o en bicicleta, no atraviesa conos ni gente. Sólo frena a quien se acerca: nadie queda atrapado
-// si alguien le llega por detrás. (px,pz) es de dónde viene.
-export function chocaCuerpo(x,z,r,px,pz){
- if(cierre.conos)for(const c of cierre.conos){
+// si alguien le llega por detrás. (px,pz) es de dónde viene. Con `nivel` se mira solo a la gente que va a esa altura.
+export function chocaCuerpo(x,z,r,px,pz,nivel=null){
+ if(cierre.conos&&nivel===null)for(const c of cierre.conos){
   const dx=x-c.x,dz=z-c.z
   if(dx*dx+dz*dz<(r+.17)**2&&dx*dx+dz*dz<(px-c.x)**2+(pz-c.z)**2)return true
  }
  if(cierre.gente)for(const q of cierre.gente){
-  if(!q.vivo)continue
+  if(!q.vivo||nivel!==null&&Math.abs((q.desnivel||0)-nivel)>2)continue
   const dx=x-q.x,dz=z-q.z
   if(dx*dx+dz*dz>4)continue
   // Una bicicleta es larga: se mide hasta la línea entre las dos ruedas.

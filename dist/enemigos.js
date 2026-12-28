@@ -206,6 +206,12 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   if(!si){e.av.actualizar(0,{visible:false});e.tag.visible=false}
  }
  const vivo=e=>e.activo&&e.vida>0
+ // Con los puños se pega de cerca y a mitad del gesto, si el jugador no alcanzó a quitarse.
+ function pegar(e,d){
+  if(e.pega||e.ataque<.39)return
+  e.pega=true
+  if(d<1.7&&!p.seat&&!salud.muerto)salud.dañar(e.fuerza??9,tr('Te golpeó {nombre}',{nombre:e.nombre}))
+ }
 
  // Contacto con el carro del jugador (choques.js). Un roce lento lo aparta;
  // desde 3 m/s cae, y sólo un golpe fuerte lo deja fuera de combate.
@@ -313,7 +319,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    if(e.tumbo.alzar>0)Object.assign(e.tumbo,{quieto:false,t:.25,w:.55,choques:0})
    e.caida=.001;e.tumbo.alzar=0;e.alMorir?.(e)
   }
-  else if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,libreParaCaer,semilla(e.nombre+e.x));e.alMorir?.(e)}
+  else if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,e.abordo?.libre??libreParaCaer,semilla(e.nombre+e.x));e.alMorir?.(e)}
   if(e.policia)return 'delito'
  }
 
@@ -436,7 +442,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
  // y el tiro vuelve a comprobar la cobertura en el cuadro exacto.
  let cursor=0
  function observar(e){
-  e.ve=despejado(e)
+  e.ve=e.abordo?e.abordo.ve(e):despejado(e)
   if(e.ve){e.rastroX=p.x;e.rastroZ=p.z}
   e.revisar=.22
  }
@@ -451,8 +457,11 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   for(const e of lista){
    if(!e.activo)continue
    // Piso del andén o de la calzada, como el jugador; al subir el bordillo, suave.
-   const pisoAhora=piso(e.x,e.z)
-   e.suelo=e.suelo==null||Math.abs(pisoAhora-e.suelo)>1?pisoAhora:e.suelo+(pisoAhora-e.suelo)*(1-Math.exp(-dt*14))
+   // A bordo de un articulado (conductorTM.js) el piso, los pasos y la vista los pone el bus.
+   const bordo=e.abordo,pisoEn=bordo?.piso??piso
+   bordo?.llevar(e)
+   const pisoAhora=pisoEn(e.x,e.z)
+   e.suelo=bordo||e.suelo==null||Math.abs(pisoAhora-e.suelo)>1?pisoAhora:e.suelo+(pisoAhora-e.suelo)*(1-Math.exp(-dt*14))
    const suelo=e.suelo
    if(e.empuje)empujar(e,dt)
    else if(!e.tumbo)sacarDelCarro(e)
@@ -471,11 +480,13 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
     e.revisar-=dt;e.herido=max(0,e.herido-dt)
     if(d>=(e.policia?75:ALCANCE))e.ve=false
     const rx=e.ve?dx:e.rastroX-e.x,rz=e.ve?dz:e.rastroZ-e.z
-    perseguir(e,dt,Math.hypot(rx,rz)||1e-3,rx,rz)
-    orientar(e,dt,atan2(rx,-rz))
+    if(bordo)bordo.mover(e,dt,d)
+    else{perseguir(e,dt,Math.hypot(rx,rz)||1e-3,rx,rz);orientar(e,dt,atan2(rx,-rz))}
+    if(e.arma.clase===0)pegar(e,d)
     if(e.ve&&d<ALCANCE&&!salud.muerto&&!e.salir&&(e.dispara?.()??true)&&(e.espera-=dt)<=0){
      observar(e)
-     if(e.ve)disparar(e,d,suelo)
+     if(e.ve&&e.arma.clase===0){if(d<1.45){e.ataque=0;e.pega=false;e.espera=.75+Math.random()*.6}}
+     else if(e.ve)disparar(e,d,suelo)
     }
    }else if(!e.vida)e.caida=Math.min(1,e.caida+dt*2)
    const c=e.tumbo
@@ -485,7 +496,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    if(c?.quieto)continue
    e.av.actualizar(dt,{x:e.x,y:suelo,z:e.z,a:c?e.a+c.giro*paso(c.t/.4):e.a,visible:true,velocidad:c?0:e.vel,salto:0,vertical:0,
     ataque:c?-1:e.ataque,arma:c?0:e.arma.clase,modelo:e.modelo,apuntar:!c&&!e.salir&&e.ve&&d<ALCANCE,pitch:0,combo:0})
-   if(c)posarCaida(e.av,c,min(.1,dt),suelo,piso)
+   if(c)posarCaida(e.av,c,min(.1,dt),suelo,pisoEn)
    else{
     if(e.av.raiz)e.av.raiz.rotation.x=0
     torcer(e.av,e.tor);levantarPie(e)

@@ -102,10 +102,18 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   q.modelo?.conductor?.(0) // el puesto es del jugador
  }
  function devolver(q){
-  manuales.delete(q);q.tomado=false;q.ocultaCapo=false;q.salud=100
+  manuales.delete(q);q.tomado=q.servicio=q.mira=false;q.guia=q.carril=null;q.ocultaCapo=false;q.salud=100
   const i=vehiculos.indexOf(q)
   if(i>=0)vehiculos.splice(i,1)
   retirar(q)
+ }
+ // El jugador toma un turno en otra ruta que pasa por el mismo carril: cambia el letrero sin que el bus parpadee.
+ function asignar(q,r,d){
+  if(q.r!==r){
+   q.r=r
+   if(q.modelo){guardar(q);crearModelo(q);pose(q,q,0,null)}
+  }
+  q.d=d
  }
  const libre=q=>!vehiculos.some(t=>t!==q&&abs(t.x-q.x)<24&&abs(t.z-q.z)<24&&hypot(t.x-q.x,t.z-q.z)<21&&cos(t.a-q.a)>.5)
  // `yaRodando`: al aparecer en un sitio nuevo parte de la flota ya está en su parada.
@@ -200,7 +208,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   let espacio=falta,tope=min(q.tope,lim[i]),cruce=Infinity
   if(parada&&falta<75){
    const {puesto}=parada,otro=puesto.bus
-   if(otro&&otro!==q&&otro.activo&&!otro.tomado)espacio=min(espacio,max(0,falta-22))
+   if(otro&&otro!==q&&otro.activo&&(!otro.tomado||otro.servicio))espacio=min(espacio,max(0,falta-22))
    else if(falta<50&&!q.ocupa){puesto.bus=q;q.ocupa=puesto;q.cola=falta+20}
   }
   const u=sin(q.a),v=-cos(q.a)
@@ -303,10 +311,10 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   // Cerradas medio segundo antes de arrancar.
   q.apertura=q.p>0?limitar(min((q.estadia-q.p)/.55,(q.p-.5)/.75),0,1):0
   // Salón completo para quien viaja o está por subir; a los demás, el mínimo.
-  const salon=q===propio||q.apertura>.05&&d2<18**2||q.salon===2&&d2<22**2&&q.p>0?2:1
-  if(interior&&(salon!==q.salon||q===propio)){
+  const salon=q===propio||q.mira||q.apertura>.05&&d2<18**2||q.salon===2&&d2<22**2&&q.p>0?2:1
+  if(interior&&(salon!==q.salon||q===propio||q.servicio)){
    const s=q.r.paradas[q.indice-(q.p>0?1:0)]
-   const texto=salon<2?undefined:q!==propio||!s?`${q.r.ruta} ${q.r.destino}`:q.p>0?s.nombre:'Próxima: '+s.nombre
+   const texto=salon<2?undefined:q!==propio&&!q.servicio||!s?`${q.r.ruta} ${q.r.destino}`:q.p>0?s.nombre:'Próxima: '+s.nombre
    if(salon!==q.salon||texto!==q.aviso)interior(salon,texto)
    q.salon=salon;q.aviso=texto
   }
@@ -331,7 +339,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
    if(q.sale){q.sale=false;if(q!==propio){vehiculos.splice(i,1);retirar(q);continue}}
    pose(q,p,dt,propio)
    if(q.disponible)disponibles.push(q)
-   if(q.p>0&&q.ocupa&&!q.tomado){
+   if(q.p>0&&q.ocupa&&(!q.tomado||q.servicio)){
     const {estacion,pieza,lado,nombre}=q.ocupa
     // `id` distingue la detención: el mismo puesto recibe un bus tras otro.
     detenidos.push({id:q.turno,estacion,nombre,pieza,lado,x:q.x,z:q.z,a:q.a,b:q.b,apertura:q.apertura,abierta:q.apertura>.6,resta:max(0,q.p-1.1),bus:q})
@@ -362,5 +370,6 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   return false
  }
  // `detenidos`: buses parados frente a un vagón en este cuadro.
- return {vehiculos,detenidos,flota,red,actualizar,preparar,bloqueo}
+ // `servicio`: el jugador lo maneja en un turno (conductorTM.js) y ocupa las paradas como cualquier otro.
+ return {vehiculos,detenidos,flota,red,actualizar,preparar,bloqueo,asignar,soltarPuesto}
 }

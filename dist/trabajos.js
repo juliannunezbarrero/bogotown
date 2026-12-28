@@ -5,6 +5,7 @@
 //  ambulancia  recoger a un paciente y llevarlo a urgencias contra el reloj;
 //              de vez en cuando, una encomienda, que en Bogotá también se ha visto
 //  otro carro  viajes de plataforma (pagan más en un deportivo)
+//  articulado  turno en una ruta de TransMilenio; vive en conductorTM.js
 // Los destinos salen al azar alrededor del jugador, en cualquier parte de la
 // ciudad: paradas con nombre cuando hay una a buena distancia y, si no, un
 // punto de calle. El destino lejano se ajusta a la calzada cuando su sector
@@ -50,7 +51,7 @@ const CLAVE='bogotown.trabajos',AZUL=0x35d0ff,COLOR='#35d0ff'
 const RADIO=10,QUIETO=1.3
 const azar=l=>l[Math.floor(Math.random()*l.length)]
 
-export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>false,buscado=()=>0}){
+export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>false,buscado=()=>0,traerTroncal=null}){
  let registro={}
  try{registro=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
  const totales={viajes:registro.viajes|0,ganado:registro.ganado||0,racha:registro.racha|0}
@@ -101,6 +102,10 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
 
  const tipoDe=c=>c.ride?'domicilio':c.taxi?'taxi':c.real==='ambulancia'?'ambulancia':'app'
  const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(totales))}catch{}}
+ // El turno de TransMilenio se descarga la primera vez que alguien se sube a manejar un articulado.
+ let troncal=null,trayendo=null
+ const traer=()=>trayendo??=traerTroncal().then(m=>{troncal=m},e=>{console.warn('Turno de TransMilenio',e);setTimeout(()=>{trayendo=null},8000)})
+ const enTroncal=()=>!!traerTroncal&&!!p.seat?.tm
 
  // Punto de calzada libre entre rmin y rmax metros de (cx, cz).
  function puntoVia(cx,cz,rmin,rmax,intentos=60){
@@ -222,7 +227,10 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   t=null;encomienda=false;fase='';origen=destino=carro=null;ocultar();colocar(null)
   say((motivo||tr('Dejaste de camellar'))+hecho);pintar()
  }
- function alternar(){if(t)terminar();else empezar()}
+ function alternar(){
+  if(troncal?.activo||!t&&troncal&&enTroncal())return troncal.alternar()
+  if(t)terminar();else if(!enTroncal())empezar()
+ }
 
  let ultimo=''
  function pintar(dist){
@@ -230,7 +238,12 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   if(!t){
    // Aviso para empezar: al volante, sin misión y casi quieto.
    ver=!!p.seat&&!p.seat.avion&&!ocupado()&&!buscado()&&Math.abs(p.v)<3
-   html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(tipoDe(p.seat)==='ambulancia'?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar'))}`:''
+   if(enTroncal()){
+    // En el articulado no importa la velocidad ni la estrella del robo: el turno sirve de fachada.
+    const a=troncal?troncal.aviso():(traer(),null)
+    ver=!!a&&!ocupado()&&buscado()<2
+    html=!ver?'':`<b>🚌 ${tr('Conductor de TransMilenio')}</b> · ${a.lista?segun(tactil?tr('Toca para empezar el turno'):tr('K para empezar el turno'),tr('Cruceta ↓ para empezar el turno')):tr('Llévalo al carril para empezar un turno')}`
+   }else html=ver?`<b>💼 ${tr(TIPOS[tipoDe(p.seat)].nombre)}</b> · ${segun(tactil?tr('Toca para camellar'):tr('K para camellar')+(tipoDe(p.seat)==='ambulancia'?' · '+tr('B: sirena'):''),tr('Cruceta ↓ para camellar'))}`:''
   }else{
    const cfg=oficio(),llevar=fase==='llevar'
    const resta=llevar&&limite?Math.ceil(limite-reloj):null
@@ -244,6 +257,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  }
 
  api.actualizar=(dt,now)=>{
+  troncal?.actualizar(dt,now)
   if(!t){pintar();return}
   if(buscado())return terminar(tr('¡Con la policía encima se acabó el turno!'))
   if(ocupado())return terminar(tr('Dejaste el camello por la misión'))
@@ -281,17 +295,20 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   }
   pintar(dist)
  }
- api.choque=v=>{if(t&&fase==='llevar'&&v>4){golpes++;if(t!=='domicilio'&&golpes<4)say(tr('¡Uy, con cuidado!'))}}
- api.fallar=()=>{if(t)terminar(tr('Se acabó el turno'))}
+ api.choque=v=>{troncal?.choque(v);if(t&&fase==='llevar'&&v>4){golpes++;if(t!=='domicilio'&&golpes<4)say(tr('¡Uy, con cuidado!'))}}
+ api.fallar=()=>{troncal?.fallar();if(t)terminar(tr('Se acabó el turno'))}
  api.alternar=alternar
- Object.defineProperty(api,'activo',{get:()=>!!t})
+ Object.defineProperty(api,'activo',{get:()=>!!t||!!troncal?.activo})
+ Object.defineProperty(api,'troncal',{get:()=>troncal})
  api.mini=(map,scale)=>{
-  api.sucio=!!t
+  api.sucio=!!t||!!troncal?.activo
+  if(troncal?.activo)troncal.mini(map,scale)
   if(!t||fase==='pausa')return
   const d=fase==='recoger'?origen:destino
   puntoMini(map,p,d.x,d.z,scale,COLOR)
  }
  api.puntos=()=>{
+  if(troncal?.activo)return troncal.puntos()
   if(!t||fase==='pausa')return []
   const d=fase==='recoger'?origen:destino
   return [{x:d.x,z:d.z,nombre:fase==='recoger'?tr('Recogida'):tr('Destino'),color:COLOR}]

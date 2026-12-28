@@ -330,7 +330,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   rotation.z=atan((lateral+factor*(fd-fi+rd-ri)/(4*via))*cos(rotation.x))
  }
  enlazarNivel(ajustar)
- operadorBus(buses.bloqueo)
+ operadorBus(buses.bloqueo,buses.entreBuses)
  function instalar(inferior=false,tablero=0){
   viaje.soltar();casa=null
   pasarela=0
@@ -592,16 +592,24 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  }
  function reaccion(...args){return props?.reaccion(...args)||0}
  const preparar=(x,z)=>Promise.all([subida.preparar(x,z),terminal.preparar(x,z),paso.preparar(x,z),puentes.preparar(x,z),tuneles.preparar(x,z),buses.preparar(x,z),quebrada.preparar?.(x,z)])
- // Lo que oye sonidosTM.js.
- const troncal={tarjetas:viajeros?.tarjetas??nadie,get bus(){return viaje.bus},get detenidos(){return buses.detenidos},
+ // Quien maneja en un turno (conductorTM.js) deja el puesto y queda de pie en el salón, detrás de la cabina.
+ function levantar(q){
+  viaje.abordar(p,q,0,-.22,-8.17)
+  pasarela=viaje.nivel(altura,p.x,p.z);nivel=pasoVirrey=0
+  pasoTerminal=cotaCerro=pasoMuseo=pasoCampus=null
+ }
+ const conductor=viajeros&&{red:buses.red,vehiculos:buses.vehiculos,asignar:buses.asignar,soltarPuesto:buses.soltarPuesto,viajeros,viaje,cuantos:abordo.cuantos}
+ // Lo que oye sonidosTM.js. En un turno, los avisos y las puertas son los del bus que se maneja.
+ const enTurno=()=>p.seat?.servicio?p.seat:null
+ const troncal={tarjetas:viajeros?.tarjetas??nadie,get bus(){return viaje.bus??enTurno()},get detenidos(){return buses.detenidos},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   get personas(){
-   if(viaje.bus)return abordo?.cuantos(viaje.bus)??0
+   if(this.bus)return abordo?.cuantos(this.bus)??0
    const e=this.estacion;return e&&viajeros?.activas.find(s=>s.e===e)?.gente.length||0
   }}
  instalar()
- return {zonaT:zonaT?.sonido,perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
-  bloqueaAccion(x,z,r,except){if(casa&&!p.seat)return casa.choca(x,z,r)?1:0;return !p.seat&&pasoTerminal!==null?terminal.choca(x,z,r,pasoTerminal+altura(x,z)):!p.seat&&cotaCerro!==null?+chocaCerro(x,z,r,cotaCerro):(!p.seat?libreCampus(x,z,r,true):null)??
+ return {zonaT:zonaT?.sonido,perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,levantar,conductor,
+  bloqueaAccion(x,z,r,except){if(casa&&!p.seat)return casa.choca(x,z,r)?1:0;if(viaje.bus)return viaje.camara(x,z,r);return !p.seat&&pasoTerminal!==null?terminal.choca(x,z,r,pasoTerminal+altura(x,z)):!p.seat&&cotaCerro!==null?+chocaCerro(x,z,r,cotaCerro):(!p.seat?libreCampus(x,z,r,true):null)??
    (bloqueaVirrey(x,z,r)||(!pasarela&&!permitePeaton(x,z,offset()))||bloqueo(x,z,r,except,true,offset(),true))},
   permiteAuto(x,z,a,c){
    // En bicicleta: se avanza sobre el ciclopuente, y al pie de la rampa se vuelve a la calle.

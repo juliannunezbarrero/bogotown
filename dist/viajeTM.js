@@ -7,7 +7,7 @@ import {cuerposBus,libreBus,PISO_BUS,TECHO_BUS} from './interiorArticulado.js'
 const {abs,atan2,cos,hypot,max,sin}=Math
 const MEDIO=1.29,VANO=.40
 export function viajeTM(){
- const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
+ const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&(!q.tomado||q.servicio)&&q.salud!==0
  let bordo=null
  // Lo que el bus movió al jugador desde la última consulta: no son pasos suyos.
  const arrastre=[0,0,0]
@@ -64,6 +64,11 @@ export function viajeTM(){
   Object.assign(bordo,{cuerpo,u,v,a:rumbo(q,cuerpo)})
   return false
  }
+ // Quien maneja se para del puesto: queda a bordo sin pasar por una puerta.
+ function abordar(p,q,cuerpo,u,v){
+  bordo={q,cuerpo,u,v,a:rumbo(q,cuerpo)};arrastre.fill(0)
+  const [x,z]=mundo(q,cuerpo,u,v);p.x=x;p.z=z
+ }
  // Después de mover la flota: lleva al jugador con el bus.
  function llevar(p){
   if(!bordo)return
@@ -99,7 +104,8 @@ export function viajeTM(){
  }
  return {camara,altoSalon:TECHO_BUS-PISO_BUS-.2,
   arrastrar(v){const [x,z,a]=arrastre;arrastre.fill(0);v[0]=x;v[1]=z;v[2]=a;return v},
-  libre,revisar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
+  libre,revisar,abordar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
   get bus(){return bordo?.q??null},
+  detras(q){return bordo?.q===q?bordo:null},
   enCabina:()=>!!bordo&&bordo.cuerpo===0&&hypot(bordo.u,bordo.v+8.75)<.85}
 }

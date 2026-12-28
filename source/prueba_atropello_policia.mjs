@@ -72,6 +72,13 @@ test('quien aparece dentro del carro sale por un lado libre',()=>{
  andar(2)
  assert.ok(!adentro());assert.ok(e.x<0,'el otro lado tiene muro')
 })
+test('quien atraca a bordo va dentro del bus: no lo atropella',()=>{
+ const {p,e,golpes,andar}=escena()
+ e.abordo={piso:()=>0,llevar(){e.x=p.x;e.z=p.z-2},mover(){},ve:()=>false}
+ andar(90,9)
+ assert.ok(p.z<-10,'el bus anduvo');assert.equal(e.vida,95);assert.deepEqual(golpes,[])
+ assert.equal(e.tumbo,null);assert.ok(!e.empuje&&!p.golpeUrbano)
+})
 test('contra un muro no queda metido ni tendido para siempre',()=>{
  for(const z of [-8.6,-9.1,-9.4,-10,-11]){
   const {p,e,andar}=escena({muro:(x,Z,r)=>Z-r<z})

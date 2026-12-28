@@ -106,7 +106,7 @@ export function closest(nivel=0,buses=[]){
 export function vehiculoAccion(piso){
  const bus=piso?.enBus
  if(!bus)return closest(piso?.offset||0,piso?.buses)
- return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&!bus.tomado?bus:null
+ return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&(!bus.tomado||bus.servicio)?bus:null
 }
 export function enter(piso,alTomar){
  let p=actor,c=p.seat
@@ -117,6 +117,12 @@ export function enter(piso,alTomar){
  }
  if(c){
   if(abs(p.v)>1.05)return 'Frena para poder bajar'
+  // En un turno de TransMilenio no se baja a la calle: se para del puesto y queda en el salón (piso.levantar).
+  if(c.servicio){
+   soltar(p);p.vehiculoPrevio=null;c.v=0;c.ocultaCapo=false;c.obj.visible=true
+   Object.assign(p,{seat:null,a:c.a+Math.PI,pitch:-.05,v:0,steer:0,aim:0})
+   return ''
+  }
   const puertas=c.tm?[6.69,4.35,1.76,8.5]:c.bus?[c.bus.puerta,0,-2,2]:c.ride?[0,-.5,.5,-1,1]:[0,-1,1,-2,2]
   for(const side of c.bus?[1,-1]:[-1,1])for(const d of puertas){
    let x=c.x+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*cos(c.a)+d*sin(c.a),z=c.z+side*(c.ride?.85:c.tm||c.bus?2.04:1.72)*sin(c.a)-d*cos(c.a)
@@ -151,7 +157,7 @@ export function enter(piso,alTomar){
  }
  if(c.tm){
   if(!c.tomado)alTomar?.(c.x+8*sin(c.a),c.z-8*cos(c.a),c.a,c.offset)
-  c.tomar(c)
+  if(!c.servicio)c.tomar(c)
   Object.assign(p,{seat:c,x:c.x,z:c.z,a:c.a,pitch:0,steer:0,aim:0,v:0})
   return ''
  }
@@ -235,6 +241,15 @@ export function step(dt,f,s,brake,run,piso,marcha){
  if(c){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
+  // Turno de TransMilenio: con las puertas abiertas el bus no anda, y acelerar pide cerrarlas.
+  else if(c.servicio){
+   c.pide=f
+   c.brusco||=brake&&abs(p.v)>5&&!(c.p>0)
+   if(c.p>0||c.fijo){c.arranca=f>.2;f=s=0;brake=true}
+   else if(!s&&c.guia){s=c.guia(p,f);if(p.v>5&&p.v>c.tope)f=min(f,p.v>c.tope+1?-.8:0)}
+   // En los cruces de la ciclovía el bus se detiene solo mientras pasa la gente, si todavía alcanza a frenar.
+   if(c.cede<p.v*p.v/12+1.2&&c.cede>p.v*p.v/26-.6&&p.v>=0&&!(c.p>0)){f=min(f,0);brake=true}
+  }
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
   const giro=dinamica(p,c,dt,f,s,brake)
   let a=p.a+giro,x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt

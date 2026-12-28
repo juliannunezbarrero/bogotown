@@ -51,6 +51,20 @@ export function desvio(r,d){
  }
  return v
 }
+// Lo contrario de sobreEje: el punto del recorrido más cercano a (x,z), buscado solo entre `desde` y `hasta`.
+// Deja en out la distancia recorrida y los metros a la derecha del eje, y devuelve la separación.
+export function proyectar(r,x,z,desde,hasta,out){
+ const l=r.acumulada,p=r.puntos
+ let i=0,j=p.length-1,mejor=Infinity
+ while(j-i>1){const k=(i+j)>>1;if(desde<l[k])j=k;else i=k}
+ for(;i<p.length-1&&l[i]<=hasta;i++){
+  const ax=p[i][0],az=p[i][1],u=p[i+1][0]-ax,v=p[i+1][1]-az,L=l[i+1]-l[i]
+  if(!(L>0))continue
+  const t=max(0,min(1,((x-ax)*u+(z-az)*v)/(L*L))),dx=x-ax-u*t,dz=z-az-v*t,k=dx*dx+dz*dz
+  if(k<mejor){mejor=k;out[0]=l[i]+t*L;out[1]=(dz*u-dx*v)/L}
+ }
+ return sqrt(mejor)
+}
 const a=[0,0],b=[0,0]
 export function muestra(r,d,out){
  sobreEje(r,d,out)

@@ -1,7 +1,7 @@
 // Los automóviles del jugador y los desplazados usan el suelo libre. Los
 // autónomos siguen validando sus carriles en espacio.cabeAuto.
 import {cars,traffic,ubicarAuto} from './cars.js'
-import {bloqueo} from './espacio.js'
+import {bloqueo,ocupaTroncal,tocaAuto,tocaVehiculo} from './espacio.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {chocaPilar} from './apoyos.js'
 const {sin,cos,abs,min,max,hypot,exp}=Math
@@ -100,6 +100,26 @@ function aplicar(){
   rodando.add(q)
  }
  return fuerza
+}
+// Un carro que se quedó atravesado en la troncal se corre de lado, despacio, para que siga el bus del turno.
+const LADOS_I=[-1,1],LADOS_D=[1,-1]
+export function apartar(c,dt){
+ const u=sin(c.a),v=-cos(c.a)
+ for(const lista of listas)for(const q of lista){
+  const dx=q.x-c.x,dz=q.z-c.z,f=dx*u+dz*v,l=dz*u-dx*v
+  if(q===c||f<1||f>18||abs(l)>7||abs((q.nivel||0)-(c.nivel||0))>2.4)continue
+  let toca=false
+  for(let t=2;t<11&&!toca;t+=2)toca=tocaAuto(q,c.x+t*u,c.z+t*v,1.5)
+  if(!toca)continue
+  for(const lado of l<0?LADOS_I:LADOS_D){
+   const x=q.x-v*lado*2.6*dt,z=q.z+u*lado*2.6*dt
+   // Está sobre el carril reservado, donde `fijo` no deja andar carros: basta que no se monte en otro.
+   if(tocaVehiculo(x,z,1,q,q.nivel||0)||chocaPilar(x,z,1,q.nivel||0))continue
+   q.desplazado=true;q.bahia=false;q.marcha=q.vxGolpe=q.vzGolpe=0
+   ubicarAuto(q,x,z,q.a)
+   break
+  }
+ }
 }
 export function detenerGolpe(q){
  rodando.delete(q);q.vxGolpe=q.vzGolpe=0
@@ -206,19 +226,27 @@ function impactoUrbano(p,x,z,a,dt,cola=false){
  if(m.ligeros)for(const q of m.ligeros)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true)
  if(m.monturas)for(const q of m.monturas)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true,true)
  if(m.peatones)for(const q of m.peatones)if(abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
- if(m.armados)for(const q of m.armados)if(abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
+ // Quien atraca a bordo (conductorTM.js) va dentro del bus: no lo atropella nadie.
+ if(m.armados)for(const q of m.armados)if(!q.abordo&&abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
  p.v-=Math.sign(p.v)*min(abs(p.v)*.55,resistencia)
 }
 // El origen del articulado es el fuelle. El eje trasero, a 4,42 m,
 // sigue la trayectoria de la unión, también cuando se da reversa.
 function conducirArticulado(p,c,x,z,a,dt,piso){
- const b=c.b+p.v*dt*sin(a-c.b)/4.42
- const angulo=Math.atan2(sin(a-b),cos(a-b))
- if(abs(angulo)>.67)return 1
+ let b=c.b+p.v*dt*sin(a-c.b)/4.42
+ const angulo=Math.atan2(sin(a-b),cos(a-b)),enCarril=c.carril?.(x,z)
+ if(abs(angulo)>.67){
+  // En los retornos más cerrados de la troncal el fuelle llega al tope y la cola sigue arrastrada.
+  if(!enCarril||p.v<0)return 1
+  b=a-Math.sign(angulo)*.67
+ }
  for(const t of [-5.84,-4,-2,0,2,4,6,8,9.35]){
+  // En su carril solo cuenta lo que tiene por delante: el bus de atrás se le pega a la cola en la fila.
+  if(enCarril&&(p.v<0?t>0:t<2))continue
   const rumbo=t<0?b:a,X=x+t*sin(rumbo),Z=z-t*cos(rumbo)
-  const hit=cerrada(c,X,Z)?1:bloqueo(X,Z,1.26,c,true,c.nivel)
-  if(hit||chocaPilar(X,Z,1.26,c.nivel)||!piso.permiteAuto(X,Z,rumbo,c)){
+  // La ciclovía no cierra la troncal: la cruza. Ahí solo se cuida a la gente que va pasando.
+  const hit=enCarril?cierre.gente&&chocaCuerpo(X,Z,1.2,c.x+t*sin(t<0?c.b:c.a),c.z-t*cos(t<0?c.b:c.a),c.nivel||0)?1:ocupaTroncal(X,Z,1.2,c,c.nivel):cerrada(c,X,Z)?1:bloqueo(X,Z,1.26,c,true,c.nivel)
+  if(hit||!enCarril&&(chocaPilar(X,Z,1.26,c.nivel)||!piso.permiteAuto(X,Z,rumbo,c))){
    if(hit!==2)p.impacto=max(p.impacto||0,abs(p.v))
    return hit||1
   }

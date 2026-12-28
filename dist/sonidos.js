@@ -791,5 +791,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena,
+  // Salida para lo que suena a bordo en un turno (musicaBus.js); null con el sonido apagado.
+  banda(){const c=contexto();if(!c)return null;preparar(c);return {c,destino:mezcla}}}
 }

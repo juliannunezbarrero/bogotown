@@ -19,8 +19,8 @@ const DEDOS=17,TEXELES=(DEDOS+4)*3
 // Poses: nombre y cuadros. Las quietas recorren su ciclo en CICLO segundos.
 export const CICLO=6.4,QUIETA=8,MARCHA=24
 export const POSE={parado:0,izquierda:1,derecha:2,celular:3,cruzados:4,bolsillos:5,correa:6,recostado:7,recostadoCelular:8,
- sentado:9,sentadoCelular:10,baranda:11,barandaZurda:12,conduciendo:13,marcha:14,marchaCelular:15}
-export const ANDA=14
+ sentado:9,sentadoCelular:10,baranda:11,barandaZurda:12,conduciendo:13,manosArriba:14,sentadoManos:15,guitarra:16,ofrece:17,marcha:18,marchaCelular:19}
+export const ANDA=18
 const INICIO=Array.from({length:ANDA},(_,i)=>i*QUIETA).concat(ANDA*QUIETA,ANDA*QUIETA+MARCHA)
 export const FILAS=ANDA*QUIETA+2*MARCHA
 // En «conduciendo» la fase no es tiempo sino el timón: de TIMON radianes a la
@@ -135,8 +135,8 @@ export function cocina(T,esqueleto){
   const f=fila%QUIETA/QUIETA,ola=sin(2*PI*f),recostado=que===7||que===8
   tronco('Idle',f)
   // Peso del cuerpo: + sobre la pierna izquierda.
-  const sienta=que===9||que===10,agarra=que>=11
-  const peso=sienta?0:agarra?(que===11?.5:-.5):que===1?1:que===2?-1:que===4?.55:que===6?-.6:que===5?.4:que===3?.35:.12*ola
+  const sienta=que===9||que===10||que===POSE.sentadoManos,agarra=que===11||que===12
+  const peso=sienta?0:agarra?(que===11?.5:-.5):que===1?1:que===2?-1:que===4?.55:que===6?-.6:que===5?.4:que===3?.35:que===POSE.guitarra?.5:que===POSE.ofrece?-.4:.12*ola
   lugar.x+=.034*peso+.004*ola
   girar(0,0,.03*peso,.062*peso);girar(1,.012*ola,0,-.05*peso);girar(2,.02,-.02*peso,-.02*peso)
   if(que===3||que===8||que===10){girar(2,.05);girar(3,.17);girar(4,.27+.015*ola)}
@@ -144,6 +144,10 @@ export function cocina(T,esqueleto){
   if(agarra)girar(4,.02,.14*sin(2*PI*f+.6))
   if(que===4)girar(4,-.02,.08*ola)
   if(que===6)girar(4,.02,.12*sin(2*PI*f+1))
+  // Con las manos arriba se encogen y miran al piso; quien canta mira el diapasón y luego a la gente.
+  if(que===POSE.manosArriba||que===POSE.sentadoManos){girar(2,.05);girar(4,.13+.02*ola,.05*ola)}
+  if(que===POSE.guitarra)girar(4,.05+.09*ola,.22+.16*ola)
+  if(que===POSE.ofrece)girar(4,-.02,.3*ola)
   let atras=0
   if(recostado){
    // Espalda contra el muro: la cadera queda 8 cm detrás de los pies.
@@ -187,7 +191,18 @@ export function cocina(T,esqueleto){
    alcanzar(-1,[-.15,pecho.y+.055,pecho.z+.175],[-.75,-1,-.1],[.3,.93,-.12],[.25,.05,-1])
   }else if(que===9)for(const k of [1,-1])alcanzar(k,[k*.115,.665,.2],[k*.55,-.6,-1],[-k*.12,-.3,1],[0,-1,-.25])
   else if(que===10){alcanzar(1,[.115,.665,.2],[.55,-.6,-1],[-.12,-.3,1],[0,-1,-.25]);celular(f,0,.05)}
-  else{
+  else if(que===POSE.manosArriba||que===POSE.sentadoManos){
+   // Palmas al frente, a la altura de las orejas.
+   for(const k of [1,-1])alcanzar(k,[P[4].x+k*.25,P[4].y+.09+.006*sin(4*PI*f+k),P[4].z+.09],[k,-.7,-.15],[-k*.12,1,.05],[0,-.05,1])
+  }else if(que===POSE.guitarra){
+   // La derecha rasga a la altura del ombligo y la izquierda pisa el mástil. El instrumento lo pone artistasTM.js.
+   alcanzar(-1,[-.10,P[0].y+.17+.035*sin(4*PI*f),P[0].z+.25],[-1,-.25,-.25],[.86,-.42,.12],[.05,-.12,-1])
+   alcanzar(1,[.40,P[0].y+.36,P[0].z+.27],[.7,-1,-.05],[-.35,.62,.55],[-.45,.45,-.75])
+  }else if(que===POSE.ofrece){
+   // Muestra el producto con la derecha y sostiene la caja contra el cuerpo con la izquierda.
+   alcanzar(-1,[-.17,pecho.y-.02+.03*ola,pecho.z+.40],[-.6,-1,-.2],[.05,.35,1],[.25,1,-.3])
+   alcanzar(1,[.17,P[0].y+.13,P[0].z+.24],[.8,-.7,-.5],[-.95,.05,.3],[0,1,.1])
+  }else{
    // De pie en el bus, agarrado del tubo del techo.
    const k=que===11?-1:1
    suelto(-k,-.06+.02*ola,-.62,.38)
@@ -350,9 +365,9 @@ const LISTA=['hombre20','mujer14','hombre17','mujer07','hombre05','mujer68']
 // en el lote cercano, así que no suman llamadas de dibujo.
 const UNIFORMES=['oficina06','oficinaf01'],PLAZAS_CABINA=4
 export const FILAS_GENTE=192
-const ANCHO=8,ESTRENO=10,CON_CELULAR=Array.from({length:16},(_,i)=>[3,8,10,15].includes(i)?1:0)
+const ANCHO=8,ESTRENO=10,CON_CELULAR=Array.from({length:ANDA+2},(_,i)=>[POSE.celular,POSE.recostadoCelular,POSE.sentadoCelular,POSE.marchaCelular].includes(i)?1:0)
 // Quien va sentado no lleva el morral puesto ni pisa con todo el peso.
-const SENTADA=p=>p===POSE.sentado||p===POSE.sentadoCelular||p===POSE.conduciendo
+const SENTADA=p=>p===POSE.sentado||p===POSE.sentadoCelular||p===POSE.sentadoManos||p===POSE.conduciendo
 
 export function figurasTM(T,scene,{movil=false,cargar=modeloPersona,indice,preparar}={}){
  t3??=new T.Vector3()
