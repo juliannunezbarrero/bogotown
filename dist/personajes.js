@@ -295,7 +295,7 @@ export function personajes({T,scene,p,altura}){
  function avanzarPiso(){
   if(!medicion)return
   const {q,pasos}=medicion
-  if(!q.g.visible||q.d>90){medicion=null;return}
+  if(!q.g.visible||q.d>90||q.cota!=null){medicion=null;return}
   const fin=performance.now()+.26
   do{
    const r=pasos.next()
@@ -356,7 +356,9 @@ export function personajes({T,scene,p,altura}){
    const g=q.g,d=q.d=Math.hypot(g.position.x-p.x,g.position.z-p.z)
    if(d<160){
     // Al viajar, la página de relieve fina y las calles pueden llegar después.
-    if((q.espera-=dt)<=0){
+    // Adentro de un local (ropa.js) la cota la pone el piso del local.
+    if(q.cota!=null)g.position.y=q.cota
+    else if((q.espera-=dt)<=0){
      const regla=sueloDePie(altura,q.x,q.z)
      q.espera=.5
      // Medir cuando el piso cercano ya cargó; si no hay superficie clara, la regla.
@@ -376,7 +378,7 @@ export function personajes({T,scene,p,altura}){
      const paso=min(.1,q.acumulado);q.acumulado=0
      let mira=null
      if(d<14){
-      const ojo=altura(p.x,p.z)+(p.seat?1.15:p.height??1.9)-g.position.y-.93*q.alto
+      const ojo=(q.cota??altura(p.x,p.z))+(p.seat?1.15:p.height??1.9)-g.position.y-.93*q.alto
       mira={yaw:envolver(atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y),pitch:-atan2(ojo,max(d,.5)),cerca:d<6&&!p.seat}
      }
      q.vida(paso,t,q.parpado,mira)

@@ -1,4 +1,4 @@
-// Interiores caminables de las casas. Se cargan con import() la primera vez
+// Interiores caminables de las casas y de los almacenes (ropa.js). Se cargan con import() la primera vez
 // que se entra y se quedan en memoria, ocultos, al salir.
 // Cada interior vive en el mismo mundo, encima de su torre y más alto que
 // todo lo de alrededor: la ciudad sigue cargada y se ve por la ventana, pero
@@ -8,7 +8,8 @@
 // y una línea en INTERIORES con la clave que lleva la casa en casas.js.
 import {materiales,Obra,atlas} from './casaObra.js'
 export const INTERIORES={
- niza:()=>import('./interiorNiza.js').then(m=>m.niza)
+ niza:()=>import('./interiorNiza.js').then(m=>m.niza),
+ baratillo:()=>import('./interiorBaratillo.js').then(m=>m.baratillo)
 }
 const {hypot,max,abs,exp}=Math
 const pausa=()=>new Promise(r=>setTimeout(r,0))
