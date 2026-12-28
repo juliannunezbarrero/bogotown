@@ -71,11 +71,16 @@ const pintar = `
       q.y += .22 * q.x;
       float tejido = sin(13. * q.x + 11. * q.y) * sin(39. * q.y - 6. * q.x);
       float metal = (1. - smoothstep(.035, .18, abs(q.y + .062 * sin(12. * q.x)))) * (.45 + .55 * tejido);
-      float desconchado = smoothstep(.11, .48, metal) * borde;
-      float surco = (1. - smoothstep(.03, .20, abs(q.y + .16))) * (1. - smoothstep(.08, .94, abs(q.x)));
-      vec3 chapa = mix(vec3(.085, .078, .072), vec3(.48, .43, .35), smoothstep(.29, .76, metal));
-      outgoingLight *= 1. - borde * (.27 + fuerza * .22);
-      outgoingLight = mix(outgoingLight, chapa, borde * fuerza * .69 * surco + desconchado * .57);
+      float desconchado = smoothstep(.10, .44, metal) * borde;
+      float surco = (1. - smoothstep(.03, .21, abs(q.y + .16))) * (1. - smoothstep(.08, .94, abs(q.x)));
+      // Rayón oscuro/negro sobre pintura clara o de color, y claro/blanco sobre pintura negra.
+      float claro = smoothstep(.04, .12, dot(diffuseColor.rgb, vec3(.299, .587, .114)));
+      vec3 oscuro = mix(vec3(.012, .012, .014), vec3(.065, .062, .060), smoothstep(.32, .80, metal));
+      vec3 blanco = mix(vec3(.55, .58, .62), vec3(.92, .93, .96), smoothstep(.25, .75, metal));
+      vec3 chapa = mix(blanco, oscuro, claro);
+      float marcaFuerza = clamp(borde * fuerza * .82 * surco + desconchado * .72, 0., .94);
+      outgoingLight *= 1. - borde * (.32 + fuerza * .24) * (.35 + .65 * claro);
+      outgoingLight = mix(outgoingLight, chapa, marcaFuerza);
     #endif
   }
   float foco = 1. - smoothstep(.08, .9, distance(desgastePos, desgasteBrillo.xyz));
@@ -334,7 +339,7 @@ export function desgaste(T, scene, otros = []) {
     const potencia = min(1, daño / 35), averia = 1 - c.salud / 100
     const cerca = prev.w > 0 && hypot(prev.x-posicion.x, prev.y-posicion.y, prev.z-posicion.z) < .20
     const radio = min(1.09, .21 + .37 * potencia + .40 * averia + (cerca ? prev.w * .25 : 0))
-    const dentado = min(.18, .018 + .045 * potencia + .065 * averia + (cerca ? n.w * .61 : 0))
+    const dentado = min(.22, .022 + .055 * potencia + .075 * averia + (cerca ? n.w * .61 : 0))
     prev.set(posicion.x, posicion.y, posicion.z, radio)
     n.set(exterior.x, exterior.y, exterior.z, dentado)
     brillo.value.set(posicion.x, posicion.y, posicion.z, .55 + potencia * .4)

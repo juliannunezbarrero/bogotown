@@ -1393,7 +1393,8 @@ function tick(now){
    if(p.seat){
     const estado=p.seat.salud??100
     informar('#estadoAuto',estado===100?'':estado>0?tr('Estado {n} %',{n:Math.round(estado)}):tr('Averiado'))
-   }
+    jugadorSalud.auto(p.seat.avion||p.seat.ride?null:estado)
+   }else jugadorSalud.auto(null)
    if($('#hud').style.display!=='none')mini()
    traerAvioneta(p.x,p.z)
    uso.sala(red.activo);uso.vehiculo(piso.enBus?'TransMilenio de pasajero':claseVehiculo(p.seat))
