@@ -600,7 +600,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
    const e=this.estacion;return e&&viajeros?.activas.find(s=>s.e===e)?.gente.length||0
   }}
  instalar()
- return {zonaT:zonaT?.sonido,perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
+ return {zonaT:zonaT?.sonido,perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],anticiparLotes:buses.porLotes,buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
   bloqueaAccion(x,z,r,except){if(casa&&!p.seat)return casa.choca(x,z,r)?1:0;return !p.seat&&pasoTerminal!==null?terminal.choca(x,z,r,pasoTerminal+altura(x,z)):!p.seat&&cotaCerro!==null?+chocaCerro(x,z,r,cotaCerro):(!p.seat?libreCampus(x,z,r,true):null)??
    (bloqueaVirrey(x,z,r)||(!pasarela&&!permitePeaton(x,z,offset()))||bloqueo(x,z,r,except,true,offset(),true))},
   permiteAuto(x,z,a,c){

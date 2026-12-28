@@ -505,6 +505,13 @@ export function fabricaBus(T,mats={}) {
     return {grupo,animar,interior:elegirInterior,conductor,cuerpos:partes.map(p=>p.carro)}
   }
   crear.materiales=[barniz,cristal,fachada,interior,señal,fuelleMat,salon.material]
+  // Las hojas de las puertas van por instancias, con la lámina que llega con el primer bus.
+  crear.porLotes=()=>[barniz,fachada].map(m=>{
+    const c=m.clone()
+    c.map=m.map??new T.Texture()
+    c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey
+    return c
+  })
   // Adelanta la geometría del salón completo (unos milisegundos) sin mostrarla.
   crear.prepararInterior=()=>{salon.completo(0);salon.completo(1);salon.geometriaLetrero()}
   return crear

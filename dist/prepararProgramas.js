@@ -101,7 +101,8 @@ export function prepararProgramas(T,scene,camera,renderer){
   if(o.children.length||listo(o,m))return
   // También cambian el programa el reverso de las señales y los
   // indicadores de misión sin niebla, aunque no utilicen un mapa.
-  if(!m.map&&!m.transparent&&!m.userData.espejo&&m.side===T.FrontSide&&m.fog!==false&&
+  // El reflejo del cielo también lo cambia: sin él se enlazaba al dibujar la cuadra.
+  if(!m.map&&!m.envMap&&!m.transparent&&!m.userData.espejo&&m.side===T.FrontSide&&m.fog!==false&&
      m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&!m.isShaderMaterial)return
   m.addEventListener('dispose',o.isInstancedMesh?retirarLote:retirar)
   ;(m.userData.espejo||o.isSkinnedMesh?espejos:otros).push([o,m])
@@ -356,7 +357,10 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  // Los rótulos de varios corredores cambian de textura y de material
  // al retirar la cuadra. Mantener la variante común a lo largo del viaje.
  lote.add(new T.Mesh(geo,new T.MeshStandardMaterial({map,vertexColors:true})))
- for(const m of entorno)if(m?.isMaterial)lote.add(new T.Mesh(geo,m))
+ // Con la opacidad en el color de los vértices el programa es otro.
+ const rgba=new T.BufferGeometry()
+ rgba.setAttribute('color',new T.Float32BufferAttribute([1,1,1,1],4))
+ for(const m of entorno)if(m?.isMaterial)lote.add(new T.Mesh(m.userData.opacidadEnColor?rgba:geo,m))
  for(const m of figuras)lote.add(new T.SkinnedMesh(geo,m))
  for(const o of mallas)lote.add(o)
  const profundidad={depthPacking:T.RGBADepthPacking,side:T.BackSide}
@@ -370,7 +374,9 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
   new T.Mesh(geo,new T.MeshDepthMaterial({...profundidad,side:T.DoubleSide})))
  // Las manchas de los carros parqueados y lo que lleva textura por las dos caras: en celular se enlazaban en marcha.
  if(telefono)siluetas.add(new T.InstancedMesh(geo,new T.MeshDepthMaterial(profundidad),1),
-  new T.Mesh(geo,new T.MeshDepthMaterial({...profundidad,map,side:T.DoubleSide})))
+  new T.Mesh(geo,new T.MeshDepthMaterial({...profundidad,map,side:T.DoubleSide})),
+  // Letreros y rejas recortados que dan sombra.
+  new T.Mesh(geo,new T.MeshDepthMaterial({...profundidad,map,alphaTest:.5})))
  lote.add(new T.Mesh(geo,new T.MeshBasicMaterial({fog:false})),
   new T.LineSegments(geo,new T.LineBasicMaterial({vertexColors:true})),
   new T.Mesh(geo,new T.MeshPhongMaterial({map})),
@@ -401,11 +407,9 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
   vitrina.onBeforeCompile=ventana.onBeforeCompile
   lote.add(new T.Mesh(geo,ventana),new T.Mesh(geo,vitrina))
  }
- const rgba=new T.BufferGeometry()
- rgba.setAttribute('color',new T.Float32BufferAttribute([1,1,1,1],4))
  lote.add(new T.Mesh(rgba,new T.MeshBasicMaterial({map,transparent:true,vertexColors:true})))
- // El metal de las estaciones de TransMilenio (estacionTM.js), que en celular se enlazaba al llegar a la primera.
- if(telefono)lote.add(new T.Mesh(rgba,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})))
+ // El metal y los letreros de las estaciones de TransMilenio (estacionTM.js), que en celular se enlazaban al llegar a la primera.
+ if(telefono)lote.add(new T.Mesh(rgba,new T.MeshBasicMaterial({map,vertexColors:true})),new T.Mesh(rgba,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})))
  const gestos=new T.BufferGeometry(),punto=new T.Float32BufferAttribute([0,0,0],3)
  gestos.morphAttributes.position=[punto,punto]
  const espejo=new T.Scene(),copias=new T.Group()
@@ -423,6 +427,8 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  actores.add(new T.Mesh(geo,siluetaMovil()),new T.SkinnedMesh(geo,siluetaMovil()),
   // El protagonista lleva dos gestos, y su número cambia la clave del programa.
   new T.SkinnedMesh(gestos,siluetaMovil()))
+ // Una multitud por instancias trae el material que mueve su silueta en ese pase (sombras.js).
+ for(const o of mallas)if(o.userData.silueta){const s=o.clone();s.material=o.userData.silueta;actores.add(s)}
  // Material.copy serializa userData y no copia el código propio.
  const copiar=m=>{
   const datos=m.userData;m.userData={}

@@ -17,30 +17,8 @@ async function descargar(){
 const cuadro=()=>new Promise(r=>globalThis.requestAnimationFrame?requestAnimationFrame(()=>setTimeout(r,0)):setTimeout(r,0))
 const uso=q=>q.carga?q.tipo==='bike'?'repartoBici':'reparto':q.tipo
 
-export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=descargar}){
- const q=abrir(await traer()),raiz=new T.Group(),CUPO=ligeros.length+2
- raiz.name='Pilotos del tráfico';raiz.userData.figuraSol=raiz.userData.anticiparMateriales=true
- const puntos=await tablaPuntos(T,q,q.puestos.length/2,cuadro),luz=await laminaGris(T,q.luz,telefono,[]);await cuadro()
- const tinta=await laminaGris(T,q.tinta,telefono,[])
- // Una secuencia por persona y montura en que puede salir: andando, detenida y tendida.
- const filas=[],figuras=q.figuras.map(f=>({...f,sec:{}}));let reloj=performance.now()
- for(const f of figuras){
-  const e=esqueleto(f.rep,f.agarre)
-  for(const l of ligeros){
-   const b=l.obj.userData.montura;if(!f.usos.includes(uso(l))||b.clave in f.sec)continue
-   f.sec[b.clave]=filas.length
-   const poses=b.moto?[()=>motorista(e,b),()=>motorista(e,b,{quieto:true})]:Array.from({length:2*VUELTA},(_,i)=>()=>ciclista(e,b,1,i%VUELTA/VUELTA,i<VUELTA?{}:{de:'espera'}))
-   for(const hacer of [...poses,()=>tendido(e,b)]){
-    const m=new Float32Array(HUESOS*12);hacer().guardar(m,0);filas.push(m)
-    if(performance.now()-reloj>2){await cuadro();reloj=performance.now()}
-   }
-  }
- }
- const alto=Math.ceil(filas.length/POR_FILA),medias=new Uint16Array(HUESOS*3*POR_FILA*alto*4)
- filas.forEach((m,i)=>{const o=(floor(i/POR_FILA)*HUESOS*3*POR_FILA+i%POR_FILA*HUESOS*3)*4;for(let k=0;k<m.length;k++)medias[o+k]=T.DataUtils.toHalfFloat(m[k])})
- const poses=new T.DataTexture(medias,HUESOS*3*POR_FILA,alto,T.RGBAFormat,T.HalfFloatType);poses.needsUpdate=true
- if(telefono)for(const t of [puntos,poses])t.onUpdate=()=>{t.onUpdate=null;t.source.data={width:t.image.width,height:t.image.height,data:null}}
- const uniformes={puntosC:{value:puntos},posesC:{value:poses},luzC:{value:luz},tintaC:{value:tinta},escalaC:{value:new T.Vector4(...q.centro,q.escala)}}
+// Aparte, para enlazar sus dos programas en la carga (juego.js).
+export function materialesPiloto(T,uniformes={}){
  // El segundo hueso 31 marca el casco, que lleva su propio tinte y brilla.
  const sombreado=s=>{
   Object.assign(s.uniforms,uniformes)
@@ -67,6 +45,33 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
  const material=new T.MeshStandardMaterial({roughness:.8,metalness:0}),silueta=new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
  material.name='trafico-piloto'
  for(const [m,k] of [[material,''],[silueta,'-silueta']]){m.onBeforeCompile=sombreado;m.customProgramCacheKey=()=>'trafico-piloto'+k}
+ return {material,silueta}
+}
+export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=descargar}){
+ const q=abrir(await traer()),raiz=new T.Group(),CUPO=ligeros.length+2
+ raiz.name='Pilotos del tráfico';raiz.userData.figuraSol=raiz.userData.anticiparMateriales=true
+ const puntos=await tablaPuntos(T,q,q.puestos.length/2,cuadro),luz=await laminaGris(T,q.luz,telefono,[]);await cuadro()
+ const tinta=await laminaGris(T,q.tinta,telefono,[])
+ // Una secuencia por persona y montura en que puede salir: andando, detenida y tendida.
+ const filas=[],figuras=q.figuras.map(f=>({...f,sec:{}}));let reloj=performance.now()
+ for(const f of figuras){
+  const e=esqueleto(f.rep,f.agarre)
+  for(const l of ligeros){
+   const b=l.obj.userData.montura;if(!f.usos.includes(uso(l))||b.clave in f.sec)continue
+   f.sec[b.clave]=filas.length
+   const poses=b.moto?[()=>motorista(e,b),()=>motorista(e,b,{quieto:true})]:Array.from({length:2*VUELTA},(_,i)=>()=>ciclista(e,b,1,i%VUELTA/VUELTA,i<VUELTA?{}:{de:'espera'}))
+   for(const hacer of [...poses,()=>tendido(e,b)]){
+    const m=new Float32Array(HUESOS*12);hacer().guardar(m,0);filas.push(m)
+    if(performance.now()-reloj>2){await cuadro();reloj=performance.now()}
+   }
+  }
+ }
+ const alto=Math.ceil(filas.length/POR_FILA),medias=new Uint16Array(HUESOS*3*POR_FILA*alto*4)
+ filas.forEach((m,i)=>{const o=(floor(i/POR_FILA)*HUESOS*3*POR_FILA+i%POR_FILA*HUESOS*3)*4;for(let k=0;k<m.length;k++)medias[o+k]=T.DataUtils.toHalfFloat(m[k])})
+ const poses=new T.DataTexture(medias,HUESOS*3*POR_FILA,alto,T.RGBAFormat,T.HalfFloatType);poses.needsUpdate=true
+ if(telefono)for(const t of [puntos,poses])t.onUpdate=()=>{t.onUpdate=null;t.source.data={width:t.image.width,height:t.image.height,data:null}}
+ const uniformes={puntosC:{value:puntos},posesC:{value:poses},luzC:{value:luz},tintaC:{value:tinta},escalaC:{value:new T.Vector4(...q.centro,q.escala)}}
+ const {material,silueta}=materialesPiloto(T,uniformes)
  const vacio=new T.BufferAttribute(new Float32Array(3),3)
  const mallas=q.largo.map((largo,i)=>{
   const g=new T.BufferGeometry();g.setIndex(indiceTiras(T,largo,q.tira));g.setAttribute('position',vacio);g.setAttribute('normal',vacio)

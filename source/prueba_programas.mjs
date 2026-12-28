@@ -58,6 +58,11 @@ try{
  assert.equal(destino,previo);assert.equal(cara,3);assert.equal(nivel,2)
  while(espera.length){espera.shift()();ocioso.shift()()}
  assert.equal(espera.length,0)
+ // Un material sencillo con reflejo del cielo es otro programa; sin él, el de todos.
+ const cielo=new T.MeshPhongMaterial({envMap:new T.CubeTexture()})
+ veces.length=0;sinKHR(lote(new T.MeshPhongMaterial(),cielo))
+ while(espera.length){espera.shift()();ocioso.shift()()}
+ assert.deepEqual(veces,[cielo])
  const preparar=prepararProgramas(T,sala,cam,renderer)
  assert.equal(espera.length,1);assert.equal(preparados.length,0)
  espera.shift()();assert.equal(preparados.length,0)
@@ -268,7 +273,13 @@ try{
   }
  }}
  const variante=new T.MeshPhongMaterial()
- const completar=anticiparVariantes(T,sala,cam,sim,new T.MeshPhongMaterial(),[variante])
+ // El vidrio de las estaciones lleva la opacidad en el color; la multitud por instancias, su propia silueta.
+ const estacion=new T.MeshPhongMaterial({vertexColors:true}),multitud=new T.InstancedMesh(geo,new T.MeshStandardMaterial(),1)
+ estacion.userData.opacidadEnColor=true;multitud.userData.silueta=new T.MeshDepthMaterial()
+ const completar=anticiparVariantes(T,sala,cam,sim,new T.MeshPhongMaterial(),[variante,estacion],[],false,undefined,[multitud])
+ assert.equal(objetos.find(o=>o.material===estacion).geometry.attributes.color.itemSize,4)
+ assert.ok(objetos.includes(multitud))
+ assert.ok(objetos.some(o=>o.isInstancedMesh&&o.material===multitud.userData.silueta))
  assert.ok(objetos.some(o=>o.material===variante))
  assert.ok(objetos.some(({material:m})=>m.isMeshStandardMaterial&&m.vertexColors&&!m.map))
  assert.ok(objetos.some(({material:m})=>m.isMeshPhongMaterial&&m.vertexColors&&m.map&&!m.alphaTest&&m.side===T.FrontSide))

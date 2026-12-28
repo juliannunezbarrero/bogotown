@@ -964,7 +964,10 @@ export function programasAutos(){
  const q={real:true,obj:{scale:{y:1,z:1}},luz:new T.Vector3(),giro:new T.Vector4()}
  // Los lotes lejanos usan instancias. El primer auto cercano necesita
  // además las variantes individuales de la pintura y la moldura.
- return [mats.auto,acabado,cristal,farosReales(q),ruedas(q,new T.Vector4())]
+ // La chapa de los buses de cerca lleva textura, y la sombra de contacto suelta no usa la variante del lote.
+ const bus=reflejarAuto(mats.auto.clone(),mats.sonda,true)
+ bus.map=new T.Texture()
+ return [mats.auto,acabado,cristal,farosReales(q),ruedas(q,new T.Vector4()),bus,sombra.material]
 }
 // Una malla mínima por pieza del lote de carros reales (piezasReales): el lote cambia la clave del programa.
 export function mallasAutos(){

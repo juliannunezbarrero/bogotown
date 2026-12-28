@@ -1070,6 +1070,7 @@ export function fabricaEstacionTM(T,mats={}){
  const opaco=mats.estacionOpaco??new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.BackSide})
  const vidrio=mats.estacionVidrio??new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,forceSinglePass:true,
   transparent:true,depthWrite:false,specular:0x5a6468,shininess:90,envMap:mats.env??null,reflectivity:.16,combine:T.MixOperation})
+ vidrio.userData.opacidadEnColor=true
  const letrero=mats.estacionLetreros??new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})
  let atlas=null
  if(typeof document!=='undefined'){

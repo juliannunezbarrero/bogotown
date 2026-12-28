@@ -35,7 +35,7 @@ import {cine,lentePara,acercarLente,toma,rezago,brazo} from './lente.js'
 import {actualizarTramos,materialTela} from './tramos.js'
 import {anticiparExcavacion} from './desniveles.js'
 import {primero,entradaCilindro,libre as tramoLibre} from './impactos.js'
-import {vida,muestraPersona,bajarConductor,tocarPeaton,alarmaPeatones} from './vida.js'
+import {vida,muestraPersona,materialHuella,bajarConductor,tocarPeaton,alarmaPeatones} from './vida.js'
 import {perros,anticipoPerro} from './perros.js'
 import {deportistas} from './deportistas.js'
 import {desgaste,humoCompartido} from './desgaste.js'
@@ -371,14 +371,20 @@ ciudad.alcanceInicial=cercaMinima
 // cuadras: sin enlace en paralelo, pedidos todos al final eran varios segundos de carga sin nada más que hacer.
 async function pedirVariantes(goteo=false){
  const autos=programasAutos(),marcados=anticiparActores(autos)
- const calles=[...autos,materialTela(),...piso.anticipar,...anticiparExcavacion(mats,T)]
+ const calles=[...autos,materialTela(),materialHuella(),...piso.anticipar,...anticiparExcavacion(mats,T)]
  if(Math.hypot(p.x,p.z+115)<760)calles.push(...recorte94.anticipar)
  const figuras=[]
  if(Math.hypot(p.x-1750,p.z-8600)<1200){
   const {anticipoEstatua}=await import('./centroVida.js')
   figuras.push(anticipoEstatua(T))
  }
- return anticiparVariantes(T,scene,camera,renderer,mats.windows,calles,figuras,marcados,reflejar(mats.windows.clone(),mats.sonda),goteo?mallasAutos():[],goteo)
+ const mallas=goteo?mallasAutos():[]
+ // Los pilotos del tráfico llegan ya jugando: sin enlace en paralelo se enlazaban en pleno cuadro.
+ if(goteo)await import('./pilotosTrafico.js').then(m=>{
+  const {material,silueta}=m.materialesPiloto(T),o=new T.InstancedMesh(new T.BufferGeometry(),material,1)
+  o.userData.silueta=silueta;mallas.push(o)
+ }).catch(()=>{})
+ return anticiparVariantes(T,scene,camera,renderer,mats.windows,calles,figuras,marcados,reflejar(mats.windows.clone(),mats.sonda),mallas,goteo)
 }
 const sinVariantes=e=>console.warn('No se pudo adelantar el enlace de materiales.',e)
 let variantes=null
@@ -388,6 +394,7 @@ if(deUnoEnUno&&precompilar&&!soloVista){
  const anticipar=scene.userData.anticiparPrograma
  if(anticipar){
   anticipoPerro().forEach(anticipar)
+  for(const m of piso.anticiparLotes?.()??[])anticipar(new T.InstancedMesh(new T.BufferGeometry(),m,1))
   import('./casasPopulares.js').then(m=>m.anticipoCasas(T,mats)).then(l=>l.forEach(anticipar)).catch(e=>console.warn('No se pudieron adelantar las casas.',e))
  }
  ciudad.alCeder=()=>variantes?.paso()
