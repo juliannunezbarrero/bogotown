@@ -4,7 +4,7 @@ import {inflar} from './inflar.js'
 import {altura} from './relieve.js'
 import {invasionTM} from './carrilTM.js'
 import {bloqueoTM} from './pisoTM.js'
-import {hueco94} from './hundido.js'
+import {hueco94,islote94} from './hundido.js'
 import {excavado} from './desniveles.js'
 import {rutaPeatonal} from './carriles.js'
 import {bloqueo,carrilParalelo} from './espacio.js'
@@ -1345,7 +1345,7 @@ function entradaRadio(x,y,z,u,v,w,r){
 // comparar el primer contacto con otros objetos del mismo segmento.
 export function tocarPeaton(x,y,z,tx,ty,tz,radio=0){
  const u=tx-x,v=ty-y,w=tz-z
- let t=Infinity,peaton
+ let t=Infinity,peaton,cabezazo=false
  for(const q of visibles){
   if(!q.g?.visible||q.cobertura.value<.25||q.reaccion?.caida)continue
   const p=q.g.position,s=q.g.scale.y,r=.28*s+radio
@@ -1354,13 +1354,13 @@ export function tocarPeaton(x,y,z,tx,ty,tz,radio=0){
   const lado=entradaRadio(X,0,Z,u,0,w,r),alto=Y+v*lado
   let h=min(entradaRadio(X,Y-pie,Z,u,v,w,r),entradaRadio(X,Y-cabeza,Z,u,v,w,r))
   if(alto>=pie&&alto<=cabeza)h=min(h,lado)
-  if(h<=1&&h<t){t=h;peaton=q}
+  if(h<=1&&h<t){t=h;peaton=q;cabezazo=Y+v*h>cabeza-.03*s}
  }
  if(!peaton)return null
  const g=peaton.g,L=hypot(u,w)
  const dx=L>1e-5?u/L:-sin(g.rotation.y),dz=L>1e-5?w/L:-cos(g.rotation.y)
  let usado=false
- return {t,golpe(danio){
+ return {t,cabeza:cabezazo,golpe(danio){
   if(usado||peaton.g!==g||!g.visible||peaton.reaccion?.caida||!(danio>0))return
   usado=true
   const primera=(peaton.salud??100)===100
@@ -1453,7 +1453,7 @@ function pasoOcupado(x,z,u,v){
  if(x>1408&&x<1664&&z>6669&&z<7181&&museoTM?.nivelMuseo(x,z)!=null)return true
  // Los caminantes de superficie no cambian de nivel. Desviarlos desde
  // donde empieza el recorte de la rampa (7 cm), antes de que floten.
- return hueco94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35,altura)||carrilParalelo(x,z,u,v)||enCorredor(x,z)
+ return hueco94(x,z)||islote94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35,altura)||carrilParalelo(x,z,u,v)||enCorredor(x,z)
 }
 function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio,pisos}){
  const {A,B,start,fin,ancho:linea}=rutaPeatonal(x,z,u,v,a,b,ancho,bloqueo,pasoOcupado)

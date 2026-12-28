@@ -41,7 +41,8 @@
 import {readdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {basename,resolve} from 'node:path'
 import {gunzipSync} from 'node:zlib'
-const RAIZ=new URL('../../',import.meta.url).pathname,DIR=RAIZ+'source/predios/cerramientos/'
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),DIR=RAIZ+'source/predios/cerramientos/'
 const r2=v=>Math.round(v*100)/100||0
 const base={
  'reja-zocalo':{alto:2.5,color:'#17191b',zocalo:'#e4e2da',altoZocalo:.5,vano:2.5},

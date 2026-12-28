@@ -18,13 +18,14 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve,normalize} from 'node:path'
+import {fileURLToPath} from 'node:url'
 
 const arg=Object.fromEntries(process.argv.slice(2).join(' ').split(/\s*--/).filter(Boolean).map(s=>{
  const i=s.indexOf(' ');return i<0?[s,'1']:[s.slice(0,i),s.slice(i+1).trim().replace(/^'|'$/g,'')]
 }))
 const num=(k,d)=>arg[k]===undefined?d:Number(arg[k])
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
-const dist=resolve(arg.dist||new URL('../dist',import.meta.url).pathname)
+const dist=resolve(arg.dist||fileURLToPath(new URL('../dist',import.meta.url)))
 const [ancho,alto]=(arg.win||'393,851').split(',').map(Number),dpr=num('dpr',2.75)
 const real=!!arg.adb
 const tarjeta=real?null:arg.tarjeta||'Adreno (TM) 610',memoria=real?0:num('memoria',4)

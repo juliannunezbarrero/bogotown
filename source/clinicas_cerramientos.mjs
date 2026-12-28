@@ -3,7 +3,8 @@
 //   uv run --with shapely,numpy,scipy python source/parqueaderos/generar.py && node source/predios/cerramientos.mjs
 import {readFileSync,writeFileSync} from 'node:fs'
 import {planta} from '../dist/clinicasPiezas.js'
-const R=new URL('.',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const R=fileURLToPath(new URL('.',import.meta.url))
 const san=planta([356.2,8878.6],[496.9,8892.6]),P=(...a)=>a.map(([s,d])=>san(s,d).map(v=>Math.round(v*100)/100))
 const jose={predio:'Hospital de San José',fuente:'Fotos de calle de abr-2025 (Carreras 18 y 19) y límite 962128768 de OpenStreetMap (ODbL)',dentro:san(70,60),tramos:[
  {nombre:'Reja de la Plaza España, occidente',tipo:'reja-zocalo',alto:2.3,color:'#16191a',zocalo:'#d9d4c6',altoZocalo:.35,seto:{alto:1.5,fondo:.7},puntos:P([-1.1,-4],[61.6,-4.9])},

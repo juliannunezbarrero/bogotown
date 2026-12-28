@@ -5,7 +5,8 @@
 // El relieve parte del horizonte de 48 m y se empalma con la página vecina del MDT.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
-const D=new URL('../../dist/',import.meta.url).pathname,U=D+'ciudad/urbana/'
+import {fileURLToPath} from 'node:url'
+const D=fileURLToPath(new URL('../../dist/',import.meta.url)),U=D+'ciudad/urbana/'
 const leer=f=>{const b=readFileSync(f);return b[0]===31?gunzipSync(b):b}
 function matriz(f,w,h,escala){
  const b=leer(f),d=new Int16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),a=new Float64Array(d.length)

@@ -5,7 +5,8 @@
 // dist/ciudad.js, entre las marcas CELDAS4. Si dos ramas chocan ahí, se resuelve corriéndolo otra vez.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
-const RAIZ=new URL('../',import.meta.url).pathname,base=process.argv.slice(2).find(a=>a!=='--revisar')||execFileSync('git',['rev-list','--max-parents=0','HEAD'],{cwd:new URL('../',import.meta.url).pathname,encoding:'utf8'}).trim().split('\n').at(-1)
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../',import.meta.url)),base=process.argv.slice(2).find(a=>a!=='--revisar')||execFileSync('git',['rev-list','--max-parents=0','HEAD'],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'}).trim().split('\n').at(-1)
 const revisar=process.argv.includes('--revisar'),viejos=[]
 const escribir=(ruta,texto)=>{viejos.push(ruta.replace(RAIZ,''));if(!revisar)writeFileSync(ruta,texto)}
 const filas=new Map(),puestas=/CELDAS4 inicio[^\n]*\n[^`]*`([^`]*)`/.exec(readFileSync(RAIZ+'dist/ciudad.js','utf8'))?.[1]||''

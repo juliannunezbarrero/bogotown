@@ -9,7 +9,7 @@ import {gunzipSync} from 'node:zlib'
 import {mkdtemp,readFile,copyFile,writeFile,rm,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
-import {pathToFileURL} from 'node:url'
+import {pathToFileURL,fileURLToPath} from 'node:url'
 
 const propia=!process.argv[2]
 const base=propia?new URL('../dist/',import.meta.url):pathToFileURL(resolve(process.argv[2])+'/')
@@ -33,7 +33,7 @@ export class Batch{constructor(g){this.g=g}box(){}rod(){}face(){}finish(){}}`,
 let fallas=0
 const comprobar=(ok,msg)=>{if(propia)assert.ok(ok,msg);else if(!ok){fallas++;console.log('  partida:',msg)}}
 try{
- const dir=propia?new URL('../dist/',import.meta.url).pathname:resolve(process.argv[2])
+ const dir=propia?fileURLToPath(new URL('../dist/',import.meta.url)):resolve(process.argv[2])
  for(const n of await readdir(dir))if(n.endsWith('.js')&&!stubs[n])await copyFile(join(dir,n),join(tmp,n))
  for(const [n,s] of Object.entries(stubs))await writeFile(join(tmp,n),s)
  const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}}),measureText:t=>({width:t.length*15})},{get:(o,k)=>o[k]||(()=>{})})

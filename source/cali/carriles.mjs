@@ -1,7 +1,8 @@
 // Lo que separador.py no puede leer de las celdas: carriles de TransMilenio a ras, tableros y zanjas junto a la Avenida Ciudad de Cali.
 // Lo corre separador.py; imprime JSON: {tm:[[puntos,semiancho]], losas:[[puntos,semiancho]], zanjas:[[x,z]]}.
 import {readFileSync} from 'node:fs'
-const R=new URL('../../dist/',import.meta.url).pathname,E=JSON.parse(readFileSync(new URL('eje.json',import.meta.url)))
+import {fileURLToPath} from 'node:url'
+const R=fileURLToPath(new URL('../../dist/',import.meta.url)),E=JSON.parse(readFileSync(new URL('eje.json',import.meta.url)))
 globalThis.fetch=async u=>new Response(readFileSync(R+String(u).split('?')[0]))
 const [{rutas},{calzadasDistritales},{calzadasFaltantes},{calzadasRas},{calzadasZonas,fueraDeCalzadas},{tableros},{excavado}]=await Promise.all(['redTM','operacionTM','recorridosTM','estructurasTM','crucesZonas','viaductos','desniveles'].map(n=>import(R+n+'.js')))
 const G=new Map();for(const p of E){const k=Math.floor(p[0]/60)+'_'+Math.floor(p[1]/60);G.has(k)?G.get(k).push(p):G.set(k,[p])}

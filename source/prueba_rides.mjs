@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile,unlink} from 'node:fs/promises'
 import {readFileSync} from 'node:fs'
-import {pathToFileURL} from 'node:url'
+import {pathToFileURL,fileURLToPath} from 'node:url'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 const rides=await readFile(new URL('../dist/rides.js',import.meta.url),'utf8')
@@ -20,12 +20,12 @@ assert.match(control,/for\(const c of rides\)/)
 assert.match(control,/poseRide\(c\)/)
 assert.match(juego,/createRides\(\)/)
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
-const three=pathToFileURL(new URL('../dist/three.module.min.js',import.meta.url).pathname).href
+const three=pathToFileURL(fileURLToPath(new URL('../dist/three.module.min.js',import.meta.url))).href
 const runtime=rides
  .replace("import {T,scene} from './render.js'","import * as T from '"+three+"';const scene=new T.Scene()")
  .replace("import {ubicarAuto} from './cars.js'","const ubicarAuto=(q,x,z,a)=>{q.x=x;q.z=z;q.a=a;q.obj.position.set(x,0,z);q.obj.rotation.set(0,-a,0,'YXZ')}")
- .replace("from './autosReales.js'","from '"+pathToFileURL(new URL('../dist/autosReales.js',import.meta.url).pathname).href+"'")
- .replace("from './jinete.js'","from '"+pathToFileURL(new URL('../dist/jinete.js',import.meta.url).pathname).href+"'")
+ .replace("from './autosReales.js'","from '"+pathToFileURL(fileURLToPath(new URL('../dist/autosReales.js',import.meta.url))).href+"'")
+ .replace("from './jinete.js'","from '"+pathToFileURL(fileURLToPath(new URL('../dist/jinete.js',import.meta.url))).href+"'")
 const runtimePath=join(tmpdir(),'rides-three-'+process.pid+'.mjs')
 await writeFile(runtimePath,runtime)
 // Primera pasada sin las mallas reales: todos usan la versión generada.

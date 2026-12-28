@@ -9,6 +9,7 @@ import {readFile} from 'node:fs/promises'
 import {existsSync,readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {leerMatriz} from '../paginas_mdt.mjs'
+import {fileURLToPath} from 'node:url'
 const raiz=new URL('../../',import.meta.url),{abs,floor,hypot,max,min,round}=Math
 globalThis.fetch=async p=>new Response(await readFile(new URL('dist/'+String(p).split('?')[0],raiz)))
 const {altura,cargarPagina,cargarRelieve}=await import('../../dist/relieve.js')
@@ -59,7 +60,7 @@ export async function medir(){
  const junta=r=>r.sort((a,b)=>b[2]-a[2]).reduce((k,a)=>{if(k.every(b=>hypot(a[0]-b[0],a[1]-b[1])>60))k.push(a);return k},[])
  return {calles,previas:junta(previas),hondas:junta(hondas),rampas:junta(rampas)}
 }
-if(process.argv[1]===new URL(import.meta.url).pathname){
+if(process.argv[1]===fileURLToPath(import.meta.url)){
  const r=await medir();console.log({calles:r.calles,hondonadasAntes:r.previas.length,hondonadas:r.hondas.length,rampasNuevas:r.rampas.length})
  const f=a=>a.map(q=>`${round(q[0])},${round(q[1])} ${q[2].toFixed(1)} ${q[3]}`+(q[5]!==undefined?` peso ${q[5]} antes ${q[6].toFixed(1)}`:'')).join('\n  ')
  if(process.argv.includes('--lista'))console.log('hondonadas\n  '+f(r.hondas)+'\nrampas\n  '+f(r.rampas)+'\nantes\n  '+f(r.previas))

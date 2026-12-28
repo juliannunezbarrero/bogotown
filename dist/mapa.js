@@ -2,7 +2,8 @@ import {abreviar,rotular,reservar,distancia,colorMapa} from './cartografia.js'
 import {interiorMapa} from './cobertura.js'
 import {bloquesPintados} from './sueloPintado.js'
 import {lejana} from './relieve.js'
-import {$,lighting,horaLocal,mobile} from './render.js'
+import {$,lighting,horaLocal} from './render.js'
+import {tactil} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {tr} from './idioma.js'
 import {seguirDedo} from './dedo.js'
@@ -326,7 +327,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  const verMarca=crear('button','','verMarca')
  verMarca.hidden=true;barraMapa.before(verMarca)
  let elegido=null,marca=null,pulsables=[],ventana=[],ultimoMetro=-1
- const miniTexto=$('#mini span'),rotuloMini=doble(tr(mobile?'Mapa':'Mapa · G'),tr('Mapa')+' '+glifo('↑'))
+ const miniTexto=$('#mini span'),rotuloMini=doble(tr(tactil?'Mapa':'Mapa · G'),tr('Mapa')+' '+glifo('↑'))
  miniTexto.innerHTML=rotuloMini
  function preguntar(si){
   duda.hidden=!si;marcar.hidden=viajarYa.hidden=quitar.hidden=si

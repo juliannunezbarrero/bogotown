@@ -16,6 +16,7 @@ import {ANDA,CICLO,FILAS_GENTE,POSE,faseTimon,figurasTM} from './figurasTM.js'
 import {PUENTE,afueraTM,extensionTM} from './afueraTM.js'
 import {aforoTM,azar,planoCompleto,planoTM} from './pasosTM.js'
 import {puertasBus} from './articulado.js'
+import {mobile} from './telefono.js'
 import {PISO_BUS,conductorBus,puestosBus} from './interiorArticulado.js'
 const {abs,atan2,cos,exp,floor,hypot,max,min,sin,sqrt,PI}=Math
 const giro=a=>atan2(sin(a),cos(a))
@@ -52,7 +53,7 @@ function repartir(plano,n,p){
 }
 
 export function pasajerosTM(T,scene,altura,opciones={}){
- const movil=opciones.movil??!!globalThis.matchMedia?.('(pointer:coarse)').matches
+ const movil=opciones.movil??mobile
  const figuras=opciones.figuras??figurasTM(T,scene,{movil,...opciones.dibujo})
  const r=azar(opciones.semilla??20261221),K=figuras.claves.length
  const activas=[],libres=[],todas=[],buses=new Map(),cand=[],lista=[]

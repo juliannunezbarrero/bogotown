@@ -9,8 +9,9 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 const arg=process.argv.slice(2),opcion=(k,d)=>{const i=arg.indexOf('--'+k);return i<0?d:arg.splice(i,2)[1]}
-const copia=resolve(opcion('copia',new URL('..',import.meta.url).pathname)),consulta=opcion('consulta','calidad=maxima'),espera=+opcion('espera',6000),win=opcion('win','1280,720')
+const copia=resolve(opcion('copia',fileURLToPath(new URL('..',import.meta.url)))),consulta=opcion('consulta','calidad=maxima'),espera=+opcion('espera',6000),win=opcion('win','1280,720')
 const extra=JSON.parse(await readFile(opcion('extra','/dev/null'),'utf8').catch(()=>'')||'{}')
 const carpeta=resolve(arg.shift()),tomas=arg.map(t=>{const i=t.indexOf(':'),[x,z,a=0,pitch=0,alto=1.955,nivel=0]=t.slice(i+1).split(',').map(Number);return {nombre:t.slice(0,i),x,z,a,pitch,alto,nivel}})
 await mkdir(carpeta,{recursive:true})

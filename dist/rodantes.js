@@ -1,6 +1,7 @@
 import {cierre} from './calzadaCerrada.js'
 // Tráfico ligero. Los circuitos se comparten con los carros, pero cada piloto
 // decide su velocidad y su posición lateral. El jugador conserva sus monturas.
+import {entradaCilindro} from './impactos.js'
 const {sin,cos,min,max,abs,hypot}=Math
 const calles=[0,0,4,0,5,1,2,4,0,5,2,1,0]
 let estreno=0 // revisión de la ciclovía ya aplicada
@@ -151,7 +152,7 @@ function animarPiloto(q,p,r,u,v,giro,apoyo,pausa,levantar){
 // detenerse, el piloto se separa y la montura se incorpora donde quedó.
 function recuperar(q,p,dt,bloqueo,pose){
  const r=q.vuelco,bici=q.tipo==='bike',radio=bici?.34:.42
- const pausa=r.parqueada&&r.caida?Infinity:r.caida?(bici?3.1:4.2):.42,levantar=r.caida?1.12:.34
+ const pausa=r.muerto||r.parqueada&&r.caida?Infinity:r.caida?(bici?3.1:4.2):.42,levantar=r.caida?1.12:.34
  r.t+=dt
  if(r.reposo&&r.t<pausa)return
  const u=sin(q.a),v=cos(q.a)
@@ -195,6 +196,43 @@ function recuperar(q,p,dt,bloqueo,pose){
  }
 
 }
+// Bala o puño contra quien va en moto o bicicleta. Mismo contrato que
+// tocarPeaton: {t,golpe(daño)}. Cualquier herida lo tumba; sin salud no se levanta.
+export function tocarPiloto(m,x,y,z,tx,ty,tz,radio,bloqueo){
+ const u=tx-x,v=ty-y,w=tz-z
+ let t=Infinity,q
+ for(const o of m.ligeros){
+  if(!o.activo||!o.obj.visible||o.vuelco?.muerto)continue
+  const r=o.vuelco,tendido=o.tipo==='bike'?3.1:4.2,suelo=r?.caida&&r.t<tendido
+  // Mientras se monta otra vez va de un lado a otro: ahí no se le da.
+  if(r?.caida&&!suelo&&r.t<tendido+1.12)continue
+  const h=entradaCilindro(x-(suelo?r.px:o.x),y-o.obj.position.y,z-(suelo?r.pz:o.z),u,v,w,(suelo?.55:.34)+radio,suelo?.6:1.72)
+  if(h<=1&&h<t){t=h;q=o}
+ }
+ if(!q)return null
+ let usado=false
+ return {t,cabeza:!q.vuelco&&y+v*t-q.obj.position.y>1.42,golpe(daño){
+  if(usado||!q.activo||q.vuelco?.muerto||!(daño>0))return
+  usado=true
+  const primera=(q.salud??100)===100,antes=q.vuelco
+  q.salud=max(0,(q.salud??100)-daño)
+  const muerto=q.salud===0
+  if(antes?.caida&&antes.t<(q.tipo==='bike'?3.1:4.2))antes.muerto=muerto
+  else{
+   // Conserva parte de la marcha y cae hacia el lado contrario al tiro.
+   const ex=sin(q.a),ez=-cos(q.a),L=hypot(u,w)||1,rodar=min(5,(q.marcha||0)*.6)
+   const vx=ex*rodar+u/L*1.2,vz=ez*rodar+w/L*1.2,velocidad=hypot(vx,vz)||1
+   const lado=vx*cos(q.a)+vz*sin(q.a)<0?-1:1
+   let salida=lado
+   if(bloqueo(q.x-ez*salida*1.3,q.z+ex*salida*1.3,.32,null,true,q.nivel||0))salida=-salida
+   q.vuelco={auto:null,t:0,caida:true,muerto,dx:vx/velocidad,dz:vz/velocidad,dist:min(3.2,velocidad*.45),recorrido:0,
+    x:antes?.x??q.x,z:antes?.z??q.z,lado,parqueada:false,salida,frontal:0,px:q.x,pz:q.z,desliz:0,altura:.04,fuerza:3,articulado:antes?.articulado}
+   q.marcha=0;q.hueco=null
+   m.registrarCaida?.(q,true)
+  }
+  return muerto?'bajaPeaton':primera?'peaton':'herida'
+ }}
+}
 export function circular(p,dt,fuera,iniciar,muestra,bloqueo,pose,trazar,inicial=false){
  const m=p.movilidad
  // Los autos permanecen quietos durante esta llamada. Los apoyos de cada
@@ -212,6 +250,11 @@ export function circular(p,dt,fuera,iniciar,muestra,bloqueo,pose,trazar,inicial=
     q.activo=q.obj.visible=false;q.ruta=null
    }
   }
+  if(q.vuelco?.muerto&&q.activo){
+   // Quien no se levanta queda ahí mientras se vea; después se libera la vía.
+   const dx=q.x-p.x,dz=q.z-p.z
+   if(q.vuelco.t>20&&!enVista(dx,dz)){restaurar(q);q.activo=q.obj.visible=false;q.ruta=null}
+  }
   if(q.vuelco){recuperar(q,p,dt,bloqueo,pose);continue}
   const nuevo=!q.activo,bici=q.tipo==='bike'
   if(nuevo){
@@ -219,7 +262,7 @@ export function circular(p,dt,fuera,iniciar,muestra,bloqueo,pose,trazar,inicial=
    if(!inicial&&q.espera>0)continue
    q.espera=.24+(q.turno%5)*.054;q.fuera=fuera
    if(!(fuera?iniciar(q,p,inicial):salida(q,p,fz,trazar,inicial)))continue
-   q.lateral=q.lado;q.marcha=0;q.hueco=null;q.hasta=q.revisar=q.bloqueado=0
+   q.salud=100;q.lateral=q.lado;q.marcha=0;q.hueco=null;q.hasta=q.revisar=q.bloqueado=0
    q.ambarX=undefined;q.hastaRojo=Infinity
   }
   if(!nuevo&&q.marcha===0&&q.bloqueado>m.reloj)continue

@@ -150,6 +150,20 @@ try{
   dichos.length=0;p.seat={a:0};Object.assign(p,{x:vivo.x,z:vivo.z+1.5,v:12});cuadros(3)
   const g=dichos.filter(m=>m.t==='golpe'&&m.a===id);assert.equal(g.length,1);assert.deepEqual([g[0].c[0],g[0].c[1],g[0].p],[0,-1,1]);assert.ok(g[0].daño>=90)
   assert.ok(!enSala.some(q=>tocaAuto(q,vivo.x,vivo.z,.1)),'Al que se atropella no se le estrella uno')
+  // Dos carros rozándose siguen siendo un solo choque, aunque dure segundos; separados y otra vez de frente, es otro.
+  {
+   const real=performance.now.bind(performance);let ahora=real()+5000;performance.now=()=>ahora
+   const carro=(z,v)=>llega({t:'l',j:[[id,vivo.x,z,0,0,0,v,1,0,0,0,0]]});let suyo=vivo.z-60
+   const andar=(n,mia,suya)=>{for(let k=0;k<n;k++){ahora+=1000/60;p.z-=mia/60;suyo-=suya/60;p.v=mia;if(k%6===0)carro(suyo,suya);red.actualizar(1/60,{arma:0,ataque:-1})}}
+   p.seat={a:0};Object.assign(p,{x:vivo.x+30,z:suyo,a:0});andar(120,0,0);assert.ok(Math.abs(red.puntos().find(q=>Math.hypot(q.x-vivo.x,q.z-suyo)<2).z-suyo)<1)
+   dichos.length=0;Object.assign(p,{x:vivo.x+1.6,z:suyo+6});andar(20,20,12);andar(300,12,12)
+   const golpes=()=>dichos.filter(m=>m.t==='golpe'&&m.a===id).length
+   assert.equal(golpes(),1,'Rozándose cinco segundos')
+   andar(90,0,12);andar(60,20,0);assert.equal(golpes(),2,'Otro choque, tras separarse')
+   // Uno se baja, vuelve a subir y choca otra vez: cuenta.
+   p.seat=null;andar(60,0,0);p.seat={a:0};Object.assign(p,{z:suyo+9});andar(50,20,0);assert.equal(golpes(),3,'Después de bajarse')
+   performance.now=real
+  }
   // Y al revés: el atropellado sale despedido.
   p.seat=null;Object.assign(p,{x:vivo.x+40,z:vivo.z,v:0});cuadros(2);vidaPropia.dañar=n=>danos.push(n)
   const z=p.z;llega({t:'golpe',de:id,daño:64,p:1,c:[0,1,8]});cuadros(90);assert.deepEqual(danos,[64]);assert.ok(p.z-z>.8&&p.z-z<4,'Empujón: '+(p.z-z))

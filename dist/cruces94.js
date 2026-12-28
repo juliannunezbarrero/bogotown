@@ -258,7 +258,13 @@ export function* mallasCruces94(T,grupo,altura,materiales,sobreRamal){
    const p=interpolar
    for(let j=0;j<n;j++){
     const A=p(a,c,j/n),B=p(b,d,j/n),C=p(b,d,(j+1)/n),D=p(a,c,(j+1)/n)
-    const puente=sobreRamal(...p(p(A,B,.5),p(C,D,.5),.5))
+    // Cada borde se mira aparte: donde sólo el canto del andén vuela sobre
+    // el ramal, su centro está en tierra y también hace falta la baranda.
+    const volados=[[A,D,B],[B,C,A]].map(([borde,fin,interior])=>{
+     const [u,v]=rumbo(borde,interior),fuera=punto(p(borde,fin,.5),u,v,-.18)
+     return {borde,fin,u,v,fuera,vacio:!anden94(...fuera)&&sobreRamal(...fuera)}
+    })
+    const puente=volados.some(q=>q.vacio)||sobreRamal(...p(p(A,B,.5),p(C,D,.5),.5))
     // La plataforma mantiene el perfil accesible en la intersección con un vado.
     for(let k=0;k<columnas;k++){
      const t=k/columnas,s=(k+1)/columnas
@@ -268,12 +274,10 @@ export function* mallasCruces94(T,grupo,altura,materiales,sobreRamal){
     }
     if(++franjas%8===0)yield
     if(!puente)continue
-    for(const [borde,fin,interior] of [[A,D,B],[B,C,A]]){
-     const m=p(borde,fin,.5),[u,v]=rumbo(borde,interior)
-     const fuera=punto(m,u,v,-.18)
+    for(const {borde,fin,u,v,fuera,vacio} of volados){
      if(anden94(...fuera))continue
      canto('cantoPeaton94',borde,fin,-.08,ANDEN)
-     if(!sobreRamal(...fuera))continue
+     if(!vacio)continue
      canto('barandaPeaton94',borde,fin,ANDEN+.98,ANDEN+1.05)
      canto('barandaPeaton94',borde,fin,ANDEN+.50,ANDEN+.54)
      // Pasamanos con cara superior y postes con dos caras. El antepecho

@@ -8,7 +8,8 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {terrazas,cotaTerraza,escaleras,vias,trazo,patios,mirador,casetaAntenas} from '../../dist/guadalupeDatos.js'
 import {CELDAS,libre as aObra} from './celdas.mjs'
-const RAIZ=new URL('../../',import.meta.url).pathname,{abs,min,max,hypot,floor,round,sqrt}=Math
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),{abs,min,max,hypot,floor,round,sqrt}=Math
 const M=JSON.parse(gunzipSync(readFileSync(new URL('mdt2025.json.gz',import.meta.url)))),W=M.ancho,H=M.q.length/W,N=W*H
 const X=k=>(M.g0+k%W)*8,Z=k=>(M.h0+floor(k/W))*8-115
 const suave=t=>{t=max(0,min(1,t));return t*t*(3-2*t)}

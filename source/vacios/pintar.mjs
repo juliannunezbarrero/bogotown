@@ -28,6 +28,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {rasterVacios,P} from './raster.mjs'
 import {contornos,dentro} from './contorno.mjs'
+import {fileURLToPath} from 'node:url'
 // Revisión de una tanda: --contorno id1,id2 carpeta dibuja sobre un recorte de Esri el núcleo de cada
 // mancha (rojo) y los bloques de 16 m que se pintarían si se aprobara (verde). No toca nada del juego.
 // Las ids son las del catálogo. Si la mancha ya está en aprobadas.json con recorte, lo dibuja (amarillo)
@@ -35,7 +36,7 @@ import {contornos,dentro} from './contorno.mjs'
 const args=process.argv.slice(2),k=args.indexOf('--contorno')
 const revisar=k<0?null:{ids:args[k+1].split(',').map(Number),carpeta:args[k+2]}
 if(k>=0)args.splice(k,3)
-const raiz=args[0]||new URL('../..',import.meta.url).pathname.replace(/\/$/,'')
+const raiz=args[0]||fileURLToPath(new URL('../..',import.meta.url)).replace(/\/$/,'')
 const rutaLista=raiz+'/source/vacios/datos/aprobadas.json',salida=raiz+'/dist/sueloPintado.js'
 // Código de 2 bits por bloque. 0 = sin cambio (lo decide el juego).
 // Barrios de casa con jardín (San José de Bavaria, Guaymaral): el lote es pasto aunque esté más construido.

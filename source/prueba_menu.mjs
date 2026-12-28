@@ -2,19 +2,25 @@
 // Gráficos del menú: sin tocar nada queda lo de siempre, lo guardado antes sigue valiendo y cada opción pone lo que
 // dice. Corre el trozo real de juego.js con una página de mentira. También, que lo de desarrollo no salga al jugador.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {copyFileSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {calidadInicial,quiereReconstruccion,limiteAhorro} from '../dist/escala.js'
 const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
 const juego=leer('juego.js'),pagina=leer('index.html')
 const almacen=(datos={})=>{const m=new Map(Object.entries(datos));return {m,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}}
 
-// Los pasos de cada equipo: computador, computador con poca memoria y celular.
+// Los pasos de cada equipo: computador, computador con poca memoria (con ?liviana=0) y celular, que también es el de 4 GB o menos.
 globalThis.document={}
 const pc=await import('../dist/nivelGrafico.js?pc')
 Object.defineProperty(globalThis,'navigator',{configurable:true,value:{deviceMemory:4}})
 const chico=await import('../dist/nivelGrafico.js?chico')
+// telefono.js decide una sola vez, al abrirse: el celular va con su propia copia de los dos.
 globalThis.matchMedia=()=>({matches:true})
-const celular=await import('../dist/nivelGrafico.js?celular')
+const aparte=mkdtempSync(join(tmpdir(),'menu-'));writeFileSync(join(aparte,'package.json'),'{"type":"module"}')
+for(const f of ['nivelGrafico.js','telefono.js'])copyFileSync(new URL('../dist/'+f,import.meta.url),join(aparte,f))
+const celular=await import(pathToFileURL(join(aparte,'nivelGrafico.js')));rmSync(aparte,{recursive:true,force:true})
 delete globalThis.document;delete globalThis.matchMedia
 assert.deepEqual(pc.FIJAS,{fluida:4,equilibrada:2,alta:0})
 assert.deepEqual(chico.FIJAS,{fluida:3,equilibrada:1,alta:0})

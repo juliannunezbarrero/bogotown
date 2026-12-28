@@ -236,8 +236,8 @@ export function step(dt,f,s,brake,run,piso,marcha){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
-  const giro=dinamica(p,c,dt,f,s,brake),a=p.a+giro
-  const x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
+  const giro=dinamica(p,c,dt,f,s,brake)
+  let a=p.a+giro,x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
   // Entre dos monturas se conserva la separación. Un automóvil transmite
   // parte de su impulso al piloto una vez confirmado el movimiento.
   if(c.tm){
@@ -249,6 +249,9 @@ export function step(dt,f,s,brake,run,piso,marcha){
   hit=c.ride&&p.movilidad?.invade(c,x,z,a)?1:conducir(p,x,z,a,piso,dt)
   if(hit){p.v=0;soltar(p);ubicarAuto(c,p.x,p.z,p.a)}
   else{
+   // Tras un roce el vehículo sigue a lo largo de lo que tocó.
+   const q=p.desvio
+   if(q){x=q.x;z=q.z;a=q.a;p.desvio=null}
    p.x=x;p.z=z;p.a=a
    if(c.ride){c.x=x;c.z=z;c.a=a;poseRide(c)}else ubicarAuto(c,x,z,a)
    // ubicarAuto restablece la rasante en cada paso. Nunca realimentar

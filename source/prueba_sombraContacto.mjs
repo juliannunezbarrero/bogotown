@@ -3,9 +3,9 @@
 //   node source/prueba_sombraContacto.mjs [carpeta dist]   (otra carpeta: para comparar versiones)
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {pathToFileURL} from 'node:url'
+import {pathToFileURL,fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
-const dist=pathToFileURL(resolve(process.argv[2]??new URL('../dist',import.meta.url).pathname)+'/').href
+const dist=pathToFileURL(resolve(process.argv[2]??fileURLToPath(new URL('../dist',import.meta.url)))+'/').href
 const T=await import(dist+'three.module.min.js'),texto=n=>readFileSync(new URL(n,dist),'utf8')
 const luz=l=>({vertexShader:T.ShaderLib[l].vertexShader,fragmentShader:T.ShaderLib[l].fragmentShader,uniforms:{}})
 

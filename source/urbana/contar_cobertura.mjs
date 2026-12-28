@@ -6,7 +6,8 @@
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {rasterVacios} from '../vacios/raster.mjs'
 import {areas,clasificar} from './coberturas.mjs'
-const RAIZ=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url))
 const a=process.argv.slice(2),k=a.indexOf('--detalle'),detalle=k<0?null:a.splice(k,2)[1]
 const copia=process.env.RASTER,P=2
 let G,W,H,X0,Z0

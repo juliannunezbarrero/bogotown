@@ -7,8 +7,9 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 const [plan,carpeta,...r]=process.argv.slice(2),puerto=Number(r[r.indexOf('--puerto')+1]||8941)
-const raiz=resolve(new URL('../..',import.meta.url).pathname),tipos={'.js':'text/javascript','.html':'text/html','.webp':'image/webp','.png':'image/png'}
+const raiz=resolve(fileURLToPath(new URL('../..',import.meta.url))),tipos={'.js':'text/javascript','.html':'text/html','.webp':'image/webp','.png':'image/png'}
 await mkdir(carpeta,{recursive:true})
 const servidor=createServer(async(q,s)=>{
  try{const f=join(raiz,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(raiz))throw 0

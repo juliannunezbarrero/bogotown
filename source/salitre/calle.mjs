@@ -8,7 +8,8 @@
 // las vías o el contorno que usa un módulo.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-const RAIZ=new URL('../../',import.meta.url).pathname,ALCANCE=90,PASO=8
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),ALCANCE=90,PASO=8
 globalThis.fetch=async p=>new Response(readFileSync(RAIZ+'dist/'+p))
 const salida=RAIZ+'dist/salitreCalle.js'
 if(!existsSync(salida))writeFileSync(salida,'export const caras={}\n')

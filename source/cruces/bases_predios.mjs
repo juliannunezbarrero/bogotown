@@ -6,7 +6,8 @@ import {readFile} from 'node:fs/promises'
 import {readFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
-const RAIZ=new URL('../../',import.meta.url).pathname,D=RAIZ+'dist/',[,,zona,,base='HEAD']=process.argv,{round,floor,min,max}=Math
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/',[,,zona,,base='HEAD']=process.argv,{round,floor,min,max}=Math
 async function suelo(b){
  globalThis.fetch=async p=>{const f=String(p).split('?')[0];return new Response(b&&f.includes('mdt')?execFileSync('git',['-C',RAIZ,'show',b+':dist/'+f],{maxBuffer:1e8}):await readFile(D+f))}
  const m=await import(D+'relieve.js?bases='+(b||'hoy'));await m.cargarRelieve();return m

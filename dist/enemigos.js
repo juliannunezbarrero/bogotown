@@ -7,9 +7,13 @@ import {protagonista,PERSONA} from './protagonista.js'
 import {ARMAS} from './arsenal.js'
 import {tr} from './idioma.js'
 import {blocked} from './control.js'
+import {tocaAuto} from './espacio.js'
 import {sueloDePie,lista as personajes} from './personajes.js'
 
 const ALCANCE=34
+// Segundos en el piso tras un atropello y lo que tarda en pararse.
+// PARADO: radio que necesita para ponerse de pie. El empujón usa el mismo, o quedaba donde ya no podía pararse.
+const TENDIDO=1.9,ALZAR=1.1,PARADO=.3
 const {sin,cos,atan2,min,max,abs,exp,sqrt,PI}=Math
 const paso=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
 const envolver=a=>atan2(sin(a),cos(a))
@@ -85,9 +89,12 @@ export function posarCaida(av,c,dt,suelo,pisoEn){
  const h=huesos(av),m=av.medidas
  if(!h||!m?.cadera||c.quieto)return
  c.t+=dt
- const ceder=paso(c.t/.25)
+ // Al levantarse recorre la caída al revés, sin péndulo.
+ const alzar=c.alzar>0?min(1,c.alzar/ALZAR):0
+ const ceder=paso(c.t/.25)*(1-paso((alzar-.35)/.65))
  const L=max(.45,.55*(m.coronilla||1.75)-.25*ceder)
- for(let i=0;i<4;i++){
+ if(alzar)c.th=c.max*(1-paso(alzar/.8))
+ else for(let i=0;i<4;i++){
   const d=dt/4
   c.w+=9.8/L*sin(c.th)*d;c.th+=c.w*d
   if(c.th>=c.max){c.th=c.max;c.w=c.w>1.2&&c.choques<2?-c.w*.16:0;c.choques++}
@@ -182,6 +189,10 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   const persona=elegir(datos)
   const e={...datos,persona,arma,modelo:ARMAS.indexOf(arma),vidaMax:datos.vida||100,vida:datos.vida||100,
    av:avatar(persona),activo:false,caida:0,tumbo:null,ataque:-1,espera:1+Math.random(),a:0,vel:0,tor:0,lado:1,tag:etiqueta(datos.nombre,datos.color)}
+  // Lo que choques.js mira de una persona de la calle.
+  e.g={scale:{y:1},get visible(){return vivo(e)&&!e.tumbo}}
+  Object.defineProperties(e,{px:{get:()=>e.x},pz:{get:()=>e.z}})
+  e.atropellar=r=>atropellar(e,r)
   scene.add(e.tag)
   e.tag.visible=false
   lista.push(e)
@@ -190,11 +201,74 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
  function activar(e,si){
   e.activo=si;e.vida=e.vidaMax;e.caida=0;e.tumbo=null;e.ataque=-1;e.espera=1.2+Math.random();e.suelo=null
   e.ve=false;e.revisar=0;e.rastroX=p.x;e.rastroZ=p.z;e.esquiva=0;e.herido=0;e.cobertura=null
-  e.vel=0;e.tor=0;e.giro=null;e.salir=null;e.atasco=0;e.mejor=Infinity
+  e.vel=0;e.tor=0;e.giro=null;e.salir=null;e.empuje=null;e.atasco=0;e.mejor=Infinity
   if(e.av.raiz)e.av.raiz.rotation.x=0
   if(!si){e.av.actualizar(0,{visible:false});e.tag.visible=false}
  }
  const vivo=e=>e.activo&&e.vida>0
+
+ // Contacto con el carro del jugador (choques.js). Un roce lento lo aparta;
+ // desde 3 m/s cae, y sólo un golpe fuerte lo deja fuera de combate.
+ function atropellar(e,r){
+  e.empuje={x:r.dx,z:r.dz,dist:r.dist,hecho:0,t:0,T:r.caida?.8:.38,auto:r.auto}
+  e.vel=0;e.giro=null;e.salir=null;e.cobertura=null
+  if(!r.caida)return
+  e.ataque=-1
+  // Queda de cara al carro y cae de espaldas, hacia donde lo lanza.
+  const libre=(x,z)=>!blocked(x,z,.25,r.auto,true)
+  e.a=atan2(-r.dx,r.dz)
+  // El sitio para el cuerpo se busca donde va a quedar, no donde lo golpearon: si no, la cabeza acababa dentro del muro.
+  let X=e.x,Z=e.z,hasta=0
+  while(hasta<r.dist-1e-6){
+   const d=min(.16,r.dist-hasta),x=X+r.dx*d,z=Z+r.dz*d
+   if(blocked(x,z,PARADO,r.auto,true))break
+   X=x;Z=z;hasta+=d
+  }
+  e.empuje.dist=hasta;e.empuje.visto=true
+  const tumbo=iniciarCaida(X,Z,e.a,libre,1)
+  golpear(e,max(8,(r.fuerza-2)*11))
+  e.tumbo=tumbo;e.tendido=0
+ }
+ // El cuerpo recorre el empujón en tramos cortos para no cruzar muros.
+ function empujar(e,dt){
+  const r=e.empuje
+  r.t+=dt
+  const avance=r.dist*(1-(1-min(1,r.t/r.T))**2)
+  while(r.hecho<avance){
+   const d=min(.16,avance-r.hecho),x=e.x+r.x*d,z=e.z+r.z*d
+   if(!r.visto&&blocked(x,z,PARADO,r.auto,true)){r.dist=r.hecho;break}
+   e.x=x;e.z=z;r.hecho+=d
+  }
+  if(r.t>=r.T)e.empuje=null
+ }
+ // Si algo se le parqueó encima, a los pocos segundos se para en el sitio libre más cercano.
+ function cabeParado(e){
+  if(!blocked(e.x,e.z,PARADO,null,true))return true
+  if(e.tendido<TENDIDO+3)return false
+  for(let d=.3;d<2.2;d+=.3)for(let k=0;k<8;k++){
+   const x=e.x+d*sin(k*PI/4),z=e.z-d*cos(k*PI/4)
+   if(blocked(x,z,PARADO,null,true))continue
+   // Sin pasar al otro lado de una pared.
+   let paso=true
+   for(let h=.1;h<d&&paso;h+=.1)paso=!blocked(e.x+h*sin(k*PI/4),e.z-h*cos(k*PI/4),.08,null,false)
+   if(paso){e.x=x;e.z=z;return true}
+  }
+  return false
+ }
+ // Nadie se queda parado dentro del carro del jugador: sale por el lado libre
+ // más cercano. Pasa si el carro lo arrincona o si se baja de la patrulla ahí.
+ function sacarDelCarro(e){
+  const c=p.seat
+  if(!c||c.ride||c.tm||c.avion||abs(c.nivel||0)>1.1||!tocaAuto(c,e.x,e.z,.2))return
+  const s=sin(c.a),k=cos(c.a),dx=e.x-c.x,dz=e.z-c.z,m=c.contorno
+  const l=dx*k+dz*s,f=dx*s-dz*k,ancho=(m?.ancho??.98)+.32,largo=(m?.largo??2.24)+.32,centro=m?.centro??0
+  let mejor=Infinity,X=0,Z=0
+  for(const [L,F] of [[ancho,f],[-ancho,f],[l,largo-centro],[l,-largo-centro]]){
+   const d=abs(L-l)+abs(F-f),x=c.x+L*k+F*s,z=c.z+L*s-F*k
+   if(d<mejor&&!blocked(x,z,.28,null,true)){mejor=d;X=x;Z=z}
+  }
+  if(mejor<Infinity){e.x=X;e.z=Z;e.giro=null}
+ }
 
  // Mismo contrato que tocarPeaton: {t,golpe(daño)} con t en [0,1] del tramo.
  // Cilindro de radio .4 desde la suela hasta la coronilla de su persona.
@@ -204,13 +278,23 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   for(const e of lista){
    if(!vivo(e))continue
    const r=.4+radio,Y=e.suelo??altura(e.x,e.z)
+   // Tendido ocupa el metro y medio que queda detrás de sus pies, a ras del piso.
+   const c=e.tumbo
+   if(c?.th>.8){
+    const g=e.a+c.giro+(c.lado>0?PI:0)
+    for(const s of [.35,.9,1.4]){
+     const t=entradaCilindro(x-e.x-s*sin(g),y-Y,z-e.z+s*cos(g),u,v,w,.3+radio,.5)
+     if(t<=1&&(!mejor||t<mejor.t))mejor={t,e,cabeza:false}
+    }
+    continue
+   }
    const t=entradaCilindro(x-e.x,y-Y,z-e.z,u,v,w,r,alto(e)+.03)
    if(t>1)continue
-   if(!mejor||t<mejor.t)mejor={t,e}
+   if(!mejor||t<mejor.t)mejor={t,e,cabeza:!c&&y-Y+v*t>alto(e)*.85}
   }
   if(!mejor)return null
   let usado=false
-  return {t:mejor.t,golpe(daño){
+  return {t:mejor.t,cabeza:mejor.cabeza,golpe(daño){
    if(usado||!vivo(mejor.e))return
    usado=true
    return golpear(mejor.e,daño)
@@ -224,7 +308,12 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   e.rastroX=p.x;e.rastroZ=p.z
   alGolpear?.(e,e.vida===0,primera)
   e.espera=Math.min(e.espera,.35)
-  if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,libreParaCaer,semilla(e.nombre+e.x));e.alMorir?.(e)}
+  // Rematado en el piso: se queda como cayó. Si ya se estaba parando, vuelve a caer desde donde iba.
+  if(!e.vida&&e.tumbo){
+   if(e.tumbo.alzar>0)Object.assign(e.tumbo,{quieto:false,t:.25,w:.55,choques:0})
+   e.caida=.001;e.tumbo.alzar=0;e.alMorir?.(e)
+  }
+  else if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,libreParaCaer,semilla(e.nombre+e.x));e.alMorir?.(e)}
   if(e.policia)return 'delito'
  }
 
@@ -365,8 +454,19 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    const pisoAhora=piso(e.x,e.z)
    e.suelo=e.suelo==null||Math.abs(pisoAhora-e.suelo)>1?pisoAhora:e.suelo+(pisoAhora-e.suelo)*(1-Math.exp(-dt*14))
    const suelo=e.suelo
+   if(e.empuje)empujar(e,dt)
+   else if(!e.tumbo)sacarDelCarro(e)
+   if(e.tumbo&&e.vida>0&&(e.tendido+=dt)>TENDIDO&&!e.empuje&&(e.tumbo.alzar||cabeParado(e))){
+    e.tumbo.quieto=false
+    e.tumbo.alzar=(e.tumbo.alzar||0)+dt
+    if(e.tumbo.alzar>=ALZAR){
+     // La caída giró el cuerpo: seguir desde ese rumbo.
+     e.a+=e.tumbo.giro;e.tumbo=null;e.espera=max(e.espera,.8)
+     if(e.av.raiz)e.av.raiz.rotation.x=0
+    }
+   }
    const dx=p.x-e.x,dz=p.z-e.z,d=Math.hypot(dx,dz)
-   if(e.vida>0){
+   if(e.vida>0&&!e.tumbo){
     if(e.ataque>=0){e.ataque+=dt/Math.max(e.arma.cadencia,.08);if(e.ataque>=1)e.ataque=-1}
     e.revisar-=dt;e.herido=max(0,e.herido-dt)
     if(d>=(e.policia?75:ALCANCE))e.ve=false
@@ -377,7 +477,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
      observar(e)
      if(e.ve)disparar(e,d,suelo)
     }
-   }else e.caida=Math.min(1,e.caida+dt*2)
+   }else if(!e.vida)e.caida=Math.min(1,e.caida+dt*2)
    const c=e.tumbo
    e.tag.visible=e.vida>0&&(!e.policia||e.ve)
    e.tag.position.set(e.x,suelo+alto(e)+.55,e.z)

@@ -10,11 +10,12 @@ import {celdasCasas,bloqueDe} from './casasIndice.js'
 import {porNegocio} from './casasBase.js'
 import {barrioDe,sortear,calzadaDe,andenDe,franjasEn} from './casasBarrios.js'
 import {conjuntoDe} from './sedes.js'
-import {telefono as movil} from './telefono.js'
+import {telefono,liviana} from './telefono.js'
 import {yaEntro,alEntrar} from './entrada.js'
 // Copia de la de soltar.js: este módulo puede llegar tarde a una partida abierta desde antes de publicar, que tiene la vieja.
 const devolver=a=>{if(a.buffer.byteLength>=16384)a.buffer.transfer?.(0)}
 const {ceil,min,max,floor,round,hypot,abs}=Math
+const movil=telefono||liviana
 const PISO1=2.72,PISO=2.5,ANDEN=.16,LAMINA='carpinteria',PIEL='pielPopular'
 // Al celular le llegan ya a la mitad del lado (source/telefono.py): una cuarta parte de la memoria y sin abrir la entera, que pedía
 // 52 MB sólo para la común y la página de Safari no los devuelve. En todos, una vez en la GPU se suelta la copia de JavaScript.

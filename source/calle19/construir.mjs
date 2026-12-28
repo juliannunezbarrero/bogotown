@@ -3,7 +3,8 @@
 // Catastro (datos abiertos) y riel de OpenStreetMap (ODbL), en metros del juego. Los ejes salen de las celdas del juego.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-const base=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const base=fileURLToPath(new URL('../../',import.meta.url))
 const {lotes,construcciones,cerrados,riel}=JSON.parse(readFileSync(new URL('insumos.json',import.meta.url)))
 const {hypot,abs,max,min,round,floor,ceil}=Math,r1=v=>round(v*10)/10,r2=v=>round(v*100)/100
 const area=r=>r.reduce((s,[x,z],i)=>s+x*r[(i+1)%r.length][1]-z*r[(i+1)%r.length][0],0)/2

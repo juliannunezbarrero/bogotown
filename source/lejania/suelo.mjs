@@ -9,8 +9,9 @@ import {deflateSync,crc32} from 'node:zlib'
 import {rasterVacios,P} from '../vacios/raster.mjs'
 import {celdas as guaymaral} from '../../dist/guaymaralDatos.js'
 import {colorMariposa} from '../../dist/casasLadera.js'
+import {fileURLToPath} from 'node:url'
 const args=process.argv.slice(2),op=(k,d)=>{const i=args.indexOf('--'+k);return i<0?d:args[i+1]}
-const raiz=args[0]&&!args[0].startsWith('--')?args[0]:new URL('../..',import.meta.url).pathname.replace(/\/$/,'')
+const raiz=args[0]&&!args[0].startsWith('--')?args[0]:fileURLToPath(new URL('../..',import.meta.url)).replace(/\/$/,'')
 const paso=+op('paso',12)
 const {G,W,H,X0,Z0}=await rasterVacios(raiz,{pintado:true,laderas:true}),bx=X0,bz=Z0
 // Aeródromo de Guaymaral: su pasto y su pavimento no están en las celdas (source/guaymaral/construir.py).

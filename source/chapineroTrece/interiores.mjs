@@ -5,7 +5,8 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {vistos,ajenos} from '../../dist/chapineroTreceDatos.js'
 import {fichasChapinero} from '../../dist/fichasChapinero.js'
-const {hypot,max,min}=Math,base=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const {hypot,max,min}=Math,base=fileURLToPath(new URL('../../',import.meta.url))
 // Predios que modela otra rama del backlog o que ya tienen módulo: los anota excluidos.json con su dueño.
 const fuera=new Set([...ajenos,...Object.values(fichasChapinero).flat().map(f=>f[0]),...Object.values(vistos).flatMap(l=>Object.keys(l).map(Number)),...Object.keys(JSON.parse(readFileSync(base+'source/chapineroTrece/excluidos.json','utf8'))).map(Number)])
 const comercial=/^(Avenida )?(Calle (53|57|59|60|61|62|63|64|65|66|67)|Carrera (9|9A|11|13A|14A|7)|Calle 58)$/

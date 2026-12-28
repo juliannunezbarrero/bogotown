@@ -403,7 +403,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   const color=COLORES[semilla(id)%COLORES.length],g=new T.Group()
   g.visible=false;scene.add(g)
   o={id,nombre:'',color,g,persona:personaJugador(id),av:null,figura:null,fase:semilla(id)%97/97,movil:null,ve:'',puesto:'',ataque:-1,caida:0,tumbo:null,camino:[],compas:.1,salto:false,
-   meta:{x:0,z:0,n:0,h:0,a:0,v:0,s:false,m:0,ap:false,pi:0,sa:0},ahora:{x:0,z:0,n:0,a:0,v:0},listo:false,bajas:0,lejos:0,vida:100,dolor:0,cuerpo:{x:0,z:0,a:0,nivel:0,contorno:PERSONA_CHOQUE},atropello:-9}
+   meta:{x:0,z:0,n:0,h:0,a:0,v:0,s:false,m:0,ap:false,pi:0,sa:0},ahora:{x:0,z:0,n:0,a:0,v:0,vx:0,vz:0},listo:false,bajas:0,lejos:0,vida:100,dolor:0,cuerpo:{x:0,z:0,a:0,nivel:0,contorno:PERSONA_CHOQUE},atropello:-9}
   otros.set(id,o)
   etiquetar(o);figuras.pedir()
   return o
@@ -545,6 +545,9 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
    const q=o.cuerpo,a=o.ahora
    if(!o.listo||o.caida||o.ve==='a'&&a.s||o.lejos>60)continue
    Object.assign(q,{x:a.x,z:a.z,a:a.a,nivel:a.n,contorno:a.s?o.movil?.contorno??null:PERSONA_CHOQUE})
+   // Un choque es uno hasta que los dos carros se separan medio segundo, o alguno se baja o cambia de nivel.
+   if(c&&a.s&&Math.abs(nivel-a.n)<=1.2&&Math.hypot(q.x-p.x,q.z-p.z)<(mio.contorno?.largo??2.24)+(q.contorno?.largo??2.24)+.7)o.suelto=0
+   else if(o.pegado&&(o.suelto+=dt)>.5)o.pegado=false
    if(Math.abs(nivel-a.n)>1.2){enSala.push(q);continue}
    if(!c){
     if(!tocaAuto(q,p.x,p.z,.25)){enSala.push(q);continue}
@@ -557,7 +560,10 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     if(![-1.4,0,1.4].some(t=>tocaAuto(q,p.x+u*t,p.z+w*t,.85)))enSala.push(q)
     const lado=Math.sign(vPrevia||p.v||1),frente=(c.contorno?.largo??(c.ride?.98:2.24))-.7
     // De frente contra el otro: contra una moto, al piloto le va peor.
-    if(v>4&&reposo&&tocaAuto(q,p.x+u*frente*lado,p.z+w*frente*lado,1.25))embestir(o,v,v*(q.contorno===MOTO_CHOQUE?6:2))
+    if(tocaAuto(q,p.x+u*frente*lado,p.z+w*frente*lado,1.25)){
+     const cierra=(u*lado*v-a.vx)*(q.x-p.x)+(w*lado*v-a.vz)*(q.z-p.z)
+     if(v>4&&reposo&&!o.pegado&&cierra>0){o.pegado=true;embestir(o,v,v*(q.contorno===MOTO_CHOQUE?6:2))}
+    }
    }else if(v>3&&reposo&&tocaAuto(mio,q.x,q.z,.3)){
     // A 45 km/h no se levanta. La moto pega la mitad.
     embestir(o,v,v*(c.ride?4:8));p.v*=.88
@@ -632,7 +638,10 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     a.x+=(x-a.x)*fino;a.z+=(z-a.z)*fino;a.n+=(n-a.n)*k;a.a+=giro(a.a,rumbo)*fino
     a.s=m.s
     // El paso sale de lo que avanza en pantalla: a pie el juego no manda su velocidad, y así los zapatos no resbalan.
-    if(dt>0)a.v+=(Math.min(9,Math.hypot(a.x-xa,a.z-za)/dt)-a.v)*(1-Math.exp(-dt*14))
+    if(dt>0){
+     const k=1-Math.exp(-dt*14)
+     a.v+=(Math.min(9,Math.hypot(a.x-xa,a.z-za)/dt)-a.v)*k;a.vx+=((a.x-xa)/dt-a.vx)*k;a.vz+=((a.z-za)/dt-a.vz)*k
+    }
     // La calzada (carros) y el piso que pisa el otro: su propio apoyo si lo manda.
     const suelo=altura(a.x,a.z)+a.n
     // Interpolar la suma una sola vez. Al dejar un tablero, el nivel

@@ -5,7 +5,8 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {colorMariposa} from '../../dist/casasLadera.js'
-const RAIZ=new URL('../../',import.meta.url).pathname,PASO=16,casillas=new Map()
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),PASO=16,casillas=new Map()
 for(let i=-1;i<7;i++)for(let j=-32;j<-26;j++){
  const f=`${RAIZ}dist/ciudad/urbana/${i}_${j}.bin`;if(!existsSync(f))continue
  for(const [,pisos,,r] of JSON.parse(gunzipSync(readFileSync(f)))[1]){

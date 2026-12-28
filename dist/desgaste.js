@@ -1,6 +1,5 @@
 import {cars, traffic} from './cars.js'
 
-const autos = [cars, traffic]
 const marcas = 4, capacidad = 64
 const {abs, cos, sin, sqrt, hypot, min, max, exp} = Math
 const limitar = (v, a, b) => max(a, min(v, b))
@@ -85,6 +84,8 @@ const pintar = `
 
 function materialHerido(original, luna, estado) {
   const material = original.clone()
+  // Three no copia los defines: sin USE_UV el vidrio no compila y desaparece.
+  if (original.defines) material.defines = {...material.defines, ...original.defines}
   const clave = original.customProgramCacheKey()
   material.customProgramCacheKey = () => `${clave}-desgaste-${luna ? 'luna' : 'chapa'}`
   material.onBeforeCompile = function (shader, renderer) {
@@ -101,7 +102,8 @@ function materialHerido(original, luna, estado) {
   return material
 }
 
-function humoCompartido(T, scene) {
+// También lo usa restosChoque.js para el polvo de los golpes.
+export function humoCompartido(T, scene) {
   const posiciones = new Float32Array(capacidad * 3), nubes = new Float32Array(capacidad * 4)
   const centro = new T.InstancedBufferAttribute(posiciones, 3).setUsage(T.DynamicDrawUsage)
   const nube = new T.InstancedBufferAttribute(nubes, 4).setUsage(T.DynamicDrawUsage)
@@ -151,6 +153,7 @@ function humoCompartido(T, scene) {
   const orden = []
   let cursor = 0
   return {
+    mesh,
     emitir(c, punto, intensidad, semilla) {
       const n = particulas[cursor++ % capacidad]
       n.dueño = c
@@ -202,7 +205,9 @@ function humoCompartido(T, scene) {
   }
 }
 
-export function desgaste(T, scene) {
+// otros: vehículos que reciben daño pero nadie conduce (las patrullas).
+export function desgaste(T, scene, otros = []) {
+  const propios = [cars, traffic], autos = [...propios, otros]
   const heridos = new Map()
   const inversa = new T.Matrix4(), origen = new T.Vector3(), tramo = new T.Vector3()
   const punto = new T.Vector3(), normal = new T.Vector3(), escalaInversa = new T.Vector3()
@@ -337,14 +342,14 @@ export function desgaste(T, scene) {
     estado.primero = c.obj.children[0]
   }
 
-  function tocarAuto(x, y, z, tx, ty, tz, radio = 0, ignorar) {
+  function tocarAuto(x, y, z, tx, ty, tz, radio = 0, ignorar, listas = autos) {
     if (![x,y,z,tx,ty,tz,radio].every(Number.isFinite)) return null
     radio = max(0, radio)
     let t = Infinity, auto, posicion, exterior
     const margen = 3.05 + radio
     const x0 = min(x, tx) - margen, x1 = max(x, tx) + margen
     const z0 = min(z, tz) - margen, z1 = max(z, tz) + margen
-    for (const lista of autos) for (const c of lista) {
+    for (const lista of listas) for (const c of lista) {
       if (c === ignorar || !c.obj.visible || c.x < x0 || c.x > x1 || c.z < z0 || c.z > z1) continue
       llevarALocal(c, x, y, z, tx, ty, tz)
       for (const planos of volumenes[c.sport ? 3 : c.id ?? 0]) {
@@ -359,7 +364,7 @@ export function desgaste(T, scene) {
       }
     }
     if (!auto) return null
-    return {t, golpe(daño) {
+    return {t, auto, golpe(daño) {
       llevarALocal(auto, x, y, z, tx, ty, tz)
       acercar(auto, posicion, exterior, radio)
       golpear(auto, posicion, exterior, daño)
@@ -411,5 +416,5 @@ export function desgaste(T, scene) {
     else c.salud = 100
   }
 
-  return {tocarAuto, actualizar, limpiar, reparar}
+  return {propios, tocarAuto, actualizar, limpiar, reparar}
 }

@@ -3,8 +3,9 @@
 // Todo sale de las celdas del juego: eje y ancho de la calzada, huellas de los predios, árboles y nodos.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
+import {fileURLToPath} from 'node:url'
 const {hypot,max,min,abs,round}=Math,Z0=2895,Z1=4262
-const base=new URL('../../',import.meta.url).pathname,vias=[],predios=[],arboles=[],nodos=[],vistos=new Set()
+const base=fileURLToPath(new URL('../../',import.meta.url)),vias=[],predios=[],arboles=[],nodos=[],vistos=new Set()
 for(let i=0;i<=3;i++)for(let j=11;j<=17;j++){
  let d;try{d=JSON.parse(gunzipSync(readFileSync(`${base}dist/ciudad/urbana/${i}_${j}.bin`)))}catch(e){if(e.code==='ENOENT')continue;throw e}
  for(const v of d[0])vias.push({w:v[0]/100,n:v[2]??'',l:v[3].map(p=>p.map(q=>q/10))})

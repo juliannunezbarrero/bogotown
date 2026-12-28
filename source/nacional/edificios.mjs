@@ -5,7 +5,8 @@
 // Los estilos, pisos y acabados de la tabla salen de fotos.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-const RAIZ=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url))
 const osm=JSON.parse(readFileSync(new URL('osm.json',import.meta.url),'utf8'))
 const via=id=>{const v=osm.vias[id];if(!v)throw Error('Falta la vía '+id);return v}
 // [predio de Catastro, huella ('c' = la del predio; número = vía de OSM; lista = varias; [[x,z]…] = a mano),

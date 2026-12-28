@@ -9,7 +9,8 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {clasificar,porId,campus} from './coberturas.mjs'
-const RAIZ=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url))
 const cache=process.argv[2];if(!cache)throw Error('Falta la carpeta de caché')
 mkdirSync(cache,{recursive:true})
 // Caja de las 6.682 celdas: lon -74,227 a -74,009 y lat 4,466 a 4,834.

@@ -22,9 +22,10 @@ import {variarSuelos} from './suelos.js'
 import {muros,murosGLSL,camposMuro,conPatina} from './patina.js'
 import {conCortina} from './muroCortina.js'
 import {soltarLienzos,soltarImagen} from './soltar.js'
-import {telefono} from './telefono.js'
+import {telefono,mobile as deCelular} from './telefono.js'
 import {insistir} from './turnos.js'
 import {apartes,abrirAparte} from './texturasAparte.js'
+import {comprimidas,abrirComprimida} from './texturasCelular.js'
 import {dosVueltas} from './dosVueltas.js'
 import {sinOpcionesRepetidas} from './opcionesTextura.js'
 import {brillo,darBrillo,orientarCielo,corregirAlbedo,hojaClara,destelloGLSL} from './brillo.js'
@@ -59,7 +60,7 @@ export const pick=a=>a[Math.floor(rnd()*a.length)],rand=(a,b)=>a+(b-a)*rnd()
 export function semillaArbolado(){seed=1542271461}
 // 1 mientras la avioneta va en el aire (cerros.js).
 export const enVuelo={value:0}
-export const mobile=matchMedia('(pointer:coarse)').matches
+export const mobile=deCelular
 if(telefono)soltarLienzos(T)
 export const scene=new T.Scene(),camera=new T.PerspectiveCamera(71,1,.085,26000)
 // La escena es el sistema de coordenadas fijo del mapa. Los hijos que sí
@@ -348,12 +349,14 @@ export async function setup(){
  const luz=gi==='0'?null:prepararLuz(T,gi)
  const files='red_brick red_bricks_04 red_bricks_04N concrete_wall_004 concrete_pavement_02 concrete_pavement_02N concrete_floor_02 red_brick_pavers asphalt_02 asphalt_02N cesped cortezas oak ash arbolado sky ao wooden_lounge lebombo variacion_suelo granos_asfalto'.split(' ')
  let n=0
- const llegan=[]
+ const llegan=[],livianas=comprimidas(renderer)
  await Promise.all(files.map(async k=>{
   const falta=()=>{throw Error('Falta la imagen '+k)}
-  let t,traer,veces=0
-  if(apartes.has(k))[t,traer]=abrirAparte(T,renderer,k+'.webp')
-  else{
+  // Si la liviana no llega o viene dañada, se sigue con la de siempre.
+  let t=livianas.has(k)?await abrirComprimida(T,k).catch(e=>{console.warn('Sin textura liviana',k,e)}):null,traer,veces=0
+  const liviana=!!t
+  if(!liviana&&apartes.has(k))[t,traer]=abrirAparte(T,renderer,k+'.webp')
+  else if(!liviana){
    const url=k+(k==='sky'?'.jpg?cumulos':k==='asphalt_02'||k==='asphalt_02N'?'.webp?v=2':'.webp')
    // Cada intento con otra dirección: Safari puede guardar la imagen que falló y devolver esa misma falla sin volver a pedirla.
    t=await insistir(()=>loader.loadAsync(url+(veces++?(url.includes('?')?'&':'?')+'intento='+veces:''))).catch(falta)
@@ -365,7 +368,7 @@ export async function setup(){
   // La oclusión del núcleo sólo se lee en rojo: un byte por texel, no cuatro.
   if(k==='ao')t.format=T.RedFormat
   if(traer)llegan.push(traer().catch(falta))
-  else if(telefono)t.onUpdate=soltarImagen
+  else if(telefono&&!liviana)t.onUpdate=soltarImagen
   $('#track').style.setProperty('--avance',++n/(files.length+3))
  }))
  texturasListas=Promise.all(llegan);texturasListas.catch(()=>{})

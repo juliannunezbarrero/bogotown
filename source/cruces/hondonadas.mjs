@@ -7,8 +7,8 @@ import {readFile} from 'node:fs/promises'
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
-import {pathToFileURL} from 'node:url'
-const RAIZ=new URL('../../',import.meta.url).pathname,D=RAIZ+'dist/',{round,hypot,floor}=Math
+import {pathToFileURL,fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/',{round,hypot,floor}=Math
 export const TOPE=1.2
 async function suelo(base){
  globalThis.fetch=async p=>{const f=String(p).split('?')[0];return new Response(base&&f.includes('mdt')?execFileSync('git',['-C',RAIZ,'show',base+':dist/'+f],{maxBuffer:1e8}):await readFile(D+f))}

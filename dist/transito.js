@@ -471,7 +471,7 @@ function limite(q,r,p){
  const u=sin(q.a),v=-cos(q.a)
  r.cediendo=false;r.obstaculo=false
  const urgente=!!q.emergencia
- let maximo=min(urgente?min(19,r.vel*1.75):r.vel,p.movilidad?.regular(q,r)??Infinity)
+ let maximo=min(urgente?min(19,r.vel*1.75):q.huye>p.movilidad?.reloj?r.vel*1.5:r.vel,p.movilidad?.regular(q,r)??Infinity)
  if(!urgente)maximo=min(maximo,abrirPaso(q,r,u,v))
  function ceder(t,separacion,ancho,variacion=0){
   const dx=t.x-q.x,dz=t.z-q.z

@@ -11,7 +11,8 @@ import {mkdtempSync,rmSync,readFileSync,writeFileSync,readdirSync} from 'node:fs
 import {gunzipSync} from 'node:zlib'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve,sep} from 'node:path'
-const dist=new URL('../dist/',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const dist=fileURLToPath(new URL('../dist/',import.meta.url))
 const [orden,...resto]=process.argv.slice(2)
 if(orden==='medir')await medir(resto[0],resto.slice(1).map(s=>s.split(',').map(Number)))
 else if(orden==='formar')formar(resto)

@@ -8,9 +8,10 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 const [carpeta,...tomas]=process.argv.slice(2),puerto=8943,W=1280,H=720
 await mkdir(carpeta,{recursive:true})
-const raiz=resolve(new URL('../..',import.meta.url).pathname)
+const raiz=resolve(fileURLToPath(new URL('../..',import.meta.url)))
 const tipos={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'}
 const servidor=createServer(async(q,r)=>{
  try{

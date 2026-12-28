@@ -7,7 +7,8 @@
 // conjunto en source/predios/cerramientos/salitreB-<conjunto>.json. Idempotente.
 import {readFileSync,writeFileSync,readdirSync,unlinkSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-const RAIZ=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url))
 const {lotes,ejes,cruces,copas}=JSON.parse(readFileSync(RAIZ+'source/salitre/datosB.json','utf8'))
 // Segunda ronda: los 76 predios vistos después, con sus huellas partidas por Catastro (source/salitre/cuerposB.py).
 const {lotes:lotes2,cuerpos}=JSON.parse(readFileSync(RAIZ+'source/salitre/cuerposB.json','utf8'))

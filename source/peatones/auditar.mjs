@@ -4,6 +4,7 @@
 // Una zona está servida si a menos de 12 m de sus puntos pasa una ruta; se lista si le falta a más de la mitad.
 import {cargarCelda,soltarCelda,espacio,vida,celdas} from './comun.mjs'
 import {pisosModulos,gentePropia} from './pisos.mjs'
+import {fileURLToPath} from 'node:url'
 const {hypot,min,max,floor,ceil,round,abs}=Math
 const args=process.argv.slice(2).filter(a=>!a.startsWith('--')).map(Number),todo=process.argv.includes('--todo')
 const zona=args.length===4?args:[-9500,-7000,4000,16500]
@@ -51,7 +52,7 @@ export async function auditar([x0,z0,x1,z1],{visitar,preparar}={}){
  }
  return {zonas,lista}
 }
-if(process.argv[1]===new URL(import.meta.url).pathname){
+if(process.argv[1]===fileURLToPath(import.meta.url)){
  const {zonas,lista}=await auditar(zona)
  lista.sort((a,b)=>b.medida-a.medida)
  for(const q of lista)console.log([q.id,q.tipo,q.nombre,q.x+','+q.z,q.sin+'%',q.medida+(q.tipo===8?' m':' m2'),q.calle].join('\t'))

@@ -14,8 +14,9 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 const [archivo,carpeta,...resto]=process.argv.slice(2),op=(k,d)=>{const i=resto.indexOf('--'+k);return i<0?d:resto[i+1]}
-const plan=JSON.parse(await readFile(archivo,'utf8')),puerto=+op('puerto',9400),dist=resolve(op('dist',new URL('../dist',import.meta.url).pathname))
+const plan=JSON.parse(await readFile(archivo,'utf8')),puerto=+op('puerto',9400),dist=resolve(op('dist',fileURLToPath(new URL('../dist',import.meta.url))))
 await mkdir(carpeta,{recursive:true})
 let juego=await readFile(join(dist,'juego.js'),'utf8');const marca='function tick(now){'
 if(juego.split(marca).length!==2)throw Error('No se reconoce el bucle')

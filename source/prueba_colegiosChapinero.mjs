@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises'
 import {execFileSync} from 'node:child_process'
 import * as T from '../dist/three.module.min.js'
 import {altura} from '../dist/relieve.js'
+import {fileURLToPath} from 'node:url'
 const dist=new URL('../dist/',import.meta.url)
 globalThis.fetch=async r=>new Response(await readFile(new URL(r,dist)))
 const propio=await import('../dist/colegiosChapinero.js').catch(e=>{if(e.code==='ERR_MODULE_NOT_FOUND')return null;throw e})
@@ -40,5 +41,5 @@ for(let x=674;x<688;x+=.5)assert.ok(!choca(x,1972.6),'portada del Moderno tapada
 assert.ok(choca(684.2,1945),'el seto del Moderno no choca')
 // Peso total de cada celda contra lo que había (pesos_antes.json): +20 % de cerca y +3 % a media distancia y de lejos.
 // Aquí van las celdas más ajustadas; la tabla completa: TOPE=1.03 node source/colegios/pesos.mjs comparar.
-try{execFileSync(process.execPath,[new URL('./colegios/pesos.mjs',import.meta.url).pathname,'comparar','6_11','6_13','8_24','2_22','4_40','7_11'],{env:{...process.env,TOPE:'1.03'},stdio:'pipe'})}catch(e){assert.fail('peso: '+e.stderr+'\n'+e.stdout)}
+try{execFileSync(process.execPath,[fileURLToPath(new URL('./colegios/pesos.mjs',import.meta.url)),'comparar','6_11','6_13','8_24','2_22','4_40','7_11'],{env:{...process.env,TOPE:'1.03'},stdio:'pipe'})}catch(e){assert.fail('peso: '+e.stderr+'\n'+e.stdout)}
 console.log('ok',mios.length,'colegios,',vivas.length,'celdas')

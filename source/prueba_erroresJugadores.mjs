@@ -9,8 +9,9 @@ const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
  // Lo primero que corre, y sin descargar nada aparte: un archivo que no llegue dejaba la carga quieta para siempre.
  const [compatible,copia]=['index.html','en.html'].map(p=>{
   const guiones=[...leer(p).matchAll(/<script(?![^>]*json)(?![^>]*importmap)([^>]*)>([\s\S]*?)<\/script>/g)]
-  assert.deepEqual(guiones.map(g=>g[1]),['',' type="module"'],p)
-  assert(!/import/.test(guiones[0][2]),p);return guiones[0][2]
+  // El del encabezado sólo pide desde ya las texturas del suelo (texturasCelular.js).
+  assert.deepEqual(guiones.map(g=>g[1].split(' onerror')[0]),['','','',' type="module"'],p);assert(/rel='preload'/.test(guiones[0][2]),p)
+  assert(!/import/.test(guiones[0][2]+guiones[1][2]),p);return guiones[1][2]
  })
  assert.equal(copia,compatible)
  const nuevas=['findLast','findLastIndex','toReversed','toSorted','toSpliced']
@@ -106,6 +107,41 @@ const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
   poner('localStorage',undefined);assert.equal(esperarGraficos(avisar),false)
  }finally{Date.now=reloj;llaves.forEach((k,i)=>antes[i]?Object.defineProperty(g,k,antes[i]):delete g[k])}
  for(const p of ['index.html','en.html'])assert.match(leer(p),/else conAviso\('',tr\('El navegador todavía/,p+': termina con el enlace de reintentar')
+}
+
+// Al publicar llegan módulos de dos versiones que no encajan: se vuelve a pedir la página cuatro veces, cada vez más tarde, aunque el que
+// llegue cruzado sea de los primeros.
+for(const p of ['index.html','en.html']){
+ const t=leer(p),i=t.indexOf('globalThis.cruce='),codigo=t.slice(i,t.indexOf('</script>',i)).replace('globalThis.cruce=','const cruce=')
+ const abrir=(caja,{linea=true,red=true}={})=>{
+  const m={recargas:0,citas:[],oyente:null,letrero:{}},poner=(f,ms)=>m.citas.push([f,ms])
+  m.cruce=Function('sessionStorage','location','navigator','fetch','setTimeout','addEventListener','document',codigo+'\nreturn cruce')(caja,{reload(){m.recargas++}},{onLine:linea,language:'es-CO'},
+   ()=>({then:(bien,mal)=>red?bien():mal()}),poner,(que,f)=>{if(que==='error')m.oyente=f},{querySelector:()=>m.letrero})
+  return m
+ }
+ const caja=(m=new Map())=>({getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,String(v))}}),nada=()=>{}
+ const cruces=["The requested module './a.js' does not provide an export named 'b'","The requested module './a.js' doesn't provide an export named: 'b'","Importing binding name 'b' is not found.",'Importing a module script failed.','Failed to fetch dynamically imported module: http://x/a.js','error loading dynamically imported module: http://x/a.js']
+ const guardado=caja(),esperas=[]
+ for(let k=0;k<4;k++){const m=abrir(guardado);assert.equal(m.cruce.volver(Error(cruces[k]),nada),true);esperas.push(m.citas[0][1]);m.citas[0][0]();assert.equal(m.recargas,1)}
+ assert.ok(esperas.every((x,k)=>!k||x>esperas[k-1])&&esperas.reduce((a,b)=>a+b)>=50000,'las esperas pasan del minuto que tarda en publicarse, con lo que tarda cada carga')
+ // Agotados los cuatro, avisa y no recarga, aunque cada carga haya tardado minutos; tras diez y pico sin intentar, la cuenta empieza de nuevo.
+ {const m=abrir(guardado);let fin=0;assert.equal(m.cruce.volver(Error(cruces[0]),nada,()=>fin++),true);assert.deepEqual([fin,m.citas.length],[1,0],'no da vueltas sin fin')}
+ {
+  const reloj=Date.now,lento=caja();let ahora=1e12,veces=0,fin=0;Date.now=()=>ahora
+  try{
+   for(let k=0;k<7;k++){const m=abrir(lento);m.cruce.volver(Error(cruces[0]),nada,()=>fin++);veces+=m.citas.length;ahora+=200000}
+   assert.deepEqual([veces,fin],[4,3],'con cargas lentas también para');ahora+=2e6
+   const m=abrir(lento);m.cruce.volver(Error(cruces[0]),nada);assert.equal(m.citas.length,1)
+  }finally{Date.now=reloj}
+ }
+ for(const c of cruces)assert.equal(abrir(caja()).cruce.volver(Error(c),nada),true,c)
+ for(const c of ['x is not a function','Se perdieron los gráficos'])assert.equal(abrir(caja()).cruce.volver(Error(c),nada),false,c)
+ assert.equal(abrir(caja(),{linea:false}).cruce.volver(Error(cruces[0]),nada),false);assert.equal(abrir(undefined).cruce.volver(Error(cruces[0]),nada),false,'sin dónde anotar')
+ {const m=abrir(caja(),{red:false});let fin=0;m.cruce.volver(Error(cruces[0]),nada,()=>fin++);m.citas[0][0]();assert.deepEqual([m.recargas,fin],[0,1],'sin servidor no recarga')}
+ // Si ni el primer módulo corre, lo atiende la página; cuando ya arrancó, no.
+ {const m=abrir(caja());m.oyente({message:'Uncaught SyntaxError: '+cruces[0]});assert.match(m.letrero.textContent,/Intentando otra vez/);assert.equal(m.citas.length,1);m.cruce.antes('module script');assert.equal(m.citas.length,1)}
+ {const m=abrir(caja());m.cruce.arranco=true;m.oyente({message:cruces[0]});assert.equal(m.citas.length,0)}
+ assert.match(t,/<script type="module" onerror="cruce\.antes/);assert.match(t,/cruce\.arranco=true/)
 }
 
 // Un corte corto de la red no tumba la carga de una persona; un 404 no se repite.

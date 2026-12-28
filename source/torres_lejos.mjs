@@ -14,7 +14,8 @@ import {gunzipSync,gzipSync} from 'node:zlib'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve,sep} from 'node:path'
 import {torres,inexistentes} from '../dist/torresAltasDatos.js'
-const dist=new URL('../dist/',import.meta.url).pathname,ALTO=70,BLOQUE=2048
+import {fileURLToPath} from 'node:url'
+const dist=fileURLToPath(new URL('../dist/',import.meta.url)),ALTO=70,BLOQUE=2048
 const [orden,carpeta,...solo]=process.argv.slice(2)
 if(orden==='capturar')await capturar()
 else if(orden==='formar')formar()

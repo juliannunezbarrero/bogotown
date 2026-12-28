@@ -7,6 +7,7 @@ import * as T from '../dist/three.module.min.js'
 import {altura} from '../dist/relieve.js'
 import {celdasPredioClub,dibujar,prepararCelda,plazasPredio} from '../dist/predioClub.js'
 import {leerCelda} from './parques/comun.mjs'
+import {fileURLToPath} from 'node:url'
 globalThis.fetch=async ruta=>new Response(await readFile(new URL('../dist/'+ruta,import.meta.url)))
 const lista=(await readFile(new URL('../dist/sedes.js',import.meta.url),'utf8')).match(/enCeldas\('([^']*)'\),\(\)=>import\('\.\/predioClub\.js'\)/)[1]
 assert.deepEqual(lista.split(' ').sort(),[...celdasPredioClub].sort(),'Celdas registradas en sedes.js')
@@ -32,6 +33,6 @@ const dentro=(r,x,z)=>{let s=false;for(let a=0,b=r.length-1;a<r.length;b=a++){co
 const tapados=plazasPredio.filter(([x,z])=>predios.some(([,r])=>dentro(r,x,z))).length
 assert.ok(tapados<plazasPredio.length*.12,'Cupos sobre edificios: '+tapados)
 assert.ok(total[0]<total[1]&&total[1]<total[2])
-const r=spawnSync(process.execPath,[new URL('./predios/club.mjs',import.meta.url).pathname,'--revisar'],{encoding:'utf8'})
+const r=spawnSync(process.execPath,[fileURLToPath(new URL('./predios/club.mjs',import.meta.url)),'--revisar'],{encoding:'utf8'})
 assert.match(r.stdout,/celdas que cambian 0 \| módulo igual/,'El guion no es idempotente')
 console.log({celdas:celdasPredioClub.length,caras:total,mayorTurno:turno,cupos:plazasPredio.length,tapados})

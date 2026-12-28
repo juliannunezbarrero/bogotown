@@ -5,7 +5,8 @@
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {alEje,frentes} from '../../dist/calle80Frentes.js'
-const raiz=new URL('../../',import.meta.url).pathname,{abs,ceil,floor,hypot,max,min,round}=Math
+import {fileURLToPath} from 'node:url'
+const raiz=fileURLToPath(new URL('../../',import.meta.url)),{abs,ceil,floor,hypot,max,min,round}=Math
 const seto={seto:{alto:1.7,fondo:.8}}
 const reja={tipo:'reja-zocalo',alto:2.2,color:'#1c1f21',zocalo:'#a7a49b',altoZocalo:.45}
 // [nombre, predios del frente, piso, cierre]. Los que van en pasto llevan piso null: los cubre prados80 (calle80Datos.js) sin gastar caras.

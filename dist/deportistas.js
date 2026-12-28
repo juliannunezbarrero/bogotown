@@ -9,7 +9,7 @@ import {sueloDePie} from './personajes.js'
 import {altura} from './relieve.js'
 import {bloqueo,calleCercana,carrilParalelo} from './espacio.js'
 import {invasionTM} from './carrilTM.js'
-import {hueco94} from './hundido.js'
+import {hueco94,islote94} from './hundido.js'
 
 const {sin,cos,atan2,hypot,min,max,abs,floor,round,acos,exp,sqrt,PI}=Math
 const paso=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
@@ -103,7 +103,7 @@ function libres(r,i){
  const x=r.px[i],z=r.pz[i],u=r.tx[i],v=r.tz[i]
  for(let k=0;k<5;k++){
   const o=r.carriles[k],X=x-v*o,Z=z+u*o
-  if(!bloqueo(X,Z,.3,null,false)&&calleCercana(X,Z)[0]>.25&&!hueco94(X,Z)&&!invasionTM(X,Z,.38)&&!carrilParalelo(X,Z,u,v))m|=1<<k
+  if(!bloqueo(X,Z,.3,null,false)&&calleCercana(X,Z)[0]>.25&&!hueco94(X,Z)&&!islote94(X,Z)&&!invasionTM(X,Z,.38)&&!carrilParalelo(X,Z,u,v))m|=1<<k
  }
  return r.libre[i]=m
 }

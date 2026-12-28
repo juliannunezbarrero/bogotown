@@ -29,7 +29,7 @@ const fuente={
  'relieve.js':'export const altura=()=>0',
  'espacio.js':'const d=globalThis.__deporte;export const bloqueo=d.bloqueo,calleCercana=d.calleCercana,carrilParalelo=()=>false',
  'carrilTM.js':'export const invasionTM=()=>false',
- 'hundido.js':'export const hueco94=()=>false',
+ 'hundido.js':'export const hueco94=()=>false,islote94=()=>false',
  'protagonista.js':'export const protagonista=globalThis.__deporte.protagonista'
 }
 const ganchos=registerHooks({resolve(especificador,contexto,siguiente){

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
-const RAIZ=new URL('../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const RAIZ=fileURLToPath(new URL('../',import.meta.url))
 globalThis.fetch=async u=>{const b=readFileSync(RAIZ+'dist/'+u.split('?')[0]);return {ok:true,arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}}
 const {altura,cargarPagina}=await import('../dist/relieve.js')
 const {tramosSanFrancisco:datos}=await import('../dist/canalSanFranciscoDatos.js')

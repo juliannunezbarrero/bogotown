@@ -35,7 +35,7 @@ for(const [nombre,x,z] of hospitales){
 assert.equal(hospitalPara(0,0,450)[0],'Clínica del Country')
 // El pito de la ambulancia pasa por los dos tonos y apaga, y las balizas van con la sirena.
 const juego=await readFile(new URL('../dist/juego.js',import.meta.url),'utf8')
-const cuerpo=juego.slice(juego.indexOf('const TONOS_SIRENA='),juego.indexOf('if(mobile)$(\'#tools\').append(botonPito)'))
+const cuerpo=juego.slice(juego.indexOf('const TONOS_SIRENA='),juego.indexOf('if(tactil)$(\'#tools\').append(botonPito)'))
 const cuadro=juego.match(/^ +if\(autoSirena\).*$/m)[0]
 const carro={real:'ambulancia'},p={x:1,z:2,seat:carro},cuenta={pito:0,mover:0,parar:0},avisos=[],tonos=[]
 const ruidos={pito(){cuenta.pito++},sirena:t=>(tonos.push(t),{mover(){cuenta.mover++},parar(){cuenta.parar++}})}

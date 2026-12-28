@@ -243,6 +243,23 @@ function contraMuro(x,z){
  return false
 }
 
+// Islotes entre ramales: huecos del contorno de la excavación a los que no llega ni un tablero
+// ni un andén. Desde la calle no hay cómo pasar, así que tampoco debe haber gente.
+let islotes
+function buscarIslotes(){
+ const llega=(x,z)=>hueco94(x,z)&&(enTablero(x,z)||anden94(x,z))
+ return plano94.bordes.flatMap(([,...huecos])=>huecos).filter(borde=>!borde.some(([x,z],i)=>{
+  const [X,Z]=borde[(i+1)%borde.length],L=Math.hypot(X-x,Z-z),u=(X-x)/L,v=(Z-z)/L
+  for(let s=0;s<L;s+=.5)for(const e of [-.3,.3])if(llega(x+s*u+e*v,z+s*v-e*u))return true
+  return false
+ })).map(borde=>[borde])
+}
+export function islote94(x,z){
+ if(x<recorte[0]||x>recorte[2]||z<recorte[1]||z>recorte[3])return false
+ islotes??=indexarPoligonos(buscarIslotes())
+ return islotes(x,z)
+}
+
 export function offset94(x,z,a,anterior=0){
  if(!hueco94(x,z))return 0
  if(anterior>-.45&&enTablero(x,z))return 0

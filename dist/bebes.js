@@ -15,7 +15,7 @@
 import {T,scene,camera,mobile} from './render.js'
 import {altura} from './relieve.js'
 import {bloqueo,fueraCalzada,carrilParalelo} from './espacio.js'
-import {hueco94} from './hundido.js'
+import {hueco94,islote94} from './hundido.js'
 import {invasionTM} from './carrilTM.js'
 import {sueloDePie} from './personajes.js'
 import {protagonista} from './protagonista.js'
@@ -121,7 +121,7 @@ function punto(c,s,out){
  out.curva=s<L||s>=L+arco&&s<2*L+arco?0:1
  return out
 }
-const pasoOcupado=(x,z,u,v)=>hueco94(x,z)||invasionTM(x,z,.38)||carrilParalelo(x,z,u,v)
+const pasoOcupado=(x,z,u,v)=>hueco94(x,z)||islote94(x,z)||invasionTM(x,z,.38)||carrilParalelo(x,z,u,v)
 // Un punto del coche o del adulto está libre si no toca nada fijo ni carros
 // parqueados y queda sobre el andén (no en la calzada).
 const consulta={x:Infinity,z:Infinity,listas:[[]],autos:[],cotas:new Float64Array(0)}

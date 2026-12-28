@@ -3,8 +3,9 @@
 // coordenadas en decímetros. Zonas: [tipo, puntos]; árboles: [x, z, altura, variante].
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
+import {fileURLToPath} from 'node:url'
 export {aGeo,aJuego} from '../vacios/aerea.mjs'
-export const RAIZ=new URL('../../',import.meta.url).pathname
+export const RAIZ=fileURLToPath(new URL('../../',import.meta.url))
 const carpetas=['dist/ciudad/urbana/','dist/ciudad/','dist/ciudad/norte/']
 export const rutaCelda=id=>carpetas.map(c=>RAIZ+c+id+'.bin').find(existsSync)
 export const caja=id=>{const [i,j]=id.split('_').map(Number);return [i*256-128,j*256-243]}

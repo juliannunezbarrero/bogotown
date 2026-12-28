@@ -2,8 +2,9 @@
 // Chapinero, con el punto medio del lado que da a la vía. Alimenta fichas_chapinero.py.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
+import {fileURLToPath} from 'node:url'
 const vias={trece:{re:/"Avenida Carrera 13"/,i:[0,3],z:[2829,4030],max:24},septima:{re:/"(Avenida )?Carrera 7"/,i:[2,6],z:[2600,4300],max:32}}
-const base=new URL('..',import.meta.url).pathname
+const base=fileURLToPath(new URL('..',import.meta.url))
 for(const [nombre,v] of Object.entries(vias)){
  const seg=[],predios=new Map()
  for(let i=v.i[0];i<=v.i[1];i++)for(let j=9;j<=17;j++){

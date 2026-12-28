@@ -3,7 +3,8 @@
 //   uv run --with shapely,numpy,scipy python source/parqueaderos/generar.py && node source/predios/cerramientos.mjs
 import {readFileSync,writeFileSync} from 'node:fs'
 import {planta} from '../dist/clinicasPiezas.js'
-const R=new URL('.',import.meta.url).pathname,r2=v=>Math.round(v*100)/100,S=(q,...a)=>a.map(([s,d])=>q(s,d).map(r2))
+import {fileURLToPath} from 'node:url'
+const R=fileURLToPath(new URL('.',import.meta.url)),r2=v=>Math.round(v*100)/100,S=(q,...a)=>a.map(([s,d])=>q(s,d).map(r2))
 const reja=(nombre,puntos,alto,color,altoZocalo,zocalo,o={})=>({nombre,tipo:'reja-zocalo',alto,color,altoZocalo,zocalo,puntos,...o})
 const puerta=(q,nombre,s,d,ancho,o={})=>({nombre,x:r2(q(s,d)[0]),z:r2(q(s,d)[1]),ancho,tipo:'porton',pilares:false,...o})
 const ke=planta([-6894.2,11086.7],[-6852.1,11053.3]),tu=planta([-2113.5,14285.9],[-2128.7,14260.1])

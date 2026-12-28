@@ -1,4 +1,4 @@
-import {telefono} from './telefono.js'
+import {telefono,mobile as movil} from './telefono.js'
 import {soltarImagen} from './soltar.js'
 import {insistir} from './turnos.js'
 import {inflar} from './inflar.js'
@@ -35,7 +35,6 @@ export function modeloPersona(tipo){
 // clase aún no tiene ninguna, se conserva el modelo anterior.
 // En móvil solo salen las dos primeras de cada clase: la textura de cada
 // persona ocupa unos 5,6 MB de memoria de video y con las 26 serían ~145 MB.
-const movil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
 export function personaDe(tipo,semilla=0){
  const lista=realistas.filter(r=>r[1]===tipo).slice(0,movil?2:undefined)
  if(!lista.length)return tipo

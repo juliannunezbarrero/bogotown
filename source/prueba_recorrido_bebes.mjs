@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
-import {hueco94} from '../dist/hundido.js'
+import {hueco94,islote94} from '../dist/hundido.js'
 import {invasionTM} from '../dist/carrilTM.js'
 import {carriles} from '../dist/carriles.js'
 import {parquesDatos} from '../dist/parquesDatos.js'
@@ -45,7 +45,7 @@ for(const mobile of [false,true]){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera()
  // Tiempo simulado para que el generador ceda siempre tras el mismo nº de pasos.
  let reloj=0
- const deps={cierre,tocaSolido,esperaPaso,...mapa,T,scene,camera,mobile,protagonista:()=>protagonista(T,scene),hueco94,invasionTM,parquesDatos,
+ const deps={cierre,tocaSolido,esperaPaso,...mapa,T,scene,camera,mobile,protagonista:()=>protagonista(T,scene),hueco94,islote94,invasionTM,parquesDatos,
   streetX:()=>0,sueloDePie:()=>0,altura:()=>0,fetch:async()=>new Response(binario),
   performance:{now:()=>reloj+=.002}}
  const coches=cargar('bebes',deps,'bebes').bebes(),p={x:210,z:-140}

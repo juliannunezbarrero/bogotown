@@ -28,9 +28,9 @@ import {luz} from './elDoradoLuz.js'
 import {ANIM,inicio,FILAS,HUESOS,hornear,pielManos,zancada} from './elDoradoPoses.js'
 import {MALETAS,TONOS,CARTELES,TABLETAS,utileria} from './elDoradoUtileria.js'
 import {modeloPersona} from './modelosPersonas.js'
+import {mobile as movil} from './telefono.js'
 export {ANIM}
 const {PI,sin,cos,min,max,atan2,floor,abs,sqrt}=Math,hypot=(a,b)=>sqrt(a*a+b*b) // Math.hypot es diez veces más lenta
-const movil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
 // Primero los viajeros adultos, luego el personal (el último es vigilante) y al final
 // los niños: elDoradoAcceso.js cuenta con ese orden.
 const viajeros=movil?['hombre20','mujer07','oficina06','mujer14','hombre03']:['hombre20','mujer07','hombre17','mujer14','oficina06','mujer04','hombre07','mujer05','hombre12','mujer09','hombre03','mujer11','hombre05']

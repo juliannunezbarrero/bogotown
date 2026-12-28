@@ -4,6 +4,7 @@
 // contrastada con la calle en enero de 2026.
 
 // Bordes de la quebrada bajo las plazas. Entre los dos antepechos el agua va cubierta.
+import {mobile as movil} from './telefono.js'
 export const occidental=69.2,oriental=134.7
 export const plazas=[
  // Occidental: del jardín del edificio de la 88 a la Calle 87, con las dos floristerías.
@@ -51,7 +52,6 @@ export const locales=[[61.2,503.6,.9333,-.3591,.3591,.9333,20.35,4.7],[60.4,518,
 export const enLocal=(i,s,d)=>{const [x,z,u,v,U,V]=locales[i];return [x+s*u+d*U,z+s*v+d*V]}
 export const mesaFlorista=[1,20.45,6]
 // Quienes atienden y compran, al lado de los baldes y bajo el toldo. [local, s, d, a dónde mira (s,d), modelo, gesto, delantal]
-const movil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
 export const floristas=[
  [1,20.45,5.42,20.45,7,'mujer07','arma',0x2f5b45],
  [0,15.5,5.08,14.35,5.95,'mujer14','atiende',0x7c2f3a],

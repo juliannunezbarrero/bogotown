@@ -20,7 +20,7 @@ function abrir({encargo=true,conMando=false}={}){
  }
  const $=s=>nodos.get(s)??nodos.set(s,crearEl()).get(s)
  let tecla
- const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','mobile','horaLocal','lighting','distancia',
+ const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','tactil','horaLocal','lighting','distancia',
   fuente+'\nreturn mapa')($,{createElement:crearEl},{addEventListener:(t,f)=>{if(t==='keydown')tecla=f}},class{observe(){}},nada,1,()=>Promise.reject(Error('sin red')),{warn:nada},
   t=>t,doble,glifo,(a,b)=>conMando?b:a,false,12,nada,d=>Math.round(d)+' m')
  $('#barrio').hidden=true

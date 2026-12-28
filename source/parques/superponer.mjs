@@ -9,7 +9,8 @@ import {gunzipSync} from 'node:zlib'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {aJuego} from '../vacios/aerea.mjs'
-const raiz=new URL('../../',import.meta.url).pathname
+import {fileURLToPath} from 'node:url'
+const raiz=fileURLToPath(new URL('../../',import.meta.url))
 const [img,salida,idrd,osm]=process.argv.slice(2)
 const meta=JSON.parse(readFileSync(img+'.json','utf8')),[l0,a0,l1,a1]=meta.cajaLonLat,N=meta.px
 // Juego -> píxel: invertir aJuego con su matriz (es su propia inversa) y la caja.

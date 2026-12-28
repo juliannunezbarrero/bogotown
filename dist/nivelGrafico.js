@@ -1,8 +1,8 @@
 // Hasta dónde llega cada cosa que cuesta dibujar, en un solo sitio. Todos leen R en vivo.
 // Son los valores que se escogieron jugando (M1 Max, 23-dic-2026). ?sliders=1 abre el panel de prueba.
+import {mobile as movil} from './telefono.js'
 const q=new URLSearchParams(globalThis.location?.search)
 export const conSliders=q.has('sliders')
-const movil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
 // Android flojo: las tarjetas que se quedan sin gráficos o casi nunca logran entrar (partidas de dic-2026): Adreno 610 y sus hermanas
 // menores, PowerVR Rogue y SGX, las demás PowerVR con 4 GB, y las Mali-T y la G31. Llevan menos de todo lo que ocupa memoria de GPU.
 export const flojo=(tarjeta,memoria=8)=>/Adreno\D*(?:[34]\d\d|5[01]\d|61[0-2])\b|PowerVR (?:Rogue|SGX)|Mali-(?:T\d|G31\b)/i.test(tarjeta)||/PowerVR/i.test(tarjeta)&&memoria<=4

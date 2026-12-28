@@ -3,7 +3,8 @@
 //   uv run --with shapely,numpy,scipy python source/parqueaderos/generar.py && node source/predios/cerramientos.mjs
 import {readFileSync,writeFileSync} from 'node:fs'
 import {planta} from '../dist/clinicasPiezas.js'
-const R=new URL('.',import.meta.url).pathname,r2=v=>Math.round(v*100)/100
+import {fileURLToPath} from 'node:url'
+const R=fileURLToPath(new URL('.',import.meta.url)),r2=v=>Math.round(v*100)/100
 const h=planta([-1497.71,-7231.44],[-1401.51,-7258.79]),P=(...a)=>a.map(([s,d])=>h(s,d).map(r2)),F=s=>11.2+.046*(s+4.2),L=(...s)=>s.map(v=>[v,F(v)])
 const oliva='#807d60',puerta=(nombre,s,ancho,o={})=>({nombre,x:h(s,F(s))[0],z:h(s,F(s))[1],ancho,pilares:false,...o})
 const cardio={predio:'Fundación Cardioinfantil',fuente:'Fotos de calle de nov-2025, feb-2025 y ene-2025; límite 132577773 de OpenStreetMap (ODbL)',dentro:h(55,-30),tramos:[

@@ -6,6 +6,9 @@ import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {chocaPilar} from './apoyos.js'
 const {sin,cos,abs,min,max,hypot,exp}=Math
 const listas=[cars,traffic],rodando=new Set(),plan=new Map()
+// Un empuje sigue siendo el mismo hasta que pasan estos segundos sin tocarse.
+const SUELTO=.22
+let reloj=0,golpeNuevo=0
 // Semidimensiones en metros. En dos ruedas cuentan el manubrio y los
 // extremos de las llantas, incluido el espacio lateral para el piloto.
 const ancho=c=>c.ride?(c.tipo==='bike'?.34:.42):c.sport?.99:c.semiancho?c.semiancho*c.obj.scale.x:c.taxi?.85:c.suv?.957:.917
@@ -50,7 +53,7 @@ function contacto(c,x,z,a,q,X,Z){
  else if(d===d1){nx=t<0?-v:v;nz=t<0?-u:u}
  else if(d===d2){nx=F<0?-U:U;nz=F<0?V:-V}
  else {nx=T<0?-V:V;nz=T<0?-U:U}
- return {d,nx,nz}
+ return {d,nx,nz,lado:d1,t}
 }
 // Armar toda la cadena antes de moverla. Si el último está contra una
 // pared, ninguna carrocería atraviesa la que tiene delante.
@@ -84,9 +87,11 @@ function probar(c,x,z,a,piso,vel,conductor,origen){
 }
 function aplicar(){
  let fuerza=0
+ golpeNuevo=0
  for(const [q,d] of plan){
   const previo=(q.vxGolpe||0)*d.nx+(q.vzGolpe||0)*d.nz
   fuerza=max(fuerza,d.fuerza-previo)
+  if(!(reloj-q.empujado<SUELTO))golpeNuevo=max(golpeNuevo,d.fuerza-previo)
   q.desplazado=true;q.bahia=false;q.marcha=0
   const impulso=max(0,min(12,d.fuerza*(q.suv?.63:.74))-previo)
   q.vxGolpe=(q.vxGolpe||0)+d.nx*impulso
@@ -100,6 +105,7 @@ export function detenerGolpe(q){
  rodando.delete(q);q.vxGolpe=q.vzGolpe=0
 }
 export function inercia(dt,p,piso){
+ reloj+=dt
  if(!rodando.size)return
  for(const q of [...rodando]){
   const v=hypot(q.vxGolpe,q.vzGolpe)
@@ -183,11 +189,14 @@ function impactoUrbano(p,x,z,a,dt,cola=false){
     px:X,pz:Z,desliz:0,altura:min(.34,fuerza*.018),fuerza}
    q.marcha=0;q.hueco=null
   }else{
-   q.reaccion={...rastro,a:Math.atan2(-vx,-vz),lado,fuerza}
+   // Los policías y los matones no salen de vida.js: llevan su propia caída.
+   const golpe={...rastro,a:Math.atan2(-vx,-vz),lado,fuerza}
+   if(q.atropellar)q.atropellar(golpe)
+   else q.reaccion=golpe
   }
-  if(caida&&!parqueada)m.registrarCaida?.(q,ruedas)
+  if(caida&&!parqueada&&!q.atropellar)m.registrarCaida?.(q,ruedas)
   if(!p.golpeUrbano||p.golpeUrbano.parqueada&&!parqueada||p.golpeUrbano.parqueada===parqueada&&p.golpeUrbano.fuerza<fuerza){
-   p.golpeUrbano={tipo:ruedas?q.tipo:'peaton',fuerza,parqueada,caida,x:X,z:Z}
+   p.golpeUrbano={tipo:ruedas?q.tipo:'peaton',fuerza,parqueada,caida,x:X,z:Z,armado:!!q.atropellar}
   }
   resistencia+=min(abs(p.v)*.32,fuerza*(ruedas&&!bici?.16:.08))
   // Reutilizar el canal de sonido y misiones. La velocidad relativa del
@@ -197,6 +206,7 @@ function impactoUrbano(p,x,z,a,dt,cola=false){
  if(m.ligeros)for(const q of m.ligeros)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true)
  if(m.monturas)for(const q of m.monturas)if(abs(q.x-x)<alcance&&abs(q.z-z)<alcance)probarPunto(q,true,true)
  if(m.peatones)for(const q of m.peatones)if(abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
+ if(m.armados)for(const q of m.armados)if(abs(q.px-x)<alcance&&abs(q.pz-z)<alcance)probarPunto(q,false)
  p.v-=Math.sign(p.v)*min(abs(p.v)*.55,resistencia)
 }
 // El origen del articulado es el fuelle. El eje trasero, a 4,42 m,
@@ -218,24 +228,126 @@ function conducirArticulado(p,c,x,z,a,dt,piso){
  c.x=x;c.z=z;c.a=a;c.b=b;c.v=p.v
  return 0
 }
+// Hacia dónde queda libre el choque. Un muro, un poste o un árbol no dicen su
+// normal: se tantea alrededor y se promedian los lados que sí caben.
+const normal={x:0,z:0},tanteos=12
+// Dónde fue el último golpe y contra qué, para que juego.js lo muestre ahí.
+const lugar={x:0,z:0,nx:0,nz:0,auto:false}
+function marcarAuto(p,x,z,a,q,nx,nz){
+ const c=p.seat,u=sin(a),v=cos(a),dx=q.x-x,dz=q.z-z,e=centro(c)
+ const f=max(-largo(c)-e,min(largo(c)-e,dx*u-dz*v)),t=max(-ancho(c),min(ancho(c),dx*v+dz*u))
+ lugar.x=x+f*u+t*v;lugar.z=z-f*v+t*u;lugar.nx=nx;lugar.nz=nz;lugar.auto=true
+ p.puntoGolpe=lugar
+}
+function marcarFijo(p,x,z,a){
+ const c=p.seat,r=ancho(c)-.018,l=largo(c)-r,e=centro(c)
+ // El apoyo más metido contra lo que se tocó.
+ let mejor=-Infinity
+ for(const t of apoyos){
+  const f=t*l-e,X=x+f*sin(a),Z=z-f*cos(a)
+  if(!bloqueo(X,Z,r,c,true,c.nivel||0,true)&&!chocaPilar(X,Z,r,c.nivel||0))continue
+  const m=-(X*normal.x+Z*normal.z)
+  if(m>mejor){mejor=m;lugar.x=X-r*normal.x;lugar.z=Z-r*normal.z}
+ }
+ if(mejor===-Infinity)return
+ lugar.nx=normal.x;lugar.nz=normal.z;lugar.auto=false
+ p.puntoGolpe=lugar
+}
+function buscarNormal(p,c,x,z,a,piso){
+ let otro=null
+ const solido=fijo(c,x,z,a,piso)
+ normal.x=normal.z=0
+ if(solido){
+  // Cerca primero: en un paso angosto el tanteo largo toca el lado opuesto.
+  for(let paso=.08;paso<.7;paso*=2){
+   for(let i=0;i<tanteos;i++){
+    const g=2*Math.PI*i/tanteos,u=sin(g),w=cos(g)
+    if(!fijo(c,x+paso*u,z+paso*w,a,piso)){normal.x+=u;normal.z+=w}
+   }
+   if(hypot(normal.x,normal.z)>.5)break
+   normal.x=normal.z=0
+  }
+ }else{
+  let hondo=0
+  for(const lista of listas)for(const q of lista){
+   if(q===c)continue
+   const g=contacto(c,x,z,a,q,q.x,q.z)
+   if(!g||g.d<=hondo)continue
+   hondo=g.d;otro=q;normal.x=-g.nx;normal.z=-g.nz
+   // Si sólo se pisa la esquina del otro, contarla como redondeada.
+   if(g.lado>g.d&&g.lado<.5){
+    const k=g.t<0?.75:-.75
+    normal.x+=k*cos(a);normal.z+=k*sin(a)
+   }
+  }
+ }
+ const l=hypot(normal.x,normal.z)
+ if(l<.01)return false
+ normal.x/=l;normal.z/=l
+ if(otro)marcarAuto(p,x,z,a,otro,normal.x,normal.z)
+ else if(!(c.roce>0))marcarFijo(p,x,z,a)
+ return true
+}
+// Un roce de lado desvía el vehículo a lo largo de lo que tocó y le quita
+// velocidad según el ángulo. Sólo el golpe casi de frente lo detiene.
+const desvio={x:0,z:0,a:0}
+function rozar(p,x,z,a,piso,dt){
+ const c=p.seat,v=abs(p.v),signo=Math.sign(p.v)
+ if(!dt)return false
+ // Acelerando de frente contra lo mismo no hay nada nuevo que buscar: cada búsqueda son decenas de consultas.
+ const f=c.frontal
+ if(f&&v<1.5&&f.signo===signo&&hypot(p.x-f.x,p.z-f.z)<.05&&abs(a-f.a)<.04)return false
+ if(!buscarNormal(p,c,x,z,a,piso))return false
+ const u=signo*sin(a),w=-signo*cos(a),contra=-(u*normal.x+w*normal.z)
+ if(contra>.9){c.frontal={x:p.x,z:p.z,a,signo};return false}
+ // Si el giro mete la cola en el muro, el avance ya se aleja de él.
+ const entra=max(0,contra)
+ let tx=u+entra*normal.x,tz=w+entra*normal.z
+ const l=hypot(tx,tz);tx/=l;tz/=l
+ const seguido=c.roce>0
+ const rapidez=v*(seguido?exp(-dt*(.5+2.6*entra)):1-entra*entra)
+ // La trompa se abre del muro hasta quedar paralela.
+ const meta=Math.atan2(signo*tx,-signo*tz),falta=Math.atan2(sin(meta-p.a),cos(meta-p.a))
+ const giro=max(-1,min(1,falta/((1.1+.24*v)*dt)))*(1.1+.24*v)*dt
+ for(const aparte of [.004,.03,.08])for(const g of [giro,giro*.4,0]){
+  const X=p.x+tx*rapidez*dt+normal.x*aparte,Z=p.z+tz*rapidez*dt+normal.z*aparte
+  plan.clear()
+  if(probar(c,X,Z,p.a+g,piso,rapidez,c,null))continue
+  desvio.x=X;desvio.z=Z;desvio.a=p.a+g
+  p.desvio=desvio
+  if(!seguido)p.impacto=max(p.impacto||0,v*entra)
+  p.v=signo*rapidez;c.roce=.18
+  return true
+ }
+ c.frontal={x:p.x,z:p.z,a,signo}
+ return false
+}
 export function conducir(p,x,z,a,piso,dt){
  const c=p.seat
+ p.desvio=null
  if(c.tm)return conducirArticulado(p,c,x,z,a,dt,piso)
  if(p.v===0)return 0
  plan.clear()
  const v=abs(p.v),hit=probar(c,x,z,a,piso,v,c,null)
  if(hit){
-  if(hit===1)p.impacto=max(p.impacto||0,v)
-  return hit
- }
+  if(hit!==1||!rozar(p,x,z,a,piso,dt)){
+   if(hit===1)p.impacto=max(p.impacto||0,v)
+   return hit
+  }
+  ({x,z,a}=desvio)
+ }else{c.roce=max(0,(c.roce||0)-dt);c.frontal=null}
  if(plan.size){
   const fuerza=aplicar()
-  p.impacto=max(p.impacto||0,fuerza)
+  // El empujado sólo recibe tres cuartos de la velocidad. Esa diferencia no es
+  // otro choque: contada en cada paso, el golpe sonaba tres veces por segundo.
+  for(const q of plan.keys())q.empujado=reloj
+  p.impacto=max(p.impacto||0,golpeNuevo)
+  for(const [q,d] of plan){marcarAuto(p,x,z,a,q,-d.nx,-d.nz);break}
   // Un solo intercambio de impulso al primer contacto. Al seguir acelerando
   // hay resistencia al empuje, sin anular la velocidad en cada subpaso.
   if(!c.contacto)p.v*=1-min(.48,.32*fuerza/max(.1,v))
   p.v*=exp(-dt*min(1.75,.43*plan.size))
-  c.contacto=.22
+  c.contacto=SUELTO
  }else c.contacto=max(0,(c.contacto||0)-dt)
  impactoUrbano(p,x,z,a,dt)
  return 0
