@@ -1,6 +1,7 @@
 // Flota troncal: buses que recorren recorridosTM.js de portal a portal.
 // Lejos del jugador solo avanza un número por bus. Cerca (560 m) entran a la
 // simulación completa: arrimo al andén, puertas, turnos por vagón y choques.
+import {cuadro} from './turnos.js'
 import {recorridosTM} from './recorridosTM.js'
 import {ATRAS,DELANTE,MEDIO,cajas,corredor,desvio,enlazar,posar,sobreEje} from './marchaTM.js'
 import {enMapa} from './cobertura.js'
@@ -347,7 +348,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   for(const q of [...vehiculos]){
    if(q.modelo||hypot(x-q.x,z-q.z)>rango+8)continue
    crearModelo(q)
-   if(performance.now()>=hasta){await new Promise(requestAnimationFrame);hasta=performance.now()+2}
+   if(performance.now()>=hasta){await cuadro();hasta=performance.now()+2}
   }
  }
  function bloqueo(x,z,r,desnivel=0,excepto=null){

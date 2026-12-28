@@ -1,3 +1,4 @@
+import {cuadro} from './turnos.js'
 import {plan} from './planificador.js'
 import {plano94} from './ramales94.js'
 import {anden94,mallasCruces94} from './cruces94.js'
@@ -681,7 +682,7 @@ export function hundido(T,scene,altura,mats={}){
   await pedirRelieve()
   do{
    avanzar(performance.now()+3.5)
-   if(tarea)await new Promise(requestAnimationFrame)
+   if(tarea)await cuadro()
   }while(tarea)
   grupo.visible=cerca(x,z)
  }

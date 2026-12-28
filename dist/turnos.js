@@ -12,6 +12,29 @@ export async function insistir(pedir,esperas=[1000,3000,6000,10000]){
  for(const ms of esperas)try{return await pedir()}catch{await new Promise(r=>setTimeout(r,ms))}
  return pedir()
 }
+// Las pausas de la carga esperaban siempre al cuadro siguiente. Con la pestaña oculta no hay cuadros: quien se iba a otra pestaña
+// mientras cargaba volvía y encontraba todo donde lo dejó. En computador la carga sigue entonces por mensajes, que el navegador no
+// frena. El celular espera como antes: en segundo plano el sistema le quita los gráficos a la página, y seguir armando sólo
+// adelantaba ese cierre.
+const oculta=()=>!telefono&&globalThis.document?.hidden===true
+let canal=null,seguidas=0,previo=0
+const espera=[]
+// f corre en el cuadro siguiente. Si la pestaña está oculta, o se oculta mientras tanto, corre con el reloj.
+export function alCuadro(f){
+ let libre=true,plazo=0
+ const una=t=>{if(libre){libre=false;clearTimeout(plazo);f(t)}}
+ const mirar=()=>{if(oculta())una(performance.now());else plazo=setTimeout(mirar,250)}
+ if(!telefono)plazo=setTimeout(mirar,oculta()?0:250)
+ requestAnimationFrame(una)
+}
+// Pausa entre dos tramos de la carga. Tras cincuenta vueltas seguidas sin trabajo sólo falta la red: ahí se espera al reloj.
+export const cuadro=()=>new Promise(r=>{
+ if(!oculta())return alCuadro(r)
+ const t=performance.now();seguidas=t-previo<1?seguidas+1:0;previo=t
+ if(seguidas>50){seguidas=0;setTimeout(r,20);return}
+ if(!canal){canal=new MessageChannel();canal.port1.onmessage=()=>espera.shift()?.()}
+ espera.push(r);canal.port2.postMessage(0)
+})
 export function turnos(maximo){
  let activos=0;const colas=[[],[],[]]
  const soltar=()=>{activos--;const q=colas.find(c=>c.length);q?.shift()()}

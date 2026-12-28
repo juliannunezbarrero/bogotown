@@ -15,7 +15,7 @@ import {prepararSede,calleAntigua,entornoNorte,conjuntoDe,dibujarConjuntos} from
 import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
-import {llegada} from './turnos.js'
+import {llegada,cuadro as pausa} from './turnos.js'
 import {devolverMalla,empacar,soltarMalla,plegarAlSubir,vaciarLienzo} from './soltar.js'
 import {telefono} from './telefono.js'
 import {descomprimir} from './chico.js'
@@ -2050,7 +2050,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    if(perdida())throw Error('No se pudo preparar el sector')
    // Ceder al navegador entre tramos sin añadir una espera de vsync
    // por cada 10 ms de trabajo. Si sólo falta la red, esperar al cuadro.
-   if(!tarea)await new Promise(requestAnimationFrame)
+   if(!tarea)await pausa()
    else if(canal)await new Promise(r=>{canal.port1.onmessage=r;canal.port2.postMessage(0)})
    else if(globalThis.scheduler?.yield)await globalThis.scheduler.yield()
    else await new Promise(r=>setTimeout(r,0))

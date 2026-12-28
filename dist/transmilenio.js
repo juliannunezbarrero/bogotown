@@ -1,3 +1,4 @@
+import {cuadro} from './turnos.js'
 import {revisionRelieve} from './relieve.js'
 import {fabricaBus,puertasBus} from './articulado.js'
 import {fabricaEstacionTM,puertasEstacion} from './estacionTM.js'
@@ -96,7 +97,7 @@ export function transmilenio(T,scene,altura,offsetPuente=()=>0,mats={}){
   for(let i=0;i<trabajos.length;i++){
    const [o,construir]=trabajos[i]
    construir(o)
-   if(i+1<trabajos.length&&performance.now()>=hasta){await new Promise(requestAnimationFrame);hasta=performance.now()+2}
+   if(i+1<trabajos.length&&performance.now()>=hasta){await cuadro();hasta=performance.now()+2}
   }
  }
  function bloqueo(x,z,r,desnivel=0,excepto=null){

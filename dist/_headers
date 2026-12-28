@@ -1,0 +1,30 @@
+# Cuánto guarda el navegador cada archivo. Lo lee Cloudflare al publicar; sin una regla aquí, el navegador pregunta por cada
+# archivo en cada visita (max-age=0), y son cientos de preguntas antes de empezar.
+# Sólo van carpetas cuyos archivos cambian de dirección cuando cambia su contenido (?m=, ?v=, ?arbolado=). Pasados diez minutos
+# se usa lo guardado y se confirma por detrás: si una publicación a medias deja algo cruzado, se corrige solo en la visita
+# siguiente. Por eso no dice immutable. ciudad/*.bin y ciudad/norte no van: pueden cambiar dos veces con el mismo sello.
+# source/prueba_cache.mjs revisa que todo lo de aquí lleve sello.
+/*.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/edificios/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/casas/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/avioneta/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/urbana/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/mdt/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/orto/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/casas/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/huellas/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/parqueo/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/lejos/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000
+/ciudad/arboles/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=2592000

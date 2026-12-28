@@ -34,6 +34,7 @@ assert.equal(globalThis.fetch,deFabrica,'en computador nadie toca fetch')
  const crear=(telefono,llegada,reloj)=>Function('performance','telefono','llegada','requestAnimationFrame','pedidos','pasos',`
   const {min,max,hypot,floor,abs}=Math,mobile=false,R={cargar:300,medio:300,fino:200,armado:1}
   const sectorUrbano=()=>true,sectoresNorte=new Set(),T={Group:class{userData={}}},requestIdleCallback=undefined,globalThis={}
+  const pausa=()=>new Promise(requestAnimationFrame) // turnos.js: a la vista es el cuadro siguiente
   const scene={userData:{},add(){}},renderer={shadowMap:{}},liberar=()=>{},retirar=()=>{},construir=pasos??function*(){},registrar=()=>{}
   ${fuente.slice(fuente.indexOf('const radio=mobile?')).replace('export function sectores','function sectores').replace(' function pedir(t){',' function pedir(t){pedidos(t,fallos,tropezar,id=>cache.set(id,[]));return;')}
   return sectores()`)({now:()=>reloj.t},telefono,llegada,r=>{reloj.t+=100;reloj.paso?.();setImmediate(r)},reloj.pedido??(()=>{}),reloj.pasos)

@@ -16,7 +16,7 @@ import {ambulancias} from './ambulancias.js'
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono,tactil} from './telefono.js'
-import {insistir} from './turnos.js'
+import {insistir,cuadro,alCuadro} from './turnos.js'
 import {seguirDedo} from './dedo.js'
 import {prepararProgramas,anticiparInicio,anticiparVariantes,puertaProgramas,filaGPU} from './prepararProgramas.js'
 import {reflejar} from './metal.js'
@@ -100,7 +100,7 @@ const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
 uso.etapa('abriendo la ciudad')
 const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
 $('#status').textContent=tr('Preparando la cuadra…');uso.etapa('armando la cuadra')
-await new Promise(r=>requestAnimationFrame(r))
+await cuadro()
 // Sin enlace en paralelo cada programa ocupa al proceso de la GPU de 30 a 300 ms. Armar el núcleo no le deja el hilo a nadie por
 // más de un segundo: pedir antes los materiales que lleva toda cuadra, para que se compilen en ese rato.
 const deUnoEnUno=telefono&&!renderer.extensions.has('KHR_parallel_shader_compile')
@@ -1420,7 +1420,10 @@ function tick(now){
    if(midiendo)contador?.dibujar(now,ms)
   }
  }else{t0=0;uso.pausa();contador?.reiniciar();diagnostico?.pausa()}
- if(!cargaInicial.hidden&&!viajando&&comprobarInicio())return
+ if(!cargaInicial.hidden&&!viajando){
+  if(!comprobarInicio())alCuadro(tick)
+  return
+ }
  requestAnimationFrame(tick)
 }
 await prepararInicio()
@@ -1553,7 +1556,7 @@ function comprobarInicio(){
  function presentar(){
   const espera=valla?gl.clientWaitSync(valla,0,0):0
   if(valla&&espera===gl.TIMEOUT_EXPIRED&&performance.now()<limite){
-   requestAnimationFrame(presentar);return
+   alCuadro(presentar);return
   }
   if(valla)gl.deleteSync(valla)
   try{precompilar?.consultar(espera===gl.ALREADY_SIGNALED||espera===gl.CONDITION_SATISFIED)}catch(e){console.warn('No se pudieron consultar los programas.',e)}
@@ -1573,7 +1576,7 @@ function comprobarInicio(){
   then=performance.now();t0=0
   requestAnimationFrame(tick)
  }
- requestAnimationFrame(presentar)
+ alCuadro(presentar)
  return true
 }
 if(paseo)say(tr('Carrera 16 · Toca para tomar el control'))

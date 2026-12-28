@@ -1,3 +1,4 @@
+import {cuadro} from './turnos.js'
 import {plan} from './planificador.js'
 import {altura as terreno,cargarPagina} from './relieve.js'
 
@@ -57,7 +58,7 @@ export function cargaVial(grupo,obras,altura,construir,radioRetiro,pasoMovimient
  async function preparar(x,z){
   programar(x,z)
   await Promise.all(orden.filter(([,t])=>t.d<330).map(([,t])=>t.relieve))
-  while(!avanzar(performance.now()+2.5,true))await new Promise(requestAnimationFrame)
+  while(!avanzar(performance.now()+2.5,true))await cuadro()
  }
  return {actualizar,preparar}
 }
