@@ -204,3 +204,26 @@ test('los testigos frenan y retoman la marcha al disiparse el susto',()=>{
  assert.ok(!q.espera&&q.f>.35)
  assert.equal(q.alerta,0)
 })
+
+test('el conductor que baja a revisar daños se agacha sobre el asfalto sin hundirse',()=>{
+ const sim=escenario()
+ sim.bajarConductor(0,-3,0,0,{revisar:true})
+ const [q]=sim.conductores
+ sim.avanzar(4)
+ assert.equal(q.len,0)
+ assert.ok(Math.abs(q.g.position.y-(1.3+.188))<1e-3,'cota de calzada incorrecta: '+q.g.position.y)
+ assert.ok(q.cadera.position.y<q.y-.18,'la cadera debe bajar al agacharse')
+ assert.ok(Math.abs(q.cadera.position.x)<.08,'la cadera no debe derivar en X: '+q.cadera.position.x)
+ const columna=q.cadera.children.find(h=>h.name==='Spine')
+ assert.ok(Math.abs(columna.rotation.x)<.8,'la columna no debe doblarse ni girar: '+columna.rotation.x)
+ const pos=new T.Vector3()
+ for(const l of q.piernas){
+  assert.ok(l.tibia.rotation.x>1.1,'la rodilla debe flexionarse: '+l.tibia.rotation.x)
+  const rodillaY=l.tibia.getWorldPosition(pos).y
+  assert.ok(rodillaY>q.g.position.y+.22,'la rodilla no debe hundirse: '+rodillaY)
+  const pieY=l.pie.getWorldPosition(pos).y
+  const esperado=l.suela*q.g.scale.y
+  assert.ok(Math.abs((pieY-q.g.position.y)-esperado)<.015,'pie fuera de la calzada: '+(pieY-q.g.position.y)+' vs '+esperado)
+ }
+})
+

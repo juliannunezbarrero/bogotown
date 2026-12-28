@@ -34,6 +34,7 @@ function restablecer(q){
  q.enFila=q.recogiendo=q.enParada=false;q.salidaTaxi=q.salidaBus=q.proximaParada=0
  q.ambarX=undefined;q.hastaRojo=Infinity
  q.tomado=false;q.salud=100;q.nx=null
+ q.reaccionChoque=null;q.sinConductor=false;q.estacionarias=false
  q.subterraneo=undefined;q.nivelRuta=0
 }
 function ocultar(q){
