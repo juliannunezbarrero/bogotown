@@ -66,6 +66,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {personajes,puntoMini} from './personajes.js'
 import {armeria} from './armeria.js'
 import {ropero,personaDe} from './ropero.js'
+import {radioColombia,tieneRadio} from './radio.js'
 import {ropa} from './ropa.js'
 import {casas,llegadaCasa,puertaVisita} from './casas.js'
 import {salud} from './salud.js'
@@ -464,7 +465,9 @@ function say(str){
  clearTimeout(timeout);let t=$('#toast');t.textContent=str;t.style.opacity=1;timeout=setTimeout(()=>t.style.opacity=0,2310)
 }
 const puedeSonar=()=>sound&&!paused&&!viajando&&!document.hidden
+let radio=null
 function sincronizarAudio(){
+ radio?.sincronizar(puedeSonar())
  if(!ac)return
  const activo=puedeSonar()
  if(!activo)ruidos.detenerAviso()
@@ -492,6 +495,12 @@ $('#sound').onclick=audio
 // durante la carga saca ese tirón del primer gesto, que solo lo reanuda.
 // En pantallas táctiles se sigue creando dentro del gesto.
 if(!tactil)try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.suspend().catch(()=>{})}catch{ac=undefined}
+radio=radioColombia({
+ hud:$('#hud'),
+ contexto:()=>ac,
+ activarSonido:()=>{if(!sound)audio()},
+ puedeSonar
+})
 // El primer gesto habilita Web Audio. En pantallas táctiles el navegador
 // puede exigir que se suelte el dedo antes de permitir la reproducción.
 let primerGesto=true
@@ -989,13 +998,19 @@ function sirenasDelTrafico(){
 }
 function callarSirena(){sirena?.parar();sirena=null}
 function apagarSirena(){callarSirena();if(autoSirena)autoSirena.sirena=false;autoSirena=null;tonoSirena=-1}
-if(tactil)$('#tools').append(botonPito)
+const botonRadio=document.createElement('button')
+botonRadio.className='round'
+botonRadio.style.cssText='position:absolute;right:0;top:98px;width:64px;border-radius:22px;font-size:13px;font-weight:600'
+botonRadio.textContent=tr('Radio')
+botonRadio.onclick=()=>radio.alternar(p.seat,horaLocal)
+if(tactil)$('#tools').append(botonPito,botonRadio)
 function updateUI(){
- let on=!!p.seat
+ let on=!!p.seat,conRadio=tieneRadio(p.seat)
  botonPito.hidden=!on||!!p.seat.avion
+ botonRadio.hidden=!conRadio
  botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
- const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
+ const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>${conRadio?`<kbd class="ancho">R</kbd><span class="ancho">${tr('Radio')}</span>`:''}`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
  // Cada glifo viaja con su texto; «menos» es lo que se quita primero si no cabe.
  const punta=(boton,texto,menos)=>'<span class="par'+(menos?' menos':'')+'">'+boton.split(' ').map(glifo).join('')+texto+'</span>'
  const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
@@ -1005,6 +1020,7 @@ function updateUI(){
  $('#hint').innerHTML=doble(teclas,botones)
  $('#action span').textContent=tr(on?'Bajar':'Subir al carro')
  document.body.classList.toggle('driving',on);$('#speed').hidden=$('#pedals').hidden=!on
+ radio.actualizarVehiculo(p.seat,horaLocal)
 }
 updateUI()
 function panorama(){soltarVista();say(cambiarAngular()?tr('Vista panorámica'):tr('Vista normal'))}
@@ -1021,7 +1037,15 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyE'||e.code==='KeyF')use()
  if(e.code==='KeyC')switchCam()
  if(e.code==='KeyV')panorama()
- if(e.code==='KeyR'){volver()}
+ if(e.code==='KeyR'){if(tieneRadio(p.seat))radio.alternar(p.seat,horaLocal);else volver()}
+ if(tieneRadio(p.seat)){
+  const dig=/^(?:Digit|Numpad)([0-9])$/.exec(e.code)
+  if(dig){
+   const n=Number(dig[1])
+   if(n>=1&&n<=8)radio.elegir(n-1,p.seat)
+   else radio.apagar()
+  }
+ }
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
  if(e.code==='KeyK')camello.alternar()
