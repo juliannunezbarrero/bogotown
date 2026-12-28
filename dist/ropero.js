@@ -28,9 +28,9 @@ export const PINTAS=[
 ]
 // Persona que se dibuja con esa pinta puesta.
 export const personaDe=id=>id&&id!==PERSONA?PERSONA+'+'+id:PERSONA
-// Vendedor en el andén, frente al almacén.
+// Vendedor en el andén, frente al almacén. interior: clave de casaInterior.js, si se puede entrar.
 export const TIENDAS=[
- {id:'unilago',nombre:'El Baratillo',lugar:'Unilago',lema:'Ropa de calle y dotaciones, al precio que es.',
+ {id:'unilago',nombre:'El Baratillo',lugar:'Unilago',interior:'baratillo',lema:'Ropa de calle y dotaciones, al precio que es.',
   vendedor:{nombre:'Doña Nubia',modelo:1,persona:'mujer08',x:113.4,z:1527}},
  {id:'niza',nombre:'Almacén Bulevar',lugar:'Bulevar Niza',lema:'Lo de diario, bien puesto.',
   vendedor:{nombre:'Sebastián',modelo:0,persona:'hombre12',x:-3627.5,z:-2404.5}},

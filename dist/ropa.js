@@ -1,16 +1,21 @@
 // Tiendas de ropa: un vendedor en el andén de cada almacén. Con E se abre el
 // catálogo; "Probar" deja ver la pinta puesta en el personaje sin comprarla.
 // Lo comprado queda en el ropero de las casas (casas.js) para siempre.
+// Los almacenes con interior (ropero.js) se recorren a pie: el vendedor pasa a
+// la caja, y cada perchero abre su parte del catálogo. Los demás, y los que no
+// se puedan abrir, atienden en el andén.
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo} from './leyendas.js'
+import {visita,atender,volverAlAnden} from './visita.js'
 import {ropero,PINTAS,TIENDAS,pinta,personaDe} from './ropero.js'
 
 const ROSA=0xff5fa2,TONO='#ff5fa2'
 
 // vestir(persona): dibuja al jugador con esa persona (sin guardar nada).
-export function ropa({hud,say,gente,liberar,vestir,alComprar}){
+// mundo: lo mismo que reciben las casas para sus interiores (casas.js).
+export function ropa({hud,say,gente,liberar,vestir,alComprar,p,mundo}){
  const estilo=document.createElement('style')
  estilo.textContent=`#ropa,#ropero{right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:min(430px,94vw);max-height:84vh;overflow:auto;pointer-events:auto;
   background:#1a0b14ef;border:2px solid ${TONO};border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px #000a;font-size:14px}
@@ -33,20 +38,43 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
  caja.addEventListener('click',e=>e.stopPropagation())
  hud.appendChild(caja)
 
- let actual=null,probada=null
- const vendedores=TIENDAS.map(t=>gente.crear({...t.vendedor,tienda:t,color:ROSA,etiqueta:tr('Entrar a {lugar}',{lugar:t.nombre}),alHablar(){abrir(this)}}))
+ // uso: lo que abrió el panel adentro (perchero, espejo o caja).
+ let actual=null,probada=null,uso=null
+ const vendedores=TIENDAS.map(t=>gente.crear({...t.vendedor,tienda:t,color:ROSA,etiqueta:tr('Entrar a {lugar}',{lugar:t.nombre}),alHablar(){t.interior&&local?local.entrar(this,t.interior):abrir(this)}}))
  const panel={get q(){return actual},e:cerrar,raton:true,cerrar(){
-  caja.hidden=true;actual=null
+  caja.hidden=true;actual=null;uso=null
   // Al salir sin comprar se vuelve a la pinta propia
   if(probada){probada=null;vestir(personaDe(ropero.puesta))}
  }}
  function abrir(q){actual=q;probada=null;pintar();caja.hidden=false;gente.abrir(panel);liberar?.()}
- function cerrar(){gente.soltar(panel);panel.cerrar()}
+ function cerrar(){if(uso?.id==='espejo')local.retrato(false);gente.soltar(panel);panel.cerrar()}
+
+ // ---- Interior ----
+ // El vendedor atiende en la caja mientras el jugador está adentro.
+ const local=mundo&&visita({mundo,p,say,
+  alEntrar(q,interior){atender(q,interior);say(q.tienda.nombre+' · '+tr(q.tienda.lema))},
+  alSalir(q){if(uso)cerrar();volverAlAnden(q)},
+  // Con la policía detrás se compra afuera, como siempre.
+  alFallar:abrir})
+ // E adentro: cierra el panel o usa lo que esté al alcance. Siempre se queda con la tecla.
+ function usar(){
+  if(local?.cambiando)return true
+  if(!local?.plano)return false
+  if(uso){cerrar();return true}
+  const q=local.cercano()
+  if(q?.id==='puerta')local.salir()
+  else if(q){
+   uso=q;actual=local.dentro;probada=null
+   if(q.id==='espejo')local.retrato(true)
+   pintar();caja.hidden=false;liberar?.()
+  }
+  return true
+ }
  function pintar(){
   if(!actual)return
   const t=actual.tienda,plata=arsenal.plata,vista=probada||ropero.puesta
   let grupo='',filas=''
-  for(const q of PINTAS.filter(q=>q.tienda===t.id)){
+  for(const q of PINTAS.filter(q=>q.tienda===t.id&&(!uso?.grupo||q.grupo===uso.grupo))){
    if(q.grupo!==grupo){grupo=q.grupo;filas+=`<h4>${tr(grupo)}</h4>`}
    const tiene=ropero.tiene(q.id),puesta=ropero.puesta===q.id
    filas+=`<div class="fila${vista===q.id?' vista':''}"><div><b>${tr(q.nombre)}</b><small>${tiene?(puesta?tr('La llevas puesta'):tr('En tu ropero')):pesos(q.precio)}</small></div>
@@ -73,6 +101,21 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
  ropero.alCambiar(id=>{probada=null;vestir(personaDe(id))})
 
  return {
+  usar,
+  cancelar(){if(uso)cerrar();local?.cancelar()},
+  actualizar(dt){
+   local?.actualizar(dt)
+   // El panel se cierra al alejarse de lo que lo abrió.
+   if(uso&&local.cercano()?.id!==uso.id)cerrar()
+  },
+  // Etiqueta del botón de acción adentro (null: nada al alcance).
+  etiqueta(){
+   const q=local?.cercano()
+   return uso?tr('Cerrar'):q?tr(q.etiqueta):null
+  },
+  get adentro(){return !!local?.plano},
+  get lugar(){const q=local?.plano;return q?q.nombre+' · '+q.piso:''},
+  get ocupado(){return !!uso||!!local?.cambiando},
   mini(map,p,scale){for(const q of vendedores)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,TONO)},
   puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:q.tienda.nombre,color:TONO}))
  }
