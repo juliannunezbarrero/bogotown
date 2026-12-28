@@ -235,6 +235,7 @@ export function step(dt,f,s,brake,run,piso,marcha){
  if(c){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
+  else if(c.motorApagado||c.sinCombustible){f=0}
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
   const giro=dinamica(p,c,dt,f,s,brake)
   let a=p.a+giro,x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt

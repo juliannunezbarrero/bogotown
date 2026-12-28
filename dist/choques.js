@@ -4,6 +4,7 @@ import {cars,traffic,ubicarAuto} from './cars.js'
 import {bloqueo} from './espacio.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {chocaPilar} from './apoyos.js'
+import {enPatioGasolinera} from './combustible.js'
 const {sin,cos,abs,min,max,hypot,exp}=Math
 const listas=[cars,traffic],rodando=new Set(),plan=new Map()
 // Un empuje sigue siendo el mismo hasta que pasan estos segundos sin tocarse.
@@ -26,6 +27,7 @@ function fijo(c,x,z,a,piso){
  for(const t of apoyos){
   const X=x+t*u,Z=z+t*v
   if(cerrada(c,X,Z))return 1
+  if(nivel>=0&&typeof enPatioGasolinera==='function'&&enPatioGasolinera(X,Z))continue
   const hit=bloqueo(X,Z,r,c,true,nivel,true)
   if(hit)return hit
   if(chocaPilar(X,Z,r,nivel))return 1

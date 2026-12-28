@@ -12,7 +12,7 @@ import {tr} from './idioma.js'
 
 const UMBRAL=[0,1,110,240,400,600]          // calor mínimo para 1..5 estrellas
 // Un único cargo por impacto. La gravedad prima sobre el número de balas.
-const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,policia:245,bajaPolicia:400}
+const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,fugaGasolina:115,policia:245,bajaPolicia:400}
 const MUDA={mover(){},parar(){}}
 const ARMAS_NIVEL=[null,['beretta92'],['beretta92','glock17'],['glock17','mp5'],['mp5','galil'],['galil','galil']]
 
@@ -53,10 +53,11 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   if(tipo==='bajaPolicia'){refuerzo=true;espera=Math.min(espera,3)}
   const antes=estrellas
   calor=Math.min(900,calor+(DELITO[tipo]||40))
+  if(tipo==='fugaGasolina')calor=Math.max(calor,UMBRAL[2])
   estrellas=UMBRAL.reduce((n,u,i)=>calor>=u&&i?i:n,0)
   if(estrellas>antes){
    const vehiculo=p.seat?.ride?(p.seat.tipo==='bike'?'una bicicleta':'una moto'):p.seat?.tm||p.seat?.bus?'un bus':'un carro'
-   say(antes?tr('¡Más policías en camino!'):tipo==='robo'?tr('¡Robaste {vehiculo}! La policía te busca',{vehiculo:tr(vehiculo)}):tr('¡La policía te busca!'))
+   say(tipo==='fugaGasolina'?tr('¡Te fuiste sin pagar la gasolina! La policía te busca'):antes?tr('¡Más policías en camino!'):tipo==='robo'?tr('¡Robaste {vehiculo}! La policía te busca',{vehiculo:tr(vehiculo)}):tr('¡La policía te busca!'))
    espera=Math.min(espera,antes?3:5)
   }
   sinVer=0;pintar()
