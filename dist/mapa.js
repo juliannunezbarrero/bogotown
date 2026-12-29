@@ -347,8 +347,24 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
   verMarca.hidden=!marca||!!elegido
   refrescar()
  }
+ // La línea por las calles se carga con la primera marca. Si falla, queda la flecha en línea recta.
+ let guiado=null,cargaGuia=null
+ function guiar(){
+  if(!marca){guiado?.quitar();return}
+  // Pedir el camino de una vez: el minimapa no se repinta si el jugador está quieto.
+  if(guiado){guiado.fijar(marca[2],marca[3]);guiado.seguir(p);return}
+  cargaGuia??=import('./guiaRuta.js').then(({guiaRuta})=>{
+   guiado=guiaRuta(()=>{
+    // Otra copia de la marca: juego.js repinta el minimapa aunque el jugador esté quieto.
+    const copia=[...marca]
+    if(elegido===marca)elegido=copia
+    marca=copia;refrescar()
+   })
+   guiar()
+  }).catch(e=>{cargaGuia=null;console.warn('Guía',e)})
+ }
  function fijar(d){
-  marca=d;ultimoMetro=-1
+  marca=d;ultimoMetro=-1;guiar()
   miniTexto.innerHTML=rotuloMini
   verMarca.textContent=d?'◎  '+nombreDe(d):''
   seleccionarPunto(null)
@@ -367,10 +383,16 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  }
  function indicar(ctx,s){
   const x=marca[2]-p.x,z=marca[3]-p.z,d=Math.hypot(x,z)
-  if(d<7){fijar(null);return}
-  if(ultimoMetro!==Math.round(d)){
-   ultimoMetro=Math.round(d)
-   miniTexto.textContent='◆ '+distancia(d)
+  // En carro se llega desde la calzada: el punto puede quedar al otro lado del separador.
+  if(d<(p.seat?14:7)){fijar(null);return}
+  const falta=guiado?.seguir(p)??d
+  if(ultimoMetro!==Math.round(falta)){
+   ultimoMetro=Math.round(falta)
+   miniTexto.textContent='◆ '+distancia(falta)
+  }
+  if(guiado){
+   ctx.save();ctx.translate(220,220);ctx.scale(s,s);ctx.translate(-p.x,-p.z)
+   guiado.pintar(ctx,p,s,11,230/s);ctx.restore()
   }
   const a=Math.atan2(z,x),r=Math.min(176,d*s)
   ctx.save();ctx.translate(220,220);ctx.rotate(a);ctx.translate(r,0)
@@ -398,6 +420,9 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    }
    const m=[10,20,50,100,200,500,1000,2000,5000,10000].find(n=>n*s>=36)||10000
    escala.style.width=(m*s)+'px';escala.textContent=distancia(m)
+  }
+  if(guiado&&marca&&!local()){
+   g.save();g.translate(w/2,h/2);g.scale(s,s);g.translate(-cx,-cz);guiado.pintar(g,p,s,4.5);g.restore()
   }
   const [px,py]=proyectar(p.x,p.z)
   aqui.hidden=px<0||py<0||px>w||py>h
