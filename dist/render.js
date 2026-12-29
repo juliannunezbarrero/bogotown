@@ -1,7 +1,7 @@
 import {cine,LENTE} from './lente.js'
 import {radioCopas,ligero} from './nivelGrafico.js'
 import {relojSolar,leerHora,prepararCielo} from './cielo.js'
-import {luzDelDia,iluminarReflejos,sereno} from './luzDelDia.js'
+import {luzDelDia,iluminarReflejos,sereno,clima} from './luzDelDia.js'
 import {solGradual} from './solGradual.js'
 import {vidrioGLSL,conectar,caminoReflejo,datosEspejos} from './optica.js'
 import {reflejar} from './metal.js'
@@ -1072,3 +1072,5 @@ export function lighting(h){
 // El celular sigue armando con decimales y empaca al final (soltar.js). Medido en un iPhone: compactar desde que nace subía el pico
 // de la carga unos 100 MB, y ahí un pico cierra la página.
 Batch.compacto=!telefono
+// Rehace el cielo y la luz una vez, como al cambiar la hora.
+export function ponerLluvia(k){const h=horaLocal;clima.lluvia=k;horaLocal=-1;lighting(h)}

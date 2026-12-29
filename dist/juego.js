@@ -1,6 +1,6 @@
 import {R,ritmo,FIJAS,calidadGuardada} from './nivelGrafico.js'
 import {uso,claseVehiculo} from './uso.js'
-import {sereno} from './luzDelDia.js'
+import {sereno,clima} from './luzDelDia.js'
 import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
 import {offsetPuente} from './viaductos.js'
@@ -30,7 +30,8 @@ import {tocaVehiculo,calleCercana,estacionar,cabeAuto,patrullas,ejeCercano} from
 import {aparicion,zonaAlAzar,puntoEn} from './aparicion.js'
 import {altura,cargarRelieve,cargarPagina,pendiente,asentar} from './relieve.js'
 import {cerros} from './cerros.js'
-import {suavizado,hour,horaLocal,cambiarAngular,lenteReferencia,enfocar,lenteActual,lighting} from './render.js'
+import {suavizado,hour,horaLocal,cambiarAngular,lenteReferencia,enfocar,lenteActual,lighting,ponerLluvia} from './render.js'
+import {lluvia} from './lluvia.js'
 import {cine,lentePara,acercarLente,toma,rezago,brazo} from './lente.js'
 import {actualizarTramos,materialTela} from './tramos.js'
 import {anticiparExcavacion} from './desniveles.js'
@@ -862,6 +863,17 @@ if(probar){
 }else if(opciones.get('rendimiento')==='1')rendimiento()
 document.addEventListener('visibilitychange',()=>{suavizado.invalidar();contador?.reiniciar()})
 renderer.domElement.addEventListener('webglcontextrestored',suavizado.invalidar)
+// Aguacero: se prende y se apaga en la pausa. ?clima=lluvia empieza lloviendo.
+const aguacero=lluvia({T,scene,movil:mobile,contexto:()=>puedeSonar()?ac:null,pisos:[mats.road,mats.old,mats.paving,mats.pavers]}),botonLluvia=$('#lluvia')
+function llover(si){
+ aguacero.poner(si)
+ botonLluvia.textContent=tr(si?'Que escampe':'Que llueva');botonLluvia.setAttribute('aria-pressed',String(si))
+ if(clima.lluvia===+si)return
+ ponerLluvia(+si);horizonte(hour)
+ if(paused)draw(null,null,avioneta)
+}
+llover(!!clima.lluvia)
+botonLluvia.onclick=()=>llover(!aguacero.activa)
 const horaControl=$('#hora'),horaTexto=$('#horaTexto')
 let esperaHora
 function indicarHora(h){
@@ -1351,6 +1363,7 @@ function tick(now){
   // También mientras carga: al entrar, la calle ya está cerrada y no hay tirones por armar a la gente.
   ciclo.actualizar(dt,p,!!p.seat?.avion)
   deporte.actualizar(dt,p,entorno)
+  aguacero.actualizar(now*.001,!!p.seat&&!p.seat.ride,(piso.techoCamara??Infinity)<12,horaLocal>6&&horaLocal<18?1:0,p.movilidad?.peatones)
   }
   actualizarTramos(p,now)
   lucesCruce(p)

@@ -949,6 +949,13 @@ function brazos(q,t){
   b.c.quaternion.setFromAxisAngle(b.eje,-flex)
   b.m.rotation.set(.058*k*cos(ang-.38)-.09*gesto,-k*(.24+.076*sin(ang+.51)),-k*.055)
  }
+ // Con sombrilla (sombrillas.js) la mano derecha sube al pecho y deja de bracear.
+ if(q.sombrilla){
+  const b=q.brazos[1];q.sombrilla++
+  b.h.rotation.set(-.3,b.k*.022,b.k*(-.62+q.holgura),'XZY')
+  b.c.quaternion.setFromAxisAngle(b.eje,-1.95)
+  b.m.rotation.set(0,0,0)
+ }
  if(conversando)q.cabeza.rotateY(q.lado*cos(PI*q.giro)*.24*conversando)
 }
 function pasoCharla(t,s){return paso((sin(.78*t+s)-.25)*2)}

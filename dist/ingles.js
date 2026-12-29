@@ -31,6 +31,8 @@ export default {
  "Ver al atardecer":"See it at sunset",
  "Cerrar mapa":"Close map",
  "Hora del día":"Time of day",
+ "Que llueva":"Make it rain",
+ "Que escampe":"Stop the rain",
  "4:00 p. m.":"4:00 PM",
  "12 a. m.":"12 AM",
  "11:30 p. m.":"11:30 PM",

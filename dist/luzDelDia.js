@@ -4,13 +4,22 @@ import {R} from './nivelGrafico.js'
 // lineales de escena, antes de la exposición. `tarde` va de 0 al mediodía
 // a 1 a las 5 p. m., el mismo valor que leen los materiales.
 const mezclar=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
+// Aguacero: 0 despejado y 1 lloviendo (lluvia.js). ?clima=lluvia empieza así.
+export const clima={lluvia:new URLSearchParams(globalThis.location?.search).get('clima')==='lluvia'?1:0}
+// Encapotado, el sol casi no llega y el cielo alumbra parejo y gris: se borran las sombras duras y lo lejano se cierra.
+function encapotar(luz,k){
+ const gris=[.74,.8,.86],noche=1-luz.claridad
+ return {...luz,lluvia:k,sol:luz.sol*(1-.93*k),colorSol:mezclar(luz.colorSol,gris,k),
+  cielo:luz.cielo*(1+.7*k),colorCielo:mezclar(luz.colorCielo,gris,.85*k),colorSuelo:mezclar(luz.colorSuelo,[.3,.31,.32],.7*k),
+  bruma:mezclar(luz.bruma,gris.map(v=>v*(.62-.5*noche)),k),densidad:luz.densidad*(1+2.4*k)}
+}
 const hex=n=>[n>>16&255,n>>8&255,n&255].map(c=>{c/=255;return c<.04045?c/12.92:((c+.055)/1.055)**2.4})
 
 // El sol cruza el horizonte a las 6 y las 18. La claridad residual cae
 // durante la media hora siguiente. Mantener la misma luz de día por defecto.
 export function luzDelDia(tarde,alturaSol=1){
  const t=Math.min(1,Math.max(0,-alturaSol/.12)),noche=t*t*(3-2*t)
- return {tarde,claridad:1-noche,
+ const luz={tarde,claridad:1-noche,
   // Al aire libre el sol alumbra unas 6 a 8 veces más que el cielo.
   sol:8.84-2.64*tarde,
   colorSol:mezclar(hex(0xffefd9),hex(0xffa760),tarde),
@@ -19,6 +28,7 @@ export function luzDelDia(tarde,alturaSol=1){
   colorSuelo:mezclar(hex(0xb8a38d),hex(0xa07b6b),tarde),
   bruma:mezclar(mezclar(hex(0xc4d2dc),hex(0xb09da4),tarde),hex(0x313e55),noche),
   densidad:.000171+.000064*tarde}
+ return clima.lluvia?encapotar(luz,clima.lluvia):luz
 }
 
 // La misma luz para todo lo que se ve en un vidrio: espejos de fachada, cubo en

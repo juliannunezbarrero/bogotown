@@ -37,6 +37,7 @@ export function iluminarAire(luz,rumbo){
  luzAire.rumboSol.value.copy(rumbo)
  luzAire.brumaAire.value.fromArray(luz.bruma).multiplyScalar(.72)
  uniformesAire.aireDatos.value.z=luz.tarde
+ humedad=luz.lluvia??0
 }
 
 const aireNuevo=`
@@ -77,12 +78,12 @@ const aireAnterior=`
  }`
 export const aireGLSL=cieloViejo?aireAnterior:aireNuevo
 
-let apagado=cieloViejo
+let apagado=cieloViejo,humedad=0
 // Sin cielo nuevo (software) la niebla sigue en los materiales.
 export function apagarAire(){apagado=true;if(uniformesAire.aireDatos.value)uniformesAire.aireDatos.value.w=0}
 // Al subir se mira la ciudad a través de más aire. La mitad del aumento llega a los 130 m.
 export function brumaEnAltura(metros){
- if(!apagado)uniformesAire.aireDatos.value.w=1+.75*(1-Math.exp(-Math.max(0,metros-10)/190))
+ if(!apagado)uniformesAire.aireDatos.value.w=(1+.75*(1-Math.exp(-Math.max(0,metros-10)/190)))*(1+3*humedad)
 }
 const nada=()=>{}
 export function airePorPost(scene){

@@ -118,7 +118,8 @@ function prepararFoto(T,renderer,atlas,ligero,ruido){
 // los reflejos y bajo el terreno.
 const fragmentoDespejado=dispersionGLSL+`
  uniform sampler2D campoNubes;
- uniform vec3 sol,solColor,energia,luzCirro;
+ uniform vec3 sol,solColor,energia,luzCirro,encapotado;
+ uniform float lluvia;
  uniform vec2 oeste;
  uniform float tarde;
  varying vec3 rumbo;
@@ -148,6 +149,12 @@ const fragmentoDespejado=dispersionGLSL+`
    p=vec2(p.x*.82+p.y*.57,p.y*.82-p.x*.57);
    float v=velos(p*.21+.18)*smoothstep(.05,.3,alto.y);
    cielo=mix(cielo,cielo*.55+luzCirro*(.062+.5*faseMie(mu,.72)),.30*v);
+  }
+  // Con aguacero, una sola capa gris, más clara hacia el horizonte y manchada por el mismo campo de los velos.
+  if(lluvia>0.){
+   vec2 q=alto.xz/(alto.y+.35);
+   float mancha=.6*textureLod(campoNubes,q*.11,0.).g+.4*textureLod(campoNubes,q*.31+.4,0.).r;
+   cielo=mix(cielo,encapotado*(1.12-.3*alto.y)*(1.+(mancha-.5)*.9*smoothstep(.02,.4,alto.y)),lluvia);
   }
   // Bajo el horizonte, suelo en bruma.
   vec3 suelo=mix(vec3(.10,.105,.095),vec3(.085,.066,.058),tarde)*dot(energia,vec3(.2))*.55;
@@ -179,7 +186,7 @@ export function prepararCielo(T,renderer,atlas,ligero,ruido,software=false){
  }
  const limpio=cuboDe(ligero?256:512,'Cielo despejado'),espejo=cuboDe(ligero?256:512,'Cielo de Bogotá')
  const sol={value:new T.Vector3(0,1,0)},tarde={value:0}
- const u={campoNubes:{value:ruido},sol,solColor:{value:new T.Vector3()},energia:{value:new T.Vector3()},luzCirro:{value:new T.Vector3()},
+ const u={campoNubes:{value:ruido},sol,solColor:{value:new T.Vector3()},energia:{value:new T.Vector3()},luzCirro:{value:new T.Vector3()},encapotado:{value:new T.Vector3()},lluvia:{value:0},
   oeste:{value:new T.Vector2(-.889,.458)},tarde}
  const nubes=prepararNubes(T,limpio.cubo.texture,ruido,{sol,tarde},ligero,renderer,sinPuerta)
  const caja=(uniforms,fragmentShader,transparent=false)=>{
@@ -234,6 +241,7 @@ export function prepararCielo(T,renderer,atlas,ligero,ruido,software=false){
   u.energia.value.setScalar(luz.sol*(1.62+.80*calidez)*alumbra)
   iluminarAire(luz,rumbo)
   u.luzCirro.value.fromArray(luz.colorSol).lerp(new T.Vector3(1,1,1),.35).multiplyScalar(luz.sol*alumbra)
+  u.lluvia.value=luz.lluvia??0;u.encapotado.value.fromArray(luz.colorCielo).multiplyScalar(luz.cielo*.2*(.04+.96*alumbra))
   nubes.iluminar(luz,alumbra)
   pintar()
  }}

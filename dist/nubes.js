@@ -389,9 +389,9 @@ export function prepararNubes(T,textura,ruido,solar,ligero=false,renderer=null,s
  // alumbra: 1 con el sol afuera, 0 de noche. Queda el resplandor de la ciudad.
  function iluminar(luz,alumbra=1){
   const c=new T.Vector3(...luz.colorSol)
-  uniformes.luzDisco.value.copy(c).multiplyScalar(24*alumbra/Math.max(c.x,c.y,c.z))
+  uniformes.luzDisco.value.copy(c).multiplyScalar(24*alumbra*(1-(luz.lluvia??0))/Math.max(c.x,c.y,c.z))
   uniformes.solNube.value.copy(c).lerp(new T.Vector3(1,1,1),.22).multiplyScalar(luz.sol*2.7*alumbra)
-  uniformes.cieloNube.value.fromArray(luz.colorCielo).multiplyScalar(luz.cielo*.60).add(new T.Vector3(...luz.colorSol).multiplyScalar(luz.sol*.012)).multiplyScalar(.07+.93*alumbra)
+  uniformes.cieloNube.value.fromArray(luz.colorCielo).multiplyScalar(luz.cielo*(.60-.28*(luz.lluvia??0))).add(new T.Vector3(...luz.colorSol).multiplyScalar(luz.sol*.012)).multiplyScalar(.07+.93*alumbra)
  }
  function instalar(shader){
   Object.assign(shader.uniforms,u)
