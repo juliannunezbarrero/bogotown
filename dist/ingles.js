@@ -784,4 +784,16 @@ export default {
  "Elige una frase":"Pick a phrase",
  "Este navegador no reconoce los botones de tu mando":"This browser doesn't recognize your controller's buttons",
  "Mando conectado · Los controles están en la pausa (Menu)":"Controller connected · Controls are in the pause menu (Menu)",
+ // Ficha de vehículo
+ "Articulado":"Articulated bus",
+ "Troncal":"Trunk line",
+ "Deportivo V8":"V8 Sports",
+ "Taxi Bogotá":"Bogotá Taxi",
+ "Bus urbano":"City bus",
+ "Automóvil":"Car",
+ "Particular":"Private car",
+ "Moto urbana":"City motorcycle",
+ "Bicicleta":"Bicycle",
+ "Dos ruedas":"Two-wheeler",
+ "Pedal":"Pedal",
 }
