@@ -35,3 +35,35 @@ body.driving #accion73{display:none}
  #toast{top:20%}
 }
 @media(min-width:731px) and (max-width:900px) and (pointer:fine){#hint{display:none}#action kbd{display:inline-block}}
+#radioHud{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;gap:7px;padding:8px 10px;background:#0e1b20e0;border:1px solid #ffffff38;border-radius:16px;box-shadow:0 6px 20px #0006;backdrop-filter:blur(8px);pointer-events:auto;max-width:min(540px,calc(100vw - 240px));color:#f1f5f9;font-size:13px}
+#radioHud .radio-cabeza{display:flex;align-items:center;gap:9px;min-width:0}
+#radioHud .radio-logo{width:42px;height:42px;flex:0 0 42px;border-radius:10px;overflow:hidden;border:1px solid color-mix(in srgb,var(--radio-color,#94a3b8) 70%,#fff3);background:var(--radio-fondo,#0e1b20)}
+#radioHud .radio-logo svg{display:block;width:100%;height:100%}
+#radioHud .radio-info{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.18}
+#radioHud .radio-nombre{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#radioHud .radio-meta{font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#radioHud .radio-estado{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:650;color:#e2e8f0;white-space:nowrap}
+#radioHud .radio-estado i{width:7px;height:7px;border-radius:50%;background:#94a3b8;display:inline-block}
+#radioHud[data-estado=vivo] .radio-estado i{background:#22c55e;box-shadow:0 0 6px #22c55e;animation:radioPulso 1.8s ease-in-out infinite}
+#radioHud[data-estado=sintonizando] .radio-estado i{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+#radioHud[data-estado=sin_senal] .radio-estado i{background:#ef4444;box-shadow:0 0 6px #ef4444}
+#radioHud .radio-apagar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#ffffff14;color:#f8fafc;font-size:17px;line-height:1;display:grid;place-items:center}
+#radioHud .radio-apagar:hover{background:#ffffff28}
+#radioHud .radio-dial{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+#radioHud .radio-dial button{display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:9px;background:#ffffff12;color:#e2e8f0;font-size:11px;font-weight:600;border:1px solid transparent;min-height:26px}
+#radioHud .radio-dial button:hover{background:#ffffff24}
+#radioHud .radio-dial button[aria-pressed=true]{background:var(--radio-color,#ffdd69);color:#0d171c;border-color:#fff6}
+#radioHud .radio-dial kbd{font:inherit;font-size:10px;font-weight:800;opacity:.85}
+#radioHud.compacto{padding:5px 10px 5px 6px;border-radius:999px;cursor:pointer}
+#radioHud.compacto .radio-logo{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+#radioHud.compacto .radio-dial,#radioHud.compacto .radio-apagar{display:none}
+#radioHud.compacto:hover .radio-dial,#radioHud.compacto:hover .radio-apagar{display:flex}
+body.clean #radioHud,body:not(.driving) #radioHud{display:none}
+@keyframes radioPulso{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#radioHud[data-estado=vivo] .radio-estado i{animation:none}}
+@media(pointer:coarse),(max-width:730px){
+ #radioHud{top:calc(var(--top) + 46px);max-width:calc(100vw - 24px);width:max-content}
+ #radioHud .radio-dial{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:calc(100vw - 46px);scrollbar-width:none}
+ #radioHud .radio-dial button{min-height:34px;padding:6px 9px;white-space:nowrap}
+}
+
