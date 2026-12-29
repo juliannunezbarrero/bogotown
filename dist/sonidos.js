@@ -416,6 +416,20 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   pulso(mezcla,t+.052,.24,.3*g,760,180)
   if(fuerza>6)pulso(mezcla,t+.12,.49,.19*g,6200,1100)
  }
+ function sonidoRepostaje(fin=false,progreso=0){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime
+  if(fin){
+   // Clic metálico de la pistola del surtidor al cortar el llenado.
+   pulso(mezcla,t,.055,.16,1850,620,'triangle',.003)
+   pulso(mezcla,t+.04,.07,.11,760,240,'ruido',.004)
+   return
+  }
+  const p=limitar(progreso)
+  pulso(mezcla,t,.28,.055,1250+p*550,980+p*480,'ruido',.03)
+  pulso(mezcla,t+.03,.24,.032,320+p*180,360+p*210,'sine',.03)
+ }
  function puerta(q,subir){
   const c=contexto();if(!c)return
   preparar(c)
@@ -423,7 +437,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   if(banco&&!q.ride){
    muestra(exterior,t,6.1,.76,.32)
    muestra(exterior,t+.48,7,.51,.51,q.suv?.9:1)
-   if(subir)muestra(mezcla,t+.32,8.5,1.43,.17,q.sport?1.14:1)
+   if(subir&&!q.motorApagado)muestra(mezcla,t+.32,8.5,1.43,.17,q.sport?1.14:1)
    return
   }
   pulso(mezcla,t,.085,.16,3900,1450)
@@ -431,7 +445,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    pulso(mezcla,t+.082,.22,.32,1250,180)
    pulso(mezcla,t+.085,.25,.19,116,52,'sine')
   }
-  if(subir&&!bici(q))pulso(mezcla,t+.13,.42,.13,310,1650,'ruido',.09)
+  if(subir&&!bici(q)&&!q.motorApagado)pulso(mezcla,t+.13,.42,.13,310,1650,'ruido',.09)
  }
  function pito(q,pos){
   const c=contexto();if(!c||!q)return
@@ -537,8 +551,9 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  let velocidadAnterior=0,empuje=0
  function conducir(t,dt,p,gas,freno){
   const q=p.seat,v=Math.abs(p.v),moto=q.tipo==='moto',pedal=bici(q)
+  const apagado=!!q.motorApagado||q.sinCombustible
   const acelerar=gas*p.v>=0&&!freno?Math.abs(gas):0
-  if(q.sport&&muestrasV8)deportivo(t,v,acelerar,q.salud!==0,p.v<0)
+  if(q.sport&&muestrasV8)deportivo(t,v,acelerar,q.salud!==0&&!apagado,p.v<0)
   else{
    // Histéresis para no alternar dos marchas en una pendiente.
    const limites=[0,6.5,12,18,Infinity]
@@ -551,7 +566,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    empuje+=(avance-empuje)*(1-Math.exp(-dt*3))
    const carga=acelerar*limitar((t-cambio+.065)/.065)
    const rpm=(.48+v*[.235,.124,.091,.067][marcha]+.29*carga)*(moto?1.41:q.sport?1.18:q.suv?.88:1)
-   const fuerza=pedal||q.salud===0?0:.151+.031*rpm+(.055+.056*empuje)*carga
+   const fuerza=pedal||q.salud===0||apagado?0:.151+.031*rpm+(.055+.056*empuje)*carga
    rodar(propio,t,rpm,fuerza,(moto?1240:510)+(260+240*empuje)*carga+180*rpm,
     (pedal?.026:.098)*limitar(v/(pedal?9:19)),(pedal?845:480)+v*39)
   }
@@ -791,5 +806,12 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ function arrancar(q){
+  const c=contexto();if(!c||!q||bici(q))return
+  preparar(c)
+  const t=c.currentTime
+  if(banco&&!q.ride){muestra(mezcla,t+.1,8.5,1.43,.17,q.sport?1.14:1);return}
+  pulso(mezcla,t+.08,.42,.13,310,1650,'ruido',.09)
+ }
+ return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena,arrancar,repostar:sonidoRepostaje}
 }

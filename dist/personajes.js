@@ -385,7 +385,8 @@ export function personajes({T,scene,p,altura}){
    if(d<HABLAR&&!p.seat&&(!cerca||d<cerca.d))cerca=q
   }
   avanzarPiso()
-  if(abierto&&abierto.q!==cerca){abierto.cerrar();abierto=null}
+  const vigenteEnAuto=abierto?.enAuto&&abierto.q&&Math.hypot(abierto.q.x-p.x,abierto.q.z-p.z)<(abierto.alcance||24)
+  if(abierto&&!vigenteEnAuto&&abierto.q!==cerca){abierto.cerrar();abierto=null}
   return cerca
  }
  return {crear,actualizar,lista,abrir,soltar,hablar,etiqueta,get ocupado(){return !!abierto?.raton}}

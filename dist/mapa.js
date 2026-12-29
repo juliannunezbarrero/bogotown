@@ -431,7 +431,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    g.lineWidth=4;g.strokeStyle='#0d1d25';g.strokeText(nombre,x,y);g.fillStyle=color;g.fillText(nombre,x,y)
    ocupados.push([x,y,m,8])
   }
-  for(const {x:ex,z:ez,nombre,color='#b05cff',clave} of extras()){
+  for(const {x:ex,z:ez,nombre,color='#b05cff',clave,icono} of extras()){
    const rotulado=tr(nombre)
    const [x,y]=proyectar(ex,ez),tono=colorMapa(color)
    if(clave){
@@ -448,10 +448,25 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
     if(!fuera&&!local()&&atlas)registrar(x,y,null,14,nombre,ex,ez)
     continue
    }
-   if(!reservar(ocupados,x,y,8,8,w,h))continue
-   g.save();g.translate(x,y);g.rotate(Math.PI/4)
-   g.fillStyle=tono;g.strokeStyle='#0d1d25';g.lineWidth=2
-   g.fillRect(-5,-5,10,10);g.strokeRect(-5,-5,10,10);g.restore()
+   if(!reservar(ocupados,x,y,icono==='gasolina'?10:8,icono==='gasolina'?10:8,w,h))continue
+   g.save();g.translate(x,y)
+   if(icono==='gasolina'){
+    // Ícono de surtidor de gasolina sobre círculo ámbar.
+    g.beginPath();g.arc(0,0,9.5,0,Math.PI*2);g.fillStyle=tono;g.fill()
+    g.lineWidth=1.8;g.strokeStyle='#0d1d25';g.stroke()
+    g.fillStyle='#14181c'
+    g.fillRect(-4.2,-4.6,6.2,9.2)
+    g.fillStyle='#fef3c7'
+    g.fillRect(-3.1,-3.5,4,2.8)
+    g.strokeStyle='#14181c';g.lineWidth=1.4;g.beginPath()
+    g.moveTo(2,-2.2);g.lineTo(4.1,-1);g.lineTo(4.1,2.6);g.arc(3.1,2.6,1,0,Math.PI)
+    g.stroke()
+   }else{
+    g.rotate(Math.PI/4)
+    g.fillStyle=tono;g.strokeStyle='#0d1d25';g.lineWidth=2
+    g.fillRect(-5,-5,10,10);g.strokeRect(-5,-5,10,10)
+   }
+   g.restore()
    if(local()||zoom>=18)rotulo(rotulado,x,y-23,'#f2f8fa')
    if(!local()&&atlas)registrar(x,y,null,14,nombre,ex,ez)
   }
