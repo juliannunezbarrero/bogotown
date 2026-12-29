@@ -167,7 +167,8 @@ test('el avatar sigue al jugador al caminar, saltar y alternar la cámara', asyn
   avanzar()
   assert.equal(mensajes.at(-1), 'Primera persona')
   assert.equal(controles.ojos.atributos.get('aria-pressed'), 'false')
-  assert.equal(avatar.visible, false)
+  // Se dibuja el cuerpo propio, pero para los demás sistemas el jugador sigue en primera persona.
+  assert.ok(avatar.visible && jugador.desdeOjos && !jugador.estado.visible)
   assert.equal(camera.position.z, p.z)
   controles.ojos.onclick()
   avanzar()
@@ -176,7 +177,8 @@ test('el avatar sigue al jugador al caminar, saltar y alternar la cámara', asyn
 
   pared((_x, z, r) => z + r > p.z + .8)
   avanzar()
-  assert.equal(avatar.visible, false)
+  // Contra una pared la tercera persona no muestra el cuerpo recortado.
+  assert.ok(!avatar.visible && !jugador.desdeOjos)
   assert.equal(camera.position.z, p.z)
   pared(sinObstaculo)
   avanzar(60)
@@ -370,7 +372,7 @@ test('al montarse va la misma persona, nunca el piloto simple, y al bajar queda 
     q.ocultaCapo=true;avanzar();assert.equal(avatar.visible,false);q.ocultaCapo=false
     q.tomado=false;Object.assign(p,{seat:null,x:4,v:0});avanzar(2)
     assert.ok(!rider.visible&&!q.jinete)
-    assert.equal(avatar.visible,tercera)
-    if(tercera)assert.ok(Math.abs(avatar.rotation.x)+Math.abs(avatar.rotation.z)<1e-9&&avatar.getObjectByName('Contacto').visible)
+    assert.ok(avatar.visible)
+    assert.ok(Math.abs(avatar.rotation.x)+Math.abs(avatar.rotation.z)<1e-9&&avatar.getObjectByName('Contacto').visible)
   }
 })

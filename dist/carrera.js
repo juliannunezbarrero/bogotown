@@ -63,7 +63,8 @@ export function crearCarrera(T,cadera,lados,{talon,punta,perfil}=zapatoViejo){
  let velocidadMedia=null
 
  // desde: fase de quien ya venía caminando en otra malla (figurasSala.js). Sigue el mismo paso, a la misma velocidad.
- function avanzar(dt,velocidad,desde){
+ // sentido: -1 camina hacia atrás, con el mismo paso al revés.
+ function avanzar(dt,velocidad,desde,sentido=1){
   velocidad=max(0,velocidad)
   velocidadMedia??=desde===undefined?0:velocidad
   velocidadMedia+=(velocidad-velocidadMedia)*(1-exp(-dt*(velocidad>velocidadMedia?13:10)))
@@ -74,7 +75,7 @@ export function crearCarrera(T,cadera,lados,{talon,punta,perfil}=zapatoViejo){
   const ciclo=escala*mezcla(zancadaCaminar(v),zancadaCorrer(v),correr)
   // Cada ciclo cubre dos pasos. Durante el apoyo, cada metro que avanza
   // la raíz resta un metro en la trayectoria de la suela.
-  const fase=((desde??estado.fase)+velocidad*dt/ciclo)%1
+  const fase=((desde??estado.fase)+sentido*velocidad*dt/ciclo+1)%1
   // Apoyo de cada pie como fracción del ciclo: 0.40 trotando (vuelo corto)
   // a 0.30 a 5.25 m/s (contacto ≈0.19 s). La cadera baja al 45% del apoyo.
   const apoyo=mezcla(.4,.3,s),angulo=((fase+.75)%1)*vuelta

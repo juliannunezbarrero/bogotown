@@ -13,6 +13,9 @@ const {sin,cos,min,max,hypot,exp,atan2}=Math
 const $=id=>document.getElementById(id)
 export {movimiento}
 const CABEZA=4
+// En primera persona, al bajar la mirada el cuerpo se corre hacia atrás para que el pecho no tape las piernas; más al
+// correr, que va inclinado. Mirando al frente queda en su sitio y las manos se levantan hasta entrar en la imagen.
+const ATRAS=.27,ATRAS_CORRER=.1
 export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invalidar,sonido,habilitado,activar,tercera,estatica,alDisparar,persona}){
  const fis=movimiento(p,altura,piso),fx=efectos(T,scene)
  let avatar=estatica?null:protagonista(T,scene,{persona,armasReales:true}),puesta=persona
@@ -186,8 +189,21 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const suelo=altura(p.x,p.z)+piso.offset+piso.apoyo()+fis.apoyo
   Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
  }
+ // El cuerpo propio en primera persona: mira hacia donde mira la cámara y sólo la cadera se va un poco hacia el
+ // lado del paso. Va en un estado aparte porque `estado` es el que ven los demás jugadores.
+ const propio={};let ladeo=0,sentido=1,dePie=false
+ function cuerpoPropio(dt){
+  const falta=atan2(sin(rumbo-p.a),cos(rumbo-p.a))
+  if(Math.abs(falta)>1.85)sentido=-1
+  else if(Math.abs(falta)<1.3)sentido=1
+  const meta=max(-.6,min(.6,sentido>0?falta:falta-Math.sign(falta)*Math.PI))
+  ladeo=dePie?ladeo+(meta-ladeo)*(1-exp(-dt*12)):meta;dePie=true
+  const t=min(1,max(0,-estado.pitch/.8)),baja=t*t*(3-2*t),d=(ATRAS+ATRAS_CORRER*min(1,vel/4.8))*baja
+  Object.assign(propio,estado,{a:p.a+ladeo,x:p.x-d*sin(p.a),z:p.z+d*cos(p.a),sentido,visible:true,propio:arma?2:1,alzar:1-baja})
+  return propio
+ }
  // retrato(camera): otra cámara mira al jugador, que se dibuja aunque se juegue en primera persona.
- let retrato=null,montado=null
+ let retrato=null,montado=null,desdeOjos=false
  function colocar(dt){
   if(retrato&&listo&&!estatica&&!p.seat){estado.visible=true;retrato(camera);return true}
   if(!cam3||!listo||estatica||p.seat)return false
@@ -244,7 +260,12 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(montado&&montado!==montura)sentar(montado,false)
   montado=montura
   if(montura&&avatar?.montar(dt,montura,p.v))sentar(montura,true)
-  else{if(montura)sentar(montura,false);estado.fasePaso=avatar?.actualizar(dt,estado)}
+  else{
+   if(montura)sentar(montura,false)
+   desdeOjos=listo&&!cam3&&!estado.visible&&!p.seat&&!estatica&&zoom<2
+   if(!desdeOjos)dePie=false
+   estado.fasePaso=avatar?.actualizar(dt,desdeOjos?cuerpoPropio(dt):estado)
+  }
   // Mira telescópica: clic derecho con el Remington 700 acerca 4x
   const zoomMeta=sel.id==='r700'&&(mirando||apunta)&&!p.seat?4:1
   zoom+=(zoomMeta-zoom)*(1-exp(-dt*14))
@@ -263,5 +284,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   reticula()
  }
  UI()
- return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado}}
+ return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado},
+  // Altura de los ojos de la persona que se ve al bajar la mirada; null mientras carga.
+  get ojos(){return listo&&!estatica?avatar.medidas.ojos:null},get desdeOjos(){return desdeOjos}}
 }
