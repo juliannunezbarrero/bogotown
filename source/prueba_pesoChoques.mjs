@@ -7,7 +7,7 @@ import {readFile} from 'node:fs/promises'
 const leer=async n=>(await readFile(new URL('../dist/'+n,import.meta.url),'utf8')).replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'')
 const choques=await leer('choques.js'),control=await leer('control.js'),{abs,hypot,max,PI}=Math
 
-function chocar({carro={},autos,muro=()=>0,v=14,cuadros=60,dura=3,freno=false}){
+function chocar({carro={},autos,muro=()=>0,v=14,cuadros=60,dura=3,freno=false,antes=()=>{}}){
  const auto=q=>({x:0,z:0,a:0,salud:100,obj:{visible:true,rotation:{x:0,z:0},scale:{x:1,z:1}},...q})
  const c=auto(carro),otros=autos.map(auto),cars=[c,...otros],nada=()=>0
  const deps={cars,traffic:[],rides:[],ubicarAuto(q,x,z,a){q.x=x;q.z=z;q.a=a},cierre:{},chocaCuerpo:nada,chocaPilar:nada,
@@ -15,7 +15,7 @@ function chocar({carro={},autos,muro=()=>0,v=14,cuadros=60,dura=3,freno=false}){
  const {actor:p,step,contacto}=new Function(...Object.keys(deps),`const {conducir,inercia,detenerGolpe,contacto}=(()=>{${choques};return {conducir,inercia,detenerGolpe,contacto}})()
   const blocked=bloqueo;${control};return {actor,step,contacto}`)(...Object.values(deps))
  const piso={offset:0,permiteAuto:()=>true},rumbos=otros.map(q=>q.a)
- Object.assign(p,{x:0,z:0,a:0,v:0,seat:c});step(0,0,0,false,false,piso);p.v=v
+ Object.assign(p,{x:0,z:0,a:0,v:0,seat:c});step(0,0,0,false,false,piso);p.v=v;antes(p)
  let queda=null,sale=0,metido=0
  const golpes=[]
  for(let i=0;i<dura*cuadros;i++){
@@ -69,4 +69,8 @@ test('el golpe del empujado contra otro carro suena cuando pasa, y no queda guar
  assert.equal(golpes.length,2,'el choque y el del empujado: '+golpes)
  assert.ok(golpes[1].fuerza<golpes[0].fuerza&&golpes[1].t-golpes[0].t<.3,JSON.stringify(golpes))
  assert.ok(abs(p.v)<.01,'el jugador ya está quieto')
+})
+test('quien queda quieto no sigue girando contra el carro de al lado',()=>{
+ const {metido,p}=chocar({carro:bus,autos:[{z:-2,x:2.25}],v:0,antes:p=>p.wGolpe=2.4,dura:2})
+ assert.ok(metido<.02,`se metió ${metido.toFixed(2)} m`);assert.equal(p.wGolpe,0)
 })

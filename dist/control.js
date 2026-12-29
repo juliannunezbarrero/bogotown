@@ -238,7 +238,11 @@ export function step(dt,f,s,brake,run,piso,marcha){
   if(c.salud===0){f=0;brake=true}
   if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
   let giro=dinamica(p,c,dt,f,s,brake)
-  if(p.wGolpe){giro+=p.wGolpe*dt;p.wGolpe*=Math.exp(-3.2*dt);if(abs(p.wGolpe)<.01)p.wGolpe=0}
+  // Quieto no gira: conducir sólo revisa los choques de quien se mueve.
+  if(p.wGolpe){
+   p.wGolpe=p.v&&abs(p.wGolpe)>.01?p.wGolpe*Math.exp(-3.2*dt):0
+   giro+=p.wGolpe*dt
+  }
   let a=p.a+giro,x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
   // Entre dos monturas se conserva la separación. Un automóvil transmite
   // parte de su impulso al piloto una vez confirmado el movimiento.
