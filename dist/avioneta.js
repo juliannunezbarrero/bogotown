@@ -116,7 +116,7 @@ export function crear({T,scene,camera,p,altura,pendiente,cargarPagina,enMapa,say
  const {caja:panel,aviso:tablero,pintar}=tableroVuelo(hud)
  const suelo=(x,z)=>altura(x,z)+.083,rampa=(x,z,a)=>pendiente(x,z,a,4)
  const c={avion:true,ride:false,modelo:'Monomotor Sabana 180',tipo:'avioneta',obj,nivel:0,salud:100,
-  semilargo:4,semiancho:5.7,vista:0,distancia:12,dimensiones:{x:-5.5,w:4.8,z:-2.9},mandos:{gas:0,timon:0,cabeceo:0,alabeo:0,freno:false},e:null,piloto:null}
+  get averiada(){return !!espera},semilargo:4,semiancho:5.7,vista:0,distancia:12,dimensiones:{x:-5.5,w:4.8,z:-2.9},mandos:{gas:0,timon:0,cabeceo:0,alabeo:0,freno:false},e:null,piloto:null}
  let muerte=null,camA=0,camB=0,camG=0,rpm=0,motor=null,espera=0,paginas=0,reloj=0,ultimoAviso=0
  function colocar(){
   const e=c.e
