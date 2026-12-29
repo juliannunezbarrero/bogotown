@@ -952,6 +952,25 @@ function cabinaPropia(dt){
  if(q&&hood)camera.position.set(...q.bus.ojo).applyQuaternion(q.obj.quaternion).add(q.obj.position)
  cabina?.actualizar(q&&hood?q:null,p,dt,!!q)
 }
+// Los demás interiores. Cada uno se descarga la primera vez que se mira desde su puesto; sin él, queda la vista de antes.
+const PUESTOS={
+ tm:()=>import('./cabinaTM.js').then(m=>m.cabinaTM),sitp:()=>import('./cabinaSITP.js').then(m=>m.cabinaSITP),
+ moto:()=>import('./cabinaMoto.js').then(m=>m.cabinaMoto),carro:()=>import('./cabinaCarro.js').then(m=>m.cabinaCarro)
+},puestos={},celdasCerca=()=>ciudad.vecinasHasta(p.x,p.z,450)
+// El intermunicipal (bus.ojo) tiene su cabina arriba; bicicletas, avioneta y ambulancia no usan ninguna de éstas.
+const puestoDe=q=>!q||q.avion||q.real==='ambulancia'||q.bus?.ojo?null:q.tm?'tm':q.bus?'sitp':q.ride?q.tipo==='moto'?'moto':null:'carro'
+let puestoVisto=null
+function interiores(dt){
+ const q=hood?p.seat:null,cual=puestoDe(q)
+ if(puestoVisto&&puestoVisto!==cual)puestos[puestoVisto]?.soltar?.()
+ puestoVisto=cual
+ if(!cual)return
+ if(!puestos[cual]){
+  puestos[cual]={}
+  PUESTOS[cual]().then(crear=>{puestos[cual]=crear({T,scene,mats,persona:()=>realistas.length?personaDe(ropero.puesta):0,compilar:g=>renderer.compileAsync(g,camera,scene)})}).catch(e=>console.warn('Interior',cual,e))
+ }
+ puestos[cual].actualizar?.(q,p,camera,cual==='moto'?dt:celdasCerca)
+}
 function switchCam(){if(p.seat?.avion){p.seat.cambiarVista();return}if(!p.seat){jugador.alternar();return}if(p.seat){suavizado.invalidar();hood=!hood;p.aim=p.pitch=0;if(p.seat.ride||p.seat.tm)p.seat.ocultaCapo=hood;p.seat.obj.visible=!hood}}
 $('#speed').style.pointerEvents='auto';$('#speed').onclick=switchCam;$('#action').onclick=use
 const botonPito=document.createElement('button')
@@ -1327,6 +1346,7 @@ function tick(now){
   jugador.animar(dt)
   if(p.seat&&hood)camera.rotation.x+=p.seat.obj.rotation.x
   cabinaPropia(dt)
+  interiores(dt)
   const prioritaria=actualizarNucleo(p.x,p.z)
   horizonte(hour,dt)
   const entorno=ciudad.vecinas(p.x,p.z)
