@@ -55,11 +55,15 @@ for(const [id,salen] of [[7000,['4 Héroes','B12 Portal Norte','K53 Portal Eldor
 
 // 3. El cambio reescribe el tablero de la malla que ya existe: mismas mallas y mismo número de bus.
 {
- const m=fabricaBus(T)(6012,'G12 Portal Sur'),placa=m.grupo.children[1],{geometry}=placa,uv=geometry.attributes.uv,antes=[...uv.array]
+ const crear=fabricaBus(T),m=crear(6012,'G12 Portal Sur'),placa=m.grupo.children[1],{geometry}=placa,uv=geometry.attributes.uv,antes=[...uv.array]
  m.rotular('B12 Portal Norte')
  assert.equal(placa.geometry,geometry)
- const [a,b,c,d]=tablero('B12 Portal Norte'),lee=[a,b,c,b,c,d,a,d].map(Math.fround)
- for(let i=0;i<3;i++)assert.deepEqual([...uv.array.slice(i*8,i*8+8)],lee)
- assert.deepEqual([...uv.array.slice(24)],antes.slice(24),'El número no cambia')
+ // Queda igual a un bus que sale de fábrica con ese letrero; el tablero curvo del frente también.
+ const nuevo=crear(6012,'B12 Portal Norte').grupo.children[1].geometry.attributes.uv,[a,b,c,d]=tablero('B12 Portal Norte')
+ const cerca=(p,q)=>p.length===q.length&&p.every((v,i)=>Math.abs(v-q[i])<1e-6)
+ assert.ok(cerca([...uv.array],[...nuevo.array]),'Se lee como el letrero nuevo')
+ assert.ok(cerca([uv.getX(0),uv.getY(0),uv.getX(21),uv.getY(21)],[a,b,c,d]))
+ const cambian=antes.findLastIndex((v,i)=>v!==uv.array[i])
+ assert.ok(cambian>=0&&cambian<60,'El número no cambia')
 }
 console.log('Letreros de vuelta en',resumen)

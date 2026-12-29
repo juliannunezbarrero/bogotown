@@ -4,6 +4,7 @@ import {cars,traffic,ubicarAuto} from './cars.js'
 import {bloqueo} from './espacio.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {chocaPilar} from './apoyos.js'
+import {TERCERO} from './marchaTM.js'
 const {sin,cos,abs,min,max,hypot,exp}=Math
 const listas=[cars,traffic],rodando=new Set(),plan=new Map()
 // Un empuje sigue siendo el mismo hasta que pasan estos segundos sin tocarse.
@@ -125,7 +126,7 @@ export function inercia(dt,p,piso){
 function impactoUrbano(p,x,z,a,dt,cola=false){
  const c=p.seat,m=p.movilidad
  if(!m||c.ride||!dt)return
- const anterior=cola?c.b:c.a
+ const anterior=cola===2?c.c??c.b:cola?c.b:c.a
  const u=sin(a),v=cos(a),U=sin(anterior),V=cos(anterior)
  const w=c.tm?1.29:ancho(c),l=c.tm?(cola?3.54:5.3):largo(c),h=c.tm?(cola?l:-l):centro(c)
  const nivel=c.nivel??p.nivel??0,alcance=l+abs(h)+2
@@ -215,8 +216,15 @@ function conducirArticulado(p,c,x,z,a,dt,piso){
  const b=c.b+p.v*dt*sin(a-c.b)/4.42
  const angulo=Math.atan2(sin(a-b),cos(a-b))
  if(abs(angulo)>.67)return 1
- for(const t of [-5.84,-4,-2,0,2,4,6,8,9.35]){
-  const rumbo=t<0?b:a,X=x+t*sin(rumbo),Z=z-t*cos(rumbo)
+ // El último cuerpo del biarticulado sigue el segundo fuelle, a 7,74 m del primero.
+ const bi=c.bi!==false,c0=c.c??c.b
+ const c2=c0+(p.v*dt*sin(a-c0)-TERCERO*(b-c.b)*cos(b-c0))/4.42
+ if(bi&&abs(Math.atan2(sin(b-c2),cos(b-c2)))>.67)return 1
+ const x2=x-TERCERO*sin(b),z2=z+TERCERO*cos(b)
+ for(const t of [-13.58,-11.7,-9.7,-7.74,-5.84,-4,-2,0,2,4,6,8,9.35]){
+  if(!bi&&t<-6)continue
+  const ultimo=t<-TERCERO,rumbo=ultimo?c2:t<0?b:a,k=ultimo?t+TERCERO:t
+  const X=(ultimo?x2:x)+k*sin(rumbo),Z=(ultimo?z2:z)-k*cos(rumbo)
   const hit=cerrada(c,X,Z)?1:bloqueo(X,Z,1.26,c,true,c.nivel)
   if(hit||chocaPilar(X,Z,1.26,c.nivel)||!piso.permiteAuto(X,Z,rumbo,c)){
    if(hit!==2)p.impacto=max(p.impacto||0,abs(p.v))
@@ -225,7 +233,8 @@ function conducirArticulado(p,c,x,z,a,dt,piso){
  }
  impactoUrbano(p,x,z,a,dt,false)
  impactoUrbano(p,x,z,b,dt,true)
- c.x=x;c.z=z;c.a=a;c.b=b;c.v=p.v
+ if(bi)impactoUrbano(p,x2,z2,c2,dt,2)
+ c.x=x;c.z=z;c.a=a;c.b=b;c.c=bi?c2:b;c.v=p.v
  return 0
 }
 // Hacia dónde queda libre el choque. Un muro, un poste o un árbol no dicen su

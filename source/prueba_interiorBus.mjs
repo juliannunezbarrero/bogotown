@@ -80,12 +80,13 @@ assert.deepEqual(puertasBus,carroceriaBus.flatMap(c=>c.puertas))
  const crear=fabricaBus(T),bus=crear(6006,'Caracas'),otro=crear(6015,'Suba')
  const contar=()=>{let mallas=0,triangulos=0;bus.grupo.traverseVisible(o=>{if(o.isMesh){mallas++;triangulos+=o.geometry.index.count/3*(o.count??1)}});return {mallas,triangulos}}
  const cascos=b=>[b.grupo.children[3],b.grupo.children[0].children[0]]
+ // El segundo fuelle y el último cuerpo cierran la lista fija del cuerpo del medio.
  const caras=l=>l.reduce((s,m)=>s+m.geometry.index.count/3,0)
  bus.animar(0,0,0,0,true)
  const uno=contar(),mezclado=caras(cascos(bus)),fijas=bus.grupo.children.length
  assert.equal(bus.interior(2,'Próxima parada: Virrey'),2)
  const dos=contar(),desnudo=caras(cascos(bus)),minimo=mezclado-desnudo
- const extra=[...bus.grupo.children.slice(fijas),...bus.grupo.children[0].children.slice(4+carroceriaBus[1].ejes.length)]
+ const extra=[...bus.grupo.children.slice(fijas),...bus.grupo.children[0].children.slice(6+carroceriaBus[1].ejes.length)]
  const completo=caras(extra)
  assert.ok(minimo>200&&minimo<=2500,`${minimo} triángulos en el mínimo`)
  assert.equal(extra.length,3);assert.equal(dos.mallas-uno.mallas,3)
@@ -106,7 +107,7 @@ assert.deepEqual(puertasBus,carroceriaBus.flatMap(c=>c.puertas))
   }
  }
  // Lejos no queda rastro del salón, y al volver reaparece.
- bus.animar(0,0,0,0,false);const lejos=contar();assert.ok(lejos.mallas<=10&&lejos.triangulos<2500)
+ bus.animar(0,0,0,0,false);const lejos=contar();assert.ok(lejos.mallas<=15&&lejos.triangulos<5000)
  bus.animar(0,0,0,0,true);assert.deepEqual(contar(),dos)
  bus.interior(1);assert.deepEqual(contar(),uno)
  for(const m of extra)assert.ok(m.geometry.attributes.position.array.every(Number.isFinite)&&m.geometry.attributes.uv.array.every(Number.isFinite))

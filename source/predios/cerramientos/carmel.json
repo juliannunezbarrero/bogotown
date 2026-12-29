@@ -1,0 +1,227 @@
+{
+ "predio": "Club El Carmel",
+ "fuente": "Lindero: OpenStreetMap, vía 28917588 (ODbL), leído el 28 dic 2026 y contrastado con la ortofoto distrital 2025 (CC BY 4.0). Fotos de calle de la Avenida Calle 153 al occidente de la Autopista: malla cubierta de enredadera contra el andén y, por dentro, malla alta para bolas en postes verdes (clubCarmel.js). Al oriente de las canchas el cerco se corre hasta dejar libre el andén del juego. Supuestos: malla sin enredadera frente a las canchas, donde la ortofoto no muestra seto; y el tipo de cerco de los otros tres costados, que OSM sólo marca como cerrados.",
+ "dentro": [
+  -3150,
+  -6450
+ ],
+ "tramos": [
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Calle 153: malla con enredadera",
+   "alto": 2.4,
+   "color": "#4f6a55",
+   "altoZocalo": 0.2,
+   "seto": {
+    "alto": 2.35,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     -3269.6,
+     -6025.8
+    ],
+    [
+     -3200,
+     -6041.44
+    ],
+    [
+     -3032,
+     -6079.2
+    ]
+   ],
+   "zocalo": "#6f6d64"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Calle 153: canchas",
+   "alto": 3.6,
+   "color": "#3f6a50",
+   "altoZocalo": 0.3,
+   "puntos": [
+    [
+     -3032,
+     -6079.2
+    ],
+    [
+     -3010,
+     -6084.13
+    ],
+    [
+     -2990,
+     -6089.19
+    ],
+    [
+     -2968,
+     -6095.0
+    ],
+    [
+     -2948,
+     -6100.28
+    ],
+    [
+     -2930,
+     -6107.2
+    ],
+    [
+     -2910,
+     -6115.14
+    ],
+    [
+     -2892.0,
+     -6119.4
+    ],
+    [
+     -2884.3,
+     -6123.3
+    ],
+    [
+     -2877.8,
+     -6128.7
+    ]
+   ],
+   "zocalo": "#6f6d64"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Rampa a la Autopista",
+   "alto": 2.4,
+   "color": "#4f6a55",
+   "altoZocalo": 0.2,
+   "seto": {
+    "alto": 2.35,
+    "fondo": 0.7
+   },
+   "puntos": [
+    [
+     -2877.8,
+     -6128.7
+    ],
+    [
+     -2869.9,
+     -6133.1
+    ],
+    [
+     -2850.0,
+     -6150.6
+    ],
+    [
+     -2838.6,
+     -6159.0
+    ],
+    [
+     -2828.0,
+     -6170.8
+    ],
+    [
+     -2762.4,
+     -6231.0
+    ],
+    [
+     -2759.7,
+     -6238.7
+    ],
+    [
+     -2759.7,
+     -6245.0
+    ]
+   ],
+   "zocalo": "#6f6d64"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Autopista Norte",
+   "alto": 2.4,
+   "color": "#4f6a55",
+   "altoZocalo": 0.2,
+   "amplio": true,
+   "seto": {
+    "alto": 2.35,
+    "fondo": 0.8
+   },
+   "puntos": [
+    [
+     -2759.7,
+     -6245.0
+    ],
+    [
+     -2780.8,
+     -6310.0
+    ],
+    [
+     -2794.2,
+     -6351.2
+    ],
+    [
+     -2873.9,
+     -6624.7
+    ],
+    [
+     -2904.7,
+     -6722.5
+    ],
+    [
+     -2957.5,
+     -6890.3
+    ]
+   ],
+   "zocalo": "#6f6d64"
+  },
+  {
+   "tipo": "malla-eslabonada",
+   "nombre": "Linderos norte y occidental",
+   "alto": 2.4,
+   "color": "#4f6a55",
+   "altoZocalo": 0.2,
+   "amplio": true,
+   "seto": {
+    "alto": 2.35,
+    "fondo": 0.8
+   },
+   "puntos": [
+    [
+     -2957.5,
+     -6890.3
+    ],
+    [
+     -3338.9,
+     -6797.6
+    ],
+    [
+     -3584.0,
+     -6734.1
+    ],
+    [
+     -3314.1,
+     -6134.4
+    ],
+    [
+     -3299.4,
+     -6094.9
+    ],
+    [
+     -3269.6,
+     -6025.8
+    ]
+   ],
+   "zocalo": "#6f6d64"
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Entrada de la Autopista",
+   "x": -2780.8,
+   "z": -6310.0,
+   "ancho": 8,
+   "tipo": "porton",
+   "caseta": true
+  },
+  {
+   "nombre": "Salida de la Autopista",
+   "x": -2794.2,
+   "z": -6351.2,
+   "ancho": 6,
+   "tipo": "porton"
+  }
+ ]
+}

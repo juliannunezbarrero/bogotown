@@ -94,6 +94,10 @@ export function calidadInicial(opcion,guardada,mac){
 // píxeles: se dibuja el 45 % y reconstruir.js completa la imagen con varios
 // cuadros. Por debajo se notaría. ?escala3d=1 la apaga; =.67 la fuerza.
 export const REDUCIDA=.67,pixelesReducidos=3e6
+// Escalado elegido en el menú, con las mismas proporciones por lado de DLSS y
+// FSR 2. Nativo dibuja todos los píxeles y conserva el suavizado temporal.
+export const ESCALADOS={nativo:1,calidad:.67,equilibrado:.58,fluido:.5}
+export const escaladoValido=v=>Object.hasOwn(ESCALADOS,v)?v:'auto'
 export function reduccion(opcion,pixeles){
  if(opcion!==null&&opcion!==undefined){
   const v=Number(opcion)
@@ -112,6 +116,11 @@ export function reduccionInicial(pixeles){
  let guardada=null
  try{guardada=localStorage.getItem('bogota.resolucion')}catch{}
  if(q.get('reconstruir')==='0'||q.get('post')==='viejo'||q.get('aa')==='espacial')return 1
+ // El escalado del menú manda: de él sale la nitidez con que se leen las texturas.
+ let escalado=null
+ try{escalado=localStorage.getItem('bogota.escalado')}catch{}
+ escalado=escaladoValido(q.get('escalado')??escalado)
+ if(escalado!=='auto'&&!q.has('escala3d'))return ESCALADOS[escalado]
  if(!q.has('escala3d')&&(!calidadInicial(q.get('calidad'),guardada,navigator.platform.startsWith('Mac'))||
     !quiereReconstruccion(q.get('calidad'),guardada)))return 1
  return reduccion(q.get('escala3d'),pixeles)

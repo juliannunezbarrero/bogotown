@@ -49,7 +49,7 @@ import {build} from './barrio.js'
 import {arborizacion} from './arborizacion.js'
 import {circuitosCerrados,createCars,programasAutos,mallasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero} from './cars.js'
 import {crearCiclovia} from './ciclovia.js'
-import {calidadInicial,limiteAhorro,quiereReconstruccion} from './escala.js'
+import {ESCALADOS,calidadInicial,escaladoValido,limiteAhorro,quiereReconstruccion} from './escala.js'
 import {modeloPersona,realistas} from './modelosPersonas.js'
 import {PERSONA} from './protagonista.js'
 import {prepararAutos,enlazarSubidas,apurarAutos} from './autosReales.js'
@@ -797,10 +797,27 @@ selector('calidad',calidad,{auto:tr('Se ajusta sola a tu equipo.'),alta:tr('La m
  }catch{}
  ponerCalidad(v)
 })
+// Reconstrucción temporal: con cuántos píxeles se dibuja la ciudad antes de
+// completarla con los cuadros anteriores. ?escalado=calidad la prueba sin guardarla.
+const claveEscalado='bogota.escalado'
+let escalado='auto'
+try{escalado=localStorage.getItem(claveEscalado)}catch{}
+escalado=escaladoValido(opciones.get('escalado')??escalado)
+if(probar||!suavizado.admiteReconstruccion)escalado='auto'
+if(suavizado.admiteReconstruccion)selector('escalado',escalado,{auto:tr('Se escoge según tu pantalla.'),nativo:tr('Dibuja todos los píxeles. Lo más nítido y lo más pesado.'),
+ calidad:tr('Dibuja al 67 % y reconstruye el resto con los cuadros anteriores.'),equilibrado:tr('Dibuja al 58 % y reconstruye el resto.'),
+ fluido:tr('Dibuja al 50 % y reconstruye el resto. Lo más fluido.')},v=>{
+ try{if(v==='auto')localStorage.removeItem(claveEscalado);else localStorage.setItem(claveEscalado,v)}catch{}
+ escalado=v;suavizado.elegirEscala(ESCALADOS[v]??null)
+ ponerCalidad(calidad)
+})
+else document.querySelector('.opciones [name=escalado]')?.closest('fieldset').remove()
+suavizado.elegirEscala?.(ESCALADOS[escalado]??null)
 function ponerCalidad(v){
  calidad=v;marcha.fijar(FIJAS[v]);reconstruida=v!=='alta'
  // Sin historial para reconstruir la vista, Fluida y Equilibrada usan la resolución automática.
- configurarResolucion(v==='alta'||(v==='auto'?mac:suavizado.admiteReconstruccion))
+ // Un escalado elegido a mano parte siempre de la resolución de la pantalla.
+ configurarResolucion(v==='alta'||escalado!=='auto'||(v==='auto'?mac:suavizado.admiteReconstruccion))
 }
 // Ahorro de batería: 30 cuadros por segundo y menos píxeles. En automático
 // se activa cuando el equipo no está conectado a la corriente.
@@ -843,7 +860,7 @@ function configurarResolucion(valor){
  contador?.reiniciar()
 }
 if(elegida&&elegida===calidad)ponerCalidad(calidad)
-else configurarResolucion(maxima||probar&&!larga)
+else configurarResolucion(maxima||escalado!=='auto'||probar&&!larga)
 aplicarAhorro(false)
 if(diagnostico)diagnostico.configuracion=()=>({
  ancho:renderer.domElement.width,alto:renderer.domElement.height,dpr:renderer.getPixelRatio(),
@@ -1219,11 +1236,11 @@ function cam(dt){
    const seguimiento=1-clamp(abs(p.aim)*1.45,0,1),plano=cine?toma(bus?'bus':furgon?'furgon':p.seat.ride?'moto':'carro'):null
    {const r=p.a-sigue.rumbo(p,dt);if(plano)a-=Math.atan2(sin(r),cos(r))*seguimiento}
    if(!plano)a-=(p.arrastre||0)*seguimiento
-   let d=(plano?plano.d:bus?14:furgon?10:p.seat.ride?5.18:6.74)+abs(p.v)*(plano?.03:.066)+(p.empuje||0)*(plano?.09:.038)
+   let d=(plano?plano.d+(p.seat.tm?(p.seat.bi===false?2:7):0):p.seat.tm?(p.seat.bi===false?15.5:21):bus?14:furgon?10:p.seat.ride?5.18:6.74)+abs(p.v)*(plano?.03:.066)+(p.empuje||0)*(plano?.09:.038)
    if(sigue.nuevo)detras.reiniciar()
    const entera=d
    d=detras.medir(d,(r,g)=>piso.bloqueaCamara(p.x-r*sin(a+g),p.z+r*cos(a+g),.12),dt)
-   let y=clamp((plano?plano.y:bus?6.4:furgon?5.4:p.seat.ride?2.63:3.12)-p.pitch*(plano?8:6.1)-(p.empuje||0)*.011,plano?.8:1.15,bus?9:furgon?8:5.82)+(1-d/entera)*1.1+(bus||furgon?0:1.35*detras.alzar(r=>tocaVehiculo(p.x-r*sin(a),p.z+r*cos(a),.3,p.seat,p.seat.nivel||0),entera,dt))
+   let y=clamp((plano?plano.y+(p.seat.tm?1:0):p.seat.tm?7.4:bus?6.4:furgon?5.4:p.seat.ride?2.63:3.12)-p.pitch*(plano?8:6.1)-(p.empuje||0)*.011,plano?.8:1.15,p.seat.tm?10.5:bus?9:furgon?8:5.82)+(1-d/entera)*1.1+(bus||furgon?0:1.35*detras.alzar(r=>tocaVehiculo(p.x-r*sin(a),p.z+r*cos(a),.3,p.seat,p.seat.nivel||0),entera,dt))
    camera.position.set(p.x-d*sin(a),y+piso.offset+piso.apoyoAuto,p.z+d*cos(a))
    const frente=plano?4:furgon?5.5:2.5,ax=p.x+sin(a)*frente,az=p.z-cos(a)*frente
    const base=altura(camera.position.x,camera.position.z)

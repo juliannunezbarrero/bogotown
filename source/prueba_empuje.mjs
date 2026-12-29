@@ -519,7 +519,7 @@ try {
   assert.equal(control.enter(suelo),'')
   assert.equal(p.seat,bus)
   const rutaOriginal=bus.d
-  Object.assign(bus,{x,z,a:0,b:0})
+  Object.assign(bus,{x,z,a:0,b:0,c:0})
   Object.assign(p,{x,z,a:0})
   espacio.registrar('2_4',[[],[],[],[]])
   red.actualizar(p,.01)

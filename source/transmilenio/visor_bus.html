@@ -5,6 +5,8 @@
 <script type="module">
 // Visor de un articulado con la luz del juego.
 // ?p=0..1 puertas &giro=rad &nivel=1|2 &cam=x,y,z &mira=x,y,z (metros del bus, y sobre la calzada)
+// &tipo=2 articulado de un fuelle &numero=T1057
+// &sinanden=1 quita el andén para ver el costado de las puertas
 // &fov=71 &hora=0|1 &gente=1 bultos en puestosBus &lejos=1 &cuerpo=1 cámara en el cuerpo trasero
 import * as T from '/dist/three.module.min.js'
 import {fabricaBus} from '/dist/articulado.js'
@@ -18,7 +20,7 @@ sol.position.set(...vec('sol','18,30,-14'));sol.castShadow=true
 Object.assign(sol.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sol.shadow.mapSize.setScalar(2048);sol.shadow.normalBias=.019
 escena.add(sol)
 const caja=(c,x,y,z,a,b,d)=>{const m=new T.Mesh(new T.BoxGeometry(a,b,d),new T.MeshLambertMaterial({color:c}));m.position.set(x,y,z);m.receiveShadow=m.castShadow=true;escena.add(m)}
-caja(0x5a5d60,0,-.1,0,60,.2,160);caja(0xa9a69c,-3.3,.53,0,3.6,1.07,60);caja(0x6f8a4e,9,.02,0,5,.2,160)
+caja(0x5a5d60,0,-.1,0,60,.2,160);if(!q.has('sinanden'))caja(0xa9a69c,-3.3,.53,0,3.6,1.07,60);caja(0x6f8a4e,9,.02,0,5,.2,160)
 for(let i=0;i<14;i++){caja([0xa65b40,0xc9b79a,0x8a8f96,0xb8745a][i%4],18+i%3,5+i%4*2,-70+i*11,8,10+i%4*4,9.5);caja([0xc9b79a,0x8a5a48,0xa9adb0][i%3],-22-i%2*2,6+i%3*2,-72+i*11,8,12+i%3*4,9.6)}
 for(let i=0;i<9;i++){caja(0x5b4637,9,1.5,-48+i*12,.3,3,.3);caja(0x4f7a3c,9,4.2,-48+i*12,3,3.4,3)}
 const r=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true})
@@ -26,7 +28,7 @@ r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PC
 const pm=new T.PMREMGenerator(r),env=new T.CubeTexture()
 const lado=c=>{const l=document.createElement('canvas');l.width=l.height=64;const x=l.getContext('2d');x.fillStyle=c;x.fillRect(0,0,64,64);return l}
 env.images=['#8d9296','#8d9296','#cfe0ec','#5a5d60','#8d9296','#8d9296'].map(lado);env.colorSpace=T.SRGBColorSpace;env.needsUpdate=true
-const crear=fabricaBus(T,{env}),bus=crear(6006,'Caracas');escena.add(bus.grupo)
+const crear=fabricaBus(T,{env}),bus=crear(q.get('numero')??'B171','Caracas',num('tipo',3)!==2);escena.add(bus.grupo)
 const giro=num('giro',0),p=num('p',0)
 const t0=performance.now();bus.animar(0,0,giro,p,!q.has('lejos'));bus.interior(num('nivel',2),q.get('letrero')??'Próxima parada: Virrey');const ms=performance.now()-t0
 if(q.has('gente')){

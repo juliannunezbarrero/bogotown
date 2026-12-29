@@ -1,3 +1,4 @@
+import {señalBus} from './loteTM.js'
 import {franjas} from './franjas.js'
 import {telefono} from './telefono.js'
 import {plan} from './planificador.js'
@@ -387,7 +388,8 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
   new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true})),
   new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})),
   new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})),
-  new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,map,alphaTest:.45,toneMapped:false})))
+  new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,map,alphaTest:.45,toneMapped:false})),
+  new T.Mesh(geo,señalBus(T,map)))
  if(vidrio?.isMaterial){
   lote.add(new T.Mesh(geo,vidrio))
   // Puertas y vitrinas de los edificios: el vidrio de fachada, que compila otro reflejo que el de los carros (optica.js).
@@ -403,7 +405,9 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  }
  const rgba=new T.BufferGeometry()
  rgba.setAttribute('color',new T.Float32BufferAttribute([1,1,1,1],4))
- lote.add(new T.Mesh(rgba,new T.MeshBasicMaterial({map,transparent:true,vertexColors:true})))
+ lote.add(new T.Mesh(rgba,new T.MeshBasicMaterial({map,transparent:true,vertexColors:true})),
+  // Mancha de contacto de los articulados (sombraBus.js).
+  new T.InstancedMesh(rgba,new T.MeshBasicMaterial({transparent:true,vertexColors:true}),1))
  // El metal de las estaciones de TransMilenio (estacionTM.js), que en celular se enlazaba al llegar a la primera.
  if(telefono)lote.add(new T.Mesh(rgba,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})))
  const gestos=new T.BufferGeometry(),punto=new T.Float32BufferAttribute([0,0,0],3)

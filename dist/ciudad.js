@@ -846,7 +846,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
  yield
  recorrido=0
  // Vías privadas de adoquín o piedra: [material, color, metros por repetición] (cerrosAlpes.js).
- const pisoVia=typeof conjuntoDe==='function'?conjuntoDe(i+'_'+j)?.find(g=>g.mod.pisoVia)?.mod.pisoVia:null
+ const pisos=typeof conjuntoDe==='function'?conjuntoDe(i+'_'+j)?.map(g=>g.mod.pisoVia).filter(Boolean)??[]:[],pisoVia=pisos.length<2?pisos[0]:(...q)=>{for(const f of pisos){const m=f(...q);if(m)return m}return null}
  for(const [ancho,clase,nombre,r] of vias){
   const w=ancho/100,propia=typeof conjuntoDe==='function'?conjuntoDe(i+'_'+j)?.find(g=>g.mod.viaPropia)?.mod.viaPropia(ancho,clase,nombre):0 // La Calera: tono y raya propios.
   yield* tramo(r,function*(l,P,banda,x,z,u,v,idx){

@@ -27,7 +27,7 @@ export const fuelleBus={x0:-paso,x1:paso,z0:-.70,z1:.70}
 // que marcos y parales coincidan por ambos lados del vidrio.
 export function ventanasBus(cuerpo,lado){
  const {inicio,fin,puertas}=carroceriaBus[cuerpo]
- const ini=inicio+(cuerpo?.014:.21),ult=fin-(cuerpo?.21:.014),tramos=[]
+ const ini=inicio+(cuerpo?.014:.55),ult=fin-(cuerpo?.21:.014),tramos=[]
  let desde=ini
  for(const [p,q] of [...(lado<0?puertas.map(z=>[z-vano,z+vano]):[]),[ult,ult]]){
   const l=p-desde
@@ -269,7 +269,7 @@ export function interioresBus(T,lote){
   }
  }
  const P=PISO_BUS,cx=PARED_BUS
- const extremo=[[-10.39,-.70],[.70,FONDO+.02]]
+ const extremo=[[-10.06,-.70],[.70,FONDO+.02]]
 
  // Sillón del conductor: cojines de canto redondo, como los de suspensión.
  // Cada cojín es una caja llevada a superelipsoide de medidas a × b × c.
@@ -344,7 +344,8 @@ export function interioresBus(T,lote){
  // barandas y puesto del conductor. Va fundida en el casco, sin otra llamada.
  function minimo(i){
   const l=lote(),[z0,z1]=extremo[i],borde=i?.64:-.64
-  hor(l,P,-1.285,1.285,i?borde:-10.36,i?z1:borde,0x62686b,1)
+  hor(l,P,-1.285,1.285,i?borde:-10.05,i?z1:borde,0x62686b,1)
+  if(!i)hor(l,P,-1.0,1.0,-10.34,-10.05,0x62686b,1)
   hor(l,TECHO_BUS,-1.18,1.18,z0,z1,0xc2c6c3,-1)
   for(const s of [-1,1]){
    hor(l,TECHO_BUS-.012,s*.58-.08,s*.58+.08,i?z0+.2:CABINA+.2,z1-.2,0xffffff,-1)
@@ -383,7 +384,7 @@ export function interioresBus(T,lote){
   }else{
    for(const s of [-1,1])conHuecos(-cx,cx,P,TECHO_BUS,[[-1.12,.22,1.96,2.76],[.42,.92,2.05,2.72]],
     (a,b,c,d)=>fte(l,CABINA+s*.02,a,b,c,d,s>0?0xa7adac:0x4c5256,s))
-   l.caja(0x23272b,0,1.42,TABLERO_BUS-.18,2.3,.62,.36)
+   l.caja(0x23272b,0,1.42,TABLERO_BUS-.10,2.3,.62,.20);l.caja(0x23272b,0,1.40,TABLERO_BUS-.32,1.9,.56,.30)
    sillon(l,true);timon(l,3,14)
   }
   return atenuar(l.terminar())
@@ -515,18 +516,18 @@ export function interioresBus(T,lote){
   l.pieza(tuboG,0xc01a20,.235,P+.36,z+.10,.055,.36,.055);l.pieza(bola,0xc01a20,.235,P+.54,z+.10,.055,.045,.055)
   l.caja(CAUCHO,.235,P+.60,z+.10,.035,.05,.07);fte(l,z+.024,.14,.30,P+.66,P+.74,0xffffff,1,Z.extintor)
   // Consola, instrumentos y timón.
-  hor(l,1.70,-cx,cx,-10.56,-9.98,0x2a2e32,1);fte(l,TABLERO_BUS,-cx,cx,P,1.70,0x2a2e32,1)
+  l.cara([[-cx,1.70,-9.98],[cx,1.70,-9.98],[cx,1.70,-10.10],[.85,1.70,-10.44],[-.85,1.70,-10.44],[-cx,1.70,-10.10]],[0x2a2e32],[0,1,0]);fte(l,TABLERO_BUS,-cx,cx,P,1.70,0x2a2e32,1)
   l.cara([[-1.02,1.70,-9.90],[-.18,1.70,-9.90],[-.18,1.93,-10.05],[-1.02,1.93,-10.05]],[0xffffff],[0,.5,1],Z.tablero)
   fte(l,-10.06,-1.02,-.18,1.70,1.93,0x1d2023,-1);hor(l,1.93,-1.02,-.18,-10.12,-10.05,0x1d2023,1)
   timon(l,7,40)
-  for(const s of [-1,1])fte(l,-10.385,s<0?-cx:1.04,s<0?-1.04:cx,1.6,TECHO_BUS,0x23272b,1)
-  fte(l,-10.33,-cx,cx,2.62,TECHO_BUS,0x23272b,1);hor(l,2.62,-cx,cx,-10.56,-10.33,0x23272b,-1)
+  for(const s of [-1,1])fte(l,-10.05,s<0?-cx:1.10,s<0?-1.10:cx,1.6,TECHO_BUS,0x23272b,1)
+  fte(l,-10.10,-1.10,1.10,2.62,TECHO_BUS,0x23272b,1);l.cara([[-1.10,2.62,-10.10],[1.10,2.62,-10.10],[.85,2.62,-10.27],[-.85,2.62,-10.27]],[0x23272b],[0,-1,0])
   sillon(l)
  }
  function salon(i){
   const l=lote(true),[z0,z1]=extremo[i],desde=i?z0:CABINA+.02,borde=i?.64:-.64
   // Piso en láminas de 1,2 m.
-  const a=i?borde:-10.36,b=i?z1:borde,n=round((b-a)/1.2)
+  const a=i?borde:-10.05,b=i?z1:borde,n=round((b-a)/1.2)
   for(let k=0;k<n;k++)for(const s of [0,1])hor(l,P,s?0:-1.205,s?1.205:0,a+(b-a)*k/n,a+(b-a)*(k+1)/n,0xffffff,1,Z.piso)
   // Techo: panel central, luces corridas y ducto inclinado con avisos.
   const m=round((z1-desde)/1.05)
@@ -544,7 +545,7 @@ export function interioresBus(T,lote){
   for(const s of [-1,1]){
    const q=(x,y,X,Y,color)=>l.cara([[s*x,y,desde],[s*x,y,z1],[s*X,Y,z1],[s*X,Y,desde]],[color],[-s*.3,-1,0])
    q(.48,TECHO_BUS,.50,3.034,0xa9aeac);q(.50,3.04,.70,3.032,0xd5d8d5);q(.88,2.985,cx,2.86,0xd9dcd9)
-   costado(l,i,s,i?z0:-10.39,z1)
+   costado(l,i,s,i?z0:-10.06,z1)
    // Portal del fuelle.
    const fz=i?z0:z1,h=i?1:-1
    fte(l,fz,s<0?-cx:paso,s<0?-paso:cx,P,TECHO_BUS,0xb9bebd,h);fte(l,fz+h*.004,s<0?-cx:paso,s<0?-paso:cx,P,P+.13,0x54595c,h)

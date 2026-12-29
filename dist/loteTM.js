@@ -5,7 +5,7 @@ import {soltarDatos} from './soltar.js'
 export function lotesTM(T) {
   const unidad = new T.BoxGeometry(1, 1, 1)
   const v = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), normal = new T.Vector3()
-  const color = new T.Color(), e = new T.Euler(), q = new T.Quaternion()
+  const color = new T.Color(), otro = new T.Color(), e = new T.Euler(), q = new T.Quaternion()
   const matricula = new T.Matrix4(), normalMatriz = new T.Matrix3()
   const pos = new T.Vector3(), escala = new T.Vector3()
   return function lote(conMapa=false) {
@@ -44,6 +44,24 @@ export function lotesTM(T) {
       }
       for(let i=0;i<geo.index.count;i++)indices.push(inicio+geo.index.getX(i))
     }
+    // Superficie ya calculada, con normal propia en cada vértice. El color va de
+    // [abajo, arriba, t] y los triángulos se voltean si miran contra la normal.
+    function malla(puntos,normales,colores,uvs,caras){
+      const inicio=p.length/3
+      puntos.forEach(([x,y,z],i)=>{
+        const [bajo,alto,t]=colores[i],[nx,ny,nz]=normales[i]
+        p.push(x,y,z);n.push(nx,ny,nz)
+        color.setHex(bajo);if(alto!==bajo)color.lerp(otro.setHex(alto),t)
+        c.push(color.r,color.g,color.b)
+        if(conMapa)uv.push(...uvs[i]??[.5,.015625])
+      })
+      for(const [i,j,k] of caras){
+        a.set(...puntos[j]).sub(v.set(...puntos[i]));b.set(...puntos[k]).sub(v)
+        const area=normal.crossVectors(a,b).lengthSq()
+        if(area<1e-14)continue
+        indices.push(inicio+i,...normal.dot(v.set(...normales[i]))<0?[inicio+k,inicio+j]:[inicio+j,inicio+k])
+      }
+    }
     function caja(tinte,x,y,z,sx,sy,sz,rx,ry,rz) {
       pieza(unidad,tinte,x,y,z,sx,sy,sz,rx,ry,rz)
     }
@@ -56,7 +74,7 @@ export function lotesTM(T) {
       g.setIndex(indices);g.computeBoundingSphere()
       return g
     }
-    return {cara,pieza,caja,terminar}
+    return {cara,pieza,caja,malla,terminar}
   }
 }
 
@@ -106,13 +124,61 @@ export function acabadoBus(T,g){
   lamina.generateMipmaps=true;lamina.needsUpdate=true
   soltarDatos(lamina)
  }
- if(!g.attributes.uv){
-  const p=g.attributes.position,uv=new Float32Array(p.count*2)
-  for(let i=0;i<p.count;i++){
-   uv[2*i]=(p.getZ(i)+p.getX(i))/8
-   uv[2*i+1]=p.getY(i)/4
-  }
-  g.setAttribute('uv',new T.BufferAttribute(uv,2))
- }
+ if(!g.attributes.uv)acabadoUV(T,g)
  return lamina
+}
+function acabadoUV(T,g){
+ const p=g.attributes.position,uv=new Float32Array(p.count*2)
+ for(let i=0;i<p.count;i++){
+  uv[2*i]=(p.getZ(i)+p.getX(i))/8
+  uv[2*i+1]=p.getY(i)/4
+ }
+ g.setAttribute('uv',new T.BufferAttribute(uv,2))
+}
+
+// Acabado de los buses nuevos: pintura limpia, uniones finas entre láminas y el
+// polvo de la calle sólo en el faldón. Va aparte porque la otra lámina también
+// viste la chapa de los carros.
+let nueva
+export function acabadoModerno(T,g){
+ if(!nueva){
+  const w=1024,h=512,datos=new Uint8Array(w*h*4)
+  let semilla=2203
+  const azar=()=>((semilla=Math.imul(semilla,1664525)+1013904223)>>>0)/4294967296
+  const cortes=[0,180,360,540,1024],suave=Array.from({length:64},azar)
+  const onda=x=>{const i=Math.floor(x),t=x-i,s=t*t*(3-2*t);return suave[i&63]*(1-s)+suave[i+1&63]*s}
+  for(let i=0;i<w;i++){
+   const junta=Math.min(...cortes.map(c=>Math.abs(i-c))),mancha=onda(i/w*32)
+   for(let k=0;k<h;k++){
+    // k/128 metros sobre la calzada: la lámina cubre 4 m de alto y 8 de largo.
+    const y=k/128,bajo=Math.max(0,1-y/.95)
+    let tono=252-bajo*bajo*(64+44*mancha)-azar()*(2+7*bajo)
+    if(y>.36&&y<1.5&&junta<1)tono*=.62
+    else if(y>.36&&y<1.5&&junta<2)tono*=.9
+    const o=4*(i+w*k)
+    datos[o]=tono;datos[o+1]=tono-4*bajo;datos[o+2]=tono-9*bajo;datos[o+3]=255
+   }
+  }
+  nueva=new T.DataTexture(datos,w,h)
+  nueva.wrapS=T.RepeatWrapping;nueva.anisotropy=8
+  nueva.magFilter=T.LinearFilter;nueva.minFilter=T.LinearMipmapLinearFilter
+  nueva.generateMipmaps=true;nueva.needsUpdate=true
+  soltarDatos(nueva)
+ }
+ if(!g.attributes.uv)acabadoUV(T,g)
+ return nueva
+}
+
+// Rótulos y luces en un solo material. Se prepara también al cargar
+// (prepararProgramas.js) para que el primer bus no detenga la imagen.
+export function señalBus(T,map){
+ // Umbral bajo: las letras blancas conservan su cuerpo en los mipmaps lejanos.
+ const m=new T.MeshPhongMaterial({vertexColors:true,map,alphaTest:.3,specular:0x15171a,shininess:60})
+ m.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader
+   .replace('#include <color_fragment>','diffuseColor.rgb*=min(vColor.rgb,vec3(1.));')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*max(vColor.rgb-1.,vec3(0.));')
+ }
+ m.customProgramCacheKey=()=>'senal-bus'
+ return m
 }

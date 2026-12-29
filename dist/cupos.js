@@ -19,6 +19,9 @@ export const lotes=new Map()
 export const paso=48
 const rejilla=new Map(),clave=(i,j)=>i*4096+j
 export const vacios=new Set()
+// Tramos de calle donde nadie deja el carro: [x,z,radio]. Los anota cada módulo con `sinParquear` (sedes.js).
+export const vedados=[]
+export const vedar=q=>{if(!vedados.includes(q))vedados.push(q)}
 let serie=0
 export function cupo(x,z,a,{ocupado=true,modelo=null,color=0xc8cacb,taxi=false,reservado=false,publico=false,escaso=false,lejano=false,placa}={}){
  const n=++serie,h=Math.imul(Math.round(x*10)*73856093^Math.round(z*10)*19349663,2654435761)>>>0

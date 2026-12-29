@@ -2,9 +2,14 @@
 // recorrido de la cámara: allí un bus en marcha dejaba la sombra atrás. A menos
 // de 23 m entra al mapa de los objetos móviles (sombras.js). Más lejos, un solo
 // dibujo proyecta las cajas de todos los buses sobre su calzada.
+// Aparte, una mancha de contacto bajo cada cuerpo: es lo único que asienta el bus
+// de noche, bajo un puente o en la sombra de los edificios.
 import {R,alcanceSombra} from './nivelGrafico.js'
+import {TERCERO} from './marchaTM.js'
 const {cos,sin}=Math
-const CUERPOS=[[-10.6,0],[0,7.08]],ALTO=3.3,MEDIO=1.27,MAXIMO=64
+// El de dos cuerpos termina donde termina el último del otro.
+const TRES=[[-10.6,0],[0,7.74],[0,7.08]],DOS=[TRES[0],TRES[2]]
+const cuerposDe=q=>q.bi===false?DOS:TRES,ALTO=3.3,MEDIO=1.27,MAXIMO=96
 
 export function sombrasBus(T,scene,capa,vehiculos,moviles){
  // Cinco caras por cuerpo. Las que miran al sol se proyectan sin encimarse.
@@ -42,22 +47,43 @@ export function sombrasBus(T,scene,capa,vehiculos,moviles){
  malla.name='Sombra de articulados';malla.count=0;malla.frustumCulled=false;malla.receiveShadow=true;malla.renderOrder=1
  malla.instanceMatrix.setUsage(T.DynamicDrawUsage);malla.userData.sinPiso=true
  capa.add(malla)
+ // Lo que el piso del bus le tapa al cielo: plena debajo y desvanecida 40 cm por
+ // cada borde. Entre dos cuerpos los bordes se cruzan y suman lo mismo.
+ const borde=.4,xs=[-M-borde,-M+borde,M-borde,M+borde],zs=[-.05,.05,.95,1.05],mp=[],mc=[],mi=[]
+ for(const [j,Z] of zs.entries())for(const [i,X] of xs.entries()){
+  mp.push(X,.03,Z);mc.push(0,0,0,i%3&&j%3?1:0)
+  if(i<3&&j<3){const k=j*4+i;mi.push(k,k+4,k+5,k,k+5,k+1)}
+ }
+ const gm=new T.BufferGeometry()
+ gm.setAttribute('position',new T.Float32BufferAttribute(mp,3));gm.setAttribute('color',new T.Float32BufferAttribute(mc,4));gm.setIndex(mi)
+ const mancha=new T.InstancedMesh(gm,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.52,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),MAXIMO)
+ mancha.name='Contacto de articulados';mancha.count=0;mancha.frustumCulled=false;mancha.renderOrder=1
+ mancha.instanceMatrix.setUsage(T.DynamicDrawUsage);mancha.userData.sinPiso=true
+ capa.add(mancha)
  const escala=new T.Matrix4(),m=new T.Matrix4(),visibles=[]
  function actualizar(x,z){
   visibles.length=0
   const sol=scene.userData?.reloj?.rumbo
   if(sol)u.sol.value.copy(sol)
-  let n=0
+  let n=0,k=0
   for(const q of vehiculos){
    const c=q.modelo
    if(!c?.grupo.visible||!c.cuerpos)continue
    visibles.push(q)
-   if(n+2>MAXIMO||(q.x-x)**2+(q.z-z)**2<8**2)continue
+   const d2=(q.x-x)**2+(q.z-z)**2,sol=n+3<=MAXIMO&&d2>=8**2,piso=k+3<=MAXIMO&&d2<220**2
+   if(!sol&&!piso)continue
    c.grupo.updateMatrixWorld()
-   for(const [i,[a,b]] of CUERPOS.entries()){
+   for(const [i,[a,b]] of cuerposDe(q).entries()){
     escala.makeScale(1,1,b-a);escala.setPosition(0,0,a)
-    malla.setMatrixAt(n++,m.multiplyMatrices(c.cuerpos[i].matrixWorld,escala))
+    m.multiplyMatrices(c.cuerpos[i].matrixWorld,escala)
+    if(sol)malla.setMatrixAt(n++,m)
+    if(piso)mancha.setMatrixAt(k++,m)
    }
+  }
+  mancha.count=k;mancha.visible=k>0
+  if(k){
+   mancha.instanceMatrix.clearUpdateRanges();mancha.instanceMatrix.addUpdateRange(0,k*16)
+   mancha.instanceMatrix.needsUpdate=true
   }
   malla.count=n;malla.visible=n>0
   if(n){
@@ -69,12 +95,12 @@ export function sombrasBus(T,scene,capa,vehiculos,moviles){
  const datos=new WeakMap();let puestas=new Set(),ahora=new Set()
  moviles?.seguir((camara)=>{
   ahora.clear()
-  for(const q of visibles)for(const [i,[a,b]] of CUERPOS.entries()){
+  for(const q of visibles)for(const [i,[a,b]] of cuerposDe(q).entries()){
    const c=q.modelo?.cuerpos[i];if(!c)continue
    let d=datos.get(c)
    if(!d)datos.set(c,d=[{position:new T.Vector3(),userData:{}},{auto:true,malla:c,radio:12}])
-   const k=(a+b)/2,h=i?q.b:q.a
-   d[0].position.set(q.x-k*sin(h),q.modelo.grupo.position.y+1.6,q.z+k*cos(h))
+   const k=(a+b)/2,h=[q.a,q.b,q.c??q.b][i],atras=i===2?TERCERO:0
+   d[0].position.set(q.x-atras*sin(q.b)-k*sin(h),q.modelo.grupo.position.y+1.6,q.z+atras*cos(q.b)+k*cos(h))
    const d2=(d[0].position.x-camara.x)**2+(d[0].position.z-camara.z)**2
    if(d2>Math.max(1600,(R.sombraAutos+17)**2))continue
    moviles.incluir(d[0],d[1],d2);ahora.add(d[1])

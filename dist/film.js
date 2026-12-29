@@ -444,12 +444,14 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
  const imagen={value:null}
  // El tramado de salida nunca vuelve al histórico.
  const salida={value:new T.Vector2(1,1)}
- const presentar=new T.ShaderMaterial({...base,uniforms:{imagen,marcoUV:u.marcoHist,stepUV:u.pasoHist,reposo:u.reposo,salida},fragmentShader:`
+ // 0 a resolución nativa; al reconstruir, más cuanto menos se dibujó.
+ const realce={value:0}
+ const presentar=new T.ShaderMaterial({...base,uniforms:{imagen,marcoUV:u.marcoHist,stepUV:u.pasoHist,reposo:u.reposo,salida,realce},fragmentShader:`
   varying vec2 st;
   uniform sampler2D imagen;
   ${cruz}
   uniform vec2 stepUV,salida;
-  uniform float reposo;
+  uniform float reposo,realce;
   ${region}
   ${ruido}
   vec3 tomar(vec2 p){return textureLod(imagen,recorte(p*stepUV),0.).rgb;}
@@ -476,8 +478,23 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
     // Limitar el realce al rango de la cruz evita halos.
     vec3 lo=min(c,min(min(a,b),min(d,e)));
     vec3 hi=max(c,max(max(a,b),max(d,e)));
-    vec3 detalle=c-(a+b+d+e)*.25;
-    c=clamp(c+clamp(detalle*mix(.61,.16,reposo),-.065,.065),lo,hi);
+    if(realce>0.){
+     // Realce adaptativo de FSR (RCAS): el peso negativo de los vecinos llega
+     // hasta donde ningún canal se sale del rango. Donde ya hay contraste casi
+     // no toca; donde la reconstrucción ablandó, recupera el borde.
+     vec3 mn=min(min(a,b),min(d,e)),mx=max(max(a,b),max(d,e));
+     vec3 bajo=mn/max(4.*mx,vec3(1e-4)),alto=(1.-mx)/min(4.*mn-4.,vec3(-1e-4));
+     vec3 l=max(-bajo,alto);
+     float lobulo=max(-.1875,min(max(l.r,max(l.g,l.b)),0.))*realce*mix(1.,.72,reposo);
+     // El grano suelto no es detalle: donde el centro se aparta solo, menos.
+     const vec3 luma=vec3(.2126,.7152,.0722);
+     float rango=dot(max(mx,c)-min(mn,c),luma),solo=abs(dot((a+b+d+e)*.25-c,luma))/max(rango,.004);
+     lobulo*=1.-.5*clamp(solo,0.,1.);
+     c=clamp((lobulo*(a+b+d+e)+c)/(4.*lobulo+1.),0.,1.);
+    }else{
+     vec3 detalle=c-(a+b+d+e)*.25;
+     c=clamp(c+clamp(detalle*mix(.61,.16,reposo),-.065,.065),lo,hi);
+    }
    }
    gl_FragColor=vec4(c*c,1.);
    #include <colorspace_fragment>
@@ -506,7 +523,7 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
  let anterior=0,activo=!ligero,lectura=null,escritura=null
  const pedida=llaves.get('escala3d')
  // Sin orden en la dirección ni del escalador, la decide el tamaño del lienzo.
- let permitir=true,parte=1,escala3d=reduccion(pedida,0),automatica=pedida===null&&!!consola&&llaves.get('reconstruir')!=='0'
+ let permitir=true,parte=1,elegida=null,escala3d=reduccion(pedida,0),automatica=pedida===null&&!!consola&&llaves.get('reconstruir')!=='0'
  function liberar(){
   lectura?.dispose();escritura?.dispose()
   lectura=escritura=null
@@ -556,6 +573,7 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
   let rehace=renderFilm.reconstruye
   const A=rehace?W:w,B=rehace?H:h
   salida.value.set(A/W,B/H)
+  realce.value=rehace?Math.min(1,.55+(1-escala3d)*.8):0
   secuencia.usar(rehace?dieciocho:consola?ocho:undefined)
   // Mantener el color, la profundidad y ambos históricos al variar la
   // resolución dinámica. Sólo crecer al necesitar más píxeles o liberar
@@ -649,7 +667,9 @@ export function film(renderer,camera,mobile,sun,{hemi}={}){
  // Antes de dibujar: quien pregunta por `reconstruye` ya ve la escala del cuadro.
  // Sin historial no hay con qué reconstruir: la vista va completa.
  renderFilm.permitirReconstruccion=v=>{permitir=v;renderFilm.decidir()}
- renderFilm.decidir=()=>{if(automatica)escala3d=activo&&permitir?Math.max(.5,reduccion(null,renderer.domElement.width*renderer.domElement.height)*parte):1}
+ renderFilm.decidir=()=>{if(automatica)escala3d=activo&&elegida!==null?elegida:activo&&permitir?Math.max(.5,reduccion(null,renderer.domElement.width*renderer.domElement.height)*parte):1}
+ // Lo que se pidió en el menú manda sobre la pantalla y el ritmo; null vuelve a decidir solo.
+ renderFilm.elegirEscala=v=>{elegida=v===null?null:Math.min(1,Math.max(.5,v));renderFilm.decidir()}
  // Menos píxeles cuando el equipo no da (nivelGrafico.js). Quien pidió resolución máxima la conserva.
  renderFilm.parte=v=>{parte=v;renderFilm.decidir()}
  Object.defineProperty(renderFilm,'admiteReconstruccion',{get:()=>automatica&&activo})

@@ -42,7 +42,7 @@
 import {readdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {basename,resolve} from 'node:path'
 import {gunzipSync} from 'node:zlib'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
 const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),DIR=RAIZ+'source/predios/cerramientos/'
 const r2=v=>Math.round(v*100)/100||0
 const base={
@@ -317,7 +317,8 @@ export function modulos({estilos,celdas,porterias,ids}){
   indice:nota+'// Celdas con cerramientos, para que sedes.js cargue el módulo sólo donde hace falta.\nexport const celdasCerramientos=new Set('+JSON.stringify(ids.join(' '))+'.split(\' \'))\n'
  }
 }
-if(import.meta.url==='file://'+resolve(process.argv[1]??'')){
+// pathToFileURL: con espacios en la ruta, comparar el texto crudo no coincide y no se compilaba nada.
+if(import.meta.url===pathToFileURL(resolve(process.argv[1]??'')).href){
  const args=process.argv.slice(2),extra=args.filter(a=>!a.startsWith('--')).map(a=>resolve(a))
  const archivos=[...new Set([...(existsSync(DIR)?readdirSync(DIR).filter(f=>f.endsWith('.json')&&!f.startsWith('_')).sort().map(f=>DIR+f):[]),...extra])]
  const predios=archivos.map(f=>({archivo:basename(f,'.json'),datos:JSON.parse(readFileSync(f,'utf8'))}))

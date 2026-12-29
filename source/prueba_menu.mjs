@@ -6,7 +6,7 @@ import {copyFileSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:f
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {calidadInicial,quiereReconstruccion,limiteAhorro} from '../dist/escala.js'
+import {ESCALADOS,escaladoValido,calidadInicial,quiereReconstruccion,limiteAhorro} from '../dist/escala.js'
 const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
 const juego=leer('juego.js'),pagina=leer('index.html')
 const almacen=(datos={})=>{const m=new Map(Object.entries(datos));return {m,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}}
@@ -30,16 +30,17 @@ const inicio=juego.indexOf('const marcha=ritmo('),fin=juego.indexOf('\nif(diagno
 assert.ok(inicio>0&&fin>inicio,'no se reconoce el trozo de gráficos de juego.js')
 const trozo=juego.slice(inicio,fin)
 function abrir({nivel=pc,guardado={},mac=true,url='',bateria=true,admite=true,probar=false}={}){
- const localStorage=almacen(guardado),estado={vista:1,ahorro:false,fija:false,reconstruye:null}
- const notas={calidad:{},ahorro:{},ciclovia:{}}
- let radios=['auto','fluida','equilibrada','alta'].map(v=>['calidad',v]).concat(['auto','si','no'].map(v=>['ahorro',v]),['real','siempre','no'].map(v=>['ciclovia',v])).map(([name,value])=>{
+ const localStorage=almacen(guardado),estado={vista:1,ahorro:false,fija:false,reconstruye:null,escala:null}
+ const notas={calidad:{},escalado:{},ahorro:{},ciclovia:{}}
+ let radios=['auto','fluida','equilibrada','alta'].map(v=>['calidad',v]).concat(['auto',...Object.keys(ESCALADOS)].map(v=>['escalado',v]),['auto','si','no'].map(v=>['ahorro',v]),['real','siempre','no'].map(v=>['ciclovia',v])).map(([name,value])=>{
   const r={name,value,checked:false,closest:()=>({querySelector:()=>notas[name]}),parentNode:{remove(){radios=radios.filter(q=>q!==r)}}};return r})
  const navigator={platform:mac?'MacIntel':'Win32',...bateria&&{getBattery:()=>Promise.resolve({charging:true,addEventListener(){}})}}
  new Function('ritmo','suavizado','sereno','opciones','localStorage','navigator','document','mobile','probar','larga','FIJAS','calidadGuardada','calidadInicial','quiereReconstruccion',
-  'limiteAhorro','fijarResolucion','ahorrarPixeles','adjust','contador','cargaInicial','say','tr','modoCiclovia','ciclo','claveCiclovia',trozo+'\nreturn marcha')(
-  f=>nivel.ritmo(f,localStorage),{parte:v=>{estado.vista=v},permitirReconstruccion:v=>{estado.reconstruye=v},invalidar(){},admiteReconstruccion:admite},{value:[0,0,0]},
-  new URLSearchParams(url),localStorage,navigator,{querySelectorAll:s=>radios.filter(r=>s.includes('='+r.name))},nivel===celular,probar,false,nivel.FIJAS,nivel.calidadGuardada,
-  calidadInicial,quiereReconstruccion,limiteAhorro,v=>{estado.fija=v},v=>{estado.ahorro=v},()=>{},null,{hidden:true},()=>{},t=>t,'real',{modo(){}},'bogotown.ciclovia')
+  'ESCALADOS','escaladoValido','limiteAhorro','fijarResolucion','ahorrarPixeles','adjust','contador','cargaInicial','say','tr','modoCiclovia','ciclo','claveCiclovia',trozo+'\nreturn marcha')(
+  f=>nivel.ritmo(f,localStorage),{parte:v=>{estado.vista=v},permitirReconstruccion:v=>{estado.reconstruye=v},elegirEscala:v=>{estado.escala=v},invalidar(){},admiteReconstruccion:admite},{value:[0,0,0]},
+  new URLSearchParams(url),localStorage,navigator,{querySelectorAll:s=>radios.filter(r=>s.includes('='+r.name)),
+   querySelector:s=>({closest:()=>({remove(){radios=radios.filter(r=>!s.includes('='+r.name))}})})},nivel===celular,probar,false,nivel.FIJAS,nivel.calidadGuardada,
+  calidadInicial,quiereReconstruccion,ESCALADOS,escaladoValido,limiteAhorro,v=>{estado.fija=v},v=>{estado.ahorro=v},()=>{},null,{hidden:true},()=>{},t=>t,'real',{modo(){}},'bogotown.ciclovia')
  return {estado,localStorage,notas,opciones:n=>radios.filter(r=>r.name===n).map(r=>r.value),
   marcada:n=>{const m=radios.filter(r=>r.name===n&&r.checked);assert.equal(m.length,1,'siempre hay una opción marcada');return m[0].value},
   // El navegador desmarca las demás del grupo.
@@ -73,6 +74,17 @@ for(const [v,espera] of Object.entries(VALORES)){
 }
 // Sin historial para reconstruir, nativa sería más pesada: queda la automática.
 {const a=abrir({admite:false});a.elegir('calidad','fluida');assert.equal(a.estado.fija,false);a.elegir('calidad','auto');assert.equal(a.estado.fija,true)}
+// Escalado: cada modo pone su proporción sobre la resolución de la pantalla, se recuerda y convive con la calidad.
+for(const [v,k] of Object.entries(ESCALADOS)){
+ const a=abrir({mac:false});assert.equal(a.marcada('escalado'),'auto');assert.equal(a.estado.escala,null)
+ a.elegir('escalado',v);assert.equal(a.estado.escala,k);assert.equal(a.estado.fija,true);assert.ok(a.notas.escalado.textContent)
+ a.elegir('calidad','alta');assert.equal(a.estado.escala,k,'cambiar la calidad no borra el escalado')
+ const b=abrir({mac:false,guardado:{'bogota.escalado':v}});assert.equal(b.marcada('escalado'),v);assert.equal(b.estado.escala,k);assert.equal(b.estado.fija,true)
+ b.elegir('escalado','auto');assert.equal(b.estado.escala,null);assert.equal(b.estado.fija,false);assert.equal(b.localStorage.getItem('bogota.escalado'),null)
+}
+assert.equal(abrir({guardado:{'bogota.escalado':'otra'}}).marcada('escalado'),'auto')
+assert.equal(abrir({url:'escalado=fluido'}).estado.escala,.5)
+{const a=abrir({admite:false,guardado:{'bogota.escalado':'calidad'}});assert.deepEqual(a.opciones('escalado'),[],'sin historial no se ofrece');assert.equal(a.estado.escala,null)}
 // Un enlace y las pruebas mandan sobre lo guardado.
 {const g={'bogota.calidad':'fluida','bogota.resolucion':'reconstruida'}
  assert.equal(abrir({guardado:g,url:'calidad=maxima'}).ver().espejos,26);assert.equal(abrir({guardado:g,probar:true}).ver().espejos,26)}

@@ -91,3 +91,15 @@ for(const hz of [60,75,90,120,144,165]){
  toca.reiniciar()
  assert.ok(toca(40006))
 }
+// El escalado del menú decide también la nitidez de las texturas, que se fija al cargar.
+{
+ const {ESCALADOS,escaladoValido,reduccionInicial}=await import('../dist/escala.js')
+ const antes=Object.fromEntries(['location','localStorage','navigator'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
+ const poner=(k,value)=>Object.defineProperty(globalThis,k,{configurable:true,writable:true,value})
+ const datos={};poner('localStorage',{getItem:k=>datos[k]??null});poner('navigator',{platform:'MacIntel'})
+ const con=(search,guardado={})=>{for(const k in datos)delete datos[k];Object.assign(datos,guardado);poner('location',{search});return reduccionInicial(4e6)}
+ for(const [k,v] of Object.entries(ESCALADOS)){assert.equal(con('?escalado='+k),v);assert.equal(con('',{'bogota.escalado':k}),v)}
+ assert.equal(con(''),.67);assert.equal(con('?reconstruir=0&escalado=fluido'),1);assert.equal(con('?escalado=nada'),.67)
+ assert.equal(escaladoValido('toString'),'auto')
+ for(const [k,d] of Object.entries(antes))d?Object.defineProperty(globalThis,k,d):delete globalThis[k]
+}

@@ -4,6 +4,7 @@
 // pintarBus(g,g.canvas.width,g.canvas.height,bus), que pinta rutero y costado, y usa alphaTest .5.
 // Malla: partes.placa=placasTaxi(base.real,texturaBus.corte) une las placas con meta.rotulo.
 import {texturaBus} from './autosReales.js'
+import {trazar} from './letraTM.js'
 const sistema={zonal:'TransMiZonal',dual:'TransMilenio',alimentador:'TransMilenio'}
 const letra='"Arial Narrow","Roboto Condensed",Arial'
 // Dibuja en unidades de un lienzo de 256 de ancho, sea cual sea el tamaño real.
@@ -26,7 +27,10 @@ export function pintarBus(c,ancho,alto,{servicio='zonal',ruta='',destino='',nume
  // Costado sobre fondo transparente: el sistema en blanco y el número interno debajo.
  ;[y,h]=banda(texturaBus.costado)
  c.fillStyle='#ffffff'
- c.font=`bold 41px ${letra}`;c.fillText(sistema[servicio]??sistema.zonal,128,y+20,248)
+ const nombre=sistema[servicio]??sistema.zonal
+ // El de la troncal lleva su propia letra (letraTM.js).
+ if(nombre==='TransMilenio'&&c.bezierCurveTo)trazar(c,nombre,128,y+34,31,14,1.15)
+ else{c.font=`bold 41px ${letra}`;c.fillText(nombre,128,y+20,248)}
  c.font=`bold 25px ${letra}`;c.fillText(numero,128,y+50,200)
  c.restore()
 }

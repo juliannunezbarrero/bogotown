@@ -52,7 +52,7 @@ function distanciaBus(c){
   const f=dx*sin(a)-dz*cos(a)
   return hypot(dx*cos(a)+dz*sin(a),f-clip(f,desde,hasta))
  }
- if(c.tm)return min(distancia(c.a,0,10.6),distancia(c.b,-7.08,0))
+ if(c.tm)return min(distancia(c.a,0,10.6),distancia(c.b,c.bi===false?-7.08:-14.8,0))
  const l=c.contorno?.largo??5,e=c.contorno?.centro??0
  return distancia(c.a,-l-e,l-e)
 }

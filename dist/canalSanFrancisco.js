@@ -40,7 +40,7 @@ export function* trazarCanal(b,tramos,n,altura,mats,seccion,labio=false){
   let fase=origen
   for(let k=1;k<perfiles.length;k++){
    const a=perfiles[k-1],c=perfiles[k],l=hypot(c[0]-a[0],c[1]-a[1])
-   const S=[a,c].map(p=>[4,5].map(j=>seccion(p[j],altura(p[0],p[1])-p[6])))
+   const S=[a,c].map(p=>[4,5].map(j=>seccion(p[j],altura(p[0],p[1])-p[6],p)))
    const e=S.map(s=>s.map(q=>q.fondo+.3))
    const agua=(m,y,color,uv)=>b.face(m,[A(a,e[0][1],a[6]+y),A(c,e[1][1],c[6]+y),A(c,-e[1][0],c[6]+y),A(a,-e[0][0],a[6]+y)],color,uv)
    agua(mats.corriente?'corriente':'solid',0,mats.corriente?0xffffff:0x6b6a55,mats.corriente?[fase,1,fase+l,1,fase+l,-1,fase,-1]:undefined)

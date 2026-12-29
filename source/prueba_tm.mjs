@@ -9,7 +9,7 @@ import {cajas} from '../dist/marchaTM.js'
 
 const {abs,cos,hypot,max,sin}=Math,dt=1/30
 function montados(p,q){
- if(hypot(p.x-q.x,p.z-q.z)>21||abs(p.offset-q.offset)>2.45)return false
+ if(hypot(p.x-q.x,p.z-q.z)>31||abs(p.offset-q.offset)>2.45)return false
  return cajas(p).some(A=>cajas(q).some(B=>![A[2],A[2]+Math.PI/2,B[2],B[2]+Math.PI/2].some(a=>{
   const u=sin(a),v=-cos(a),e=([,,r,l])=>(l-.1)*abs(cos(r-a))+1.2*abs(sin(r-a))
   return abs((A[0]-B[0])*u+(A[1]-B[1])*v)>e(A)+e(B)
