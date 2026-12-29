@@ -2,6 +2,7 @@
 // del articulado en marcha y baja en otra estación. Las posiciones se guardan
 // en el sistema del cuerpo del bus (x derecha, z hacia atrás), así la vista y
 // los pasos siguen el giro de la articulación. Manejar el bus es otra acción.
+import {bajada} from './bajadaTM.js'
 import {puertasBus} from './articulado.js'
 import {cuerposBus,libreBus,PISO_BUS,TECHO_BUS} from './interiorArticulado.js'
 import {servicio} from './marchaTM.js'
@@ -92,13 +93,17 @@ export function viajeTM(){
  }
  // Lo que muestra el tablero: la parada actual o la próxima, y las que siguen.
  let hoja=null
- function itinerario(){
+ // Con un punto marcado en el mapa, `baja` dice en cuál de ellas bajarse.
+ function itinerario(meta=null){
   if(!bordo)return hoja=null
   const {q}=bordo,en=q.p>0,i=q.indice-(en?1:0),r=servicio(q)
-  if(hoja?.r!==r||hoja.i!==i||hoja.en!==en){
+  if(hoja?.r!==r||hoja.i!==i||hoja.en!==en||hoja.meta!==meta){
    const vienen=q.r.paradas.slice(i)
    if(r!==q.r)vienen.push(...r.paradas)
-   hoja={r,i,en,ruta:r.ruta,destino:r.destino,paradas:vienen.slice(0,4).map(s=>s.nombre),faltan:max(0,vienen.length-(en?1:0))}
+   // En la terminal ya manda la ruta de regreso: su parada se cuenta desde la lista que se muestra.
+   let baja=bajada(r,r===q.r?i:0,meta)
+   if(baja&&r!==q.r)baja={...baja,i:i+(en?1:0)+baja.i}
+   hoja={r,i,en,meta,baja,ruta:r.ruta,destino:r.destino,paradas:vienen.slice(0,4).map(s=>s.nombre),faltan:max(0,vienen.length-(en?1:0))}
   }
   return hoja
  }

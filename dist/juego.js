@@ -1371,7 +1371,8 @@ function tick(now){
     const pct=pendiente(p.x,p.z,p.a)*100+(piso.nivelCamara(p.x+3*sin(p.a),p.z-3*cos(p.a))-piso.nivelCamara(p.x-3*sin(p.a),p.z+3*cos(p.a)))*100/6
     informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(2550+altura(p.x,p.z)+piso.offset))})+'   ·   '+(pct>.05?'↗ +':pct<-.05?'↘ −':'→ ')+tr('{n} %',{n:Math.abs(pct).toFixed(1).replace('.',coma)}))
    }
-   tableroBus.mostrar(piso.itinerario)
+   piso.marcar(navegacion.marca)
+   tableroBus.mostrar(piso.itinerario??piso.proximos)
    informar('#road',hogar.adentro?hogar.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?tableroBus.titulo(piso.itinerario):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
    informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)

@@ -106,5 +106,5 @@ export function transmilenio(T,scene,altura,offsetPuente=()=>0,mats={}){
   return flota.bloqueo(x,z,r,desnivel,excepto)
  }
  // La mezcla de sonido lee la misma flota sin copiar posiciones por cuadro.
- return {actualizar,preparar,bloqueo,vehiculos:flota.vehiculos,detenidos:flota.detenidos,materiales:[...(crear.materiales??[]),...Object.values(fabrica.materiales)],atlas:fabrica.atlas}
+ return {actualizar,preparar,bloqueo,proximos:flota.proximos,vehiculos:flota.vehiculos,detenidos:flota.detenidos,materiales:[...(crear.materiales??[]),...Object.values(fabrica.materiales)],atlas:fabrica.atlas}
 }
