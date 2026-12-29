@@ -1185,7 +1185,7 @@ function cam(dt){
   if(jugador.colocar(dt))return
   const n=piso.offset,base=altura(p.x,p.z)
   // Filtrar la cota de los ojos, no la diferencia con el suelo de abajo.
-  const y=base+n+(n>0||piso.enCerro?1.64+piso.apoyo():p.height)
+  const y=base+n+(n>0||piso.enCerro||jugador.ojos?(jugador.ojos??1.64)+piso.apoyo():p.height)
   // Al dejar un borde cambia el piso de referencia, no la altura de los ojos.
   if(jugador.marcha.enVuelo||jugador.salto>.01)ojoNivel=y
   ojoNivel=ojoNivel===null||abs(y-ojoNivel)>2.5?y:ojoNivel+(y-ojoNivel)*(1-Math.exp(-14*dt))
@@ -1412,7 +1412,8 @@ function tick(now){
   const carroPropio=hood?null:p.seat?.obj
   if(carroPropio&&p.seat.avion)suavizado.propio(p.seat.vista?null:carroPropio,5.7,1.5,4.1,1.45,1)
   else if(carroPropio){const q=p.seat,moto=q.tipo==='bike'||q.tipo==='moto';suavizado.propio(carroPropio,moto?.55:q.semiancho||1.05,moto?.9:.77,q.semilargo||(moto?1.25:2.45),moto?.91:.74,q.centroZ||0)}
-  else suavizado.propio(jugador.estado.visible?jugador.figura:null,.62,.9,.62,1,0,true)
+  // En primera persona el cuerpo sólo entra en la imagen al bajar la mirada: antes no vale la pena buscarlo.
+  else suavizado.propio(jugador.estado.visible||jugador.desdeOjos&&p.pitch<-.3?jugador.figura:null,.62,.9,.62,1,0,true)
   try{draw(medirFase,diagnostico?.detalle,avioneta)}
   finally{if(anticipando)subidas.terminar();plan.terminar()}
   medirFase?.('Dibujo')

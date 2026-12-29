@@ -46,6 +46,7 @@ function cargar(T,clave){
     if(!m.isSkinnedMesh)return
     m.receiveShadow=true
     m.boundingSphere=new T.Sphere(new T.Vector3(0,medidas.centro,0),medidas.radio)
+    ordenarCorte(T,scene,m)
    })
    const clips=['Idle','Walk'].map(nombre=>{
     const a=modelo.animations.find(c=>c.name===nombre)
@@ -67,6 +68,26 @@ function verticesDe(malla,hueso,peso=.5){
   if(suma>=peso)lista.push(i)
  }
  return lista
+}
+
+// Para la primera persona: deja los triángulos en el orden tronco y piernas, brazos, cabeza y cuello. Así se
+// omite el final con el rango de dibujo, sin otra malla. corte: índices hasta el tronco y hasta los brazos.
+const CUELLO=.185
+function ordenarCorte(T,g,malla){
+ const geo=malla.geometry,{position:p,skinIndex:s,skinWeight:w}=geo.attributes,ix=geo.index?.array
+ if(!ix)return
+ const cuello=g.getObjectByName('Neck')??g.getObjectByName('Head'),c=cuello.getWorldPosition(new T.Vector3()),v=new T.Vector3()
+ c.y+=.085;c.z+=.01
+ const parte=malla.skeleton.bones.map(b=>b.name==='Head'?2:/Arm_|Hand_/.test(b.name)?1:0),de=new Uint8Array(p.count)
+ for(let i=0;i<p.count;i++){
+  const suma=[0,0,0]
+  for(let k=0;k<4;k++)suma[parte[s.getComponent(i,k)]]+=w.getComponent(i,k)
+  de[i]=suma[2]>.5||v.fromBufferAttribute(p,i).distanceTo(c)<CUELLO?2:suma[1]>.5?1:0
+ }
+ const grupos=[[],[],[]]
+ for(let t=0;t<ix.length;t+=3)grupos[max(de[ix[t]],de[ix[t+1]],de[ix[t+2]])].push(ix[t],ix[t+1],ix[t+2])
+ ix.set(grupos.flat())
+ geo.userData.corte=[grupos[0].length,grupos[0].length+grupos[1].length]
 }
 
 // Medidas en el espacio del objeto en reposo (metros). Las de una persona
@@ -665,6 +686,11 @@ function brazosEquipo(T,lados,{puño},real){
  }
 }
 
+// Capa que la cámara del juego no dibuja.
+const OCULTO=9
+// Cuánto suben el húmero y el codo en primera persona: caminando y corriendo.
+const ALZAR=[-.7,1.1,-.45,.1]
+
 function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinEquipo){
  const g=clone(scene)
  // Sin morph targets de puño (otra malla) las manos quedan relajadas.
@@ -695,14 +721,32 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
  raiz.add(g)
  let sobre=false
  function apear(){sobre=false;contacto.visible=true;montado.bajar()}
+ // Cuerpo visto desde sus propios ojos: 0 entero, 1 sin cabeza, 2 también sin brazos (los pone vistaEquipo).
+ // Sólo cambia lo que ve la cámara: la sombra y los espejos usan copias de la malla y lo muestran completo.
+ let recorte=0,preparado=false
+ function recortar(modo){
+  if(modo===recorte)return
+  recorte=modo
+  raiz.getObjectByName('Equipo en tercera persona')?.traverse(o=>o.layers.set(modo?OCULTO:0))
+  if(preparado)return
+  preparado=true
+  g.traverse(o=>{
+   const corte=o.isSkinnedMesh&&o.geometry.userData.corte
+   if(!corte)return
+   o.onBeforeRender=(_r,_e,_c,geo)=>{if(recorte)geo.drawRange.count=corte[recorte===2?0:1]}
+   o.onAfterRender=(_r,_e,_c,geo)=>{geo.drawRange.count=Infinity}
+  })
+ }
  function montar(b,vuelta,parado){
   if(!montado)return false
+  recortar(0)
   if(!sobre){sobre=true;contacto.visible=false;equipo?.(0);cerrar.fill?.(1)}
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentido=1,propio=0,alzar=0}){
   if(sobre)apear()
+  recortar(propio)
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
   if(descenso<-.5&&salto<=0)aterrizaje=min(1,-descenso*.2)
@@ -726,7 +770,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    rodilla=alta?paso((o.fase-.22)/.61):0
    pose.agarre=peso*paso((o.distancia+.15)/.36)*paso((o.t-.035)/.09)
   }
-  const zancada=carrera.avanzar(dt,velocidad,desde)
+  const zancada=carrera.avanzar(dt,velocidad,desde,sentido)
   const {andar,correr,ciclo,fase,ritmo,intensidad}=zancada,ang=fase*2*PI
   const pesoCarrera=correr*(1-aire)*(1-peso)
   for(const {b,q} of reposo)b.quaternion.copy(q)
@@ -836,6 +880,8 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    // trotando a ~25° y 40° a 5.25 m/s, codo cerca de 90°.
    let brazo=mezcla(.074+.36*swing,-.05+mezcla(.37,.56,intensidad)*bombeo,correr)
    let flex=mezcla(.31+.12*andar-.12*swing+.062*cos(tiempo*1.61+k),mezcla(1.47,1.53,intensidad)-.3*bombeo+.1*sin(ang-.24+i*PI),correr)
+   // Desde los ojos, el braceo natural pasa por debajo de la imagen: se lleva más arriba para que las manos entren.
+   if(alzar){brazo+=alzar*mezcla(ALZAR[0]*andar,ALZAR[2],correr);flex+=alzar*mezcla(ALZAR[1]*andar,ALZAR[3],correr)}
    brazo=mezcla(brazo,.03+k*.76,aire);flex=mezcla(flex,1.25,aire)
    brazo=mezcla(brazo,-1.03,trepa);flex=mezcla(flex,.53,trepa)
    brazo=mezcla(brazo,.19-.3*golpe,cubrir)
