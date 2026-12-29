@@ -2,12 +2,14 @@ import {cargarPaisaje,paisajeSonoro} from './paisajeSonoro.js'
 import {coberturaEn} from './sueloPintado.js'
 import {sonidosTM} from './sonidosTM.js'
 import {sonidoTerminal} from './sonidoTerminal.js'
+import {perfilMotor} from './motoresSonido.js'
 // Mezcla de calle en Web Audio. El banco es opcional y nunca bloquea el juego.
 // Sus cortes se producen con source/mezcla_calle.py.
 let descarga
 // Bucles independientes de aceleración y retención a ~5570 rpm.
 // El motor normal sigue disponible aunque la descarga opcional falle.
 let descargaV8
+const descargasMotor=new Map(),muestrasMotor=new Map()
 async function abrirV8(){
  const r=await fetch(new URL('./calle/v8.bin',import.meta.url),{priority:'low'})
  if(!r.ok)throw Error('V8 '+r.status)
@@ -20,6 +22,25 @@ async function abrirV8(){
   for(let j=0;j<length;j++,i+=2)d[j]=bytes.getInt16(i,true)/32768
   return b
  })
+}
+async function abrirMotor(archivo){
+ if(!archivo||archivo==='./calle/v8.bin')return null
+ if(muestrasMotor.has(archivo))return muestrasMotor.get(archivo)
+ if(!descargasMotor.has(archivo)){
+  descargasMotor.set(archivo,(async()=>{
+   const r=await fetch(new URL(archivo,import.meta.url),{priority:'low'})
+   if(!r.ok)throw Error('Motor '+r.status)
+   const bytes=new DataView(await r.arrayBuffer())
+   const length=bytes.byteLength>>1
+   if(length<1000)throw Error('Muestra de motor incompleta')
+   const b=new AudioBuffer({length,sampleRate:24000,numberOfChannels:1})
+   const d=b.getChannelData(0)
+   for(let j=0;j<length;j++)d[j]=bytes.getInt16(j*2,true)/32768
+   muestrasMotor.set(archivo,b)
+   return b
+  })().catch(()=>null))
+ }
+ return descargasMotor.get(archivo)
 }
 async function abrirBanco(){
  const r=await fetch(new URL('./calle/sonido815.mp3',import.meta.url),{priority:'low'})
@@ -192,7 +213,8 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  function preparar(c){
   if(ac===c)return
   detenerAviso()
-  ac=c;bucles=[];v8=null
+  ac=c;bucles=[];v8=null;motorFamilia=null;archivoFamilia=null;motorElectrico=null
+  saludPrevia=100;proximaFalla=0;proximoIntento=0;bacheFalla=0
   // Limitar suavemente los picos de disparos y choques simultáneos, sin
   // realzar los sonidos de fondo entre eventos.
   mezcla=c.createWaveShaper()
@@ -416,14 +438,91 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   pulso(mezcla,t+.052,.24,.3*g,760,180)
   if(fuerza>6)pulso(mezcla,t+.12,.49,.19*g,6200,1100)
  }
+ function encenderMotor(t,q,perfil){
+  if(bici(q))return
+  if(q.salud===0){fallaArranque(t,perfil);return}
+  const e=perfil.encendido
+  if(e.tipo==='electrico'){
+   pulso(mezcla,t+.16,.24,.065,e.tono,e.tono*1.02,'sine',.015)
+   pulso(mezcla,t+.28,.3,.055,e.tono*1.5,e.tono*1.52,'sine',.015)
+   return
+  }
+  const tono=e.tono||1,golpes=e.golpes||4,paso=e.tipo==='diesel'?.14:e.tipo==='moto'?.075:.105
+  // Giro del motor de arranque seguido de la explosión inicial al encender.
+  for(let i=0;i<golpes;i++){
+   const ti=t+.14+i*paso
+   pulso(mezcla,ti,paso*.82,e.tipo==='diesel'?.16:.11,95*tono,62*tono,'sawtooth',.012)
+   pulso(mezcla,ti,paso*.65,.07,480*tono,260*tono,'ruido',.008)
+  }
+  const fin=t+.14+golpes*paso
+  if(e.tipo==='v8'){
+   pulso(mezcla,fin,.48,.22,185,95,'sawtooth',.02)
+   pulso(mezcla,fin+.03,.52,.17,1200,420,'ruido',.02)
+   if(banco)muestra(mezcla,fin-.05,8.5,1.2,.14,1.16)
+  }else if(e.tipo==='diesel'){
+   pulso(mezcla,fin,.42,.2,78*tono,52*tono,'sawtooth',.025)
+   pulso(mezcla,fin+.02,.38,.12,420,180,'ruido',.02)
+  }else if(e.tipo==='moto'){
+   pulso(mezcla,fin,.26,.15,240,145,'sawtooth',.012)
+   pulso(mezcla,fin+.01,.24,.09,1850,740,'ruido',.01)
+  }else{
+   pulso(mezcla,fin,.34,.14,118*tono,76*tono,'triangle',.018)
+   if(banco)muestra(mezcla,fin-.04,8.5,1.1,.13,tono)
+  }
+ }
+ function fallaArranque(t,perfil){
+  if(perfil.electrico){
+   pulso(mezcla,t+.05,.11,.08,420,310,'square',.008)
+   pulso(mezcla,t+.2,.13,.08,310,240,'square',.008)
+   return
+  }
+  const tono=perfil.encendido?.tono||1
+  // Intento débil de arranque que no logra prender.
+  for(let i=0;i<3;i++){
+   const ti=t+.05+i*.15
+   pulso(mezcla,ti,.11,.13,86*tono,48*tono,'sawtooth',.014)
+   pulso(mezcla,ti+.02,.08,.075,720*tono,320*tono,'ruido',.006)
+  }
+ }
+ function sonidoCambio(t,perfil,subiendo){
+  const c=perfil.cambio
+  if(!c||c.tipo==='ninguno')return
+  if(c.tipo==='deportivo'){
+   pulso(mezcla,t,.075,.14,subiendo?190:240,95,'sawtooth',.005)
+   pulso(mezcla,t,.09,c.soplo,c.hz,480,'ruido',.008)
+  }else if(c.tipo==='turbo'||c.tipo==='neumatico'){
+   // Descarga de turbo o caja neumática en camionetas, camiones y buses.
+   pulso(mezcla,t,.18,c.soplo,c.hz,c.hz*.36,'ruido',.018)
+   pulso(mezcla,t+.015,.08,.08,115,62,'triangle',.008)
+  }else if(c.tipo==='moto'){
+   pulso(mezcla,t,.05,.09,1150,520,'triangle',.004)
+   pulso(mezcla,t,.06,c.soplo,c.hz,720,'ruido',.006)
+  }else{
+   pulso(mezcla,t,.07,.055,145,82,'triangle',.006)
+   pulso(mezcla,t,.085,c.soplo,c.hz,260,'ruido',.01)
+  }
+ }
+ function golpeFalla(t,perfil,severa){
+  if(perfil.electrico){
+   pulso(mezcla,t,.12,severa?.09:.055,680,460,'square',.008)
+   return
+  }
+  const tono=perfil.falla?.tono||1
+  // Tos del escape / fallo de cilindro y golpeteo metálico leve.
+  pulso(mezcla,t,severa?.16:.11,(severa?.18:.11),135*tono,48*tono,'sawtooth',.008)
+  pulso(mezcla,t+.015,severa?.14:.09,(severa?.15:.085),920*tono,240*tono,'ruido',.006)
+  if(severa)pulso(mezcla,t+.045,.07,.07,2100,980,'triangle',.004)
+ }
  function puerta(q,subir){
   const c=contexto();if(!c)return
   preparar(c)
   const t=c.currentTime
+  const perfil=perfilMotor(q)
+  if(subir&&perfil.archivo)void abrirMotor(perfil.archivo)
   if(banco&&!q.ride){
    muestra(exterior,t,6.1,.76,.32)
    muestra(exterior,t+.48,7,.51,.51,q.suv?.9:1)
-   if(subir)muestra(mezcla,t+.32,8.5,1.43,.17,q.sport?1.14:1)
+   if(subir)encenderMotor(t+.18,q,perfil)
    return
   }
   pulso(mezcla,t,.085,.16,3900,1450)
@@ -431,7 +530,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    pulso(mezcla,t+.082,.22,.32,1250,180)
    pulso(mezcla,t+.085,.25,.19,116,52,'sine')
   }
-  if(subir&&!bici(q))pulso(mezcla,t+.13,.42,.13,310,1650,'ruido',.09)
+  if(subir&&!bici(q))encenderMotor(t+.08,q,perfil)
  }
  function pito(q,pos){
   const c=contexto();if(!c||!q)return
@@ -493,9 +592,9 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    }
   }else paso=.68
  }
- // Sólo el deportivo del jugador necesita estas dos voces. Desconectar
- // las fuentes tras el fundido de salida, incluso si pasa directo a otra silla.
- let v8
+ // Voces dedicadas del vehículo del jugador (V8, bucle real por familia y motor eléctrico).
+ let v8,motorFamilia=null,archivoFamilia=null,motorElectrico=null
+ let saludPrevia=100,proximaFalla=0,proximoIntento=0,bacheFalla=0
  function apagarV8(t){
   if(!v8)return
   for(const canal of v8){
@@ -504,7 +603,31 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   }
   v8=null
  }
- function deportivo(t,v,acelerar,vivo,reversa){
+ function apagarMotorFamilia(t){
+  if(motorFamilia){
+   motorFamilia.vol.setTargetAtTime(0,t,.03)
+   motorFamilia.parar(t+.14)
+   motorFamilia=null;archivoFamilia=null
+  }
+  if(motorElectrico){
+   motorElectrico.vol.setTargetAtTime(0,t,.03)
+   try{motorElectrico.o1.stop(t+.14);motorElectrico.o2.stop(t+.14)}catch{}
+   motorElectrico=null
+  }
+ }
+ function asegurarElectrico(t){
+  if(motorElectrico)return motorElectrico
+  const o1=ac.createOscillator(),o2=ac.createOscillator(),filtro=ac.createBiquadFilter(),vol=ac.createGain()
+  o1.type='sine';o2.type='sine'
+  o1.frequency.value=82;o2.frequency.value=123
+  filtro.type='lowpass';filtro.frequency.value=420;vol.gain.value=0
+  const sub=ac.createGain();sub.gain.value=.14
+  o1.connect(filtro);o2.connect(sub).connect(filtro);filtro.connect(vol).connect(mezcla)
+  o1.start(t);o2.start(t)
+  motorElectrico={o1,o2,hz:filtro.frequency,vol:vol.gain}
+  return motorElectrico
+ }
+ function deportivo(t,v,acelerar,vivo,reversa,perfil,misfire){
   if(!v8)v8=muestrasV8.map(b=>bucle(b,mezcla,'lowpass',1500))
   const anterior=marcha
   // Relaciones más largas a fondo. Al levantar el pie no cambia de
@@ -514,14 +637,18 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    if(v>[11.7,20.3,27.4,Infinity][marcha])marcha++
    else if(marcha&&v<[0,8.2,15.2,22.6][marcha])marcha--
   }
-  if(marcha!==anterior)cambio=t+.16
+  if(marcha!==anterior){
+   cambio=t+.16
+   if(vivo)sonidoCambio(t,perfil,marcha>anterior)
+  }
   const corte=limitar((cambio-t)/.065)
   const gas=acelerar*(1-corte)
+  const caidaFalla=1-.35*misfire
   const rpm=Math.min(7250,Math.max(975+45*Math.sin(13*t)+22*Math.sin(19*t),
-   940+v*[489,289,214,142][marcha])+gas*620*limitar(1-v/6))
+   940+v*[489,289,214,142][marcha])+gas*620*limitar(1-v/6))*caidaFalla
   const vueltas=limitar((rpm-1050)/2000)
   const pie=.09+.91*gas
-  const nivel=vivo?(1-.37*corte)*(.19+.14*vueltas):0
+  const nivel=vivo?(1-.37*corte)*(1-.4*misfire)*(.19+.14*vueltas):0
   const [acelera,retiene]=v8
   acelera.vol.setTargetAtTime(nivel*pie,t,.052)
   retiene.vol.setTargetAtTime(nivel*(1-pie)*.85,t,.075)
@@ -532,28 +659,92 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   // Un fondo grave y un poco de rodadura. La capa de ralentí se
   // retira progresivamente para no duplicar el tono del escape.
   rodar(propio,t,.65+.000098*rpm,vivo?.119*(1-.9*vueltas):0,285+rpm*.045,
-   .092*limitar(v/22),440+v*32)
+   .046*limitar(v/22),440+v*32)
  }
  let velocidadAnterior=0,empuje=0
  function conducir(t,dt,p,gas,freno){
-  const q=p.seat,v=Math.abs(p.v),moto=q.tipo==='moto',pedal=bici(q)
+  const q=p.seat,v=Math.abs(p.v),pedal=bici(q)
+  const perfil=perfilMotor(q)
   const acelerar=gas*p.v>=0&&!freno?Math.abs(gas):0
-  if(q.sport&&muestrasV8)deportivo(t,v,acelerar,q.salud!==0,p.v<0)
-  else{
-   // Histéresis para no alternar dos marchas en una pendiente.
-   const limites=[0,6.5,12,18,Infinity]
-   if(v>limites[marcha+1]){marcha++;cambio=t+.14}
-   if(marcha&&v<limites[marcha]-1.6)marcha--
+  const salud=q.salud??100
+  const vivo=!pedal&&salud>0
+  // Falla de motor y ahogo cuando la salud cae o se intenta acelerar con el motor muerto.
+  if(!pedal){
+   if(saludPrevia>0&&salud===0){
+    golpeFalla(t,perfil,true)
+    bacheFalla=.3
+   }
+   saludPrevia=salud
+   if(salud===0&&acelerar>.1&&t>=proximoIntento){
+    fallaArranque(t,perfil)
+    proximoIntento=t+1.15
+   }else if(vivo&&salud<perfil.falla.umbral){
+    const severa=salud<perfil.falla.severa
+    if(t>=proximaFalla){
+     golpeFalla(t,perfil,severa)
+     bacheFalla=severa?.22:.13
+     const base=severa?.45:1.35
+     proximaFalla=t+base+Math.random()*(severa?.55:1.4)/(1+acelerar*.8)
+    }
+   }
+   bacheFalla=Math.max(0,bacheFalla-dt)
+  }
+  const misfire=limitar(bacheFalla*4)
+  if(q.sport&&muestrasV8){
+   apagarMotorFamilia(t)
+   deportivo(t,v,acelerar,vivo,p.v<0,perfil,misfire)
+  }else if(!pedal&&perfil.electrico){
+   apagarV8(t)
+   if(motorFamilia){motorFamilia.vol.setTargetAtTime(0,t,.03);motorFamilia.parar(t+.14);motorFamilia=null;archivoFamilia=null}
+   const ev=asegurarElectrico(t)
+   const fBase=(78+v*8.5+acelerar*15)*perfil.tonoBase*(1-.2*misfire)
+   ev.o1.frequency.setTargetAtTime(fBase,t,.07)
+   ev.o2.frequency.setTargetAtTime(fBase*1.5,t,.07)
+   ev.hz.setTargetAtTime(perfil.filtroBase+v*22+acelerar*130,t,.08)
+   const nivelEv=vivo?perfil.ganancia*(.14+.86*limitar(v/16+acelerar*.5))*(1-.35*misfire):0
+   ev.vol.setTargetAtTime(nivelEv,t,.06)
+   rodar(propio,t,1,0,480,.052*limitar(v/18),520+v*42)
+  }else{
+   apagarV8(t)
+   if(motorElectrico){apagarMotorFamilia(t)}
+   // Cambios de marcha según las relaciones propias de cada familia.
+   const limites=perfil.limites,rel=perfil.relaciones
+   const anterior=marcha
+   if(p.v<0)marcha=0
+   else if(perfil.marchas){
+    const maxM=rel.length-1
+    if(marcha<maxM&&v>limites[marcha+1]){marcha++;cambio=t+perfil.cambio.corte}
+    else if(marcha>0&&v<limites[marcha]-1.4){marcha--;cambio=t+perfil.cambio.corte*.85}
+    if(marcha!==anterior&&vivo)sonidoCambio(t,perfil,marcha>anterior)
+   }
    // Al llegar al límite de velocidad se mantiene el régimen sin
    // insistir en la misma carga de salida. Filtrar pendientes y golpes.
    const avance=limitar((v-velocidadAnterior)/Math.max(.001,dt*1.6))
    velocidadAnterior=v
    empuje+=(avance-empuje)*(1-Math.exp(-dt*3))
-   const carga=acelerar*limitar((t-cambio+.065)/.065)
-   const rpm=(.48+v*[.235,.124,.091,.067][marcha]+.29*carga)*(moto?1.41:q.sport?1.18:q.suv?.88:1)
-   const fuerza=pedal||q.salud===0?0:.151+.031*rpm+(.055+.056*empuje)*carga
-   rodar(propio,t,rpm,fuerza,(moto?1240:510)+(260+240*empuje)*carga+180*rpm,
-    (pedal?.026:.098)*limitar(v/(pedal?9:19)),(pedal?845:480)+v*39)
+   const corte=perfil.marchas?limitar((cambio-t)/Math.max(.05,perfil.cambio.corte)):0
+   const carga=acelerar*(1-corte*.75)
+   const aspereza=vivo&&salud<perfil.falla.umbral?.055*Math.sin(t*29)*(1-salud/perfil.falla.umbral):0
+   const rpm=(.48+v*rel[Math.min(marcha,rel.length-1)]+.29*carga)*perfil.tonoBase*(1-.3*misfire+aspereza)
+   const muestraReal=!pedal&&perfil.archivo?muestrasMotor.get(perfil.archivo):null
+   if(!pedal&&perfil.archivo&&!muestraReal)void abrirMotor(perfil.archivo)
+   if(muestraReal){
+    if(archivoFamilia!==perfil.archivo){
+     apagarMotorFamilia(t)
+     motorFamilia=bucle(muestraReal,mezcla,'lowpass',perfil.filtroBase,.68)
+     archivoFamilia=perfil.archivo
+    }
+    const nivel=vivo?(perfil.ganancia+.032*rpm+(.055+.052*empuje)*carga)*(1-.28*corte)*(1-.4*misfire):0
+    motorFamilia.velocidad.setTargetAtTime(Math.max(.35,rpm),t,.07)
+    motorFamilia.hz.setTargetAtTime(perfil.filtroBase+(280+250*empuje)*carga+210*rpm,t,.08)
+    motorFamilia.vol.setTargetAtTime(nivel,t,.055)
+    rodar(propio,t,rpm,0,perfil.filtroBase,.049*limitar(v/19),480+v*39)
+   }else{
+    if(motorFamilia)apagarMotorFamilia(t)
+    const fuerza=!vivo?0:(.151+.031*rpm+(.055+.056*empuje)*carga)*(1-.28*corte)*(1-.4*misfire)
+    rodar(propio,t,rpm,fuerza,perfil.filtroBase+(260+240*empuje)*carga+180*rpm,
+     (pedal?.026:.049)*limitar(v/(pedal?9:19)),(pedal?845:480)+v*39)
+   }
   }
   const derrape=limitar(Math.max(freno||gas*p.v<0?(v-2)/9:0,(v*Math.abs(p.steer)-8)/7))
   patinaje.vol.setTargetAtTime(derrape*.24,t,.05)
@@ -640,8 +831,10 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    if(voz&&!f.paso&&!cerrado&&!adentro&&!enCasa&&desnivel<2&&v>8&&radial< -6&&d<v*1.12&&d>v*.45&&Math.abs(pan)>.55){
     paisaje.pasada(t,limitar(v/16),pan,v,q);f.paso=true
    }
-   rodar(f.motor,t,(.49+v*.093)*(q.suv?.88:q.taxi?1.1:1)*doppler,
-    nivel*(.09+.01*v)*pasada,1190*pantalla/(1+d*.041),nivel*limitar(v/11)*(detalles?.092:.164),(790+v*61)*pantalla/(1+d*.029))
+   const perfilT=perfilMotor(q)
+   const nivelMotor=perfilT.electrico?nivel*.015:nivel*(.09+.01*v)*pasada
+   rodar(f.motor,t,(.49+v*.093)*perfilT.tonoBase*doppler,
+    nivelMotor,1190*pantalla/(1+d*.041),nivel*limitar(v/11)*(detalles?.092:.164),(790+v*61)*pantalla/(1+d*.029))
    if(t>proximoPito&&v<.3&&d<25&&q.esperaCircuito>1.8){
     pito(q,q);proximoPito=t+12+Math.random()*17
    }
@@ -649,7 +842,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   for(let i=0;i<calle.length;i++){
    const viento=calle[i],onda=Math.sin(t*.49+i*2)
    viento.hz.setTargetAtTime((banco?1670+360*onda:440+120*onda)*(1-.59*tunel),t,.6)
-   viento.vol.setTargetAtTime((.025+.004*onda)*(cerrado?.33:adentro||enCasa?.1:verde?.43:1),t,.5)
+   viento.vol.setTargetAtTime((.025+.004*onda)*(cerrado?.16:adentro||enCasa?.1:verde?.43:1),t,.5)
   }
   if(t>proximaAve&&!p.seat&&!abordo&&!adentro&&!enCasa&&p.nivel>=-1){
    const lado=Math.random()*1.6-.8
@@ -668,9 +861,10 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   const t=c.currentTime
   abordo=piso?.enBus??null
   if(vehiculo!==p.seat){
-   apagarV8(t)
+   apagarV8(t);apagarMotorFamilia(t)
    velocidadAnterior=Math.abs(p.v);empuje=0
    vehiculo=p.seat;apoyoDesde=0;marcha=cambio=paso=0;aire=false;faseAnterior=null
+   saludPrevia=vehiculo?.salud??100;proximaFalla=proximoIntento=bacheFalla=0
    if(!vehiculo){
     propio.escape.vol.setTargetAtTime(0,t,.085)
     propio.rueda.vol.setTargetAtTime(0,t,.06)

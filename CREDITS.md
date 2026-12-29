@@ -35,6 +35,7 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Textures and skies:** [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com), CC0.
 - **Sports car engine:** [Generic V8 Engine Sound](https://opengameart.org/content/generic-v8-engine-sound) by DerMeehdrescher / Meehdrescher Studios. Our adaptation, `dist/calle/v8.bin`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Monumento al Silencio (*16 Torres*, Eduardo Ramírez Villamizar, 1973):** our own model of the public sculpture, made in code from measurements over the Catastro orthoimages (UAECD).
+- **Vehicle engine loops (`dist/calle/motores/`):** `sedan.bin` from [Honda CRV idle](https://freesound.org/people/AndrewAlexander/sounds/369053/) by AndrewAlexander, `bus.bin` from [Bus Motor/Engine Sound Loop](https://freesound.org/people/qubodup/sounds/54909/) by qubodup, `diesel.bin` from [Diesel Generator 03](https://freesound.org/people/KVV_Audio/sounds/748274/) by KVV_Audio, `compacto.bin` from [Motor Loop](https://freesound.org/people/soundjoao/sounds/325808/) by soundjoao, and `moto.bin` from `ENGINE~1.WAV` by MarlonHJ (via [Automobility](https://github.com/FoundationGames/Automobility)), all CC0.
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 
