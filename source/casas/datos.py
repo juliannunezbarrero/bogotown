@@ -8,12 +8,12 @@ from shapely.strtree import STRtree
 from celdas import celdas,abrir
 raiz=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');B='https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/catastro/lote/MapServer/0/query'
 LOTES=os.environ.get('LOTES',os.path.expanduser('~/bogotown-luz-datos/catastro/lotes.pkl'))
-def pedir(**d):
+def pedir(url=B,**d):
     d.update(f='json');salida=[]
     while True:
         for k in range(4):
             try:
-                q=json.load(r.urlopen(r.Request(B,p.urlencode({**d,'resultOffset':len(salida),'resultRecordCount':2000}).encode(),headers={'User-Agent':'Mozilla/5.0'}),timeout=30))
+                q=json.load(r.urlopen(r.Request(url,p.urlencode({**d,'resultOffset':len(salida),'resultRecordCount':2000}).encode(),headers={'User-Agent':'Mozilla/5.0'}),timeout=30))
                 if 'error' in q:raise OSError(q['error'])
                 break
             except Exception:
