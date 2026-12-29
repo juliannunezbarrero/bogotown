@@ -15,6 +15,11 @@ export function salud({hud,say,p,alMorir}){
   #vida .barra i{display:block;height:100%;width:100%;background:#4cd964;transition:width .25s,background .25s}
   #vida .barra u{position:absolute;left:0;bottom:0;height:3px;width:0;background:#5ab1ff;transition:width .25s}
   #vida.baja .barra i{background:#ff4d3d}#vida.media .barra i{background:#ffcc33}
+  #motor{left:calc(var(--mx) + clamp(148px,15vw,216px) + 8px);bottom:calc(var(--bot) + clamp(148px,15vw,216px) + 8px);
+   display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;border-radius:6px;
+   background:#0b1518b3;border:1px solid #ffffff40;color:#4cd964;box-shadow:0 1px 4px #0008;transition:color .25s,border-color .25s}
+  #motor[hidden]{display:none}#motor.media{color:#ffcc33;border-color:#ffcc3380}#motor.baja{color:#ff4d3d;border-color:#ff4d3d99}
+  #motor.averia{animation:motorPulso 1s ease-in-out infinite}@keyframes motorPulso{50%{opacity:.45}}
   #golpeRojo{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .45s;
   background:radial-gradient(circle at 50% 50%,#0000 45%,#c0000099 100%)}
   #caida{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
@@ -23,12 +28,17 @@ export function salud({hud,say,p,alMorir}){
   #plata{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 54px);font:800 24px system-ui;color:#7dff9b;
   text-shadow:0 2px 0 #0b3a1a,0 0 8px #000c;letter-spacing:.02em;transition:transform .2s}
   #plata.sube{transform:scale(1.18)}#plata.baja{color:#ff8a7a}
-  @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 168px);width:112px}}
-  @media(max-width:360px),(max-height:480px){#vida{top:calc(var(--top) + 140px);width:96px}}`
+  @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 168px);width:112px}#motor{bottom:auto;top:calc(var(--top) + 165px);left:calc(var(--mx) + 118px)}}
+  @media(max-width:360px),(max-height:480px){#vida{top:calc(var(--top) + 140px);width:96px}#motor{top:calc(var(--top) + 137px);left:calc(var(--mx) + 102px)}}`
  document.head.appendChild(estilo)
  const caja=document.createElement('div')
  caja.id='vida';caja.innerHTML='<span>♥</span><div class="barra"><i></i><u></u></div><span class="n">100</span>'
  hud.appendChild(caja)
+ const motor=document.createElement('div')
+ motor.id='motor';motor.hidden=true;motor.setAttribute('role','status')
+ motor.innerHTML='<svg viewBox="0 0 24 20" width="16" height="14" fill="currentColor" aria-hidden="true"><path d="M7 3h8v2h-3v2h4l2 2h2V7h2v9h-2v-2h-2l-2 3H8l-2-2H4v-3H2.5v3H1V8h1.5v3H4V9l2-2h4V5H7V3z"/></svg>'
+ hud.appendChild(motor)
+ let ultimoAuto=null
  const rojo=document.createElement('div');rojo.id='golpeRojo';document.body.appendChild(rojo)
  const caida=document.createElement('div');caida.id='caida';document.body.appendChild(caida)
  const plata=document.createElement('div');plata.id='plata';hud.appendChild(plata)
@@ -98,6 +108,20 @@ export function salud({hud,say,p,alMorir}){
   actualizar(dt){
    reloj+=dt
    if(!muerto&&vida<100&&reloj-ultimo>ESPERA){vida=Math.min(100,vida+RECUPERA*dt);pintar()}
+  },
+  // Testigo de motor junto a la barra de salud: verde (>60 %), amarillo (31-60 %) y rojo (<=30 %).
+  auto(estado){
+   const n=estado==null?null:Math.max(0,Math.min(100,Math.round(estado)))
+   if(n===ultimoAuto)return
+   ultimoAuto=n
+   motor.hidden=n===null
+   if(n===null)return
+   motor.classList.toggle('media',n>30&&n<=60)
+   motor.classList.toggle('baja',n<=30)
+   motor.classList.toggle('averia',n===0)
+   const texto=n>0?tr('Estado {n} %',{n}):tr('Averiado')
+   motor.title=texto
+   motor.setAttribute('aria-label',texto)
   }
  }
 }

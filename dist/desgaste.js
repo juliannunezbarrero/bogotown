@@ -71,11 +71,16 @@ const pintar = `
       q.y += .22 * q.x;
       float tejido = sin(13. * q.x + 11. * q.y) * sin(39. * q.y - 6. * q.x);
       float metal = (1. - smoothstep(.035, .18, abs(q.y + .062 * sin(12. * q.x)))) * (.45 + .55 * tejido);
-      float desconchado = smoothstep(.11, .48, metal) * borde;
-      float surco = (1. - smoothstep(.03, .20, abs(q.y + .16))) * (1. - smoothstep(.08, .94, abs(q.x)));
-      vec3 chapa = mix(vec3(.085, .078, .072), vec3(.48, .43, .35), smoothstep(.29, .76, metal));
-      outgoingLight *= 1. - borde * (.27 + fuerza * .22);
-      outgoingLight = mix(outgoingLight, chapa, borde * fuerza * .69 * surco + desconchado * .57);
+      float desconchado = smoothstep(.10, .44, metal) * borde;
+      float surco = (1. - smoothstep(.03, .21, abs(q.y + .16))) * (1. - smoothstep(.08, .94, abs(q.x)));
+      // Rayón oscuro/negro sobre pintura clara o de color, y claro/blanco sobre pintura negra.
+      float claro = smoothstep(.04, .12, dot(diffuseColor.rgb, vec3(.299, .587, .114)));
+      vec3 oscuro = mix(vec3(.012, .012, .014), vec3(.065, .062, .060), smoothstep(.32, .80, metal));
+      vec3 blanco = mix(vec3(.55, .58, .62), vec3(.92, .93, .96), smoothstep(.25, .75, metal));
+      vec3 chapa = mix(blanco, oscuro, claro);
+      float marcaFuerza = clamp(borde * fuerza * .82 * surco + desconchado * .72, 0., .94);
+      outgoingLight *= 1. - borde * (.32 + fuerza * .24) * (.35 + .65 * claro);
+      outgoingLight = mix(outgoingLight, chapa, marcaFuerza);
     #endif
   }
   float foco = 1. - smoothstep(.08, .9, distance(desgastePos, desgasteBrillo.xyz));
@@ -205,6 +210,8 @@ export function humoCompartido(T, scene) {
   }
 }
 
+const UMBRAL_CHOQUE = 3.8, PAUSA_CHOQUE = .32
+
 // otros: vehículos que reciben daño pero nadie conduce (las patrullas).
 export function desgaste(T, scene, otros = []) {
   const propios = [cars, traffic], autos = [...propios, otros]
@@ -213,7 +220,7 @@ export function desgaste(T, scene, otros = []) {
   const punto = new T.Vector3(), normal = new T.Vector3(), escalaInversa = new T.Vector3()
   const rayos = new T.Raycaster()
   const cruces = []
-  let humo, sonda, serie = 0
+  let humo, sonda, serie = 0, reloj = 0
 
   function llevarALocal(c, x, y, z, tx, ty, tz) {
     c.obj.updateWorldMatrix(true, false)
@@ -321,7 +328,7 @@ export function desgaste(T, scene, otros = []) {
         puntos: {value: Array.from({length: marcas}, () => new T.Vector4(0, 0, 0, 0))},
         normales: {value: Array.from({length: marcas}, () => new T.Vector4(0, 1, 0, 0))},
         brillo: {value: new T.Vector4(0, 0, 0, 0)}, cuenta: 0, destello: 0, espera: 0,
-        mallas: new Map(), materiales: new Map(), x: c.x, z: c.z, hijos: -1, primero: null
+        ultimoChoque: -1, mallas: new Map(), materiales: new Map(), x: c.x, z: c.z, hijos: -1, primero: null
       }
       heridos.set(c, estado)
     }
@@ -332,7 +339,7 @@ export function desgaste(T, scene, otros = []) {
     const potencia = min(1, daño / 35), averia = 1 - c.salud / 100
     const cerca = prev.w > 0 && hypot(prev.x-posicion.x, prev.y-posicion.y, prev.z-posicion.z) < .20
     const radio = min(1.09, .21 + .37 * potencia + .40 * averia + (cerca ? prev.w * .25 : 0))
-    const dentado = min(.18, .018 + .045 * potencia + .065 * averia + (cerca ? n.w * .61 : 0))
+    const dentado = min(.22, .022 + .055 * potencia + .075 * averia + (cerca ? n.w * .61 : 0))
     prev.set(posicion.x, posicion.y, posicion.z, radio)
     n.set(exterior.x, exterior.y, exterior.z, dentado)
     brillo.value.set(posicion.x, posicion.y, posicion.z, .55 + potencia * .4)
@@ -340,6 +347,28 @@ export function desgaste(T, scene, otros = []) {
     montar(c, estado)
     estado.hijos = c.obj.children.length
     estado.primero = c.obj.children[0]
+  }
+
+  // Impacto por colisión (contra otro carro o contra un obstáculo fijo).
+  // (nx, nz) es la normal exterior en la zona golpeada del carro `c`; `fuerza` va en m/s.
+  function chocar(c, x, y, z, nx, nz, fuerza) {
+    if (!c || c.ride || c.tm || c.avion || !c.obj || !Number.isFinite(fuerza) || fuerza < UMBRAL_CHOQUE) return 0
+    if (![x, y, z, nx, nz].every(Number.isFinite)) return 0
+    const previo = heridos.get(c)
+    if (previo && c.salud < 100 && reloj - previo.ultimoChoque < PAUSA_CHOQUE) return 0
+    const l = hypot(nx, nz)
+    if (!(l > 1e-6)) return 0
+    nx /= l; nz /= l
+    const daño = min(55, (fuerza - 3.5) * 2.2)
+    llevarALocal(c, x, y, z, x + nx, y, z + nz)
+    punto.copy(origen)
+    if (tramo.lengthSq() < 1e-10) return 0
+    normal.copy(tramo).normalize()
+    acercar(c, punto, normal, .45)
+    golpear(c, punto, normal, daño)
+    const estado = heridos.get(c)
+    if (estado) estado.ultimoChoque = reloj
+    return daño
   }
 
   function tocarAuto(x, y, z, tx, ty, tz, radio = 0, ignorar, listas = autos) {
@@ -373,6 +402,7 @@ export function desgaste(T, scene, otros = []) {
 
   function actualizar(dt, p) {
     dt = max(0, dt || 0)
+    reloj += dt
     for (const [c, e] of heridos) {
       if (c.salud >= 100 || c.reincorporar || !autos.some(lista => lista.includes(c)) ||
           hypot(c.x - e.x, c.z - e.z) > 20) { retirar(c, e); continue }
@@ -407,6 +437,7 @@ export function desgaste(T, scene, otros = []) {
     humo = undefined
     sonda = undefined
     serie = 0
+    reloj = 0
   }
 
   // Taller: deja el carro como nuevo.
@@ -416,5 +447,5 @@ export function desgaste(T, scene, otros = []) {
     else c.salud = 100
   }
 
-  return {propios, tocarAuto, actualizar, limpiar, reparar}
+  return {propios, tocarAuto, chocar, actualizar, limpiar, reparar}
 }

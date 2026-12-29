@@ -9,26 +9,47 @@ const listas=[cars,traffic],rodando=new Set(),plan=new Map()
 // Un empuje sigue siendo el mismo hasta que pasan estos segundos sin tocarse.
 const SUELTO=.22
 let reloj=0,golpeNuevo=0
+const MAX_GOLPES=16,golpes=Array.from({length:MAX_GOLPES},()=>({c:null,x:0,z:0,nx:0,nz:0,v:0}))
+let numGolpes=0,hitX=0,hitZ=0,bx=0,bz=0
+function anotarGolpe(c,x,z,nx,nz,v){
+ if(!c||c.ride||c.tm||c.avion||!(v>3.5)||numGolpes>=MAX_GOLPES)return
+ for(let i=0;i<numGolpes;i++){
+  const g=golpes[i]
+  if(g.c===c){if(v>g.v){g.x=x;g.z=z;g.nx=nx;g.nz=nz;g.v=v}return}
+ }
+ const g=golpes[numGolpes++]
+ g.c=c;g.x=x;g.z=z;g.nx=nx;g.nz=nz;g.v=v
+}
+export function drenarChoques(fn){
+ for(let i=0;i<numGolpes;i++){const g=golpes[i];fn(g.c,g.x,g.z,g.nx,g.nz,g.v);g.c=null}
+ numGolpes=0
+}
 // Semidimensiones en metros. En dos ruedas cuentan el manubrio y los
 // extremos de las llantas, incluido el espacio lateral para el piloto.
 const ancho=c=>c.ride?(c.tipo==='bike'?.34:.42):c.sport?.99:c.semiancho?c.semiancho*c.obj.scale.x:c.taxi?.85:c.suv?.957:.917
 const largo=c=>c.ride?(c.tipo==='bike'?.93:1.04):c.semilargo&&!c.sport?c.semilargo*c.obj.scale.z:c.taxi?2.04:c.bahia?2.07:2.27
 const centro=c=>c.centroZ&&!c.sport?c.centroZ*c.obj.scale.z:0
+function bordeAuto(c,tx,tz){
+ const u=sin(c.a),v=cos(c.a),cx=c.x-u*centro(c),cz=c.z+v*centro(c)
+ const dx=tx-cx,dz=tz-cz,w=ancho(c),l=largo(c)
+ const f=max(-l,min(l,dx*u-dz*v)),t=max(-w,min(w,dx*v+dz*u))
+ bx=cx+u*f+v*t;bz=cz-v*f+u*t
+}
 const apoyos=[0,1,-1,.5,-.5]
 // A la ciclovía no se entra con motor. Quien ya estaba adentro cuando abrió puede salir.
 const cerrada=(c,x,z)=>cierre.dentro&&c.tipo!=='bike'&&(c.nivel||0)<1&&cierre.dentro(x,z)&&!cierre.dentro(c.x,c.z)
 function fijo(c,x,z,a,piso){
  const nivel=c.nivel||0
- if(piso&&!piso.permiteAuto(x,z,a,c))return 1
+ if(piso&&!piso.permiteAuto(x,z,a,c)){hitX=x;hitZ=z;return 1}
  if(cierre.gente&&c.tipo==='bike'&&nivel<1&&chocaCuerpo(x,z,.42,c.x,c.z))return 1
  const r=ancho(c)-.018,l=largo(c)-r,u=sin(a)*l,v=-cos(a)*l
  x-=sin(a)*centro(c);z+=cos(a)*centro(c)
  for(const t of apoyos){
   const X=x+t*u,Z=z+t*v
-  if(cerrada(c,X,Z))return 1
+  if(cerrada(c,X,Z)){hitX=X;hitZ=Z;return 1}
   const hit=bloqueo(X,Z,r,c,true,nivel,true)
-  if(hit)return hit
-  if(chocaPilar(X,Z,r,nivel))return 1
+  if(hit){if(hit===1){hitX=X;hitZ=Z}return hit}
+  if(chocaPilar(X,Z,r,nivel)){hitX=X;hitZ=Z;return 1}
  }
  return 0
 }
@@ -78,7 +99,7 @@ function probar(c,x,z,a,piso,vel,conductor,origen){
   const avance=hypot(x-c.x,z-c.z)
   const frontal=avance>0?min(1,((x-c.x)*nx+(z-c.z)*nz)/avance):0
   const fuerza=max(0,vel*frontal)
-  const destino={x:X+nx*distancia,z:Z+nz*distancia,nx,nz,fuerza}
+  const destino={x:X+nx*distancia,z:Z+nz*distancia,nx,nz,fuerza,origen:c}
   plan.set(q,destino)
   const error=probar(q,destino.x,destino.z,q.a,piso,fuerza*.73,conductor,c)
   if(error)return error
@@ -90,8 +111,16 @@ function aplicar(){
  golpeNuevo=0
  for(const [q,d] of plan){
   const previo=(q.vxGolpe||0)*d.nx+(q.vzGolpe||0)*d.nz
-  fuerza=max(fuerza,d.fuerza-previo)
-  if(!(reloj-q.empujado<SUELTO))golpeNuevo=max(golpeNuevo,d.fuerza-previo)
+  const choque=d.fuerza-previo
+  fuerza=max(fuerza,choque)
+  if(!(reloj-q.empujado<SUELTO))golpeNuevo=max(golpeNuevo,choque)
+  if(choque>3.5){
+   const o=d.origen
+   bordeAuto(q,o.x,o.z)
+   anotarGolpe(q,bx,bz,-d.nx,-d.nz,choque)
+   bordeAuto(o,q.x,q.z)
+   anotarGolpe(o,bx,bz,d.nx,d.nz,choque)
+  }
   q.desplazado=true;q.bahia=false;q.marcha=0
   const impulso=max(0,min(12,d.fuerza*(q.suv?.63:.74))-previo)
   q.vxGolpe=(q.vxGolpe||0)+d.nx*impulso
@@ -112,7 +141,15 @@ export function inercia(dt,p,piso){
   if(!q.desplazado||q===p.seat||v<.12||!listas.some(l=>l.includes(q))){detenerGolpe(q);continue}
   const x=q.x+dt*q.vxGolpe,z=q.z+dt*q.vzGolpe
   plan.clear()
-  if(probar(q,x,z,q.a,piso,v,p.seat,null)){detenerGolpe(q);continue}
+  const hit=probar(q,x,z,q.a,piso,v,p.seat,null)
+  if(hit){
+   if(hit===1&&v>3.5){
+    const nx=q.vxGolpe/v,nz=q.vzGolpe/v
+    bordeAuto(q,q.x+nx*4,q.z+nz*4)
+    anotarGolpe(q,bx,bz,nx,nz,v)
+   }
+   detenerGolpe(q);continue
+  }
   aplicar()
   ubicarAuto(q,x,z,q.a)
   const friccion=exp(-dt*(plan.size?3.2:1.1))*max(0,1-1.7*dt/v)
@@ -331,7 +368,23 @@ export function conducir(p,x,z,a,piso,dt){
  const v=abs(p.v),hit=probar(c,x,z,a,piso,v,c,null)
  if(hit){
   if(hit!==1||!rozar(p,x,z,a,piso,dt)){
-   if(hit===1)p.impacto=max(p.impacto||0,v)
+   if(hit===1){
+    p.impacto=max(p.impacto||0,v)
+    if(plan.size){
+     for(const [q,d] of plan){
+      if(d.fuerza>3.5){
+       const o=d.origen
+       bordeAuto(q,o.x,o.z)
+       anotarGolpe(q,bx,bz,-d.nx,-d.nz,d.fuerza)
+       bordeAuto(o,q.x,q.z)
+       anotarGolpe(o,bx,bz,d.nx,d.nz,d.fuerza)
+      }
+     }
+    }else{
+     const s=p.v<0?-1:1,nx=sin(a)*s,nz=-cos(a)*s,r=ancho(c)-.018
+     anotarGolpe(c,hitX+nx*r,hitZ+nz*r,nx,nz,v)
+    }
+   }
    return hit
   }
   ({x,z,a}=desvio)
