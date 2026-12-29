@@ -179,17 +179,19 @@ def piezas(l):
      ('an_a6',2.8,.62,A('ALINEACIÓN','BALANCEO · LLANTAS · LUJOS',(26,28,30,255),(240,120,40,255))),('an_a7',2.8,.62,A('CAFÉ DEL PARQUE','ONCES · POSTRES',(66,46,36,255),(236,214,176,255),'Georgia Bold Italic.ttf'))]
 # Aparte de la lámina: `uv run -q --with shapely,pillow python source/casas/familias/antiguas_piezas.py` le agrega a
 # cada ficha de source/casas/datos un sexto número, los decímetros entre su frente principal y el bordillo.
+# Con celdas al final mide sólo ésas.
 # casasAntiguas.js lo usa para no plantar rejas ni volados sobre la calzada; sin él, no dibuja antejardín.
 if __name__=='__main__':
-    import json,gzip,os
+    import json,os,sys
     from shapely.geometry import LineString,Point
     from shapely.strtree import STRtree
-    raiz=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..');mem={}
+    raiz=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..');mem={};sys.path.insert(0,raiz+'/source/casas')
+    from celdas import abrir
     def leer(i,j):
         if (i,j) not in mem:
-            f=f'{raiz}/dist/ciudad/urbana/{i}_{j}.bin';mem[i,j]=json.loads(gzip.decompress(open(f,'rb').read()))[:2] if os.path.exists(f) else [[],[]]
+            mem[i,j]=(abrir(f'{i}_{j}') or [[],[]])[:2]
         return mem[i,j]
-    n=0;C=[c for l in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/antiguas_celdas.json')).values() for c in l]
+    n=0;C=sys.argv[1:] or [c for l in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/antiguas_celdas.json')).values() for c in l]
     for c in C:
         i,j=map(int,c.rsplit('_',1));V=[(v[0]/100,LineString([(x/10,y/10) for x,y in v[3]])) for a in(-1,0,1) for b in(-1,0,1) for v in leer(i+a,j+b)[0] if len(v[3])>1]
         T=STRtree([l for _,l in V]);f=f'{raiz}/source/casas/datos/{c}.json';d=json.load(open(f))

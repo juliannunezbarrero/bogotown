@@ -12,6 +12,8 @@ Cada casa sale de su huella y de su ficha de Catastro; la receta del barrio dice
 5. Comparar con la calle real desde la misma cámara e iterar.
 
 `datos.py` necesita el resumen por lote de la tabla Predios (variable `LOTES`): fachada, cubierta, conservación, década y comercio del predio más grande de cada lote.
+Sin esa tabla, `LOTES=lotes.pkl python source/casas/resumen_lotes.py <celda>...` lo arma con el servicio abierto de Catastro.
+Para publicar sólo unas celdas, sin rehacer las demás: `python source/casas/publicar.py <celda>...`.
 
 ## Piezas que completan una zona
 

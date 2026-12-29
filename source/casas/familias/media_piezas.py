@@ -6,7 +6,7 @@ aqui=os.path.dirname(os.path.abspath(__file__));DATOS=os.path.join(aqui,'..','da
 from celdas import abrir
 ANDEN=2.62;FONDO=5.;G=16
 SENDA={6:.97,7:1.3,8:2.55,9:1.6,10:3.6}
-def antejardines():
+def antejardines(solo=()):
     """Sexto dato de la ficha: [lado, decímetros, ...] libres entre cada frente y el andén. Se mide con rayos
     cada metro contra sardineles, ejes viales, senderos, parques y vecinos; manda el más corto."""
     ciudad={}
@@ -15,7 +15,7 @@ def antejardines():
             ciudad[c]=abrir(c)
         return ciudad[c]
     tot=con=0
-    for c in sorted({c for l in json.load(open(aqui+'/media_celdas.json')).values() for c in l}):
+    for c in solo or sorted({c for l in json.load(open(aqui+'/media_celdas.json')).values() for c in l}):
         i,j=map(int,c.split('_'));R={};ruta=f'{DATOS}/{c}.json'
         def seg(a,b,resta,mitad,dueno):
             a=(a[0]/10,a[1]/10);b=(b[0]/10,b[1]/10);n=max(1,math.ceil(math.dist(a,b)/G*2));e=(a,b,resta,mitad,dueno)
@@ -167,4 +167,4 @@ def piezas(l):
      ('bme_a0',2.6,3.1,arbol([(.5,.3,.44,.27,1500),(.28,.4,.22,.16,400),(.74,.36,.2,.17,400)],3.1)),('bme_a1',2.4,3.,arbol([(.5,.28,.36,.25,1000),(.3,.36,.26,.16,500),(.7,.36,.24,.16,450)],3.,(178,84,120))),
      ('bme_b0',2.6,.95,balcon)]
 
-if __name__=='__main__':antejardines()
+if __name__=='__main__':antejardines(sys.argv[1:])
