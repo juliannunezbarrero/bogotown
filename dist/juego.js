@@ -66,6 +66,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {personajes,puntoMini} from './personajes.js'
 import {armeria} from './armeria.js'
 import {ropero,personaDe} from './ropero.js'
+import {reaccionesChoque} from './choques.js'
 import {ropa} from './ropa.js'
 import {casas,llegadaCasa,puertaVisita} from './casas.js'
 import {salud} from './salud.js'
@@ -1361,6 +1362,7 @@ function tick(now){
    scene.userData.vidaCentro?.(dt)
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
+   reaccionesChoque(dt,p,piso,{bajarConductor,pitar:(q,pos)=>ruidos.pito(q,pos)})
   }
   if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})

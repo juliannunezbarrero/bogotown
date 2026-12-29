@@ -48,7 +48,8 @@ async function preparar(){
   'cars.js':'export const cars=[],traffic=[],ubicarAuto=()=>{}',
   // Sin mallas reales las motos y bicicletas usan su versión generada.
   'autosReales.js':'export const autoReal=()=>null,medioAuto=()=>null,autoListo=()=>false,placasReales=()=>null,datosAuto=()=>undefined,prepararModeloAuto=async()=>{},teñir=()=>{},tintaInstancia=()=>0,separarTinta=()=>[]',
-  'parque.js':'export const parque=()=>{},ajustarArbolesParque=()=>{},obstaculosParque=()=>{},cristalesParque=()=>{}'
+  'parque.js':'export const parque=()=>{},ajustarArbolesParque=()=>{},obstaculosParque=()=>{},cristalesParque=()=>{}',
+  'reaccionChoques.js':'export const registrarChoqueConductor=()=>{},actualizarReaccionesChoque=()=>{}'
  }
  for(const nombre of ['locales','arborizacion','separadores'])stubs[nombre+'.js']='export const '+nombre+'=()=>{}'
  stubs['arborizacion.js']+=';export const arbustoOnce=()=>{},paraderoSitp=()=>{}'

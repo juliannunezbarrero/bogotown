@@ -7,7 +7,7 @@ import {bloqueoTM} from './pisoTM.js'
 import {hueco94,islote94} from './hundido.js'
 import {excavado} from './desniveles.js'
 import {rutaPeatonal} from './carriles.js'
-import {bloqueo,carrilParalelo} from './espacio.js'
+import {bloqueo,carrilParalelo,calleCercana} from './espacio.js'
 import {enCorredor} from './cierreBavaria.js'
 import {T,scene,mobile,hour} from './render.js'
 import {cars,sports} from './cars.js'
@@ -871,17 +871,17 @@ function pierna(g,lado){
 const ejeCadera=new T.Quaternion(),origen=new T.Vector3()
 function apoyar(q,grad,lateral,t){
  // Quien espera en un cruce (pausa) se apoya como alguien parado.
- const c=q.cadera,anda=q.len>0&&!(q.pausa>.55),ancho=anda?q.ritmo*.62+.38:0
+ const c=q.cadera,ag=agacharDe(q),anda=q.len>0&&!(q.pausa>.55),ancho=anda?q.ritmo*.62+.38:0
  const ciclo=anda?q.action.time/q.clip.duration:0
  // Peso: +1 sobre la pierna izquierda (+X), -1 sobre la derecha.
- const peso=anda?sin(2*PI*((ciclo+.765)%1-.05))*ancho:
-  2*paso(.5+.9*sin(t*(.24+q.id%7*.03)+q.id%23))-1
+ const peso=(anda?sin(2*PI*((ciclo+.765)%1-.05))*ancho:
+  2*paso(.5+.9*sin(t*(.24+q.id%7*.03)+q.id%23))-1)*(1-ag*.7)
  const columna=c.children.find(h=>h.name==='Spine')
  c.position.x+=(anda?.02:.026)*peso
  c.rotateZ((anda?.055:.05)*peso)
  // El tronco compensa la inclinación de la pelvis; postura y respiración por persona.
  columna?.rotateZ(-(anda?.045:.04)*peso)
- columna?.rotateX(q.postura+(anda?0:.012*sin(t*(1.25+q.id%5*.06))))
+ columna?.rotateX(q.postura+(anda?0:.012*sin(t*(1.25+q.id%5*.06)))+.24*ag)
  let y=c.position.y
  ejeCadera.copy(c.quaternion).invert()
  for(let i=0;i<2;i++){
@@ -893,8 +893,8 @@ function apoyar(q,grad,lateral,t){
   const r=(punta+talon)*(.69+.31*ancho)
   const eje=(r>0?.195:-.076)*(q.tipo%2?.94:1)
   // Al andar los pies pisan más cerca de la línea media que las caderas.
-  const x=l.muslo.position.x*(anda?.72:1)
-  l.apoyo=anda?(.24-p+avance)*q.paso*ancho:(i?-1:1)*(((q.id>>>3)%7-3)*.011)
+  const x=l.muslo.position.x*(anda?.72:1+.3*ag)
+  l.apoyo=anda?(.24-p+avance)*q.paso*ancho:(i?-1:1)*((((q.id>>>3)%7-3)*.011)*(1-ag)+.085*ag)
   const z=l.apoyo+eje*(1-cos(r))+l.suela*sin(r)
   // Despeje: la punta sube ~3 cm al despegar y el talón baja desde ~2 cm en p=.9.
   const elevacion=.028*paso(vuelo/.18)*(1-paso((vuelo-.4)/.25))+.018*paso((p-.8)/.08)*(1-paso((p-.89)/.11))
@@ -1013,7 +1013,7 @@ function sombraSuela(q,grad,lat,d,u,v){
  else{
   mancha(0,-.35,0,.34,.42,.34,0)
   for(const l of q.piernas){
-   const aire=q.len?l.aire:0,x=l.muslo.position.x,z=q.len?l.apoyo:.01
+   const aire=q.len?l.aire:0,x=l.muslo.position.x,z=q.len||q.revisando?l.apoyo:.01
    mancha(x,z-.059+min(.165,aire),x,z+.18,.107,max(.045,.76-6*aire),0)
   }
  }
@@ -1105,13 +1105,24 @@ function huir(q,a,dt){
  if(!q.espera)q.f=siguiente
 }
 const sobresaltoDe=r=>r?paso(r.t/.095)*(1-paso((r.t-.13)/.58)):0
-// La cadera del sobresalto se mueve en animar antes del IK: las rodillas ceden
+const agacharDe=q=>q.revisando&&!q.len&&!q.reaccion?paso(((q.tRevisar||0)-.25)/.65):0
+// La cadera del sobresalto y del agachado se mueve en animar antes del IK: las rodillas ceden
 // y los pies no se hunden ni resbalan.
 function encoger(q){
  const s=max(sobresaltoDe(q.reaccion),q.resguardo||0)
- if(!s)return
- q.cadera.rotateX(-.26*s)
- q.cadera.position.y-=.095*s
+ if(s){
+  q.cadera.rotateX(-.26*s)
+  q.cadera.position.y-=.095*s
+ }
+ const ag=agacharDe(q)
+ if(ag){
+  // Bajar la cadera proporcional al largo de pierna antes del IK: las rodillas
+  // flexionan ~85° y las suelas quedan exactamente sobre el pavimento sin hundirse.
+  const l=q.piernas[0],largo=l.A+l.B
+  q.cadera.position.y-=largo*.33*ag
+  q.cadera.position.z-=.08*ag
+  q.cadera.rotateX(.28*ag)
+ }
 }
 function poseReaccion(q){
  const r=q.reaccion
@@ -1122,14 +1133,16 @@ function poseReaccion(q){
  const duracion=golpe?.55-min(.16,r.fuerza*.009):.46
  const caida=r?.caida?paso((r.t-.12)/duracion)*(golpe?1-paso((r.t-7)/.93):1):0
  const sale=(q.conductor||q.guion)&&q.edad<.62?1-paso(q.edad/.62):0
+ const agachar=agacharDe(q)
  q.caida=caida
- if(!sobresalto&&!caida&&!sale)return
+ if(!sobresalto&&!caida&&!sale&&!agachar)return
  q.cadera.position.y-=.33*sale
  mezclarGiro(q.cadera,.28,0,0,sale)
  mezclarGiro(q.cadera,-1.51+.32*apoyo,apoyo*.33*lado,.11*lado,caida)
  const piso=golpe ? .145+.105*apoyo : .25
  q.cadera.position.y+=(piso-q.cadera.position.y)*caida
- q.cabeza.rotateX(.29*sobresalto-.14*sale)
+ q.cabeza.rotateX(.29*sobresalto-.14*sale-.36*agachar)
+ if(agachar)q.cabeza.rotateY(sin((q.tRevisar||0)*1.4)*.24*agachar)
  mezclarGiro(q.cabeza,.21,.17,0,caida)
  for(let i=0;i<2;i++){
   const b=q.brazos[i],l=q.piernas[i]
@@ -1140,6 +1153,13 @@ function poseReaccion(q){
   mezclarGiro(l.muslo,-.71+i*.20,0,0,sale)
   mezclarGiro(l.tibia,1.24-i*.21,0,0,sale)
   mezclarGiro(l.pie,-.49,0,0,sale)
+  if(agachar){
+   // Piernas resueltas por el IK en apoyar(); aquí solo brazos y gesto hacia el daño.
+   const gesto=i?sin((q.tRevisar||0)*1.8)*.08:0
+   mezclarGiro(b.h,i?-.76+gesto:-.48,b.k*.12,-b.k*.44,agachar)
+   ponerPose.setFromAxisAngle(b.eje,i?-1.05:-.92)
+   b.c.quaternion.slerp(ponerPose,agachar)
+  }
   const libre=b.k===lado
   const doblar=golpe?(libre?.35:.08)+apoyo*(libre?.9:.58):0
   mezclarGiro(b.h,-.12+i*.43+.57*apoyo,0,-b.k*(.36+(golpe&&libre?.28:0)),caida)
@@ -1179,7 +1199,7 @@ function animar(q,dt,t,x,z,d){
  if(q.reaccion?.caida&&!q.reaccion.auto&&q.reaccion.t>1.2&&q.caida===1)return
  if(!q.nuevo&&!q.reaccion&&d>18&&q.entre<(d>45?.083:.041))return
  q.nuevo=false
- q.cabeza.quaternion.copy(q.mirada);q.cadera.quaternion.copy(q.pelvis);q.cadera.position.y=q.y
+ q.cabeza.quaternion.copy(q.mirada);q.cadera.quaternion.copy(q.pelvis);q.cadera.position.y=q.y;q.cadera.position.z=q.zCadera
  if(q.idle){
   q.pausa+=((q.espera&&!q.reaccion?1:0)-q.pausa)*min(1,q.entre*9)
   q.idle.enabled=q.pausa>.001
@@ -1189,7 +1209,7 @@ function animar(q,dt,t,x,z,d){
  q.resguardo=alarma&&!q.reaccion?paso(alarma.t/.16)*paso((alarma.fin-alarma.t)/.6)*(alarma.corre&&!q.espera?.42:.92):0
  q.action.timeScale=q.reaccion?(q.reaccion.caida?.025:.16):q.base*(q.len?.48+.52*q.ritmo:1)*(alarma?.ritmo??1)
  q.mix.update(q.entre);q.entre=0
- q.mirada.copy(q.cabeza.quaternion);q.pelvis.copy(q.cadera.quaternion);q.y=q.cadera.position.y
+ q.mirada.copy(q.cabeza.quaternion);q.pelvis.copy(q.cadera.quaternion);q.y=q.cadera.position.y;q.zCadera=q.cadera.position.z
  const grad=(altura(x+u*.5,z+v*.5)-altura(x-u*.5,z-v*.5))*g.scale.z/g.scale.y
  const lat=(altura(x+v*.5,z-u*.5)-altura(x-v*.5,z+u*.5))*g.scale.x/g.scale.y
  encoger(q)
@@ -1243,7 +1263,7 @@ function crear(q){
    m:g.getObjectByName('Hand_'+lado),eje:new T.Vector3(cos(.68),k*sin(.68),0)}
  })
  q.cabeza=g.getObjectByName('Head');q.cadera=g.getObjectByName('Hips')
- q.mirada=q.cabeza.quaternion.clone();q.pelvis=q.cadera.quaternion.clone();q.y=q.cadera.position.y
+ q.mirada=q.cabeza.quaternion.clone();q.pelvis=q.cadera.quaternion.clone();q.y=q.cadera.position.y;q.zCadera=q.cadera.position.z
  q.piernas=[pierna(g,'L'),pierna(g,'R')]
  // Zancada S (m) por largo real de pierna L (cadera a suela, de los huesos) y
  // velocidad: S/L=2.63·(v/√(gL))^.55, ~1.26-1.53 m de 1.05 a 1.5 m/s con L=.83
@@ -1309,27 +1329,57 @@ function salidaConductor(x,z,a,nivel){
  }
  return salida
 }
-export function bajarConductor(x,z,a,nivel=0){
+// La calzada va 18,8 cm sobre el MDT (pisos.js/ciudad.js) y el andén a 28,9 cm.
+// Se protege `calleCercana` porque prueba_reacciones.mjs evalúa vida.js sin imports.
+const pisoCalzada=(x,z,nivel)=>nivel?nivel+.188:(typeof calleCercana==='function'&&calleCercana(x,z)[0]>=0?.289:.188)
+export function bajarConductor(x,z,a,nivel=0,opciones=null){
  const salida=salidaConductor(x,z,a,nivel)
  if(!salida)return
- if(conductores.length===(mobile?1:2)){
+ const tope=mobile?2:5
+ while(conductores.length>=tope){
   const anterior=conductores.shift()
   if(anterior.g)retirar(anterior)
  }
  const tipo=[0,2,1,3].find(k=>clases.has(k))??0
+ const revisar=opciones?.revisar||null
+ if(revisar){
+  // Elegir el primer punto despejado frente o a los costados del vehículo y quedar agachado mirando los daños.
+  const sa=sin(a),ca=cos(a)
+  let fx=salida.u,fz=salida.v
+  for(const [frente,lado] of [[2.85,-1.15],[2.85,1.15],[2.7,0],[1.6,-1.65],[1.6,1.65],[-2.7,-1.15],[-2.7,1.15]]){
+   const px=x+sa*frente+ca*lado,pz=z-ca*frente+sa*lado
+   if(!bloqueo(px,pz,.28,null,true,nivel)){fx=px;fz=pz;break}
+  }
+  const d=hypot(fx-salida.x,fz-salida.z)
+  const mirarAuto=atan2(x-fx,z-fz)
+  const rumboCamino=d>.1?atan2(fx-salida.x,fz-salida.z):mirarAuto
+  conductores.push({x:salida.x,z:salida.z,u:fx,v:fz,len:min(4.4,d),rumbo:rumboCamino,rumboFinal:mirarAuto,
+   conductor:true,revisando:true,tRevisar:0,tipo,modelo:clases.get(tipo)??personaDe(tipo,0),nivel,suelo:pisoCalzada(salida.x,salida.z,nivel),f:0,vel:1.35,edad:0,inicio:tiempo})
+  return
+ }
  conductores.push({...salida,conductor:true,tipo,modelo:clases.get(tipo)??personaDe(tipo,0),nivel,suelo:nivel,f:0,vel:2.22,edad:0,inicio:tiempo})
 }
 function apartar(q,dt){
  if(!plantillas.has(plantillaDe(q))||q.reaccion)return
  q.edad+=dt
- if(!q.len)return
+ if(q.revisando&&!q.nivel){
+  const cx=q.len?q.x+(q.u-q.x)*q.f:q.x,cz=q.len?q.z+(q.v-q.z)*q.f:q.z
+  q.suelo+=(pisoCalzada(cx,cz,0)-q.suelo)*min(1,dt*8)
+ }
+ if(!q.len){
+  if(q.revisando)q.tRevisar=(q.tRevisar||0)+dt
+  return
+ }
  q.f=min(1,q.f+dt*q.vel/q.len*paso(q.edad/.66))
  if(q.f<1)return
  q.x=q.u;q.z=q.v;q.f=q.len=0
+ if(q.rumboFinal!==undefined)q.rumbo=q.rumboFinal
  if(!q.g)return
  q.action.stop()
  q.clip=plantillas.get(plantillaDe(q)).ciclos.Idle
- q.action=q.mix.clipAction(q.clip).play()
+ q.action=q.mix.clipAction(q.clip)
+ q.idle=null;q.pausa=0
+ q.action.enabled=true;q.action.weight=1;q.action.play()
  q.base=1
 }
 function entradaRadio(x,y,z,u,v,w,r){

@@ -1281,15 +1281,22 @@ function mostrar(q,p,dt,conductor){
   }
   return
  }
- if(q.persona.visible!==conductor)q.obj.matrixWorldNeedsUpdate=true
- q.persona.visible=q.persona.matrixWorldAutoUpdate=conductor
+ const sentado=conductor&&!q.sinConductor
+ if(q.persona.visible!==sentado)q.obj.matrixWorldNeedsUpdate=true
+ q.persona.visible=q.persona.matrixWorldAutoUpdate=sentado
  if(q.real==='ambulancia'){
   // La del tráfico las prende si va en emergencia; la que se maneja, con la sirena (juego.js); la parqueada, nunca.
-  const prendida=conductor&&!!(q===p.seat?q.sirena:q.emergencia)
+  const prendida=sentado&&!!(q===p.seat?q.sirena:q.emergencia)
   q.urgencia.value=prendida?1:0
   if(prendida)alumbrarCalle(q)
  }
- if(!conductor){q.luz.set(0,0,0);return}
+ if(!sentado){
+  if(q.estacionarias){
+   q.intermitente=(q.intermitente+dt)%.76
+   q.luz.set(.157,0,q.intermitente<.4?1:0)
+  }else q.luz.set(0,0,0)
+  return
+ }
  const dx=q.x-q.ultimoX,dz=q.z-q.ultimoZ
  const d=dx*sin(q.a)-dz*cos(q.a)
  const v=dt>0&&abs(d)<3?d/dt:0
@@ -1302,10 +1309,10 @@ function mostrar(q,p,dt,conductor){
   if(abs(q.vel)-abs(v)>dt*3.7)q.frenada=.3
   else q.frenada=Math.max(0,q.frenada-dt)
  }
- const recogida=(q.recogiendo||q.enParada)&&!q.tomado&&conductor
- const girando=recogida||abs(q.giro.z)>.184&&conductor
+ const recogida=(q.recogiendo||q.enParada||q.estacionarias)&&!q.tomado&&sentado
+ const girando=recogida||abs(q.giro.z)>.184&&sentado
  q.intermitente=girando?(q.intermitente+dt)%.81:0
- q.luz.set(conductor?(hour>.55?1:.157):0,conductor&&(q.frenada>0||abs(v)<.05)?1:0,
+ q.luz.set(sentado?(hour>.55?1:.157):0,sentado&&(q.frenada>0||abs(v)<.05)?1:0,
   girando&&q.intermitente<.44?(recogida?1:Math.sign(q.giro.z)):0)
  q.vel=v;q.ultimoX=q.x;q.ultimoZ=q.z;q.ultimoA=q.a
 }
