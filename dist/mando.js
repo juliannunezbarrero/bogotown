@@ -13,7 +13,7 @@ const ZONA=.15,DESPIERTA=.35
 // Paneles que toman el mando, del que va encima al de debajo: el panel, lo que lo cierra y el foco inicial.
 const MENUS=[
  ['#tecladoMando'],['#creditos','#creditos .cerrar','.cerrar'],['#finPartida','#finPartida button'],['#help','#close','#close'],['#barrio','#cerrarMapa'],
- ['#tienda','#tienda .salir'],['#ropa','#ropa .salir'],['#taller','#taller .salir'],['#casa','#casa .salir'],
+ ['#tienda','#tienda .salir'],['#ropa','#ropa .salir'],['#taller','#taller .salir'],['#casa','#casa .salir'],['#rebusquePanel','#rebusquePanel .salir'],
  ['#charla','#charla .no','.si'],['#chat form','#chat .cerrar'],['#enLinea','#abrirSala','.entrar'],
  ['#loading']
 ]

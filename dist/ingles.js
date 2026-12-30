@@ -43,6 +43,8 @@ export default {
  "Deprimido de la 94":"Calle 94 underpass",
  "Cruces de la 94":"Calle 94 crossings",
  "Volver a empezar":"Start over",
+ "Vida bogotana":"Bogotá life",
+ "No se pudo cargar el modo":"The mode could not be loaded",
  "Gráficos":"Graphics",
  "Calidad":"Quality",
  "Automática":"Automatic",

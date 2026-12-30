@@ -916,6 +916,9 @@ function pause(){
 }
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
+// Vida bogotana (rebusque.js) se trae al entrar; sólo se empieza a pie y sin nada entre manos.
+let rebusque;$('#vidaBogotana').onclick=()=>{pause();(rebusque??=import('./rebusque.js').then(m=>m.rebusque({T,scene,p,altura,say,hud:$('#hud'),gente,soltar:stop,ir:(x,z,a)=>viajar(x,z,a,.13,'Vida bogotana'),
+ libre:()=>!p.seat&&!hogar.ocupado&&!jugadorSalud.muerto&&!ley.estrellas&&!mision.activa&&!camello.activo&&!red.activo}))).then(v=>v.menu(),e=>{console.warn(e);rebusque=null;say(tr('No se pudo cargar el modo'))})}
 $('#sonidoMando').onclick=audio
 $('#zoomMando').oninput=e=>{escalaMini=Number(e.target.value)}
 $('#mapaMando').onclick=()=>{pause();$('#mini').click()}
