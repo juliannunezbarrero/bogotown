@@ -53,3 +53,8 @@ assert.deepEqual(llamadas,[])
 controles['#hora'].onchange()
 assert.deepEqual(llamadas,[10.5,'dibujar'])
 console.log('48 horas, 19 posiciones solares de día y ajuste desde la pausa verificados.')
+// El reloj de la pantalla sigue la hora, venga de donde venga el cambio.
+const actual={},reloj1=js.match(/^function pulsar\(\)\{.*\}$/m)[0],texto=js.match(/^function textoHora\(h\)\{.*\}$/m)[0]
+const pulsar=Function('$','tr','pulsoDe','dormirAutos',`let horaPulso,horaLocal;const p={},traffic=[];${texto}\n${reloj1}\nreturn h=>{horaLocal=h;pulsar()}`)(()=>actual,tr,()=>({gente:1,autos:1}),()=>{})
+for(const [h,t] of [[0,'12:00 a. m.'],[7.5,'7:30 a. m.'],[12,'12:00 p. m.'],[16,'4:00 p. m.'],[23.5,'11:30 p. m.']]){pulsar(h);assert.equal(actual.textContent,t)}
+assert.match(html,/<time id="horaActual"><\/time>/)
