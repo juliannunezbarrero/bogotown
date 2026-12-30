@@ -13,9 +13,10 @@ const vista={ventana:tapa(-88,-62,-12,14),frente:tapa(-48,36,-9,12),puerta:tapa(
 assert.ok(vista.ventana<.25&&vista.frente<.25&&vista.puerta<.35,'algo tapa la vista: '+JSON.stringify(vista))
 // La vía se ve por encima del aro y del tablero desde unos 13 m, y a los lados del timón más cerca.
 assert.equal(tapa(-12,12,-10,-1),0,'el timón o el tablero tapan la vía')
-// El cuerpo, con las trece prendas y el timón derecho y a tope a cada lado.
+// El cuerpo, con cada prenda y el timón derecho y a tope a cada lado.
 const aro=raiz.children.find(o=>o.children.includes(timon)),R=.232,TUBO=.0145,v=new T.Vector3(),{modeloPersona}=await import('../dist/modelosPersonas.js')
-const prendas=[...(await readFile(new URL('../dist/ropero.js',import.meta.url),'utf8')).matchAll(/^ \{id:(?:'(\w+)'|PERSONA),nombre[^\n]*precio:/gm)].map(m=>m[1]??'hombre20');assert.equal(prendas.length,13)
+// Cada prenda y, además, la ropa propia de los protagonistas que no se venden.
+const prendas=[...(await readFile(new URL('../dist/ropero.js',import.meta.url),'utf8')).matchAll(/^ \{id:(?:'(\w+)'|PERSONA),nombre[^\n]*precio:/gm)].map(m=>m[1]??'hombre20').concat('mujer07','mujer68');assert.equal(prendas.length,20)
 const peor={lado:0,ojo:9,reves:0,aire:0}
 for(const prenda of prendas){
  const c=prenda==='hombre20'?cuerpo(T,modelo):cuerpo(T,await modeloPersona(prenda));raiz.add(c.g)

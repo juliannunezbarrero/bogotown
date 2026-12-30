@@ -9,7 +9,7 @@
 // Todo se guarda en localStorage.
 import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
-import {ropero,PINTAS,TIENDAS} from './ropero.js'
+import {ropero,TIENDAS} from './ropero.js'
 import {cars,perfilesCarro} from './cars.js'
 import {ubicarAuto} from './espacio.js'
 import {tr,idioma} from './idioma.js'
@@ -330,12 +330,12 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
    return
   }
   const lista=estado.garajes[c.id]
-  const tengo=ropero.propias().length
+  const tengo=ropero.propias().length,total=ropero.catalogo().length
   caja.innerHTML=`${cabeza}<p>${tr(c.lugar)}. ${tr('Aquí reapareces si te tumban y aquí queda guardado tu avance.')}</p>
    ${c.interior&&mundo?`<div class="fila"><div><b>${tr('Subir al apartamento')}</b><small>${tr('Cama, clóset y llaves del garaje.')}</small></div><span></span><button data-op="entrar">${tr('Entrar')}</button></div>`:''}
    <div class="fila"><div><b>${tr('Descansar')}</b><small>${tr('Recupera toda la vida.')}</small></div><span></span><button data-op="descansar">${tr('Descansar')}</button></div>
    <h4>${tr('Garaje · {i} de {n}',{i:lista.filter(Boolean).length,n:c.cupos})}</h4>${filasGaraje(c,lista)}
-   <h4>${tr('Ropero · {i} de {n} pintas',{i:tengo,n:PINTAS.length})}</h4>${filasRopa()}`
+   <h4>${tr('Ropero · {i} de {n} pintas',{i:tengo,n:total})}</h4>${filasRopa()}`
   caja.querySelector('[data-op=descansar]').onclick=()=>{curar?.(100);say(tr('Descansaste · vida al 100 % y partida guardada'))}
   const subir=caja.querySelector('[data-op=entrar]')
   if(subir){const q=actual;subir.onclick=()=>entrar(q)}
@@ -344,7 +344,7 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
  const filasGaraje=(c,lista)=>lista.map((r,i)=>`<div class="fila"><div><b>${tr('Cupo {n}',{n:i+1})}</b><small>${r?tr('{carro} · al {n} %',{carro:nombreAuto(r),n:r.salud??100}):tr('Libre: parquea un carro al frente y bájate')}</small></div><span></span>
    <button class="suave" data-cupo="${i}" ${r?'':'disabled'}>${tr('Liberar')}</button></div>`).join('')
  function filasRopa(){
-  return PINTAS.map(q=>{
+  return ropero.catalogo().map(q=>{
    const tiene=ropero.tiene(q.id),puesta=ropero.puesta===q.id
    const donde=TIENDAS.find(t=>t.id===q.tienda)
    return `<div class="fila${tiene?'':' falta'}"><div><b>${tr(q.nombre)}</b><small>${tiene?(puesta?tr('La llevas puesta'):q.nota?tr(q.nota):tr('En el ropero')):tr('Se consigue en {tienda} ({lugar}) · {plata}',{tienda:donde.nombre,lugar:donde.lugar,plata:pesos(q.precio)})}</small></div><span></span>
@@ -355,7 +355,7 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
  function pintarAdentro(c,lista){
   const cabeza=t=>`<header><h3>${t}</h3><span class="plata">${pesos(arsenal.plata)}</span><button class="salir">${doble(tr('Cerrar (E)'),tr('Cerrar')+' '+glifo('B'))}</button></header>`
   if(modo==='ropero')caja.innerHTML=`${cabeza(tr('Clóset'))}<p>${tr('Lo que compras en las tiendas de ropa queda colgado aquí.')}</p>
-   <h4>${tr('Ropero · {i} de {n} pintas',{i:ropero.propias().length,n:PINTAS.length})}</h4>${filasRopa()}`
+   <h4>${tr('Ropero · {i} de {n} pintas',{i:ropero.propias().length,n:ropero.catalogo().length})}</h4>${filasRopa()}`
   else caja.innerHTML=`${cabeza(tr('Llaves del garaje'))}<p>${tr(c.lugar)}. ${tr('Parquea al frente y bájate para guardar un carro.')}</p>
    <h4>${tr('Garaje · {i} de {n}',{i:lista.filter(Boolean).length,n:c.cupos})}</h4>${filasGaraje(c,lista)}`
   enlazar(c)

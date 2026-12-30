@@ -66,7 +66,7 @@ import {COMIDAS,taller} from './economia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {personajes,puntoMini} from './personajes.js'
 import {armeria} from './armeria.js'
-import {ropero,personaDe} from './ropero.js'
+import {ropero,personaDe,PROTAGONISTAS} from './ropero.js'
 import {ropa} from './ropa.js'
 import {casas,llegadaCasa,puertaVisita} from './casas.js'
 import {salud} from './salud.js'
@@ -858,6 +858,10 @@ if(diagnostico)diagnostico.configuracion=()=>({
  temporal:suavizado.activo,fija,hora:Number($('#hora').value),tercera:jugador.estado.visible,
  geometria:renderer.info.memory.geometries,texturas:renderer.info.memory.textures,programas:renderer.info.programs?.length
 })
+// Protagonista: un radio con retrato por cada uno (ropero.js). Con ?personas=viejas no hay a quién escoger.
+$('#menuPersonaje').hidden=!realistas.length
+$('#menuPersonaje .opciones div').innerHTML=PROTAGONISTAS.map((q,i)=>`<label title="${tr(q.nombre)}"><input type="radio" name="rostro" value="${q.id}" aria-label="${tr(q.nombre)}"><span style="--x:${i%4};--y:${i>>2}"></span></label>`).join('')
+selector('rostro',ropero.rostro,Object.fromEntries(PROTAGONISTAS.map(q=>[q.id,tr(q.nombre)])),id=>ropero.elegir(id))
 let recorrido
 if(probar){
  const {prueba}=await import('./prueba.js')

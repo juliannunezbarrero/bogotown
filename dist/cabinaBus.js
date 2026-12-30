@@ -177,6 +177,9 @@ export function cuerpo(T,modelo){
  g.updateMatrixWorld(true)
  const huesos=HUESOS.map(n=>g.getObjectByName(n)),malla=g.getObjectByProperty('isSkinnedMesh',true)
  cerrarManos(T,malla,huesos);cortarCuello(T,malla,huesos)
+ // El puesto está medido para hombre20. Un cuerpo más bajo (los de mujer, con el cuello 10 a 17 cm abajo) se lleva
+ // a su talla y sube 5 cm la silla: si no, no alcanza el aro, lo atraviesa y los ojos quedan abajo.
+ const cuelloY=huesos[3].getWorldPosition(new T.Vector3()).y,talla=cuelloY<1.39?1.45/cuelloY:1;g.scale.setScalar(talla)
  malla.material=bajoTecho(malla.material,.42);malla.frustumCulled=false;malla.receiveShadow=false
  const pos=huesos.map(b=>b.position.clone()),W=HUESOS.map(Q),P=HUESOS.map(V),q=HUESOS.map(Q),aux=Q(),e=new T.Euler(),mb=new T.Matrix4(),a=V(),b=V(),c=V(),d=V(),u=V(),n=V(),t=V(),lugar=V()
  const suela=pos[0].y+pos[11].y+pos[12].y+pos[13].y,X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0)
@@ -207,12 +210,12 @@ export function cuerpo(T,modelo){
  }
  // Origen en el piso, a plomo con la cadera y +z hacia el parabrisas; de ahí la media vuelta de la raíz.
  g.position.set(CADERA[0],PISO,CADERA[2]);g.rotation.y=PI
- const aro={y:TIMON.y-PISO,z:CADERA[2]-TIMON.z},eje=new T.Vector3(0,cos(TIMON.c),sin(TIMON.c)),R=V(),M=V(),F=V(),N1=V()
+ const aro={y:(TIMON.y-PISO)/talla,z:(CADERA[2]-TIMON.z)/talla,r:TIMON.r/talla},eje=new T.Vector3(0,cos(TIMON.c),sin(TIMON.c)),R=V(),M=V(),F=V(),N1=V()
  let antes=9
  function posar(giro){
   if(abs(giro-antes)<.0015)return
   antes=giro;for(const x of q)x.identity()
-  lugar.set(0,CADERA[1]-PISO,0)
+  lugar.set(0,(CADERA[1]-PISO+(talla>1?.05:0))/talla,0)
   const largo=pos[6].length()+pos[7].length(),falta=aro.z-.03-(pos[5].z+pos[2].z)-.80*largo,inclina=max(-.03,min(.23,falta/(pos[2].y+pos[5].y)))
   girar(1,inclina*.6,.03*giro);girar(2,inclina*.5+.02,.04*giro)
   for(let i=0;i<5;i++)mundo(i)
@@ -220,7 +223,7 @@ export function cuerpo(T,modelo){
   for(const k of [1,-1]){
    // Pasado cierto punto el aro resbala en la mano en vez de estirar el brazo.
    const s=max(-.42,min(.58,.22-k*giro)),f=k>0?s:PI-s
-   R.set(cos(f)*TIMON.r,aro.y,aro.z).addScaledVector(eje,sin(f)*TIMON.r);M.set(-sin(f),0,0).addScaledVector(eje,cos(f)).multiplyScalar(k)
+   R.set(cos(f)*aro.r,aro.y,aro.z).addScaledVector(eje,sin(f)*aro.r);M.set(-sin(f),0,0).addScaledVector(eje,cos(f)).multiplyScalar(k)
    mundo(k>0?5:8);const hombro=P[k>0?5:8]
    F.set(R.x*1.02,R.y+.05,R.z).sub(hombro);F.y-=.13;F.normalize();F.addScaledVector(M,-F.dot(M)).normalize()
    if(k>0)N1.crossVectors(F,M);else N1.crossVectors(M,F)

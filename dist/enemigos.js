@@ -25,8 +25,8 @@ const limitar=(x,a)=>max(-a,min(a,x))
 const MATONES=['hombre17','repartidor01','hombre07','obrero01']
 const PAPEL={Celador:'vigilante01','Policía':'policia01'}
 // Otros jugadores (multijugador.js): gente joven de calle, escogida por su id
-// y nunca con la persona del jugador local; si ya la tiene otro de la sala,
-// la siguiente libre. Un solo afro de ocho, cerca del reparto de la guía
+// y nunca con PERSONA, el jugador local por omisión (si escogió otro en el menú,
+// pueden coincidir); si ya la tiene otro de la sala, la siguiente libre. Un solo afro de ocho, cerca del reparto de la guía
 // (afro 3-5 % de la gente en Bogotá).
 const CIVILES=['hombre17','hombre07','hombre04','mujer07','mujer14','mujer11','obrero01','repartidor01']
 export function personaJugador(id,usadas=new Set()){

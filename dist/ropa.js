@@ -5,7 +5,7 @@ import {puntoMini} from './personajes.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo} from './leyendas.js'
-import {ropero,PINTAS,TIENDAS,pinta,personaDe} from './ropero.js'
+import {ropero,TIENDAS,pinta,personaDe} from './ropero.js'
 
 const ROSA=0xff5fa2,TONO='#ff5fa2'
 
@@ -46,7 +46,7 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
   if(!actual)return
   const t=actual.tienda,plata=arsenal.plata,vista=probada||ropero.puesta
   let grupo='',filas=''
-  for(const q of PINTAS.filter(q=>q.tienda===t.id)){
+  for(const q of ropero.catalogo().filter(q=>q.tienda===t.id)){
    if(q.grupo!==grupo){grupo=q.grupo;filas+=`<h4>${tr(grupo)}</h4>`}
    const tiene=ropero.tiene(q.id),puesta=ropero.puesta===q.id
    filas+=`<div class="fila${vista===q.id?' vista':''}"><div><b>${tr(q.nombre)}</b><small>${tiene?(puesta?tr('La llevas puesta'):tr('En tu ropero')):pesos(q.precio)}</small></div>
@@ -70,7 +70,7 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
  }
  arsenal.alCambiar(()=>{if(!caja.hidden)pintar()})
  // La pinta puesta siempre es la que se dibuja, se cambie donde se cambie.
- ropero.alCambiar(id=>{probada=null;vestir(personaDe(id))})
+ ropero.alCambiar(id=>{probada=null;vestir(personaDe(id));if(!caja.hidden)pintar()})
 
  return {
   mini(map,p,scale){for(const q of vendedores)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,TONO)},

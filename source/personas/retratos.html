@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Retratos de los protagonistas</title>
+<body style="margin:0"><canvas id="c"></canvas>
+<script type="module">
+// Lámina de retratos del menú de pausa (dist/retratos.webp): 4 × 2 casillas de 128 px, en el orden de PROTAGONISTAS
+// (dist/ropero.js). Rehacerla: servir la raíz del repo (python3 -m http.server 8771) y abrir
+// /source/personas/retratos.html; el enlace «retratos.webp» la descarga. Modelos: Microsoft Rocketbox (MIT).
+import * as T from '/dist/three.module.min.js'
+import {modeloPersona} from '/dist/modelosPersonas.js'
+const claves=['mujer07','mujer11','oficinaf01','mujer68','hombre20','hombre17','hombre12','hombre05'],L=128
+const lienzo=document.querySelector('#c'),r=new T.WebGLRenderer({canvas:lienzo,antialias:true,preserveDrawingBuffer:true})
+r.setSize(4*L,2*L);r.setScissorTest(true)
+const s=new T.Scene();s.background=new T.Color(0x9aa4aa);s.add(new T.HemisphereLight(0xffffff,0x6a6c68,1.6))
+const sol=new T.DirectionalLight(0xfff4e0,2.3);sol.position.set(-3,6,5);s.add(sol)
+const cam=new T.PerspectiveCamera(22,1,.05,20),p=new T.Vector3()
+for(const [i,clave] of claves.entries()){
+ const m=await modeloPersona(clave),g=m.clone(m.scene),mezcla=new T.AnimationMixer(g)
+ g.traverse(o=>o.frustumCulled=false)
+ mezcla.clipAction(m.animations.find(a=>a.name==='Idle')).play();mezcla.setTime(.3);s.add(g);g.updateMatrixWorld(true)
+ // Busto: de la coronilla al pecho.
+ g.getObjectByName('Head').getWorldPosition(p)
+ cam.position.set(p.x+.25,p.y+.03,p.z+1.6);cam.lookAt(p.x,p.y-.03,p.z)
+ const x=(i%4)*L,y=(1-(i>>2))*L
+ r.setViewport(x,y,L,L);r.setScissor(x,y,L,L);r.render(s,cam);s.remove(g)
+}
+const a=document.createElement('a')
+a.href=lienzo.toDataURL('image/webp',.82);a.download=a.textContent='retratos.webp'
+document.body.append(a);document.title='listo'
+</script>
