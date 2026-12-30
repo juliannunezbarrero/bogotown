@@ -182,7 +182,7 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
    }
    m.actualizar(.1,30)
   }
-  esperado+=q.m.id==='abuela'?15400:q.m.pago
+  esperado+=q.m.id==='abuela'?154000:q.m.pago
   assert.equal(arsenal.plata,esperado,q.m.id)
  }
  assert.equal(m.puntos().length,10)

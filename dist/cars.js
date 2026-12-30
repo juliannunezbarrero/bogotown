@@ -149,6 +149,7 @@ function rines(){
 }
 // Relieve común para ojos, cejas y labios. El color de la piel se aplica
 // en cada malla, y la esquina blanca se reserva para la ropa y el pelo.
+export const telaConductor=[0x394c62,0x5b4034,0x234669]
 function caraConductor(){
  const g=lienzo(256,256)
  g.fillStyle='#fff';g.fillRect(0,0,256,256)
@@ -752,7 +753,7 @@ function habitaculo(b,Y,W,h,A,C,id){
  union([0,Y-.083,espejo],[0,Y-.039,espejo+.012],negro,.01)
  // El conductor se activa solo en circulación, también al tomar el volante.
  const piel=id===0?0xae7353:id===1?0xc48d6b:0xbc7751
- const tela=[0x394c62,0x5b4034,0x234669][id],pelo=id===1?0x332922:0x191516
+ const tela=telaConductor[id],pelo=id===1?0x332922:0x191516
  const cara=Y-.267
  function ovalo(y,z,rx,ry,rz,c,x=centro,n=8,m=5){
   const p=(i,j)=>{
@@ -1291,7 +1292,8 @@ function mostrar(q,p,dt,conductor){
   q.urgencia.value=prendida?1:0
   if(prendida)alumbrarCalle(q)
  }
- if(!conductor){q.luz.set(0,0,0);return}
+ // Con la alarma sonando prende y apaga las luces (robo.js).
+ if(!conductor){const l=q.robo?.alarma||0;q.luz.set(l,l,0);return}
  const dx=q.x-q.ultimoX,dz=q.z-q.ultimoZ
  const d=dx*sin(q.a)-dz*cos(q.a)
  const v=dt>0&&abs(d)<3?d/dt:0

@@ -15,6 +15,9 @@ async function descargar(){
 }
 // Esto llega ya jugando: un pedazo de 2 ms por cuadro, para no quitarle ninguno.
 const cuadro=()=>new Promise(r=>globalThis.requestAnimationFrame?requestAnimationFrame(()=>setTimeout(r,0)):setTimeout(r,0))
+// Los huesos de la figura, con los nombres que tienen en los peatones (vida.js), y de quién cuelga cada uno.
+const NOMBRES=['Hips','Spine','Chest','Neck','Head',...['L','R'].flatMap(l=>['UpperArm_','LowerArm_','Hand_'].map(n=>n+l)),...['L','R'].flatMap(l=>['UpperLeg_','LowerLeg_','Foot_'].map(n=>n+l))]
+const PADRE=[-1,0,1,2,3,2,5,6,2,8,9,0,11,12,0,14,15]
 const uso=q=>q.carga?q.tipo==='bike'?'repartoBici':'reparto':q.tipo
 
 export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=descargar}){
@@ -42,8 +45,8 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
  if(telefono)for(const t of [puntos,poses])t.onUpdate=()=>{t.onUpdate=null;t.source.data={width:t.image.width,height:t.image.height,data:null}}
  const uniformes={puntosC:{value:puntos},posesC:{value:poses},luzC:{value:luz},tintaC:{value:tinta},escalaC:{value:new T.Vector4(...q.centro,q.escala)}}
  // El segundo hueso 31 marca el casco, que lleva su propio tinte y brilla.
- const sombreado=s=>{
-  Object.assign(s.uniforms,uniformes)
+ const sombreadoDe=propios=>s=>{
+  Object.assign(s.uniforms,propios)
   s.vertexShader=COMUN(ANCHO)+`uniform vec4 escalaC;attribute vec4 gestoC,tinteC;varying vec2 uvC;flat varying vec4 telaC;
 `+s.vertexShader.replace('void main() {',`void main() {
  int iC=gl_VertexID+int(gestoC.w+.5);uvec4 a=puntoC(iC,0),b=puntoC(iC,1);ivec2 fC=ivec2(gestoC.xy+.5);
@@ -53,6 +56,7 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
   if(wC.y>0.)poseC+=huesoC(float((b.z>>5u)&31u),fC,gestoC.z)*wC.y;
   if(wC.x+wC.y<.996)poseC+=huesoC(float((b.z>>10u)&31u),fC,gestoC.z)*(1.-wC.x-wC.y);
  }
+ if(cascoC&&tinteC.z<0.)poseC=mat3x4(0.);
  uvC=vec2(b.xy)/65535.;telaC=vec4(colorC(cascoC?tinteC.z:(b.z&32768u)>0u?tinteC.y:tinteC.x),cascoC?1.:0.);`)
    .replace('#include <beginnormal_vertex>','vec3 objectNormal=vec4(normalC(a.w),0.)*poseC;')
    .replace('#include <begin_vertex>','vec3 transformed=vec4(vec3(a.xyz)/65535.*escalaC.w-escalaC.xyz,1.)*poseC;')
@@ -64,18 +68,59 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
  diffuseColor.rgb=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));
 }`).replace('#include <roughnessmap_fragment>','float roughnessFactor=telaC.a>.5?.32:roughness;')
  }
- const material=new T.MeshStandardMaterial({roughness:.8,metalness:0}),silueta=new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
- material.name='trafico-piloto'
- for(const [m,k] of [[material,''],[silueta,'-silueta']]){m.onBeforeCompile=sombreado;m.customProgramCacheKey=()=>'trafico-piloto'+k}
+ const materiales=propios=>{
+  const material=new T.MeshStandardMaterial({roughness:.8,metalness:0}),silueta=new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
+  material.name='trafico-piloto'
+  for(const [m,k] of [[material,''],[silueta,'-silueta']]){m.onBeforeCompile=sombreadoDe(propios);m.customProgramCacheKey=()=>'trafico-piloto'+k}
+  return [material,silueta]
+ }
  const vacio=new T.BufferAttribute(new Float32Array(3),3)
- const mallas=q.largo.map((largo,i)=>{
-  const g=new T.BufferGeometry();g.setIndex(indiceTiras(T,largo,q.tira));g.setAttribute('position',vacio);g.setAttribute('normal',vacio)
+ const indices=q.largo.map(largo=>indiceTiras(T,largo,q.tira))
+ const malla=(i,[material,silueta],CUPO)=>{
+  const g=new T.BufferGeometry();g.setIndex(indices[i]);g.setAttribute('position',vacio);g.setAttribute('normal',vacio)
   for(const a of ['gestoC','tinteC'])g.setAttribute(a,new T.InstancedBufferAttribute(new Float32Array(CUPO*4),4).setUsage(T.DynamicDrawUsage))
   const o=new T.InstancedMesh(g,material,CUPO);o.name=i?'Pilotos lejos':'Pilotos cerca';o.receiveShadow=true;o.userData.silueta=silueta
   o.boundingSphere=new T.Sphere(new T.Vector3(0,1,0),500);o.frustumCulled=false;o.raycast=()=>{}
   o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.count=0;o.visible=false;raiz.add(o)
   return o
+ }
+ const comunes=materiales(uniformes),mallas=q.largo.map((_,i)=>malla(i,comunes,CUPO))
+ // A quien bajan a la fuerza lo mueve el esqueleto de un peatón (vida.js), pero se dibuja con la figura que iba manejando:
+ // la misma cara, la misma ropa y el mismo casco. Cada puesto tiene su pose, que se escribe en cada cuadro.
+ const caidos=Array.from({length:telefono?1:2},()=>{
+  const datos=new Float32Array(HUESOS*12),pose=new T.DataTexture(datos,HUESOS*3,1,T.RGBAFormat,T.FloatType);pose.needsUpdate=true
+  const o=malla(0,materiales({...uniformes,posesC:{value:pose}}),1);o.name='Conductor en la calle'
+  return {o,datos,pose,q:null,g:null,f:null,huesos:null,alto:1}
  })
+ const giros=NOMBRES.map(()=>new T.Quaternion()),lugares=NOMBRES.map(()=>new T.Vector3()),brazo=new T.Vector3(),giroM=new T.Matrix4()
+ let turno=0
+ // Sin figura que ponerle devuelve false y se queda con la ropa del peatón.
+ function vestir(q,{f,arriba,abajo,casco}){
+  const s=caidos[turno++%caidos.length],{gestoC,tinteC}=s.o.geometry.attributes
+  s.q=q;s.g=null;s.f=f??figuras.find(f=>f.clave==='bici2')
+  gestoC.setXYZW(0,0,0,0,s.f.base[0]);tinteC.setXYZW(0,arriba,abajo,casco,0);gestoC.needsUpdate=tinteC.needsUpdate=true
+  return true
+ }
+ function pintarCaido(s,c,oy){
+  const {o,q,datos,f}=s,g=q?.figura&&q.g
+  o.visible=!!g&&g.visible&&q.cobertura.value>.5;o.count=+o.visible
+  if(!o.visible)return
+  if(s.g!==g){
+   s.g=g;s.huesos=NOMBRES.map(n=>g.getObjectByName(n))
+   const piel=g.getObjectByProperty('isSkinnedMesh',true).skeleton
+   s.alto=-f.rep[0][1]/piel.boneInverses[piel.bones.indexOf(s.huesos[0])].elements[13]
+  }
+  // El peatón mira hacia +z y la figura hacia −z: se cambian de signo x y z.
+  for(let i=0,k=0;i<HUESOS;i++){
+   const p=PADRE[i],{x,y,z,w}=s.huesos[i].quaternion,r=f.rep[i],l=lugares[i],a=giros[i].set(-x,y,-z,w)
+   if(p<0){const h=s.huesos[0].position;l.set(-h.x,h.y,-h.z).multiplyScalar(s.alto)}
+   else{const b=f.rep[p];l.set(r[0]-b[0],r[1]-b[1],r[2]-b[2]).applyQuaternion(giros[p]).add(lugares[p]);a.premultiply(giros[p])}
+   const e=giroM.makeRotationFromQuaternion(a).elements;brazo.set(r[0],r[1],r[2]).applyQuaternion(a)
+   for(let j=0;j<3;j++){datos[k++]=e[j];datos[k++]=e[4+j];datos[k++]=e[8+j];datos[k++]=l.getComponent(j)-brazo.getComponent(j)}
+  }
+  s.pose.needsUpdate=true
+  const {x,y,z}=g.position;o.setMatrixAt(0,matriz.makeRotationY(g.rotation.y+PI).setPosition(x-c.x,y-oy,z-c.z));o.instanceMatrix.needsUpdate=true
+ }
  // Lo de cada montura: quién va, con qué colores y en qué anda.
  const estados=new Map(),matriz=new T.Matrix4(),CERCA=(telefono?11:18)**2
  let cuadros=0,semilla=ligeros.length
@@ -87,6 +132,7 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
   for(let i=0;i<lista.length;i++){const f=lista[(desde+i)%lista.length],n=veces(f);if(n<m){m=n;mejor=f}}
   const de=(colores,k)=>colores[(semilla>>k)%colores.length]
   Object.assign(s,{f:mejor,activo:true,cerca:false,parado:(l.marcha||0)>.35?0:1,arriba:de(mejor.tintes?.arriba??ROPA,4),abajo:de(mejor.tintes?.abajo??ROPA,9),casco:mejor.usos[0]==='reparto'?0x1b1c20:de(CASCO,14)})
+  l.ropa={f:s.f,arriba:s.arriba,abajo:s.abajo,casco:s.casco} // la conserva si lo bajan a la fuerza
  }
  function soltar(l,s){
   s.activo=false
@@ -126,6 +172,7 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
    const o=mallas[s.cerca?0:1],h=o.count++,{gestoC,tinteC}=o.geometry.attributes
    o.setMatrixAt(h,matriz);gestoC.setXYZW(h,A,B,mezcla,s.f.base[s.cerca?0:1]);tinteC.setXYZW(h,s.arriba,s.abajo,s.casco,0)
   }
+  for(const s of caidos)pintarCaido(s,c,oy)
   // Va con la cámara: la sombra del sol, que se dibuja antes, necesita ya su lugar de este cuadro.
   raiz.updateMatrixWorld(true)
   for(const m of mallas){
@@ -135,5 +182,5 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
  }
  // Entra completa a la escena: así prepararProgramas.js compila su material antes de que se vea.
  scene.add(raiz)
- return {raiz,mallas,figuras,filas,estados,pintar}
+ return {raiz,mallas,figuras,filas,estados,caidos,vestir,pintar}
 }

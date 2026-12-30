@@ -25,13 +25,13 @@ export function reset(){
  cars.forEach((q,i)=>{
   detenerGolpe(q)
   const [x,z,a,bahia]=places[i]
-  Object.assign(q,{bahia,salud:100,desplazado:false,contacto:0,apoyo:0,inclinacionVial:undefined})
+  Object.assign(q,{bahia,salud:100,desplazado:false,contacto:0,apoyo:0,inclinacionVial:undefined,robo:undefined})
   if(q.pool){q.obj.visible=false;return}
   ubicarAuto(q,x,z,a);q.obj.visible=true
  })
  for(let i=rides.length-1;i>=0;i--)if(rides[i].delTrafico)devolverPiloto(actor,i)
  for(const q of rides){
-  Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null})
+  Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null,robo:undefined})
   q.obj.visible=true
   poseRide(q)
  }
@@ -108,7 +108,17 @@ export function vehiculoAccion(piso){
  if(!bus)return closest(piso?.offset||0,piso?.buses)
  return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&!bus.tomado?bus:null
 }
-export function enter(piso,alTomar){
+// Deja el vehículo sin su conductor, quieto donde está. En las dos ruedas pasa de la flota del tráfico a las monturas antes del
+// siguiente paso: así no sigue su ruta ni se detecta a sí mismo como obstáculo.
+export function quitarPiloto(c){
+ if(!c.ride){c.tomado=true;c.marcha=0;return}
+ const flota=actor.movilidad.ligeros
+ flota.splice(flota.indexOf(c),1)
+ Object.assign(c,{activo:false,tomado:false,marcha:0,ruta:null,origenLigero:null,delTrafico:true})
+ rides.push(c);poseRide(c)
+}
+// elegido: el vehículo al que ya se le abrió la puerta (robo.js), aunque haya otro más cerca.
+export function enter(piso,alTomar,elegido){
  let p=actor,c=p.seat
  if(c?.avion){
   if(!c.puedeBajar())return 'Detén la avioneta en tierra para bajar'
@@ -132,18 +142,13 @@ export function enter(piso,alTomar){
   return 'Acércate a un espacio libre'
  }
  if(piso?.enBus&&!piso.enCabina)return 'Baja en la próxima estación, o ve hasta la cabina para manejar'
- c=vehiculoAccion(piso)
+ c=elegido??vehiculoAccion(piso)
  if(!c)return 'Acércate a un vehículo'
  if(c.avion){c.subir();return ''}
  if(c.ride){
   if(c.vuelco&&blocked(c.x,c.z,.42,null,true,c.nivel||0))return 'Despeja el vehículo para poder levantarlo'
   if(ocupado(c)){
-   // Transferir el mismo objeto antes del siguiente paso de tráfico.
-   // Así no se mueve por la ruta ni se detecta a sí mismo como obstáculo.
-   const flota=p.movilidad.ligeros
-   flota.splice(flota.indexOf(c),1)
-   c.activo=false;c.marcha=0;c.ruta=null;c.origenLigero=null;c.delTrafico=true
-   rides.push(c)
+   quitarPiloto(c)
    alTomar?.(c.x,c.z,c.a,c.nivel||0)
   }
   c.vuelco=null;c.tomado=true;c.nivel=piso?.offset||0;poseRide(c)
@@ -156,7 +161,7 @@ export function enter(piso,alTomar){
   return ''
  }
  if(ocupado(c)){
-  c.tomado=true;c.marcha=0
+  quitarPiloto(c)
   alTomar?.(c.x,c.z,c.a,c.nivel||0)
  }
  detenerGolpe(c);c.bahia=false;c.contacto=0;c.desplazado=true

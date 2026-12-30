@@ -19,15 +19,15 @@ const {sin,cos,hypot,PI}=Math
 // portero: dónde se para. garaje: primer cupo sobre la calzada (x, z, rumbo) y
 // separación entre cupos, que siguen en fila hacia adelante.
 export const CASAS=[
- {id:'niza',nombre:'Apartaestudio en Arboleda de Sotileza',corto:'Apartaestudio de Niza',lugar:'Niza · Calle 128B',precio:120000,cupos:1,interior:'niza',
+ {id:'niza',nombre:'Apartaestudio en Arboleda de Sotileza',corto:'Apartaestudio de Niza',lugar:'Niza · Calle 128B',precio:270000000,cupos:1,interior:'niza',
   nota:'Un ambiente, torre de ladrillo y un cupo de parqueo.',
   portero:{nombre:'Don Aníbal',modelo:2,persona:'vigilante01',x:-4218.25,z:-2918.12},
   garaje:{x:-4205.81,z:-2919.45,a:1.752,paso:6.2}},
- {id:'chico',nombre:'Apartamento en el Chicó',corto:'Apartamento del Chicó',lugar:'Chicó · a dos cuadras del Parque de la 93',precio:450000,cupos:3,
+ {id:'chico',nombre:'Apartamento en el Chicó',corto:'Apartamento del Chicó',lugar:'Chicó · a dos cuadras del Parque de la 93',precio:1050000000,cupos:3,
   nota:'Tres alcobas, balcón a la calle y tres cupos.',
   portero:{nombre:'Don Evaristo',modelo:2,persona:'vigilante01',x:6.8,z:-130.5},
   garaje:{x:2.2,z:-110,a:0,paso:6.4}},
- {id:'lagartos',nombre:'Penthouse en Los Lagartos',corto:'Penthouse de Los Lagartos',lugar:'Calle 119 · junto al Club Los Lagartos',precio:1200000,cupos:6,
+ {id:'lagartos',nombre:'Penthouse en Los Lagartos',corto:'Penthouse de Los Lagartos',lugar:'Calle 119 · junto al Club Los Lagartos',precio:1750000000,cupos:6,
   nota:'Último piso en edificio de ladrillo, a una cuadra del club, con seis cupos al frente.',
   portero:{nombre:'Don Hipólito',modelo:2,persona:'vigilante01',x:-4410,z:-1368.5},
   garaje:{x:-4401.7,z:-1360.3,a:-1.4244,paso:6.2}}

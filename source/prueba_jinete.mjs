@@ -112,6 +112,23 @@ console.log({monturas:clones.size,peorMano:+peorMano.toFixed(4),peorPie:+peorPie
   // Le quitan la moto: sale de la lista y su figura se va.
   ligeros.splice(ligeros.indexOf(q),1);q.activo=false;q.tomado=true;r.pintar(camara,.05)
   assert.ok(!q.horneado&&dibujados()===ligeros.length&&simple(q));sentar(q,true);assert.ok(!simple(q))
+  // Lo bajan a la fuerza: cae la misma figura, con sus colores, movida por los huesos de un peatón.
+  const {f,arriba,abajo,casco}=q.ropa,{PADRE,HUESOS}=await import('./personas/ciclovia_ropa.mjs')
+  assert.equal(f,r.estados.get(q).f)
+  const huesos=HUESOS.map(n=>Object.assign(new T.Bone(),{name:n})),g=new T.Group(),piel=new T.SkinnedMesh(new T.BufferGeometry(),new T.MeshBasicMaterial())
+  huesos.forEach((h,i)=>{const p=PADRE[i],[x,y,z]=f.rep[i].map((v,k)=>v-(p<0?0:f.rep[p][k]));h.position.set(-x,y,-z);(p<0?g:huesos[p]).add(h)})
+  g.add(piel);g.updateMatrixWorld(true);piel.bind(new T.Skeleton(huesos))
+  const caido={figura:true,g:null,cobertura:{value:1}};assert.ok(r.vestir(caido,q.ropa));const s=r.caidos[0]
+  r.pintar(camara,.016);assert.ok(!s.o.visible,'sin peatón no hay figura')
+  caido.g=g;g.position.set(3,1,-5);r.pintar(camara,.016);assert.ok(s.o.visible&&s.o.count===1)
+  const {gestoC,tinteC}=s.o.geometry.attributes
+  assert.deepEqual([gestoC.getW(0),tinteC.getX(0),tinteC.getY(0),tinteC.getZ(0)],[f.base[0],arriba,abajo,casco].map(Math.fround))
+  const reposo=[1,0,0,0,0,1,0,0,0,0,1,0];assert.ok(s.datos.every((v,i)=>Math.abs(v-reposo[i%12])<1e-5),'en reposo no se deforma')
+  // Con el hombro girado, la mano de la figura queda donde la del peatón.
+  huesos[5].rotation.set(.4,.2,-.7);huesos[0].position.y-=.3;g.updateMatrixWorld(true);r.pintar(camara,.016)
+  const mano=g.worldToLocal(huesos[7].getWorldPosition(new T.Vector3())),m=s.datos.subarray(84,96),R=f.rep[7],en=k=>m[4*k]*R[0]+m[4*k+1]*R[1]+m[4*k+2]*R[2]+m[4*k+3]
+  assert.ok(Math.hypot(en(0)+mano.x,en(1)-mano.y,en(2)+mano.z)<1e-4,'la mano sigue al hueso')
+  caido.g=null;r.pintar(camara,.016);assert.ok(!s.o.visible)
   const t=performance.now();for(let i=0;i<500;i++)r.pintar(camara,.016)
   console.log(movil?'celular':'computador',{pilotos:ligeros.length+1,poses:r.filas.length,ms:+((performance.now()-t)/500).toFixed(4),triangulosCerca:r.mallas[0].geometry.index.count/3,lejos:r.mallas[1].geometry.index.count/3})
  }

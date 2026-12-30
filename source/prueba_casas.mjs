@@ -12,7 +12,7 @@ const cargar=(nombre,deps,api)=>{
  return new Function(...Object.keys(deps),js+';return {'+api+'}')(...Object.values(deps))
 }
 const datos=new Map(),localStorage={getItem:k=>datos.get(k),setItem:(k,v)=>datos.set(k,v)}
-const arsenal={alCambiar(){},plata:16000,pagar(n){this.plata-=n;return true}}
+const arsenal={alCambiar(){},plata:120000,pagar(n){this.plata-=n;return true}}
 const persona='hombre20'
 const ropa=()=>cargar('ropero',{arsenal,localStorage,PERSONA:persona,pesos:String},'ropero,PINTAS,TIENDAS')
 datos.set('bogotown.ropero','{"pintas":42,"puesta":"obrero01"}')

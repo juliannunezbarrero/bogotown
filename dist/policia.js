@@ -12,7 +12,7 @@ import {tr} from './idioma.js'
 
 const UMBRAL=[0,1,110,240,400,600]          // calor mínimo para 1..5 estrellas
 // Un único cargo por impacto. La gravedad prima sobre el número de balas.
-const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,policia:245,bajaPolicia:400}
+const DELITO={disparo:35,peaton:115,herida:20,bajaPeaton:240,robo:80,rastreo:120,policia:245,bajaPolicia:400}
 const MUDA={mover(){},parar(){}}
 const ARMAS_NIVEL=[null,['beretta92'],['beretta92','glock17'],['glock17','mp5'],['mp5','galil'],['galil','galil']]
 

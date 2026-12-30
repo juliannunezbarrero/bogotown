@@ -655,6 +655,8 @@ export function quitarMonturaAjena(q){const i=ajenas.indexOf(q);if(i>=0)ajenas.s
 
 // La gente de verdad sobre esas monturas se pide ya entrado al juego. Si la red falla, se insiste cada 20 s.
 let gente=null,pidiendo=false,espera=0
+// Al conductor que bajan a la fuerza se le deja lo que llevaba.
+export const vestirCaido=(q,ropa)=>!!(gente&&ropa)&&gente.vestir(q,ropa)
 export function pintarPilotos(ligeros,camara,dt,telefono){
  if(gente){gente.pintar(camara,dt);return}
  if(pidiendo||(espera-=dt)>0)return

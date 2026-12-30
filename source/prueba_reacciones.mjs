@@ -16,13 +16,13 @@ const bytes=gunzipSync(await readFile(new URL('calle/casual-man.bin',dist)))
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 
 function escenario(bloqueo=()=>false){
- const scene=new T.Scene(),deps={cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t}
+ const scene=new T.Scene(),deps={cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t,calleCercana:x=>[x>3?1:-1]}
  const copia={...gltf,scene:clone(gltf.scene)}
  copia.scene.traverse(m=>{if(m.isSkinnedMesh)m.geometry=m.geometry.clone()})
  const sim=new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`
   rutas.length=0
   mergeGeo=mergeGeometries
-  plantillas.set(0,{gltf,clone,ciclos:ciclos(gltf),...unir(gltf,mergeGeo)})
+  clases.set(0,0);plantillas.set(0,{gltf,clone,ciclos:ciclos(gltf),...unir(gltf,mergeGeo)})
   return {rutas,conductores,vida,bajarConductor,tocarPeaton,alarmaPeatones}
  `)(...Object.values(deps),copia,clone,mergeGeometries)
  const p={x:0,z:0,a:0}
@@ -110,6 +110,41 @@ test('el conductor usa el costado libre, se incorpora y se aparta',()=>{
  sim.avanzar()
  assert.equal(sim.conductores.length,0)
  assert.equal(q.g,null)
+})
+
+test('al que sacan del carro cae, se para y corre; al de la moto lo tumban',()=>{
+ for(const ride of [false,true]){
+  const sim=escenario(),auto={}
+  sim.p.x=-1.4;sim.p.z=-3
+  const devuelto=sim.bajarConductor(0,-3,0,0,{auto,ride,lado:ride?1:-1,ancho:.9,animo:'huye'})
+  const [q]=sim.conductores,alto=()=>q.cabeza.getWorldPosition(new T.Vector3()).y-1.3
+  sim.avanzar(.05);assert.ok(q.g.visible,'sale en el acto')
+  assert.equal(devuelto,q,'para vestirlo como iba')
+  assert.ok(ride?alto()>1.2:alto()<1.55)
+  sim.avanzar(1.1);assert.ok(alto()<.75,'tendido '+alto())
+  assert.ok(ride?q.g.position.x>.8:q.g.position.x< -1.5)
+  const x=q.g.position.x;sim.avanzar(1.7);assert.ok(alto()>1.3,'de pie '+alto())
+  sim.avanzar(2.5);assert.ok(Math.hypot(q.g.position.x-x,q.g.position.z+3)>5,'corre')
+  if(ride)assert.ok(q.suelo>.29,'sube al andén')
+  sim.p.x=90;sim.avanzar(.05);assert.equal(sim.conductores.length,0);assert.equal(q.g,null)
+ }
+})
+
+test('el que reclama mira a quien le robó, alza el brazo y se calma',()=>{
+ const sim=escenario()
+ sim.p.x=-1.4;sim.p.z=-3
+ sim.bajarConductor(0,-3,0,0,{auto:{},ride:false,lado:-1,ancho:.9,animo:'reclama'})
+ const [q]=sim.conductores
+ sim.avanzar(3.6);assert.ok(q.tiron.reclamo>.9)
+ const g=q.g.rotation.y,dx=sim.p.x-q.g.position.x,dz=sim.p.z-q.g.position.z
+ assert.ok((Math.sin(g)*dx+Math.cos(g)*dz)/Math.hypot(dx,dz)>.9)
+ sim.avanzar(6);assert.equal(q.tiron,null);assert.equal(q.clip.name,'Idle')
+})
+
+test('sin espacio al lado del carro no sale a través de la pared',()=>{
+ const sim=escenario(x=>x<-1.2)
+ sim.bajarConductor(0,-3,0,0,{auto:{},ride:false,lado:-1,ancho:.9,animo:'huye'})
+ sim.avanzar(.1);assert.ok(!sim.conductores.some(q=>q.x<-1.2||q.u<-1.2))
 })
 
 test('el aviso invierte la marcha en el andén, respeta obstáculos y caduca',()=>{

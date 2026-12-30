@@ -8,7 +8,7 @@ import {hueco94,islote94} from './hundido.js'
 import {excavado} from './desniveles.js'
 import {rutaPeatonal} from './carriles.js'
 import {separadores} from './franjaSeparador.js'
-import {bloqueo,carrilParalelo} from './espacio.js'
+import {bloqueo,carrilParalelo,calleCercana} from './espacio.js'
 import {enCorredor} from './cierreBavaria.js'
 import {T,scene,mobile,hour} from './render.js'
 import {cars,sports} from './cars.js'
@@ -1114,15 +1114,24 @@ function encoger(q){
  q.cadera.rotateX(-.26*s)
  q.cadera.position.y-=.095*s
 }
+// Reclama con un brazo en alto, sacudiéndolo.
+function reclamar(q,j){
+ const b=q.brazos[j.lado>0?0:1],s=sin(j.t*9.5)
+ mezclarGiro(b.h,-2.05+.2*s,0,-b.k*.3,j.reclamo)
+ ponerPose.setFromAxisAngle(b.eje,-.75-.4*s)
+ b.c.quaternion.slerp(ponerPose,j.reclamo)
+ q.cabeza.rotateX(.07*s*j.reclamo)
+}
 function poseReaccion(q){
- const r=q.reaccion
- const sobresalto=max(sobresaltoDe(r),q.resguardo||0)
- const golpe=r?.auto&&r.caida
- const apoyo=golpe?paso((r.t-7)/.46)*(1-paso((r.t-7.48)/.45)):0
- const lado=golpe?r.lado:1
- const duracion=golpe?.55-min(.16,r.fuerza*.009):.46
- const caida=r?.caida?paso((r.t-.12)/duracion)*(golpe?1-paso((r.t-7)/.93):1):0
- const sale=(q.conductor||q.guion)&&q.edad<.62?1-paso(q.edad/.62):0
+ const r=q.reaccion,j=!r&&q.tiron,m=j&&!j.libre?j.m:null
+ if(j&&j.reclamo>0)reclamar(q,j)
+ const sobresalto=max(sobresaltoDe(r),q.resguardo||0,m?paso(j.t/.12)*(1-paso((j.t-m.cae-.12)/.3)):0)
+ const golpe=m||r?.auto&&r.caida,alza=m?j.t-m.para:golpe?r.t-7:0
+ const apoyo=golpe?paso(alza/.46)*(1-paso((alza-.48)/.45)):0
+ const lado=golpe?(m?j:r).lado:1
+ const duracion=r&&golpe?.55-min(.16,r.fuerza*.009):.46
+ const caida=m?paso((j.t-m.cae)/(m.tendido-m.cae))*(1-paso(alza/LEVANTARSE)):r?.caida?paso((r.t-.12)/duracion)*(golpe?1-paso(alza/.93):1):0
+ const sale=m?m.sentado*(1-paso((j.t-.12)/.42)):!j&&(q.conductor||q.guion)&&q.edad<.62?1-paso(q.edad/.62):0
  q.caida=caida
  if(!sobresalto&&!caida&&!sale)return
  q.cadera.position.y-=.33*sale
@@ -1236,6 +1245,8 @@ function crear(q){
  g.traverse(m=>{if(m.isSkinnedMesh){
   m.material=m.material.clone();q.material=m.material;vestir(m.material,q,modelo)
   entradaLejana(m.material,q,modelo.realista)
+  // Con la figura de quien manejaba, el peatón solo presta los huesos.
+  q.figura&&=!!modelo.realista;m.visible=!q.figura
  }})
  q.sombra=contacto();g.add(q.sombra)
  q.brazos=['L','R'].map((lado,i)=>{
@@ -1310,18 +1321,91 @@ function salidaConductor(x,z,a,nivel){
  }
  return salida
 }
-export function bajarConductor(x,z,a,nivel=0){
- const salida=salidaConductor(x,z,a,nivel)
+// Al que sacan a la fuerza (robo.js): del carro sale halado por la puerta y de la moto o la bicicleta, de un empujón hacia el otro
+// lado. Tiempos en segundos: empieza a caer, queda tendido y empieza a pararse. sentado: cuánto conserva la pose de la silla.
+const TIRON={carro:{cae:.36,tendido:.8,para:1.75,sentado:1},rueda:{cae:.08,tendido:.5,para:1.35,sentado:0}},LEVANTARSE=.93
+function salidaTiron(x,z,a,nivel,{auto,lado,ride,ancho=.95}){
+ const u=sin(a),w=-cos(a),r=cos(a),s=sin(a),borde=ride?.25:ancho,silla=ride?.05:.38
+ // Hacia atrás primero: adelante de la puerta está parado el jugador.
+ for(const lejos of [1.15,.75])for(const frente of ride?[-.25,.6,-1]:[-1.05,-1.6,1.6]){
+  const X=x+lado*(borde+lejos)*r+frente*u,Z=z+lado*(borde+lejos)*s+frente*w
+  if(bloqueo(X,Z,.3,auto,true,nivel))continue
+  const X0=x+lado*silla*r+(ride?0:.2)*u,Z0=z+lado*silla*s+(ride?0:.2)*w
+  // Sale de espaldas, mirando a quien lo saca.
+  return {x:X0,z:Z0,u:X,v:Z,len:hypot(X-X0,Z-Z0),rumbo:atan2(X0-X,Z0-Z)}
+ }
+}
+// Un tramo recto y libre desde donde quedó, lo más cerca posible del rumbo pedido.
+function emprender(q,rumbo,largo){
+ const x=q.u,z=q.v
+ let len=0,A=rumbo
+ for(const giro of [0,.55,-.55,1.1,-1.1,1.7,-1.7]){
+  const dx=sin(rumbo+giro),dz=cos(rumbo+giro)
+  let d=0
+  while(d<largo&&!bloqueo(x+dx*(d+.5),z+dz*(d+.5),.3,null,true,q.nivel||0))d+=.5
+  if(d>len+2){len=d;A=rumbo+giro}
+  if(len>=largo)break
+ }
+ if(!len)return false
+ Object.assign(q,{x,z,u:x+sin(A)*len,v:z+cos(A)*len,len,f:0,rumbo:A})
+ return true
+}
+function tirar(q,dt,p){
+ const j=q.tiron,m=j.m
+ // Si lo atropellan mientras tanto, manda esa caída y después sigue de pie.
+ if(q.reaccion){j.t=max(j.t,m.para+LEVANTARSE);return}
+ j.t+=dt;q.edad+=dt
+ // El andén va más alto que la calzada: se mide de a ratos y se sube de a poco.
+ if((j.mide-=dt)<=0&&q.g){
+  j.mide=.12
+  const {x,z}=q.g.position
+  j.piso=q.nivel+(q.nivel||calleCercana(x,z)[0]<=0?.188:.301)
+ }
+ q.suelo+=(j.piso-q.suelo)*min(1,dt*14)
+ if(!j.libre){
+  q.espera=true;q.f=paso(j.t/m.tendido)
+  if(j.t<m.para+LEVANTARSE)return
+  j.libre=true;q.f=1
+ }
+ const dx=q.u-p.x,dz=q.v-p.z,d=hypot(dx,dz)
+ if(q.f>=1){
+  const huye=j.animo==='huye'
+  if(j.tramos<(huye?4:1)&&(huye||d>3.6)&&emprender(q,huye?atan2(dx,dz):atan2(-dx,-dz),huye?11:min(9,d-2.4))){j.tramos++;q.espera=false}
+  else if(huye){q.espera=true;q.tiron=null;return}
+  else{
+   // Mira a quien se lo llevó y le reclama un rato.
+   q.espera=true;q.rumbo=atan2(-dx,-dz);j.queda-=dt
+   j.reclamo=paso((5.2-j.queda)/.35)*paso(j.queda/.5)
+   if(j.queda<=0)q.tiron=null
+   return
+  }
+ }
+ j.reclamo=0
+ q.f=min(1,q.f+dt*q.vel/q.len)
+}
+// tiron: {auto,lado,ride,ancho,animo}. Devuelve a quien cae, para vestirlo como iba (pilotosTrafico.js). Sin él, el conductor se baja solo y se aparta.
+export function bajarConductor(x,z,a,nivel=0,tiron=null){
+ const forzado=tiron&&salidaTiron(x,z,a,nivel,tiron),salida=forzado||salidaConductor(x,z,a,nivel)
  if(!salida)return
  if(conductores.length===(mobile?1:2)){
   const anterior=conductores.shift()
   if(anterior.g)retirar(anterior)
  }
+ if(forzado){
+  // Entre los modelos ya cargados, para que aparezca en el acto y no salga siempre la misma persona.
+  const tipos=[...clases.keys()].filter(k=>typeof k==='number'),h=Math.imul(Math.round(x*137+z*197+tiempo*10),2654435761)>>>5
+  const tipo=tipos.length?tipos[h%tipos.length]:h%4,piso=nivel+.188
+  conductores.push({...salida,conductor:true,tipo,modelo:clases.get(tipo)??personaDe(tipo,h),nivel,suelo:piso,f:0,vel:3.1,edad:0,espera:true,inicio:tiempo,
+   tiron:{t:0,m:TIRON[tiron.ride?'rueda':'carro'],lado:tiron.lado,animo:tiron.animo,tramos:0,queda:5.2,reclamo:0,libre:false,mide:0,piso}})
+  return conductores.at(-1)
+ }
  const tipo=[0,2,1,3].find(k=>clases.has(k))??0
  conductores.push({...salida,conductor:true,tipo,modelo:clases.get(tipo)??personaDe(tipo,0),nivel,suelo:nivel,f:0,vel:2.22,edad:0,inicio:tiempo})
 }
-function apartar(q,dt){
- if(!plantillas.has(plantillaDe(q))||q.reaccion)return
+function apartar(q,dt,p){
+ if(!plantillas.has(plantillaDe(q)))return
+ if(q.tiron)return tirar(q,dt,p)
+ if(q.reaccion)return
  q.edad+=dt
  if(!q.len)return
  q.f=min(1,q.f+dt*q.vel/q.len*paso(q.edad/.66))
@@ -1567,7 +1651,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
   const q=i<numeroConductores?primeros[i]:candidatas[i-numeroConductores]
   if(p.gente<1&&i>=numeroConductores&&q.cruce==null&&!q.pasajera&&!q.reaccion&&turnoDe(q)>=p.gente){if(q.g)retirar(q);continue}
   q.fAnterior=q.f
-  if(q.conductor)apartar(q,dt)
+  if(q.conductor)apartar(q,dt,p)
   else if(q.guion)q.inicio=tiempo
   else if(q.len){
    if(!q.reaccion){
@@ -1597,7 +1681,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
   if(q.alarma&&(q.alarma.t+=dt)>=q.alarma.fin)q.alarma=null
   // Deceleración al dar media vuelta y zancadas más cortas mientras pivota.
   let t=1-Math.abs(1-q.f)
-  q.ritmo=q.guion?q.espera?0:1:q.conductor?min(1,3*t+.38,3*(1-t)+.2):min(1,2*min(t,1-t)*q.len)
+  q.ritmo=q.guion||q.tiron?q.espera?0:1:q.conductor?min(1,3*t+.38,3*(1-t)+.2):min(1,2*min(t,1-t)*q.len)
   if(!q.conductor&&!q.guion&&q.len&&q.ritmo<1)t+=(t>.5?-1:1)*.25*(1-q.ritmo)**2/q.len
   let x=q.x+(q.u-q.x)*t,z=q.z+(q.v-q.z)*t
   if(q.reaccion||q.dx||q.dz){desplazar(q,x,z,dt);x+=q.dx||0;z+=q.dz||0}
@@ -1632,7 +1716,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
   q.alcance=alcance
   q.px=x;q.pz=z;q.d=d;q.orden=d-(sigue?9:0)+(frente<.3*d?12:0)
   if((sigue||especial)&&d<umbral&&frente>.28*d-4)q.orden-=rad
-  if(q.guion||q.conductor&&q.edad<3||(q.cruce!=null||q.pasajera)&&!q.espera)q.orden-=12
+  if(q.guion||q.conductor&&(q.edad<3||q.tiron)||(q.cruce!=null||q.pasajera)&&!q.espera)q.orden-=12
   if(q.reaccion)q.orden-=6
   if(q.reflejo)q.orden+=rad+12
   cerca.push(q)
@@ -1647,7 +1731,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
  for(let i=0;i<cerca.length;i++){
   const q=cerca[i]
   if(q.reflejo?!cupoTrasero:!cupoFrontal){if(q.g){q.g.visible=false;if(i>=limite*2)retirar(q)}continue}
-  if(!q.reaccion&&!q.guion&&ocupado(q)){
+  if(!q.reaccion&&!q.guion&&!q.tiron&&ocupado(q)){
    if(!cederPaso(q,dt)){if(q.g)q.g.visible=false;continue}
   }else q.demora=0
   visibles.push(q);q.admitido=true

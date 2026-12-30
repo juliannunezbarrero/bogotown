@@ -38,9 +38,9 @@ const TALLERES=[
  {nombre:'Guayas',modelo:0,persona:'hombre20',x:-6310.2,z:-4726.3},            // Suba
  {nombre:'Don Wilson',modelo:0,persona:'obrero01',x:-8761.5,z:4924}            // Fontibón
 ]
-const ARREGLO=15000,PINTURA=20000,CERCA=45,VERDE=0x39d98a
+const ARREGLO=1500000,PINTURA=3000000,CERCA=45,VERDE=0x39d98a
 
-export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
+export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar,robo}){
  const estilo=document.createElement('style')
  estilo.textContent=`#taller{left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);pointer-events:auto;
   background:#0a1712ef;border:2px solid #39d98a;border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px #000a;font-size:14px}
@@ -75,6 +75,13 @@ export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
   return o===oferta&&o.c===carro()&&o.estado===salud(o.c)&&
    o.estrellas===ley.estrellas&&o.visto===ley.visto
  }
+ // Lo de los carros ajenos (robo.js): vender el que se trajo y las herramientas para abrir otros.
+ function filasRobo(c,plata){
+  const reparo=c?robo.reparo(c):tr('Trae el carro: parquéalo a menos de {n} m y vuelve.',{n:CERCA})
+  return `<div class="fila"><div><b>${tr('Vender el carro')}</b><small>${reparo??tr('Sin papeles y sin preguntas.')}</small></div><span>${c&&!reparo?pesos(robo.valor(c)):''}</span>
+    <button data-op="venta" ${reparo?'disabled':''}>${tr('Vender')}</button></div>`+Object.entries(robo.herramientas).map(([k,h])=>`<div class="fila"><div><b>${tr(h.nombre)}</b><small>${tr(h.nota)}</small></div><span>${pesos(h.precio)}</span>
+    <button data-util="${k}" ${robo.tiene(k)||plata<h.precio?'disabled':''}>${tr(robo.tiene(k)?'Ya la tienes':'Comprar')}</button></div>`).join('')
+ }
  function pintar(){
   if(!actual)return
   const c=carro(),plata=arsenal.plata,estado=salud(c)
@@ -88,7 +95,17 @@ export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
    <div class="fila"><div><b>${tr('Arreglar el carro')}</b><small>${notaAuto}</small></div><span>${pesos(ARREGLO)}</span>
     <button data-op="arreglo" ${!c||estado>=100||plata<ARREGLO?'disabled':''}>${tr('Arreglar')}</button></div>
    <div class="fila"><div><b>${tr('Pintarlo de otro color')}</b><small>${notaLey}</small></div><span>${pesos(precioPintura)}</span>
-    <button data-op="pintura" ${!c?.pintura?.color||!estrellas||visto||plata<precioPintura?'disabled':''}>${tr('Pintar')}</button></div>`
+    <button data-op="pintura" ${!c?.pintura?.color||!estrellas||visto||plata<precioPintura?'disabled':''}>${tr('Pintar')}</button></div>${robo?filasRobo(c,plata):''}`
+  for(const b of caja.querySelectorAll('[data-util]'))b.onclick=()=>{
+   const h=robo.herramientas[b.dataset.util]
+   if(robo.tiene(b.dataset.util)||!arsenal.pagar(h.precio))return pintar()
+   robo.guardar(b.dataset.util);alPagar?.();say(tr('Compraste: {cosa}',{cosa:tr(h.nombre)}));pintar()
+  }
+  if(robo)caja.querySelector('[data-op=venta]').onclick=()=>{
+   const pago=c&&!robo.reparo(c)&&vigente(cotizacion)?robo.valor(c):0
+   if(!pago)return pintar()
+   robo.vender(c);arsenal.sumar(pago);alPagar?.();say(tr('Vendiste el carro por {plata}',{plata:pesos(pago)}));pintar()
+  }
   caja.querySelector('.salir').onclick=cerrar
   caja.querySelector('[data-op=arreglo]').onclick=()=>{
    if(!vigente(cotizacion)||!c||estado>=100||!arsenal.pagar(ARREGLO))return pintar()
