@@ -55,6 +55,18 @@ function contacto(c,x,z,a,q,X,Z){
  else {nx=T<0?-V:V;nz=T<0?-U:U}
  return {d,nx,nz,lado:d1,t}
 }
+// Kilos en orden de marcha, redondeados. Lo que no está cae en la clase a la que pertenece.
+const KILOS={picanto3:940,twingo:850,grandi10:940,hb20:1000,dolphin:1405,swift:890,polo:1080,logan2:1040,symbol:1040,corsa:1060,mazda3:1320,
+ ecosport:1250,vitara:1130,spin:1230,corollacross:1400,modely:1950,duster1:1250,sportage4:1500,tucson:1500,cx5:1550,fortuner:2100,prado150:2150,
+ hilux8:2000,frontier:2050,ranger:2100,kangoo:1150,h1:2150,trafic:1950,ducato:1950,n300:1050,nhr:2300,sprinter:2100,ambulancia:2600,intermunicipal:16000}
+const masa=c=>KILOS[c.real]??(c.bus?11900:c.sport?1485:c.taxi?960:c.suv?1450:1100)
+// Brazo del golpe respecto al centro del otro carro: fuera del eje, lo hace girar.
+function brazo(c,x,z,q,X,Z,nx,nz){
+ let rx=x-X,rz=z-Z;const u=sin(q.a),v=cos(q.a)
+ const f=max(-largo(q),min(largo(q),rx*u-rz*v)),t=max(-ancho(q),min(ancho(q),rx*v+rz*u))
+ rx=f*u+t*v;rz=-f*v+t*u
+ return rx*nz-rz*nx
+}
 // Armar toda la cadena antes de moverla. Si el último está contra una
 // pared, ninguna carrocería atraviesa la que tiene delante.
 function probar(c,x,z,a,piso,vel,conductor,origen){
@@ -78,7 +90,7 @@ function probar(c,x,z,a,piso,vel,conductor,origen){
   const avance=hypot(x-c.x,z-c.z)
   const frontal=avance>0?min(1,((x-c.x)*nx+(z-c.z)*nz)/avance):0
   const fuerza=max(0,vel*frontal)
-  const destino={x:X+nx*distancia,z:Z+nz*distancia,nx,nz,fuerza}
+  const destino={x:X+nx*distancia,z:Z+nz*distancia,nx,nz,fuerza,masa:masa(c),brazo:brazo(c,x,z,q,X,Z,nx,nz)}
   plan.set(q,destino)
   const error=probar(q,destino.x,destino.z,q.a,piso,fuerza*.73,conductor,c)
   if(error)return error
@@ -93,16 +105,17 @@ function aplicar(){
   fuerza=max(fuerza,d.fuerza-previo)
   if(!(reloj-q.empujado<SUELTO))golpeNuevo=max(golpeNuevo,d.fuerza-previo)
   q.desplazado=true;q.bahia=false;q.marcha=0
-  const impulso=max(0,min(12,d.fuerza*(q.suv?.63:.74))-previo)
+  const impulso=max(0,min(12,d.fuerza*.74*min(1.35,2*d.masa/(d.masa+masa(q))))-previo)
   q.vxGolpe=(q.vxGolpe||0)+d.nx*impulso
   q.vzGolpe=(q.vzGolpe||0)+d.nz*impulso
+  q.wGolpe=max(-5,min(5,(q.wGolpe||0)+d.brazo*impulso/2.4))
   ubicarAuto(q,d.x,d.z,q.a)
   rodando.add(q)
  }
  return fuerza
 }
 export function detenerGolpe(q){
- rodando.delete(q);q.vxGolpe=q.vzGolpe=0
+ rodando.delete(q);q.vxGolpe=q.vzGolpe=q.wGolpe=0
 }
 export function inercia(dt,p,piso){
  reloj+=dt
@@ -112,9 +125,14 @@ export function inercia(dt,p,piso){
   if(!q.desplazado||q===p.seat||v<.12||!listas.some(l=>l.includes(q))){detenerGolpe(q);continue}
   const x=q.x+dt*q.vxGolpe,z=q.z+dt*q.vzGolpe
   plan.clear()
-  if(probar(q,x,z,q.a,piso,v,p.seat,null)){detenerGolpe(q);continue}
+  // Gira por el golpe mientras quepa: si al girar toca algo, este paso sigue derecho.
+  let a=q.a+(q.wGolpe||0)*dt,hit=probar(q,x,z,a,piso,v,p.seat,null)
+  if(hit&&a!==q.a){a=q.a;plan.clear();hit=probar(q,x,z,a,piso,v,p.seat,null)}
+  if(hit){detenerGolpe(q);continue}
   aplicar()
-  ubicarAuto(q,x,z,q.a)
+  // El que va rodando por el golpe del jugador puede pegarle a otro: también se oye, a la mitad.
+  if(p.seat&&plan.size&&reloj-q.empujado<SUELTO){p.impacto=max(p.impacto||0,golpeNuevo*.5);for(const o of plan.keys())o.empujado=reloj}
+  ubicarAuto(q,x,z,a);q.wGolpe=(q.wGolpe||0)*exp(-dt*2.4)
   const friccion=exp(-dt*(plan.size?3.2:1.1))*max(0,1-1.7*dt/v)
   q.vxGolpe*=friccion;q.vzGolpe*=friccion
  }
@@ -345,7 +363,12 @@ export function conducir(p,x,z,a,piso,dt){
   for(const [q,d] of plan){marcarAuto(p,x,z,a,q,-d.nx,-d.nz);break}
   // Un solo intercambio de impulso al primer contacto. Al seguir acelerando
   // hay resistencia al empuje, sin anular la velocidad en cada subpaso.
-  if(!c.contacto)p.v*=1-min(.48,.32*fuerza/max(.1,v))
+  if(!c.contacto){
+   const [q,d]=plan.entries().next().value,quita=min(.8,.64*masa(q)/(masa(c)+masa(q))*fuerza/max(.1,v))
+   // Pegar con una esquina también hace girar al que pega.
+   if(fuerza>2)p.wGolpe=max(-2.4,min(2.4,(p.wGolpe||0)+brazo(q,d.x,d.z,c,x,z,-d.nx,-d.nz)*quita*v/2.4))
+   p.v*=1-quita
+  }
   p.v*=exp(-dt*min(1.75,.43*plan.size))
   c.contacto=SUELTO
  }else c.contacto=max(0,(c.contacto||0)-dt)
