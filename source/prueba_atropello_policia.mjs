@@ -101,6 +101,18 @@ test('tendido se le da en el piso y no en el aire, sin tiro en la cabeza',()=>{
  // Si lo matan cuando ya se estaba parando, vuelve a caer.
  Object.assign(c,{alzar:.8,quieto:true,th:.4});t.golpe(999);assert.equal(e.vida,0);assert.equal(c.quieto,false);assert.equal(c.alzar,0)
 })
+test('un tiro lo sacude y lo frena; en la pierna cojea; muere hacia donde iba la bala',()=>{
+ const {p,e,malos,andar}=escena({real:true})
+ p.v=0;p.x=30;p.seat.x=30;andar(2)
+ const tiro=(s,y=1.2)=>{const f=[sin(e.a)*s,-cos(e.a)*s];return malos.tocar(e.x-f[0]*4,y,e.z-f[1]*4,e.x+f[0]*4,y,e.z+f[1]*4,.07)}
+ const x=e.x,z=e.z;e.espera=0
+ tiro(-1).golpe(10)
+ assert.ok(e.herido>.4&&e.espera>=.5,'no contesta mientras se sacude');assert.equal(e.sacude.f,-1);assert.ok(!e.cojo)
+ andar(20);assert.ok(Math.hypot(e.x-x,e.z-z)>.1,'la bala lo empuja')
+ tiro(1,.4).golpe(10);assert.ok(e.cojo);assert.equal(e.sacude.f,1);andar(30)
+ const golpe=tiro(1);assert.equal(golpe.baja,undefined);golpe.golpe(999)
+ assert.equal(golpe.baja,true);assert.equal(e.vida,0);assert.ok(e.tumbo.giro||e.tumbo.lado===-1,'por la espalda, de frente')
+})
 test('sin contacto no pasa nada',()=>{
  const {e,golpes,andar}=escena()
  e.x=1.45

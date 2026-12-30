@@ -108,6 +108,8 @@ for(const persona of [undefined,0]){
 }
 const camera=new T.PerspectiveCamera(83,.45,.085,100)
 const actualizarVista=vistaEquipo(T,scene,camera),vista=camera.getObjectByName('Equipo en primera persona')
+// Los puños cargan después de abrir.
+await import('../dist/punosVista.js');await new Promise(r=>setTimeout(r))
 for(const [i,modelo] of [compacto,largo].entries()){
  const arma=i+1,indice=indices[i]-1
  for(let j=0;j<30;j++)actualizarVista({visible:true,arma,modelo:indices[i],apuntar:true})
@@ -118,8 +120,22 @@ for(const [i,modelo] of [compacto,largo].entries()){
  vista.localToWorld(frente).project(camera)
  assert.ok(Math.abs(frente.x)<.8&&frente.y>-.6&&frente.y<0&&Math.abs(frente.z)<1)
 }
+const punos=camera.getObjectByName('Puños en primera persona')
+assert.equal(punos.visible,false)
 actualizarVista({visible:true,arma:0})
 assert.equal(vista.visible,false)
+assert.ok(punos.visible,'sin arma se ven los puños')
+// Cada golpe lo da una mano: esa se adelanta hacia el centro y la otra sigue en guardia.
+for(const combo of [0,1]){
+ for(let j=0;j<20;j++)actualizarVista({visible:true,arma:0})
+ const [der,izq]=punos.children,[va,queda]=combo?[der,izq]:[izq,der],z=va.position.z,zq=queda.position.z
+ for(const m of punos.children){m.updateWorldMatrix(true,false);const q=new T.Vector3(0,0,.08).applyMatrix4(m.matrixWorld).project(camera);assert.ok(Math.abs(q.x)<1&&q.y>-1&&q.y<0,'puño fuera de la vista')}
+ for(let t=0;t<=.42;t+=.04)actualizarVista({visible:true,arma:0,ataque:t,combo})
+ assert.ok(va.position.z<z-.15&&Math.abs(va.position.x)<.08,'el puño no llega al frente')
+ assert.ok(Math.abs(queda.position.z-zq)<.08)
+}
+actualizarVista({visible:false,arma:0})
+assert.equal(punos.visible,false)
 actualizarVista({visible:false,arma:1})
 assert.equal(vista.visible,false)
 

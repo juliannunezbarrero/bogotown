@@ -1,0 +1,53 @@
+{
+ "predio": "Conjunto de la Carrera 9 con Calle 192, costado oriental",
+ "fuente": "Alineado con la fachada de Catastro de Bogotá. Reja blanca sobre zócalo de ladrillo y seto, vistos desde la calle.",
+ "dentro": [
+  -2440,
+  -10110
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#dfe0dc",
+   "zocalo": "#c07a58",
+   "altoZocalo": 0.45,
+   "seto": {
+    "alto": 2,
+    "fondo": 0.5
+   },
+   "puntos": [
+    [
+     -2507,
+     -10146
+    ],
+    [
+     -2491.6,
+     -10115
+    ]
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#dfe0dc",
+   "zocalo": "#c07a58",
+   "altoZocalo": 0.45,
+   "seto": {
+    "alto": 2,
+    "fondo": 0.5
+   },
+   "puntos": [
+    [
+     -2489.6,
+     -10106.2
+    ],
+    [
+     -2458.4,
+     -10044.6
+    ]
+   ]
+  }
+ ],
+ "porterias": []
+}

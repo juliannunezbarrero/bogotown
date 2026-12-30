@@ -27,7 +27,7 @@ const obtener=Function('construir','performance','requestIdleCallback','T','scen
 for(const ocio of [undefined,cb=>citas.push(cb)]){
  pasos=tiempo=0
  let altas=0
- const sector=obtener(construir,reloj,ocio,{Group:class{}},{add(){altas++}},{shadowMap:{}},()=>{})
+ const sector=obtener(construir,reloj,ocio,{Group:class{userData={}}},{add(){altas++}},{shadowMap:{}},()=>{})
  sector.sembrar(1)
  sector.actualizar(0,0,false,4.8)
  const primero=pasos
@@ -61,7 +61,7 @@ for(const ocio of [undefined,cb=>citas.push(cb)]){
 function medirTurno(i,j,distancia){
  pasos=tiempo=0
  const x=i*256-128-distancia,z=j*256-115
- const sector=obtener(construir,reloj,undefined,{Group:class{}},{add(){}},{shadowMap:{}},()=>{})
+ const sector=obtener(construir,reloj,undefined,{Group:class{userData={}}},{add(){}},{shadowMap:{}},()=>{})
  sector.sembrar(i,j,x,z)
  sector.actualizar(x,z,false,4.8)
  return pasos

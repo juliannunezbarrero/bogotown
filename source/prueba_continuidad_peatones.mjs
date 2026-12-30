@@ -30,7 +30,7 @@ for(let i=-1;i<=4;i++)for(let j=-3;j<=1;j++){
 }
 const no=()=>false
 function escenario(mobile,bloqueo=no){
- const scene=new T.Scene(),deps={T,scene,mobile,hour:0,altura:()=>0,cars:[{sport:true}],bloqueo,
+ const scene=new T.Scene(),deps={cambios:[],tocaPoste:()=>false,pasosTren:[],entraAlTren:()=>false,fueraCalzada:()=>true,T,scene,mobile,hour:0,altura:()=>0,cars:[{sport:true}],bloqueo,
   rutaPeatonal,separadores,carrilParalelo:ciclas.paralelo,enCorredor:no,hueco94:no,islote94:no,excavado:no,invasionTM:no,bloqueoTM:no,museoTM:null,personaDe:()=>0}
  return new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`
   mergeGeo=mergeGeometries
@@ -97,6 +97,22 @@ function ensayo(bloqueo){
 }
 if(!ref)pruebasPuntuales()
 function pruebasPuntuales(){
+ {
+  // Caminan de verdad: siguen de cuadra en cuadra en vez de ir y volver por el mismo tramo de 31 m.
+  const {vida,visibles}=escenario(false),p={x:320,z:-60,a:0},vecinas=sectores.filter(s=>Math.hypot(s.x-p.x,s.z-p.z)<400).map(s=>s.d)
+  const rastros=new Map()
+  for(let i=0;i<3600;i++){
+   vida(p,1/30,i*1000/30,vecinas,!i)
+   for(const q of visibles)if(q.tramo){
+    const r=rastros.get(q)??{x0:q.px,x1:q.px,z0:q.pz,z1:q.pz,x:q.px,z:q.pz,i};rastros.set(q,r)
+    if(i-r.i===1)assert.ok(Math.hypot(q.px-r.x,q.pz-r.z)<.2,'nadie da saltos: '+Math.hypot(q.px-r.x,q.pz-r.z).toFixed(2))
+    Object.assign(r,{x:q.px,z:q.pz,i,x0:Math.min(r.x0,q.px),x1:Math.max(r.x1,q.px),z0:Math.min(r.z0,q.pz),z1:Math.max(r.z1,q.pz)})
+   }
+  }
+  const largos=[...rastros.values()].map(r=>Math.hypot(r.x1-r.x0,r.z1-r.z0))
+  console.log({caminantes:largos.length,recorrenMasDe35:largos.filter(l=>l>35).length,elMasLargo:Math.round(Math.max(...largos))})
+  assert.ok(largos.length>8,'no hay a quién medir');assert.ok(largos.filter(l=>l>35).length>=largos.length*.3)
+ }
  {
   // El andén estuvo vacío mientras se esperaba el modelo. Se puede
   // incorporar al girar, cuando la cámara lo ha perdido de vista.

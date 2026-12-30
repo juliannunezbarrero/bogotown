@@ -159,6 +159,7 @@ export function enter(piso,alTomar){
   c.tomado=true;c.marcha=0
   alTomar?.(c.x,c.z,c.a,c.nivel||0)
  }
+ c.caido=false
  detenerGolpe(c);c.bahia=false;c.contacto=0;c.desplazado=true
  Object.assign(p,{seat:c,x:c.x,z:c.z,a:c.a,pitch:0,steer:0,aim:0,v:0})
  ubicarAuto(c,c.x,c.z,c.a)
@@ -173,9 +174,11 @@ function dinamica(p,c,dt,f,s,freno){
  const batalla=bus?(c.tm?5.37:clip((c.dimensiones?.w??2.5)-(c.dimensiones?.z??-2.5),4,6.5)):c.sport?2.65:clip(((c.dimensiones?.w??1.34)-(c.dimensiones?.z??-1.34))*(c.obj.scale?.z||1),1,4.4)
  const velocidad=abs(p.v),anterior=p.v
  const propio=bus?POR_BUS[c.real]:bici?null:rendimiento(c)
- const maxSpeed=propio?propio[0]:bus?16.7:c.ride?(bici?10:21):c.sport?28:van?17:c.suv?20:19
+ // Con llantas pinchadas corre y agarra menos, y hala hacia el lado de la que se quedó sin aire.
+ const L=c.pinchadas&&c.llantas,rotas=L?L.x+L.y+L.z+L.w:0,hala=L?(L.y-L.x)+.4*(L.w-L.z):0
+ const maxSpeed=(1-.17*rotas)*(propio?propio[0]:bus?16.7:c.ride?(bici?10:21):c.sport?28:van?17:c.suv?20:19)
  const potencia=propio?propio[1]:bus?3.65:c.ride?(bici?2.65:6.2):c.sport?9.2:van?4.45:c.suv?5.7:6.6
- const friccion=(bici?.46:c.ride?.72:.95)+.006*p.v*p.v
+ const friccion=(bici?.46:c.ride?.72:.95)+.55*rotas+.006*p.v*p.v
  const gravedad=clip(9.81*sin(c.inclinacionVial??c.obj.rotation.x),-4.25,4.25)
  const opuesto=f*p.v<0,detener=freno||opuesto
  const fuerza=detener?0:f*(f<0?(bici?1.9:4.6):potencia)*(1-.28*velocidad/maxSpeed)
@@ -185,9 +188,9 @@ function dinamica(p,c,dt,f,s,freno){
  if(detener&&anterior*p.v<=0)p.v=0
  const ritmo=s*p.steer<=0?10.6:(c.ride?10:8.7)/(1+.036*velocidad)
  p.steer+=(s-p.steer)*(1-Math.exp(-ritmo*dt))
- const agarre=propio?propio[2]:bus?3.9:bici?3.6:c.ride?6.7:c.sport?9:van?5.2:c.suv?6.4:7.4
+ const agarre=(propio?propio[2]:bus?3.9:bici?3.6:c.ride?6.7:c.sport?9:van?5.2:c.suv?6.4:7.4)*(1-.13*rotas)
  const curva=(c.ride?.66:.69)/batalla
- const k=p.steer*curva/hypot(1,curva*p.v*p.v/agarre)
+ const k=(p.steer+hala*.16*min(1,velocidad/9))*curva/hypot(1,curva*p.v*p.v/agarre)
  p.volante=Math.atan(k*batalla)
  const lateral=p.v*p.v*k,acel=clip((p.v-anterior)/max(.001,dt),-10,8)
  const filtro=1-Math.exp(-dt*6)

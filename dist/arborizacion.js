@@ -1230,7 +1230,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
         P(0,8.8,-.2),P(0,8.45,-.2),P(0,7.45,-.2),P(0,7.2,-.2),P(0,6.95,-.2)]])
      }
    }
-   puestos.push([x,z])
+   puestos.push(tipo===3?[x,z,.6]:[x,z])
  }
  let lote=0
  for(const [tipo,x,z] of nodos){
@@ -1476,7 +1476,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
    const y=yield* medirAcera(X,Z,u,v,.55,.25)
    if(!y)continue
    canecaDoble(b,X,y,Z,u,v,nivel)
-   puestos.push([X,Z]);break caneca
+   puestos.push([X,Z,.35]);break caneca
   }
  }
  // El equipamiento utiliza tramos rectos de acera verificados, sin
@@ -1496,7 +1496,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
     const y=yield* medirAcera(x,z,s.u,s.v,.66,.24)
     if(!y)continue
     amoblar(b,estilo,x,z,nx,nz,y-.014,s.nombre)
-    puestos.push([x,z])
+    puestos.push([x,z,.6])
    }
   }
   yield

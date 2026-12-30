@@ -1,0 +1,51 @@
+{
+ "predio": "Torre Kepler (Carrera 11A con Calle 192)",
+ "fuente": "Lindero: lote de Catastro de Bogotá y ortoimagen 2025 del Distrito. Tipo de reja y entrada, vistos desde la calle.",
+ "dentro": [
+  -2620,
+  -10090
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.1,
+   "color": "#c9cdca",
+   "zocalo": "#c07a58",
+   "altoZocalo": 0.4,
+   "seto": {
+    "alto": 1.6,
+    "fondo": 0.8
+   },
+   "puntos": [
+    [
+     -2613,
+     -10141.9
+    ],
+    [
+     -2691,
+     -10127
+    ],
+    [
+     -2694.4,
+     -10123.9
+    ],
+    [
+     -2694.5,
+     -10119
+    ],
+    [
+     -2658.4,
+     -10048.9
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2670.2,
+   "z": -10071.4,
+   "ancho": 7,
+   "color": "#c9cdca"
+  }
+ ]
+}

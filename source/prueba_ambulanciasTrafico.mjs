@@ -46,7 +46,7 @@ try{
  const traffic=Array.from({length:43},()=>nuevo(false));traffic.splice(12,0,...ambulancias)
  const deps={cierre,tocaSolido,esperaPaso,pasoDeRuta,offsetPuente,offset94,traffic,cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,cabeAuto:()=>false,
   ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:q.nivelRuta>0?offsetPuente(x,z,a,0)||0:0}),
-  permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){},ambulancias,acabarTurno,reiniciarTurnos,
+  permiteParqueoEnDosSentidos:()=>false,prefiereCiclorruta:()=>false,rutaCiclo:()=>false,muestraCiclo:()=>false,moveTraffic(){},mostrarAutos(){},ambulancias,acabarTurno,reiniciarTurnos,
   darTurnos(p,dt){darTurnos(p,dt);for(const q of ambulancias)if(q.turno&&!q.obj.visible)q.emergencia=true}}
  const red=new Function(...Object.keys(deps),codigo+';return {transito,circulando,limpiarTransito}')(...Object.values(deps))
  const p={x:X,z:Z,a:0,aim:0,v:0,velocidad:0};p.movilidad=crearMovilidad(traffic,[]);red.limpiarTransito()

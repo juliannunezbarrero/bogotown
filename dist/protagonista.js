@@ -372,16 +372,21 @@ export function vistaEquipo(T,scene,camera,persona){
  function vestir(clave){
   vestida=clave
   coloresPersona(T,claveDe(clave)).then(colores=>{
-   if(colores&&vestida===clave)for(const i of equipo.keys())rehacer(i,colores)
+   if(!colores||vestida!==clave)return
+   for(const i of equipo.keys())rehacer(i,colores)
+   piel=colores;punos?.vestir(colores)
   }).catch(()=>{})
  }
+ let punos=null,piel=null
+ import('./punosVista.js').then(m=>{punos=m.punosVista(T,camera);if(piel)punos.vestir(piel)}).catch(e=>console.warn('Sin puños en primera persona.',e))
  vestir(persona)
  if(!camera.parent)scene.add(camera)
  camera.add(base)
  base.add(...equipo)
  let tiempo=0,mira=0,marcha=0,activo=0
  return Object.assign(mover,{vestir})
- function mover({visible,arma,modelo=arma,ataque=-1,apuntar=false,velocidad=0,dt=1/60}){
+ function mover({visible,arma,modelo=arma,ataque=-1,apuntar=false,velocidad=0,combo=0,dt=1/60}){
+  punos?.mover({visible:visible&&!arma,ataque,combo,velocidad,dt})
   base.visible=!!visible&&(arma===1||arma===2)
   if(!base.visible){activo=0;return}
   dt=min(.1,dt)

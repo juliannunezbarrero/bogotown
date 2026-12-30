@@ -883,12 +883,13 @@ function ruedas(q,centros){
  const m=new T.MeshPhongMaterial({map:q.real?null:atlasRin,side:T.DoubleSide,vertexColors:true,specular:0x202226,shininess:61})
  const perfil=perfilesCarro[q.perfilGeometria]
  const forma=q.taxi||q.real?new T.Vector3(1,1,1):new T.Vector3(perfil[2],perfil[3],perfil[4])
- m.customProgramCacheKey=()=> 'rodadura'
+ m.customProgramCacheKey=()=> 'rodadura-aire'
  m.onBeforeCompile=s=>{
   s.uniforms.ejes={value:centros};s.uniforms.escalaZ={value:q.obj.scale.y/q.obj.scale.z}
   s.uniforms.formaRueda={value:forma}
   s.uniforms.rodar={value:q.giro}
-  s.vertexShader='uniform vec4 ejes,rodar;uniform float escalaZ;uniform vec3 formaRueda;\n'+s.vertexShader
+  s.uniforms.desinflado={value:q.llantas??=new T.Vector4()}
+  s.vertexShader='uniform vec4 ejes,rodar,desinflado;uniform float escalaZ;uniform vec3 formaRueda;\n'+s.vertexShader
     .replace('#include <beginnormal_vertex>',`
      #include <beginnormal_vertex>
      mat2 avance=mat2(rodar.y,rodar.x,-rodar.x,rodar.y);
@@ -904,7 +905,15 @@ function ruedas(q,centros){
      transformed.yz=avance*transformed.yz;
      if(position.z<0.)transformed.xz=rumbo*transformed.xz;
      transformed.z*=escalaZ;
+     // Sin aire la goma se aplasta contra el piso y se abre hacia los lados; el rin queda casi en el suelo.
+     vec2 lado=position.x<0.?desinflado.xz:desinflado.yw;
+     float aire=position.z<0.?lado.x:lado.y;
      transformed=transformed*formaRueda+centro;
+     if(aire>0.){
+      float suelo=ejes.y*.34*aire,hundido=max(0.,suelo-transformed.y);
+      transformed.y+=hundido;
+      transformed.x+=sign(transformed.x-centro.x)*(hundido*.42+aire*.02*smoothstep(ejes.y,0.,transformed.y));
+     }
     `)
  }
  return m
@@ -1283,6 +1292,8 @@ function mostrar(q,p,dt,conductor){
   }
   return
  }
+ if(q.caido&&q!==p.seat)conductor=true
+ if(q.inclinar?.(T,q,q.caido&&q!==p.seat))q.obj.matrixWorldNeedsUpdate=true
  if(q.persona.visible!==conductor)q.obj.matrixWorldNeedsUpdate=true
  q.persona.visible=q.persona.matrixWorldAutoUpdate=conductor
  if(q.real==='ambulancia'){
@@ -1587,6 +1598,14 @@ export function ubicarAuto(c,x,z,a){
  c.obj.position.set(x,(r*frente+f*cola)/(f+r)+.187+(c.bahia?.146:0),z)
  c.obj.rotation.set(cabeceo,-a,alabeo,'YXZ')
  ajustarNivel?.(c,x,z,a,via,f,r)
+ const L=c.llantas
+ if(L&&c.pinchadas){
+  // Sobre la llanta sin aire baja esa esquina: un tercio del radio.
+  const h=.34*(c.sport?.357:c.dimensiones?.y??.33)*escala.y,d=(L.x+L.y)/2,t=(L.z+L.w)/2
+  c.obj.position.y-=h*(r*d+f*t)/(f+r)
+  c.obj.rotation.x-=h*(d-t)/(f+r)
+  c.obj.rotation.z-=h*(L.y+L.w-L.x-L.z)/(4*via)
+ }
  c.obj.matrixWorldNeedsUpdate=true
 }
 // Las piezas rígidas conservan su transformada local. El grupo padre sigue
@@ -1804,6 +1823,7 @@ export function rotularBus(q,[ruta,destino]){
 function avance(q,p,dt,libre){
  if(!dt)return 0
  if(q.huye>p.movilidad?.reloj)libre*=1.5
+ if(q.pinchadas)libre*=.45
  const u=sin(q.a),v=cos(q.a)
  let tope=Math.min(libre,p.movilidad?.regular(q)??Infinity),limite=Infinity
  function frenar(d){

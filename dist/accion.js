@@ -12,13 +12,13 @@ import {seguirDedo} from './dedo.js'
 const {sin,cos,min,max,hypot,exp,atan2}=Math
 const $=id=>document.getElementById(id)
 export {movimiento}
-const CABEZA=4
+const CABEZA=1000 // un tiro en la cabeza mata, con cualquier arma
 export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invalidar,sonido,habilitado,activar,tercera,estatica,alDisparar,persona}){
  const fis=movimiento(p,altura,piso),fx=efectos(T,scene)
  let avatar=estatica?null:protagonista(T,scene,{persona,armasReales:true}),puesta=persona
  const destello=new T.Vector3()
  const primera=estatica?null:vistaEquipo(T,scene,camera,persona),desde=new T.Vector3()
- let acierto=0
+ let acierto=0,quieto=0,baja=false,ladeo=0,golpeZoom=0
  let sel=ARMAS[0],zoom=1
  const mirilla=document.createElement('div')
  mirilla.id='mirilla';mirilla.hidden=true
@@ -51,6 +51,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   mira.hidden=!!p.seat||!arma&&fase<0||estatica
   mira.classList.toggle('foco',mirando||apunta)
   mira.classList.toggle('acierto',acierto>0)
+  mira.classList.toggle('baja',acierto>0&&baja)
   mira.classList.toggle('emite',fase>=0&&fase<.45)
  }
  const preparado=avatar?.listo.then(()=>{listo=true;invalidar()}).catch(e=>{console.warn('Personaje',e);cam3=false;UI();say(tr('Vista en primera persona · vuelve a cargar para ver el personaje'))})
@@ -171,10 +172,12 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(!p.seat&&!piso.perfilSalto)fis.paso(dt)
   if((fase>=0||mantener||gatillo||recien)&&(p.seat||!habilitado())){detener();fase=-1}
   if(!p.seat&&(recien||(mantener||gatillo)&&sel.auto)&&fase<0){
-   if(arsenal.usar(sel.calibre)){fase=0;combo=1-combo;disparo=false}
+   if(arsenal.usar(sel.calibre)){fase=arma&&(mirando||apunta)&&quieto>.25?.22:0;combo=1-combo;disparo=false}
    else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=gatillo=false;sonido(-1)}
    recien=false
   }
+  // Con el arma ya arriba el tiro sale de inmediato.
+  quieto=fase<0?quieto+dt:0
   if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
   const apuntar=arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
   let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a
@@ -216,9 +219,8 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const tx=pos.x,ty=pos.y,tz=pos.z
   let delito=false
   if(!pared&&objetivo){
-   // Un tiro en la cabeza vale por varios en el cuerpo.
-   delito=objetivo.golpe(arma&&objetivo.cabeza?sel.daño*CABEZA:sel.daño)==='delito'
-   acierto=.18
+   delito=objetivo.golpe(arma&&objetivo.cabeza?CABEZA:sel.daño)==='delito'
+   baja=!!objetivo.baja;acierto=baja?.42:.18
   }
   if(arma){
    // Sólo cambia el origen visual. El impacto sigue usando la retícula
@@ -230,10 +232,19 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
    else destello.set(camera.position.x+u*.54-.19*w,camera.position.y-.2,camera.position.z+w*.54+.19*u)
    fx.trazo(destello.x,destello.y,destello.z,tx,ty,tz,arma)
    alDisparar?.(estado.visible?x:camera.position.x,estado.visible?y:camera.position.y-.2,estado.visible?z:camera.position.z,tx,ty,tz,delito)
-   if(pared||objetivo)fx.impacto(tx,ty,tz,arma)
-  }else fx.impacto(pared||objetivo?tx:x+.36*u,pared||objetivo?ty:y,pared||objetivo?tz:z+.36*w,0)
-  if(!objetivo||pared)piso.reaccion(p.x,p.z,tx,ty,tz,arma,u,w)
-  sonido(arma,arma?sel.id:null);temblor=sel.retroceso
+   // En una persona se ve la herida (sangre.js), no polvo ni astillas.
+   if(pared||objetivo&&!objetivo.carne)fx.impacto(tx,ty,tz,arma)
+   if(sel.tipo!=='Revólver')fx.casquillo(destello.x-u*.2,destello.y+.03,destello.z-w*.2,-w,u,estado.suelo)
+  }
+  const toca=!objetivo||pared?piso.reaccion(p.x,p.z,tx,ty,tz,arma,u,w):0
+  // Un puño al aire no levanta polvo; contra algo sí, y contra una persona no.
+  if(!arma&&(toca||pared||objetivo&&!objetivo.carne))fx.impacto(tx,ty,tz,0)
+  sonido(arma,arma?sel.id:null);temblor=sel.retroceso*(arma?1.7:1)
+  if(arma){
+   // El arma sube y se va de lado; al soltar el gatillo se recupera casi todo.
+   ladeo=(Math.random()-.5)*sel.retroceso*1.3;golpeZoom=min(.05,sel.retroceso*1.1)
+   if(p.pitch<1)p.pitch+=sel.retroceso*.16
+  }
  }
  function animar(dt){
   if(!cam3&&!retrato||!listo||p.seat||estatica)estado.visible=false
@@ -249,19 +260,21 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const zoomMeta=sel.id==='r700'&&(mirando||apunta)&&!p.seat?4:1
   zoom+=(zoomMeta-zoom)*(1-exp(-dt*14))
   if(Math.abs(zoom-zoomMeta)<.01)zoom=zoomMeta
-  if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
+  golpeZoom=golpeZoom>.0005?golpeZoom*exp(-15*dt):0
+  if(camera.zoom!==zoom*(1-golpeZoom)){camera.zoom=zoom*(1-golpeZoom);camera.updateProjectionMatrix()}
   mirilla.hidden=zoom<2
-  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando||apunta,velocidad:vel,dt})
+  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando||apunta,velocidad:vel,combo,dt})
   fx.actualizar(dt)
   if(fase>=0&&!disparo&&fase>=(arma?.25:.39)){
    disparo=true;impacto()
   }
   if(temblor>.0001){
-   camera.rotateX(temblor);temblor*=exp(-26*dt)
+   camera.rotateX(temblor);temblor*=exp(-(arma?17:26)*dt)
+   if(ladeo){camera.rotateY(ladeo);camera.rotateZ(ladeo*.7);ladeo*=exp(-17*dt)}
   }
   if(fase>=1)fase=-1
   reticula()
  }
  UI()
- return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado}}
+ return {destellar:fx.trazo,get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado}}
 }

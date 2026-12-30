@@ -1,8 +1,10 @@
 // Comprueba las rutas al formarlas. Una persona puede atravesar la
 // ciclorruta, pero debe caminar en paralelo por la franja peatonal.
+export const ciclorrutas=new Map() // las líneas enteras de cada celda, para las bicicletas (bicisCiclorruta.js)
 export function carriles(){
  const celdas=new Map(),tramos=new Map(),clave=(x,z)=>Math.floor(x/32)*2048+Math.floor(z/32)
  function retirar(id){
+  ciclorrutas.delete(id)
   const refs=celdas.get(id)
   if(!refs)return
   for(const [k,s] of refs){
@@ -14,7 +16,8 @@ export function carriles(){
  }
  function registrar(id,zonas){
   retirar(id)
-  const indices=[]
+  const indices=[],lineas=zonas.filter(([tipo,r])=>tipo===7&&r.length>1).map(([,r])=>r)
+  if(lineas.length)ciclorrutas.set(id,lineas)
   for(const [tipo,r] of zonas)if(tipo===7)for(let i=1;i<r.length;i++){
    const [x,z]=r[i-1],[a,b]=r[i],dx=a-x,dz=b-z,d2=dx*dx+dz*dz
    if(!d2)continue

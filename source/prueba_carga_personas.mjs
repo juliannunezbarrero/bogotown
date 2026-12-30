@@ -18,19 +18,19 @@ const archivos=new Set()
 let lecturas=0,comprimidos=0,descompresiones=0,decodificaciones=0,imagenes=0
 const {createImageBitmap:pintar,fetch:fetchReal,DecompressionStream:descomprimir,self}=globalThis
 try{
- const fijas=['inflar','cartografia','three.module.min','three.core.min','GLTFLoader','SkeletonUtils','BufferGeometryUtils','arsenal','idioma','carrera']
+ const fijas=['inflar','cartografia','three.module.min','three.core.min','GLTFLoader','SkeletonUtils','BufferGeometryUtils','arsenal','idioma','carrera','calzadaCerrada']
  const stubs={
   desniveles:`export {excavado} from '${new URL('desniveles.js',dist).href}'`,
   render:"import * as T from './three.module.min.js';export {T};export const scene=new T.Scene(),mobile=false,hour=0",
   coupe:'export const prepararCupe=()=>{}',relieve:'export const altura=()=>0',carrilTM:'export const invasionTM=()=>false',pisoTM:'export const bloqueoTM=()=>false',
   hundido:'export const hueco94=()=>false,islote94=()=>false',cierreBavaria:'export const enCorredor=()=>false',carriles:'export const rutaPeatonal=()=>null',franjaSeparador:'export const separadores=()=>()=>false',
-  espacio:'export const bloqueo=()=>false,carrilParalelo=()=>false,calleCercana=()=>[Infinity]',cars:'export const cars=[],sports=()=>{}',
+  espacio:'export const bloqueo=()=>false,carrilParalelo=()=>false,calleCercana=()=>[Infinity],fueraCalzada=()=>true',cars:'export const cars=[],sports=()=>{}',
   armasReales:'export const armaReal=async()=>null',
   sedes:'export const museoTM=undefined,interior127=undefined,andenVerde=undefined,apoyoAndino=()=>0,apoyoRosa=()=>0,apoyoUnilago=()=>0,apoyoNoroccidente=()=>0,apoyoSantaAna=()=>0'
  }
  const codigoVida=await readFile(new URL('vida.js',fuente),'utf8')
  const actual=codigoVida.includes('modeloPersona')
- const personas=['personajes','protagonista',...(actual?['modelosPersonas','telefono','soltar','techos','turnos','jinete','cicloviaPoses']:[])]
+ const personas=['personajes','protagonista',...(actual?['punosVista','modelosPersonas','telefono','soltar','techos','turnos','jinete','cicloviaPoses']:[])]
  await Promise.all([
   writeFile(join(tmp,'package.json'),'{"type":"module"}'),
   writeFile(join(tmp,'vida.js'),codigoVida+'\nexport {cargar,plantillas,unir}'+(referencia?'':';export {pasoOcupado}')),

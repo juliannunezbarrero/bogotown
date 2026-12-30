@@ -32,6 +32,10 @@ const marcaAtlas=/\?atlas=[a-f0-9]{10}/
 if(!marcaAtlas.test(antes))throw Error('Falta la versión del atlas urbano')
 const despues=antes.replace(marcaAtlas,'?atlas='+sello)
 if(despues!==antes)escribir(mapa,despues)
+const red=RAIZ+'dist/rutas.js',traza=readFileSync(red,'utf8'),marcaRed=/\?rutas=[a-f0-9]{10}/
+if(!marcaRed.test(traza))throw Error('Falta la versión de la red de rutas')
+const nuevaRed=traza.replace(marcaRed,'?rutas='+createHash('sha256').update(readFileSync(RAIZ+'dist/ciudad/rutas.bin')).digest('hex').slice(0,10))
+if(nuevaRed!==traza)escribir(red,nuevaRed)
 
 // Una celda ya publicada como ?arbolado=4 puede cambiar otra vez. A partir
 // de V8.0.46 usar el contenido para distinguir también esas revisiones.

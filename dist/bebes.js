@@ -1,7 +1,7 @@
 // Coches de bebé por el andén y el parque, empujados por la mamá, el papá o la
 // niñera, y alguno quieto junto a una banca con el adulto meciéndolo.
-// El coche es "Pram-lowpoly" de canzian (CC BY 4.0, ver source/bebes) con el
-// bebé insinuado: cabeza, gorro y cobija. Todos los coches son una sola malla
+// El coche se modela en cocheBebe.js, con el bebé insinuado: cabeza, gorro y
+// cobija. Todos los coches son una sola malla
 // instanciada; las ruedas giran en el sombreador. El adulto es una persona
 // realista animada por protagonista.js; aquí solo se le ponen las manos en el
 // manubrio (dos huesos por brazo, como el arma en tercera persona).
@@ -33,7 +33,7 @@ const VEL=.92,CURVA=.68
 const LIMITE=mobile?2:3,ENTRADA=mobile?43:56,RADIO=ENTRADA+14,SALIDA=RADIO+10
 // Personas fijas por puesto (dos en móvil: las que ya carga la calle allí).
 const PERSONAS=mobile?['mujer07','hombre17']:['mujer07','hombre17','mujer14']
-const TELAS=[0x2b2d33,0x3d4a5c,0x6b6f75,0xb8a68a,0x5a2f3a,0x4f5b45,0xc9a3a6,0x1f3f4a,0x8b8f94]
+const TELAS=[0x4a4f5a,0x3f5878,0x8d9299,0xc2ae8e,0x8a4453,0x6f8061,0xcfa3a8,0x35697a,0xb4b8bc]
 const COBIJAS=[0xf2ede4,0xbfd8ea,0xf0c8cf,0xe9e3c9,0xd6d6d6,0xc8e0c8]
 
 // Bancas de los parques: [x,z,ángulo]; el frente mira a (-sen a, cos a).
@@ -54,31 +54,6 @@ for(const [z0,m,w] of [[0,.0105,3.72],[-229.24,.004,3.8]]){
 }
 
 // --- Malla del coche -------------------------------------------------------
-async function cargarCoche(){
- const r=await fetch(new URL('./bebes/coche.bin',import.meta.url),{signal:AbortSignal.timeout(10000)})
- if(!r.ok)throw Error('coche.bin '+r.status)
- let b=await r.arrayBuffer()
- if(new Uint8Array(b)[0]===31)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
- const h=new Float32Array(b,0,19),nv=h[0],ni=h[1],q=h[2]
- let o=76
- const al=n=>{const i=o;o+=n+(-n&3);return i}
- const pos=new Int16Array(b,al(nv*6),nv*3),nor=new Int8Array(b,al(nv*3),nv*3)
- const col=new Uint8Array(b,al(nv*4),nv*4),rue=new Uint8Array(b,al(nv),nv),ind=new Uint16Array(b,o,ni)
- const P=new Float32Array(nv*3),C=new Float32Array(nv*3),tela=new Float32Array(nv),rueda=new Float32Array(nv)
- for(let i=0;i<nv;i++){
-  for(let k=0;k<3;k++){P[3*i+k]=pos[3*i+k]*q;C[3*i+k]=col[4*i+k]/255}
-  tela[i]=col[4*i+3];rueda[i]=rue[i]
- }
- const g=new T.BufferGeometry()
- g.setAttribute('position',new T.BufferAttribute(P,3))
- g.setAttribute('normal',new T.BufferAttribute(new Int8Array(nor),3,true))
- g.setAttribute('color',new T.BufferAttribute(C,3))
- g.setAttribute('tela',new T.BufferAttribute(tela,1))
- g.setAttribute('rueda',new T.BufferAttribute(rueda,1))
- g.setIndex(new T.BufferAttribute(new Uint16Array(ind),1))
- const ruedas=[0,1,2,3].map(i=>new T.Vector4(...h.slice(3+4*i,7+4*i)))
- return {g,ruedas}
-}
 function materialCoche(ruedas){
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.74,metalness:.08})
  m.onBeforeCompile=s=>{
@@ -93,7 +68,7 @@ function materialCoche(ruedas){
    .replace('#include <color_vertex>',`vColor=color;
    if(tela>1.5)vColor*=cobija;else if(tela>.5)vColor*=instanceColor;`)
  }
- m.customProgramCacheKey=()=>'bebes-coche-1'
+ m.customProgramCacheKey=()=>'bebes-coche-2'
  return m
 }
 // Sombra de contacto: una elipse suave bajo el adulto y el coche.
@@ -219,7 +194,8 @@ export function bebes(){
  const matriz=new T.Matrix4(),q=new T.Quaternion(),qInv=new T.Quaternion(),orientar=new T.Quaternion(),e=new T.Euler(),pos=new T.Vector3(),esc=new T.Vector3(1,1,1)
  const color=new T.Color(),oculto={visible:false}
  function preparar(){
-  carga??=cargarCoche().then(({g,ruedas})=>{
+  carga??=import('./cocheBebe.js').then(({geometriaCoche,RUEDAS})=>{
+   const g=geometriaCoche(),ruedas=RUEDAS.map(r=>new T.Vector4(...r))
    g.setAttribute('rodado',new T.InstancedBufferAttribute(new Float32Array(LIMITE),1).setUsage(T.DynamicDrawUsage))
    g.setAttribute('cobija',new T.InstancedBufferAttribute(new Float32Array(3*LIMITE),3))
    malla=new T.InstancedMesh(g,materialCoche(ruedas),LIMITE)
