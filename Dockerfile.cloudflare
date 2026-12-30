@@ -1,0 +1,8 @@
+# Ensayo de bogo.town: el simulador local de Cloudflare. No publica nada ni necesita cuenta.
+# Corre en Linux porque en macOS wrangler falla al vigilar los miles de archivos de dist/.
+FROM node:24-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN npm install -g wrangler@4.177.0
+ENV WRANGLER_SEND_METRICS=false CI=1
+WORKDIR /app
+CMD ["wrangler", "dev", "--ip", "0.0.0.0", "--port", "8788"]

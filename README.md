@@ -41,6 +41,14 @@ cd bogotown
 python3 -m http.server --directory dist 8000
 ```
 
+Or with Docker:
+
+```bash
+docker compose up                                       # development on port 8000: reloads when you save
+docker compose -f docker-compose.prod.yml up --build    # self-contained image on port 8080
+docker compose -f docker-compose.cloudflare.yml up      # local rehearsal of bogo.town on port 8788; publishes nothing
+```
+
 Open http://localhost:8000 in a browser with WebGL 2. It runs better with a dedicated graphics card or a Mac with Apple Silicon.
 
 ## How it is organized

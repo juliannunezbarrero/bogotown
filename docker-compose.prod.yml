@@ -1,0 +1,11 @@
+# Producción: docker compose -f docker-compose.prod.yml up --build  →  http://localhost:8080
+name: bogotown-prod
+
+services:
+  juego:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8080:80"
+    restart: unless-stopped

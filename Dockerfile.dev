@@ -1,0 +1,8 @@
+# Desarrollo: sirve dist/, montado como volumen, y recarga la página al guardar un archivo. El CSS cambia sin recargar.
+FROM node:24-alpine
+RUN npm install -g browser-sync@3.0.4
+WORKDIR /app
+EXPOSE 8000
+# Sin ghost-mode: si no, los clics de una pestaña se repetirían en las demás.
+CMD ["browser-sync", "start", "--server", "dist", "--extensions", "html", "--files", "dist", "--port", "8000", \
+     "--reload-debounce", "500", "--no-ghost-mode", "--no-ui", "--no-open", "--no-notify"]

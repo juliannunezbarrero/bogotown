@@ -1,0 +1,12 @@
+# Producción: la imagen lleva el juego dentro. No hay compilación porque dist/ es el código fuente;
+# la primera etapa solo comprime los textos una vez, para que nginx no lo haga en cada petición.
+FROM nginx:1.29-alpine-slim AS comprimir
+COPY dist /juego
+RUN find /juego -type f \( -name '*.js' -o -name '*.css' -o -name '*.json' -o -name '*.svg' -o -name '*.html' \) \
+      -size +1k -print0 | xargs -0 -P 4 -n 50 gzip -9 -k
+
+FROM nginx:1.29-alpine-slim
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=comprimir /juego /usr/share/nginx/html
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --start-interval=1s \
+  CMD wget -q -O /dev/null http://127.0.0.1/version.js || exit 1

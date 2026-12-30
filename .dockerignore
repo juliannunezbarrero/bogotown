@@ -1,0 +1,5 @@
+# Las imágenes solo necesitan el juego y la configuración de nginx.
+*
+!dist
+!nginx.conf
+**/.DS_Store

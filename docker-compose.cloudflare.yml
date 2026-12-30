@@ -1,0 +1,14 @@
+# Ensayo de bogo.town: docker compose -f docker-compose.cloudflare.yml up  →  http://localhost:8788
+name: bogotown-cloudflare
+
+services:
+  juego:
+    build:
+      context: .
+      dockerfile: Dockerfile.cloudflare
+    init: true
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - ./dist:/app/dist:ro
+      - ./wrangler.jsonc:/app/wrangler.jsonc:ro
