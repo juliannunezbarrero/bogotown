@@ -692,6 +692,8 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
  const contactoPaso=apoyoSuela(m.perfil??[[m.pasoTalon,-tobillo],[m.pasoPunta,-tobillo]])
  const pose={pecho:new T.Vector3()}
  let tiempo=0,mira=0,aire=0,trepa=0,descenso=0,aterrizaje=0,alturaPrevia=-1
+ // Baloncesto (baloncesto.js): con el balón, al preparar el tiro y al lanzar.
+ let tener=0,cargar=0
  raiz.add(g)
  let sobre=false
  function apear(){sobre=false;contacto.visible=true;montado.bajar()}
@@ -701,9 +703,14 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,balon=null}){
   if(sobre)apear()
   tiempo+=dt
+  // balon: {bote 0 abajo a 1 arriba, o -1 · carga 0|1 · tiro: segundos desde que empezó el lanzamiento, o -1}
+  tener+=((balon&&!arma?1:0)-tener)*(1-exp(-dt*12))
+  cargar+=((balon?.carga?1:0)-cargar)*(1-exp(-dt*(balon?.tiro>=0?30:9)))
+  const lanza=balon&&balon.tiro>=0?pulso(balon.tiro,0,.14,.42,.8):0,botar=tener*(1-cargar)*(1-lanza)*(balon?.bote>=0?1:0)
+  const alzar=tener*cargar*(1-lanza),bote=balon?.bote>=0?balon.bote:1
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
   if(descenso<-.5&&salto<=0)aterrizaje=min(1,-descenso*.2)
   descenso=vertical
@@ -751,7 +758,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    cadera.rotateY(peso*(alta?-.16*rodilla:.57*lado))
   }
   const contragiro=-1.83*zancada.yaw*pesoCarrera
-  espalda.rotateX(inclinar*.58);torso.rotateX(inclinar*.42)
+  espalda.rotateX(inclinar*.58+.1*botar+.05*alzar-.06*lanza*tener);torso.rotateX(inclinar*.42+.06*botar)
   espalda.rotateY(giro*.48+contragiro*.45);torso.rotateY(giro*.52+contragiro*.55)
   torso.rotateZ(.043*(andar-pesoCarrera)*sin(ang+.4)-1.42*zancada.roll*pesoCarrera+.07*giro)
   cabeza.rotateY(-giro*.73-.53*contragiro+.056*sin(tiempo*1.6)*(1-andar))
@@ -799,6 +806,8 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    cadera.position.z+=peso*max(-.26,min(.095,pose.z-avance))
    cadera.position.x-=peso*(alta?.025:.155*lado)
   }
+  // Rodillas dobladas al botar, más al preparar el tiro; en el lanzamiento se estira.
+  y-=.06*botar+.13*alzar-.03*lanza*tener
   cadera.position.y=y
   for(const l of lados){
    const {i,k,A,B}=l,d=y-l.y,L=hypot(d,l.z),a=atan2(l.z,d)
@@ -840,13 +849,20 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    brazo=mezcla(brazo,-1.03,trepa);flex=mezcla(flex,.53,trepa)
    brazo=mezcla(brazo,.19-.3*golpe,cubrir)
    flex=mezcla(flex,1.94,cubrir)
-   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr),k*(-.61+.062*correr+.31*aire+.13*cubrir),'XZY')
+   // La mano derecha bota: baja con el balón y el codo se estira; la izquierda va de guardia.
+   if(i){brazo=mezcla(brazo,-.32,botar);flex=mezcla(flex,mezcla(.3,1.2,bote),botar)}
+   else{brazo=mezcla(brazo,-.25,botar);flex=mezcla(flex,1.15,botar)}
+   // Las dos manos suben el balón a la frente y en el tiro se estiran por encima de la cabeza.
+   brazo=mezcla(brazo,-1.85,alzar);flex=mezcla(flex,1.95,alzar)
+   brazo=mezcla(brazo,-2.75,lanza*tener);flex=mezcla(flex,.12,lanza*tener)
+   const juntar=-(.55*alzar+.38*lanza*tener)
+   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr),k*(-.61+.062*correr+.31*aire+.13*cubrir+juntar),'XZY')
    euler.set(-PI/2+.088-(arma?pitch:0)+.12*retroceso,0,-k*(arma?.72:.883),'XZY')
    objetivo.setFromEuler(euler).premultiply(inv)
    h.quaternion.slerp(objetivo,atacar)
    c.quaternion.setFromAxisAngle(eje,-mezcla(flex,.15+.42*retroceso,atacar))
-   mano.rotation.set(.046*k*cos(ang),-k*(.15+.19*cubrir),-.025*k)
-   cerrar[i]=max(.24+.4*correr,cubrir,atacar,arma&&i?1:arma===2?.72:0)
+   mano.rotation.set(.046*k*cos(ang)+(i?.5*botar*(1-bote):0)-.5*alzar+.9*pulso(balon?.tiro??-1,.1,.25,.5,.8)*tener,-k*(.15+.19*cubrir),-.025*k)
+   cerrar[i]=max(.24+.4*correr,cubrir,atacar,arma&&i?1:arma===2?.72:0)*(1-.85*tener)
   }
   if(pose.agarre>0){
    pose.pecho.copy(torso.position).applyQuaternion(espalda.quaternion).add(espalda.position)
