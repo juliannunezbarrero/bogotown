@@ -61,7 +61,8 @@ function objetivo(q,m){
   if(f<0||abs(l)>5)continue
   const cruce=abs(sin(o.a-q.a)),ancho=(o.contorno?.ancho??.98)+.47
   const largo=o.contorno?.largo??o.semilargo??2.3
-  if(abs(l)<ancho+cruce*largo){
+  // A la altura de su puerta va al lado, no detrás: si los dos se esperan, ninguno arranca.
+  if(abs(l)<ancho+cruce*largo&&!(cruce<.35&&f<largo&&abs(l)>ancho-.1)){
    tope=min(tope,f-largo<1.74?0:(f-largo-1.72)*1.44)
    if(!bici&&f<masCerca&&cruce<.22&&(o.marcha||0)<6){
     masCerca=f;centro=q.lateral+l;separacion=ancho+.16
@@ -86,6 +87,16 @@ function objetivo(q,m){
    }else if(entre&&q.hueco!=null)q.hasta=m.reloj+.68
    else if(m.reloj>=q.hasta&&corredor(m,q,u,v,q.lado))q.hueco=null
   }
+ }
+ return tope
+}
+// En la ciclorruta la gente cruza a pie: frenar antes de llegarle.
+function gente(q,m){
+ const u=sin(q.a),v=cos(q.a)
+ let tope=Infinity
+ for(const o of m.peatones??[]){
+  const dx=o.px-q.x,dz=o.pz-q.z,f=dx*u-dz*v
+  if(f>0&&f<9&&abs(dx*v+dz*u)<.75)tope=min(tope,max(0,(f-1.7)*1.2))
  }
  return tope
 }
@@ -266,27 +277,33 @@ export function circular(p,dt,fuera,iniciar,muestra,bloqueo,pose,trazar,inicial=
    q.ambarX=undefined;q.hastaRojo=Infinity
   }
   if(!nuevo&&q.marcha===0&&q.bloqueado>m.reloj)continue
-  const tope=nuevo?0:objetivo(q,m)
-  if(!nuevo&&tope===0&&q.marcha===0&&q.hueco==null)continue
+  const tope=nuevo?0:min(objetivo(q,m),min(q.ruta?.tope?.(q)??Infinity,q.ruta?.pts?gente(q,m):Infinity))
+  // Apretado entre un carro y el andén, o cerrado por uno que gira: sale derecho y pegado, sin tocarlo; si no cabe, retrocede un poco.
+  const quieto=nuevo?0:m.reloj-q.trabado,atras=quieto>4,ceñido=quieto>1.5?.13:0
+  if(!nuevo&&!atras&&tope===0&&q.marcha===0&&q.hueco==null)continue
   q.marcha=min(q.marcha+dt*(bici?1.84:5.1),max(tope,q.marcha-dt*8.4))
   if(q.enFila)q.marcha=min(q.marcha,tope)
-  const d=q.d+min(q.marcha*dt,q.hastaRojo??Infinity)
+  if(atras)q.marcha=0
+  const d=atras?q.d-.6*dt:q.d+min(q.marcha*dt,q.hastaRojo??Infinity)
   if(!nuevo&&!(q.fuera?muestra(q,d):trazar(q,d))){
    if(hypot(q.x-p.x,q.z-p.z)>58&&!enVista(q.x-p.x,q.z-p.z)){q.activo=q.obj.visible=false;q.ruta=null}
    else q.marcha=0
    continue
   }
-  const meta=min(q.maximo,max(q.minimo,q.hueco??q.lado))
+  const meta=ceñido?q.lateral:min(q.maximo,max(q.minimo,q.hueco??q.lado))
   const paso=dt*(bici?.87:min(2.12,.65+q.marcha*.28))
   const lado=q.lateral+min(paso,max(-paso,meta-q.lateral))
   const a=q.A,u=sin(a),v=cos(a),x=q.X+v*lado,z=q.Z+u*lado
   if(nuevo&&hypot(x-p.x,z-p.z)<(inicial?9:155)&&(inicial||enVista(x-p.x,z-p.z)))continue
   // En la ciclovía la gente es otra: ni motos ni bicicletas del tráfico.
   if(cierre.dentro&&cierre.dentro(x,z)&&(nuevo||!cierre.dentro(q.x,q.z))){q.marcha=0;q.bloqueado=m.reloj+.12;continue}
-  if(obstruido(m,p,q,x,z,a)||bloqueo(x,z,.43,null,true,0,false,consulta)||bloqueo(x+.72*u,z-.72*v,.41,null,true,0,false,consulta)||
-      (nuevo||lado!==q.lateral)&&bloqueo(x-.75*u,z+.75*v,.42,null,true,0,false,consulta)){
+  if(obstruido(m,p,q,x,z,a)||bloqueo(x,z,.43-ceñido,null,true,0,false,consulta)||!atras&&bloqueo(x+.72*u,z-.72*v,.41-ceñido,null,true,0,false,consulta)||
+      (nuevo||atras||lado!==q.lateral)&&bloqueo(x-.75*u,z+.75*v,.42-ceñido,null,true,0,false,consulta)){
+   if(!(quieto<7))q.trabado=m.reloj
    q.marcha=0;q.bloqueado=m.reloj+.12;continue
   }
+  if(!ceñido||quieto>7)q.trabado=undefined
+  else if(q.marcha>1)q.trabado=m.reloj-1.6
   if(nuevo){
    q.px=q.pz=null;q.estrenado=q.activo=q.obj.visible=true;q.marcha=bici?3:5
   }

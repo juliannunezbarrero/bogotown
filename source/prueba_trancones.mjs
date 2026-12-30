@@ -12,7 +12,8 @@ import {offset94} from '../dist/hundido.js'
 import {viasTransito94} from '../dist/sentidos94.js'
 import {crearMovilidad} from '../dist/movilidad.js'
 import {preparar} from './prueba_carga.mjs'
-const codigo=readFileSync(process.argv[2]??new URL('../dist/transito.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'')
+const codigo=readFileSync(process.argv[2]??new URL('../dist/transito.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'').replace(/^import\('.\/conduccion.*$/m,'media=conduccion')
+const conduccion=await import('../dist/conduccion.js')
 const {cargar,limpiar}=await preparar()
 try{const {abrir}=await cargar('ciudad'),filas=[]
 for(const [i,j] of [[-10,14],[-5,13],[-3,18],[2,10],[-30,20]]){
@@ -22,7 +23,7 @@ for(const [i,j] of [[-10,14],[-5,13],[-3,18],[2,10],[-30,20]]){
  const cabeAuto=(x,z,a,ex,nivel,_,cerca)=>(cerca??traffic).some(c=>{if(c===ex||Math.abs((c.nivel||0)-(nivel||0))>2.4)return false
   const dx=x-c.x,dz=z-c.z;if(Math.abs(dx)>6||Math.abs(dz)>6)return false;const dif=c.a-a,w=.99*(1+Math.abs(Math.cos(dif)))+2.24*Math.abs(Math.sin(dif)),l=2.24*(1+Math.abs(Math.cos(dif)))+.99*Math.abs(Math.sin(dif))
   return Math.abs(dx*Math.cos(a)+dz*Math.sin(a))<w&&Math.abs(dx*Math.sin(a)-dz*Math.cos(a))<l})
- const deps={cierre,tocaSolido,esperaPaso,pasoDeRuta,offsetPuente,offset94,traffic,cars:[],numeroCarriles,viasTransito94,ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:0}),enCarrilTM:()=>false,cabeAuto,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
+ const deps={conduccion,cierre,tocaSolido,esperaPaso,pasoDeRuta,offsetPuente,offset94,traffic,cars:[],numeroCarriles,viasTransito94,ubicarAuto:(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:0}),enCarrilTM:()=>false,cabeAuto,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false,moveTraffic(){},mostrarAutos(){}}
  const red=new Function(...Object.keys(deps),codigo+';return {indice:()=>indice,transito,construir,nodos:()=>nodos,circulando,limite}')(...Object.values(deps))
  red.construir(datos)
  const tramos=new Set([...red.indice().values()].flat().map(q=>q.s))

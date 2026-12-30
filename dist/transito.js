@@ -12,6 +12,10 @@ import {offsetPuente} from './viaductos.js'
 import {cierre} from './calzadaCerrada.js'
 import {ambulancias,darTurnos,acabarTurno,reiniciarTurnos} from './ambulancias.js'
 
+// Los turnos de las esquinas y la media vuelta de las ciegas no hacen falta para abrir.
+let media=null
+import('./conduccion.js').then(m=>{media=m}).catch(e=>console.warn('Sin turnos en las esquinas.',e))
+
 const {sin,cos,abs,min,max,atan2,hypot,ceil,floor}=Math
 const circulando=new Map(),indice=new Map(),desplazados=[]
 const vehiculos=[traffic,cars]
@@ -34,7 +38,7 @@ export function zonaExterior(x,z){
 function restablecer(q){
  q.enFila=q.recogiendo=q.enParada=false;q.salidaTaxi=q.salidaBus=q.proximaParada=0
  q.ambarX=undefined;q.hastaRojo=Infinity
- q.tomado=false;q.salud=100;q.nx=null
+ q.tomado=q.caido=false;q.salud=q.saludConductor=100;q.nx=null
  q.subterraneo=undefined;q.nivelRuta=0
 }
 function ocultar(q){
@@ -177,7 +181,7 @@ function podar(){
   const n=cola.pop()
   for(let i=n.entradas.length-1;i>=0;i--){
    const s=n.entradas[i]
-   if(n.salidas.some(t=>giroLegal(s,t)))continue
+   if(salidasDe(s,n.salidas).length)continue
    n.entradas.splice(i,1)
    const k=s.a.salidas.indexOf(s);if(k>=0)s.a.salidas.splice(k,1)
    s.muerto=true;cola.push(s.a)
@@ -196,7 +200,7 @@ function marcarCiegas(){
  while(cola.length){
   const n=cola.pop()
   for(const s of n.entradas){
-   if(s.ciega||s.tipo>1||n.salidas.some(t=>!t.ciega&&giroLegal(s,t)))continue
+   if(s.ciega||s.tipo>1||salidasDe(s,n.salidas).some(t=>!t.ciega))continue
    s.ciega=true
    if(adentro(s.a))cola.push(s.a)
   }
@@ -205,10 +209,15 @@ function marcarCiegas(){
 function giroLegal(s,t){
  return (t.b.x!==s.a.x||t.b.z!==s.a.z)&&s.u*t.u+s.v*t.v>=-.22
 }
+// Una esquina de ángulo cerrado (la 9 con 192) se dobla si no hay otra salida. Volver por la misma calle es media vuelta.
+function salidasDe(s,l){
+ const legales=l.filter(t=>giroLegal(s,t))
+ return legales.length?legales:l.filter(t=>(t.b.x!==s.a.x||t.b.z!==s.a.z)&&s.u*t.u+s.v*t.v>-.9&&!s.nivelRuta&&!t.nivelRuta)
+}
 function siguiente(s,r,salidas=s.b.salidas){
  let mejor=null,puntos=-Infinity
- for(const t of salidas){
-  if(!giroLegal(s,t)||r?.corredor&&!enCorredor(r.corredor,t,s))continue
+ for(const t of salidasDe(s,salidas)){
+  if(r?.corredor&&!enCorredor(r.corredor,t,s))continue
   const dot=s.u*t.u+s.v*t.v
   let score=3*dot+(t.nombre===s.nombre?1.25:0)+.12*t.sentido+.08*t.tipo
   if(r&&salidas.length>1&&(s.subterraneo!==undefined||t.subterraneo!==undefined)){
@@ -522,12 +531,14 @@ function confluyen(r,b,distancia){
  return false
 }
 const PACIENCIA=5
-function limite(q,r,p){
+function limite(q,r,p,dt=0){
  const u=sin(q.a),v=-cos(q.a)
  r.cediendo=false;r.obstaculo=false
  const urgente=!!q.emergencia
  let maximo=min(urgente?min(19,r.vel*1.75):q.huye>p.movilidad?.reloj?r.vel*1.5:r.vel,p.movilidad?.regular(q,r)??Infinity)
- if(!urgente)maximo=min(maximo,abrirPaso(q,r,u,v))
+ if(q.pinchadas)maximo*=.45
+ if(!urgente)maximo=min(maximo,abrirPaso(q,r,u,v),media?.turno(q,r,circulando,posicion,sobra(q),dt)??Infinity)
+ const conTurno=r.turno&&r.paso&&r.d>r.paso.desde-12
  function ceder(t,separacion,ancho,variacion=0){
   const dx=t.x-q.x,dz=t.z-q.z
   if(abs(dx)>22||abs(dz)>22||abs((t.seat?.nivel??t.nivel??0)-(q.nivel||0))>2.4)return
@@ -535,6 +546,11 @@ function limite(q,r,p){
   if(frente<0)return
   if(variacion)ancho+=variacion*abs(sin(t.a-q.a))
   if(abs(dx*v-dz*u)>ancho)return
+  // A medio giro, el parqueado que se ve al frente puede no estar en el camino.
+  if(variacion===1.13&&!r.maniobra){
+   const [x,z,a]=posicion(r,min(r.l,r.d+frente))
+   if(abs((t.x-x)*cos(a)+(t.z-z)*sin(a))>2.04)return
+  }
   if(t!==p&&!q.bus&&frente<17&&abs(t.marcha||0)<.5){
    const s=r.pasos[r.i].s
    if(s.unico&&s.ancho>=3.5){
@@ -562,10 +578,11 @@ function limite(q,r,p){
    if(q===t||abs(dx)>24||abs(dz)>24||abs((t.nivel||0)-(q.nivel||0))>2.4)continue
    const b=circulando.get(t)
    if(!b)continue
+   if(b.vuelta){ceder(t,9.5+extra,5.2);continue}
    const frente=dx*u+dz*v,lateral=dz*u-dx*v,giro=sin(t.a-q.a)
    // Orden común en la bisectriz, incluso si ambos ven al otro delante.
    // El de atrás abre el hueco antes de perder la separación lateral.
-   if(!urgente&&!decidido&&abs(frente)<10&&abs(lateral)<10&&cos(t.a-q.a)>.55&&
+   if(!urgente&&!decidido&&!(conTurno&&b.paso&&!b.turno)&&abs(frente)<10&&abs(lateral)<10&&cos(t.a-q.a)>.55&&
       (abs(lateral)>1.65||abs(giro)>.15)){
     const ventaja=(frente+dx*sin(t.a)-dz*cos(t.a))*.5
     if(confluyen(r,b,ventaja)){
@@ -592,7 +609,7 @@ function limite(q,r,p){
     }
     continue
    }
-   if(decidido)continue
+   if(decidido||conTurno&&b.paso&&!b.turno)continue
    // El que ya entró al cruce conserva el paso. Al llegar juntos cede la vía menor.
    const otro=-lateral/giro,cruce=frente+otro*cos(t.a-q.a)
    if(otro< -4-(t.bus&&t.contorno?t.contorno.largo+t.contorno.centro-2.24:0)||cruce<3.4||cruce>17+extra||otro>18)continue
@@ -733,10 +750,12 @@ function abrirPaso(q,r,u,v){
 }
 function moverOrilla(q,r,p,dt){
  const antes=r.orilla||0,meta=r.arrimar||0
- if(antes===meta)return
+ // Quieto no se corre de lado: al arrancar daría un salto.
+ if(antes===meta||r.parado&&abs(antes)>.45)return
  r.orilla=antes+max(-.7*dt,min(.7*dt,meta-antes))
- // Si ahí hay un carro parqueado o un andén, se queda como venía.
- if(abs(r.orilla)>abs(antes)&&!despejado(q,r,p,r.d,r.d+6,3))r.orilla=antes
+ // Si ahí hay un carro parqueado o un andén, se queda como venía. De metro en metro:
+ // más separadas, las muestras se saltan al último parqueado de la fila.
+ if(abs(r.orilla)>abs(antes)&&!despejado(q,r,p,r.d-1,r.d+6,1))r.orilla=antes
 }
 // ¿Queda libre el carril por donde pasa la ambulancia, de d a fin? Mira a dónde llegan los demás mientras ella pasa.
 // Por la mitad de la vía (`mitad`) sólo estorba quien venga de frente sin arrimarse.
@@ -879,6 +898,9 @@ export function incorporar(q,r,v=0){
  q.enFila=q.recogiendo=q.enParada=false;q.ambarX=undefined;q.hastaRojo=Infinity;q.nx=null
  circulando.set(q,r)
 }
+const manos={circulando,ruta,posicion,salidas:s=>nodos.get(claveNodo(s.b.x,s.b.z))?.salidas??[],
+ pasoLibre(q,p,x,z,a,h,roce){rozando=!!roce;const libre=pasoLibre(q,p,x,z,a,h);rozando=false;return libre},
+ mover(q,x,z,a){ubicarAuto(q,x,z,a);indexarAuto(q,posicionAuto.get(q))}}
 export const circula=q=>circulando.has(q)
 export const anticipoTransito=(p,maximo=220)=>p.seat?min(maximo,max(0,(abs(p.v||0)-8)*11)):0
 export function transito(p,dt,vecinas,metros=0){
@@ -1017,6 +1039,7 @@ function simular(p,dt,vecinas){
   }
   if(r.maniobra&&r.d>=r.maniobra.fin)r.maniobra=null
   if(r.d-r.pasos[0].inicio>65&&r.i>10)recortar(r,r.d)
+  if((r.vuelta||!r.siguiente&&!r.corredor&&!r.maniobra&&!r.reversa)&&media?.devolverse(q,r,p,dt,manos))continue
   // Ante un obstáculo quieto, iniciar el cambio cuando aún hay espacio
   // para el giro. Una vez pegado al parachoques tocaría dar reversa.
   if(!q.bus&&!r.cediendo&&!r.maniobra&&!r.reversa&&r.v>1&&r.d>=(r.explorar??0)){
@@ -1038,7 +1061,7 @@ function simular(p,dt,vecinas){
    else if(!r.maniobra&&(r.buscarPaso=(r.buscarPaso??0)-dt)<=0){r.buscarPaso=.3;r.maniobra=adelantarDeUrgencia(q,r,p)}
   }
   const marchaAtras=r.reversa
-  let tope=marchaAtras?2:r.maniobra&&!r.maniobra.urgente?min(4.65,p.movilidad?.regular(q,r)??Infinity):min(limite(q,r,p),max(0,(r.l-r.d-2)*1.1))
+  let tope=marchaAtras?2:r.maniobra&&!r.maniobra.urgente?min(4.65,p.movilidad?.regular(q,r)??Infinity):min(limite(q,r,p,dt),max(0,(r.l-r.d-2)*1.1))
   if(!marchaAtras&&!q.bus&&!q.enFila&&!r.maniobra&&!r.cediendo&&r.obstaculo&&r.d>=(r.explorar??0)){
    r.explorar=r.d+3
    const salida=sobrepaso(q,r,p,r.d)
@@ -1071,7 +1094,9 @@ function simular(p,dt,vecinas){
    }
   }
   if(!q.bus&&!q.enFila&&!r.cediendo&&!r.reversa&&r.parado>=1.1+(r.orden%7)*.13&&r.parado>=r.reintentar&&r.l-r.d>6){
-   resolverBloqueo(q,r,p);r.reintentar=r.parado+1.15+(r.orden%4)*.17
+   resolverBloqueo(q,r,p)
+   r.reversa??=media?.retirada(q,r,circulando,posicion,d=>despejado(q,r,p,r.d,d))??null
+   r.reintentar=r.parado+1.15+(r.orden%4)*.17
   }
  }
  if(repintar)moveTraffic(0,p)
@@ -1080,6 +1105,7 @@ function simular(p,dt,vecinas){
 // Se toma una copia del itinerario, nunca la posición del carro como objetivo.
 // La moto puede adelantar una fila por un hueco libre sin arrastrar al ciclista.
 export function rutaLigera(q,p,inicial=false){
+ if(media?.prefiereCiclorruta(q)&&media.rutaCiclo(q,p,inicial,enVista))return true
  let saltar=(q.turno*7+(q.intento??0))%max(1,circulando.size)
  q.intento=(q.intento??0)+1
  for(const [auto,r] of circulando){
@@ -1098,12 +1124,14 @@ export function rutaLigera(q,p,inicial=false){
   // termina en la boca se quedarían detenidas en el carril (Cra 13A en Bavaria).
   if(copia.pasos.some(pa=>pa.inicio+pa.s.l>inicio&&(pa.s.nivelRuta||pa.s.subterraneo)))continue
   q.ruta=copia;q.d=inicio
+  copia.tope=q=>media?.turnoLigero(q,copia,circulando,posicion)??Infinity
   if(muestraLigera(q,q.d)){q.origenLigero=auto;return true}
  }
  return false
 }
 export function muestraLigera(q,d){
  const r=q.ruta
+ if(r.pts)return media.muestraCiclo(q,d)
  if(d>r.l-35){
   r.d=d
   if(!r.siguiente){

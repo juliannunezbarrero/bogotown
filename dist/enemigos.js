@@ -200,7 +200,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
  }
  function activar(e,si){
   e.activo=si;e.vida=e.vidaMax;e.caida=0;e.tumbo=null;e.ataque=-1;e.espera=1.2+Math.random();e.suelo=null
-  e.ve=false;e.revisar=0;e.rastroX=p.x;e.rastroZ=p.z;e.esquiva=0;e.herido=0;e.cobertura=null
+  e.ve=false;e.revisar=0;e.rastroX=p.x;e.rastroZ=p.z;e.esquiva=0;e.herido=0;e.cojo=false;e.cobertura=null
   e.vel=0;e.tor=0;e.giro=null;e.salir=null;e.empuje=null;e.atasco=0;e.mejor=Infinity
   if(e.av.raiz)e.av.raiz.rotation.x=0
   if(!si){e.av.actualizar(0,{visible:false});e.tag.visible=false}
@@ -297,23 +297,33 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   return {t:mejor.t,cabeza:mejor.cabeza,golpe(daño){
    if(usado||!vivo(mejor.e))return
    usado=true
-   return golpear(mejor.e,daño)
+   const L=Math.hypot(u,w)||1,delito=golpear(mejor.e,daño,{dx:u/L,dz:w/L,alto:(y+v*mejor.t-(mejor.e.suelo??0))/alto(mejor.e)})
+   this.baja=!mejor.e.vida
+   return delito
   }}
  }
- function golpear(e,daño){
+ function golpear(e,daño,tiro){
   if(!vivo(e)||!(daño>0))return
   const primera=e.vida===e.vidaMax
   e.vida=Math.max(0,e.vida-daño)
-  e.herido=.28;e.revisar=0
+  // El tiro lo sacude hacia donde iba la bala, le corta el paso y el disparo que preparaba; en la pierna, además cojea.
+  e.herido=tiro?.5:.28;e.revisar=0
+  if(tiro){
+   const f=tiro.dx*sin(e.a)-tiro.dz*cos(e.a)
+   e.sacude={f:f>0?1:-1,l:semilla(e.nombre+e.vida)%2?1:-1}
+   e.vel*=.25;e.ataque=-1
+   if(tiro.alto<.48)e.cojo=true
+   if(!e.empuje&&!e.tumbo)e.empuje={x:tiro.dx,z:tiro.dz,dist:.22,hecho:0,t:0,T:.3,auto:null}
+  }
   e.rastroX=p.x;e.rastroZ=p.z
   alGolpear?.(e,e.vida===0,primera)
-  e.espera=Math.min(e.espera,.35)
+  e.espera=tiro?Math.max(.55,Math.min(e.espera,.9)):Math.min(e.espera,.35)
   // Rematado en el piso: se queda como cayó. Si ya se estaba parando, vuelve a caer desde donde iba.
   if(!e.vida&&e.tumbo){
    if(e.tumbo.alzar>0)Object.assign(e.tumbo,{quieto:false,t:.25,w:.55,choques:0})
    e.caida=.001;e.tumbo.alzar=0;e.alMorir?.(e)
   }
-  else if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,libreParaCaer,semilla(e.nombre+e.x));e.alMorir?.(e)}
+  else if(!e.vida){e.caida=.001;e.tumbo=iniciarCaida(e.x,e.z,e.a,libreParaCaer,tiro?e.sacude.f>0?0:1:semilla(e.nombre+e.x));e.alMorir?.(e)}
   if(e.policia)return 'delito'
  }
 
@@ -353,6 +363,8 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   if(!e.cobertura&&!salud.muerto&&e.persigue&&e.ve&&e.esquiva&&d>4&&d<16&&!objetivo){
    const lateral=dx;dx=-dz*e.lado;dz=lateral*e.lado;objetivo=1.65
   }
+  if(e.cojo)objetivo=min(objetivo,1.5)
+  else if(e.vida<e.vidaMax*.45)objetivo=min(objetivo,2.6)
   const acel=objetivo>e.vel?3:4.5
   e.vel+=limitar(objetivo-e.vel,acel*dt)
   if(e.vel<.05&&!objetivo)e.vel=0
@@ -419,7 +431,7 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   // Las automáticas tiran ráfagas cortas; las demás, un tiro y pausa
   e.espera=e.arma.auto?(Math.random()<.65?e.arma.cadencia*1.6:1.4+Math.random()*.8):Math.max(1.3,e.arma.cadencia*2.6)+Math.random()*.7
   if(e.policia&&!e.esquiva){e.lado=-e.lado;e.esquiva=.65;cubrir(e,d)}
-  e.ataque=0;alDisparar?.(e.x,e.z,e.arma.id)
+  e.ataque=0;
   const prob=Math.max(.1,.48-d*.012)*(p.seat?.5:1)*(e.precision??1)
   const acierto=Math.random()<prob,fallo=acierto?0:(Math.random()-.5)*2.4
   const tx=p.x+fallo,ty=(objetivoY?.()??piso(p.x,p.z)+(p.seat?.9:1.2))+(acierto?0:Math.random()),tz=p.z+fallo
@@ -428,7 +440,9 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
   if(arma?.visible)arma.getWorldPosition(v)
   else v.set(e.x+sin(e.a)*.4,suelo+(e.av.medidas?.hombro??1.42),e.z-cos(e.a)*.4)
   const L=Math.hypot(tx-v.x,ty-v.y,tz-v.z)||1,boca=e.arma.clase===2?.5:.2
-  trazo(v.x+(tx-v.x)/L*boca,v.y+(ty-v.y)/L*boca,v.z+(tz-v.z)/L*boca,tx,ty,tz)
+  const bx=v.x+(tx-v.x)/L*boca,by=v.y+(ty-v.y)/L*boca,bz=v.z+(tz-v.z)/L*boca
+  trazo(bx,by,bz,tx,ty,tz)
+  alDisparar?.(e.x,e.z,e.arma.id,bx,by,bz,tx,ty,tz,e.arma.clase)
   if(acierto)salud.dañar(e.arma.daño*.25,tr('Te dio {nombre}',{nombre:e.nombre}))
  }
 
@@ -489,7 +503,15 @@ export function enemigos({T,scene,p,altura,salud,alDisparar,alGolpear,despejado=
    else{
     if(e.av.raiz)e.av.raiz.rotation.x=0
     torcer(e.av,e.tor);levantarPie(e)
-    if(e.herido)huesos(e.av)?.torso.rotateX(-.19*sin(PI*e.herido/.28))
+    const h=(e.herido||e.vida<e.vidaMax*.45||e.cojo)&&huesos(e.av)
+    if(h){
+     const s=e.herido?sin(PI*min(1,e.herido/(e.sacude?.5:.28))):0,g=e.sacude
+     h.torso.rotateX(g?.3*g.f*s:-.19*s)
+     if(g){h.espalda.rotateY(.4*g.l*s);h.cabeza.rotateX(.3*g.f*s)}
+     // Malherido queda encorvado.
+     if(e.vida<e.vidaMax*.45)h.espalda.rotateX(.16)
+     if(e.cojo&&e.vel)e.av.raiz.position.y-=.05*max(0,sin(e.rengo=(e.rengo||0)+dt*8))
+    }
    }
   }
   for(let i=trazos.length-1;i>=0;i--){

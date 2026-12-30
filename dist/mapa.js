@@ -273,7 +273,7 @@ const nombreDe=d=>traducir(d[0]),zonaDe=d=>traducir(d[1])
 // En inglés una vía genérica («Vía de servicio») aparece también por su traducción.
 const viaTraducida=(via,q)=>{const s=tr(via);return s!==via&&normalizar(s).includes(q)}
 
-export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],enEncargo=()=>false){
+export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],enEncargo=()=>false,ruta=null){
  const modal=$('#barrio'),foto=$('#vistaMapa'),list=$('#paradas'),aqui=$('#aqui')
  const panel=$('#atlas'),luz=$('#luz'),cerrar=$('#cerrarMapa'),pie=$('#columna .pie')
  modal.setAttribute('aria-label',tr('Mapa de Bogotá'))
@@ -368,9 +368,11 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  function indicar(ctx,s){
   const x=marca[2]-p.x,z=marca[3]-p.z,d=Math.hypot(x,z)
   if(d<7){fijar(null);return}
-  if(ultimoMetro!==Math.round(d)){
-   ultimoMetro=Math.round(d)
-   miniTexto.textContent='◆ '+distancia(d)
+  // Con la ruta trazada, lo que falta por la calle; si no, en línea recta.
+  const falta=ruta?.trazo?ruta.metros??d:d
+  if(ultimoMetro!==Math.round(falta)){
+   ultimoMetro=Math.round(falta)
+   miniTexto.textContent='◆ '+distancia(falta)
   }
   const a=Math.atan2(z,x),r=Math.min(176,d*s)
   ctx.save();ctx.translate(220,220);ctx.rotate(a);ctx.translate(r,0)
@@ -399,6 +401,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    const m=[10,20,50,100,200,500,1000,2000,5000,10000].find(n=>n*s>=36)||10000
    escala.style.width=(m*s)+'px';escala.textContent=distancia(m)
   }
+  if(!local())ruta?.pintar(g,p,proyectar,5)
   const [px,py]=proyectar(p.x,p.z)
   aqui.hidden=px<0||py<0||px>w||py>h
   punto(aqui,limitar(px,9,w-9),limitar(py,9,h-9))
@@ -823,5 +826,5 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    if(e.target===ultimo&&!e.shiftKey||e.target===primer&&e.shiftKey){e.preventDefault();(e.shiftKey?ultimo:primer).focus()}
   }
  },true)
- return {get marca(){return marca},indicar,mando}
+ return {get marca(){return marca},indicar,mando,refrescar}
 }

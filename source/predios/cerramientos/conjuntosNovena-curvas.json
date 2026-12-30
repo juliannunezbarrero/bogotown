@@ -1,0 +1,59 @@
+{
+ "predio": "Conjunto de la Carrera 9 con Calle 191",
+ "fuente": "Lindero: lote de Catastro de Bogotá y ortoimagen 2025 del Distrito. Tipo de reja y entrada, vistos desde la calle.",
+ "dentro": [
+  -2580,
+  -10020
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.2,
+   "seto": {
+    "alto": 1.5,
+    "fondo": 0.8
+   },
+   "puntos": [
+    [
+     -2511.7,
+     -10037.0
+    ],
+    [
+     -2510.7,
+     -10030.6
+    ],
+    [
+     -2512.5,
+     -10024.3
+    ],
+    [
+     -2515.4,
+     -10020.6
+    ],
+    [
+     -2601.8,
+     -9938.9
+    ],
+    [
+     -2643.9,
+     -10020.8
+    ],
+    [
+     -2532.5,
+     -10078.1
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2611.5,
+   "z": -9957.5,
+   "ancho": 8,
+   "color": "#1d1f21"
+  }
+ ]
+}

@@ -10,9 +10,9 @@ const importar = nombre => import(pathToFileURL(join(tmp, nombre + '.js')))
 
 try {
   await Promise.all([
-    ...['three.core.min.js', 'three.module.min.js', 'desgaste.js'].map(nombre => copyFile(new URL(nombre, base), join(tmp, nombre))),
+    ...['three.core.min.js', 'three.module.min.js', 'desgaste.js', 'impactos.js'].map(nombre => copyFile(new URL(nombre, base), join(tmp, nombre))),
     writeFile(join(tmp, 'package.json'), '{"type":"module"}'),
-    writeFile(join(tmp, 'cars.js'), 'export const cars = [], traffic = []')
+    writeFile(join(tmp, 'cars.js'), 'export const cars = [], traffic = [], posadas = []; export const ubicarAuto = c => posadas.push(c)')
   ])
   const [T, {cars, traffic}, {desgaste}] = await Promise.all(['three.module.min','cars','desgaste'].map(importar))
   const scene = new T.Scene(), fx = desgaste(T, scene)
@@ -54,6 +54,11 @@ try {
   assert.equal(primer.salud,100,'Consultar el contacto no debe causar daño')
   assert.equal(primer.m.material,chapa)
   assert.equal(scene.children.length,4)
+
+  // Un choque hunde la chapa del que se le dice, no la del vecino.
+  assert.ok(fx.chocar(inferior,x,y-5.4,z-3.7,12))
+  assert.equal(inferior.salud,88);assert.equal(primer.salud,100);assert.equal(fx.chocar({...inferior,ride:true},x,y,z,12),false)
+  fx.reparar(inferior)
 
   contacto.golpe(14)
   assert.equal(primer.salud,86)

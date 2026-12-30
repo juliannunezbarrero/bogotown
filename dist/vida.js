@@ -8,11 +8,13 @@ import {hueco94,islote94} from './hundido.js'
 import {excavado} from './desniveles.js'
 import {rutaPeatonal} from './carriles.js'
 import {separadores} from './franjaSeparador.js'
-import {bloqueo,carrilParalelo} from './espacio.js'
+import {bloqueo,carrilParalelo,fueraCalzada} from './espacio.js'
+import {cambios,tocaPoste} from './calzadaCerrada.js'
 import {enCorredor} from './cierreBavaria.js'
 import {T,scene,mobile,hour} from './render.js'
 import {cars,sports} from './cars.js'
 import {modeloPersona,escenaEditable,personaDe,anticiparPersona} from './modelosPersonas.js'
+import {entraAlTren,pasosTren} from './calzadaCerrada.js'
 
 export async function bytes(file,signal){
  const r=await fetch('calle/'+file+'.bin'+(file==='coupe'?'?m=cpe2':''),{signal})
@@ -1099,7 +1101,8 @@ export function alarmaPeatones(x,z,radio=38){
 function huir(q,a,dt){
  const t=1-abs(1-q.f)
  const f=a.signo>0?t:2-t,fin=a.signo>0?1:2
- a.ritmo=paso((a.t-.18)/.34)*(1+.96*paso((a.fin-a.t)/.84))
+ a.ritmo=paso((a.t-.18)/.34)*(1+.96*paso((a.fin-a.t)/.84)*(a.cojea??1))
+ if(a.ritmo>.1&&(fin-f)*q.len<.55&&seguir(q)){a.signo=1;return}
  const siguiente=min(fin,f+dt*q.vel*a.ritmo/q.len)
  const fase=1-abs(1-siguiente)
  q.espera=a.ritmo<.1||fin-f<.001||!!bloqueo(q.x+(q.u-q.x)*fase,q.z+(q.v-q.z)*fase,.28,null,true,q.nivel||0)
@@ -1109,9 +1112,15 @@ const sobresaltoDe=r=>r?paso(r.t/.095)*(1-paso((r.t-.13)/.58)):0
 // La cadera del sobresalto se mueve en animar antes del IK: las rodillas ceden
 // y los pies no se hunden ni resbalan.
 function encoger(q){
- const s=max(sobresaltoDe(q.reaccion),q.resguardo||0)
+ const s=max(sobresaltoDe(q.reaccion),q.resguardo||0),herido=q.salud<100&&!q.reaccion&&!q.caida
+ // Herido huye encorvado; con el tiro en la pierna, cojea a cada paso.
+ if(herido){
+  q.cadera.rotateX(.17)
+  if(q.pierna)q.cadera.position.y-=.035+.045*max(0,sin(q.action.time/q.action.getClip().duration*2*PI))
+ }
  if(!s)return
- q.cadera.rotateX(-.26*s)
+ if(q.reaccion?.tiro){q.cadera.rotateX((q.reaccion.espalda?.3:-.3)*s);q.cadera.rotateY(.45*(q.lado||1)*s)}
+ else q.cadera.rotateX(-.26*s)
  q.cadera.position.y-=.095*s
 }
 function poseReaccion(q){
@@ -1124,17 +1133,26 @@ function poseReaccion(q){
  const caida=r?.caida?paso((r.t-.12)/duracion)*(golpe?1-paso((r.t-7)/.93):1):0
  const sale=(q.conductor||q.guion)&&q.edad<.62?1-paso(q.edad/.62):0
  q.caida=caida
+ // Una mano aprieta la herida mientras huye y al recibir el tiro.
+ const aprieta=r?.tiro?sobresaltoDe(r)*(1-caida):q.salud<100&&!r&&!q.pierna?.9:0
+ if(aprieta){
+  const b=q.brazos[q.lado>0?0:1]
+  mezclarGiro(b.h,-.5,b.k*.55,-b.k*.3,aprieta)
+  ponerPose.setFromAxisAngle(b.eje,-1.75);b.c.quaternion.slerp(ponerPose,aprieta)
+ }
  if(!sobresalto&&!caida&&!sale)return
  q.cadera.position.y-=.33*sale
  mezclarGiro(q.cadera,.28,0,0,sale)
- mezclarGiro(q.cadera,-1.51+.32*apoyo,apoyo*.33*lado,.11*lado,caida)
- const piso=golpe ? .145+.105*apoyo : .25
+ mezclarGiro(q.cadera,r?.espalda?1.48:-1.51+.32*apoyo,apoyo*.33*lado,.11*lado,caida)
+ const piso=golpe ? .145+.105*apoyo : r?.espalda?.385:.25
  q.cadera.position.y+=(piso-q.cadera.position.y)*caida
  q.cabeza.rotateX(.29*sobresalto-.14*sale)
  mezclarGiro(q.cabeza,.21,.17,0,caida)
  for(let i=0;i<2;i++){
   const b=q.brazos[i],l=q.piernas[i]
-  const peso=max(sobresalto,sale)
+  // Un tiro no se recibe con las dos manos arriba: el otro brazo se suelta hacia afuera.
+  const peso=r?.tiro?0:max(sobresalto,sale)
+  if(r?.tiro&&i!==(q.lado>0?0:1))mezclarGiro(b.h,-.5,0,-b.k*.95,sobresalto*(1-caida))
   mezclarGiro(b.h,sale?-1.12:-1.42+i*.38,b.k*.12,-b.k*.45,peso)
   ponerPose.setFromAxisAngle(b.eje,sale?-1.08:-1.39)
   b.c.quaternion.slerp(ponerPose,peso)
@@ -1166,10 +1184,10 @@ function animar(q,dt,t,x,z,d){
   const geo=d>(q.piel.geometry===pl.lejos?LEJOS-3:LEJOS)?pl.lejos:pl.cerca
   if(q.piel.geometry!==geo)q.piel.geometry=geo
  }
- q.giro=q.len?extremo-1+paso(.5+(q.f-extremo)*q.len/.94):0
- const a=q.reaccion?.a??q.rumbo??(q.len?atan2(q.u-q.x,q.v-q.z)+PI*q.giro:q.x>50?-1.3:2.99)
+ q.giro=q.corrido&&!extremo?0:q.len?extremo-1+paso(.5+(q.f-extremo)*q.len/.94):0
+ const a=q.reaccion?.a??q.rumbo??(q.len?atan2(q.u-q.x,q.v-q.z)+PI*q.giro-(q.sesgo||0):q.x>50?-1.3:2.99)
  const r=a-g.rotation.y
- g.rotation.y+=q.nuevo?r:atan2(sin(r),cos(r))*min(1,dt*8)
+ g.rotation.y+=q.nuevo?r:atan2(sin(r),cos(r))*min(1,dt*(q.tramo?5:8))
  const u=sin(g.rotation.y),v=cos(g.rotation.y)
  const h=altura(x,z)
  g.position.set(x,(q.pisos?pisoDe(q,x,z):q.suelo)+h+(q===casaloma?.017*paso((z+82.1)/.36):0),z)
@@ -1276,12 +1294,12 @@ const limite=mobile?8:16,rad=mobile?46:69
 // de dibujo. Nunca ampliar la espera de la pantalla inicial por ese margen.
 const anticipo=rad+20,proteger=mobile?30:44
 const conductores=[]
-// Gente con guion propio (parqueaderos.js): su dueño mueve x, z y rumbo.
+// Gente con guion propio (parqueaderos.js, genteNovena.js): su dueño mueve x, z y rumbo.
 const guiados=[]
-export function llamarGuiado({x,z,rumbo,suelo}){
+export function llamarGuiado({x,z,rumbo,suelo,modelo}){
  const tipos=[...clases.keys()].filter(k=>typeof k==='number'),h=Math.imul(Math.round(x*137+z*197)+guiados.length*7919+Math.round(tiempo*10),2654435761)>>>5
  const tipo=tipos.length?tipos[h%tipos.length]:h%4
- const q={guion:true,tipo,modelo:clases.get(tipo)??personaDe(tipo,h),nivel:0,suelo,x,z,u:x,v:z,len:1,f:.5,vel:1.2+h%5*.06,rumbo,edad:1,espera:false,sale:false,inicio:tiempo}
+ const q={guion:true,tipo,modelo:modelo??clases.get(tipo)??personaDe(tipo,h),nivel:0,suelo,x,z,u:x,v:z,len:1,f:.5,vel:1.2+h%5*.06,rumbo,edad:1,espera:false,sale:false,inicio:tiempo}
  guiados.push(q)
  return q
 }
@@ -1361,15 +1379,24 @@ export function tocarPeaton(x,y,z,tx,ty,tz,radio=0){
  const g=peaton.g,L=hypot(u,w)
  const dx=L>1e-5?u/L:-sin(g.rotation.y),dz=L>1e-5?w/L:-cos(g.rotation.y)
  let usado=false
+ const s0=g.scale.y
  return {t,cabeza:cabezazo,golpe(danio){
   if(usado||peaton.g!==g||!g.visible||peaton.reaccion?.caida||!(danio>0))return
   usado=true
   const primera=(peaton.salud??100)===100
   peaton.salud=max(0,(peaton.salud??100)-danio)
   const caida=peaton.salud===0
-  peaton.reaccion={t:0,caida,dx,dz,a:atan2(-dx,-dz),dist:caida?.7:.46,recorrido:0}
+  // Por la espalda se va de frente; por delante, de espaldas. Nadie se voltea para caer.
+  const espalda=sin(g.rotation.y)*dx+cos(g.rotation.y)*dz>.25
+  const zona=(y+v*t-g.position.y)/s0
+  peaton.pierna=zona<.85;peaton.lado=(peaton.id>>>3)%2?1:-1
+  peaton.reaccion={t:0,caida,dx,dz,a:espalda?atan2(dx,dz):atan2(-dx,-dz),dist:caida?.7:.46,recorrido:0,tiro:radio<.15,espalda}
   if(caida)peaton.alarma=null
-  else alarmar(peaton,x,z)
+  else{
+   alarmar(peaton,x,z)
+   // Quien ya tiene un tiro no se calma en cuatro segundos; muy malherido, corre menos.
+   if(peaton.alarma){peaton.alarma.fin=max(peaton.alarma.fin,peaton.alarma.t+16);peaton.alarma.cojea=peaton.pierna?.55:peaton.salud<45?.68:.9}
+  }
   return caida?'bajaPeaton':primera?'peaton':'herida'
  }}
 }
@@ -1397,6 +1424,17 @@ function desplazar(q,x,z,dt){
  // conservar la caída hasta que el modelo salga de la vista.
  if(r.caida?r.auto&&r.t>=7.93:r.t>=.78)q.reaccion=null
 }
+// Los postes llegan con el detalle de la cuadra, a veces después de elegir la ruta: volver a elegirla si pasa por uno. A
+// quien ya se está viendo no se le cambia de sitio; si se topa con el poste, se devuelve (cederPaso).
+function rodearPostes(inicial){
+ for(const nuevos of cambios.splice(0))for(const grupo of caminantes.values())for(const t of grupo){
+  if(!t.rutas||!inicial&&t.rutas.some(q=>q.g?.visible))continue
+  if(!nuevos.some(o=>o.x>t.x0&&o.x<t.x1&&o.z>t.z0&&o.z<t.z1&&t.rutas.some(q=>abs((o.x-q.x)*(q.v-q.z)-(o.z-q.z)*(q.u-q.x))<(.36+o.r)*q.len)))continue
+  for(const q of t.rutas)if(q.g)retirar(q)
+  t.rutas=t.linea=null;centroX=Infinity
+ }
+}
+const estorbo=(x,z,r)=>bloqueo(x,z,r,null,false)||tocaPoste(x,z,r)
 function aceras(vecinas,p){
  const dx=p.x-centroX,dz=p.z-centroZ
  if(dx*dx+dz*dz<144&&vecinas.length===caminantes.size){
@@ -1439,6 +1477,10 @@ function aceras(vecinas,p){
   if(!t.rutas){
    if(t.x0>centroX+margen||t.x1<centroX-margen||t.z0>centroZ+margen||t.z1<centroZ-margen)continue
    t.rutas=resolverTramo(t)
+   const r=t.rutas[0]
+   // Por dónde se puede seguir andando, aunque quien nació aquí ya se haya ido.
+   t.linea=r&&!r.pisos?[[r.x,r.z],[r.u,r.v]]:null
+   if(r&&!r.pisos&&!r.par)r.tramo=t
   }
   incluir(t.rutas)
  }
@@ -1459,7 +1501,7 @@ function pasoOcupado(x,z,u,v){
  return hueco94(x,z)||islote94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35,altura)||carrilParalelo(x,z,u,v)||enCorredor(x,z)||!!scene.userData?.bultos?.(x,z,.25)
 }
 function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio,pisos}){
- const {A,B,start,fin,ancho:linea}=rutaPeatonal(x,z,u,v,a,b,ancho,bloqueo,pasoOcupado)
+ const {A,B,start,fin,ancho:linea}=rutaPeatonal(x,z,u,v,a,b,ancho,estorbo,pasoOcupado)
  if(fin-start<5.5)return []
  const T=semilla%4,f=(semilla%919)/460,vel=pareja?1.09+semilla%5*.042:1.03+(semilla%13)*.04
  const base={inicio,suelo:.289,tipo:T,x:A+start*u,z:B+start*v,u:A+fin*u,v:B+fin*v,len:fin-start,f,vel}
@@ -1467,7 +1509,7 @@ function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio,pisos}){
  if(!pareja||base.len<9)return [base]
  // En una pareja ambos caminantes deben caber en toda la longitud del andén.
  const paso=linea>1.35?-.87:.87,dx=-v*paso,dz=u*paso
- for(let t=start;t<=fin+.25;t+=.56)if(pasoOcupado(A+t*u+dx,B+t*v+dz,u,v)||bloqueo(A+t*u+dx,B+t*v+dz,.38,null,false))return [base]
+ for(let t=start;t<=fin+.25;t+=.56)if(pasoOcupado(A+t*u+dx,B+t*v+dz,u,v)||estorbo(A+t*u+dx,B+t*v+dz,.38))return [base]
  base.par=(semilla%21)+1;base.lado=-1
  return [base,{...base,tipo:(T+1+((semilla>>>5)%3))%4,
   x:base.x+dx,z:base.z+dz,u:base.u+dx,v:base.v+dz,lado:1}]
@@ -1515,8 +1557,86 @@ function solapado(q){
  }
  return false
 }
+// Motos y bicicletas, que no están en la lista de los carros.
+let ligeros=[]
+function tocaLigero(q){
+ for(const o of ligeros)if(o.activo&&abs(o.x-q.px)<2&&abs(o.z-q.pz)<2){
+  const x=q.px-o.x,z=q.pz-o.z,u=sin(o.a),v=-cos(o.a)
+  if(abs(x*u+z*v)<1.2&&abs(x*v-z*u)<.6)return true
+ }
+ return false
+}
 function ocupado(q){
- return bloqueo(q.px,q.pz,.275,null,true,q.nivel||0,false,consultaPeatones)||solapado(q)
+ return bloqueo(q.px,q.pz,.275,null,true,q.nivel||0,false,consultaPeatones)||solapado(q)||
+  !q.conductor&&q.cruce==null&&!q.pasajera&&!(q.nivel>1)&&(tocaPoste(q.px,q.pz,.16)||tocaLigero(q))
+}
+// Caminar de verdad por la ciudad: al acabarse el tramo, seguir por el andén que continúa o doblar la esquina. Sólo se
+// devuelve quien no encuentra por dónde. El empalme se revisa entero para no bajar a la calzada ni cruzar un poste.
+const EMPALME=12
+function libreHasta(x,z,X,Z){
+ const L=hypot(X-x,Z-z),u=(X-x)/L,v=(Z-z)/L
+ for(let t=.4;t<L;t+=.45)if(estorbo(x+u*t,z+v*t,.3)||pasoOcupado(x+u*t,z+v*t,u,v)||!fueraCalzada(x+u*t,z+v*t,.12))return false
+ return true
+}
+function tomar(q,x,z,X,Z){
+ q.x=x;q.z=z;q.u=X;q.v=Z;q.len=max(.05,hypot(X-x,Z-z));q.f=q.fAnterior=0;q.corrido=true;q.desvio=q.desvioAnterior=0
+}
+function seguir(q){
+ if(!q.tramo)return false
+ const t=1-abs(1-q.f),k=q.f<1?1:-1,hx=k*(q.u-q.x)/q.len,hz=k*(q.v-q.z)/q.len,d=q.desvio||0
+ const x=q.x+(q.u-q.x)*t-(q.v-q.z)/q.len*d,z=q.z+(q.v-q.z)*t+(q.u-q.x)/q.len*d
+ if(q.luego&&k>0){const [X,Z]=q.luego;q.luego=null;tomar(q,x,z,X,Z);return true}
+ const opciones=[]
+ for(const grupo of caminantes.values())for(const o of grupo){
+  if(o===q.tramo||!o.linea||o.x0>x+EMPALME||o.x1<x-EMPALME||o.z0>z+EMPALME||o.z1<z-EMPALME)continue
+  for(let i=0;i<2;i++){
+   const [X,Z]=o.linea[i],[U,V]=o.linea[1-i],D=hypot(X-x,Z-z),L=hypot(U-X,V-Z)
+   if(D>EMPALME||L<5)continue
+   const sigue=((U-X)*hx+(V-Z)*hz)/L,hacia=D>1?((X-x)*hx+(Z-z)*hz)/D:1
+   if(sigue<-.35||hacia<-.3)continue
+   opciones.push([sigue*.6+hacia*.4-D*.05+Math.random()*.7,o,X,Z,U,V,D])
+  }
+ }
+ opciones.sort((a,b)=>b[0]-a[0])
+ for(const [,o,X,Z,U,V,D] of opciones.slice(0,3)){
+  if(D>.6&&!libreHasta(x,z,X,Z))continue
+  q.tramo=o;q.luego=D>.6?[U,V]:null
+  tomar(q,x,z,D>.6?X:U,D>.6?Z:V)
+  return true
+ }
+ return false
+}
+// Avanza d metros. Decide medio metro antes del final para no frenar en cada cuadra.
+function andar(q,d){
+ const f=q.f+d/q.len,fin=q.f<1?1:2,antes=(q.luego&&fin===1?.08:.55)/q.len
+ if(f>=fin-antes&&(q.probo!==fin||f>=fin)){
+  q.probo=fin
+  if(seguir(q)){q.probo=0;return}
+ }
+ if(f>=1)q.corrido=false
+ if(f>=fin)q.probo=0
+ q.f=f%2
+}
+// Quien viene de frente o va más despacio se esquiva de lado, como en cualquier andén. `desvio` es el corrimiento
+// respecto de la línea del tramo; sin nadie cerca, vuelve a ella con el vaivén propio de quien camina.
+function esquivar(q,x,z,dt){
+ const D=q.desvio||0,s=q.f<1?1:-1,U=(q.u-q.x)/q.len,V=(q.v-q.z)/q.len,hx=s*U,hz=s*V
+ let meta=.1*sin(tiempo*.31+q.id%13)
+ const px=x-V*D,pz=z+U*D
+ let cerca=3.4
+ for(const o of anteriores){
+  if(o===q||!o.g?.visible)continue
+  const dx=o.g.position.x-px,dz=o.g.position.z-pz,f=dx*hx+dz*hz,l=dz*hx-dx*hz
+  if(f<.1||f>cerca||abs(l)>.78)continue
+  const a=o.g.rotation.y,igual=sin(a)*hx+cos(a)*hz
+  if(igual>.6&&o.len&&!o.espera&&o.vel>=q.vel-.04)continue
+  cerca=f;meta=s*D-(l>.05?1:-1)*(.82-abs(l))
+ }
+ meta=max(-.75,min(.75,meta))*s
+ const paso=dt*(cerca<3.4?.75:.3),nuevo=D+max(-paso,min(paso,meta-D))
+ if(nuevo!==D&&abs(nuevo)>.12&&abs(nuevo)>abs(D)&&(estorbo(x-V*nuevo,z+U*nuevo,.29)||!fueraCalzada(x-V*nuevo,z+U*nuevo,.1)))return
+ q.sesgo=dt?max(-.5,min(.5,s*(nuevo-D)/dt/q.vel)):0
+ q.desvio=nuevo
 }
 // Si la propuesta invade un vehículo u otro caminante, esperar en la
 // última posición libre. Dar la vuelta si el obstáculo persiste.
@@ -1525,9 +1645,9 @@ function cederPaso(q,dt){
  const {x,z}=q.g.position
  q.px=x;q.pz=z
  if(ocupado(q))return false
- q.f=q.fAnterior;q.espera=true;q.ritmo=0
+ q.f=q.fAnterior;q.desvio=q.desvioAnterior||0;q.espera=true;q.ritmo=0
  q.demora=(q.demora||0)+dt
- if(q.demora>.9){q.f=(2-q.f)%2;q.demora=0}
+ if(q.demora>(q.tramo&&solapado(q)?1.8:.9)){q.f=(2-q.f)%2;q.corrido=false;q.demora=0}
  return true
 }
 // Puesto fijo de cada caminante, de 0 a 1: a cada hora salen los primeros (pulsoCiudad.js).
@@ -1550,6 +1670,8 @@ export function vida(p,dt,now,vecinas,inicial=false){
  const extra=p.seat?min(mobile?28:46,abs(p.v||0)*1.66):0
  extraVista=max(extra,extraVista-12*dt)
  margen=anticipo+12+extraVista
+ ligeros=p.movilidad?.ligeros??[]
+ if(cambios.length)rodearPostes(inicial)
  const candidatas=aceras(vecinas,p)
  // Con otra hora la calle se reparte de nuevo, como al llegar a un sitio.
  const otraHora=genteAntes!==undefined&&genteAntes!==p.gente;genteAntes=p.gente
@@ -1566,7 +1688,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
  for(let i=0;i<numeroConductores+candidatas.length;i++){
   const q=i<numeroConductores?primeros[i]:candidatas[i-numeroConductores]
   if(p.gente<1&&i>=numeroConductores&&q.cruce==null&&!q.pasajera&&!q.reaccion&&turnoDe(q)>=p.gente){if(q.g)retirar(q);continue}
-  q.fAnterior=q.f
+  q.fAnterior=q.f;q.desvioAnterior=q.desvio;q.sesgo=0
   if(q.conductor)apartar(q,dt)
   else if(q.guion)q.inicio=tiempo
   else if(q.len){
@@ -1581,6 +1703,10 @@ export function vida(p,dt,now,vecinas,inicial=false){
      const frente=dx*sin(p.a)-dz*cos(p.a)
      q.espera=!!p.seat&&abs(p.nivel||0)<1&&abs(p.v)>.7&&frente*p.v>0&&
       abs(frente)<3.8+abs(p.v)*.82&&abs(dx*cos(p.a)+dz*sin(p.a))<2.2
+     if(!q.espera&&pasosTren.length){
+      const X=q.x+(q.u-q.x)*t,Z=q.z+(q.v-q.z)*t,s=(q.f<1?.5:-.5)/q.len
+      if(entraAlTren(X,Z,X+(q.u-q.x)*s,Z+(q.v-q.z)*s))q.espera=true
+     }
      if(susto&&!q.espera){
       const X=susto.x-p.x-dx,Z=susto.z-p.z-dz
       if(X*X+Z*Z<49&&abs(q.nivel||0)<1){
@@ -1589,7 +1715,13 @@ export function vida(p,dt,now,vecinas,inicial=false){
        q.espera=true
       }else q.alerta=0
      }else q.alerta=0
-     if(!q.espera)q.f=(q.f+dt*q.vel/q.len)%2
+     // De vez en cuando alguien se detiene un momento a mirar.
+     if(q.tramo&&q.g){
+      q.descanso??=tiempo+12+q.id%47
+      if(tiempo>q.descanso+2+q.id%3)q.descanso=tiempo+25+(q.id>>>4)%50
+      else if(tiempo>q.descanso&&!q.luego)q.espera=true
+     }
+     if(!q.espera)andar(q,dt*q.vel)
     }
    }
    q.inicio=tiempo
@@ -1597,9 +1729,14 @@ export function vida(p,dt,now,vecinas,inicial=false){
   if(q.alarma&&(q.alarma.t+=dt)>=q.alarma.fin)q.alarma=null
   // Deceleración al dar media vuelta y zancadas más cortas mientras pivota.
   let t=1-Math.abs(1-q.f)
-  q.ritmo=q.guion?q.espera?0:1:q.conductor?min(1,3*t+.38,3*(1-t)+.2):min(1,2*min(t,1-t)*q.len)
+  q.ritmo=q.guion?q.espera?0:1:q.conductor?min(1,3*t+.38,3*(1-t)+.2):min(1,2*(q.corrido&&q.f<1?q.luego?1:1-t:min(t,1-t))*q.len)
   if(!q.conductor&&!q.guion&&q.len&&q.ritmo<1)t+=(t>.5?-1:1)*.25*(1-q.ritmo)**2/q.len
   let x=q.x+(q.u-q.x)*t,z=q.z+(q.v-q.z)*t
+  if(q.tramo&&q.g){
+   if(!q.reaccion&&!q.espera&&dt)esquivar(q,x,z,dt)
+   const D=q.desvio||0
+   x-=(q.v-q.z)/q.len*D;z+=(q.u-q.x)/q.len*D
+  }
   if(q.reaccion||q.dx||q.dz){desplazar(q,x,z,dt);x+=q.dx||0;z+=q.dz||0}
   const rx=x-p.x,rz=z-p.z,d2=rx*rx+rz*rz,frente=rx*dx+rz*dz
   // Un cupo separado para los peatones a espalda del jugador evita que

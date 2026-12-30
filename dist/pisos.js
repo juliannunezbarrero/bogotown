@@ -210,10 +210,12 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  const trece=viajeros&&chapineroVida({altura,figuras:viajeros.figuras})
  // San Victorino queda entre dos estaciones: comparte las figuras con sus viajeros.
  const victorino=viajeros&&zonaTVida({altura,figuras:viajeros.figuras,plano:planoVictorino,compartir:viajeros.invitar})
- let simon=null,usaquen=null,cabinas=null
+ let simon=null,usaquen=null,cabinas=null,tren=null
  const zonas=[
   // Cabinas y estaciones del TransMiCable: se ven desde 2,2 km.
   alAcercarse(-7100,12000,-60,20930,'TransMiCable',()=>import('./cableBolivarMarcha.js').then(m=>{cabinas=m.transmicable(T,scene,altura,{estatica})})),
+  // Tren de La Sabana y talanqueras de la Carrera 9 con 192.
+  alAcercarse(-3000,-10800,-1950,-9250,'Tren de la Carrera 9',()=>Promise.all([import('./trenNovena.js'),import('./render.js')]).then(([m,{Batch,mobile}])=>{tren=m.trenNovena({T,scene,altura,Batch,mobile,estatica,autos:[cars,traffic]})})),
   // Parque Simón Bolívar: paseo, trote y corrillos.
   ...viajeros?[alAcercarse(-4600,2200,-1200,5600,'Parque Simón Bolívar',()=>import('./simonBolivarPaseo.js').then(m=>{simon=zonaTVida({altura,figuras:viajeros.figuras,plano:m.planoSimon,compartir:viajeros.invitar})})),
   // Pueblo de Usaquén: terrazas, plaza y mercado de las pulgas (usaquenPlano.js).
@@ -347,7 +349,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   rotation.z=atan((lateral+factor*(fd-fi+rd-ri)/(4*via))*cos(rotation.x))
  }
  enlazarNivel(ajustar)
- operadorBus(buses.bloqueo)
+ operadorBus((x,z,r,nivel,excepto)=>buses.bloqueo(x,z,r,nivel,excepto)||!!tren?.bloqueo(x,z,r,nivel))
  function instalar(inferior=false,tablero=0){
   viaje.soltar();casa=null
   pasarela=0
@@ -565,7 +567,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   terminal.actualizar(p,dt,mats.camara)
   // La cabina del ascensor sube y baja con el jugador adentro.
   if(pasoTerminal!==null&&terminal.viajando)actualizarPiso()
-  puentes.actualizar(x,z);peaton.actualizar(x,z);paso.actualizar(x,z);tuneles.actualizar(x,z);bavaria.actualizar(x,z);cci.actualizar(x,z);subida.actualizar(p,dt);for(const traer of zonas)traer(x,z);cabinas?.actualizar(p)
+  puentes.actualizar(x,z);peaton.actualizar(x,z);paso.actualizar(x,z);tuneles.actualizar(x,z);bavaria.actualizar(x,z);cci.actualizar(x,z);subida.actualizar(p,dt);for(const traer of zonas)traer(x,z);cabinas?.actualizar(p);tren?.actualizar(p,dt)
   quebrada.actualizar(x,z,dt)
   carriles.actualizar(x,z)
   cebras.actualizar(x,z)
@@ -627,7 +629,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
    const e=this.estacion;return e&&viajeros?.activas.find(s=>s.e===e)?.gente.length||0
   }}
  instalar()
- return {get zonaT(){return usaquen?.sonido.rumor?usaquen.sonido:zonaT?.sonido},perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
+ return {get tren(){return tren},get zonaT(){return usaquen?.sonido.rumor?usaquen.sonido:zonaT?.sonido},perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
   bloqueaAccion(x,z,r,except){if(casa&&!p.seat)return casa.choca(x,z,r)?1:0;return !p.seat&&pasoTerminal!==null?terminal.choca(x,z,r,pasoTerminal+altura(x,z)):!p.seat&&cotaCerro!==null?+chocaCerro(x,z,r,cotaCerro):(!p.seat?libreCampus(x,z,r,true):null)??
    (bloqueaVirrey(x,z,r)||(!pasarela&&!permitePeaton(x,z,offset()))||bloqueo(x,z,r,except,true,offset(),true))},
   permiteAuto(x,z,a,c){

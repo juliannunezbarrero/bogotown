@@ -107,7 +107,7 @@ for(const [que,hacer,sigue] of [
 {
  const j=leer('juego.js'),i=j.indexOf('async function viajar(')
  assert.match(j,/const enEncargo=\(\)=>mision\.activa\|\|camello\.activo\n/)
- assert.match(j,/const navegacion=mapa\([\s\S]*?,enEncargo\)\n/)
+ assert.match(j,/const navegacion=mapa\([\s\S]*?,enEncargo,guiaRuta\)\n/)
  assert(!j.slice(i,j.indexOf('\n}\n',i)).includes('enEncargo'),'morir, la casa y los enlaces no preguntan')
  assert.match(leer('mando.js'),/cual==='duda'/)
 }

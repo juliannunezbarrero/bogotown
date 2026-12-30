@@ -2,6 +2,7 @@
 // fase por intersección, también cuando la ruta cambia de celda.
 import {cierre,esperaPaso,hallado} from './calzadaCerrada.js'
 import {haySemaforo} from './semaforosDatos.js'
+import {esperaTren,LIBRE,pasosTren} from './calzadaCerrada.js'
 const {abs,sin,cos,min,max,sqrt,round}=Math
 const chico=[
  {x:95.9,z:1.9,u:0,v:-1,radio:7,desfase:0,peatonal:true},
@@ -142,6 +143,20 @@ export function crearMovilidad(trafico,estacionados){
   }
   return false
  }
+ // ¿Cabe completo después de los rieles, que empiezan a d metros? Con el semáforo en rojo, la fila entera va a quedar quieta.
+ function cabeTrasTren(q,u,v,largo,d,rojo){
+  if(d>16)return true
+  let fin=rojo
+  for(const lista of [trafico,ligeros])for(const o of lista){
+   if(o===q||o.obj?.visible===false||lista===ligeros&&!o.activo||abs(o.nivel||0)>.9)continue
+   const dx=o.x-q.x,dz=o.z-q.z,f=dx*u+dz*v
+   if(f<=largo||f>45||abs(dx*v-dz*u)>1.7||sin(o.a)*u-cos(o.a)*v<.6)continue
+   const m=lista===ligeros?1:o.contorno?.largo??2.24
+   if(rojo<Infinity&&f-largo<rojo)fin-=2*m+1.7
+   else if((o.marcha??0)<2.5)fin=min(fin,f-m-largo-1)
+  }
+  return fin>=d+LIBRE+2*largo
+ }
  function regular(q,r){
   q.enFila=false;q.hastaRojo=Infinity
   if(abs(q.nivel||0)>.7||q.nivelRuta||q.subterraneo)return Infinity
@@ -192,6 +207,14 @@ export function crearMovilidad(trafico,estacionados){
    if(d===Infinity&&!sinSalida(q,u,v,largo,d=esperaPaso(q.x,q.z,u,v,largo,true)))d=Infinity
    if(d<Infinity&&d+.4>=vel*vel/7){q.hastaRojo=min(q.hastaRojo,max(0,d));tope=min(tope,aproximacion(max(0,d)))}
   }
+  // Paso a nivel cerrado: nadie entra a la vía, tampoco las emergencias. Quien ya no alcanza a frenar termina de pasar.
+  if(pasosTren.length){
+   const vel=max(0,r?.v??q.marcha??0)
+   let d=esperaTren(q.x,q.z,u,v,largo)
+   // Abierto tampoco entra si va a quedar en fila sobre los rieles: por el semáforo o por los de adelante.
+   if(d===Infinity){d=esperaTren(q.x,q.z,u,v,largo,true);if(d<Infinity&&cabeTrasTren(q,u,v,largo,d,rojo))d=Infinity}
+   if(d<Infinity&&d+.4>=vel*vel/7){q.hastaRojo=min(q.hastaRojo,max(0,d));tope=min(tope,aproximacion(max(0,d)))}
+  }
   // El piloto puede terminar fuera del carril en que quedó la montura.
   // Dejar margen para que se incorpore y no iniciar maniobras de empuje.
   for(let i=0;i<caidos.length;i++){
@@ -207,7 +230,8 @@ export function crearMovilidad(trafico,estacionados){
    // La lista de personas queda con huecos si solo uno de los cruces está cerca.
    if(!o||o===q||!o.activo||grupo===caminantes&&abs((o.nivel||0)-(q.nivel||0))>2.4)continue // quien cruza sobre un puente no frena a los de abajo
    const dx=o.x-q.x,dz=o.z-q.z,f=dx*u+dz*v
-   if(f<=0||f>25||abs(dx*v-dz*u)>(q.ride?1.04:(q.contorno?.ancho??.96)+.53))continue
+   // Una moto a la altura de la puerta va al lado, no adelante: si los dos se esperan, ninguno arranca.
+   if(f<=(o.ride?largo:0)||f>25||abs(dx*v-dz*u)>(q.ride?1.04:(q.contorno?.ancho??.96)+.53))continue
    tope=min(tope,aproximacion(f-largo-(o.ride?1.7:1.05)))
   }
   q.enFila=tope<.8
