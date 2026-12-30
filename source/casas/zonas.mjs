@@ -34,6 +34,7 @@ zonas.fontibonCalles=new Set([(await un('fontibonCallesDatos')).celdasCalles].fl
 {const {recetaBolivar}=await un('bolivarComercio'),{recetaUribe}=await un('rafaelUribeCasas'),B={},L={familia:'-ladera'}
  zonas.bolivarComercio=new Set(celdas.filter(([c])=>recetaBolivar(c,B)!==B||recetaBolivar(c,L)!==L).map(([c])=>c))
  zonas.rafaelUribeCasas=new Set(celdas.filter(([c])=>recetaUribe(c,B)!==B).map(([c])=>c))}
+zonas.ciudadTunalFachadas=new Set((await un('ciudadTunalConjuntos')).celdas)
 // Los conjuntos del oriente de Suba van por predio.
 {const {conjuntoDe}=await un('subaOrienteVivienda');zonas.subaOrienteVivienda=new Set(celdas.filter(([c])=>{
  const f=['urbana/','','norte/'].map(k=>new URL('ciudad/'+k+c+'.bin',dist)).find(f=>existsSync(f));return f&&JSON.parse(gunzipSync(readFileSync(f)))[1].some(p=>conjuntoDe(p[0]))}).map(([c])=>c))}

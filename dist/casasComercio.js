@@ -63,10 +63,11 @@ const PASOS=[
  // El Palenque, la 78B, la plaza de Kennedy, Nuevo Timiza y la Primero de Mayo.
  ['obKennedy bosa','kennedyCalles',()=>import('./kennedyCalles.js'),(m,B)=>m.conCalles(B)]
 ].map(([r,...p])=>[r&&new Set(r.split(' ')),...p])
-// Los que miran la celda misma, sea cual sea su receta: Ciudad Bolívar y Rafael Uribe Uribe.
+// Los que miran la celda misma, sea cual sea su receta: Ciudad Bolívar, Rafael Uribe Uribe y los conjuntos de Ciudad Tunal.
 const POR_CELDA=[
  ['bolivarComercio',()=>import('./bolivarComercio.js'),(m,c,B)=>m.recetaBolivar(c,B)],
- ['rafaelUribeCasas',()=>import('./rafaelUribeCasas.js'),(m,c,B)=>m.recetaUribe(c,B)]
+ ['rafaelUribeCasas',()=>import('./rafaelUribeCasas.js'),(m,c,B)=>m.recetaUribe(c,B)],
+ ['ciudadTunalFachadas',()=>import('./ciudadTunalFachadas.js'),(m,c,B)=>m.recetaTunal(c,B)]
 ]
 const de=Object.fromEntries(Object.entries(zonas).map(([m,c])=>[m,new Set(c.split(' '))]))
 /** Qué módulos lleva una celda: el que trae su receta, los que la envuelven y los que miran la celda. */

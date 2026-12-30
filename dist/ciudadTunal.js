@@ -1,10 +1,10 @@
 // Conjuntos de Ciudad Tunal: tejados a dos aguas sobre los edificios de cinco pisos y patios con parqueadero y andén.
 // El prado, los árboles y la reja con su portería salen de source/parqueTunal/conjuntos.mjs.
-// Los muros siguen siendo los de edificios.js; aquí sólo va la cubierta, con el color que cada conjunto tiene en la
-// aérea. Conjuntos: © colaboradores de OpenStreetMap (ODbL). Plantas: Catastro.
+// Los muros son de ciudadTunalFachadas.js; aquí sólo va la cubierta, con el color que cada conjunto tiene en la aérea. Conjuntos: © colaboradores de OpenStreetMap (ODbL). Plantas: Catastro.
 import {bahias,andenes,pasillos,salones} from './ciudadTunalDatos.js'
 import {cupo} from './cupos.js'
 import {conjuntoDe} from './sedes.js'
+import {hastialTunal} from './ciudadTunalFachadas.js'
 const {hypot,min,max,round,abs,floor,ceil,cos,sin,atan2,PI}=Math
 // Entrepiso de vivienda en edificios.js (perfil 1 de alturas).
 const ENTREPISO=3.14
@@ -124,8 +124,8 @@ export function* dibujar(b,t,n,d,altura,T){
     // Canal y cielo del alero, para que desde abajo no se vea la placa.
     for(const [X,Z,M] of [[A,B,[E,F]],[D,C,[E,F]]]){const w=[P(X,-.34),P(Z,-.34),P(Z,-.1),P(X,-.1)],fuera=(Z[1]-X[1])*(X[0]-M[0][0])-(Z[0]-X[0])*(X[1]-M[0][1]);b.face('solid',fuera<0?w:w.reverse(),'#8a8780');const d=.3,f=(a,b)=>[a[0]+(b[0]-a[0])*d,a[1]+(b[1]-a[1])*d],l=[P(X,-.3),P(Z,-.3),P(f(Z,M[1]),-.3),P(f(X,M[0]),-.3)],[e,g,o]=l,ny=(g[2]-e[2])*(o[0]-e[0])-(g[0]-e[0])*(o[2]-e[2]);b.face('solid',ny>0?[...l].reverse():l,'#b9b4a8')}
    }
-   // Hastiales de ladrillo en las dos puntas.
-   for(const [A,E,D] of [p[0],p.at(-1)])vuelta([P(A,-.3),P(D,-.3),P(E,h-.04)],'#985b49')
+   // Hastiales en las dos puntas, del color del muro.
+   for(const [A,E,D] of [p[0],p.at(-1)])vuelta([P(A,-.3),P(D,-.3),P(E,h-.04)],hastialTunal(id))
    if(++i%2===0)yield
   }
   yield

@@ -15,6 +15,7 @@ The [MIT](LICENSE) license covers our own code. Everything on this page keeps th
 | Jardín Botánico de Bogotá José Celestino Mutis, SIGAU | Urban trees | Bogotá open data |
 | TransMilenio S.A. | Station plans and GTFS, including the SITP routes shown on the buses | Open data |
 | IDU, DADEP and Secretaría Distrital de Movilidad | Pedestrian bridges, street furniture and traffic lights | Bogotá open data |
+| [Mapillary](https://www.mapillary.com/), street photos by rbolivar, June and July 2026 | Looked at to choose the brick, colors and windows of each block of Ciudad Tunal. No photo is in the game | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Aeronáutica Civil | Runway measurements at Guaymaral (AIP, AD 2 SKGY) | |
 | [Terrain Tiles by Mapzen](https://registry.opendata.aws/terrain-tiles/) (SRTM, NASA and USGS) | Terrain outside the city | [Attributions](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
 

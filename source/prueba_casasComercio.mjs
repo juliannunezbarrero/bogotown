@@ -14,7 +14,7 @@ globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageDa
 const {celdasCasas}=await import('../dist/casasIndice.js'),{pasosDe}=await import('../dist/casasComercio.js')
 const celdas=[...celdasCasas.keys()].filter(c=>/^-?\d+_/.test(c)),juntas=(c,s)=>{const [i,j]=c.split('_').map(Number);return [[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>s.has((i+a)+'_'+(j+b)))}
 // Con la lista abierta, cada módulo se suma a todas las celdas de sus recetas. Los que miran la celda no cuentan, y el de Fontibón corta la lista.
-const SOLOS=['fontibonCalles','bolivarComercio','rafaelUribeCasas'],abiertas=Object.fromEntries(Object.entries(zonas).map(([m,c])=>[m,SOLOS.includes(m)?c:celdas.join(' ')]))
+const SOLOS=['fontibonCalles','bolivarComercio','rafaelUribeCasas','ciudadTunalFachadas'],abiertas=Object.fromEntries(Object.entries(zonas).map(([m,c])=>[m,SOLOS.includes(m)?c:celdas.join(' ')]))
 const muestra=new Set();for(const m in zonas){if(SOLOS.includes(m))continue;const s=new Set(zonas[m].split(' '));let n=0
  for(const c of celdas)if(n<2&&!s.has(c)&&juntas(c,s)&&!muestra.has(c)&&!pasosDe(c).propia){muestra.add(c);n++}}
 const base=new URL('../dist/',import.meta.url),leer=async id=>{for(const k of ['urbana/','','norte/'])try{return JSON.parse(gunzipSync(await readFile(new URL('ciudad/'+k+id+'.bin',base))))}catch{}}
