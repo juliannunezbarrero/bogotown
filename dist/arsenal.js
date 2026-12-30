@@ -43,7 +43,9 @@ function crear(){
  }
  const estado={plata:d.plata||0,armas:new Set(d.armas||['punos']),balas:d.balas||{},chaleco:Math.max(0,Math.min(100,+d.chaleco||0))}
  estado.armas.add('punos')
- const oyentes=new Set()
+ const oyentes=new Set(),cajas=new Set()
+ // Toda la plata entra y sale por aquí, con el porqué: 'mision:paseo', 'trabajo:taxi:820', 'arma:uzi'… (cedula.js lo cuenta).
+ function mover(n,motivo='gasto'){estado.plata+=n;for(const f of cajas)f(n,motivo)}
  function guardar(){
   try{localStorage.setItem(CLAVE,JSON.stringify({plata:estado.plata,armas:[...estado.armas],balas:estado.balas,chaleco:Math.round(estado.chaleco)}))}catch{}
   for(const f of oyentes)f()
@@ -51,15 +53,18 @@ function crear(){
  return {
   get plata(){return estado.plata},
   alCambiar(f){oyentes.add(f)},
-  sumar(n){estado.plata+=n;guardar()},
+  alMover(f){cajas.add(f)},
+  // El saldo que dice el servidor, sin contarlo como un movimiento.
+  cuadrar(n){estado.plata=n;guardar()},
+  sumar(n,motivo){mover(n,motivo);guardar()},
   // Cobra si alcanza. Devuelve false cuando falta plata.
-  pagar(n){if(estado.plata<n)return false;estado.plata-=n;guardar();return true},
+  pagar(n,motivo){if(estado.plata<n)return false;mover(-n,motivo);guardar();return true},
   // Chaleco antibalas: de 0 a 100. Absorbe parte de cada bala hasta gastarse.
   get chaleco(){return estado.chaleco},
   comprarChaleco(){
    if(estado.chaleco>=100)return tr('Ya lo tienes puesto')
    if(estado.plata<CHALECO)return faltan(CHALECO-estado.plata)
-   estado.plata-=CHALECO;estado.chaleco=100
+   mover(-CHALECO);estado.chaleco=100
    guardar();return null
   },
   gastarChaleco(n){
@@ -75,7 +80,7 @@ function crear(){
    const a=ARMAS.find(q=>q.id===id)
    if(!a||estado.armas.has(id))return tr('Ya la tienes')
    if(estado.plata<a.precio)return faltan(a.precio-estado.plata)
-   estado.plata-=a.precio;estado.armas.add(id)
+   mover(-a.precio,'arma:'+id);estado.armas.add(id)
    // Cada arma trae un paquete de su munición
    estado.balas[a.calibre]=(estado.balas[a.calibre]||0)+CALIBRES[a.calibre].paquete
    guardar();return null
@@ -83,7 +88,7 @@ function crear(){
   comprarBalas(cal){
    const c=CALIBRES[cal]
    if(estado.plata<c.precio)return faltan(c.precio-estado.plata)
-   estado.plata-=c.precio;estado.balas[cal]=(estado.balas[cal]||0)+c.paquete
+   mover(-c.precio);estado.balas[cal]=(estado.balas[cal]||0)+c.paquete
    guardar();return null
   },
   // Gasta una bala. Devuelve false si no quedan.

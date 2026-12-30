@@ -796,6 +796,8 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  window.addEventListener('keydown',e=>{
   // Con el teclado en pantalla abierto, la tecla es para el campo: la recoge mando.js.
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#tecladoMando'))return
+  // Esto corre antes que nadie: con el mapa cerrado, la G de un nombre, una clave o el chat es de quien escribe.
+  if(modal.hidden&&e.target.closest?.('input,textarea'))return
   const escribiendo=!modal.hidden&&e.target===busqueda
   if(escribiendo&&e.code!=='Escape'&&e.key!=='Tab'){
    if(e.code==='KeyP')e.stopImmediatePropagation()

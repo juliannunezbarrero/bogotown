@@ -156,7 +156,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
    final.querySelector('button').onclick=()=>{final.hidden=true}
    final.hidden=false
    partida=null;marcador.hidden=true
-   if(!empate&&lider.nombre.endsWith('(tú)')){arsenal.sumar(10000);say(tr('¡Ganaste la partida! +{plata}',{plata:pesos(10000)}))}
+   if(!empate&&lider.nombre.endsWith('(tú)')){arsenal.sumar(10000,'partida');say(tr('¡Ganaste la partida! +{plata}',{plata:pesos(10000)}))}
   }
  }
 
@@ -389,7 +389,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
    if(!antes&&salud.muerto)enviar({t:'baja',a:m.de})
   }
   else if(m.t==='baja'){
-   bajas++;arsenal.sumar(PREMIO);enviarFicha()
+   bajas++;arsenal.sumar(PREMIO,'baja');enviarFicha()
    linea('',tr('Le diste de baja a {nombre}',{nombre:o.nombre||tr('alguien')}),'#ffdb61')
    say(tr('¡Le diste de baja a {nombre}! +{plata}',{nombre:o.nombre||tr('alguien'),plata:pesos(PREMIO)}));pintar()
   }

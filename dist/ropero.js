@@ -63,7 +63,7 @@ function crear(){
    if(!q)return 'Esa pinta no existe'
    if(propias.has(id))return 'Ya la tienes'
    if(arsenal.plata<q.precio)return 'Te faltan '+pesos(q.precio-arsenal.plata)
-   if(!arsenal.pagar(q.precio))return "Saldo insuficiente"
+   if(!arsenal.pagar(q.precio,'pinta:'+id))return "Saldo insuficiente"
    propias.add(id);puesta=id
    guardar();return null
   },

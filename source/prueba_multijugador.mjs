@@ -73,7 +73,7 @@ assert.ok(juego.includes("'/plaza/'")&&readFileSync(new URL('../servidor/src/ind
 // Las salas sólo aceptan a quien viene de bogo.town o de su propio computador, y a los demás los despide sin despertar la sala.
 {
  const src=readFileSync(new URL('../servidor/src/index.js',import.meta.url),'utf8').replace("'cloudflare:workers'","'data:text/javascript,export class DurableObject{}'")
-  .replace("'./plaza.js'",JSON.stringify(new URL('../servidor/src/plaza.js',import.meta.url).href))
+  .replace(/'\.\/(plaza|cedula|reglas)\.js'/g,(m,n)=>JSON.stringify(new URL('../servidor/src/'+n+'.js',import.meta.url).href))
  const {default:puerta}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'))
  let abiertas=0
  const salas={idFromName:n=>n,get:()=>({fetch:()=>{abiertas++;return new Response('sala')}})},env={PLAZAS:salas,SALAS:salas}

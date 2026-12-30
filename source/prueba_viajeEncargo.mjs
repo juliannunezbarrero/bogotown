@@ -56,7 +56,10 @@ for(const conMando of [false,true]){
 {
  const m=abrir({encargo:false}),carga=m.$('#loading');m.$('#mini').onclick();assert.equal(m.abierto(),false)
  carga.classList.contains=()=>false;m.$('#help').hidden=true;m.$('#mini').onclick();assert.equal(m.abierto(),false,'cargando');m.tecla('KeyG');assert.equal(m.abierto(),false,'cargando')
- carga.classList.contains=c=>c==='visto';m.tecla('KeyG');assert.equal(m.abierto(),true)
+ carga.classList.contains=c=>c==='visto'
+ // La G que se escribe en el chat, en un nombre o en una clave no abre el mapa.
+ m.tecla('KeyG',{target:{closest:q=>/\binput\b/.test(q)?{}:null}});assert.equal(m.abierto(),false,'escribiendo')
+ m.tecla('KeyG');assert.equal(m.abierto(),true)
 }
 {const m=abrir({encargo:false});m.suelto('Volver al inicio').onclick();assert.equal(m.viajes[0][4],'Balcony 93')}
 
