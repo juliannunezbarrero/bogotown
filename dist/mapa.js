@@ -41,6 +41,14 @@ const crear=(tag,txt,cls)=>{
  if(cls)el.className=cls
  return el
 }
+// Pistola blanca sobre un círculo del color del local.
+function pintarArma(g,x,y,tono){
+ g.save();g.translate(x,y);g.fillStyle=tono;g.strokeStyle='#0d1d25';g.lineWidth=2
+ g.beginPath();g.arc(0,0,10,0,Math.PI*2);g.fill();g.stroke()
+ g.fillStyle='#fff';g.fillRect(-6,-4,12,3.5)
+ g.beginPath();g.moveTo(-5.5,-1);g.lineTo(-1.5,-1);g.lineTo(-2.7,5);g.lineTo(-6.7,5);g.closePath();g.fill()
+ g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.arc(-.4,-.5,2.3,0,Math.PI);g.stroke();g.restore()
+}
 async function prepararAtlas([vias,zonas,lugares],barrios){
  const unilago=lugares.find(p=>p[0]==='Unilago')
  if(unilago)unilago.splice(1,5,'Avenida Carrera 15',96.39,1536.3,-1.57,.09)
@@ -326,6 +334,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  busqueda.after(ficha)
  const verMarca=crear('button','','verMarca')
  verMarca.hidden=true;barraMapa.before(verMarca)
+ const llegadas=new Map()
  let elegido=null,marca=null,pulsables=[],ventana=[],ultimoMetro=-1
  const miniTexto=$('#mini span'),rotuloMini=doble(tr(tactil?'Mapa':'Mapa · G'),tr('Mapa')+' '+glifo('↑'))
  miniTexto.innerHTML=rotuloMini
@@ -431,7 +440,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    g.lineWidth=4;g.strokeStyle='#0d1d25';g.strokeText(nombre,x,y);g.fillStyle=color;g.fillText(nombre,x,y)
    ocupados.push([x,y,m,8])
   }
-  for(const {x:ex,z:ez,nombre,color='#b05cff',clave} of extras()){
+  for(const {x:ex,z:ez,nombre,color='#b05cff',clave,icono} of extras()){
    const rotulado=tr(nombre)
    const [x,y]=proyectar(ex,ez),tono=colorMapa(color)
    if(clave){
@@ -448,10 +457,14 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
     if(!fuera&&!local()&&atlas)registrar(x,y,null,14,nombre,ex,ez)
     continue
    }
-   if(!reservar(ocupados,x,y,8,8,w,h))continue
-   g.save();g.translate(x,y);g.rotate(Math.PI/4)
-   g.fillStyle=tono;g.strokeStyle='#0d1d25';g.lineWidth=2
-   g.fillRect(-5,-5,10,10);g.strokeRect(-5,-5,10,10);g.restore()
+   const radio=icono?10:8
+   if(!reservar(ocupados,x,y,radio,radio,w,h))continue
+   if(icono==='arma')pintarArma(g,x,y,tono)
+   else{
+    g.save();g.translate(x,y);g.rotate(Math.PI/4)
+    g.fillStyle=tono;g.strokeStyle='#0d1d25';g.lineWidth=2
+    g.fillRect(-5,-5,10,10);g.strokeRect(-5,-5,10,10);g.restore()
+   }
    if(local()||zoom>=18)rotulo(rotulado,x,y-23,'#f2f8fa')
    if(!local()&&atlas)registrar(x,y,null,14,nombre,ex,ez)
   }
@@ -519,6 +532,16 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
   if(punto&&!punto.hidden)mostrarVia(parseFloat(punto.style.left),parseFloat(punto.style.top),elementos[i].destino)
   else tooltip.hidden=true
  }
+ // Un local del juego se visita desde la vía más cercana. Se guarda para que, al buscarlo otra vez, siga siendo la misma marca.
+ function llegada(nombre,x,z){
+  const k=nombre+','+x+','+z
+  if(!llegadas.has(k)){
+   const calle=atlas.proyectar(x,z)
+   if(!calle)return
+   llegadas.set(k,[nombre,calle[0],...calle.slice(2)])
+  }
+  return llegadas.get(k)
+ }
  function filtrar(){
   const q=nombreVia(normalizar(busqueda.value))
   const coincidencias=[]
@@ -527,6 +550,9 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    if(!q||normalizar(d[0]+' '+d[1]).includes(q)||normalizar(nombreDe(d)+' '+zonaDe(d)).includes(q))coincidencias.push([d,i])
   })
   if(q&&!local()&&atlas){
+   const locales=extras().filter(l=>l.buscar&&(' '+normalizar(l.nombre+' '+l.buscar)).includes(' '+q))
+   locales.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))
+   for(const l of locales){const d=llegada(l.nombre,l.x,l.z);if(d)coincidencias.push([d,-1])}
    const esquina=cruce(q,atlas.calles,p.x,p.z,datos)
    if(esquina&&!coincidencias.some(([d])=>d===esquina))coincidencias.unshift([esquina,-1])
    const barrios=atlas.barrios.filter(d=>normalizar(d[0]).includes(q))
@@ -617,8 +643,8 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
   const cerca=pulsables.find(q=>Math.hypot(x-q.x,y-q.y)<q.r)
   if(cerca){
    if(cerca.d)return cerca.d
-   const calle=atlas.proyectar(cerca.ex,cerca.ez)
-   if(calle)return [cerca.nombre,calle[0],...calle.slice(2)]
+   const d=llegada(cerca.nombre,cerca.ex,cerca.ez)
+   if(d)return d
   }
   return atlas.proyectar(cx+(x-foto.clientWidth/2)*factor,cz+(y-foto.clientHeight/2)*factor)
  }

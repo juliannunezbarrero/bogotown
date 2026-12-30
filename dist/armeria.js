@@ -88,6 +88,6 @@ export function armeria({hud,say,gente,liberar,alComprar}){
 
  return {
   mini(map,p,scale){for(const q of vendedores)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,'#ff6a2b')},
-  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:tr('Armería'),color:'#ff6a2b'}))
+  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:tr('Armería'),color:'#ff6a2b',icono:'arma',buscar:'armería armas'}))
  }
 }
