@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {arbolesLibres,dentro,enCalzada,enCancha} from '../dist/arbolesLibres.js'
+import {alcanceCopa,arbolesLibres,bajoLosas,dentro,enCalzada,enCancha} from '../dist/arbolesLibres.js'
+import {losasCerca} from '../dist/viaductos.js'
+import {cargarRelieve,cargarPagina} from '../dist/relieve.js'
 import {arboladoOnce,prepararCelda} from '../dist/lotesParqueo.js'
 import {celdasParqueo} from '../dist/lotesParqueoIndice.js'
 import {canchas} from '../dist/canchasDatos.js'
@@ -40,6 +42,40 @@ for(const carpeta of ['','norte/','urbana/']){
  }
 }
 assert.ok(habia-quedan<habia*.02,`la regla quita ${habia-quedan} de ${habia}`)
+
+// Ningún árbol que queda atraviesa la losa: el relieve tiene que estar cargado, igual que al abrir la celda.
+assert.deepEqual(bajoLosas([10,10]),[10,10])
+globalThis.fetch=async ruta=>new Response(readFileSync(new URL('../dist/'+ruta,import.meta.url)))
+await cargarRelieve()
+let bajoPuente=0,atraviesan=0
+for(const carpeta of ['','norte/','urbana/']){
+ const base=new URL('../dist/ciudad/'+carpeta,import.meta.url)
+ for(const f of readdirSync(base)){
+  if(!/^-?\d+_-?\d+\.bin$/.test(f))continue
+  const id=f.slice(0,-4),d=JSON.parse(gunzipSync(readFileSync(new URL(f,base)))),m=p=>{p[0]/=10;p[1]/=10}
+  for(const v of d[0])v[3].forEach(m)
+  for(const q of d[2])q[1].forEach(m)
+  d[3].forEach(m)
+  let cerca=false
+  for(const [x,z] of d[3])losasCerca(x,z,6,()=>{cerca=true})
+  if(!cerca)continue
+  const [i,j]=id.split('_').map(Number)
+  await cargarPagina(i*256,j*256-115)
+  for(const a of arbolesLibres(id,d)){
+   const [x,z,h,tipo]=a
+   if(!(h>0))continue
+   const crece=tipo>=3?1:1.33,copa=alcanceCopa(h,tipo)
+   let choca=false,junto=false
+   // El tronco bajo la losa o la copa que llega al borde: en ambos casos la altura dibujada no pasa de las vigas.
+   losasCerca(x,z,copa,(alto,dist)=>{if((dist<0?alto>.3:alto>1.5)&&h*crece>alto-1.15)choca=true})
+   losasCerca(x,z,6,(alto,dist)=>{if(dist<1)junto=true})
+   if(choca)atraviesan++
+   else if(junto)bajoPuente++
+  }
+ }
+}
+assert.equal(atraviesan,0,`quedan ${atraviesan} árboles que atraviesan un puente`)
+assert.ok(bajoPuente>20)
 
 // Los parqueaderos por programa.
 const pedir=globalThis.fetch,leer=id=>JSON.parse(readFileSync(new URL('../dist/ciudad/parqueo/'+id+'.json',import.meta.url)))

@@ -2,7 +2,7 @@ import {chapineroVida} from './chapineroVida.js'
 import {museoTM,pisoUniandes,santaAna,pisoMuelle} from './sedes.js'
 import {conRecorte} from './recortes.js'
 import {binario,altura} from './relieve.js'
-import {viaductos,permitePuente,offsetPuente} from './viaductos.js'
+import {viaductos,permitePuente,offsetPuente,rasanteTrafico} from './viaductos.js'
 import {pasarelas} from './pasarelas.js'
 import {enCiclopuente} from './calle80Datos.js'
 import {hundido,hueco94,permite94,offset94} from './hundido.js'
@@ -303,7 +303,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   const automatico=c.exterior&&p.seat!==c&&!c.desplazado
   if(nuevo&&cerca94(x,z))previo=c.subterraneo?-5.8:0
   const capa=automatico?c.nivelRuta||0:0
-  const sube=pisoBici(c,x,z,previo),h=sube?planoBici(x,z,a,sube):capa<0?pasoDeRuta(x,z,a):capa>0?offsetPuente(x,z,a,NaN,false,plano):automatico&&!c.subterraneo?0:nivelVial(x,z,a,previo,false,plano)
+  const sube=pisoBici(c,x,z,previo),h=sube?planoBici(x,z,a,sube):capa<0?pasoDeRuta(x,z,a):capa>0?rasanteTrafico(x,z,a,plano):automatico&&!c.subterraneo?0:nivelVial(x,z,a,previo,false,plano)
   c.nivel=h
   const {position,rotation}=c.obj
   if(h>0){

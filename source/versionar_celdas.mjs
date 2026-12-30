@@ -8,7 +8,14 @@ import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 const RAIZ=fileURLToPath(new URL('../',import.meta.url)),base=process.argv.slice(2).find(a=>a!=='--revisar')||execFileSync('git',['rev-list','--max-parents=0','HEAD'],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'}).trim().split('\n').at(-1)
 const revisar=process.argv.includes('--revisar'),viejos=[]
-const escribir=(ruta,texto)=>{viejos.push(ruta.replace(RAIZ,''));if(!revisar)writeFileSync(ruta,texto)}
+const lf=t=>t.replace(/\r\n/g,'\n')
+const escribir=(ruta,texto,antes)=>{
+ if(antes!==undefined&&lf(texto)===lf(antes))return
+ viejos.push(ruta.replace(RAIZ,''))
+ if(revisar)return
+ const nl=antes?.includes('\r\n')?'\r\n':'\n'
+ writeFileSync(ruta,lf(texto).replace(/\n/g,nl))
+}
 const filas=new Map(),puestas=/CELDAS4 inicio[^\n]*\n[^`]*`([^`]*)`/.exec(readFileSync(RAIZ+'dist/ciudad.js','utf8'))?.[1]||''
 for(const f of puestas.split('\n')){const [i,z]=f.split(':');if(z)filas.set(+i,z.split(',').map(Number))}
 for(const f of execFileSync('git',['diff','--name-only',base,'--','dist/ciudad'],{cwd:RAIZ,encoding:'utf8',maxBuffer:1<<26}).split('\n')){
@@ -21,7 +28,7 @@ for(const i of [...filas.keys()].sort((a,b)=>a-b)){const z=[...new Set(filas.get
 const ruta=RAIZ+'dist/ciudad.js',s=readFileSync(ruta,'utf8'),marca=/( \/\/ CELDAS4 inicio[^\n]*\n)[\s\S]*?( \/\/ CELDAS4 fin)/
 if(!marca.test(s))throw Error('Faltan las marcas CELDAS4 en dist/ciudad.js')
 const nuevo=s.replace(marca,(_,a,b)=>a+' const celdas4=new Set(`'+lineas.join('\n')+'`.split(\'\\n\').flatMap(f=>{const [i,z]=f.split(\':\');return z?z.split(\',\').map(j=>i+\'_\'+j):[]}))\n'+b)
-if(nuevo!==s)escribir(ruta,nuevo)
+escribir(ruta,nuevo,s)
 console.log('celdas con caché nueva',n)
 
 // Los cambios de agua y zonas también afectan al atlas del minimapa.
@@ -31,7 +38,7 @@ const sello=createHash('sha256').update(readFileSync(RAIZ+'dist/ciudad/urbana/at
 const marcaAtlas=/\?atlas=[a-f0-9]{10}/
 if(!marcaAtlas.test(antes))throw Error('Falta la versión del atlas urbano')
 const despues=antes.replace(marcaAtlas,'?atlas='+sello)
-if(despues!==antes)escribir(mapa,despues)
+escribir(mapa,despues,antes)
 
 // Una celda ya publicada como ?arbolado=4 puede cambiar otra vez. A partir
 // de V8.0.46 usar el contenido para distinguir también esas revisiones.
@@ -51,7 +58,7 @@ for(const [archivo,nombre,valores] of [['ciudad','versionesUrbanas',urbanas],['r
  const patron=new RegExp('const '+nombre+'=\\{[^}]*\\}')
  if(!patron.test(original))throw Error('Falta '+nombre)
  const modificado=original.replace(patron,'const '+nombre+'='+JSON.stringify(valores))
- if(modificado!==original)escribir(path,modificado)
+ escribir(path,modificado,original)
 }
 
 // La geometría y las coordenadas UV sólo son válidas junto a su WebP.
@@ -65,5 +72,5 @@ for(const id of JSON.parse(fotos.match(/export const celdasFoto=new Set\((".*?")
  versionesFoto[id]=hash.digest('hex').slice(0,10)
 }
 const nuevas=fotos.replace(/const versionesFoto=\{[^}]*\}/,'const versionesFoto='+JSON.stringify(versionesFoto))
-if(nuevas!==fotos)escribir(rutaFotos,nuevas)
+escribir(rutaFotos,nuevas,fotos)
 if(revisar&&viejos.length){console.log('sin actualizar:',viejos.join(' '));process.exitCode=1}

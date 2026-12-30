@@ -26,7 +26,7 @@ import {carriles} from '../dist/carriles.js'
 import {obstaculosEje93} from '../dist/eje93.js'
 globalThis.arbolesLibres=arbolesLibres;globalThis.ponerPaseos=ponerPaseos
 const leer=p=>readFile(new URL('../dist/'+p,import.meta.url))
-const js=async n=>(await leer(n+'.js')).toString().replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'')
+const js=async n=>(await leer(n+'.js')).toString().replace(/\r\n/g,'\n').replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'')
 const {parque,obstaculosParque,ajustarArbolesParque}=new Function('T','mats',
  await js('parque')+';return {parque,obstaculosParque,ajustarArbolesParque}')(T,{parque93:{}})
 const ciudad=await js('ciudad')
