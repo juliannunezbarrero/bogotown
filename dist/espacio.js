@@ -377,6 +377,7 @@ function candidatos(cache,x,z,r){
  }
  return cache.listas
 }
+const PERSONA=.5 // radio máximo de quien va a pie
 export function tocaAuto(q,x,z,r){
  const dx=x-q.x,dz=z-q.z
  // Diagonal hasta la esquina trasera de la Sprinter, más margen; en el bus, su cola.
@@ -384,7 +385,12 @@ export function tocaAuto(q,x,z,r){
  if(abs(dx)>limite||abs(dz)>limite)return false
  const u=cos(q.a),v=sin(q.a)
  const m=q.contorno
- return abs(dx*u+dz*v)<(m?.ancho??.98)+r&&abs(dx*v-dz*u+(m?.centro??0))<(m?.largo??2.24)+r
+ // Lo que falta desde el centro del círculo hasta el costado y hasta la punta; negativo, si ya está adentro.
+ const lado=abs(dx*u+dz*v)-(m?.ancho??.98),punta=abs(dx*v-dz*u+(m?.centro??0))-(m?.largo??2.24)
+ if(lado>=r||punta>=r)return false
+ // Una persona rodea la esquina; medida en cuadro, se trababa a 32 cm de ella. Los carros se tantean con círculos
+ // grandes que no llenan sus propias esquinas: para ellos sigue en cuadro.
+ return r>PERSONA||lado<=0||punta<=0||lado*lado+punta*punta<r*r
 }
 export function bloqueo(x,z,r,except=null,checkCars=true,nivel=except?.nivel||0,soloFijos=false,cache=null,salvar=false){
  const hit=bloqueoFijo(x,z,r,nivel,soloFijos,false,salvar)

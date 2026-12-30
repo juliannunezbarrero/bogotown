@@ -1,5 +1,5 @@
 // Coordinates in metres, velocity in m/s. Heading increases clockwise.
-import {bloqueo as blocked,calleCercana,ubicarAuto} from './espacio.js'
+import {bloqueo as blocked,calleCercana,ubicarAuto,tocaVehiculo,tocaAlto} from './espacio.js'
 import {cars,traffic} from './cars.js'
 import {rides,pose as poseRide,devolverPiloto} from './rides.js'
 import {conducir,inercia,detenerGolpe} from './choques.js'
@@ -228,6 +228,17 @@ function rendimiento(c){
  // La reserva de parqueados reutiliza un mismo objeto para distintos modelos.
  return c.sport?DEPORTIVO:c.ride?POR_MOTO[c.modelo]||null:c.taxi?TAXI:POR_MODELO[c.real]||null
 }
+// Contra un carro atravesado se frenan los dos ejes a la vez y uno quedaba pegado al costado. Se busca el rumbo libre
+// más cercano al pedido, con el paso más corto cuanto más se desvía. De frente no hay desvío: ahí sí se detiene.
+function rodear(dx,dz,walk,libre){
+ const p=actor,paso=hypot(dx,dz)
+ if(walk>paso*.5||!tocaVehiculo(p.x+dx,p.z+dz,.29,null,p.nivel||0)&&!tocaAlto(p.x+dx,p.z+dz,.29,null,p.nivel||0))return null
+ for(let g=.2;g<1.35&&paso*cos(g)>walk;g+=.2)for(const t of [g,-g]){
+  const c=cos(t)*cos(t),s=sin(t)*cos(t),x=p.x+dx*c-dz*s,z=p.z+dz*c+dx*s
+  if(!libre(x,z,.29))return {x,z}
+ }
+ return null
+}
 export function step(dt,f,s,brake,run,piso,marcha){
  let p=actor,c=p.seat,hit=0
  if(c?.avion)return c.paso(dt)
@@ -274,7 +285,9 @@ export function step(dt,f,s,brake,run,piso,marcha){
   const hz=sx===x&&z===p.z?hx:libre(sx,z,.29)
   if(hx===2||hz===2)hit=2
   let walk=hypot(hx?0:x-p.x,hz?0:z-p.z)
-  if(!hx)p.x=x;if(!hz)p.z=z
+  const q=hit!==2&&!cruce&&(hx||hz)?rodear(x-p.x,z-p.z,walk,libre):null
+  if(q){walk=hypot(q.x-p.x,q.z-p.z);p.x=q.x;p.z=q.z}
+  else{if(!hx)p.x=x;if(!hz)p.z=z}
   p.velocidad=dt?walk/dt:0
   p.bob+=walk*4
   piso?.actualizarPiso()
