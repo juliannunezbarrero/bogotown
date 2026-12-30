@@ -86,6 +86,7 @@ m.soltar()
 assert.ok(!limitado)
 // Táctil sin cambio de signo ni de sensibilidad. Ignorar el otro dedo.
 globalThis.innerWidth=400;globalThis.innerHeight=800
+globalThis.addEventListener??=()=>{};globalThis.removeEventListener??=()=>{} // seguirDedo (dedo.js) también espera en la ventana
 p.a=0;p.pitch=0
 pulsar(0,'touch');assert.equal(drag,8)
 mover(190,122,9,'touch');assert.equal(p.a,0)

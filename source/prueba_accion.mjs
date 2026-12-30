@@ -29,6 +29,8 @@ after(async () => {
   delete globalThis.createImageBitmap
   delete globalThis.self
   delete globalThis.window
+  delete globalThis.addEventListener
+  delete globalThis.removeEventListener
   delete globalThis.document
 })
 
@@ -65,6 +67,8 @@ async function escena({contacto, tercera = false, p = {x: 4.53, z: -141.53, a: 0
   globalThis.document = {getElementById: id => controles[id],createElement:()=>new Control(),
     body:{appendChild(){}},head:{appendChild(){}}}
   globalThis.window = ventana
+  globalThis.addEventListener = (...q) => ventana.addEventListener(...q)
+  globalThis.removeEventListener = (...q) => ventana.removeEventListener(...q)
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(71, 16 / 9, .085, 100)
   const altura = () => 0
@@ -289,6 +293,12 @@ test('los botones táctiles saltan y dejan de repetir al perder la captura', asy
   const golpes = impactos.length
   avanzar(60)
   assert.equal(impactos.length, golpes)
+
+  // Safari de iPhone cancela el toque sin avisar que se perdió la captura.
+  controles.golpear.onpointerdown(dedo)
+  assert.ok(controles.golpear.clases.has('held'))
+  window.dispatchEvent(Object.assign(new Event('pointercancel'), {pointerId: 1}))
+  assert.equal(controles.golpear.clases.has('held'), false)
 })
 
 test('los gestos de acción quedan deshabilitados al pausar o subir al carro', async () => {

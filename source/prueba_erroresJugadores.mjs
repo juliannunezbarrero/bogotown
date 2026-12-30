@@ -50,7 +50,21 @@ const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
  g.addEventListener=(t,f)=>(oyentes[t]??=new Set()).add(f);g.removeEventListener=(t,f)=>oyentes[t]?.delete(f)
  const {seguirDedo}=await import('../dist/dedo.js')
  let suelto=0,quien;const total=()=>Object.values(oyentes).reduce((s,q)=>s+q.size,0)
- seguirDedo({setPointerCapture(){}},1,()=>suelto++);assert.equal(total(),0)
+ // Safari de iPhone: si el sistema cancela el toque apenas empieza, manda pointercancel pero nunca lostpointercapture. El gas
+ // se quedaba hundido y no dejaba frenar.
+ for(const fin of ['pointercancel','pointerup']){
+  const j=leer('juego.js'),i=j.indexOf("for(let [id,code] of [['go'"),pedal=j.slice(i,j.indexOf('\n}\n',i)+3)
+  const botones={},$=s=>botones[s]??={clases:new Set(),classList:{add(c){botones[s].clases.add(c)},remove(c){botones[s].clases.delete(c)}},setPointerCapture(){}}
+  const keys=Function('$','seguirDedo','const keys={};'+pedal+';return keys')($,seguirDedo)
+  for(let n=1;n<=5;n++){
+   botones['#go'].onpointerdown({pointerId:n});assert.equal(keys.KeyW,true);assert(botones['#go'].clases.has('held'))
+   for(const f of [...oyentes[fin]??[]])f({type:fin,pointerId:n})
+   assert.equal(keys.KeyW,false,'el gas quedó pegado con '+fin);assert(!botones['#go'].clases.has('held'))
+  }
+  botones['#back'].onpointerdown({pointerId:9});assert(keys.KeyS&&!keys.KeyW,'frena sin tener que tocar el gas')
+  for(const f of [...oyentes[fin]])f({type:fin,pointerId:9})
+  assert.equal(total(),0,'no quedan oyentes')
+ }
  seguirDedo({setPointerCapture(){throw new DOMException('','InvalidStateError')}},7,e=>{suelto++;quien=e.pointerId})
  for(const f of [...oyentes.pointerup])f({pointerId:3});assert.equal(suelto,0,'otro dedo no lo suelta')
  for(const f of [...oyentes.pointerup])f({pointerId:7});assert.equal(suelto,1);assert.equal(quien,7);assert.equal(total(),0)
