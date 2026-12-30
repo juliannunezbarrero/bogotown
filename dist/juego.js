@@ -874,8 +874,9 @@ document.addEventListener('visibilitychange',()=>{suavizado.invalidar();contador
 renderer.domElement.addEventListener('webglcontextrestored',suavizado.invalidar)
 const horaControl=$('#hora'),horaTexto=$('#horaTexto')
 let esperaHora
+function textoHora(h){return tr(h<12?'{h} a. m.':'{h} p. m.',{h:(Math.floor(h)%12||12)+(h%1?':30':':00')})}
 function indicarHora(h){
- const texto=tr(h<12?'{h} a. m.':'{h} p. m.',{h:(Math.floor(h)%12||12)+(h%1?':30':':00')})
+ const texto=textoHora(h)
  horaTexto.textContent=texto
  horaControl.setAttribute('aria-valuetext',texto)
 }
@@ -1274,7 +1275,7 @@ function medirDiagnostico(fase){
 }
 // Gente y carros de cada hora: se recalcula sólo cuando cambia, venga de la pausa, del mapa o del enlace.
 let horaPulso
-function pulsar(){horaPulso=horaLocal;const {gente,autos}=pulsoDe(horaLocal);p.gente=gente;dormirAutos(traffic,autos)}
+function pulsar(){horaPulso=horaLocal;const {gente,autos}=pulsoDe(horaLocal);p.gente=gente;dormirAutos(traffic,autos);$('#horaActual').textContent=textoHora(horaLocal)}
 function tick(now){
  if(horaPulso!==horaLocal)pulsar()
  if(ahorrando&&cargaInicial.hidden&&!paused&&!siguienteAhorro(now)){
@@ -1404,7 +1405,7 @@ function tick(now){
    }
    mostrarTablero(piso.itinerario??piso.proximos)
    informar('#road',hogar.adentro?hogar.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?(tableroBus?.titulo(piso.itinerario)??'TransMilenio'):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
-   informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
+   informar('#zona',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
