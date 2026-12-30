@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import * as T from '../dist/three.module.min.js'
-import {offsetPuente,permitePuente,tableros,tablerosOriginales,viaductos} from '../dist/viaductos.js'
+import {offsetPuente,permitePuente,rasanteTrafico,tableros,tablerosOriginales,viaductos} from '../dist/viaductos.js'
 import {altura as mdt,cargarPagina,cargarRelieve} from '../dist/relieve.js'
 
 const mayor=(eje)=>Math.max(...eje.map(p=>p[2]))
@@ -146,3 +146,20 @@ for(const [g,,,,,bus,,eje] of tableros){
  }
 }
 console.log('rasante absoluta de la Calle 100 ≤ 12,5 %')
+
+// El tráfico de la Carrera 30 no brinca a la glorieta de TransMilenio que le pasa por encima en la Calle 6.
+let cruces=0
+for(const [g,,,,,bus,,eje] of tableros){
+ if(bus||g!=='Carrera 30 · Calle 6')continue
+ for(const [x,z] of eje)await cargarPagina(x,z)
+ for(let i=1;i<eje.length;i++){
+  const [a,b]=eje[i-1],[X,Z,h]=eje[i],l=Math.hypot(X-a,Z-b),rumbo=Math.atan2(X-a,b-Z)
+  for(let lado=-5;lado<=5;lado++){
+   const x=X-(Z-b)/l*lado,z=Z+(X-a)/l*lado,sube=rasanteTrafico(x,z,rumbo)
+   assert.ok(sube<=h+1.5,`${g} en ${x}, ${z}: ${sube.toFixed(1)} m sobre una losa de ${h.toFixed(1)}`)
+   if(offsetPuente(x,z,rumbo,NaN)>h+1.5)cruces++
+  }
+ }
+}
+assert.ok(cruces>0,'hay cruces donde elegir')
+console.log({cruces})
