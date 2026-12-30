@@ -7,7 +7,7 @@ import {idEstacion,obstaculosEstacion} from '../dist/estacion69.js'
 import {obstaculosObras} from '../dist/obras.js'
 import {obstaculosMetro} from '../dist/metro.js'
 import {pasoDeRuta} from '../dist/desniveles.js'
-import {offsetPuente} from '../dist/viaductos.js'
+import {rasanteTrafico} from '../dist/viaductos.js'
 import {excavado,offsetPaso,permitePaso} from '../dist/desniveles.js'
 // node source/prueba_densidad.mjs
 // Carga el trazado, predios, mobiliario y calzadas usados por la ciudad.
@@ -68,7 +68,7 @@ const codigo=await fuente(process.env.REFERENCIA?new URL(process.env.REFERENCIA,
 if(!comparar&&!process.env.REFERENCIA){
  const via=(x,fin,nivel)=>[360,1,'Avenida',[[x,0],[x,-96],[fin,-320]],1,undefined,nivel]
  const datos=[[[via(500,500,1),via(509,509,0),via(501,485,0)]]]
- const {construir,viaConductor}=cargar(codigo,{traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,offsetPuente:()=>6},'construir,viaConductor')
+ const {construir,viaConductor}=cargar(codigo,{traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,rasanteTrafico:()=>6},'construir,viaConductor')
  construir(datos)
  for(const [nivel,fin] of [[0,485],[6,500]]){
   const p={x:500,z:-5,a:0,seat:{nivel}}
@@ -105,7 +105,7 @@ for(const [nombre,x,z,a,nivel=0] of comparar?casos:[...casos,norte,norte9,ruta15
  const moveTraffic=real?.moveTraffic??(()=>{
   for(const q of traffic)if(!q.exterior)ubicarAuto(q,1e5,1e5,0)
  })
- const {zonaExterior,transito,rutaLigera,muestraLigera}=cargar(codigo,{pasoDeRuta,offsetPuente,traffic,cars,moveTraffic,mostrarAutos:()=>{},ubicarAuto,cabeAuto,enCarrilTM,offset94,
+ const {zonaExterior,transito,rutaLigera,muestraLigera}=cargar(codigo,{pasoDeRuta,rasanteTrafico,traffic,cars,moveTraffic,mostrarAutos:()=>{},ubicarAuto,cabeAuto,enCarrilTM,offset94,
   ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},numeroCarriles,viasTransito94,permiteParqueoEnDosSentidos},comparar?'transito':'zonaExterior,transito,rutaLigera,muestraLigera')
  function simular15(dt){
   const fuera=zonaExterior(p.x,p.z)

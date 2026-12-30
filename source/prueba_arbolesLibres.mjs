@@ -2,12 +2,13 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {arbolesLibres,dentro,enCalzada,enCancha} from '../dist/arbolesLibres.js'
+import {arbolesLibres,bajoLosas,dentro,enCalzada,enCancha} from '../dist/arbolesLibres.js'
 import {arboladoOnce,prepararCelda} from '../dist/lotesParqueo.js'
 import {celdasParqueo} from '../dist/lotesParqueoIndice.js'
 import {canchas} from '../dist/canchasDatos.js'
 import {vecinos} from '../dist/arbolesVecinos.js'
 import {buscar} from './arboles_vecinos.mjs'
+import {losasCerca,tableros} from '../dist/viaductos.js'
 
 // La regla: el tronco puede tocar el borde, no pasarse. Los puentes y los separadores dibujados no cuentan.
 const via=(ancho,nombre,nivel)=>[ancho,0,nombre,[[0,0],[100,0]],0,0,nivel]
@@ -17,6 +18,15 @@ const [celda,[[x,z,a,largo]]]=Object.entries(canchas)[0]
 assert.ok(enCancha(celda,x,z)&&!enCancha(celda,x+Math.cos(a)*(largo/2+1),z+Math.sin(a)*(largo/2+1)))
 const patio=[[0,0],[20,0],[20,20],[0,20]]
 assert.deepEqual(arbolesLibres('x',[[],[],[[5,patio,'asfalto'],[5,patio.map(([x,z])=>[x+50,z]),'losa']],[[10,10],[60,10],[30,10]]]),[[60,10],[30,10]])
+
+// Los puentes: debajo caben los que no pasan de las vigas, y al lado la copa no tapa la calzada.
+const alta=tableros.find(([g,,,,,,,eje])=>g==='Carrera 30 · Calle 6'&&eje.some(p=>p[2]>6))[7].find(p=>p[2]>6)
+const [px,pz]=alta,recortado=bajoLosas([px,pz,12,4])
+assert.ok(recortado[2]>=3&&recortado[2]<alta[2]-1,'el alto se recorta hasta las vigas')
+const bajito=[px,pz,3,4];assert.equal(bajoLosas(bajito),bajito)
+const rampa=tableros.find(([g,,,,,,,eje])=>g==='Carrera 30 · Calle 6'&&eje.some(p=>p[2]>1&&p[2]<2))[7].find(p=>p[2]>1&&p[2]<2)
+assert.equal(bajoLosas([rampa[0],rampa[1],8,4]),null,'en la rampa no cabe')
+const lejos=[px+400,pz+400,12,4];assert.equal(bajoLosas(lejos),lejos)
 
 // El techo de la cuadra de al lado también cuenta: un árbol de la celda 0_0 dentro de un edificio de la 1_0.
 const techo=[[1200,0],[1300,0],[1300,100],[1200,100]]
@@ -37,6 +47,7 @@ for(const carpeta of ['','norte/','urbana/']){
   const libres=arbolesLibres(id,d)
   habia+=d[3].length;quedan+=libres.length
   assert.ok(libres.every(([x,z])=>!enCancha(id,x,z)&&!enCalzada(d[0],x,z)),id)
+  for(const [x,z,h] of libres)losasCerca(x,z,.1,(alto,borde)=>assert.ok(borde>=0||alto<=.3||h<alto-1,`un árbol atraviesa el puente en ${x},${z}`))
  }
 }
 assert.ok(habia-quedan<habia*.02,`la regla quita ${habia-quedan} de ${habia}`)

@@ -8,7 +8,7 @@ import {permiteParqueoEnDosSentidos} from './parqueados.js'
 import {offset94} from './hundido.js'
 import {viasTransito94} from './sentidos94.js'
 import {pasoDeRuta} from './desniveles.js'
-import {offsetPuente} from './viaductos.js'
+import {rasanteTrafico} from './viaductos.js'
 import {cierre} from './calzadaCerrada.js'
 import {ambulancias,darTurnos,acabarTurno,reiniciarTurnos} from './ambulancias.js'
 
@@ -324,7 +324,7 @@ function desplazamiento(m,d){
  return m.lateral*t*t*(3-2*t)
 }
 function alturaTramo({subterraneo,nivelRuta},x,z,a){
- return subterraneo===true?offset94(x,z,a,-5.8):nivelRuta<0?pasoDeRuta(x,z,a):nivelRuta?offsetPuente(x,z,a,NaN):0
+ return subterraneo===true?offset94(x,z,a,-5.8):nivelRuta<0?pasoDeRuta(x,z,a):nivelRuta?rasanteTrafico(x,z,a):0
 }
 function posicion(r,d){
  // Las tangentes a ambos lados del cruce suavizan los giros y el cambio de ancho.
