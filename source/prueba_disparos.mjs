@@ -8,7 +8,8 @@ import {tocarPiloto} from '../dist/rodantes.js'
 
 // desgaste.js importa cars.js, que necesita el navegador: aquí bastan las dos listas.
 const fuente=(await readFile(new URL('../dist/desgaste.js',import.meta.url),'utf8')).replace(/^import .*$/gm,'').replace(/^export /gm,'')
-const desgaste=new Function('cars','traffic',fuente+'\nreturn desgaste')([],[])
+const llantas=await import('../dist/impactos.js')
+const desgaste=new Function('cars','traffic','ubicarAuto',...Object.keys(llantas),fuente+'\nreturn desgaste')([],[],()=>{},...Object.values(llantas))
 
 test('disparar con el arma en la mano no mueve la retícula',()=>{
  const camera=new T.PerspectiveCamera(71,16/9,.085,1000),p={x:0,z:0,a:.7,pitch:.1}

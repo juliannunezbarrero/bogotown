@@ -89,6 +89,16 @@ function objetivo(q,m){
  }
  return tope
 }
+// En la ciclorruta la gente cruza a pie: frenar antes de llegarle.
+function gente(q,m){
+ const u=sin(q.a),v=cos(q.a)
+ let tope=Infinity
+ for(const o of m.peatones??[]){
+  const dx=o.px-q.x,dz=o.pz-q.z,f=dx*u-dz*v
+  if(f>0&&f<9&&abs(dx*v+dz*u)<.75)tope=min(tope,max(0,(f-1.7)*1.2))
+ }
+ return tope
+}
 const suave=t=>{t=min(1,max(0,t));return t*t*(3-2*t)}
 function restaurar(q){
  const datos=q.obj.userData,piloto=datos.rider
@@ -266,7 +276,7 @@ export function circular(p,dt,fuera,iniciar,muestra,bloqueo,pose,trazar,inicial=
    q.ambarX=undefined;q.hastaRojo=Infinity
   }
   if(!nuevo&&q.marcha===0&&q.bloqueado>m.reloj)continue
-  const tope=nuevo?0:objetivo(q,m)
+  const tope=nuevo?0:min(objetivo(q,m),q.ruta?.pts?min(q.ruta.tope(q),gente(q,m)):Infinity)
   if(!nuevo&&tope===0&&q.marcha===0&&q.hueco==null)continue
   q.marcha=min(q.marcha+dt*(bici?1.84:5.1),max(tope,q.marcha-dt*8.4))
   if(q.enFila)q.marcha=min(q.marcha,tope)

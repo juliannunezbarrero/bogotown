@@ -1,0 +1,55 @@
+{
+ "predio": "Conjunto de la Calle 191 (sector occidental)",
+ "fuente": "Lindero: lote de Catastro de Bogotá y ortoimagen 2025 del Distrito. Tipo de reja y entrada, vistos desde la calle.",
+ "dentro": [
+  -2805,
+  -10030
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 2.2,
+   "color": "#1d1f21",
+   "zocalo": "#a39c8e",
+   "altoZocalo": 0.2,
+   "seto": {
+    "alto": 1.5,
+    "fondo": 0.8
+   },
+   "puntos": [
+    [
+     -2793.1,
+     -10098.1
+    ],
+    [
+     -2875.8,
+     -10055.5
+    ],
+    [
+     -2825.4,
+     -9957.7
+    ],
+    [
+     -2767.4,
+     -9987.5
+    ],
+    [
+     -2769.6,
+     -9991.8
+    ],
+    [
+     -2744.9,
+     -10004.5
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2749.4,
+   "z": -10002.2,
+   "ancho": 6,
+   "color": "#1d1f21"
+  }
+ ]
+}

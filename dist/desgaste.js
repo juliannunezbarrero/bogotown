@@ -1,4 +1,5 @@
-import {cars, traffic} from './cars.js'
+import {cars, traffic, ubicarAuto} from './cars.js'
+import {desinflar, inflar, llantaEn, pinchar} from './impactos.js'
 
 const marcas = 4, capacidad = 64
 const {abs, cos, sin, sqrt, hypot, min, max, exp} = Math
@@ -299,11 +300,15 @@ export function desgaste(T, scene, otros = []) {
     estado.materiales.delete(original)
   }
 
+  // El carro quieto no recalcula su postura: hay que bajarlo o subirlo sobre la llanta.
+  const asentar = c => { if (Number.isFinite(c.x) && c.obj.visible && !c.caido) ubicarAuto(c, c.x, c.z, c.a) }
+
   function retirar(c, estado) {
     for (const m of estado.mallas.keys()) soltarMalla(estado, m)
     humo?.quitar(c)
     heridos.delete(c)
     c.salud = 100
+    if (c.pinchadas) { inflar(c); asentar(c) }
   }
 
   function golpear(c, posicion, exterior, daño) {
@@ -366,8 +371,19 @@ export function desgaste(T, scene, otros = []) {
     if (!auto) return null
     return {t, auto, golpe(daño) {
       llevarALocal(auto, x, y, z, tx, ty, tz)
+      // Sólo una bala pincha; el puño o el choque no. La chapa casi no sufre.
+      const llanta = radio < .15 && daño > 0 && !auto.ride ? llantaEn(auto, origen, tramo) : -1
+      const pinchada = pinchar(auto, llanta, T.Vector4)
       acercar(auto, posicion, exterior, radio)
-      golpear(auto, posicion, exterior, daño)
+      golpear(auto, posicion, exterior, llanta < 0 ? daño : min(daño, 5))
+      if (pinchada) {
+        // Bocanada de polvo y aire en la rueda.
+        punto.copy(origen).addScaledVector(tramo, min(1, t))
+        auto.obj.localToWorld(punto)
+        humo ??= humoCompartido(T, scene)
+        for (let i = 0; i < 3; i++) humo.emitir(auto, punto, .12, ++serie * 2.39996)
+      }
+      return pinchada
     }}
   }
 
@@ -377,6 +393,7 @@ export function desgaste(T, scene, otros = []) {
       if (c.salud >= 100 || c.reincorporar || !autos.some(lista => lista.includes(c)) ||
           hypot(c.x - e.x, c.z - e.z) > 20) { retirar(c, e); continue }
       e.x = c.x; e.z = c.z
+      if (desinflar(c, dt)) asentar(c)
       e.destello *= exp(-dt * 23)
       e.brillo.value.w = e.destello < .016 ? 0 : e.destello
       if (e.hijos !== c.obj.children.length || e.primero !== c.obj.children[0]) {
@@ -416,5 +433,14 @@ export function desgaste(T, scene, otros = []) {
     else c.salud = 100
   }
 
-  return {propios, tocarAuto, actualizar, limpiar, reparar}
+  // Choque contra algo en (x,z), a la altura y: la chapa se hunde ahí, hacia el centro del carro.
+  function chocar(c, x, y, z, daño) {
+    if (!daño || c.ride || c.tm || c.avion || !propios.some(lista => lista.includes(c))) return false
+    const dx = x - c.x, dz = z - c.z, d = hypot(dx, dz) || 1
+    const golpe = tocarAuto(x + dx / d * 1.5, y, z + dz / d * 1.5, c.x, y, c.z, 0, undefined, [[c]])
+    golpe?.golpe(daño)
+    return !!golpe
+  }
+
+  return {propios, chocar, tocarAuto, actualizar, limpiar, reparar}
 }

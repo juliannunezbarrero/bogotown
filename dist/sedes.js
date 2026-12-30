@@ -407,6 +407,16 @@ const conjuntos=[
  // Norte oriental de la Autopista: San Andresito Norte y Puerto Norte.
  [enCeldas('-14_-39 -15_-38 -15_-39 -15_-40'),()=>import('./norteOriental.js'),'dibujar'],
  [enCeldas('-13_-40 -13_-41 -16_-43 -16_-44 -17_-43 -17_-44 -17_-45 -17_-46 -18_-46 -20_-54'),()=>import('./norteOrientalCampus.js'),'dibujar'],
+ // Ferrocarril de La Sabana por la Carrera 9, de la 189 a la 193, con el paso a nivel de la 192.
+ [enCeldas('-9_-37 -9_-38 -10_-38 -10_-39 -10_-40'),()=>import('./carrileraNovena.js'),'dibujar'],
+ // Torres de la Carrera 9 con 192, separadas de su plataforma..
+ [enCeldas('-10_-39'),()=>import('./torresKepler.js'),'dibujar'],
+ // Los conjuntos que las rodean, de la Calle 188 a la 192.
+ [enCeldas('-10_-38 -10_-39 -11_-38 -11_-39'),()=>import('./conjuntosNovena.js'),'dibujar'],
+ // Plazoletas, cruces y puestos entre esos conjuntos.
+ [enCeldas('-9_-38 -9_-39 -10_-38 -10_-39 -11_-39'),()=>import('./parquesNovena.js'),'dibujar'],
+ // Canal del barrio San Antonio, de la Carrera 9 hacia la Autopista: taludes de piedra, puentes, cancha y casas del frente.
+ [enCeldas('-9_-38 -10_-38 -11_-38 -11_-37 -12_-37 -12_-36 -13_-37'),()=>import('./canalNovena.js'),'dibujar'],
  // Codabas, Terminal Satélite del Norte y Casamata.
  [enCeldas('-12_-39 -14_-37 -14_-38 -15_-38 -6_-35'),()=>import('./norteOrientalServicios.js'),'dibujar'],
  // Alkosto, Jumbo, Éxito, Makro y Easy sueltos del centro y el sur.

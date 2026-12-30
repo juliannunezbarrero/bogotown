@@ -335,6 +335,15 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   const c=contexto();if(!c)return
   preparar(c);pulso(mezcla,c.currentTime,1.1,.07,1046.5,1045,'sine',.006);pulso(mezcla,c.currentTime+.16,1.2,.06,880,879,'sine',.006)
  }
+ // Paso a nivel y tren (trenNovena.js), según dónde suenan.
+ function tren(que,pos){
+  const c=contexto();if(!c||c.state!=='running')return
+  preparar(c)
+  const t=c.currentTime,{entrada}=salida(c,t,pos,que==='pito'?.2:que==='campana'?.11:.16)
+  if(que==='campana'){pulso(entrada,t,.62,.7,1290,1286,'sine',.004);pulso(entrada,t,.4,.3,3420,3410,'sine',.003)}
+  else if(que==='pito')for(const [s,d] of [[0,1.1],[1.3,1.7]])for(const hz of [311,370,466])pulso(entrada,t+s,d,.4,hz,hz*.99,'sawtooth',.09)
+  else for(const s of [0,.17]){pulso(entrada,t+s,.16,.9,170,70);pulso(entrada,t+s,.3,.7,62,44,'sine',.01)}
+ }
  function tramo(inicio,duracion){
   return b=>({buffer:b.buffer,desde:inicio+b.ajuste,duracion})
  }
@@ -428,6 +437,14 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   pulso(mezcla,t,.33,.78*g,3200,340)
   pulso(mezcla,t+.052,.24,.3*g,760,180)
   if(fuerza>6)pulso(mezcla,t+.12,.49,.19*g,6200,1100)
+ }
+ // La llanta revienta y se queda soltando aire.
+ function pinchazo(){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime
+  pulso(exterior,t,.09,.5,900,140)
+  pulso(exterior,t+.05,1.3,.2,6800,3200)
  }
  function puerta(q,subir){
   const c=contexto();if(!c)return
@@ -828,5 +845,5 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ return {cargar,actualizar,campana,tren,detenerAviso,puerta,choque,pinchazo,pito,gesto,disparo,vacio,compra,sirena}
 }

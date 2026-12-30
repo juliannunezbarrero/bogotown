@@ -23,9 +23,10 @@ import {viasTransito94} from '../dist/sentidos94.js'
 import {preparar} from './prueba_carga.mjs'
 
 const base=new URL('../dist/',import.meta.url)
-const fuente=async ruta=>(await readFile(ruta,'utf8')).replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'')
+const conduccion=await import('../dist/conduccion.js')
+const fuente=async ruta=>(await readFile(ruta,'utf8')).replace(/^import .*$/gm,'').replace(/^export \{.*$/gm,'').replace(/^export /gm,'').replace(/^import\('.\/conduccion.*$/m,'media=conduccion')
 const archivo=nombre=>new URL(nombre+'.js',base)
-const cargar=(codigo,mas,lista)=>{const deps={cierre,...mas};return new Function(...Object.keys(deps),codigo+';return {'+lista+'}')(...Object.values(deps))}
+const cargar=(codigo,mas,lista)=>{const deps={cierre,conduccion,...mas};return new Function(...Object.keys(deps),codigo+';return {'+lista+'}')(...Object.values(deps))}
 const {permiteParqueoEnDosSentidos}=cargar(await fuente(archivo('parqueados')),{streetX:()=>0,patio93:[],registrarLote(){}},'permiteParqueoEnDosSentidos')
 const parque=await fuente(archivo('parque'))
 const {obstaculosParque,ajustarArbolesParque}=cargar(parque,{},'obstaculosParque,ajustarArbolesParque')
@@ -106,7 +107,7 @@ for(const [nombre,x,z,a,nivel=0] of comparar?casos:[...casos,norte,norte9,ruta15
   for(const q of traffic)if(!q.exterior)ubicarAuto(q,1e5,1e5,0)
  })
  const {zonaExterior,transito,rutaLigera,muestraLigera}=cargar(codigo,{pasoDeRuta,offsetPuente,traffic,cars,moveTraffic,mostrarAutos:()=>{},ubicarAuto,cabeAuto,enCarrilTM,offset94,
-  ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},numeroCarriles,viasTransito94,permiteParqueoEnDosSentidos},comparar?'transito':'zonaExterior,transito,rutaLigera,muestraLigera')
+  ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},numeroCarriles,viasTransito94,permiteParqueoEnDosSentidos,prefiereCiclorruta:()=>false,rutaCiclo:()=>false,muestraCiclo:()=>false},comparar?'transito':'zonaExterior,transito,rutaLigera,muestraLigera')
  function simular15(dt){
   const fuera=zonaExterior(p.x,p.z)
   const cerca=fuera?[...sectores.values()].filter(s=>Math.hypot(Math.max(0,Math.abs(p.x-s.x)-128),Math.max(0,Math.abs(p.z-s.z)-128))<260).map(s=>s.d):null

@@ -16,7 +16,7 @@ const bytes=gunzipSync(await readFile(new URL('calle/casual-man.bin',dist)))
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 
 function escenario(bloqueo=()=>false){
- const scene=new T.Scene(),deps={cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t}
+ const scene=new T.Scene(),deps={cambios:[],tocaPoste:()=>false,pasosTren:[],entraAlTren:()=>false,fueraCalzada:()=>true,cierre,tocaSolido,esperaPaso,T,scene,mobile:true,hour:0,altura:()=>1.3,cars:[{sport:true}],bloqueo,personaDe:t=>t}
  const copia={...gltf,scene:clone(gltf.scene)}
  copia.scene.traverse(m=>{if(m.isSkinnedMesh)m.geometry=m.geometry.clone()})
  const sim=new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`
@@ -67,7 +67,9 @@ test('caída persistente delante del jugador y recuperación al retirar el model
  tocarPeaton(0,2.5,0,0,2.5,-8).golpe(42)
  avanzar(.26)
  assert.ok(q.g.position.z<-4.3)
- assert.ok(q.brazos[0].m.getWorldPosition(new T.Vector3()).y>2.65)
+ // Un brazo se abre y el otro va a la herida: las manos dejan de colgar parejas.
+ const [m0,m1]=q.brazos.map(b=>b.m.getWorldPosition(new T.Vector3()))
+ assert.ok(Math.abs(m0.y-m1.y)>.08||m0.distanceTo(m1)>.75,'manos: '+m0.distanceTo(m1).toFixed(2)+' '+(m0.y-m1.y).toFixed(2))
  tocarPeaton(0,2.5,0,0,2.5,-8).golpe(61)
  avanzar(.8)
  assert.equal(q.salud,0)
@@ -90,6 +92,27 @@ test('caída persistente delante del jugador y recuperación al retirar el model
  assert.equal(q.salud,100)
  assert.ok(q.cabeza.getWorldPosition(new T.Vector3()).y>2.85)
  assert.ok(tocarPeaton(0,2.5,0,0,2.5,-8))
+})
+
+test('el herido sigue huyendo, y por la espalda cae de frente sin hundirse',()=>{
+ for(const atras of [false,true]){
+  const {adulto,avanzar,tocarPeaton}=escenario(),q=adulto(0,-4)
+  avanzar()
+  const F=new T.Vector3(Math.sin(q.g.rotation.y),0,Math.cos(q.g.rotation.y)),s=atras?-1:1
+  const tiro=y=>{const {x,z}=q.g.position;return tocarPeaton(x+F.x*3*s,y,z+F.z*3*s,x-F.x*3*s,y,z-F.z*3*s)}
+  const rumbo=q.g.rotation.y
+  tiro(2.5).golpe(30)
+  assert.ok(q.alarma.fin>=14,'no se calma enseguida')
+  assert.equal(q.reaccion.espalda,atras)
+  avanzar(.9)
+  assert.ok(tiro(2.5),'se le puede seguir disparando')
+  tiro(2.5).golpe(1000);avanzar(1)
+  assert.equal(q.salud,0)
+  const giro=Math.abs(Math.atan2(Math.sin(q.g.rotation.y-rumbo),Math.cos(q.g.rotation.y-rumbo)))
+  assert.ok(giro<.4,'no se voltea para caer: '+giro)
+  const piel=q.g.getObjectByProperty('isSkinnedMesh',true);piel.computeBoundingBox()
+  assert.ok(piel.boundingBox.min.y>-.14&&piel.boundingBox.max.y<.9,'tendido: '+piel.boundingBox.min.y+' '+piel.boundingBox.max.y)
+ }
 })
 
 test('el conductor usa el costado libre, se incorpora y se aparta',()=>{

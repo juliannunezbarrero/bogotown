@@ -14,6 +14,7 @@ import {jardines} from './jardines.js'
 import {prepararSede,calleAntigua,entornoNorte,conjuntoDe,dibujarConjuntos} from './sedes.js'
 import {parque,ajustarArbolesParque} from './parque.js'
 import {dibujarParques} from './parques.js'
+import {ponerPostes} from './calzadaCerrada.js'
 import {T,Batch,scene,mats,mobile,renderer} from './render.js'
 import {llegada,cuadro as pausa} from './turnos.js'
 import {devolverMalla,empacar,soltarMalla,plegarAlSubir,vaciarLienzo} from './soltar.js'
@@ -1645,7 +1646,7 @@ function* construir(t,d,n,locales,g,prepararProgramas,cortar,calle,catalogo){
  if(n===2)g.userData.postes=b.postes
  return g
 }
-function liberar(g){g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
+function liberar(g){g.userData.liberarPostes?.();g.userData.liberarAvisosCentro?.();g.userData.liberarLetrerosFoto?.();g.userData.liberarCalle?.();g.userData.liberarCorteTM?.();scene.remove(g);const m=g.userData.rotulos;if(m){m.map.dispose();m.dispose();if(mats.rotulos===m)delete mats.rotulos}for(const o of g.children){if(!o.userData.geometriaCompartida){o.geometry.dispose();if(Batch.grupoDe?.get(o)===g)devolverMalla(o.geometry)}if(o.isInstancedMesh)o.dispose()}}
 const radio=mobile?406:530
 // Desde el aire no hay fachadas que tapen lo de atrás: el detalle llega más lejos que a pie.
 // Con menos de 8 GB la mitad de cuadras: cada una en detalle ocupa unos 15 MB.
@@ -1869,6 +1870,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    if(paso.done){
     if(q)liberar(q.g);else{registrar(t.id,d);entorno=entornoVial=null;revision++}
     scene.add(g)
+    if(g.userData.postes)g.userData.liberarPostes=ponerPostes(g.userData.postes)
     medir?.('visible',t.id,t.n)
     avance=performance.now()
     activos.set(t.id,{g,n:t.n,i:t.i,j:t.j,d,provisional,catalogo:tarea.catalogo})

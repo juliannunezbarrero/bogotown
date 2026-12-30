@@ -45,3 +45,57 @@ export function chocaCuerpo(x,z,r,px,pz){
  }
  return false
 }
+// Pasos a nivel con el tren encima o por llegar. Los llena trenNovena.js; los miran los carros, las motos y las
+// bicicletas (movilidad.js) y la gente de a pie (vida.js). Sin tren cerca la lista está vacía y no cuesta nada.
+// Cada paso: centro (x,z), rumbo de la vía (u,v), `semi`, medio ancho del cruce a lo largo de la vía, y `cerrado`.
+export const pasosTren=[]
+const RAYA=4.2 // de los rieles a la trompa del que espera: antes del brazo de la talanquera
+// Metros que le faltan a quien va hacia (u,v) para llegar a la raya de un paso cerrado; con `todos`, también si está abierto.
+export const LIBRE=6.4 // de la raya a donde ya no estorba la cola, al otro lado
+export function esperaTren(x,z,u,v,largo,todos=false){
+ let d=Infinity
+ for(const c of pasosTren){
+  if(!c.cerrado&&!todos)continue
+  const nx=-c.v,nz=c.u,de=u*nx+v*nz
+  if(Math.abs(de)<.5)continue
+  const f=((c.x-x)*nx+(c.z-z)*nz)/de
+  if(f<=0||f>70||Math.abs((x+u*f-c.x)*c.u+(z+v*f-c.z)*c.v)>c.semi)continue
+  const falta=f-RAYA/Math.abs(de)-largo
+  if(falta>-.55&&falta<d)d=falta
+ }
+ return d
+}
+// Quien va de (x,z) a (X,Z) entraría a los rieles. El que ya está adentro sigue y sale.
+export function entraAlTren(x,z,X,Z){
+ for(const c of pasosTren){
+  if(!c.cerrado||Math.abs((x-c.x)*c.u+(z-c.z)*c.v)>c.semi+8)continue
+  const a=Math.abs((z-c.z)*c.u-(x-c.x)*c.v),b=Math.abs((Z-c.z)*c.u-(X-c.x)*c.v)
+  if(a>2.1&&b<3.3&&b<a)return true
+ }
+ return false
+}
+// Postes, señales, bolardos y canecas del andén (arborizacion.js) para la gente que camina: los rodea al elegir su línea
+// y no se para dentro. Carros y jugador siguen pasando como siempre.
+const casillas=new Map(),clave=(x,z)=>Math.floor(x/8)*65536+Math.floor(z/8),RADIO=.16,MAYOR=.6
+export const cambios=[] // sectores que estrenaron postes y cuyas rutas hay que revisar
+/** Pone los postes de un sector y devuelve cómo quitarlos. */
+export function ponerPostes(lista){
+ const mios=lista.map(([x,z,r=RADIO])=>({x,z,r}))
+ for(const p of mios){const k=clave(p.x,p.z),l=casillas.get(k);if(l)l.push(p);else casillas.set(k,[p])}
+ if(mios.length)cambios.push(mios)
+ return ()=>{
+  for(const p of mios.splice(0)){
+   const k=clave(p.x,p.z),l=casillas.get(k),i=l?.indexOf(p)??-1
+   if(i>=0)l.splice(i,1)
+   if(l&&!l.length)casillas.delete(k)
+  }
+ }
+}
+export function tocaPoste(x,z,r){
+ const R=r+MAYOR
+ for(let i=Math.floor((x-R)/8);i<=Math.floor((x+R)/8);i++)for(let j=Math.floor((z-R)/8);j<=Math.floor((z+R)/8);j++){
+  const l=casillas.get(i*65536+j)
+  if(l)for(const p of l)if((p.x-x)**2+(p.z-z)**2<(r+p.r)**2)return true
+ }
+ return false
+}

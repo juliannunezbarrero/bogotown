@@ -30,7 +30,7 @@ const ley={estrellas:0,mini(ctx,scale,punto){
  if(ley.estrellas)punto()
 }}
 const roads=JSON.parse(await readFile(new URL('../dist/vias.json',import.meta.url),'utf8'))
-const ctx={ejesMini,nombresMini,pintarTroncal:()=>[],roads,navegacion:{marca:null},escalaMini:1,p,red,ley,puntoMini,map,PI,cos,sin,abs,$:s=>nodos[s],plano:{},base:{},planoNucleo:()=>({}),telefono:false,hypot:Math.hypot,cars:[],
+const ctx={guiaRuta:{version:0,pintar(){}},ejesMini,nombresMini,pintarTroncal:()=>[],roads,navegacion:{marca:null},escalaMini:1,p,red,ley,puntoMini,map,PI,cos,sin,abs,$:s=>nodos[s],plano:{},base:{},planoNucleo:()=>({}),telefono:false,hypot:Math.hypot,cars:[],
  clamp:(x,a,b)=>Math.max(a,Math.min(x,b)),fondoMini:{setTransform(){}},
  ciudad:{revision:1,pintar(){pinturas++;return []}},tienda:{mini(){}},mision:{mini(){}},
  mecanica:{mini(){}},camello:{sucio:false,mini(){}},

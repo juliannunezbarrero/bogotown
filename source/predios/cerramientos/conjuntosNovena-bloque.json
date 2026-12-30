@@ -1,0 +1,42 @@
+{
+ "predio": "Conjunto de la Carrera 11A con Calle 188",
+ "fuente": "Lindero: lote de Catastro de Bogotá y ortoimagen 2025 del Distrito. Tipo de reja y entrada, vistos desde la calle.",
+ "dentro": [
+  -2490,
+  -9860
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "alto": 1.9,
+   "color": "#23282a",
+   "zocalo": "#c07a58",
+   "altoZocalo": 0.35,
+   "seto": {
+    "alto": 2,
+    "fondo": 0.9
+   },
+   "puntos": [
+    [
+     -2554.1,
+     -9848.3
+    ],
+    [
+     -2536.8,
+     -9814.8
+    ],
+    [
+     -2524.3,
+     -9803.1
+    ]
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2541.1,
+   "z": -9825.1,
+   "ancho": 6
+  }
+ ]
+}

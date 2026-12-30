@@ -77,7 +77,9 @@ async function escena({contacto, tercera = false, p = {x: 4.53, z: -141.53, a: 0
     nivelCamara: () => .312,
     bloqueaCamara: (...args) => bloquea(...args),
     reaccion(...args) {
-      impactos.push({arma: args[5], x: args[2], y: args[3], z: args[4], golpes: props.reaccion(...args)})
+      const golpes = props.reaccion(...args)
+      impactos.push({arma: args[5], x: args[2], y: args[3], z: args[4], golpes})
+      return golpes
     }
   }
   let invalidar
