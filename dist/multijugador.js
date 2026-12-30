@@ -178,6 +178,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   #chat .rapidas{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}#chat .rapidas button{padding:4px 9px;border-radius:12px;background:#4fc3ff33;color:#fff;font-size:12px}
   #chat .abrir{pointer-events:auto;margin-top:5px;padding:5px 10px;border-radius:12px;background:#0b1518d9;color:#9fe6ff;font-size:12px}
   @media(pointer:coarse),(max-width:730px){#chat{bottom:auto;top:calc(var(--top) + 193px);width:min(300px,60vw);font-size:11px}#chat input{font-size:16px}}
+  @media(pointer:coarse) and (min-height:551px),(max-width:730px) and (min-height:551px){body.driving #chat{top:calc(var(--top) + 246px)}}
   @media(max-height:550px){#chat{top:calc(var(--top) + 48px);left:50%;transform:translateX(-50%);width:42vw}#chat ul{max-height:18vh;overflow:hidden;justify-content:flex-end}}`
  // Botón para abrir el chat en celulares (sin tecla Enter a la mano)
  const abrirChat=document.createElement('button');abrirChat.className='abrir';abrirChat.innerHTML=doble('💬 Chat (Enter)','💬 Chat');abrirChat.hidden=true
