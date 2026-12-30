@@ -11,6 +11,7 @@ import {falcas,cavas,iglesiaGotica,bautista,casona} from './bavaria.js'
 import {estiloFachada,vestirFachada,instalaciones,azotea,rasgos,esVivienda,fachadaVista} from './detalleCentro.js'
 import {fichasChapinero,marcasChapinero} from './fichasChapinero.js'
 import {sustituye as enTrece} from './chapineroTrece.js'
+import {esClub} from './clubesPlano.js'
 import {cupo,registrarLote} from './cupos.js'
 import {instanciarAutos} from './autosQuietos.js'
 import {autoReal} from './autosReales.js'
@@ -570,7 +571,7 @@ function* atlasCentro(T,mats,celda,clave,g){
  const chapinero=celda in fichasChapinero
  let material=mats[clave]
  if(!material){
-  const lista=chapinero?textos(fichasChapinero[celda].filter(f=>!enTrece(f[0],celda))):[...textos(Object.entries(fichas).filter(([c])=>!(c in fichasChapinero)).flatMap(([,l])=>l)),'Allianz']
+  const lista=chapinero?textos(fichasChapinero[celda].filter(f=>!enTrece(f[0],celda)&&!esClub(f[0]))):[...textos(Object.entries(fichas).filter(([c])=>!(c in fichasChapinero)).flatMap(([,l])=>l)),'Allianz']
   if(!lista.length)return null
   const c=document.createElement('canvas'),ctx=c.getContext('2d')
   if(!ctx)return null
@@ -2060,7 +2061,7 @@ export function* dibujar(b,t,n,d,altura,T,mats){
  for(const predio of d[1]){
   const f=tabla.get(predio[0])
   // La Trece y la Séptima las dibuja chapineroTrece.js con estas mismas fichas.
-  if(!f||chapinero&&enTrece(predio[0],t.id))continue
+  if(!f||chapinero&&(enTrece(predio[0],t.id)||esClub(predio[0])))continue
   // Frentes vistos en la calle ('fr', remate) en lugar de los del catastro del juego.
   const fc=f[15]?.fr??predio[4]
   let r=escalera27.predios.has(predio[0])?recortarEscalera(predio[3],fc):{ring:predio[3],frentes:fc}

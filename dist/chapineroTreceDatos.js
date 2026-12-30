@@ -48,8 +48,7 @@ export const vistos={
  '1_13':{
   2218825259:[3,2,'p','#b09a74','Zb09a74',[['Totto','#2a2a2c','#ffffff']],{m:'bolivar'}],
   2218825278:[2,3,'p','#2f4a9a','S25357a',[['Se vende','#e9e7e0','#c22f2c']],{pb:'#2b3a6e',gr:1}],
-  2218825277:[2,3,'p','#1f4a36','Z1f4a36',[['Se arrienda','#e9c52a','#c22f2c',1.7]],{gr:1}],
-  2218825234:[4,3,'l','#a2603c','Bcfa15c',[['Market','#a86a2c','#f4ead2']],{m:'lourdes'}]
+  2218825277:[2,3,'p','#1f4a36','Z1f4a36',[['Se arrienda','#e9c52a','#c22f2c',1.7]],{gr:1}]
  },
  '1_14':{
   2218829399:[3,3,'p','#8f2a34','S5a1a20',[['Moda','#23262b','#e9e7e0']],{pb:'#26272b'}],
@@ -63,5 +62,5 @@ export const letreros={
  2219169329:[['Lec Lee','#efeee9','#1b1c1e']],
  2219173386:[['Drogas La Economía','#cfdfe8','#1f2a7a']]
 }
-// Predios de las fichas que ya tienen dueño o dibujo propio: Royal Center, las casonas de la 60 y la 64 y el Bethlemitas.
-export const ajenos=new Set([2218821174,2219484744,2219484763,2219480629,2219480630,2219476506])
+// Predios de las fichas que ya tienen dueño o dibujo propio: Royal Center, las casonas de la 60 y la 64, el Bethlemitas y los clubes Video Club y O.D.E.M. (clubesChapinero.js).
+export const ajenos=new Set([2218821174,2219484744,2219484763,2219480629,2219480630,2219476506,2218825274,2218825234])

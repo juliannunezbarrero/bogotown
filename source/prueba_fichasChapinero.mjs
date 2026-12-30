@@ -8,6 +8,7 @@ import {dibujar,sustituye} from '../dist/centroIntegral.js'
 import {fichasChapinero,marcasChapinero,rasgosChapinero} from '../dist/fichasChapinero.js'
 import {sustituye as otro} from '../dist/chapinero.js'
 import {sustituye as enTrece} from '../dist/chapineroTrece.js'
+import {esClub} from '../dist/clubesPlano.js'
 import {rasgos} from '../dist/detalleCentro.js'
 const leer=p=>readFile(new URL('../dist/'+p,import.meta.url))
 globalThis.fetch=async ruta=>new Response(await leer(ruta))
@@ -27,7 +28,7 @@ for(const [celda,fichas] of Object.entries(fichasChapinero)){
   for(const r of f[15].rot??[]){const t=Array.isArray(r)?r[0]:r;assert.ok(marcasChapinero[t]||['Claro','Scotiabank Colpatria','Banco Caja Social'].includes(t),t)}
  }
  // Los que pasaron a chapineroTrece.js los cubre prueba_barrioChapinero.mjs; aquí, los que siguen con esta ficha.
- const propias=fichas.filter(f=>!enTrece(f[0],celda));if(!propias.length)continue
+ const propias=fichas.filter(f=>!enTrece(f[0],celda)&&!esClub(f[0]));if(!propias.length)continue
  const mats={urbano:true},clave='rotulosChapinero_'+celda,grupos=[]
  for(const n of [0,1,2]){
   let caras=0,alto=0,avisos=0

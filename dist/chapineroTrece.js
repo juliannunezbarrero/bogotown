@@ -5,6 +5,7 @@
 import {fichasChapinero,marcasChapinero} from './fichasChapinero.js'
 import {rasgos} from './detalleCentro.js'
 import {vistos,ajenos,letreros} from './chapineroTreceDatos.js'
+import {enClub} from './clubesPlano.js'
 import {interiores} from './chapineroTreceInterior.js'
 import {puestos,plaza,eje} from './chapineroTreceAnden.js'
 import {marcas,caja,trazos,deFicha} from './chapineroTreceMarcas.js'
@@ -46,6 +47,8 @@ export function edificio(b,n,id,f,[ring0,frentes0],altura,T,mats,libre,enVia){
  const lados=ring.map(([x,z],i)=>{const [X,Z]=ring[(i+1)%N],L=hypot(X-x,Z-z);return {i,x,z,L,u:(X-x)/(L||1),v:(Z-z)/(L||1)}})
  // El catastro no marca algunos frentes: se agregan si dan a una calle y no hay vecino delante.
  for(const l of lados)if(l.L>2.5&&!fr.has(l.i)){const x=l.x+l.u*l.L/2,z=l.z+l.v*l.L/2;if((haciaLaTrece(x,z,l.v,-l.u)||enVia(x+l.v*7,z-l.u*7)||op.mira&&l.v*op.mira[0]-l.u*op.mira[1]>.72)&&libre(x+l.v*1.2,z-l.u*1.2)&&libre(x+l.v*4,z-l.u*4))fr.add(l.i)}
+ // Contra Video Club y O.D.E.M. no hay calle, aunque el catastro la marque: sus salas quedan detrás de esa medianera.
+ for(const l of lados)if(fr.has(l.i)&&enClub(l.x+l.u*l.L/2+l.v*.8,l.z+l.v*l.L/2-l.u*.8))fr.delete(l.i)
  let pral=null;for(const l of lados)if(fr.has(l.i)&&(!pral||l.L>pral.L))pral=l
  // Entre los frentes manda el que mira a la 13 o a la Séptima: allá van los letreros.
  for(const l of lados)if(fr.has(l.i)&&l.L>4&&abs(l.v)>.8&&(abs(pral.v)<=.8||l.L>pral.L))pral=l
@@ -259,15 +262,6 @@ const MODELOS={
    h.cajon(0,L,H-.5,H+.5,.5,con);if(!(i%2))enTecho(h,'seguros',L*.5,H+.5,2.05,'#1f3d36',-.45)
   })
   pon('urbano',[q[0],q[3],q[2],q[1]].map(([x,z])=>[x,piso+H,z]),rgb('#9a9c9c'),[0,-2,0,-2,0,-2,0,-2])
- }},
- // Esquina de la 63: ladrillo de cuatro pisos, pilastras, ventanas hondas, terraza roja y el letrero de Lourdes en el techo.
- lourdes:{uso:3,frente({h,l:{L},rgb,tope,enTecho}){
-  const lad=rgb('#f4dccd'),oscuro=rgb('#2d2a29'),m=max(1,round(L/2.6)),g=L/m
-  h.cara('tolete',lad,0,L,PB,tope);h.cajon(0,L,PB-.05,PB+.55,.35,rgb('#8f5a36'))
-  for(let j=0;j<m;j++){const s=(j+.5)*g;h.cristal(s-g*.32,s+g*.32,PB+.75,PB+2.9,.03);h.cara('solid',oscuro,s-g*.3,s+g*.3,PB+3.75,PB+5.4,.03);h.cristal(s-g*.24,s+g*.24,PB+3.9,PB+5.25,.05);h.cajon(s-g*.36,s+g*.36,PB+3.55,PB+3.72,.2,rgb('#b5714c'))}
-  h.cajon(-.05,L+.05,PB+5.85,PB+6.2,.4,oscuro)
-  if(L>7){h.cristal(.4,L-.4,PB+6.6,tope-.2,.05);h.cajon(0,L,tope-.15,tope+.15,.7,rgb('#a8282c'))
-   enTecho(h,'lourdes',L/2,tope+.2,min(1.5,L*.7/8),'#33383b',.04)}
  }},
  // Antiguo Banco de Colombia, calle 61: caja de vidrio oscuro con aletas entre dos torres ciegas de ladrillo.
  bancoColombia:{lejos:'#3a3a3c',uso:2,frente({h,l:{L},rgb,tope,pon}){

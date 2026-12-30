@@ -50,6 +50,8 @@ export function paisajeSonoro(ac,mezcla,mobile){
  let px=Infinity,pz=Infinity,agua,hojas=0,publico=0,panVoces=0
  const capas=new Map(),eventos=new Map()
  const presupuesto=mobile?3:5,barT=musicaT(ac,mezcla)
+ // La música de los clubes se trae al acercarse: no pesa en la entrada.
+ let clubes=null,pideClubes=false
  function efecto(nombre,t,nivel,pan=0,ritmo=1,fin=pan,propio=false){
   if(!banco||nivel<.003)return false
   // El bus abordado tiene prioridad incluso con las tres voces móviles ocupadas.
@@ -107,6 +109,7 @@ export function paisajeSonoro(ac,mezcla,mobile){
   for(const {f} of capas.values())f.stop()
   capas.clear()
   barT(ac.currentTime,0,0)
+  clubes?.detener()
   rodando=null;px=pz=Infinity;proxima=maleta=0
  }
  function actualizar(t,p,entorno,bus,verde,aviso,piso,tm){
@@ -153,6 +156,10 @@ export function paisajeSonoro(ac,mezcla,mobile){
   // Bares de la Zona T: bajito, y casi nada desde un carro.
   const bar=piso?.zonaT,bx=(bar?.x??0)-p.x,bz=(bar?.z??0)-p.z
   barT(t,bar&&!dentro?bar.musica*(calle?.085:.03):0,.6*(bx*u+bz*v)/max(6,hypot(bx,bz)))
+  // Techno en Video Club y house en O.D.E.M.: suben al acercarse a la puerta.
+  const suenan=piso?.clubes?.()
+  if(suenan&&!pideClubes&&(suenan[0].nivel>0||suenan[1].nivel>0)){pideClubes=true;import('./clubesMusica.js').then(m=>{clubes=m.musicaClubes(ac,mezcla)}).catch(()=>{pideClubes=false})}
+  if(suenan)clubes?.actualizar(t,p,suenan,u,v,!calle||dentro)
   capa('agua',t,aguaLocal,calle?.82*(agua.dx*u+agua.dz*v)/max(5,hypot(agua.dx,agua.dz)):0)
   capa('voces',t,rumor,calle?panVoces:0,.97+.042*sin(t*.54))
   const velocidad=unidad(abs(bus?.v??p.v??0)/13)

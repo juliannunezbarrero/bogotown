@@ -308,6 +308,8 @@ export default {
  "Carrera 11 sobre la Novena":"Carrera 11 over the Novena",
  "Acceso sur":"South entrance",
  "Metro · Estación 16":"Metro · Station 16",
+ "Calle 64 #13-09 · Chapinero":"64th Street #13-09 · Chapinero",
+ "Calle 63 #13-11 · Chapinero":"63rd Street #13-11 · Chapinero",
  "Caracas con calle 72":"Caracas & Calle 72",
  "Cola de maniobras":"Tail track",
  "Carrera 7 con calle 116":"Carrera 7 & Calle 116",

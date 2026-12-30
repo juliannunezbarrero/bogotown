@@ -26,7 +26,7 @@ for(const c of m.celdasTrece){
 }
 assert.ok(predios>=340,'predios '+predios)
 // De la 53 a la 57, que no tenía fichas, y los que se reconocen.
-for(const [c,id] of [['3_17',2219497039],['3_17',2219497034],['2_17',2219177537],['2_15',2219169350],['2_15',2219169307],['1_13',2218825234],['1_13',2218825259],['1_14',2218829441]])assert.ok(m.sustituye(id,c),'falta '+id)
+for(const [c,id] of [['3_17',2219497039],['3_17',2219497034],['2_17',2219177537],['2_15',2219169350],['2_15',2219169307],['1_13',2218825259],['1_14',2218829441]])assert.ok(m.sustituye(id,c),'falta '+id)
 // 2. Puestos en el andén: fuera de calzada y de predios, con paso detrás y tope por celda. Peatones, lo mismo.
 let puestos=0
 for(const c in celdas){const l=m.puestosDe(c);puestos+=l.length;assert.ok(l.length<=(c==='1_13'?20:14),'demasiados puestos en '+c);for(const [x,z] of l){assert.ok(libre(x,z)>.6,`puesto en la calzada ${x},${z}`);assert.ok(!todos.some(r=>dentro(r,x,z)),`puesto en un predio ${x},${z}`)}}
@@ -52,8 +52,10 @@ for(const [u,v] of [[.33,.944],[-.33,-.944],[.96,-.28]]){const l=[];for(let s=0;
 {const s=await readFile(new URL('../dist/chapinero.js',import.meta.url),'utf8'),hay=new Set([...s.slice(s.indexOf('const letras={'),s.indexOf('function rotulo')).matchAll(/([A-Z]):\[/g)].map(q=>q[1]));for(const t of ['IRLANDA','PAN','CAFE','TERRAZA','BOGOTA'])for(const c of t)assert.ok(hay.has(c),'sin trazo la '+c+' de '+t)}
 {const g=await construirSector('2_15',2);let k=0;g.traverse(o=>{if(o.isMesh&&o.material===mats.glass){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i+=4)if(seg(p.getX(i),p.getZ(i),[530,3650],[600,3668])<14)k++}});console.log('vidrios de la 59',k);assert.ok(k>=60,'la 59 a oscuras: '+k)}
 // 4. Peso [lejos, media, cerca] de la base: de cerca +20 % como tope; media distancia y lejos, +2 %.
+// En 1_13 se suman 7.000 triángulos de cerca: son las salas recorribles de Video Club y O.D.E.M. (clubesChapinero.js). La celda sigue más liviana que 1_14 y 1_16.
+const salas={'1_13':7000}
 const antes={'1_15':[10143,23595,66310],'1_16':[12074,29173,81723],'2_12':[8819,24272,72317],'2_13':[18635,38927,88055],'1_12':[8224,25877,68690],'1_13':[11391,27381,62492],'1_14':[11202,37356,90073],'2_14':[8994,23434,64260],'2_15':[7347,21952,59945],'2_16':[8078,26469,71560],'2_17':[7425,21983,62930],'3_12':[16927,46778,141583],'3_13':[13178,32716,112137],'3_14':[15264,40948,130502],'3_15':[16622,42744,133114],'3_16':[13950,35518,125287],'3_17':[15906,35085,121064]}
-for(const c in antes){const f=[];for(const n of [0,1,2]){const g=await construirSector(c,n);let t=0;g.traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});f.push(Math.round(t));assert.ok(t<=antes[c][n]*(n===2?1.2:1.02),`${c} nivel ${n}: ${t} contra ${antes[c][n]}`)}console.log(c,antes[c].join(' '),'->',f.join(' '))}
+for(const c in antes){const f=[];for(const n of [0,1,2]){const g=await construirSector(c,n);let t=0;g.traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});f.push(Math.round(t));assert.ok(t<=antes[c][n]*(n===2?1.2:1.02)+(n===2?salas[c]??0:0),`${c} nivel ${n}: ${t} contra ${antes[c][n]}`)}console.log(c,antes[c].join(' '),'->',f.join(' '))}
 // 5. Las caras de vidrio y de fachada miran hacia afuera, y nada sale más de metro y medio del lote a baja altura.
 for(const c of ['1_13','2_15','2_17','3_17']){
  const caras=[],d=celdas[c],b={face:(q,p)=>caras.push([q,p]),box(){}},propios=d[1].filter(p=>m.sustituye(p[0],c)).map(p=>p[3]);let malas=0,ok=0,fuera=0

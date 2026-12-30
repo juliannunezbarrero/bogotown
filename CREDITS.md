@@ -35,6 +35,7 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Textures and skies:** [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://ambientcg.com), CC0.
 - **Sports car engine:** [Generic V8 Engine Sound](https://opengameart.org/content/generic-v8-engine-sound) by DerMeehdrescher / Meehdrescher Studios. Our adaptation, `dist/calle/v8.bin`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Monumento al Silencio (*16 Torres*, Eduardo Ramírez Villamizar, 1973):** our own model of the public sculpture, made in code from measurements over the Catastro orthoimages (UAECD).
+- **Video Club and O.D.E.M. (Chapinero):** our own models and wall drawing, made in code while looking at public photos and street views; no photo, logo or texture of the venues is included, and the neighboring shops have generic names. The techno and house loops are original and are synthesized in the browser with Web Audio (`dist/clubesMusica.js`); there are no recordings or samples.
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 

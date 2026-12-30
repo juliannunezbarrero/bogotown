@@ -1,4 +1,3 @@
-import {chapineroVida} from './chapineroVida.js'
 import {museoTM,pisoUniandes,santaAna,pisoMuelle} from './sedes.js'
 import {conRecorte} from './recortes.js'
 import {binario,altura} from './relieve.js'
@@ -207,15 +206,20 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  const viaje=viajeTM(),cebras=crucesPeatonalesTM(T,scene,altura)
  const viajeros=estatica?null:pasajerosTM(T,scene,altura,{puente:peaton}),abordo=viajeros&&ocupantesBus(viajeros)
  const zonaT=viajeros&&zonaTVida({altura,figuras:viajeros.figuras})
- const trece=viajeros&&chapineroVida({altura,figuras:viajeros.figuras})
  // San Victorino queda entre dos estaciones: comparte las figuras con sus viajeros.
  const victorino=viajeros&&zonaTVida({altura,figuras:viajeros.figuras,plano:planoVictorino,compartir:viajeros.invitar})
- let simon=null,usaquen=null,cabinas=null
+ let simon=null,usaquen=null,cabinas=null,trece=null,club=null
+ const cercaClub=(x,z)=>club!==null&&club.cercaClub(x,z)
  const zonas=[
+  // Video Club y O.D.E.M.: pisos caminables y música. Se oyen desde 85 m.
+  alAcercarse(60,2950,500,3500,'Video Club y O.D.E.M.',()=>import('./clubesPlano.js').then(m=>{club=m})),
   // Cabinas y estaciones del TransMiCable: se ven desde 2,2 km.
   alAcercarse(-7100,12000,-60,20930,'TransMiCable',()=>import('./cableBolivarMarcha.js').then(m=>{cabinas=m.transmicable(T,scene,altura,{estatica})})),
   // Parque Simón Bolívar: paseo, trote y corrillos.
-  ...viajeros?[alAcercarse(-4600,2200,-1200,5600,'Parque Simón Bolívar',()=>import('./simonBolivarPaseo.js').then(m=>{simon=zonaTVida({altura,figuras:viajeros.figuras,plano:m.planoSimon,compartir:viajeros.invitar})})),
+  ...viajeros?[
+  // La gente de la Trece y de sus calles vecinas.
+  alAcercarse(-5100,2650,1300,5680,'Chapinero',()=>import('./chapineroVida.js').then(m=>{trece=m.chapineroVida({altura,figuras:viajeros.figuras})})),
+  alAcercarse(-4600,2200,-1200,5600,'Parque Simón Bolívar',()=>import('./simonBolivarPaseo.js').then(m=>{simon=zonaTVida({altura,figuras:viajeros.figuras,plano:m.planoSimon,compartir:viajeros.invitar})})),
   // Pueblo de Usaquén: terrazas, plaza y mercado de las pulgas (usaquenPlano.js).
   alAcercarse(-2350,-3970,3860,-1000,'Usaquén',()=>import('./usaquenPlano.js').then(m=>{usaquen=zonaTVida({altura,figuras:viajeros.figuras,plano:m.planoUsaquen})}))]:[]
  ]
@@ -274,8 +278,11 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  // Interior de una casa (casaInterior.js): cota absoluta fija, sus muros y muebles.
  let casa=null
  const offset=()=>p.seat?p.seat.nivel||0:casa?casa.y-altura(p.x,p.z):nivelPeaton()
- const cercaCampus=(x,z)=>x>=2530&&x<=2624&&z>=7972&&z<=8134
+ let horaClub=.5
+ const cercaCampus=(x,z)=>x>=2530&&x<=2624&&z>=7972&&z<=8134||cercaClub(x,z)
  function apoyoCampus(x,z,previo=pasoCampus??0,r=0){
+  // Salas y terrazas de Video Club y O.D.E.M. Quien viene de la calle parte de la cota del andén.
+  if(cercaClub(x,z)){const y=club.pisoClub(x,z,altura(p.x,p.z)+(previo<.29?.29:previo),altura,r);return y===null?null:y-altura(x,z)}
   if(cercaCampus(x,z)&&pisoUniandes)return pisoUniandes(x,z,altura(p.x,p.z)+previo,altura,r)
   return null
  }
@@ -579,6 +586,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   if(viaje.bus)pasarela=viaje.nivel(altura,p.x,p.z)
   abordo?.actualizar(p,dt,buses.vehiculos,hora)
   calle.peatones=p.movilidad?.peatones;calle.conduce=p.seat&&abs(p.nivel||0)<1&&abs(p.v)>.7?p.v:0
+  horaClub=hora
   trece?.actualizar(p,dt,hora)
   viajeros?.actualizar(p,dt,buses.detenidos,hora,calle)
   zonaT?.actualizar(p,dt,hora,viajeros.ocioso);victorino?.actualizar(p,dt,hora,viajeros.ocioso);simon?.actualizar(p,dt,hora,viajeros.ocioso);usaquen?.actualizar(p,dt,hora,viajeros.ocioso)
@@ -627,7 +635,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
    const e=this.estacion;return e&&viajeros?.activas.find(s=>s.e===e)?.gente.length||0
   }}
  instalar()
- return {get zonaT(){return usaquen?.sonido.rumor?usaquen.sonido:zonaT?.sonido},perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
+ return {clubes:()=>club&&club.oirClubes(p,horaClub,!p.seat&&pasoCampus!==null&&cercaClub(p.x,p.z)?altura(p.x,p.z)+pasoCampus:null,altura),get zonaT(){return usaquen?.sonido.rumor?usaquen.sonido:zonaT?.sonido},perfilSalto,recibirSalto,sinAnden:interiorAutonorte,anticipar:[...(buses.materiales??[]),peaton.material,tuneles.material,mats.estanque,...(quebrada.anticipar??[])],buses:buses.vehiculos,atlasTM:buses.atlas,actualizar,preparar,instalar,bajar,libre,actualizarPiso,apoyo,reaccion,nivelCamara,bloqueaCamara:camara,
   bloqueaAccion(x,z,r,except){if(casa&&!p.seat)return casa.choca(x,z,r)?1:0;return !p.seat&&pasoTerminal!==null?terminal.choca(x,z,r,pasoTerminal+altura(x,z)):!p.seat&&cotaCerro!==null?+chocaCerro(x,z,r,cotaCerro):(!p.seat?libreCampus(x,z,r,true):null)??
    (bloqueaVirrey(x,z,r)||(!pasarela&&!permitePeaton(x,z,offset()))||bloqueo(x,z,r,except,true,offset(),true))},
   permiteAuto(x,z,a,c){
@@ -641,7 +649,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   },
   // Alto libre para la cámara sobre los pies: el salón del bus o la cubierta de la estación.
   alojar(r){casa=r;if(r){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoTerminal=cotaCerro=pasoMuseo=pasoCampus=null}},get alojado(){return casa},
-  get techoCamara(){return p.seat?Infinity:casa?casa.techo:cotaCerro!==null?pisosCerro.reduce((a,c)=>min(a,c.techo?.()??Infinity),Infinity):viaje.bus?viaje.altoSalon:pasarela>.3&&estacionEn(p.x,p.z)&&pasarela<2?2.75:Infinity},
+  get techoCamara(){return p.seat?Infinity:casa?casa.techo:cotaCerro!==null?pisosCerro.reduce((a,c)=>min(a,c.techo?.()??Infinity),Infinity):viaje.bus?viaje.altoSalon:pasoCampus!==null&&cercaClub(p.x,p.z)?club.techoClub(p.x,p.z,altura(p.x,p.z)+pasoCampus,altura):pasarela>.3&&estacionEn(p.x,p.z)&&pasarela<2?2.75:Infinity},
   get enBus(){return viaje.bus},get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   // Encima de un piso de Monserrate, y lo que dice la barra: la cabina, la estación o el metro del sendero.

@@ -7,6 +7,7 @@ import {rutas53} from './calle53Anden.js'
 import {rutas45} from './calle45Anden.js'
 import {puestosDe,rumboEje,celdasTrece} from './chapineroTrece.js'
 import {ANDA,CICLO,POSE} from './figurasTM.js'
+import {genteClubes,abierto,clubes} from './clubesPlano.js'
 const {atan2,sin,cos,min,max,abs,floor,hypot}=Math
 const ALCANCE=85,PISO=.3
 export const suerte=(i,k)=>{let h=Math.imul(i+1,0x9e3779b1)^Math.imul(k+7,0x85ebca6b);h=Math.imul(h^h>>>15,0x2c1b3c6d);return ((h^h>>>13)>>>0)/4294967296}
@@ -45,7 +46,8 @@ export function chapineroVida({altura,figuras,movil=figuras.CERCA<4}){
  const franjas=[...rutas63,...rutas53,...rutas45].map(r=>{const X=r.map(p=>p[0]),Z=r.map(p=>p[1]);return [min(...X)-ALCANCE,max(...X)+ALCANCE,min(...Z)-ALCANCE,max(...Z)+ALCANCE]})
  const cerca=(x,z)=>z>2800&&z<4360&&x>120&&x<760||franjas.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)
  function crear(){
-  gente=genteChapinero().map((g,i)=>{
+  // Y quien baila o hace fila en Video Club y O.D.E.M.: todas las figuras son adultas.
+  gente=[...genteChapinero(),...genteClubes(altura)].map((g,i)=>{
    const r=k=>suerte(i+31,k+11),q={...g,id:9000+i,vivo:true,calle:true,m:floor(r(1)*min(6,figuras.claves.length)),pend:0,lado:0,antes:0,faseAntes:0,cambio:1,cabeza:0,mira:0,vistazo:r(2)*4,fase:r(3),
     escala:.955+.085*r(4),ancho:.965+.075*r(5),alfa:0,borde:1,brillo:.93+.14*r(6),sup:r(7)<.3?PROPIO:ARRIBA[floor(r(8)*ARRIBA.length)],inf:r(9)<.25?PROPIO:ABAJO[floor(r(10)*ABAJO.length)],
     morral:g.clase==='camina'&&r(12)<.35,bolso:lineal([0x2a2c31,0x26314a,0x3a1d22,0x5a4632][floor(r(13)*4)]),d2:0,v:0}
@@ -66,23 +68,25 @@ export function chapineroVida({altura,figuras,movil=figuras.CERCA<4}){
  }
  function actualizar(p,dt,hora,libre=true){
   lista.length=0
-  if(!libre||!cerca(p.x,p.z)||abs(p.nivel??0)>9)return
+  if(!libre||!cerca(p.x,p.z)||abs(p.nivel??0)>12)return
   if(!gente)crear()
   dt=min(dt,.1);reloj+=dt
+  // Dentro de un club sólo se ve la gente del mismo piso; desde la calle, la que se asoma en las terrazas.
+  const pies=altura(p.x,p.z)+(p.nivel??0),dentro=(p.nivel??0)>.32&&clubes.find(c=>p.x>c.X0&&p.x<c.X1&&p.z>c.Z0&&p.z<c.Z1)||null
   const lleno=aforo(hora*24),a=(p.a??0)+(p.aim||0),u=sin(a),v=-cos(a)
   for(const q of gente){
    if(q.x!==undefined&&(abs(q.z-p.z)>ALCANCE+60||abs(q.x-p.x)>ALCANCE+60))continue
-   const esta=q.desde<=lleno;if(!esta&&q.alfa<=0&&q.x!==undefined)continue
+   const esta=q.club?abierto(q.club,hora*24)>0&&(q.cota===undefined||(dentro===q.club?abs(q.cota-pies)<2.4:!dentro&&q.cota-altura(q.x,q.z)>5.5)):q.desde<=lleno;if(!esta&&q.alfa<=0&&q.x!==undefined)continue
    if(q.tramos)caminar(q,dt,p)
    const x=q.x-p.x,z=q.z-p.z;q.d2=x*x+z*z;q.alfa=max(0,min(1,q.alfa+(esta?dt:-dt)*1.4));q.borde=q.asoma??1
    if(q.d2>ALCANCE*ALCANCE||q.d2>90&&x*u+z*v<-5)continue
    q.fase=q.pose>=ANDA?(q.fase+q.v*dt/((figuras.modelos[q.m]?.zancada??1.3)*q.escala))%1:(q.fase+dt/CICLO)%1
    if((q.vistazo-=dt)<0){q.vistazo=1.4+4*suerte(q.id,floor(reloj*3));q.mira=(suerte(q.id,floor(reloj*5)+1)-.5)*(q.tramos?.7:1.3)}
-   q.cabeza+=(q.mira-q.cabeza)*min(1,dt*3.5);q.y=altura(q.x,q.z)+PISO;lista.push(q)
+   q.cabeza+=(q.mira-q.cabeza)*min(1,dt*3.5);q.y=q.cota??altura(q.x,q.z)+PISO;lista.push(q)
   }
   lista.sort((m,n)=>m.d2-n.d2);if(lista.length>tope)lista.length=tope
  }
  // Nadie atraviesa a quien está quieto.
- function bloqueo(x,z,r=.24){for(const q of lista){if(q.d2>9)break;if(q.tramos||q.alfa<.6)continue;const a=q.x-x,c=q.z-z,d=a*a+c*c;if(d<(r+.14)**2&&d<q.d2)return true}return false}
+ function bloqueo(x,z,r=.24){for(const q of lista){if(q.d2>9)break;if(q.tramos||q.alfa<.6||q.cota!==undefined)continue;const a=q.x-x,c=q.z-z,d=a*a+c*c;if(d<(r+.14)**2&&d<q.d2)return true}return false}
  return {actualizar,bloqueo,lista}
 }

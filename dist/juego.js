@@ -208,7 +208,9 @@ const paradasNorte=[
  ['cien7','Puente de la calle 100','Carrera 7',1241,-983,1.14,.098],
  ['bonaventto','Bonaventto','Carrera 45A con calle 104B',-1271.5,-1258.1,.076,.46],
  ['santaana','Centro Comercial Santa Ana','Avenida 9',921,-2060,-1.32,.21],
- ['fundacion','Fundación Santa Fe','Usaquén',933,-2881,2.468,.29]
+ ['fundacion','Fundación Santa Fe','Usaquén',933,-2881,2.468,.29],
+ ['videoclub','Video Club','Calle 64 #13-09 · Chapinero',267,3137.6,-2.75,.14],
+ ['odem','O.D.E.M.','Calle 63 #13-11 · Chapinero',310.3,3293.1,-2.84,.16]
 ]
 const inicios=new Map([
  ...paradasNorte.map(([clave,,, ...pose])=>[clave,pose]),

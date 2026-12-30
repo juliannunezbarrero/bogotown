@@ -238,6 +238,8 @@ const conjuntos=[
  [enCeldas('0_22 1_11 1_12 2_10 2_13 2_14 2_24 6_23'),()=>import('./teatrosChapinero.js'),'dibujar'],
  // Teatro Cafam, El Ensueño y Villa Mayor.
  [enCeldas('-9_2 -10_1 -23_56 -9_47 5_-6'),()=>import('./teatrosCiudad.js'),'dibujar'],
+ // Video Club y O.D.E.M., con salas y terrazas caminables.
+ [enCeldas('1_13'),()=>import('./clubesChapinero.js'),'dibujar'],
  // La Trece y la Séptima de Chapinero, de la 53 a la 67, con sus puestos.
  [enCeldas('1_12 1_13 1_14 1_15 1_16 2_12 2_13 2_14 2_15 2_16 2_17 3_12 3_13 3_14 3_15 3_16 3_17'),()=>import('./chapineroTrece.js'),'dibujar'],
  // Calle 63 de los cerros a la Carrera 50 y su separador hasta el occidente.
