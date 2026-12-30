@@ -54,6 +54,7 @@ async function preparar(){
   'parque.js':`export const parque=()=>{},ajustarArbolesParque=()=>{},apoyo=()=>0,
                cristalesParque=()=>{},hojarasca=()=>{}`,
   'espacio.js':'export const registrar=()=>{},retirar=()=>{}',
+  'viaductos.js':'export const losasCerca=()=>{}',
   'sedes.js':'export const prepararSede=()=>{},calleAntigua=()=>false,conjuntoDe=()=>{};export function* dibujarConjuntos(){};export function* entornoNorte(){}'
  }
  for(const n of ['arborizacion','separadores','edificios'])stubs[n+'.js']='export const '+n+'=()=>{}'

@@ -2,6 +2,7 @@
 // edificios, así que la lista se saca aquí de una vez. Correr después de cambiar árboles o edificios de las celdas.
 //   node source/arboles_vecinos.mjs      escribe dist/arbolesVecinos.js
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {gunzipSync} from 'node:zlib'
 const DIST=new URL('../dist/',import.meta.url)
 export function celdas(){
@@ -25,7 +26,7 @@ export function buscar(C){
  }
  return lista
 }
-if(process.argv[1]===new URL(import.meta.url).pathname){
+if(process.argv[1]===fileURLToPath(import.meta.url)){
  const lista=buscar(celdas())
  writeFileSync(new URL('arbolesVecinos.js',DIST),'// Generado por source/arboles_vecinos.mjs: árboles bajo el techo de un edificio de la celda vecina, en metros.\nexport const vecinos='+JSON.stringify(lista)+'\n')
  console.log(Object.values(lista).flat().length+' árboles en '+Object.keys(lista).length+' celdas')

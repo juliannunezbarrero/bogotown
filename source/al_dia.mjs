@@ -50,19 +50,32 @@ const PASOS=[
  {id:'arbolesVecinos',que:'Árboles bajo techos de la cuadra vecina',corre:[['node','source/arboles_vecinos.mjs']],
   de:()=>[...celdas(),'source/arboles_vecinos.mjs'],deja:()=>['dist/arbolesVecinos.js']},
  {id:'arboles',que:'Copas lejanas',corre:[['node','source/lejania/arboles.mjs']],
-  de:()=>[...celdas(),'dist/arborizacion.js','dist/arbolesLibres.js','dist/arbolesVecinos.js','dist/canchasDatos.js','source/lejania/arboles.mjs'],
+  de:()=>[...celdas(),'dist/arborizacion.js','dist/arbolesLibres.js','dist/arbolesVecinos.js','dist/canchasDatos.js','dist/viaductos.js','dist/tableros.js','source/lejania/arboles.mjs'],
   deja:()=>['dist/arbolesIndice.js',...carpeta('dist/ciudad/arboles',/./)]},
  {id:'telefono',que:'Imágenes para celular',corre:[['uv','run','-q','--with','pillow','python','source/telefono.py']],
   de:()=>[...carpeta('dist/casas',/\.webp$/),...carpeta('dist/edificios',/\.webp$/),'source/telefono.py'],
   deja:()=>[...carpeta('dist/casas/telefono',/./),...carpeta('dist/edificios/telefono',/./)]}
 ]
 // Sellos de caché: baratos, siempre al final y en este orden.
-const SELLOS=[['node','source/versionar_celdas.mjs'],['python3','source/versionar_modulos.py']]
+const python=(()=>{
+ for(const [cmd,args] of [['python3',[]],['python',[]],['py',['-3']]]){
+  if(spawnSync(cmd,[...args,'--version'],{encoding:'utf8'}).status===0)return [cmd,...args]
+ }
+ return ['python3']
+})()
+const SELLOS=[['node','source/versionar_celdas.mjs'],[...python,'source/versionar_modulos.py']]
 const memoria=new Map()
 function huella(rutas){
  const h=createHash('sha256')
  for(const r of rutas){
-  if(!memoria.has(r))memoria.set(r,existsSync(RAIZ+r)?createHash('sha256').update(readFileSync(RAIZ+r)).digest('hex'):'falta')
+  if(!memoria.has(r)){
+   if(!existsSync(RAIZ+r))memoria.set(r,'falta')
+   else{
+    const b=readFileSync(RAIZ+r)
+    // En Windows el árbol de trabajo trae CRLF; la huella tiene que coincidir con la de Linux.
+    memoria.set(r,createHash('sha256').update(/\.(js|mjs|py|json|html|css|txt|svg|md)$/i.test(r)?Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n')):b).digest('hex'))
+   }
+  }
   h.update(r+' '+memoria.get(r)+'\n')
  }
  return h.digest('hex').slice(0,16)
@@ -73,8 +86,8 @@ let usarPythonLocal
 function correr([programa,...args]){
  if(programa==='uv'&&args.includes(GEO)){
   // Reutilizar el entorno instalado evita descargas al regenerar el mapa.
-  usarPythonLocal??=spawnSync('python3',['-c','from shapely import Polygon; import numpy, scipy']).status===0
-  if(usarPythonLocal){programa='python3';args=args.slice(args.indexOf('python')+1)}
+  usarPythonLocal??=spawnSync(python[0],[...python.slice(1),'-c','from shapely import Polygon; import numpy, scipy']).status===0
+  if(usarPythonLocal){programa=python[0];args=[...python.slice(1),...args.slice(args.indexOf('python')+1)]}
  }
  execFileSync(programa,args,{cwd:RAIZ,stdio:['ignore','ignore','inherit']})
 }

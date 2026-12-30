@@ -8,7 +8,7 @@ import {permiteParqueoEnDosSentidos} from './parqueados.js'
 import {offset94} from './hundido.js'
 import {viasTransito94} from './sentidos94.js'
 import {pasoDeRuta} from './desniveles.js'
-import {offsetPuente} from './viaductos.js'
+import {rasanteTrafico as offsetPuente} from './viaductos.js'
 import {cierre} from './calzadaCerrada.js'
 import {ambulancias,darTurnos,acabarTurno,reiniciarTurnos} from './ambulancias.js'
 

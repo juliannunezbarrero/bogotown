@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import * as T from '../dist/three.module.min.js'
-import {offsetPuente,permitePuente,tableros,tablerosOriginales,viaductos} from '../dist/viaductos.js'
+import {offsetPuente,permitePuente,rasanteTrafico,tableros,tablerosOriginales,viaductos} from '../dist/viaductos.js'
 import {altura as mdt,cargarPagina,cargarRelieve} from '../dist/relieve.js'
 
 const mayor=(eje)=>Math.max(...eje.map(p=>p[2]))
@@ -146,3 +146,33 @@ for(const [g,,,,,bus,,eje] of tableros){
  }
 }
 console.log('rasante absoluta de la Calle 100 ≤ 12,5 %')
+
+// Carrera 30 bajo la glorieta de TransMilenio de la Calle 6: el tráfico de
+// carros se queda en su losa (~6 m) y no brinca a la de los buses (~12 m).
+{
+ const carros=tableros.filter(q=>q[0]==='Carrera 30 · Calle 6'&&!q[5]&&q[1].startsWith('Avenida'))
+ assert.ok(carros.length>=2)
+ for(const t of carros)for(const [x,z] of t[7])await cargarPagina(x,z)
+ await cargarPagina(-887,9226)
+ let muestras=0,saltos=0
+ for(const t of carros){
+  const eje=t[7]
+  for(let i=1;i<eje.length;i++){
+   const [a,b]=eje[i-1],[x,z]=eje[i],L=Math.hypot(x-a,z-b),rumbo=Math.atan2(x-a,b-z)
+   const ux=(x-a)/L,uz=(z-b)/L
+   for(const lat of [-3.2,0,3.2])for(let d=0;d<=L;d+=.8){
+    const X=a+ux*d-uz*lat,Z=b+uz*d+ux*lat,h=rasanteTrafico(X,Z,rumbo)
+    const esperado=eje[i-1][2]+(eje[i][2]-eje[i-1][2])*(d/L||0)
+    muestras++
+    if(esperado>3&&h>9)saltos++
+    if(esperado>3)assert.ok(Math.abs(h-esperado)<.45,`Carrera 30 en ${X.toFixed(1)}, ${Z.toFixed(1)}: ${h.toFixed(2)} ≠ ${esperado.toFixed(2)}`)
+   }
+  }
+ }
+ assert.equal(saltos,0)
+ assert.ok(muestras>400)
+ const tm=tableros.find(q=>q[5]&&q[1].startsWith('Guatoque')&&q[7].some(p=>p[2]>11))
+ const [gx,gz,gh]=tm[7].find(p=>p[2]>11),gi=tm[7].indexOf(tm[7].find(p=>p[2]>11)),gv=tm[7][gi+1]??tm[7][gi-1]
+ assert.ok(Math.abs(offsetPuente(gx,gz,Math.atan2(gv[0]-gx,gz-gv[1]),NaN)-gh)<.4,'el bus de TransMilenio sigue en su losa')
+ console.log({calle6:muestras,saltos})
+}

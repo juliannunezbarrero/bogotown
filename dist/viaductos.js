@@ -204,7 +204,9 @@ function pendienteEstacion(e,k){
 
 // La cota del cuadro anterior identifica el tablero cuando coinciden dos
 // trazas en planta. Desde la calle solo se entra por la parte baja de la rampa.
-function buscar(x,z,a,anterior,peatonal,plano){
+// trafico: un carro que ya va por puente. Donde se cruzan dos losas, la de
+// TransMilenio queda de última para que el carro no brinque a ella.
+function buscar(x,z,a,anterior,peatonal,plano,trafico){
  const lista=rejilla.get(clave(floor(x/celda),floor(z/celda)))
  if(!lista)return -1
  const ux=sin(a),uz=-cos(a),nuevo=!Number.isFinite(anterior)
@@ -245,7 +247,7 @@ function buscar(x,z,a,anterior,peatonal,plano){
    altura+=p*(dz*s.dx-dx*s.dz)/s.L
   }
   if(elevado&&abs(altura-anterior)>.86||!nuevo&&!elevado&&altura>anterior+.30)continue
-  const peso=s.cede+Math.sqrt(distancia2)+(1-alineacion)*.7+(!nuevo?abs(altura-anterior)*.3:0)
+  const peso=s.cede+(trafico&&s.bus?100:0)+Math.sqrt(distancia2)+(1-alineacion)*.7+(!nuevo?abs(altura-anterior)*.3:0)
   if(peso>=mejor)continue
   mejor=peso;resultado=altura;tramo=s;t=fraccion
  }
@@ -266,6 +268,33 @@ function buscar(x,z,a,anterior,peatonal,plano){
 
 export function offsetPuente(x,z,a,anterior=0,peatonal=false,plano){
  return max(0,buscar(x,z,a,anterior,peatonal,plano))
+}
+// Rasante de una calle marcada como puente. En la glorieta de TransMilenio de
+// la NQS con Calle 6 la losa de los buses pasa por encima de la Carrera 30:
+// sin esto los carros brincaban a ella al cruzar por debajo.
+export function rasanteTrafico(x,z,a,plano){
+ return max(0,buscar(x,z,a,NaN,false,plano,true))
+}
+// Losas a menos de r metros: que(alto, distancia al borde; negativa si el punto queda debajo).
+export function losasCerca(x,z,r,que){
+ const vistas=new Set()
+ let suelo
+ for(let i=floor((x-r)/celda);i<=floor((x+r)/celda);i++)for(let j=floor((z-r)/celda);j<=floor((z+r)/celda);j++){
+  for(const s of rejilla.get(clave(i,j))??[]){
+   if(vistas.has(s))continue
+   vistas.add(s)
+   const t=limite(((x-s.x)*s.dx+(z-s.z)*s.dz)/(s.L*s.L),0,1)
+   const d=hypot(x-s.x-t*s.dx,z-s.z-t*s.dz)-mezcla(s.A,s.B,t)
+   if(d>=r)continue
+   let alto=mezcla(s.h,s.H,t)
+   if(alto>0){
+    suelo??=terreno(x,z)
+    const base=mezcla(terreno(s.x,s.z),terreno(s.x+s.dx,s.z+s.dz),t)
+    alto=max(0,alto+(s.bus?1:suave(alto/.65))*(base-suelo))
+   }
+   que(alto,d)
+  }
+ }
 }
 
 export function permitePuente(x,z,a,anterior=0,peatonal=false){

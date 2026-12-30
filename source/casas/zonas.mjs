@@ -71,6 +71,7 @@ export function franjasEn(x,z){
 const acometidas=new Set('${con.join(' ')}'.split(' '))
 export const conAcometidas=(x,z)=>acometidas.has(recetaEn(x,z))
 `])
-const viejos=escribir.filter(([n,t])=>!existsSync(new URL(n,dist))||readFileSync(new URL(n,dist),'utf8')!==t).map(([n])=>n)
+const mismo=(a,b)=>a.replace(/\r\n/g,'\n')===b.replace(/\r\n/g,'\n')
+const viejos=escribir.filter(([n,t])=>!existsSync(new URL(n,dist))||!mismo(readFileSync(new URL(n,dist),'utf8'),t)).map(([n])=>n)
 if(revisar){if(viejos.length){console.error('Quedó viejo: '+viejos.join(', ')+'. Corre node source/casas/zonas.mjs');process.exit(1)}console.log('Zonas de casas al día.')}
 else{for(const [n,t] of escribir)writeFileSync(new URL(n,dist),t);console.log('Zonas de casas:',Object.entries(zonas).map(([m,s])=>m+' '+s.size).join(', '))}

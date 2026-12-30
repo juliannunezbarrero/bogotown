@@ -7,14 +7,14 @@ import {readFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
 import {pathToFileURL,fileURLToPath} from 'node:url'
-const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/',{hypot,floor,round,abs}=Math
+const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/',modulo=n=>pathToFileURL(D+n).href,{hypot,floor,round,abs}=Math
 export const TOPE=.05
 async function suelo(base){
  globalThis.fetch=async p=>{const f=String(p).split('?')[0];return new Response(base&&f.includes('mdt')?execFileSync('git',['-C',RAIZ,'show',base+':dist/'+f],{maxBuffer:1e8}):await readFile(D+f))}
- const m=await import(D+'relieve.js?transversal='+(base||'hoy'));await m.cargarRelieve();return m
+ const m=await import(modulo('relieve.js')+'?transversal='+(base||'hoy'));await m.cargarRelieve();return m
 }
 export async function ladeadas(zona,base){
- const {asignarNiveles}=await import(D+'desniveles.js'),{sectorUrbano}=await import(D+'urbana.js'),peso=new Set(),celdas=new Set(),puntos=[]
+ const {asignarNiveles}=await import(modulo('desniveles.js')),{sectorUrbano}=await import(modulo('urbana.js')),peso=new Set(),celdas=new Set(),puntos=[]
  for(const [gz,g0,,p] of JSON.parse(gunzipSync(readFileSync(RAIZ+`source/cruces/datos/relieve_${zona}.json.gz`))))p.forEach((w,k)=>{if(!w)return;peso.add((g0+k)+','+gz);celdas.add(floor(((g0+k)*8+128)/256)+'_'+floor((gz*8-115+243)/256))})
  for(const id of celdas){
   const f=D+'ciudad/'+(sectorUrbano(...id.split('_').map(Number))?'urbana/':'')+id+'.bin'

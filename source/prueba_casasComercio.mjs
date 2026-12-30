@@ -5,10 +5,11 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
 import {gunzipSync} from 'node:zlib'
 import {preparar} from './prueba_carga.mjs'
 import {zonas} from '../dist/casasZonas.js'
-{const r=spawnSync(process.execPath,[new URL('casas/zonas.mjs',import.meta.url).pathname,'--revisar'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr)}
+{const r=spawnSync(process.execPath,[fileURLToPath(new URL('casas/zonas.mjs',import.meta.url)),'--revisar'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr)}
 globalThis.createImageBitmap??=async()=>({width:4,height:4,close(){}})
 globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const {celdasCasas}=await import('../dist/casasIndice.js'),{pasosDe}=await import('../dist/casasComercio.js')
