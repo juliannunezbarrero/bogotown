@@ -1302,7 +1302,8 @@ function tick(now){
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
   let it=Math.ceil(dt/.016)
-  p.seat?.leer?.(keys,joy.vuelo)
+  if(tactil&&p.seat?.avion){p.seat.dedos=true;p.seat.leer(keys,vuelo?.mandoDedo(p.seat.e,fwd,right,!!keys.KeyS,joy.vuelo))}
+  else p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
   if(!quieta)p.movilidad.avanzar(p,dt)
   // Incorporar las caras visibles antes de que el tráfico consulte el rojo.

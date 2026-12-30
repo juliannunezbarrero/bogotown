@@ -14,6 +14,9 @@ export function tableroVuelo(hud){
   #hud:has(#panelVuelo:not([hidden])) #place{max-width:calc(27vw - var(--mx) - 8px)}
   #hud:has(#panelVuelo:not([hidden])) #place :is(.micro,#road,#cota){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media(max-width:1100px){#hud:has(#panelVuelo:not([hidden])) #place .micro{display:none}}
+  @media(pointer:coarse){#hud:has(#panelVuelo:not([hidden])) :is(#speed,#trabajo,#plata,#abrirSala){display:none!important}#tableroAvioneta{font-size:14px!important}}
+  @media(pointer:coarse) and (max-width:610px){#panelVuelo{left:auto!important;right:var(--mx);top:calc(var(--top) + 50px)!important;transform:none!important;width:calc(100vw - 2*var(--mx) - 124px)!important}
+   #hud:has(#panelVuelo:not([hidden])) #place{max-width:50vw}}
  `
  document.head.appendChild(estilo)
  const caja=document.createElement('div')

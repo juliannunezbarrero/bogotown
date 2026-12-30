@@ -6,7 +6,7 @@ import {tableroVuelo} from './tableroAvioneta.js'
 import {motorAvioneta} from './motorAvioneta.js'
 import {explosion} from './explosion.js'
 import {tr,region} from './idioma.js'
-import {segun} from './leyendas.js'
+import {segun as segunMando,usando} from './leyendas.js'
 const {sin,cos,atan2,hypot,abs,min,max,exp,sqrt,PI}=Math
 const clip=(x,a,b)=>min(b,max(a,x)),giro=a=>atan2(sin(a),cos(a)),G=9.81
 
@@ -23,6 +23,25 @@ export const densidad=y=>.95*exp(-y/9500)
 const respiro=y=>1.132*densidad(y)/1.225-.132
 export function empuje(v,y,gas){
  return gas*respiro(y)*min(FICHA.empuje,FICHA.potencia*FICHA.helice/max(v,1))
+}
+// En pantalla táctil hay una palanca y dos pedales: arriba sube, a los lados inclina, y en tierra gira y frena. No hay cómo
+// corregir a dos manos, así que al soltarla se nivela sola, y no deja tirar de la nariz sin velocidad.
+const dedo={gas:0,timon:0,cabeceo:0,alabeo:0,freno:false}
+export function mandoDedo(e,arriba,lado,frena,m){
+ const V=hypot(e.u,e.w),fino=v=>v*abs(v)
+ dedo.gas=m?.gas||0;dedo.freno=!!m?.freno||e.tierra&&frena
+ dedo.timon=(m?.timon||0)+(e.tierra?lado:0)
+ let nariz=fino(arriba),giro=fino(lado)
+ if(!e.tierra){
+  if(abs(arriba)<.08)nariz=clip((.05-e.cabeceo)*2.2,-.5,.5)
+  // Por debajo de unos 62 nudos sostiene la nariz baja hasta recuperar velocidad.
+  const tope=clip((V-29)/7,-.6,1)-max(0,e.cabeceo-.2)*4
+  nariz=min(nariz,e.perdida?-.8:tope)
+  if(abs(lado)<.08)giro=clip(-e.alabeo*1.8,-.7,.7)
+  else if(abs(e.alabeo)>.7&&e.alabeo*lado>0)giro=0
+ }
+ dedo.cabeceo=(m?.cabeceo||0)+nariz;dedo.alabeo=(m?.alabeo||0)+(e.tierra?0:giro)
+ return dedo
 }
 const ANGULO=(FICHA.CLmax-FICHA.CL0)/FICHA.CLa
 export function sustentacion(alfa){
@@ -101,6 +120,8 @@ export function avanzar(e,m,dt,suelo,pendiente){
 }
 
 export function crear({T,scene,camera,p,altura,pendiente,cargarPagina,enMapa,say,alSiniestro,alEstrellarse,choca,hud,invalidar,mats,audio}){
+ // Con teclado, con mando o con los dedos.
+ const segun=(teclas,mando,dedos)=>c.dedos&&!usando?dedos:segunMando(teclas,mando)
  const {g:obj,animar,piloto:figura,pintarCabina,silueta}=modeloAvioneta(T,mats)
  const fuego=explosion(T,scene)
  obj.name='Avioneta';obj.rotation.order='YXZ';scene.add(obj)
@@ -156,7 +177,7 @@ export function crear({T,scene,camera,p,altura,pendiente,cargarPagina,enMapa,say
   const edificio=golpe&&(!e.tierra||nuevo&&e.u>8)
   if(nuevo&&!edificio){
    Object.assign(e,{x,z,y,a,gas:0,u:e.u>0?-max(1.5,.35*e.u):0})
-   say(segun(tr('Chocaste rodando · Gira con A o D y vuelve a acelerar'),tr('Chocaste rodando · Gira con LB o RB y vuelve a acelerar')))
+   say(segun(tr('Chocaste rodando · Gira con A o D y vuelve a acelerar'),tr('Chocaste rodando · Gira con LB o RB y vuelve a acelerar'),tr('Chocaste rodando · Gira con la palanca y vuelve a acelerar')))
   }
   // Contra un edificio, o contra el suelo a más de 8 m/s, no se sale vivo. Se queda ahí hasta reponer().
   if(alEstrellarse&&(edificio||t?.tipo==='siniestro'&&t.golpe>8)){
@@ -202,13 +223,13 @@ export function crear({T,scene,camera,p,altura,pendiente,cargarPagina,enMapa,say
  }
  function consejo(){
   const e=c.e,m=c.mandos
-  if(c.piloto)return segun(tr('VUELO AUTOMÁTICO · Las teclas no mandan'),tr('VUELO AUTOMÁTICO · Los controles no mandan'))
-  if(!e.tierra)return e.perdida?segun(tr('Suelta ↓ y baja la nariz con ↑'),tr('Baja la nariz: empuja el stick izquierdo'))
-   :segun(tr('↓ sube la nariz · ↑ la baja · ← → inclinan'),tr('Stick atrás sube la nariz · adelante la baja · a los lados inclina'))
-  if(e.u>=34)return segun(tr('YA: mantén ↓ y suéltala al despegar'),tr('YA: hala el stick izquierdo y suéltalo al despegar'))
-  if(m.freno&&e.gas>0)return segun(tr('Suelta Espacio: estás frenando'),tr('Suelta LT: estás frenando'))
-  if(e.gas<.95)return segun(tr('Mantén W hasta POT 100 %'),tr('Mantén RT hasta POT 100 %'))
-  return segun(tr('Acelerando: con {n} kt mantén ↓ para despegar',{n:Math.round(34*1.94384)}),tr('Acelerando: con {n} kt hala el stick izquierdo para despegar',{n:Math.round(34*1.94384)}))
+  if(c.piloto)return segun(tr('VUELO AUTOMÁTICO · Las teclas no mandan'),tr('VUELO AUTOMÁTICO · Los controles no mandan'),tr('VUELO AUTOMÁTICO · Los controles no mandan'))
+  if(!e.tierra)return e.perdida?segun(tr('Suelta ↓ y baja la nariz con ↑'),tr('Baja la nariz: empuja el stick izquierdo'),tr('Sin velocidad: mantén Gas'))
+   :segun(tr('↓ sube la nariz · ↑ la baja · ← → inclinan'),tr('Stick atrás sube la nariz · adelante la baja · a los lados inclina'),tr('Palanca arriba sube · abajo baja · a los lados gira'))
+  if(e.u>=34)return segun(tr('YA: mantén ↓ y suéltala al despegar'),tr('YA: hala el stick izquierdo y suéltalo al despegar'),tr('¡YA! Palanca hacia arriba'))
+  if(m.freno&&e.gas>0)return segun(tr('Suelta Espacio: estás frenando'),tr('Suelta LT: estás frenando'),tr('Suelta Freno: estás frenando'))
+  if(e.gas<.95)return segun(tr('Mantén W hasta POT 100 %'),tr('Mantén RT hasta POT 100 %'),tr('Mantén Gas hasta POT 100 %'))
+  return segun(tr('Acelerando: con {n} kt mantén ↓ para despegar',{n:Math.round(34*1.94384)}),tr('Acelerando: con {n} kt hala el stick izquierdo para despegar',{n:Math.round(34*1.94384)}),tr('Acelerando: a {n} nudos, palanca hacia arriba',{n:Math.round(34*1.94384)}))
  }
  function instrumentos(){
   const e=c.e,V=hypot(e.u,e.w)
