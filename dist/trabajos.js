@@ -199,7 +199,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   racha++
   const bono=Math.min(.5,.1*(racha-1))
   pago=Math.round(pago*(1+bono)/100)*100
-  arsenal.sumar(pago)
+  arsenal.sumar(pago,'trabajo:'+(encomienda?'encomienda':t)+':'+Math.ceil(recorrido))
   turno.viajes++;turno.ganado+=pago
   totales.viajes++;totales.ganado+=pago;totales.racha=Math.max(totales.racha,racha);guardar()
   // El paciente entra a urgencias; no se queda en el andén.

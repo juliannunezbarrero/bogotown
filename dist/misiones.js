@@ -222,7 +222,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   let extra=''
   hechas.add(m.id)
   if(hechas.size>=MISIONES.length){hechas.clear();extra=tr(' · ¡Hiciste todos los encargos! Vuelven a empezar.')}
-  guardar();arsenal.sumar(pago);anotar(m.id,'logros');alCompletar?.(m.id)
+  guardar();arsenal.sumar(pago,'mision:'+m.id);anotar(m.id,'logros');alCompletar?.(m.id)
   say(tr('¡Misión cumplida! +{plata}',{plata:pesos(pago)})+extra)
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true;pintar()
  }

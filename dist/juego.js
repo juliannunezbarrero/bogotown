@@ -602,6 +602,8 @@ const ambulantes=vendedores({T,scene,altura})
 let paraderos=null,malabares=null
 addEventListener('juego-listo',()=>{
  import('./esperaSitp.js').then(m=>{paraderos=m.esperaSitp({altura})}).catch(e=>console.warn('Sin gente en los paraderos.',e))
+ import('./cedula.js').then(m=>m.cedula({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),
+  ir:(x,z,a,nombre)=>{if(paused)pause();if(hogar.ocupado||jugadorSalud.muerto||enEncargo())say(tr('Termina lo que estás haciendo para ir'));else viajar(x,z,a,.13,nombre)}})).catch(e=>console.warn('Sin cédulas.',e))
  import('./malabarista.js').then(m=>{malabares=m.malabarista({altura,compilar:g=>renderer.compileAsync(g,camera,scene),contexto:()=>puedeSonar()?ac:null})}).catch(e=>console.warn('Sin malabarista.',e))
 },{once:true})
 const usada=calleViva({altura})

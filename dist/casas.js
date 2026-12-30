@@ -323,7 +323,7 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
      <span>${pesos(c.precio)}</span><button data-op="comprar" ${plata<c.precio?'disabled':''}>${plata<c.precio?tr('Te faltan {plata}',{plata:pesos(c.precio-plata)}):tr('Comprar')}</button></div>`
    caja.querySelector('.salir').onclick=cerrar
    caja.querySelector('[data-op=comprar]').onclick=()=>{
-    if(propia(c)||!arsenal.pagar(c.precio))return pintar()
+    if(propia(c)||!arsenal.pagar(c.precio,'casa:'+c.id))return pintar()
     estado.propias.push(c.id);estado.ultima=c.id;guardar();alPagar?.()
     say(tr('¡{casa} es tuyo! Parquea al frente para guardar el carro.',{casa:tr(c.corto)}));pintar()
    }

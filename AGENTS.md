@@ -48,6 +48,7 @@ Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change
 | Missions, jobs, money and police | `misiones.js`, `trabajos.js`, `arsenal.js`, `economia.js`, `policia.js` |
 | Map and destinations | `mapa.js`, `urbana.js`, `aparicion.js` |
 | Multiplayer | `multijugador.js`, `figurasSala.js` (players without a full character) and `servidor/` |
+| Player ID, seasons and unique ownership | `cedula.js`, `servidor/src/cedula.js`; payments and prices the server accepts in `servidor/src/reglas.js` |
 | Languages | `idioma.js`, `ingles.js` |
 
 ## Add a building or a place
