@@ -1,0 +1,53 @@
+{
+ "nombre": "Hombre de gorra, camiseta grande y tatuajes",
+ "tipo": 0,
+ "derivado": {
+  "cabeza": "hombre07",
+  "cuerpo": "hombre20"
+ },
+ "credito": [
+  "Microsoft Rocketbox Avatar Library",
+  "MIT",
+  "https://github.com/microsoft/Microsoft-Rocketbox"
+ ],
+ "ropa": {
+  "arriba": [
+   206,
+   200,
+   186
+  ],
+  "abajo": [
+   64,
+   82,
+   108
+  ],
+  "zapatos": [
+   40,
+   40,
+   44
+  ]
+ },
+ "holgura": {
+  "torso": 1.05,
+  "mangas": 1,
+  "pantalon": 1.08,
+  "largo": 0.12
+ },
+ "manga_corta": true,
+ "gorra": [
+  30,
+  52,
+  46
+ ],
+ "tatuajes": [
+  "brazos",
+  "manos",
+  "cuello"
+ ],
+ "sin_capota": true,
+ "franjas": [
+  122,
+  44,
+  40
+ ]
+}

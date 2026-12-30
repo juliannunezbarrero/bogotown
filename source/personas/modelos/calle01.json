@@ -1,0 +1,52 @@
+{
+ "nombre": "Habitante de calle de gorro y varias capas",
+ "tipo": 0,
+ "derivado": {
+  "cabeza": "hombre05",
+  "cuerpo": "hombre04"
+ },
+ "credito": [
+  "Microsoft Rocketbox Avatar Library",
+  "MIT",
+  "https://github.com/microsoft/Microsoft-Rocketbox"
+ ],
+ "ropa": {
+  "arriba": [
+   96,
+   92,
+   76
+  ],
+  "abajo": [
+   88,
+   80,
+   70
+  ],
+  "zapatos": [
+   72,
+   62,
+   52
+  ],
+  "debajo": [
+   118,
+   104,
+   92
+  ]
+ },
+ "holgura": {
+  "torso": 0.9,
+  "mangas": 0.8,
+  "pantalon": 0.55,
+  "largo": 0.2
+ },
+ "gorro": [
+  94,
+  70,
+  62
+ ],
+ "bufanda": [
+  112,
+  108,
+  98
+ ],
+ "gastado": 1
+}

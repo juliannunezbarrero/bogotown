@@ -24,7 +24,7 @@ export function leer(clave){
  const mallas=j.meshes.filter(m=>m.primitives[0].attributes.JOINTS_0)
  if(mallas.length!==1||mallas[0].primitives.length!==1)throw Error(clave+': se espera una sola malla con piel')
  const p=mallas[0].primitives[0]
- return {P:acc(p.attributes.POSITION),I:acc(p.indices)}
+ return {P:acc(p.attributes.POSITION),I:acc(p.indices),meta:j.asset.extras.lejos}
 }
 
 // importa(v): cuánto más pesa el error alrededor del vértice v (la cara, por ejemplo). sueltos: los bordes abiertos también se
@@ -140,13 +140,16 @@ export function simplificar(P,I,meta,importa=()=>1,sueltos=false){
 
 // Con import (figurasSala.mjs) sólo presta sus funciones.
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
- const meta=Number(process.argv[2])||1300
+ const pedida=Number(process.argv[2])||1300
  let claves=process.argv.slice(3)
  if(!claves.length)claves=readdirSync(calle).filter(f=>/^[a-z]+\d+\.bin$/.test(f)).map(f=>f.slice(0,-4))
  for(const clave of claves){
   const m=leer(clave)
   if(!m){console.log(clave,'no es realista, se omite');continue}
-  const indice=simplificar(m.P,m.I,meta)
+  // Las que traen su propia meta (barrio.py) vienen en muchas piezas sueltas: con los bordes fijos quedaban con
+  // piernas de palo y la cara rota. Sueltan los bordes y la cabeza (los 30 cm de arriba) pesa más.
+  const tope=m.P.reduce((t,y,i)=>i%3===1?Math.max(t,y):t,0)
+  const indice=m.meta?simplificar(m.P,m.I,m.meta,v=>m.P[3*v+1]>tope-.3?30:1,true):simplificar(m.P,m.I,pedida)
   writeFileSync(new URL(clave+'.lejos.bin',calle),Buffer.from(indice.buffer))
   console.log(clave,(m.I.length/3)+' → '+(indice.length/3)+' triángulos')
  }

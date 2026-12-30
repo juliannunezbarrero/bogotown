@@ -6,11 +6,12 @@ const archivos=['casual-man','casual-woman','business-man','business-woman']
 // Personas realistas convertidas por source/personas/convertir.py: archivo,
 // clase (0 hombre informal, 1 mujer informal, 2 hombre formal, 3 mujer
 // formal) y peso de aparición dentro de su clase (ver GUIA_BOGOTA.md).
+// urbano*, urbana* y calle* se derivan de otras con source/personas/barrio.py.
 // Sin niños: por la calle pasan carros y balas. Los del aeropuerto se piden por su nombre y nada los toca.
 // ?personas=viejas vuelve a los cuatro modelos anteriores.
 export const realistas=new URLSearchParams(globalThis.location?.search||'').get('personas')==='viejas'?[]:[
- ['hombre20',0,3],['hombre17',0,3],['hombre07',0,3],['repartidor01',0,2],['obrero01',0,2],['hombre05',0,2],['rappi01',0,2],['hombre12',0,1],['hombre04',0,1],
- ['mujer07',1,3],['mujer14',1,3],['mujer04',1,3],['mujer11',1,2],['mujer08',1,1],['enfermera01',1,1],
+ ['hombre20',0,3],['hombre17',0,3],['hombre07',0,3],['repartidor01',0,2],['obrero01',0,2],['hombre05',0,2],['rappi01',0,2],['hombre12',0,1],['hombre04',0,1],['urbano01',0,1],['urbano02',0,1],['calle01',0,1],
+ ['mujer07',1,3],['mujer14',1,3],['mujer04',1,3],['mujer11',1,2],['mujer08',1,1],['enfermera01',1,1],['urbana01',1,1],['calle02',1,1],
  ['oficina06',2,3],['hombre03',2,2],['oficina05',2,1],['vigilante01',2,1],
  ['mujer05',3,3],['oficinaf04',3,3],['mujer09',3,2],['mujer68',3,2],['oficinaf01',3,1]
 ]

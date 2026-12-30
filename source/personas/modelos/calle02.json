@@ -1,0 +1,44 @@
+{
+ "nombre": "Habitante de calle de gorro y varias capas",
+ "tipo": 1,
+ "derivado": {
+  "cabeza": "mujer04",
+  "cuerpo": "mujer14"
+ },
+ "credito": [
+  "Microsoft Rocketbox Avatar Library",
+  "MIT",
+  "https://github.com/microsoft/Microsoft-Rocketbox"
+ ],
+ "ropa": {
+  "arriba": [
+   122,
+   104,
+   96
+  ],
+  "abajo": [
+   78,
+   82,
+   86
+  ],
+  "zapatos": [
+   80,
+   68,
+   56
+  ]
+ },
+ "holgura": {
+  "torso": 0.95,
+  "mangas": 1,
+  "pantalon": 0.8,
+  "largo": 0.18
+ },
+ "gorro": [
+  82,
+  92,
+  84
+ ],
+ "gastado": 1,
+ "sin_aretes": true,
+ "escote_abierto": true
+}

@@ -1,0 +1,41 @@
+{
+ "nombre": "Hombre de gorra, buzo ancho vinotinto y tatuajes",
+ "tipo": 0,
+ "derivado": {
+  "cabeza": "hombre17",
+  "cuerpo": "hombre20"
+ },
+ "credito": [
+  "Microsoft Rocketbox Avatar Library",
+  "MIT",
+  "https://github.com/microsoft/Microsoft-Rocketbox"
+ ],
+ "ropa": {
+  "arriba": [
+   104,
+   34,
+   44
+  ],
+  "abajo": [
+   52,
+   54,
+   58
+  ],
+  "zapatos": [
+   205,
+   203,
+   196
+  ]
+ },
+ "holgura": {
+  "torso": 1,
+  "mangas": 1,
+  "pantalon": 1,
+  "largo": 0.08
+ },
+ "tatuajes": [
+  "brazos",
+  "manos",
+  "cuello"
+ ]
+}

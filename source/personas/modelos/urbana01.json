@@ -1,0 +1,49 @@
+{
+ "nombre": "Mujer de gorra, camiseta ancha y tatuajes",
+ "tipo": 1,
+ "derivado": {
+  "cabeza": "mujer11",
+  "cuerpo": "mujer08"
+ },
+ "credito": [
+  "Microsoft Rocketbox Avatar Library",
+  "MIT",
+  "https://github.com/microsoft/Microsoft-Rocketbox"
+ ],
+ "ropa": {
+  "arriba": [
+   40,
+   42,
+   48
+  ],
+  "abajo": [
+   108,
+   104,
+   78
+  ],
+  "zapatos": [
+   46,
+   42,
+   44
+  ]
+ },
+ "holgura": {
+  "torso": 1.3,
+  "mangas": 1.9,
+  "pantalon": 1.15,
+  "largo": 0.11
+ },
+ "gorra": [
+  122,
+  40,
+  58
+ ],
+ "tatuajes": [
+  "brazos",
+  "manos",
+  "cuello"
+ ],
+ "recta": true,
+ "plano": true,
+ "escote_abierto": true
+}

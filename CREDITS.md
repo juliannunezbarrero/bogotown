@@ -37,5 +37,6 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Monumento al Silencio (*16 Torres*, Eduardo Ramírez Villamizar, 1973):** our own model of the public sculpture, made in code from measurements over the Catastro orthoimages (UAECD).
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
+- **People of the neighbourhood** (`urbano*`, `urbana01`, `calle*`): derived from those Rocketbox avatars with `source/personas/barrio.py` (clothes, tattoos, caps and beanies made in code), [MIT](dist/rocketbox.txt).
 
 Third party models were reduced, split into parts and recolored for the game.

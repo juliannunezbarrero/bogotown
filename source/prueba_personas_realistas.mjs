@@ -191,3 +191,14 @@ for(const clave of claves){
  tabla.push({clave,tipo:x.tipo,triangulos,vertices,KB:Math.round(comprimido.length/1024),textura:ancho+'×'+alto,alto:+maxY.toFixed(2)})
 }
 console.table(tabla)
+// Peatones de barrio (source/personas/barrio.py): salen poco, no desplazan a los dos primeros de cada clase (los de celular),
+// tienen nivel lejano y no son matones de las misiones.
+const BARRIO={urbano01:0,urbano02:0,urbana01:1,calle01:0,calle02:1}
+const matones=(await readFile(new URL('../dist/enemigos.js',import.meta.url),'utf8')).match(/const MATONES=\[[^\]]*\]/)[0]
+for(const [clave,tipo] of Object.entries(BARRIO)){
+ const i=realistas.filter(r=>r[1]===tipo).findIndex(r=>r[0]===clave)
+ assert.ok(i>=2,clave+': va en realistas, clase '+tipo+', después de los dos primeros')
+ assert.equal(realistas.find(r=>r[0]===clave)[2],1,clave+': peso 1')
+ assert.ok(!matones.includes(clave),clave+': no es matón')
+ assert.ok((await readFile(new URL('../dist/calle/'+clave+'.lejos.bin',import.meta.url))).length,clave+': sin nivel lejano')
+}
