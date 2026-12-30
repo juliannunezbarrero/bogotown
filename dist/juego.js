@@ -933,6 +933,7 @@ function use(){
  if(hogar.usar()){uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
  if(cabina){cabina.usar();ruidos.gesto(5);uiTime=-1e4;return}
+ if(!p.seat&&baloncesto?.usar(performance.now())){uiTime=-1e4;return}
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
@@ -947,6 +948,25 @@ function use(){
   if(!anterior.avion&&!anterior.ride&&!anterior.tm&&!anterior.bus){ultimoAuto=anterior;hogar.estacionar(anterior)}
  }
  jugador.reiniciar();suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()
+}
+// Minijuego de baloncesto en el parque de Colina (baloncesto.js): se descarga al acercarse a la cancha.
+const CANCHA_BALON=[-4246.6,-5421.4]
+let baloncesto=null,pidiendoBalon=false
+// Las manos del personaje en el mundo, para que el balón vaya en ellas. Los huesos se buscan una vez por figura.
+const manosVistas={l:new T.Vector3(),r:new T.Vector3()}
+let figuraManos=null,huesosManos=null
+function manosJugador(){
+ const f=jugador.figura
+ if(!f?.visible||p.seat)return null
+ if(f!==figuraManos){figuraManos=f;const l=f.getObjectByName('Hand_L'),r=f.getObjectByName('Hand_R');huesosManos=l&&r?[l,r]:null}
+ if(!huesosManos)return null
+ huesosManos[0].getWorldPosition(manosVistas.l);huesosManos[1].getWorldPosition(manosVistas.r)
+ return manosVistas
+}
+function traerBaloncesto(){
+ if(baloncesto||pidiendoBalon||hypot(p.x-CANCHA_BALON[0],p.z-CANCHA_BALON[1])>150)return
+ pidiendoBalon=true
+ import('./baloncesto.js').then(m=>{baloncesto=m.baloncesto({T,scene,p,altura,say,tr,hud:$('#hud'),manos:manosJugador})}).catch(e=>{pidiendoBalon=false;console.warn('Baloncesto',e)})
 }
 // Interior del bus que se maneja: se descarga la primera vez que se mira desde el puesto (cabinaBus.js).
 let cabina=null,pidiendoCabina=false
@@ -1393,6 +1413,8 @@ function tick(now){
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
   }
+  baloncesto?.actualizar(dt,now)
+  jugador.estado.balon=baloncesto?.pose??null
   if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
   if(now-uiTime>90){
@@ -1407,11 +1429,12 @@ function tick(now){
    informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
-   const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
-   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
+   const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null,balon=volando||hogar.adentro?null:baloncesto?.etiqueta()
+   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||balon||cerca||charlar||comida)
    if(casa)informar('#action span',casa)
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle
    else if(cabina)informar('#action span',tr(cabina.texto))
+   else if(balon)informar('#action span',balon)
    else if(charlar)informar('#action span',charlar)
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
    else if(cerca){
@@ -1423,7 +1446,7 @@ function tick(now){
     informar('#estadoAuto',estado===100?'':estado>0?tr('Estado {n} %',{n:Math.round(estado)}):tr('Averiado'))
    }
    if($('#hud').style.display!=='none')mini()
-   traerAvioneta(p.x,p.z)
+   traerAvioneta(p.x,p.z);traerBaloncesto()
    uso.sala(red.activo);uso.vehiculo(piso.enBus?'TransMilenio de pasajero':claseVehiculo(p.seat))
    uiTime=now
   }
