@@ -1,7 +1,7 @@
 // Quien se monta en una bicicleta o una moto: la misma persona a pie, con sus huesos puestos en el sillín, los puños y los
 // pedales. Las poses salen de cicloviaPoses.js, una por fase de la pedalada, se calculan la primera vez que se ven y las
 // comparten todos los que llevan ese cuerpo. Aquí no se crea ninguna malla ni textura.
-import {esqueleto,ciclista,motorista,HUESOS} from './cicloviaPoses.js'
+import {esqueleto,ciclista,motorista,tendido,tirado,agachado,dePie,alturaDePie,alturaAgachado,HUESOS} from './cicloviaPoses.js'
 const NOMBRES=['Hips','Spine','Chest','Neck','Head',...['L','R'].flatMap(s=>['UpperArm_','LowerArm_','Hand_'].map(n=>n+s)),...['L','R'].flatMap(s=>['UpperLeg_','LowerLeg_','Foot_'].map(n=>n+s))]
 const VUELTA=24,PASO=4*HUESOS+3
 // Cuánto se ladea hacia el pie que apoya al detenerse, en radianes.
@@ -39,6 +39,11 @@ export function jinete(T,g,{puño},poses){
   let lista=poses.get(b.clave);if(!lista)poses.set(b.clave,lista=[])
   return lista[quieto?VUELTA+i:i]??=calcular(b.moto?motorista(e,b,{quieto}):ciclista(e,b,1,i/VUELTA,quieto?{de:'espera'}:{}))
  }
+ // Lo que hace al caerse, en el orden de CAIDA; −1 es sentado.
+ const SUELTAS=[tendido,tirado,agachado,dePie],suelta=(b,i)=>{
+  const sentada=pose(b,0,false)
+  return i<0?sentada:poses.get(b.clave)[2*VUELTA+i]??=calcular(SUELTAS[i](e,b))
+ }
  const andando=new Float32Array(PASO),detenido=new Float32Array(PASO)
  function mezclar(A,B,k,sale){
   for(let i=0;i<4*HUESOS;i+=4)T.Quaternion.slerpFlat(sale,i,A,i,B,i,k)
@@ -50,14 +55,20 @@ export function jinete(T,g,{puño},poses){
   const t=(vuelta-Math.floor(vuelta))*VUELTA,i=Math.floor(t)%VUELTA
   return mezclar(pose(b,i,quieto),pose(b,(i+1)%VUELTA,quieto),t-Math.floor(t),sale)
  }
+ function poner(s){
+  for(let i=0;i<HUESOS;i++)huesos[i].quaternion.fromArray(s,4*i)
+  huesos[0].position.fromArray(s,4*HUESOS)
+ }
  return {
   // `b`: las anclas que arma rides.js. `vuelta`: la del pedal. `parado`: 0 andando, 1 con el pie en el piso.
   montar(b,vuelta,parado){
    let s=parado<1?enFase(b,vuelta,false,andando):null
    if(parado>0){const d=enFase(b,vuelta,true,detenido);s=s?mezclar(s,d,parado,andando):d}
-   for(let i=0;i<HUESOS;i++)huesos[i].quaternion.fromArray(s,4*i)
-   huesos[0].position.fromArray(s,4*HUESOS)
+   poner(s)
   },
+  // De la pose `de` a la pose `a`, y las alturas de la cadera de pie y en cuclillas.
+  alturas:[alturaDePie(e),alturaAgachado(e)],
+  caer(b,{de,a,k}){poner(mezclar(suelta(b,de),suelta(b,a),k,andando))},
   // A pie no todos los huesos se vuelven a escribir en cada cuadro.
   bajar(){for(let i=0;i<HUESOS;i++)huesos[i].quaternion.copy(reposo[i])}
  }

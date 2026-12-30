@@ -140,8 +140,8 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  vida.choque(12);assert.ok(vida.vida<100)
  for(let n=0;n<30;n++)vida.actualizar(1)
  assert.equal(vida.vida,100)
- // En un vehículo un choque no acaba con uno: a 32 km/h no duele y a 100 quita cerca de la cuarta parte.
- p.seat={};vida.choque(8.9);assert.equal(vida.vida,100);vida.choque(27.8);assert.ok(vida.vida>70&&vida.vida<78);p.seat=null;vida.curar()
+ // En un vehículo un choque no acaba con uno: a 18 km/h no duele y a 100 quita algo más de la cuarta parte.
+ p.seat={};vida.choque(4.9);assert.equal(vida.vida,100);vida.choque(27.8);assert.ok(vida.vida>70&&vida.vida<78);p.seat=null;vida.curar()
  for(const q of gente.lista)q.cargando=true
  const aceptar=q=>{
   Object.assign(p,{seat:null,x:q.x,z:q.z})

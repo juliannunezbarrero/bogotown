@@ -695,10 +695,10 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
  raiz.add(g)
  let sobre=false
  function apear(){sobre=false;contacto.visible=true;montado.bajar()}
- function montar(b,vuelta,parado){
+ function montar(b,vuelta,parado,caida){
   if(!montado)return false
   if(!sobre){sobre=true;contacto.visible=false;equipo?.(0);cerrar.fill?.(1)}
-  montado.montar(b,vuelta,parado)
+  if(caida){cerrar.fill?.(.25);caida.alturas=montado.alturas;montado.caer(b,caida.gesto)}else montado.montar(b,vuelta,parado)
   return true
  }
  return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
@@ -906,5 +906,17 @@ export function protagonista(T,scene,{persona,armasReales,sinEquipo=false}={}){
   raiz.visible=!q.ocultaCapo
   return true
  }
- return {actualizar,montar,listo,raiz,medidas}
+ // Fuera de la montura: r es p.caida (caidaJugador.js). El cuerpo gira alrededor de la cadera.
+ const eje=new T.Vector3(),inclinado=new T.Euler(0,0,0,'YXZ')
+ function caer(r,visible){
+  raiz.visible=!!cuerpo&&visible
+  if(!cuerpo?.montar(r.anclas,0,0,r))return false
+  montura=r
+  raiz.quaternion.setFromEuler(inclinado.set(r.cabeceo,-r.a-r.guiño,r.ladeo,'YXZ'))
+  eje.set(0,r.h,r.sz).applyQuaternion(raiz.quaternion)
+  raiz.position.set(r.px,r.base+r.alto,r.pz).sub(eje)
+  raiz.quaternion.multiply(mediaVuelta)
+  return true
+ }
+ return {actualizar,montar,caer,listo,raiz,medidas}
 }

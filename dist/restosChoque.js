@@ -48,6 +48,10 @@ export function crearRestos(T,scene,humo){
    }
    color.needsUpdate=lugar.needsUpdate=nube.visible=true
   },
+  // El motor roto de una moto tirada: una bocanada por llamada.
+  humear(x,y,z,denso){
+   punto.set(x,y,z);polvo.emitir(nube,punto,denso,++serie*2.39996);resta=2.6
+  },
   mover(dt,p){
    if(estreno)return
    if(resta>0){resta-=dt;polvo.animar(dt,p)}

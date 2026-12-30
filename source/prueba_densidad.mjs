@@ -94,7 +94,7 @@ for(const [nombre,x,z,a,nivel=0] of comparar?casos:[...casos,norte,norte9,ruta15
  const auto=i=>({x:1e5,z:1e5,a:0,taxi:i%10<3,obj:{visible:false,rotation:{}}})
  const traffic=real?.traffic??Array.from({length:Number(process.env.COCHES_SIMULADOS||40)},(_,i)=>auto(i)),cars=real?.cars??[auto(88)]
  const m=p.movilidad=crearMovilidad(traffic,cars)
- for(let i=0;i<13;i++)m.ligeros.push({tipo:[1,4,7].includes(i)?'bike':'moto',ride:true,obj:{rotation:{z:0}},turno:i,espera:0})
+ for(let i=0;i<13;i++)m.ligeros.push({tipo:[1,4,7].includes(i)?'bike':'moto',ride:true,obj:{rotation:{z:0,set(){}},position:{y:0,set(){}},userData:{rider:{position:{set(){}},rotation:{set(){}},quaternion:{set(){}}}}},turno:i,espera:0})
  const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a,nivel:offset94(x,z,a,q.subterraneo?-5.8:0)})
  const {registrar,estacionar,cabeAuto,calleCercana,bloqueo}=cargar(espacio,{murosSector,pasarPorPatio,obstaculosAutoSur,obstaculosAutoNorte,idEstacion,obstaculosEstacion,obstaculosObras,obstaculosMetro,excavado,offsetPaso,permitePaso,
   carriles,obstaculosParque,obstaculosEje93,obstaculosTorres,obstaculosAndino,obstaculosUnilago,obstaculosNoroccidente,

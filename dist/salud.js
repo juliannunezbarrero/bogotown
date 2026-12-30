@@ -83,12 +83,17 @@ export function salud({hud,say,p,alMorir}){
   dañar,
   // Sin argumento llena la vida; con n, suma esos puntos.
   curar(n=100){if(!muerto){vida=Math.min(100,vida+n);pintar()}},
-  // p.impacto es la velocidad del golpe en m/s. No duele por debajo de 7 m/s (~25 km/h) a pie ni de 9 (~32 km/h) en un vehículo,
-  // que recibe casi todo: a 80 km/h quita unos 19 puntos y a 100, unos 26.
+  // p.impacto es la velocidad del golpe en m/s. No duele por debajo de 7 m/s (~25 km/h) a pie ni de 5 (~18 km/h) en un carro,
+  // que recibe casi todo: a 80 km/h quita unos 21 puntos y a 100, unos 28. En moto o bicicleta el cuerpo va al aire: más del doble.
   choque(v){
-   const n=p.seat?(v-9)*1.4:(v-7)*4.5
+   const n=p.seat?.ride?(v-4)*2.6:p.seat?(v-5)*1.25:(v-7)*4.5
    if(!(n>0))return
    dañar(n,tr(p.seat?'Chocaste muy fuerte':'Te diste muy duro'),true)
+  },
+  // Una moto o bicicleta que lo atropella o se le estrella encima: a pie duele mucho, dentro de un carro es una sacudida.
+  atropello(v,tipo){
+   const k=tipo==='bike'?.6:1
+   dañar(k*(p.seat?.ride?(v-3)*2.2:p.seat?v*.4:(v-2)*3),tr(p.seat?'Chocaste muy fuerte':tipo==='bike'?'Te atropelló una bicicleta':'Te atropelló una moto'),true)
   },
   // Para cuando alguien le dispare al jugador (policía, multijugador): la mitad del daño del arma
   disparo(id){

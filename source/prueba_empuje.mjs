@@ -226,7 +226,8 @@ try {
         assert.ok(q.vuelco&&Math.abs(q.obj.rotation.z)>1.2,'No se levanta dentro del carro')
       }
       p.x=x+10;p.z=z;ubicarAuto(c,p.x,p.z,0)
-      for(let i=0;i<hz*11&&q.vuelco;i++){
+      // Vuelve caminando hasta la montura, así que tarda según lo lejos que cayó.
+      for(let i=0;i<hz*22&&q.vuelco;i++){
         const X=q.x,Z=q.z
         avanzar()
         assert.ok(Math.hypot(q.x-X,q.z-Z)<.3,'Retorno progresivo al carril')

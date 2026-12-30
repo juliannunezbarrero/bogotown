@@ -190,6 +190,50 @@ export function tendido(e,b){
  for(const h of [11,14]){const u=e.rep[h][0]>0?1:-1;pie(P,h,[u*.12,c[1]-(u>0?.74:.62)*A,c[2]-(u>0?.12:.34)*A],.5,.15,[u*.15,0,-1])}
  return P
 }
+// Lo que hace quien cayó hasta volver a montarse, con la cadera siempre donde la tenía al ir sentado: así una pose pasa a la otra
+// sin saltar. El giro del cuerpo, su altura y su lugar en la calle los pone rodantes.js.
+export const PASOS=12,CAIDA={tendido:0,tirado:1,agachado:2,paso:3}
+const enSillin=(e,b)=>[0,b.sillin[1]+.085*e.alto,b.sillin[2]-.02]
+function erguido(e,c,pelvis,espalda,op){
+ const P=new Pose(e),centro=resta(e.rep[0],[0,e.rep[11][1],e.rep[11][2]])
+ tronco(P,suma(c,girar(rx(-pelvis),centro)),pelvis,espalda,op)
+ return P
+}
+const hombro=(P,h)=>suma(P.J[2],girar(P.R[2],resta(P.e.rep[h],P.e.rep[2])))
+// Altura de la cadera de pie y en cuclillas.
+export const alturaDePie=e=>e.pierna*.97+e.rep[13][1],alturaAgachado=e=>e.pierna*.5+e.rep[13][1]
+// De espaldas en el piso: brazos abiertos y una rodilla algo recogida.
+export function tirado(e,b){
+ const c=enSillin(e,b),A=e.alto,P=erguido(e,c,.03,.02,{vuelta:.06,cabeza:.1,mira:.35})
+ for(const h of [5,8]){const u=e.rep[h][0]>0?1:-1;manoLibre(P,h,suma(hombro(P,h),[u*(u>0?.4:.27)*A,(u>0?.02:-.36)*A,.03]),[u*.3,-1,.1],[u*.6,u>0?.3:-1,0],[0,.4,-1])}
+ for(const h of [11,14]){const u=e.rep[h][0]>0?1:-1;pie(P,h,[u*.17,c[1]-(u>0?.98:.86)*(e.pierna+e.rep[13][1]),c[2]-(u>0?.05:.12)*A],.45,.35,[u*.35,0,-1])}
+ return P
+}
+// En cuclillas, con las manos en el piso para levantarse.
+export function agachado(e,b){
+ const c=enSillin(e,b),A=e.alto,piso=c[1]-alturaAgachado(e),P=erguido(e,c,.75,1,{cabeza:.35})
+ for(const h of [5,8]){const u=e.rep[h][0]>0?1:-1;manoLibre(P,h,[u*.2*A,piso+.09,c[2]-.5*A],[u*.6,.2,.6],[0,-1,-.4],[-u,0,-.2])}
+ for(const h of [11,14]){const u=e.rep[h][0]>0?1:-1;pie(P,h,[u*.12,piso+.01,c[2]+(u>0?-.26:.06)*A],u>0?.05:.6,.12,[u*.25,.2,-1])}
+ return P
+}
+// Caminando adolorido: paso corto, espalda algo doblada y poco braceo. `f` va de 0 a 1 en dos pasos.
+export const ZANCADA=.3
+export const dePie=(e,b)=>caminante(e,b,.25,0)
+export function caminante(e,b,f,anda=1){
+ const c=enSillin(e,b),A=e.alto,a=2*PI*f,H=alturaDePie(e),piso=c[1]-H,sube=.012*cos(2*a)
+ const P=erguido(e,[c[0]+.012*sin(a),c[1]+sube-.012,c[2]],.06,.2,{vuelta:.07*cos(a),cabeza:.16,ladeo:.02*sin(a)})
+ for(const h of [11,14]){
+  const u=e.rep[h][0]>0?1:-1,q=(f+(u>0?0:.5))%1,vuela=q>.5,k=vuela?(q-.5)*2:q*2
+  // La primera mitad pisa y se va quedando atrás; la segunda vuelve adelante levantado.
+  const z=vuela?lerp(ZANCADA,-ZANCADA,k*k*(3-2*k)):lerp(-ZANCADA,ZANCADA,k),alza=vuela?sin(PI*k):0
+  pie(P,h,[u*.09,piso+.012+.085*alza*anda,c[2]+(z*anda-.118)*A],vuela?.55*(1-k)*anda:.35*suave(.7,1,k),.12,[u*.08,0,-1])
+ }
+ for(const h of [5,8]){
+  const u=e.rep[h][0]>0?1:-1,v=cos(a)*u
+  manoLibre(P,h,suma(hombro(P,h),[u*.07*A,-.5*A,(v*.17-.06)*A]),[u*.3,-.1,1],[0,-1,-.25],[-u*.5,0,-1])
+ }
+ return P
+}
 // El niño que va en la silla: sentado, piernas adelante y manos en la barra.
 export function sentado(e,s,k,f){
  const P=new Pose(e),t=2*PI*f,esc=v=>v.map(x=>x/k),A=esc(s.asiento),M=s.manos&&esc(s.manos)

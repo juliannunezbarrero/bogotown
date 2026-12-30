@@ -3,7 +3,7 @@
 // gente de la ciclovía, con las poses de cicloviaPoses.js: un material y a lo sumo dos llamadas, la de cerca y la de lejos.
 // El piloto simple de rides.js queda mientras esto llega, y sigue mandando en las caídas: la figura toma su lugar y su giro.
 import {abrir,ANCHO,POR_FILA,COMUN,tablaPuntos,laminaGris,indiceTiras} from './cicloviaGente.js'
-import {esqueleto,ciclista,motorista,tendido,HUESOS} from './cicloviaPoses.js'
+import {esqueleto,ciclista,motorista,tendido,tirado,agachado,caminante,alturaDePie,alturaAgachado,PASOS,HUESOS} from './cicloviaPoses.js'
 import {LADEO,PEDALEO,mostrarPiloto} from './jinete.js'
 const {floor,max,min,PI}=Math,VUELTA=24,ESTRENO=8,paso=t=>t*t*(3-2*t)
 const CASCO=[0x1b1c20,0x1b1c20,0xeeeeea,0xb3222b,0x1f4f9c,0x7d8288,0xd8c22c],ROPA=[0x3c4e73,0x23262c,0x7b3440,0x4b4f57,0x4f6b56,0x9a9fa4]
@@ -22,15 +22,15 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
  raiz.name='Pilotos del tráfico';raiz.userData.figuraSol=raiz.userData.anticiparMateriales=true
  const puntos=await tablaPuntos(T,q,q.puestos.length/2,cuadro),luz=await laminaGris(T,q.luz,telefono,[]);await cuadro()
  const tinta=await laminaGris(T,q.tinta,telefono,[])
- // Una secuencia por persona y montura en que puede salir: andando, detenida y tendida.
- const filas=[],figuras=q.figuras.map(f=>({...f,sec:{}}));let reloj=performance.now()
+ // Una secuencia por persona y montura en que puede salir: andando, detenida y lo que hace al caer (CAIDA).
+ const filas=[],figuras=q.figuras.map(f=>({...f,sec:{},alturas:null}));let reloj=performance.now()
  for(const f of figuras){
-  const e=esqueleto(f.rep,f.agarre)
+  const e=esqueleto(f.rep,f.agarre);f.alturas=[alturaDePie(e),alturaAgachado(e)]
   for(const l of ligeros){
    const b=l.obj.userData.montura;if(!f.usos.includes(uso(l))||b.clave in f.sec)continue
    f.sec[b.clave]=filas.length
    const poses=b.moto?[()=>motorista(e,b),()=>motorista(e,b,{quieto:true})]:Array.from({length:2*VUELTA},(_,i)=>()=>ciclista(e,b,1,i%VUELTA/VUELTA,i<VUELTA?{}:{de:'espera'}))
-   for(const hacer of [...poses,()=>tendido(e,b)]){
+   for(const hacer of [...poses,()=>tendido(e,b),()=>tirado(e,b),()=>agachado(e,b),...Array.from({length:PASOS},(_,i)=>()=>caminante(e,b,i/PASOS))]){
     const m=new Float32Array(HUESOS*12);hacer().guardar(m,0);filas.push(m)
     if(performance.now()-reloj>2){await cuadro();reloj=performance.now()}
    }
@@ -120,6 +120,9 @@ export async function pilotosTrafico({T,scene,ligeros,telefono=false,traer=desca
    const t=b.moto?0:(giro/(2*PI)%1+1)%1*VUELTA,i=floor(t)%VUELTA,j=(i+1)%VUELTA,n=b.moto?1:VUELTA
    let A=base+i,B=base+(b.moto?0:j),mezcla=t-floor(t)
    if(k>0||suelto>0){const cual=b.moto?0:mezcla>.5?j:i;A=base+cual;B=suelto>0?base+2*n:base+n+cual;mezcla=suelto>0?suelto:k;if(k===1&&!suelto){A=B}}
+   // Fuera de la montura manda rodantes.js: qué pose y cuánto de la siguiente. −1 es sentado.
+   const g=l.vuelco?.gesto
+   if(g){const de=x=>x<0?base+(b.moto?0:i):base+2*n+x;A=de(g.de);B=de(g.a);mezcla=g.k;l.vuelco.alturas=s.f.alturas}
    obj.updateMatrix();matriz.copy(obj.matrix)
    if(l.vuelco){d.rider.updateMatrix();matriz.multiply(d.rider.matrix)}
    const e=matriz.elements;e[12]-=c.x;e[13]-=oy;e[14]-=c.z

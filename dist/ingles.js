@@ -390,6 +390,8 @@ export default {
  "Rayos híbridos · {n} triángulos":"Hybrid rays · {n} triangles",
  "Hilo principal {n} ms":"Main thread {n} ms",
  "Te estrellaste contra un edificio":"You crashed into a building",
+ "Te atropelló una moto":"A motorcycle ran you over",
+ "Te atropelló una bicicleta":"A bicycle ran you over",
  "Te estrellaste contra el suelo":"You crashed into the ground",
  "Aterrizaje demasiado fuerte · Vuelves a la cabecera":"Landing too hard · Back to the runway",
  "Toque duro · {n} m/s":"Hard touchdown · {n} m/s",

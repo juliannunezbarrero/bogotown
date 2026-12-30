@@ -232,11 +232,11 @@ function conducirArticulado(p,c,x,z,a,dt,piso){
 // normal: se tantea alrededor y se promedian los lados que sí caben.
 const normal={x:0,z:0},tanteos=12
 // Dónde fue el último golpe y contra qué, para que juego.js lo muestre ahí.
-const lugar={x:0,z:0,nx:0,nz:0,auto:false}
+const lugar={x:0,z:0,nx:0,nz:0,auto:false,con:null}
 function marcarAuto(p,x,z,a,q,nx,nz){
  const c=p.seat,u=sin(a),v=cos(a),dx=q.x-x,dz=q.z-z,e=centro(c)
  const f=max(-largo(c)-e,min(largo(c)-e,dx*u-dz*v)),t=max(-ancho(c),min(ancho(c),dx*v+dz*u))
- lugar.x=x+f*u+t*v;lugar.z=z-f*v+t*u;lugar.nx=nx;lugar.nz=nz;lugar.auto=true
+ lugar.x=x+f*u+t*v;lugar.z=z-f*v+t*u;lugar.nx=nx;lugar.nz=nz;lugar.auto=true;lugar.con=q
  p.puntoGolpe=lugar
 }
 function marcarFijo(p,x,z,a){
@@ -250,7 +250,7 @@ function marcarFijo(p,x,z,a){
   if(m>mejor){mejor=m;lugar.x=X-r*normal.x;lugar.z=Z-r*normal.z}
  }
  if(mejor===-Infinity)return
- lugar.nx=normal.x;lugar.nz=normal.z;lugar.auto=false
+ lugar.nx=normal.x;lugar.nz=normal.z;lugar.auto=false;lugar.con=null
  p.puntoGolpe=lugar
 }
 function buscarNormal(p,c,x,z,a,piso){

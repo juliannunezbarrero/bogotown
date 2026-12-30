@@ -122,7 +122,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  }
  function detener(){mantener=mirando=recien=gatillo=apunta=false;golpear.classList.remove('held');saltar.classList.remove('held')}
  function reiniciar(){
-  detener();seg.reiniciar();fis.reiniciar();fx.limpiar();acierto=0;fase=-1;temblor=0;vel=0;rumbo=anteriorA=p.a
+  p.caida=null;detener();seg.reiniciar();fis.reiniciar();fx.limpiar();acierto=0;fase=-1;temblor=0;vel=0;rumbo=anteriorA=p.a
   anteriorX=p.x;anteriorZ=p.z;reticula()
  }
  function tecla(code){
@@ -190,7 +190,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  let retrato=null,montado=null
  function colocar(dt){
   if(retrato&&listo&&!estatica&&!p.seat){estado.visible=true;retrato(camera);return true}
-  if(!cam3||!listo||estatica||p.seat)return false
+  if(!cam3&&!p.caida||!listo||estatica||p.seat)return false
   estado.visible=seg.colocar(dt,p,estado)
   camera.position.y+=piso.nivelCamara(camera.position.x,camera.position.z)
   return true
@@ -236,14 +236,15 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   sonido(arma,arma?sel.id:null);temblor=sel.retroceso
  }
  function animar(dt){
-  if(!cam3&&!retrato||!listo||p.seat||estatica)estado.visible=false
+  if(!cam3&&!retrato&&!p.caida||!listo||p.seat||estatica)estado.visible=false
   estado.pitch=camera.rotation.x
   acierto=max(0,acierto-dt)
   // En bicicleta o moto va la misma persona; el piloto simple queda sólo mientras ella carga.
   const montura=p.seat?.ride&&!estatica?p.seat:null
   if(montado&&montado!==montura)sentar(montado,false)
   montado=montura
-  if(montura&&avatar?.montar(dt,montura,p.v))sentar(montura,true)
+  if(p.caida&&avatar?.caer(p.caida,estado.visible));
+  else if(montura&&avatar?.montar(dt,montura,p.v))sentar(montura,true)
   else{if(montura)sentar(montura,false);estado.fasePaso=avatar?.actualizar(dt,estado)}
   // Mira telescópica: clic derecho con el Remington 700 acerca 4x
   const zoomMeta=sel.id==='r700'&&(mirando||apunta)&&!p.seat?4:1
@@ -251,7 +252,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(Math.abs(zoom-zoomMeta)<.01)zoom=zoomMeta
   if(camera.zoom!==zoom){camera.zoom=zoom;camera.updateProjectionMatrix()}
   mirilla.hidden=zoom<2
-  primera?.({visible:!estado.visible&&!p.seat&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando||apunta,velocidad:vel,dt})
+  primera?.({visible:!estado.visible&&!p.seat&&!p.caida&&zoom<2,arma,modelo:ARMAS.indexOf(sel),ataque:fase,apuntar:mirando||apunta,velocidad:vel,dt})
   fx.actualizar(dt)
   if(fase>=0&&!disparo&&fase>=(arma?.25:.39)){
    disparo=true;impacto()

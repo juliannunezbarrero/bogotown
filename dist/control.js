@@ -3,6 +3,7 @@ import {bloqueo as blocked,calleCercana,ubicarAuto} from './espacio.js'
 import {cars,traffic} from './cars.js'
 import {rides,pose as poseRide,devolverPiloto} from './rides.js'
 import {conducir,inercia,detenerGolpe} from './choques.js'
+import {embestir,arrollar} from './rodantes.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {apoyoMonumento,apoyoRosa,apoyoAndino,apoyoUnilago,apoyoNoroccidente,apoyoSantaAna,pisoMuelle} from './sedes.js'
 export {blocked}
@@ -32,6 +33,7 @@ export function reset(){
  for(let i=rides.length-1;i>=0;i--)if(rides[i].delTrafico)devolverPiloto(actor,i)
  for(const q of rides){
   Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null})
+  q.obj.userData.reparar?.()
   q.obj.visible=true
   poseRide(q)
  }
@@ -246,7 +248,12 @@ export function step(dt,f,s,brake,run,piso,marcha){
    else{p.x=x;p.z=z;p.a=a}
    return hit
   }
-  hit=c.ride&&p.movilidad?.invade(c,x,z,a)?1:conducir(p,x,z,a,piso,dt)
+  const topa=c.ride&&p.movilidad?.invade(c,x,z,a)
+  if(topa)p.impacto=max(p.impacto||0,embestir(p.movilidad,p,x,z,blocked))
+  // Contra quien camina: cae y la montura pierde más de la mitad de la velocidad.
+  const golpeado=c.ride&&p.movilidad?arrollar(p.movilidad,p,x,z):0
+  if(golpeado){p.impacto=max(p.impacto||0,.75*golpeado);p.v*=.45}
+  hit=topa?1:conducir(p,x,z,a,piso,dt)
   if(hit){p.v=0;soltar(p);ubicarAuto(c,p.x,p.z,p.a)}
   else{
    // Tras un roce el vehículo sigue a lo largo de lo que tocó.

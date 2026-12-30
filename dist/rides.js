@@ -104,35 +104,43 @@ function girarBielas(root,clave,angulo){
  if(!entera)return
  if(angulo==null){
   for(const m of d.bielas??[])m.visible=false
-  entera.geometry=autoReal(clave,true).partes.moldura
+  entera.geometry=golpeada(d,autoReal(clave,true).partes.moldura,'moldura')
   return
  }
  const [resto,...sueltas]=bielaReal(clave),{eje:[y,z],largo,fase}=BIELAS[clave]
  // Al cambiar la malla lejana por la cercana las piezas son otras.
  if(d.bielas?.[0]?.parent!==root)d.bielas=sueltas.map(g=>{const m=new T.Mesh(g,entera.material);m.receiveShadow=true;root.add(m);d.piezas.push(m);return m})
- entera.geometry=resto
+ entera.geometry=golpeada(d,resto,'moldura')
  const [brazos,...pedales]=d.bielas,giro=angulo-fase,c=Math.cos(giro),s=Math.sin(giro)
  for(const m of d.bielas)m.visible=true
  brazos.rotation.x=-giro;brazos.position.set(0,y-y*c-z*s,z+y*s-z*c)
  pedales.forEach((m,i)=>{const u=i?-1:1;m.position.set(0,u*largo*(Math.cos(angulo)-Math.cos(fase)),-u*largo*(Math.sin(angulo)-Math.sin(fase)))})
 }
+// Las abolladuras se piden ya entrado al juego (pintarPilotos), para no alargar la carga. Hasta entonces un golpe no deja marca.
+let averias=null
+export const prepararAverias=()=>import('./averiaMoto.js').then(m=>{averias=m})
+// La copia abollada de una malla si la montura se estrelló; si no, la compartida de siempre.
+const golpeada=(d,geo,parte)=>d.averia?averias.abollar(geo,parte,d.averia,d.medidas,d.pintura):geo
 // Viste el vehículo con la malla real. El nivel lejano ya está en memoria y
 // se usa de entrada; al llegar el cercano se cambian las piezas y las ruedas
 // pasan a ser mallas propias que giran.
 function vestir(root,clave,color,detalle){
  const base=autoReal(clave,detalle)
  if(!base)return false
- for(const m of root.userData.piezas||[])m.parent.remove(m)
- const piezas=root.userData.piezas=[]
+ const d=root.userData,rota=d.averia
+ for(const m of d.piezas||[])m.parent.remove(m)
+ const piezas=d.piezas=[]
+ d.detalle=detalle
  const pon=(geo,material,padre=root)=>{
   const m=new T.Mesh(geo,material);m.receiveShadow=true;padre.add(m);piezas.push(m)
   return m
  }
- for(const [parte,geo] of Object.entries(base.partes))if(parte!=='rin')pon(geo,parte==='chapa'?pinturaReal(color):acabadoReal(parte)).userData.moldura=detalle&&parte==='moldura'
+ for(const [parte,geo] of Object.entries(base.partes))if(parte!=='rin')pon(golpeada(d,geo,parte),parte!=='chapa'?acabadoReal(parte):rota?acabadoReal('rayada'):pinturaReal(color)).userData.moldura=detalle&&parte==='moldura'
  if(detalle){
-  root.userData.wheels.forEach((w,i)=>{
+  d.wheels.forEach((w,i)=>{
    const {geo,cy,cz,radio}=ruedaReal(clave,i?1:-1)
-   w.position.set(0,cy,cz);w.userData.radio=radio;pon(geo,acabadoReal('rin'),w)
+   w.position.set(0,cy,cz);w.userData.radio=radio;pon(i?geo:golpeada(d,geo,'rueda'),acabadoReal('rin'),w)
+   if(!i)averias?.correrRueda(w,rota)
   })
   if(base.placas)pon(placasReales(clave,0),acabadoReal('placa'))
  }
@@ -555,6 +563,22 @@ function build(spec,paint,buildId){
   if(!peso||root.userData.jinete!=='figura')articular(tramos,r,peso,apoyo,alzar)
  }
  Object.assign(root.userData,{ride:true,build:buildId,wheels,rider,pedalear,real:real?spec.malla:null})
+ if(real){
+  const d=root.userData
+  d.medidas={y:M.manillar[0],z:M.manillar[1],radio:real.ejes[1],eje:real.ejes[2]};d.pintura=new T.Color(paint)
+  // Un golpe más: se rehacen las copias desde la malla sana.
+  d.averiar=golpe=>{
+   if(!averias)return
+   const nueva=d.averia??averias.sana()
+   // Una bicicleta es más frágil: el mismo golpe la tuerce más.
+   if(!averias.sumarGolpe(nueva,moto?golpe:{...golpe,fuerza:1.7*golpe.fuerza}))return
+   averias.vaciar(nueva);d.averia=nueva;vestir(root,spec.malla,paint,d.detalle)
+  }
+  d.reparar=()=>{
+   if(!d.averia)return
+   averias.vaciar(d.averia);d.averia=null;vestir(root,spec.malla,paint,d.detalle)
+  }
+ }
  // Su sombra se dibuja en cada cuadro con los demás actores (sombras.js). El
  // mapa de la ciudad sólo se renueva cada 8 m: allí quedaría una copia atrasada.
  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true}})
@@ -598,7 +622,7 @@ export function devolverPiloto(p,i){
  const [q]=rides.splice(i,1)
  Object.assign(q,{delTrafico:false,tomado:true,jinete:false,activo:false,ocultaCapo:false,nivel:0,
   vuelco:null,px:null,pz:null,espera:0,bloqueado:0,marcha:0})
- q.obj.visible=false
+ q.obj.visible=false;q.obj.userData.reparar?.()
  p.movilidad.ligeros.push(q)
 }
 // Pedir con antelación por el canal compartido con los coches. Sólo una
@@ -651,7 +675,7 @@ export function monturaAjena(id){
  obj.visible=false;scene.add(obj);ajenas.push(q)
  return q
 }
-export function quitarMonturaAjena(q){const i=ajenas.indexOf(q);if(i>=0)ajenas.splice(i,1);scene.remove(q.obj)}
+export function quitarMonturaAjena(q){q.obj.userData.reparar?.();const i=ajenas.indexOf(q);if(i>=0)ajenas.splice(i,1);scene.remove(q.obj)}
 
 // La gente de verdad sobre esas monturas se pide ya entrado al juego. Si la red falla, se insiste cada 20 s.
 let gente=null,pidiendo=false,espera=0
@@ -659,6 +683,7 @@ export function pintarPilotos(ligeros,camara,dt,telefono){
  if(gente){gente.pintar(camara,dt);return}
  if(pidiendo||(espera-=dt)>0)return
  pidiendo=true
+ if(!averias)prepararAverias().catch(e=>console.warn('Abolladuras',e))
  import('./pilotosTrafico.js').then(m=>m.pilotosTrafico({T,scene,ligeros,telefono})).then(r=>{gente=r},e=>{console.warn('Pilotos del tráfico',e);espera=20}).finally(()=>{pidiendo=false})
 }
 

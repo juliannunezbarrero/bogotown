@@ -9,7 +9,7 @@ import * as T from '../dist/three.module.min.js'
 import {protagonista} from '../dist/protagonista.js'
 import {sentar} from '../dist/jinete.js'
 import {prepararAutos} from '../dist/autosReales.js'
-const dist=new URL('../dist/',import.meta.url),{PI,hypot,cos,sin}=Math
+const dist=new URL('../dist/',import.meta.url),{PI,hypot,cos,sin,abs}=Math
 globalThis.self=globalThis
 globalThis.createImageBitmap=async()=>({width:128,height:128,close(){}})
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
@@ -115,5 +115,19 @@ console.log({monturas:clones.size,peorMano:+peorMano.toFixed(4),peorPie:+peorPie
   const t=performance.now();for(let i=0;i<500;i++)r.pintar(camara,.016)
   console.log(movil?'celular':'computador',{pilotos:ligeros.length+1,poses:r.filas.length,ms:+((performance.now()-t)/500).toFixed(4),triangulosCerca:r.mallas[0].geometry.index.count/3,lejos:r.mallas[1].geometry.index.count/3})
  }
- let simples=0;q0.obj.userData.rider.traverse(o=>{if(o.isMesh)simples+=o.geometry.index.count/3});console.log({KB:crudo.length>>10,triangulosDelSimple:simples})
+ let simples=0;q0.obj.userData.rider.traverse(o=>{if(o.isMesh)simples+=o.geometry.index.count/3});// Al caerse el cuerpo gira alrededor de la cadera: tendido queda sobre el piso, y de pie pisa donde es.
+for(const q of [flota.find(q=>q.tipo==='moto'),flota.find(q=>q.tipo==='bike')]){
+ const b=q.obj.userData.montura,r={anclas:b,h:q.obj.userData.cadera,sz:b.sillin[2],a:.7,guiño:.3,px:5,pz:9,base:2,cabeceo:0,ladeo:0,alto:0,gesto:{de:0,a:0,k:0}}
+ const alturas=()=>{assert.ok(av.caer(r,true));scene.updateMatrixWorld(true);return ['Head','Hips','Foot_L','Foot_R','Hand_L','Hand_R'].map(n=>P(n).y-2)}
+ for(const c of [{cabeceo:PI/2,alto:.15,pose:1},{ladeo:-1.55,alto:.202,pose:0},{ladeo:1.55,alto:.202,pose:0}]){
+  Object.assign(r,{cabeceo:0,ladeo:0},c);r.gesto.de=r.gesto.a=c.pose
+  const y=alturas();assert.ok(Math.min(...y)>-.08&&Math.max(...y)<.75,q.modelo+' tendido '+y.map(v=>v.toFixed(2)))
+  assert.ok(hypot(P('Hips').x-5,P('Hips').z-9)<.2)
+ }
+ Object.assign(r,{cabeceo:0,ladeo:0,alto:r.alturas[0]});r.gesto.de=r.gesto.a=3
+ const [cabeza,,izq,der]=alturas();assert.ok(cabeza>1.3&&abs(izq-m.tobillo)<.05&&abs(der-m.tobillo)<.05,q.modelo+' de pie '+[cabeza,izq,der])
+}
+av.actualizar(.016,{x:0,y:0,z:0,a:0});scene.updateMatrixWorld(true)
+assert.ok(abs(av.raiz.rotation.x)<1e-9&&abs(av.raiz.rotation.z)<1e-9&&P('Head').y>1.3,'después vuelve a caminar derecho')
+console.log({KB:crudo.length>>10,triangulosDelSimple:simples})
 }

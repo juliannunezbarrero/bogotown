@@ -635,7 +635,7 @@ const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradas
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
 const mecanica=taller({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),auto:()=>ultimoAuto,reparar:c=>desgasteAutos.reparar(c),ley,alPagar:()=>ruidos.compra()})
-let ultimoAuto=null
+let ultimoAuto=null,bocanada=0
 // Con una misión o un turno en marcha el mapa solo muestra lo de ese encargo.
 const enEncargo=()=>mision.activa||camello.activo
 // Comida de los vendedores ambulantes: E junto al puesto.
@@ -651,7 +651,7 @@ function comer(puesto){
 }
 const tienda=armeria({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra()})
 const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,sonido:(i,id)=>id?ruidos.disparo(id):i===-1?ruidos.vacio():ruidos.gesto(i),
- habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
+ habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&!p.caida&&cargaInicial.hidden&&!document.hidden,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
 const vestuario=ropa({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),vestir:id=>jugador.vestir(id),alComprar:()=>ruidos.compra()})
 const hogar=casas({parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
@@ -927,8 +927,16 @@ for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()
  if(p.seat?.avion||hogar.adentro||viajando)return
  try{sessionStorage.setItem('bogotown.regreso',[p.x,p.z,Math.atan2(Math.sin(p.a),Math.cos(p.a)),.09].map(n=>n.toFixed(3)).join())}catch{}
 })
+// El jugador sale volando de la moto o la bicicleta (caidaJugador.js). Llega ya entrado al juego; mientras tanto no se cae.
+let caidas=null
+addEventListener('juego-listo',()=>import('./caidaJugador.js').then(m=>{caidas=m.caidaJugador({p,bloqueo:blocked,piso,altura})}).catch(e=>console.warn('Caída del jugador',e)),{once:true})
+function caerse(fuerza,iba,nx,nz,auto){
+ const q=p.seat
+ soltarVista();jugador.reiniciar();caidas.tirar(fuerza,iba,nx,nz,auto);piso.bajar(q)
+ suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()
+}
 function use(){
- if(paused||viajando||jugador.marcha.enVuelo||jugador.salto>.025)return
+ if(paused||viajando||p.caida||jugador.marcha.enVuelo||jugador.salto>.025)return
  // Adentro de la casa E solo sirve para lo de la casa.
  if(hogar.usar()){uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
@@ -1301,7 +1309,9 @@ function tick(now){
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
+  if(p.caida){f=side=0;caidas.paso(dt,jugadorSalud.muerto)}
   let it=Math.ceil(dt/.016)
+  const iba=p.v
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
   if(!quieta)p.movilidad.avanzar(p,dt)
@@ -1317,12 +1327,16 @@ function tick(now){
    }
    if(!quieta&&!zonaExterior(p.x,p.z))moveTraffic(dt/it,p,i===it-1)
   }
-  if(p.impacto>2.3&&now-ultimoChoque>320){
+  const cae=caidas?.tumba(p.impacto)
+  if(cae||p.impacto>2.3&&now-ultimoChoque>320){
    ultimoChoque=now;ruidos.choque(p.impacto,p.golpeUrbano)
    // Chispas contra un carro, polvo contra un muro: se ve dónde fue.
    const g=p.puntoGolpe
    if(g)restos.soltar(g,altura(g.x,g.z)+(p.seat?.nivel||0)+.55,p.impacto)
+   // La moto o la bicicleta también queda golpeada. Si el golpe es fuerte, además se cae con quien la maneja.
+   if(p.seat?.ride)p.seat.obj.userData.averiar?.({fuerza:p.impacto,frontal:g?abs(g.nx*sin(p.a)-g.nz*cos(p.a)):1,lado:g&&g.nx*cos(p.a)+g.nz*sin(p.a)>0?-1:1,roza:cae})
    jugadorSalud.choque(p.impacto);mision.choque(p.impacto);camello.choque(p.impacto)
+   if(cae)caerse(p.impacto,iba,g?.nx,g?.nz,g?.con)
   }
   if(p.golpeUrbano){
    const golpe=p.golpeUrbano
@@ -1366,6 +1380,23 @@ function tick(now){
   const adelanto=anticipoTransito(p,mobile?90:220),corrido=Math.sign(p.v||0)*adelanto*.8
   transito(p,dt,zonaExterior(p.x,p.z)?ciudad.vecinas(p.x+sin(p.a)*corrido,p.z-cos(p.a)*corrido,260):null,adelanto)
   circular(p,dt,zonaExterior(p.x,p.z),rutaLigera,muestraLigera,blocked,posePiloto,circuitoLigero,!cargaInicial.hidden)
+  const atropello=p.movilidad.atropello
+  if(atropello){p.movilidad.atropello=null;if(cargaInicial.hidden){jugadorSalud.atropello(atropello.fuerza,atropello.tipo);if(caidas?.tumba(atropello.fuerza))caerse(atropello.fuerza,0,atropello.dx,atropello.dz)}}
+  const golpe=p.movilidad.estruendo
+  if(golpe){
+   // Una moto o bicicleta que se estrella sola. No es culpa del jugador: no trae policía.
+   p.movilidad.estruendo=null
+   const d=hypot(golpe.x-p.x,golpe.z-p.z)
+   if(d<55){golpe.caida=true;p.movilidad.susto={x:golpe.x,z:golpe.z,hasta:p.movilidad.reloj+1.32};ruidos.choque(min(6.4,golpe.fuerza*.6)*(1-d/60),golpe);restos.soltar(golpe,altura(golpe.x,golpe.z)+.6,min(9,golpe.fuerza))}
+  }
+  bocanada-=dt
+  if(bocanada<=0){
+   bocanada=.17
+   for(const q of p.movilidad.ligeros){
+    const rota=q.vuelco&&q.tipo==='moto'&&q.activo?q.obj.userData.averia?.frente:0
+    if(rota>.45&&q.vuelco.t<24&&hypot(q.x-p.x,q.z-p.z)<50)restos.humear(q.x,q.obj.position.y+.35,q.z,.25+.4*rota)
+   }
+  }
   if(cargaInicial.hidden)pintarPilotos(p.movilidad.ligeros,camera,dt,telefono)
   }
   if(piso.terminal.campana()&&sound&&piso.enTerminal)ruidos.campana()
@@ -1405,7 +1436,7 @@ function tick(now){
    mostrarTablero(piso.itinerario??piso.proximos)
    informar('#road',hogar.adentro?hogar.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?(tableroBus?.titulo(piso.itinerario)??'TransMilenio'):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
    informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
-   const cerca=p.seat?null:vehiculoAccion(piso)
+   const cerca=p.seat||p.caida?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
    $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)

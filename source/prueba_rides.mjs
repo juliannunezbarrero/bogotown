@@ -26,6 +26,7 @@ const runtime=rides
  .replace("import {ubicarAuto} from './cars.js'","const ubicarAuto=(q,x,z,a)=>{q.x=x;q.z=z;q.a=a;q.obj.position.set(x,0,z);q.obj.rotation.set(0,-a,0,'YXZ')}")
  .replace("from './autosReales.js'","from '"+pathToFileURL(fileURLToPath(new URL('../dist/autosReales.js',import.meta.url))).href+"'")
  .replace("from './jinete.js'","from '"+pathToFileURL(fileURLToPath(new URL('../dist/jinete.js',import.meta.url))).href+"'")
+ .replace("import('./averiaMoto.js')","import('"+pathToFileURL(fileURLToPath(new URL('../dist/averiaMoto.js',import.meta.url))).href+"')")
 const runtimePath=join(tmpdir(),'rides-three-'+process.pid+'.mjs')
 await writeFile(runtimePath,runtime)
 // Primera pasada sin las mallas reales: todos usan la versión generada.
@@ -79,6 +80,32 @@ for(const q of reales){
  q.x+=.2;q.z-=1;real.pose(q)
  assert.ok(q.obj.userData.wheels[0].rotation.x<rueda,q.modelo+' rueda animada')
  q.obj.updateMatrixWorld(true);q.obj.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite),q.modelo+' pose válida'))
+}
+reales[0].obj.userData.averiar({fuerza:14});assert.equal(reales[0].obj.userData.averia,undefined,'sin el módulo no pasa nada')
+await real.prepararAverias()
+// Estrellarse: la moto queda torcida y rayada, las mallas compartidas intactas, y al reparar vuelve a la de siempre.
+for(const q of reales){
+ const d=q.obj.userData,mallas=()=>d.piezas.map(m=>m.geometry),antes=mallas(),copia=antes.map(g=>g.attributes.position.array.slice())
+ const materiales=new Set(d.piezas.map(m=>m.material)),z=d.wheels[0].position.z,atras=d.wheels[1].position.z,dibujos=d.piezas.length
+ d.averiar({fuerza:1,frontal:1,lado:1,roza:false});assert.equal(d.averia??null,null,'un toque no la daña')
+ const t0=performance.now();d.averiar({fuerza:14,frontal:1,lado:1});const ms=performance.now()-t0
+ assert.ok(ms<60,q.modelo+' tarda '+ms.toFixed(1)+' ms')
+ assert.equal(d.piezas.length,dibujos,'sin dibujos de más')
+ assert.ok(d.wheels[0].position.z>z+.05&&d.wheels[1].position.z===atras,q.modelo+' rueda delantera corrida')
+ assert.ok(Math.abs(d.wheels[0].rotation.y)>.15,q.modelo+' horquilla torcida')
+ let movidos=0,lejos=0
+ for(const m of d.piezas){
+  const i=antes.findIndex(g=>d.averia.mapa.get(g)===m.geometry);if(i<0)continue
+  const P=m.geometry.attributes.position.array
+  for(let k=0;k<P.length;k+=3){const e=Math.hypot(P[k]-copia[i][k],P[k+1]-copia[i][k+1],P[k+2]-copia[i][k+2]);assert.ok(Number.isFinite(e));if(e>.02)movidos++;lejos=Math.max(lejos,e)}
+ }
+ assert.ok(movidos>300&&lejos<.6,q.modelo+' abollada '+movidos+' '+lejos.toFixed(2))
+ antes.forEach((g,i)=>assert.deepEqual(g.attributes.position.array,copia[i],q.modelo+' la malla compartida no cambia'))
+ const frente=d.averia.frente;d.averiar({fuerza:10,frontal:1,lado:-1});assert.ok(d.averia.frente>=frente&&d.averia.frente<=1)
+ real.pose(q)
+ d.reparar();assert.deepEqual(new Set(d.piezas.map(m=>m.material)).size,materiales.size)
+ assert.ok(d.piezas.every(m=>!m.geometry.index||antes.includes(m.geometry)||q.tipo==='bike'),q.modelo+' reparada')
+ assert.equal(d.wheels[0].position.z,z);assert.equal(d.wheels[0].rotation.y,0)
 }
 console.log({modelos:flota.length,bicicletas:3,motos:7,reales:reales.length,limiteMallasEstacionado:10,texturasRappi:true})
 
