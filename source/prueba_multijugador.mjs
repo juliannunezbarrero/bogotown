@@ -70,6 +70,21 @@ assert.equal(gente[9].tomar().find(m=>m.t==='l').j[0][0],gente[8].id)
 const juego=readFileSync(new URL('../dist/multijugador.js',import.meta.url),'utf8')
 assert.equal(+juego.match(/CUPO=(\d+)/)[1],CUPO)
 assert.ok(juego.includes("'/plaza/'")&&readFileSync(new URL('../servidor/src/index.js',import.meta.url),'utf8').includes('(sala|plaza)'))
+// Las salas sólo aceptan a quien viene de bogo.town o de su propio computador, y a los demás los despide sin despertar la sala.
+{
+ const src=readFileSync(new URL('../servidor/src/index.js',import.meta.url),'utf8').replace("'cloudflare:workers'","'data:text/javascript,export class DurableObject{}'")
+  .replace("'./plaza.js'",JSON.stringify(new URL('../servidor/src/plaza.js',import.meta.url).href))
+ const {default:puerta}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'))
+ let abiertas=0
+ const salas={idFromName:n=>n,get:()=>({fetch:()=>{abiertas++;return new Response('sala')}})},env={PLAZAS:salas,SALAS:salas}
+ const tocar=async(origin,ruta='/plaza/amigos')=>(await puerta.fetch(new Request('https://salas.bogo.town'+ruta,{headers:origin?{origin}:{}}),env)).status
+ const pasan=['https://bogo.town','http://localhost:8000','http://127.0.0.1:8120','http://192.168.1.7:8000']
+ for(const o of pasan)for(const r of ['/plaza/amigos','/sala/amigos'])assert.equal(await tocar(o,r),200,o)
+ assert.equal(abiertas,pasan.length*2)
+ for(const o of ['https://bogotown.org','https://bogo.town.ajeno.com','https://xbogo.town','https://localhost.ajeno.com','https://ajeno.com/bogo.town','null',''])assert.equal(await tocar(o),403,o)
+ assert.equal(abiertas,pasan.length*2,'una conexión ajena no despierta la sala')
+ assert.equal(await tocar('','/'),200)
+}
 
 // ---- Los demás se ven como personas ----
 // El juego de verdad con la calle y los carros de mentira. Ningún personaje completo llega a cargar: todos son figuras.

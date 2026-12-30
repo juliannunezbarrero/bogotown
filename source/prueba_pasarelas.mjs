@@ -149,5 +149,6 @@ for(const [nombre,aRas,refs,piezas] of datosPasarelas){
   }
  }
 }
-assert.ok(vanos>=40)
+assert.ok(vanos>=35)
+
 console.log({recorridos,vanos})

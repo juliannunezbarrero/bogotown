@@ -159,6 +159,19 @@ export function elegirAviso(pendientes,ultimaVoz,azar=Math.random){
  return lista[Math.floor(azar()*lista.length)]
 }
 
+// Cornetas de cada vehículo, en Hz. Los carros llevan dos afinadas a una tercera y la moto una sola.
+export const CORNETAS={auto:[415,522],suv:[338,424],taxi:[452,566],moto:[494]}
+const cornetas=q=>CORNETAS[q.suv?'suv':q.taxi?'taxi':q.ride?'moto':'auto']
+// La membrana de una corneta casi no da la nota: lo que se oye son sus armónicos entre 1,5 y 3,5 kHz.
+function timbreCorneta(c,hz){
+ const n=Math.min(32,Math.floor(9000/hz)),re=new Float32Array(n+1),im=new Float32Array(n+1)
+ for(let i=1;i<=n;i++){
+  const f=i*hz,g=(.34/i+.3*Math.exp(-(((f-2300)/1050)**2)))*(i%2?1:.8)
+  re[i]=g*Math.cos(i*i*.9);im[i]=g*Math.sin(i*i*.9)
+ }
+ return c.createPeriodicWave(re,im)
+}
+
 export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  let detalles,paisaje,cristal,abordo=null
  let muestrasV8,banco,exterior,rebote,material=0,verde=false,px=Infinity,pz=Infinity
@@ -187,12 +200,12 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  // El tránsito pasa por un filtro propio: desde un edificio se oye apagado.
  let volumenTrafico,enCasa=false,adentro=false,proximoAviso=0,voceo=null,porSonar=[]
  const terminal=sonidoTerminal({mobile,muestra,pulso,lateral})
- let flota,proximaCalle=0,proximoPito=0,proximaAve=0,ultimoPito=-1
+ let flota,proximaCalle=0,proximoPito=0,proximaAve=0,ultimoPito=-1,timbres=new Map()
  let troncal,paso=0,pie=1,aire=false,marcha=0,cambio=0,vehiculo=null
  function preparar(c){
   if(ac===c)return
   detenerAviso()
-  ac=c;bucles=[];v8=null
+  ac=c;bucles=[];v8=null;timbres.clear()
   // Limitar suavemente los picos de disparos y choques simultáneos, sin
   // realzar los sonidos de fondo entre eventos.
   mezcla=c.createWaveShaper()
@@ -433,20 +446,44 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   }
   if(subir&&!bici(q))pulso(mezcla,t+.13,.42,.13,310,1650,'ruido',.09)
  }
- function pito(q,pos){
+ // Con `dura` suena ese tiempo. Sin ella sigue hasta llamar a parar(), que es lo que devuelve.
+ function pito(q,pos,dura){
   const c=contexto();if(!c||!q)return
   preparar(c)
   const t=c.currentTime
-  if(t-ultimoPito<.45)return
-  ultimoPito=t
+  if(pos){
+   if(t-ultimoPito<.45)return
+   ultimoPito=t
+  }
   const {entrada}=salida(c,t,pos,pos?.063:.082)
   if(bici(q)){
    pulso(entrada,t,.68,.82,1930,1930,'sine')
    pulso(entrada,t+.07,.45,.42,2950,2950,'sine')
    return
   }
-  const f=q.suv?345:q.taxi?430:q.ride?510:396
-  for(const hz of [f,f*1.24])pulso(entrada,t,.29,.74,hz,hz*.986,'sawtooth',.13)
+  const env=c.createGain(),voces=cornetas(q).map(hz=>{
+   const o=c.createOscillator()
+   if(!timbres.has(hz))timbres.set(hz,timbreCorneta(c,hz))
+   o.setPeriodicWave(timbres.get(hz));o.frequency.value=hz
+   // La membrana arranca un poco por debajo de su nota.
+   o.detune.setValueAtTime(-70,t);o.detune.setTargetAtTime(0,t,.014)
+   o.connect(env);o.start(t)
+   return o
+  })
+  const nivel=voces.length>1?.62:.85
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(nivel,t+.012)
+  env.connect(entrada)
+  // Un toque corto alcanza a oírse completo.
+  function parar(){
+   const fin=Math.max(c.currentTime,t+.11)
+   callar(fin)
+  }
+  function callar(fin){
+   env.gain.setValueAtTime(nivel,fin);env.gain.setTargetAtTime(0,fin,.016)
+   for(const o of voces){o.detune.setTargetAtTime(-55,fin,.03);o.stop(fin+.13)}
+  }
+  if(dura){callar(t+dura);return}
+  return {parar}
  }
  function pisada(t,g,lado=pie){
   const pan=ac.createStereoPanner()
@@ -643,7 +680,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    rodar(f.motor,t,(.49+v*.093)*(q.suv?.88:q.taxi?1.1:1)*doppler,
     nivel*(.09+.01*v)*pasada,1190*pantalla/(1+d*.041),nivel*limitar(v/11)*(detalles?.092:.164),(790+v*61)*pantalla/(1+d*.029))
    if(t>proximoPito&&v<.3&&d<25&&q.esperaCircuito>1.8){
-    pito(q,q);proximoPito=t+12+Math.random()*17
+    pito(q,q,.16+Math.random()*.5);proximoPito=t+12+Math.random()*17
    }
   }
   for(let i=0;i<calle.length;i++){

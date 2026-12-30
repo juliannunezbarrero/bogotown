@@ -160,6 +160,7 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
  poner(LT,1);m.leer();cerca(s.f,-.5);m.soltar(LT)
  poner(RB);m.leer();assert.equal(s.freno,true);m.soltar(RB)
  const saltos=r.saltar;m.toque(X);assert.equal(r.saltar,saltos);m.toque(L3);assert.equal(r.pito,1)
+ poner(L3);m.leer();assert.equal(s.pito,true);m.leer();assert.equal(r.pito,2,'sostenido suena una vez');m.soltar(L3);m.leer();assert.equal(s.pito,false)
  // Al bajarse con el gatillo hundido no dispara hasta soltarlo.
  poner(RT);m.leer();p.seat=null;m.leer();assert.equal(r.ataca,false)
  m.soltar(RT);m.leer();poner(RT);m.leer();assert.equal(r.ataca,true);m.soltar(RT);m.leer()

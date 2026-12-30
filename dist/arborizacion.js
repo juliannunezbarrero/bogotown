@@ -1183,6 +1183,8 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
      }else paraderoSitp(b,x+fondo*nx,z+fondo*nz,nx,nz,{
        via,nivel,poste:[0,-.87],cubierta:cabe?s:null
      })
+     // Dónde quedó y si tiene caseta, para la gente que espera (esperaSitp.js).
+     if(nivel===2&&b.g)(b.g.userData.paraderos??=[]).push([x,z,nx,nz,fondo,cabe])
      if(cabe)for(const k of [-3.82,s,-1.18])puestos.push([P(k,0,fondo)[0],P(k,0,fondo)[2]])
 
    }else if(via.clase>0&&!(x>1848&&x<2560&&z>8470&&z<9425&&!/^Avenida/.test(via.nombre))){

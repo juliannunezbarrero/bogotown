@@ -1,4 +1,4 @@
-// Tablero del pasajero: ruta, destino y las paradas que siguen.
+// Tablero del pasajero: a bordo, la ruta y las paradas que siguen; en el vagón, los buses que vienen.
 import {tr} from './idioma.js'
 const estilo=`#viajeTM{margin-top:52px;width:max-content;max-width:min(330px,60vw);background:#0e1b20d9;border:1px solid #ffffff33;border-radius:13px;padding:9px 14px 10px 11px;font-size:14px;line-height:1.3}
 #viajeTM b{display:flex;align-items:center;gap:8px;font-weight:650;margin-bottom:6px}
@@ -9,15 +9,26 @@ const estilo=`#viajeTM{margin-top:52px;width:max-content;max-width:min(330px,60v
 #viajeTM li:not(:last-child):after{content:'';position:absolute;left:3px;top:15px;width:2px;height:calc(100% - 8px);background:#d8202c}
 #viajeTM li:first-child{color:#fff;font-weight:650}#viajeTM li:first-child:before{background:#ffdd69}
 #viajeTM small{display:block;color:#b9c6c9;font-size:12px;padding:3px 0 0 22px}
-@media(max-width:710px){#viajeTM{font-size:12px;padding:7px 11px}#viajeTM li:nth-child(2):after,#viajeTM li:nth-child(n+3),#viajeTM small{display:none}}`
+#viajeTM p{display:flex;align-items:center;gap:8px;margin:0;padding:2px 0;color:#d5dfe1}#viajeTM p i{min-width:34px;text-align:center;font-weight:650;color:#fff}#viajeTM p span{flex:1}#viajeTM p em{font-style:normal;font-weight:650;color:#ffdd69;white-space:nowrap}
+@media(max-width:710px){#viajeTM p:nth-of-type(n+4){display:none}#viajeTM{font-size:12px;padding:7px 11px}#viajeTM li:nth-child(2):after,#viajeTM li:nth-child(n+3),#viajeTM small{display:none}}`
 export function tableroTM(lugar){
  const caja=document.createElement('div');let previa=null
  caja.id='viajeTM';caja.hidden=true;lugar.append(caja)
  const hoja=document.createElement('style');hoja.textContent=estilo;document.head.append(hoja)
  const nodo=(tipo,texto)=>{const n=document.createElement(tipo);n.textContent=texto;return n}
+ // Un minuto es de reloj, no de la hora del juego: es lo que de verdad se espera.
+ function llegadas(l){
+  const filas=l.map(q=>[q.ruta,q.destino,q.falta<20?tr('Llegando'):tr('{n} min',{n:Math.max(1,Math.round(q.falta/60))})]),clave=filas.join('|')
+  if(clave===previa)return
+  previa=clave;caja.hidden=false
+  caja.replaceChildren(nodo('b',tr('Próximos buses')),...filas.map(([ruta,destino,falta])=>{
+   const f=nodo('p','');f.append(nodo('i',ruta),nodo('span',destino),nodo('em',falta));return f
+  }))
+ }
  return {
   // Se dibuja solo cuando cambia la parada: `itinerario` conserva la misma hoja.
   mostrar(h){
+   if(h?.proximos)return llegadas(h.proximos)
    if(h===previa)return
    previa=h;caja.hidden=!h
    if(!h)return

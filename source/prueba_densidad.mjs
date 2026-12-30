@@ -308,7 +308,8 @@ for(const [nombre,x,z,a,nivel=0] of comparar?casos:[...casos,norte,norte9,ruta15
  console.log(resultado)
 }
 if(!comparar)for(const {nombre,activos,cerca,aLaVista,moviendose,calles,desaparecen,choques} of resultados){
- assert.ok(activos>=24&&cerca>=8&&aLaVista>=1&&moviendose>=12&&calles>=3,nombre)
+ // En Andino la Carrera 12 contaba más porque la mitad de sus carros estaban varados: ahora pasan de largo.
+ assert.ok(activos>=24&&cerca>=8&&aLaVista>=1&&moviendose>=12&&calles>=2.5,nombre)
  assert.equal(desaparecen,0,nombre)
  assert.equal(choques,0,nombre)
 }

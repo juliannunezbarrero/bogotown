@@ -50,7 +50,7 @@ export function mando(doc,a){
  const antes=new Uint8Array(17),bloqueado=new Uint8Array(17),nuevo=new Uint8Array(17),heredado=new Uint8Array(17)
  let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
- const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
+ const s={f:0,side:0,correr:false,freno:false,pito:false,vuelo,leer,soltar}
  const admite=perfiles(ventana.navigator),teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
  mapa.escribir=campo=>teclado.abrir(campo)
  ventana.addEventListener('gamepadconnected',()=>{hay=true})
@@ -102,7 +102,7 @@ export function mando(doc,a){
 
  function quieto(){
   s.f=s.side=vuelo.gas=vuelo.timon=vuelo.cabeceo=vuelo.alabeo=0
-  s.correr=s.freno=vuelo.freno=false
+  s.correr=s.freno=s.pito=vuelo.freno=false
   a.atacar(false,false)
  }
  // Lo que siga hundido no vuelve a actuar hasta soltarlo.
@@ -190,6 +190,7 @@ export function mando(doc,a){
   s.side=avion?0:izq.x
   s.correr=!carro&&!!hundido(A)
   s.freno=carro&&!avion&&!!hundido(RB)
+  s.pito=carro&&!avion&&!!hundido(L3)
   // Palanca hacia atrás sube la nariz, como la flecha abajo.
   vuelo.gas=avion?rt-lt:0
   vuelo.cabeceo=avion?izq.y:0

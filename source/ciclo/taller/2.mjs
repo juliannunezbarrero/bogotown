@@ -1619,9 +1619,9 @@ function sendaDelTalud94(b){
 
 function pedestalJardin(b) {
   const x=1204,z=-288.5
-  b.box('cement',0x9f998a,x,.18,z,1.22,.28,1.12,.48)
-  b.box('solid',0x343430,x,.91,z,.73,1.24,.67,.48)
-  b.box('solid',0x454740,x,1.53,z,.84,.14,.75,.48)
+  b.box('cement',0x9f998a,x,.18,z,1.22,.28,1.12,-.48)
+  b.box('solid',0x343430,x,.91,z,.73,1.24,.67,-.48)
+  b.box('solid',0x454740,x,1.53,z,.84,.14,.75,-.48)
   b.rod('solid',0x45483c,[x,1.59,z],[x,1.87,z],.22,.18,8)
   b.rod('solid',0x42473b,[x,1.84,z],[x+.015,2.12,z],.123,.083,8)
   b.face('pavers',[[1204.3,.184,-289.15],[1204.36,.184,-287.89],[1206.43,.184,-288.00],[1206.37,.184,-289.24]],
@@ -6039,7 +6039,7 @@ function accesoSerrezuelaP48Calle94(b,n,T,mats){
 
 
 function señalAlturaP48Calle94(b,T,mats){
-  const x=-255.31,z=-330.73,y=2.43,r=.42
+  const x=-255.89,z=-332.90,y=2.43,r=.42
   b.rod('steel',0x737872,[x,.23,z],[x,2.85,z],.040,.036,8)
   const v=[[x,y+r,z],[x,y,z-r],[x,y-r,z],[x,y,z+r]]
   b.face('solid',v,0x937339)
@@ -6080,7 +6080,7 @@ function antejardinesP47Calle94(b,n){
     b.rod('steel',0x353c39,p(x,.28,z),p(x,2.06,z),.018,.018,7)
   for(const y of [.38,1.93])b.rod('steel',0x3d4540,p(-210.8,y,z),p(-205.45,y,z),.038,.037,8)
   for(const [a,e] of [[-226.1,-218.5],[-211.2,-205.3],[-204.5,-197.9]]){
-    b.box('clay',0xb47a5d,...p((a+e)*.50,.56,-349.46),e-a,.69,.44,.054)
+    b.box('clay',0xb47a5d,...p((a+e)*.50,.56,-349.46),e-a,.69,.44,-.054)
     for(let x=a+.22;x<e-.21;x+=n===2?.29:.52)
       b.rod('solid',0x71814f,p(x,.88,-349.46),p(x+.032,1.17,-349.47),.18,.111,8)
   }
@@ -6100,7 +6100,7 @@ function jardinesP49Calle94(b,n){
     b.rod('steel',0xc49340,p(a,.49,-345.98),p(e,.49,-345.98),.025,.025,7)
     b.rod('steel',0xb98939,p(a,.16,-346.21),p(a+.28,.95,-345.98),.039,.039,8)
   }
-  b.box('cement',0x979489,...p(-266.80,.29,-348.31),1.41,.58,1.04,.064)
+  b.box('cement',0x979489,...p(-266.80,.29,-348.31),1.41,.58,1.04,-.064)
   for(const x of [-291.8,-286.2,-280.5,-266.8]){
     const z=x===-266.8?-348.31:-348.65,y=x===-266.8?.53:.14
     const N=n===2?9:6
@@ -6273,7 +6273,7 @@ function frentesOccidenteP50Calle94(b,[id,pisos,,ring],n,altura,T,mats){
             b.rod('steel',0x646f66,p(u,1.12,1.25),p(u,1.39,.46),.029,.029,8)
           }
           for(const u of [l*.46,l*.85]){
-            b.box('clay',tono,...p(u,.46,1.13),.68,.52,.60,.29)
+            b.box('clay',tono,...p(u,.46,1.13),.68,.52,.60,-.29)
             b.rod('solid',0x6d8750,p(u,.74,1.14),p(u+.05,1.08,1.13),.24,.16,8)
           }
           continue
@@ -6367,10 +6367,10 @@ function frentesOccidenteP50Calle94(b,[id,pisos,,ring],n,altura,T,mats){
       }
     }
     if(angosta)for(const [dx,dz,w,h] of [[-4.1,-3.4,1.11,1.72],[2.32,.75,.91,1.38],[4.82,-5.18,.95,1.61]])
-      b.box('clay',tono,...P(mx+dx,H+h*.47,mz+dz),w,h,1.21,.28)
+      b.box('clay',tono,...P(mx+dx,H+h*.47,mz+dz),w,h,1.21,-.28)
     if(torreSur){
-      b.box('clay',tono,...P(mx-4.3,H+.79,mz-1.6),4.81,1.54,3.95,.29)
-      b.box('cement',0x938879,...P(mx-4.3,H+1.59,mz-1.6),4.91,.11,4.06,.29)
+      b.box('clay',tono,...P(mx-4.3,H+.79,mz-1.6),4.81,1.54,3.95,-.29)
+      b.box('cement',0x938879,...P(mx-4.3,H+1.59,mz-1.6),4.91,.11,4.06,-.29)
     }
     for(const tri of T.ShapeUtils.triangulateShape(planta.map(p=>new T.Vector2(...p)),[])){
       const v=tri.map(i=>P(planta[i][0],H,planta[i][1])),[a,c,e]=v
@@ -6388,8 +6388,8 @@ function detallesP50Calle94(b,n,lado){
     b.box('steel',0xa0a79e,...p(poste,7.47,z+1.40),.23,.096,.41,.015)
     for(const x of [-550.12,-544.60,-533.04]){
       const Z=-268.20
-      b.box('cement',0xaca69a,...p(x,.35,Z),1.64,.24,.86,.28)
-      b.box('solid',0x77785a,...p(x,.47,Z),1.52,.051,.72,.28)
+      b.box('cement',0xaca69a,...p(x,.35,Z),1.64,.24,.86,-.28)
+      b.box('solid',0x77785a,...p(x,.47,Z),1.52,.051,.72,-.28)
       for(let j=-2;j<=2;j++)
         b.rod('solid',0x75884f,p(x+j*.26,.45,Z),p(x+j*.25+.03,.83,Z),.15,.10,8)
       for(const u of [-.26,.26])b.rod('solid',0x867660,p(x+u,.22,Z-.04),p(x+.033,1.63,Z),.037,.028,7)
@@ -6468,7 +6468,7 @@ function andenesP52Calle94(b,n){
     b.rod('steel',0x6d7870,p(x,.86,z),p(x+.34,.86,z),.035,.035,8)
   }
   for(const [a,e] of [[-633.2,-629.3],[-620.18,-617.25]]){
-    b.box('clay',0xa46c52,...p((a+e)*.50,.44,-243.43),e-a,.48,.68,.29)
+    b.box('clay',0xa46c52,...p((a+e)*.50,.44,-243.43),e-a,.48,.68,-.29)
     for(let x=a+.29;x<e-.21;x+=n===2?.31:.48)
       b.rod('solid',0x69854c,p(x,.66,-243.43),p(x+.036,1.02,-243.47),.18,.115,8)
   }
@@ -6551,7 +6551,7 @@ function edificiosTransversalP53Calle94(b,[id,pisos,,ring],n,altura,T){
       }
       f('steel',cristal?0x898f87:tono,.041,l-.037,H-.19,H+.075,.112)
     }
-    if(torreGris)b.box('cement',0x969d95,...P(cx-1.52,H+.75,cz+.92),4.82,1.43,3.94,.29)
+    if(torreGris)b.box('cement',0x969d95,...P(cx-1.52,H+.75,cz+.92),4.82,1.43,3.94,-.29)
     for(const tri of T.ShapeUtils.triangulateShape(planta.map(p=>new T.Vector2(...p)),[])){
       const v=tri.map(i=>P(planta[i][0],H,planta[i][1])),[a,c,e]=v
       if((c[2]-a[2])*(e[0]-a[0])<(c[0]-a[0])*(e[2]-a[2]))v.reverse()
@@ -6563,8 +6563,8 @@ function edificiosTransversalP53Calle94(b,[id,pisos,,ring],n,altura,T){
 function esquinaTransversalP53Calle94(b,n){
   const p=(x,y,z)=>[x,y,z-.314*(x+638)]
   for(const [a,e] of [[-636.62,-634.31],[-632.99,-630.76]]){
-    b.box('clay',0xa36c55,...p((a+e)*.5,.41,-235.11),e-a,.40,.68,.31)
-    b.box('solid',0x797c54,...p((a+e)*.5,.62,-235.09),e-a-.12,.08,.50,.31)
+    b.box('clay',0xa36c55,...p((a+e)*.5,.41,-235.11),e-a,.40,.68,-.31)
+    b.box('solid',0x797c54,...p((a+e)*.5,.62,-235.09),e-a-.12,.08,.50,-.31)
     for(let x=a+.24;x<e-.19;x+=n===2?.29:.42)
       b.rod('solid',0x69834d,p(x,.65,-235.10),p(x+.043,.93,-235.07),.162,.095,8)
   }
@@ -6573,7 +6573,7 @@ function esquinaTransversalP53Calle94(b,n){
       b.rod('steel',0x767f75,p(x+a,y,-233.53),p(x+e,h,-233.53),.026,.025,8)
   for(const [x,z,c] of [[-649.66,-235.06,0x486d91],[-651.13,-234.88,0xaa685d]]){
     b.rod('steel',0x77786d,p(x,.23,z),p(x,2.31,z),.031,.030,8)
-    b.box('solid',0x84775e,...p(x,.74,z),.87,.62,.55,.31)
+    b.box('solid',0x84775e,...p(x,.74,z),.87,.62,.55,-.31)
     const q=a=>p(x+.83*Math.cos(a),2.04,z+.80*Math.sin(a))
     for(let j=0;j<8;j++){
       const v=[p(x,2.37,z),q((j+1)*Math.PI/4),q(j*Math.PI/4)]
@@ -6586,7 +6586,7 @@ function esquinaTransversalP53Calle94(b,n){
     b.face('solid',v,0x717d70);b.face('solid',v.slice().reverse(),0x717d70)
     b.rod('steel',0x555f57,p(u,.21,z),p(u,1.79,z),.027,.027,7)
   }
-  for(const [x,z,rombo] of [[-641.34,-231.62,false],[-645.27,-233.78,true],[-653.70,-235.61,false]]){
+  for(const [x,z,rombo] of [[-639.17,-232.19,false],[-649.10,-235.09,true],[-653.70,-235.61,false]]){
     b.rod('steel',0x737b74,p(x,.24,z),p(x,2.88,z),.034,.033,8)
     const y=2.54,r=.33
     if(rombo){
@@ -6596,15 +6596,15 @@ function esquinaTransversalP53Calle94(b,n){
     }else{
       b.rod('solid',0xaa4c40,p(x,y,z-.043),p(x,y,z+.048),r,r,22)
       b.rod('solid',0xe5ded0,p(x,y,z+.045),p(x,y,z+.064),r-.061,r-.061,22)
-      b.box('solid',0xa94c42,...p(x,y,z+.073),.32,.070,.021,.31)
+      b.box('solid',0xa94c42,...p(x,y,z+.073),.32,.070,.021,-.31)
     }
   }
-  const A=-644.62,Z=-236.6
+  const A=-648.30,Z=-235.61
   b.rod('cement',0xa1a094,p(A,.24,Z),p(A,6.91,Z),.105,.070,8)
   for(const k of [-.32,.31]){
     b.rod('steel',0x626761,p(A+k,6.09,Z),p(A+k,6.45,Z),.029,.029,7)
     for(let i=0;i<5;i++){
-      const q=t=>p(A+k+t*12.4,6.47-.50*Math.sin(Math.PI*t),Z+t*2.13)
+      const q=t=>p(A+k+t*16.08,6.47-.50*Math.sin(Math.PI*t),Z+t*1.14)
       b.rod('steel',0x525953,q(i/5),q((i+1)/5),.015,.015,6)
     }
   }
@@ -6625,7 +6625,7 @@ function separadorTransversalP53Calle94(b,n){
     b.rod('solid',0x657d4e,q(-632.34,.24,-213.28),q(x,.73,z),.211,.115,8)
     b.rod('solid',0xdad9bd,q(x,.60,z),q(x+.048,.79+.036*(i%4),z+.031),.114,.072,7)
   }
-  b.box('cement',0x9a998a,...q(-635.57,.20,-213.17),.82,.13,.57,.31)
+  b.box('cement',0x9a998a,...q(-635.57,.20,-213.17),.82,.13,.57,-.31)
   b.rod('steel',0x828479,q(-637.29,.21,-213.01),q(-637.29,.249,-213.01),.31,.30,15)
 }
 
@@ -6844,13 +6844,13 @@ function edificiosCompensarP54Calle94(b,[id,pisos,,ring],n,altura,T,mats){
       if((c[2]-a[2])*(e[0]-a[0])<(c[0]-a[0])*(e[2]-a[2]))v.reverse()
       b.face('cement',v,0xabab9e)
     }
-    if(!compensar&&k0)b.box('solid',tono,...P(cx-1.19,H+.77,cz+1.06),5.16,1.48,3.39,.30)
+    if(!compensar&&k0)b.box('solid',tono,...P(cx-1.19,H+.77,cz+1.06),5.16,1.48,3.39,-.30)
   }
 }
 
 function mobiliarioCompensarP54Calle94(b,n){
   const p=(x,y,z)=>[x,y,z-.315*(x+681)]
-  const x=-679.82,z=-193.38
+  const x=-678.45,z=-190.57
   b.rod('steel',0x777f77,p(x,.23,z),p(x,2.74,z),.044,.036,8)
   const tri=[p(x-.31,2.61,z),p(x+.31,2.61,z),p(x,2.09,z)]
   b.face('solid',tri,0xaa4a42);b.face('solid',tri.slice().reverse(),0x9d4f42)
@@ -6929,7 +6929,7 @@ function entornoMilanoP55Calle94(b,n,T,mats){
     b.face('paving',[p(a,.273,-210.67),p(a,.273,-210.18),p(e,.273,-210.18),p(e,.273,-210.67)],0xa7745e,
       [0,0,0,.49,(e-a)*.60,.49,(e-a)*.60,0])
   }
-  const q=(x,y,z)=>[x,y,z-.301*(x+706)]
+  const q=(x,y,z)=>[x,y,z-2.76-.301*(x+706)]
   const sección=(x,k)=>{
     const b=k*Math.PI*.25
     return q(x,1.26+.99*Math.sin(b)+.053*Math.sin(x*.6+k),-190.05+.53*Math.cos(b))
@@ -7000,7 +7000,7 @@ function entornoMilanoP55Calle94(b,n,T,mats){
 }
 
 function jardinYDesagueP56Calle94(b,n,T,mats){
-  const q=(x,y,z)=>[x,y,z-.301*(x+706)]
+  const q=(x,y,z)=>[x,y,z-2.76-.301*(x+706)]
   for(let i=0;i<(n===2?19:10);i++){
     const x=-712.49+i*(n===2?.40:.75)
     const z=-189.71+.09*Math.cos(i*2.4)

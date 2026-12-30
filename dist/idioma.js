@@ -49,6 +49,7 @@ export function traducirPagina(raiz=document.body){
   for(const a of ['aria-label','title','placeholder'])for(const e of raiz.querySelectorAll('['+a+']')){
    const s=e.getAttribute(a);if(textos[s])e.setAttribute(a,textos[s])
   }
+  for(const e of raiz.querySelectorAll('[data-en]'))e.href=e.dataset.en
  }
  for(const b of raiz.querySelectorAll('[data-idioma]')){
   b.setAttribute('aria-pressed',b.dataset.idioma===idioma)

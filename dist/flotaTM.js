@@ -49,6 +49,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
  }
  // Cota de un bus que aparece o que vuelve a estar cerca: se camina su ruta desde 400 m atrás, como si hubiera llegado
  // rodando. Con la clase del tramo no basta: la zanja de la 26 es «superficie» en el recorrido y el bus quedaba en el aire.
+ // El arranque (NaN=tablero, -Infinity=rasante) mira la clase en el arranque y también la del punto del bus.
  const apoyo={},ejeRuta=[0,0]
  // Arrimado al andén, el bus se corre hasta 4,7 m del eje y puede quedar fuera del tablero o de la rampa, que siguen el
  // eje. Si ahí no hay cota manda la del eje: sin eso perdía la rampa al salir de Comuneros y pasaba bajo la glorieta.
@@ -60,7 +61,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
  }
  function cotaEn(r,d){
   const desde=max(0,d-400),n=ceil((d-desde)/1.2)
-  let h=claseEn(r,desde)===1?NaN:-Infinity
+  let h=claseEn(r,desde)===1||claseEn(r,d)===1?NaN:-Infinity
   for(let i=0;i<=n;i++){
    const s=n?desde+(d-desde)*i/n:d
    posar(r,s,apoyo)
@@ -365,6 +366,31 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   }
   return false
  }
+ // Lo que falta para que pase cada servicio por un vagón, del más cercano al más lejano: [{ruta,destino,falta}], en segundos.
+ function proximos(estacion,pieza){
+  const r=[]
+  for(const o of red)for(const s of o.paradas){
+   if(s.id!==estacion||s.pieza!==pieza)continue
+   let v=o
+   if(s===o.paradas.at(-1)){
+    // En la terminal solo sirve el servicio que sale de ese mismo andén.
+    v=red[o.sigue]
+    if(!o.continuo||v.paradas[0].id===estacion)continue
+   }
+   let falta=Infinity
+   for(const q of o.ciclo.buses){
+    if(q.tomado)continue
+    let d=o.base+s.d-q.r.base-q.d
+    if(d<-.01)d+=o.ciclo.largo
+    falta=min(falta,max(0,d)/crucero)
+   }
+   if(falta===Infinity)continue
+   const igual=r.find(q=>q.ruta===v.ruta&&q.destino===v.destino)
+   if(igual)igual.falta=min(igual.falta,falta)
+   else r.push({ruta:v.ruta,destino:v.destino,falta})
+  }
+  return r.sort((a,b)=>a.falta-b.falta)
+ }
  // `detenidos`: buses parados frente a un vagón en este cuadro.
- return {vehiculos,detenidos,flota,red,actualizar,preparar,bloqueo}
+ return {vehiculos,detenidos,flota,red,actualizar,preparar,bloqueo,proximos}
 }

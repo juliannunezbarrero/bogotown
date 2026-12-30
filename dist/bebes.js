@@ -456,6 +456,8 @@ export function bebes(){
  }
  let anteriorX,anteriorZ
  const mirada=new T.Vector3()
+ // De noche no hay coches de bebé en la calle.
+ function guardar(){for(const pu of puestos)if(pu.rig)soltar(pu)}
  function asignar(px,pz,inicio,extra){
   const dx=px-(anteriorX??px),dz=pz-(anteriorZ??pz),avance=hypot(dx,dz)
   anteriorX=px;anteriorZ=pz
@@ -525,7 +527,7 @@ export function bebes(){
   // En la precarga sin avance de reloj basta montar una vez cada alta.
   if(!dt&&tiempo<proxima)return
   // Dos veces por segundo y al terminar la carga de un adulto o circuito.
-  if(tiempo>=proxima){proxima=tiempo+(extra>12?.2:.5);asignar(p.x,p.z,inicio,extra)}
+  if(tiempo>=proxima){proxima=tiempo+(extra>12?.2:.5);p.gente<.6?guardar():asignar(p.x,p.z,inicio,extra)}
   if(tiempo>leerPeatones){
    leerPeatones=tiempo+.3;buscarPeatones(p.x,p.z)
    for(const pu of puestos){

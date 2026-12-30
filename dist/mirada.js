@@ -1,13 +1,18 @@
 import {seguirDedo} from './dedo.js'
 // Clic en la escena o primera pulsación de movimiento. El control se
 // solicita en el gesto del usuario, nunca al cargar, enfocar o cerrar un menú.
+// Chrome rechaza la captura durante algo más de un segundo después de Escape. Mientras tanto se
+// sigue el cursor, que se acaba en el borde de la pantalla: por eso cada clic o tecla vuelve a pedirla.
+const REINTENTO=600
+// Sin captura, el cursor en la orilla sigue girando: hasta esta velocidad, en píxeles por segundo.
+const ORILLA=.05,GIRO=900
 export function mirada(view,{disponible,mover,cambiar,pausar,limpia}){
  const doc=view.ownerDocument
- let modo='libre',intento=0,arrastre=null,ultimo=null,reciente=-Infinity,escape=-Infinity
+ let modo='libre',intento=0,arrastre=null,ultimo=null,reciente=-Infinity,escape=-Infinity,pedido=-Infinity,orilla=0
  const bloqueado=()=>doc.pointerLockElement===view
  function estado(nuevo){
   if(nuevo===modo)return
-  modo=nuevo;ultimo=null
+  modo=nuevo;ultimo=null;orilla=0
   view.classList.toggle('relativo',nuevo==='limitado')
   cambiar()
  }
@@ -22,9 +27,12 @@ export function mirada(view,{disponible,mover,cambiar,pausar,limpia}){
   estado(disponible()&&!doc.pointerLockElement?'limitado':'libre')
  }
  function tomar(){
-  if(!disponible()||doc.pointerLockElement||modo!=='libre'||arrastre)return
+  if(!disponible()||doc.pointerLockElement||modo!=='libre'&&modo!=='limitado'||arrastre)return
+  // Al reintentar no se suelta la mirada: sigue el cursor hasta que haya captura.
+  if(modo==='limitado'&&(!view.requestPointerLock||performance.now()-pedido<REINTENTO))return
+  pedido=performance.now()
   const id=++intento
-  estado('pidiendo')
+  if(modo==='libre')estado('pidiendo')
   if(!view.requestPointerLock)return rechazo(id)
   try{
    const promesa=view.requestPointerLock()
@@ -70,6 +78,8 @@ export function mirada(view,{disponible,mover,cambiar,pausar,limpia}){
    if(modo==='limitado'&&!bloqueado()){
     if(ultimo)rotar(e.clientX-ultimo.x,e.clientY-ultimo.y)
     ultimo={x:e.clientX,y:e.clientY}
+    const ancho=view.clientWidth,m=ancho*ORILLA
+    orilla=ancho?Math.max(0,1-(ancho-1-e.clientX)/m)-Math.max(0,1-e.clientX/m):0
    }
    return
   }
@@ -77,11 +87,13 @@ export function mirada(view,{disponible,mover,cambiar,pausar,limpia}){
   rotar(e.clientX-arrastre.x,e.clientY-arrastre.y,true)
   arrastre.x=e.clientX;arrastre.y=e.clientY
  })
- view.addEventListener('pointerleave',()=>{ultimo=null})
+ view.addEventListener('pointerleave',()=>{ultimo=null;orilla=0})
  function terminar(e){if(arrastre?.id===e.pointerId)arrastre=null}
  for(const tipo of ['lostpointercapture','pointercancel','pointerup'])view.addEventListener(tipo,terminar)
  return {
   tomar,soltar,rotar,
+  // Cada cuadro: con el cursor en la orilla no quedan píxeles que recorrer y la vista se trababa.
+  avanzar(dt){if(orilla&&modo==='limitado')rotar(orilla*GIRO*dt,0)},
   get activa(){return modo==='capturado'||modo==='limitado'},
   get mirando(){return !!arrastre||performance.now()-reciente<850},
   get escapeReciente(){return performance.now()-escape<180}

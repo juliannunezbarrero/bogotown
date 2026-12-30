@@ -781,6 +781,7 @@ export function deportistas(){
   pelotas.instanceMatrix.needsUpdate=true
  }
 
+ let genteAntes
  function actualizar(dt,p,vecinas){
   tiempo+=dt
   if(vecinas&&vecinas!==entorno){
@@ -806,7 +807,12 @@ export function deportistas(){
   // Cerca de los parques el tope completo; en el resto de andenes, el 40 %.
   let cercaParque=false
   for(const [a,b,c,d] of PARQUES)if(p.x>a-60&&p.x<b+60&&p.z>c-60&&p.z<d+60)cercaParque=true
-  const meta=cercaParque?TOPE_TROTE:Math.ceil(TOPE_TROTE*.4)
+  const meta=Math.ceil((cercaParque?TOPE_TROTE:TOPE_TROTE*.4)*(p.gente??1))
+  // Al caer la noche se van los que sobran; después nadie desaparece a la vista.
+  if(genteAntes!==p.gente){
+   genteAntes=p.gente
+   while(gente>meta&&grupos.length){gente-=grupos.at(-1).miembros.length;quitarGrupo(grupos.length-1)}
+  }
   // Al empezar se llena de una vez (el primer cuadro aún no se ha visto);
   // después aparece un grupo cada 0,7 s, lejos o fuera de la vista.
   if(gente<meta-1&&tiempo>proximoGrupo){

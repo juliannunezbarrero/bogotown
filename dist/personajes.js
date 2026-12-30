@@ -170,6 +170,9 @@ export function reposo(T,g,c,mix,r){
   cadera.position.z+=.004*sin(t*.29+fase)
   cadera.position.y=origen.y-.19*cubrir-.006-.008*abs(peso)-.002*levantar/.06
   cadera.rotateZ(.045*peso);cadera.rotateY(.02*peso)
+  // Balanceo pedido desde afuera (malabarista.js): la cadera se mueve y las rodillas doblan, con los pies plantados.
+  const baile=g.userData.baile
+  if(baile){cadera.position.x+=baile.x;cadera.position.y-=baile.y;cadera.rotateY(baile.ry)}
   // Tronco: postura propia, respiración y lo que la mirada pide pasados los 60°.
   const troncoMeta=limitar(yaw-limitar(yaw,1.05),.45)
   tronco+=(troncoMeta-tronco)*(1-exp(-dt*2.5))

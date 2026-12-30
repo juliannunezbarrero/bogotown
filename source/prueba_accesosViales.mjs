@@ -14,7 +14,7 @@ await cargarRelieve()
 
 // 1. La glorieta occidental y la oreja oriental de la 116 pasan por debajo.
 const puente=tableros.filter(t=>t[0]==='Avenida Calle 116'&&t[7].some(([x])=>x> -1400&&x< -1300))
-assert.equal(puente.length,2)
+assert.equal(puente.length,3,'dos calzadas y la ciclorruta del medio')
 for(const [x,z] of [[-1436.4,-2045.6],[-1439.2,-2053.9],[-1311.3,-2094.9]]){
  const h=offsetPuente(x,z,Math.atan2(1,.32),NaN)
  assert.ok(h>5.3,`116 en ${x}, ${z}: ${h}`)

@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Este no es el sitio oficial de Bogotown</title><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Lo que se ve cuando otro sitio muestra bogo.town dentro de su página. Llega aquí desde el primer guion de index.html. Es un aviso seco a propósito: que se note que ahí no se juega. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:#fff;color:#1f1f1f;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{width:100%;max-width:520px}
+svg{display:block;width:56px;height:56px;margin:0 0 18px}
+h1{margin:0 0 10px;font-size:clamp(24px,6vw,32px);line-height:1.2;overflow-wrap:anywhere}
+p{margin:0 0 24px;color:#4a4a4a}
+a{display:inline-block;padding:14px 24px;border-radius:6px;background:#c5221f;color:#fff;font-size:18px;font-weight:700;text-decoration:none}
+a:hover{background:#a50e0e}a:focus-visible{outline:3px solid #1f1f1f;outline-offset:3px}
+small{display:block;margin-top:26px;color:#6b6b6b;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:480px){a{display:block;text-align:center}}
+@media(max-height:380px){svg,small{display:none}h1{font-size:22px}p{margin-bottom:14px}a{padding:10px 20px}}
+</style>
+<main>
+<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 5 53 50H3Z" fill="#c5221f" stroke="#c5221f" stroke-width="5" stroke-linejoin="round"/><path d="M28 20v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="42.5" r="3" fill="#fff"/></svg>
+<h1>Este no es el sitio oficial</h1>
+<p>Bogotown no funciona aquí. Se juega gratis en <b>bogo.town</b>.</p>
+<a href="./" target="_top">Ir a bogo.town</a>
+<small>Error: sitio no oficial</small>
+</main>
+<script>
+// El idioma se escoge como en idioma.js: manda el enlace y luego el navegador.
+{
+ const enlace=new URLSearchParams(location.search).get('idioma'),corto=v=>String(v||'').toLowerCase().split(/[-_]/)[0],q=s=>document.querySelector(s)
+ const ingles=[enlace,...navigator.languages||[navigator.language]].map(corto).find(v=>v==='es'||v==='en')==='en'
+ // El nombre del sitio que lo muestra, si el navegador lo dice.
+ let sitio='';try{sitio=new URL(location.ancestorOrigins[location.ancestorOrigins.length-1]).hostname.replace(/^www\./,'')}catch{}
+ if(/(^|\.)bogo\.town$/.test(sitio))sitio=''
+ if(ingles){
+  document.documentElement.lang='en';document.title='This is not the official Bogotown site'
+  q('p').innerHTML='Bogotown does not work here. Play it free at <b>bogo.town</b>.'
+  q('a').textContent='Go to bogo.town';if(enlace)q('a').href='./en'
+ }
+ q('h1').textContent=ingles?`${sitio||'This'} is not the official site`:`${sitio||'Este'} no es el sitio oficial`
+ q('small').textContent=(ingles?'Error: unofficial site':'Error: sitio no oficial')+(sitio?' · '+sitio:'')
+}
+</script></html>

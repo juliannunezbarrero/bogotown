@@ -349,6 +349,8 @@ function juzgarSuelto(datos,[x,z,id,cat]){
 const pasarelas=[]
 for(const [nombre,,,piezas] of datosPasarelas)for(const [,,p] of piezas)pasarelas.push({nombre,p})
 for(const p of ejesPeatonalesVirrey)pasarelas.push({nombre:'Canal El Virrey',p})
+// La ciclorruta que hace parte de un puente es una losa más (la 116 sobre la Autopista).
+for(const [grupo,nombre,,,,,,p] of tableros)if(nombre==='Ciclorruta central')pasarelas.push({nombre:grupo+' · '+nombre,p})
 function cercaDe(lista,x,z,r){
  for(const q of lista)for(let k=1;k<q.p.length;k++){
   const [a,b]=q.p[k-1],[A,B]=q.p[k],dx=A-a,dz=B-b,t=max(0,min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)))

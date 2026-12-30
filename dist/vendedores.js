@@ -596,7 +596,9 @@ const VENDEDORES=mobile?['hombre20','hombre17','mujer07','mujer14']:['hombre20',
 const COMPRADORES=mobile?['oficina06','hombre03']:['oficina06','oficinaf04','mujer05','hombre03','mujer09']
 const esfera=new T.Sphere(new T.Vector3(0,.9,0),1.25)
 let cargando=false
-async function vestir(q){
+// Se viste una persona a la vez; tras una falla, espera.
+export const porVestir=(q,now)=>!q.cuerpo&&!cargando&&now>q.fallo
+export async function vestir(q){
  cargando=q.cargando=true
  try{
   const modelo=await modeloPersona(q.archivo)
@@ -612,21 +614,21 @@ async function vestir(q){
   q.g.add(c);q.cuerpo=c;q.mix=mix
   q.vida=reposo(T,q.g,c,mix,r)
   q.mano=c.getObjectByName('Hand_R')
-  if(q.florista){
+  if(q.florista||q.malabar){
    q.huesos=Object.fromEntries(['UpperArm_L','LowerArm_L','UpperArm_R','LowerArm_R','Hand_L','Spine','Head'].map(n=>[n,c.getObjectByName(n)]))
-   q.ropa=q.florista.delantal?cortarDelantal(modelo,q.florista.delantal):null
+   q.ropa=q.florista?.delantal?cortarDelantal(modelo,q.florista.delantal):null
   }
   scene.add(q.g)
  }catch(e){console.warn('Vendedor',e);q.fallo=performance.now()+10000}
  finally{cargando=q.cargando=false}
 }
-function persona(archivo,semilla,x,y,z,a,camina=false){
+export function persona(archivo,semilla,x,y,z,a,camina=false){
  const g=new T.Group()
  g.position.set(x,y,z);g.rotation.y=a
  g.userData.peaton=g.userData.vendedor=g.userData.figuraSol=true
  return {archivo,semilla,g,camina,cuerpo:null,cargando:false,fallo:0,acumulado:0}
 }
-function soltar(q){
+export function soltar(q){
  if(!q)return
  q.retirada=true
  if(!q.cuerpo)return
@@ -636,7 +638,7 @@ function soltar(q){
  q.cuerpo=null
 }
 const envolver=a=>atan2(sin(a),cos(a))
-function animar(q,dt,t,p){
+export function animar(q,dt,t,p){
  if(!q?.cuerpo)return
  const g=q.g,d=hypot(g.position.x-p.x,g.position.z-p.z)
  q.cuerpo.visible=d<(q.alcance??RADIO_PERSONA)+10
@@ -649,6 +651,8 @@ function animar(q,dt,t,p){
   const ojo=altura(p.x,p.z)+(p.height??1.9)-g.position.y-1.5
   mira={yaw:envolver(atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y),pitch:-atan2(ojo,max(d,.5)),cerca:false}
  }else if(q.mirar!=null)mira={yaw:envolver(q.mirar-g.rotation.y),pitch:q.bajar??.08,cerca:false}
+ // El malabarista sigue al jugador con la cabeza, sin girar los pies.
+ if(q.malabar)mira.yaw=max(-1.2,min(1.2,mira.yaw))
  q.vida(paso,t,null,mira)
  if(q.florista&&!g.userData.alarma)gesto(q,t)
 }
@@ -658,7 +662,7 @@ function animar(q,dt,t,p){
 // con los mismos ejes de brazo de centroVida.js: x negativo adelanta el brazo.
 const PISO_PLAZA=.247
 const ejeCodo=[1,-1].map(k=>new T.Vector3(cos(.68),k*sin(.68),0))
-function brazo(q,lado,x,z,codo,y=0){
+export function brazo(q,lado,x,z,codo,y=0){
  const k=lado==='L'?1:-1
  q.huesos['UpperArm_'+lado].rotation.set(x,k*y,k*(-.64+z),'XZY')
  q.huesos['LowerArm_'+lado].quaternion.setFromAxisAngle(ejeCodo[k>0?0:1],-codo)
@@ -683,7 +687,7 @@ const Mf=new T.Matrix4(),Va=new T.Vector3(),Vb=new T.Vector3(),Qf=new T.Quaterni
 // Vendedor de semáforo: espera en la esquina de un acceso regulado y, con el
 // rojo para ese acceso, baja junto a la ventanilla del primer carro detenido
 // en el carril derecho; vuelve al andén antes del verde o si el carro arranca.
-function rojoRestante(t,e,principal){
+export function rojoRestante(t,e,principal){
  if(fase(t,e,principal)!==0)return 0
  let s=0
  while(s<40&&fase(t+s+.5,e,principal)===0)s+=.5
@@ -833,6 +837,7 @@ export function vendedores({altura:a}){
    // Con sectores nuevos cambian las calles y obstáculos: reintentar los descartados.
    for(const l of lugares.values())if(l.estado==='no')l.estado=null
   }
+  if(genteAntes!==p.gente){genteAntes=p.gente;cx=Infinity}
   const f=franja()
   if(f!==periodo){
    periodo=f
@@ -907,8 +912,11 @@ export function vendedores({altura:a}){
   plazas(dt,p,t,now)
   semaforos(dt,p,t)
  }
+ // De noche atienden pocos: los mismos lugares, a la misma hora (pulsoCiudad.js).
+ const atiende=(l,p)=>!(p.gente<1)||l.semilla%97/97<p.gente
+ let genteAntes
  function seleccionar(p){
-  const elegidos=[...lugares.values()].filter(l=>l.estado==='si'&&hypot(l.pos.x-p.x,l.pos.z-p.z)<ALCANCE&&aceptado(l))
+  const elegidos=[...lugares.values()].filter(l=>l.estado==='si'&&hypot(l.pos.x-p.x,l.pos.z-p.z)<ALCANCE&&aceptado(l)&&atiende(l,p))
    .sort((a,b)=>hypot(a.pos.x-p.x,a.pos.z-p.z)-hypot(b.pos.x-p.x,b.pos.z-p.z)).slice(0,TOPE)
   const quedan=new Set(elegidos.map(l=>l.clave))
   for(const [k] of activos)if(!quedan.has(k))retirarPuesto(lugares.get(k)??{clave:k})

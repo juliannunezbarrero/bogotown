@@ -5,7 +5,7 @@
 //   entrar {nombre}  ·  pos {...}  ·  tiro {...}  ·  golpe {a,daño}  ·  baja {a}
 // El servidor les agrega de: <id del que manda>. golpe y baja van solo al jugador a.
 import {DurableObject} from 'cloudflare:workers'
-import {CUPO,Mesa} from './plaza.js'
+import {CUPO,Mesa,deCasa} from './plaza.js'
 
 const MAX=4096,MAX_JUGADORES=16
 
@@ -84,6 +84,7 @@ export default{
     const url=new URL(request.url)
     const m=url.pathname.match(/^\/(sala|plaza)\/([\w-]{1,32})$/)
     if(!m)return new Response('Bogotown · salas multijugador',{headers:{'content-type':'text/plain; charset=utf-8'}})
+    if(!deCasa(request.headers.get('Origin')))return new Response('Estas salas son de bogo.town',{status:403})
     const salas=m[1]==='plaza'?env.PLAZAS:env.SALAS
     const sala=salas.get(salas.idFromName(m[2].toLowerCase()))
     return sala.fetch(request)

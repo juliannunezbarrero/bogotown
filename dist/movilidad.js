@@ -47,7 +47,9 @@ export function crearMovilidad(trafico,estacionados){
  // Las dos listas son fijas: recorrerlas sin crear un arreglo por consulta.
  // Pasajeros de TransMilenio que van sobre una cebra; los pone pisos.js.
  const caminantes=[]
- const grupos=[ligeros,personas,caminantes]
+ // Quien trabaja entre los carros detenidos: el malabarista se anota aquí mientras está en la calzada.
+ const artistas=[]
+ const grupos=[ligeros,personas,caminantes,artistas]
  // Sólo los accidentados ocupan esta lista. El resto de los peatones
  // nunca se recorre por cada vehículo ni por cada subpaso de conducción.
  const caidos=[]
@@ -252,5 +254,5 @@ export function crearMovilidad(trafico,estacionados){
   }
   return false
  }
- return {postes:0,registrarCaida,invade,avanzar,reconstruir,regular,cruzar,pasajero,cruces,accesos,ligeros,caminantes,trafico,estacionados,get reloj(){return reloj}}
+ return {postes:0,registrarCaida,invade,avanzar,reconstruir,regular,cruzar,pasajero,cruces,accesos,ligeros,caminantes,artistas,trafico,estacionados,get reloj(){return reloj}}
 }

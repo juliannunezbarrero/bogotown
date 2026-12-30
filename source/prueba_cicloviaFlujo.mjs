@@ -135,8 +135,10 @@ if(import.meta.url==='file://'+process.argv[1]){
  assert(cerca>45,'hay gente a '+cerca+' m de un carro')
  niveles();cintas();ninos(REDCITA)
  // Costo: con 140 personas, menos de 0,4 ms por cuadro en un Mac; aquí se deja holgura para máquinas ocupadas.
- const C=flujo({lineas:REDCITA,semilla:2,cupo:140}),p={x:1.8,z:300,a:0};for(let i=0;i<1500;i++)C.avanzar(1/60,p);const t0=performance.now();for(let i=0;i<1500;i++)C.avanzar(1/60,p)
- const ms=(performance.now()-t0)/1500;console.log('costo con',C.n,'personas:',ms.toFixed(3),'ms por cuadro');assert(ms<1.2,'muy caro: '+ms)
+ // Se mide el procesador, no el reloj de pared: con la máquina llena el reloj se infla y el costo no.
+ const C=flujo({lineas:REDCITA,semilla:2,cupo:140}),p={x:1.8,z:300,a:0};for(let i=0;i<1500;i++)C.avanzar(1/60,p)
+ const u0=process.cpuUsage();for(let i=0;i<1500;i++)C.avanzar(1/60,p);const {user,system}=process.cpuUsage(u0)
+ const ms=(user+system)/1000/1500;console.log('costo con',C.n,'personas:',ms.toFixed(3),'ms por cuadro');assert(ms<1.2,'muy caro: '+ms)
  const ruta=new URL('../dist/cicloviaRuta.js',import.meta.url)
  if(larga&&existsSync(ruta)){
   // Una hora en cada tramo oficial, saltando cada dos minutos a otro punto: también prueba llegar de golpe.

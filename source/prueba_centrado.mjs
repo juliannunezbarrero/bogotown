@@ -8,7 +8,7 @@ import {viasTransito94} from '../dist/sentidos94.js'
 
 const fuente=(await readFile(new URL('../dist/transito.js',import.meta.url),'utf8'))
  .replace(/^import .*$/gm,'').replace(/^export /gm,'')
-const deps={cierre,tocaSolido,esperaPaso,traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,ambulancias:[],darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
+const deps={cierre,tocaSolido,esperaPaso,traffic:[],cars:[],numeroCarriles,viasTransito94,enCarrilTM:()=>false,ambulancias:[],offsetPuente:()=>0,darTurnos(){},acabarTurno(){},reiniciarTurnos(){},permiteParqueoEnDosSentidos:()=>false}
 const {construir,ruta,desde,posicion,segundoCarril,extender,recortar,indiceTramo}=new Function(...Object.keys(deps),fuente+
  ';return {construir,ruta,desde:(x,z)=>nodos.get(claveNodo(x,z)).salidas[0],posicion,segundoCarril,extender,recortar,indiceTramo}')(...Object.values(deps))
 const cerca=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol,a+' ≠ '+b)
@@ -35,6 +35,17 @@ for(const [cm,n] of [[360,2],[518,3],[554,3],[676,4],[834,5],[992,6]])
   cerca(Math.cos(a-angulo),inversa?-1:1)
   casos++
  }
+// Los puentes de un sentido: cada carro en su carril, también al subir y al bajar, y nunca sobre la línea.
+for(const [cm,n] of [[350,2],[360,2],[480,3],[518,3],[620,4],[676,4]])for(const segunda of [false,true]){
+ const via=(a,b,nivel)=>[cm,2,'Puente de prueba',[[500,-a],[500,-b]],1,undefined,nivel]
+ construir([[[via(0,80,0),via(80,240,2),via(240,400,0)]]])
+ const s=desde(500,0),r=ruta(s,0,1);if(segunda){segundoCarril(r,s);assert.ok(r.finCarril>300)}
+ for(const d of [40,80,120,160,200,240,280]){
+  r.i=indiceTramo(r,d);const lateral=posicion(r,d)[0]-500,w=cm/100,franja=(lateral+w)/(2*w/n)
+  cerca(franja-Math.floor(franja),.5);assert.ok(Math.abs(lateral)+.95<w,'cabe junto a la baranda')
+ }
+ casos++
+}
 let salto=0,giro=0
 for(const [cm,otro,principal,destino,paso,siguiente] of [[360,518,-1.8,0,3.6,10.36/3],[518,676,0,-1.69,10.36/3,3.38]]){
  for(const segunda of [false,true]){

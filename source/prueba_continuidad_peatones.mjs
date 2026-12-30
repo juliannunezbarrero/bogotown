@@ -12,6 +12,7 @@ import {clone} from '../dist/SkeletonUtils.js'
 import {mergeGeometries} from '../dist/BufferGeometryUtils.js'
 import {crearMovilidad} from '../dist/movilidad.js'
 import {carriles,rutaPeatonal} from '../dist/carriles.js'
+import {separadores} from '../dist/franjaSeparador.js'
 
 globalThis.self=globalThis
 globalThis.createImageBitmap=async()=>({width:128,height:128})
@@ -30,7 +31,7 @@ for(let i=-1;i<=4;i++)for(let j=-3;j<=1;j++){
 const no=()=>false
 function escenario(mobile,bloqueo=no){
  const scene=new T.Scene(),deps={T,scene,mobile,hour:0,altura:()=>0,cars:[{sport:true}],bloqueo,
-  rutaPeatonal,carrilParalelo:ciclas.paralelo,enCorredor:no,hueco94:no,islote94:no,excavado:no,invasionTM:no,bloqueoTM:no,museoTM:null,personaDe:()=>0}
+  rutaPeatonal,separadores,carrilParalelo:ciclas.paralelo,enCorredor:no,hueco94:no,islote94:no,excavado:no,invasionTM:no,bloqueoTM:no,museoTM:null,personaDe:()=>0}
  return new Function(...Object.keys(deps),'gltf','clone','mergeGeometries',fuente+`
   mergeGeo=mergeGeometries
   plantillas.set(0,{gltf,clone,ciclos:ciclos(gltf),...unir(gltf,mergeGeo)})

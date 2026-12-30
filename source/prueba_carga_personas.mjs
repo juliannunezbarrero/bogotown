@@ -23,7 +23,7 @@ try{
   desniveles:`export {excavado} from '${new URL('desniveles.js',dist).href}'`,
   render:"import * as T from './three.module.min.js';export {T};export const scene=new T.Scene(),mobile=false,hour=0",
   coupe:'export const prepararCupe=()=>{}',relieve:'export const altura=()=>0',carrilTM:'export const invasionTM=()=>false',pisoTM:'export const bloqueoTM=()=>false',
-  hundido:'export const hueco94=()=>false,islote94=()=>false',cierreBavaria:'export const enCorredor=()=>false',carriles:'export const rutaPeatonal=()=>null',
+  hundido:'export const hueco94=()=>false,islote94=()=>false',cierreBavaria:'export const enCorredor=()=>false',carriles:'export const rutaPeatonal=()=>null',franjaSeparador:'export const separadores=()=>()=>false',
   espacio:'export const bloqueo=()=>false,carrilParalelo=()=>false,calleCercana=()=>[Infinity]',cars:'export const cars=[],sports=()=>{}',
   armasReales:'export const armaReal=async()=>null',
   sedes:'export const museoTM=undefined,interior127=undefined,andenVerde=undefined,apoyoAndino=()=>0,apoyoRosa=()=>0,apoyoUnilago=()=>0,apoyoNoroccidente=()=>0,apoyoSantaAna=()=>0'

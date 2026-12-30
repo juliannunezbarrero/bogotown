@@ -1,0 +1,18 @@
+/* Las guías para jugar (como-jugar, misiones, jugar-con-amigos y sus versiones en inglés). El juego no carga esto. */
+body{margin:0;background:#112023;color:#d1dddb;font:17px/1.6 system-ui}
+header,main,footer{max-width:720px;margin:auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;padding-bottom:20px}
+header img{display:block;width:142px;height:auto}
+a{color:#ffda65}
+.jugar{display:inline-block;background:#ffda65;color:#112023;padding:10px 22px;border-radius:24px;font-weight:700;text-decoration:none}
+.jugar:hover{background:#ffe694}a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+main>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+h1{color:#fff;font-size:clamp(31px,7vw,46px);line-height:1.08;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
+h2{color:#fff;font-size:23px;line-height:1.25;margin:38px 0 6px}
+p,ul,ol{margin:8px 0 16px}li{margin:5px 0}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid #ffffff24}th{color:#fff}td:last-child,th:last-child{padding-right:0}
+@media(max-width:520px){.tabla{font-size:15px;line-height:1.45}th,td{padding-right:9px}}
+kbd{display:inline-block;min-width:16px;padding:1px 7px;border:1px solid #ffffff5e;border-radius:6px;font:600 14px/1.5 system-ui;text-align:center;color:#fff}
+.plata{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #ffffff24;margin-top:44px;padding-top:18px;padding-bottom:40px;font-size:15px}footer a{margin-right:18px;display:inline-block;padding:4px 0}

@@ -9,6 +9,7 @@ import {telefono} from './telefono.js'
 //   abrir(i,t)                              // hoja i de puertasEstacion(e), t de 0 a 1
 //   for(const paso of crear.pasos(e));      // lo mismo por tandas de una pieza
 import {puertasBus} from './articulado.js'
+import {rutasEstacion,rutasVagon} from './rutasVagonTM.js'
 import {P as enPortal,sinMuebles} from './portalNortePlano.js'
 import {ANDEN,contiene,cotaGrupo,cotaPiso,estacionesTM,olvidarRasante,sueloDe} from './pisoTM.js'
 const {abs,atan2,ceil,cos,floor,hypot,max,min,PI,round,sin}=Math
@@ -106,7 +107,7 @@ let bajo=0
  }
  for(const e of estacionesTM)poner('n'+e.id,512,40)
  x=0;y+=fila;fila=0
- for(const c of [...new Set(estacionesTM.flatMap(e=>e.rutas))].sort())poner('r'+c,c.length>4?136:88,40)
+ for(const c of [...new Set(estacionesTM.flatMap(rutasEstacion))].sort())poner('r'+c,c.length>4?136:88,40)
  for(const k in zonas)poner('z'+k,40,40)
  for(let i=1;i<10;i++)poner('v'+i,128,40)
  for(let i=1;i<6;i++)poner('p'+i,176,40)
@@ -618,10 +619,7 @@ function vigas(o,p,F,a,b,h,color,paso=4.8){
   const G=transversal(p,F,limitar(s,a+.12,b-.12));if(G)caja(o.detalle,G,.05,G.L-.05,h-.17,h,-.05,.05,tinta(color),3|BASE)
  }})
 }
-const rutasDe=(e,i,n)=>{ // reparto por vagón mientras no llegue el dato oficial
- const r=e.rutasPieza?.[i]??e.rutas.filter((_,k)=>k%n===i%n)
- return (r.length?r:e.rutas).map(c=>'r'+c)
-}
+const rutasDe=(e,p,borde)=>rutasVagon(e,p,borde).map(c=>'r'+c)
 
 function vagon(o,e,p,st){
  const F=ejeDe(e,p),[a,b]=largo(p,F),marcoT=tinta(st.marco),zona=zonaTM(e),film=tinta(0xb7cccf,.2),franja=tinta(zonas[zona][0])
@@ -629,7 +627,7 @@ function vagon(o,e,p,st){
  losetas(o,p,F,1.6)
  vigas(o,p,F,a,b,st.alto-.02,st.viga)
  luminarias(o,F,p,a,b,st.alto-.27)
- const rutas=rutasDe(e,p.numero-1,o.vagones)
+ const rutas=rutasDe(e,p)
  p.bordes.forEach((borde,k)=>{
   const G=p.F[k],L=G.L
   if(borde[0]===1)return
@@ -664,7 +662,7 @@ function vagon(o,e,p,st){
    }
    // Tablero interior de rutas sobre el dintel.
    caja(o.detalle,G,c-1.9,c+1.9,2.25,2.52,.2,.24,tinta(negro),63)
-   fila(o.letreros,G,c,2.285,2.485,.256,['v'+min(9,p.numero),...rutas],1,3.6)
+   fila(o.letreros,G,c,2.285,2.485,.256,['v'+min(9,p.numero),...rutasDe(e,p,k)],1,3.6)
    pano(o.vidrio,G,z0,z1,2.46,st.alto-.09,.12,alta)
    let u=z0
    for(const v of [...ps,null]){
@@ -965,9 +963,9 @@ function plataforma(o,e,p,st){ // andén abierto de portal
   o.grupos.forEach((g,i)=>{
    if(g.pieza!==p.i||g.borde!==j)return
    const d=min(3.4,W*.32),Q=entre(X(G,g.s,.9),Z(G,g.s,.9),X(G,g.s,.9+d),Z(G,g.s,.9+d),p.k|NIVEL)
-   const n=e.rutas.length||1,c=e.rutasPieza?.[p.i]?.map(r=>'r'+r)??[0,1].map(q=>'r'+e.rutas[(i*2+q)%n])
-   const claves=['z'+zona,...c,'p'+limitar(p.numero,1,5)]
-   tablero(o,Q,0,Q.L,2.85,3.25,claves,claves,alto-.1)
+   // Caben dos rutas por cara: si paran más, se reparten entre las caras y los letreros del borde.
+   const r=rutasDe(e,p,j),cara=k=>['z'+zona,...new Set([0,1].map(q=>r[(i*4+k*2+q)%r.length])),'p'+limitar(p.numero,1,5)]
+   tablero(o,Q,0,Q.L,2.85,3.25,cara(0),cara(1),alto-.1)
    for(const v of o.vanos)if(v.grupo===i)for(const q of W>15?[-1]:[-1,1])franjaPiso(o.detalle,G,v.s+q*.75-.05,v.s+q*.75+.05,.68,1.7,.021,tinta(amarillo))
   })
  })

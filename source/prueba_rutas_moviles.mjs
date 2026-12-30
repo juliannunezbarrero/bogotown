@@ -19,6 +19,7 @@ import {invasionTM} from '../dist/carrilTM.js'
 import {bloqueoTM} from '../dist/pisoTM.js'
 import {altura} from '../dist/relieve.js'
 import {carriles,rutaPeatonal} from '../dist/carriles.js'
+import {separadores} from '../dist/franjaSeparador.js'
 import {obstaculosEje93} from '../dist/eje93.js'
 import * as sedes from '../dist/sedes.js'
 import {obstaculosTorres} from '../dist/torres.js'
@@ -75,7 +76,7 @@ function simulacion(codigo,mobile){
   else consultas+=r.n
   return r.ruta
  }
- const deps={cierre,tocaSolido,esperaPaso,T,scene:{},interior127,mobile,museoTM:undefined,excavado,hueco94,islote94,enCorredor,invasionTM,bloqueoTM,altura,carrilParalelo,rutaPeatonal:process.env.PROBAR_A_FONDO?rutaPeatonal:rutaUnica,bloqueo:(x,z,r)=>{consultas++;return bloqueo(x,z,r,null,false)}}
+ const deps={cierre,tocaSolido,esperaPaso,T,scene:{},interior127,mobile,museoTM:undefined,excavado,hueco94,islote94,enCorredor,invasionTM,bloqueoTM,altura,carrilParalelo,separadores,rutaPeatonal:process.env.PROBAR_A_FONDO?rutaPeatonal:rutaUnica,bloqueo:(x,z,r)=>{consultas++;return bloqueo(x,z,r,null,false)}}
  const paso=new Function(...Object.keys(deps),codigo+`
   return (datos,p,dt)=>{
    const lista=aceras(datos,p)

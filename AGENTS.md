@@ -11,7 +11,10 @@ node source/probar.mjs                         # only the tests that touch what 
 node source/probar.mjs name                    # tests with that text in their name
 node source/al_dia.mjs                         # after changing dist/: rebuilds derived data and cache stamps
 node source/probar.mjs --final                 # once, before the pull request
+node source/revisar_velocidad.mjs              # speed against origin/main: download, drawing, memory, stutter (5 min)
 ```
+
+Every pull request that touches `dist/` also runs `revisar_velocidad.mjs` on GitHub. If something goes up on purpose, say why in the pull request.
 
 Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change. `al_dia.mjs` writes the import map in `dist/index.html` and generates `dist/en.html`; do not edit those by hand.
 

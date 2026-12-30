@@ -3729,7 +3729,7 @@ function pasoCarreraTrece92(b,n,T,mats){
     if(n===2)for(let x=a+.48;x<e-.40;x+=.94)
       b.rod('solid',0x414843,[x,.22,z+.43],[x,.81,z+.43],.044,.042,7)
   }
-  const x=360.94,z=99.12
+  const x=364.32,z=98.21
   const clave='EstacionamientoCarreraTrece92'
   if(mats&&!mats[clave]&&typeof document!=='undefined'){
     const canvas=document.createElement('canvas')
@@ -3756,8 +3756,8 @@ function pasoCarreraTrece92(b,n,T,mats){
     b.rod('cement',0x999d94,[x,.011,z],[x,.022,z],.30,.30,16)
     b.rod('solid',0x6f756f,[x,.023,z],[x,.028,z],.259,.259,16)
   }
-  b.box('solid',0x7b827c,359.15,.75,98.42,.57,1.03,.32)
-  b.box('solid',0xa86b4c,359.15,.27,98.42,.64,.31,.44)
+  b.box('solid',0x7b827c,355.53,.75,97.45,.57,1.03,.32)
+  b.box('solid',0xa86b4c,355.53,.27,97.45,.64,.31,.44)
 }
 
 function pasosJardinesP30Calle92(b,n){
@@ -6536,9 +6536,9 @@ function accesoPuenteP55Calle92(b,n){
   for(const x of [-554.45,-552.19])
     b.rod('steel',0x778176,q(x,.27,94.61),q(x,.83,94.61),.044,.038,8)
   b.box('cement',0xa2a599,...q(-553.92,.41,102.24),.88,.54,.54,.114)
-  for(const x of [-567.84,-566.38,-564.75]){
-    b.rod('steel',0x545e53,[x,.23,109.10],[x,.86,109.10],.058,.048,8)
-    for(const y of [.35,.61])b.rod('solid',0xc4a24d,[x,y,109.10],[x,y+.10,109.10],.060,.057,8)
+  for(const x of [-569.20,-567.74,-566.11]){
+    b.rod('steel',0x545e53,[x,.23,104.03],[x,.86,104.03],.058,.048,8)
+    for(const y of [.35,.61])b.rod('solid',0xc4a24d,[x,y,104.03],[x,y+.10,104.03],.060,.057,8)
   }
   for(const x of [-557.72,-549.58]){
     const z=92.19
@@ -6595,9 +6595,9 @@ function bordeRampaP56Calle92(b,n,T,mats){
   const X=-562.11,Z=95.24
   b.rod('steel',0x778176,q(X,.26,Z),q(X,.92,Z),.185,.182,11)
   b.rod('steel',0x899188,q(X,.88,Z),q(X,1.01,Z),.196,.189,11)
-  b.rod('steel',0x7e887d,q(-568.17,.24,95.2),q(-568.17,5.86,95.2),.074,.044,8)
-  b.rod('steel',0x727e73,q(-568.17,5.78,95.2),q(-568.17,5.83,96.31),.032,.026,8)
-  b.box('steel',0x9b9f95,...q(-568.17,5.78,96.31),.24,.098,.29,.093)
+  b.rod('steel',0x7e887d,q(-568.62,.24,93.5),q(-568.62,5.86,93.5),.074,.044,8)
+  b.rod('steel',0x727e73,q(-568.62,5.78,93.5),q(-568.62,5.83,94.61),.032,.026,8)
+  b.box('steel',0x9b9f95,...q(-568.62,5.78,94.61),.24,.098,.29,.093)
 }
 
 function grafitiPasarelaP57Calle92(T,mats){
@@ -6645,7 +6645,7 @@ function pasoElevadoP57Calle92(b,n,altura,T,mats){
   for(const [u,v] of [[-.29,-.12],[.29,.12]])
     b.rod('steel',0x686e65,[x+u,y+.065,z+v],[x+u,y+.28,z+v],.023,.023,8)
 
-  const X=-615.12,Z=124.67
+  const X=-613.76,Z=129.74
   for(const a of [-.77,.77])for(const e of [-.62,.62])
     b.rod('steel',0x777f74,[X+a,.24,Z+e],[X+a,2.53,Z+e],.033,.030,8)
   for(const d of [-1,1]){
@@ -6659,8 +6659,8 @@ function pasoElevadoP57Calle92(b,n,altura,T,mats){
     b.rod('steel',0x687269,[x,.24,z],[x,.67,z],.054,.048,8)
     b.rod('solid',0xb5a05c,[x,.66,z],[x,.72,z],.048,.041,8)
   }
-  b.rod('steel',0x82897c,[-609.13,.25,121.77],[-609.13,2.79,121.77],.035,.030,8)
-  b.box('solid',0xdddcd1,-609.13,2.55,121.77,.32,.41,.056,.03)
+  b.rod('steel',0x82897c,[-609.71,.25,119.60],[-609.71,2.79,119.60],.035,.030,8)
+  b.box('solid',0xdddcd1,-609.71,2.55,119.60,.32,.41,.056,.03)
   for(const [a,e] of [[-594.87,-588.77],[-605.88,-598.78]])
     b.face('paving',[[a,.273,119.36],[a,.273,120.05],[e,.273,120.05],[e,.273,119.36]],0xa97967,
       [0,0,0,.69,e-a,.69,e-a,0])

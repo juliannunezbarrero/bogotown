@@ -229,12 +229,14 @@ export const perfilesCarro=[
 // carril derecho de la 15 (r=3) y paran en sus refugios; los demás solo
 // circulan afuera, cada uno por su corredor (ver transito.js).
 // Datos: clave, servicio, color, ruta, destino, número interno, placa, metros en r=3 y peso.
+// Los del núcleo llevan rutas que sí suben por la 15; afuera cada bus toma una
+// de la avenida en que aparece (rutasBus.js).
 // Con peso 0 no salen: los intermunicipales están listos para las avenidas, sin activar.
 const busesTrafico=[
- ['padron','zonal',0x00658e,'C19','Unicentro','Z63-7041','SKF 742',536],
- ['buseta','zonal',0x00658e,'P13','Toberín','Z67-4122','WMP 418',200],
- ['padrongnv','zonal',0x00658e,'T25','Chapinero','Z45-7318','TMZ 615'],
- ['dual','dual',0xe31837,'K86','Calle 72','N0538','SKE 239'],
+ ['padron','zonal',0x00658e,'B906','Toberín','Z63-7041','SKF 742',536],
+ ['buseta','zonal',0x00658e,'C134','Tibabuyes','Z67-4122','WMP 418',200],
+ ['padrongnv','zonal',0x00658e,'A117','Chapinero','Z45-7318','TMZ 615'],
+ ['dual','dual',0xe31837,'K86','Portal ElDorado','N0538','SKE 239'],
  ['intermunicipal','intermunicipal',0xf0f0ec,'','Tunja','8023','SXT 318',undefined,0]
 ].filter(([clave,,,,,,,,peso=1])=>peso&&perfilesCarro.some(p=>p[6]===clave))
 // Puertas delanteras frente a los refugios de la 15 (barrio.js).
@@ -1696,7 +1698,7 @@ export function createCars(){
   if(!datosAuto(clave)?.bus)continue
   const perfil=perfilesCarro.findIndex(p=>p[6]===clave)
   const q=add(0,0,0,color,1,placa,false,-1,perfil),puerta=q.real&&datosPuerta(q)
-  q.bus={servicio,ruta,destino,numero,puerta:puerta??3}
+  q.bus={servicio,ruta,destino,numero,puerta:puerta??3,propia:[ruta,destino]}
   if(metros!==undefined)q.paraderos=paraderos15
   q.r=3;q.t=(metros??0)/escalasCircuito[3]
   // Sin metros en el circuito: solo circula afuera (transito.js lo activa).
@@ -1784,6 +1786,16 @@ export function revestirAuto(q,clave,color,num,taxi=false,publico=false){
  q.num=num;q.publico=publico
  teñir(q.pintura.color,color)
  return true
+}
+
+// Cambia el letrero de un bus del SITP. La textura solo se rehace si ya estaba montada.
+export function rotularBus(q,[ruta,destino]){
+ if(q.bus.ruta===ruta&&q.bus.destino===destino)return
+ q.bus.ruta=ruta;q.bus.destino=destino
+ const m=q.real&&q.detalles?.find(m=>m.name==='placa')
+ if(!m)return
+ const previo=m.material
+ m.material=decal(q.num,false,'bus',q.bus);previo.map?.dispose();previo.dispose()
 }
 
 // Aproximación longitudinal en metros, común a las cuatro vías del núcleo.
@@ -2093,7 +2105,8 @@ export function moveTraffic(dt,player,pintar=true){
  if(dt)indexarEstacionados(player)
  for(const q of traffic){
   // Ciclovía por la calzada de este circuito: esos carros esperan guardados y vuelven a salir lejos de la vista.
-  if(cierre.rutas?.[q.r]&&!q.exterior&&!q.inactivo&&q.desplazado!==true&&q!==player.seat){
+  // De noche, igual con los que duermen (pulsoCiudad.js).
+  if((q.duerme||cierre.rutas?.[q.r])&&!q.exterior&&!q.inactivo&&q.desplazado!==true&&q!==player.seat){
    if(q.x<9e4){q.maniobra=null;q.obj.visible=false;q.x=q.z=1e5;q.reincorporar=true}
    continue
   }

@@ -1,0 +1,28 @@
+# Compara la velocidad de cada pull request con la rama a la que va. El resultado sale en el resumen de la corrida.
+# El servidor no tiene tarjeta gráfica: cuenta descargas, dibujo, memoria y procesador, no cuadros por segundo.
+name: Velocidad
+on:
+ pull_request:
+  paths: ['dist/**','source/revisar_velocidad.mjs','.github/workflows/velocidad.yml']
+permissions:
+ contents: read
+concurrency:
+ group: velocidad-${{ github.event.pull_request.number }}
+ cancel-in-progress: true
+jobs:
+ comparar:
+  runs-on: ubuntu-latest
+  timeout-minutes: 25
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with:
+      node-version: 24
+   - run: git fetch --depth=1 origin "$BASE"
+     env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+   - run: node source/revisar_velocidad.mjs --contra "$BASE" --software 1 --cuadros 120 --resumen velocidad.md
+     env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+   - if: always()
+     run: if [ -f velocidad.md ]; then cat velocidad.md >> "$GITHUB_STEP_SUMMARY"; fi

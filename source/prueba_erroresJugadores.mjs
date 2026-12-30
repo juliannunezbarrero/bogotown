@@ -9,6 +9,8 @@ const leer=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
  // Lo primero que corre, y sin descargar nada aparte: un archivo que no llegue dejaba la carga quieta para siempre.
  const [compatible,copia]=['index.html','en.html'].map(p=>{
   const guiones=[...leer(p).matchAll(/<script(?![^>]*json)(?![^>]*importmap)([^>]*)>([\s\S]*?)<\/script>/g)]
+  // El primero saca el juego de las páginas ajenas (prueba_fuera.mjs).
+  assert(/fuera\.html/.test(guiones[0][2])&&!/import/.test(guiones.shift()[2]),p)
   // El del encabezado sólo pide desde ya las texturas del suelo (texturasCelular.js).
   assert.deepEqual(guiones.map(g=>g[1].split(' onerror')[0]),['','','',' type="module"'],p);assert(/rel='preload'/.test(guiones[0][2]),p)
   assert(!/import/.test(guiones[0][2]+guiones[1][2]),p);return guiones[1][2]

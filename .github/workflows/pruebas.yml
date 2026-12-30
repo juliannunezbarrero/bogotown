@@ -1,0 +1,25 @@
+# Corre la batería de pruebas (source/probar.mjs) en cada pull request.
+# Sin filtro de rutas: un check obligatorio que no se ejecuta queda pendiente y bloquea el PR.
+# La batería corre igual que en --final: sin posponer las largas, con las que miden velocidad al final.
+name: Pruebas
+on:
+ pull_request:
+permissions:
+ contents: read
+concurrency:
+ group: pruebas-${{ github.event.pull_request.number }}
+ cancel-in-progress: true
+jobs:
+ bateria:
+  runs-on: ubuntu-latest
+  timeout-minutes: 45
+  steps:
+   - uses: actions/checkout@v4
+     with:
+      # al_dia.mjs y versionar_celdas.mjs comparan contra el primer commit con git.
+      fetch-depth: 0
+   - uses: actions/setup-node@v4
+     with:
+      node-version: 24
+   - run: npm ci
+   - run: node source/probar.mjs --final

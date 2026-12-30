@@ -15,7 +15,7 @@ import {rematado} from './corredores.js'
 import {interiorAutonorte,cotaSeparador,tocaDefensa,alturaDefensa} from './medianaNorte.js'
 import {carrilTM,invasionTM,realceTM,recortarSueloTM} from './carrilTM.js'
 import {transmilenio} from './transmilenio.js'
-import {ANDEN,estacionEn,muroTM,pisoTM} from './pisoTM.js'
+import {ANDEN,estacionEn,muroTM,piezaEn,pisoTM} from './pisoTM.js'
 import {viajeTM} from './viajeTM.js'
 import {crucesPeatonalesTM} from './accesosTM.js'
 import {ocupantesBus,pasajerosTM} from './pasajerosTM.js'
@@ -610,6 +610,15 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  }
  function reaccion(...args){return props?.reaccion(...args)||0}
  const preparar=(x,z)=>Promise.all([...zonas.map(traer=>traer(x,z)),subida.preparar(x,z),terminal.preparar(x,z),paso.preparar(x,z),puentes.preparar(x,z),tuneles.preparar(x,z),buses.preparar(x,z),quebrada.preparar?.(x,z)])
+ // Los buses que vienen para el vagón o la plataforma donde está el jugador. Se consulta una vez por segundo.
+ let espera=null
+ function proximos(){
+  const e=!p.seat&&!viaje.bus&&pasarela>.3?estacionEn(p.x,p.z):null,q=e&&piezaEn(e,p.x,p.z)
+  if(!q||q.tipo!==0&&q.tipo!==5)return espera=null
+  const ahora=performance.now()
+  if(espera?.pieza!==q||ahora>espera.hasta)espera={pieza:q,hasta:ahora+1000,proximos:buses.proximos(e.id,q.i).slice(0,5)}
+  return espera.proximos.length?espera:null
+ }
  // Lo que oye sonidosTM.js.
  const troncal={tarjetas:viajeros?.tarjetas??nadie,get bus(){return viaje.bus},get detenidos(){return buses.detenidos},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
@@ -633,7 +642,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   // Alto libre para la cámara sobre los pies: el salón del bus o la cubierta de la estación.
   alojar(r){casa=r;if(r){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoTerminal=cotaCerro=pasoMuseo=pasoCampus=null}},get alojado(){return casa},
   get techoCamara(){return p.seat?Infinity:casa?casa.techo:cotaCerro!==null?pisosCerro.reduce((a,c)=>min(a,c.techo?.()??Infinity),Infinity):viaje.bus?viaje.altoSalon:pasarela>.3&&estacionEn(p.x,p.z)&&pasarela<2?2.75:Infinity},
-  get enBus(){return viaje.bus},get itinerario(){return viaje.itinerario()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
+  get enBus(){return viaje.bus},get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   // Encima de un piso de Monserrate, y lo que dice la barra: la cabina, la estación o el metro del sendero.
   get enCerro(){return !p.seat&&cotaCerro!==null},get letreroCerro(){if(p.seat||cotaCerro===null)return null;for(const c of pisosCerro){const t=c.letrero?.(p);if(t)return t}return null},

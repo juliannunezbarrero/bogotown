@@ -63,6 +63,22 @@ mover(23,20);mover(53,35)
 assert.equal(p.a,30*.00215)
 emitir(escena,'pointerleave');mover(1089,720)
 assert.equal(p.a,30*.00215)
+// En la orilla de la pantalla el cursor no avanza más, pero la vista sigue girando hacia ese lado.
+escena.clientWidth=1000
+const girado=f=>{const a=p.a;f();return p.a-a}
+mover(500,400);assert.equal(girado(()=>m.avanzar(.1)),0)
+mover(999,400);assert.ok(Math.abs(girado(()=>m.avanzar(.1))-90*.00215)<1e-9)
+mover(0,400);assert.ok(Math.abs(girado(()=>m.avanzar(.1))+90*.00215)<1e-9)
+emitir(escena,'pointerleave');assert.equal(girado(()=>m.avanzar(.1)),0)
+// Tras un rechazo (Chrome lo hace un segundo después de Escape) se vuelve a pedir, sin insistir en cada tecla repetida.
+let pedidos=0;escena.requestPointerLock=()=>{pedidos++;return Promise.reject(new Error('Muy pronto'))}
+tecla();assert.equal(pedidos,0)
+await new Promise(r=>setTimeout(r,620))
+tecla();tecla();await Promise.resolve();assert.equal(pedidos,1);assert.ok(m.activa&&limitado)
+await new Promise(r=>setTimeout(r,620))
+escena.requestPointerLock=()=>{pedidos++}
+pulsar();lock(true);assert.equal(pedidos,2);assert.ok(m.activa&&!limitado)
+assert.ok(girado(()=>raton(5000,0))>10&&girado(()=>m.avanzar(.1))===0)
 m.soltar()
 delete escena.requestPointerLock
 pulsar();assert.ok(limitado)
@@ -77,4 +93,4 @@ mover(180,120,8,'touch')
 assert.ok(Math.abs(p.a+.67)<1e-9&&Math.abs(p.pitch-.1675)<1e-9)
 emitir(escena,'pointercancel',{pointerId:8})
 assert.ok(!m.activa&&!m.mirando)
-console.log('Mouse sin pulsar, clic, teclado, límites, carro, Escape, mapa, permisos y táctil correctos.')
+console.log('Mouse sin pulsar, clic, teclado, límites, carro, Escape, reintento, orilla, mapa, permisos y táctil correctos.')

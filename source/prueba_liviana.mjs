@@ -28,6 +28,6 @@ assert.deepEqual(equipo(A,4,true),{telefono:true,tactil:true,liviana:false,mobil
 for(const f of readdirSync(new URL('../dist',import.meta.url)).filter(f=>f.endsWith('.js')))
  if(!['telefono.js','leyendas.js','trabajos.js','uso.js'].includes(f))assert.ok(!/matchMedia[^\n]{0,8}\('\(pointer:coarse\)'\)/.test(leer(f)),f+' decide por su cuenta qué es un celular')
 const juego=leer('juego.js')
-for(const x of ["if(tactil)$('#tools').append(botonPito)","else if(tactil&&!probar)say(","conAvioneta=!tactil&&","if(!tactil)try{ac=new","sonidos({mobile:tactil,","if((!tactil||matchMedia('(any-pointer:fine)')"])assert.ok(juego.includes(x),x)
+for(const x of ["if(tactil)$('#pedals').append(botonPito)","else if(tactil&&!probar)say(","conAvioneta=!tactil&&","if(!tactil)try{ac=new","sonidos({mobile:tactil,","if((!tactil||matchMedia('(any-pointer:fine)')"])assert.ok(juego.includes(x),x)
 assert.ok(leer('mapa.js').includes("tr(tactil?'Mapa':'Mapa · G')"))
 console.log('Versión liviana: 4 GB o menos dibujan como celular, con teclado y ratón')

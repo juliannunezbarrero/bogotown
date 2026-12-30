@@ -58,8 +58,10 @@ export function modeloDe(ua='',dedos=0,pantalla={}){
 const SITIOS=[['X',/(^|\.)(t\.co|x\.com|twitter\.com)$|twitter/,/Twitter/],['Instagram',/instagram/,/Instagram/],['Facebook',/(^|\.)(facebook|fb)\./,/FBA[NV]/],['TikTok',/tiktok/,/TikTok|musical_ly|Bytedance/],
  ['LinkedIn',/linkedin|lnkd\.in/,/LinkedInApp/],['WhatsApp',/whatsapp|(^|\.)wa\.me$/],['YouTube',/youtube|youtu\.be/],['Reddit',/reddit/],['GitHub',/github/],['Google',/(^|\.)google\./],['otro buscador',/bing\.|duckduckgo|yahoo|ecosia/]]
 export function origenDe(referente='',ua=''){
- let sitio='';try{sitio=referente?new URL(referente).hostname.toLowerCase():''}catch{}
- if(/(^|\.)bogo\.town$/.test(sitio))return 'el mismo juego'
+ let sitio='',ruta='';try{if(referente)({hostname:sitio,pathname:ruta}=new URL(referente))}catch{}
+ sitio=sitio.toLowerCase()
+ // Desde fuera.html llega quien abrió el juego dentro de la página de otro.
+ if(/(^|\.)bogo\.town$/.test(sitio))return /^\/fuera(\.html)?$/.test(ruta)?'otro sitio':'el mismo juego'
  return SITIOS.find(([,h,u])=>sitio&&h.test(sitio)||u?.test(ua))?.[0]||(sitio?'otro sitio':'directo')
 }
 // Qué vehículo es, sin más detalle que su clase.

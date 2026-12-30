@@ -81,17 +81,36 @@ function sectoresDe(eje){
 }
 
 // Avenida Calle 116 sobre la Autopista: una estructura con dos calzadas.
-const L116=6.25,rampa116=112
+// La losa va un poco más angosta que la calle para que quepa la ciclorruta entre las dos calzadas.
+// Los primeros metros van a ras: ahí se separan los enlaces que siguen al lado (enlaces116.mjs).
+const L116=6.25,rampa116=112,ras116=14
 function calzada116(ids,inicial){
  const eje=cadena(ids),s=medir(eje),L=s.at(-1),n=ceil(L/3.8),puntos=[]
  for(let k=0;k<=n;k++){
   const d=L*k/n,[x,z]=enEje(eje,s,d),orilla=suave(min(d,L-d)/30)
-  puntos.push([mm(x),mm(z),k&&k<n?mm(L116*suave(min(d,L-d)/rampa116)):0,mm(3.6+.5*orilla)])
+  puntos.push([mm(x),mm(z),k&&k<n?mm(L116*suave((min(d,L-d)-ras116)/(rampa116-ras116))):0,mm(3.6-.3*orilla)])
  }
  const vieja=base.find(t=>t[0]==='Avenida Calle 116'&&t[7][0][0]===inicial)
  if(!vieja)throw Error('Falta el tablero '+inicial)
  return {eje,clave:'Avenida Calle 116|Avenida Calle 116|'+vieja[7][0][0]+','+vieja[7][0][1],
-  tablero:['Avenida Calle 116','Avenida Calle 116',2,4.1,1,false,true,puntos,[]]}
+  tablero:['Avenida Calle 116','Avenida Calle 116',2,3.3,1,false,true,puntos,[]]}
+}
+// La ciclorruta sube por la mitad, como parte del puente: una losa que llena el espacio entre las dos calzadas, a su altura.
+// Valor 3 en los bordes: sin baranda propia, la separan los muros de las calzadas. En las puntas sigue el sendero del separador.
+function ciclo116([a,b]){
+ const A=a.tablero[7],B=b.tablero[7],puntos=[]
+ for(const [x,z,h,w] of A){
+  let m=null
+  for(let i=1;i<B.length;i++){
+   const [c,d,H,W]=B[i-1],[e,f,g,q]=B[i],u=e-c,v=f-d,t=max(0,min(1,((x-c)*u+(z-d)*v)/(u*u+v*v||1))),D=hypot(x-c-u*t,z-d-v*t)
+   if(!m||D<m.D)m={D,x:c+u*t,z:d+v*t,h:H+(g-H)*t,w:W+(q-W)*t}
+  }
+  const alto=(h+m.h)/2
+  puntos.push([mm((x+m.x)/2),mm((z+m.z)/2),mm(alto),mm(1.18+(m.D/2-max(w,m.w)-.17-1.18)*suave(alto/.25)),3])
+ }
+ const uno=puntos.findIndex(p=>p[2]>.01),otro=puntos.findLastIndex(p=>p[2]>.01),r=puntos.slice(uno-1,otro+2)
+ r[0][2]=r.at(-1)[2]=0;r[0][3]=r.at(-1)[3]=1.18
+ return ['Avenida Calle 116','Ciclorruta central',1,1.18,1,false,true,r,[]]
 }
 const reemplazos=[calzada116([89439183,29979599,29979596],-1296.05),calzada116([89986481,24234035,1333094050],-1445.81)]
 
@@ -213,7 +232,7 @@ r+="import {tablerosPortalNorte} from './portalVial.js'\nimport {tablerosTitan} 
 r+='// Tableros que reemplazan a los de tableros.js, con sus rampas completas.\nexport const reemplazos={\n'
 r+=[...reemplazos,lazo92].map(q=>J(q.clave)+':'+J(q.tablero)).join(',\n')+'\n}\n'
 r+='// Rampas de las orejas que suben hasta un tablero.\nexport const tablerosOrejas=[\n'+orejas.map(o=>J(o.tablero)).join(',\n')+'\n]\n'
-r+='// Losas que tableros.js no trae.\nexport const tablerosNuevos=[\n'+cruce50.map(o=>J(o.tablero)).join(',\n')+'\n]\n'
+r+='// Losas que tableros.js no trae.\nexport const tablerosNuevos=[\n'+[...cruce50.map(o=>o.tablero),ciclo116(reemplazos)].map(J).join(',\n')+'\n]\n'
 r+='// Calzadas cubiertas por esos tableros: 0, entera; [i,x,z,sube], partida en x,z.\nconst niveles='+J(niveles)+'\n'
 r+='// Árboles del inventario dentro de una rampa.\nconst talados='+J(Object.fromEntries(Object.entries(talados).map(([k,v])=>[k,[...v]])))+'\n'
 r+=`// Postes, señales y mobiliario no van dentro de la huella de estos tableros.

@@ -1,54 +1,12 @@
-// node source/compilar_corredores.mjs --check && node source/prueba_corredores.mjs
+// En las calles 72, 85, 92, 94, 100 y 116, lo que se dibuja con ángulo sigue su vía o la planta de su edificio.
+// En Batch.box un ángulo positivo hace crecer z con x: con el signo al revés, los muros y las bancas salían torcidos.
 import assert from 'node:assert/strict'
-import {readdirSync,readFileSync} from 'node:fs'
-import {gunzipSync} from 'node:zlib'
-import {preparar} from './prueba_carga.mjs'
-import {fachadas,perfiles,calles} from '../dist/corredoresDatos.js'
-import {ambiente,perfilCorredor} from '../dist/corredores.js'
-import {idEstacion} from '../dist/estacion69.js'
-
-const raiz=new URL('../dist/ciudad/',import.meta.url)
-const sectores=new Set(),pendientes=new Set(fachadas.map(([id])=>id))
-assert.equal(pendientes.size,fachadas.length,'Cada predio recibe un solo acabado')
-assert.equal(ambiente('Calle sin perfil',0,0),undefined)
-for(const [vias,eje,min,max] of calles){
- const d=(min+max)/2
- for(const nombre of vias)assert.ok(ambiente(nombre,eje==='x'?d:0,eje==='z'?d:0),nombre)
-}
-for(const [id,frente,k] of fachadas){
- const ficha=perfilCorredor(id)
- assert.ok(ficha.detalle&&ficha.modulo>0&&ficha.tipo===perfiles[k].tipo)
- assert.equal(ficha.frente,frente)
-}
-pendientes.add(idEstacion)
-for(const nombre of readdirSync(raiz).sort()){
- if(!/^-?\d+_-?\d+\.bin$/.test(nombre))continue
- const datos=JSON.parse(gunzipSync(readFileSync(new URL(nombre,raiz))))
- for(const [id,,,anillo,frentes] of datos[1]){
-  if(!pendientes.delete(id))continue
-  sectores.add(nombre.slice(0,-4))
-  if(id===idEstacion)continue
-  const {frente}=perfilCorredor(id)
-  assert.ok(frente>=0&&frente<anillo.length&&frentes.includes(frente),'Frente inválido '+id)
- }
-}
-assert.equal(pendientes.size,0)
-const {construirSector,limpiar}=await preparar()
-try{
- let vertices=0
- for(const id of sectores){
-  const g=await construirSector(id,2)
-  assert.ok(g.children.length,id)
-  for(const o of g.children){
-   const m=o.geometry
-   assert.ok(o.material?.isMaterial&&Number.isFinite(m.boundingSphere?.radius),id)
-   for(const a of Object.values(m.attributes)){
-    const datos=a.array
-    for(let i=0;i<datos.length;i++)if(!Number.isFinite(datos[i]))assert.fail('Dato de malla inválido en '+id)
-   }
-   vertices+=m.attributes.position.count
-   m.dispose()
-  }
- }
- console.log({tramos:calles.length,fachadas:fachadas.length,sectores:sectores.size,vertices})
-}finally{await limpiar()}
+import {auditar} from './auditar_corredores.mjs'
+// Bordes curvos: cada tramo sigue su propia curva y no la vía.
+const CURVOS=new Set(['bordeJardineraHDI','antejardinOnceA116'])
+const {hallazgos,errores}=await auditar()
+assert.deepEqual(errores,[],'todas las celdas se dibujan')
+const mal=hallazgos.filter(h=>h.tipo==='signo'&&!CURVOS.has(h.funcion.split(':')[0]))
+assert.equal(mal.length,0,'ángulo con el signo al revés:\n'+mal.slice(0,12).map(h=>`calle ${h.calle}, ${h.funcion} en ${h.x},${h.z}: tuerce ${h.hoy}° y con el otro signo ${h.otro}°`).join('\n'))
+console.log('Corredores: ángulos bien en las seis calles')
+process.exit(0)

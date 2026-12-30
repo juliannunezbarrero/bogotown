@@ -1890,7 +1890,7 @@ function mobiliarioCruceCarrera8(b,n){
     for(const d of [0,1.04])
       b.box('cement',0xb6b4a8,x+d,.318,z,.86,.068,.61,.028)
   }
-  const postes=[[1022.58,857.85],[1015.94,849.25]]
+  const postes=[[1022.58,857.85],[1017.69,849.25]]
   for(const [x,z] of postes){
     b.rod('cement',0xa5a69a,[x,.19,z],[x-.02,7.14,z+.028],.144,.092,10)
     b.box('solid',0x777f77,x+.111,2.61,z,.22,.58,.392)
@@ -2169,7 +2169,7 @@ function espacioCarreraNovena85(b,n){
     b.rod('solid',0xe1dbcd,[X,.50,Z],[X,.59,Z],.096,.073,8)
   }
   b.box('solid',0x8e9088,880.23,.55,862.02,.37,.65,.33)
-  for(const [X,Z] of [[881.04,860.11],[882.26,860.81],[883.51,861.49]])for(let j=0;j<4;j++){
+  for(const [X,Z] of [[877.04,860.11],[878.26,860.81],[879.51,861.49]])for(let j=0;j<4;j++){
     const y=.21+j*.137
     b.rod('solid',j%2?0x544e40:0xc1a44d,[X,y,Z],[X,y+.137,Z],.048,.047,7)
   }
@@ -5547,12 +5547,11 @@ function refugioQuinceP37Calle85(b,n){
     const [x,y,z]=par[i],[X,Y,Z]=par[i+1]
     b.rod('cement',0xa4a59f,[x,.125,z],[X,.125,Z],.077,.077,7)
   }
-  for(const x of [99.73,101.16]){
-    const z=815.34-.12*(x-99.73)
+  for(const [x,z] of [[98.45,816.5],[98.7,817.6]]){
     b.rod('steel',0x736f60,p(x,.20,z),p(x,.78,z),.055,.052,8)
     b.rod('solid',0xb79e5c,p(x,.56,z),p(x,.65,z),.057,.055,8)
   }
-  for(const [x,z] of [[98.12,817.12],[108.92,839.12]]){
+  for(const [x,z] of [[98.12,817.12],[110.67,839.12]]){
     b.rod('steel',0x787f7a,p(x,.20,z),p(x,7.72,z),.076,.052,9)
     b.rod('solid',0x313833,p(x,.25,z),p(x,.54,z),.082,.080,8)
     for(const d of [-1,1]){
@@ -5577,7 +5576,7 @@ function refugioQuinceP37Calle85(b,n){
     for(const [P,Q] of [[A,B],[B,C],[C,D]])b.rod('steel',0x656f66,P,Q,.035,.034,8)
   }
   for(let j=0;j<4;j++){
-    const x=108.95+j*4.83,z=808.83+.052*j
+    const x=110.70+j*4.83,z=808.83+.052*j
     b.box('cement',0xab9a81,x,.385,z,1.92,.59,.56,-.018)
     b.box('clay',0xaa775b,x,.718,z,1.84,.08,.54,-.018)
   }
@@ -6803,7 +6802,7 @@ function esquinasCarreraDiecinueveBP48(b,n){
     for(const a of [-.23,.23])b.rod('steel',0x747d76,[x+a,.22,z],[x+a,.90,z],.035,.035,7)
     b.rod('steel',0x747d76,[x-.23,.90,z],[x+.23,.90,z],.035,.035,7)
   }
-  for(const [x,z] of [[-288.31,843.16],[-290.31,843.22],[-292.31,843.28],[-294.31,843.34]]){
+  for(const [x,z] of [[-291.81,840.62],[-293.31,840.75],[-294.96,840.93],[-296.61,841.0]]){
     b.box('solid',0xac8c46,x,.246,z,.46,.071,.24,.027)
     b.rod('solid',0xc5a74f,[x,.29,z],[x,.92,z],.049,.041,7)
     b.rod('solid',0xe2dfd2,[x,.66,z],[x,.72,z],.053,.052,7)
@@ -6813,7 +6812,7 @@ function esquinasCarreraDiecinueveBP48(b,n){
     const v=[[x,4.33,z],[x,3.31,z],[x-.97,3.18,z+.19],[x-1.13,4.12,z+.19]]
     b.face('solid',v,0x657d52);b.face('solid',v.slice().reverse(),0x718b5b)
   }
-  const x=-287.91,z=842.97
+  const x=-291.70,z=840.05
   b.rod('steel',0x777f76,[x,.23,z],[x,2.74,z],.050,.044,8)
   for(let j=0;j<18;j++){
     const a=j*Math.PI/9,e=(j+1)*Math.PI/9,p=t=>[x+.27*Math.cos(t),2.42+.27*Math.sin(t),z-.029]

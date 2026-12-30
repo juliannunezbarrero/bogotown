@@ -14,9 +14,13 @@ assert.equal(await pronto(p,600),false,'sin cuadro no avanza')
 pintar();assert.equal(await pronto(p,50),true)
 // Oculta, trescientas pausas con trabajo pasan sin un solo cuadro.
 document.hidden=true
-const inicio=performance.now()
+// Con la máquina ocupada el reloj de pared engaña: se cuentan las esperas al reloj.
+let relojes=0;const relojReal=globalThis.setTimeout
+const contar=(f,ms,...a)=>{if(ms>=20)relojes++;return relojReal(f,ms,...a)}
+globalThis.setTimeout=contar
 for(let i=0;i<300;i++){const t=performance.now();while(performance.now()-t<1.1);await cuadro()}
-assert.ok(performance.now()-inicio<1500,'las pausas no esperan al reloj mientras haya trabajo')
+globalThis.setTimeout=relojReal
+assert.equal(relojes,0,'las pausas no esperan al reloj mientras haya trabajo')
 // Sin trabajo que hacer no se queda dando vueltas.
 let vueltas=0;const fin=performance.now()+400
 while(performance.now()<fin){await cuadro();vueltas++}

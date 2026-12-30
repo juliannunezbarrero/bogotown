@@ -33,7 +33,7 @@ async function medir(mobile,conBanco){
   if(t>=4.5)bus.v=0
   if(t===6){p.seat={};s.puerta(p.seat,true)}
   if(t>=6)p.v=(t-6)*8
-  if(t===7)s.pito(p.seat)
+  if(t===7)s.pito(p.seat,undefined,.3)
   s.actualizar(1/30,p,{velocidad:0,salto:0},1,false,
    t>=6?autos:t>=1&&t<3?[autos[0]]:[],false,t>=3.5&&t<5.5?[bus]:[])
  }

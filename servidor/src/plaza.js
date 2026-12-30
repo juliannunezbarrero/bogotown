@@ -5,6 +5,9 @@
 //   entrar {nombre}  ·  p {d:[x,z,n,h,a,v,s,m,ap,pi,sa]}  ·  f {ve,b,v}  ·  tiro · puno · golpe {a,daño,p} · baja {a} · cae · chat · partida
 // y salen: hola {id,jugadores}  ·  l {j:[[id,...d],...]}  ·  los demás con de:<id del que manda>  ·  sale {de}
 export const CUPO=50,LARGO=1024
+// Las salas son para quien juega en bogo.town, y para quien prueba el juego en su computador o en su red. El navegador dice en Origin de
+// qué página viene la conexión y la página no lo puede cambiar. Un programa sí: contra eso está el freno de abajo.
+export const deCasa=origen=>/^https?:\/\/(bogo\.town|localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d+\.\d+)(:\d+)?$/.test(origen||'')
 const CADA=95,CERCA=450,LEJOS=10,DATOS=11
 // Freno por jugador: una ráfaga de 120 mensajes y 60 por segundo sostenidos. Un jugador normal manda unos 12, y con
 // ametralladora, 35. A quien siga pasándose se le cierra la conexión.
