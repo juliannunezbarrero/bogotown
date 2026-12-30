@@ -446,6 +446,21 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   }
   if(subir&&!bici(q))pulso(mezcla,t+.13,.42,.13,310,1650,'ruido',.09)
  }
+ // Vidrio de la puerta: el golpe y los pedazos que caen.
+ function vidrio(){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime
+  pulso(exterior,t,.09,.5,2600,500);pulso(exterior,t,.3,.34,7200,3100)
+  for(let i=0;i<7;i++)pulso(exterior,t+.05+i*.045+Math.random()*.03,.12,.07,3600+Math.random()*3400,2600,'triangle',.002)
+ }
+ // Prender sin abrir ni cerrar la puerta.
+ function arranque(q){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime
+  if(!(banco&&!q.ride&&muestra(mezcla,t,8.5,1.43,.2,q.sport?1.14:1)))pulso(mezcla,t,.42,.15,310,1650,'ruido',.09)
+ }
  // Con `dura` suena ese tiempo. Sin ella sigue hasta llamar a parar(), que es lo que devuelve.
  function pito(q,pos,dura){
   const c=contexto();if(!c||!q)return
@@ -588,7 +603,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    empuje+=(avance-empuje)*(1-Math.exp(-dt*3))
    const carga=acelerar*limitar((t-cambio+.065)/.065)
    const rpm=(.48+v*[.235,.124,.091,.067][marcha]+.29*carga)*(moto?1.41:q.sport?1.18:q.suv?.88:1)
-   const fuerza=pedal||q.salud===0?0:.151+.031*rpm+(.055+.056*empuje)*carga
+   const fuerza=pedal||q.salud===0||q.robo?.apagado?0:.151+.031*rpm+(.055+.056*empuje)*carga
    rodar(propio,t,rpm,fuerza,(moto?1240:510)+(260+240*empuje)*carga+180*rpm,
     (pedal?.026:.098)*limitar(v/(pedal?9:19)),(pedal?845:480)+v*39)
   }
@@ -828,5 +843,5 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena,vidrio,arranque}
 }

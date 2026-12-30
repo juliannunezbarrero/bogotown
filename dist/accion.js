@@ -33,6 +33,8 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  // Gatillos del mando, aparte del ratón para que soltar uno no anule al otro.
  let gatillo=false,apretado=false,apunta=false
  const llevado=[0,0,0,0],direccion=new T.Vector3(),pos=new T.Vector3()
+ // Rumbo hacia la puerta que se está forzando, o null. Mientras tanto no se salta, no se golpea ni se cambia de arma.
+ let manos=null
  const estado={x:p.x,y:0,z:p.z,a:rumbo,suelo:0,velocidad:0,salto:0,vertical:0,arma:0,ataque:-1,apuntar:false,visible:false,pitch:0,combo:0}
  const sueloCam=(x,z)=>altura(x,z)+piso.nivelCamara(x,z)
  const seg=seguimiento(T,camera,(x,z,r,y)=>piso.bloqueaCamara(x,z,r,y),sueloCam,()=>piso.techoCamara??Infinity)
@@ -79,11 +81,11 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   })
  }
  function salto(){
-  if(!habilitado()||p.seat)return
+  if(!habilitado()||p.seat||manos!==null)return
   activar();fis.pedir()
  }
  function cambiar(i){
-  if(!habilitado()||p.seat)return
+  if(!habilitado()||p.seat||manos!==null)return
   const propias=arsenal.propias()
   let nueva
   if(typeof i==='object')nueva=i
@@ -110,16 +112,19 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   say(tr(cam3?'Tercera persona':'Primera persona'))
  }
  function atacar(){
-  if(!habilitado()||p.seat||estatica)return
+  if(!habilitado()||p.seat||estatica||manos!==null)return
   activar();mantener=true;recien=true
  }
  // Se llama en cada cuadro; el golpe o tiro suelto sale al apretar.
  function gatillos(dispara,apuntando){
   apunta=apuntando
   if(dispara===apretado)return
-  apretado=dispara;gatillo=dispara&&habilitado()&&!p.seat&&!estatica
+  apretado=dispara;gatillo=dispara&&habilitado()&&!p.seat&&!estatica&&manos===null
   if(gatillo){activar();recien=true}
  }
+ function ocupar(a){if(a!==null)detener();manos=a}
+ // El gesto del golpe sin que pegue en nada.
+ function amago(){if(fase<0){fase=0;combo=1-combo;disparo=true}}
  function detener(){mantener=mirando=recien=gatillo=apunta=false;golpear.classList.remove('held');saltar.classList.remove('held')}
  function reiniciar(){
   detener();seg.reiniciar();fis.reiniciar();fx.limpiar();acierto=0;fase=-1;temblor=0;vel=0;rumbo=anteriorA=p.a
@@ -179,12 +184,13 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const apuntar=arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
   let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a
   if(vel<.16&&fase<0&&!apuntar&&Math.abs(atan2(sin(p.a-rumbo),cos(p.a-rumbo)))<.56)objetivo=rumbo
+  if(manos!==null)objetivo=manos
   const giro=atan2(sin(objetivo-rumbo),cos(objetivo-rumbo))
   rumbo+=giro*(1-exp(-dt*(fase>=0||apuntar?31:14)))
   if(Math.abs(anteriorA-p.a)>2.95)rumbo=objetivo
   anteriorA=p.a
   const suelo=altura(p.x,p.z)+piso.offset+piso.apoyo()+fis.apoyo
-  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
+  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,manos:manos!==null,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
  }
  // retrato(camera): otra cámara mira al jugador, que se dibuja aunque se juegue en primera persona.
  let retrato=null,montado=null
@@ -263,5 +269,5 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   reticula()
  }
  UI()
- return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado}}
+ return {get figura(){return avatar?.raiz},marcha:fis,preparado,vestir,retratar(f){retrato=f;seg.reiniciar();invalidar()},tecla,gatillos,ocupar,golpe:amago,reiniciar,detener,colocar,animar,preparar,alternar,get salto(){return fis.salto},get cam3(){return cam3},get holgura(){return seg.holgura},get estado(){return estado}}
 }

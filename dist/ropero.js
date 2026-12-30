@@ -11,20 +11,20 @@ import {PERSONA} from './protagonista.js'
 export const PINTAS=[
  {id:PERSONA,nombre:'Buzo café y pantalón oscuro',nota:'La de siempre',precio:0},
  // El Baratillo de Unilago
- {id:'obrero01',nombre:'Camisa de jean y jean claro',tienda:'unilago',grupo:'Ropa de calle',precio:16000},
- {id:'hombre04',nombre:'Buzo negro y pantalón cargo',tienda:'unilago',grupo:'Ropa de calle',precio:18000},
- {id:'repartidor01',nombre:'Leñadora roja y botas',tienda:'unilago',grupo:'Ropa de calle',precio:20000},
- {id:'hombre17',nombre:'Buzo azul y gris',tienda:'unilago',grupo:'Ropa de calle',precio:22000},
- {id:'rappi01',nombre:'Domiciliario con maleta',tienda:'unilago',grupo:'Dotaciones',precio:30000},
- {id:'vigilante01',nombre:'Uniforme de vigilante',tienda:'unilago',grupo:'Dotaciones',precio:60000},
+ {id:'obrero01',nombre:'Camisa de jean y jean claro',tienda:'unilago',grupo:'Ropa de calle',precio:120000},
+ {id:'hombre04',nombre:'Buzo negro y pantalón cargo',tienda:'unilago',grupo:'Ropa de calle',precio:140000},
+ {id:'repartidor01',nombre:'Leñadora roja y botas',tienda:'unilago',grupo:'Ropa de calle',precio:220000},
+ {id:'hombre17',nombre:'Buzo azul y gris',tienda:'unilago',grupo:'Ropa de calle',precio:130000},
+ {id:'rappi01',nombre:'Domiciliario con maleta',tienda:'unilago',grupo:'Dotaciones',precio:180000},
+ {id:'vigilante01',nombre:'Uniforme de vigilante',tienda:'unilago',grupo:'Dotaciones',precio:250000},
  // Bulevar Niza
- {id:'hombre05',nombre:'Chaleco beige de reportero',tienda:'niza',grupo:'Casual',precio:34000},
- {id:'hombre12',nombre:'Chaqueta de jean',tienda:'niza',grupo:'Casual',precio:38000},
- {id:'hombre07',nombre:'Blazer gris con jean',tienda:'niza',grupo:'Casual',precio:48000},
+ {id:'hombre05',nombre:'Chaleco beige de reportero',tienda:'niza',grupo:'Casual',precio:220000},
+ {id:'hombre12',nombre:'Chaqueta de jean',tienda:'niza',grupo:'Casual',precio:240000},
+ {id:'hombre07',nombre:'Blazer gris con jean',tienda:'niza',grupo:'Casual',precio:380000},
  // Centro Andino
- {id:'oficina06',nombre:'Camisa blanca y pantalón negro',tienda:'andino',grupo:'Oficina',precio:70000},
- {id:'hombre03',nombre:'Blazer de paño',tienda:'andino',grupo:'Oficina',precio:85000},
- {id:'oficina05',nombre:'Traje negro con corbata',tienda:'andino',grupo:'De gala',precio:140000}
+ {id:'oficina06',nombre:'Camisa blanca y pantalón negro',tienda:'andino',grupo:'Oficina',precio:450000},
+ {id:'hombre03',nombre:'Blazer de paño',tienda:'andino',grupo:'Oficina',precio:900000},
+ {id:'oficina05',nombre:'Traje negro con corbata',tienda:'andino',grupo:'De gala',precio:1800000}
 ]
 // Persona que se dibuja con esa pinta puesta.
 export const personaDe=id=>id&&id!==PERSONA?PERSONA+'+'+id:PERSONA

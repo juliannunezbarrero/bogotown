@@ -24,7 +24,7 @@ const SERVIDOR='wss://salas.bogo.town'
 function preferencia(clave){
  try{return localStorage.getItem('bogotown.'+clave)||''}catch{return ''}
 }
-const ENVIO=.1,PREMIO=2000,CUPO=50
+const ENVIO=.1,PREMIO=120000,VICTORIA=600000,CUPO=50
 // Se dibuja con un pequeño atraso, entre dos posiciones conocidas: así el paso y los carros van parejos aunque la red no.
 const ATRASO=.14,ADELANTO=.25
 // Personajes completos a la vez, los más cercanos. Cada uno son unos miles de triángulos y su propio esqueleto, así que
@@ -156,7 +156,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
    final.querySelector('button').onclick=()=>{final.hidden=true}
    final.hidden=false
    partida=null;marcador.hidden=true
-   if(!empate&&lider.nombre.endsWith('(tú)')){arsenal.sumar(10000);say(tr('¡Ganaste la partida! +{plata}',{plata:pesos(10000)}))}
+   if(!empate&&lider.nombre.endsWith('(tú)')){arsenal.sumar(VICTORIA);say(tr('¡Ganaste la partida! +{plata}',{plata:pesos(VICTORIA)}))}
   }
  }
 

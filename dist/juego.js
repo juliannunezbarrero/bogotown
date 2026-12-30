@@ -13,7 +13,7 @@ import {mirada,orientar} from './mirada.js'
 import {mandoListo,segun,doble,glifo} from './leyendas.js'
 import {circular} from "./rodantes.js"
 import {ambulancias} from './ambulancias.js'
-import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
+import {anticipoTransito,transito,limpiarTransito,retirarAuto,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono,tactil} from './telefono.js'
 import {insistir,cuadro,alCuadro} from './turnos.js'
@@ -74,6 +74,7 @@ import {multijugador} from './multijugador.js'
 import {enemigos} from './enemigos.js'
 import {sonidos} from './sonidos.js'
 import {policia} from './policia.js'
+import {robos,ficha,herramientas,HERRAMIENTAS} from './robo.js'
 import {precargaGeometria} from './precargaGeometria.js'
 import {plan} from './planificador.js'
 import {calentarFuentes} from './fuentes.js'
@@ -634,7 +635,8 @@ const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
-const mecanica=taller({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),auto:()=>ultimoAuto,reparar:c=>desgasteAutos.reparar(c),ley,alPagar:()=>ruidos.compra()})
+const mecanica=taller({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),auto:()=>ultimoAuto,reparar:c=>desgasteAutos.reparar(c),ley,alPagar:()=>ruidos.compra(),
+ robo:{herramientas:HERRAMIENTAS,tiene:herramientas.tiene,guardar:herramientas.guardar,valor:c=>ficha(c).valor,reparo:c=>robo.reparo(c),vender:venderAuto}})
 let ultimoAuto=null
 // Con una misión o un turno en marcha el mapa solo muestra lo de ese encargo.
 const enEncargo=()=>mision.activa||camello.activo
@@ -654,12 +656,22 @@ const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,
  habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
 const vestuario=ropa({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),vestir:id=>jugador.vestir(id),alComprar:()=>ruidos.compra()})
+const robo=robos({hud:$('#hud'),p,gente,say,ley,ruidos,jugador,ocupado,
+ alarmar:alarmaPeatones,tomar:abordar,salir:()=>use(),liberar:()=>raton?.soltar(),retomar:()=>{if(!tactil&&!document.body.classList.contains('mando'))raton.tomar()},
+ vidrio:(c,q)=>restos.soltar({x:q.x,z:q.z,nx:-sin(q.a),nz:cos(q.a),auto:true},altura(q.x,q.z)+(c.nivel||0)+1.1,2.6)})
+// El comprador se lleva el carro: vuelve a la reserva de donde salió.
+function venderAuto(c){
+ if(c===ultimoAuto)ultimoAuto=null
+ if(traffic.includes(c))retirarAuto(c)
+ else if(c.pool)parqueo.quitar(c)
+ else{c.obj.visible=false;c.x=c.z=1e5;c.robo=undefined}
+}
 const hogar=casas({parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
  mundo:{T,scene,mats,altura,piso,camera,renderer,jugador,invalidar:()=>suavizado.invalidar(),
   puede:()=>viajando||jugadorSalud.muerto?tr('Espera a llegar'):ley.estrellas?tr('Con la policía detrás no te dejan subir'):null}})
 async function viajar(x,z,a,pitch,nombre,reinicio=false,tablero=0,porMapa=false){
  if(viajando)return
- hogar.cancelar()
+ hogar.cancelar();robo.limpiar()
  soltarVista();viajando=true;stop();sincronizarAudio()
  $('#status').textContent=tr('Preparando {nombre}…',{nombre:tr(nombre)});$('#loading').hidden=false
  try{
@@ -927,8 +939,19 @@ for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()
  if(p.seat?.avion||hogar.adentro||viajando)return
  try{sessionStorage.setItem('bogotown.regreso',[p.x,p.z,Math.atan2(Math.sin(p.a),Math.cos(p.a)),.09].map(n=>n.toFixed(3)).join())}catch{}
 })
+// Subirse a uno al que ya se le abrió la puerta. quitado: llevaba conductor, que queda en la calle y denuncia.
+function abordar(c,quitado){
+ const msg=enter(piso,bajarConductor,c)
+ if(msg){say(tr(msg));return false}
+ ruidos.puerta(c,quitado)
+ if(quitado)ley.crimen('robo')
+ alSubir();return true
+}
+function alSubir(){jugador.reiniciar();suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()}
 function use(){
- if(paused||viajando||jugador.marcha.enVuelo||jugador.salto>.025)return
+ if(paused||viajando)return
+ if(robo.activo){robo.usar();uiTime=-1e4;return}
+ if(jugador.marcha.enVuelo||jugador.salto>.025)return
  // Adentro de la casa E solo sirve para lo de la casa.
  if(hogar.usar()){uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
@@ -937,16 +960,17 @@ function use(){
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
  if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
- const robo=ocupado(cerca)
+ if(!p.seat&&!piso.enBus&&robo.intentar(cerca)){soltarVista();uiTime=-1e4;return}
+ const quitado=ocupado(cerca)
  soltarVista();const anterior=p.seat,msg=enter(piso,bajarConductor)
  if(msg){say(tr(msg));return}
  ruidos.puerta(anterior||p.seat,!anterior)
- if(robo)ley.crimen('robo')
+ if(quitado)ley.crimen('robo')
  if(anterior){
   piso.bajar(anterior)
   if(!anterior.avion&&!anterior.ride&&!anterior.tm&&!anterior.bus){ultimoAuto=anterior;hogar.estacionar(anterior)}
  }
- jugador.reiniciar();suavizado.invalidar();hood=false;uiTime=-1e4;updateUI()
+ alSubir()
 }
 // Interior del bus que se maneja: se descarga la primera vez que se mira desde el puesto (cabinaBus.js).
 let cabina=null,pidiendoCabina=false
@@ -1042,7 +1066,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyR'){volver()}
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
- if(e.code==='KeyK')camello.alternar()
+ if(e.code==='KeyK'&&!robo.activo)camello.alternar()
  if(!pruebas)return
  if(e.code==='KeyI')rendimiento()
  if(e.code==='KeyT')alternarFiltro()
@@ -1055,6 +1079,7 @@ raton=mirada(view,{
  disponible:()=>!paused&&!viajando&&cargaInicial.hidden&&!document.hidden&&!gente.ocupado&&!hogar.ocupado,
  limpia:()=>clean,cambiar:updateUI,pausar:pause,
  mover(dx,dy,tactil){
+  if(robo.arrastrar(dx,dy,tactil))return
   soltarVista()
   orientar(p,dx,dy,tactil)
  }
@@ -1066,7 +1091,7 @@ mandoListo.then(m=>{joy=m.mando(document,{p,
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
  mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
- usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})}).catch(e=>console.warn('Mando',e))
+ usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>{if(!robo.activo)camello.alternar()},pito:pitar})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
 function stickMove(e){
@@ -1298,18 +1323,23 @@ function tick(now){
   let gas=Number(!!(keys.KeyW||keys.ArrowUp))-Number(!!(keys.KeyS||keys.ArrowDown))
   let s=Number(!!keys.KeyD)-Number(!!keys.KeyA),turn=Number(!!keys.ArrowRight)-Number(!!keys.ArrowLeft)
   if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
-  if(!p.seat)p.a+=turn*dt*1.95
+  if(!p.seat&&!robo.jugando)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
+  // Forzando un carro, las teclas y la palanca mueven las agujas y robo.js lleva al jugador hasta la puerta.
+  if(robo.jugando)robo.leer(clamp(s+right+joy.side+turn,-1,1),clamp(gas+fwd+(p.seat?0:joy.f),-1,1),dt)
+  robo.actualizar(dt)
+  const robando=robo.activo
+  if(robando){f=robo.control.f;side=robo.control.side}
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
-  const freno=keys.Space||joy.freno
+  const freno=robando||keys.Space||joy.freno
   if(!quieta)p.movilidad.avanzar(p,dt)
   // Incorporar las caras visibles antes de que el tráfico consulte el rojo.
   // La segunda llamada sólo procesa cambios de sectores durante este cuadro.
   lucesCruce(p)
   for(let i=0;i<it;i++){
-   if(step(dt/it,f,side,freno,keys.ShiftLeft||keys.ShiftRight||joy.correr||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
+   if(step(dt/it,f,side,freno,robando?robo.control.correr:keys.ShiftLeft||keys.ShiftRight||joy.correr||(!p.seat&&hypot(fwd,right)>.91),piso,jugador.marcha)===2){
      if(diagnostico&&interiorMapa(p.x,p.z,9))diagnostico.espera()
      if(now-lastMsg>3300){
       say(interiorMapa(p.x,p.z,9)?tr('Cargando la siguiente cuadra…'):segun(tr('Límite del mapa · G para viajar'),tr('Límite del mapa · Cruceta ↑ para viajar')));lastMsg=now
@@ -1408,15 +1438,17 @@ function tick(now){
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
-   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
-   if(casa)informar('#action span',casa)
+   $('#action').hidden=robo.activo?false:hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
+   if(robo.activo)informar('#action span',robo.etiqueta)
+   else if(casa)informar('#action span',casa)
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle
+   else if(p.seat&&!volando)informar('#action span',tr('Bajar'))
    else if(cabina)informar('#action span',tr(cabina.texto))
    else if(charlar)informar('#action span',charlar)
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
    else if(cerca){
     const quitar=!cerca.ride?'Quitar carro':cerca.tipo==='bike'?'Quitar bicicleta':'Quitar moto'
-    informar('#action span',cerca.avion?tr('Subir a la avioneta'):cerca.tm?tr('Manejar TransMilenio'):cerca.bus?tr(cerca.bus.servicio==='intermunicipal'?'Manejar bus intermunicipal':'Manejar SITP'):ocupado(cerca)?tr(quitar):cerca.ride?tr('Subir a {modelo}',{modelo:tr(cerca.modelo)}):tr('Subir al carro'))
+    informar('#action span',cerca.avion?tr('Subir a la avioneta'):cerca.tm?tr('Manejar TransMilenio'):cerca.bus?tr(cerca.bus.servicio==='intermunicipal'?'Manejar bus intermunicipal':'Manejar SITP'):ocupado(cerca)?tr(quitar):robo.rotulo(cerca)??(cerca.ride?tr('Subir a {modelo}',{modelo:tr(cerca.modelo)}):tr('Subir al carro')))
    }
    if(p.seat){
     const estado=p.seat.salud??100

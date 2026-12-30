@@ -34,7 +34,7 @@ export function zonaExterior(x,z){
 function restablecer(q){
  q.enFila=q.recogiendo=q.enParada=false;q.salidaTaxi=q.salidaBus=q.proximaParada=0
  q.ambarX=undefined;q.hastaRojo=Infinity
- q.tomado=false;q.salud=100;q.nx=null
+ q.tomado=false;q.salud=100;q.nx=null;q.robo=undefined
  q.subterraneo=undefined;q.nivelRuta=0
 }
 function ocultar(q){
@@ -66,6 +66,12 @@ function devolver(q){
  if(q.bus?.propia)rotularBus(q,q.bus.propia)
  // El dual no tiene circuito en el núcleo: queda guardado hasta volver a salir.
  if(q.soloExterior){q.inactivo=true;q.obj.visible=false;q.x=q.z=1e5}
+}
+// El que se vendió: sale de la calle y vuelve al tráfico como otro carro.
+export function retirarAuto(q){
+ ocultar(q);liberar(q)
+ if(exterior)q.exterior=true
+ else devolver(q)
 }
 // Corredor de cada bus: el dual solo por la Séptima; los zonales por avenidas
 // anchas, salvo la Séptima. Ambos siguen siempre la misma vía y sin desniveles; al acabarse el

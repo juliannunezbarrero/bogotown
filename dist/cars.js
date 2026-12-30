@@ -1291,7 +1291,8 @@ function mostrar(q,p,dt,conductor){
   q.urgencia.value=prendida?1:0
   if(prendida)alumbrarCalle(q)
  }
- if(!conductor){q.luz.set(0,0,0);return}
+ // Con la alarma sonando prende y apaga las luces (robo.js).
+ if(!conductor){const l=q.robo?.alarma||0;q.luz.set(l,l,0);return}
  const dx=q.x-q.ultimoX,dz=q.z-q.ultimoZ
  const d=dx*sin(q.a)-dz*cos(q.a)
  const v=dt>0&&abs(d)<3?d/dt:0

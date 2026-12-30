@@ -206,7 +206,7 @@ export function parqueados(crear,mobile) {
     }
     ocupados.delete(posiciones.get(q))
     posiciones.delete(q)
-    q.garaje=null
+    q.garaje=null;q.robo=undefined
     q.obj.visible=false
     q.x=q.z=1e5
     q.salud=100

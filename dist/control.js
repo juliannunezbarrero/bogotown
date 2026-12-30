@@ -25,13 +25,13 @@ export function reset(){
  cars.forEach((q,i)=>{
   detenerGolpe(q)
   const [x,z,a,bahia]=places[i]
-  Object.assign(q,{bahia,salud:100,desplazado:false,contacto:0,apoyo:0,inclinacionVial:undefined})
+  Object.assign(q,{bahia,salud:100,desplazado:false,contacto:0,apoyo:0,inclinacionVial:undefined,robo:undefined})
   if(q.pool){q.obj.visible=false;return}
   ubicarAuto(q,x,z,a);q.obj.visible=true
  })
  for(let i=rides.length-1;i>=0;i--)if(rides[i].delTrafico)devolverPiloto(actor,i)
  for(const q of rides){
-  Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null})
+  Object.assign(q,q.origen,{tomado:false,ocultaCapo:false,px:null,pz:null,nivel:0,vuelco:null,robo:undefined})
   q.obj.visible=true
   poseRide(q)
  }
@@ -108,7 +108,8 @@ export function vehiculoAccion(piso){
  if(!bus)return closest(piso?.offset||0,piso?.buses)
  return piso.enCabina&&bus.disponible&&bus.obj?.visible&&bus.salud!==0&&!bus.tomado?bus:null
 }
-export function enter(piso,alTomar){
+// elegido: el vehículo al que ya se le abrió la puerta (robo.js), aunque haya otro más cerca.
+export function enter(piso,alTomar,elegido){
  let p=actor,c=p.seat
  if(c?.avion){
   if(!c.puedeBajar())return 'Detén la avioneta en tierra para bajar'
@@ -132,7 +133,7 @@ export function enter(piso,alTomar){
   return 'Acércate a un espacio libre'
  }
  if(piso?.enBus&&!piso.enCabina)return 'Baja en la próxima estación, o ve hasta la cabina para manejar'
- c=vehiculoAccion(piso)
+ c=elegido??vehiculoAccion(piso)
  if(!c)return 'Acércate a un vehículo'
  if(c.avion){c.subir();return ''}
  if(c.ride){

@@ -691,7 +691,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
  // pivotes calibrados.
  const contactoPaso=apoyoSuela(m.perfil??[[m.pasoTalon,-tobillo],[m.pasoPunta,-tobillo]])
  const pose={pecho:new T.Vector3()}
- let tiempo=0,mira=0,aire=0,trepa=0,descenso=0,aterrizaje=0,alturaPrevia=-1
+ let tiempo=0,mira=0,aire=0,trepa=0,labor=0,descenso=0,aterrizaje=0,alturaPrevia=-1
  raiz.add(g)
  let sobre=false
  function apear(){sobre=false;contacto.visible=true;montado.bajar()}
@@ -701,9 +701,10 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,manos=false}){
   if(sobre)apear()
   tiempo+=dt
+  labor+=((manos?1:0)-labor)*(1-exp(-dt*11))
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
   if(descenso<-.5&&salto<=0)aterrizaje=min(1,-descenso*.2)
   descenso=vertical
@@ -743,7 +744,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   const apuntado=arma?max(mira,guardia,golpe):0
   const giro=arma?.24*apuntado:(combo?-1:1)*(.62*golpe-.14*guardia)
   // Tronco total (pelvis + espalda) de ~5° trotando a ~8° a 5.25 m/s.
-  const inclinar=mezcla(.04*andar+mezcla(.075,.12,intensidad)*pesoCarrera+.13*aire+.36*trepa+.16*aterrizaje+.11*golpe,
+  const inclinar=mezcla(.04*andar+mezcla(.075,.12,intensidad)*pesoCarrera+.13*aire+.36*trepa+.16*aterrizaje+.11*golpe+.16*labor,
    alta?.72+.13*rodilla:.77,peso)
   if(peso){
    cadera.rotateX(peso*(alta?.21+.27*rodilla:.39))
@@ -844,6 +845,13 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    euler.set(-PI/2+.088-(arma?pitch:0)+.12*retroceso,0,-k*(arma?.72:.883),'XZY')
    objetivo.setFromEuler(euler).premultiply(inv)
    h.quaternion.slerp(objetivo,atacar)
+   if(labor>.01){
+    // Las dos manos adelante, a la altura de la chapa, con movimientos cortos.
+    euler.set(-1.02+.05*sin(tiempo*8.3+i*2.1)-inclinar*.5,0,-k*.62,'XZY')
+    objetivo.setFromEuler(euler).premultiply(inv)
+    h.quaternion.slerp(objetivo,labor*(1-atacar))
+    flex=mezcla(flex,.62+.09*sin(tiempo*6.1+i),labor)
+   }
    c.quaternion.setFromAxisAngle(eje,-mezcla(flex,.15+.42*retroceso,atacar))
    mano.rotation.set(.046*k*cos(ang),-k*(.15+.19*cubrir),-.025*k)
    cerrar[i]=max(.24+.4*correr,cubrir,atacar,arma&&i?1:arma===2?.72:0)

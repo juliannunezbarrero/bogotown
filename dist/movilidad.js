@@ -144,6 +144,8 @@ export function crearMovilidad(trafico,estacionados){
  }
  function regular(q,r){
   q.enFila=false;q.hastaRojo=Infinity
+  // Alguien le está abriendo la puerta (robo.js).
+  if(q.forcejeo>reloj)return 0
   if(abs(q.nivel||0)>.7||q.nivelRuta||q.subterraneo)return Infinity
   const u=sin(q.a),v=-cos(q.a),largo=q.ride?1:(q.contorno?.largo??2.24)-(q.contorno?.centro??0)
   let tope=servicio(q,r)
