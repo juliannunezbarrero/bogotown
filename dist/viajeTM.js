@@ -9,7 +9,7 @@ import {servicio} from './marchaTM.js'
 const {abs,atan2,cos,hypot,max,sin}=Math
 const MEDIO=1.29,VANO=.40
 // Desde dónde se alcanza una silla, medido de la cadera de quien va de pie a la de la silla.
-export const ALCANCE_SILLA=.95
+export const ALCANCE_SILLA=1.2
 // Sentarse o levantarse toma este tiempo. El paso hasta la silla y la bajada se montan: al levantarse ya va
 // saliendo mientras sube, para que las piernas no queden metidas en el cojín.
 export const TIEMPO_SILLA=.85

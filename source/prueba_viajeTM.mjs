@@ -49,9 +49,15 @@ for(let z=-3.4;z<3;z+=.05){let ok=false;for(const x of [0,.1,-.1,.2,-.2,-.3])if(
 assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
 // Sentarse: sólo con una silla libre a la mano. Sentado no camina ni baja, y va con el bus como la silla.
 {
- ir(1,0,2.95);v.revisar(p,[q],1.26,anden)
+ ir(0,0,-1.1);assert.ok(libreBus(0,0,-1.1,.27));v.revisar(p,[q],1.26,anden)
  assert.equal(v.sillaCerca(),null,'En medio de la zona de pie no hay silla a la mano')
  assert.equal(v.sentar(),-1);assert.equal(v.sentado,null);assert.equal(v.levantar(),false)
+ // Desde el pasillo, con la del pasillo ocupada, alcanza la de la ventana.
+ ir(1,.1,4.95);v.revisar(p,[q],1.26,anden)
+ {
+  const pasillo=sillasBus.findIndex(t=>t.cuerpo===1&&t.x===.535&&t.z===4.95),ventana=sillasBus.find(t=>t.cuerpo===1&&t.x===.975&&t.z===4.95)
+  assert.equal(v.sillaCerca(),sillasBus[pasillo]);assert.equal(v.sillaCerca(k=>k===pasillo),ventana)
+ }
  ir(1,-.1,2);assert.ok(libreBus(1,-.1,2,.27));v.revisar(p,[q],1.26,anden)
  const pie=v.local(q,1,p.x,p.z),s=v.sillaCerca(),i=sillasBus.indexOf(s)
  assert.deepEqual([s.cuerpo,s.x,s.z],[1,.535,1.95],'La más cercana, del lado del pasillo')
