@@ -61,6 +61,9 @@ function enCeldas(lista){
 }
 const filasDorado=[[10,11],[8,12],[6,13],[5,13],[5,13],[5,12],[5,12],[5,13],[5,13],[6,13],[6,13],[6,13],[6,13],[6,14],[6,14],[7,14],[7,14],[7,14],[7,14],[7,15],[8,15],[8,11],[8,11],[8,11],[9,9]]
 const conjuntos=[
+ // Talleres de la Carrera 65 entre la Calle 70 y la Avenida Calle 72.
+ [enCeldas('-11_7 -12_7'),()=>import('./carrera65.js'),'dibujar'],
+ [enCeldas('-11_7 -12_7 -11_8 -12_8'),()=>import('./manzana65.js'),'dibujar'],
  // Portal de la 80 de TransMilenio: rotonda, galería, cercha azul, plazoleta y patios.
  [enCeldas('-29_0 -29_-1 -28_-1 -28_0 -28_1 -29_1'),()=>import('./portal80.js'),'dibujar'],
  // Parque San Andrés y conjuntos de Bochica, al norte del Portal de la 80.
