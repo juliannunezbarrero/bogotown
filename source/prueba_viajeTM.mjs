@@ -56,7 +56,9 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
  const pie=v.local(q,1,p.x,p.z),s=v.sillaCerca(),i=sillasBus.indexOf(s)
  assert.deepEqual([s.cuerpo,s.x,s.z],[1,.535,1.95],'La más cercana, del lado del pasillo')
  assert.equal(v.sentar(k=>k===i),sillasBus.findIndex(t=>t.cuerpo===1&&t.x===-.975&&t.z===1.95),'Ocupada la del pasillo, toma la siguiente')
- assert.equal(v.levantar(),true);v.llevar(p,2)
+ assert.equal(v.levantar(),true)
+ for(let n=0;n<60;n++){v.revisar(p,[q],1.26,()=>false);v.llevar(p,1/30)}
+ assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,j)=>n-pie[j]))<1e-6,'Vuelve a donde estaba de pie')
  assert.equal(v.sentar(()=>true),-1,'Con todas ocupadas se queda de pie')
  // No es un salto: da el paso hasta la silla y después baja, en menos de un segundo. Ese paso es suyo, no del bus.
  assert.equal(v.sentar(),i);v.arrastrar([])
@@ -67,7 +69,8 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
    v.llevar(p,1/30)
    const [x,z]=v.local(q,1,p.x,p.z),d=hypot(x-s.x,z-s.z)
    assert.ok(d<=lejos+1e-9&&lejos-d<.09&&v.sentado.peso>=peso,'Se acerca y baja de a poco')
-   if(d>.4)assert.equal(v.sentado.peso,0,'No baja antes de llegar frente a la silla')
+   if(d>.4)assert.ok(v.sentado.peso<.3,'No baja antes de llegar frente a la silla')
+   if(d>.05&&d<lejos)assert.ok(v.sentado.paso>0,'Da el paso')
    lejos=d;peso=v.sentado.peso
   }
   assert.ok(Math.abs(cuadros/30-TIEMPO_SILLA)<.07,'Sentarse toma '+cuadros/30+' s')
@@ -87,8 +90,13 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
  for(let n=0;n<10;n++)v.llevar(p,1/30)
  assert.ok(v.sentado&&v.sentado.peso<1&&v.sentado.peso>0,'Mientras se levanta sigue en la silla')
  assert.equal(v.libre(...v.mundo(q,1,0,1.95),.27,[q],1.26),1);assert.equal(v.levantar(),true)
- v.llevar(p,2)
+ // Cada cuadro el juego mira primero dónde va el jugador y después lo lleva con el bus: de pie queda fuera de la
+ // silla, puede caminar y no vuelve a ella.
+ const cuadro=()=>{v.revisar(p,[q],1.26,()=>false);v.llevar(p,1/30)}
+ for(let n=0;n<60;n++)cuadro()
+ assert.equal(v.sentado,null)
  const [x,z]=v.local(q,1,p.x,p.z)
+ assert.equal(v.libre(p.x,p.z,.27,[q],1.26),0,'De pie no queda dentro de la silla')
  assert.ok(hypot(x-pie[0],z-pie[1])<1e-6&&libreBus(1,x,z,.27),'Se levanta donde estaba de pie')
  assert.equal(v.sentado,null);assert.equal(v.revisar(p,[q],1.26,anden),false);assert.equal(v.bus,q)
  // Desde cualquier silla hay dónde pararse, y a toda silla se llega desde algún punto libre.

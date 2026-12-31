@@ -193,7 +193,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   const suelo=altura(p.x,p.z)+piso.offset+piso.apoyo()+fis.apoyo
   if(sentado)estado.asiento=sentado.alto
   estado.sentado=sienta
-  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:sienta>.5?0:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
+  Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:sentado?min(1.4,sentado.paso)*(1-sienta):sienta>.5?0:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
  }
  // retrato(camera): otra cámara mira al jugador, que se dibuja aunque se juegue en primera persona.
  let retrato=null,montado=null

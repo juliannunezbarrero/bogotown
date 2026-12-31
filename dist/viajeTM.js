@@ -10,7 +10,8 @@ const {abs,atan2,cos,hypot,max,sin}=Math
 const MEDIO=1.29,VANO=.40
 // Desde dónde se alcanza una silla, medido de la cadera de quien va de pie a la de la silla.
 export const ALCANCE_SILLA=.95
-// Sentarse o levantarse toma este tiempo: primero el paso hasta la silla y, ya frente a ella, bajar.
+// Sentarse o levantarse toma este tiempo. El paso hasta la silla y la bajada se montan: al levantarse ya va
+// saliendo mientras sube, para que las piernas no queden metidas en el cojín.
 export const TIEMPO_SILLA=.85
 const suave=t=>{t=max(0,Math.min(1,t));return t*t*(3-2*t)}
 export function viajeTM(){
@@ -84,9 +85,12 @@ export function viajeTM(){
   // El paso hasta la silla, o desde ella, sí es del jugador: no entra en el arrastre.
   const s=bordo.silla
   if(s){
-   const t=bordo.avance=max(0,Math.min(1,bordo.avance+(bordo.meta?dt:-dt)/TIEMPO_SILLA)),k=suave(t/.55)
-   bordo.u=bordo.pie[0]+(s.x-bordo.pie[0])*k;bordo.v=bordo.pie[1]+(s.z-bordo.pie[1])*k
-   bordo.postura.peso=suave((t-.3)/.7)
+   const t=bordo.avance=max(0,Math.min(1,bordo.avance+(bordo.meta?dt:-dt)/TIEMPO_SILLA)),k=suave(t/.75)
+   const u=bordo.pie[0]+(s.x-bordo.pie[0])*k,w=bordo.pie[1]+(s.z-bordo.pie[1])*k
+   // A qué paso va, para que mueva las piernas y no se deslice.
+   bordo.postura.paso=dt>0?hypot(u-bordo.u,w-bordo.v)/dt:0
+   bordo.u=u;bordo.v=w
+   bordo.postura.peso=suave((t-.25)/.75)
    if(!bordo.meta&&t<=0)bordo.silla=bordo.postura=bordo.pie=null
    ;[x,z]=mundo(q,cuerpo,bordo.u,bordo.v)
   }
@@ -109,7 +113,7 @@ export function viajeTM(){
  function sentar(ocupada){
   const s=sillaCerca(ocupada)
   if(!s)return -1
-  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0}})
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0,paso:0}})
   return sillasBus.indexOf(s)
  }
  // De pie otra vez: donde estaba antes de sentarse o, si ya hay algo ahí, en
