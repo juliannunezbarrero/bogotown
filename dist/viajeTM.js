@@ -93,6 +93,21 @@ export function viajeTM(){
    bordo.postura.peso=suave((t-.25)/.75)
    if(!bordo.meta&&t<=0)bordo.silla=bordo.postura=bordo.pie=null
    ;[x,z]=mundo(q,cuerpo,bordo.u,bordo.v)
+   // Lo que siente en la silla: cuánto arranca o frena el bus hacia donde mira (`empuje`) y hacia su derecha
+   // (`costado`), en m/s² y suavizado. Y de vez en cuando mira un rato por la ventana, si la tiene a un lado.
+   const o=bordo.postura
+   if(o&&dt>0){
+    // Sólo ya sentado: mientras llega a la silla, lo que se mueve es él.
+    const quieto=t>=1,vx=quieto?(x-p.x)/dt:NaN,vz=(z-p.z)/dt,A=b+s.a
+    if(!quieto){const k=Math.min(1,dt*6);o.empuje-=o.empuje*k;o.costado-=o.costado*k}
+    else if(o.vx===o.vx&&hypot(vx,vz)<45){
+     const ax=(vx-o.vx)/dt,az=(vz-o.vz)/dt,k=1-Math.exp(-dt*2.5)
+     o.empuje+=(max(-4,Math.min(4,ax*sin(A)-az*cos(A)))-o.empuje)*k
+     o.costado+=(max(-4,Math.min(4,ax*cos(A)+az*sin(A)))-o.costado)*k
+    }
+    o.vx=vx;o.vz=vz;o.reloj+=dt
+    o.mirar=.6*Math.sign(s.x)*cos(s.a)*suave((sin(o.reloj*.23)+sin(o.reloj*.37+1.3)-1.1)/.6)
+   }
   }
   p.x=x;p.z=z;p.a+=giro;bordo.a=b
  }
@@ -113,7 +128,7 @@ export function viajeTM(){
  function sentar(ocupada){
   const s=sillaCerca(ocupada)
   if(!s)return -1
-  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0,paso:0}})
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0,paso:0,empuje:0,costado:0,mirar:0,reloj:0,vx:NaN,vz:0}})
   return sillasBus.indexOf(s)
  }
  // De pie otra vez: donde estaba antes de sentarse o, si ya hay algo ahí, en

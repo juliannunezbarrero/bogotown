@@ -76,6 +76,17 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
   assert.ok(Math.abs(cuadros/30-TIEMPO_SILLA)<.07,'Sentarse toma '+cuadros/30+' s')
   assert.ok(hypot(...v.arrastrar([]))<1e-9,'El paso hasta la silla no cuenta como arrastre')
  }
+ // Sentado siente el bus: al arrancar lo empuja contra el espaldar y al frenar hacia delante, según a dónde mire la silla.
+ {
+  const x0=q.x,z0=q.z,haciaDelante=cos(q.a-q.b-s.a)
+  let vel=0
+  const andar=(n,ac)=>{for(let k=0;k<n;k++){vel+=ac/30;q.x+=vel/30*sin(q.a);q.z-=vel/30*cos(q.a);asentar();v.llevar(p,1/30)}}
+  andar(8,0);assert.ok(Math.abs(v.sentado.empuje)<.3&&Math.abs(v.sentado.costado)<.3,'Quieto no lo mece')
+  andar(60,3);assert.ok(Math.abs(v.sentado.empuje-3*haciaDelante)<.4,'Arranca '+v.sentado.empuje)
+  andar(60,-3);assert.ok(Math.abs(v.sentado.empuje+3*haciaDelante)<.4,'Frena '+v.sentado.empuje)
+  assert.ok(Math.abs(v.sentado.mirar)<=.6)
+  q.x=x0;q.z=z0;asentar();v.llevar(p);v.arrastrar([])
+ }
  assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-9,'La cadera queda en la silla')
  assert.equal(v.sillaCerca(),null,'Sentado no se ofrece otra silla')
  assert.equal(v.sentado.silla,s);assert.equal(v.sentado.alto,ALTO_ASIENTO)

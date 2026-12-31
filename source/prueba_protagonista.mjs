@@ -115,6 +115,18 @@ for(const persona of [undefined,0]){
    assert.ok(mano.z<rodilla.z+.12&&mano.z>rodilla.z-.05&&mano.y>rodilla.y&&mano.y<rodilla.y+.16,'Mano sobre el muslo '+JSON.stringify(mano))
   }
   assert.ok(punto('Head').y<m.cadera+.3,'La cabeza baja con la cadera')
+  // El bus lo mece y a ratos mira por la ventana: al frenar se va hacia delante, en la curva hacia un lado.
+  {
+   const quieto=punto('Head'),cabeza=scene.getObjectByName('Head'),frente=new T.Vector3(0,0,-1).applyQuaternion(cabeza.getWorldQuaternion(new T.Quaternion()).invert())
+   const mira=()=>frente.clone().applyQuaternion(cabeza.getWorldQuaternion(new T.Quaternion()))
+   const con=o=>{for(let i=0;i<5;i++)actualizar({sentado:1,asiento:.44,...o});return punto('Head')}
+   const adelante=con({vaiven:.16}),atras=con({vaiven:-.16}),derecha=con({ladeo:.12})
+   assert.ok(adelante.z<quieto.z-.05&&adelante.z>quieto.z-.2&&atras.z>quieto.z+.05,'Vaivén '+[quieto.z,adelante.z,atras.z])
+   assert.ok(derecha.x>quieto.x+.03&&derecha.x<quieto.x+.15,'Ladeo '+[quieto.x,derecha.x])
+   con({mirar:.6});assert.ok(mira().x>.4&&mira().z<0,'Mira a su derecha '+JSON.stringify(mira()))
+   con({mirar:-.6});assert.ok(mira().x< -.4)
+   con({});assert.ok(Math.abs(punto('Hips').y-.44)<.005&&punto('Head').distanceTo(quieto)<.02)
+  }
   for(let i=0;i<90;i++)actualizar()
   assert.ok(Math.abs(punto('Hips').y-m.cadera)<.02&&Math.abs(punto('Foot_L').y-pie)<.02&&Math.abs(punto('Foot_L').z)<.05,'De pie otra vez')
  }

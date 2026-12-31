@@ -701,7 +701,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44,vaiven=0,ladeo=0,mirar=0}){
   if(sobre)apear()
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
@@ -756,6 +756,13 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   torso.rotateZ(.043*(andar-pesoCarrera)*sin(ang+.4)-1.42*zancada.roll*pesoCarrera+.07*giro)
   cabeza.rotateY(-giro*.73-.53*contragiro+.056*sin(tiempo*1.6)*(1-andar))
   cabeza.rotateX(-inclinar*.78-.97*zancada.pitch*pesoCarrera-.62*pitch*apuntado)
+  // Sentado no va tieso: respira, el bus lo mece (`vaiven` hacia delante, `ladeo` a su derecha) y a ratos voltea a mirar (`mirar`, a su derecha).
+  if(sentado){
+   const v=sentado*(vaiven+.012*sin(tiempo*1.4))
+   espalda.rotateX(v*.6);torso.rotateX(v*.4);cabeza.rotateX(-v*.55)
+   torso.rotateZ(sentado*ladeo);cabeza.rotateZ(-sentado*ladeo*.6)
+   cabeza.rotateY(-sentado*mirar)
+  }
 
   const apoyo=.492
   // Parado, la pierna está casi recta: los 4 mm que baja el clip Idle
