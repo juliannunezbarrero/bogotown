@@ -1,7 +1,7 @@
-// El jugador entra por una puerta abierta, viaja y baja en otra estación.
+// El jugador entra por una puerta abierta, viaja de pie o sentado y baja en otra estación.
 import assert from 'node:assert/strict'
-import {viajeTM} from '../dist/viajeTM.js'
-import {PISO_BUS} from '../dist/interiorArticulado.js'
+import {viajeTM,ALCANCE_SILLA} from '../dist/viajeTM.js'
+import {PISO_BUS,ALTO_ASIENTO,sillasBus,libreBus} from '../dist/interiorArticulado.js'
 const altura=(x,z)=>.01*x-.02*z,{sin,cos,hypot,PI}=Math
 const grupo={visible:true,position:{y:0},rotation:{x:0}}
 const q={x:40,z:-25,a:.7,b:.7,p:5,apertura:1,indice:1,modelo:{grupo},r:{destino:'Portal Norte',ruta:'B10',paradas:[{nombre:'Uno'},{nombre:'Dos'}]}}
@@ -47,9 +47,51 @@ ir(0,0,-4.35);v.revisar(p,[q],1.26,()=>false)
 let bloqueado=0
 for(let z=-3.4;z<3;z+=.05){let ok=false;for(const x of [0,.1,-.1,.2,-.2,-.3])if(paso(z<0?0:1,x,z)!==1){ok=true;break}if(!ok)bloqueado++}
 assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
+// Sentarse: sólo con una silla libre a la mano. Sentado no camina ni baja, y va con el bus como la silla.
+{
+ ir(1,0,2.95);v.revisar(p,[q],1.26,anden)
+ assert.equal(v.sillaCerca(),null,'En medio de la zona de pie no hay silla a la mano')
+ assert.equal(v.sentar(),-1);assert.equal(v.sentado,null);assert.equal(v.levantar(),false)
+ ir(1,-.1,2);assert.ok(libreBus(1,-.1,2,.27));v.revisar(p,[q],1.26,anden)
+ const pie=v.local(q,1,p.x,p.z),s=v.sillaCerca(),i=sillasBus.indexOf(s)
+ assert.deepEqual([s.cuerpo,s.x,s.z],[1,.535,1.95],'La más cercana, del lado del pasillo')
+ assert.equal(v.sentar(k=>k===i),sillasBus.findIndex(t=>t.cuerpo===1&&t.x===-.975&&t.z===1.95),'Ocupada la del pasillo, toma la siguiente')
+ assert.equal(v.levantar(),true);v.llevar(p)
+ assert.equal(v.sentar(()=>true),-1,'Con todas ocupadas se queda de pie')
+ assert.equal(v.sentar(),i);v.llevar(p)
+ assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-9,'La cadera queda en la silla')
+ assert.equal(v.sillaCerca(),null,'Sentado no se ofrece otra silla')
+ assert.equal(v.sentado.silla,s);assert.equal(v.sentado.alto,ALTO_ASIENTO)
+ for(const [x,z] of [[0,1.95],[.535,2.4],[-1.6,2.98]])assert.equal(v.libre(...v.mundo(q,1,x,z),.27,[q],1.26),1,'Sentado no da pasos')
+ q.p=5;q.apertura=1
+ assert.equal(v.revisar(p,[q],1.26,()=>true),false,'Sentado no se baja aunque abran las puertas')
+ q.p=0;q.apertura=0
+ for(let n=0;n<120;n++){q.a-=.003;q.b-=.003;q.x+=.2*sin(q.a);q.z-=.2*cos(q.a);asentar();v.llevar(p)}
+ assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-6,'Va con el cuerpo trasero en la curva')
+ assert.ok(Math.abs(v.sentado.a-(q.b+s.a))<1e-9,'El cuerpo mira hacia donde mira la silla')
+ assert.equal(v.levantar(),true);v.llevar(p)
+ const [x,z]=v.local(q,1,p.x,p.z)
+ assert.ok(hypot(x-pie[0],z-pie[1])<1e-6&&libreBus(1,x,z,.27),'Se levanta donde estaba de pie')
+ assert.equal(v.sentado,null);assert.equal(v.revisar(p,[q],1.26,anden),false);assert.equal(v.bus,q)
+ // Desde cualquier silla hay dónde pararse, y a toda silla se llega desde algún punto libre.
+ for(const [k,t] of sillasBus.entries()){
+  let llega=false
+  for(let x=-1.2;x<=1.2&&!llega;x+=.04)for(let z=t.z-1;z<=t.z+1;z+=.04)if(libreBus(t.cuerpo,x,z,.27)&&hypot(x-t.x,z-t.z)<ALCANCE_SILLA){
+   ir(t.cuerpo,x,z);v.revisar(p,[q],1.26,anden)
+   if(v.sentar(n=>n!==k)!==k)continue
+   v.llevar(p);llega=true
+   // Otra persona se paró donde estaba: busca el punto libre más cercano.
+   ir(t.cuerpo,t.x,t.z)
+   assert.equal(v.levantar(),true,'Hay dónde pararse frente a la silla '+k);v.llevar(p)
+   assert.ok(libreBus(t.cuerpo,...v.local(q,t.cuerpo,p.x,p.z),.27-1e-6));break
+  }
+  assert.ok(llega,'Se alcanza la silla '+k)
+ }
+ ir(1,0,2.95);v.revisar(p,[q],1.26,anden);v.arrastrar([])
+}
 // Otra estación: abre y se baja por la puerta trasera.
 q.p=5;q.apertura=1;q.indice=2
 let bajo=false
 for(let x=-.6;x>-1.9;x-=.05)if(paso(1,x,2.98)===true){bajo=true;break}
 assert.ok(bajo&&v.bus===null,'Baja al andén')
-console.log('viaje: subir, viajar, cruzar el fuelle y bajar')
+console.log('viaje: subir, viajar, cruzar el fuelle, sentarse y bajar')

@@ -934,6 +934,12 @@ function use(){
  const cabina=p.seat?.avion?null:elevador()
  if(cabina){cabina.usar();ruidos.gesto(5);uiTime=-1e4;return}
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
+ // En el salón del bus E sienta en la silla libre más cercana, o levanta. De pie en la cabina sigue sirviendo para manejar.
+ if(!p.seat&&piso.enBus&&(piso.sentado||!piso.enCabina)){
+  const silla=piso.usarSilla()
+  if(silla==='sinPaso'){say(tr('No hay espacio para levantarse'));return}
+  if(silla){soltarVista();uiTime=-1e4;return}
+ }
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
  if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
@@ -1203,7 +1209,8 @@ function cam(dt){
   if(jugador.colocar(dt))return
   const n=piso.offset,base=altura(p.x,p.z)
   // Filtrar la cota de los ojos, no la diferencia con el suelo de abajo.
-  const y=base+n+(n>0||piso.enCerro?1.64+piso.apoyo():p.height)
+  // Sentado, los ojos bajan lo mismo que la cadera.
+  const y=base+n+(n>0||piso.enCerro?1.64+piso.apoyo():p.height)-jugador.bajaSentado
   // Al dejar un borde cambia el piso de referencia, no la altura de los ojos.
   if(jugador.marcha.enVuelo||jugador.salto>.01)ojoNivel=y
   ojoNivel=ojoNivel===null||abs(y-ojoNivel)>2.5?y:ojoNivel+(y-ojoNivel)*(1-Math.exp(-14*dt))
@@ -1300,7 +1307,7 @@ function tick(now){
   if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
-  if(hogar.ocupado)f=side=0
+  if(hogar.ocupado||piso.sentado)f=side=0
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
@@ -1408,9 +1415,11 @@ function tick(now){
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
-   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
+   const silla=p.seat||!piso.enBus?null:piso.sentado?'Levantarse':!cerca&&piso.sillaLibre?'Sentarse':null
+   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida||silla)
    if(casa)informar('#action span',casa)
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle
+   else if(silla)informar('#action span',tr(silla))
    else if(cabina)informar('#action span',tr(cabina.texto))
    else if(charlar)informar('#action span',charlar)
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))

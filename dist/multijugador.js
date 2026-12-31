@@ -270,8 +270,11 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
  function enviarPosicion(quieto){
   const c=p.seat,propio=estado,n=(v,k)=>+(+v||0).toFixed(k)
   enviarFicha()
-  const d=[n(p.x,2),n(p.z,2),n(piso.offset,2),c?n(c.avion?c.nivel:0,1):n(piso.apoyo()+(propio?.elevacion||0),3),n(c?c.a??p.a:p.a,3),quieto?0:n(p.v,2),c?1:0,
-   propio?.modelo>0?propio.modelo:0,propio?.apuntar?1:0,n(propio?.pitch,2),quieto?0:n(propio?.salto,2)]
+  // Sentado en una silla del bus va un 2 donde va el 1 de apuntar, y el rumbo es el del cuerpo y no el de la vista.
+  // Así el paquete conserva sus once números, que es lo que acepta la sala.
+  const sentado=!c&&propio?.sentado>.5
+  const d=[n(p.x,2),n(p.z,2),n(piso.offset,2),c?n(c.avion?c.nivel:0,1):n(piso.apoyo()+(propio?.elevacion||0),3),n(c?c.a??p.a:sentado?propio.a:p.a,3),quieto?0:n(p.v,2),c?1:0,
+   propio?.modelo>0?propio.modelo:0,sentado?2:propio?.apuntar?1:0,n(propio?.pitch,2),quieto?0:n(propio?.salto,2)]
   // Quien está quieto sólo avisa una vez por segundo.
   const clave=d.join()
   if(clave===ultimaPose&&performance.now()-enviada<950)return
@@ -322,7 +325,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
  function posicion(o,d){
   if(!Array.isArray(d)||d.length!==11||!d.every(Number.isFinite)||Math.abs(d[0])>15500||Math.abs(d[1])>25000)return
   const [x,z,n,h,a,v,s,m,ap,pi,sa]=d
-  Object.assign(o.meta,{x,z,n,h:h>=-2&&h<=(s?4000:12)?h:null,a,v,s:!!s,m:Number.isInteger(m)&&m>=0&&m<ARMAS.length?m:0,ap:!!ap,
+  Object.assign(o.meta,{x,z,n,h:h>=-2&&h<=(s?4000:12)?h:null,a,v,s:!!s,m:Number.isInteger(m)&&m>=0&&m<ARMAS.length?m:0,ap:!!ap&&ap!==2,se:ap===2&&!s,
    pi:Math.max(-1.6,Math.min(1.6,pi)),sa:Math.max(0,Math.min(32,sa))})
   const llega=performance.now()/1000,ultima=o.camino.at(-1)
   // La red entrega unas antes y otras después, aunque salieron parejas. Se les devuelve el compás: si no, el carro que
@@ -403,7 +406,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   const color=COLORES[semilla(id)%COLORES.length],g=new T.Group()
   g.visible=false;scene.add(g)
   o={id,nombre:'',color,g,persona:personaJugador(id),av:null,figura:null,fase:semilla(id)%97/97,movil:null,ve:'',puesto:'',ataque:-1,caida:0,tumbo:null,camino:[],compas:.1,salto:false,
-   meta:{x:0,z:0,n:0,h:0,a:0,v:0,s:false,m:0,ap:false,pi:0,sa:0},ahora:{x:0,z:0,n:0,a:0,v:0,vx:0,vz:0},listo:false,bajas:0,lejos:0,vida:100,dolor:0,cuerpo:{x:0,z:0,a:0,nivel:0,contorno:PERSONA_CHOQUE},atropello:-9}
+   meta:{x:0,z:0,n:0,h:0,a:0,v:0,s:false,m:0,ap:false,se:false,pi:0,sa:0},sienta:0,ahora:{x:0,z:0,n:0,a:0,v:0,vx:0,vz:0},listo:false,bajas:0,lejos:0,vida:100,dolor:0,cuerpo:{x:0,z:0,a:0,nivel:0,contorno:PERSONA_CHOQUE},atropello:-9}
   otros.set(id,o)
   etiquetar(o);figuras.pedir()
   return o
@@ -666,10 +669,12 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     // Al recibir un golpe se dobla hacia atrás un instante.
     o.dolor=Math.max(0,o.dolor-dt*3.2);const sacude=Math.sin(Math.PI*o.dolor)
     const montura=a.s?movil?.montura:null
+    // Sentado en el bus: baja a la silla como el jugador local y no da pasos aunque el bus lo lleve.
+    o.sienta+=((m.se&&!q?1:0)-o.sienta)*(1-Math.exp(-dt*9));if(o.sienta<.002)o.sienta=0
     if(montura)sentar(montura,!!av?.montar?.(dt,montura,a.v))
     else if(av&&!q?.quieto){
      // La vuelta del paso es una sola: al cambiar de figura a personaje sigue el mismo pie adelante.
-     o.fase=av.actualizar(dt,{x:a.x,y:pie,z:a.z,a:q?a.a+q.giro*Math.min(1,q.t/.4):a.a,visible:!a.s,velocidad:q?0:a.v,desde:o.fase,
+     o.fase=av.actualizar(dt,{x:a.x,y:pie,z:a.z,a:q?a.a+q.giro*Math.min(1,q.t/.4):a.a,visible:!a.s,velocidad:q||o.sienta>.5?0:a.v,desde:o.fase,sentado:o.sienta,
       salto:m.sa||0,vertical:0,ataque:q?-1:o.ataque,arma:q?0:arma.clase,modelo:m.m,apuntar:!q&&m.ap,pitch:m.pi,combo:0})??o.fase
      if(q)posarCaida(av,q,Math.min(.1,dt),pie,(x,z)=>sueloDePie(altura,x,z))
      else if(av.raiz)av.raiz.rotation.x=-.2*sacude
@@ -682,7 +687,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     // El nombre crece con la distancia para que se alcance a leer.
     const alto=(av?.medidas?.coronilla??figuras.alto(o))+.3,tam=Math.max(.5,Math.min(9,(o.lejos+4)*.075))
     o.etiqueta.scale.set(1.6*tam,.4*tam,1);o.etiqueta.visible=o.lejos<(telefono?160:260)*(volando?4:1)
-    o.etiqueta.position.y=(a.s?volando?3:movil?.obj.userData.ride?2:1.9:alto+(.55-alto)*tumbado)+.2*tam
+    o.etiqueta.position.y=(a.s?volando?3:movil?.obj.userData.ride?2:1.9:alto+(.55-alto)*tumbado-.41*o.sienta)+.2*tam
    }
    figuras.terminar();chocar(dt)
    for(let i=trazos.length-1;i>=0;i--){

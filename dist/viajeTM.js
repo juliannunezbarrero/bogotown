@@ -2,11 +2,14 @@
 // del articulado en marcha y baja en otra estación. Las posiciones se guardan
 // en el sistema del cuerpo del bus (x derecha, z hacia atrás), así la vista y
 // los pasos siguen el giro de la articulación. Manejar el bus es otra acción.
+// También puede sentarse en una silla libre: queda fijo en ella hasta levantarse.
 import {puertasBus} from './articulado.js'
-import {cuerposBus,libreBus,PISO_BUS,TECHO_BUS} from './interiorArticulado.js'
+import {cuerposBus,libreBus,sillasBus,PISO_BUS,TECHO_BUS,ALTO_ASIENTO} from './interiorArticulado.js'
 import {servicio} from './marchaTM.js'
 const {abs,atan2,cos,hypot,max,sin}=Math
 const MEDIO=1.29,VANO=.40
+// Desde dónde se alcanza una silla, medido de la cadera de quien va de pie a la de la silla.
+export const ALCANCE_SILLA=.95
 export function viajeTM(){
  const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
  let bordo=null
@@ -43,6 +46,7 @@ export function viajeTM(){
    for(const q of buses)if(vano(q,x,z)>=0)return 0
    return null
   }
+  if(bordo.silla)return 1
   const {q}=bordo,cuerpo=cuerpoDe(q,x,z),[u,v]=local(q,cuerpo,x,z)
   return libreBus(cuerpo,u,v,r)||vano(q,x,z)>=0?0:1
  }
@@ -60,6 +64,7 @@ export function viajeTM(){
    }
    return false
   }
+  if(bordo.silla)return false
   const {q}=bordo,cuerpo=cuerpoDe(q,p.x,p.z),[u,v]=local(q,cuerpo,p.x,p.z)
   if(u<-MEDIO&&anden(p.x,p.z)){bordo=null;return true}
   Object.assign(bordo,{cuerpo,u,v,a:rumbo(q,cuerpo)})
@@ -74,6 +79,40 @@ export function viajeTM(){
   const giro=atan2(sin(b-a),cos(b-a))
   arrastre[0]+=x-p.x;arrastre[1]+=z-p.z;arrastre[2]+=giro
   p.x=x;p.z=z;p.a+=giro;bordo.a=b
+ }
+ // Silla más cercana al jugador en su cuerpo del bus, o null. `ocupada(i)` dice
+ // si en la silla i de sillasBus ya va alguien.
+ function sillaCerca(ocupada){
+  if(!bordo||bordo.silla)return null
+  let mejor=null,dm=ALCANCE_SILLA
+  for(let i=0;i<sillasBus.length;i++){
+   const s=sillasBus[i]
+   if(s.cuerpo!==bordo.cuerpo||ocupada?.(i))continue
+   const d=hypot(s.x-bordo.u,s.z-bordo.v)
+   if(d<dm){dm=d;mejor=s}
+  }
+  return mejor
+ }
+ // Sienta al jugador en la silla libre más cercana. Devuelve su índice en sillasBus, o -1.
+ function sentar(ocupada){
+  const s=sillaCerca(ocupada)
+  if(!s)return -1
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],u:s.x,v:s.z,postura:{a:0,alto:ALTO_ASIENTO,silla:s}})
+  return sillasBus.indexOf(s)
+ }
+ // De pie otra vez: donde estaba antes de sentarse o, si ya hay algo ahí, en
+ // el punto libre más cercano a la silla. Devuelve false si no hay dónde pararse.
+ function levantar(){
+  const s=bordo?.silla
+  if(!s)return false
+  let sitio=libreBus(s.cuerpo,...bordo.pie,.27)?bordo.pie:null
+  for(let r=.45;!sitio&&r<1.6;r+=.15)for(let k=0;k<12;k++){
+   const a=s.a+k*Math.PI/6,x=s.x+r*sin(a),z=s.z-r*cos(a)
+   if(libreBus(s.cuerpo,x,z,.27)){sitio=[x,z];break}
+  }
+  if(!sitio)return false
+  Object.assign(bordo,{silla:null,pie:null,postura:null,u:sitio[0],v:sitio[1]})
+  return true
  }
  // La cámara cabe en todo el salón: pasa sobre las sillas y las barandas,
  // pero no atraviesa la carrocería. 0 libre, 1 ocupado.
@@ -105,6 +144,14 @@ export function viajeTM(){
  return {camara,altoSalon:TECHO_BUS-PISO_BUS-.2,
   arrastrar(v){const [x,z,a]=arrastre;arrastre.fill(0);v[0]=x;v[1]=z;v[2]=a;return v},
   libre,revisar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
+  sillaCerca,sentar,levantar,
+  // Sentado: rumbo de la silla en el mundo y cuánto baja la cadera. null si va de pie.
+  get sentado(){
+   const s=bordo?.silla
+   if(!s)return null
+   bordo.postura.a=rumbo(bordo.q,s.cuerpo)+s.a
+   return bordo.postura
+  },
   get bus(){return bordo?.q??null},
   enCabina:()=>!!bordo&&bordo.cuerpo===0&&hypot(bordo.u,bordo.v+8.75)<.85}
 }

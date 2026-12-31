@@ -102,6 +102,22 @@ for(const persona of [undefined,0]){
  }
  for(let i=0;i<30;i++)actualizar({salto:1.2,y:1.2})
  assert.ok(punto('Foot_L').y>1.31&&punto('Foot_R').y>1.31)
+ // Sentado en una silla del bus: la cadera a la altura del cojín, los muslos casi horizontales hacia delante,
+ // los pies apoyados bajo las rodillas y las manos sobre los muslos. Al levantarse vuelve a quedar de pie.
+ for(let i=0;i<90;i++)actualizar({sentado:1,asiento:.44})
+ {
+  const cadera=punto('Hips'),pie=punto('Foot_L').y
+  assert.ok(Math.abs(cadera.y-.44)<.005,'Cadera sentada '+cadera.y)
+  for(const l of ['L','R']){
+   const rodilla=punto('LowerLeg_'+l),tobillo=punto('Foot_'+l),mano=punto('Hand_'+l)
+   assert.ok(rodilla.z< -.33&&Math.abs(rodilla.y-cadera.y)<.09,'Muslo '+JSON.stringify(rodilla))
+   assert.ok(Math.abs(tobillo.z-rodilla.z)<.05&&tobillo.y<.12,'Pie bajo la rodilla '+JSON.stringify(tobillo))
+   assert.ok(mano.z<rodilla.z+.12&&mano.z>rodilla.z-.05&&mano.y>rodilla.y&&mano.y<rodilla.y+.16,'Mano sobre el muslo '+JSON.stringify(mano))
+  }
+  assert.ok(punto('Head').y<m.cadera+.3,'La cabeza baja con la cadera')
+  for(let i=0;i<90;i++)actualizar()
+  assert.ok(Math.abs(punto('Hips').y-m.cadera)<.02&&Math.abs(punto('Foot_L').y-pie)<.02&&Math.abs(punto('Foot_L').z)<.05,'De pie otra vez')
+ }
  actualizar({visible:false})
  assert.equal(scene.children[0].visible,false)
  console.log({persona:persona??'realista',triangulos})

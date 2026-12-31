@@ -701,7 +701,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44}){
   if(sobre)apear()
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
@@ -778,7 +778,8 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    const subir=.069*sin(PI*vuelo)*(1.39-.87*vuelo)*andar
    const altura=pivote*sin(r)-bajo*cos(r)+subir
    v.copy(l.muslo.position).applyQuaternion(cadera.quaternion)
-   l.z=z+pivote*(1-cos(r))-bajo*sin(r)-v.z
+   // Sentado, los pies van adelante un muslo: la misma solución de la pierna deja la rodilla a escuadra.
+   l.z=z+pivote*(1-cos(r))-bajo*sin(r)-v.z+sentado*l.A*.96
    l.y=altura-v.y;l.r=r
    const limite=l.y+Math.sqrt(max(0,(l.A+l.B-.001)**2-l.z*l.z))
    y=min(y,mezcla(mezcla(limite,carrera.alcance(l),pesoCarrera),alturaCadera+.154,aire))
@@ -788,6 +789,8 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   // La cadera sube a lo sumo 1.2 m/s: al soltar el pie de atrás en un
   // arranque el límite de alcance saltaba 5 cm en un cuadro. Bajar no se
   // limita para que el pie apoyado siga en el piso.
+  // `asiento` es la altura de la cadera sentada, en metros sobre el piso.
+  if(sentado)y=mezcla(y,alturaCadera*asiento/m.cadera,sentado)
   if(alturaPrevia>0&&dt>0)y=min(y,alturaPrevia+1.2*dt)
   alturaPrevia=y
   if(peso){
@@ -840,7 +843,14 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    brazo=mezcla(brazo,-1.03,trepa);flex=mezcla(flex,.53,trepa)
    brazo=mezcla(brazo,.19-.3*golpe,cubrir)
    flex=mezcla(flex,1.94,cubrir)
-   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr),k*(-.61+.062*correr+.31*aire+.13*cubrir),'XZY')
+   if(sentado){
+    // Las manos descansan sobre los muslos: el codo se dobla lo que haga falta según el largo del brazo y
+    // lo que sube la rodilla sobre la cadera.
+    const u=alturaCadera/m.cadera,alto=(.8*max(0,m.tobillo+lados[i].B/u-asiento)+.05)*u
+    const caida=((m.hombro-m.cadera)*u-c.position.length()*cos(.45)-alto)/mano.position.length()
+    brazo=mezcla(brazo,-.45,sentado);flex=mezcla(flex,acos(max(-1,min(1,caida)))-.45,sentado)
+   }
+   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr+.2*sentado),k*(-.61+.062*correr+.31*aire+.13*cubrir-.18*sentado),'XZY')
    euler.set(-PI/2+.088-(arma?pitch:0)+.12*retroceso,0,-k*(arma?.72:.883),'XZY')
    objetivo.setFromEuler(euler).premultiply(inv)
    h.quaternion.slerp(objetivo,atacar)
