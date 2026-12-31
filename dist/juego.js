@@ -934,6 +934,12 @@ function use(){
  const cabina=p.seat?.avion?null:elevador()
  if(cabina){cabina.usar();ruidos.gesto(5);uiTime=-1e4;return}
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
+ // En el salón del bus E sienta en la silla libre más cercana, o levanta. De pie en la cabina sigue sirviendo para manejar.
+ if(!p.seat&&piso.enBus&&(piso.sentado||!piso.enCabina)){
+  const silla=piso.usarSilla()
+  if(silla==='sinPaso'){say(tr('No hay espacio para levantarse'));return}
+  if(silla){soltarVista();uiTime=-1e4;return}
+ }
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
  if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
@@ -1008,16 +1014,19 @@ function sirenasDelTrafico(){
 function callarSirena(){sirena?.parar();sirena=null}
 function apagarSirena(){callarSirena();if(autoSirena)autoSirena.sirena=false;autoSirena=null;tonoSirena=-1}
 if(tactil)$('#pedals').append(botonPito)
+let empujeSilla=0,barraSentado=false
 function updateUI(){
  let on=!!p.seat
+ barraSentado=!on&&!!piso.sentado
  botonPito.hidden=!on||!!p.seat.avion
  botonPito.textContent=p.seat?.tipo==='bike'||p.seat?.tipo==='ebike'?tr('Timbre'):p.seat?.real==='ambulancia'?tr('Sirena'):tr('Pito')
  const espacio=tr('Espacio'),camara=tr('Cámara')
  const controles=on?`<kbd>W A S D</kbd><span>${tr('Conducir')}</span><kbd>C</kbd><span>${camara}</span><kbd>${espacio}</kbd><span>${tr('Frenar')}</span><kbd class="ancho">B</kbd><span class="ancho">${botonPito.textContent}</span>`:`<kbd>W A S D</kbd><span>${tr('Mover')}</span><kbd>⇧</kbd><span>${tr('Correr')}</span><kbd>${espacio}</kbd><span>${tr('Saltar')}</span><kbd class="ancho">C</kbd><span class="ancho">${camara}</span>`
  // Cada glifo viaja con su texto; «menos» es lo que se quita primero si no cabe.
  const punta=(boton,texto,menos)=>'<span class="par'+(menos?' menos':'')+'">'+boton.split(' ').map(glifo).join('')+texto+'</span>'
- const teclas=p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
- const botones=p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+punta('Y',tr('Bajar'))
+ // Sentado en el bus sólo sirven levantarse, la cámara y mirar.
+ const teclas=barraSentado?`<kbd>E</kbd><span>${tr('Levantarse')}</span><kbd>C</kbd><span>${camara}</span><kbd>${tr('Ratón')}</kbd>`+tr('Mirar'):p.seat?.avion?`<kbd>W S</kbd><span>${tr('Potencia')}</span><kbd>A D</kbd><span>${tr('Timón')}</span><kbd>↓ ↑</kbd><span>${tr('Subir y bajar la nariz')}</span><kbd>← →</kbd><span>${tr('Alabeo')}</span><kbd>${espacio}</kbd><span>${tr('Frenos')}</span><kbd>C</kbd><span>${camara}</span>`:controles+(on&&raton?.activa?'<kbd>Esc</kbd>'+tr('Pausa'):`<kbd>${tr('Clic')}</kbd>`+tr(on?'Mirar':'Atacar'))
+ const botones=barraSentado?punta('Y',tr('Levantarse'))+punta('R',tr('Mirar')):p.seat?.avion?punta('RT LT',tr('Potencia'))+punta('L',tr('Cabeceo y alabeo'))+punta('LB RB',tr('Timón'))+punta('Y',tr('Bajar'))
   :on?punta('RT',tr('Acelerar'))+punta('LT',tr('Frenar'))+punta('RB',tr('Freno de mano'))+punta('L3',botonPito.textContent,true)+punta('Y',tr('Bajar'))
   :punta('L',tr('Mover'))+punta('A',tr('Correr'))+punta('X',tr('Saltar'))+punta('RT',tr('Atacar'))+punta('LB',tr('Arma'),true)
  $('#hint').innerHTML=doble(teclas,botones)
@@ -1203,7 +1212,8 @@ function cam(dt){
   if(jugador.colocar(dt))return
   const n=piso.offset,base=altura(p.x,p.z)
   // Filtrar la cota de los ojos, no la diferencia con el suelo de abajo.
-  const y=base+n+(n>0||piso.enCerro?1.64+piso.apoyo():p.height)
+  // Sentado, los ojos bajan lo mismo que la cadera.
+  const y=base+n+(n>0||piso.enCerro?1.64+piso.apoyo():p.height)-jugador.bajaSentado
   // Al dejar un borde cambia el piso de referencia, no la altura de los ojos.
   if(jugador.marcha.enVuelo||jugador.salto>.01)ojoNivel=y
   ojoNivel=ojoNivel===null||abs(y-ojoNivel)>2.5?y:ojoNivel+(y-ojoNivel)*(1-Math.exp(-14*dt))
@@ -1300,7 +1310,12 @@ function tick(now){
   if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
-  if(hogar.ocupado)f=side=0
+  // Sentado no camina; intentarlo lo espabila si se estaba durmiendo.
+  if(piso.sentado&&(f||side))piso.despertar()
+  // Y sostener hacia delante medio segundo lo pone de pie.
+  empujeSilla=piso.sentado&&f>.5?empujeSilla+dt:0
+  if(empujeSilla>.5){empujeSilla=0;use()}
+  if(hogar.ocupado||piso.sentado)f=side=0
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
@@ -1408,9 +1423,12 @@ function tick(now){
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
-   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
+   if(!p.seat&&!!piso.sentado!==barraSentado)updateUI()
+   const silla=p.seat||!piso.enBus?null:piso.sentado?'Levantarse':!cerca&&piso.sillaLibre?'Sentarse':null
+   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida||silla)
    if(casa)informar('#action span',casa)
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle
+   else if(silla)informar('#action span',tr(silla))
    else if(cabina)informar('#action span',tr(cabina.texto))
    else if(charlar)informar('#action span',charlar)
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))

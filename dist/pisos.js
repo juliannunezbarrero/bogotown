@@ -17,6 +17,7 @@ import {carrilTM,invasionTM,realceTM,recortarSueloTM} from './carrilTM.js'
 import {transmilenio} from './transmilenio.js'
 import {ANDEN,estacionEn,muroTM,piezaEn,pisoTM} from './pisoTM.js'
 import {viajeTM} from './viajeTM.js'
+import {sillasBus} from './interiorArticulado.js'
 import {crucesPeatonalesTM} from './accesosTM.js'
 import {ocupantesBus,pasajerosTM} from './pasajerosTM.js'
 import {zonaTVida} from './zonaTVida.js'
@@ -575,8 +576,9 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   for(const q of cruzando)estorbos.push(q)
   if(caminantes){caminantes.length=0;for(const q of cruzando)caminantes.push(q)}
   buses.actualizar(p,dt,estorbos,viaje.bus)
-  viaje.llevar(p)
+  viaje.llevar(p,dt)
   if(viaje.bus)pasarela=viaje.nivel(altura,p.x,p.z)
+  if(reserva&&!viaje.sentado)liberarSilla()
   abordo?.actualizar(p,dt,buses.vehiculos,hora)
   calle.peatones=p.movilidad?.peatones;calle.conduce=p.seat&&abs(p.nivel||0)<1&&abs(p.v)>.7?p.v:0
   trece?.actualizar(p,dt,hora)
@@ -619,6 +621,29 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   if(espera?.pieza!==q||ahora>espera.hasta)espera={pieza:q,hasta:ahora+1000,proximos:buses.proximos(e.id,q.i).slice(0,5)}
   return espera.proximos.length?espera:null
  }
+ // La silla del jugador queda reservada entre los puestos del bus: ningún pasajero la toma ni se le sienta encima.
+ const JUGADOR={jugador:true}
+ let reserva=null
+ const puestoSilla=i=>{
+  const s=sillasBus[i],b=s&&viajeros?.buses.get(viaje.bus)
+  return b?.puestos.find(l=>l.sentado&&l.cuerpo===s.cuerpo&&l.x===s.x&&l.z===s.z)??null
+ }
+ const sillaOcupada=i=>!!puestoSilla(i)?.quien
+ function liberarSilla(){if(reserva?.quien===JUGADOR)reserva.quien=null;reserva=null}
+ // E dentro del bus: sentarse en la silla libre más cercana o levantarse. Devuelve
+ // 'sienta', 'levanta', 'sinPaso' si no hay dónde pararse, o null si no hay silla a la mano.
+ function usarSilla(){
+  if(!viaje.bus)return null
+  if(viaje.sentado){
+   // La reserva se suelta cuando termina de levantarse (actualizar).
+   return viaje.levantar()?'levanta':'sinPaso'
+  }
+  const i=viaje.sentar(sillaOcupada)
+  if(i<0)return null
+  reserva=puestoSilla(i)
+  if(reserva)reserva.quien=JUGADOR
+  return 'sienta'
+ }
  // Lo que oye sonidosTM.js.
  const troncal={tarjetas:viajeros?.tarjetas??nadie,get bus(){return viaje.bus},get detenidos(){return buses.detenidos},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
@@ -642,7 +667,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   // Alto libre para la cámara sobre los pies: el salón del bus o la cubierta de la estación.
   alojar(r){casa=r;if(r){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoTerminal=cotaCerro=pasoMuseo=pasoCampus=null}},get alojado(){return casa},
   get techoCamara(){return p.seat?Infinity:casa?casa.techo:cotaCerro!==null?pisosCerro.reduce((a,c)=>min(a,c.techo?.()??Infinity),Infinity):viaje.bus?viaje.altoSalon:pasarela>.3&&estacionEn(p.x,p.z)&&pasarela<2?2.75:Infinity},
-  get enBus(){return viaje.bus},get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
+  get enBus(){return viaje.bus},get sentado(){return viaje.sentado},despertar:()=>viaje.despertar(),get sillaLibre(){return viaje.sillaCerca(sillaOcupada)},usarSilla,get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   // Encima de un piso de Monserrate, y lo que dice la barra: la cabina, la estación o el metro del sendero.
   get enCerro(){return !p.seat&&cotaCerro!==null},get letreroCerro(){if(p.seat||cotaCerro===null)return null;for(const c of pisosCerro){const t=c.letrero?.(p);if(t)return t}return null},

@@ -161,6 +161,16 @@ try{
   Object.assign(p,{x:vivo.x+.05,z:vivo.z});cuadros(60);assert.ok(Math.hypot(p.x-vivo.x,p.z-vivo.z)>.4,'Encima de otro, uno se corre')
   // Puño: avisa a la sala una vez por golpe.
   dichos.length=0;red.actualizar(1/60,{arma:0,ataque:.1});red.actualizar(1/60,{arma:0,ataque:.3});red.actualizar(1/60,{arma:0,ataque:.05});assert.equal(dichos.filter(m=>m.t==='puno').length,2)
+  // Sentado en una silla del bus: el mismo paquete de once números, con un 2 donde va el 1 de apuntar y el rumbo del cuerpo.
+  {
+   const ultima=propio=>{dichos.length=0;for(let k=0;k<30;k++)red.actualizar(1/60,{arma:0,ataque:-1,a:1.234,...propio});return dichos.filter(m=>m.t==='p').at(-1).d}
+   const sentado=ultima({sentado:1,apuntar:true}),dePie=ultima({sentado:0,apuntar:true})
+   assert.deepEqual([sentado.length,sentado[4],sentado[6],sentado[8]],[11,1.234,0,2],'Sentado: '+sentado)
+   assert.deepEqual([dePie.length,dePie[4],dePie[8]],[11,+p.a.toFixed(3),1],'De pie: '+dePie)
+   // Y al recibirlo: el otro sigue en su sitio, sentado y sin apuntar.
+   llega({t:'l',j:[[id,vivo.x,vivo.z,0,.19,0,0,0,0,2,0,0]]});cuadros(30)
+   assert.ok(red.puntos().some(q=>Math.hypot(q.x-vivo.x,q.z-vivo.z)<.5))
+  }
   // Carro a 12 m/s sobre él: un solo atropello, con dirección, y ya no hace de pared.
   dichos.length=0;p.seat={a:0};Object.assign(p,{x:vivo.x,z:vivo.z+1.5,v:12});cuadros(3)
   const g=dichos.filter(m=>m.t==='golpe'&&m.a===id);assert.equal(g.length,1);assert.deepEqual([g[0].c[0],g[0].c[1],g[0].p],[0,-1,1]);assert.ok(g[0].daño>=90)

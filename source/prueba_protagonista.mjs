@@ -102,6 +102,40 @@ for(const persona of [undefined,0]){
  }
  for(let i=0;i<30;i++)actualizar({salto:1.2,y:1.2})
  assert.ok(punto('Foot_L').y>1.31&&punto('Foot_R').y>1.31)
+ // Sentado en una silla del bus: la cadera a la altura del cojín, los muslos casi horizontales hacia delante,
+ // los pies apoyados bajo las rodillas y las manos sobre los muslos. Al levantarse vuelve a quedar de pie.
+ for(let i=0;i<90;i++)actualizar({sentado:1,asiento:.44})
+ {
+  const cadera=punto('Hips'),pie=punto('Foot_L').y
+  assert.ok(Math.abs(cadera.y-.44)<.005,'Cadera sentada '+cadera.y)
+  for(const l of ['L','R']){
+   const rodilla=punto('LowerLeg_'+l),tobillo=punto('Foot_'+l),mano=punto('Hand_'+l)
+   assert.ok(rodilla.z< -.33&&Math.abs(rodilla.y-cadera.y)<.09,'Muslo '+JSON.stringify(rodilla))
+   assert.ok(Math.abs(tobillo.z-rodilla.z)<.05&&tobillo.y<.12,'Pie bajo la rodilla '+JSON.stringify(tobillo))
+   assert.ok(mano.z<rodilla.z+.12&&mano.z>rodilla.z-.05&&mano.y>rodilla.y&&mano.y<rodilla.y+.16,'Mano sobre el muslo '+JSON.stringify(mano))
+  }
+  assert.ok(punto('Head').y<m.cadera+.3,'La cabeza baja con la cadera')
+  // El bus lo mece y a ratos mira por la ventana: al frenar se va hacia delante, en la curva hacia un lado.
+  {
+   const quieto=punto('Head'),cabeza=scene.getObjectByName('Head'),frente=new T.Vector3(0,0,-1).applyQuaternion(cabeza.getWorldQuaternion(new T.Quaternion()).invert())
+   const mira=()=>frente.clone().applyQuaternion(cabeza.getWorldQuaternion(new T.Quaternion()))
+   const con=o=>{for(let i=0;i<5;i++)actualizar({sentado:1,asiento:.44,...o});return punto('Head')}
+   const adelante=con({vaiven:.16}),atras=con({vaiven:-.16}),derecha=con({ladeo:.12})
+   assert.ok(adelante.z<quieto.z-.05&&adelante.z>quieto.z-.2&&atras.z>quieto.z+.05,'Vaivén '+[quieto.z,adelante.z,atras.z])
+   assert.ok(derecha.x>quieto.x+.03&&derecha.x<quieto.x+.15,'Ladeo '+[quieto.x,derecha.x])
+   con({mirar:.6});assert.ok(mira().x>.4&&mira().z<0,'Mira a su derecha '+JSON.stringify(mira()))
+   con({mirar:-.6});assert.ok(mira().x< -.4)
+   // Saca el celular: la mano derecha sube frente al pecho con la pantalla hacia la cara; la izquierda sigue en el muslo.
+   const tel=scene.getObjectByName('Celular'),zurda=punto('Hand_L');assert.equal(tel.visible,false)
+   for(let i=0;i<40;i++)actualizar({sentado:1,asiento:.44,celular:1})
+   const mano=punto('Hand_R'),pantalla=new T.Vector3(1,0,0).applyQuaternion(tel.getWorldQuaternion(new T.Quaternion())),aCara=punto('Head').sub(tel.getWorldPosition(new T.Vector3())).normalize()
+   assert.ok(tel.visible&&mano.y>punto('Hips').y+.2&&mano.y<m.hombro&&mano.z< -.15&&Math.abs(mano.x)<.16,'Mano con celular '+JSON.stringify(mano))
+   assert.ok(pantalla.dot(aCara)>.75,'Pantalla hacia la cara '+pantalla.dot(aCara));assert.ok(punto('Hand_L').distanceTo(zurda)<.03)
+   con({});assert.equal(tel.visible,false);assert.ok(Math.abs(punto('Hips').y-.44)<.005&&punto('Head').distanceTo(quieto)<.02)
+  }
+  for(let i=0;i<90;i++)actualizar()
+  assert.ok(Math.abs(punto('Hips').y-m.cadera)<.02&&Math.abs(punto('Foot_L').y-pie)<.02&&Math.abs(punto('Foot_L').z)<.05,'De pie otra vez')
+ }
  actualizar({visible:false})
  assert.equal(scene.children[0].visible,false)
  console.log({persona:persona??'realista',triangulos})
