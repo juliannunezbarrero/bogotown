@@ -60,10 +60,10 @@ export function seguimiento(T,camera,bloqueo,altura,techo=()=>Infinity){
   hombro=acercar(hombro,perfil,11,dt)
   // Un solo filtro en coordenadas del mundo. Al salir de una terraza,
   // la pérdida de apoyo se compensa en el mismo instante con el vuelo.
-  suelo=acercar(suelo,estado.suelo+saltoSuave,estado.salto>0?13:17,dt)
+  suelo=acercar(suelo,estado.suelo-(estado.baja||0)+saltoSuave,estado.salto>0?13:17,dt)
 
   // El brazo de la cámara pasa sobre el respaldo o la reja al bajar.
-  const ojos=estado.suelo+estado.salto+1.64,alto=suelo+limitar(distancia*pendiente,.48,tope)
+  const ojos=estado.suelo-(estado.baja||0)+estado.salto+1.64,alto=suelo+limitar(distancia*pendiente,.48,tope)
   const proyectar=l=>barrer(x,z,distancia*(rx*l-fx),distancia*(rz*l-fz),ojos,alto)
   let libre=proyectar(hombro),perfilLibre=hombro
   // Si la pared corta el brazo, estrechar el encuadre antes de acercar

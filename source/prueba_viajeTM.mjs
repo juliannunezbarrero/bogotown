@@ -1,6 +1,6 @@
 // El jugador entra por una puerta abierta, viaja de pie o sentado y baja en otra estación.
 import assert from 'node:assert/strict'
-import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA,pisoFuelle,SUEÑO_DESDE,SUEÑO_LLENO} from '../dist/viajeTM.js'
+import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA,FRENTE_SILLA,pisoFuelle,SUEÑO_DESDE,SUEÑO_LLENO} from '../dist/viajeTM.js'
 import {PISO_BUS,ALTO_ASIENTO,sillasBus,libreBus} from '../dist/interiorArticulado.js'
 const altura=(x,z)=>.01*x-.02*z,{sin,cos,hypot,PI}=Math
 const grupo={visible:true,position:{y:0},rotation:{x:0}}
@@ -69,12 +69,14 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
  // No es un salto: da el paso hasta la silla y después baja, en menos de un segundo. Ese paso es suyo, no del bus.
  assert.equal(v.sentar(),i);v.arrastrar([])
  {
-  let lejos=hypot(pie[0]-s.x,pie[1]-s.z),peso=0,cuadros=0
+  let lejos=hypot(pie[0]-s.x,pie[1]-s.z),peso=0,cuadros=0,frente=false
   assert.equal(v.sentado.peso,0)
   for(;v.sentado.peso<1&&cuadros<90;cuadros++){
    v.llevar(p,1/30)
    const [x,z]=v.local(q,1,p.x,p.z),d=hypot(x-s.x,z-s.z)
-   assert.ok(d<=lejos+1e-9&&lejos-d<.09&&v.sentado.peso>=peso,'Se acerca y baja de a poco')
+   assert.ok(Math.abs(lejos-d)<.13&&v.sentado.peso>=peso,'Se acerca y baja de a poco')
+   // Pasa por el frente de la silla, no por encima de la del lado.
+   if(Math.abs(x-s.x)<.03&&!frente){frente=true;assert.ok(z<s.z-FRENTE_SILLA+.05,'Llega por el frente '+[x,z])}
    if(d>.4)assert.ok(v.sentado.peso<.3,'No baja antes de llegar frente a la silla')
    if(d>.05&&d<lejos)assert.ok(v.sentado.paso>0,'Da el paso')
    lejos=d;peso=v.sentado.peso

@@ -12,7 +12,7 @@ const MEDIO=1.29,VANO=.40
 export const ALCANCE_SILLA=1.2
 // Sentarse o levantarse toma este tiempo. El paso hasta la silla y la bajada se montan: al levantarse ya va
 // saliendo mientras sube, para que las piernas no queden metidas en el cojín.
-export const TIEMPO_SILLA=.85
+export const TIEMPO_SILLA=.85,FRENTE_SILLA=.42
 // En el fuelle, con el bus lleno, la gente se sienta en el piso del plato, de espaldas al pasamanos. Siguen a
 // sillasBus en la numeración de sentar().
 export const pisoFuelle=[0,1].flatMap(cuerpo=>[-1,1].map(k=>({cuerpo,x:.36*k,z:0,a:-k*Math.PI/2,alto:.1})))
@@ -91,7 +91,10 @@ export function viajeTM(){
   const s=bordo.silla
   if(s){
    const t=bordo.avance=max(0,Math.min(1,bordo.avance+(bordo.meta?dt:-dt)/TIEMPO_SILLA)),k=suave(t/.75)
-   const u=bordo.pie[0]+(s.x-bordo.pie[0])*k,w=bordo.pie[1]+(s.z-bordo.pie[1])*k
+   // No va derecho a la silla, que sería pasar por encima del vecino: primero al frente de ella, por donde
+   // van las piernas, y de ahí hacia atrás hasta el cojín.
+   const fx=s.x+FRENTE_SILLA*sin(s.a),fz=s.z-FRENTE_SILLA*cos(s.a),k1=Math.min(1,k/.6),k2=max(0,(k-.6)/.4)
+   const u=bordo.pie[0]+(fx-bordo.pie[0])*k1+(s.x-fx)*k2,w=bordo.pie[1]+(fz-bordo.pie[1])*k1+(s.z-fz)*k2
    // A qué paso va, para que mueva las piernas y no se deslice.
    bordo.postura.paso=dt>0?hypot(u-bordo.u,w-bordo.v)/dt:0
    bordo.u=u;bordo.v=w

@@ -28,7 +28,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  estiloMira.textContent='#mirilla{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,#0000 0 37vmin,#000c 37.4vmin 39vmin,#000 39.5vmin)}'+
   '#mirilla i,#mirilla b{position:absolute;left:50%;top:50%;background:#000c;transform:translate(-50%,-50%)}#mirilla i{width:74vmin;height:1.5px}#mirilla b{width:1.5px;height:74vmin}'
  document.head.appendChild(estiloMira)
- let avisoSueño=false
+ let avisoSueño=false,guardada=null
  let listo=false,cam3=tercera,arma=0,combo=0,fase=-1,mirando=false,mantener=false,disparo=false
  let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false
  // Sentado en una silla del bus (piso.sentado): 0 de pie, 1 sentado, y cuánto bajó la cadera en metros.
@@ -86,7 +86,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   activar();fis.pedir()
  }
  function cambiar(i){
-  if(!habilitado()||p.seat)return
+  if(!habilitado()||p.seat||piso.sentado)return
   const propias=arsenal.propias()
   let nueva
   if(typeof i==='object')nueva=i
@@ -180,6 +180,14 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   }
   if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
   const sentado=p.seat?null:piso.sentado
+  // Al sentarse guarda el arma que llevara en la mano, y la saca otra vez al ponerse de pie.
+  if(sentado&&arma){
+   const puños=arsenal.propias().find(a=>a.clase===0)
+   if(puños){guardada=sel;sel=puños;arma=0;fase=-1;disparo=false;mantener=gatillo=false;UI()}
+  }else if(!sentado&&guardada){
+   if(!p.seat&&arsenal.propias().includes(guardada)){sel=guardada;arma=sel.clase;UI()}
+   guardada=null
+  }
   sienta+=((sentado?sentado.peso:0)-sienta)*(1-exp(-dt*20))
   if(sienta<.002)sienta=0
   const apuntar=!sentado&&arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
@@ -210,6 +218,8 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  function colocar(dt){
   if(retrato&&listo&&!estatica&&!p.seat){estado.visible=true;retrato(camera);return true}
   if(!cam3||!listo||estatica||p.seat)return false
+  // Sentado, la cámara baja con él.
+  estado.baja=.8*bajaSentado
   estado.visible=seg.colocar(dt,p,estado)
   camera.position.y+=piso.nivelCamara(camera.position.x,camera.position.z)
   return true
