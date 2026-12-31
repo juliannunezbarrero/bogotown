@@ -61,7 +61,8 @@ function cotaLosa(q,s,l){
  const f=q.eje==='s'?(q.s1>q.s0?(s-q.s0)/(q.s1-q.s0):0):(q.l1>q.l0?(l-q.l0)/(q.l1-q.l0):0)
  return q.y0+(q.y1-q.y0)*max(0,min(1,f))
 }
-const enLosa=(q,s,l,r=0)=>s>=q.s0-r&&s<=q.s1+r&&l>=q.l0-r&&l<=q.l1+r
+// Huecos de las escaleras: la losa no existe ahí (bajo una escalera no se camina, y sobre su hueco tampoco).
+const enLosa=(q,s,l,r=0)=>s>=q.s0-r&&s<=q.s1+r&&l>=q.l0-r&&l<=q.l1+r&&!q.huecos?.some(h=>s>h.s0&&s<h.s1&&l>h.l0&&l<h.l1)
 
 export function preparar(){
  if(listo)return
@@ -147,7 +148,16 @@ function armarAcceso(e,a){
  // Tramo de escalera fija con su escalera eléctrica al lado, a lo largo de s: [s0,s1] de abajo hacia arriba, carril en l.
  const tramo=(s0,s1,l,y0,y1,lado,nivel,extra={})=>{
   const fija=L(s0,s1,l-.8,l+.8,y0,y1,'s',nivel,{escalera:true,...extra}),mec=L(s0,s1,l+lado*.85,l+lado*1.95,y0,y1,'s',nivel,{electrica:true,...extra})
-  a.tramos.push({s0,s1,l,lado,y0,y1});return [fija,mec]
+  a.tramos.push({s0,s1,l,lado,y0,y1})
+  // Se corta el piso de abajo bajo la escalera y el de arriba sobre su hueco; queda medio metro en cada punta para empalmar.
+  const sa=min(s0,s1),sb=max(s0,s1),abajo=y0<y1?s0:s1,arriba=y0<y1?s1:s0,la=min(l-.8,l+lado*1.95)-.05,lb=max(l+.8,l+lado*1.95)+.05
+  for(const q of e.losas){
+   if(q===fija||q===mec||q.escalera||q.electrica||!enLosa(q,(sa+sb)/2,(la+lb)/2))continue
+   const y=cotaLosa(q,(sa+sb)/2,(la+lb)/2)
+   if(abs(y-min(y0,y1))<.3)(q.huecos??=[]).push({s0:abajo===sa?sa+.5:sa,s1:abajo===sa?sb:sb-.5,l0:la,l1:lb})
+   else if(abs(y-max(y0,y1))<.6)(q.huecos??=[]).push({s0:arriba===sa?sa+.5:sa,s1:arriba===sa?sb:sb-.5,l0:la,l1:lb})
+  }
+  return [fija,mec]
  }
  if(a.mezz){
   // Mezzanine bajo el tablero: de la calle sube un tramo, y del mezzanine sube un tramo a cada andén por un hueco en la losa.

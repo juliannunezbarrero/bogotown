@@ -72,22 +72,17 @@ export function* dibujarTramoEstacion(b,i,desde,hasta,n){
     // En tramos de 5 m para seguir el tablero, que no es recto.
     for(let w=u;w<v-.01;w+=5){const q=min(v,w+5);losaS(b,M,granito,w,q,m*a,m*d,y(w),y(q),.9)}
   }
-  // Franja táctil amarilla y puertas de andén de media altura, con los vanos frente a las puertas del tren.
+  // Franja táctil amarilla junto a la orilla.
   if(n){
    cara(b,borde,[P(M,s0,m*BORDE,y(s0)+.006),P(M,s1,m*BORDE,y(s1)+.006),P(M,s1,m*(BORDE+.6),y(s1)+.006),P(M,s0,m*(BORDE+.6),y(s0)+.006)])
-   const l=m*(BORDE+.08)
-   let a=s0
-   const cierra=(u,v)=>{if(v-u<.05)return;cara(b,vidrio,[P(M,u,l,y(u)+.05),P(M,v,l,y(v)+.05),P(M,v,l,y(v)+1.55),P(M,u,l,y(u)+1.55)]);if(n===2)barra(b,acero,P(M,u,l,y(u)+1.58),P(M,v,l,y(v)+1.58),.035)}
-   for(const c of vanosPuerta()){if(c+.8<s0||c-.8>s1)continue;cierra(a,max(a,min(s1,c-.8)));a=min(s1,c+.8)
-    if(n===2&&c>s0&&c<s1)for(const k of [-.8,.8])bloque(b,'solid',acero,...P(M,c+k,l,y(c)+.82),.09,1.6,.12,M.a)}
-   cierra(a,s1)
+   // Las puertas de andén (vidrio que se abre con el tren) las arma metroMarcha.js.
   }
   // Fachada de la nave: antepecho y lamas verticales de aluminio con aberturas (ventilación natural, sin vidrio),
   // abierta donde llega la pasarela de un edificio.
   const bocas=e.puentes.filter(q=>(q.l0+q.l1)*m>0).map(q=>[q.s0,q.s1])
   for(const [u,v] of libres(s0,s1,bocas)){
    losaS(b,M,hormigon,u,v,m*W,m*(W+.25),y(u)+1.1,y(v)+1.1,1.1)
-   if(n)for(let c=ceil(u/.9)*.9;c<v;c+=n===2?.9:1.8)bloque(b,'solid',n===2&&((c/.9)|0)%7===0?rojo:'#d9dcdc',...P(M,c,m*(W+.12),(y(c)+1.1+y(c)+5.4)/2),.08,4.3,.42,M.a+PI/2)
+   if(n)for(let c=ceil(u/.9)*.9;c<v;c+=n===2?.9:1.8)bloque(b,'solid',n===2&&((c/.9)|0)%5===0?'#a65a3e':'#cfcac2',...P(M,c,m*(W+.12),(y(c)+1.1+y(c)+5.4)/2),.08,4.3,.42,M.a+PI/2)
   }
  }
  // Cubierta metálica liviana de lado a lado, con franjas abiertas para la ventilación y la claraboya al centro.
@@ -144,10 +139,13 @@ function ascensor(b,M,q,pisos,n){
 }
 
 // ---------- Edificios de acceso ----------
-// Fachadas: obra gris con murales e imágenes de color de gran formato (diseño aprobado para las 16 estaciones) y franjas de vidrio.
+// Fachadas: paños en tonos terracota y café con franjas de vidrio; en algunas estaciones, un mural de color de gran formato en la cara
+// que da a la avenida.
+const TIERRA=['#b4583c','#8a4a30','#6b4a35','#a0644a','#7d5a44']
 const MURAL=[['#f2c230','#c8202e','#2a6fb3'],['#2f8f4e','#f2c230','#e8722c'],['#c8202e','#7b3f98','#f2c230'],['#2a6fb3','#4cb6c9','#f2c230']]
+const conMural=i=>i%3===1
 export function* dibujarAccesos(b,i,n){
- const e=asegurar(i),M=e.M,paleta=MURAL[i%MURAL.length]
+ const e=asegurar(i),M=e.M,paleta=MURAL[i%MURAL.length],mural=conMural(i)
  for(const a of e.accesos){
   const {s0,s1,l0,l1}=a,arriba=a.mezz?a.yV:a.yA,top=arriba+ALTO_PISO
   // Losas de cada piso con su cielo raso, con los huecos de las escaleras.
@@ -178,8 +176,10 @@ export function* dibujarAccesos(b,i,n){
      cara(b,hormigon,[pt(u,y0),pt(w,y0),pt(w,y0+.5),pt(u,y0+.5)])
      for(let c=u;c<w-.01;c+=3){
       const d=min(w,c+3),j=floor((c-lim0)/3),vid=calle?(j+k)%3===0:(j+k)%4===0
-      const color=n?paleta[floor((j*.6+k*1.3+(eje==='s'?2:0))%3)]:'#a49c90'
-      cara(b,vid?(n?vidrio:'#6e858a'):color,[pt(c,y0+.5),pt(d,y0+.5),pt(d,y1-.3),pt(c,y1-.3)])
+      // Paños de barro y café alternados; el mural (si la estación lo tiene) cubre la cara de la avenida sin ventanas.
+      const pintado=mural&&calle&&k<2
+      const color=!n?'#8f5f48':pintado?paleta[floor((j*.6+k*1.3)%3)]:TIERRA[(j*3+k*2+i)%TIERRA.length]
+      cara(b,vid&&!pintado?(n?vidrio:'#6e858a'):color,[pt(c,y0+.5),pt(d,y0+.5),pt(d,y1-.3),pt(c,y1-.3)])
      }
      cara(b,hormigon,[pt(u,y1-.3),pt(w,y1-.3),pt(w,y1),pt(u,y1)])
      // Por dentro, muro claro con la franja de ventanas: el mural es solo de la fachada.

@@ -61,6 +61,20 @@ for(const e of L.estaciones){
  }
 }
 
+// Cada escalera fija se sube y se baja caminando: el piso más cercano a los pies cambia de losa sin perderse.
+for(const e of L.estaciones)for(const a of e.accesos)for(const t of a.tramos)for(const sube of [true,false]){
+ const [sa,ya]=t.y0<t.y1?[t.s0,t.y0]:[t.s1,t.y1],[sb,yb]=t.y0<t.y1?[t.s1,t.y1]:[t.s0,t.y0]
+ const [desde,hasta,y0,meta]=sube?[sa,sb,ya,yb]:[sb,sa,yb,ya],ext=1/Math.abs(hasta-desde)
+ let y=y0
+ for(let f=-ext;f<=1+ext;f+=.002){
+  const [x,z]=e.M.xz(desde+(hasta-desde)*f,t.l)
+  const h=pisoEn(x,z,y,.45)
+  assert.notEqual(h,null,`${e.nombre}: la escalera se corta al ${sube?'subir':'bajar'}`)
+  assert.ok(!L.chocaMuro(x,z,.3,h),`${e.nombre}: muro en la escalera`)
+  y=h
+ }
+ assert.ok(Math.abs(y-meta)<.05,`${e.nombre}: la escalera no lleva al otro piso al ${sube?'subir':'bajar'}`)
+}
 // Un tren parado en cada andén: sus puertas quedan frente al andén y a ras de él.
 for(const e of L.estaciones)for(const sentido of [1,-1]){
  const p=L.paradaDe(e,sentido),t={u:p.u}

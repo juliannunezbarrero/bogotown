@@ -193,12 +193,33 @@ function soltar(){
 }
 
 // ---------- Montaje ----------
+// Puertas de andén: vidrio de 1,7 m con marcos de acero en la orilla de cada andén. Las hojas frente a las puertas del tren se
+// deslizan a los lados cuando hay un tren detenido con las puertas abiertas; el resto del tiempo cierran el andén.
+const VANOS_ANDEN=(()=>{const r=[];for(let k=0;k<L.COCHES;k++){const c=(k+.5)*L.PASO-L.LARGO_TREN/2;for(const d of L.PUERTAS)r.push(c+d)}return r})()
+function armarPuertasAnden(T,motor,e){
+ const M=e.M,y=e.yA,P=(s,l,h)=>{const [x,z]=M.xz(s,l);return [x,y(s)+h,z]},vid=motor.mats.vidrioMetro?'vidrioMetro':'solid'
+ const montar=f=>{const g=new T.Group(),b=new motor.Batch(g,false);f(b);b.finish();for(const o of g.children){o.matrixAutoUpdate=true;o.renderOrder=1}return g}
+ const panel=(b,s0,s1,l,h0,h1,c,m='solid')=>b.face(m,[P(s0,l,h0),P(s1,l,h0),P(s1,l,h1),P(s0,l,h1)],c)
+ const fijo=montar(b=>{for(const m of [-1,1]){
+  const l=m*(L.BORDE+.08)
+  let a=-e.medio
+  const cierra=(u,v)=>{if(v-u<.05)return;panel(b,u,v,l,.05,1.7,'#6f8f99',vid);panel(b,u,v,l,1.7,1.82,'#5d6467');panel(b,u,v,l,0,.06,'#5d6467')}
+  for(const c of VANOS_ANDEN){cierra(a,c-.85);a=c+.85;for(const k of [-.85,.85]){panel(b,c+k-.06,c+k+.06,l,0,1.82,'#3c4447');panel(b,c+k-.06,c+k+.06,l+m*.12,0,1.82,'#3c4447')}}
+  cierra(a,e.medio)
+ }})
+ const hojas=[-1,1].map(m=>[-1,1].map(h=>montar(b=>{const l=m*(L.BORDE+.05)
+  for(const c of VANOS_ANDEN){const s0=h<0?c-.8:c,s1=h<0?c:c+.8
+   panel(b,s0,s1,l,.08,1.68,'#7c9ba4',vid);panel(b,s0,s1,l,1.68,1.75,'#9aa1a3');panel(b,s0,s1,l,.02,.08,'#9aa1a3')
+   panel(b,h<0?s1-.05:s0,h<0?s1:s0+.05,l,.02,1.75,'#d8202c')}})))
+ return {e,fijo,hojas,g:[fijo,...hojas.flat()]}
+}
 // Pasajeros: los mismos de los buses de TransMilenio (pasajerosTM.js, ocupantesBus), solo adultos. Cada coche cercano es un
 // «vehículo» con sus puestos en el marco del bus: x a la izquierda de la marcha, z hacia adelante, y los pies en el piso.
+// Sentados de espaldas a la ventana, mirando al pasillo.
 const PUESTOS_COCHE=(()=>{
  const r=[],tope=FRENTE-1.3,cortes=[-tope,...L.PUERTAS.flatMap(d=>[d-L.VANO-.2,d+L.VANO+.2]),tope]
  for(let i=0;i+1<cortes.length;i+=2)for(let x=cortes[i]+.35;x<cortes[i+1]-.2;x+=.62)for(const m of [-1,1])
-  r.push({cuerpo:0,x:-m*(W-.45),y:L.PISO,z:x,a:m>0?-PI/2:PI/2,sentado:true})
+  r.push({cuerpo:0,x:-m*(W-.45),y:L.PISO,z:x,a:m>0?PI/2:-PI/2,sentado:true})
  for(const d of L.PUERTAS)for(const k of [-1,1])r.push({cuerpo:0,x:k*.42,y:L.PISO,z:d+k*(L.VANO+.35),a:k>0?PI:0,sentado:false})
  return r
 })()
@@ -207,6 +228,7 @@ export function metro(T,scene,altura,{estatica=false}={}){
  const vagones=trenes.map(()=>Array.from({length:L.COCHES},()=>({x:0,y:0,z:0,a:0,tomado:true,disponible:true,puestos:PUESTOS_COCHE})))
  const cercanos=[]
  let modelo=null,pedido=null,giroMarca=0
+ const puertasAnden=new Map()
  const coches=trenes.map(()=>null),casetas=[]
  function armarModelo(){
   pedido??=import('./metroTren.js').then(m=>{modelo=m.armar(T,motor.mats)}).catch(e=>{pedido=null;console.warn('Trenes del metro',e)})
@@ -236,6 +258,19 @@ export function metro(T,scene,altura,{estatica=false}={}){
    // El marcador crece con la distancia para que se distinga desde lejos, y se esconde al llegar.
    mk.rotation.y=giroMarca;mk.visible=d>3.5;mk.scale.setScalar(min(7,max(1,d/45)));mk.position.y=4.6+min(6,max(0,d/45-1))*1.2
    if(g.visible){if(c.e)L.asegurar(c.e);g.position.set(c.x,c.y??altura(c.x,c.z),c.z);g.rotation.y=c.giro}
+  }
+  // Puertas de andén de las estaciones cercanas, abiertas al ritmo de las del tren detenido.
+  for(const e of L.estaciones){
+   const cerca=activo&&hypot(e.M.x-p.x,e.M.z-p.z)<(mobile?260:420)
+   let q=puertasAnden.get(e)
+   if(!cerca){if(q)for(const g of q.g)g.visible=false;continue}
+   if(!q){L.asegurar(e);q=armarPuertasAnden(T,motor,e);for(const g of q.g)scene.add(g);puertasAnden.set(e,q)}
+   for(const g of q.g)g.visible=true
+   for(const [k,m] of [-1,1].entries()){
+    let ab=0
+    for(const t of trenes)if(t.parada?.e===e&&t.parada.sentido===m&&t.v===0)ab=max(ab,t.puertas)
+    for(const [j,h] of [-1,1].entries())q.hojas[k][j].position.set(e.M.Dx*h*.78*ab,0,e.M.Dz*h*.78*ab)
+   }
   }
   for(const [i,t] of trenes.entries()){
    const lejos=hypot(centros[i].x-p.x,centros[i].z-p.z)

@@ -60,7 +60,7 @@ export function dibujarCoche(b,cabina,n=2){
  f(b,pisoSalon,[[x0,PISO,-W+.06],[x1,PISO,-W+.06],[x1,PISO,W-.06],[x0,PISO,W-.06]])
  // Placas del fuelle hasta la mitad del espacio entre coches, y piso de la cabina hasta la nariz: no se ve la vía por debajo.
  for(const x of cabina?[x0]:[x0,x1]){const e=x<0?-1:1;f(b,'#5f6364',[[x,PISO+.004,-.82],[x+e*.34,PISO+.004,-.82],[x+e*.34,PISO+.004,.82],[x,PISO+.004,.82]])}
- if(cabina){f(b,pisoSalon,[[x1,PISO,-W+.3],[x1+1.15,PISO,-W+.6],[x1+1.15,PISO,W-.6],[x1,PISO,W-.3]]);caja(b,negro,x1+.78,x1+.84,PISO,1.95,-W+.35,W-.35)}
+ if(cabina){f(b,pisoSalon,[[x1,PISO,-W+.1],[x1+.82,PISO,-W+.1],[x1+.82,PISO,W-.1],[x1,PISO,W-.1]]);caja(b,negro,x1+.74,x1+.79,PISO,2.0,-W+.15,W-.15)}
  f(b,salon,[[x0,3.5,W-.08],[x1,3.5,W-.08],[x1,3.5,-W+.08],[x0,3.5,-W+.08]])
  if(n){
   const tramos=[[x0+.4,PUERTAS[0]-VANO-.15],[PUERTAS[0]+VANO+.15,PUERTAS[1]-VANO-.15],[PUERTAS[1]+VANO+.15,PUERTAS[2]-VANO-.15],[PUERTAS[2]+VANO+.15,PUERTAS[3]-VANO-.15],[PUERTAS[3]+VANO+.15,x1-.4]]
@@ -87,42 +87,61 @@ export function dibujarCoche(b,cabina,n=2){
 }
 // Frente negro en V con el borde rojo, faros, parabrisas y el letrero de destino.
 function frente(b,x,n){
- // Nariz redondeada por secciones (como los trenes de CRRC para Bogotá): [avance, medio ancho, cota del hombro, cota del techo].
- // De la caja roja se pasa a una máscara negra en escudo que envuelve el parabrisas; la V roja la enmarca y baja al centro.
- const S=[[0,W,3.3,ALTO],[.42,W-.05,3.22,3.84],[.82,W-.2,2.95,3.48],[1.08,W-.42,2.55,3.0],[1.22,W-.72,2.05,2.4]]
- const anillo=([dx,w,h,t])=>[[-w,.78],[w,.78],[w,1.45],[w,h],[w*.5,t],[-w*.5,t],[-w,h],[-w,1.45]].map(([z,y])=>[x+dx,y,z])
- const A=S.map(anillo)
- // Color de cada cara entre la sección j y la j+1, por arista del anillo.
- const tono=(e,j)=>{
-  if(e===0)return gris
-  if(e===1||e===7)return j<2?rojo:j<3?rojoOscuro:negro
-  if(e===2||e===6)return j<1?rojo:'V'
-  if(e===3||e===5)return j<1?techoGris:'V'
-  return j<1?techoGris:'V'
+ // Frente casi plano, apenas tendido hacia atrás arriba (como los CRRC de Bogotá): marco rojo con un escudo negro de esquinas
+ // redondeadas que abajo se cierra en V sobre el enganche; parabrisas arriba, dos luces y el destino, faros en diagonal sobre los
+ // bordes de la V y el logo en el centro.
+ const fondo=y=>.95-.3*(y-.78)/3.12
+ const F=(z,y,d=0)=>[x+fondo(y)+d,y,z]
+ // Costados de la cabina: del perfil de la caja al del frente.
+ const ring=perfil.flatMap(([z,y])=>[[z,y]]),lados=[...ring,...ring.slice(0,-1).reverse().map(([z,y])=>[-z,y])]
+ for(let i=0;i+1<lados.length;i++){
+  const [z0,y0]=lados[i],[z1,y1]=lados[i+1]
+  f(b,y0>3.7&&y1>3.7?techoGris:rojo,[[x,y0,z0],F(z0,y0),F(z1,y1),[x,y1,z1]])
  }
- for(let j=0;j+1<A.length;j++)for(let e=0;e<8;e++){
-  const k=(e+1)%8,q=[A[j][e],A[j][k],A[j+1][k],A[j+1][e]],c=tono(e,j)
-  if(c==='V')b.face(VIDRIO(),q,negro);else f(b,c,q)
- }
- // Punta: la máscara negra baja hasta el enganche.
- const P=A.at(-1),tip=x+S.at(-1)[0]
- f(b,negro,[P[0],P[1],P[2],P[7]]);b.face(VIDRIO(),[P[7],P[2],P[3],P[6]],negro);b.face(VIDRIO(),[P[6],P[3],P[4],P[5]],negro)
- // La V roja: de los hombros del parabrisas al centro de la nariz, por fuera de la máscara.
- const v=(dx,y,z)=>[x+dx+.012,y,z]
+ f(b,gris,[[x,.78,-W],[x,.78,W],F(W,.78),F(-W,.78)])
+ // Marco rojo alrededor del escudo.
  for(const m of [-1,1]){
-  f(b,rojo,[v(.92,1.92,m*(W-.3)),v(1.12,1.74,m*(W-.6)),v(1.235,.95,m*.03),v(1.2,1.02,m*.32)])
-  // Faros en las esquinas bajas de la máscara.
-  if(n)caja(b,faro,tip-.02,tip+.03,1.18,1.34,m*(W-.95),m*(W-.75))
+  f(b,rojo,[F(m*1.3,.78),F(m*W,.78),F(m*W,3.3),F(m*1.3,3.3)])
+  f(b,rojo,[F(m*1.3,3.3),F(m*W,3.3),F(m*(W-.22),3.72),F(m*1.22,3.62)])
+  f(b,rojo,[F(0,.78),F(m*1.3,.78),F(m*1.3,1.35),F(m*.32,.86)])
+  f(b,rojo,[F(0,.78),F(m*.32,.86),F(0,.86)])
  }
- // Faldón y enganche.
- caja(b,gris,tip-.25,tip,.45,.8,-.6,.6)
- if(n){caja(b,'#1a1a1a',tip,tip+.18,.55,.72,-.18,.18)
-  // Logo blanco y letrero de destino arriba del parabrisas.
-  caja(b,blanco,tip+.005,tip+.035,1.42,1.6,-.16,.16)
-  caja(b,ambar,x+.5,x+.53,3.7,3.8,-.5,.5)}
+ f(b,rojo,[F(-1.22,3.62),F(1.22,3.62),F(W-.22,3.72),F(-(W-.22),3.72)])
+ f(b,techoGris,[F(-(W-.22),3.72),F(W-.22,3.72),F(W-.85,ALTO),F(-(W-.85),ALTO)])
+ // Escudo negro, con el parabrisas abierto en la parte de arriba (vidrio: desde el puesto se ve la vía).
+ const d=.012
+ f(b,negro,[F(-1.3,1.35,d),F(1.3,1.35,d),F(1.3,2.05,d),F(-1.3,2.05,d)])
+ f(b,negro,[F(-1.3,1.35,d),F(-.32,.86,d),F(.32,.86,d),F(1.3,1.35,d)])
+ for(const m of [-1,1])f(b,negro,[F(m*1.12,2.05,d),F(m*1.3,2.05,d),F(m*1.3,3.45,d),F(m*1.12,3.45,d)])
+ f(b,negro,[F(-1.3,3.45,d),F(1.3,3.45,d),F(1.22,3.62,d),F(-1.22,3.62,d)])
+ b.face(VIDRIO(),[F(-1.12,2.05,d),F(1.12,2.05,d),F(1.12,3.45,d),F(-1.12,3.45,d)],negro)
+ // Filete rojo que bordea el escudo por dentro del marco.
+ const e=.02
+ for(const m of [-1,1]){
+  f(b,rojo,[F(m*1.3,1.35,e),F(m*1.36,1.38,e),F(m*1.36,3.45,e),F(m*1.3,3.45,e)])
+  f(b,rojo,[F(m*.32,.86,e),F(m*.3,.8,e),F(m*1.36,1.38,e),F(m*1.3,1.35,e)])
+ }
+ if(n){
+  // Faros alargados sobre los bordes de la V, dos luces arriba, el destino y el logo.
+  for(const m of [-1,1]){
+   f(b,faro,[F(m*1.22,1.42,.025),F(m*1.06,1.34,.025),F(m*.98,1.5,.025),F(m*1.14,1.58,.025)])
+   caja(b,faro,x+fondo(3.5)+.01,x+fondo(3.5)+.035,3.48,3.56,m*.06-.04,m*.06+.04)
+  }
+  const yd=3.3;b.face('solid',[F(-.32,yd-.06,.026),F(.32,yd-.06,.026),F(.32,yd+.06,.026),F(-.32,yd+.06,.026)],ambar)
+  for(const [z0,z1,y0,y1] of [[-.14,-.1,1.08,1.28],[.1,.14,1.08,1.28],[-.1,0,1.2,1.28],[0,.1,1.2,1.28],[-.02,.02,1.12,1.24]])f(b,blanco,[F(z0,y0,.026),F(z1,y0,.026),F(z1,y1,.026),F(z0,y1,.026)])
+  f(b,blanco,[F(-.16,.98,.026),F(.16,.98,.026),F(.16,1.03,.026),F(-.16,1.03,.026)])
+ }
+ // Faldón, enganche y franja plateada.
+ caja(b,gris,x+.45,x+fondo(.6),.38,.78,-1,1)
+ caja(b,'#c9ccce',x+fondo(.78),x+fondo(.78)+.02,.74,.8,-.5,.5)
+ if(n)caja(b,'#1a1a1a',x+fondo(.6),x+fondo(.6)+.22,.48,.68,-.16,.16)
+ // Franja negra de la ventanilla de la cabina, en los costados.
+ for(const m of [-1,1])f(b,negro,[[x-1.05,1.06,m*(W+.006)],[x-.15,1.06,m*(W+.006)],[x-.15,3.25,m*(W+.006)],[x-1.05,3.25,m*(W+.006)]])
  // Cabina por dentro: pared de cabina abierta (pasillo central) y el pupitre bajo el parabrisas.
- caja(b,salon,x-.08,x,PISO,3.45,-W+.07,-.55);caja(b,salon,x-.08,x,PISO,3.45,.55,W-.07)
- caja(b,'#cfd2d0',x+.15,x+.75,PISO,PUPITRE,-1.05,1.05)
+ // Cabina oscura, como en los trenes reales: desde afuera el parabrisas se ve negro.
+ caja(b,'#2b3033',x-.08,x,PISO,3.45,-W+.07,-.55);caja(b,'#2b3033',x-.08,x,PISO,3.45,.55,W-.07);caja(b,'#2b3033',x-.08,x,3.15,3.45,-.55,.55)
+ caja(b,'#1f2326',x+.02,x+.78,3.4,3.46,-W+.1,W-.1)
+ caja(b,'#3a3f42',x+.15,x+.75,PISO,PUPITRE,-1.05,1.05)
  // Lo que queda bajo la tapa: pantalla, manipulador y botones.
  caja(b,'#1f4f7a',x+.32,x+.62,PUPITRE,PUPITRE+.02,-.7,-.1)
  caja(b,'#20262a',x+.3,x+.66,PUPITRE,PUPITRE+.015,.05,.85)
