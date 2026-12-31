@@ -47,7 +47,7 @@ import {iniciar,montarThree} from './chico.js'
 import {T,mats,Batch,scene,camera,renderer,setup,iniciarEncuadre,iniciarReflejos,adelantarRecortes,anticiparActores,texturasListas,draw,adjust,fijarResolucion,ahorrarPixeles,$,V,PI,mobile,clamp} from './render.js'
 import {build} from './barrio.js'
 import {arborizacion} from './arborizacion.js'
-import {circuitosCerrados,createCars,programasAutos,mallasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero} from './cars.js'
+import {circuitosCerrados,createCars,programasAutos,mallasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero,invitados} from './cars.js'
 import {crearCiclovia} from './ciclovia.js'
 import {calidadInicial,limiteAhorro,quiereReconstruccion} from './escala.js'
 import {modeloPersona,realistas} from './modelosPersonas.js'
@@ -64,7 +64,9 @@ import {misiones} from './misiones.js'
 import {trabajos} from './trabajos.js'
 import {COMIDAS,taller} from './economia.js'
 import {arsenal,pesos} from './arsenal.js'
-import {personajes,puntoMini} from './personajes.js'
+import {personajes,puntoMini,sueloDePie} from './personajes.js'
+import {sappo as crearSappo,ocupaSitio} from './sappo.js'
+import {rides} from './rides.js'
 import {armeria} from './armeria.js'
 import {ropero,personaDe} from './ropero.js'
 import {ropa} from './ropa.js'
@@ -413,7 +415,7 @@ function ofrecerAuto(){
  }
  estacionar(p)
 }
-const llegada=aparicion({calle:(x,z)=>calleCercana(x,z)[0],eje:ejeCercano,bloqueado:(x,z,r)=>blocked(x,z,r,null,true),
+const llegada=aparicion({calle:(x,z)=>calleCercana(x,z)[0],eje:ejeCercano,bloqueado:(x,z,r)=>blocked(x,z,r,null,true)||ocupaSitio(x,z,r),
  cabe:(x,z,a)=>!cabeAuto(x,z,a,cars[0],0)})
 // El cupé espera junto a quien empieza, salvo que esté guardado en un garaje.
 function traerCupe(q=llegada.cupe(p.x,p.z)){
@@ -596,6 +598,8 @@ function disparoJugador(x,y,z,tx,ty,tz,delito){
  }
 }
 const gente=personajes({T,scene,p,altura})
+// Sappo, la rana fotógrafa: adorno en el andén, sin diálogo (sappo.js).
+const ranas=crearSappo({T,scene,p,altura,suelo:sueloDePie,traffic,rides,quietos:[cars,invitados]})
 const coches=bebes()
 const ambulantes=vendedores({T,scene,altura})
 // Quien espera el bus y el malabarista del semáforo no hacen falta para entrar: se traen con la ciudad ya abierta.
@@ -1392,6 +1396,7 @@ function tick(now){
    scene.userData.vidaCentro?.(dt)
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
+   ranas.actualizar(dt,now)
   }
   if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
