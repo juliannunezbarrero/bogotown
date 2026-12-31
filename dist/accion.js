@@ -28,12 +28,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  estiloMira.textContent='#mirilla{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,#0000 0 37vmin,#000c 37.4vmin 39vmin,#000 39.5vmin)}'+
   '#mirilla i,#mirilla b{position:absolute;left:50%;top:50%;background:#000c;transform:translate(-50%,-50%)}#mirilla i{width:74vmin;height:1.5px}#mirilla b{width:1.5px;height:74vmin}'
  document.head.appendChild(estiloMira)
- // Cuando le coge el sueño en el bus: la vista se emborrona y se oscurece con cada cabeceo.
- const velo=document.createElement('div')
- velo.id='sueno';velo.hidden=true
- document.body.appendChild(velo)
- estiloMira.textContent+='#sueno{position:fixed;inset:0;pointer-events:none;z-index:3}'
- let veloVisto=0,avisoSueño=false
+ let avisoSueño=false
  let listo=false,cam3=tercera,arma=0,combo=0,fase=-1,mirando=false,mantener=false,disparo=false
  let anteriorX=p.x,anteriorZ=p.z,rumbo=p.a,vel=0,anteriorA=p.a,temblor=0,recien=false
  // Sentado en una silla del bus (piso.sentado): 0 de pie, 1 sentado, y cuánto bajó la cadera en metros.
@@ -203,13 +198,9 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   estado.ladeo=sentado?max(-.12,min(.12,-.035*sentado.costado)):0
   estado.mirar=sentado?sentado.mirar:0;estado.celular=sentado?sentado.celular:0;estado.cabeceo=sentado?sentado.cabeceo:0
   {
-   const s=sentado?sentado.sueño:0,q=Math.round(24*(.4*s+.6*(sentado?sentado.cabeceo:0)))
+   const s=sentado?sentado.sueño:0
    if(s>.15&&!avisoSueño){avisoSueño=true;say(tr('Te está cogiendo el sueño… muévete para espabilarte'))}
    else if(!s)avisoSueño=false
-   if(q!==veloVisto){
-    veloVisto=q;velo.hidden=!q
-    if(velo.style)velo.style.background=`rgba(0,0,0,${(q/24*.6).toFixed(3)})`,velo.style.backdropFilter=velo.style.webkitBackdropFilter=`blur(${(q*.22).toFixed(1)}px)`
-   }
   }
   estado.sentado=sienta
   Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:sentado?min(1.4,sentado.paso)*(1-sienta):sienta>.5?0:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
