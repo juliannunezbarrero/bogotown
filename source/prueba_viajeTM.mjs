@@ -1,6 +1,6 @@
 // El jugador entra por una puerta abierta, viaja de pie o sentado y baja en otra estación.
 import assert from 'node:assert/strict'
-import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA} from '../dist/viajeTM.js'
+import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA,pisoFuelle} from '../dist/viajeTM.js'
 import {PISO_BUS,ALTO_ASIENTO,sillasBus,libreBus} from '../dist/interiorArticulado.js'
 const altura=(x,z)=>.01*x-.02*z,{sin,cos,hypot,PI}=Math
 const grupo={visible:true,position:{y:0},rotation:{x:0}}
@@ -49,7 +49,7 @@ for(let z=-3.4;z<3;z+=.05){let ok=false;for(const x of [0,.1,-.1,.2,-.2,-.3])if(
 assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
 // Sentarse: sólo con una silla libre a la mano. Sentado no camina ni baja, y va con el bus como la silla.
 {
- ir(0,0,-1.1);assert.ok(libreBus(0,0,-1.1,.27));v.revisar(p,[q],1.26,anden)
+ ir(0,0,-1.35);assert.ok(libreBus(0,0,-1.35,.27));v.revisar(p,[q],1.26,anden)
  assert.equal(v.sillaCerca(),null,'En medio de la zona de pie no hay silla a la mano')
  assert.equal(v.sentar(),-1);assert.equal(v.sentado,null);assert.equal(v.levantar(),false)
  // Desde el pasillo, con la del pasillo ocupada, alcanza la de la ventana.
@@ -130,6 +130,17 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
   assert.ok(llega,'Se alcanza la silla '+k)
  }
  ir(1,0,2.95);v.revisar(p,[q],1.26,anden);v.arrastrar([])
+}
+// En el fuelle se sienta en el piso del plato, de espaldas al pasamanos y mirando al centro.
+{
+ ir(1,.1,.1);v.revisar(p,[q],1.26,()=>false)
+ const s=v.sillaCerca();assert.deepEqual([s.x,s.z,s.alto],[.36,0,.1]);assert.ok(pisoFuelle.includes(s))
+ assert.ok(v.sentar(()=>true)>=sillasBus.length,'No es una silla: no se le pregunta a los pasajeros')
+ v.llevar(p,2)
+ const [x,z]=v.local(q,1,p.x,p.z);assert.ok(hypot(x-.36,z)<1e-9)
+ assert.equal(v.sentado.alto,.1);assert.ok(Math.abs(v.sentado.a-(q.b-Math.PI/2))<1e-9)
+ assert.equal(v.levantar(),true);for(let n=0;n<60;n++){v.revisar(p,[q],1.26,()=>false);v.llevar(p,1/30)}
+ assert.equal(v.sentado,null);assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,j)=>n-[.1,.1][j]))<1e-6)
 }
 // Otra estación: abre y se baja por la puerta trasera.
 q.p=5;q.apertura=1;q.indice=2

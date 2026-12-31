@@ -195,7 +195,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   // El bus lo mece: al arrancar se va contra el espaldar, al frenar hacia delante y en las curvas hacia fuera.
   estado.vaiven=sentado?max(-.16,min(.16,-.04*sentado.empuje)):0
   estado.ladeo=sentado?max(-.12,min(.12,-.035*sentado.costado)):0
-  estado.mirar=sentado?sentado.mirar:0
+  estado.mirar=sentado?sentado.mirar:0;estado.celular=sentado?sentado.celular:0
   estado.sentado=sienta
   Object.assign(estado,{x:p.x,y:suelo+fis.aire,z:p.z,a:rumbo,velocidad:sentado?min(1.4,sentado.paso)*(1-sienta):sienta>.5?0:vel,suelo,elevacion:fis.apoyo,obstaculo:fis.gesto,salto:fis.aire,trepando:fis.trepando,vertical:fis.vertical,ataque:fase,arma,modelo:ARMAS.indexOf(sel),combo,apuntar,armado:arma!==0,acercar:arma!==0&&(mirando||apunta)})
  }

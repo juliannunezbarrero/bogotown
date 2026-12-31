@@ -125,7 +125,13 @@ for(const persona of [undefined,0]){
    assert.ok(derecha.x>quieto.x+.03&&derecha.x<quieto.x+.15,'Ladeo '+[quieto.x,derecha.x])
    con({mirar:.6});assert.ok(mira().x>.4&&mira().z<0,'Mira a su derecha '+JSON.stringify(mira()))
    con({mirar:-.6});assert.ok(mira().x< -.4)
-   con({});assert.ok(Math.abs(punto('Hips').y-.44)<.005&&punto('Head').distanceTo(quieto)<.02)
+   // Saca el celular: la mano derecha sube frente al pecho con la pantalla hacia la cara; la izquierda sigue en el muslo.
+   const tel=scene.getObjectByName('Celular'),zurda=punto('Hand_L');assert.equal(tel.visible,false)
+   for(let i=0;i<40;i++)actualizar({sentado:1,asiento:.44,celular:1})
+   const mano=punto('Hand_R'),pantalla=new T.Vector3(1,0,0).applyQuaternion(tel.getWorldQuaternion(new T.Quaternion())),aCara=punto('Head').sub(tel.getWorldPosition(new T.Vector3())).normalize()
+   assert.ok(tel.visible&&mano.y>punto('Hips').y+.2&&mano.y<m.hombro&&mano.z< -.15&&Math.abs(mano.x)<.16,'Mano con celular '+JSON.stringify(mano))
+   assert.ok(pantalla.dot(aCara)>.75,'Pantalla hacia la cara '+pantalla.dot(aCara));assert.ok(punto('Hand_L').distanceTo(zurda)<.03)
+   con({});assert.equal(tel.visible,false);assert.ok(Math.abs(punto('Hips').y-.44)<.005&&punto('Head').distanceTo(quieto)<.02)
   }
   for(let i=0;i<90;i++)actualizar()
   assert.ok(Math.abs(punto('Hips').y-m.cadera)<.02&&Math.abs(punto('Foot_L').y-pie)<.02&&Math.abs(punto('Foot_L').z)<.05,'De pie otra vez')

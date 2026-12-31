@@ -684,6 +684,9 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    h:hueso('UpperArm_'+s),c:hueso('LowerArm_'+s),mano,eje:new T.Vector3(-d.y,d.x,0).normalize()}
  })
  const equipo=sinEquipo?null:brazosEquipo(T,lados,m,armasReales),carrera=crearCarrera(T,cadera,lados,m)
+ // El celular que saca cuando va sentado: en la palma derecha, como el de los pasajeros.
+ const telefono=new T.Mesh(new T.BoxGeometry(.009,.15,.073),new T.MeshStandardMaterial({color:0x14171c,roughness:.3,emissive:0x1c2630}))
+ telefono.name='Celular';telefono.position.set(.024,-.09,0);telefono.visible=false;lados[1].mano.add(telefono)
  const v=new T.Vector3(),inv=new T.Quaternion(),objetivo=new T.Quaternion(),euler=new T.Euler()
  const reposo=[cadera,espalda,torso,cabeza].map(b=>({b,q:b.quaternion.clone()}))
  const origen=cadera.position.clone(),alturaCadera=origen.y,tobillo=carrera.suela
@@ -701,7 +704,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44,vaiven=0,ladeo=0,mirar=0}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44,vaiven=0,ladeo=0,mirar=0,celular=0}){
   if(sobre)apear()
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
@@ -761,7 +764,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    const v=sentado*(vaiven+.012*sin(tiempo*1.4))
    espalda.rotateX(v*.6);torso.rotateX(v*.4);cabeza.rotateX(-v*.55)
    torso.rotateZ(sentado*ladeo);cabeza.rotateZ(-sentado*ladeo*.6)
-   cabeza.rotateY(-sentado*mirar)
+   cabeza.rotateY(-sentado*mirar);cabeza.rotateX(.38*sentado*celular);cabeza.rotateY(-.12*sentado*celular)
   }
 
   const apoyo=.492
@@ -857,12 +860,16 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
     const caida=((m.hombro-m.cadera)*u-c.position.length()*cos(.45)-alto)/mano.position.length()
     brazo=mezcla(brazo,-.45,sentado);flex=mezcla(flex,acos(max(-1,min(1,caida)))-.45,sentado)
    }
-   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr+.2*sentado),k*(-.61+.062*correr+.31*aire+.13*cubrir-.18*sentado),'XZY')
+   // Con el celular: la mano derecha sube frente al pecho, la pantalla hacia la cara.
+   const cel=i?sentado*celular:0
+   if(cel){brazo=mezcla(brazo,-.2,cel);flex=mezcla(flex,1.55,cel)}
+   if(i)telefono.visible=cel>.03
+   h.rotation.set(brazo,-k*(.03+.29*cubrir+.125*correr+.2*sentado+.15*cel),k*(-.61+.062*correr+.31*aire+.13*cubrir-.18*sentado),'XZY')
    euler.set(-PI/2+.088-(arma?pitch:0)+.12*retroceso,0,-k*(arma?.72:.883),'XZY')
    objetivo.setFromEuler(euler).premultiply(inv)
    h.quaternion.slerp(objetivo,atacar)
    c.quaternion.setFromAxisAngle(eje,-mezcla(flex,.15+.42*retroceso,atacar))
-   mano.rotation.set(.046*k*cos(ang),-k*(.15+.19*cubrir),-.025*k)
+   mano.rotation.set(.046*k*cos(ang),-k*(.15+.19*cubrir)-1.3*cel,-.025*k)
    cerrar[i]=max(.24+.4*correr,cubrir,atacar,arma&&i?1:arma===2?.72:0)
   }
   if(pose.agarre>0){

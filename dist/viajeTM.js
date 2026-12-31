@@ -13,6 +13,9 @@ export const ALCANCE_SILLA=1.2
 // Sentarse o levantarse toma este tiempo. El paso hasta la silla y la bajada se montan: al levantarse ya va
 // saliendo mientras sube, para que las piernas no queden metidas en el cojín.
 export const TIEMPO_SILLA=.85
+// En el fuelle, con el bus lleno, la gente se sienta en el piso del plato, de espaldas al pasamanos. Siguen a
+// sillasBus en la numeración de sentar().
+export const pisoFuelle=[0,1].flatMap(cuerpo=>[-1,1].map(k=>({cuerpo,x:.36*k,z:0,a:-k*Math.PI/2,alto:.1})))
 const suave=t=>{t=max(0,Math.min(1,t));return t*t*(3-2*t)}
 export function viajeTM(){
  const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
@@ -106,7 +109,9 @@ export function viajeTM(){
      o.costado+=(max(-4,Math.min(4,ax*cos(A)+az*sin(A)))-o.costado)*k
     }
     o.vx=vx;o.vz=vz;o.reloj+=dt
-    o.mirar=.6*Math.sign(s.x)*cos(s.a)*suave((sin(o.reloj*.23)+sin(o.reloj*.37+1.3)-1.1)/.6)
+    // A ratos saca el celular; si no, puede que mire por la ventana.
+    o.celular=quieto?suave((sin(o.reloj*.11+2)+sin(o.reloj*.17)-.3)/.5):max(0,o.celular-dt*4)
+    o.mirar=(1-o.celular)*.6*Math.sign(s.x)*cos(s.a)*suave((sin(o.reloj*.23)+sin(o.reloj*.37+1.3)-1.1)/.6)
    }
   }
   p.x=x;p.z=z;p.a+=giro;bordo.a=b
@@ -122,14 +127,20 @@ export function viajeTM(){
    const d=hypot(s.x-bordo.u,s.z-bordo.v)
    if(d<dm){dm=d;mejor=s}
   }
+  for(const s of pisoFuelle){
+   if(s.cuerpo!==bordo.cuerpo)continue
+   const d=hypot(s.x-bordo.u,s.z-bordo.v)
+   if(d<dm){dm=d;mejor=s}
+  }
   return mejor
  }
- // Sienta al jugador en la silla libre más cercana: llevar() lo va acercando y bajando. Devuelve su índice en sillasBus, o -1.
+ // Sienta al jugador en la silla libre más cercana, o en el piso del fuelle: llevar() lo va acercando y bajando. Devuelve su índice en sillasBus, o -1.
  function sentar(ocupada){
   const s=sillaCerca(ocupada)
   if(!s)return -1
-  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0,paso:0,empuje:0,costado:0,mirar:0,reloj:0,vx:NaN,vz:0}})
-  return sillasBus.indexOf(s)
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:s.alto??ALTO_ASIENTO,silla:s,peso:0,paso:0,empuje:0,costado:0,mirar:0,celular:0,reloj:0,vx:NaN,vz:0}})
+  const i=sillasBus.indexOf(s)
+  return i<0?sillasBus.length+pisoFuelle.indexOf(s):i
  }
  // De pie otra vez: donde estaba antes de sentarse o, si ya hay algo ahí, en
  // el punto libre más cercano a la silla. Devuelve false si no hay dónde pararse.

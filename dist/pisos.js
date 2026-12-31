@@ -625,7 +625,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  const JUGADOR={jugador:true}
  let reserva=null
  const puestoSilla=i=>{
-  const s=sillasBus[i],b=viajeros?.buses.get(viaje.bus)
+  const s=sillasBus[i],b=s&&viajeros?.buses.get(viaje.bus)
   return b?.puestos.find(l=>l.sentado&&l.cuerpo===s.cuerpo&&l.x===s.x&&l.z===s.z)??null
  }
  const sillaOcupada=i=>!!puestoSilla(i)?.quien
