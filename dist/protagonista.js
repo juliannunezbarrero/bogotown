@@ -523,9 +523,55 @@ function puñosRealistas(T,g){
   }
   return new T.BufferAttribute(offset,3)
  })
+ geo.morphAttributes.position[GORDURA]=gordura(T,g,piel)
  geo.morphTargetsRelative=true
  piel.updateMorphTargets()
  return puño
+}
+
+// Tercer morph target, después de los dos puños: el cuerpo con toda la grasa (salud.js). Cada vértice suma lo que le toca de
+// cada hueso según su peso, así que no hay cortes en la cintura ni en los hombros. Crecen sobre todo la barriga y la cintura;
+// los brazos se separan del tronco para no atravesarlo, y manos, pies y ojos quedan en su sitio.
+const GORDURA=2
+function gordura(T,g,piel){
+ const {position:p,skinIndex:s,skinWeight:w}=piel.geometry.attributes,offset=new Float32Array(p.count*3)
+ const P=n=>g.getObjectByName(n).getWorldPosition(new T.Vector3()),bulto=(y,c,a)=>exp(-(((y-c)/a)**2))
+ const cadera=P('Hips').y,cuello=P('Neck').y,alto=cuello-cadera,cabeza=P('Head')
+ const tramos={};for(const l of ['L','R'])for(const [n,a,b] of [['UpperArm_','UpperArm_','LowerArm_'],['LowerArm_','LowerArm_','Hand_'],['UpperLeg_','UpperLeg_','LowerLeg_'],['LowerLeg_','LowerLeg_','Foot_']]){
+  const o=P(a+l),d=P(b+l).sub(o),largo=d.length();tramos[n+l]={o,d:d.divideScalar(largo),largo}
+ }
+ const v=new T.Vector3(),r=new T.Vector3(),suma=new T.Vector3()
+ function aporte(hueso){
+  if(/^(Hips|Spine|Chest|Neck)$/.test(hueso)){
+   const t=(v.y-cadera)/alto,barriga=bulto(t,.26,.34),pecho=bulto(t,.72,.2)
+   r.set(v.x,0,v.z-.01).normalize()
+   const frente=max(0,r.z),atras=max(0,-r.z)
+   r.x*=.115*barriga+.035*pecho;r.z*=.185*frente*barriga+.055*frente*pecho+.065*atras*bulto(t,.1,.35)
+   r.y=-.02*frente*barriga
+   if(hueso==='Neck')r.set(v.x,0,v.z-cabeza.z).normalize().multiplyScalar(.018)
+   return r
+  }
+  // Mejillas y papada: nada por encima de la nariz.
+  if(hueso==='Head')return r.set(v.x,0,v.z-cabeza.z).normalize().multiplyScalar(.021*(1-paso((v.y-cabeza.y-.02)/.09)))
+  const q=tramos[hueso]
+  if(!q)return r.set(0,0,0)
+  r.copy(v).sub(q.o)
+  const t=min(1,max(0,r.dot(q.d)/q.largo)),k=hueso.endsWith('L')?1:-1
+  r.addScaledVector(q.d,-r.dot(q.d)).normalize()
+  if(hueso.startsWith('UpperLeg'))return r.multiplyScalar(.045*(1-.6*t))
+  if(hueso.startsWith('LowerLeg'))return r.multiplyScalar(.0145*(1-t))
+  const brazo=hueso.startsWith('UpperArm'),fuera=brazo?.066*paso(t*1.3):.066*(1-paso(t))
+  r.multiplyScalar(brazo?.024:.013*(1-t))
+  r.x-=k*q.d.y*fuera;r.y+=k*q.d.x*fuera
+  return r
+ }
+ const nombres=piel.skeleton.bones.map(b=>b.name)
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i);suma.set(0,0,0)
+  for(let c=0;c<4;c++){const peso=w.getComponent(i,c);if(peso>0)suma.addScaledVector(aporte(nombres[s.getComponent(i,c)]),peso)}
+  suma.toArray(offset,i*3)
+ }
+ return new T.BufferAttribute(offset,3)
 }
 
 function sombra(T,raiz){
@@ -697,11 +743,13 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
  function apear(){sobre=false;contacto.visible=true;montado.bajar()}
  function montar(b,vuelta,parado){
   if(!montado)return false
-  if(!sobre){sobre=true;contacto.visible=false;equipo?.(0);cerrar.fill?.(1)}
+  if(!sobre){sobre=true;contacto.visible=false;equipo?.(0);cerrar[0]=cerrar[1]=1}
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
+ // k: 0 delgado, 1 con toda la grasa. El muñeco de antes no tiene esa forma.
+ function engordar(k){if(cerrar.length>GORDURA)cerrar[GORDURA]=k}
+ return {montar,engordar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde}){
   if(sobre)apear()
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
@@ -906,5 +954,5 @@ export function protagonista(T,scene,{persona,armasReales,sinEquipo=false}={}){
   raiz.visible=!q.ocultaCapo
   return true
  }
- return {actualizar,montar,listo,raiz,medidas}
+ return {actualizar,montar,engordar:k=>cuerpo?.engordar(k),listo,raiz,medidas}
 }

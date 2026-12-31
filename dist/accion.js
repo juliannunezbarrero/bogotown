@@ -238,6 +238,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  function animar(dt){
   if(!cam3&&!retrato||!listo||p.seat||estatica)estado.visible=false
   estado.pitch=camera.rotation.x
+  avatar?.engordar(p.gordura||0)
   acierto=max(0,acierto-dt)
   // En bicicleta o moto va la misma persona; el piloto simple queda sólo mientras ella carga.
   const montura=p.seat?.ride&&!estatica?p.seat:null

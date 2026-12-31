@@ -407,7 +407,7 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  // El metal de las estaciones de TransMilenio (estacionTM.js), que en celular se enlazaba al llegar a la primera.
  if(telefono)lote.add(new T.Mesh(rgba,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})))
  const gestos=new T.BufferGeometry(),punto=new T.Float32BufferAttribute([0,0,0],3)
- gestos.morphAttributes.position=[punto,punto]
+ gestos.morphAttributes.position=[punto,punto,punto]
  const espejo=new T.Scene(),copias=new T.Group()
  espejo.fog=scene.fog
  espejo.add(new T.HemisphereLight(),new T.DirectionalLight())
@@ -421,7 +421,7 @@ export function anticiparVariantes(T,scene,camera,renderer,vidrio,entorno=[],fig
  const actores=new T.Group()
  const siluetaMovil=()=>new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
  actores.add(new T.Mesh(geo,siluetaMovil()),new T.SkinnedMesh(geo,siluetaMovil()),
-  // El protagonista lleva dos gestos, y su número cambia la clave del programa.
+  // El protagonista lleva tres gestos (los puños y la gordura), y su número cambia la clave del programa.
   new T.SkinnedMesh(gestos,siluetaMovil()))
  // Material.copy serializa userData y no copia el código propio.
  const copiar=m=>{

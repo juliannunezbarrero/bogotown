@@ -31,12 +31,12 @@ for(const persona of [undefined,0]){
  scene.traverseVisible(o=>{
   if(o.isMesh)triangulos+=(o.geometry.index??o.geometry.attributes.position).count/3
  })
- // casual-man: 9 piezas. La realista: una malla con dos morph targets de puño.
+ // casual-man: 9 piezas. La realista: una malla con dos morph targets de puño y uno de gordura.
  // Ninguno lleva morral.
  const cuerpo=scene.getObjectByProperty('isSkinnedMesh',true)
  if(m.realista){
   assert.ok(triangulos>5000&&triangulos<=12000,'Realista sin arma '+triangulos)
-  assert.equal(cuerpo.morphTargetInfluences.length,2)
+  assert.equal(cuerpo.morphTargetInfluences.length,3)
  }else assert.ok(triangulos>9000&&triangulos<=11000,'Protagonista sin arma '+triangulos)
  assert.equal(scene.getObjectByName('Cordillera'),undefined)
  const {malla:suela,lados}=suelas(scene)

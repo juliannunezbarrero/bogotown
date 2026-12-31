@@ -8,22 +8,76 @@ import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo} from './leyendas.js'
 
-// Por tipo de puesto (vendedores.js): qué se compra, precio y vida que da.
+// Por tipo de puesto (vendedores.js): qué se compra, precio, vida que da y grasa que suma (salud.js).
 export const COMIDAS={
  tinto:{nombre:'un tinto',precio:1500,vida:10},
  frutas:{nombre:'un vaso de fruta',precio:3000,vida:20},
- parrilla:{nombre:'una arepa asada',precio:5000,vida:35},
- helados:{nombre:'un helado',precio:2500,vida:15},
+ parrilla:{nombre:'una arepa asada',precio:5000,vida:35,grasa:4},
+ arepaHuevo:{nombre:'una arepa de huevo',precio:5000,vida:35,grasa:12},
+ empanada:{nombre:'una empanada',precio:2500,vida:18,grasa:10},
+ hamburguesa:{nombre:'una hamburguesa',precio:12000,vida:55,grasa:18},
+ helados:{nombre:'un helado',precio:2500,vida:15,grasa:2},
  globos:{nombre:'un globo',precio:4000,vida:5},
- chaza:{nombre:'un paquete de papas',precio:2000,vida:12},
- obleas:{nombre:'una oblea',precio:3000,vida:18},
+ chaza:{nombre:'un paquete de papas',precio:2000,vida:12,grasa:2},
+ obleas:{nombre:'una oblea',precio:3000,vida:18,grasa:1},
  // Locales del aeropuerto, a precio de aeropuerto.
- cafeDorado:{nombre:'un café y un pandebono',precio:14000,vida:25},
- donaDorado:{nombre:'una dona con tinto',precio:15000,vida:25},
- crepeDorado:{nombre:'una crepe',precio:38000,vida:55},
- hamburguesaDorado:{nombre:'una hamburguesa',precio:36000,vida:55},
- polloDorado:{nombre:'un combo de pollo',precio:34000,vida:55},
- sandwichDorado:{nombre:'un sándwich',precio:26000,vida:45}
+ cafeDorado:{nombre:'un café y un pandebono',precio:14000,vida:25,grasa:3},
+ donaDorado:{nombre:'una dona con tinto',precio:15000,vida:25,grasa:3},
+ crepeDorado:{nombre:'una crepe',precio:38000,vida:55,grasa:3},
+ hamburguesaDorado:{nombre:'una hamburguesa',precio:36000,vida:55,grasa:18},
+ polloDorado:{nombre:'un combo de pollo',precio:34000,vida:55,grasa:16},
+ sandwichDorado:{nombre:'un sándwich',precio:26000,vida:45,grasa:4}
+}
+
+// Las parrillas de la calle venden varias cosas: E abre la carta y se escoge.
+const CARTA=['parrilla','arepaHuevo','empanada','hamburguesa'],ALCANCE=3.6
+// comer(c) cobra y avisa; cabe(c) dice si todavía hay espacio (salud.js).
+export function parrilla({hud,gente,liberar,p,cabe,comer}){
+ const estilo=document.createElement('style')
+ estilo.textContent=`#parrilla{left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,94vw);max-height:84vh;overflow:auto;pointer-events:auto;
+  background:#1a0f08ef;border:2px solid #f0a94a;border-radius:18px;padding:16px 18px;box-shadow:0 8px 30px #000a;font-size:14px}
+  #parrilla header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  #parrilla h3{margin:0;font-size:18px;color:#ffd08a}#parrilla .plata{font-weight:700;color:var(--lime)}
+  #parrilla .fila{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff14}
+  #parrilla .fila b{display:block}#parrilla .fila b::first-letter{text-transform:uppercase}
+  #parrilla .fila small{display:block;opacity:.65;font-size:12px}
+  #parrilla button{padding:6px 13px;border-radius:16px;background:#f0a94a;color:#2a1600;font-weight:600;min-width:86px}
+  #parrilla button:disabled{background:#ffffff1a;color:#fff9;cursor:default}
+  #parrilla .salir{background:#ffffff26;color:#fff;min-width:0}
+  @media(max-width:710px){#parrilla{font-size:12px;padding:12px}}`
+ document.head.appendChild(estilo)
+ const caja=document.createElement('div')
+ caja.id='parrilla';caja.hidden=true
+ caja.addEventListener('pointerdown',e=>e.stopPropagation())
+ caja.addEventListener('click',e=>e.stopPropagation())
+ hud.appendChild(caja)
+
+ let puesto=null,pintado=-1
+ // Sin personaje propio (q nulo): el vendedor es de vendedores.js y la distancia se mira en actualizar.
+ const panel={q:null,e:cerrar,raton:true,cerrar(){caja.hidden=true;puesto=null}}
+ function abrir(q){puesto=q;pintar();caja.hidden=false;gente.abrir(panel);liberar?.()}
+ function cerrar(){gente.soltar(panel);panel.cerrar()}
+ const sePuede=c=>cabe(c)&&arsenal.plata>=c.precio
+ // Un bit por producto: sólo se repinta cuando cambia lo que se puede comprar.
+ function estado(){let n=0;for(let i=0;i<CARTA.length;i++)if(sePuede(COMIDAS[CARTA[i]]))n|=1<<i;return n}
+ function pintar(){
+  pintado=estado()
+  caja.innerHTML=`<header><h3>${tr('Parrilla')}</h3><span class="plata">${pesos(arsenal.plata)}</span><button class="salir">${doble(tr('Salir (E)'),tr('Salir')+' '+glifo('B'))}</button></header>`+
+   CARTA.map(k=>{const c=COMIDAS[k];return `<div class="fila"><div><b>${tr(c.nombre)}</b><small>${tr('+{vida} de vida · +{grasa} de grasa',{vida:c.vida,grasa:c.grasa})}</small></div><span>${pesos(c.precio)}</span>
+    <button data-op="${k}" ${sePuede(c)?'':'disabled'}>${tr('Comprar')}</button></div>`}).join('')
+  caja.querySelector('.salir').onclick=cerrar
+  for(const k of CARTA)caja.querySelector(`[data-op=${k}]`).onclick=()=>{if(puesto){comer(COMIDAS[k]);pintar()}}
+ }
+ arsenal.alCambiar(()=>{if(puesto)pintar()})
+ return {
+  abrir,
+  get abierta(){return !!puesto},
+  actualizar(){
+   if(!puesto)return
+   if(p.seat||Math.hypot(puesto.x-p.x,puesto.z-p.z)>ALCANCE)cerrar()
+   else if(estado()!==pintado)pintar()
+  }
+ }
 }
 
 // Talleres: en el andén, junto a la calzada.

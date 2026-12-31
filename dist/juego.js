@@ -62,7 +62,7 @@ import {crearRestos} from './restosChoque.js'
 import {actor as p,vehiculoAccion,ocupado,step,reset,blocked,enter} from './control.js'
 import {misiones} from './misiones.js'
 import {trabajos} from './trabajos.js'
-import {COMIDAS,taller} from './economia.js'
+import {COMIDAS,parrilla,taller} from './economia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {personajes,puntoMini} from './personajes.js'
 import {armeria} from './armeria.js'
@@ -641,15 +641,20 @@ const enEncargo=()=>mision.activa||camello.activo
 // Comida de los vendedores ambulantes: E junto al puesto.
 const elevador=()=>p.seat||!piso.enTerminal?null:piso.terminal.ascensor(p.x,p.z,altura(p.x,p.z)+piso.offset)
 const puestoCercano=()=>p.seat||piso.enBus?null:piso.enTerminal?piso.terminal.comida(p.x,p.z,altura(p.x,p.z)+piso.offset):ambulantes.cercano(p.x,p.z,3.2)
-function comer(puesto){
- const c=COMIDAS[puesto.tipo]
+function comer(puesto,c=COMIDAS[puesto.tipo]){
  if(!c)return false
- if(jugadorSalud.vida>=100){say(tr('Estás lleno: no te cabe {comida}',{comida:tr(c.nombre)}));return true}
+ if(!jugadorSalud.cabe(c)){say(tr('Estás lleno: no te cabe {comida}',{comida:tr(c.nombre)}));return true}
  if(!arsenal.pagar(c.precio)){say(tr('No te alcanza para {comida} ({precio})',{comida:tr(c.nombre),precio:pesos(c.precio)}));return true}
- jugadorSalud.curar(c.vida);ruidos.compra()
- say(tr('Compraste {comida} · +{vida} de vida',{comida:tr(c.nombre),vida:c.vida}));return true
+ const {fisico}=jugadorSalud,antes=fisico.pasado,lleno=jugadorSalud.vida>=100
+ jugadorSalud.comer(c);ruidos.compra()
+ if(fisico.pasado&&!antes)say(tr('Comiste de más: corres más lento. Caminar, trotar o montar en bici ayuda.'))
+ else if(lleno)say(tr('Compraste {comida} · +{grasa} de grasa',{comida:tr(c.nombre),grasa:c.grasa}))
+ else if(c.grasa)say(tr('Compraste {comida} · +{vida} de vida · +{grasa} de grasa',{comida:tr(c.nombre),vida:c.vida,grasa:c.grasa}))
+ else say(tr('Compraste {comida} · +{vida} de vida',{comida:tr(c.nombre),vida:c.vida}))
+ return true
 }
 const tienda=armeria({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra()})
+const asador=parrilla({hud:$('#hud'),gente,liberar:()=>raton?.soltar(),p,cabe:c=>jugadorSalud.cabe(c),comer:c=>comer(null,c)})
 const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,sonido:(i,id)=>id?ruidos.disparo(id):i===-1?ruidos.vacio():ruidos.gesto(i),
  habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
@@ -936,7 +941,7 @@ function use(){
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
- if(puesto&&(jugadorSalud.vida<100||!cerca)&&comer(puesto))return
+ if(puesto&&(jugadorSalud.vida<100||!cerca)&&(puesto.tipo==='parrilla'?(asador.abrir(puesto),true):comer(puesto)))return
  const robo=ocupado(cerca)
  soltarVista();const anterior=p.seat,msg=enter(piso,bajarConductor)
  if(msg){say(tr(msg));return}
@@ -1393,7 +1398,7 @@ function tick(now){
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
   }
-  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
+  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();asador.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
   if(now-uiTime>90){
    const volando=p.seat?.avion
@@ -1413,7 +1418,7 @@ function tick(now){
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle
    else if(cabina)informar('#action span',tr(cabina.texto))
    else if(charlar)informar('#action span',charlar)
-   else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
+   else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',puesto.tipo==='parrilla'?tr(asador.abierta?'Cerrar la carta':'Ver la carta de la parrilla'):tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
    else if(cerca){
     const quitar=!cerca.ride?'Quitar carro':cerca.tipo==='bike'?'Quitar bicicleta':'Quitar moto'
     informar('#action span',cerca.avion?tr('Subir a la avioneta'):cerca.tm?tr('Manejar TransMilenio'):cerca.bus?tr(cerca.bus.servicio==='intermunicipal'?'Manejar bus intermunicipal':'Manejar SITP'):ocupado(cerca)?tr(quitar):cerca.ride?tr('Subir a {modelo}',{modelo:tr(cerca.modelo)}):tr('Subir al carro'))

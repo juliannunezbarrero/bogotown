@@ -262,8 +262,10 @@ export function step(dt,f,s,brake,run,piso,marcha){
    if(c.wheels)for(let w of c.wheels)w.rotation.x-=dt*p.v/.357
   }
  }else{
-  // A pie: caminata a 1,7 m/s y, con Shift (o la palanca a fondo), carrera a 5,25 m/s.
-  let speed=(run?5.25:1.7)*dt/max(1,hypot(f,s))
+  // A pie: caminata a 1,7 m/s y, con Shift (o la palanca a fondo), carrera a 5,25 m/s, menos con exceso de grasa (salud.js).
+  // Con grasa se corre más despacio; al caminar pesa la mitad (salud.js).
+  const agil=p.agilidad??1
+  let speed=(run?5.25*agil:.85+.85*agil)*dt/max(1,hypot(f,s))
   let x=p.x+speed*(sin(p.a)*f+cos(p.a)*s),z=p.z+speed*(-cos(p.a)*f+sin(p.a)*s)
   const cruce=marcha?.iniciar(dt,x-p.x,z-p.z)
   if(cruce){x=p.x+cruce.u*cruce.paso;z=p.z+cruce.w*cruce.paso}
