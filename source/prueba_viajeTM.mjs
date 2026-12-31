@@ -1,6 +1,6 @@
 // El jugador entra por una puerta abierta, viaja de pie o sentado y baja en otra estación.
 import assert from 'node:assert/strict'
-import {viajeTM,ALCANCE_SILLA} from '../dist/viajeTM.js'
+import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA} from '../dist/viajeTM.js'
 import {PISO_BUS,ALTO_ASIENTO,sillasBus,libreBus} from '../dist/interiorArticulado.js'
 const altura=(x,z)=>.01*x-.02*z,{sin,cos,hypot,PI}=Math
 const grupo={visible:true,position:{y:0},rotation:{x:0}}
@@ -56,9 +56,23 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
  const pie=v.local(q,1,p.x,p.z),s=v.sillaCerca(),i=sillasBus.indexOf(s)
  assert.deepEqual([s.cuerpo,s.x,s.z],[1,.535,1.95],'La más cercana, del lado del pasillo')
  assert.equal(v.sentar(k=>k===i),sillasBus.findIndex(t=>t.cuerpo===1&&t.x===-.975&&t.z===1.95),'Ocupada la del pasillo, toma la siguiente')
- assert.equal(v.levantar(),true);v.llevar(p)
+ assert.equal(v.levantar(),true);v.llevar(p,2)
  assert.equal(v.sentar(()=>true),-1,'Con todas ocupadas se queda de pie')
- assert.equal(v.sentar(),i);v.llevar(p)
+ // No es un salto: da el paso hasta la silla y después baja, en menos de un segundo. Ese paso es suyo, no del bus.
+ assert.equal(v.sentar(),i);v.arrastrar([])
+ {
+  let lejos=hypot(pie[0]-s.x,pie[1]-s.z),peso=0,cuadros=0
+  assert.equal(v.sentado.peso,0)
+  for(;v.sentado.peso<1&&cuadros<90;cuadros++){
+   v.llevar(p,1/30)
+   const [x,z]=v.local(q,1,p.x,p.z),d=hypot(x-s.x,z-s.z)
+   assert.ok(d<=lejos+1e-9&&lejos-d<.09&&v.sentado.peso>=peso,'Se acerca y baja de a poco')
+   if(d>.4)assert.equal(v.sentado.peso,0,'No baja antes de llegar frente a la silla')
+   lejos=d;peso=v.sentado.peso
+  }
+  assert.ok(Math.abs(cuadros/30-TIEMPO_SILLA)<.07,'Sentarse toma '+cuadros/30+' s')
+  assert.ok(hypot(...v.arrastrar([]))<1e-9,'El paso hasta la silla no cuenta como arrastre')
+ }
  assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-9,'La cadera queda en la silla')
  assert.equal(v.sillaCerca(),null,'Sentado no se ofrece otra silla')
  assert.equal(v.sentado.silla,s);assert.equal(v.sentado.alto,ALTO_ASIENTO)
@@ -69,7 +83,11 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
  for(let n=0;n<120;n++){q.a-=.003;q.b-=.003;q.x+=.2*sin(q.a);q.z-=.2*cos(q.a);asentar();v.llevar(p)}
  assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-6,'Va con el cuerpo trasero en la curva')
  assert.ok(Math.abs(v.sentado.a-(q.b+s.a))<1e-9,'El cuerpo mira hacia donde mira la silla')
- assert.equal(v.levantar(),true);v.llevar(p)
+ assert.equal(v.levantar(),true)
+ for(let n=0;n<10;n++)v.llevar(p,1/30)
+ assert.ok(v.sentado&&v.sentado.peso<1&&v.sentado.peso>0,'Mientras se levanta sigue en la silla')
+ assert.equal(v.libre(...v.mundo(q,1,0,1.95),.27,[q],1.26),1);assert.equal(v.levantar(),true)
+ v.llevar(p,2)
  const [x,z]=v.local(q,1,p.x,p.z)
  assert.ok(hypot(x-pie[0],z-pie[1])<1e-6&&libreBus(1,x,z,.27),'Se levanta donde estaba de pie')
  assert.equal(v.sentado,null);assert.equal(v.revisar(p,[q],1.26,anden),false);assert.equal(v.bus,q)
@@ -79,10 +97,9 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
   for(let x=-1.2;x<=1.2&&!llega;x+=.04)for(let z=t.z-1;z<=t.z+1;z+=.04)if(libreBus(t.cuerpo,x,z,.27)&&hypot(x-t.x,z-t.z)<ALCANCE_SILLA){
    ir(t.cuerpo,x,z);v.revisar(p,[q],1.26,anden)
    if(v.sentar(n=>n!==k)!==k)continue
-   v.llevar(p);llega=true
-   // Otra persona se paró donde estaba: busca el punto libre más cercano.
-   ir(t.cuerpo,t.x,t.z)
-   assert.equal(v.levantar(),true,'Hay dónde pararse frente a la silla '+k);v.llevar(p)
+   v.llevar(p,2);llega=true
+   assert.ok(hypot(...v.local(q,t.cuerpo,p.x,p.z).map((n,j)=>n-[t.x,t.z][j]))<1e-9)
+   assert.equal(v.levantar(),true,'Hay dónde pararse frente a la silla '+k);v.llevar(p,2);assert.equal(v.sentado,null)
    assert.ok(libreBus(t.cuerpo,...v.local(q,t.cuerpo,p.x,p.z),.27-1e-6));break
   }
   assert.ok(llega,'Se alcanza la silla '+k)

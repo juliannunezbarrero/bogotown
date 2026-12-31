@@ -10,6 +10,9 @@ const {abs,atan2,cos,hypot,max,sin}=Math
 const MEDIO=1.29,VANO=.40
 // Desde dónde se alcanza una silla, medido de la cadera de quien va de pie a la de la silla.
 export const ALCANCE_SILLA=.95
+// Sentarse o levantarse toma este tiempo: primero el paso hasta la silla y, ya frente a ella, bajar.
+export const TIEMPO_SILLA=.85
+const suave=t=>{t=max(0,Math.min(1,t));return t*t*(3-2*t)}
 export function viajeTM(){
  const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
  let bordo=null
@@ -71,13 +74,22 @@ export function viajeTM(){
   return false
  }
  // Después de mover la flota: lleva al jugador con el bus.
- function llevar(p){
+ function llevar(p,dt=0){
   if(!bordo)return
   const {q,cuerpo,u,v,a}=bordo,b=rumbo(q,cuerpo)
   if(!accesible(q)||p.seat){bordo=null;return}
-  const [x,z]=mundo(q,cuerpo,u,v)
+  let [x,z]=mundo(q,cuerpo,u,v)
   const giro=atan2(sin(b-a),cos(b-a))
   arrastre[0]+=x-p.x;arrastre[1]+=z-p.z;arrastre[2]+=giro
+  // El paso hasta la silla, o desde ella, sí es del jugador: no entra en el arrastre.
+  const s=bordo.silla
+  if(s){
+   const t=bordo.avance=max(0,Math.min(1,bordo.avance+(bordo.meta?dt:-dt)/TIEMPO_SILLA)),k=suave(t/.55)
+   bordo.u=bordo.pie[0]+(s.x-bordo.pie[0])*k;bordo.v=bordo.pie[1]+(s.z-bordo.pie[1])*k
+   bordo.postura.peso=suave((t-.3)/.7)
+   if(!bordo.meta&&t<=0)bordo.silla=bordo.postura=bordo.pie=null
+   ;[x,z]=mundo(q,cuerpo,bordo.u,bordo.v)
+  }
   p.x=x;p.z=z;p.a+=giro;bordo.a=b
  }
  // Silla más cercana al jugador en su cuerpo del bus, o null. `ocupada(i)` dice
@@ -93,25 +105,27 @@ export function viajeTM(){
   }
   return mejor
  }
- // Sienta al jugador en la silla libre más cercana. Devuelve su índice en sillasBus, o -1.
+ // Sienta al jugador en la silla libre más cercana: llevar() lo va acercando y bajando. Devuelve su índice en sillasBus, o -1.
  function sentar(ocupada){
   const s=sillaCerca(ocupada)
   if(!s)return -1
-  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],u:s.x,v:s.z,postura:{a:0,alto:ALTO_ASIENTO,silla:s}})
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:ALTO_ASIENTO,silla:s,peso:0}})
   return sillasBus.indexOf(s)
  }
  // De pie otra vez: donde estaba antes de sentarse o, si ya hay algo ahí, en
  // el punto libre más cercano a la silla. Devuelve false si no hay dónde pararse.
+ // Sigue contando como sentado hasta que llevar() lo deja de pie.
  function levantar(){
   const s=bordo?.silla
   if(!s)return false
+  if(!bordo.meta)return true
   let sitio=libreBus(s.cuerpo,...bordo.pie,.27)?bordo.pie:null
   for(let r=.45;!sitio&&r<1.6;r+=.15)for(let k=0;k<12;k++){
    const a=s.a+k*Math.PI/6,x=s.x+r*sin(a),z=s.z-r*cos(a)
    if(libreBus(s.cuerpo,x,z,.27)){sitio=[x,z];break}
   }
   if(!sitio)return false
-  Object.assign(bordo,{silla:null,pie:null,postura:null,u:sitio[0],v:sitio[1]})
+  bordo.pie=sitio;bordo.meta=0
   return true
  }
  // La cámara cabe en todo el salón: pasa sobre las sillas y las barandas,
@@ -145,7 +159,8 @@ export function viajeTM(){
   arrastrar(v){const [x,z,a]=arrastre;arrastre.fill(0);v[0]=x;v[1]=z;v[2]=a;return v},
   libre,revisar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
   sillaCerca,sentar,levantar,
-  // Sentado: rumbo de la silla en el mundo y cuánto baja la cadera. null si va de pie.
+  // Sentado, sentándose o levantándose: rumbo de la silla en el mundo, altura de la cadera sentada y `peso`,
+  // de 0 de pie a 1 sentado. null si va de pie.
   get sentado(){
    const s=bordo?.silla
    if(!s)return null

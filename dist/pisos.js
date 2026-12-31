@@ -576,7 +576,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   for(const q of cruzando)estorbos.push(q)
   if(caminantes){caminantes.length=0;for(const q of cruzando)caminantes.push(q)}
   buses.actualizar(p,dt,estorbos,viaje.bus)
-  viaje.llevar(p)
+  viaje.llevar(p,dt)
   if(viaje.bus)pasarela=viaje.nivel(altura,p.x,p.z)
   if(reserva&&!viaje.sentado)liberarSilla()
   abordo?.actualizar(p,dt,buses.vehiculos,hora)
@@ -635,8 +635,8 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  function usarSilla(){
   if(!viaje.bus)return null
   if(viaje.sentado){
-   if(!viaje.levantar())return 'sinPaso'
-   liberarSilla();return 'levanta'
+   // La reserva se suelta cuando termina de levantarse (actualizar).
+   return viaje.levantar()?'levanta':'sinPaso'
   }
   const i=viaje.sentar(sillaOcupada)
   if(i<0)return null

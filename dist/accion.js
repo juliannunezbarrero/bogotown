@@ -179,7 +179,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   }
   if(fase>=0)fase+=dt/(arma?Math.max(sel.cadencia,.08):sel.cadencia)
   const sentado=p.seat?null:piso.sentado
-  sienta+=((sentado?1:0)-sienta)*(1-exp(-dt*9))
+  sienta+=((sentado?sentado.peso:0)-sienta)*(1-exp(-dt*20))
   if(sienta<.002)sienta=0
   const apuntar=!sentado&&arma!==0&&(mirando||apunta||mantener||gatillo||fase>=0)
   let objetivo=vel>.16&&!apuntar&&fase<0?atan2(dx,-dz):p.a

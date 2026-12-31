@@ -670,7 +670,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     o.dolor=Math.max(0,o.dolor-dt*3.2);const sacude=Math.sin(Math.PI*o.dolor)
     const montura=a.s?movil?.montura:null
     // Sentado en el bus: baja a la silla como el jugador local y no da pasos aunque el bus lo lleve.
-    o.sienta+=((m.se&&!q?1:0)-o.sienta)*(1-Math.exp(-dt*9));if(o.sienta<.002)o.sienta=0
+    o.sienta+=((m.se&&!q?1:0)-o.sienta)*(1-Math.exp(-dt*5));if(o.sienta<.002)o.sienta=0
     if(montura)sentar(montura,!!av?.montar?.(dt,montura,a.v))
     else if(av&&!q?.quieto){
      // La vuelta del paso es una sola: al cambiar de figura a personaje sigue el mismo pie adelante.
