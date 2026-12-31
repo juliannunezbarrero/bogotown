@@ -121,3 +121,19 @@ Guardar las tomas siguientes como MP3 con el nombre de la columna izquierda en u
 | mirla0.mp3 | mAIO56UlJysIB4EGYuN0 |
 | mirla2.mp3 | cPKUcnSklZ2PIXLlzgHQ |
 | freno0.mp3 | ip4M82VmgP5Xm8sukcPL |
+
+## Metro
+
+`dist/sonidosMetro.js` suena a bordo de la Línea 1: un timbre sintético de dos
+tonos y «Próxima parada: …». Reutiliza `dist/calle/tm/e<id>.mp3` para las 8
+estaciones cuyo nombre ya existe en TransMilenio: Portal Américas (e5000),
+Avenida Boyacá (e4102, que sólo dice «Boyacá»), Avenida 68 (e4104), Puente
+Aranda (e12000), SENA (e7009), Santa Isabel (e7113), Avenida Jiménez (e14003)
+y Calle 72 (e9122). Las otras 8 (Gibraltar, Ciudad Kennedy, Timiza, Hospital
+Kennedy, Hospital, Central, Calle 45 y Calle 63) se graban con
+`python3 source/metro/grabar_avisos_metro.py /ruta/crudas` en
+`dist/calle/metro/m<i>.mp3` (i = 0..15, índice de la estación), con la misma
+voz y el mismo tratamiento que TransMilenio, y el script escribe
+`dist/avisosMetro.js` con los índices grabados. Mientras no existan sólo suena
+el timbre y el nombre aparece en la barra del HUD. Lo ya grabado en la carpeta
+cruda no vuelve a gastar créditos.

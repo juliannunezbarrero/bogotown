@@ -1,0 +1,128 @@
+// Línea 1 en operación: estaciones por pisos, casetas, patio, marcha con bloqueo móvil, mando manual y dibujo.
+import assert from 'node:assert/strict'
+import {readFile,access} from 'node:fs/promises'
+import {altura,cargarPagina,cargarRelieve} from '../dist/relieve.js'
+import {activarMetro,metroActivo,prepararOperacion,celdasMetro,dibujarMetro,obstaculosMetro} from '../dist/metro.js'
+import * as L from '../dist/metroLinea.js'
+import {estilos} from '../dist/cerramientosDatos.js'
+import {pistaEstacion} from '../dist/sonidosMetro.js'
+
+const local=new URL('../dist/',import.meta.url)
+globalThis.fetch=async nombre=>new Response(await readFile(new URL(nombre,local)))
+await cargarRelieve()
+await Promise.all(celdasMetro().map(id=>{const [i,j]=id.split('_').map(Number);return cargarPagina(i*256,j*256-115)}))
+
+L.preparar()
+// Nombres de operación y tipologías: cuatro estaciones con mezzanine bajo el viaducto.
+assert.deepEqual(L.estaciones.map(e=>e.nombre),['Gibraltar','Portal Américas','Ciudad Kennedy','Timiza','Hospital Kennedy','Avenida Boyacá',
+ 'Avenida 68','Puente Aranda','SENA','Santa Isabel','Hospital','Avenida Jiménez','Central','Calle 45','Calle 63','Calle 72'])
+assert.deepEqual(L.estaciones.filter(e=>e.tipo==='mezzanine').map(e=>e.i),[0,1,5,7])
+assert.equal(L.estaciones[6].tipo,'especial')
+assert.equal(L.casetas.length,17)
+assert.ok(L.casetas.some(c=>c.patio))
+
+const pisoEn=(x,z,y,tope=.12)=>{let r=null;L.losasEn(x,z,h=>{if(Math.abs(h-y)<tope&&(r===null||Math.abs(h-y)<Math.abs(r-y)))r=h});return r}
+for(const e of L.estaciones){
+ L.asegurar(e)
+ assert.ok(e.accesos.length>=1,e.nombre)
+ for(const a of e.accesos){
+  // Cada parada del ascensor tiene piso, y el vestíbulo queda entre la calle y el andén.
+  assert.ok(a.y1<a.yV&&a.yV<e.anden0,e.nombre)
+  // La pasarela del edificio lateral llega a nivel al andén de su lado, y las escaleras unen los pisos sin saltos.
+  if(!a.mezz){
+   const q=e.puentes.find(q=>q.acceso===a),[x,z]=e.M.xz(a.sb,a.m*(e.ancho-.8))
+   assert.ok(q&&Math.abs(q.y0-e.yA(a.sb))<.01,e.nombre+': pasarela fuera de nivel')
+   assert.notEqual(pisoEn(x,z,q.y0,.05),null,e.nombre+': la pasarela no toca el andén')
+  }
+  assert.ok(a.tramos.length>=(a.mezz?3:2),e.nombre)
+  for(const t of a.tramos)for(const y of [t.y0,t.y1]){const s=Math.abs(L.cotaLosa({...t,eje:'s',l0:t.l-.8,l1:t.l+.8,s0:Math.min(t.s0,t.s1),s1:Math.max(t.s0,t.s1),y0:t.s0<t.s1?t.y0:t.y1,y1:t.s0<t.s1?t.y1:t.y0},y===t.y0?t.s0:t.s1,t.l)-y);assert.ok(s<.01,e.nombre+': tramo de escalera mal armado')}
+  for(const p of a.paradas){const [x,z]=e.M.xz(p.s,p.l);assert.notEqual(pisoEn(x,z,p.y),null,`${e.nombre} · ${p.nombre}`)}
+  // La puerta da a la calle a un escalón.
+  const q=e.losas.find(q=>q.acceso===a&&q.entrada)
+  assert.ok(q,e.nombre)
+  // Edificio dentro del mapa y con la caseta afuera, en la calle.
+  assert.ok(Number.isFinite(a.g))
+ }
+ const c=L.casetas.find(c=>c.e===e)
+ assert.ok(c,e.nombre)
+ assert.equal(pisoEn(c.x,c.z,altura(c.x,c.z)+.2,.3),null,`la caseta de ${e.nombre} no queda dentro de un edificio`)
+ // Recorrido a pie de la pasarela al andén sin saltos de más de un escalón.
+ for(const q of e.escaleras){
+  const n=40
+  let antes=null
+  for(let k=0;k<=n;k++){
+   const s=q.s0+(q.s1-q.s0)*k/n,l=(q.l0+q.l1)/2,[x,z]=e.M.xz(s,l),h=L.cotaLosa(q,s,l)
+   if(antes!==null)assert.ok(Math.abs(h-antes)<.45,`${e.nombre}: escalera con salto`)
+   antes=h
+  }
+  // Una punta en el andén.
+  const s=Math.abs(L.cotaLosa(q,q.s0,0)-e.yA(q.s0))<Math.abs(L.cotaLosa(q,q.s1,0)-e.yA(q.s1))?q.s0:q.s1
+  assert.ok(Math.abs(L.cotaLosa(q,s,0)-e.yA(s))<.05,`${e.nombre}: escalera sin llegar al andén`)
+ }
+}
+
+// Un tren parado en cada andén: sus puertas quedan frente al andén y a ras de él.
+for(const e of L.estaciones)for(const sentido of [1,-1]){
+ const p=L.paradaDe(e,sentido),t={u:p.u}
+ for(let k=0;k<L.COCHES;k++){
+  const o=L.poseCoche(t,k)
+  for(const d of L.PUERTAS){
+   const x=o.x+o.fx*d+o.rx*(L.ANCHO/2+.3),z=o.z+o.fz*d+o.rz*(L.ANCHO/2+.3)
+   const h=pisoEn(x,z,o.y+L.PISO+d*o.m,.08)
+   assert.notEqual(h,null,`${e.nombre} ${sentido>0?'hacia Calle 72':'hacia Gibraltar'}: puerta ${k}/${d} sin andén`)
+  }
+ }
+}
+
+// Marcha automática: nunca pasa de 80 km/h, ningún tren alcanza al de adelante y la velocidad comercial es la publicada.
+const trenes=L.crearTrenes(10)
+let vmax=0,brecha=Infinity,recorrido=0,antes=trenes[0].u,llegadas=0
+for(let i=0;i<20*60*3;i++){
+ for(const t of trenes){
+  const ev=L.marchar(t,1/20);vmax=Math.max(vmax,t.v)
+  if(ev.includes('llega')&&t.parada?.e){llegadas++;const {s,sentido}=L.enLinea(t.u);assert.ok(Math.abs(s-sentido*L.LARGO_TREN/2-t.parada.e.centro)<.5,'tren mal parado')}
+ }
+ for(const a of trenes)for(const b of trenes)if(a!==b){const g=L.modU(b.u-L.LARGO_TREN-a.u);if(g<L.LOOP/2)brecha=Math.min(brecha,g)}
+ const d=L.modU(trenes[0].u-antes);if(d<L.LOOP/2)recorrido+=d;antes=trenes[0].u
+}
+assert.ok(vmax<=L.VMAX+1e-9&&vmax>L.VMAX-.5,'velocidad máxima '+vmax*3.6)
+assert.ok(brecha>0,'trenes encimados')
+const comercial=recorrido/(3*60)*3.6
+assert.ok(comercial>36&&comercial<50,'velocidad comercial '+comercial)
+assert.ok(llegadas>8,"llegadas "+llegadas)
+
+// Mando manual: a fondo no pasa de 80, frena antes del tren de adelante y del final de la vía.
+{
+ const t=trenes[3];L.tomarMando(t)
+ let vm=0,fin=false
+ for(let i=0;i<20*900&&!fin;i++){
+  const ev=L.marchar(t,1/20,{f:1,freno:false});vm=Math.max(vm,t.v)
+  if(t.puertas>0)L.marchar(t,1/20,{f:1})
+  for(const q of trenes)if(q!==t)L.marchar(q,1/20)
+  const [ , ]=[0,0]
+  for(const q of trenes)if(q!==t){const g=L.modU(q.u-L.LARGO_TREN-t.u);if(g<L.LOOP/2)assert.ok(g>0,'el tren manual alcanzó a otro')}
+  if(ev.includes('fin'))fin=true
+ }
+ assert.ok(vm<=L.VMAX+1e-9,'manual pasó de 80: '+vm*3.6)
+ L.soltarMando(t)
+ assert.equal(t.modo,'auto')
+}
+
+// Dibujo: obra intacta y línea terminada en los tres niveles, sin cotas inválidas.
+const contar=()=>{let n=0;const b={face(m,pts){for(const p of pts)for(const v of p)if(!Number.isFinite(v))throw Error('cota inválida en '+m);n++}};for(const id of celdasMetro())for(const nivel of [0,1,2])for(const _ of dibujarMetro(b,id,nivel,altura));return n}
+assert.equal(metroActivo(),false)
+const obra=contar()
+activarMetro(true)
+await prepararOperacion()
+const operando=contar()
+assert.ok(operando>0&&obra>0)
+assert.ok(operando<obra*1.6,'la línea terminada pesa demasiado: '+operando+' contra '+obra)
+let pilas=0;for(const id of celdasMetro())obstaculosMetro(id,r=>{pilas++;assert.ok(r.flat().every(Number.isFinite))})
+assert.ok(pilas>700)
+activarMetro(false)
+
+// Las cercas de la obra del metro se pueden quitar.
+assert.ok(estilos.some(e=>e.obraMetro))
+// Avisos: las grabaciones reutilizadas de TransMilenio existen.
+for(let i=0;i<16;i++){const p=pistaEstacion(i);if(p)await access(new URL('calle/'+p[0]+'.mp3',local))}
+console.log('Metro en operación: '+L.estaciones.length+' estaciones, '+L.casetas.length+' casetas, '+comercial.toFixed(1)+' km/h comerciales')

@@ -36,6 +36,7 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Sports car engine:** [Generic V8 Engine Sound](https://opengameart.org/content/generic-v8-engine-sound) by DerMeehdrescher / Meehdrescher Studios. Our adaptation, `dist/calle/v8.bin`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Monumento al Silencio (*16 Torres*, Eduardo Ramírez Villamizar, 1973):** our own model of the public sculpture, made in code from measurements over the Catastro orthoimages (UAECD).
 - **Announcements and crowd murmur:** synthetic voices by ElevenLabs. The announcements are fictional.
+- **Metro de Bogotá Line 1 (trains, stations, control booths and Patio Taller):** made in code for this project (`dist/metroTren.js`, `dist/metroEstaciones.js`), MIT. They are based on public information from Empresa Metro de Bogotá and the Alcaldía Mayor de Bogotá (station names, typologies and train dimensions). The on-board announcements reuse the existing ElevenLabs TransMilenio voice clips (fictional announcements) plus a synthesized chime.
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 
 Third party models were reduced, split into parts and recolored for the game.

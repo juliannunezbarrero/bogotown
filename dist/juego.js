@@ -22,6 +22,7 @@ import {prepararProgramas,anticiparInicio,anticiparVariantes,puertaProgramas,fil
 import {reflejar} from './metal.js'
 import {interiorMapa,enMapa} from './cobertura.js'
 import {sectores} from './ciudad.js'
+import {celdasMetro,alCambiarMetro,metroActivo,prepararOperacion} from './metro.js'
 import {preparar as prepararMuros} from './edificios.js'
 import {calles} from './calles.js'
 import {parqueados} from './parqueados.js'
@@ -200,6 +201,23 @@ const paradasNorte=[
  ['quintessencemuseo','Quintessence Museo','Museo del Chicó',1103,20,-3,.46],
  ['metro','Metro · Estación 16','Caracas con calle 72',-90,2180,.624,.15],
  ['heroesmetro','Metro · Héroes','Cola de maniobras',-211,1468,-3.02,.22],
+ ['metro1','Metro · Gibraltar','Línea 1 · Estación 1',-10514,9896.9,2.176,.15],
+ ['metro2','Metro · Portal Américas','Línea 1 · Estación 2',-9427.2,10649.4,2.176,.15],
+ ['metro3','Metro · Ciudad Kennedy','Línea 1 · Estación 3',-8458.2,11177.7,-2.694,.15],
+ ['metro4','Metro · Timiza','Línea 1 · Estación 4',-7528.6,11498.3,2.464,.15],
+ ['metro5','Metro · Hospital Kennedy','Línea 1 · Estación 5',-6737.3,10896,2.456,.15],
+ ['metro6','Metro · Avenida Boyacá','Línea 1 · Estación 6',-5775.6,10245.1,1.484,.15],
+ ['metro7','Metro · Avenida 68','Línea 1 · Estación 7',-3941.2,10620,-.918,.15],
+ ['metro8','Metro · Puente Aranda','Línea 1 · Estación 8',-3068.6,10811.5,1.666,.15],
+ ['metro9','Metro · SENA','Línea 1 · Estación 9',-1715.7,10800,1.764,.15],
+ ['metro10','Metro · Santa Isabel','Línea 1 · Estación 10',-189.3,10384.1,2.312,.15],
+ ['metro11','Metro · Hospital','Línea 1 · Estación 11',807.7,9880.1,1.828,.15],
+ ['metro12','Metro · Avenida Jiménez','Línea 1 · Estación 12',1030.1,8799.2,-.076,.15],
+ ['metro13','Metro · Central','Línea 1 · Estación 13',1161.5,7344.2,-1.365,.15],
+ ['metro14','Metro · Calle 45','Línea 1 · Estación 14',859.2,5341.4,-1.094,.15],
+ ['metro15','Metro · Calle 63','Línea 1 · Estación 15',259.4,3391.7,-2.515,.15],
+ ['metro16','Metro · Calle 72','Línea 1 · Estación 16',-21.5,2103.4,-1.147,.15],
+ ['patiometro','Metro · Patio Taller El Corzo','Línea 1 · Bosa',-12381.8,10122.6,-.965,.15],
  ['hacienda','Hacienda Santa Bárbara','Carrera 7 con calle 116',1107,-2608,1.57,.15],
  ['usaquen','Plaza de Usaquén','Casco antiguo',1232,-2870,1.38,.13],
  ['cien9','Paso inferior de la Novena','Calle 100 · Acceso sur',-.792,-879.437,.565,.045],
@@ -361,6 +379,10 @@ const recorte94=await corte94(T,mats)
 const ciudad=sectores(precompilar,recorte94,diagnostico?.evento,calles)
 mats.camara=camera;mats.renderizador=renderer
 const piso=infraestructura(T,scene,p,soloVista,mats)
+// Al activar o dejar en obra la Línea 1 desde una caseta, las celdas del trazado se vuelven a armar sin recargar.
+alCambiarMetro(si=>{if(si)prepararOperacion().then(()=>ciudad.rehacer(celdasMetro()));else ciudad.rehacer(celdasMetro())})
+// Con el metro ya activado, las estaciones se bajan al arrancar y las celdas que se armaron sin ellas se rehacen al llegar.
+if(metroActivo())prepararOperacion().then(()=>ciudad.rehacer(celdasMetro()))
 const remota=opciones.get('lugar')
 const inicialInferior=remota==='paso94'||remota==='glorieta'
 // Lo que hay que tener listo para entrar, en metros. Lo de más allá se pide al quitar la pantalla de carga.
@@ -640,6 +662,8 @@ let ultimoAuto=null
 const enEncargo=()=>mision.activa||camello.activo
 // Comida de los vendedores ambulantes: E junto al puesto.
 const elevador=()=>p.seat||!piso.enTerminal?null:piso.terminal.ascensor(p.x,p.z,altura(p.x,p.z)+piso.offset)
+// Casetas, ascensores y mando de la Línea 1 (metroMarcha.js).
+const accionMetro=()=>p.seat?null:piso.metro?.accion(p,piso.enCerro?altura(p.x,p.z)+piso.offset:null)??null
 const puestoCercano=()=>p.seat||piso.enBus?null:piso.enTerminal?piso.terminal.comida(p.x,p.z,altura(p.x,p.z)+piso.offset):ambulantes.cercano(p.x,p.z,3.2)
 function comer(puesto){
  const c=COMIDAS[puesto.tipo]
@@ -651,7 +675,7 @@ function comer(puesto){
 }
 const tienda=armeria({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra()})
 const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,sonido:(i,id)=>id?ruidos.disparo(id):i===-1?ruidos.vacio():ruidos.gesto(i),
- habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
+ habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,ocupado:()=>!!piso.metro?.manejando,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
 const vestuario=ropa({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),vestir:id=>jugador.vestir(id),alComprar:()=>ruidos.compra()})
 const hogar=casas({parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
@@ -933,6 +957,11 @@ function use(){
  if(hogar.usar()){uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
  if(cabina){cabina.usar();ruidos.gesto(5);uiTime=-1e4;return}
+ const metro=accionMetro()
+ if(metro){const msg=metro.usar();if(msg)say(msg);ruidos.gesto(5);uiTime=-1e4
+  // Al tomar el mando del metro se maneja desde el puesto, en primera persona; C cambia a la vista del tren.
+  if(piso.metro?.manejando&&jugador.cam3)jugador.alternar()
+  return}
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
  // Con un carro al lado y sin hambre, E sigue sirviendo para subirse.
  const puesto=p.seat?.avion?null:puestoCercano(),cerca=p.seat?null:vehiculoAccion(piso)
@@ -960,7 +989,7 @@ function cabinaPropia(dt){
  if(q&&hood)camera.position.set(...q.bus.ojo).applyQuaternion(q.obj.quaternion).add(q.obj.position)
  cabina?.actualizar(q&&hood?q:null,p,dt,!!q)
 }
-function switchCam(){if(p.seat?.avion){p.seat.cambiarVista();return}if(!p.seat){jugador.alternar();return}if(p.seat){suavizado.invalidar();hood=!hood;p.aim=p.pitch=0;if(p.seat.ride||p.seat.tm)p.seat.ocultaCapo=hood;p.seat.obj.visible=!hood}}
+function switchCam(){if(piso.metro?.manejando){const v=piso.metro.cambiarVista();if(v==='cabina'&&jugador.cam3)jugador.alternar();say(tr(v==='tren'?'Vista del tren':'Vista desde el puesto'));return}if(p.seat?.avion){p.seat.cambiarVista();return}if(!p.seat){jugador.alternar();return}if(p.seat){suavizado.invalidar();hood=!hood;p.aim=p.pitch=0;if(p.seat.ride||p.seat.tm)p.seat.ocultaCapo=hood;p.seat.obj.visible=!hood}}
 $('#speed').style.pointerEvents='auto';$('#speed').onclick=switchCam;$('#action').onclick=use
 const botonPito=document.createElement('button')
 botonPito.id='pito'
@@ -1185,6 +1214,7 @@ function mini(){
  if(!encargo||mision.activa)mision.mini(map,scale)
  else mision.sucio=false
  camello.mini(map,scale);red.mini(map,scale);ley.mini(map,scale,puntoMini)
+ piso.metro?.mini(map,p,scale,puntoMini)
  if(marca)navegacion.indicar(map,scale)
 }
 // Nivel de los ojos a pie: sigue el piso con un retardo de 70 ms para que
@@ -1301,6 +1331,8 @@ function tick(now){
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
   if(hogar.ocupado)f=side=0
+  // Manejando el metro, adelante y atrás son tracción y freno; el jugador queda en el puesto.
+  if(piso.metro?.manejando){piso.metro.mando(f,keys.Space||joy.freno);f=side=0}
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
@@ -1355,6 +1387,9 @@ function tick(now){
   jugador.animar(dt)
   if(p.seat&&hood)camera.rotation.x+=p.seat.obj.rotation.x
   cabinaPropia(dt)
+  // Vista del tren mientras se maneja el metro: detrás y encima de la cabina, mirando la vía.
+  const vistaMetro=piso.metro?.camaraTren?.()
+  if(vistaMetro){camera.position.set(vistaMetro[0],vistaMetro[1],vistaMetro[2]);camera.lookAt(vistaMetro[3],vistaMetro[4],vistaMetro[5])}
   const prioritaria=actualizarNucleo(p.x,p.z)
   horizonte(hour,dt)
   const entorno=ciudad.vecinas(p.x,p.z)
@@ -1407,7 +1442,7 @@ function tick(now){
    informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
-   const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
+   const cabina=volando?null:elevador()??accionMetro(),casa=hogar.adentro?hogar.etiqueta():null
    $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
    if(casa)informar('#action span',casa)
    else if(hogar.adentro){} // adentro no se ofrece nada de la calle

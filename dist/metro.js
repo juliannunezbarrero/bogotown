@@ -3,8 +3,31 @@ import {invasionTM} from './carrilTM.js'
 import {andenTM} from './pisoTM.js'
 import {excavado,pasoDeRuta} from './desniveles.js'
 import {calzadasMetro} from './metroCalzadas.js'
+import {sectoresObrasMetro} from './metroObras.js'
 
 const {abs,atan2,ceil,cos,floor,hypot,min,max,sin}=Math
+
+// ---------- Obra u operación ----------
+// La Línea 1 sigue en obra hasta que alguien la activa desde una caseta de estación o del patio taller (metroMarcha.js). La elección
+// queda en este navegador. Al cambiarla, juego.js rehace las celdas del trazado. El dibujo de las estaciones terminadas
+// (metroEstaciones.js) solo se baja con el metro activado: prepararOperacion() lo trae.
+const CLAVE_OPERACION='bogotown.metroOperando'
+let activo=false,estacionesOp=null,pedidoOp=null
+try{activo=globalThis.localStorage?.getItem(CLAVE_OPERACION)==='1'}catch{}
+const oyentes=new Set()
+export const metroActivo=()=>activo
+export function activarMetro(si=true){
+ si=!!si
+ if(si===activo)return false
+ activo=si
+ try{globalThis.localStorage?.setItem(CLAVE_OPERACION,si?'1':'0')}catch{}
+ for(const f of oyentes)try{f(si)}catch(e){console.warn('Metro',e)}
+ return true
+}
+export function alCambiarMetro(f){oyentes.add(f);return ()=>oyentes.delete(f)}
+export function prepararOperacion(){
+ return pedidoOp??=import('./metroEstaciones.js').then(m=>{estacionesOp=m}).catch(e=>{pedidoOp=null;console.warn('Estaciones del metro',e)})
+}
 export const ejeCompletoMetro=[...ejeSurMetro,...ejeMetro]
 const distancia=[0]
 for(let i=1;i<ejeCompletoMetro.length;i++){
@@ -57,7 +80,15 @@ export function puntoMetro(s,lateral=0){
  const u=(b-d)/l,v=(c-a)/l
  return {x:x+u*lateral,z:z+v*lateral,u,v,a:atan2(v,u)}
 }
+// Dentro de cada estación el tablero va recto de punta a punta: el andén y el piso del tren quedan parejos en todas las puertas.
+const tramosEstacion=estacionesMetro.map(e=>[e.inicio-15,e.fin+15])
 export function cotaMetro(s,altura){
+ const t=tramosEstacion.find(([a,d])=>s>a&&s<d)
+ if(!t)return cotaBruta(s,altura)
+ const [a,d]=t,ya=cotaBruta(a,altura),yd=cotaBruta(d,altura)
+ return ya+(yd-ya)*(s-a)/(d-a)
+}
+function cotaBruta(s,altura){
  // Suaviza el MDT a lo largo del trazado para trasladar la rasante sin heredar bordillos.
  // La geometría de diseño publica la planta, con cotas de tablero aproximadas en el juego.
  const [x,z]=eje(s),[a,b]=eje(s-24),[c,d]=eje(s+24)
@@ -180,10 +211,30 @@ for(const [s,largo,etiqueta] of frentesCalle){
   }
  }
 }
+// Con el metro en operación (metroActivo) las mismas celdas muestran la línea terminada: todo el viaducto con vía, las pilas
+// sin obra y las estaciones de metroEstaciones.js. Las piezas se guardan aparte para no tocar las de la obra.
+const operando=new Map()
+function guardarOperando(tipo,datos,x,z){
+ const id=clave(x,z)
+ let s=operando.get(id)
+ if(!s)operando.set(id,s={vanos:[],pilas:[],estaciones:[],accesos:[]})
+ s[tipo].push(datos)
+}
+for(const [id,s] of sectores){
+ for(const p of s.pilas)guardarOperando('pilas',{...p,obra:false,arranque:false},p.x,p.z)
+ for(const v of s.vanos){const {x,z}=puntoMetro((v.inicio+v.fin)*.5);guardarOperando('vanos',{...v,estado:v.estado==='rampa'||v.estado==='puente'?v.estado:'tablero',via:true},x,z)}
+}
+for(const [i,e] of estacionesMetro.entries()){
+ for(let s=e.inicio;s<e.fin;){const fin=min(s+25,e.fin),{x,z}=puntoMetro((s+fin)*.5);guardarOperando('estaciones',{i,desde:s,hasta:fin},x,z);s=fin}
+ const {x,z}=puntoMetro((e.inicio+e.fin)*.5)
+ guardarOperando('accesos',{i},x,z)
+}
+export const celdasMetro=()=>[...new Set([...sectores.keys(),...operando.keys(),...sectoresObrasMetro])]
 export const sectoresMetro=[...sectores.keys()]
 export const datosSectorMetro=(id)=>sectores.get(id)
 
 export function obstaculosMetro(id,poligono){
+ if(metroActivo()){for(const p of operando.get(id)?.pilas??[])poligono(formarCaja(p.x,p.z,1.9,1.85,p.a));return}
  const s=sectores.get(id)
  if(!s)return
  for(const p of s.pilas)poligono(formarCaja(p.x,p.z,1.9,1.85,p.a))
@@ -198,15 +249,38 @@ function dentro(x,z,ring){
  }
  return interior
 }
+// Estaciones y pasarelas de los edificios de acceso, en el marco de cada estación: ahí no queda ningún árbol, ni en obra ni en
+// operación (los datos de la celda se filtran una vez al abrirse y se reutilizan al cambiar de modo).
+const huellasEstacion=estacionesMetro.map(e=>{
+ const c=(e.inicio+e.fin)*.5,p=puntoMetro(c),medio=(e.fin-e.inicio)*.5,sl=(x,z)=>{const dx=x-p.x,dz=z-p.z;return [dx*p.v-dz*p.u,dx*p.u+dz*p.v]}
+ const pasarelas=lotesPlanoMetro.filter(([n])=>n===e.numero).map(([,oid,ring])=>{
+  const r=e.numero===16?accesosMetro[oid===2?0:1]:ring,q=r.map(([x,z])=>sl(x,z)),ss=q.map(v=>v[0]),ll=q.map(v=>v[1])
+  const l0=min(...ll),l1=max(...ll);if(l0<-4&&l1>4)return null
+  return {s:max(-medio+6,min(medio-6,(min(...ss)+max(...ss))/2)),l0:min(abs(l0),abs(l1)),m:l0>0?1:-1}
+ }).filter(Boolean)
+ return {p,medio,ancho:e.ancho,sl,pasarelas,x:p.x,z:p.z}
+})
+const enEstacion=(x,z,r)=>huellasEstacion.some(h=>{
+ if(abs(x-h.x)>h.medio+60||abs(z-h.z)>h.medio+60)return false
+ const [s,l]=h.sl(x,z)
+ if(abs(s)<h.medio+3+r&&abs(l)<h.ancho+1.5+r)return true
+ return h.pasarelas.some(q=>abs(s-q.s)<2.4+r&&l*q.m>0&&abs(l)<q.l0+1)
+})
 export function arbolesFueraDeObra(id,arboles){
+ // Copa: unos 0,38 de la altura. Bajo el viaducto y junto a él no pasa ninguna a través del tablero.
+ arboles=arboles.filter(([x,z,h=8])=>!enEstacion(x,z,.38*h))
+ // Vanos de la celda y de sus vecinas: una copa del borde alcanza el tablero de la celda de al lado.
+ const [i,j]=id.split('_').map(Number),vanos=[]
+ for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++)for(const v of sectores.get((i+di)+'_'+(j+dj))?.vanos??[])vanos.push(v)
  const s=sectores.get(id)
- if(!s)return arboles
- return arboles.filter(([x,z])=>{
-  if(s.lotes.some(({ring})=>dentro(x,z,ring)))return false
-  return !s.vanos.some(({inicio,fin})=>{
+ if(!s&&!vanos.length)return arboles
+ return arboles.filter(([x,z,h=8])=>{
+  if(s?.lotes.some(({ring})=>dentro(x,z,ring)))return false
+  const r=4.9+.38*h
+  return !vanos.some(({inicio,fin})=>{
    const [a,b]=eje(inicio),[u,v]=eje(fin),dx=u-a,dz=v-b
    const t=max(0,min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
-   return (x-a-t*dx)**2+(z-b-t*dz)**2<4.7**2
+   return (x-a-t*dx)**2+(z-b-t*dz)**2<r*r
   })
  })
 }
@@ -686,6 +760,7 @@ function sueloObra(b,inicio,fin,altura,n,tablero){
 }
 
 export function* dibujarMetro(b,id,n,altura){
+ if(metroActivo()){yield* dibujarOperando(b,id,n,altura);return}
  const datos=sectores.get(id)
  if(!datos)return
  // El Batch de ciudad suma el MDT a todas las mallas de sector. Construir con
@@ -726,5 +801,26 @@ export function* dibujarMetro(b,id,n,altura){
  for(const f of frentes){frente(local,f,altura,n);yield}
 }
 
-// Primitivas compartidas con los frentes de obra fuera del corredor.
-export {bloque,barra,cerca,formarCaja,grua}
+function* dibujarOperando(b,id,n,altura){
+ const datos=operando.get(id)
+ if(!datos)return
+ const local={face(ma,pts,c,uv){
+  b.face(ma,pts.map(([x,y,z])=>[x,y-altura(x,z),z]),c,uv)
+ }}
+ for(const p of datos.pilas){pila(local,p,altura,n);yield}
+ for(const {inicio,fin,estado,via,junta:union} of datos.vanos){
+  const limite=fin===largoMetro,d=limite||!union?fin:fin-.055
+  tablero(local,inicio,limite?fin:d,altura,n,floor((inicio+fin)/24),via,estado)
+  if(n&&(inicio+fin)*.5>corteNorte)barandaCaracas(local,inicio,d,altura,n)
+  if(limite)junta(local,fin,altura,true,true)
+  yield
+ }
+ // Sin el módulo de las estaciones (aún bajando) va solo el viaducto; juego.js rehace las celdas cuando llega.
+ if(estacionesOp){
+  for(const {i,desde,hasta} of datos.estaciones)yield* estacionesOp.dibujarTramoEstacion(local,i,desde,hasta,n)
+  for(const {i} of datos.accesos)yield* estacionesOp.dibujarAccesos(local,i,n)
+ }
+}
+
+// Primitivas compartidas con los frentes de obra fuera del corredor y con la línea terminada.
+export {bloque,barra,cerca,formarCaja,grua,texto}

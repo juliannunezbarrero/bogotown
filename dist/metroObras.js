@@ -3,7 +3,7 @@
 // Referencia: fotos de calle de la Avenida Primero de Mayo, agosto de 2024 y abril de 2025.
 import {piezasMetro} from './metroObrasDatos.js'
 import {piezasObra} from './calle13Datos.js' // Puente Aranda, Calle 13
-import {bloque,barra,grua,formarCaja} from './metro.js'
+import {bloque,barra,grua,formarCaja,metroActivo} from './metro.js'
 const {cos,sin,PI,ceil,floor,hypot,atan2}=Math
 // Largo, ancho, y si estorba el paso.
 const talla={contenedor:[6.06,2.44],bano:[1.15,1.15],carpa:[4.6,3.6],varilla:[8.6,1.1],formaleta:[4,2],dovela:[5.2,2.9],monton:[5.6,4.6],tubos:[4.6,2.6],
@@ -14,18 +14,20 @@ function guardar(x,z,o){
  if(!sectores.has(id))sectores.set(id,[])
  sectores.get(id).push(o)
 }
-for(const [tipo,...r] of [...piezasMetro,...piezasObra]){
- if(tipo!=='hilera'){const [x,z,a,k]=r;guardar(x,z,{tipo,x,z,a,k});continue}
+for(const [i,[tipo,...r]] of [...piezasMetro,...piezasObra].entries()){
+ const metro=i<piezasMetro.length
+ if(tipo!=='hilera'){const [x,z,a,k]=r;guardar(x,z,{tipo,x,z,a,k,metro});continue}
  // Cada tramo recto de la hilera se reparte en pedazos de una celda.
  for(let i=2;i<r.length;i+=2){
   const [x,z,X,Z]=r.slice(i-2,i+2),l=hypot(X-x,Z-z),n=ceil(l/24)
   for(let j=0;j<n;j++){
-   const t=(j+.5)/n;guardar(x+(X-x)*t,z+(Z-z)*t,{tipo,x:x+(X-x)*t,z:z+(Z-z)*t,a:atan2(Z-z,X-x),l:l/n,k:i+j})
+   const t=(j+.5)/n;guardar(x+(X-x)*t,z+(Z-z)*t,{tipo,x:x+(X-x)*t,z:z+(Z-z)*t,a:atan2(Z-z,X-x),l:l/n,k:i+j,metro})
   }
  }
 }
 export const sectoresObrasMetro=[...sectores.keys()]
-export const piezasEnSector=id=>sectores.get(id)??[]
+// Con la Línea 1 en operación quedan solo las obras que no son del metro (calle 13).
+export const piezasEnSector=id=>{const l=sectores.get(id)??[];return metroActivo()?l.filter(o=>!o.metro):l}
 export function obstaculosObrasMetro(id,poligono){
  for(const {tipo,x,z,a,l} of piezasEnSector(id)){
   if(tipo==='hilera'){if(l>.5)poligono(formarCaja(x,z,l,.46,a))}

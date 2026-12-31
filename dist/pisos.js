@@ -210,10 +210,13 @@ export function infraestructura(T,scene,p,estatica,mats={}){
  const trece=viajeros&&chapineroVida({altura,figuras:viajeros.figuras})
  // San Victorino queda entre dos estaciones: comparte las figuras con sus viajeros.
  const victorino=viajeros&&zonaTVida({altura,figuras:viajeros.figuras,plano:planoVictorino,compartir:viajeros.invitar})
- let simon=null,usaquen=null,cabinas=null
+ let simon=null,usaquen=null,cabinas=null,metro=null
+ const conPasajeros=[]
  const zonas=[
   // Cabinas y estaciones del TransMiCable: se ven desde 2,2 km.
   alAcercarse(-7100,12000,-60,20930,'TransMiCable',()=>import('./cableBolivarMarcha.js').then(m=>{cabinas=m.transmicable(T,scene,altura,{estatica})})),
+  // Línea 1 del metro: casetas, trenes, estaciones por pisos y patio taller (metroMarcha.js), desde el patio hasta la calle 72.
+  alAcercarse(-13200,800,1800,12200,'Metro',()=>import('./metroMarcha.js').then(m=>{metro=m.metro(T,scene,altura,{estatica})})),
   // Parque Simón Bolívar: paseo, trote y corrillos.
   ...viajeros?[alAcercarse(-4600,2200,-1200,5600,'Parque Simón Bolívar',()=>import('./simonBolivarPaseo.js').then(m=>{simon=zonaTVida({altura,figuras:viajeros.figuras,plano:m.planoSimon,compartir:viajeros.invitar})})),
   // Pueblo de Usaquén: terrazas, plaza y mercado de las pulgas (usaquenPlano.js).
@@ -565,7 +568,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   terminal.actualizar(p,dt,mats.camara)
   // La cabina del ascensor sube y baja con el jugador adentro.
   if(pasoTerminal!==null&&terminal.viajando)actualizarPiso()
-  puentes.actualizar(x,z);peaton.actualizar(x,z);paso.actualizar(x,z);tuneles.actualizar(x,z);bavaria.actualizar(x,z);cci.actualizar(x,z);subida.actualizar(p,dt);for(const traer of zonas)traer(x,z);cabinas?.actualizar(p)
+  puentes.actualizar(x,z);peaton.actualizar(x,z);paso.actualizar(x,z);tuneles.actualizar(x,z);bavaria.actualizar(x,z);cci.actualizar(x,z);subida.actualizar(p,dt);for(const traer of zonas)traer(x,z);cabinas?.actualizar(p);metro?.actualizar(p,dt,hora)
   quebrada.actualizar(x,z,dt)
   carriles.actualizar(x,z)
   cebras.actualizar(x,z)
@@ -577,7 +580,10 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   buses.actualizar(p,dt,estorbos,viaje.bus)
   viaje.llevar(p)
   if(viaje.bus)pasarela=viaje.nivel(altura,p.x,p.z)
-  abordo?.actualizar(p,dt,buses.vehiculos,hora)
+  // La gente a bordo va en los buses y en los coches del metro cercanos, con el mismo cupo: un solo llamado para no apagarse entre sí.
+  let aBordo=buses.vehiculos
+  if(metro?.pasajeros.length){conPasajeros.length=0;for(const v of buses.vehiculos)conPasajeros.push(v);for(const v of metro.pasajeros)conPasajeros.push(v);aBordo=conPasajeros}
+  abordo?.actualizar(p,dt,aBordo,hora)
   calle.peatones=p.movilidad?.peatones;calle.conduce=p.seat&&abs(p.nivel||0)<1&&abs(p.v)>.7?p.v:0
   trece?.actualizar(p,dt,hora)
   viajeros?.actualizar(p,dt,buses.detenidos,hora,calle)
@@ -646,6 +652,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   // Encima de un piso de Monserrate, y lo que dice la barra: la cabina, la estación o el metro del sendero.
   get enCerro(){return !p.seat&&cotaCerro!==null},get letreroCerro(){if(p.seat||cotaCerro===null)return null;for(const c of pisosCerro){const t=c.letrero?.(p);if(t)return t}return null},
+  get metro(){return metro},
   get terminal(){return terminal},get enTerminal(){return !p.seat&&pasoTerminal!==null},
   get enMuseo(){return !p.seat&&pasoMuseo!==null},
   get offset(){return offset()},get apoyoAuto(){return p.seat?.apoyo||0}}

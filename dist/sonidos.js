@@ -201,7 +201,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  let volumenTrafico,enCasa=false,adentro=false,proximoAviso=0,voceo=null,porSonar=[]
  const terminal=sonidoTerminal({mobile,muestra,pulso,lateral})
  let flota,proximaCalle=0,proximoPito=0,proximaAve=0,ultimoPito=-1,timbres=new Map()
- let troncal,paso=0,pie=1,aire=false,marcha=0,cambio=0,vehiculo=null
+ let troncal,metroVoz=null,pidiendoMetro=false,paso=0,pie=1,aire=false,marcha=0,cambio=0,vehiculo=null
  function preparar(c){
   if(ac===c)return
   detenerAviso()
@@ -256,6 +256,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   })
   proximaAve=2+Math.random()*5
   troncal=sonidosTM({ac:c,mezcla,exterior,pulso,lateral,bucle:(b,...resto)=>bucle(ruido,...resto)})
+  metroVoz?.callar();metroVoz=null;pidiendoMetro=false
   enCasa=adentro=false
  }
  function despejar(){
@@ -266,6 +267,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   if(!suave)paisaje?.detener()
   const q=voceo;voceo=null
   if(!suave)troncal?.callar()
+  if(!suave)metroVoz?.callar()
   // En seco (pausa, viaje, silencio) también calla el edificio; al volver entra de nuevo.
   if(!suave&&terminal.activo){terminal.cortar();adentro=false;despejar()}
   q?.solicitud?.abort()
@@ -725,6 +727,9 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   }
   recinto(t,p)
   if(tm)troncal.actualizar(t,p,tm,!!detalles)
+  // Avisos del metro: el módulo se baja la primera vez que la Línea 1 está cerca (metroMarcha.js montado).
+  if(piso?.metro&&!metroVoz&&!pidiendoMetro){pidiendoMetro=true;import('./sonidosMetro.js').then(m=>{if(ac)metroVoz=m.sonidosMetro({ac,mezcla})}).catch(e=>{pidiendoMetro=false;console.warn('Avisos del metro',e)})}
+  metroVoz?.actualizar(t,p,piso?.metro)
   if(t>=proximaCalle){
    proximaCalle=t+(mobile?.10:.065)
    transito(t,p,autos,tarde,buses)

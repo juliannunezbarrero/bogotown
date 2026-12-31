@@ -1867,7 +1867,8 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   do{
    const paso=pasos.next()
    if(paso.done){
-    if(q)liberar(q.g);else{registrar(t.id,d);entorno=entornoVial=null;revision++}
+    // Una celda rehecha (rehacer) vuelve a registrar sus obstáculos: pueden haber cambiado, como los de la obra del metro.
+    if(q)liberar(q.g);if(!q||q.rehacer){registrar(t.id,d);entorno=entornoVial=null;revision++}
     scene.add(g)
     medir?.('visible',t.id,t.n)
     avance=performance.now()
@@ -2064,7 +2065,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    const catalogo=modelosFoto.get(t.id)
    // En celular, una cuadra que perdió su copia para los espejos se rehace al acercarse. A lo sumo una vez cada 20 s.
    const sinEspejo=telefono&&q?.g.userData.sinEspejo&&now>=(espejada.get(t.id)??0)
-   if(q?.n===t.n&&!(q.provisional&&locales)&&q.catalogo===catalogo&&!sinEspejo)continue
+   if(q?.n===t.n&&!q.rehacer&&!(q.provisional&&locales)&&q.catalogo===catalogo&&!sinEspejo)continue
    // Si falta la respuesta al primer intento, conservar el sector anterior
    // brevemente. Una red lenta no bloquea la ciudad. Al llegar los locales
    // se rehacen únicamente los sectores provisionales que sigan a la vista.
@@ -2153,7 +2154,14 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   return datos
  }
  function vecinasHasta(x,z,r){const l=[];for(const q of activos.values())if(cuadro(x,z,q.i,q.j)<r)l.push(q.d);return l}
- return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision},
+ // Vuelve a armar las celdas puestas de la lista, al mismo nivel; la malla vieja se ve hasta que la nueva esté lista.
+ function rehacer(ids){
+  let alguna=false
+  for(const id of ids){const q=activos.get(id);if(q){q.rehacer=true;alguna=true}}
+  if(alguna){pendientes=true;proximo=0}
+  return alguna
+ }
+ return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,rehacer,get revision(){return revision},
   get armando(){return !!tarea},set alcanceInicial(d){alcanceInicial=d;proximo=0},
   // Lo lejano se va bajando, pero no se arma mientras se prepara el primer cuadro.
   set soloBajar(si){soloBajar=si},

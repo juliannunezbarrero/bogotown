@@ -1,0 +1,314 @@
+// Metro en operación: mueve los trenes, los dibuja cerca, lleva a quien va adentro, abre y cierra puertas, maneja los ascensores
+// de las estaciones, las casetas de activación y el mando manual con la tapa del pupitre. Lo monta pisos.js al acercarse a la
+// Línea 1; juego.js le pide la acción de la tecla E y le pasa la tracción cuando se maneja.
+// Los pisos son una capa de pisosCerro.js: andenes, pasarelas, escaleras, edificios de acceso y el salón de los trenes.
+import * as motor from './render.js'
+import {tr} from './idioma.js'
+import {altura} from './relieve.js'
+import {pisosCerro,ESCALON} from './pisosCerro.js'
+import {metroActivo,activarMetro,prepararOperacion} from './metro.js'
+import * as L from './metroLinea.js'
+const {abs,atan2,cos,floor,hypot,max,min,round,sin,PI}=Math
+const {mobile}=motor
+
+L.preparar()
+const trenes=L.crearTrenes(mobile?8:10)
+const W=L.ANCHO/2,MEDIO=L.PASO/2,FRENTE=L.LARGO_COCHE/2-1.1,PUESTO=FRENTE+.02
+const VER=mobile?900:1500,VER_CASETA=mobile?600:900
+// Poses de los coches de cada tren, del cuadro en curso.
+const poses=trenes.map(()=>Array.from({length:L.COCHES},()=>({})))
+const centros=trenes.map(()=>({x:0,z:0}))
+function posar(){
+ for(const [i,t] of trenes.entries()){
+  for(let k=0;k<L.COCHES;k++)L.poseCoche(t,k,poses[i][k])
+  const a=poses[i][0],b=poses[i][L.COCHES-1];centros[i].x=(a.x+b.x)/2;centros[i].z=(a.z+b.z)/2
+ }
+}
+posar()
+const local=(o,x,z)=>{const dx=x-o.x,dz=z-o.z;return [dx*o.fx+dz*o.fz,dx*o.rx+dz*o.rz]}
+const abiertas=t=>t.puertas>.8
+// Hasta dónde se camina en cada coche: las cabinas cierran la punta (adelante en el 0, atrás en el último).
+function salon(k,x,z,r=0){
+ const x0=k===L.COCHES-1?-PUESTO:-MEDIO,x1=k===0?PUESTO:MEDIO
+ if(abs(z)>W-.12-r)return false
+ if(x<x0+r||x>x1-r)return false
+ // En la cabina solo se entra por el pasillo del centro.
+ if((k===0&&x>FRENTE-.1||k===L.COCHES-1&&x<-FRENTE+.1)&&abs(z)>.5)return false
+ return true
+}
+// El umbral de una puerta abierta, del lado del andén (siempre a la derecha de la marcha).
+const umbral=(x,z)=>z>W-.14&&z<W+.5&&L.PUERTAS.some(d=>abs(x-d)<L.VANO-.08)
+const cercaTren=(i,x,z)=>hypot(centros[i].x-x,centros[i].z-z)<L.LARGO_TREN/2+8
+
+// ---------- Capa de pisos ----------
+const SUELTO={f:0,freno:false}
+// La tapa gira sobre la bisagra de adelante y queda colgando frente al pupitre, bajo el parabrisas: no tapa la vía.
+const TAPA_ABIERTA=2.2
+let palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null
+const pie={q:null,tren:null}
+function apoyo(x,z,y,tope=.45){
+ let m=tope+1e-6,h=null;pie.q=null;pie.tren=null
+ const probar=(v,q,t)=>{const g=abs(v-y);if(g<m){m=g;h=v;pie.q=q;pie.tren=t}}
+ const soloTren=bordo&&!abiertas(bordo.t)
+ for(const [i,t] of trenes.entries()){
+  if(soloTren&&bordo.t!==t||!cercaTren(i,x,z))continue
+  const propio=bordo?.t===t
+  if(!propio&&!abiertas(t))continue
+  for(let k=0;k<L.COCHES;k++){
+   const o=poses[i][k],[a,b]=local(o,x,z)
+   if(abs(a)>MEDIO+.5)continue
+   if(salon(k,a,b)||abiertas(t)&&umbral(a,b))probar(o.y+L.PISO+a*o.m,null,t)
+  }
+ }
+ if(!soloTren)L.losasEn(x,z,(v,q)=>probar(v,q,null))
+ return h
+}
+const RUEDA=Array.from({length:8},(_,i)=>[cos(i*PI/4),sin(i*PI/4)])
+const enCaja=(x,z)=>x>-12900&&x<1500&&z>1000&&z<11900
+const capa={
+ x0:-12900,x1:1500,z0:1000,z1:11900,solo:true,
+ piso(x,z,y){if(!metroActivo())return null;return apoyo(x,z,y)},
+ choca(x,z,r,y){
+  if(!metroActivo())return false
+  if(bordo)return RUEDA.some(([a,b])=>apoyo(x+a*r*.8,z+b*r*.8,y,.62)===null)
+  if(L.chocaMuro(x,z,r,y))return true
+  const en=apoyo(x,z,y)
+  if(en===null)return false
+  // Sobre una losa: no se sale por donde no hay piso, salvo a la calle a un escalón (puertas y entradas).
+  return RUEDA.some(([a,b])=>{
+   const X=x+a*r*.8,Z=z+b*r*.8
+   if(apoyo(X,Z,en,.62)!==null)return false
+   return abs(altura(X,Z)+.2-en)>ESCALON
+  })
+ },
+ camara(x,z,r){
+  if(!bordo)return false
+  const i=trenes.indexOf(bordo.t)
+  for(let k=0;k<L.COCHES;k++){const [a,b]=local(poses[i][k],x,z);if(abs(a)<MEDIO+.3&&abs(b)<W-.15-r)return false}
+  return true
+ },
+ techo(){return bordo?2.25:Infinity},
+ abordo(){return bordo?bordo.y:null},
+ llevar(p,dt,cota){
+  if(!metroActivo()){if(manejando)soltar();bordo=null;return null}
+  dt=min(dt,.1)
+  // Quién va adentro, antes de mover nada.
+  bordo=null;plantado=null;ultimaCota=cota
+  if(cota!==null&&cota!==undefined){
+   for(const [i,t] of trenes.entries()){
+    if(!cercaTren(i,p.x,p.z))continue
+    for(let k=0;k<L.COCHES&&!bordo;k++){
+     const o=poses[i][k],[a,b]=local(o,p.x,p.z)
+     if(salon(k,a,b,-.05)&&abs(o.y+L.PISO+a*o.m-cota)<.6)bordo={t,i,k,x:a,z:b,y:o.y+L.PISO+a*o.m}
+    }
+    if(bordo)break
+   }
+   if(!bordo)plantado=L.estacionEn(p.x,p.z)
+  }
+  if(manejando&&(!bordo||!bordo.t.dirigido))soltar()
+  // Marcha de todos los trenes.
+  for(const t of trenes){
+   const ev=L.marchar(t,dt,t.dirigido?(tapa>TAPA_ABIERTA-.15?mando:SUELTO):null)
+   if(ev.includes('vuelta')&&bordo?.t===t){bordo.k=L.COCHES-1-bordo.k;bordo.x=-bordo.x;bordo.z=-bordo.z}
+   if(bordo?.t===t)for(const e of ev)avisar(e,t)
+  }
+  if(bordo&&!manejando)vigilarLlegada(bordo.t)
+  posar()
+  tapa+=(manejando?TAPA_ABIERTA-tapa:-tapa)*min(1,dt*2.4)
+  palancaPos+=((manejando?(mando.freno?-1:mando.f):0)-palancaPos)*min(1,dt*6)
+  if(teleporte&&cota!=null){
+   const {x,z,y}=teleporte,r=[x-p.x,y-cota,z-p.z];teleporte=null;bordo=null
+   p.x=x;p.z=z;return r
+  }
+  if(!bordo)return null
+  if(manejando){bordo.k=0;bordo.x=PUESTO-.32;bordo.z=0}
+  const o=poses[bordo.i][bordo.k],X=o.x+o.fx*bordo.x+o.rx*bordo.z,Z=o.z+o.fz*bordo.x+o.rz*bordo.z,h=o.y+L.PISO+bordo.x*o.m
+  const r=[X-p.x,h-cota,Z-p.z];p.x=X;p.z=Z;bordo.y=h
+  return r
+ },
+ letrero(p){
+  if(!metroActivo())return null
+  if(bordo){
+   const t=bordo.t,aqui=L.paradaActual(t),prox=L.proximaParada(t),km=round(t.v*3.6)
+   let txt=tr('Metro Línea 1')+' · '
+   if(manejando&&tapa<TAPA_ABIERTA-.15)return txt+tr('Retirando la tapa del pupitre…')
+   if(aqui)txt+=tr('Estación {nombre}',{nombre:aqui.e.nombre})+(abiertas(t)?' · '+tr('Puertas abiertas'):'')
+   else txt+=prox?.e?tr('Próxima estación: {nombre}',{nombre:prox.e.nombre}):tr('Cambio de vía')
+   txt+=' · '+tr('{n} km/h',{n:km})
+   if(manejando)txt+=' · '+tr('Mando manual')+(t.atp?' · ATP':'')
+   return txt
+  }
+  const e=plantado
+  if(!e||ultimaCota==null)return null
+  const q=L.nivelEn(e,p.x,p.z,ultimaCota)
+  const nombre=tr('Estación {nombre}',{nombre:e.nombre})
+  if(!q)return 'Metro · '+nombre
+  if(q.anden&&!q.acceso){
+   const m=q.anden,eta=llegada(e,m)
+   return 'Metro · '+nombre+' · '+tr('Nivel 3')+' · '+tr(m>0?'Andén hacia Calle 72':'Andén hacia Gibraltar')+(eta==null?'':' · '+(eta<20?tr('Tren llegando'):tr('Próximo tren en {t}',{t:reloj(eta)})))
+  }
+  const nivel=q.puente||q.superior?tr('Nivel 3 · Pasarela al andén'):q.escalera||q.electrica?tr(q.lado?'Escaleras al andén':'Escaleras'):
+   q.nivel===1?tr('Nivel 1 · Calle'):q.acceso?.mezz?tr('Nivel 2 · Mezzanine'):tr('Nivel 2 · Vestíbulo')
+  return 'Metro · '+nombre+' · '+nivel+(e.conexion&&q.nivel===1?' · '+tr('Conexión con TransMilenio {nombre}',{nombre:e.conexion}):'')
+ }
+}
+pisosCerro.push(capa)
+
+const reloj=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0')
+// Segundos hasta que el próximo tren de ese sentido abra las puertas en la estación, con la velocidad comercial.
+function llegada(e,m){
+ const p=L.paradaDe(e,m);if(!p)return null
+ let mejor=Infinity
+ for(const t of trenes){
+  if(t.parada===p&&t.v===0)return 0
+  const d=L.modU(p.u-t.u);mejor=min(mejor,d/12+(t.v===0&&t.espera>0?t.espera:0))
+ }
+ return mejor===Infinity?null:mejor
+}
+
+// ---------- Avisos a bordo ----------
+// Los consume sonidos.js (voz) y se muestran en la barra. {tipo:'proxima'|'estacion'|'ultima'|'puertas', nombre}
+export const avisos=[]
+const avisar=(e,t)=>{
+ if(e==='sale'){const p=L.proximaParada(t);if(p?.e)avisos.push({tipo:'proxima',nombre:p.e.nombre,i:p.e.i,cuando:performance.now()});t.anunciado=false}
+ else if(e==='llega'&&t.parada?.e){
+  const ultima=t.parada.e.i===(t.parada.sentido>0?L.estaciones.length-1:0)
+  avisos.push({tipo:ultima?'ultima':'estacion',nombre:t.parada.e.nombre,i:t.parada.e.i,cuando:performance.now()})
+ }
+ if(avisos.length>6)avisos.shift()
+}
+// A 300 m de la parada: "Próxima estación…" otra vez, antes de frenar.
+function vigilarLlegada(t){
+ if(t.anunciado||t.v<3)return
+ const p=L.proximaParada(t);if(!p?.e)return
+ const d=L.modU(p.u-t.u)
+ if(d<320){t.anunciado=true;avisos.push({tipo:'llegando',nombre:p.e.nombre,i:p.e.i,cuando:performance.now()})}
+}
+
+// ---------- Mando manual ----------
+function soltar(){
+ if(!manejando)return
+ manejando=false
+ const t=trenes.find(q=>q.dirigido);if(t)L.soltarMando(t)
+}
+
+// ---------- Montaje ----------
+// Pasajeros: los mismos de los buses de TransMilenio (pasajerosTM.js, ocupantesBus), solo adultos. Cada coche cercano es un
+// «vehículo» con sus puestos en el marco del bus: x a la izquierda de la marcha, z hacia adelante, y los pies en el piso.
+const PUESTOS_COCHE=(()=>{
+ const r=[],tope=FRENTE-1.3,cortes=[-tope,...L.PUERTAS.flatMap(d=>[d-L.VANO-.2,d+L.VANO+.2]),tope]
+ for(let i=0;i+1<cortes.length;i+=2)for(let x=cortes[i]+.35;x<cortes[i+1]-.2;x+=.62)for(const m of [-1,1])
+  r.push({cuerpo:0,x:-m*(W-.45),y:L.PISO,z:x,a:m>0?-PI/2:PI/2,sentado:true})
+ for(const d of L.PUERTAS)for(const k of [-1,1])r.push({cuerpo:0,x:k*.42,y:L.PISO,z:d+k*(L.VANO+.35),a:k>0?PI:0,sentado:false})
+ return r
+})()
+export function metro(T,scene,altura,{estatica=false}={}){
+ // Un vehículo de pasajeros por coche de cada tren (se llenan al acercarse y se sueltan al alejarse).
+ const vagones=trenes.map(()=>Array.from({length:L.COCHES},()=>({x:0,y:0,z:0,a:0,tomado:true,disponible:true,puestos:PUESTOS_COCHE})))
+ const cercanos=[]
+ let modelo=null,pedido=null,giroMarca=0
+ const coches=trenes.map(()=>null),casetas=[]
+ function armarModelo(){
+  pedido??=import('./metroTren.js').then(m=>{modelo=m.armar(T,motor.mats)}).catch(e=>{pedido=null;console.warn('Trenes del metro',e)})
+ }
+ function cochesDe(i){
+  if(coches[i])return coches[i]
+  return coches[i]=Array.from({length:L.COCHES},(_,k)=>{
+   const g=(k===0||k===L.COCHES-1?modelo.cabina:modelo.medio).clone()
+   g.name='Metro · tren '+(i+1)+' · coche '+(k+1)
+   // Hojas de las puertas: [lado][hoja]. Se abren las del andén, a la derecha de la marcha.
+   const hojas=modelo.hojas.map(l=>l.map(h=>{const c=h.clone();g.add(c);return c}))
+   let tapa=null
+   let palanca=null
+   if(k===0||k===L.COCHES-1){tapa=modelo.tapa.clone();tapa.position.set(FRENTE+.75,L.PISO+1,0);g.add(tapa);palanca=modelo.palanca.clone();palanca.position.set(FRENTE+.475,L.PISO+1,.225);g.add(palanca)}
+   scene.add(g)
+   return {g,hojas,tapa,palanca}
+  })
+ }
+ function actualizar(p,dt=0,hora=.5){
+  const activo=metroActivo()
+  if(!modelo){armarModelo();return}
+  // Casetas: en las estaciones y en el patio, con la línea en obra o en operación.
+  if(!casetas.length)for(const c of L.casetas){const g=modelo.caseta.clone();g.name='Metro · caseta '+c.nombre;g.visible=false;const mk=modelo.marcador.clone();mk.position.y=4.6;g.add(mk);scene.add(g);casetas.push({c,g,mk})}
+  giroMarca+=dt*1.6
+  for(const {c,g,mk} of casetas){
+   const d=hypot(c.x-p.x,c.z-p.z);g.visible=d<VER_CASETA
+   // El marcador crece con la distancia para que se distinga desde lejos, y se esconde al llegar.
+   mk.rotation.y=giroMarca;mk.visible=d>3.5;mk.scale.setScalar(min(7,max(1,d/45)));mk.position.y=4.6+min(6,max(0,d/45-1))*1.2
+   if(g.visible){if(c.e)L.asegurar(c.e);g.position.set(c.x,c.y??altura(c.x,c.z),c.z);g.rotation.y=c.giro}
+  }
+  for(const [i,t] of trenes.entries()){
+   const lejos=hypot(centros[i].x-p.x,centros[i].z-p.z)
+   const ver=activo&&lejos<VER
+   if(!ver){if(coches[i])for(const c of coches[i])c.g.visible=false;continue}
+   const lista=cochesDe(i)
+   for(let k=0;k<L.COCHES;k++){
+    const o=poses[i][k],{g,hojas,tapa:t2,palanca}=lista[k],atras=k===L.COCHES-1
+    g.visible=true;g.position.set(o.x,o.y,o.z);g.rotation.set(0,o.giro+(atras?PI:0),Math.atan(atras?-o.m:o.m),'YZX')
+    // El último coche va volteado: su derecha es la izquierda del tren.
+    const lado=atras?0:1,ab=t.puertas*(L.VANO-.06)
+    for(const [m,par] of hojas.entries())for(const [h,hoja] of par.entries())hoja.position.x=m===lado?(h?1:-1)*ab:0
+    if(t2)t2.rotation.z=t.dirigido&&k===0?tapa:0
+    if(palanca)palanca.rotation.z=t.dirigido&&k===0?-.55*palancaPos:0
+   }
+  }
+  // Coches cercanos, ya puestos en su sitio de este cuadro: pisos.js los suma a los buses de ocupantesBus (pasajerosTM.js).
+  cercanos.length=0
+  if(activo&&!estatica){
+   for(const [i,t] of trenes.entries()){
+    if(hypot(centros[i].x-p.x,centros[i].z-p.z)>L.LARGO_TREN/2+60)continue
+    for(let k=0;k<L.COCHES;k++){const o=poses[i][k],v=vagones[i][k];v.x=o.x;v.y=o.y;v.z=o.z;v.a=atan2(-o.fx,o.fz);cercanos.push(v)}
+   }
+  }
+ }
+ return {actualizar,
+  // Coches del metro cerca del jugador, como vehículos con puestos para la gente a bordo.
+  get pasajeros(){return cercanos},
+  get manejando(){return manejando},
+  // Dos vistas al manejar: desde el puesto (primera persona) o el tren desde atrás y arriba. Devuelve la nueva.
+  cambiarVista(){vista=vista==='cabina'?'tren':'cabina';return vista},
+  get vista(){return vista},
+  // Cámara de la vista del tren: [x,y,z, punto mirado], o null si no aplica.
+  camaraTren(){
+   if(!manejando||vista!=='tren'||!bordo)return null
+   // Baja y cerca: cabe bajo la cubierta de las estaciones y deja ver la cabina y la vía adelante.
+   const o=poses[bordo.i][0],d=17,h=5.3
+   return [o.x-o.fx*d,o.y+h,o.z-o.fz*d,o.x+o.fx*30,o.y+2.4,o.z+o.fz*30]
+  },
+  // Las casetas cercanas en el minimapa.
+  mini(map,p,scale,punto){for(const c of L.casetas)if(hypot(c.x-p.x,c.z-p.z)<900)punto(map,p,c.x,c.z,scale,'#e0303d')},
+  get abordo(){return !!bordo},
+  get bordo(){return bordo},
+  // Tracción del jugador mientras maneja: f de -1 (freno) a 1, y el freno de emergencia.
+  mando(f,freno){mando.f=f;mando.freno=!!freno},
+  avisos,
+  // La acción de la tecla E: {texto, usar()}; usar devuelve el mensaje que se muestra, si hay.
+  accion(p,cota){
+   if(p.seat)return null
+   const c=L.casetaEn(p.x,p.z)
+   if(c&&!bordo){
+    const activo=metroActivo()
+    return {texto:activo?tr('Caseta de control · dejar la Línea 1 en obra'):tr('Caseta de control · activar la Línea 1'),
+     usar(){soltar();activarMetro(!activo);return activo?tr('La Línea 1 vuelve a estar en obra'):tr('Línea 1 en operación · los trenes ya corren entre Gibraltar y Calle 72')}}
+   }
+   if(!metroActivo())return null
+   if(bordo){
+    if(manejando)return {texto:tr('Dejar el mando del tren'),usar(){soltar();return tr('El tren vuelve a la conducción automática')}}
+    if(bordo.k===0&&bordo.x>FRENTE-2.2&&abs(bordo.z)<1)return {texto:tr('Tomar el mando manual'),usar(){
+     const t=bordo.t;for(const q of trenes)if(q.dirigido&&q!==t)L.soltarMando(q)
+     L.tomarMando(t);manejando=true;vista='cabina'
+     const o=poses[bordo.i][0];p.a=atan2(o.fx,-o.fz);p.aim=0
+     return tr('Retirando la tapa del pupitre · W acelera, S frena, espacio freno de emergencia')}}
+    return null
+   }
+   if(cota==null)return null
+   const s=L.ascensorEn(p.x,p.z,cota)
+   if(s){
+    const {a,e,i}=s,j=(i+1)%a.paradas.length,q=a.paradas[j],[x,z]=e.M.xz(q.s,q.l)
+    return {texto:tr('Ascensor · ir a {nivel}',{nivel:tr(q.nombre)}),usar(){teleporte={x,z,y:q.y};return tr('{estacion} · {nivel}',{estacion:e.nombre,nivel:tr(q.nombre)})}}
+   }
+   return null
+  }
+ }
+}
+export {trenes,capa}
