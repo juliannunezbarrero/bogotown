@@ -704,7 +704,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
   montado.montar(b,vuelta,parado)
   return true
  }
- return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44,vaiven=0,ladeo=0,mirar=0,celular=0}){
+ return {montar,animar(dt,{x:X,y:Y,z:Z,a,obstaculo,velocidad=0,salto=0,trepando=false,vertical=0,ataque=-1,arma=0,modelo=arma,apuntar=false,pitch=0,combo=0,desde,sentado=0,asiento=.44,vaiven=0,ladeo=0,mirar=0,celular=0,cabeceo=0}){
   if(sobre)apear()
   tiempo+=dt
   mira+=((apuntar&&arma?1:0)-mira)*(1-exp(-dt*20))
@@ -764,7 +764,7 @@ function animaciones(T,{scene,clips,clone,medidas:m,poses},raiz,armasReales,sinE
    const v=sentado*(vaiven+.012*sin(tiempo*1.4))
    espalda.rotateX(v*.6);torso.rotateX(v*.4);cabeza.rotateX(-v*.55)
    torso.rotateZ(sentado*ladeo);cabeza.rotateZ(-sentado*ladeo*.6)
-   cabeza.rotateY(-sentado*mirar);cabeza.rotateX(.38*sentado*celular);cabeza.rotateY(-.12*sentado*celular)
+   cabeza.rotateY(-sentado*mirar);cabeza.rotateX(sentado*(.38*celular+.8*cabeceo));torso.rotateX(.1*sentado*cabeceo);cabeza.rotateY(-.12*sentado*celular)
   }
 
   const apoyo=.492

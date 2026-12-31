@@ -1,6 +1,6 @@
 // El jugador entra por una puerta abierta, viaja de pie o sentado y baja en otra estación.
 import assert from 'node:assert/strict'
-import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA,pisoFuelle} from '../dist/viajeTM.js'
+import {viajeTM,ALCANCE_SILLA,TIEMPO_SILLA,pisoFuelle,SUEÑO_DESDE,SUEÑO_LLENO} from '../dist/viajeTM.js'
 import {PISO_BUS,ALTO_ASIENTO,sillasBus,libreBus} from '../dist/interiorArticulado.js'
 const altura=(x,z)=>.01*x-.02*z,{sin,cos,hypot,PI}=Math
 const grupo={visible:true,position:{y:0},rotation:{x:0}}
@@ -91,6 +91,13 @@ assert.ok(bloqueado<3,'Pasillo continuo por el fuelle: '+bloqueado)
   andar(60,3);assert.ok(Math.abs(v.sentado.empuje-3*haciaDelante)<.4,'Arranca '+v.sentado.empuje)
   andar(60,-3);assert.ok(Math.abs(v.sentado.empuje+3*haciaDelante)<.4,'Frena '+v.sentado.empuje)
   assert.ok(Math.abs(v.sentado.mirar)<=.6)
+  // En un viaje largo le coge el sueño y cabecea; intentar moverse lo espabila y vuelve a empezar.
+  assert.equal(v.sentado.sueño,0)
+  for(let k=0;k<30*(SUEÑO_DESDE+SUEÑO_LLENO);k++)v.llevar(p,1/30)
+  assert.equal(v.sentado.sueño,1);assert.equal(v.sentado.celular,0);assert.equal(v.sentado.mirar,0)
+  let hondo=0;for(let k=0;k<300;k++){v.llevar(p,1/30);hondo=Math.max(hondo,v.sentado.cabeceo)}
+  assert.ok(hondo>.95&&hondo<=1)
+  v.despertar();v.llevar(p,1/30);assert.equal(v.sentado.sueño,0);assert.equal(v.sentado.cabeceo,0)
   q.x=x0;q.z=z0;asentar();v.llevar(p);v.arrastrar([])
  }
  assert.ok(hypot(...v.local(q,1,p.x,p.z).map((n,k)=>n-[s.x,s.z][k]))<1e-9,'La cadera queda en la silla')

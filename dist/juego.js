@@ -1307,6 +1307,8 @@ function tick(now){
   if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
+  // Sentado no camina; intentarlo lo espabila si se estaba durmiendo.
+  if(piso.sentado&&(f||side))piso.despertar()
   if(hogar.ocupado||piso.sentado)f=side=0
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)

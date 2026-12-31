@@ -16,6 +16,8 @@ export const TIEMPO_SILLA=.85
 // En el fuelle, con el bus lleno, la gente se sienta en el piso del plato, de espaldas al pasamanos. Siguen a
 // sillasBus en la numeración de sentar().
 export const pisoFuelle=[0,1].flatMap(cuerpo=>[-1,1].map(k=>({cuerpo,x:.36*k,z:0,a:-k*Math.PI/2,alto:.1})))
+// En un viaje largo le va cogiendo el sueño: empieza tras este tiempo sentado y quieto, y en otro tanto ya cabecea del todo.
+export const SUEÑO_DESDE=50,SUEÑO_LLENO=40
 const suave=t=>{t=max(0,Math.min(1,t));return t*t*(3-2*t)}
 export function viajeTM(){
  const accesible=q=>q.modelo?.grupo?.visible&&q.disponible!==false&&!q.tomado&&q.salud!==0
@@ -111,7 +113,12 @@ export function viajeTM(){
     o.vx=vx;o.vz=vz;o.reloj+=dt
     // A ratos saca el celular; si no, puede que mire por la ventana.
     o.celular=quieto?suave((sin(o.reloj*.11+2)+sin(o.reloj*.17)-.3)/.5):max(0,o.celular-dt*4)
-    o.mirar=(1-o.celular)*.6*Math.sign(s.x)*cos(s.a)*suave((sin(o.reloj*.23)+sin(o.reloj*.37+1.3)-1.1)/.6)
+    // El sueño: guarda el celular y cabecea, la cabeza se le va cayendo despacio y la levanta de un respingo.
+    o.sueño=quieto?suave((o.reloj-o.vigilia-SUEÑO_DESDE)/SUEÑO_LLENO):0
+    const f=o.reloj*.19%1
+    o.cabeceo=o.sueño*(f<.82?suave(f/.82):1-suave((f-.82)/.18))
+    o.celular*=1-o.sueño
+    o.mirar=(1-o.sueño)*(1-o.celular)*.6*Math.sign(s.x)*cos(s.a)*suave((sin(o.reloj*.23)+sin(o.reloj*.37+1.3)-1.1)/.6)
    }
   }
   p.x=x;p.z=z;p.a+=giro;bordo.a=b
@@ -138,7 +145,7 @@ export function viajeTM(){
  function sentar(ocupada){
   const s=sillaCerca(ocupada)
   if(!s)return -1
-  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:s.alto??ALTO_ASIENTO,silla:s,peso:0,paso:0,empuje:0,costado:0,mirar:0,celular:0,reloj:0,vx:NaN,vz:0}})
+  Object.assign(bordo,{silla:s,pie:[bordo.u,bordo.v],avance:0,meta:1,postura:{a:0,alto:s.alto??ALTO_ASIENTO,silla:s,peso:0,paso:0,empuje:0,costado:0,mirar:0,celular:0,sueño:0,cabeceo:0,vigilia:0,reloj:0,vx:NaN,vz:0}})
   const i=sillasBus.indexOf(s)
   return i<0?sillasBus.length+pisoFuelle.indexOf(s):i
  }
@@ -188,6 +195,8 @@ export function viajeTM(){
  return {camara,altoSalon:TECHO_BUS-PISO_BUS-.2,
   arrastrar(v){const [x,z,a]=arrastre;arrastre.fill(0);v[0]=x;v[1]=z;v[2]=a;return v},
   libre,revisar,llevar,nivel,letrero,itinerario,soltar(){bordo=null},vano,mundo,local,
+  // Se espabila: el sueño vuelve a empezar de cero.
+  despertar(){const o=bordo?.postura;if(o)o.vigilia=o.reloj},
   sillaCerca,sentar,levantar,
   // Sentado, sentándose o levantándose: rumbo de la silla en el mundo, altura de la cadera sentada y `peso`,
   // de 0 de pie a 1 sentado. null si va de pie.

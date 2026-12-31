@@ -667,7 +667,7 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   // Alto libre para la cámara sobre los pies: el salón del bus o la cubierta de la estación.
   alojar(r){casa=r;if(r){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoTerminal=cotaCerro=pasoMuseo=pasoCampus=null}},get alojado(){return casa},
   get techoCamara(){return p.seat?Infinity:casa?casa.techo:cotaCerro!==null?pisosCerro.reduce((a,c)=>min(a,c.techo?.()??Infinity),Infinity):viaje.bus?viaje.altoSalon:pasarela>.3&&estacionEn(p.x,p.z)&&pasarela<2?2.75:Infinity},
-  get enBus(){return viaje.bus},get sentado(){return viaje.sentado},get sillaLibre(){return viaje.sillaCerca(sillaOcupada)},usarSilla,get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
+  get enBus(){return viaje.bus},get sentado(){return viaje.sentado},despertar:()=>viaje.despertar(),get sillaLibre(){return viaje.sillaCerca(sillaOcupada)},usarSilla,get itinerario(){return viaje.itinerario()},get proximos(){return proximos()},troncal,get enCabina(){return viaje.enCabina()},get letreroBus(){return viaje.letrero()},
   get estacion(){return !p.seat&&pasarela>.3?estacionEn(p.x,p.z):null},
   // Encima de un piso de Monserrate, y lo que dice la barra: la cabina, la estación o el metro del sendero.
   get enCerro(){return !p.seat&&cotaCerro!==null},get letreroCerro(){if(p.seat||cotaCerro===null)return null;for(const c of pisosCerro){const t=c.letrero?.(p);if(t)return t}return null},

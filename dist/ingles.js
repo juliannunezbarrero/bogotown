@@ -270,6 +270,7 @@ export default {
  "Sentarse":"Sit down",
  "Levantarse":"Stand up",
  "No hay espacio para levantarse":"There is no room to stand up",
+ "Te está cogiendo el sueño… muévete para espabilarte":"You are getting sleepy… move to shake it off",
  "Manejar SITP":"Drive SITP bus",
  "Manejar bus intermunicipal":"Drive intercity bus",
  "Quitar carro":"Steal car",
