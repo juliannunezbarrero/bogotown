@@ -9,6 +9,7 @@ import {readFileSync,readdirSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
 import {fileURLToPath} from 'node:url'
 import {dirname,join} from 'node:path'
+import {aMano} from './resaltos_a_mano.mjs'
 const RAIZ=join(dirname(fileURLToPath(import.meta.url)),'..'),D=join(RAIZ,'dist','ciudad')
 const {round,hypot,min,max}=Math
 // Los cuatro que sí se sienten. El número es el que queda en el archivo: mientras menos, más suave.
@@ -69,20 +70,29 @@ function pegar(x,z){
 }
 
 const porCelda={},cuenta={pegados:0,sinCalle:0,fuera:0}
-for(const e of datos.elements||[]){
- const t=TIPOS[e.tags?.traffic_calming]
- if(t===undefined)continue
+// Los de OSM y los que falten de la lista a mano entran por el mismo sitio: el que se añade a mano no se salta
+// ningún filtro, así que si cae donde el juego no tiene calzada se descarta igual que uno del mapa.
+const deOSM=(datos.elements||[]).map(e=>({lat:e.lat,lon:e.lon,clase:e.tags?.traffic_calming}))
+const deMano=aMano.map(([lat,lon,clase,donde])=>({lat,lon,clase,donde,mano:true}))
+for(const e of [...deOSM,...deMano]){
+ const t=TIPOS[e.clase]
+ if(t===undefined){
+  if(e.mano)console.log('  a mano, tipo desconocido:',e.clase,'·',e.donde)
+  continue
+ }
  const [x,z]=juego(e.lat,e.lon)
- if(!vias(celdaDe(x,z)).length){cuenta.fuera++;continue}
+ if(!vias(celdaDe(x,z)).length){cuenta.fuera++;if(e.mano)console.log('  a mano, fuera de la ciudad:',e.donde);continue}
  const p=pegar(x,z)
- if(!p){cuenta.sinCalle++;continue}
+ // Del que se pone a mano sí se avisa: si se descarta en silencio, quien lo añadió cree que quedó puesto.
+ if(!p){cuenta.sinCalle++;if(e.mano)console.log('  a mano, sin calle a menos de '+PEGA+' m:',e.donde);continue}
  cuenta.pegados++
+ if(e.mano)cuenta.mano=(cuenta.mano??0)+1
  const id=celdaDe(p.x,p.z)
  ;(porCelda[id]??=[]).push([round(p.x*10),round(p.z*10),round(p.u*1000),round(p.v*1000),round(p.w*10),t])
 }
 for(const id of Object.keys(porCelda))porCelda[id].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
 const salida=join(RAIZ,'dist','calle','resaltos.json.gz')
 writeFileSync(salida,gzipSync(Buffer.from(JSON.stringify(porCelda)),{level:9}))
-console.log('resaltos pegados a una calle:',cuenta.pegados,'en',Object.keys(porCelda).length,'celdas')
+console.log('resaltos pegados a una calle:',cuenta.pegados,'en',Object.keys(porCelda).length,'celdas'+(cuenta.mano?' · '+cuenta.mano+' de la lista a mano':''))
 console.log('descartados: sin calle cerca',cuenta.sinCalle,'· fuera de la ciudad',cuenta.fuera)
 console.log('archivo:',salida,(readFileSync(salida).length/1024).toFixed(1),'KB comprimidos')

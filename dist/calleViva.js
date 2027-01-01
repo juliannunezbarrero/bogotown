@@ -22,16 +22,16 @@ const {sin,cos,hypot,abs,min,max,floor,round,sqrt,PI}=Math
 
 // ---------------------------------------------------------------------------
 // Cuánto hay de cada cosa. huecos: parte de los tramos de vía, cada `paso` metros en las calles locales y cada 14 en las
-// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. No depende
+// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. resaltos: de cada 120 m de calle local. No depende
 // de qué tan pobre es el barrio sino del uso: comercio y carga dan basura; bus, camión y ladera rompen el pavimento.
 const usos={
- comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10]},
- carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10]},
- barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9]},
- ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8]},
- media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5]},
- alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5]},
- comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5]}
+ comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10],resaltos:.18},
+ carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10],resaltos:.08},
+ barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9],resaltos:.62},
+ ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8],resaltos:.58},
+ media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5],resaltos:.40},
+ alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5],resaltos:.34},
+ comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5],resaltos:.26}
 }
 const deReceta=[['planaMercado','carga'],['norteIndustria','carga'],['an_talleres','carga'],['obTaller','carga'],['an_centro','comercio'],['an_cruces','comercio'],['an_santos','comercio'],['an_','media'],
  ['mediaAlta','alto'],['mediaChico','alto'],['mediaCabrera','alto'],['mediaSanta','alto'],['mediaNiza','alto'],['conjuntosBavaria','alto'],['norteNiza','alto'],
@@ -238,6 +238,18 @@ export function sitios(d){
  // En el centro histórico la calzada es de piedra y ladrillo.
  const piedra=mods.some(g=>g.mod.pisoCentro)
  const sale=(x,z,k,p)=>hash(x,z,k)%10007<p*10007
+ // Los policías acostados de verdad no se sortean: están donde están, ya pegados al eje de su calle (resaltos.js).
+ // Suben antes de recorrer las vías porque los que se siembran más abajo tienen que poder apartarse de ellos.
+ // Si el archivo todavía no ha llegado, esta cuadra se rehace cuando llegue.
+ const reales=resaltosDe(id),sembrados=[]
+ for(const q of reales){
+  // No se pregunta por las losas de un conjunto (pisoVia) porque eso se responde con el nombre de la calle y aquí
+  // sólo hay un punto: preguntarlo sin nombre contestaría que no siempre, que es peor que no preguntar.
+  if(piedra||nueva?.(q.x,q.z))continue
+  // La semilla sale del sitio, como en todo lo demás de este archivo: piezas() la pide antes de mirar qué es esto,
+  // y así además el día que la pintura se desgaste distinta en cada uno, se desgastará siempre igual en el mismo.
+  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t,semilla:hash(q.x,q.z,11)})
+ }
  for(const [cm,clase,nombre,r,,,nivel] of vias){
   const w=cm*.01
   if(piedra||nivel||w<2||clase>1||r.length<2||propia?.(cm,clase,nombre))continue
@@ -256,23 +268,27 @@ export function sitios(d){
   if(w<5.6)andar(r,60,4,(x,z,u,v)=>{
    if(sale(x,z,4,uso.zanjas)&&!nueva?.(x,z)&&!losas?.(nombre,x,z))lista.push({que:'zanja',x,z,u,v,w,semilla:hash(x,z,5)})
   })
+  // Los resaltos que el mapa no tiene, que son casi todos: OSM trae uno por cada 6,7 km de calle local y en un
+  // barrio de Bogotá hay uno cada cuadra o dos. Se siembran como los huecos, por regla y según el uso de la celda,
+  // y sólo en la calle local, que es donde los ponen: en la vía de paso no, y menos aún donde ya hay uno de
+  // verdad. La mezcla de formas es la misma que salió del mapa, para que lo sembrado se parezca a lo contado.
+  if(!clase&&w>=3.5)andar(r,120,13,(x,z,u,v)=>{
+   if(!sale(x,z,13,uso.resaltos)||nueva?.(x,z)||losas?.(nombre,x,z))return
+   for(const q of reales)if(hypot(q.x-x,q.z-z)<60)return
+   // Vienen en serie de verdad, pero a media cuadra de distancia, no pegados: dos a quince metros se leerían
+   // como un error. Basta mirar los de esta cuadra, que son tres o cuatro, porque es donde se juntan.
+   for(const q of sembrados)if(hypot(q[0]-x,q[1]-z)<30)return
+   sembrados.push([x,z])
+   const t=azar(hash(x,z,14))()
+   lista.push({que:'resalto',inferido:1,x,z,u,v,w,forma:t<.65?0:t<.91?3:t<.97?2:1,semilla:hash(x,z,15)})
+  })
  }
  for(const r of bordes){
   if(r.length<2)continue
   andar(r,16,6,(x,z,u,v)=>{if(sale(x,z,6,uso.bolsas))lista.push({que:'bolsas',x,z,u,v,semilla:hash(x,z,7),predios,monton:uso.monton})})
   andar(r,90,8,(x,z,u,v)=>{if(sale(x,z,8,uso.obras))lista.push({que:'obra',x,z,u,v,semilla:hash(x,z,9)})})
  }
- // Los policías acostados no se sortean: están donde están. Vienen ya pegados al eje de su calle (resaltos.js),
- // así que sólo hay que recogerlos. Si el archivo todavía no ha llegado, esta cuadra se rehace cuando llegue.
- for(const q of resaltosDe(id)){
-  // No se pregunta por las losas de un conjunto (pisoVia) porque eso se responde con el nombre de la calle y aquí
-  // sólo hay un punto: preguntarlo sin nombre contestaría que no siempre, que es peor que no preguntar.
-  if(piedra||nueva?.(q.x,q.z))continue
-  // La semilla sale del sitio, como en todo lo demás de este archivo: piezas() la pide antes de mirar qué es esto,
-  // y así además el día que la pintura se desgaste distinta en cada uno, se desgastará siempre igual en el mismo.
-  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t,semilla:hash(q.x,q.z,11)})
- }
- for(const q of lista)q.estado=0
+  for(const q of lista)q.estado=0
  return lista
 }
 
@@ -377,6 +393,9 @@ export function evaluar(q,entorno){
   let i=0,d=0
   while(i<9&&calleCercana(q.x-q.v*(i+.25),q.z+q.u*(i+.25))[0]<-.1)i+=.25
   while(d<9&&calleCercana(q.x+q.v*(d+.25),q.z-q.u*(d+.25))[0]<-.1)d+=.25
+  // El de verdad está donde está, aunque quede cerca de una esquina. El sembrado no: ahí no los ponen, y encima
+  // se vería como un error. Por eso sólo al inventado se le exige separarse de cruces, cebras y semáforos.
+  if(q.inferido&&!lejosDeCruce(q,entorno,7))return 2
   if(i+d>=2.5&&i<9&&d<9){
    // Queda centrado en la calzada de verdad, no en el eje que traía.
    q.x-=q.v*(i-d)/2;q.z+=q.u*(i-d)/2;q.ancho=(i+d)*.88

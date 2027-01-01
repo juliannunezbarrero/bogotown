@@ -2,7 +2,7 @@
 // al pisarlos el carro suba en vez de hundirse. El dato lo produce source/bajar_resaltos_osm.mjs y aquí se revisa
 // tal como quedó guardado, sin red.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {FORMAS} from '../dist/resaltos.js'
 const {hypot,abs,round,min,max}=Math
@@ -160,6 +160,87 @@ assert.equal(sobreElAnden(muestra),2,'sobre el andén el resalto no debería col
 // Mide a lo ancho del resalto, no sólo en su centro: media calzada fuera y ya no va.
 const medioFuera=evaluarResalto(p=>[p>0?0.4:-3.1],FORMAS)
 assert.equal(medioFuera({...muestra,u:1,v:0}),2,'no comprueba los extremos del resalto')
+
+// --- Los sembrados: los que el mapa no tiene -------------------------------
+// El mismo hash del juego, que es lo que hace que un resalto sembrado caiga siempre en el mismo sitio.
+const hash=new Function('round',
+ fuente.slice(fuente.indexOf('const hash=(x,z,k=0)'),fuente.indexOf('function azar'))
+ .replace('const hash=(','return ((')+')')(round)
+// Todas las celdas de la ciudad, en los tres directorios en que están repartidas.
+const celdasDeLaCiudad=[]
+for(const sub of ['','norte','urbana']){
+ const dir=new URL('dist/ciudad/'+(sub&&sub+'/'),RAIZ)
+ let nombres=[]
+ try{nombres=readdirSync(dir)}catch(e){continue}
+ for(const n of nombres)if(n.endsWith('.bin'))celdasDeLaCiudad.push(new URL(n,dir))
+}
+assert.ok(celdasDeLaCiudad.length>1000,'no se encontraron las celdas de la ciudad')
+
+// OSM trae uno por cada 6,7 km de calle local y en un barrio de Bogotá hay uno cada cuadra o dos, así que el 95 %
+// de los resaltos de la ciudad no está en ningún mapa. Se siembran por regla, como ya se hacía con los huecos y
+// las bolsas. Lo que hay que vigilar aquí es la dosis: una tasa mal puesta llena la ciudad o la deja vacía, y eso
+// no se ve en ninguna otra prueba.
+const tablaUsos=fuente.slice(fuente.indexOf('const usos={'),fuente.indexOf('const deReceta'))
+for(const uso of ['comercio','carga','barrio','ladera','media','alto','comun'])
+ assert.ok(new RegExp(uso+':\{[^}]*resaltos:').test(tablaUsos),'el uso '+uso+' no dice cuántos resaltos lleva')
+const tasas=Object.fromEntries([...tablaUsos.matchAll(/(\w+):\{[^}]*resaltos:([\d.]+)/g)].map(m=>[m[1],+m[2]]))
+assert.ok(tasas.barrio>tasas.comercio,'el barrio tendría que llevar más resaltos que la zona comercial')
+assert.ok(tasas.barrio>tasas.carga,'la zona de carga tendría que llevar menos resaltos que el barrio')
+for(const [k,v] of Object.entries(tasas))assert.ok(v>0&&v<1,'la tasa de '+k+' no es una probabilidad: '+v)
+
+const siembra=fuente.slice(fuente.indexOf("if(!clase&&w>=3.5)andar("),fuente.indexOf('for(const r of bordes)'))
+assert.ok(siembra.includes('!clase'),'se están sembrando resaltos en vías de paso, no sólo en la calle local')
+assert.ok(/for\(const q of reales\)if\(hypot/.test(siembra),'un sembrado puede caer encima de uno real')
+assert.ok(/for\(const q of sembrados\)if\(hypot/.test(siembra),'dos sembrados pueden caer pegados')
+assert.ok(siembra.includes('inferido:1'),'el sembrado no queda marcado como inferido')
+// Al real no se le exige separarse de las esquinas, porque está donde está. Al inventado sí.
+assert.ok(/q\.inferido&&!lejosDeCruce/.test(fuente),'al resalto sembrado no se le exige separarse de los cruces')
+
+// La dosis, medida sobre la cartografía de verdad: se repite aquí el mismo andar() y el mismo sale() del juego.
+// El paso y la separación se leen del código, no se copian: si alguien los cambia allí, esta medida tiene que
+// moverse con ellos. Escribirlos a mano aquí dejaría la prueba midiendo algo que el juego ya no hace.
+const pasoSiembra=Number(siembra.match(/andar\(r,(\d+(?:\.\d+)?),/)[1])
+const separacion=Number(siembra.match(/of sembrados\)if\(hypot\([^)]*\)<(\d+(?:\.\d+)?)\)/)[1])
+assert.ok(pasoSiembra>=40&&pasoSiembra<=260,'el paso de siembra quedó en '+pasoSiembra+' m, que no es una cuadra')
+assert.ok(separacion>=15&&separacion<=60,'la separación mínima entre resaltos quedó en '+separacion+' m')
+const andar=new Function('hash','hypot',
+ fuente.slice(fuente.indexOf('const andar=('),fuente.indexOf('export function sitios'))
+ .replace('const andar=(','return ((')+')')(hash,hypot)
+const sale=(x,z,k,p)=>hash(x,z,k)%10007<p*10007
+let metros=0,puestos=0,celdas=0
+for(const [i,archivo] of celdasDeLaCiudad.entries()){
+ if(i%9)continue                                     // una de cada nueve: basta para la dosis y no tarda
+ let v
+ try{v=JSON.parse(gunzipSync(readFileSync(archivo)))[0]||[]}catch(e){continue}
+ celdas++
+ const puestosAqui=[]
+ for(const [cm,clase,,pl] of v){
+  if(clase||cm*.01<3.5||!pl||pl.length<2)continue
+  for(let k=1;k<pl.length;k++)metros+=hypot(pl[k][0]-pl[k-1][0],pl[k][1]-pl[k-1][1])/10
+  andar(pl.map(p=>[p[0]/10,p[1]/10]),pasoSiembra,13,(x,z)=>{
+   if(!sale(x,z,13,tasas.barrio))return
+   for(const q of puestosAqui)if(hypot(q[0]-x,q[1]-z)<separacion)return
+   puestosAqui.push([x,z]);puestos++
+  })
+ }
+}
+const cada=metros/puestos
+// En un barrio de Bogotá hay uno cada cuadra o dos: entre 100 y 300 m. Fuera de ahí, la tasa está mal puesta.
+assert.ok(cada>100&&cada<300,'en zona de barrio saldría un resalto cada '+cada.toFixed(0)+' m de calle local')
+console.log('Sembrados · en barrio, uno cada '+cada.toFixed(0)+' m de calle local ('+celdas+' celdas de muestra)')
+
+// --- La lista a mano entra por la misma puerta -----------------------------
+const bajador=readFileSync(new URL('source/bajar_resaltos_osm.mjs',RAIZ),'utf8')
+assert.ok(bajador.includes("from './resaltos_a_mano.mjs'"),'el descargador no lee la lista a mano')
+assert.ok(/\[\.\.\.deOSM,\.\.\.deMano\]/.test(bajador),'la lista a mano no pasa por el mismo filtro que OSM')
+const {aMano}=await import('../source/resaltos_a_mano.mjs')
+assert.ok(Array.isArray(aMano),'la lista a mano no es una lista')
+for(const [lat,lon,clase,donde] of aMano){
+ assert.ok(lat>4.4&&lat<4.9,'un resalto a mano cae fuera de Bogotá por latitud: '+donde)
+ assert.ok(lon>-74.3&&lon<-73.9,'un resalto a mano cae fuera de Bogotá por longitud: '+donde)
+ assert.ok(['mini_bumps','table','hump','bump','yes'].includes(clase),'tipo desconocido en la lista a mano: '+clase)
+ assert.ok(donde&&donde.length>3,'un resalto a mano no dice dónde es')
+}
 
 // --- El lomo es suelo, no un empujón ---------------------------------------
 // Lo primero que se hizo fue sacudir la carrocería al pasar por encima, y estaba mal: el carro atravesaba el lomo

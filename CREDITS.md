@@ -20,6 +20,8 @@ The [MIT](LICENSE) license covers our own code. Everything on this page keeps th
 
 The data was reprojected, cropped and simplified. Data derived from OpenStreetMap, in `dist/` and in `source/`, is shared under ODbL 1.0.
 
+The speed bumps listed in `source/resaltos_a_mano.mjs` are not from OpenStreetMap: they are places contributors have seen on the street and added by hand. The ones the game places by rule on local streets, in `calleViva.js`, are not a survey of anything: they stand for the ones that exist and that no map has recorded.
+
 The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, smoothed and blended with the terrain around it) and is shared under CC BY-SA 4.0: `source/soacha/datos/cotas.json.gz` and, in `dist/ciudad/urbana/mdt/`, the pages from -15 to -12 by 20 to 22, `-16_20`, `-11_19`, `-11_20` and `-12_19`, and the part of `dist/ciudad/urbana/horizonte.bin` over Soacha.
 
 ## Models, textures and sound
