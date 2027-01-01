@@ -828,5 +828,37 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    parar(cola=.05){vol.gain.setTargetAtTime(0,c.currentTime,cola);o.stop(c.currentTime+6*cola);lfo.stop(c.currentTime+6*cola)}
   }
  }
- return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena}
+ // Tejo: la mecha es un golpe seco con cola de galpón; el bocín, una campana corta; la greda, un golpe sordo.
+ function tejo(tipo){
+  const c=contexto();if(!c)return
+  preparar(c)
+  const t=c.currentTime,{entrada,envio}=salida(c,t,null,1)
+  const soplo=(clase,f0,f1,dura,g,demora=0,Q=.7)=>{
+   const s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain(),a=t+demora
+   s.buffer=ruido;f.type=clase;f.Q.value=Q;f.frequency.setValueAtTime(f0,a);f.frequency.exponentialRampToValueAtTime(f1,a+dura)
+   v.gain.setValueAtTime(g,a);v.gain.exponentialRampToValueAtTime(.0001,a+dura)
+   s.connect(f).connect(v).connect(entrada);s.start(a,Math.random());s.stop(a+dura+.02)
+  }
+  const tono=(f0,f1,dura,g,forma='sine')=>{
+   const o=c.createOscillator(),v=c.createGain();o.type=forma
+   o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dura)
+   v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+dura)
+   o.connect(v).connect(entrada);o.start(t);o.stop(t+dura+.02)
+  }
+  let cola=.1
+  if(tipo==='mecha'){
+   soplo('highpass',5200,1800,.045,1.1);soplo('lowpass',9000,260,.34,1.25);tono(210,42,.22,.95)
+   // Las paredes del galpón devuelven el golpe, y queda el siseo del papel.
+   for(const [d,g] of [[.031,.34],[.058,.26],[.097,.17],[.16,.10]])soplo('lowpass',3200,300,.2,g,d)
+   soplo('bandpass',5200,2600,1.1,.035,.12);cola=.6
+  }else if(tipo==='aro'){
+   for(const [f,g,d] of [[1480,.20,.5],[2310,.13,.34],[3890,.08,.2],[5630,.05,.12]])tono(f*(.98+.04*Math.random()),f*.985,d,g)
+   soplo('lowpass',2400,200,.08,.5);cola=.3
+  }else if(tipo==='greda'){tono(128,48,.13,.8);soplo('lowpass',950,140,.12,.8);soplo('bandpass',1700,700,.06,.14,.012)}
+  else if(tipo==='tablero'){tono(190,92,.16,.75,'triangle');soplo('bandpass',820,360,.1,.7);cola=.3}
+  else if(tipo==='lanza')soplo('bandpass',420,1300,.24,.16,0,1.4)
+  else{tono(165,70,.1,.5);soplo('lowpass',1800,300,.09,.55);cola=.2}
+  const e=c.createGain();e.gain.value=cola;envio.connect(e).connect(eco);setTimeout(()=>e.disconnect(),1600)
+ }
+ return {cargar,actualizar,campana,detenerAviso,puerta,choque,pito,gesto,disparo,vacio,compra,sirena,tejo}
 }

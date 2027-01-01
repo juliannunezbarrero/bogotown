@@ -1,0 +1,20 @@
+{
+  // Ranking del tejo: recibe series de diez tiros, las vuelve a simular y guarda la mejor de cada quien en la semana.
+  // La primera vez: npx wrangler d1 create bogotown-tejo, y copiar aquí el id que entrega.
+  // Migrar:    cd servidor-tejo && npx wrangler d1 migrations apply bogotown-tejo --remote
+  // Desplegar: cd servidor-tejo && npx wrangler deploy
+  // Si cambia la física o el puntaje en dist/tejoPartido.js hay que desplegarlo otra vez: el servidor cuenta con ese mismo archivo.
+  // Borrar a alguien: npx wrangler d1 execute bogotown-tejo --remote --command "DELETE FROM jugadores WHERE numero=27"
+  "name": "bogotown-tejo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "tejo.bogo.town", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "d1_databases": [{ "binding": "TEJO", "database_name": "bogotown-tejo", "database_id": "PENDIENTE" }],
+  // Freno de abuso: 60 pedidos por minuto desde una misma conexión. Una serie gasta tres.
+  "ratelimits": [{ "name": "FRENO", "namespace_id": "2602", "simple": { "limit": 60, "period": 60 } }],
+  // 3:27 a. m. en Bogotá.
+  "triggers": { "crons": ["27 8 * * *"] }
+}

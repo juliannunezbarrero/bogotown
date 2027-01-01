@@ -34,7 +34,8 @@ const PERSONAJES=telefono?[4,8]:[8,28],CERCA=140,LEJOS=420
 const PERSONA_CHOQUE={ancho:.2,largo:.2,centro:0},MOTO_CHOQUE={ancho:.36,largo:.98,centro:0}
 const COLORES=['#ff5c5c','#4fc3ff','#ffd84f','#7dff9b','#ff8cf0','#4f7dff','#c6ff4f','#4fffe0']
 
-export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,ir}){
+// enJuego(): está en un juego de turnos (el tejo). Mientras tanto nadie de la sala lo golpea ni se le para encima.
+export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,ir,enJuego}){
  let ws=null,yo=null,nombre=preferencia('nombre'),sala=opciones.get('sala')||preferencia('sala')||'parche'
  let reloj=0,tiempo=0,envio=0,reintento=0,ultimaPose='',enviada=0,ultimaFicha='',ultimoTiro=0,bajas=0,caido=false,estado=null,visto=0,buscarAmigo=false
  // Los que ya estaban al entrar: sólo el recién llegado se corre.
@@ -382,6 +383,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   else if(m.t==='chat')linea(o.nombre||'…',m.texto.slice(0,120),o.color)
   else if(m.t==='partida')empezarPartida(m.dura,m.meta,o.nombre)
   else if(m.t==='golpe'){
+   if(enJuego?.())return
    const antes=salud.muerto
    // Los puños pegan completo, como a los peatones; las balas, a la mitad.
    salud.dañar(Math.min(120,+m.daño||0)*(m.p?1:.5),tr(m.c?'Te atropelló {nombre}':'Te dio {nombre}',{nombre:o.nombre||tr('alguien')}))
@@ -625,6 +627,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
    repartirPersonajes(dt)
    if(otros.size)figuras.pedir()
    figuras.empezar(p.x,altura(p.x,p.z),p.z)
+   const jugando=!!enJuego?.()
    for(const o of otros.values()){
     if(!o.listo){o.g.visible=false;continue}
     const a=o.ahora,m=o.meta,c=o.camino,t=ahora-ATRASO
@@ -650,7 +653,9 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     a.pie=a.s?m.n:alturaRemota(a.pie,m.n,apoyo,m.sa,k)
     const volando=a.s&&o.ve==='a'
     const pie=volando?suelo+(m.h||0):a.s?suelo:suelo-a.n+a.pie
-    o.g.visible=o.lejos<LEJOS*(volando?4:1)
+    // Cada quien juega su partido en la misma línea: no se dibuja a quien quedaría encima.
+    const encima=jugando&&!a.s&&Math.abs(a.n-(piso.offset||0))<1&&Math.hypot(a.x-p.x,a.z-p.z)<2.8
+    o.g.visible=!encima&&o.lejos<LEJOS*(volando?4:1)
     o.g.position.set(a.x,pie,a.z)
     const movil=vehiculoDe(o)
     if(movil){movil.obj.visible=o.lejos<530;if(movil.obj.visible)movil.mover(a.x,a.z,a.a,a.n)}
@@ -669,12 +674,12 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
     if(montura)sentar(montura,!!av?.montar?.(dt,montura,a.v))
     else if(av&&!q?.quieto){
      // La vuelta del paso es una sola: al cambiar de figura a personaje sigue el mismo pie adelante.
-     o.fase=av.actualizar(dt,{x:a.x,y:pie,z:a.z,a:q?a.a+q.giro*Math.min(1,q.t/.4):a.a,visible:!a.s,velocidad:q?0:a.v,desde:o.fase,
+     o.fase=av.actualizar(dt,{x:a.x,y:pie,z:a.z,a:q?a.a+q.giro*Math.min(1,q.t/.4):a.a,visible:!a.s&&!encima,velocidad:q?0:a.v,desde:o.fase,
       salto:m.sa||0,vertical:0,ataque:q?-1:o.ataque,arma:q?0:arma.clase,modelo:m.m,apuntar:!q&&m.ap,pitch:m.pi,combo:0})??o.fase
      if(q)posarCaida(av,q,Math.min(.1,dt),pie,(x,z)=>sueloDePie(altura,x,z))
      else if(av.raiz)av.raiz.rotation.x=-.2*sacude
     }
-    if(!a.s&&!av?.raiz.visible&&o.lejos<LEJOS){
+    if(!a.s&&!encima&&!av?.raiz.visible&&o.lejos<LEJOS){
      // Sin huesos que doblar, cae de una pieza.
      if(q)q.th=Math.max(q.th,q.max*Math.min(1,o.caida/.75)**2)
      figuras.poner(o,dt,a.x,pie,a.z,q?a.a+q.giro*Math.min(1,o.caida/.4):a.a,q?0:a.v,q?q.th*q.lado:.2*sacude)
