@@ -2,6 +2,7 @@ import {cargarPaisaje,paisajeSonoro} from './paisajeSonoro.js'
 import {coberturaEn} from './sueloPintado.js'
 import {sonidosTM} from './sonidosTM.js'
 import {sonidoTerminal} from './sonidoTerminal.js'
+import {canal} from './volumen.js'
 // Mezcla de calle en Web Audio. El banco es opcional y nunca bloquea el juego.
 // Sus cortes se producen con source/mezcla_calle.py.
 let descarga
@@ -196,7 +197,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   src.start(t,banco.ajuste+inicio,duracion)
   return true
  }
- let ruido,eco,ac,mezcla,cilindros,propio,patinaje,calle
+ let ruido,eco,ac,mezcla,ambiente,pisadas,cilindros,propio,patinaje,calle
  // El tránsito pasa por un filtro propio: desde un edificio se oye apagado.
  let volumenTrafico,enCasa=false,adentro=false,proximoAviso=0,voceo=null,porSonar=[]
  const terminal=sonidoTerminal({mobile,muestra,pulso,lateral})
@@ -208,10 +209,12 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   ac=c;bucles=[];v8=null;timbres.clear()
   // Limitar suavemente los picos de disparos y choques simultáneos, sin
   // realzar los sonidos de fondo entre eventos.
-  mezcla=c.createWaveShaper()
-  mezcla.curve=Float32Array.from({length:2049},(_,i)=>.91*Math.tanh((i-1024)/1024))
-  mezcla.connect(c.destination)
-  paisaje=paisajeSonoro(c,mezcla,mobile)
+  const limite=c.createWaveShaper()
+  limite.curve=Float32Array.from({length:2049},(_,i)=>.91*Math.tanh((i-1024)/1024))
+  limite.connect(c.destination)
+  // Cada canal con su volumen (volumen.js), antes del límite. Lo que no es de la ciudad va por efectos.
+  mezcla=canal(c,'efectos',limite);ambiente=canal(c,'ambiente',limite)
+  paisaje=paisajeSonoro(c,ambiente,mobile,canal(c,'musica',limite))
   paisaje.instalar(detalles)
   // El cerramiento atenúa la calle sin apagar los pasos, la sirena
   // ni los sonidos del propio vehículo.
@@ -219,8 +222,9 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   cristal.frequency.value=16000;cristal.Q.value=-3
   // Reflexiones tempranas cortas. Sólo la calle y los pasos entran en
   // estos dos retornos. Los avisos, la sirena y las armas tienen salida propia.
-  exterior=c.createGain();exterior.connect(mezcla)
-  volumenTrafico=c.createGain();volumenTrafico.connect(cristal);cristal.connect(exterior)
+  exterior=c.createGain();exterior.connect(limite)
+  pisadas=canal(c,'efectos',exterior)
+  volumenTrafico=c.createGain();volumenTrafico.connect(cristal);cristal.connect(canal(c,'ambiente',exterior))
   rebote=c.createGain();rebote.gain.value=.025
   const pared=c.createBiquadFilter()
   pared.frequency.value=2300;pared.type='lowpass'
@@ -228,7 +232,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   for(const lado of [-1,1]){
    const demora=c.createDelay(.12),pan=c.createStereoPanner()
    demora.delayTime.value=lado===1?.077:.043;pan.pan.value=.67*lado
-   pared.connect(demora).connect(pan).connect(mezcla)
+   pared.connect(demora).connect(pan).connect(limite)
   }
   ruido=banco?.ruido??c.createBuffer(1,c.sampleRate*2,c.sampleRate)
   if(!banco)llenarRuido(ruido)
@@ -249,13 +253,13 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   // Dos puntos de escucha del mismo ambiente, con fases y velocidades distintas.
   calle=[-1,1].map(lado=>{
    const pan=c.createStereoPanner()
-   pan.pan.value=.74*lado;pan.connect(mezcla)
+   pan.pan.value=.74*lado;pan.connect(ambiente)
    const viento=bucle(ruido,pan,'lowpass',460,.65,tramo(19.4,15.4))
    viento.velocidad.value=1+lado*.13
    return viento
   })
   proximaAve=2+Math.random()*5
-  troncal=sonidosTM({ac:c,mezcla,exterior,pulso,lateral,bucle:(b,...resto)=>bucle(ruido,...resto)})
+  troncal=sonidosTM({ac:c,mezcla:ambiente,exterior:canal(c,'ambiente',exterior),pulso,lateral,bucle:(b,...resto)=>bucle(ruido,...resto)})
   enCasa=adentro=false
  }
  function despejar(){
@@ -294,7 +298,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    adentro=true;if(proximoAviso<t)proximoAviso=t+7+Math.random()*8
    // Las pisadas siguen a su nivel; la calle queda detrás del vidrio.
    volumenTrafico.gain.setTargetAtTime(.3,t,.35)
-   terminal.entrar(ac,mezcla,ruido,t)
+   terminal.entrar(ac,ambiente,ruido,t)
   }
   terminal.actualizar(t,p,r.sonoro,voceo?.fin>t)
   if(t>proximoAviso){
@@ -319,7 +323,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    const buffer=await ctx.decodeAudioData(datos)
    if(voceo!==turno||!adentro||contexto()!==ctx){if(voceo===turno)voceo=null;return}
    const fuente=ac.createBufferSource(),vol=ac.createGain(),t=ac.currentTime
-   fuente.buffer=buffer;vol.gain.value=.38;fuente.connect(vol).connect(mezcla)
+   fuente.buffer=buffer;vol.gain.value=.38;fuente.connect(vol).connect(ambiente)
    turno.vol=vol;turno.fuente=fuente;turno.fin=t+buffer.duration
    fuente.onended=()=>{vol.disconnect();if(voceo===turno)voceo=null}
    fuente.start(t)
@@ -415,13 +419,13 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   if(golpe&&fuerza<=6.5){
    // Un solo evento corto. Sin bucles, motores ni nodos permanentes nuevos.
    const bici=golpe.tipo==='bike',persona=golpe.tipo==='peaton'
-   pulso(exterior,t,.2,.48*g,bici?165:108,42,'sine')
-   if(!persona)pulso(exterior,t+.018,bici?.23:.16,.25*g,bici?1380:580,bici?760:230,'triangle')
-   if(golpe.caida)pulso(exterior,t+.24,persona?.23:.51,(persona?.09:.23)*g,persona?700:2300,230)
+   pulso(pisadas,t,.2,.48*g,bici?165:108,42,'sine')
+   if(!persona)pulso(pisadas,t+.018,bici?.23:.16,.25*g,bici?1380:580,bici?760:230,'triangle')
+   if(golpe.caida)pulso(pisadas,t+.24,persona?.23:.51,(persona?.09:.23)*g,persona?700:2300,230)
    return
   }
-  if(muestra(exterior,t,7.7,.58,.69*g,1.1-.24*g)){
-   if(fuerza>6)pulso(exterior,t+.09,.41,.16*g,3400,640)
+  if(muestra(pisadas,t,7.7,.58,.69*g,1.1-.24*g)){
+   if(fuerza>6)pulso(pisadas,t+.09,.41,.16*g,3400,640)
    return
   }
   pulso(mezcla,t,.43,.44*g,125,36,'sine')
@@ -434,8 +438,8 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
   preparar(c)
   const t=c.currentTime
   if(banco&&!q.ride){
-   muestra(exterior,t,6.1,.76,.32)
-   muestra(exterior,t+.48,7,.51,.51,q.suv?.9:1)
+   muestra(pisadas,t,6.1,.76,.32)
+   muestra(pisadas,t+.48,7,.51,.51,q.suv?.9:1)
    if(subir)muestra(mezcla,t+.32,8.5,1.43,.17,q.sport?1.14:1)
    return
   }
@@ -487,7 +491,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  }
  function pisada(t,g,lado=pie){
   const pan=ac.createStereoPanner()
-  pan.pan.value=.067*lado;pie=-lado;pan.connect(exterior)
+  pan.pan.value=.067*lado;pie=-lado;pan.connect(pisadas)
   // Tres tomas por pie y por piso, sin repetir la anterior.
   const grupo=2*material+(lado>0?1:0)
   const opcion=(ultimos[grupo]+1+Math.floor(Math.random()*(ultimos[grupo]<0?3:2)))%3
@@ -692,7 +696,7 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
    const lado=Math.random()*1.6-.8
    if(!detalles||!verde||Math.random()<.37){
     const pan=ac.createStereoPanner()
-    pan.pan.value=lado;pan.connect(mezcla)
+    pan.pan.value=lado;pan.connect(ambiente)
     const recorte=[10.1,11.8,13.6][Math.floor(Math.random()*3)]
     muestra(pan,t,recorte,1.64,verde?.039:.015,.91+Math.random()*.18)
    }else paisaje.efecto(Math.random()<.5?'mirla':'canto',t,.029,lado,.94+Math.random()*.12)

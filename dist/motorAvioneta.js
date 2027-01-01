@@ -1,4 +1,5 @@
 // Motor de cuatro cilindros y viento, sintetizados: no descarga ningún archivo.
+import {canal} from './volumen.js'
 export function motorAvioneta(ac){
  const n=ac.sampleRate,vueltas=8,b=ac.createBuffer(1,n,n),d=b.getChannelData(0)
  // Un segundo con ocho ciclos de cuatro explosiones, ninguna igual a la otra.
@@ -18,7 +19,7 @@ export function motorAvioneta(ac){
  const fuente=(buf)=>{const f=ac.createBufferSource();f.buffer=buf;f.loop=true;return f}
  const motor=fuente(b),viento=fuente(rb),fm=ac.createBiquadFilter(),fv=ac.createBiquadFilter(),gm=ac.createGain(),gv=ac.createGain()
  fm.type='lowpass';fv.type='bandpass';fv.Q.value=.6;gm.gain.value=gv.gain.value=0
- motor.connect(fm).connect(gm).connect(ac.destination);viento.connect(fv).connect(gv).connect(ac.destination)
+ motor.connect(fm).connect(gm).connect(canal(ac,'efectos'));viento.connect(fv).connect(gv).connect(canal(ac,'efectos'))
  motor.start();viento.start()
  // rpm del motor, gas de 0 a 1, velocidad en m/s y si se oye desde la cabina.
  return (rpm,gas,v,dentro)=>{

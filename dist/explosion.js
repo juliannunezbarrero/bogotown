@@ -1,5 +1,6 @@
 // Explosión del avión: humo, bola de fuego y restos en una sola llamada de dibujo. Todo sale del tiempo en
 // el sombreador, sin trabajo por cuadro. Se dibuja vacía un momento al cargar para que el programa esté listo.
+import {canal} from './volumen.js'
 const HUMO=46,FUEGO=54,RESTOS=70,DURA=7
 export function explosion(T,scene){
  const n=HUMO+FUEGO+RESTOS,rumbo=new Float32Array(n*3),azar=new Float32Array(n*4),r=Math.random
@@ -73,7 +74,7 @@ export function explosion(T,scene){
    s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(90,t+1.6)
    v.gain.setValueAtTime(.55,t);v.gain.exponentialRampToValueAtTime(.001,t+2.5)
    o.frequency.setValueAtTime(82,t);o.frequency.exponentialRampToValueAtTime(28,t+.7);w.gain.setValueAtTime(.6,t);w.gain.exponentialRampToValueAtTime(.001,t+.9)
-   s.connect(f).connect(v).connect(ac.destination);o.connect(w).connect(ac.destination);s.start(t);o.start(t);o.stop(t+1)
+   s.connect(f).connect(v).connect(canal(ac,'efectos'));o.connect(w).connect(canal(ac,'efectos'));s.start(t);o.start(t);o.stop(t+1)
    s.onended=()=>{v.disconnect();w.disconnect()}
   }
  }
