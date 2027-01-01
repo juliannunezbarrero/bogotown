@@ -19,21 +19,21 @@
      "zonas": [
       {
        "tipo": "acceso_sin_pago",
-       "desde": 0.24,
-       "hasta": 0.33,
+       "desde": 0.67,
+       "hasta": 0.76,
        "franja": "todo"
       },
       {
        "tipo": "cicloparqueadero",
-       "desde": 0.33,
-       "hasta": 1,
+       "desde": 0,
+       "hasta": 0.67,
        "franja": "todo"
       }
      ],
      "entradas": [
       {
-       "cara": "lado_E",
-       "pos": 0.28
+       "cara": "lado_O",
+       "pos": 0.72
       }
      ],
      "escaleras": [],
@@ -45,56 +45,56 @@
      "zonas": [
       {
        "tipo": "acceso_sin_pago",
-       "desde": 0,
-       "hasta": 0.13,
-       "franja": "todo"
-      },
-      {
-       "tipo": "acceso_sin_pago",
-       "desde": 0.53,
-       "hasta": 0.58,
-       "franja": "lado_calle"
-      },
-      {
-       "tipo": "paga_metro",
-       "desde": 0.13,
-       "hasta": 0.81,
-       "franja": "todo"
-      },
-      {
-       "tipo": "tecnica",
-       "desde": 0.81,
+       "desde": 0.87,
        "hasta": 1,
        "franja": "todo"
       },
       {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.42,
+       "hasta": 0.47,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.19,
+       "hasta": 0.87,
+       "franja": "todo"
+      },
+      {
        "tipo": "tecnica",
        "desde": 0,
-       "hasta": 0.15,
+       "hasta": 0.19,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.85,
+       "hasta": 1,
        "franja": "lado_via"
       },
       {
        "tipo": "banos",
-       "desde": 0.31,
-       "hasta": 0.39,
+       "desde": 0.61,
+       "hasta": 0.69,
        "franja": "lado_via"
       },
       {
        "tipo": "comercial",
-       "desde": 0.33,
-       "hasta": 0.4,
+       "desde": 0.6,
+       "hasta": 0.67,
        "franja": "lado_calle"
       }
      ],
      "entradas": [],
      "escaleras": [
-      0.2,
-      0.42,
-      0.66,
-      0.78
+      0.22,
+      0.34,
+      0.58,
+      0.8
      ],
      "ascensores": [
-      0.27
+      0.73
      ]
     },
     {
@@ -110,13 +110,13 @@
      ],
      "entradas": [],
      "escaleras": [
-      0.2,
-      0.42,
-      0.66,
-      0.78
+      0.22,
+      0.34,
+      0.58,
+      0.8
      ],
      "ascensores": [
-      0.27
+      0.73
      ]
     }
    ],
@@ -124,13 +124,13 @@
   },
   {
    "id": "B",
-   "ubicacion": "costado oriental de Av. Villavicencio",
-   "lado": "E",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
    "tipo": "lateral",
    "forma": "semicircular (en D)",
    "proporcion_largo_ancho": 1.4,
-   "extremo": "hacia Gibraltar",
-   "posicion_en_estacion": 0.3,
+   "extremo": "hacia Calle 72",
+   "posicion_en_estacion": 0.7,
    "pisos": [
     {
      "nivel": 1,
@@ -153,7 +153,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     },
     {
@@ -172,7 +172,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     }
    ],
@@ -180,13 +180,13 @@
   },
   {
    "id": "C",
-   "ubicacion": "costado oriental de Av. Villavicencio",
-   "lado": "E",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
    "tipo": "lateral",
    "forma": "semicircular (en D)",
    "proporcion_largo_ancho": 1.4,
    "extremo": "centro",
-   "posicion_en_estacion": 0.56,
+   "posicion_en_estacion": 0.44,
    "pisos": [
     {
      "nivel": 1,
@@ -209,7 +209,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     },
     {
@@ -228,7 +228,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     }
    ],
@@ -236,13 +236,13 @@
   },
   {
    "id": "D",
-   "ubicacion": "costado oriental de Av. Villavicencio",
-   "lado": "E",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
    "tipo": "lateral",
    "forma": "semicircular (en D)",
    "proporcion_largo_ancho": 1.4,
-   "extremo": "hacia Calle 72",
-   "posicion_en_estacion": 0.82,
+   "extremo": "hacia Gibraltar",
+   "posicion_en_estacion": 0.18,
    "pisos": [
     {
      "nivel": 1,
@@ -265,7 +265,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     },
     {
@@ -284,7 +284,7 @@
       0.5
      ],
      "ascensores": [
-      0.7
+      0.3
      ]
     }
    ],
@@ -292,13 +292,13 @@
   },
   {
    "id": "E",
-   "ubicacion": "costado oriental de Av. Villavicencio",
-   "lado": "E",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
    "tipo": "lateral",
    "forma": "rectangular",
    "proporcion_largo_ancho": 3.2,
-   "extremo": "hacia Gibraltar",
-   "posicion_en_estacion": 0.0,
+   "extremo": "hacia Calle 72",
+   "posicion_en_estacion": 1.0,
    "pisos": [
     {
      "nivel": 1,
@@ -306,28 +306,28 @@
      "zonas": [
       {
        "tipo": "acceso_sin_pago",
-       "desde": 0,
-       "hasta": 0.45,
+       "desde": 0.55,
+       "hasta": 1,
        "franja": "todo"
       },
       {
        "tipo": "tecnica",
-       "desde": 0.5,
-       "hasta": 0.92,
+       "desde": 0.08,
+       "hasta": 0.5,
        "franja": "todo"
       }
      ],
      "entradas": [
       {
-       "cara": "extremo_gibraltar",
+       "cara": "extremo_72",
        "pos": 0.5
       }
      ],
      "escaleras": [
-      0.4
+      0.6
      ],
      "ascensores": [
-      0.3
+      0.7
      ]
     },
     {
@@ -343,15 +343,17 @@
      ],
      "entradas": [],
      "escaleras": [
-      0.4
+      0.6
      ],
      "ascensores": [
-      0.3
+      0.7
      ]
     }
    ],
    "pasarela_a_anden": false
   }
  ],
- "notas": "La axonometría no trae norte: se asumió que la cara visible (pasarela, pabellones B-D y edificio E) es el costado nororiental (barrio, lado E) y que el extremo de arriba a la derecha es el de Gibraltar (noroccidente); si fuera al contrario, cambiar lado a O e invertir las posiciones. 'posicion_en_estacion' (campo extra) es la fracción 0-1 a lo largo de la estación (0 = Gibraltar); E sobresale cerca de 0.14 más allá de ese extremo. En A, 'lado_calle' = costado de la pasarela (nororiental) y 'lado_via' = costado opuesto. El segundo piso de A se une por una pasarela en T (desde pos 0.55) con B, C y D (torres de escalera y ascensor). La flecha grande del primer piso de A es el torniquete del cicloparqueadero y no se contó como entrada de calle. Entradas de calle: 5. Las conexiones con las plataformas de TransMilenio aparecen en el mapa pero no en la axonometría (no hay zona roja). Anchos, posiciones de escaleras y ascensores son estimados."
+ "notas": "La axonometría no trae norte; orientación verificada contra el mapa y la geometría del juego: el extremo de arriba a la derecha es el de la Calle 72 (suroriente) y la cara visible (pasarela, pabellones B-D y edificio E) es el costado suroccidental, del lado del Portal (lado O). 'posicion_en_estacion' (campo extra) es la fracción 0-1 a lo largo de la estación (0 = Gibraltar); E sobresale cerca de 0.14 más allá del extremo de la Calle 72. En A, 'lado_calle' = costado de la pasarela (suroccidental) y 'lado_via' = costado opuesto. El segundo piso de A se une por una pasarela en T (hacia pos 0.45) con B, C y D (torres de escalera y ascensor). La flecha grande del primer piso de A es el torniquete del cicloparqueadero y no se contó como entrada de calle. Entradas de calle: 5. Las conexiones con las plataformas de TransMilenio aparecen en el mapa pero no en la axonometría (no hay zona roja). Anchos, posiciones de escaleras y ascensores son estimados.",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "El juego tiene un lateral al SO entre +51 y +85 m, que coincide con el edificio E (sobresale de un extremo, del lado de la cara visible): ese extremo es el de la Calle 72 y la cara visible es el SO. Además, los pabellones B-D quedan frente a las tres plataformas de TransMilenio que el mapa dibuja al SO."
 }

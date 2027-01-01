@@ -3,6 +3,8 @@
  "nombre": "SENA",
  "direccion": "NQS / Dg. 16 sur - Calle 17A bis sur",
  "anden": "lateral",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Plano pág. 1 (norte arriba): línea SO-NE, D al NO, A1 al SE hacia el SO y A2 al SE hacia el NE; coincide con la axonometría (extremo superior derecho = Calle 72) y con orientacion.json.",
  "edificios": [
   {
    "id": "D",
@@ -388,5 +390,5 @@
    "pasarela_a_anden": true
   }
  ],
- "notas": "6 flechas negras de calle en primer piso: D 3, A1 1, A2 2. Las flechas del segundo piso (torniquetes) y del sótano (ingreso a cicloparqueadero) no son entradas de calle. Fracciones, proporciones y escaleras/ascensores estimados a ojo desde la axonometría. Lado N/S aproximado: la vía corre SO-NE, D queda al noroccidente y A1/A2 al suroriente. Dos pasarelas al segundo piso: metro (paga) D-A2 y TransMilenio D-A1, con escalera y ascensor a la estación TM. D tiene 3 pasarelas al andén, A1 y A2 una cada uno. La entrada de A2 por el extremo Calle 72 va con pos 1.0. La legibilidad de baños en A1 es nula, no se incluyeron."
+ "notas": "6 flechas negras de calle en primer piso: D 3, A1 1, A2 2. Las flechas del segundo piso (torniquetes) y del sótano (ingreso a cicloparqueadero) no son entradas de calle. Fracciones, proporciones y escaleras/ascensores estimados a ojo desde la axonometría. Orientación verificada: la vía corre SO-NE; D queda al noroccidente (N) y A1/A2 al suroriente (S). Dos pasarelas al segundo piso: metro (paga) D-A2 y TransMilenio D-A1, con escalera y ascensor a la estación TM. D tiene 3 pasarelas al andén, A1 y A2 una cada uno. La entrada de A2 por el extremo Calle 72 va con pos 1.0. La legibilidad de baños en A1 es nula, no se incluyeron."
 }

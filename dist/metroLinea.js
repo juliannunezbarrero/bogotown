@@ -174,12 +174,13 @@ function sitioCaseta(e){
 // Cada edificio del juego toma el de la ficha que esté del mismo costado (por rumbo) y más cerca en su punta; sin ficha, la puerta
 // mira al eje y el mezzanine tiene una en cada cara larga.
 const RUMBO={N:[-.4579,-.889],S:[.4579,.889],E:[.889,-.4579],O:[-.889,.4579]}
-const rumbo=(e,m)=>{const x=m*e.M.u,z=m*e.M.v;let mejor=null,d=-2;for(const [k,[a,b]] of Object.entries(RUMBO))if(x*a+z*b>d){d=x*a+z*b;mejor=k}return mejor}
+// Cuánto mira el costado m de la estación hacia el rumbo k (1 de frente, -1 de espaldas): en un costado SO valen S y O.
+const mira=(e,m,k)=>RUMBO[k]?m*(e.M.u*RUMBO[k][0]+e.M.v*RUMBO[k][1]):0
 function puertasDe(e,a){
  const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,adentro=a.m>0?a.l0:a.l1,afuera=a.m>0?a.l1:a.l0
  const base=a.mezz?[{s:sc,l:a.l0,eje:'l',o:-1},{s:sc,l:a.l1,eje:'l',o:1}]:[{s:sc,l:adentro,eje:'l',o:-a.m}]
  const lista=fichas[e.i]??[],extremo=x=>x==='hacia Gibraltar'?-1:x==='hacia Calle 72'?1:0,pos=sc/(e.medio||1)
- const propios=a.mezz?lista.filter(f=>f.mezz):lista.filter(f=>!f.mezz&&f.lado===rumbo(e,a.m))
+ const propios=a.mezz?lista.filter(f=>f.mezz):lista.filter(f=>!f.mezz&&mira(e,a.m,f.lado)>.2)
  const candidatos=propios.length?propios:a.mezz?[]:lista.filter(f=>!f.mezz)
  if(!candidatos.length)return base
  // Con varios del mismo costado, el de la punta que corresponde (los de otros edificios del juego se reparten en orden).
@@ -191,7 +192,7 @@ function puertasDe(e,a){
   else if(cara==='extremo_72')p={s:a.s1,l:Lc,eje:'s',o:1}
   else{
    let lado=cara==='calle'?afuera:cara==='via'?adentro:null
-   if(lado===null){const k=cara.slice(5);lado=rumbo(e,1)===k?a.l1:rumbo(e,-1)===k?a.l0:a.mezz?(t<.5?a.l0:a.l1):afuera}
+   if(lado===null){const w=mira(e,1,cara.slice(5));lado=w>.2?a.l1:w<-.2?a.l0:a.mezz?(t<.5?a.l0:a.l1):afuera}
    if(a.mezz&&(cara==='calle'||cara==='via'))lado=t<.5?a.l0:a.l1
    p={s:S(t),l:lado,eje:'l',o:lado===a.l1?1:-1}
   }

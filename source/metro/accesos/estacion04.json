@@ -3,6 +3,8 @@
  "nombre": "Timiza",
  "direccion": "Av. Primero de Mayo / Calle 42 sur - Calle 42c sur",
  "anden": "lateral",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Mapa p.1 (norte arriba): D al norte y A al sur de la línea; en el axonométrico D está arriba-izquierda, así que el extremo superior derecho mira a la Calle 72 (este) y el inferior izquierdo a Gibraltar (oeste). Coincide con orientacion.json (Calle 72 al E, edificios N y S).",
  "edificios": [
   {
    "id": "A",

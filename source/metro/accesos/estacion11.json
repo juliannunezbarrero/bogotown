@@ -3,6 +3,8 @@
  "nombre": "Hospital",
  "direccion": "Av. Caracas / Calle 2 - Calle 3",
  "anden": "lateral",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Mapa (norte arriba): D al NO de la Caracas y A al SE; D es ~1,3 veces más largo y sobresale más hacia el NE. En la isometría ese exceso queda arriba a la derecha (= Calle 72), igual que la pasarela de TransMilenio, cuya estación está al NE en el mapa. Lados: A=E, D=O.",
  "edificios": [
   {
    "id": "A",
