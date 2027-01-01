@@ -74,17 +74,21 @@ const MISIONES=[
   frase:'Necesito que siga a un carro sin que lo pille. Ni muy cerca ni muy lejos. Un minuto, y me cuenta para dónde va.',
   pasos:[carro(),{tipo:'seguir',duracion:60,texto:'Sigue al carro marcado sin acercarte mucho'}]}
 ]
+// Segundos que dura la oferta de repetir una misión perdida.
+const REPETIR=90
 const RADIO=14,CLAVE='bogotown.misiones',EMBUDO='bogotown.embudo'
 // Un color por significado, igual en la calle y en los mapas: morado quien da un encargo,
 // turquesa a dónde ir ahora y rojo a quién seguir.
 // (En los mapas el destino viaja como '#ffdb61' y cartografia.colorMapa lo pinta turquesa.)
 const MORADO=0xb05cff,DESTINO=0x64f5e0
 
-export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
+export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar,alReintentar}){
  let guardado={}
  try{guardado=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
  let hechas=new Set((Array.isArray(guardado.hechas)?guardado.hechas:[]).filter(id=>MISIONES.some(m=>m.id===id)))
  if(hechas.size>=MISIONES.length)hechas.clear()
+ // perdida: la última que se falló sin querer. Se ofrece repetirla sin ir a buscar a quien la dio.
+ let perdida=null,quedan=0
  let actual=null,paso=0,reloj=0,total=0,aviso=false,charla=null,pendientes=null,seguido=null,lejos=0
  // Cuántas veces se empezó, se terminó y se dejó cada misión en este navegador (para pruebas con gente).
  let embudo={}
@@ -94,7 +98,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   e[campo]++
   try{localStorage.setItem(EMBUDO,JSON.stringify(embudo))}catch{}
  }
- const api={sucio:true}
+ const api={sucio:true},tactil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
 
  // ---- Interfaz: panel de misión y cuadro de diálogo ----
  const estilo=document.createElement('style')
@@ -113,7 +117,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
    #mision b{font-size:13px}
    #mision:not(.activa) .obj,#mision:not(.activa) .meta{display:none}
    #mision:not(.activa){width:auto}
-   #mision:not(.activa) b:before{content:'● ';color:#c99bff}
+   #mision:not(.activa):not(.repetir) b:before{content:'● ';color:#c99bff}
    #hud:has(#enLinea:not([hidden])) #mision,#hud:has(#lectura:not([hidden])) #mision{display:none}
    #charla{box-sizing:border-box;max-height:55dvh;overflow:auto;touch-action:pan-y}
    #charla .botones{flex-wrap:wrap}
@@ -122,7 +126,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  document.head.appendChild(estilo)
  const panel=document.createElement('button')
  panel.id='mision';panel.title=tr('Misión actual')
- panel.onclick=e=>{e.stopPropagation();if(actual)cancelar();else say(tr('Busca los puntos morados del mapa y habla con la persona.'))}
+ panel.onclick=e=>{e.stopPropagation();if(actual)cancelar();else if(perdida)alReintentar?.();else say(tr('Busca los puntos morados del mapa y habla con la persona.'))}
  hud.appendChild(panel)
  const cuadro=document.createElement('div')
  cuadro.id='charla';cuadro.hidden=true
@@ -185,7 +189,11 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  function aceptar(){
   const q=charla;if(!q)return
   cerrarCharla()
-  actual=q.m;paso=0;total=actual.limite||0;anotar(actual.id,'inicios');iniciarPaso()
+  empezar(q.m)
+ }
+ function empezar(m){
+  perdida=null
+  actual=m;paso=0;total=actual.limite||0;anotar(actual.id,'inicios');iniciarPaso()
   if(actual)say(tr(actual.titulo)+' · '+texto(actual.pasos[0]))
  }
 
@@ -211,6 +219,8 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   const m=actual
   if(charla)cerrarCharla()
   if(m)anotar(m.id,'fallos')
+  // Dejarla a propósito, con el panel, no pasa motivo.
+  perdida=motivo&&m?m:null;quedan=REPETIR
   actual=null;limpiarPaso();for(const g of metas)g.visible=false;api.sucio=true
   say(motivo||tr('Misión cancelada. {nombre} te sigue esperando.',{nombre:m?.personaje.nombre||tr('El personaje')}));pintar()
  }
@@ -230,7 +240,9 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  let ultimoPanel=''
  function pintar(dist){
   let html
-  if(!actual){
+  if(!actual&&perdida){
+   html=`<b>↻ ${tr('Reintentar')}${segun(tactil?'':' (R)','')}</b><div class="obj">${tr(perdida.titulo)}</div>`
+  }else if(!actual){
    html=`<b>${tr('Misiones')}</b><div class="obj"><span class="morado">● ${tr('{n} encargos en los puntos morados',{n:MISIONES.filter(m=>!hechas.has(m.id)).length})}</span></div>`
   }else{
    const s=actual.pasos[paso]
@@ -240,10 +252,11 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
    const n=actual.pasos.length
    html=`<b>${tr(actual.titulo)}</b><div class="obj">${texto(s)}</div><div class="meta"><span>${n>1?tr('Paso {n} de {total}',{n:paso+1,total:n}):''}${n>1&&dist!=null?' · ':''}${dist!=null?Math.round(dist)+' m':''}</span>${tiempo}</div>`
   }
-  if(html!==ultimoPanel){panel.classList.toggle('activa',!!actual);panel.innerHTML=html;ultimoPanel=html}
+  if(html!==ultimoPanel){panel.classList.toggle('activa',!!actual);panel.classList.toggle('repetir',!actual&&!!perdida);panel.innerHTML=html;ultimoPanel=html}
  }
 
  api.actualizar=(dt,now)=>{
+  if(perdida&&!actual&&(quedan-=dt)<=0)perdida=null
   if(!actual){pintar();return}
   const s=actual.pasos[paso]
   const k=1+.12*Math.sin(now/260)
@@ -287,7 +300,13 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   pintar(dist)
  }
 
- api.fallar=motivo=>{if(actual)cancelar(motivo)}
+ api.fallar=(motivo,repetible=true)=>{if(actual){cancelar(motivo);if(!repetible){perdida=null;pintar()}}}
+ // Lo que se puede repetir ya: la que va en marcha o la que se acaba de perder. Se empieza al lado de quien la da.
+ api.repetible=()=>{
+  const m=actual||perdida
+  return m&&{titulo:tr(m.titulo),x:m.personaje.x,z:m.personaje.z,nombre:m.personaje.nombre,
+   empezar(){if(actual)anotar(actual.id,'fallos');if(charla)cerrarCharla();limpiarPaso();empezar(m);if(actual)say(tr(m.titulo)+' · '+texto(actual.pasos[0]))}}
+ }
  Object.defineProperty(api,'activa',{get:()=>!!actual})
  // Lo llama juego.js en cada choque fuerte (v en m/s)
  api.choque=v=>{
