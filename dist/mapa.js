@@ -6,6 +6,7 @@ import {$,lighting,horaLocal} from './render.js'
 import {tactil} from './telefono.js'
 import {descomprimir} from './chico.js'
 import {tr} from './idioma.js'
+import {alCambiarTeclas,codigo,conTecla} from './teclas.js'
 import {seguirDedo} from './dedo.js'
 import {doble,glifo,segun} from './leyendas.js'
 const partida=['Balcony 93','Carrera 16',5.45,-140.25,-1.45,.13]
@@ -327,8 +328,9 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  const verMarca=crear('button','','verMarca')
  verMarca.hidden=true;barraMapa.before(verMarca)
  let elegido=null,marca=null,pulsables=[],ventana=[],ultimoMetro=-1
- const miniTexto=$('#mini span'),rotuloMini=doble(tr(tactil?'Mapa':'Mapa · G'),tr('Mapa')+' '+glifo('↑'))
- miniTexto.innerHTML=rotuloMini
+ const miniTexto=$('#mini span'),rotuloMini=()=>doble(conTecla(tr(tactil?'Mapa':'Mapa · G'),'mapa'),tr('Mapa')+' '+glifo('↑'))
+ miniTexto.innerHTML=rotuloMini()
+ alCambiarTeclas(()=>{if(modal.hidden)miniTexto.innerHTML=rotuloMini()})
  function preguntar(si){
   duda.hidden=!si;marcar.hidden=viajarYa.hidden=quitar.hidden=si
   ficha.classList.toggle('preguntando',si)
@@ -349,7 +351,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  }
  function fijar(d){
   marca=d;ultimoMetro=-1
-  miniTexto.innerHTML=rotuloMini
+  miniTexto.innerHTML=rotuloMini()
   verMarca.textContent=d?'◎  '+nombreDe(d):''
   seleccionarPunto(null)
  }
@@ -801,7 +803,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    if(e.code==='KeyP')e.stopImmediatePropagation()
    return
   }
-  if((e.code==='KeyG'&&$('#help').hidden)||(!modal.hidden&&['Escape','KeyP'].includes(e.code))){
+  if((codigo(e.code)==='KeyG'&&$('#help').hidden)||(!modal.hidden&&['Escape','KeyP'].includes(e.code))){
    e.preventDefault();e.stopImmediatePropagation()
    if(!e.repeat)e.code==='Escape'&&!duda.hidden?quedarme.onclick():alternar()
   }else if(!modal.hidden&&!local()&&['+','=','-','ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','/'].includes(e.key)){

@@ -29,7 +29,7 @@ The game is in English and Spanish. The city speaks Spanish, and so do the code 
 | Change camera | C |
 | Pause and graphics | Esc |
 
-On phones, the controls show up on the screen.
+You can change the keys in the pause menu. On phones, the controls show up on the screen.
 
 ## Run it on your computer
 

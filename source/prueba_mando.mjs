@@ -405,9 +405,9 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  const cuadros=[],doc={createElement:crearEl}
  const fuente=readFileSync(new URL('../dist/mapa.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/^export /gm,'')
  const nada=()=>{}
- const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','tactil','horaLocal','lighting','rotular',
+ const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','conTecla','codigo','alCambiarTeclas','tactil','horaLocal','lighting','rotular',
   fuente+'\nreturn mapa')($,doc,{addEventListener:nada},class{observe(){}},f=>cuadros.push(f),1,()=>Promise.reject(Error('sin red')),{warn:nada},
-  t=>t,doble,glifo,(a)=>a,false,12,nada,nada)
+  t=>t,doble,glifo,(a)=>a,t=>t,c=>c,nada,false,12,nada,nada)
  const p={x:0,z:0,a:0}
  const api=mapa(p,nada,nada,[['Parque','Calle 93',30,40,0,0]])
  $('#barrio').hidden=true;$('#loading').classList.add('visto')
@@ -434,8 +434,9 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
 {
  const dist=new URL('../dist/',import.meta.url)
  const TECLA=/\((?:E|K|G|Enter)\)|\(E junto|\bEspacio\b|\bTeclas?\b|\btecla\b|[↓↑←→]|con A o D|Mantén W|\bG para\b|\bK para\b|· G\b|presiona Enter|Chat \(Enter\)/
+ // menuTeclas.js es la lista de teclas: va en .solo-teclas y con mando no se ve.
  const sueltos=[]
- for(const f of readdirSync(dist).filter(f=>f.endsWith('.js')&&!/\.min\.js$|^ingles|^mando|^panelGrafico/.test(f))){
+ for(const f of readdirSync(dist).filter(f=>f.endsWith('.js')&&!/\.min\.js$|^ingles|^mando|^panelGrafico|^menuTeclas/.test(f))){
   for(const linea of readFileSync(new URL(f,dist),'utf8').split('\n')){
    const textos=[...linea.matchAll(/(?:\btr\(|\?|:|textContent=|innerHTML=)\s*'((?:\\.|[^'\\])*)'/g)].map(m=>m[1])
    // «Espacio» suelto es el nombre de la tecla dentro de la ayuda de teclado.

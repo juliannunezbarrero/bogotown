@@ -20,9 +20,9 @@ function abrir({encargo=true,conMando=false}={}){
  }
  const $=s=>nodos.get(s)??nodos.set(s,crearEl()).get(s)
  let tecla
- const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','tactil','horaLocal','lighting','distancia',
+ const mapa=new Function('$','document','window','ResizeObserver','requestAnimationFrame','devicePixelRatio','fetch','console','tr','doble','glifo','segun','conTecla','codigo','alCambiarTeclas','tactil','horaLocal','lighting','distancia',
   fuente+'\nreturn mapa')($,{createElement:crearEl},{addEventListener:(t,f)=>{if(t==='keydown')tecla=f}},class{observe(){}},nada,1,()=>Promise.reject(Error('sin red')),{warn:nada},
-  t=>t,doble,glifo,(a,b)=>conMando?b:a,false,12,nada,d=>Math.round(d)+' m')
+  t=>t,doble,glifo,(a,b)=>conMando?b:a,t=>t,c=>c,nada,false,12,nada,d=>Math.round(d)+' m')
  $('#barrio').hidden=true
  const api=mapa({x:0,z:0,a:0},nada,async(...q)=>{viajes.push(q)},[],undefined,undefined,()=>estado.encargo)
  const texto=el=>(el.innerHTML??el.textContent??'').replace(/<[^>]*>/g,'').trim()
