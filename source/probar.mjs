@@ -97,8 +97,11 @@ function motivo(ficha,f){
   if(!mejor||cambios.length<mejor.length)mejor=cambios
  }
  const suyo=larga(f,ficha.cpu||ficha.ms)
- if(suyo&&mejor&&!hay('--todo')&&!hay('--final')&&!nombres.length&&!mejor.some(k=>suyo.test(k.slice(2))||k.slice(2)===f)){pospuestas.push(nombre(f));return ''}
- return mejor?'cambió '+mejor[0].slice(2)+(mejor.length>1?' y '+(mejor.length-1)+' más':''):'otra versión de node'
+ // En Windows las rutas leídas vienen con «\» y las reglas de LARGAS, como todo el resto, se escriben con «/»:
+ // sin igualarlas, /^dist\/elDorado/ no reconoce lo suyo y la prueba larga se pospone cuando debía correr.
+ const ruta=k=>k.slice(2).replaceAll('\\','/')
+ if(suyo&&mejor&&!hay('--todo')&&!hay('--final')&&!nombres.length&&!mejor.some(k=>suyo.test(ruta(k))||ruta(k)===f)){pospuestas.push(nombre(f));return ''}
+ return mejor?'cambió '+ruta(mejor[0])+(mejor.length>1?' y '+(mejor.length-1)+' más':''):'otra versión de node'
 }
 
 // --- Turno del computador ------------------------------------------------------------------
