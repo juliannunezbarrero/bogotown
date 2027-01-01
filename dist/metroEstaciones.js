@@ -175,6 +175,8 @@ export function* dibujarAccesos(b,i,n){
     let huecos=[]
     for(const p of a.puertas)if(k===0&&p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01){const c=eje==='s'?p.l:p.s;huecos.push([c-1.8,c+1.8,y0+2.6])}
     if(!a.mezz&&abs(y0-a.yA)<.01&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01)huecos.push([a.sb-1.8,a.sb+1.8,y0+3])
+    if(!a.mezz&&abs(y0-a.yV)<.01&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01)for(const c of a.cruces)huecos.push([c.s-c.ancho/2+.2,c.s+c.ancho/2-.2,y0+2.7])
+    huecos.sort((x,z)=>x[0]-z[0])
     let t=lim0
     // Un tramo de muro entre u y w en este piso: las franjas de la estación que caen en él, con sus lamas y columnas.
     const panel=(u,w)=>{if(w-u<.05)return
@@ -259,6 +261,29 @@ export function* dibujarAccesos(b,i,n){
     signo(b,M,a.mezz?'NIVEL 2  MEZZANINE':'NIVEL 2  VESTIBULO',fs,lc,yv+2.6,M.a+PI/2,n,grisOscuro,.5)
     signo(b,M,'NIVEL 1  CALLE',(s0+s1)/2,(l0+l1)/2,a.y1+2.6,M.a+PI/2,n,grisOscuro,.5)
     if(!a.mezz)signo(b,M,'NIVEL 3  ANDEN',a.sb,(l0+l1)/2,a.yA+2.6,M.a+PI/2,n,grisOscuro,.5)
+   }
+  }
+  // Pasarelas del segundo piso hacia el otro costado (se dibujan con el primer edificio): piso, antepechos con vidrio, cubierta
+  // y una franja del color del área (morado metro, rojo TransMilenio).
+  if(a===e.accesos[0])for(const c of e.cruces.filter(c=>!c.omitida)){
+   const w=c.ancho/2,Q=(s,l,y)=>P(M,s,l,y),ya=c.yA,yb=c.yB,franja=c.tipo==='paga_tm'?'#c8202e':c.tipo==='sin_pago'?'#e0a526':'#7b3f98'
+   cara(b,piso,[Q(c.s-w,c.lA,ya),Q(c.s+w,c.lA,ya),Q(c.s+w,c.lB,yb),Q(c.s-w,c.lB,yb)])
+   cara(b,hormigon,[Q(c.s-w,c.lA,ya-.5),Q(c.s-w,c.lB,yb-.5),Q(c.s+w,c.lB,yb-.5),Q(c.s+w,c.lA,ya-.5)])
+   for(const d of [-w,w]){
+    cara(b,hormigon,[Q(c.s+d,c.lA,ya-.5),Q(c.s+d,c.lB,yb-.5),Q(c.s+d,c.lB,yb+1),Q(c.s+d,c.lA,ya+1)])
+    cara(b,franja,[Q(c.s+d,c.lA,ya+1),Q(c.s+d,c.lB,yb+1),Q(c.s+d,c.lB,yb+1.15),Q(c.s+d,c.lA,ya+1.15)])
+    if(n)cara(b,vidrioClaro,[Q(c.s+d,c.lA,ya+1.15),Q(c.s+d,c.lB,yb+1.15),Q(c.s+d,c.lB,yb+2.6),Q(c.s+d,c.lA,ya+2.6)])
+   }
+   const h=min(2.75,c.libre-.1)
+   cara(b,techoArriba,[Q(c.s-w-.3,c.lA,ya+h),Q(c.s-w-.3,c.lB,yb+h),Q(c.s+w+.3,c.lB,yb+h),Q(c.s+w+.3,c.lA,ya+h)])
+   if(c.lC!=null){
+    const s0=min(c.s,c.sB)-w,s1=max(c.s,c.sB)+w,L0=c.lB,L1=c.lC,y=yb
+    cara(b,piso,[Q(s0,L0,y),Q(s1,L0,y),Q(s1,L1,y),Q(s0,L1,y)])
+    cara(b,hormigon,[Q(s0,L0,y-.5),Q(s0,L1,y-.5),Q(s1,L1,y-.5),Q(s1,L0,y-.5)])
+    cara(b,hormigon,[Q(s0,L1,y-.5),Q(s1,L1,y-.5),Q(s1,L1,y+1),Q(s0,L1,y+1)])
+    cara(b,franja,[Q(s0,L1,y+1),Q(s1,L1,y+1),Q(s1,L1,y+1.15),Q(s0,L1,y+1.15)])
+    if(n)cara(b,vidrioClaro,[Q(s0,L1,y+1.15),Q(s1,L1,y+1.15),Q(s1,L1,y+2.6),Q(s0,L1,y+2.6)])
+    cara(b,techoArriba,[Q(s0,L0,y+h),Q(s0,L1,y+h),Q(s1,L1,y+h),Q(s1,L0,y+h)])
    }
   }
   // Escaleras fijas y eléctricas entre los pisos.

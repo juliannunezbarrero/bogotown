@@ -547,3 +547,5 @@ export function murosInstitucionales(id,rect,conObra=false){
   for(const [s,d,w,f] of solidosPorteria(p))rect(...XZ(s,d),w,f,a,0,false)
  }
 }
+// Celdas con cercas de la obra del metro: se rehacen al cambiar el modo de la Línea 1 (juego.js).
+export const celdasObraMetro=Object.keys(celdas).filter(id=>celdas[id].some(([k])=>estilos[k].obraMetro))

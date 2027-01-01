@@ -104,6 +104,7 @@ export function preparar(){
   e.caja={x0:min(...esq.map(p=>p[0]))-2,x1:max(...esq.map(p=>p[0]))+2,z0:min(...esq.map(p=>p[1]))-2,z1:max(...esq.map(p=>p[1]))+2}
   indexar(e,e.caja.x0,e.caja.z0,e.caja.x1,e.caja.z1)
   for(const a of e.accesos)a.puertas=puertasDe(e,a)
+  cruces(e)
   casetas.push({...sitioCaseta(e),nombre:e.nombre,e})
  }
  armarPatio()
@@ -124,6 +125,17 @@ export function asegurar(e){
  // Siguen el tablero (cotaMetro), que no es recto: el piso del tren y el del andén quedan parejos en todas las puertas.
  for(const m of [-1,1])e.losas.push(losa(e,-medio,medio,m*BORDE,m*e.ancho,e.anden0,e.anden1,'s',3,{anden:m,f:e.yA}))
  for(const a of e.accesos)armarAcceso(e,a)
+ // Pasarelas del segundo piso entre los edificios de los dos costados: una losa de vestíbulo a vestíbulo, bajo el tablero.
+ for(const c of e.cruces){
+  const A=c.a,B=c.b,lA=A.m>0?A.l0:A.l1,lB=B.m>0?B.l0:B.l1
+  c.lA=lA;c.lB=lB;c.yA=A.yV;c.yB=B.yV
+  c.libre=cotaMetro(e.centro+c.s,altura)-2.1-max(c.yA,c.yB)
+  // Sin alto libre bajo el tablero (un vestíbulo muy alto) no se hace; se quita también de los edificios.
+  if(c.libre<2.3){c.omitida=true;for(const X of [A,B])X.cruces=X.cruces.filter(q=>q.s!==(X===A?c.s:c.sB));continue}
+  e.losas.push(losa(e,c.s-c.ancho/2,c.s+c.ancho/2,lA,lB,c.yA,c.yB,'l',2,{cruce:true}))
+  // Corredor junto a la fachada del otro edificio, del cruce a su puerta (si no se enfrentan).
+  if(abs(c.sB-c.s)>.5){c.lC=lB-B.m*c.ancho;e.losas.push(losa(e,min(c.s,c.sB)-c.ancho/2,max(c.s,c.sB)+c.ancho/2,lB,c.lC,c.yB,c.yB,'s',2,{cruce:true}))}
+ }
  for(const c of casetas)if(c.e===e)c.y=altura(c.x,c.z)
  return e
 }
@@ -179,7 +191,7 @@ const mira=(e,m,k)=>RUMBO[k]?m*(e.M.u*RUMBO[k][0]+e.M.v*RUMBO[k][1]):0
 function puertasDe(e,a){
  const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,adentro=a.m>0?a.l0:a.l1,afuera=a.m>0?a.l1:a.l0
  const base=a.mezz?[{s:sc,l:a.l0,eje:'l',o:-1},{s:sc,l:a.l1,eje:'l',o:1}]:[{s:sc,l:adentro,eje:'l',o:-a.m}]
- const lista=fichas[e.i]??[],extremo=x=>x==='hacia Gibraltar'?-1:x==='hacia Calle 72'?1:0,pos=sc/(e.medio||1)
+ const lista=fichas[e.i]?.edificios??[],extremo=x=>x==='hacia Gibraltar'?-1:x==='hacia Calle 72'?1:0,pos=sc/(e.medio||1)
  const propios=a.mezz?lista.filter(f=>f.mezz):lista.filter(f=>!f.mezz&&mira(e,a.m,f.lado)>.2)
  const candidatos=propios.length?propios:a.mezz?[]:lista.filter(f=>!f.mezz)
  if(!candidatos.length)return base
@@ -207,6 +219,25 @@ function puertasDe(e,a){
 // pone donde estorbe una escalera con su descanso, el ascensor o la entrada de una puerta; si no cabe de un lado, prueba el otro.
 // Sótano de cicloparqueaderos (donde la ficha lo tiene): 3,6 m bajo la calle, con una escalera fija y eléctrica desde el primer
 // piso en una franja libre (que no estorbe otra escalera, el ascensor ni una puerta) y parada del ascensor.
+// Pasarelas del segundo piso según la ficha (metroAccesos.js): cruzan la avenida bajo el tablero entre los edificios de los dos
+// costados, donde la ficha las pone a lo largo del andén y dentro del tramo que comparten los dos edificios. Si los edificios del
+// juego no se enfrentan, cruza frente al que queda en el punto de la ficha y sigue por un corredor junto a la fachada del otro hasta
+// su punta más cercana.
+function cruces(e){
+ e.cruces=[]
+ for(const a of e.accesos)a.cruces=[]
+ for(const q of fichas[e.i]?.pasarelas??[]){
+  let [A,B]=q.une.map(id=>e.accesos.find(a=>!a.mezz&&a.ficha?.id===id))
+  if(!A||!B||A===B||A.m===B.m)continue
+  const w=q.ancho,meta=-e.medio+q.pos*2*e.medio,en=(X,t)=>max(X.s0+w/2+1,min(X.s1-w/2-1,t))
+  // A: donde cruza la avenida (el edificio más cerca del punto de la ficha); B: el otro, que puede quedar corrido.
+  if(abs(en(B,meta)-meta)<abs(en(A,meta)-meta))[A,B]=[B,A]
+  const s=en(A,meta),sB=en(B,s)
+  if(e.cruces.some(c=>abs(c.s-s)<w+2))continue
+  const c={s,sB,ancho:w,tipo:q.tipo,tm:q.tm,a:A,b:B}
+  e.cruces.push(c);A.cruces.push({s,ancho:w});B.cruces.push({s:sB,ancho:w})
+ }
+}
 const SOTANO=3.6
 function armarSotano(e,a,L,tramo){
  a.sotano=null
@@ -215,7 +246,8 @@ function armarSotano(e,a,L,tramo){
   ...a.tramos.map(t=>[min(t.s0,t.s1)-2,max(t.s0,t.s1)+2,min(t.l-.8,t.l+t.lado*1.95)-.3,max(t.l+.8,t.l+t.lado*1.95)+.3]),
   [a.asc.s-2.2,a.asc.s+2.2,a.asc.l-2.2,a.asc.l+2.2],
   ...a.puertas.map(p=>p.eje==='l'?[p.s-2.6,p.s+2.6,p.l-4,p.l+4]:[p.s-4,p.s+4,p.l-2.6,p.l+2.6]),
-  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]])].some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]]),
+  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1])].some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
  for(let ds=0;ds<a.s1-a.s0-largo-4;ds+=1)for(const l of [a.l0+2.2,a.l1-2.2,(a.l0+a.l1)/2]){
   const s0=a.s1-2-largo-ds,lado=l>(a.l0+a.l1)/2?-1:1,la=min(l-.8,l+lado*1.95),lb=max(l+.8,l+lado*1.95)
   if(la<a.l0+.2||lb>a.l1-.2||ocupado(s0-2,s0+largo+2,la,lb))continue
@@ -235,7 +267,8 @@ function armarZonas(e,a){
   ...a.tramos.map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,min(t.l-.8,t.l+t.lado*1.95)-.4,max(t.l+.8,t.l+t.lado*1.95)+.4]),
   [a.asc.s-2.4,a.asc.s+2.4,a.asc.l-2.4,a.asc.l+2.4],
   ...a.puertas.map(p=>p.eje==='l'?[p.s-2.8,p.s+2.8,p.l-4.5,p.l+4.5]:[p.s-4.5,p.s+4.5,p.l-2.8,p.l+2.8]),
-  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]])
+  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]]),
+  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1])
  ]
  const libre=(s0,s1,l0,l1)=>!estorbos.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
  for(const [nivel,lista] of Object.entries(z)){
@@ -611,6 +644,7 @@ export function chocaMuro(x,z,r,y){
     if(!dentro||d>r+t)continue
     if(nivel===1&&a.puertas.some(p=>p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01&&abs((eje==='s'?ll-p.l:s-p.s))<1.9))continue
     if(nivel===3&&!a.mezz&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&abs(s-a.sb)<1.6)continue
+    if(nivel===2&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&a.cruces?.some(c=>abs(s-c.s)<c.ancho/2-.3))continue
     return true
    }
    // Salas técnicas, baños y locales: recintos cerrados en su piso.

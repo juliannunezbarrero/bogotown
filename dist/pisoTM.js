@@ -20,10 +20,13 @@ function distancia(x,z,a,b,c,d){
  const u=c-a,v=d-b,t=max(0,min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)))
  return hypot(x-a-t*u,z-b-t*v)
 }
-// Las estaciones cerradas (estado 1) se dibujan tras un cerramiento y no tienen piso.
+// Las estaciones cerradas (estado 1, por las obras del metro) se dibujan tras un cerramiento y no tienen piso. Con la Línea 1 en
+// operación (metro.js avisa) vuelven a abrir.
+let metroOperando=false
+export const metroEnOperacionTM=si=>{metroOperando=!!si}
 export const estacionesTM=plantasTM.map(ajustarPlanta).map(ajustarPortal80).map(e=>{
  const xs=e.piezas.flatMap(p=>p[1].map(q=>q[0])),zs=e.piezas.flatMap(p=>p[1].map(q=>q[1]))
- return {...e,x:e.ancla[0],z:e.ancla[1],a:e.ancla[2],abierta:e.estado===0,
+ return {...e,x:e.ancla[0],z:e.ancla[1],a:e.ancla[2],get abierta(){return this.estado===0||this.estado===1&&metroOperando},
   caja:[min(...xs),min(...zs),max(...xs),max(...zs)],
   piezas:e.piezas.map(([tipo,puntos,grupo],i)=>{
    const x=puntos.map(p=>p[0]),z=puntos.map(p=>p[1])
@@ -189,3 +192,5 @@ export function estacionEn(x,z){
  for(const e of cercaTM(x,z))if(e.abierta&&piezaEn(e,x,z))return e
  return null
 }
+// Celdas de las estaciones que abren con el metro, para rehacerlas al cambiar de modo.
+export const celdasCerradasTM=[...new Set(estacionesTM.filter(e=>e.estado===1).flatMap(e=>{const [x0,z0,x1,z1]=e.caja,r=[];for(let x=x0;x<=x1+256;x+=256)for(let z=z0;z<=z1+256;z+=256)r.push(Math.round(Math.min(x,x1)/256)+'_'+Math.round((Math.min(z,z1)+115)/256));return r}))]

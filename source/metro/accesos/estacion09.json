@@ -390,5 +390,31 @@
    "pasarela_a_anden": true
   }
  ],
- "notas": "6 flechas negras de calle en primer piso: D 3, A1 1, A2 2. Las flechas del segundo piso (torniquetes) y del sótano (ingreso a cicloparqueadero) no son entradas de calle. Fracciones, proporciones y escaleras/ascensores estimados a ojo desde la axonometría. Orientación verificada: la vía corre SO-NE; D queda al noroccidente (N) y A1/A2 al suroriente (S). Dos pasarelas al segundo piso: metro (paga) D-A2 y TransMilenio D-A1, con escalera y ascensor a la estación TM. D tiene 3 pasarelas al andén, A1 y A2 una cada uno. La entrada de A2 por el extremo Calle 72 va con pos 1.0. La legibilidad de baños en A1 es nula, no se incluyeron."
+ "notas": "6 flechas negras de calle en primer piso: D 3, A1 1, A2 2. Las flechas del segundo piso (torniquetes) y del sótano (ingreso a cicloparqueadero) no son entradas de calle. Fracciones, proporciones y escaleras/ascensores estimados a ojo desde la axonometría. Orientación verificada: la vía corre SO-NE; D queda al noroccidente (N) y A1/A2 al suroriente (S). Dos pasarelas al segundo piso: metro (paga) D-A2 y TransMilenio D-A1, con escalera y ascensor a la estación TM. D tiene 3 pasarelas al andén, A1 y A2 una cada uno. La entrada de A2 por el extremo Calle 72 va con pos 1.0. La legibilidad de baños en A1 es nula, no se incluyeron.",
+ "pasarelas": [
+  {
+   "une": [
+    "D",
+    "A2"
+   ],
+   "nivel": 2,
+   "pos": 0.79,
+   "tipo": "paga_metro",
+   "ancho_m": 5,
+   "baja_a_tm": false,
+   "nota": "Área paga del metro; se ensancha alrededor de la columna central del viaducto."
+  },
+  {
+   "une": [
+    "D",
+    "A1"
+   ],
+   "nivel": 2,
+   "pos": 0.23,
+   "tipo": "paga_tm",
+   "ancho_m": 5,
+   "baja_a_tm": true,
+   "nota": "Área paga de TransMilenio; a la altura de la columna central tiene escalera (hacia el lado de Gibraltar) y ascensor a la estación TM del separador."
+  }
+ ]
 }

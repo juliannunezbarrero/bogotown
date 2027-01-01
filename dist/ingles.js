@@ -813,6 +813,7 @@ export default {
  "Ascensor · ir a {nivel}":"Elevator · go to {nivel}",
  "Cambio de vía":"Track switch",
  "Sótano · Cicloparqueaderos":"Basement · Bike parking",
+ "Nivel 2 · Pasarela al otro costado":"Level 2 · Bridge to the other side",
  "Rumbo al patio taller El Corzo":"Heading to the El Corzo depot",
  "Patio taller El Corzo":"El Corzo depot",
  "Saliendo del patio hacia Gibraltar":"Leaving the depot toward Gibraltar",

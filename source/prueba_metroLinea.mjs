@@ -86,6 +86,20 @@ for(const e of L.estaciones)for(const a of e.accesos)for(const t of a.tramos)for
  }
  assert.ok(Math.abs(y-meta)<.05,`${e.nombre}: la escalera no lleva al otro piso al ${sube?'subir':'bajar'}`)
 }
+// Pasarelas del segundo piso: se cruza caminando de un vestíbulo al del otro costado sin saltos ni muros.
+let pasarelas=0
+for(const e of L.estaciones)for(const c of e.cruces){
+ if(c.omitida)continue
+ pasarelas++
+ const A=c.a,B=c.b,dentro=(X,s)=>[s,X.m>0?X.l0+1.2:X.l1-1.2]
+ const m=c.lC!=null?(c.lB+c.lC)/2:c.lB,ruta=[dentro(A,c.s),[c.s,c.lA],[c.s,m],[c.sB,m],[c.sB,c.lB],dentro(B,c.sB)]
+ let y=A.yV
+ for(let k=1;k<ruta.length;k++){const [s0,l0]=ruta[k-1],[s1,l1]=ruta[k],n=Math.max(1,Math.ceil(Math.hypot(s1-s0,l1-l0)/.3))
+  for(let j=0;j<=n;j++){const [x,z]=e.M.xz(s0+(s1-s0)*j/n,l0+(l1-l0)*j/n),h=pisoEn(x,z,y,.45)
+   assert.notEqual(h,null,e.nombre+': la pasarela del segundo piso se corta en '+[k,j,n,y.toFixed(2)]);assert.ok(!L.chocaMuro(x,z,.3,h),e.nombre+': muro en la pasarela');y=h}}
+ assert.ok(Math.abs(y-B.yV)<.05,e.nombre+': la pasarela no llega al otro vestíbulo')
+}
+assert.ok(pasarelas>=12,'pasarelas '+pasarelas)
 // Un tren parado en cada andén: sus puertas quedan frente al andén y a ras de él.
 for(const e of L.estaciones)for(const sentido of [1,-1]){
  const p=L.paradaDe(e,sentido),t={u:p.u}

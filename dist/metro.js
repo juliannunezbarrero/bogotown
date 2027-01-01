@@ -1,6 +1,6 @@
 import {ejeMetro,accesosMetro,ejeSurMetro,estacionesPlanoMetro,lotesPlanoMetro,crucesPlanoMetro,prediosPlanoMetro} from './metroDatos.js'
 import {invasionTM} from './carrilTM.js'
-import {andenTM} from './pisoTM.js'
+import {andenTM,metroEnOperacionTM,celdasCerradasTM} from './pisoTM.js'
 import {excavado,pasoDeRuta} from './desniveles.js'
 import {calzadasMetro} from './metroCalzadas.js'
 import {sectoresObrasMetro} from './metroObras.js'
@@ -14,12 +14,14 @@ const {abs,atan2,ceil,cos,floor,hypot,min,max,sin}=Math
 const CLAVE_OPERACION='bogotown.metroOperando'
 let activo=false,estacionesOp=null,pedidoOp=null
 try{activo=globalThis.localStorage?.getItem(CLAVE_OPERACION)==='1'}catch{}
+metroEnOperacionTM(activo)
 const oyentes=new Set()
 export const metroActivo=()=>activo
 export function activarMetro(si=true){
  si=!!si
  if(si===activo)return false
  activo=si
+ metroEnOperacionTM(si)
  try{globalThis.localStorage?.setItem(CLAVE_OPERACION,si?'1':'0')}catch{}
  for(const f of oyentes)try{f(si)}catch(e){console.warn('Metro',e)}
  return true
@@ -229,7 +231,8 @@ for(const [i,e] of estacionesMetro.entries()){
  const {x,z}=puntoMetro((e.inicio+e.fin)*.5)
  guardarOperando('accesos',{i},x,z)
 }
-export const celdasMetro=()=>[...new Set([...sectores.keys(),...operando.keys(),...sectoresObrasMetro])]
+// Incluye las de las estaciones de TransMilenio que cierran por la obra: se rehacen al cambiar de modo.
+export const celdasMetro=()=>[...new Set([...sectores.keys(),...operando.keys(),...sectoresObrasMetro,...celdasCerradasTM])]
 export const sectoresMetro=[...sectores.keys()]
 export const datosSectorMetro=(id)=>sectores.get(id)
 

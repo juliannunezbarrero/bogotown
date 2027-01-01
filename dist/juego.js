@@ -380,7 +380,9 @@ const ciudad=sectores(precompilar,recorte94,diagnostico?.evento,calles)
 mats.camara=camera;mats.renderizador=renderer
 const piso=infraestructura(T,scene,p,soloVista,mats)
 // Al activar o dejar en obra la Línea 1 desde una caseta, las celdas del trazado se vuelven a armar sin recargar.
-alCambiarMetro(si=>{if(si)prepararOperacion().then(()=>ciudad.rehacer(celdasMetro()));else ciudad.rehacer(celdasMetro())})
+// También las celdas que solo tienen cercas de la obra (no salen en celdasMetro): si no, la cerca queda hasta alejarse.
+const rehacerMetro=()=>Promise.all([import('./cerramientos.js'),import('./obras.js')]).then(([c,o])=>ciudad.rehacer([...new Set([...celdasMetro(),...c.celdasObraMetro,...o.celdasObrasDelMetro])]))
+alCambiarMetro(si=>{if(si)prepararOperacion().then(rehacerMetro);else rehacerMetro()})
 // Con el metro ya activado, las estaciones se bajan al arrancar y las celdas que se armaron sin ellas se rehacen al llegar.
 if(metroActivo())prepararOperacion().then(()=>ciudad.rehacer(celdasMetro()))
 const remota=opciones.get('lugar')
