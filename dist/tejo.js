@@ -1,10 +1,11 @@
 // Jugar tejo: entrar a la cancha, escoger rival y apuesta, apuntar, balancear el brazo y soltar en el punto justo.
 // La física y el puntaje están en tejoPartido.js; la cancha y la greda, en tejoCancha.js.
 import {interiorCasa} from './casaInterior.js'
-import {lanzar,en,brazoEn,destiempo,temblor,greda,BLANCO,JUSTO,VAIVEN,PASO,TIROS,RIVALES,METAS,gestoRival,nuevoPartido,anotar} from './tejoPartido.js'
+import {lanzar,en,brazoEn,destiempo,temblor,greda,BLANCO,JUSTO,VAIVEN,PASO,TIROS,RIVALES,METAS,gestoRival,nuevoPartido,anotar,reponerEnSerie} from './tejoPartido.js'
 import {cancha,escena,local,LINEA} from './tejoCancha.js'
 import {gente} from './tejoGente.js'
 import {cuerpoDe} from './tejoPose.js'
+import {ranking,pizarra,enlaceReto,retoRecibido} from './tejoRanking.js'
 import {modeloPersona} from './modelosPersonas.js'
 import {pesos} from './arsenal.js'
 import {doble,glifo,segun} from './leyendas.js'
@@ -36,6 +37,8 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   #menuTejo button{padding:9px 16px;border-radius:18px;background:#ffffff24;color:#fff;font-weight:650;min-height:38px}#menuTejo button.jugar{background:#ffdb61;color:#1b1c1d;min-width:96px}#menuTejo button:disabled{background:#ffffff14;color:#fff9;cursor:default}
   #menuTejo .metas{display:flex;gap:6px;margin-bottom:10px}#menuTejo .metas button{flex:1}#menuTejo .metas .si{box-shadow:inset 0 0 0 2px #ffdb61;color:#ffdb61}
   #menuTejo .tanteo{font-size:46px;font-weight:900;text-align:center;line-height:1.1}#menuTejo .cuenta{text-align:center;font-weight:700}#menuTejo .cuenta.gana{color:#7dffa0}#menuTejo .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#menuTejo .acciones button{flex:1}
+  #menuTejo ol{list-style:none;margin:0 0 10px;padding:0}#menuTejo li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:6px 8px;border-radius:8px;font-variant-numeric:tabular-nums}#menuTejo li>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#menuTejo li b{color:var(--lime)}#menuTejo li.yo{background:#ffdb6126;color:#ffdb61}
+  #menuTejo form{display:flex;gap:8px;margin:0 0 8px}#menuTejo input{flex:1;min-width:0;height:42px;padding:0 12px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:inherit;font-size:16px}#menuTejo .nota{font-size:12.5px;opacity:.75;text-align:center}
   #tejo .marcador i{font-style:normal;color:#ffdb61}#tejo .marcador span{opacity:.75}
   #barraTejo{left:50%;bottom:max(142px,calc(env(safe-area-inset-bottom) + 142px));transform:translateX(-50%);width:min(380px,74vw);text-align:center;pointer-events:none;font-weight:750;font-size:17px;text-shadow:0 1px 6px #000c}
   #barraTejo .via{position:relative;height:20px;margin-top:8px;border-radius:10px;background:#0d1d25e6;box-shadow:0 0 0 2px #ffffff40;overflow:hidden}
@@ -51,6 +54,8 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
  const nodo=(tag,id)=>{const e=document.createElement(tag);e.id=id;e.hidden=true;hud.append(e);return e}
  const caja=nodo('div','tejo'),ayuda=nodo('div','ayudaTejo'),boton=nodo('button','soltarTejo'),barra=nodo('div','barraTejo'),menu=nodo('div','menuTejo')
  for(const e of ['pointerdown','click'])menu.addEventListener(e,q=>q.stopPropagation())
+ // Mientras se escribe el apodo, las teclas no llegan al juego.
+ for(const e of ['keydown','keyup'])menu.addEventListener(e,q=>{if(q.target.tagName==='INPUT')q.stopPropagation()})
  caja.innerHTML='<div class="marcador"></div><div class="jugada" role="status"></div><small></small>'
  const [marcador,rotulo,nota]=caja.children
  // Barra del impulso: la raya cruza una vez por vaivén y lo verde es el momento de soltar.
@@ -72,6 +77,9 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
  try{Object.assign(marcas,JSON.parse(localStorage.getItem(CLAVE)||'{}'))}catch{}
  mejor=marcas.mejor
  const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(marcas))}catch{}}
+ // Ranking: boleta trae la semilla de la serie que se juega; tiros, lo que se manda. resultado: lo que contestó el servidor.
+ const puestos=ranking('embajada'),reto=retoRecibido()
+ let boleta=null,tiros=[],datos=null,resultado=null,envio=null,ultima=0,marca=false,traspaso=null,seguro=false,muro=null,pedida=0
  // Partido: contrario es uno de RIVALES; quien tiene la línea es 0 (jugador) o 1 (rival).
  let P=null,contrario=null,meta=METAS[0],quien=0,panel=null,esperando=false,rapido=false,gesto=null,amenaza=-9,abre=0,jugadas=[0,0],cobro='',fiesta=0
  // Dónde espera quien no lanza, en metros desde la línea.
@@ -91,6 +99,7 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
    if(vez!==turno||p.seat)return
    if(!cosas){
     cosas=escena(T,interior.g)
+    muro=pizarra(T);muro.malla.position.set(.035,1.75,12.1);muro.malla.rotation.y=PI/2;interior.g.add(muro.malla)
     interior.g.updateMatrixWorld(true);cosas.situar();cosas.marca.visible=cosas.punto.visible=false
     // Compilar antes de mostrar: la primera mecha no puede dar un tirón.
     await mundo.renderer.compileAsync?.(interior.g,camera,mundo.scene)
@@ -99,8 +108,10 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
    antes={x:p.x,z:p.z,a:p.a}
    // La gente llega de a una, ya con el jugador adentro.
    publico??=gente(T,interior.g,g=>mundo.renderer.compileAsync?.(g,camera,mundo.scene));void publico.cargar()
-   sistema.entrar(interior)
-   say(tr(cancha.nombre)+' · '+tr('acércate a la línea amarilla'))
+   sistema.entrar(interior);void refrescarTabla();void puestos.preparar()
+   traspaso=puestos.recibido()
+   if(traspaso){if(puestos.publicado)abrirMenu('traspaso');else{puestos.aceptar(traspaso);traspaso=null;void refrescarTabla();say(tr('Tu puesto ya está en este equipo'))}}
+   else say(reto?tr('Te retaron: supera {n} puntos en una serie',{n:reto}):tr(cancha.nombre)+' · '+tr('acércate a la línea amarilla'))
   }catch(e){console.warn('Cancha de tejo',e);say(tr('No se pudo abrir la cancha'))}
   finally{if(vez===turno){cambiando=false;await fundir(0)}}
  }
@@ -111,13 +122,68 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   finally{if(vez===turno){cambiando=false;await fundir(0)}}
  }
  // --- Menú: rival, apuesta y partido ---
- function abrirMenu(){panel='elegir';menu.classList.remove('fin');pintar();menu.hidden=false;liberar?.()}
+ function abrirMenu(cual='elegir'){panel=cual;seguro=false;menu.classList.remove('fin');pintar();menu.hidden=false;liberar?.();void puestos.preparar()}
  function cerrarMenu(){panel=null;menu.hidden=true}
  const falta=r=>bolsa.plata<r.apuesta
  const premioDe=r=>r.apuesta?tr('Apuesta {plata} · ganas {doble}',{plata:pesos(r.apuesta),doble:pesos(r.apuesta*2)}):marcas.premio?tr('Gratis'):tr('Gratis · ganas {plata} la primera vez',{plata:pesos(r.premio)})
+ // La tabla se pide al entrar y al abrirla, como mucho cada 20 segundos.
+ async function refrescarTabla(){
+  if(datos&&performance.now()-pedida<20000)return
+  try{datos=await puestos.tabla();pedida=performance.now()}catch{datos=null}
+  muro?.escribir(datos);if(panel==='tabla')pintar()
+ }
+ const limpio=t=>{const e=document.createElement('i');e.textContent=t;return e.innerHTML}
+ const lista=q=>q.tabla.length?'<ol>'+q.tabla.map((f,i)=>`<li class="${f.yo?'yo':''}"><span>${i+1}</span><span>${limpio(f.apodo)}</span><b>${f.puntos}</b></li>`).join('')+(q.yo?.puesto>10?`<li class="yo"><span>${q.yo.puesto}</span><span>${limpio(puestos.apodo)}</span><b>${q.yo.puntos}</b></li>`:'')+'</ol>':`<p>${tr('Nadie ha marcado esta semana. Sé el primero.')}</p>`
+ const copiar=(texto,hecho)=>navigator.clipboard?.writeText(texto).then(()=>say(hecho),()=>say(texto))??say(texto)
+ async function publicar(apodo){
+  const b=boleta;if(!b||envio==='enviando')return
+  envio='enviando';pintar()
+  let q=null,como='listo'
+  try{q=datos=await puestos.publicar(b,tiros,apodo);pedida=performance.now();muro?.escribir(datos)}catch(e){como=e.motivo==='apodo'?'apodo':'fallo'}
+  // Si ya empezó otra serie, esta respuesta no es la suya.
+  if(b!==boleta)return
+  resultado=q;envio=como
+  if(panel==='serie'){pintar();menu.querySelector('input')?.focus()}
+ }
+ // Lo que se dice de la serie que acaba de terminar.
+ function puestoDe(){
+  if(envio==='enviando')return `<p class="cuenta">${tr('Contando tus tiros…')}</p>`
+  if(envio==='listo'){const y=resultado.yo
+   return `<p class="cuenta gana">${y?tr('Vas de {n} esta semana',{n:y.puesto})+(y.puntos>resultado.puntos?' · '+tr('con tu serie de {n}',{n:y.puntos}):''):tr('Con 0 puntos no se entra al ranking')}</p>${y?.falta?`<p class="cuenta">${y.falta===1?tr('Te falta 1 punto para pasar a {nombre}',{nombre:limpio(y.pasar)}):tr('Te faltan {n} puntos para pasar a {nombre}',{n:y.falta,nombre:limpio(y.pasar)})}</p>`:''}${lista(resultado)}`}
+  if(!boleta)return `<p class="nota">${tr('Sin conexión con el ranking: esta serie queda solo en tu equipo')}</p>`
+  if(!ultima)return `<p class="nota">${tr('Con 0 puntos no se entra al ranking')}</p>`
+  if(envio==='fallo')return `<p class="nota">${tr('No se pudo publicar')}</p><div class="acciones"><button class="reintentar">${tr('Intentar otra vez')}</button></div>`
+  return `<form><input maxlength="18" autocomplete="nickname" enterkeyhint="send" aria-label="${tr('Tu apodo')}" placeholder="${tr('Tu apodo')}"><button class="jugar">${tr('Publicar')}</button></form><p class="nota">${envio==='apodo'?tr('Ese apodo no sirve: de 2 a 18 letras o números, sin groserías'):tr('Sin correo ni cuenta. Tu apodo se ve en la pizarra de todos.')}</p>`
+ }
  function pintar(){
   const salir=`<button class="salir">${tactil?tr('Salir'):doble(tr('Salir (E)'),tr('Salir')+' '+glifo('B'))}</button>`,plata=`<span class="plata">${pesos(bolsa.plata)}</span>`
-  if(panel==='final'){
+  if(panel==='serie'){
+   const gano=reto&&ultima>reto
+   menu.innerHTML=`<header><h3>${marca?tr('¡Tu mejor serie!'):tr('Fin de la serie')}</h3></header><div class="tanteo">${resultado?.puntos??ultima}</div>
+    ${reto?`<p class="cuenta${gano?' gana':''}">${gano?tr('¡Superaste el reto de {n}!',{n:reto}):tr('El reto era pasar de {n}',{n:reto})}</p>`:''}${puestoDe()}
+    <div class="acciones"><button class="otra${boleta&&ultima&&!envio||envio==='apodo'?'':' jugar'}">${tr('Otra serie')}</button>${ultima?`<button class="retar">${tr('Retar a un amigo')}</button>`:''}${salir}</div>`
+   menu.querySelector('.otra').onclick=()=>void empezar(null)
+   const f=menu.querySelector('form'),i=menu.querySelector('input')
+   if(f){let n='';try{n=localStorage.getItem('bogotown.nombre')||''}catch{};i.value=puestos.apodo||n;f.onsubmit=e=>{e.preventDefault();void publicar(i.value)}}
+   const otra=menu.querySelector('.reintentar');if(otra)otra.onclick=()=>void publicar()
+   const r=menu.querySelector('.retar');if(r)r.onclick=()=>copiar(enlaceReto(resultado?.puntos??ultima),tr('Reto copiado: pégaselo a tu amigo'))
+  }else if(panel==='tabla'){
+   menu.innerHTML=`<header><h3>${tr('Los duros de la semana')}</h3>${salir}</header>${datos?lista(datos):`<p>${tr('Sin conexión con el ranking')}</p>`}<p class="nota">${tr('Cuenta tu mejor serie. Arranca de cero cada lunes.')}</p>
+    <div class="acciones"><button class="volver">${tr('Volver')}</button>${puestos.publicado?`<button class="llevar">${tr('Llevar mi puesto a otro equipo')}</button><button class="borrar">${seguro?tr('¿Seguro? Toca otra vez'):tr('Borrar mi puesto')}</button>`:''}</div>`
+   menu.querySelector('.volver').onclick=()=>abrirMenu()
+   if(puestos.publicado){
+    menu.querySelector('.llevar').onclick=()=>copiar(puestos.enlacePropio(),tr('Enlace copiado. Es privado: quien lo abra juega con tu puesto'))
+    menu.querySelector('.borrar').onclick=async()=>{
+     if(!seguro){seguro=true;pintar();return}
+     try{await puestos.borrar();pedida=0;say(tr('Tu puesto se borró'))}catch{say(tr('No se pudo borrar. Intenta otra vez'))}
+     seguro=false;await refrescarTabla();if(panel==='tabla')pintar()
+    }
+   }
+  }else if(panel==='traspaso'){
+   menu.innerHTML=`<header><h3>${tr('¿Cambiar de puesto?')}</h3></header><p>${tr('Este equipo ya juega como {nombre}. El enlace trae el puesto de {otro}.',{nombre:limpio(puestos.apodo),otro:limpio(traspaso.apodo)})}</p>
+    <div class="acciones"><button class="cambiar">${tr('Usar el del enlace')}</button><button class="jugar salir">${tr('Dejar el mío')}</button></div>`
+   menu.querySelector('.cambiar').onclick=()=>{puestos.aceptar(traspaso);cerrarMenu();pedida=0;void refrescarTabla();say(tr('Tu puesto ya está en este equipo'))}
+  }else if(panel==='final'){
    const gana=P.ganador===0,sin=falta(contrario)
    menu.innerHTML=`<header><h3>${gana?tr('¡Ganaste!'):tr('Ganó {nombre}',{nombre:contrario.nombre})}</h3>${plata}</header>
     <div class="tanteo">${P.puntos[0]} – ${P.puntos[1]}</div><p class="cuenta${gana&&cobro?' gana':''}">${cobro}</p>
@@ -128,12 +194,15 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   }else{
    const filas=RIVALES.map(r=>{const v=marcas.victorias[r.id]||0
     return `<div class="fila"><div><b>${r.nombre}</b> · ${tr(r.nivel)}<small>${premioDe(r)}${v?' · '+tr('Le has ganado {n}',{n:v}):''}</small></div><button class="jugar" data-rival="${r.id}" ${falta(r)?'disabled':''}>${falta(r)?tr('Te faltan {plata}',{plata:pesos(r.apuesta-bolsa.plata)}):tr('Jugar')}</button></div>`}).join('')
+   const solo=`<div class="fila"><div><b>${tr('Serie para el ranking')}</b><small>${reto?tr('Te retaron: pasa de {n} puntos',{n:reto}):tr('{n} tiros, tú solo',{n:TIROS})}${mejor?' · '+tr('Tu mejor serie: {n}',{n:mejor}):''}</small></div><button class="jugar solo">${tr('Lanzar')}</button></div>`
    menu.innerHTML=`<header><h3>${tr('¿Contra quién juegas?')}</h3>${plata}${salir}</header>
-    <div class="metas">${METAS.map((m,i)=>`<button data-meta="${m}" class="${m===meta?'si':''}" aria-pressed="${m===meta}">${i?tr('Oficial, a {n}',{n:m}):tr('Corto, a {n}',{n:m})}</button>`).join('')}</div>${filas}
-    <div class="fila"><div><b>${tr('Practicar solo')}</b><small>${tr('{n} tiros, sin apuesta',{n:TIROS})}${mejor?' · '+tr('Tu mejor serie: {n}',{n:mejor}):''}</small></div><button class="solo">${tr('Practicar')}</button></div>`
+    <div class="metas">${METAS.map((m,i)=>`<button data-meta="${m}" class="${m===meta?'si':''}" aria-pressed="${m===meta}">${i?tr('Oficial, a {n}',{n:m}):tr('Corto, a {n}',{n:m})}</button>`).join('')}</div>${reto?solo:''}${filas}
+${reto?'':solo}
+    <div class="acciones"><button class="duros">${tr('Ver los duros de la semana')}</button></div>`
    for(const b of menu.querySelectorAll('[data-meta]'))b.onclick=()=>{meta=+b.dataset.meta;pintar();menu.querySelector('.metas .si').focus()}
    for(const b of menu.querySelectorAll('[data-rival]'))b.onclick=()=>void empezar(RIVALES.find(r=>r.id===b.dataset.rival))
    menu.querySelector('.solo').onclick=()=>void empezar(null)
+   menu.querySelector('.duros').onclick=()=>{abrirMenu('tabla');void refrescarTabla()}
   }
   menu.querySelector('.salir').onclick=()=>{if(modo)parar();cerrarMenu()}
  }
@@ -165,6 +234,7 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   const revancha=P&&contrario===r;contrario=r;rival=otro
   // El primer partido lo abre el jugador; en la revancha se turnan.
   abre=revancha?1-abre:0;P=r?nuevoPartido(meta,abre):null
+  if(!P){boleta=puestos.tomar();tiros=[];resultado=envio=null}
   quien=P?P.turno:0;jugadas=[0,null];cobro='';amenaza=-9;fiesta=0
   modo='apunta';n=puntos=0;x=z=0;reloj=0;balanceo=-1;tiro=null;mirada=0
   cosas.lisa();cosas.despejar();reponer();cosas.tejo.visible=false
@@ -198,6 +268,11 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   guardar();anunciar('');caja.hidden=ayuda.hidden=barra.hidden=boton.hidden=true;cosas.marca.visible=cosas.punto.visible=cosas.tejo.visible=false
   panel='final';menu.classList.add('fin');pintar();menu.hidden=false;liberar?.()
  }
+ function cerrarSerie(){
+  modo='final';reloj=0;anunciar('');caja.hidden=ayuda.hidden=barra.hidden=boton.hidden=true;cosas.marca.visible=cosas.punto.visible=cosas.tejo.visible=false
+  panel='serie';menu.classList.add('fin');pintar();menu.hidden=false;liberar?.();void puestos.preparar()
+  if(ultima&&boleta&&puestos.publicado)void publicar()
+ }
  // E a mitad de partido: la primera vez avisa lo que se pierde.
  function retirarse(){
   if(P&&P.ganador===null&&vivo-amenaza>4){
@@ -228,7 +303,8 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   const e=destiempo(balanceo),firme=temblor(balanceo)
   if(e===null){balanceo=-1;nota.textContent=tr('Muy pronto: espera a que la raya llegue a lo verde');return}
   const [ax,az]=puntería()
-  tiro=lanzar({x:ax,z:az,tiempo:e,pulso:firme,semilla:++semilla},mechas);tiro.e=e
+  if(!P)tiros.push([ax,az,e,firme])
+  tiro=lanzar({x:ax,z:az,tiempo:e,pulso:firme,semilla:!P&&boleta?boleta.semilla+n+1:++semilla},mechas);tiro.e=e
   medir(JUSTO+e,abs(e)<BIEN?tr('¡Justo!'):e<0?tr('Muy temprano'):tr('Muy tarde'),abs(e)<BIEN)
   volar()
  }
@@ -275,7 +351,7 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
   }
   anunciar(jugada,!tiro.jugada,pulso)
   if(n>=TIROS){
-   const marca=puntos>mejor
+   marca=puntos>mejor;ultima=puntos
    if(marca){mejor=marcas.mejor=puntos;guardar()}
    nota.textContent=pulso+' · '+(marca?tr('Serie de {n} puntos: tu mejor marca',{n:puntos}):tr('Serie de {n} puntos',{n:puntos}))
   }
@@ -290,9 +366,9 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
    if(cierra){cosas.despejar();reponer()}
    pasarA(P.turno);return
   }
-  // Solo: las mechas se reponen cuando queda una o empieza otra serie.
-  if(n>=TIROS){n=puntos=0;cosas.lisa();cosas.despejar();reponer()}
-  else if(mechas.filter(Boolean).length<2)reponer()
+  // Solo: las mechas se reponen cuando queda una.
+  if(n>=TIROS){cerrarSerie();return}
+  if(reponerEnSerie(mechas)!==mechas)reponer()
   turnar()
  }
 
@@ -353,9 +429,9 @@ export function tejo({T,mundo,p,hud,say,ruidos,liberar,ir,bolsa}){
    mirada*=exp(-dt*7)
    if(modo==='final'){
     // Celebra quien ganó.
-    fiesta+=((reloj<5?1:0)-fiesta)*(1-exp(-dt*5));const gana=P.ganador===0
+    fiesta+=((reloj<5?1:0)-fiesta)*(1-exp(-dt*5));const gana=P?P.ganador===0:ultima>0
     if(!propio&&jugador.figura)propio=cuerpoDe(T,jugador.figura)
-    propio?.esperar(vivo,gana?fiesta:0,-.2);rival.cuerpo.esperar(vivo+1,gana?0:fiesta,.3)
+    propio?.esperar(vivo,gana?fiesta:0,-.2);if(P)rival.cuerpo.esperar(vivo+1,gana?0:fiesta,.3)
    }
    return
   }

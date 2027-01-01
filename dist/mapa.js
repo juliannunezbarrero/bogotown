@@ -881,7 +881,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  new ResizeObserver(refrescar).observe(foto)
  window.addEventListener('keydown',e=>{
   // Con el teclado en pantalla abierto, la tecla es para el campo: la recoge mando.js.
-  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#tecladoMando'))return
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#tecladoMando,#menuTejo input'))return
   const escribiendo=!modal.hidden&&e.target===busqueda
   if(escribiendo&&e.code!=='Escape'&&e.key!=='Tab'){
    if(e.code==='KeyP')e.stopImmediatePropagation()

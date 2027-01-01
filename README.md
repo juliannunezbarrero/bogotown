@@ -51,6 +51,7 @@ Open http://localhost:8000 in a browser with WebGL 2. It runs better with a dedi
 | `source/` | The scripts that build the map and the models, their source data, and the tests. |
 | `servidor/` | Multiplayer rooms (Cloudflare Workers). |
 | `servidor-datos/` | Usage and performance metrics (Cloudflare Workers). |
+| `servidor-tejo/` | Tejo ranking (Cloudflare Workers). Try it locally with `node source/ranking_local.mjs`. |
 
 Rendering uses [Three.js](https://threejs.org). The rest is JavaScript with no framework. To find your way around the code, or to help your agent do it, start with [AGENTS.md](AGENTS.md).
 

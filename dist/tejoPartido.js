@@ -144,3 +144,20 @@ export function anotar(P,{puntos,distancia,jugada}){
  if(max(...P.puntos)>=P.meta&&P.puntos[0]!==P.puntos[1])P.ganador=P.puntos[0]>P.puntos[1]?0:1
  return {quien:q,cerrada:true,punto}
 }
+
+// --- La serie del ranking ------------------------------------------------------------
+// Diez tiros solo, con las mismas mechas para todos: se reponen las cuatro cuando queda una. La usan el juego y servidor-tejo/.
+export const reponerEnSerie=mechas=>mechas.filter(Boolean).length<2?[true,true,true,true]:mechas
+// tiros: [x,z,tiempo,pulso] de cada lanzamiento. Devuelve los puntos, o null si alguno no pudo salir de una mano.
+export function contarSerie(tiros,semilla){
+ if(!Array.isArray(tiros)||tiros.length!==TIROS)return null
+ let mechas=[true,true,true,true],puntos=0
+ for(let i=0;i<TIROS;i++){
+  const t=tiros[i];if(!Array.isArray(t)||t.length!==4||!t.every(Number.isFinite))return null
+  const [x,z,tiempo,pulso]=t,vaivenes=(pulso-1)/.35
+  if(abs(x)>.9||abs(z)>.9||tiempo<-ANTES||tiempo>DESPUES||vaivenes<-1e-6||vaivenes>1e3||abs(vaivenes-Math.round(vaivenes))>1e-6)return null
+  const r=lanzar({x,z,tiempo,pulso,semilla:semilla+i+1},mechas)
+  puntos+=r.puntos;mechas=reponerEnSerie(r.mechas)
+ }
+ return puntos
+}
