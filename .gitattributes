@@ -1,0 +1,16 @@
+# El instalador de Git para Windows trae core.autocrlf=true, así que sin esto cada clon en Windows deja los
+# archivos con CRLF. Y eso cambia el sha256 de cada módulo de dist/: versionar_modulos.py sella el import map
+# con huellas que no son las de los archivos que sirve Cloudflare, y al_dia.mjs cree que cambiaron todos los
+# datos y se pone a regenerar mapas. El repositorio es de finales de línea Unix; aquí queda dicho, y así da
+# igual cómo tenga cada quien configurado su git.
+* text=auto eol=lf
+
+# Binarios: que nadie les toque un byte.
+*.bin binary
+*.gz binary
+*.webp binary
+*.mp3 binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.ico binary
