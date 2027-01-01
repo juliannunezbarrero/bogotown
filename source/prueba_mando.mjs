@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {mando,mandoCarga,zonaMuerta} from '../dist/mando.js'
 import {segun,doble,glifo} from '../dist/leyendas.js'
 const cerca=(a,b,que)=>assert.ok(Math.abs(a-b)<1e-6,(que||'')+' '+a+' ≠ '+b)
@@ -97,7 +98,8 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
    Object.defineProperty(globalThis,'navigator',{configurable:true,value:{userAgent:ua,maxTouchPoints:dedos,...!sinApi&&{getGamepads:api}}})
    Object.assign(globalThis,{bajadas:0,HTMLElement:class{},addEventListener:win.addEventListener.bind(win),matchMedia:q=>({matches:q==='(pointer:coarse)'?grueso:fino})})
    try{
-    const {mandoListo}=await import(join(sitio,'leyendas.js'));let llego=false;mandoListo.then(()=>{llego=true})
+    // import() quiere una URL file://, no una ruta del sistema: en Windows «C:\…» le parece el servidor «c:».
+    const {mandoListo}=await import(pathToFileURL(join(sitio,'leyendas.js')).href);let llego=false;mandoListo.then(()=>{llego=true})
     await quieto();assert.equal(bajadas,ya&&baja?1:0,nombre+': antes de que aparezca un control')
     win.dispatchEvent(new Event('gamepadconnected'));win.dispatchEvent(new Event('gamepadconnected'));await quieto()
     assert.equal(bajadas,baja?1:0,nombre);assert.equal(llego,baja,nombre)

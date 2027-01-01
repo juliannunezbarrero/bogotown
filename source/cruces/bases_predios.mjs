@@ -6,13 +6,15 @@ import {readFile} from 'node:fs/promises'
 import {readFileSync,existsSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
-import {fileURLToPath} from 'node:url'
+import {pathToFileURL,fileURLToPath} from 'node:url'
 const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/',[,,zona,,base='HEAD']=process.argv,{round,floor,min,max}=Math
+// import() quiere una URL file://, no una ruta del sistema: en Windows «C:\…» le parece el servidor «c:».
+const modulo=(n,cola='')=>import(pathToFileURL(D+n).href+cola)
 async function suelo(b){
  globalThis.fetch=async p=>{const f=String(p).split('?')[0];return new Response(b&&f.includes('mdt')?execFileSync('git',['-C',RAIZ,'show',b+':dist/'+f],{maxBuffer:1e8}):await readFile(D+f))}
- const m=await import(D+'relieve.js?bases='+(b||'hoy'));await m.cargarRelieve();return m
+ const m=await modulo('relieve.js','?bases='+(b||'hoy'));await m.cargarRelieve();return m
 }
-const {sectorUrbano}=await import(D+'urbana.js'),peso=new Set(),celdas=new Set(),predios=[]
+const {sectorUrbano}=await modulo('urbana.js'),peso=new Set(),celdas=new Set(),predios=[]
 for(const [gz,g0,,p] of JSON.parse(gunzipSync(readFileSync(RAIZ+`source/cruces/datos/relieve_${zona}.json.gz`))))p.forEach((w,k)=>{if(w){peso.add((g0+k)+','+gz);celdas.add(floor(((g0+k)*8+128)/256)+'_'+floor((gz*8-115+243)/256))}})
 for(const id of celdas){
  const f=D+'ciudad/'+(sectorUrbano(...id.split('_').map(Number))?'urbana/':'')+id+'.bin'
