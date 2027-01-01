@@ -8,6 +8,7 @@
 //    Sigue ahí aunque se cierre el juego. Sacarlo de la cuadra libera el cupo.
 // Todo se guarda en localStorage.
 import {puntoMini} from './personajes.js'
+import {iconoMini} from './cartografia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {ropero,PINTAS,TIENDAS} from './ropero.js'
 import {cars,perfilesCarro} from './cars.js'
@@ -397,8 +398,8 @@ export function casas({hud,say,gente,liberar,p,auto,curar,alPagar,parqueo,mundo}
   get ocupado(){return !!modo||cambiando},
   get tiene(){return estado.propias.length>0},
   llegada:llegadaCasa,
-  mini(map,p,scale){for(const q of porteros)if(propia(q.casa)||Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,propia(q.casa)?TONO:VENTA)},
-  puntos:()=>porteros.map(q=>({x:q.x,z:q.z,nombre:propia(q.casa)?tr('Tu casa'):tr('Casa en venta'),color:propia(q.casa)?TONO:VENTA})),
+  mini(map,p,scale){for(const q of porteros)if(propia(q.casa)&&Math.hypot(q.x-p.x,q.z-p.z)>=600)puntoMini(map,p,q.x,q.z,scale,TONO);else iconoMini(map,p,q.x,q.z,scale,propia(q.casa)?TONO:VENTA,'casa')},
+  puntos:()=>porteros.map(q=>({x:q.x,z:q.z,nombre:propia(q.casa)?tr('Tu casa'):tr('Casa en venta'),color:propia(q.casa)?TONO:VENTA,icono:'casa'})),
   // Para pruebas
   estado:()=>estado,vivos
  }

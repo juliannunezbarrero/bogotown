@@ -3,7 +3,7 @@
 //    cada cosa devuelve un poco de vida.
 //  - Taller de latonería y pintura: arregla el último carro que se manejó y,
 //    si la policía no está mirando, el carro recién pintado borra las estrellas.
-import {puntoMini} from './personajes.js'
+import {iconoMini} from './cartografia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo} from './leyendas.js'
@@ -108,7 +108,7 @@ export function taller({hud,say,gente,liberar,auto,reparar,ley,alPagar}){
 
  return {
   actualizar(){if(oferta&&!vigente(oferta))pintar()},
-  mini(map,p,scale){for(const q of mecanicos)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,'#39d98a')},
-  puntos:()=>mecanicos.map(q=>({x:q.x,z:q.z,nombre:tr('Taller'),color:'#39d98a'}))
+  mini(map,p,scale){for(const q of mecanicos)iconoMini(map,p,q.x,q.z,scale,'#39d98a','llave')},
+  puntos:()=>mecanicos.map(q=>({x:q.x,z:q.z,nombre:tr('Taller'),color:'#39d98a',icono:'llave'}))
  }
 }

@@ -1,7 +1,7 @@
 // Tiendas de ropa: un vendedor en el andén de cada almacén. Con E se abre el
 // catálogo; "Probar" deja ver la pinta puesta en el personaje sin comprarla.
 // Lo comprado queda en el ropero de las casas (casas.js) para siempre.
-import {puntoMini} from './personajes.js'
+import {iconoMini} from './cartografia.js'
 import {arsenal,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo} from './leyendas.js'
@@ -73,7 +73,7 @@ export function ropa({hud,say,gente,liberar,vestir,alComprar}){
  ropero.alCambiar(id=>{probada=null;vestir(personaDe(id))})
 
  return {
-  mini(map,p,scale){for(const q of vendedores)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,TONO)},
-  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:q.tienda.nombre,color:TONO}))
+  mini(map,p,scale){for(const q of vendedores)iconoMini(map,p,q.x,q.z,scale,TONO,'camiseta')},
+  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:q.tienda.nombre,color:TONO,icono:'camiseta'}))
  }
 }

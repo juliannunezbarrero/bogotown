@@ -35,7 +35,9 @@ const ctx={ejesMini,nombresMini,pintarTroncal:()=>[],roads,navegacion:{marca:nul
  ciudad:{revision:1,pintar(){pinturas++;return []}},tienda:{mini(){}},mision:{mini(){}},
  mecanica:{mini(){}},camello:{sucio:false,mini(){}},
  // Sin misión ni turno: el minimapa pinta también tiendas, talleres, ropa y casas.
- enEncargo:()=>false,vestuario:{mini(){}},hogar:{mini(){}}}
+ enEncargo:()=>false,vestuario:{mini(){}},hogar:{mini(){}},
+ // Los íconos se dibujan aparte: source/prueba_iconosMapa.mjs.
+ empezarIconos(){},iconosTorcidos:()=>false}
 const fuente=juego.slice(juego.indexOf('const norteMini='),juego.indexOf('function cam(dt)'))
 const [orientar,mini]=runInNewContext(fuente+'\n;[orientarMini,mini]',ctx)
 const cerca=(a,b)=>assert.ok(abs(a-b)<1e-8,a+' ≠ '+b)
