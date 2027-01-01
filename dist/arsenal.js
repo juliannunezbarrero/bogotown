@@ -1,12 +1,13 @@
 // Catálogo de armas, munición y billetera del jugador. Es un único estado
 // compartido por las misiones (que pagan), la armería (que cobra) y accion.js
-// (que gasta balas). Se guarda en localStorage.
+// (que gasta balas). Se guarda en localStorage, con versión (partida.js).
 //
 // clase: animación y modelo que usa el juego (0 puños, 1 compacta, 2 larga).
 // daño: lo que recibe golpe() de peatones y carros (los puños hacen 24).
 // cadencia: segundos por disparo. auto: dispara mientras se mantiene el clic.
 // retroceso: sacudida de la cámara en radianes.
 import {tr,region} from './idioma.js'
+import {partida,objeto,numero} from './partida.js'
 export const CALIBRES={
  '.38':{nombre:'.38 Special',paquete:12,precio:1500},
  '9mm':{nombre:'9 mm',paquete:30,precio:2000},
@@ -30,22 +31,27 @@ export const ARMAS=[
  {id:'r700',nombre:'Remington 700',tipo:'Francotirador',clase:2,calibre:'.308',precio:120000,daño:150,alcance:120,cadencia:1.3,auto:false,retroceso:.06}
 ]
 export const CHALECO=40000
-const CLAVE='bogotown.arsenal'
 export const pesos=n=>'$'+Math.round(n).toLocaleString(region)
 const faltan=n=>tr('Te faltan {plata}',{plata:pesos(n)})
 
+// La plata de antes de la armería vivía con las misiones.
+function rescatarPlata(d){
+ if(d.plata!=null)return d
+ try{return {...d,plata:JSON.parse(localStorage.getItem('bogotown.misiones'))?.plata}}catch{return d}
+}
+// Lo dañado vuelve a su valor inicial sin llevarse lo demás. Un arma o un calibre que ya no esté en el catálogo se conserva.
+function validar(d){
+ const armas=(Array.isArray(d.armas)?d.armas:[]).filter(id=>typeof id==='string'),balas={}
+ for(const [cal,n] of Object.entries(objeto(d.balas)))balas[cal]=Math.floor(numero(n))
+ return {plata:numero(d.plata),armas:[...new Set(['punos',...armas])],balas,chaleco:Math.round(numero(d.chaleco,100))}
+}
+const GUARDADO=partida('bogotown.arsenal',{pasos:[rescatarPlata],validar})
+
 function crear(){
- let d={}
- try{d=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
- if(d.plata==null){
-  // La plata de antes de la armería vivía con las misiones
-  try{d.plata=JSON.parse(localStorage.getItem('bogotown.misiones'))?.plata||0}catch{d.plata=0}
- }
- const estado={plata:d.plata||0,armas:new Set(d.armas||['punos']),balas:d.balas||{},chaleco:Math.max(0,Math.min(100,+d.chaleco||0))}
- estado.armas.add('punos')
+ const d=GUARDADO.leer(),estado={...d,armas:new Set(d.armas)}
  const oyentes=new Set()
  function guardar(){
-  try{localStorage.setItem(CLAVE,JSON.stringify({plata:estado.plata,armas:[...estado.armas],balas:estado.balas,chaleco:Math.round(estado.chaleco)}))}catch{}
+  GUARDADO.guardar({plata:estado.plata,armas:[...estado.armas],balas:estado.balas,chaleco:Math.round(estado.chaleco)})
   for(const f of oyentes)f()
  }
  return {

@@ -108,7 +108,7 @@ try{
  pon('rides.js','export const monturaAjena=()=>null,quitarMonturaAjena=()=>{},pose=()=>{}');pon('espacio.js','export const calleCercana=()=>[Infinity],enSala=[],tocaAuto=(q,x,z,r)=>{const dx=x-q.x,dz=z-q.z,u=Math.cos(q.a),v=Math.sin(q.a),m=q.contorno;return Math.abs(dx*u+dz*v)<(m?.ancho??.98)+r&&Math.abs(dx*v-dz*u)<(m?.largo??2.24)+r}')
  pon('sedes.js','export const apoyoAndino=()=>0,apoyoRosa=()=>0,apoyoUnilago=()=>0,apoyoNoroccidente=()=>0,apoyoSantaAna=()=>0')
  mkdirSync(join(tmp,'calle'));cpSync(new URL('calle/sala.bin',dist),join(tmp,'calle/sala.bin'))
- for(const n of ['multijugador','figurasSala','telefono','salto','impactos','arsenal','personajes','cartografia','enemigos','idioma','leyendas','jinete','cicloviaPoses'])copyFileSync(new URL(n+'.js',dist),join(tmp,n+'.js'))
+ for(const n of ['multijugador','figurasSala','telefono','salto','impactos','arsenal','partida','personajes','cartografia','enemigos','idioma','leyendas','jinete','cicloviaPoses'])copyFileSync(new URL(n+'.js',dist),join(tmp,n+'.js'))
  const traer=n=>import(pathToFileURL(join(tmp,n+'.js'))),T=await import('../dist/three.module.min.js')
  const [{multijugador},{abrirSala,figurasSala},{personaJugador}]=await Promise.all(['multijugador','figurasSala','enemigos'].map(traer))
  const vidaPropia={dañar(){}},scene=new T.Scene(),p={x:390,z:-139,a:0,v:0,seat:null},hud=new Elemento()
