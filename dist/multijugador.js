@@ -170,7 +170,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
  for(const r of RAPIDAS){const b=document.createElement('button');b.type='button';b.textContent=r;b.onclick=()=>{mandar(r);cerrarChat()};form.querySelector('.rapidas').appendChild(b)}
  // Con mando no hay Esc: un botón para cerrar.
  const sinChat=document.createElement('button');sinChat.type='button';sinChat.className='cerrar solo-mando';sinChat.innerHTML=tr('Cerrar')+' '+glifo('B');sinChat.onclick=()=>cerrarChat();form.querySelector('.rapidas').appendChild(sinChat)
- estilo.textContent+=`#chat{left:var(--mx);bottom:calc(var(--bot) + clamp(148px,15vw,216px) + 41px);width:min(380px,70vw);pointer-events:none;font-size:13px}
+ estilo.textContent+=`#chat{left:var(--mx);bottom:calc(var(--bot) + clamp(148px,15vw,216px) + 52px);width:min(380px,70vw);pointer-events:none;font-size:13px}
   #chat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
   #chat li{background:#0b1518c4;border-radius:10px;padding:4px 9px;width:fit-content;max-width:100%;text-shadow:0 1px 2px #000;transition:opacity 1s;overflow-wrap:anywhere}
   #chat li.viejo{opacity:0}#chat li b{margin-right:6px}

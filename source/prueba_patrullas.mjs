@@ -29,7 +29,7 @@ enlazarManiobra(cabeAuto,patrullas)
 const {conducir}=cargar(leer('choques'),{cars,traffic,bloqueo,chocaPilar:()=>false},'conducir')
 let cambios=0,liberados=0,compartidos=0,sirenas=0,avatares=0,angulo=0,llegaron=0
 const personas=new Set()
-const panel={classList:{toggle(){}},set hidden(v){cambios++}}
+const panel={setAttribute(){},classList:{toggle(){}},set hidden(v){cambios++}}
 const document={createElement:()=>panel,head:{appendChild(){}}}
 let multa=0,accesible=false,disparos=0,linea=true,ocultarApoyo=false
 const arsenal={plata:100000,sumar:n=>{multa+=n}}

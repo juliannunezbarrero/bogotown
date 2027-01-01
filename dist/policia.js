@@ -26,8 +26,9 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
  const estilo=document.createElement('style')
  estilo.textContent=`#estrellas{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 84px);font-size:22px;letter-spacing:2px;
   text-shadow:0 2px 0 #000,0 0 6px #000c;pointer-events:none;transition:opacity .2s}
-  #estrellas i{font-style:normal;color:#ffffff38}#estrellas i.on{color:#ffd23f}
+  #estrellas i{font-style:normal;color:#ffffff9c}#estrellas i.on{color:#ffd23f}
   #estrellas.parpadea i.on{animation:parpadeo .5s steps(2) infinite}@keyframes parpadeo{50%{color:#ffffff60}}
+  @media(prefers-reduced-motion:reduce){#estrellas.parpadea i.on{animation:none;opacity:.7}}
   #hud:has(#estrellas:not([hidden])) #mision{top:calc(var(--top) + 122px)}
   @media(pointer:coarse),(max-width:730px){#estrellas{font-size:17px;right:var(--mx);top:calc(var(--top) + 130px)}
    #hud:has(#estrellas:not([hidden])) #mision{top:calc(var(--top) + 156px)}}
@@ -42,8 +43,9 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
   if(ultimo===estrellas)return
   ultimo=estrellas
   caja.hidden=!estrellas
-  const html=[1,2,3,4,5].map(n=>`<i class="${n<=estrellas?'on':''}">★</i>`).join('')
+  const html=[1,2,3,4,5].map(n=>`<i class="${n<=estrellas?'on':''}">${n<=estrellas?'★':'☆'}</i>`).join('')
   caja.innerHTML=html
+  caja.setAttribute('role','img');caja.setAttribute('aria-label',tr('Te busca la policía: {n} de 5',{n:estrellas}))
  }
 
  // ---- Delitos ----

@@ -100,9 +100,9 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  const estilo=document.createElement('style')
  estilo.textContent=`#mision{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 96px);width:min(280px,60vw);
   background:#0b1518d9;border-radius:16px;padding:12px 15px;text-align:left;box-shadow:0 3px 13px #0005;font-size:14px;line-height:1.35}
-  #mision b{display:block;font-size:15px;color:var(--lime)}#mision .obj{margin-top:4px}
-  #mision .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;opacity:.85}
-  #mision .tiempo.apurado{color:#ff7a6b;font-weight:700}#mision.activa .obj:before{content:'◆ ';color:#64f5e0}#mision .morado{color:#c99bff}
+  #mision b{display:block;font-size:13px;color:var(--lime)}#mision .obj{margin-top:3px}#mision.activa .obj{font-size:17px;font-weight:650;line-height:1.25}
+  #mision .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+  #mision .tiempo.apurado{color:#ffb3a8;font-weight:800;text-decoration:underline;text-underline-offset:3px}#mision.activa .obj:before{content:'◆ ';color:#64f5e0}#mision .morado{color:#c99bff}
   #charla{left:50%;bottom:calc(var(--bot) + 90px);transform:translateX(-50%);width:min(520px,88vw);pointer-events:auto;
   background:#120c1ce8;border:2px solid #b05cff;border-radius:18px;padding:15px 18px;box-shadow:0 6px 24px #0008;font-size:15px;line-height:1.45}
   #charla b{color:#d3adff;font-size:16px}#charla p{margin:6px 0 12px}#charla p [lang=es]{font-size:.88em;opacity:.68}#charla .subtitulo{font-style:normal}#charla .pago{font-size:13px;opacity:.85}
@@ -110,7 +110,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   #charla button{padding:8px 16px;border-radius:20px;background:#ffffff1f;font-weight:600}#charla button.si{background:#b05cff;color:#fff}
   @media(pointer:coarse),(max-width:730px){
    #mision{right:var(--mx);top:calc(var(--top) + 132px);width:min(250px,calc(100vw - 166px));font-size:12px;padding:8px 10px}
-   #mision b{font-size:13px}
+   #mision b{font-size:12px}#mision:not(.activa) b{font-size:13px}#mision.activa .obj{font-size:14px}#mision .meta{font-size:13px}
    #mision:not(.activa) .obj,#mision:not(.activa) .meta{display:none}
    #mision:not(.activa){width:auto}
    #mision:not(.activa) b:before{content:'● ';color:#c99bff}
