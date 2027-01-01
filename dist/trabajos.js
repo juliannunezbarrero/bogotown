@@ -61,7 +61,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
 
  const tactil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
  const estilo=document.createElement('style')
- estilo.textContent=`#trabajo{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 96px);width:min(280px,60vw);pointer-events:auto;
+ estilo.textContent=`#trabajo{right:var(--mr);top:calc(var(--top) + 96px);width:min(280px,60vw);pointer-events:auto;
   background:#06191fd9;border:1px solid #35d0ff66;border-radius:16px;padding:12px 15px;text-align:left;box-shadow:0 3px 13px #0005;font-size:14px;line-height:1.35}
   #trabajo b{display:block;font-size:15px;color:#7fe2ff}#trabajo .obj{margin-top:4px}
   #trabajo .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;opacity:.85}

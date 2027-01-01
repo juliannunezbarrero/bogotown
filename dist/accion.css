@@ -24,12 +24,12 @@ body.driving #accion73{display:none}
  body:not(.driving) #dock{bottom:calc(var(--bot) + 147px);left:auto;right:var(--mx);transform:none}
  #action{font-size:14px;padding:10px 15px}
  #lectura:not(.prueba){max-width:64vw;white-space:pre-wrap;line-height:1.4;top:calc(var(--top) + 101px)}
- #cota{font-size:10px}#place .micro{font-size:9px;letter-spacing:.14em}
+ #cota{font-size:11px}#place .micro{font-size:11px;letter-spacing:.1em}
  #road{font-size:20px;max-width:54vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-height:480px) and (orientation:landscape){
  #ojos{right:calc(var(--mx) + 143px);top:var(--top)}
- #dedos #golpear{width:60px;height:60px}#dedos button{width:54px;height:54px}
+ #dedos #golpear{width:60px;height:60px;font-size:11px;letter-spacing:-.02em}#dedos button{width:54px;height:54px}
  #equipo{bottom:calc(var(--bot) + 70px)}
  body:not(.driving) #dock{bottom:var(--bot);right:calc(var(--mx) + 161px)}
  #toast{top:20%}
