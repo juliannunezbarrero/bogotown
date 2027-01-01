@@ -9,14 +9,14 @@ const {cos,sin,PI,max}=Math
 // El techo es rojo, como la caja (techoGris conserva el nombre), un poco más oscuro porque recibe el sol de lleno y así se ve
 // igual a los costados; los equipos encima van en negro.
 const rojo='#d81f26',rojoOscuro='#8f1520',negro='#1d2023',vidrio='#26343a',blanco='#eeeae0',dorado='#d4a542',gris='#6a7073',
- techoGris='#b3161d',salon='#dfe1de',pisoSalon='#7b7f80',banca='#2a5fa8',asientoRojo='#e1242a',asientoAzul='#1f63b5',manija='#d8232a',forroCabina='#d4d6d4',barraColor='#c3c7cb',puertaColor='#dcc46a',faro='#fff6d8',ambar='#ffb43a'
+ techoGris='#b3161d',salon='#dfe1de',pisoSalon='#7b7f80',banca='#2a5fa8',asientoRojo='#e1242a',asientoAzul='#1f63b5',forroCabina='#d4d6d4',barraColor='#c3c7cb',puertaColor='#dcc46a',faro='#fff6d8',ambar='#ffb43a'
 const L=LARGO_COCHE/2,W=ANCHO/2,ALTO_PUERTA=PISO+2
 // Perfil de la caja (z, y) del lado derecho, de abajo hacia arriba.
 const perfil=[[W,.78],[W,3.3],[W-.22,3.72],[W-.85,ALTO],[0,ALTO]]
 // El salón y la cabina por dentro van en 'salonMetro': alumbrados por las luces del techo, casi sin depender del sol ni de las
 // sombras que corren por el interior con el tren en marcha (armar() crea el material). Se reconocen por el color.
 const luzTecho='#fffdf8'
-const INTERIOR=new Set([salon,pisoSalon,asientoRojo,asientoAzul,manija,forroCabina,barraColor,luzTecho,'#f2f2ef','#8c9196','#5f6364',
+const INTERIOR=new Set([salon,pisoSalon,asientoRojo,asientoAzul,forroCabina,barraColor,luzTecho,'#f2f2ef','#8c9196','#5f6364',
  '#eeefed','#e6e7e4','#c9cbc8','#8e9398','#5c6166','#1f4f7a','#20262a','#d9342b','#3fbf5a'])
 let salonListo=false
 const f=(b,c,pts)=>b.face(salonListo&&INTERIOR.has(c)?'salonMetro':'solid',pts,c)
@@ -48,6 +48,8 @@ function costado(b,m,x0,x1,n){
  for(let k=0;k+1<cortes.length;k++){
   const a=cortes[k],d=cortes[k+1],puerta=k%2===1
   banda(a,d,.78,.98,blanco);banda(a,d,.98,1.06,dorado)
+  // De lejos (n 0) no van las hojas: la puerta se pinta cerrada sobre el costado.
+  if(puerta&&!n)banda(a,d,1.06,ALTO_PUERTA,puertaColor)
   if(puerta){banda(a,d,ALTO_PUERTA+.1,3.3,rojo);banda(a,d,ALTO_PUERTA,ALTO_PUERTA+.1,negro);if(n){banda(a,d,ALTO_PUERTA,3.45,salon,z-m*.07);for(const x of [a,d])f(b,salon,[[x,PISO,z],[x,PISO,z-m*.07],[x,ALTO_PUERTA,z-m*.07],[x,ALTO_PUERTA,z]]);f(b,salon,[[a,ALTO_PUERTA,z],[d,ALTO_PUERTA,z],[d,ALTO_PUERTA,z-m*.07],[a,ALTO_PUERTA,z-m*.07]])}continue}
   banda(a,d,1.06,1.75,rojo);banda(a,d,2.95,3.3,rojo)
   // Ventanas sueltas con parantes rojos, como en el tren real.
@@ -118,7 +120,7 @@ export function dibujarCoche(b,cabina,n=2){
   }
   if(n===2){
    // Pasamanos plateados: postes a la orilla de las bancas junto a las puertas y a mitad de cada banca, con la baranda baja
-   // que cierra la banca al lado de la puerta; dos barras altas a lo largo con las manijas rojas colgando.
+   // que cierra la banca al lado de la puerta, y dos barras altas a lo largo (sin manijas colgando: eran un tercio de las caras del coche).
    for(const d of PUERTAS)for(const k of [-1,1])for(const m of [-1,1]){
     const x=d+k*(VANO+.12)
     tubo(b,barraColor,[x,PISO,m*(W-.6)],[x,3.2,m*(W-.6)],.02)
@@ -128,10 +130,6 @@ export function dibujarCoche(b,cabina,n=2){
    for(const m of [-1,1]){
     const z=m*(W-.62)
     tubo(b,barraColor,[x0+.4,3.2,z],[x1-.4,3.2,z],.018)
-    for(let x=x0+.9;x<x1-.6;x+=.62)if(!PUERTAS.some(d=>Math.abs(x-d)<VANO+.05)){
-     caja(b,manija,x-.012,x+.012,2.92,3.2,z-.012,z+.012)
-     caja(b,manija,x-.012,x+.012,2.78,2.92,z-.07,z-.05);caja(b,manija,x-.012,x+.012,2.78,2.92,z+.05,z+.07);caja(b,manija,x-.012,x+.012,2.76,2.79,z-.07,z+.07)
-    }
    }
    for(let x=x0+2;x<x1-1;x+=3.2)f(b,luzTecho,[[x,3.49,-.35],[x+1.6,3.49,-.35],[x+1.6,3.49,.35],[x,3.49,.35]])
   }
@@ -312,9 +310,13 @@ export function armar(T,mats){
  if(!mats.salonMetro)motor.addMat?.('salonMetro',null,{side:T.DoubleSide},'outgoingLight=mix(outgoingLight,diffuseColor.rgb*vec3(.97,.96,.92)*mix(1.,.8,timeOfDay),.8);')
  salonListo=!!mats.salonMetro
  if(salonListo)Batch.sinUV.add('salonMetro')
- const montar=(fn)=>{const g=new T.Group(),b=new Batch(g,false);fn(b);b.finish();for(const o of g.children){o.castShadow=true;o.receiveShadow=true;o.matrixAutoUpdate=true}return g}
+ const montar=(fn,sombra=true)=>{const g=new T.Group(),b=new Batch(g,false);fn(b);b.finish();for(const o of g.children){o.castShadow=o.receiveShadow=sombra;o.matrixAutoUpdate=true}return g}
+ // Mientras se arma el modelo lejano, vidrio y salón van en 'solid' (el vidrio, con su color oscuro).
+ const lejos=fn=>{const v=vidrioListo,sl=salonListo;vidrioListo=salonListo=false;try{return fn()}finally{vidrioListo=v;salonListo=sl}}
  return {
   cabina:montar(b=>dibujarCoche(b,true)),medio:montar(b=>dibujarCoche(b,false)),
+  // De lejos: sin salón, vidrios opacos y un solo material (una llamada de dibujo por coche), sin sombras.
+  ...lejos(()=>({cabinaLejos:montar(b=>dibujarCoche(b,true,0),false),medioLejos:montar(b=>dibujarCoche(b,false,0),false)})),
   hojas:[-1,1].map(m=>[-1,1].map(h=>montar(b=>dibujarHojas(b,m,h)))),
   tapa:montar(dibujarTapa),palanca:montar(dibujarPalanca),marcador:montar(dibujarMarcador)
  }

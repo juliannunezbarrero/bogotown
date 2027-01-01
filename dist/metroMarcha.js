@@ -8,6 +8,7 @@ import {altura} from './relieve.js'
 import {pisosCerro,ESCALON} from './pisosCerro.js'
 import {metroActivo,activarMetro,prepararOperacion} from './metro.js'
 import * as L from './metroLinea.js'
+import {salones,MAX_SALONES} from './figurasTM.js'
 const {abs,atan2,cos,floor,hypot,max,min,round,sin,PI}=Math
 const {mobile}=motor
 
@@ -20,6 +21,9 @@ const W=L.ANCHO/2,MEDIO=L.PASO/2,FRENTE=L.LARGO_COCHE/2-1.1,PUESTO=FRENTE+.02
 // Altura del logo del metro sobre el punto de activación (se pasa por debajo).
 const ALTO_LOGO=3.2
 const VER=mobile?900:1500,VER_CASETA=mobile?600:900
+// Hasta aquí cada tren va con todo el detalle (salón, pasajeros, hojas de las puertas, tapa); más allá, el modelo lejano de
+// metroTren.js: un material por coche y sin sombras. Con un tren cada 90 s hay varios a la vista a la vez.
+const DETALLE=mobile?140:220
 // Poses de los coches de cada tren, del cuadro en curso.
 const poses=trenes.map(()=>Array.from({length:L.COCHES},()=>({})))
 const centros=trenes.map(()=>({x:0,z:0}))
@@ -229,6 +233,8 @@ function armarPuertasAnden(T,motor,e){
 // Pasajeros: los mismos de los buses de TransMilenio (pasajerosTM.js, ocupantesBus), solo adultos. Cada coche cercano es un
 // «vehículo» con sus puestos en el marco del bus: x a la izquierda de la marcha, z hacia adelante, y los pies en el piso.
 // Sentados de espaldas a la ventana, mirando al pasillo.
+// Fracción de la ocupación de un bus: de 4 a 11 personas por coche según la hora; se ve gente sin llenarlo (cada una se dibuja).
+const CUPO_COCHE=.4
 const PUESTOS_COCHE=(()=>{
  const r=[],tope=FRENTE-1.3,cortes=[-tope,...L.PUERTAS.flatMap(d=>[d-L.VANO-.2,d+L.VANO+.2]),tope]
  for(let i=0;i+1<cortes.length;i+=2)for(let x=cortes[i]+.35;x<cortes[i+1]-.2;x+=.62)for(const m of [-1,1])
@@ -236,13 +242,33 @@ const PUESTOS_COCHE=(()=>{
  for(const d of L.PUERTAS)for(const k of [-1,1])r.push({cuerpo:0,x:k*.42,y:L.PISO,z:d+k*(L.VANO+.35),a:k>0?PI:0,sentado:false})
  return r
 })()
+// El jugador a bordo: su figura (protagonista.js) recibe la misma luz que el salón. Se alumbran una sola vez los materiales que aún
+// no lo estén (cambiar de ropa trae materiales nuevos); `salones.jugador` la prende y la apaga.
+function alumbrarFigura(raiz){
+ raiz?.traverse(o=>{
+  if(!o.isMesh)return
+  for(const m of Array.isArray(o.material)?o.material:[o.material]){
+   if(!m||m.userData.luzSalon)continue
+   m.userData.luzSalon=true
+   const antes=m.onBeforeCompile,clave=m.customProgramCacheKey
+   m.onBeforeCompile=(s,r)=>{
+    antes?.call(m,s,r)
+    s.uniforms.luzSalonJugador=salones.jugador
+    s.fragmentShader='uniform float luzSalonJugador;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',
+     '#include <emissivemap_fragment>\n totalEmissiveRadiance+=luzSalonJugador*.7*diffuseColor.rgb*vec3(.97,.96,.92);')
+   }
+   m.customProgramCacheKey=()=>clave.call(m)+'|salon'
+   m.needsUpdate=true
+  }
+ })
+}
 export function metro(T,scene,altura,{estatica=false}={}){
  // Un vehículo de pasajeros por coche de cada tren (se llenan al acercarse y se sueltan al alejarse).
- const vagones=trenes.map(()=>Array.from({length:L.COCHES},()=>({x:0,y:0,z:0,a:0,tomado:true,disponible:true,puestos:PUESTOS_COCHE})))
+ const vagones=trenes.map(()=>Array.from({length:L.COCHES},()=>({x:0,y:0,z:0,a:0,tomado:true,disponible:true,puestos:PUESTOS_COCHE,cupo:CUPO_COCHE})))
  const cercanos=[]
  let modelo=null,pedido=null,giroMarca=0
  const puertasAnden=new Map()
- const coches=trenes.map(()=>null),casetas=[]
+ const coches=trenes.map(()=>null),lejanos=trenes.map(()=>null),casetas=[]
  function armarModelo(){
   pedido??=import('./metroTren.js').then(m=>{modelo=m.armar(T,motor.mats)}).catch(e=>{pedido=null;console.warn('Trenes del metro',e)})
  }
@@ -258,6 +284,13 @@ export function metro(T,scene,altura,{estatica=false}={}){
    if(k===0||k===L.COCHES-1){tapa=modelo.tapa.clone();tapa.position.set(FRENTE+.75,L.PISO+1,0);g.add(tapa);palanca=modelo.palanca.clone();palanca.position.set(FRENTE+.475,L.PISO+1,.225);g.add(palanca)}
    scene.add(g)
    return {g,hojas,tapa,palanca}
+  })
+ }
+ function lejanosDe(i){
+  return lejanos[i]??=Array.from({length:L.COCHES},(_,k)=>{
+   const g=(k===0||k===L.COCHES-1?modelo.cabinaLejos:modelo.medioLejos).clone()
+   g.name='Metro · tren '+(i+1)+' · coche '+(k+1)+' (lejos)';scene.add(g)
+   return g
   })
  }
  function actualizar(p,dt=0,hora=.5){
@@ -291,7 +324,15 @@ export function metro(T,scene,altura,{estatica=false}={}){
   for(const [i,t] of trenes.entries()){
    const lejos=hypot(centros[i].x-p.x,centros[i].z-p.z)
    const ver=enJuego(t)&&lejos<VER
-   if(!ver){if(coches[i])for(const c of coches[i])c.g.visible=false;continue}
+   const detalle=ver&&(lejos<DETALLE||bordo?.t===t)
+   if(coches[i]&&!detalle)for(const c of coches[i])c.g.visible=false
+   if(lejanos[i]&&(detalle||!ver))for(const g of lejanos[i])g.visible=false
+   if(!ver)continue
+   if(!detalle){
+    const lista=lejanosDe(i)
+    for(let k=0;k<L.COCHES;k++){const o=poses[i][k],g=lista[k],atras=k===L.COCHES-1;g.visible=true;g.position.set(o.x,o.y,o.z);g.rotation.set(0,o.giro+(atras?PI:0),Math.atan(atras?-o.m:o.m),'YZX')}
+    continue
+   }
    const lista=cochesDe(i)
    for(let k=0;k<L.COCHES;k++){
     const o=poses[i][k],{g,hojas,tapa:t2,palanca}=lista[k],atras=k===L.COCHES-1
@@ -311,6 +352,21 @@ export function metro(T,scene,altura,{estatica=false}={}){
     for(let k=0;k<L.COCHES;k++){const o=poses[i][k],v=vagones[i][k];v.x=o.x;v.y=o.y;v.z=o.z;v.a=atan2(-o.fx,o.fz);cercanos.push(v)}
    }
   }
+  // Los mismos coches, como cajas alumbradas para los pasajeros (salones de figurasTM.js): el salón tiene luz propia y ellos también.
+  let n=0
+  for(const [i,t] of trenes.entries()){
+   if(n>=MAX_SALONES||!activo||estatica||t.modo==='estacionado'||hypot(centros[i].x-p.x,centros[i].z-p.z)>L.LARGO_TREN/2+60)continue
+   for(let k=0;k<L.COCHES&&n<MAX_SALONES;k++,n++){
+    const o=poses[i][k],c=salones.cajas.value,j=n*8
+    c[j]=o.x;c[j+1]=o.y+L.PISO+1.2;c[j+2]=o.z;c[j+3]=L.LARGO_COCHE/2+(k===0||k===L.COCHES-1?1:.3)
+    c[j+4]=o.fx;c[j+5]=o.fz;c[j+6]=L.ANCHO/2;c[j+7]=1.6
+   }
+  }
+  salones.cuantas.value=n
+  // El jugador en un coche del metro alumbrado: su figura también (la primera vez se le alistan los materiales).
+  const enSalon=!!bordo
+  if(enSalon&&!salones.jugador.value)alumbrarFigura(scene.getObjectByName('Protagonista'))
+  salones.jugador.value=enSalon?1:0
  }
  return {actualizar,
   // Coches del metro cerca del jugador, como vehículos con puestos para la gente a bordo.
