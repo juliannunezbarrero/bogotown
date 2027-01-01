@@ -14,6 +14,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
+import {conTecla} from './teclas.js'
 
 const LUGARES={
  parque93:{x:393,z:-139.2,nombre:'Parque de la 93'},
@@ -166,7 +167,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
   api.sucio=true
  }
  function texto(s){
-  if(s.tipo==='carro')return segun(tr('Consigue un carro (E junto a uno)'),tr('Consigue un carro (Y junto a uno)'))
+  if(s.tipo==='carro')return segun(conTecla(tr('Consigue un carro (E junto a uno)'),'usar'),tr('Consigue un carro (Y junto a uno)'))
   if(s.tipo==='varios')return tr('{texto} · faltan {n}',{texto:tr(s.texto)||tr('Pasa por todos los puntos'),n:pendientes.size})
   return tr(s.texto)||tr('Llega a {lugar}',{lugar:tr(lugar(s.lugar).nombre)})
  }
@@ -174,7 +175,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
  // ---- Diálogos ----
  function abrirCharla(m){
   charla=gente[MISIONES.indexOf(m)]
-  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p><div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')} ${glifo('B')}</button><button class="si">${doble(tr('Acepto (E)'),tr('Acepto')+' '+glifo('A'))}</button></div>`
+  cuadro.innerHTML=`<b>${m.personaje.nombre}</b><p>${habla(m.frase)}</p><div class="botones"><span class="pago">${tr(m.titulo)} · ${tr('paga {plata}',{plata:pesos(m.pago)})}</span><button class="no">${tr('Ahora no')} ${glifo('B')}</button><button class="si">${doble(conTecla(tr('Acepto (E)'),'usar'),tr('Acepto')+' '+glifo('A'))}</button></div>`
   cuadro.hidden=false
   cuadro.querySelector('.si').onclick=e=>{e.stopPropagation();aceptar()}
   cuadro.querySelector('.no').onclick=e=>{e.stopPropagation();cerrarCharla()}

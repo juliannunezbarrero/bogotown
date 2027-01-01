@@ -44,7 +44,7 @@ try{
  // El minimapa de la sala no necesita cargar modelos 3D.
  await writeFile(join(tmp,'protagonista.js'),"export const protagonista=()=>({actualizar(){},montar:(dt,q,v)=>q.sentada=true,raiz:{visible:true,rotation:{},traverse(){}}}),PERSONA='hombre20'")
  await copyFile(new URL('impactos.js',raiz),join(tmp,'impactos.js'))
- for(const f of ['leyendas.js','telefono.js','jinete.js','cicloviaPoses.js'])await copyFile(new URL(f,raiz),join(tmp,f))
+ for(const f of ['leyendas.js','teclas.js','telefono.js','jinete.js','cicloviaPoses.js'])await copyFile(new URL(f,raiz),join(tmp,f))
  // multijugador toma de enemigos.js la persona de cada jugador y la caída.
  await writeFile(join(tmp,'control.js'),'export const blocked=()=>false')
  await writeFile(join(tmp,'cars.js'),`export const traffic=[],cars=[],invitados=[],vestidos=[]

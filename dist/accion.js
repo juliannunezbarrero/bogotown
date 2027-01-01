@@ -9,6 +9,7 @@ import {efectos} from './efectos.js'
 import {arsenal,ARMAS,CALIBRES} from './arsenal.js'
 import {tr} from './idioma.js'
 import {seguirDedo} from './dedo.js'
+import {codigo} from './teclas.js'
 const {sin,cos,min,max,hypot,exp,atan2}=Math
 const $=id=>document.getElementById(id)
 export {movimiento}
@@ -149,7 +150,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   if(e.button===2||e.type==='pointercancel')mirando=false
  }
  window.addEventListener('pointerup',soltar);window.addEventListener('pointercancel',soltar)
- window.addEventListener('keyup',e=>{if(e.code==='KeyJ')mantener=false})
+ window.addEventListener('keyup',e=>{if(codigo(e.code)==='KeyJ')mantener=false})
  for(const [i,b] of botones.entries())b.onclick=()=>{b.blur();cambiar(i)}
  $('ojos').onclick=()=>{$('ojos').blur();alternar()}
  function pulsar(b,fn,fin){

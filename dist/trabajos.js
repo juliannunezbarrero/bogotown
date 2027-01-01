@@ -15,6 +15,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {calleCercana,bloqueo} from './espacio.js'
 import {interiorMapa} from './cobertura.js'
 import {tr} from './idioma.js'
+import {conTecla} from './teclas.js'
 import {segun} from './leyendas.js'
 import {hospitalPara} from './urgencias.js'
 
@@ -209,7 +210,7 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
   fase='pausa';pausa=2.6;colocar(null)
  }
  function empezar(){
-  if(!p.seat||p.seat.avion)return say(segun(tr('Súbete a un taxi, una moto o un carro para camellar (K).'),tr('Súbete a un taxi, una moto o un carro para camellar (Cruceta ↓).')))
+  if(!p.seat||p.seat.avion)return say(segun(conTecla(tr('Súbete a un taxi, una moto o un carro para camellar (K).'),'camello'),tr('Súbete a un taxi, una moto o un carro para camellar (Cruceta ↓).')))
   if(p.seat.salud===0)return say(tr('Este carro está averiado. Busca otro.'))
   if(ocupado())return say(tr('Termina primero la misión.'))
   if(buscado())return say(tr('Con la policía detrás nadie se te sube.'))
