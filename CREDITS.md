@@ -6,7 +6,7 @@ The [MIT](LICENSE) license covers our own code. Everything on this page keeps th
 
 | Source | What we use | License |
 | --- | --- | --- |
-| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through Geofabrik and BBBike extracts | Streets, names, parks, shops, boundaries, TransMilenio, El Dorado, Guaymaral, gated blocks, business names and trades across the city | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through Geofabrik and BBBike extracts | Streets, names, parks, shops, boundaries, TransMilenio, El Dorado, Guaymaral, gated blocks, business names and trades across the city, and the speed bumps in `dist/calle/resaltos.json.gz` | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Unidad Administrativa Especial de Catastro Distrital (UAECD) | Buildings, lots, blocks and address plates in Bogotá | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Instituto Distrital de Recreación y Deporte (IDRD) | Ciclovía: routes, stretches and opening hours. Adapted to the streets of the game | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | IDECA and UAECD | Digital terrain model of Bogotá 2025 | CC BY 4.0 |
