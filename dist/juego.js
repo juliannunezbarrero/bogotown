@@ -41,7 +41,7 @@ import {deportistas} from './deportistas.js'
 import {desgaste,humoCompartido} from './desgaste.js'
 import {plano94} from './ramales94.js'
 import {mapa} from './mapa.js'
-import {ejesMini,nombresMini} from './cartografia.js'
+import {ejesMini,nombresMini,empezarIconos,iconosTorcidos} from './cartografia.js'
 import {nombreTroncal,pintarTroncal} from './viasTroncal.js'
 import {iniciar,montarThree} from './chico.js'
 import {T,mats,Batch,scene,camera,renderer,setup,iniciarEncuadre,iniciarReflejos,adelantarRecortes,anticiparActores,texturasListas,draw,adjust,fijarResolucion,ahorrarPixeles,$,V,PI,mobile,clamp} from './render.js'
@@ -1140,7 +1140,7 @@ function mini(){
  const u=cos(rumboMini),v=sin(rumboMini)
  // Repintar también el primer cuadro tras salir de la sala para borrar las marcas.
  if(!p.seat&&!mision.sucio&&!camello.sucio&&!red.activo&&!conJugadores&&!ley.estrellas&&zoomMini===scale&&revisionMini===ciudad.revision&&
-    p.x===miniX&&p.z===miniZ&&marca===ultimaMarca&&
+    p.x===miniX&&p.z===miniZ&&marca===ultimaMarca&&!iconosTorcidos(rumboMini)&&
     !etiquetasMini.some(q=>(q.ux*u+q.uz*v<0)!==q.inverso))return
  conJugadores=red.activo||ley.estrellas>0
  miniX=p.x;miniZ=p.z;ultimaMarca=marca
@@ -1181,6 +1181,7 @@ function mini(){
  map.restore()
  etiquetasMini=nombresMini(map,tramosMini,p,scale,rumboMini)
  const encargo=enEncargo()
+ empezarIconos(rumboMini)
  if(!encargo){tienda.mini(map,p,scale);mecanica.mini(map,p,scale);vestuario.mini(map,p,scale);hogar.mini(map,p,scale)}
  if(!encargo||mision.activa)mision.mini(map,scale)
  else mision.sucio=false

@@ -792,4 +792,12 @@ export default {
  "Elige una frase":"Pick a phrase",
  "Este navegador no reconoce los botones de tu mando":"This browser doesn't recognize your controller's buttons",
  "Mando conectado · Los controles están en la pausa (Menu)":"Controller connected · Controls are in the pause menu (Menu)",
+ // Mapa
+ "Lugares en el mapa":"Places on the map",
+ "Ir al más cercano":"Go to the nearest",
+ "Armerías":"Gun shops",
+ "Talleres":"Body shops",
+ "Ropa":"Clothes",
+ "Casas":"Homes",
+ "Encargos":"Missions",
 }
