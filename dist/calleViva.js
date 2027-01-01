@@ -41,6 +41,8 @@ const deReceta=[['planaMercado','carga'],['norteIndustria','carga'],['an_tallere
 // Reflectancia de cada asfalto (la foto de la calle común y las de pieles.py) contra la más clara: el hueco se aclara y se
 // oscurece con su calle, y no parece un parche de cemento.
 const TONOS={comun:.62,ob_asfalto:.70,no_asfalto:.87,pl_asfalto:.94,asfaltoViejo:1}
+// Vías de paso con nombre: la clase sola no las separa de la calle de reparto de un barrio.
+const AVENIDA=/^(Avenida|Autopista|Av\.|Calle 1[01]\d(?!\d)|NQS|Carrera 30(?!\d))/i
 export function usoDe(id){
  const r=celdasCasas.get(id)?.[1]
  return usos[r?deReceta.find(([k])=>r.startsWith(k))?.[1]??'media':'comun']
@@ -276,8 +278,16 @@ export function sitios(d){
   // un desfase de hasta tres cuartos del paso: con uno largo, el tramo corto no llega a sortearse nunca. A 120 m
   // se quedaban fuera 802 km de calle —el 18 %—, y eran justo las cuadras de barrio, que es donde más los hay.
   // A 45 m se cae al 2,7 %. La tasa va dividida en la misma proporción, así que la dosis total no cambia.
-  if(!clase&&w>=3.5)andar(r,45,13,(x,z,u,v)=>{
-   if(!sale(x,z,13,uso.resaltos)||nueva?.(x,z)||losas?.(nombre,x,z))return
+  //
+  // Y no sólo la clase 0: la calle de barrio no siempre lo es. La Carrera 19D de San Francisco, que lleva cuatro
+  // resaltos, es clase 1, y como ella muchas vías de reparto de barrio y de ladera. Pero la clase 1 también lleva
+  // la Avenida Calle 68 y la 72, y el ancho no las distingue porque el dato es por calzada: las dos figuran con
+  // 3,6 m, igual que la 19D. Se entra sólo donde la celda es de vivienda, descartando los nombres de vía de paso,
+  // y a poco más de media tasa, porque por una calle de reparto pasa más gente y hay menos resaltos que en la
+  // cuadra de adentro.
+  const reparto=clase===1&&(uso===usos.barrio||uso===usos.ladera)&&!AVENIDA.test(nombre||'')
+  if((!clase||reparto)&&w>=3.5)andar(r,45,13,(x,z,u,v)=>{
+   if(!sale(x,z,13,uso.resaltos*(reparto?.55:1))||nueva?.(x,z)||losas?.(nombre,x,z))return
    for(const q of reales)if(hypot(q.x-x,q.z-z)<60)return
    // Vienen en serie de verdad, pero a media cuadra de distancia, no pegados: dos a quince metros se leerían
    // como un error. Basta mirar los de esta cuadra, que son tres o cuatro, porque es donde se juntan.

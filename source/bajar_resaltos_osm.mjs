@@ -7,6 +7,7 @@
 // un resalto cruza la vía de lado a lado y hay que dibujarlo perpendicular.
 import {readFileSync,readdirSync,writeFileSync,existsSync} from 'node:fs'
 import {gunzipSync,gzipSync} from 'node:zlib'
+import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {dirname,join} from 'node:path'
 import {aMano} from './resaltos_a_mano.mjs'
@@ -92,7 +93,17 @@ for(const e of [...deOSM,...deMano]){
 }
 for(const id of Object.keys(porCelda))porCelda[id].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
 const salida=join(RAIZ,'dist','calle','resaltos.json.gz')
-writeFileSync(salida,gzipSync(Buffer.from(JSON.stringify(porCelda)),{level:9}))
+const crudo=Buffer.from(JSON.stringify(porCelda))
+writeFileSync(salida,gzipSync(crudo,{level:9}))
+// El sello va dentro de resaltos.js para que el navegador no sirva una copia vieja del .gz. El módulo sí lleva
+// hash en el mapa de importación, así que al cambiar esta línea cambia también la del módulo, y el que ya jugó
+// se trae los resaltos nuevos. Sin esto se quedaba con la copia de la primera vez, para siempre.
+const sello=createHash('sha256').update(crudo).digest('hex').slice(0,10)
+const modulo=join(RAIZ,'dist','resaltos.js')
+const antes=readFileSync(modulo,'utf8')
+const despues=antes.replace(/export const SELLO='[0-9a-f]*'/,"export const SELLO='"+sello+"'")
+if(despues===antes&&!antes.includes("SELLO='"+sello+"'"))throw Error('no se encontró SELLO en dist/resaltos.js')
+if(despues!==antes)writeFileSync(modulo,despues)
 console.log('resaltos pegados a una calle:',cuenta.pegados,'en',Object.keys(porCelda).length,'celdas'+(cuenta.mano?' · '+cuenta.mano+' de la lista a mano':''))
 console.log('descartados: sin calle cerca',cuenta.sinCalle,'· fuera de la ciudad',cuenta.fuera)
 console.log('archivo:',salida,(readFileSync(salida).length/1024).toFixed(1),'KB comprimidos')

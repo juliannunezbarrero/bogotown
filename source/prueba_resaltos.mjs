@@ -188,8 +188,22 @@ assert.ok(tasas.barrio>tasas.comercio,'el barrio tendría que llevar más resalt
 assert.ok(tasas.barrio>tasas.carga,'la zona de carga tendría que llevar menos resaltos que el barrio')
 for(const [k,v] of Object.entries(tasas))assert.ok(v>0&&v<1,'la tasa de '+k+' no es una probabilidad: '+v)
 
-const siembra=fuente.slice(fuente.indexOf("if(!clase&&w>=3.5)andar("),fuente.indexOf('for(const r of bordes)'))
-assert.ok(siembra.includes('!clase'),'se están sembrando resaltos en vías de paso, no sólo en la calle local')
+const siembra=fuente.slice(fuente.indexOf('const reparto=clase==='),fuente.indexOf('for(const r of bordes)'))
+assert.ok(siembra.length>200,'no se encontró el trozo que siembra los resaltos')
+// La calle de barrio no siempre es clase 0 —la Carrera 19D de San Francisco es clase 1— pero la clase 1 también
+// lleva la Avenida Calle 68 y la 72, y el ancho no las distingue: las dos figuran con 3,6 m. Entrar ahí sin las
+// tres condiciones a la vez pondría policías acostados en la 68, así que se vigilan las tres.
+assert.ok(!/if\(w>=3\.5\)andar/.test(siembra),'se siembra en cualquier clase de vía')
+assert.ok(/clase===1&&\(uso===usos\.barrio\|\|uso===usos\.ladera\)/.test(siembra),
+ 'se entra en clase 1 sin exigir que la celda sea de vivienda')
+assert.ok(/!AVENIDA\.test\(nombre/.test(siembra),'se entra en clase 1 sin descartar los nombres de vía de paso')
+assert.ok(/uso\.resaltos\*\(reparto\?\.\d+:1\)/.test(siembra),'la vía de reparto no lleva tasa propia')
+// Y que AVENIDA de verdad ataje lo que tiene que atajar.
+const AVENIDA=new RegExp(fuente.match(/const AVENIDA=\/([^/]+)\/i/)[1],'i')
+for(const via of ['Avenida Calle 68','Avenida Calle 72','Avenida Carrera 70','Avenida Calle 94','Calle 100','Calle 113','Autopista Norte'])
+ assert.ok(AVENIDA.test(via),'AVENIDA deja pasar '+via+', que es vía de paso')
+for(const via of ['Carrera 19D','Carrera 68A','Transversal 78','Diagonal 51A Sur','Calle 46 Sur'])
+ assert.ok(!AVENIDA.test(via),'AVENIDA ataja '+via+', que es calle de barrio')
 assert.ok(/for\(const q of reales\)if\(hypot/.test(siembra),'un sembrado puede caer encima de uno real')
 assert.ok(/for\(const q of sembrados\)if\(hypot/.test(siembra),'dos sembrados pueden caer pegados')
 assert.ok(siembra.includes('inferido:1'),'el sembrado no queda marcado como inferido')

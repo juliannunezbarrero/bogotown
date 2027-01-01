@@ -13,12 +13,16 @@ export const FORMAS=[
  {alto:.09,largo:3.0,nombre:'hump'},
  {alto:.10,largo:.90,nombre:'bump'}
 ]
+// Sello del archivo de datos, que lo escribe source/bajar_resaltos_osm.mjs al generarlo. El .gz no es un módulo,
+// así que no le toca hash del mapa de importación: sin esto, quien ya jugó se queda con la copia vieja en caché
+// y los resaltos que se añadan no le aparecen nunca.
+export const SELLO='da2ea3faa5'
 let porCelda=null,pidiendo=null,avisar=null
 // A quién avisarle cuando lleguen los datos (calleViva.js).
 export function alLlegarResaltos(fn){avisar=fn}
 export function cargarResaltos(){
  if(porCelda)return Promise.resolve(porCelda)
- return pidiendo??=fetch('calle/resaltos.json.gz')
+ return pidiendo??=fetch('calle/resaltos.json.gz?v='+SELLO)
   .then(r=>r.ok?r.arrayBuffer():Promise.reject(Error('resaltos '+r.status)))
   .then(descomprimir)
   .then(d=>{porCelda=d;avisar?.();return d})
