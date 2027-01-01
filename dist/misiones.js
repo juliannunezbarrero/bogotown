@@ -14,6 +14,7 @@ import {arsenal,pesos} from './arsenal.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
+import {tactil} from './telefono.js'
 
 const LUGARES={
  parque93:{x:393,z:-139.2,nombre:'Parque de la 93'},
@@ -98,7 +99,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar,al
   e[campo]++
   try{localStorage.setItem(EMBUDO,JSON.stringify(embudo))}catch{}
  }
- const api={sucio:true},tactil=!!globalThis.matchMedia?.('(pointer:coarse)').matches
+ const api={sucio:true}
 
  // ---- Interfaz: panel de misión y cuadro de diálogo ----
  const estilo=document.createElement('style')
