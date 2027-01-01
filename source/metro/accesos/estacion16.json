@@ -1,0 +1,373 @@
+{
+ "estacion": 16,
+ "nombre": "Estación 16 - Calle 72",
+ "direccion": "Av. Caracas / Calle 72 - Calle 74",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado oriental de la Av. Caracas",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 4.8,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano - cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.45,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.2,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.46,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.75,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.1,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.4,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.13,
+      0.54,
+      0.73,
+      0.84
+     ],
+     "ascensores": [
+      0.1
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.17,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.11,
+       "hasta": 0.17,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.23,
+       "hasta": 0.88,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.23,
+       "hasta": 0.31,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.88,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0
+      },
+      {
+       "cara": "via",
+       "pos": 0.09
+      },
+      {
+       "cara": "via",
+       "pos": 0.2
+      },
+      {
+       "cara": "calle",
+       "pos": 0.2
+      },
+      {
+       "cara": "via",
+       "pos": 0.96
+      }
+     ],
+     "escaleras": [
+      0.1,
+      0.87
+     ],
+     "ascensores": [
+      0.09
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.82,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.07,
+       "hasta": 0.9,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.84,
+       "hasta": 0.9,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.9,
+       "hasta": 0.98,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.9,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.39,
+       "hasta": 0.6,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.08,
+      0.15,
+      0.52,
+      0.77,
+      0.83
+     ],
+     "ascensores": [
+      0.09
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.97,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.34,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.35,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.15,
+      0.42,
+      0.83
+     ],
+     "ascensores": [
+      0.09
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado occidental de la Av. Caracas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "L",
+   "proporcion_largo_ancho": 4.3,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.13,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.1,
+       "hasta": 0.34,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.57,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.81,
+       "hasta": 0.89,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0
+      },
+      {
+       "cara": "via",
+       "pos": 0.06
+      },
+      {
+       "cara": "via",
+       "pos": 0.86
+      }
+     ],
+     "escaleras": [
+      0.15,
+      0.85
+     ],
+     "ascensores": [
+      0.1
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0.03,
+       "hasta": 0.78,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.08,
+       "hasta": 0.8,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.8,
+       "hasta": 0.9,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.79,
+       "hasta": 0.87,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.87,
+       "hasta": 0.93,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.93,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.07,
+      0.18,
+      0.47,
+      0.66,
+      0.88
+     ],
+     "ascensores": [
+      0.12
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0.05,
+       "hasta": 0.86,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.83,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.16,
+      0.37,
+      0.69
+     ],
+     "ascensores": [
+      0.12
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "Extremo 0 = sur (Calle 72, hacia Gibraltar); 1 = norte (Calle 74, terminal): el ala en L del edificio D apunta al noroccidente. La ficha no nombra la estación; 'Calle 72' sale del encargo. Fracciones, proporciones y posiciones de escaleras/ascensores estimadas a ojo sobre la axonometría; los ascensores se identifican con poca certeza (cajas pequeñas). Primer piso: A son dos bloques separados por un paso (0.17-0.23); las dos entradas pos 0.2 son las flechas en los extremos de ese paso (la puerta al bloque norte está en su cara sur). D son dos bloques separados (hueco 0.34-0.57); el bloque norte es el de la L. En entradas de cara extremo, pos = posición en el eje largo (0). Segundo piso: pasarela paga metro D-A en D~0.23 / A~0.28; pasarela TransMilenio en el norte (D~0.84, A~0.97), con escaleras y ascensor que bajan al andén de TM en la calzada; las flechas de este piso son torniquetes, no entradas de calle. Tercer piso: tres pasarelas por edificio a los andenes (A~0.25, 0.48, 0.94; D~0.27, 0.52, 0.89). El sótano solo existe en A."
+}

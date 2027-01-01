@@ -1,0 +1,392 @@
+{
+ "estacion": 9,
+ "nombre": "SENA",
+ "direccion": "NQS / Dg. 16 sur - Calle 17A bis sur",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "D",
+   "ubicacion": "costado norte de la Avenida NQS",
+   "lado": "N",
+   "tipo": "lateral",
+   "forma": "trapecio irregular (barra con ensanche triangular hacia el lado calle, mitad Calle 72)",
+   "proporcion_largo_ancho": 2.5,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano - cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.55,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.31,
+       "hasta": 0.75,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.5,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.75,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.25,
+      0.43,
+      0.69,
+      0.85
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.17,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.17,
+       "hasta": 0.75,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.75,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.05
+      },
+      {
+       "cara": "via",
+       "pos": 0.85
+      },
+      {
+       "cara": "calle",
+       "pos": 0.93
+      }
+     ],
+     "escaleras": [
+      0.18,
+      0.41,
+      0.88
+     ],
+     "ascensores": [
+      0.73
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.18,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.18,
+       "hasta": 0.8,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.48,
+       "hasta": 0.72,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.2,
+       "hasta": 0.32,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.27,
+       "hasta": 0.33,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.42,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.24,
+      0.42,
+      0.67,
+      0.85
+     ],
+     "ascensores": [
+      0.55
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.15,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.93,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.16,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.33,
+      0.74
+     ],
+     "ascensores": [
+      0.56
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "A1",
+   "ubicacion": "costado sur de la Avenida NQS",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "irregular en L (rectángulo con escalón en la cara hacia la vía, extremo Gibraltar)",
+   "proporcion_largo_ancho": 1.6,
+   "extremo": "hacia Gibraltar",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.38,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.38,
+       "hasta": 0.55,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.38,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.08
+      }
+     ],
+     "escaleras": [
+      0.47
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.15,
+       "hasta": 0.45,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.45,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.4,
+       "hasta": 0.5,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.45
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.4,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.4,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.43
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "A2",
+   "ubicacion": "costado sur de la Avenida NQS",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "rectangular alargada, con remate en punta en el extremo Calle 72",
+   "proporcion_largo_ancho": 5.0,
+   "extremo": "hacia Calle 72",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.64,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.64,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.88
+      },
+      {
+       "cara": "extremo_72",
+       "pos": 1.0
+      }
+     ],
+     "escaleras": [
+      0.65
+     ],
+     "ascensores": [
+      0.69
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.33,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.33,
+       "hasta": 0.75,
+       "franja": "todo"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.3,
+       "hasta": 0.4,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.2,
+      0.58
+     ],
+     "ascensores": [
+      0.07
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.58,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.58,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.3
+     ],
+     "ascensores": [
+      0.08
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "6 flechas negras de calle en primer piso: D 3, A1 1, A2 2. Las flechas del segundo piso (torniquetes) y del sótano (ingreso a cicloparqueadero) no son entradas de calle. Fracciones, proporciones y escaleras/ascensores estimados a ojo desde la axonometría. Lado N/S aproximado: la vía corre SO-NE, D queda al noroccidente y A1/A2 al suroriente. Dos pasarelas al segundo piso: metro (paga) D-A2 y TransMilenio D-A1, con escalera y ascensor a la estación TM. D tiene 3 pasarelas al andén, A1 y A2 una cada uno. La entrada de A2 por el extremo Calle 72 va con pos 1.0. La legibilidad de baños en A1 es nula, no se incluyeron."
+}

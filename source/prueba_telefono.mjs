@@ -135,7 +135,8 @@ for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*Abo
  const fuente=leer('ciudad.js'),i=fuente.indexOf(' function siguiente(x,z,now'),trozo=fuente.slice(i,fuente.indexOf(' const listo=(r=165)',i))
  const veces=(telefono,marca)=>{
   const q={n:2,g:{userData:{sinEspejo:marca}},d:[]},hechas=[]
-  const f=Function('telefono','activos','objetivos','construir','espejada','T','modelosFoto',`let pendientes=true,tarea=null,cargandoLocales=false,reintento=0,esperarHasta=0
+  const f=Function('telefono','activos','objetivos','construir','espejada','T','modelosFoto',`let pendientes=true,tarea=null,cargandoLocales=false,reintento=0,esperarHasta=0,prisa=0
+   const conRehacer=()=>false
    const locales={},cache=new Map(),recibidos=new Map(),esperanModelo=new Set(),R={fino:88},medir=null,prepararProgramas=null,cortar=null,calles=null
    function turno(){tarea=null}
    ${trozo};return now=>{pendientes=true;siguiente(0,0,now,8,null,null)}`)(telefono,new Map([['1_1',q]]),[{id:'1_1',n:2,d:40,delante:40,prioridad:3}],()=>hechas.push(1),new Map(),{Group:class{userData={}}},new Map())

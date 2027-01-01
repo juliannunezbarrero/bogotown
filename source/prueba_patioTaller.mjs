@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
 import {preparar} from './prueba_carga.mjs'
 import {puntoMetro} from '../dist/metro.js'
-import {ramales,celdasPatio,navesPatio,vasosPatio,arboladoOnce,dibujar,mundoPatio,murosInstitucionales} from '../dist/patioTaller.js'
+import {ramales,celdasPatio,navesPatio,vasosPatio,arboladoOnce,dibujar,mundoPatio,murosInstitucionales,composicionesPatio} from '../dist/patioTaller.js'
 
 globalThis.requestAnimationFrame=setImmediate
 assert.equal(celdasPatio.length,14)
@@ -70,6 +70,8 @@ try{
   }
  }
  assert.equal(coches,42)
+ // Las composiciones estacionadas las dibuja metroMarcha.js con el modelo de los trenes: aquí quedan su lugar y su choque.
+ assert.equal(composicionesPatio.length,42)
  assert.equal(tramos,navesPatio.reduce((n,[,,,,l])=>n+Math.ceil(l/30),0))
  assert.ok(totales[2]>totales[1]&&totales[1]>totales[0])
  console.log({sectores:celdasPatio.length,ramales:ramales.length,coches,tramos,totales})

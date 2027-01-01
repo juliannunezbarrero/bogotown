@@ -1,0 +1,387 @@
+{
+ "estacion": 14,
+ "nombre": "Calle 45",
+ "direccion": "Av. Caracas / Calle 42 - Calle 44",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado oriental de la Avenida Caracas",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 5.5,
+   "extremo": "hacia Gibraltar",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano (cicloparqueaderos)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.15,
+       "hasta": 0.75,
+       "franja": "todo"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.3,
+       "hasta": 0.7,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.25,
+       "hasta": 0.38,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.72,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.22,
+      0.79
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.15,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.15,
+       "hasta": 0.6,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.68,
+       "hasta": 0.86,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.06
+      },
+      {
+       "cara": "extremo_72",
+       "pos": 0.5,
+       "u": 0.6
+      },
+      {
+       "cara": "via",
+       "pos": 0.95
+      }
+     ],
+     "escaleras": [
+      0.13,
+      0.9
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.17,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.17,
+       "hasta": 0.85,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.17,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.37,
+       "hasta": 0.68,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.83,
+       "hasta": 0.92,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.88,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.2,
+      0.57,
+      0.83
+     ],
+     "ascensores": [
+      0.42
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (nivel de plataforma)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.5,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.5,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.19,
+      0.63,
+      0.86
+     ],
+     "ascensores": [
+      0.41
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D1",
+   "ubicacion": "costado occidental de la Avenida Caracas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "irregular (rectángulo escalonado)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "hacia Calle 72",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.65,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.65,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_72",
+       "pos": 0.8
+      },
+      {
+       "cara": "via",
+       "pos": 0.75
+      }
+     ],
+     "escaleras": [
+      0.67
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.5,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_tm",
+       "desde": 0.3,
+       "hasta": 0.7,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.4,
+       "hasta": 0.72,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.55,
+       "hasta": 0.72,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.72,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.1,
+      0.53
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (nivel de plataforma)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.5,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.5,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.1
+     ],
+     "ascensores": []
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D2",
+   "ubicacion": "costado occidental de la Avenida Caracas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "trapecio (ancho al norte, angosto hacia el sur)",
+   "proporcion_largo_ancho": 1.3,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.65,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.65,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_72",
+       "pos": 0.6
+      }
+     ],
+     "escaleras": [
+      0.65
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.65,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.65,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5,
+      0.75
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (nivel de plataforma)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.55,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.55
+     ],
+     "ascensores": []
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "Fracciones estimadas a ojo sobre las axonometrías. En caras de extremo, pos va de 0 (lado vía) a 1 (lado calle). La planta baja de A está partida en dos bloques por un paso (Calle 43), entre u≈0.61 y 0.68; la entrada 'extremo_72' con u=0.6 es la cara norte del bloque sur, que da a ese paso, no el extremo norte del edificio. 'calle' es la cara opuesta al viaducto y 'via' la que da a él. Del piso 3 de D2 solo tiene losa la parte sur (el resto es doble altura). El segundo piso tiene además puentes entre A y D1 (metro y TransMilenio) y un descenso a la estación TransMilenio en la calzada. El edificio A tiene sótano con cicloparqueaderos (500 cupos). El PDF no dice el tipo de andén; se infiere lateral del dibujo (pasarelas a ambos costados de las vías)."
+}

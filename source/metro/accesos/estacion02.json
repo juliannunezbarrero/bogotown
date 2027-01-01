@@ -1,0 +1,357 @@
+{
+ "estacion": 2,
+ "nombre": "Portal Américas",
+ "direccion": "Av. Villavicencio / Carrera 86B - Carrera 86G",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "bajo el viaducto",
+   "lado": null,
+   "tipo": "mezzanine",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 6.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: cicloparqueadero bajo el viaducto",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.24,
+       "hasta": 0.33,
+       "franja": "todo"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.33,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "lado_E",
+       "pos": 0.28
+      }
+     ],
+     "escaleras": [],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.13,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.53,
+       "hasta": 0.58,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.13,
+       "hasta": 0.81,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.81,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.15,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.31,
+       "hasta": 0.39,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.33,
+       "hasta": 0.4,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.2,
+      0.42,
+      0.66,
+      0.78
+     ],
+     "ascensores": [
+      0.27
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.2,
+      0.42,
+      0.66,
+      0.78
+     ],
+     "ascensores": [
+      0.27
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "B",
+   "ubicacion": "costado oriental de Av. Villavicencio",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "hacia Gibraltar",
+   "posicion_en_estacion": 0.3,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "C",
+   "ubicacion": "costado oriental de Av. Villavicencio",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "centro",
+   "posicion_en_estacion": 0.56,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado oriental de Av. Villavicencio",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "hacia Calle 72",
+   "posicion_en_estacion": 0.82,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.7
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "E",
+   "ubicacion": "costado oriental de Av. Villavicencio",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.2,
+   "extremo": "hacia Gibraltar",
+   "posicion_en_estacion": 0.0,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.45,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.5,
+       "hasta": 0.92,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.4
+     ],
+     "ascensores": [
+      0.3
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: conexión con el vestíbulo",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.4
+     ],
+     "ascensores": [
+      0.3
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  }
+ ],
+ "notas": "La axonometría no trae norte: se asumió que la cara visible (pasarela, pabellones B-D y edificio E) es el costado nororiental (barrio, lado E) y que el extremo de arriba a la derecha es el de Gibraltar (noroccidente); si fuera al contrario, cambiar lado a O e invertir las posiciones. 'posicion_en_estacion' (campo extra) es la fracción 0-1 a lo largo de la estación (0 = Gibraltar); E sobresale cerca de 0.14 más allá de ese extremo. En A, 'lado_calle' = costado de la pasarela (nororiental) y 'lado_via' = costado opuesto. El segundo piso de A se une por una pasarela en T (desde pos 0.55) con B, C y D (torres de escalera y ascensor). La flecha grande del primer piso de A es el torniquete del cicloparqueadero y no se contó como entrada de calle. Entradas de calle: 5. Las conexiones con las plataformas de TransMilenio aparecen en el mapa pero no en la axonometría (no hay zona roja). Anchos, posiciones de escaleras y ascensores son estimados."
+}

@@ -11,7 +11,11 @@
 import {estacionesMetro,puntoMetro,cotaMetro} from './metro.js'
 import {lotesPlanoMetro,accesosMetro} from './metroDatos.js'
 import {altura,revisionRelieve} from './relieve.js'
-const {abs,atan2,ceil,cos,floor,hypot,max,min,sin,sqrt,PI}=Math
+import {obstaculosObrasMetro} from './metroObras.js'
+import {murosInstitucionales} from './cerramientos.js'
+import {ramales,mundoPatio as enPatio,composicionesPatio} from './patioTaller.js'
+import {accesosMetro as fichas} from './metroAccesos.js'
+const {abs,atan2,ceil,cos,floor,hypot,max,min,round,sin,sqrt,PI}=Math
 
 // ---------- Constantes ----------
 export const VIA=2.0975            // del eje a cada vía (rieles en ±1,38 y ±2,815)
@@ -26,7 +30,7 @@ export const ALTO_PISO=3.4         // alto libre en los edificios
 const ESPERA=25,ESPERA_COLA=14,MARGEN=45
 
 // Nombres de operación (EMB; la 7 aún no tiene nombre oficial y se conoce como Avenida 68).
-export const NOMBRES=['Gibraltar','Portal Américas','Ciudad Kennedy','Timiza','Hospital Kennedy','Avenida Boyacá','Avenida 68',
+export const NOMBRES=['Gibraltar','Portal Américas','Ciudad Kennedy','Timiza','Hospital de Kennedy','Avenida Boyacá','Avenida 68',
  'Puente Aranda','SENA','Santa Isabel','Hospital','Avenida Jiménez','Central','Calle 45','Calle 63','Calle 72']
 // Conexiones con TransMilenio que se anuncian en el letrero.
 const CONEXION={1:'Portal Américas',5:'Avenida Boyacá',6:'Avenida 68',7:'Puente Aranda',8:'NQS',11:'Avenida Jiménez',12:'Calle 26',13:'Calle 45',14:'Calle 63',15:'Calle 72'}
@@ -99,12 +103,8 @@ export function preparar(){
   const S=pts.map(p=>p[0]),L=pts.map(p=>p[1]),esq=[[min(...S),min(...L)],[max(...S),min(...L)],[max(...S),max(...L)],[min(...S),max(...L)]].map(([s,l])=>e.M.xz(s,l))
   e.caja={x0:min(...esq.map(p=>p[0]))-2,x1:max(...esq.map(p=>p[0]))+2,z0:min(...esq.map(p=>p[1]))-2,z1:max(...esq.map(p=>p[1]))+2}
   indexar(e,e.caja.x0,e.caja.z0,e.caja.x1,e.caja.z1)
-  // La caseta: en la calle, a un lado de la puerta del primer edificio, por fuera. No depende de las cotas.
-  const a=e.accesos[0],lc=(a.l0+a.l1)/2,sc=(a.s0+a.s1)/2,adentro=a.mezz?null:a.m>0?a.l0:a.l1
-  const cs=a.mezz?{s:a.s0-2.6,l:lc+4.2}:{s:sc+4.6,l:adentro-a.m*2.4}
-  const [x,z]=e.M.xz(cs.s,cs.l)
-  // giro: rotación en y de la caseta para que la ventanilla mire al eje (o a la punta de la estación en el mezzanine).
-  casetas.push({x,z,giro:a.mezz?atan2(-e.M.Dx,-e.M.Dz):atan2(-a.m*e.M.u,-a.m*e.M.v),nombre:e.nombre,e})
+  for(const a of e.accesos)a.puertas=puertasDe(e,a)
+  casetas.push({...sitioCaseta(e),nombre:e.nombre,e})
  }
  armarPatio()
  armarLinea()
@@ -128,22 +128,95 @@ export function asegurar(e){
  return e
 }
 const round2=x=>Math.round(x/2)*2
+// La caseta queda en la calle, por fuera de los lotes de la estación: en obra son macizos (obstaculosMetro) y de otro modo
+// nadie llega a activar el metro. Se prueban puntos a 3 m de cada lado de los lotes, lejos del separador en obra y de los
+// edificios de acceso, y gana el más cercano a la puerta del primer edificio. No depende de las cotas.
+// giro: rotación en y para que la ventanilla mire a la calle, de espaldas al lote (atan2 de la dirección a la que mira).
+const dentroAnillo=(x,z,r)=>{let k=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [X,Z]=r[i],[a,b]=r[j];if((Z>z)!==(b>z)&&x<X+(a-X)*(z-Z)/(b-Z))k=!k}return k}
+const distAnillo=(x,z,r)=>{let d=Infinity;for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,b]=r[j],[X,Z]=r[i],dx=X-a,dz=Z-b,t=max(0,min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)));d=min(d,hypot(x-a-dx*t,z-b-dz*t))}return d}
+function sitioCaseta(e){
+ const anillos=lotesPlanoMetro.filter(([n])=>n===e.numero).map(([n,oid,plano])=>n===16?accesosMetro[oid===2?0:1]:plano)
+ const a=e.accesos[0],lc=(a.l0+a.l1)/2,sc=(a.s0+a.s1)/2
+ const [px,pz]=e.M.xz(a.mezz?a.s0:sc,a.mezz?lc:a.m>0?a.l0:a.l1)
+ // Lo que estorba en obra alrededor: materiales, hileras de barreras y cercas (también las de la obra).
+ const estorbos=[...anillos],i0=round((e.caja.x0-40)/256),i1=round((e.caja.x1+40)/256),j0=round((e.caja.z0-40+115)/256),j1=round((e.caja.z1+40+115)/256)
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){
+  const id=i+'_'+j
+  obstaculosObrasMetro(id,p=>estorbos.push(p),true)
+  murosInstitucionales(id,(x,z,l,w,g)=>{const c=cos(g),s=sin(g);estorbos.push([[-l/2,-w/2],[l/2,-w/2],[l/2,w/2],[-l/2,w/2]].map(([u,v])=>[x+c*u-s*v,z+s*u+c*v]))},true)
+ }
+ let mejor=null
+ for(const r of anillos)for(let i=0,j=r.length-1;i<r.length;j=i++){
+  const [x0,z0]=r[j],[x1,z1]=r[i],l=hypot(x1-x0,z1-z0)
+  if(l<3)continue
+  for(const t of [.5,.25,.75,.1,.9]){
+   let nx=(z1-z0)/l,nz=-(x1-x0)/l
+   const mx=x0+(x1-x0)*t,mz=z0+(z1-z0)*t
+   if(dentroAnillo(mx+nx*.5,mz+nz*.5,r)){nx=-nx;nz=-nz}
+   const x=mx+nx*3,z=mz+nz*3,[s,ll]=e.M.sl(x,z)
+   if(anillos.some(q=>distAnillo(x,z,q)<2.4)||estorbos.some(q=>dentroAnillo(x,z,q)||distAnillo(x,z,q)<1.6))continue
+   if(abs(ll)<e.ancho+5&&abs(s)<e.medio+40)continue
+   if(e.accesos.some(b=>s>b.s0-1.5&&s<b.s1+1.5&&ll>b.l0-1.5&&ll<b.l1+1.5))continue
+   // Ni sobre la rampa de una puerta.
+   if(e.accesos.some(b=>b.puertas.some(p=>p.eje==='l'?abs(s-p.s)<4.5&&abs(ll-p.l)<6:abs(ll-p.l)<4.5&&abs(s-p.s)<6)))continue
+   const d=hypot(x-px,z-pz)
+   if(!mejor||d<mejor.d)mejor={x,z,d,nx,nz,giro:atan2(nx,nz)}
+  }
+ }
+ if(mejor)return {x:mejor.x,z:mejor.z,giro:mejor.giro,nx:mejor.nx,nz:mejor.nz}
+ const [x,z]=e.M.xz(sc,a.mezz?e.ancho+14:a.m>0?a.l1+3:a.l0-3)
+ return {x,z,giro:atan2(-e.M.u,-e.M.v)}
+}
 
 // Un edificio de acceso: calle, vestíbulo (o mezzanine) y, en los laterales, el piso de la pasarela con su puente sobre las vías.
+// Puertas a la calle de un edificio según la ficha oficial de la estación (metroAccesos.js, flechas del primer piso): la cara de la
+// calle, la del viaducto, las puntas hacia Gibraltar o Calle 72, o (en el mezzanine) las caras largas a cada lado de la avenida.
+// Cada edificio del juego toma el de la ficha que esté del mismo costado (por rumbo) y más cerca en su punta; sin ficha, la puerta
+// mira al eje y el mezzanine tiene una en cada cara larga.
+const RUMBO={N:[-.4579,-.889],S:[.4579,.889],E:[.889,-.4579],O:[-.889,.4579]}
+const rumbo=(e,m)=>{const x=m*e.M.u,z=m*e.M.v;let mejor=null,d=-2;for(const [k,[a,b]] of Object.entries(RUMBO))if(x*a+z*b>d){d=x*a+z*b;mejor=k}return mejor}
+function puertasDe(e,a){
+ const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,adentro=a.m>0?a.l0:a.l1,afuera=a.m>0?a.l1:a.l0
+ const base=a.mezz?[{s:sc,l:a.l0,eje:'l',o:-1},{s:sc,l:a.l1,eje:'l',o:1}]:[{s:sc,l:adentro,eje:'l',o:-a.m}]
+ const lista=fichas[e.i]??[],extremo=x=>x==='hacia Gibraltar'?-1:x==='hacia Calle 72'?1:0,pos=sc/(e.medio||1)
+ const propios=a.mezz?lista.filter(f=>f.mezz):lista.filter(f=>!f.mezz&&f.lado===rumbo(e,a.m))
+ const candidatos=propios.length?propios:a.mezz?[]:lista.filter(f=>!f.mezz)
+ if(!candidatos.length)return base
+ // Con varios del mismo costado, el de la punta que corresponde (los de otros edificios del juego se reparten en orden).
+ const f=candidatos.reduce((x,y)=>abs(extremo(y.extremo)-pos)<abs(extremo(x.extremo)-pos)?y:x)
+ const S=t=>max(a.s0+3,min(a.s1-3,a.s0+t*(a.s1-a.s0))),Lc=max(a.l0+3,min(a.l1-3,lc)),r=[]
+ for(const [cara,t] of f.entradas){
+  let p
+  if(cara==='extremo_gibraltar')p={s:a.s0,l:Lc,eje:'s',o:-1}
+  else if(cara==='extremo_72')p={s:a.s1,l:Lc,eje:'s',o:1}
+  else{
+   let lado=cara==='calle'?afuera:cara==='via'?adentro:null
+   if(lado===null){const k=cara.slice(5);lado=rumbo(e,1)===k?a.l1:rumbo(e,-1)===k?a.l0:a.mezz?(t<.5?a.l0:a.l1):afuera}
+   if(a.mezz&&(cara==='calle'||cara==='via'))lado=t<.5?a.l0:a.l1
+   p={s:S(t),l:lado,eje:'l',o:lado===a.l1?1:-1}
+  }
+  // Dos flechas en la misma cara a menos de 6 m son la misma puerta.
+  if(!r.some(q=>q.eje===p.eje&&q.o===p.o&&abs(q.l-p.l)<.01&&abs(q.s-p.s)<6&&(p.eje==='l'||abs(q.l-p.l)<6)))r.push(p)
+ }
+ return r.length?r:base
+}
 function armarAcceso(e,a){
  const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,[cx,cz]=e.M.xz(sc,lc)
- // Suelo del edificio: el más alto de las esquinas, para que no quede enterrado.
- const g=max(...[[a.s0,a.l0],[a.s1,a.l0],[a.s1,a.l1],[a.s0,a.l1],[sc,lc]].map(([s,l])=>altura(...e.M.xz(s,l))))
- a.g=g;a.y1=g+.2;a.cx=cx;a.cz=cz
- // La puerta mira al eje (al andén de la avenida); en el mezzanine, a la punta de la estación más cercana al centro.
  const adentro=a.mezz?null:a.m>0?a.l0:a.l1,afuera=a.mezz?null:a.m>0?a.l1:a.l0
- a.puerta=a.mezz?{s:a.s0,l:lc,eje:'s'}:{s:sc,l:adentro,eje:'l'}
+ a.puerta=a.puertas[0]
+ // Suelo del edificio: el más alto de las esquinas, para que no quede enterrado. El mezzanine es largo (138 m) y en pendiente:
+ // se toma de las puertas y del centro, para entrar a nivel de la acera (si no, en Gibraltar quedaba 3 m arriba).
+ const g=max(...(a.mezz?[...a.puertas.map(p=>[p.s,p.l]),[sc,lc]]:[[a.s0,a.l0],[a.s1,a.l0],[a.s1,a.l1],[a.s0,a.l1],[sc,lc]]).map(([s,l])=>altura(...e.M.xz(s,l))))
+ a.g=g;a.y1=g+.2;a.cx=cx;a.cz=cz
  const L=(s0,s1,l0,l1,y0,y1,eje,nivel,extra)=>{const q=losa(e,s0,s1,l0,l1,y0,y1,eje,nivel,{acceso:a,...extra});e.losas.push(q);return q}
  L(a.s0,a.s1,a.l0,a.l1,a.y1,a.y1,'s',1)
- // Escalón de la acera a la puerta.
- const p=a.puerta
- if(p.eje==='l'){const m=a.m;L(sc-2.2,sc+2.2,adentro-m*1.6,adentro,altura(...e.M.xz(sc,adentro-m*1.6))+.2,a.y1,'l',1,{entrada:true})}
- else L(a.s0-1.6,a.s0,lc-2.2,lc+2.2,altura(...e.M.xz(a.s0-1.6,lc))+.2,a.y1,'s',1,{entrada:true})
+ // Rampa de la acera a cada puerta: más larga cuanto más alto quede el piso sobre la acera (hasta 4 m).
+ for(const p of a.puertas){
+  const fuera=(d)=>p.eje==='l'?e.M.xz(p.s,p.l+p.o*d):e.M.xz(p.s+p.o*d,p.l)
+  const d=a.y1-altura(...fuera(2.2)),largo=max(1.6,min(4,d*2.2)),y=altura(...fuera(largo))+.2
+  if(p.eje==='l')L(p.s-2.2,p.s+2.2,p.l+p.o*largo,p.l,y,a.y1,'l',1,{entrada:true})
+  else L(p.s+p.o*largo,p.s,p.l-2.2,p.l+2.2,y,a.y1,'s',1,{entrada:true})
+ }
  a.tramos=[]
  // Tramo de escalera fija con su escalera eléctrica al lado, a lo largo de s: [s0,s1] de abajo hacia arriba, carril en l.
  const tramo=(s0,s1,l,y0,y1,lado,nivel,extra={})=>{
@@ -233,6 +306,8 @@ export function lateralVia(s,sentido){
 }
 // Pose de un coche: centro, adelante (F) y derecha (R) en planta, cota del riel y pendiente.
 export function poseCoche(tren,k,o={}){
+ if(tren.modo==='patio')return posePatio(tren,k,o)
+ if(tren.modo==='estacionado')return Object.assign(o,tren.poses[k])
  const {s,sentido}=enLinea(tren.u),c=s-sentido*(k*PASO+PASO/2)
  const a=c-sentido*9,b=c+sentido*9
  const pa=puntoMetro(a,lateralVia(a,sentido)),pb=puntoMetro(b,lateralVia(b,sentido))
@@ -259,7 +334,13 @@ export function crearTrenes(n=10){
 // El tren de adelante en el circuito y el espacio libre hasta su cola.
 function delante(t){
  let mejor=null,g=Infinity
- for(const q of trenes){if(q===t)continue;const d=modU(q.u-LARGO_TREN-t.u);if(d<g){g=d;mejor=q}}
+ for(const q of trenes){
+  if(q===t)continue
+  // Un tren que entra al patio sigue ocupando la cola hasta que su último coche pasa s=SUR.
+  const uq=q.modo!=='patio'?q.u:q.patio.dir>0&&q.patio.q<LARGO_TREN+30?LOOP+q.patio.q:null
+  if(uq===null)continue
+  const d=modU(uq-LARGO_TREN-t.u);if(d<g){g=d;mejor=q}
+ }
  return [mejor,g]
 }
 function siguienteParada(u){
@@ -271,6 +352,9 @@ const permitida=d=>sqrt(2*FRENA*max(0,d))
 // Avanza un tren. `mando` (solo manual): {f, freno}. Devuelve eventos: 'llega', 'sale', 'vuelta'.
 export function marchar(t,dt,mando=null){
  const ev=t.eventos||(t.eventos=[]);ev.length=0
+ if(t.modo==='estacionado')return ev
+ if(t===trenes[0])relojPatio+=dt
+ if(t.modo==='patio')return marcharPatio(t,dt,ev)
  const [,gap]=delante(t),libre=gap-MARGEN
  if(t.modo==='auto'){
   if(t.v===0&&t.espera>0){
@@ -287,7 +371,12 @@ export function marchar(t,dt,mando=null){
   const [p,d]=siguienteParada(t.u+.01)
   const lim=min(VMAX,permitida(d),permitida(libre))
   if(t.v<lim)t.v=min(lim,t.v+ACELERA*dt);else t.v=max(lim,t.v-FRENA*1.4*dt)
-  if(lim<.25&&d<.6){t.u=modU(p.u);t.v=0;t.parada=p;t.espera=p.cola?ESPERA_COLA:ESPERA;ev.push('llega');return ev}
+  if(lim<.25&&d<.6){
+   t.u=modU(p.u);t.v=0;t.parada=p;t.espera=p.cola?ESPERA_COLA:ESPERA
+   // En la cola de Gibraltar, de vez en cuando un tren sigue derecho al patio taller en vez de dar la vuelta.
+   if(p.cola&&p.u===LOOP&&!t.dirigido&&relojPatio>CADA_PATIO&&!trenes.some(q=>q.modo==='patio')){entrarPatio(t);ev.push('patio');return ev}
+   ev.push('llega');return ev
+  }
   t.u=modU(t.u+min(t.v*dt,max(0,d)+.001))
   return ev
  }
@@ -334,10 +423,97 @@ function vuelta(t){
 export function vueltaManual(t){if(t.v===0)vuelta(t)}
 // De manual a automático: el tren sigue solo hasta la próxima parada.
 export function soltarMando(t){t.modo='auto';t.dirigido=false;t.atp=false;if(t.puertas>0){t.v=0;t.espera=Math.max(t.espera||0,6)}}
-export function tomarMando(t){t.modo='manual';t.dirigido=true;t.espera=0;t.quieto=t.v===0}
+export function tomarMando(t){if(t.modo==='patio')return false;t.modo='manual';t.dirigido=true;t.espera=0;t.quieto=t.v===0}
 export const proximaParada=t=>{const [p]=siguienteParada(t.u+(t.v===0&&t.parada?1:.01));return p}
 export const paradaDe=(e,sentido)=>paradas.find(p=>p.e===e&&p.sentido===sentido)
 export const paradaActual=t=>t.v===0&&t.parada&&!t.parada.cola?t.parada:null
+
+// ---------- Viaje al patio taller ----------
+// Desde la cola de Gibraltar la vía única baja por el eje hasta su comienzo (s=0), que es la entrada del patio de El Corzo, y
+// sigue por el ramal de servicio hasta quedar detrás de la composición estacionada. Ahí el tren espera, cambia de cabina y
+// vuelve a la línea cuando la cola está libre. Solo un tren a la vez; `q` es la cabeza medida desde la cola (s=SUR) hacia el
+// patio y `dir` el sentido de la marcha (1 entrando, -1 saliendo).
+const RAMAL_PATIO=1146037831,V_PATIO=25/3.6,V_LINEA_PATIO=50/3.6,PARQUEO=90,CADA_PATIO=240
+let relojPatio=CADA_PATIO*.75,viaPatio=null
+function armarViaPatio(){
+ const pts=[]
+ for(let s=SUR;s>0;s-=5){const p=puntoMetro(s);pts.push({x:p.x,z:p.z,s})}
+ const p0=puntoMetro(0);pts.push({x:p0.x,z:p0.z,s:0})
+ // El ramal hasta v=340 en ejes del patio, antes del primer coche estacionado (v=353).
+ const r=ramales.find(r=>r[0]===RAMAL_PATIO)[1]
+ for(let i=1;i<r.length;i++){
+  const [u0,v0]=r[i-1],[u1,v1]=r[i]
+  const fin=v1>=340&&v0<340,[u,v]=fin?[u0+(u1-u0)*(340-v0)/(v1-v0),340]:[u1,v1]
+  const [x,z]=enPatio(u,v);pts.push({x,z,s:null})
+  if(fin)break
+ }
+ let d=0;pts[0].d=0
+ for(let i=1;i<pts.length;i++){d+=hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);pts[i].d=d}
+ return {pts,largo:d,linea:pts.findLast(p=>p.s!==null).d}
+}
+// Punto de la vía del patio a distancia q de la cola (negativa: todavía en la línea, por la vía de bajada hacia Gibraltar).
+function puntoPatio(q){
+ if(q<=0){const s=SUR-q,p=puntoMetro(s,lateralVia(s,-1));return {x:p.x,z:p.z,y:cotaMetro(s,altura)}}
+ const {pts}=viaPatio
+ let i=1;while(i<pts.length-1&&pts[i].d<q)i++
+ const a=pts[i-1],b=pts[i],t=max(0,min(1,(q-a.d)/(b.d-a.d||1))),x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t
+ const s=a.s!==null&&b.s!==null?a.s+(b.s-a.s)*t:null
+ return {x,z,y:s!==null?cotaMetro(s,altura):altura(x,z)+.27}
+}
+function posePatio(t,k,o){
+ const {q,dir}=t.patio,c=q-dir*(k*PASO+PASO/2),pa=puntoPatio(c-dir*9),pb=puntoPatio(c+dir*9),pc=puntoPatio(c)
+ let fx=pb.x-pa.x,fz=pb.z-pa.z;const l=hypot(fx,fz)||1;fx/=l;fz/=l
+ o.x=(pa.x+pb.x)/2;o.z=(pa.z+pb.z)/2;o.fx=fx;o.fz=fz;o.rx=-fz;o.rz=fx
+ o.y=pc.y;o.m=(pb.y-pa.y)/18;o.s=null;o.sentido=-dir;o.giro=atan2(-fz,fx)
+ return o
+}
+function entrarPatio(t){
+ viaPatio??=armarViaPatio()
+ relojPatio=0
+ t.modo='patio';t.parada=null;t.espera=0;t.puertas=0;t.patio={q:0,dir:1,espera:0}
+}
+// La cola sur está libre si ningún tren de la línea viene bajando hacia Gibraltar ni acaba de dar la vuelta.
+const colaLibre=t=>trenes.every(q=>q===t||q.modo==='patio'||(()=>{const u=modU(q.u);return u<LOOP-1500&&u>LARGO_TREN+400})())
+function marcharPatio(t,dt,ev){
+ const P=t.patio,meta=P.dir>0?viaPatio.largo:0,d=P.dir>0?meta-P.q:P.q
+ if(t.v===0&&P.espera>0){
+  P.espera-=dt
+  // Parqueado abre las puertas (se puede bajar al patio) y las cierra antes de salir.
+  t.puertas=min(1,max(0,t.puertas+(P.espera>3&&P.dir>0?1:-1)*dt/1.6))
+  if(P.espera<=0&&t.puertas>0)P.espera=.01
+  // Cambio de cabina: la cabeza pasa a la otra punta y el tren sale de espaldas a como entró.
+  if(P.espera<=0&&P.dir>0){P.dir=-1;P.q-=LARGO_TREN;ev.push('vuelta')}
+  return ev
+ }
+ const puede=P.dir>0||colaLibre(t)
+ // Por la vía de la línea hasta s=0 va a 50 km/h y frena a 25 antes de entrar al patio.
+ const L0=viaPatio.linea,vq=P.q<L0?min(V_LINEA_PATIO,sqrt(V_PATIO*V_PATIO+2*FRENA*(L0-P.q))):V_PATIO
+ const lim=min(P.dir>0?vq:(P.q>L0?V_PATIO:V_LINEA_PATIO),permitida(puede?d+LARGO_TREN:d))
+ if(t.v<lim)t.v=min(lim,t.v+ACELERA*dt);else t.v=max(lim,t.v-FRENA*1.4*dt)
+ const paso=min(t.v*dt,puede&&P.dir<0?Infinity:max(0,d))
+ P.q+=P.dir*paso
+ if(P.dir>0&&meta-P.q<.3){P.q=meta;t.v=0;P.espera=PARQUEO;ev.push('parqueado');return ev}
+ // De vuelta en la cola: el tren entra a la línea hacia Calle 72 con la cabeza en s=SUR.
+ if(P.dir<0&&P.q<=0&&puede){t.modo='auto';t.u=modU(-P.q);t.patio=null;t.espera=0;t.parada=null;ev.push('sale');return ev}
+ if(P.dir<0&&P.q<=0){P.q=0;t.v=0}
+ return ev
+}
+export const enPatioTaller=t=>t.modo==='patio'
+// Composiciones estacionadas en las naves del patio (patioTaller.js): trenes quietos, con la cabeza (coche 0) hacia afuera de la
+// nave, fuera del circuito. Se puede subir a ellas desde el piso del patio, con la línea en obra o en operación.
+export const estacionados=[]
+export function crearEstacionados(){
+ if(estacionados.length)return estacionados
+ for(let i=0;i+L_COMP<=composicionesPatio.length;i+=L_COMP){
+  const poses=composicionesPatio.slice(i,i+L_COMP).map(([u,v,a])=>{
+   const r=GIRO_PATIO+a,fx=sin(r),fz=-cos(r),[x,z]=enPatio(u,v)
+   return {x,z,y:altura(x,z)+.27,fx,fz,rx:-fz,rz:fx,m:0,s:null,sentido:0,giro:atan2(-fz,fx)}
+  })
+  estacionados.push({id:'patio'+i/L_COMP,modo:'estacionado',u:0,v:0,puertas:0,espera:0,parada:null,dirigido:false,poses,eventos:[]})
+ }
+ return estacionados
+}
+const L_COMP=6
 
 // ---------- Pisos a pie ----------
 // Candidatas en (x,z) de estaciones, edificios y patio.
@@ -368,8 +544,7 @@ export function chocaMuro(x,z,r,y){
    for(const [eje,v] of caras){
     const d=eje==='s'?abs(s-v):abs(ll-v),dentro=eje==='s'?ll>a.l0-r&&ll<a.l1+r:s>a.s0-r&&s<a.s1+r
     if(!dentro||d>r+t)continue
-    const p=a.puerta
-    if(nivel===1&&p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01&&abs((eje==='s'?ll-p.l:s-p.s))<1.9)continue
+    if(nivel===1&&a.puertas.some(p=>p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01&&abs((eje==='s'?ll-p.l:s-p.s))<1.9))continue
     if(nivel===3&&!a.mezz&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&abs(s-a.sb)<1.6)continue
     return true
    }
@@ -415,7 +590,7 @@ export function casetaEn(x,z,r=2.6){
 // Puntos de llegada del mapa: la calle frente a cada estación y el patio.
 export function destinos(){
  preparar()
- const r=estaciones.map(e=>{asegurar(e);const a=e.accesos[0],[x,z]=e.M.xz(a.puerta.s+(a.puerta.eje==='s'?-4:0),a.puerta.l-(a.puerta.eje==='l'?a.m*4:0));return {nombre:e.nombre,x,z,a:e.M.a}})
+ const r=estaciones.map(e=>{asegurar(e);const a=e.accesos[0],[x,z]=e.M.xz(a.puerta.s+(a.puerta.eje==='s'?-4:0),a.puerta.l+(a.puerta.eje==='l'?a.puerta.o*4:0));return {nombre:e.nombre,x,z,a:e.M.a}})
  const [x,z]=mundoPatio(436,52)
  r.push({nombre:'Patio Taller El Corzo',x,z,a:0})
  return r

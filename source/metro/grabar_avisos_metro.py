@@ -12,7 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'transmilenio'))
 import grabar_avisos as tm
 RAIZ=tm.RAIZ;SALIDA=RAIZ/'dist/calle/metro'
 # Índice de estación → cómo se dice (los números van en letras).
-DICHO={0:'Gibraltar',2:'Ciudad Kennedy',3:'Timiza',4:'Hospital Kennedy',10:'Hospital',12:'Central',13:'Calle cuarenta y cinco',14:'Calle sesenta y tres'}
+DICHO={0:'Gibraltar',2:'Ciudad Kennedy',3:'Timiza',4:'Hospital de Kennedy',10:'Hospital',12:'Central',13:'Calle cuarenta y cinco',14:'Calle sesenta y tres'}
 def hacer(t):
     i,dicho=t;texto=f'Próxima parada: {dicho}.'
     d,c=tm.grabar(texto,tm.CRUDA);f=tm.CRUDA/f'metro{i}.mp3'

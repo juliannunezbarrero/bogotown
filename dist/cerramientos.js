@@ -526,10 +526,11 @@ export function* dibujar(b0,t,n,d,altura,T,mats){
  for(const p of porterias[t.id]??[])yield* porteria(b,p,n)
 }
 // Gancho de sedes.js: rectángulos de colisión de la celda, para peatones y vehículos.
-export function murosInstitucionales(id,rect){
+// conObra: también la cerca de la obra del metro aunque la línea ya opere (para ubicar las casetas afuera).
+export function murosInstitucionales(id,rect,conObra=false){
  for(const [k,,,...xy] of celdas[id]??[]){
   const q=estilos[k],d0=-.13,d1=q.seto?.26+q.fondoSeto:.13
-  if(q.obraMetro&&metroActivo())continue
+  if(q.obraMetro&&metroActivo()&&!conObra)continue
   for(let i=3;i<xy.length;i+=2){
    const x=xy[i-3],z=xy[i-2],X=xy[i-1],Z=xy[i],l=hypot(X-x,Z-z)
    if(l<.02)continue

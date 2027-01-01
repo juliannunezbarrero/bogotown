@@ -14,7 +14,7 @@ await Promise.all(celdasMetro().map(id=>{const [i,j]=id.split('_').map(Number);r
 
 L.preparar()
 // Nombres de operación y tipologías: cuatro estaciones con mezzanine bajo el viaducto.
-assert.deepEqual(L.estaciones.map(e=>e.nombre),['Gibraltar','Portal Américas','Ciudad Kennedy','Timiza','Hospital Kennedy','Avenida Boyacá',
+assert.deepEqual(L.estaciones.map(e=>e.nombre),['Gibraltar','Portal Américas','Ciudad Kennedy','Timiza','Hospital de Kennedy','Avenida Boyacá',
  'Avenida 68','Puente Aranda','SENA','Santa Isabel','Hospital','Avenida Jiménez','Central','Calle 45','Calle 63','Calle 72'])
 assert.deepEqual(L.estaciones.filter(e=>e.tipo==='mezzanine').map(e=>e.i),[0,1,5,7])
 assert.equal(L.estaciones[6].tipo,'especial')
@@ -37,9 +37,14 @@ for(const e of L.estaciones){
   assert.ok(a.tramos.length>=(a.mezz?3:2),e.nombre)
   for(const t of a.tramos)for(const y of [t.y0,t.y1]){const s=Math.abs(L.cotaLosa({...t,eje:'s',l0:t.l-.8,l1:t.l+.8,s0:Math.min(t.s0,t.s1),s1:Math.max(t.s0,t.s1),y0:t.s0<t.s1?t.y0:t.y1,y1:t.s0<t.s1?t.y1:t.y0},y===t.y0?t.s0:t.s1,t.l)-y);assert.ok(s<.01,e.nombre+': tramo de escalera mal armado')}
   for(const p of a.paradas){const [x,z]=e.M.xz(p.s,p.l);assert.notEqual(pisoEn(x,z,p.y),null,`${e.nombre} · ${p.nombre}`)}
-  // La puerta da a la calle a un escalón.
-  const q=e.losas.find(q=>q.acceso===a&&q.entrada)
-  assert.ok(q,e.nombre)
+  // Cada puerta de la ficha oficial tiene su rampa, y la punta baja de la rampa queda a un escalón de la acera.
+  const rampas=e.losas.filter(q=>q.acceso===a&&q.entrada)
+  assert.equal(rampas.length,a.puertas.length,e.nombre)
+  for(const q of rampas){
+   const puntas=q.eje==='l'?[[(q.s0+q.s1)/2,q.l0],[(q.s0+q.s1)/2,q.l1]]:[[q.s0,(q.l0+q.l1)/2],[q.s1,(q.l0+q.l1)/2]]
+   const baja=Math.min(...puntas.map(([s,l])=>L.cotaLosa(q,s,l)-altura(...e.M.xz(s,l))))
+   assert.ok(baja<.45,e.nombre+': rampa de entrada sin llegar a la acera '+baja.toFixed(2))
+  }
   // Edificio dentro del mapa y con la caseta afuera, en la calle.
   assert.ok(Number.isFinite(a.g))
  }
@@ -104,6 +109,25 @@ assert.ok(brecha>0,'trenes encimados')
 const comercial=recorrido/(3*60)*3.6
 assert.ok(comercial>36&&comercial<50,'velocidad comercial '+comercial)
 assert.ok(llegadas>8,"llegadas "+llegadas)
+
+// Viaje al patio taller: de vez en cuando un tren sigue de Gibraltar al patio, se estaciona y vuelve a la línea, sin alcanzar a
+// nadie y con todos sus coches sobre la vía (poses finitas).
+{
+ let entradas=0,parqueos=0,vueltas=0,dentro=false,g=Infinity
+ for(let i=0;i<20*60*30;i++){
+  for(const t of trenes){
+   const ev=L.marchar(t,1/20)
+   if(ev.includes('patio'))entradas++
+   if(ev.includes('parqueado'))parqueos++
+   if(L.enPatioTaller(t))dentro=true
+   else if(dentro&&trenes.every(q=>!L.enPatioTaller(q))){vueltas++;dentro=false}
+   for(let k=0;k<L.COCHES;k+=L.COCHES-1){const o=L.poseCoche(t,k);assert.ok([o.x,o.y,o.z,o.fx,o.m].every(Number.isFinite),'pose inválida en el patio')}
+  }
+  for(const a of trenes)for(const b of trenes)if(a!==b&&!L.enPatioTaller(a)&&!L.enPatioTaller(b)){const d=L.modU(b.u-L.LARGO_TREN-a.u);if(d<L.LOOP/2)g=Math.min(g,d)}
+ }
+ assert.ok(entradas>=1&&parqueos>=1&&vueltas>=1,`patio: ${entradas} entradas, ${parqueos} parqueos, ${vueltas} vueltas`)
+ assert.ok(g>0,'trenes encimados con el viaje al patio')
+}
 
 // Mando manual: a fondo no pasa de 80, frena antes del tren de adelante y del final de la vía.
 {

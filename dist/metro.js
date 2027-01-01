@@ -339,11 +339,28 @@ function tablero(b,desde,hasta,altura,n,indice,via=false,estado){
    const c=j===4?'#87837a':hormigon[(indice+ (n===2?i%2:0))%hormigon.length]
    cara(b,'cement',c,[a[j],d[j],d[k],a[k]],[0,w,largo*.34,w,largo*.34,0,0,0])
   }
-  if(via&&n>=1)for(const l of [-2.815,-1.38,1.38,2.815]){
-   const [p,q]=[s-largo,s].map(m=>{const {x,z}=puntoMetro(m,l);return [x,cotaMetro(m,altura)-.035,z]})
-   barra(b,'#64605a',p,q,.037)
-  }
   a=d
+ }
+ // La vía va en tramos más largos que el tablero: es delgada y de lejos no se nota la cuerda en las curvas.
+ if(via&&n>=1){const k=ceil((hasta-desde)/(n===2?9:20));for(let i=0;i<k;i++)via2(b,desde+(hasta-desde)*i/k,desde+(hasta-desde)*(i+1)/k,altura,n)}
+}
+// Vía en placa de cada lado: placa oscura sobre el tablero, rieles con la cabeza brillante y el tercer riel
+// con su cubierta amarilla por el lado de adentro (el andén queda afuera). La cota del metro es la del hongo de los rieles.
+const CARRIL=2.0975,TROCHA=.7175,TERCER=.66
+function via2(b,s0,s1,altura,n){
+ const P=(s,l,h)=>{const {x,z}=puntoMetro(s,l);return [x,cotaMetro(s,altura)+h,z]}
+ const franja=(l0,l1,h,c)=>cara(b,'solid',c,[P(s0,l0,h),P(s0,l1,h),P(s1,l1,h),P(s1,l0,h)])
+ // Prisma a lo largo de la vía entre h0 y h1, de ancho 2·w: tapa y costados (la base no se ve).
+ const liston=(l,w,h0,h1,tapa,lado)=>{
+  franja(l-w,l+w,h1,tapa)
+  for(const m of [-1,1])cara(b,'solid',lado,[P(s0,l+m*w,h0),P(s1,l+m*w,h0),P(s1,l+m*w,h1),P(s0,l+m*w,h1)])
+ }
+ for(const c of [-CARRIL,CARRIL]){
+  franja(c-1.35,c+1.35,-.132,'#575550')
+  for(const m of [-1,1])liston(c+m*TROCHA,.04,-.15,0,'#c3c7ca','#5e5b57')
+  const t=c-Math.sign(c)*(TROCHA+TERCER)
+  liston(t,.09,-.03,.1,'#e6b420','#c99a12')
+  if(n===2)for(let k=ceil(s0/9)*9;k<s1;k+=9){const [x,y,z]=P(k,t,-.08);bloque(b,'solid','#3b3d3f',x,y,z,.16,.1,.16,puntoMetro(k).a)}
  }
 }
 function barandaCaracas(b,inicio,fin,altura,n){

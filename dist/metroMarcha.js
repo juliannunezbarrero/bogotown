@@ -12,8 +12,13 @@ const {abs,atan2,cos,floor,hypot,max,min,round,sin,PI}=Math
 const {mobile}=motor
 
 L.preparar()
-const trenes=L.crearTrenes(mobile?8:10)
+// Los de la línea y, al final, las composiciones quietas del patio taller.
+const trenes=[...L.crearTrenes(mobile?8:10),...L.crearEstacionados()]
+// Con la línea en obra solo cuentan los trenes del patio: están ahí de todos modos.
+const enJuego=t=>metroActivo()||t.modo==='estacionado'
 const W=L.ANCHO/2,MEDIO=L.PASO/2,FRENTE=L.LARGO_COCHE/2-1.1,PUESTO=FRENTE+.02
+// Altura del logo del metro sobre el punto de activación (se pasa por debajo).
+const ALTO_LOGO=3.2
 const VER=mobile?900:1500,VER_CASETA=mobile?600:900
 // Poses de los coches de cada tren, del cuadro en curso.
 const poses=trenes.map(()=>Array.from({length:L.COCHES},()=>({})))
@@ -27,13 +32,13 @@ function posar(){
 posar()
 const local=(o,x,z)=>{const dx=x-o.x,dz=z-o.z;return [dx*o.fx+dz*o.fz,dx*o.rx+dz*o.rz]}
 const abiertas=t=>t.puertas>.8
-// Hasta dónde se camina en cada coche: las cabinas cierran la punta (adelante en el 0, atrás en el último).
+const quietoEnPatio=t=>t.modo==='estacionado'||L.enPatioTaller(t)&&t.v===0
+// Hasta dónde se camina en cada coche: hasta el pupitre en las cabinas (adelante en el 0, atrás en el último), que están
+// abiertas al salón.
 function salon(k,x,z,r=0){
  const x0=k===L.COCHES-1?-PUESTO:-MEDIO,x1=k===0?PUESTO:MEDIO
  if(abs(z)>W-.12-r)return false
  if(x<x0+r||x>x1-r)return false
- // En la cabina solo se entra por el pasillo del centro.
- if((k===0&&x>FRENTE-.1||k===L.COCHES-1&&x<-FRENTE+.1)&&abs(z)>.5)return false
  return true
 }
 // El umbral de una puerta abierta, del lado del andén (siempre a la derecha de la marcha).
@@ -44,14 +49,14 @@ const cercaTren=(i,x,z)=>hypot(centros[i].x-x,centros[i].z-z)<L.LARGO_TREN/2+8
 const SUELTO={f:0,freno:false}
 // La tapa gira sobre la bisagra de adelante y queda colgando frente al pupitre, bajo el parabrisas: no tapa la vía.
 const TAPA_ABIERTA=2.2
-let palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null
+let subida=null,palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null
 const pie={q:null,tren:null}
 function apoyo(x,z,y,tope=.45){
  let m=tope+1e-6,h=null;pie.q=null;pie.tren=null
  const probar=(v,q,t)=>{const g=abs(v-y);if(g<m){m=g;h=v;pie.q=q;pie.tren=t}}
  const soloTren=bordo&&!abiertas(bordo.t)
  for(const [i,t] of trenes.entries()){
-  if(soloTren&&bordo.t!==t||!cercaTren(i,x,z))continue
+  if(soloTren&&bordo.t!==t||!enJuego(t)||!cercaTren(i,x,z))continue
   const propio=bordo?.t===t
   if(!propio&&!abiertas(t))continue
   for(let k=0;k<L.COCHES;k++){
@@ -60,17 +65,21 @@ function apoyo(x,z,y,tope=.45){
    if(salon(k,a,b)||abiertas(t)&&umbral(a,b))probar(o.y+L.PISO+a*o.m,null,t)
   }
  }
- if(!soloTren)L.losasEn(x,z,(v,q)=>probar(v,q,null))
+ if(!soloTren&&metroActivo())L.losasEn(x,z,(v,q)=>probar(v,q,null))
  return h
 }
 const RUEDA=Array.from({length:8},(_,i)=>[cos(i*PI/4),sin(i*PI/4)])
-const enCaja=(x,z)=>x>-12900&&x<1500&&z>1000&&z<11900
+const enCaja=(x,z)=>x>-13300&&x<1500&&z>1000&&z<11900
 const capa={
- x0:-12900,x1:1500,z0:1000,z1:11900,solo:true,
- piso(x,z,y){if(!metroActivo())return null;return apoyo(x,z,y)},
+ x0:-13300,x1:1500,z0:1000,z1:11900,solo:true,
+ piso(x,z,y){
+  // Recién subido desde el suelo del patio el piso del coche queda más de un metro arriba: se toma de una vez.
+  if(subida&&performance.now()<subida.hasta&&hypot(x-subida.x,z-subida.z)<1.5)return subida.y
+  return apoyo(x,z,y)
+ },
  choca(x,z,r,y){
-  if(!metroActivo())return false
   if(bordo)return RUEDA.some(([a,b])=>apoyo(x+a*r*.8,z+b*r*.8,y,.62)===null)
+  if(!metroActivo())return false
   if(L.chocaMuro(x,z,r,y))return true
   const en=apoyo(x,z,y)
   if(en===null)return false
@@ -90,34 +99,36 @@ const capa={
  techo(){return bordo?2.25:Infinity},
  abordo(){return bordo?bordo.y:null},
  llevar(p,dt,cota){
-  if(!metroActivo()){if(manejando)soltar();bordo=null;return null}
+  const activo=metroActivo()
+  if(!activo&&manejando)soltar()
   dt=min(dt,.1)
   // Quién va adentro, antes de mover nada.
   bordo=null;plantado=null;ultimaCota=cota
   if(cota!==null&&cota!==undefined){
    for(const [i,t] of trenes.entries()){
-    if(!cercaTren(i,p.x,p.z))continue
+    if(!enJuego(t)||!cercaTren(i,p.x,p.z))continue
     for(let k=0;k<L.COCHES&&!bordo;k++){
      const o=poses[i][k],[a,b]=local(o,p.x,p.z)
      if(salon(k,a,b,-.05)&&abs(o.y+L.PISO+a*o.m-cota)<.6)bordo={t,i,k,x:a,z:b,y:o.y+L.PISO+a*o.m}
     }
-    if(bordo)break
+    if(bordo){subida=null;break}
    }
-   if(!bordo)plantado=L.estacionEn(p.x,p.z)
+   if(!bordo&&activo)plantado=L.estacionEn(p.x,p.z)
   }
   if(manejando&&(!bordo||!bordo.t.dirigido))soltar()
   // Marcha de todos los trenes.
-  for(const t of trenes){
+  if(activo)for(const t of trenes){
    const ev=L.marchar(t,dt,t.dirigido?(tapa>TAPA_ABIERTA-.15?mando:SUELTO):null)
    if(ev.includes('vuelta')&&bordo?.t===t){bordo.k=L.COCHES-1-bordo.k;bordo.x=-bordo.x;bordo.z=-bordo.z}
    if(bordo?.t===t)for(const e of ev)avisar(e,t)
   }
-  if(bordo&&!manejando)vigilarLlegada(bordo.t)
+  if(bordo&&!manejando&&activo)vigilarLlegada(bordo.t)
   posar()
   tapa+=(manejando?TAPA_ABIERTA-tapa:-tapa)*min(1,dt*2.4)
   palancaPos+=((manejando?(mando.freno?-1:mando.f):0)-palancaPos)*min(1,dt*6)
-  if(teleporte&&cota!=null){
-   const {x,z,y}=teleporte,r=[x-p.x,y-cota,z-p.z];teleporte=null;bordo=null
+  if(teleporte){
+   // Desde el piso del patio (sin losa debajo) la cota es la del suelo.
+   const {x,z,y}=teleporte,r=[x-p.x,y-(cota??altura(p.x,p.z)),z-p.z];teleporte=null;bordo=null
    p.x=x;p.z=z;return r
   }
   if(!bordo)return null
@@ -127,12 +138,14 @@ const capa={
   return r
  },
  letrero(p){
+  if(bordo?.t.modo==='estacionado')return tr('Metro Línea 1')+' · '+tr('Tren estacionado en el patio taller El Corzo')
   if(!metroActivo())return null
   if(bordo){
    const t=bordo.t,aqui=L.paradaActual(t),prox=L.proximaParada(t),km=round(t.v*3.6)
    let txt=tr('Metro Línea 1')+' · '
    if(manejando&&tapa<TAPA_ABIERTA-.15)return txt+tr('Retirando la tapa del pupitre…')
-   if(aqui)txt+=tr('Estación {nombre}',{nombre:aqui.e.nombre})+(abiertas(t)?' · '+tr('Puertas abiertas'):'')
+   if(L.enPatioTaller(t))txt+=t.patio.dir>0&&t.patio.espera<=0?tr('Rumbo al patio taller El Corzo'):t.patio.dir>0?tr('Patio taller El Corzo')+(abiertas(t)?' · '+tr('Puertas abiertas'):''):tr('Saliendo del patio hacia Gibraltar')
+   else if(aqui)txt+=tr('Estación {nombre}',{nombre:aqui.e.nombre})+(abiertas(t)?' · '+tr('Puertas abiertas'):'')
    else txt+=prox?.e?tr('Próxima estación: {nombre}',{nombre:prox.e.nombre}):tr('Cambio de vía')
    txt+=' · '+tr('{n} km/h',{n:km})
    if(manejando)txt+=' · '+tr('Mando manual')+(t.atp?' · ATP':'')
@@ -179,7 +192,7 @@ const avisar=(e,t)=>{
 }
 // A 300 m de la parada: "Próxima estación…" otra vez, antes de frenar.
 function vigilarLlegada(t){
- if(t.anunciado||t.v<3)return
+ if(t.anunciado||t.v<3||L.enPatioTaller(t))return
  const p=L.proximaParada(t);if(!p?.e)return
  const d=L.modU(p.u-t.u)
  if(d<320){t.anunciado=true;avisos.push({tipo:'llegando',nombre:p.e.nombre,i:p.e.i,cuando:performance.now()})}
@@ -251,12 +264,15 @@ export function metro(T,scene,altura,{estatica=false}={}){
   const activo=metroActivo()
   if(!modelo){armarModelo();return}
   // Casetas: en las estaciones y en el patio, con la línea en obra o en operación.
-  if(!casetas.length)for(const c of L.casetas){const g=modelo.caseta.clone();g.name='Metro · caseta '+c.nombre;g.visible=false;const mk=modelo.marcador.clone();mk.position.y=4.6;g.add(mk);scene.add(g);casetas.push({c,g,mk})}
+  // Puntos de activación: solo el logo del metro flotando; parado debajo aparece el menú para cambiar el modo de la línea.
+  if(!casetas.length)for(const c of L.casetas){const g=new T.Group();g.name='Metro · activación '+c.nombre;g.visible=false;const mk=modelo.marcador.clone();mk.position.y=ALTO_LOGO;g.add(mk);scene.add(g);casetas.push({c,g,mk})}
   giroMarca+=dt*1.6
   for(const {c,g,mk} of casetas){
    const d=hypot(c.x-p.x,c.z-p.z);g.visible=d<VER_CASETA
-   // El marcador crece con la distancia para que se distinga desde lejos, y se esconde al llegar.
-   mk.rotation.y=giroMarca;mk.visible=d>3.5;mk.scale.setScalar(min(7,max(1,d/45)));mk.position.y=4.6+min(6,max(0,d/45-1))*1.2
+   // Cerca de una caseta se baja de una vez el dibujo de las estaciones: al activar la línea ya está listo.
+   if(d<80&&!activo)prepararOperacion()
+   // El logo crece con la distancia para que se distinga desde lejos; de cerca queda a la altura de una señal, encima de uno.
+   mk.rotation.y=giroMarca;mk.scale.setScalar(min(7,max(1,d/45)));mk.position.y=ALTO_LOGO+min(6,max(0,d/45-1))*1.2
    if(g.visible){if(c.e)L.asegurar(c.e);g.position.set(c.x,c.y??altura(c.x,c.z),c.z);g.rotation.y=c.giro}
   }
   // Puertas de andén de las estaciones cercanas, abiertas al ritmo de las del tren detenido.
@@ -274,7 +290,7 @@ export function metro(T,scene,altura,{estatica=false}={}){
   }
   for(const [i,t] of trenes.entries()){
    const lejos=hypot(centros[i].x-p.x,centros[i].z-p.z)
-   const ver=activo&&lejos<VER
+   const ver=enJuego(t)&&lejos<VER
    if(!ver){if(coches[i])for(const c of coches[i])c.g.visible=false;continue}
    const lista=cochesDe(i)
    for(let k=0;k<L.COCHES;k++){
@@ -291,7 +307,7 @@ export function metro(T,scene,altura,{estatica=false}={}){
   cercanos.length=0
   if(activo&&!estatica){
    for(const [i,t] of trenes.entries()){
-    if(hypot(centros[i].x-p.x,centros[i].z-p.z)>L.LARGO_TREN/2+60)continue
+    if(t.modo==='estacionado'||hypot(centros[i].x-p.x,centros[i].z-p.z)>L.LARGO_TREN/2+60)continue
     for(let k=0;k<L.COCHES;k++){const o=poses[i][k],v=vagones[i][k];v.x=o.x;v.y=o.y;v.z=o.z;v.a=atan2(-o.fx,o.fz);cercanos.push(v)}
    }
   }
@@ -323,8 +339,25 @@ export function metro(T,scene,altura,{estatica=false}={}){
    const c=L.casetaEn(p.x,p.z)
    if(c&&!bordo){
     const activo=metroActivo()
-    return {texto:activo?tr('Caseta de control · dejar la Línea 1 en obra'):tr('Caseta de control · activar la Línea 1'),
+    return {texto:activo?tr('Metro · dejar la Línea 1 en obra'):tr('Metro · activar la Línea 1'),
      usar(){soltar();activarMetro(!activo);return activo?tr('La Línea 1 vuelve a estar en obra'):tr('Línea 1 en operación · los trenes ya corren entre Gibraltar y Calle 72')}}
+   }
+   // En el patio, junto a un coche de un tren quieto (estacionado, o el que vino a parquearse), se sube o se baja por la puerta.
+   if(bordo&&!manejando&&quietoEnPatio(bordo.t)){
+    const o=poses[bordo.i][bordo.k],m=bordo.z<0?-1:1,X=o.x+o.fx*bordo.x+o.rx*m*(W+1.1),Z=o.z+o.fz*bordo.x+o.rz*m*(W+1.1)
+    return {texto:tr('Bajar del tren'),usar(){teleporte={x:X,z:Z,y:altura(X,Z)};return tr('Patio taller El Corzo')}}
+   }
+   if(!bordo){
+    const suelo=cota??altura(p.x,p.z)
+    for(const [i,t] of trenes.entries()){
+     if(!enJuego(t)||!quietoEnPatio(t)||!cercaTren(i,p.x,p.z))continue
+     for(let k=0;k<L.COCHES;k++){
+      const o=poses[i][k],[a,b]=local(o,p.x,p.z),piso=o.y+L.PISO
+      if(abs(a)>L.LARGO_COCHE/2-1.2||abs(b)<W-.1||abs(b)>W+2.6||suelo>piso-.4)continue
+      const m=b<0?-1:1,X=o.x+o.fx*a+o.rx*m*(W-.7),Z=o.z+o.fz*a+o.rz*m*(W-.7)
+      return {texto:tr('Subir al tren'),usar(){teleporte={x:X,z:Z,y:piso};subida={x:X,z:Z,y:piso,hasta:performance.now()+1500};return tr('A bordo')}}
+     }
+    }
    }
    if(!metroActivo())return null
    if(bordo){

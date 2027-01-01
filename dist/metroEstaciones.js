@@ -1,8 +1,10 @@
 // Línea 1 terminada, como se dibuja en las celdas cuando el metro está activado: estaciones con andenes laterales, puertas de
 // andén, cubierta, pasarelas, escaleras, ascensores y edificios de acceso por pisos. El patio taller de El Corzo es de patioTaller.js.
 // La planta y las cotas son de metroLinea.js; las primitivas, de metro.js. Cotas absolutas: metro.js descuenta el relieve.
-import {asegurar,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO} from './metroLinea.js'
+import {asegurar,cotaLosa,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO} from './metroLinea.js'
 import {bloque,barra,texto} from './metro.js'
+import {fachadasMetro} from './metroFachadas.js'
+import {altura as altura0} from './relieve.js'
 const {abs,ceil,cos,floor,max,min,sin,PI}=Math
 
 const granito='#c3beb4',borde='#d9a92c',hormigon='#a8a296',cubierta='#e3e0d8',techoArriba='#8e989b',vidrio='#5f7f88',vidrioClaro='#88a7ae'
@@ -139,13 +141,13 @@ function ascensor(b,M,q,pisos,n){
 }
 
 // ---------- Edificios de acceso ----------
-// Fachadas: paños en tonos terracota y café con franjas de vidrio; en algunas estaciones, un mural de color de gran formato en la cara
-// que da a la avenida.
-const TIERRA=['#b4583c','#8a4a30','#6b4a35','#a0644a','#7d5a44']
-const MURAL=[['#f2c230','#c8202e','#2a6fb3'],['#2f8f4e','#f2c230','#e8722c'],['#c8202e','#7b3f98','#f2c230'],['#2a6fb3','#4cb6c9','#f2c230']]
-const conMural=i=>i%3===1
+// Fachadas según los renders oficiales de cada estación (metroFachadas.js): franjas por altura de planta baja comercial, vidrio,
+// paneles, marcos y lamas de madera o barro; en la cara de la calle, el mural de paisaje y el logo del metro.
+const MATERIAL={louver:1,panel:2,vidrio:3,marco:4,planta_baja:5}
+// Logo: aro rojo con la M de dos montañas sobre blanco (las mismas cotas que el marcador de las casetas).
+const M_FUERA=[[57,463],[268,170],[388,322],[460,230],[637,463]],M_DENTRO=[[135,578],[312,316],[412,458],[490,343],[610,515]]
 export function* dibujarAccesos(b,i,n){
- const e=asegurar(i),M=e.M,paleta=MURAL[i%MURAL.length],mural=conMural(i)
+ const e=asegurar(i),M=e.M,F=fachadasMetro[i]
  for(const a of e.accesos){
   const {s0,s1,l0,l1}=a,arriba=a.mezz?a.yV:a.yA,top=arriba+ALTO_PISO
   // Losas de cada piso con su cielo raso, con los huecos de las escaleras.
@@ -160,39 +162,74 @@ export function* dibujarAccesos(b,i,n){
    yield
   }
   caja(b,M,techoArriba,s0-.3,s1+.3,l0-.3,l1+.3,top,top+.45)
-  const pisos=[a.y1,...a.niveles.slice(1).map(([,y])=>y),top]
+  const pisos=[a.y1,...a.niveles.slice(1).map(([,y])=>y),top],H=top-a.y1,franjas=F.franjas.map(([f0,f1,m])=>[a.y1+f0*H,a.y1+f1*H,m])
+  const [horizontal,paso,anchoLama]=F.lamas,color=m=>F.paleta[MATERIAL[m]]
   for(const [eje,v,lim0,lim1,adentro] of [['s',s0,l0,l1,1],['s',s1,l0,l1,-1],['l',l0,s0,s1,1],['l',l1,s0,s1,-1]]){
    const pt=(t,h)=>eje==='s'?P(M,v,t,h):P(M,t,v,h),pi=(t,h)=>eje==='s'?P(M,v+adentro*.12,t,h):P(M,t,v+adentro*.12,h)
+   const po=(t,h,d)=>eje==='s'?P(M,v-adentro*d,t,h):P(M,t,v-adentro*d,h)
+   // Zócalo hasta el terreno: en pendiente el piso del edificio queda arriba del suelo en alguna punta.
+   {const [x0,,z0]=pt(lim0,0),[x1,,z1]=pt(lim1,0),suelo=min(altura0(x0,z0),altura0(x1,z1))-.3;if(suelo<a.y1-.05)cara(b,hormigon,[pt(lim0,suelo),pt(lim1,suelo),pt(lim1,a.y1),pt(lim0,a.y1)])}
    const calle=eje==='l'&&abs(v-(a.m>0?l0:l1))<.01||a.mezz
    for(let k=0;k+1<pisos.length;k++){
     const y0=pisos[k],y1=pisos[k+1]
     let huecos=[]
-    const p=a.puerta
-    if(k===0&&p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01){const c=eje==='s'?p.l:p.s;huecos.push([c-1.8,c+1.8,y0+2.6])}
+    for(const p of a.puertas)if(k===0&&p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01){const c=eje==='s'?p.l:p.s;huecos.push([c-1.8,c+1.8,y0+2.6])}
     if(!a.mezz&&abs(y0-a.yA)<.01&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01)huecos.push([a.sb-1.8,a.sb+1.8,y0+3])
     let t=lim0
-    // Módulos de 3 m: franja de vidrio en cada piso y, en los muros, paños de mural que arman figuras grandes de color.
+    // Un tramo de muro entre u y w en este piso: las franjas de la estación que caen en él, con sus lamas y columnas.
     const panel=(u,w)=>{if(w-u<.05)return
-     cara(b,hormigon,[pt(u,y0),pt(w,y0),pt(w,y0+.5),pt(u,y0+.5)])
-     for(let c=u;c<w-.01;c+=3){
-      const d=min(w,c+3),j=floor((c-lim0)/3),vid=calle?(j+k)%3===0:(j+k)%4===0
-      // Paños de barro y café alternados; el mural (si la estación lo tiene) cubre la cara de la avenida sin ventanas.
-      const pintado=mural&&calle&&k<2
-      const color=!n?'#8f5f48':pintado?paleta[floor((j*.6+k*1.3)%3)]:TIERRA[(j*3+k*2+i)%TIERRA.length]
-      cara(b,vid&&!pintado?(n?vidrio:'#6e858a'):color,[pt(c,y0+.5),pt(d,y0+.5),pt(d,y1-.3),pt(c,y1-.3)])
+     for(const [f0,f1,m] of franjas){
+      const ya=max(y0,f0),yb=min(y1,f1);if(yb-ya<.02)continue
+      cara(b,!n&&m==='louver'?F.paleta[0]:color(m),[pt(u,ya),pt(w,ya),pt(w,yb),pt(u,yb)])
+      if(!n)continue
+      if(m==='louver'){
+       const pasoN=n===2?paso:paso*2
+       if(horizontal)for(let y=ya+pasoN*.5;y<yb;y+=pasoN)cara(b,F.paleta[0],[po(u,y,.07),po(w,y,.07),po(w,min(yb,y+anchoLama),.07),po(u,min(yb,y+anchoLama),.07)])
+       else for(let c=ceil((u-lim0)/pasoN)*pasoN+lim0;c+anchoLama<w;c+=pasoN)cara(b,F.paleta[0],[po(c,ya,.07),po(c+anchoLama,ya,.07),po(c+anchoLama,yb,.07),po(c,yb,.07)])
+      }
+      // Planta baja: vitrinas con columnas grises cada 6 m.
+      if(m==='planta_baja')for(let c=ceil((u-lim0)/6)*6+lim0;c+.5<w;c+=6)cara(b,'#8f9296',[po(c,ya,.1),po(c+.5,ya,.1),po(c+.5,yb,.1),po(c,yb,.1)])
+      // Canto de la losa voladiza entre franjas de marco.
+      if(m==='marco')cara(b,color(m),[po(u,yb,.35),po(w,yb,.35),pt(w,yb),pt(u,yb)])
      }
-     cara(b,hormigon,[pt(u,y1-.3),pt(w,y1-.3),pt(w,y1),pt(u,y1)])
-     // Por dentro, muro claro con la franja de ventanas: el mural es solo de la fachada.
+     // Por dentro, muro claro con la franja de ventanas.
      if(n){cara(b,'#dcd8cf',[pi(u,y0),pi(w,y0),pi(w,y0+1.1),pi(u,y0+1.1)]);cara(b,'#dcd8cf',[pi(u,y1-1),pi(w,y1-1),pi(w,y1-.3),pi(u,y1-.3)])
-      for(let c=u;c<w-.01;c+=3){const d=min(w,c+3),j=floor((c-lim0)/3),vid=calle?(j+k)%3===0:(j+k)%4===0;cara(b,vid?vidrio:'#dcd8cf',[pi(c,y0+1.1),pi(d,y0+1.1),pi(d,y1-1),pi(c,y1-1)])}}}
+      cara(b,'#dcd8cf',[pi(u,y0+1.1),pi(w,y0+1.1),pi(w,y1-1),pi(u,y1-1)])}
+    }
     for(const [u,w,h] of huecos){panel(t,u);cara(b,hormigon,[pt(u,h),pt(w,h),pt(w,y1),pt(u,y1)]);t=w}
     panel(t,lim1)
+   }
+   // En la cara de la calle, el mural de paisaje (verde y azul, como los de los renders) y el logo del metro.
+   if(calle&&n){
+    const Lf=lim1-lim0,ubicar=(lado,w)=>lado==='izquierda'?lim0+Lf*.05:lado==='derecha'?lim1-Lf*.05-w:lim0+(Lf-w)/2
+    if(F.mural){
+     const w=F.mural[1]*Lf,h=F.mural[2]*H,u=ubicar(F.mural[0],w),yt=top-.08*H,yb=max(franjas[0][1]+.3,yt-h),q=(x,y)=>po(u+x*w,yb+y*(yt-yb),.12)
+     cara(b,'#f1efe8',[po(u-.25,yb-.25,.11),po(u+w+.25,yb-.25,.11),po(u+w+.25,yt+.25,.11),po(u-.25,yt+.25,.11)])
+     cara(b,'#8fc6e2',[q(0,.45),q(1,.45),q(1,1),q(0,1)])
+     cara(b,'#2f7f4a',[q(0,0),q(1,0),q(1,.5),q(.62,.78),q(.35,.55),q(0,.7)])
+     cara(b,'#6cb35a',[q(0,0),q(1,0),q(1,.32),q(.45,.4),q(0,.22)])
+     if(n===2)for(let k=0;k<6;k++){const x=.1+k*.14;cara(b,k%2?'#e8e2d4':'#c9c3b5',[q(x,.32),q(x+.08,.32),q(x+.08,.4+.07*((k*7)%3)),q(x,.4+.07*((k*7)%3))])}
+    }
+    const R=max(1,min(2.2,H*.07)),cu=ubicar(F.logo[0],2*R)+R,cy=min(top-R-.4,a.y1+F.logo[1]*H),L=(x,y,d)=>po(cu+x*R,cy+y*R,d)
+    for(let k=0;k<20;k++){const a0=k*PI/10,a1=(k+1)*PI/10,[c0,s0,c1,s1]=[cos(a0),sin(a0),cos(a1),sin(a1)]
+     cara(b,'#ffffff',[L(0,0,.13),L(c0*.87,s0*.87,.13),L(c1*.87,s1*.87,.13)])
+     cara(b,'#e41b0b',[L(c0*.86,s0*.86,.14),L(c0,s0,.14),L(c1,s1,.14),L(c1*.86,s1*.86,.14)])}
+    const Q=([x,y])=>[(x-347.5)/347.5,-(y-347.5)/347.5]
+    for(let k=0;k+1<M_FUERA.length;k++){const [p0,p1,p2,p3]=[Q(M_FUERA[k]),Q(M_FUERA[k+1]),Q(M_DENTRO[k+1]),Q(M_DENTRO[k])];cara(b,'#e41b0b',[L(...p0,.15),L(...p1,.15),L(...p2,.15),L(...p3,.15)])}
    }
   }
   yield
   // Calle: letrero de la entrada, taquilla y punto de información.
-  const p=a.puerta,afuera=a.mezz?[p.s-.4,p.l]:[p.s,p.l-a.m*.4],giro=a.mezz?M.a+PI/2:M.a+(a.m>0?PI:0)
-  signo(b,M,'METRO  '+rotulo(e.nombre),afuera[0],afuera[1],a.y1+3.3,giro,n)
+  for(const p of a.puertas)p.eje==='l'?signo(b,M,'METRO  '+rotulo(e.nombre),p.s,p.l+p.o*.4,a.y1+3.3,M.a+(p.o>0?0:PI),n):signo(b,M,'METRO  '+rotulo(e.nombre),p.s+p.o*.4,p.l,a.y1+3.3,M.a+(p.o>0?-PI/2:PI/2),n)
+  // Rampas de la acera a las puertas: losa de concreto con sus costados hasta el terreno.
+  for(const q of e.losas)if(q.entrada&&q.acceso===a){
+   const Y=(s,l)=>cotaLosa(q,s,l),T=(s,l,d=0)=>P(M,s,l,Y(s,l)+d)
+   cara(b,'#b9b5ab',[T(q.s0,q.l0),T(q.s1,q.l0),T(q.s1,q.l1),T(q.s0,q.l1)])
+   if(q.eje==='l')for(const s of [q.s0,q.s1])cara(b,hormigon,[T(s,q.l0,-.8),T(s,q.l1,-.8),T(s,q.l1),T(s,q.l0)])
+   else for(const l of [q.l0,q.l1])cara(b,hormigon,[T(q.s0,l,-.8),T(q.s1,l,-.8),T(q.s1,l),T(q.s0,l)])
+   if(q.eje==='l'){const lf=Y(q.s0,q.l0)<Y(q.s0,q.l1)?q.l0:q.l1;cara(b,hormigon,[T(q.s0,lf,-.8),T(q.s1,lf,-.8),T(q.s1,lf),T(q.s0,lf)])}
+   else{const sf=Y(q.s0,q.l0)<Y(q.s1,q.l0)?q.s0:q.s1;cara(b,hormigon,[T(sf,q.l0,-.8),T(sf,q.l1,-.8),T(sf,q.l1),T(sf,q.l0)])}
+  }
   if(n){
    const [ts,tl]=a.mezz?[s0+6,l1-2]:[(s0+s1)/2+6,a.m>0?l0+2.5:l1-2.5]
    caja(b,M,madera,ts-1.6,ts+1.6,tl-.5,tl+.5,a.y1,a.y1+1.1)

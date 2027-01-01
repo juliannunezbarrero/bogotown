@@ -27,9 +27,10 @@ for(const [i,[tipo,...r]] of [...piezasMetro,...piezasObra].entries()){
 }
 export const sectoresObrasMetro=[...sectores.keys()]
 // Con la Línea 1 en operación quedan solo las obras que no son del metro (calle 13).
-export const piezasEnSector=id=>{const l=sectores.get(id)??[];return metroActivo()?l.filter(o=>!o.metro):l}
-export function obstaculosObrasMetro(id,poligono){
- for(const {tipo,x,z,a,l} of piezasEnSector(id)){
+// todas: también las del metro aunque la línea ya opere (para ubicar las casetas lejos de la obra).
+export const piezasEnSector=(id,todas)=>{const l=sectores.get(id)??[];return metroActivo()&&!todas?l.filter(o=>!o.metro):l}
+export function obstaculosObrasMetro(id,poligono,todas=false){
+ for(const {tipo,x,z,a,l} of piezasEnSector(id,todas)){
   if(tipo==='hilera'){if(l>.5)poligono(formarCaja(x,z,l,.46,a))}
   // Bajo la carpa se pasa: estorban los parales y la mesa. El montón es redondo, no una caja.
   else if(tipo==='carpa'){const c=cos(a),s=sin(a);for(const [u,v] of [[-2.2,-1.7],[2.2,-1.7],[2.2,1.7],[-2.2,1.7]])poligono(formarCaja(x+c*u-s*v,z+s*u+c*v,.16,.16,a));poligono(formarCaja(x,z,2.2,.8,a))}

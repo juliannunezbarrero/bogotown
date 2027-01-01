@@ -1,0 +1,321 @@
+{
+ "estacion": 3,
+ "nombre": "Kennedy",
+ "direccion": "Av. Villavicencio entre Carrera 80D y Carrera 80G",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado occidental de la Av. Ciudad de Villavicencio",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.5,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.22,
+       "hasta": 0.55,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.62,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.06
+      }
+     ],
+     "escaleras": [
+      0.17
+     ],
+     "ascensores": [
+      0.12
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.32,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.1,
+       "hasta": 0.69,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.34,
+       "hasta": 0.72,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.72,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.7,
+       "hasta": 0.81,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.26,
+      0.37,
+      0.72
+     ],
+     "ascensores": [
+      0.14
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.23,
+      0.79
+     ],
+     "ascensores": [
+      0.71
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado oriental de la Av. Ciudad de Villavicencio",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.9,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano: cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.55,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.28,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.28,
+       "hasta": 0.4,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.4,
+       "hasta": 0.78,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.55,
+       "hasta": 0.68,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.68,
+       "hasta": 0.78,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.78,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.81
+     ],
+     "ascensores": [
+      0.13
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.25,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.25,
+       "hasta": 0.58,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.68,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.68,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.07
+      }
+     ],
+     "escaleras": [
+      0.18
+     ],
+     "ascensores": [
+      0.13
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0.03,
+       "hasta": 0.34,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.16,
+       "hasta": 0.84,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.43,
+       "hasta": 0.66,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.69,
+       "hasta": 0.78,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.79,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.84,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.29,
+      0.37,
+      0.65
+     ],
+     "ascensores": [
+      0.14,
+      0.64
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.9,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.9,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.22,
+      0.73
+     ],
+     "ascensores": [
+      0.62
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "A = edificio ascendente, D = descendente (rótulos del mapa). La línea corre NNO-SSE: A queda al occidente (suroccidente) y D al oriente (nororiente). Una sola entrada desde la calle por edificio, en la cara hacia el viaducto, junto al extremo Gibraltar. En primer piso cada edificio está partido en dos bloques con un paso entre ellos (A: vacío 0.55-0.62; D: 0.58-0.68); los pisos superiores son continuos. El bloque menor de D tiene una puerta sin flecha en su cara hacia Gibraltar, junto a la rampa/escalera que parece bajar al cicloparqueadero (no se contó como entrada). La flecha del sótano es interior (ingreso al cicloparqueadero). En segundo piso un puente paga, ondulado, une A y D bajo los andenes (aprox. A 0.36-0.55, D 0.43-0.62). En tercer piso cada edificio tiene dos pasarelas al andén, cerca de ambos extremos (s≈0.03 y 0.96). Fracciones, proporciones, escaleras y ascensores estimados visualmente de la axonometría."
+}

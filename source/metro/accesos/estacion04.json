@@ -1,0 +1,307 @@
+{
+ "estacion": 4,
+ "nombre": "Timiza",
+ "direccion": "Av. Primero de Mayo / Calle 42 sur - Calle 42c sur",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado sur de la Av. Primero de Mayo",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 4.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.22,
+       "hasta": 0.44,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.53,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.07
+      }
+     ],
+     "escaleras": [
+      0.2
+     ],
+     "ascensores": [
+      0.17
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.3,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.18,
+       "hasta": 0.86,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.36,
+       "hasta": 0.7,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.74,
+       "hasta": 0.84,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.28,
+      0.39,
+      0.69
+     ],
+     "ascensores": [
+      0.17
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.26,
+      0.77
+     ],
+     "ascensores": [
+      0.68
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado norte de la Av. Primero de Mayo",
+   "lado": "N",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.9,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano: cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.18,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.18,
+       "hasta": 0.82,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.3,
+       "hasta": 0.72,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.72,
+       "hasta": 0.84,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.85,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.28,
+      0.87
+     ],
+     "ascensores": [
+      0.22
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.22,
+       "hasta": 0.58,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.66,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.05
+      },
+      {
+       "cara": "calle",
+       "pos": 0.62
+      }
+     ],
+     "escaleras": [
+      0.23
+     ],
+     "ascensores": [
+      0.18
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0.02,
+       "hasta": 0.3,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.2,
+       "hasta": 0.86,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.36,
+       "hasta": 0.66,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.68,
+       "hasta": 0.89,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.84,
+       "hasta": 0.97,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.9,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.28,
+      0.39,
+      0.62
+     ],
+     "ascensores": [
+      0.2
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.4,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.4,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.26,
+      0.69
+     ],
+     "ascensores": [
+      0.2
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "La ficha no trae nombre (Timiza viene del encargo). Anden no se rotula en la ficha: el dibujo muestra vías al centro y andenes a los lados (lateral). A = ascendente (sur), D = descendente (norte). Entradas desde la calle: 2 en D, 1 en A. La entrada de D en pos 0.62 no está en una fachada larga: la flecha entra por el paso abierto entre los dos volúmenes del primer piso (D: 0-0.58 y 0.66-1; A: 0-0.44 y 0.53-1), hacia el este y cerca del costado norte; parece llevar a la escalera del cicloparqueadero (inferido). El segundo piso une A y D con un puente de área paga bajo la línea (aprox. 0.5). El tercer piso de cada edificio llega al andén con dos pasarelas, en 0.05 y 0.95. Solo D tiene sótano; su flecha interior no cuenta como entrada de calle. Posiciones, fracciones y proporciones estimadas a ojo sobre el axonométrico."
+}
