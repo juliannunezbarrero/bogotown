@@ -125,7 +125,11 @@ function sonda(cuadros){
 
 const dormir=ms=>new Promise(r=>setTimeout(r,ms))
 function buscarChrome(dado){
- const l=[dado,process.env.CHROME,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium','/opt/pw-browsers/chromium'].filter(Boolean)
+ // En Windows Chrome cuelga de Archivos de programa o del perfil del usuario, y esas carpetas cambian de nombre con el idioma:
+ // se arman con las variables del sistema en vez de escribirlas.
+ const enWindows=[process.env.ProgramFiles,process.env['ProgramFiles(x86)'],process.env.LOCALAPPDATA].filter(Boolean)
+  .map(d=>join(d,'Google','Chrome','Application','chrome.exe'))
+ const l=[dado,process.env.CHROME,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium','/opt/pw-browsers/chromium',...enWindows].filter(Boolean)
  const c=l.find(existsSync);if(!c)throw Error('No encuentro Chrome: pásalo con --chrome');return c
 }
 async function medir(dist,{chrome,cuadros,software}){
@@ -183,7 +187,9 @@ async function principal(){
  if(!existsSync(join(otra,'index.html'))){
   copia=mkdtempSync(join(tmpdir(),'velocidad-base-'));otra=join(copia,'dist')
   const tar=join(copia,'dist.tar')
-  execFileSync('git',['archive','-o',tar,contra,'dist'],{cwd:raiz});execFileSync('tar',['-xf',tar,'-C',copia]);rmSync(tar)
+  // El tar de GNU lee «C:\…» como si C fuera un servidor remoto y no se conecta: se extrae parado en la carpeta, con nombre
+  // relativo, que no lleva dos puntos. Da igual qué tar haya en el camino.
+  execFileSync('git',['archive','-o',tar,contra,'dist'],{cwd:raiz});execFileSync('tar',['-xf','dist.tar'],{cwd:copia});rmSync(tar)
  }
  try{
   const antes=[],ahora=[];let filas
