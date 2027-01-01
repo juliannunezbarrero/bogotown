@@ -325,7 +325,30 @@ export function* dibujarAccesos(b,i,n){
    for(const [u,v,p,q] of [[s0,s1,l0,l0+t],[s0,s1,l1-t,l1],[s0,s0+t,l0,l1],[s1-t,s1,l0,l1]])caja(b,M,'#c9c6bd',u,v,p,q,yS,a.y1-.3)
    if(n)for(let c=s0+3;c<s1-2;c+=6)caja(b,M,'#ffffff',c,c+1.6,(l0+l1)/2-.3,(l0+l1)/2+.3,a.y1-.36,a.y1-.32)
    if(n===2)signo(b,M,'SOTANO  CICLOPARQUEADEROS',(s0+s1)/2,(l0+l1)/2,yS+2.6,M.a+PI/2,n,grisOscuro,.5)
+   // Cicloparqueadero: filas dobles de soportes en U (uno cada 0,9 m), con franja amarilla en el piso y bicis en parte de los
+   // puestos. Soportes y bicis son planos de dos caras (no cajas): son miles y van bajo tierra.
+   const doble=(c,u,l0,l1,h0,h1)=>{const q=[P(M,u,l0,yS+h0),P(M,u,l1,yS+h0),P(M,u,l1,yS+h1),P(M,u,l0,yS+h1)];cara(b,c,q);cara(b,c,q.slice().reverse())}
+   for(const f of a.filasBici){
+    caja(b,M,borde,f.s0,f.s1,f.l-1.85,f.l-1.75,yS,yS+.01);caja(b,M,borde,f.s0,f.s1,f.l+1.75,f.l+1.85,yS,yS+.01)
+    if(n<2)continue
+    for(let c=f.s0+.45,k=0;c<f.s1;c+=.9,k++){
+     // Soporte en U invertida: dos patas y el travesaño, planos a lo largo de la fila.
+     doble(acero,c,f.l-.45,f.l-.39,0,.85);doble(acero,c,f.l+.39,f.l+.45,0,.85);doble(acero,c,f.l-.39,f.l+.39,.79,.85)
+     // Bicis estacionadas en parte de los puestos, de perfil junto al soporte: dos ruedas y el cuadro.
+     for(const m of [-1,1]){if((k*7+(m>0?3:0)+((a.s0*13)|0))%3)continue
+      const col=['#c0392b','#2c6fb5','#2f2f2f','#e0a526','#3e8e41'][(k+(m>0?2:0))%5],l0=f.l+m*.15,l1=f.l+m*1.75,ls=min(l0,l1),le=max(l0,l1),u=c+.1
+      const rueda=lc=>{const q=[];for(let i=0;i<8;i++){const t=i*PI/4+PI/8;q.push(P(M,u,lc+.31*Math.cos(t),yS+.33+.31*Math.sin(t)))}
+        // Octágono en tres cuadriláteros (las caras llevan coordenadas de textura para cuatro esquinas).
+        for(const [i,j,k,l] of [[0,1,2,3],[0,3,4,7],[4,5,6,7]]){const c4=[q[i],q[j],q[k],q[l]];cara(b,'#1d1f21',c4);cara(b,'#1d1f21',c4.slice().reverse())}}
+      rueda(ls+.31);rueda(le-.31)
+      doble(col,u,ls+.31,le-.31,.42,.5);doble(col,u,ls+.5,ls+.56,.5,.88);doble('#1d1f21',u,ls+.38,ls+.72,.88,.93)
+     }
+    }
+   }
   }
+  // Boca de la escalera al sótano en la planta baja: letrero colgado.
+  if(n&&a.sotano!=null)for(const t of a.tramos)if(min(t.y0,t.y1)<a.y1-1){const arriba=t.y1>t.y0?t.s1:t.s0,d=Math.sign(arriba-(t.y1>t.y0?t.s0:t.s1))
+   signo(b,M,'SOTANO  CICLOPARQUEADEROS',arriba+d*1.2,t.l+t.lado*.6,a.y1+2.5,M.a+(d>0?-PI/2:PI/2),n,'#1f5fa8',.42)}
   ascensor(b,M,a.asc,[...(a.sotano!=null?[a.sotano]:[]),...a.niveles.map(([,y])=>y)],n)
   if(!a.mezz)pasarela(b,e,e.puentes.find(q=>q.acceso===a),n)
   yield

@@ -281,6 +281,10 @@ function cruces(e){
  }
 }
 const SOTANO=3.6
+// Cupos de cicloparqueadero por estación (número de estación, 1 Gibraltar … 16 Calle 72), según la Empresa Metro (El Tiempo,
+// 20-feb-2025, «Así será cada piso de las estaciones del metro de Bogotá»). En las estaciones con sótano van ahí; en 1, 2, 6 y 8
+// (mezzanine, sin sótano) van en el primer piso.
+export const CUPOS_BICI={1:1000,2:1250,3:750,4:750,5:750,6:500,7:500,8:500,9:250,10:750,11:250,12:250,13:500,14:500,15:500,16:750}
 // Puentes peatonales de la calle al segundo piso. Puente Aranda está dentro de la glorieta de la carrera 50 y se llega por puentes
 // sobre la calzada: salen del área sin pago del piso 2 (posición en la ficha, 0 Gibraltar … 1 Calle 72), a los dos costados, con el
 // tablero hasta `hasta` metros del eje (pasada la calzada de la glorieta) y de ahí una escalera hasta la acera.
@@ -308,7 +312,7 @@ function armarSotano(e,a,L,tramo){
  }
 }
 function armarZonas(e,a){
- a.salas=[];a.torniquetes=[];a.bicis=[]
+ a.salas=[];a.torniquetes=[];a.bicis=[];a.filasBici=[]
  const z=a.ficha?.zonas;if(!z)return
  const largo=a.s1-a.s0,S=t=>a.s0+t*largo,fondo=min(5,(a.l1-a.l0)*.35)
  const alturas={0:a.sotano,1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
@@ -336,7 +340,7 @@ function armarZonas(e,a){
      for(const lado of lados){const [l0,l1]=franjaDe(lado);if(libre(u,v,l0,l1)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});puesto=true;break}}
      u=puesto?v+.6:u+1.5
     }
-   }else if(tipo==='cicloparqueadero'&&(nivel==='1'||nivel==='0')){
+   }else if(tipo==='cicloparqueadero'&&nivel==='1'){
     // En tramos de hasta 8 m por los dos costados, saltando escaleras y ascensor.
     for(let u=s0;u<s1-2;u+=8.5)for(const lado of [calle,-calle]){const [l0,l1]=franjaDe(lado),v=min(s1,u+8);if(libre(u,v,l0,l1))a.bicis.push({s0:u,s1:v,l0,l1,y})}
    }else if(tipo==='paga_metro'&&nivel==='2'){
@@ -346,6 +350,31 @@ function armarZonas(e,a){
     }
    }
   }
+ }
+ // Sótano: cicloparqueadero con los cupos oficiales de la estación (CUPOS_BICI). Filas dobles de soportes a lo largo, uno cada
+ // 0,9 m con una bici a cada lado (1,8 m), y pasillos de 1,8 m; salta la escalera, el ascensor y las salas, y deja 1,5 m junto a
+ // los muros. Se llena desde la escalera hacia el fondo hasta completar los cupos.
+ const cupos=CUPOS_BICI[e.i+1]
+ if(a.sotano!=null&&cupos){
+  const yS=a.sotano,tope=[...a.tramos.filter(t=>min(t.y0,t.y1)<a.y1-1).map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,franjaTramo(t)[0]-1,franjaTramo(t)[1]+1]),
+   [a.asc.s-2.6,a.asc.s+2.6,a.asc.l-2.6,a.asc.l+2.6],...a.salas.filter(q=>q.y===yS).map(q=>[q.s0-1,q.s1+1,q.l0-1,q.l1+1])]
+  const suelta=(s0,s1,l0,l1)=>!tope.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+  const bajada=a.tramos.find(t=>min(t.y0,t.y1)<a.y1-1),desde=bajada&&(bajada.s0+bajada.s1)/2>(a.b0+a.b1)/2?-1:1
+  let faltan=Math.ceil(cupos/2)
+  for(let k=0;faltan>0;k++){
+   const filas=[];for(let l=a.l0+1.5+1.8;l<a.l1-1.5-1.8+.01;l+=5.4)filas.push(l)
+   if(!filas.length)break
+   // Tramos de cada fila a lo largo del sótano, recorridos desde el lado de la escalera.
+   const tramos=[]
+   for(const l of filas)for(let u=a.b0+1.5;u<a.b1-1.5-.9;){
+    let v=u;while(v+.9<a.b1-1.5&&suelta(u,v+.9,l-1.8,l+1.8))v+=.9
+    if(v-u>=1.8){tramos.push({s0:u,s1:v,l,y:yS});u=v+1.8}else u+=.9
+   }
+   tramos.sort((p,q)=>desde*((p.s0+p.s1)-(q.s0+q.s1)))
+   for(const f of tramos){if(faltan<=0)break;const n=min(faltan,Math.round((f.s1-f.s0)/.9));if(desde>0)f.s1=f.s0+n*.9;else f.s0=f.s1-n*.9;faltan-=n;a.filasBici.push(f)}
+   break
+  }
+  a.cuposBici=2*a.filasBici.reduce((t,f)=>t+Math.round((f.s1-f.s0)/.9),0)
  }
 }
 function armarAcceso(e,a){
