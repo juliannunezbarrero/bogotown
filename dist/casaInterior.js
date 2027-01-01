@@ -8,7 +8,8 @@
 // y una línea en INTERIORES con la clave que lleva la casa en casas.js.
 import {materiales,Obra,atlas} from './casaObra.js'
 export const INTERIORES={
- niza:()=>import('./interiorNiza.js').then(m=>m.niza)
+ niza:()=>import('./interiorNiza.js').then(m=>m.niza),
+ tejo:()=>import('./tejoCancha.js').then(m=>m.cancha)
 }
 const {hypot,max,abs,exp}=Math
 const pausa=()=>new Promise(r=>setTimeout(r,0))

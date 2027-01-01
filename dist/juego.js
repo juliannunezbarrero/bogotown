@@ -598,11 +598,12 @@ function disparoJugador(x,y,z,tx,ty,tz,delito){
 const gente=personajes({T,scene,p,altura})
 const coches=bebes()
 const ambulantes=vendedores({T,scene,altura})
-// Quien espera el bus y el malabarista del semáforo no hacen falta para entrar: se traen con la ciudad ya abierta.
-let paraderos=null,malabares=null
+// Quien espera el bus, el malabarista del semáforo y el aviso del tejo no hacen falta para entrar: se traen con la ciudad ya abierta.
+let paraderos=null,malabares=null,puertaDeTejo=null
 addEventListener('juego-listo',()=>{
  import('./esperaSitp.js').then(m=>{paraderos=m.esperaSitp({altura})}).catch(e=>console.warn('Sin gente en los paraderos.',e))
  import('./malabarista.js').then(m=>{malabares=m.malabarista({altura,compilar:g=>renderer.compileAsync(g,camera,scene),contexto:()=>puedeSonar()?ac:null})}).catch(e=>console.warn('Sin malabarista.',e))
+ import('./tejoPuerta.js').then(m=>{puertaDeTejo=m.puertaTejo({T,scene,altura})}).catch(e=>console.warn('Sin aviso de tejo.',e))
 },{once:true})
 const usada=calleViva({altura})
 const jauria=perros()
@@ -632,7 +633,7 @@ const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigo
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
 const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
-const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
+const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,enJuego:()=>!!canchaTejo?.ocupado,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
 const mecanica=taller({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),auto:()=>ultimoAuto,reparar:c=>desgasteAutos.reparar(c),ley,alPagar:()=>ruidos.compra()})
 let ultimoAuto=null
@@ -651,15 +652,26 @@ function comer(puesto){
 }
 const tienda=armeria({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),alComprar:()=>ruidos.compra()})
 const jugador=accion({T,scene,camera,p,contacto,altura,bloqueo:blocked,piso,say,sonido:(i,id)=>id?ruidos.disparo(id):i===-1?ruidos.vacio():ruidos.gesto(i),
- habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
+ habilitado:()=>!paused&&!viajando&&!hogar.ocupado&&!canchaTejo?.ocupado&&!clean&&!jugadorSalud.muerto&&cargaInicial.hidden&&!document.hidden,
  activar:soltarVista,invalidar:()=>suavizado.invalidar(),tercera:tercera&&!soloVista,estatica:soloVista,alDisparar:disparoJugador,persona:personaDe(ropero.puesta)})
 const vestuario=ropa({hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),vestir:id=>jugador.vestir(id),alComprar:()=>ruidos.compra()})
 const hogar=casas({parqueo,hud:$('#hud'),say,gente,liberar:()=>raton?.soltar(),p,auto:()=>ultimoAuto,curar:n=>jugadorSalud.curar(n),alPagar:()=>ruidos.compra(),
  mundo:{T,scene,mats,altura,piso,camera,renderer,jugador,invalidar:()=>suavizado.invalidar(),
   puede:()=>viajando||jugadorSalud.muerto?tr('Espera a llegar'):ley.estrellas?tr('Con la policía detrás no te dejan subir'):null}})
+// La cancha de tejo se trae la primera vez que alguien va a jugar.
+let canchaTejo=null
+const anteTejo=()=>!piso.enBus&&!piso.enTerminal&&!piso.estacion&&!!puertaDeTejo?.cerca(p)
+function irATejo(){
+ return import('./tejo.js').then(m=>{
+  canchaTejo??=m.tejo({T,p,hud:$('#hud'),say,ruidos,liberar:()=>raton?.soltar(),bolsa:arsenal,ir:(x,z,a,nombre)=>viajar(x,z,a,.13,nombre),
+   mundo:{T,scene,mats,altura,piso,camera,renderer,jugador,invalidar:()=>suavizado.invalidar(),
+    puede:()=>viajando||jugadorSalud.muerto?tr('Espera a llegar'):ley.estrellas?tr('Con la policía detrás no te dejan entrar'):null}})
+  return canchaTejo.entrar()
+ }).catch(e=>console.warn('Tejo',e))
+}
 async function viajar(x,z,a,pitch,nombre,reinicio=false,tablero=0,porMapa=false){
  if(viajando)return
- hogar.cancelar()
+ hogar.cancelar();canchaTejo?.cancelar()
  soltarVista();viajando=true;stop();sincronizarAudio()
  $('#status').textContent=tr('Preparando {nombre}…',{nombre:tr(nombre)});$('#loading').hidden=false
  try{
@@ -724,7 +736,7 @@ const prediosChico=[null,data[0]]
 const navegacion=mapa(p,estado=>{
  paused=estado;stop()
  sincronizarAudio()
-},(x,z,a,pitch,nombre,reinicio,tablero)=>{uso.viaje(x,z);return viajar(x,z,a,pitch,nombre,reinicio,tablero,true)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)],enEncargo)
+},(x,z,a,pitch,nombre,reinicio,tablero)=>{uso.viaje(x,z);return viajar(x,z,a,pitch,nombre,reinicio,tablero,true)},paradasCiudad,()=>enEncargo()?[...(mision.activa?mision.puntos():[]),...camello.puntos(),...red.puntos()]:[...mision.puntos(),...(puertaDeTejo?.puntos()??[]),...tienda.puntos(),...mecanica.puntos(),...vestuario.puntos(),...hogar.puntos(),...camello.puntos(),...red.puntos()],()=>[prediosChico,...ciudad.vecinas(p.x,p.z,600)],enEncargo)
 // De desarrollo: sólo con ?pruebas=1 salen en el menú y responden las teclas I, L y T.
 const pruebas=opciones.get('pruebas')==='1'
 const herramienta=()=>{const b=document.createElement('button');b.className='wide';if(pruebas)$('#graficos').append(b);return b}
@@ -924,13 +936,14 @@ $('#chatMando').onclick=()=>{pause();$('#chat .abrir').click()}
 $('#cancelarMando').onclick=()=>{pause();$('#mision').click()}
 for(const cuando of ['cambio-idioma','guardar-lugar'])addEventListener(cuando,()=>{
  // En la avioneta o dentro de una casa no hay punto de calle al cual volver.
- if(p.seat?.avion||hogar.adentro||viajando)return
+ if(p.seat?.avion||hogar.adentro||canchaTejo?.adentro||viajando)return
  try{sessionStorage.setItem('bogotown.regreso',[p.x,p.z,Math.atan2(Math.sin(p.a),Math.cos(p.a)),.09].map(n=>n.toFixed(3)).join())}catch{}
 })
 function use(){
  if(paused||viajando||jugador.marcha.enVuelo||jugador.salto>.025)return
  // Adentro de la casa E solo sirve para lo de la casa.
- if(hogar.usar()){uiTime=-1e4;return}
+ if(hogar.usar()||canchaTejo?.usar()){uiTime=-1e4;return}
+ if(anteTejo()){void irATejo();uiTime=-1e4;return}
  const cabina=p.seat?.avion?null:elevador()
  if(cabina){cabina.usar();ruidos.gesto(5);uiTime=-1e4;return}
  if(!p.seat?.avion&&!piso.enBus&&gente.hablar()){uiTime=-1e4;return}
@@ -1052,9 +1065,10 @@ addEventListener('keyup',e=>keys[e.code]=false)
 addEventListener('blur',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();sincronizarAudio()})
 raton=mirada(view,{
- disponible:()=>!paused&&!viajando&&cargaInicial.hidden&&!document.hidden&&!gente.ocupado&&!hogar.ocupado,
+ disponible:()=>!paused&&!viajando&&cargaInicial.hidden&&!document.hidden&&!gente.ocupado&&!hogar.ocupado&&!canchaTejo?.menu,
  limpia:()=>clean,cambiar:updateUI,pausar:pause,
  mover(dx,dy,tactil){
+  if(canchaTejo?.mover(dx,dy,tactil))return
   soltarVista()
   orientar(p,dx,dy,tactil)
  }
@@ -1065,7 +1079,7 @@ mandoListo.then(m=>{joy=m.mando(document,{p,
  incompatible:()=>say(tr('Este navegador no reconoce los botones de tu mando')),
  desconectado:()=>{if(!paused){pause();$('#sinMando').hidden=false}},
  interfaz:()=>photo(),panorama,enMapa:navegacion.mando,
- mirar:raton.rotar,atacar:jugador.gatillos,saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
+ mirar:raton.rotar,atacar:(da,apunta)=>{if(!canchaTejo?.gatillo(da))jugador.gatillos(da,apunta)},saltar:()=>jugador.tecla('Space'),arma:()=>jugador.tecla('KeyQ'),
  usar:use,camara:switchCam,pausa:pause,mapa:()=>$('#mini').click(),camello:()=>camello.alternar(),pito:pitar})}).catch(e=>console.warn('Mando',e))
 const pad=$('#pad')
 let zonaPad
@@ -1182,7 +1196,7 @@ function mini(){
  etiquetasMini=nombresMini(map,tramosMini,p,scale,rumboMini)
  const encargo=enEncargo()
  empezarIconos(rumboMini)
- if(!encargo){tienda.mini(map,p,scale);mecanica.mini(map,p,scale);vestuario.mini(map,p,scale);hogar.mini(map,p,scale)}
+ if(!encargo){puertaDeTejo?.mini(map,p,scale);tienda.mini(map,p,scale);mecanica.mini(map,p,scale);vestuario.mini(map,p,scale);hogar.mini(map,p,scale)}
  if(!encargo||mision.activa)mision.mini(map,scale)
  else mision.sucio=false
  camello.mini(map,scale);red.mini(map,scale);ley.mini(map,scale,puntoMini)
@@ -1301,7 +1315,7 @@ function tick(now){
   if(gas||s||turn||fwd||right||joy.f||joy.side)soltarVista()
   if(!p.seat)p.a+=turn*dt*1.95
   let f=clamp(gas+(p.seat?0:fwd)+joy.f,-1,1),side=clamp(s+right+joy.side+(p.seat?turn:0),-1,1)
-  if(hogar.ocupado)f=side=0
+  if(hogar.ocupado||canchaTejo?.ocupado)f=side=0
   let it=Math.ceil(dt/.016)
   p.seat?.leer?.(keys,joy.vuelo)
   const freno=keys.Space||joy.freno
@@ -1394,7 +1408,7 @@ function tick(now){
    scene.userData.vidaZonaG?.(dt)
    gente.actualizar(dt,now)
   }
-  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);red.actualizar(dt,jugador.estado)}
+  if(cargaInicial.hidden){mision.actualizar(dt,now);camello.actualizar(dt,now);jugadorSalud.actualizar(dt);malos.actualizar(dt);ley.actualizar(dt,(jugador.estado.velocidad||0)<.5);mecanica.actualizar();if(!quieta)hogar.actualizar(dt);canchaTejo?.actualizar(dt);red.actualizar(dt,jugador.estado)}
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
   if(now-uiTime>90){
    const volando=p.seat?.avion
@@ -1404,14 +1418,16 @@ function tick(now){
     informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(2550+altura(p.x,p.z)+piso.offset))})+'   ·   '+(pct>.05?'↗ +':pct<-.05?'↘ −':'→ ')+tr('{n} %',{n:Math.abs(pct).toFixed(1).replace('.',coma)}))
    }
    mostrarTablero(piso.itinerario??piso.proximos)
-   informar('#road',hogar.adentro?hogar.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?(tableroBus?.titulo(piso.itinerario)??'TransMilenio'):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
+   informar('#road',hogar.adentro?hogar.lugar:canchaTejo?.adentro?canchaTejo.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?(tableroBus?.titulo(piso.itinerario)??'TransMilenio'):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
    informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
-   const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null
-   $('#action').hidden=hogar.adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(cabina||cerca||charlar||comida)
+   const cabina=volando?null:elevador(),adentro=hogar.adentro||canchaTejo?.adentro,casa=hogar.adentro?hogar.etiqueta():canchaTejo?.adentro?canchaTejo.etiqueta():null,alTejo=!adentro&&!volando&&anteTejo()
+   puertaDeTejo?.actualizar(p)
+   $('#action').hidden=adentro?!casa:volando?!p.seat.puedeBajar():p.seat?abs(p.v)>1.05:!(alTejo||cabina||cerca||charlar||comida)
    if(casa)informar('#action span',casa)
-   else if(hogar.adentro){} // adentro no se ofrece nada de la calle
+   else if(adentro){} // adentro no se ofrece nada de la calle
+   else if(alTejo)informar('#action span',tr('Entrar al tejo'))
    else if(cabina)informar('#action span',tr(cabina.texto))
    else if(charlar)informar('#action span',charlar)
    else if(comida&&(jugadorSalud.vida<100||!cerca))informar('#action span',tr('Comprar {comida} · {precio}',{comida:tr(comida.nombre),precio:pesos(comida.precio)}))
@@ -1602,6 +1618,7 @@ function comprobarInicio(){
   dispatchEvent(new Event('juego-listo'))
   cargaInicial.hidden=true;cargaInicial.classList.add('visto');cargaInicial.querySelector('.idiomas')?.remove()
   if(porteriaVisita)void hogar.visitar(visita)
+  if(opciones.get('tejo')==='1')void irATejo()
   if(puerta)puerta.activa=true
   if(!silenciado)void ruidos.cargar()
   if((modoVuelo==='medir'||modoVuelo==='aire'))void prepararMedicion()

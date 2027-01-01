@@ -111,8 +111,9 @@ try{
  for(const n of ['multijugador','figurasSala','telefono','salto','impactos','arsenal','personajes','cartografia','enemigos','idioma','leyendas','jinete','cicloviaPoses'])copyFileSync(new URL(n+'.js',dist),join(tmp,n+'.js'))
  const traer=n=>import(pathToFileURL(join(tmp,n+'.js'))),T=await import('../dist/three.module.min.js')
  const [{multijugador},{abrirSala,figurasSala},{personaJugador}]=await Promise.all(['multijugador','figurasSala','enemigos'].map(traer))
+ let enTejo=false
  const vidaPropia={dañar(){}},scene=new T.Scene(),p={x:390,z:-139,a:0,v:0,seat:null},hud=new Elemento()
- const red=multijugador({T,scene,p,hud,altura:()=>12,piso:{offset:0,apoyo:()=>0},say(){},salud:vidaPropia,ir(){}}),panel=hud.children.find(h=>h.id==='enLinea')
+ const red=multijugador({T,scene,p,hud,altura:()=>12,piso:{offset:0,apoyo:()=>0},say(){},salud:vidaPropia,ir(){},enJuego:()=>enTejo}),panel=hud.children.find(h=>h.id==='enLinea')
  panel.querySelector('.nombre').value='QA';panel.querySelector('.sala').value='prueba';panel.querySelector('.entrar').onclick()
  const llega=m=>conector.onmessage({data:JSON.stringify(m)}),raiz=()=>scene.getObjectByName('Jugadores de la sala')
  const rato=async f=>{for(let k=0;k<400&&!f();k++)await new Promise(r=>espera(r,5));assert.ok(f(),'No cargó calle/sala.bin')}
@@ -129,6 +130,11 @@ try{
  const revisar=(avance,donde)=>{const l=lugares();assert.equal(l.length,gentio.length,donde+': se dibujan '+l.length+' de '+gentio.length)
   for(const g of gentio){const q=l.find(q=>Math.hypot(q.x-g.x-avance,q.z-g.z)<.6);assert.ok(q&&q.m.visible&&raiz().visible,donde+': falta '+g.id);assert.equal(q.m.name,'Jugadores '+personaJugador(g.id),'Cada uno con su propia persona')}}
  revisar(0,'Quietos')
+ // En el tejo no se dibuja a quien quedaría encima de uno; al terminar, vuelve.
+ {const {x,z}=p,g=gentio[0];Object.assign(p,{x:g.x,z:g.z});enTejo=true;red.actualizar(1/60,{})
+  const l=lugares();assert.ok(!l.some(q=>Math.hypot(q.x-g.x,q.z-g.z)<2.7),'Alguien quedó encima');assert.ok(l.length>20,'Los demás se siguen viendo: '+l.length)
+  enTejo=false;Object.assign(p,{x,z});red.actualizar(1/60,{})}
+ revisar(0,'Después del tejo')
  scene.traverse(o=>{
   if(!o.isMesh)return
   assert.ok(!/Capsule|Sphere/.test(o.geometry.type),'Volvió la cápsula: '+o.name)
@@ -182,7 +188,7 @@ try{
   // Y al revés: el atropellado sale despedido.
   p.seat=null;Object.assign(p,{x:vivo.x+40,z:vivo.z,v:0});cuadros(2);vidaPropia.dañar=n=>danos.push(n)
   const z=p.z;llega({t:'golpe',de:id,daño:64,p:1,c:[0,1,8]});cuadros(90);assert.deepEqual(danos,[64]);assert.ok(p.z-z>.8&&p.z-z<4,'Empujón: '+(p.z-z))
-  llega({t:'golpe',de:id,daño:24});llega({t:'golpe',de:id,daño:24,p:1,c:['x',null,1e9]});assert.deepEqual(danos,[64,12,24],'La bala a la mitad, el puño completo')
+  enTejo=true;llega({t:'golpe',de:id,daño:90});enTejo=false;assert.deepEqual(danos,[64],'En el tejo nadie lo golpea');llega({t:'golpe',de:id,daño:24});llega({t:'golpe',de:id,daño:24,p:1,c:['x',null,1e9]});assert.deepEqual(danos,[64,12,24],'La bala a la mitad, el puño completo')
  }
 
  // El zapato que pisa se queda donde pisó.

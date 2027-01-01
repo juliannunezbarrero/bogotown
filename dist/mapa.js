@@ -33,7 +33,7 @@ const conPunto=new Set([
 const ancho=43200,medioZ=4300,mitad=ancho/2
 const ZONAS=['#37454e','#23594c','#20483e','#286b8e','#306457','#39505b']
 // Los tipos de la leyenda del mapa grande, en orden, con su nombre en plural.
-const TIPOS_MAPA=[['arma','Armerías'],['llave','Talleres'],['camiseta','Ropa'],['casa','Casas'],['encargo','Encargos']]
+const TIPOS_MAPA=[['tejo','Tejo'],['arma','Armerías'],['llave','Talleres'],['camiseta','Ropa'],['casa','Casas'],['encargo','Encargos']]
 const COSTURA=[2785,2829]
 // Píxeles por metro: con cuánto se abre el mapa, a cuánto se acerca al elegir un lugar y desde dónde se dibuja cuadra por cuadra.
 const APERTURA=.25,CERCA=.3,CUADRAS=.3

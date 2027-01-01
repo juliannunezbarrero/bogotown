@@ -111,6 +111,11 @@ const pieza=(g,...q)=>{g.beginPath();q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.move
 const disco=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
 // Cada glifo cabe en un círculo de radio 10 con centro en 0,0. g ya trae el color; hueco es el color del fondo.
 const GLIFOS={
+ // El bocín con sus cuatro mechas rosadas, como en el aviso de la cancha.
+ tejo(g){
+  g.lineWidth=2.2;g.beginPath();g.arc(0,0,3.5,0,Math.PI*2);g.stroke();g.fillStyle='#c2185b'
+  for(const [x,y] of [[0,-1],[1,0],[0,1],[-1,0]])pieza(g,[x*9,y*9],[x*4.6-y*3,y*4.6+x*3],[x*4.6+y*3,y*4.6-x*3])
+ },
  arma(g){
   g.fillRect(-6.5,-4.2,13,3.9);pieza(g,[-5.8,-.5],[-1.6,-.5],[-2.9,5.6],[-7,5.6])
   g.lineWidth=1.4;g.beginPath();g.arc(-.5,-.2,2.5,0,Math.PI);g.stroke()
