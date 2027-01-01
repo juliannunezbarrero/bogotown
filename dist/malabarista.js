@@ -9,6 +9,7 @@ import {traffic} from './cars.js'
 import {persona,vestir,soltar,animar,porVestir,brazo,rojoRestante} from './vendedores.js'
 import {ALTO,CLAVAS,PULSO,VUELO,PASO,PRISA,BOCANADA,PIDE,MINIMO,MARGEN,azar,baile,clava,conMalabarista,pose,primero,enLinea,siguienteCarro,alOtroLado,regreso,metros,sigue} from './malabares.js'
 import {fuego} from './fuego.js'
+import {canal} from './volumen.js'
 const {sin,cos,atan2,hypot,abs,min,max,floor,round,PI}=Math
 const GENTE=mobile?['hombre20','hombre17']:['hombre20','hombre17','mujer07','mujer14','hombre05']
 // Alcance en metros.
@@ -272,7 +273,7 @@ export function malabarista({altura,compilar,contexto=()=>null}){
   const f=c.createBufferSource(),paso=c.createBiquadFilter(),vol=c.createGain(),alto=.16*(1-d/45)**2
   f.buffer=b;paso.type='lowpass';paso.frequency.setValueAtTime(300,t);paso.frequency.linearRampToValueAtTime(1100,t+.25);paso.frequency.exponentialRampToValueAtTime(160,t+1.4)
   vol.gain.setValueAtTime(.0001,t);vol.gain.linearRampToValueAtTime(alto,t+.18);vol.gain.setValueAtTime(alto,t+.9);vol.gain.exponentialRampToValueAtTime(.0001,t+1.45)
-  f.connect(paso).connect(vol).connect(c.destination);f.start(t);f.onended=()=>vol.disconnect()
+  f.connect(paso).connect(vol).connect(canal(c,'ambiente'));f.start(t);f.onended=()=>vol.disconnect()
  }
  return {
   actualizar(dt,p,now){

@@ -44,12 +44,12 @@ export function corriente(x,z){
  return {dx,dz,peso:unidad(1-distancia/20)**2}
 }
 
-export function paisajeSonoro(ac,mezcla,mobile){
+export function paisajeSonoro(ac,mezcla,mobile,musica=mezcla){
  let banco,proxima=0,maleta=0,proximaRueda=0,proximoFreno=0,proximaPuerta=0
  let rodando=null,vecinas
  let px=Infinity,pz=Infinity,agua,hojas=0,publico=0,panVoces=0
  const capas=new Map(),eventos=new Map()
- const presupuesto=mobile?3:5,barT=musicaT(ac,mezcla)
+ const presupuesto=mobile?3:5,barT=musicaT(ac,musica)
  function efecto(nombre,t,nivel,pan=0,ritmo=1,fin=pan,propio=false){
   if(!banco||nivel<.003)return false
   // El bus abordado tiene prioridad incluso con las tres voces móviles ocupadas.

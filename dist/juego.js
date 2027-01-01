@@ -916,6 +916,7 @@ function pause(){
 }
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
+import('./menuVolumen.js').then(m=>m.menuVolumen($('#volumenes'))).catch(e=>console.warn('Volumen',e))
 $('#sonidoMando').onclick=audio
 $('#zoomMando').oninput=e=>{escalaMini=Number(e.target.value)}
 $('#mapaMando').onclick=()=>{pause();$('#mini').click()}
