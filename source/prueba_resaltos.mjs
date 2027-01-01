@@ -161,6 +161,54 @@ assert.equal(sobreElAnden(muestra),2,'sobre el andén el resalto no debería col
 const medioFuera=evaluarResalto(p=>[p>0?0.4:-3.1],FORMAS)
 assert.equal(medioFuera({...muestra,u:1,v:0}),2,'no comprueba los extremos del resalto')
 
+// --- El lomo es suelo, no un empujón ---------------------------------------
+// Lo primero que se hizo fue sacudir la carrocería al pasar por encima, y estaba mal: el carro atravesaba el lomo
+// y recibía el empujón después, así que la llanta se hundía en el amarillo y el tráfico pasaba como si nada.
+// Ahora alturaResalto() devuelve rasante y ubicarAuto() apoya las cuatro ruedas encima. Eso hace que lo sienta
+// cualquier vehículo, no sólo el del jugador, y que el carro cabecee al subir un eje y al subir el otro.
+const cuerpo=fuente.slice(fuente.indexOf('export function alturaResalto'),fuente.indexOf('export function resaltoEn'))
+assert.ok(cuerpo.includes('perfilResalto'),'alturaResalto no usa el mismo perfil que se dibuja')
+const alturaDe=new Function('FORMAS','perfilResalto','resaltos','min','max','abs',
+ 'let cajaX0=-1e9,cajaX1=1e9,cajaZ0=-1e9,cajaZ1=1e9;'+cuerpo.replace('export function','return function'))
+for(const forma of [0,1,2,3]){
+ const q={x:0,z:0,u:0,v:-1,ancho:8,w:8,forma}
+ const h=alturaDe(FORMAS,perfil,[q],Math.min,Math.max,Math.abs)
+ const f=FORMAS[forma]
+ assert.equal(h(0,f.largo),0,f.nombre+': levanta suelo fuera del lomo')
+ assert.equal(h(0,0),f.alto,f.nombre+': la cresta no llega a su alto')
+ assert.equal(h(9,0),0,f.nombre+': levanta fuera de la calzada, a lo ancho')
+ // Sube y baja: nada de escalones.
+ let previo=0
+ for(let t=-f.largo/2+.01;t<=0;t+=f.largo/12){const y=h(0,-t);assert.ok(y>=previo-1e-9,f.nombre+': el lomo baja mientras sube');previo=y}
+ // A lo ancho es parejo, que es lo que lo hace cruzable por cualquier carril.
+ assert.equal(h(3,0),h(-3,0),f.nombre+': no levanta igual en los dos carriles')
+}
+// Y la caja que lo rodea no puede dejar fuera nada de lo que sí levanta.
+const conCaja=new Function('FORMAS','perfilResalto','resaltos','min','max','abs',
+ 'let cajaX0,cajaX1,cajaZ0,cajaZ1;'+
+ fuente.slice(fuente.indexOf('function encerrarResaltos'),fuente.indexOf('// Cuánto levanta el suelo el resalto'))+
+ cuerpo.replace('export function alturaResalto','function alturaResalto')+
+ ';encerrarResaltos();return alturaResalto')
+const q8={x:0,z:0,u:0,v:-1,ancho:8,w:8,forma:2}
+const conC=conCaja(FORMAS,perfil,[q8],Math.min,Math.max,Math.abs)
+assert.equal(conC(0,0),FORMAS[2].alto,'la caja deja fuera la cresta del resalto')
+assert.equal(conC(3.9,0),FORMAS[2].alto*perfil(2,.5),'la caja recorta el resalto a lo ancho')
+assert.equal(conC(50,50),0,'la caja no está descartando lo que queda lejos')
+
+// --- El ancho se mide, no se cree -----------------------------------------
+// OSM da el ancho de la vía en el mapa y en una calzada de tres carriles se queda corto: tapaba dos.
+const ramaAncho=fuente.slice(fuente.indexOf("if(q.que==='resalto'){"),fuente.indexOf("if(q.que==='zanja'){"))
+assert.ok(ramaAncho.includes('q.ancho='),'evaluar() ya no fija el ancho del resalto')
+const mideAncho=new Function('calleCercana','FORMAS',
+ 'return function(q){'+ramaAncho+' return "no contestó"}')
+// Calzada de 10 m, el resalto traía 5,2 de OSM: tiene que acabar cruzando casi toda.
+// El resalto va en x, así que la calzada se mide a lo ancho en z: 10 m entre sardineles.
+const calzada10=mideAncho((x,z)=>[Math.abs(z)<5?-1:1],FORMAS)
+const ancho={que:'resalto',x:0,z:0,u:1,v:0,w:5.2,forma:3}
+assert.equal(calzada10(ancho),1,'el resalto de una calzada de 10 m no se colocó')
+assert.ok(ancho.ancho>7.5,'en una calzada de 10 m el resalto sólo cruza '+ancho.ancho+' m')
+assert.ok(ancho.ancho<10,'el resalto llega hasta el sardinel: tiene que dejar un palmo')
+
 // --- El dibujo está enganchado --------------------------------------------
 assert.match(fuente,/que:'resalto'/,'calleViva.js ya no crea los resaltos')
 assert.match(fuente,/lomoResalto/,'calleViva.js ya no dibuja el lomo')
@@ -170,6 +218,20 @@ assert.match(juego,/enlazarResaltos\(resaltoEn\)/,'juego.js no enlaza los resalt
 const sonidos=readFileSync(new URL('dist/sonidos.js',RAIZ),'utf8')
 assert.match(sonidos,/function bache\(fuerza,resalto\)/,'sonidos.js no distingue el golpe del resalto')
 
-const informe=FORMAS.map((f,i)=>{const r=cruzar(i,11);return f.nombre+' '+(r.arriba*100).toFixed(1)+' cm/'+r.costo.toFixed(2)+' m/s'})
+// --- Lo pisan todos los vehículos, no sólo el del jugador ------------------
+const autos=readFileSync(new URL('dist/cars.js',RAIZ),'utf8')
+assert.ok(/export function enlazarRasanteResalto/.test(autos),'cars.js no deja enlazar la rasante del resalto')
+const ubicar=autos.slice(autos.indexOf('export function ubicarAuto'),autos.indexOf('function fijarPiezas'))
+assert.ok(/sobreResalto\(/.test(ubicar),'ubicarAuto no apoya las ruedas sobre el resalto')
+// Las cuatro, no una: si sólo subiera un lado, el carro se iría de medio lado al cruzarlo.
+assert.equal((ubicar.match(/sobreResalto\(/g)||[]).length,4,'ubicarAuto no sube las cuatro ruedas por igual')
+ for(const rueda of ['fd','fi','rd','ri'])
+  assert.ok(ubicar.includes(rueda+'+=sobreResalto('),'la rueda '+rueda+' no se sube al resalto')
+// rides.js monta la moto con el mismo ubicarAuto: si eso cambiara, la moto dejaría de sentirlo.
+assert.ok(/ubicarAuto\(q,q\.x,q\.z,q\.a\)/.test(readFileSync(new URL('dist/rides.js',RAIZ),'utf8')),'la moto ya no se apoya con ubicarAuto')
+assert.ok(/enlazarRasanteResalto\(alturaResalto\)/.test(juego),'juego.js no enlaza la rasante del resalto')
+assert.ok(juego.includes("resaltoEn,alturaResalto} from './calleViva.js'"),'juego.js no importa alturaResalto')
+
+const informe=FORMAS.map((f,i)=>{const r=cruzar(i,11);return f.nombre+' '+(f.alto*100).toFixed(0)+'+'+(r.arriba*100).toFixed(1)+' cm/'+r.costo.toFixed(2)+' m/s'})
 console.log('Resaltos ·',todos.length,'reales en',Object.keys(datos).length,'celdas ·',JSON.stringify(cuantos))
-console.log('  a 40 km/h (levanta/cuesta): '+informe.join(' · '))
+console.log('  a 40 km/h (lomo+rebote/cuesta): '+informe.join(' · '))

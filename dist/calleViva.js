@@ -134,7 +134,7 @@ function perfilResalto(forma,t){
 // y taparía el contador de vértices del módulo.
 const LARGO_R=5,ANCHO_R=4
 function lomoResalto(q){
- const f=FORMAS[q.forma],u=q.u,w=q.v,nx=-w,nz=u,ancho=q.w+.5
+ const f=FORMAS[q.forma],u=q.u,w=q.v,nx=-w,nz=u,ancho=q.ancho??q.w+.5
  caja=RECUADROS.liso
  // Amarillo gastado de pintura de tránsito; el pompeyano va en gris claro, que es como se hacen los pasos elevados.
  tinte(q.forma===1?0xd9d3c4:0xd8b43a)
@@ -366,11 +366,21 @@ export function evaluar(q,entorno){
   // es que ahí siga habiendo calzada en el juego. Una calle que aquí se trazó distinta, o que quedó bajo un
   // conjunto, dejaría el resalto sobre el andén. No se mira si algo lo tapa: un carro parqueado encima no le
   // quita a la calle el policía acostado.
-  const l=FORMAS[q.forma].largo*.5,ancho=q.w*.3
+  const l=FORMAS[q.forma].largo*.5,medio=q.w*.3
   for(const t of [-1,0,1])for(const e of [-1,1]){
-   const X=q.x+t*l*q.u-e*ancho*q.v,Z=q.z+t*l*q.v+e*ancho*q.u
+   const X=q.x+t*l*q.u-e*medio*q.v,Z=q.z+t*l*q.v+e*medio*q.u
    if(calleCercana(X,Z)[0]>-.12)return 2
   }
+  // El ancho de OSM es el de la vía en el mapa, que en una calzada de tres carriles se queda corto: el resalto
+  // salía tapando dos. Se mide de sardinel a sardinel, como la zanja, y se cruza casi entera. Casi, no entera:
+  // en Bogotá el policía acostado deja un palmo a cada lado, que es por donde se arriman las motos.
+  let i=0,d=0
+  while(i<9&&calleCercana(q.x-q.v*(i+.25),q.z+q.u*(i+.25))[0]<-.1)i+=.25
+  while(d<9&&calleCercana(q.x+q.v*(d+.25),q.z-q.u*(d+.25))[0]<-.1)d+=.25
+  if(i+d>=2.5&&i<9&&d<9){
+   // Queda centrado en la calzada de verdad, no en el eje que traía.
+   q.x-=q.v*(i-d)/2;q.z+=q.u*(i-d)/2;q.ancho=(i+d)*.88
+  }else q.ancho=q.w+.5
   return 1
  }
  if(q.que==='zanja'){
@@ -494,12 +504,38 @@ export function huecoEn(x,z,margen=0){
 
 // ---------------------------------------------------------------------------
 const resaltos=[]
+// Caja que encierra todo lo dibujado, para salir en cuatro comparaciones. ubicarAuto() pregunta por esto cuatro
+// veces por vehículo y en cada cuadro, con todo el tráfico a la vez: casi siempre la respuesta es que no hay nada.
+let cajaX0=Infinity,cajaX1=-Infinity,cajaZ0=Infinity,cajaZ1=-Infinity
+function encerrarResaltos(){
+ cajaX0=cajaZ0=Infinity;cajaX1=cajaZ1=-Infinity
+ for(const q of resaltos){
+  const r=(FORMAS[q.forma].largo+(q.ancho??q.w+.5))*.5
+  cajaX0=min(cajaX0,q.x-r);cajaX1=max(cajaX1,q.x+r)
+  cajaZ0=min(cajaZ0,q.z-r);cajaZ1=max(cajaZ1,q.z+r)
+ }
+}
+// Cuánto levanta el suelo el resalto en un punto, con el mismo perfil que se dibuja: la rueda pisa exactamente lo
+// que se ve. Esto es rasante, no suspensión. Sólo depende de dónde está el punto, así que se le puede preguntar
+// desde ubicarAuto() sin realimentar nada.
+export function alturaResalto(x,z){
+ if(x<cajaX0||x>cajaX1||z<cajaZ0||z>cajaZ1)return 0
+ for(const q of resaltos){
+  const dx=x-q.x,dz=z-q.z,f=FORMAS[q.forma],m=f.largo*.5
+  const a=dx*q.u+dz*q.v
+  if(a<=-m||a>=m)continue
+  const b=dx*q.v-dz*q.u
+  if(abs(b)>(q.ancho??q.w+.5)*.5)continue
+  return f.alto*perfilResalto(q.forma,a/f.largo+.5)
+ }
+ return 0
+}
 // Un resalto cruza la calle de lado a lado: no basta con la distancia al centro como en un hueco. Se mira cuánto
 // falta a lo largo de la marcha —ahí es donde golpea— y si la rueda va por dentro de la calzada.
 export function resaltoEn(x,z,margen=0){
  for(const q of resaltos){
   const dx=x-q.x,dz=z-q.z,a=dx*q.u+dz*q.v,b=dx*q.v-dz*q.u
-  if(abs(a)<FORMAS[q.forma].largo*.5+margen&&abs(b)<q.w*.5+.3)return q
+  if(abs(a)<FORMAS[q.forma].largo*.5+margen&&abs(b)<(q.ancho??q.w+.5)*.5)return q
  }
  return null
 }
@@ -549,6 +585,7 @@ export function calleViva({altura:a}){
    if(q.que==='hueco')huecos.push(q)
    else if(q.que==='resalto')resaltos.push(q)
   }
+  encerrarResaltos()
  }
  function subir(){
   if(!sucios.size)return

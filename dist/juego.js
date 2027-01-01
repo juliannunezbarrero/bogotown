@@ -47,7 +47,7 @@ import {iniciar,montarThree} from './chico.js'
 import {T,mats,Batch,scene,camera,renderer,setup,iniciarEncuadre,iniciarReflejos,adelantarRecortes,anticiparActores,texturasListas,draw,adjust,fijarResolucion,ahorrarPixeles,$,V,PI,mobile,clamp} from './render.js'
 import {build} from './barrio.js'
 import {arborizacion} from './arborizacion.js'
-import {circuitosCerrados,createCars,programasAutos,mallasAutos,ubicarAuto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero} from './cars.js'
+import {circuitosCerrados,createCars,programasAutos,mallasAutos,ubicarAuto,enlazarRasanteResalto,cars,traffic,moveTraffic,mostrarAutos,autosPorVer,enlazarManiobra,circuitoLigero} from './cars.js'
 import {crearCiclovia} from './ciclovia.js'
 import {calidadInicial,limiteAhorro,quiereReconstruccion} from './escala.js'
 import {modeloPersona,realistas} from './modelosPersonas.js'
@@ -79,7 +79,7 @@ import {plan} from './planificador.js'
 import {calentarFuentes} from './fuentes.js'
 import {bebes} from './bebes.js'
 import {vendedores} from './vendedores.js'
-import {calleViva,huecoEn,resaltoEn} from './calleViva.js'
+import {calleViva,huecoEn,resaltoEn,alturaResalto} from './calleViva.js'
 import {enlazarHuecos,enlazarResaltos} from './suspension.js'
 const opciones=new URLSearchParams(location.search)
 const larga=opciones.get('prueba')==='fluidez',probar=larga||opciones.get('prueba')==='15'
@@ -609,6 +609,8 @@ const usada=calleViva({altura})
 // Al volante se sienten los huecos y los policías acostados que la calle ya tiene dibujados.
 enlazarHuecos(huecoEn)
 enlazarResaltos(resaltoEn)
+// El lomo como rasante: lo pisan todos los vehículos, no sólo el que maneja el jugador.
+enlazarRasanteResalto(alturaResalto)
 const jauria=perros()
 const deporte=deportistas()
 // Domingos y festivos de 7 a 2, hora de Bogotá (ciclovia.js). ?ciclovia=1 la abre siempre y ?ciclovia=0 la quita.

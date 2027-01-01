@@ -32,8 +32,10 @@ export function enlazarResaltos(fn){resaltoEn=fn}
 // levanta sino en cuántos metros lo hace. El pompeyano levanta 10 cm igual que el resalto corto, pero repartidos
 // en 4,2 m, así que se cruza casi sin enterarse; el corto los levanta en 90 cm y por eso duele.
 // Los dos ejes cobran por separado y el de atrás llega con la carrocería todavía arriba, así que el pico es casi
-// el doble de un impulso suelto: por eso los números son la mitad de lo que uno pondría a ojo.
-const RESALTOS=[[.023,1.3],[.018,1.1],[.028,1.8],[.05,3]]
+// el doble de un impulso suelto: por eso los números son la mitad de lo que uno pondría a ojo. Y son cortos porque
+// el alto ya no se finge aquí: ubicarAuto() sube el carro encima del lomo, que es suelo de verdad. A la suspensión
+// sólo le queda el rebote de la carrocería, que es lo secundario.
+const RESALTOS=[[.009,1.3],[.007,1.1],[.011,1.8],[.02,3]]
 // Sólo hay un jugador al volante: el golpe vive aquí y no en cada carro.
 let hundido=0,vHundido=0,cabeceo=0,vCabeceo=0,alabeo=0,vAlabeo=0
 // El hueco que ya le cobró a cada rueda, para no cobrarlo otra vez mientras sigue encima.
