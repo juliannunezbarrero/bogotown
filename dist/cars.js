@@ -1562,6 +1562,9 @@ export function mostrarAutos(p,dt){
 }
 let ajustarNivel
 export function enlazarNivel(fn){ajustarNivel=fn}
+// calleViva.js sabe dónde quedaron los resaltos, pero trae render.js detrás y control.js no puede verlo: se enlaza.
+let sobreResalto
+export function enlazarRasanteResalto(fn){sobreResalto=fn}
 export function ubicarAuto(c,x,z,a){
  c.x=x;c.z=z;c.a=a
  // Cuatro cotas del MDT bajo los neumáticos. El plano de apoyo respeta
@@ -1579,8 +1582,16 @@ export function ubicarAuto(c,x,z,a){
  const r=(c.sport?1.4963:c.dimensiones?.w??(c.taxi?1.465:1.369))*escala.z
  const xf=x+f*u,zf=z-f*v,xr=x-r*u,zr=z+r*v
  const dx=via*v,dz=via*u
- const fd=altura(xf+dx,zf+dz),fi=altura(xf-dx,zf-dz)
- const rd=altura(xr+dx,zr+dz),ri=altura(xr-dx,zr-dz)
+ // Dónde pisa cada rueda, para quien siente los huecos (suspension.js). Tres números sueltos, sin objeto nuevo.
+ c.via=via;c.ejeF=f;c.ejeR=r
+ let fd=altura(xf+dx,zf+dz),fi=altura(xf-dx,zf-dz)
+ let rd=altura(xr+dx,zr+dz),ri=altura(xr-dx,zr-dz)
+ // El resalto es suelo, no un empujón posterior: la rueda se sube encima y el carro cabecea al pasarlo, igual que
+ // con una loma del terreno. Así lo siente también el tráfico, y ninguna llanta se hunde en el lomo pintado.
+ if(sobreResalto){
+  fd+=sobreResalto(xf+dx,zf+dz);fi+=sobreResalto(xf-dx,zf-dz)
+  rd+=sobreResalto(xr+dx,zr+dz);ri+=sobreResalto(xr-dx,zr-dz)
+ }
  const frente=(fd+fi)/2,cola=(rd+ri)/2
  const cabeceo=Math.atan2(frente-cola,f+r)
  const alabeo=Math.atan2((fd-fi+rd-ri)*cos(cabeceo),4*via)

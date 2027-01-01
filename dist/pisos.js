@@ -648,5 +648,6 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   get enCerro(){return !p.seat&&cotaCerro!==null},get letreroCerro(){if(p.seat||cotaCerro===null)return null;for(const c of pisosCerro){const t=c.letrero?.(p);if(t)return t}return null},
   get terminal(){return terminal},get enTerminal(){return !p.seat&&pasoTerminal!==null},
   get enMuseo(){return !p.seat&&pasoMuseo!==null},
-  get offset(){return offset()},get apoyoAuto(){return p.seat?.apoyo||0}}
+  // La cámara del carro baja con la carrocería al caer en un hueco (suspension.js). Sólo la mira el encuadre.
+  get offset(){return offset()},get apoyoAuto(){return (p.seat?.apoyo||0)+(p.seat?.golpe||0)}}
 }

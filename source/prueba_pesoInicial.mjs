@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {parse} from 'acorn'
-const ARCHIVOS=352,KB=3340,dist=new URL('../dist/',import.meta.url),de=new Map([['juego.js','index.html']]),cola=['juego.js'],peso=new Map()
+const ARCHIVOS=354,KB=3340,dist=new URL('../dist/',import.meta.url),de=new Map([['juego.js','index.html']]),cola=['juego.js'],peso=new Map()
 for(const n of cola){
  const s=readFileSync(new URL(n,dist));peso.set(n,gzipSync(s).length/1024)
  for(const b of parse(s.toString(),{ecmaVersion:'latest',sourceType:'module'}).body)if(b.source){const m=new URL(b.source.value,new URL(n,'http://x/')).pathname.slice(1);if(!de.has(m)){de.set(m,n);cola.push(m)}}

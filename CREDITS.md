@@ -6,7 +6,7 @@ The [MIT](LICENSE) license covers our own code. Everything on this page keeps th
 
 | Source | What we use | License |
 | --- | --- | --- |
-| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through Geofabrik and BBBike extracts | Streets, names, parks, shops, boundaries, TransMilenio, El Dorado, Guaymaral, gated blocks, business names and trades across the city | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through Geofabrik and BBBike extracts | Streets, names, parks, shops, boundaries, TransMilenio, El Dorado, Guaymaral, gated blocks, business names and trades across the city, and the speed bumps in `dist/calle/resaltos.json.gz` | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Unidad Administrativa Especial de Catastro Distrital (UAECD) | Buildings, lots, blocks and address plates in Bogotá | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Instituto Distrital de Recreación y Deporte (IDRD) | Ciclovía: routes, stretches and opening hours. Adapted to the streets of the game | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | IDECA and UAECD | Digital terrain model of Bogotá 2025 | CC BY 4.0 |
@@ -19,6 +19,8 @@ The [MIT](LICENSE) license covers our own code. Everything on this page keeps th
 | [Terrain Tiles by Mapzen](https://registry.opendata.aws/terrain-tiles/) (SRTM, NASA and USGS) | Terrain outside the city | [Attributions](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
 
 The data was reprojected, cropped and simplified. Data derived from OpenStreetMap, in `dist/` and in `source/`, is shared under ODbL 1.0.
+
+The speed bumps listed in `source/resaltos_a_mano.mjs` are not from OpenStreetMap: they are places contributors have seen on the street and added by hand. The ones the game places by rule on local streets, in `calleViva.js`, are not a survey of anything: they stand for the ones that exist and that no map has recorded.
 
 The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, smoothed and blended with the terrain around it) and is shared under CC BY-SA 4.0: `source/soacha/datos/cotas.json.gz` and, in `dist/ciudad/urbana/mdt/`, the pages from -15 to -12 by 20 to 22, `-16_20`, `-11_19`, `-11_20` and `-12_19`, and the part of `dist/ciudad/urbana/horizonte.bin` over Soacha.
 

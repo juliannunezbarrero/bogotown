@@ -17,20 +17,21 @@ import {excavado} from './desniveles.js'
 import {offsetPuente} from './viaductos.js'
 import {estacionados} from './parqueados.js'
 import {ALCANCE,frenteAcceso,enJardin,cercaDePuesto} from './vendedores.js'
+import {FORMAS,resaltosDe,cargarResaltos,alLlegarResaltos} from './resaltos.js'
 const {sin,cos,hypot,abs,min,max,floor,round,sqrt,PI}=Math
 
 // ---------------------------------------------------------------------------
 // Cuánto hay de cada cosa. huecos: parte de los tramos de vía, cada `paso` metros en las calles locales y cada 14 en las
-// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. No depende
+// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. resaltos: de cada 45 m de calle local. No depende
 // de qué tan pobre es el barrio sino del uso: comercio y carga dan basura; bus, camión y ladera rompen el pavimento.
 const usos={
- comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10]},
- carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10]},
- barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9]},
- ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8]},
- media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5]},
- alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5]},
- comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5]}
+ comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10],resaltos:.068},
+ carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10],resaltos:.030},
+ barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9],resaltos:.233},
+ ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8],resaltos:.218},
+ media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5],resaltos:.150},
+ alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5],resaltos:.128},
+ comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5],resaltos:.098}
 }
 const deReceta=[['planaMercado','carga'],['norteIndustria','carga'],['an_talleres','carga'],['obTaller','carga'],['an_centro','comercio'],['an_cruces','comercio'],['an_santos','comercio'],['an_','media'],
  ['mediaAlta','alto'],['mediaChico','alto'],['mediaCabrera','alto'],['mediaSanta','alto'],['mediaNiza','alto'],['conjuntosBavaria','alto'],['norteNiza','alto'],
@@ -40,6 +41,8 @@ const deReceta=[['planaMercado','carga'],['norteIndustria','carga'],['an_tallere
 // Reflectancia de cada asfalto (la foto de la calle común y las de pieles.py) contra la más clara: el hueco se aclara y se
 // oscurece con su calle, y no parece un parche de cemento.
 const TONOS={comun:.62,ob_asfalto:.70,no_asfalto:.87,pl_asfalto:.94,asfaltoViejo:1}
+// Vías de paso con nombre: la clase sola no las separa de la calle de reparto de un barrio.
+const AVENIDA=/^(Avenida|Autopista|Av\.|Calle 1[01]\d(?!\d)|NQS|Carrera 30(?!\d))/i
 export function usoDe(id){
  const r=celdasCasas.get(id)?.[1]
  return usos[r?deReceta.find(([k])=>r.startsWith(k))?.[1]??'media':'comun']
@@ -121,6 +124,34 @@ function calca(recuadro,x,z,u,w,largo,ancho,m,n,alto,luz=1){
  }
  red(p,n,m)
 }
+// Cuánto levanta el resalto a lo largo de la marcha, de 0 a 1. El pompeyano sube, hace meseta y baja, que es lo que
+// lo hace cómodo de cruzar; el resalto corto aplana la cresta y por eso pega seco. Perfiles de la norma del IDU 1040-18.
+function perfilResalto(forma,t){
+ if(forma===1){const r=.22;return t<r?t/r:t>1-r?(1-t)/r:1}
+ return sin(PI*t)**(forma===3?.72:1)
+}
+// El lomo, cruzado a la calzada. Una sola rejilla de 5 tramos a lo largo de la marcha por 4 a lo ancho: 30 vértices
+// y 40 triángulos, que es lo que cabe en un bloque (36 y 48). A lo ancho el resalto es plano y con 4 sobra; a lo
+// largo son los que dibujan el perfil. Va aquí y no dentro de piezas() porque allí «v» es la dirección de la calle
+// y taparía el contador de vértices del módulo.
+const LARGO_R=5,ANCHO_R=4
+function lomoResalto(q){
+ const f=FORMAS[q.forma],u=q.u,w=q.v,nx=-w,nz=u,ancho=q.ancho??q.w+.5
+ caja=RECUADROS.liso
+ // Amarillo gastado de pintura de tránsito; el pompeyano va en gris claro, que es como se hacen los pasos elevados.
+ tinte(q.forma===1?0xd9d3c4:0xd8b43a)
+ const p=v
+ for(let i=0;i<=ANCHO_R;i++)for(let j=0;j<=LARGO_R;j++){
+  const t=j/LARGO_R,b=(i/ANCHO_R-.5)*ancho,a=(t-.5)*f.largo
+  const y=f.alto*perfilResalto(q.forma,t)
+  // La pendiente del lomo da la normal: sin ella el resalto sube pero la luz lo sigue viendo plano.
+  const d=(perfilResalto(q.forma,min(1,t+.02))-perfilResalto(q.forma,max(0,t-.02)))*f.alto/(.04*f.largo)
+  const X=q.x+a*u-b*nx,Z=q.z+a*w-b*nz
+  // La pintura se gasta a lo ancho por donde pisan las llantas; el mini_bumps va más sucio, que nadie los repinta.
+  punto(X,altura(X,Z)+PISO.calle+y,Z,-d*u,1,-d*w,t,i/ANCHO_R,(q.forma?1:.82)*(.92+.16*((i*5)%3)/2))
+ }
+ red(p,ANCHO_R,LARGO_R)
+}
 // Casi todas negras; alguna verde y alguna blanca, sin brillo.
 const NEGRO=0x3a3a3f,bolsas=[NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,0x34573f,0x34573f,0xb9b7ae]
 // Bolsa amarrada: cuatro anillos que se cierran en el nudo, con el asiento aplastado y abollada por la semilla.
@@ -185,7 +216,7 @@ function monton(x,z,u,w,l,a,h,s){
 
 // ---------------------------------------------------------------------------
 // Sitios posibles de una cuadra, sin mirar todavía si caben. Los datos de la cuadra bastan: no depende del camino.
-const porCuadra=new WeakMap()
+let porCuadra=new WeakMap()
 const andar=(r,cada,semilla,cb)=>{
  let s=cada*(.25+.5*(hash(r[0][0],r[0][1],semilla)%997)/997),recorrido=0
  for(let i=1;i<r.length;i++){
@@ -209,6 +240,18 @@ export function sitios(d){
  // En el centro histórico la calzada es de piedra y ladrillo.
  const piedra=mods.some(g=>g.mod.pisoCentro)
  const sale=(x,z,k,p)=>hash(x,z,k)%10007<p*10007
+ // Los policías acostados de verdad no se sortean: están donde están, ya pegados al eje de su calle (resaltos.js).
+ // Suben antes de recorrer las vías porque los que se siembran más abajo tienen que poder apartarse de ellos.
+ // Si el archivo todavía no ha llegado, esta cuadra se rehace cuando llegue.
+ const reales=resaltosDe(id),sembrados=[]
+ for(const q of reales){
+  // No se pregunta por las losas de un conjunto (pisoVia) porque eso se responde con el nombre de la calle y aquí
+  // sólo hay un punto: preguntarlo sin nombre contestaría que no siempre, que es peor que no preguntar.
+  if(piedra||nueva?.(q.x,q.z))continue
+  // La semilla sale del sitio, como en todo lo demás de este archivo: piezas() la pide antes de mirar qué es esto,
+  // y así además el día que la pintura se desgaste distinta en cada uno, se desgastará siempre igual en el mismo.
+  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t,semilla:hash(q.x,q.z,11)})
+ }
  for(const [cm,clase,nombre,r,,,nivel] of vias){
   const w=cm*.01
   if(piedra||nivel||w<2||clase>1||r.length<2||propia?.(cm,clase,nombre))continue
@@ -227,13 +270,39 @@ export function sitios(d){
   if(w<5.6)andar(r,60,4,(x,z,u,v)=>{
    if(sale(x,z,4,uso.zanjas)&&!nueva?.(x,z)&&!losas?.(nombre,x,z))lista.push({que:'zanja',x,z,u,v,w,semilla:hash(x,z,5)})
   })
+  // Los resaltos que el mapa no tiene, que son casi todos: OSM trae uno por cada 6,7 km de calle local y en un
+  // barrio de Bogotá hay uno cada cuadra o dos. Se siembran como los huecos, por regla y según el uso de la celda,
+  // y sólo en la calle local, que es donde los ponen: en la vía de paso no, y menos aún donde ya hay uno de
+  // verdad. La mezcla de formas es la misma que salió del mapa, para que lo sembrado se parezca a lo contado.
+  // El paso es corto a propósito. La calle local viene partida en tramos de 80 m de media, y andar() arranca con
+  // un desfase de hasta tres cuartos del paso: con uno largo, el tramo corto no llega a sortearse nunca. A 120 m
+  // se quedaban fuera 802 km de calle —el 18 %—, y eran justo las cuadras de barrio, que es donde más los hay.
+  // A 45 m se cae al 2,7 %. La tasa va dividida en la misma proporción, así que la dosis total no cambia.
+  //
+  // Y no sólo la clase 0: la calle de barrio no siempre lo es. La Carrera 19D de San Francisco, que lleva cuatro
+  // resaltos, es clase 1, y como ella muchas vías de reparto de barrio y de ladera. Pero la clase 1 también lleva
+  // la Avenida Calle 68 y la 72, y el ancho no las distingue porque el dato es por calzada: las dos figuran con
+  // 3,6 m, igual que la 19D. Se entra sólo donde la celda es de vivienda, descartando los nombres de vía de paso,
+  // y a poco más de media tasa, porque por una calle de reparto pasa más gente y hay menos resaltos que en la
+  // cuadra de adentro.
+  const reparto=clase===1&&(uso===usos.barrio||uso===usos.ladera)&&!AVENIDA.test(nombre||'')
+  if((!clase||reparto)&&w>=3.5)andar(r,45,13,(x,z,u,v)=>{
+   if(!sale(x,z,13,uso.resaltos*(reparto?.55:1))||nueva?.(x,z)||losas?.(nombre,x,z))return
+   for(const q of reales)if(hypot(q.x-x,q.z-z)<60)return
+   // Vienen en serie de verdad, pero a media cuadra de distancia, no pegados: dos a quince metros se leerían
+   // como un error. Basta mirar los de esta cuadra, que son tres o cuatro, porque es donde se juntan.
+   for(const q of sembrados)if(hypot(q[0]-x,q[1]-z)<30)return
+   sembrados.push([x,z])
+   const t=azar(hash(x,z,14))()
+   lista.push({que:'resalto',inferido:1,x,z,u,v,w,forma:t<.65?0:t<.91?3:t<.97?2:1,semilla:hash(x,z,15)})
+  })
  }
  for(const r of bordes){
   if(r.length<2)continue
   andar(r,16,6,(x,z,u,v)=>{if(sale(x,z,6,uso.bolsas))lista.push({que:'bolsas',x,z,u,v,semilla:hash(x,z,7),predios,monton:uso.monton})})
   andar(r,90,8,(x,z,u,v)=>{if(sale(x,z,8,uso.obras))lista.push({que:'obra',x,z,u,v,semilla:hash(x,z,9)})})
  }
- for(const q of lista)q.estado=0
+  for(const q of lista)q.estado=0
  return lista
 }
 
@@ -322,6 +391,31 @@ export function evaluar(q,entorno){
   else q.l=q.a=.45+(q.mala?1.15:.85)*s()**(q.mala?1:1.7)
   return enCalzada(q,q.l+(q.mala?3.2:1.6),q.a+(q.mala?1.5:1))&&lejosDeCruce(q,entorno,6)?1:2
  }
+ if(q.que==='resalto'){
+  // Viene del sitio real y ya pegado al eje de la calle, así que no hay nada que sortear: lo único que se confirma
+  // es que ahí siga habiendo calzada en el juego. Una calle que aquí se trazó distinta, o que quedó bajo un
+  // conjunto, dejaría el resalto sobre el andén. No se mira si algo lo tapa: un carro parqueado encima no le
+  // quita a la calle el policía acostado.
+  const l=FORMAS[q.forma].largo*.5,medio=q.w*.3
+  for(const t of [-1,0,1])for(const e of [-1,1]){
+   const X=q.x+t*l*q.u-e*medio*q.v,Z=q.z+t*l*q.v+e*medio*q.u
+   if(calleCercana(X,Z)[0]>-.12)return 2
+  }
+  // El ancho de OSM es el de la vía en el mapa, que en una calzada de tres carriles se queda corto: el resalto
+  // salía tapando dos. Se mide de sardinel a sardinel, como la zanja, y se cruza casi entera. Casi, no entera:
+  // en Bogotá el policía acostado deja un palmo a cada lado, que es por donde se arriman las motos.
+  let i=0,d=0
+  while(i<9&&calleCercana(q.x-q.v*(i+.25),q.z+q.u*(i+.25))[0]<-.1)i+=.25
+  while(d<9&&calleCercana(q.x+q.v*(d+.25),q.z-q.u*(d+.25))[0]<-.1)d+=.25
+  // El de verdad está donde está, aunque quede cerca de una esquina. El sembrado no: ahí no los ponen, y encima
+  // se vería como un error. Por eso sólo al inventado se le exige separarse de cruces, cebras y semáforos.
+  if(q.inferido&&!lejosDeCruce(q,entorno,7))return 2
+  if(i+d>=2.5&&i<9&&d<9){
+   // Queda centrado en la calzada de verdad, no en el eje que traía.
+   q.x-=q.v*(i-d)/2;q.z+=q.u*(i-d)/2;q.ancho=(i+d)*.88
+  }else q.ancho=q.w+.5
+  return 1
+ }
  if(q.que==='zanja'){
   // De sardinel a sardinel: se mide el ancho libre de verdad.
   let a=0,b=0
@@ -397,6 +491,7 @@ function piezas(q){
   for(let i=0;i<datos.length;i+=3){const t=datos.slice(i,i+3);g.push([t.reduce((n,d)=>n+2*d[7]*d[8],0),()=>{tinte(0xffffff);for(const d of t)calca(...d)}])}
   return g
  }
+ if(q.que==='resalto')return [[LARGO_R*ANCHO_R*2,()=>lomoResalto(q)]]
  if(q.que==='parche'){const g=(s()-.5)*.09,luz=.8+.5*s();return [[18,()=>{tinte(0xffffff);calca('parche',x,z,u*cos(g)-v*sin(g),v*cos(g)+u*sin(g),q.l,q.a,3,3,PISO.calle-.004,luz)}]]}
  if(q.que==='zanja'){const luz=.55+.4*s(),a=.62+.3*s();return [[44,()=>{tinte(0xffffff);calca('zanja',x,z,-v,u,q.l,a,11,2,PISO.calle-.006,luz)}]]}
  if(q.que==='bolsas'||q.que==='resto'){
@@ -428,11 +523,63 @@ function piezas(q){
 }
 
 // ---------------------------------------------------------------------------
+// Dónde hay un hueco, para quien lo siente al volante (suspension.js). Sólo los que están dibujados: los de menos de
+// ALCANCE metros, que son los únicos por donde el jugador puede ir pasando. La lista se rehace cuando cambia lo
+// dibujado, no en cada cuadro, y los hijos de un hueco malo no cuentan: el golpe lo da el roto del medio.
+const huecos=[]
+export function huecoEn(x,z,margen=0){
+ for(const q of huecos){
+  const r=q.l*.5+margen,dx=x-q.x,dz=z-q.z
+  if(dx*dx+dz*dz<r*r)return q
+ }
+ return null
+}
+
+// ---------------------------------------------------------------------------
+const resaltos=[]
+// Caja que encierra todo lo dibujado, para salir en cuatro comparaciones. ubicarAuto() pregunta por esto cuatro
+// veces por vehículo y en cada cuadro, con todo el tráfico a la vez: casi siempre la respuesta es que no hay nada.
+let cajaX0=Infinity,cajaX1=-Infinity,cajaZ0=Infinity,cajaZ1=-Infinity
+function encerrarResaltos(){
+ cajaX0=cajaZ0=Infinity;cajaX1=cajaZ1=-Infinity
+ for(const q of resaltos){
+  const r=(FORMAS[q.forma].largo+(q.ancho??q.w+.5))*.5
+  cajaX0=min(cajaX0,q.x-r);cajaX1=max(cajaX1,q.x+r)
+  cajaZ0=min(cajaZ0,q.z-r);cajaZ1=max(cajaZ1,q.z+r)
+ }
+}
+// Cuánto levanta el suelo el resalto en un punto, con el mismo perfil que se dibuja: la rueda pisa exactamente lo
+// que se ve. Esto es rasante, no suspensión. Sólo depende de dónde está el punto, así que se le puede preguntar
+// desde ubicarAuto() sin realimentar nada.
+export function alturaResalto(x,z){
+ if(x<cajaX0||x>cajaX1||z<cajaZ0||z>cajaZ1)return 0
+ for(const q of resaltos){
+  const dx=x-q.x,dz=z-q.z,f=FORMAS[q.forma],m=f.largo*.5
+  const a=dx*q.u+dz*q.v
+  if(a<=-m||a>=m)continue
+  const b=dx*q.v-dz*q.u
+  if(abs(b)>(q.ancho??q.w+.5)*.5)continue
+  return f.alto*perfilResalto(q.forma,a/f.largo+.5)
+ }
+ return 0
+}
+// Un resalto cruza la calle de lado a lado: no basta con la distancia al centro como en un hueco. Se mira cuánto
+// falta a lo largo de la marcha —ahí es donde golpea— y si la rueda va por dentro de la calzada.
+export function resaltoEn(x,z,margen=0){
+ for(const q of resaltos){
+  const dx=x-q.x,dz=z-q.z,a=dx*q.u+dz*q.v,b=dx*q.v-dz*q.u
+  if(abs(a)<FORMAS[q.forma].largo*.5+margen&&abs(b)<(q.ancho??q.w+.5)*.5)return q
+ }
+ return null
+}
 export function calleViva({altura:a}){
  altura=a;armar()
  const puestos=new Map(),libres=[],cola=[],sucios=new Set(),sinCerco=new Set()
  for(let i=BLOQUES-1;i>=0;i--)libres.push(i)
  let cx=Infinity,cz=Infinity,previo=null,porVer=[],nuevas=[],falta=false,espera=0,costo=0
+ // El archivo de resaltos llega después del arranque: las cuadras que se calcularon sin él se rehacen una vez.
+ alLlegarResaltos(()=>{porCuadra=new WeakMap();previo=null;cx=Infinity})
+ cargarResaltos()
  function quitar(q){
   const e=puestos.get(q)
   if(!e)return
@@ -465,6 +612,13 @@ export function calleViva({altura:a}){
    puestos.set(q,e);cola.push(e)
    if(q.que==='obra')sinCerco.add(e)
   }
+  // Lo que se siente al manejar sale de lo que quedó dibujado.
+  huecos.length=0;resaltos.length=0
+  for(const q of quedan){
+   if(q.que==='hueco')huecos.push(q)
+   else if(q.que==='resalto')resaltos.push(q)
+  }
+  encerrarResaltos()
  }
  function subir(){
   if(!sucios.size)return
