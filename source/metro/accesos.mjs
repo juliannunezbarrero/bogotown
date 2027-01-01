@@ -7,6 +7,8 @@ import {readFile,writeFile} from 'node:fs/promises'
 
 const CARAS=new Set(['calle','via','extremo_gibraltar','extremo_72','lado_N','lado_S','lado_E','lado_O'])
 const LADOS=new Set(['N','S','E','O'])
+const TIPOS=new Set(['acceso_sin_pago','paga_metro','paga_tm','tecnica','comercial','banos','cicloparqueadero'])
+const r2=x=>Math.round(Math.max(0,Math.min(1,+x))*100)/100
 const salida=[]
 let con=0
 for(let n=1;n<=16;n++){
@@ -18,12 +20,15 @@ for(let n=1;n<=16;n++){
   const p1=b.pisos.find(p=>p.nivel===1)
   const entradas=(p1?.entradas??[]).filter(x=>CARAS.has(x.cara)).map(x=>[x.cara,Math.round(Math.max(0,Math.min(1,+x.pos||.5))*100)/100])
   return {id:b.id,mezz:b.tipo==='mezzanine',lado:LADOS.has(b.lado)?b.lado:null,extremo:b.extremo??'centro',
-   entradas,sotano:b.pisos.some(p=>p.nivel===0),pisos:b.pisos.length}
+   entradas,sotano:b.pisos.some(p=>p.nivel===0),pisos:b.pisos.length,
+   // Zonas de cada piso (0 sótano … 3 andén): [tipo, desde, hasta, franja].
+   zonas:Object.fromEntries(b.pisos.map(p=>[p.nivel,(p.zonas??[]).filter(z=>TIPOS.has(z.tipo)&&z.hasta>z.desde).map(z=>[z.tipo,r2(z.desde),r2(z.hasta),z.franja??'todo'])]))}
  }))
 }
 const texto=`// Generado por source/metro/accesos.mjs. No editar a mano.
 // Por estación (0 Gibraltar … 15 Calle 72), los edificios de acceso de su ficha oficial: mezzanine o lateral, costado por rumbo
-// (N, S, E, O), punta (centro, hacia Gibraltar, hacia Calle 72) y entradas del primer piso [cara, posición 0 Gibraltar … 1 Calle 72].
+// (N, S, E, O), punta (centro, hacia Gibraltar, hacia Calle 72), entradas del primer piso [cara, posición 0 Gibraltar … 1 Calle 72]
+// y zonas por piso [tipo, desde, hasta, franja].
 export const accesosMetro=${JSON.stringify(salida)}
 `
 await writeFile(new URL('../../dist/metroAccesos.js',import.meta.url),texto)

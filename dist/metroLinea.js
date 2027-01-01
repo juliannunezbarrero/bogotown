@@ -185,6 +185,7 @@ function puertasDe(e,a){
  if(!candidatos.length)return base
  // Con varios del mismo costado, el de la punta que corresponde (los de otros edificios del juego se reparten en orden).
  const f=candidatos.reduce((x,y)=>abs(extremo(y.extremo)-pos)<abs(extremo(x.extremo)-pos)?y:x)
+ a.ficha=f
  const S=t=>max(a.s0+3,min(a.s1-3,a.s0+t*(a.s1-a.s0))),Lc=max(a.l0+3,min(a.l1-3,lc)),r=[]
  for(const [cara,t] of f.entradas){
   let p
@@ -200,6 +201,46 @@ function puertasDe(e,a){
   if(!r.some(q=>q.eje===p.eje&&q.o===p.o&&abs(q.l-p.l)<.01&&abs(q.s-p.s)<6&&(p.eje==='l'||abs(q.l-p.l)<6)))r.push(p)
  }
  return r.length?r:base
+}
+// Zonas de cada piso según la ficha: salas técnicas, baños y locales como recintos cerrados contra una fachada larga (una franja
+// de a lo sumo 5 m, para que siempre quede el pasillo), torniquetes en el borde del área paga y cicloparqueaderos. Una sala no se
+// pone donde estorbe una escalera con su descanso, el ascensor o la entrada de una puerta; si no cabe de un lado, prueba el otro.
+function armarZonas(e,a){
+ a.salas=[];a.torniquetes=[];a.bicis=[]
+ const z=a.ficha?.zonas;if(!z)return
+ const largo=a.s1-a.s0,S=t=>a.s0+t*largo,fondo=min(5,(a.l1-a.l0)*.35)
+ const alturas={1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
+ const calle=a.mezz?1:a.m,franjaDe=lado=>lado>0?[a.l1-fondo,a.l1]:[a.l0,a.l0+fondo]
+ const estorbos=[
+  ...a.tramos.map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,min(t.l-.8,t.l+t.lado*1.95)-.4,max(t.l+.8,t.l+t.lado*1.95)+.4]),
+  [a.asc.s-2.4,a.asc.s+2.4,a.asc.l-2.4,a.asc.l+2.4],
+  ...a.puertas.map(p=>p.eje==='l'?[p.s-2.8,p.s+2.8,p.l-4.5,p.l+4.5]:[p.s-4.5,p.s+4.5,p.l-2.8,p.l+2.8]),
+  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]])
+ ]
+ const libre=(s0,s1,l0,l1)=>!estorbos.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+ for(const [nivel,lista] of Object.entries(z)){
+  const y=alturas[nivel];if(y==null)continue
+  for(const [tipo,d,h,franja] of lista){
+   const s0=max(a.s0+.3,S(d)),s1=min(a.s1-.3,S(h));if(s1-s0<2.5)continue
+   if(tipo==='tecnica'||tipo==='banos'||tipo==='comercial'){
+    if(nivel==='3'&&tipo==='comercial')continue
+    const lados=franja==='lado_via'?[-calle,calle]:[calle,-calle]
+    // Se parte en tramos de hasta 12 m que saltan lo que estorba.
+    for(let u=s0;u<s1-2.4;){
+     const v=min(s1,u+12);let puesto=false
+     for(const lado of lados){const [l0,l1]=franjaDe(lado);if(libre(u,v,l0,l1)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});puesto=true;break}}
+     u=puesto?v+.6:u+1.5
+    }
+   }else if(tipo==='cicloparqueadero'&&nivel==='1'){
+    const [l0,l1]=franjaDe(calle);if(libre(s0,s1,l0,l1))a.bicis.push({s0,s1,l0,l1,y})
+   }else if(tipo==='paga_metro'&&nivel==='2'){
+    for(const [t,b] of [[d,s0],[h,s1]])if(t>.03&&t<.97){
+     const [p,q]=franjaDe(calle),l0=calle>0?a.l0+.4:q+.2,l1=calle>0?p-.2:a.l1-.4
+     if(libre(b-.5,b+.5,l0,l1))a.torniquetes.push({s:b,l0,l1,y})
+    }
+   }
+  }
+ }
 }
 function armarAcceso(e,a){
  const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,[cx,cz]=e.M.xz(sc,lc)
@@ -269,6 +310,7 @@ function armarAcceso(e,a){
   paradas.push({nombre:m>0?'Andén hacia Calle 72':'Andén hacia Gibraltar',s:ss,l:ll,y:e.yA(ss),anden:m})
  }
  a.paradas=paradas
+ armarZonas(e,a)
  e.ascensores.push(a)
  if(!edificios.includes(a))edificios.push(a)
 }
@@ -549,6 +591,8 @@ export function chocaMuro(x,z,r,y){
     if(nivel===3&&!a.mezz&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&abs(s-a.sb)<1.6)continue
     return true
    }
+   // Salas técnicas, baños y locales: recintos cerrados en su piso.
+   for(const q of a.salas??[])if(y>q.y-.3&&y<q.y+2.5&&s>q.s0-r&&s<q.s1+r&&ll>q.l0-r&&ll<q.l1+r)return true
   }
  }
  return false

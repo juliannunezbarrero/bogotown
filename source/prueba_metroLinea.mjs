@@ -37,6 +37,12 @@ for(const e of L.estaciones){
   assert.ok(a.tramos.length>=(a.mezz?3:2),e.nombre)
   for(const t of a.tramos)for(const y of [t.y0,t.y1]){const s=Math.abs(L.cotaLosa({...t,eje:'s',l0:t.l-.8,l1:t.l+.8,s0:Math.min(t.s0,t.s1),s1:Math.max(t.s0,t.s1),y0:t.s0<t.s1?t.y0:t.y1,y1:t.s0<t.s1?t.y1:t.y0},y===t.y0?t.s0:t.s1,t.l)-y);assert.ok(s<.01,e.nombre+': tramo de escalera mal armado')}
   for(const p of a.paradas){const [x,z]=e.M.xz(p.s,p.l);assert.notEqual(pisoEn(x,z,p.y),null,`${e.nombre} · ${p.nombre}`)}
+  // Las salas de la ficha no tapan la entrada de ninguna puerta ni las paradas del ascensor.
+  for(const p of a.puertas)for(let d=.6;d<=3.5;d+=.5){
+   const [x,z]=p.eje==='l'?e.M.xz(p.s,p.l-p.o*d):e.M.xz(p.s-p.o*d,p.l)
+   assert.ok(!L.chocaMuro(x,z,.3,a.y1+.05),e.nombre+': sala tapando una puerta')
+  }
+  for(const q of a.paradas)if(q.anden==null){const [x,z]=e.M.xz(q.s,q.l);assert.ok(!L.chocaMuro(x,z,.3,q.y+.05),e.nombre+': sala sobre el ascensor')}
   // Cada puerta de la ficha oficial tiene su rampa, y la punta baja de la rampa queda a un escalón de la acera.
   const rampas=e.losas.filter(q=>q.acceso===a&&q.entrada)
   assert.equal(rampas.length,a.puertas.length,e.nombre)

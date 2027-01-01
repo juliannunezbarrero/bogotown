@@ -235,8 +235,25 @@ export function* dibujarAccesos(b,i,n){
    caja(b,M,madera,ts-1.6,ts+1.6,tl-.5,tl+.5,a.y1,a.y1+1.1)
    // Vestíbulo o mezzanine: torniquetes en fila, taquilla y máquinas de recarga.
    const yv=a.yV,fs=a.mezz?s0+12:(s0+s1)/2+5,lc=a.mezz?(l0+l1)/2+3:(a.m>0?l0+4:l1-4),ancho=4
-   for(let k=0;k<=4;k++){const l=lc-ancho/2+k*ancho/4;caja(b,M,acero,fs-.45,fs+.45,l-.1,l+.1,yv,yv+1.05)}
-   caja(b,M,'#cfd4d6',fs-.06,fs+.06,lc-ancho/2,lc+ancho/2,yv+1.05,yv+1.1)
+   // Torniquetes en el borde del área paga (ficha oficial); sin ficha, una fila junto a la taquilla.
+   const filas=a.torniquetes.length?a.torniquetes:[{s:fs,l0:lc-ancho/2,l1:lc+ancho/2,y:yv}]
+   for(const t of filas){
+    const k=max(2,floor((t.l1-t.l0)/.9))
+    for(let j=0;j<=k;j++){const l=t.l0+j*(t.l1-t.l0)/k;caja(b,M,acero,t.s-.45,t.s+.45,l-.1,l+.1,t.y,t.y+1.05)}
+    caja(b,M,'#cfd4d6',t.s-.06,t.s+.06,t.l0,t.l1,t.y+1.05,t.y+1.1)
+   }
+   // Salas de la ficha: técnicas (gris, puerta metálica), baños (letrero azul) y locales (vitrina y aviso).
+   const COLOR={tecnica:'#c9cbc8',banos:'#e8ecef',comercial:'#e9e3d6'}
+   for(const q of a.salas){
+    const frente=q.lado>0?q.l0:q.l1,o=q.lado>0?-1:1
+    caja(b,M,COLOR[q.tipo],q.s0,q.s1,q.l0,q.l1,q.y,q.y+2.6)
+    const F=(s0,s1,y0,y1,c)=>caja(b,M,c,s0,s1,frente+o*.01,frente+o*.04,q.y+y0,q.y+y1)
+    if(q.tipo==='comercial'){F(q.s0+.3,q.s1-.3,.1,2.2,vidrio);F(q.s0+.3,q.s1-.3,2.25,2.55,'#c8442c')}
+    else if(q.tipo==='banos'){const c=(q.s0+q.s1)/2;F(c-.5,c+.5,0,2.1,'#7d8a94');if(n===2)F(c-.6,c+.6,2.2,2.5,'#1f63b5')}
+    else{const c=(q.s0+q.s1)/2;F(c-.55,c+.55,0,2.1,'#5c6166');if(n===2)F(c-.3,c+.3,2.15,2.35,'#e0a526')}
+   }
+   // Cicloparqueaderos: soportes en U en fila.
+   if(n===2)for(const q of a.bicis)for(let c=q.s0+.6;c<q.s1-.3;c+=.9){const l0=q.l0+.4,l1=q.l1-.4;caja(b,M,acero,c-.03,c+.03,l0,l0+.06,q.y,q.y+.8);caja(b,M,acero,c-.03,c+.03,l1-.06,l1,q.y,q.y+.8);caja(b,M,acero,c-.03,c+.03,l0,l1,q.y+.75,q.y+.8)}
    for(const k of [0,1])caja(b,M,verde,fs+2+k*1.3,fs+2.8+k*1.3,lc+ancho/2+.3,lc+ancho/2+.9,yv,yv+1.7)
    if(n===2){
     signo(b,M,a.mezz?'NIVEL 2  MEZZANINE':'NIVEL 2  VESTIBULO',fs,lc,yv+2.6,M.a+PI/2,n,grisOscuro,.5)
