@@ -18,6 +18,14 @@ Every pull request that touches `dist/` also runs `revisar_velocidad.mjs` on Git
 
 Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change. `al_dia.mjs` writes the import map in `dist/index.html` and generates `dist/en.html`; do not edit those by hand.
 
+## Every feature has a spec
+
+Before building a feature, read [`specs/README.md`](specs/README.md): it has the index of specs and the steps.
+
+- **New feature, or a change to how one works:** write its spec in `specs/` from `specs/_template.md` and add it to the index **before** writing code.
+- **Existing feature:** read its spec first. If your change alters a decision, update the spec in the same pull request.
+- **Bug fixes, speed improvements that look the same, and new buildings** do not need one.
+
 ## Coordinates
 
 - Meters. The origin is Carrera 16 with Calle 93. **x** grows toward the mountains (east) and **z** toward the south. The grid follows the streets of Chicó: true north is about 27° to the left of −z.
