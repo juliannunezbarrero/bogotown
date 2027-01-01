@@ -20,7 +20,7 @@ export function salud({hud,say,p,alMorir}){
   #caida{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   background:#000d;color:#fff;font:900 34px system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .6s}
   #caida small{font:500 15px system-ui;letter-spacing:0;text-transform:none;opacity:.85}
-  #plata{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 54px);font:800 24px system-ui;color:#7dff9b;
+  #plata{right:var(--mr);top:calc(var(--top) + 54px);font:800 24px system-ui;color:#7dff9b;
   text-shadow:0 2px 0 #0b3a1a,0 0 8px #000c;letter-spacing:.02em;transition:transform .2s}
   #plata.sube{transform:scale(1.18)}#plata.baja{color:#ff8a7a}
   @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 168px);width:112px}}

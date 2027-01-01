@@ -98,7 +98,7 @@ export function misiones({T,scene,p,altura,say,hud,gente:personas,alCompletar}){
 
  // ---- Interfaz: panel de misión y cuadro de diálogo ----
  const estilo=document.createElement('style')
- estilo.textContent=`#mision{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 96px);width:min(280px,60vw);
+ estilo.textContent=`#mision{right:var(--mr);top:calc(var(--top) + 96px);width:min(280px,60vw);
   background:#0b1518d9;border-radius:16px;padding:12px 15px;text-align:left;box-shadow:0 3px 13px #0005;font-size:14px;line-height:1.35}
   #mision b{display:block;font-size:15px;color:var(--lime)}#mision .obj{margin-top:4px}
   #mision .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;opacity:.85}

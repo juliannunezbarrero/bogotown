@@ -24,7 +24,7 @@ export function policia({T,scene,p,altura,say,hud,salud,enemigos,ruidos,alCaptur
 
  // ---- Interfaz: estrellas bajo la plata ----
  const estilo=document.createElement('style')
- estilo.textContent=`#estrellas{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 84px);font-size:22px;letter-spacing:2px;
+ estilo.textContent=`#estrellas{right:var(--mr);top:calc(var(--top) + 84px);font-size:22px;letter-spacing:2px;
   text-shadow:0 2px 0 #000,0 0 6px #000c;pointer-events:none;transition:opacity .2s}
   #estrellas i{font-style:normal;color:#ffffff38}#estrellas i.on{color:#ffd23f}
   #estrellas.parpadea i.on{animation:parpadeo .5s steps(2) infinite}@keyframes parpadeo{50%{color:#ffffff60}}
