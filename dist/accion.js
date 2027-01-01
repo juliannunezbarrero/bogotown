@@ -41,7 +41,11 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  function UI(){
   menu.dataset.arma=arma
   for(const [i,b] of botones.entries())b.setAttribute('aria-pressed',String(i===arma))
-  $('nombreArma').textContent=sel.calibre?sel.nombre+' · '+arsenal.balas(sel.calibre):tr(sel.nombre);$('tocarAtaque').textContent=tr(arma?'Disparar':'Golpear')
+  const balas=sel.calibre?arsenal.balas(sel.calibre):0
+  $('nombreArma').textContent=sel.calibre?sel.nombre+' · '+balas:tr(sel.nombre)
+  // En el celular el nombre no cabe: van sólo las balas, al lado de las armas.
+  const cuenta=$('balas');if(cuenta){cuenta.hidden=!sel.calibre;cuenta.textContent=balas?tr('{n} balas',{n:balas}):tr('Sin balas');cuenta.classList.toggle('pocas',balas<=5)}
+  $('tocarAtaque').textContent=tr(arma?'Disparar':'Golpear')
   $('ojos').setAttribute('aria-label',tr(cam3?'Ver en primera persona':'Ver en tercera persona'))
   $('ojos').setAttribute('aria-pressed',String(cam3))
   $('accion73').style.setProperty('--activo',['#ffdd69','#70efe6','#ff9752'][arma])

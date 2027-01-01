@@ -63,15 +63,15 @@ export function trabajos({T,scene,p,altura,say,hud,gente,paradas=[],ocupado=()=>
  const estilo=document.createElement('style')
  estilo.textContent=`#trabajo{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 96px);width:min(280px,60vw);pointer-events:auto;
   background:#06191fd9;border:1px solid #35d0ff66;border-radius:16px;padding:12px 15px;text-align:left;box-shadow:0 3px 13px #0005;font-size:14px;line-height:1.35}
-  #trabajo b{display:block;font-size:15px;color:#7fe2ff}#trabajo .obj{margin-top:4px}
-  #trabajo .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;opacity:.85}
-  #trabajo .tiempo.apurado{color:#ff7a6b;font-weight:700}
+  #trabajo b{display:block;font-size:13px;color:#7fe2ff}#trabajo .obj{margin-top:3px;font-size:17px;font-weight:650;line-height:1.25}
+  #trabajo .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+  #trabajo .tiempo.apurado{color:#ffb3a8;font-weight:800;text-decoration:underline;text-underline-offset:3px}
   #trabajo:not(.activo){width:auto;padding:8px 13px;font-size:13px}#trabajo:not(.activo) b{font-size:13px;display:inline}
   #hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 122px)}
   #hud:has(#trabajo:not([hidden])) #mision{display:none}
   @media(pointer:coarse),(max-width:730px){
    #trabajo{right:var(--mx);top:calc(var(--top) + 132px);max-width:calc(100vw - 166px);width:min(250px,calc(100vw - 166px));font-size:12px;padding:8px 10px}
-   #trabajo b{font-size:13px}
+   #trabajo b{font-size:12px}#trabajo .obj{font-size:14px}#trabajo .meta{font-size:13px}
    #hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 156px)}
    #hud:has(#enLinea:not([hidden])) #trabajo,#hud:has(#lectura:not([hidden])) #trabajo{display:none}}
   @media(pointer:coarse) and (max-height:480px){#trabajo{top:calc(var(--top) + 96px)}#hud:has(#estrellas:not([hidden])) #trabajo{top:calc(var(--top) + 113px)}}`

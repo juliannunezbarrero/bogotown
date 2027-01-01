@@ -792,4 +792,8 @@ export default {
  "Elige una frase":"Pick a phrase",
  "Este navegador no reconoce los botones de tu mando":"This browser doesn't recognize your controller's buttons",
  "Mando conectado · Los controles están en la pausa (Menu)":"Controller connected · Controls are in the pause menu (Menu)",
+ "¡Vida baja!":"Low health!",
+ "Vida":"Health",
+ "Sin balas":"No ammo",
+ "Te busca la policía: {n} de 5":"Wanted by the police: {n} of 5"
 }

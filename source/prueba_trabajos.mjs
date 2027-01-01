@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const dir=new URL('../dist/',import.meta.url).href
 const src=f=>read(new URL(f+'.js',dir),'utf8')
 const juego=src('juego')
-const elem=()=>({addEventListener(){},style:{},classList:{remove(){},add(){},toggle(){}},appendChild(o){this[o.id]=o},nodes:{},querySelector(k){return this.nodes[k]??=elem()},querySelectorAll(){return []}})
+const elem=()=>({addEventListener(){},setAttribute(){},style:{},classList:{remove(){},add(){},toggle(){}},appendChild(o){this[o.id]=o},nodes:{},querySelector(k){return this.nodes[k]??=elem()},querySelectorAll(){return []}})
 const store=new Map()
 Object.assign(globalThis,{localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},document:{head:elem(),body:elem(),createElement:elem},requestAnimationFrame:f=>f()})
 async function module(name){

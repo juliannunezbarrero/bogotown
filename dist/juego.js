@@ -461,7 +461,9 @@ let joy={f:0,side:0,correr:false,freno:false,vuelo:null,leer(){},soltar(){}}
 const {sin,cos,hypot,abs,min,max}=Math
 let lastMsg=0,timeout,ultimoChoque=-1000
 function say(str){
- clearTimeout(timeout);let t=$('#toast');t.textContent=str;t.style.opacity=1;timeout=setTimeout(()=>t.style.opacity=0,2310)
+ clearTimeout(timeout);let t=$('#toast');t.textContent=str;t.style.opacity=1;
+ // Lo largo dura más: unos 17 caracteres por segundo.
+ timeout=setTimeout(()=>t.style.opacity=0,max(2310,900+str.length*58))
 }
 const puedeSonar=()=>sound&&!paused&&!viajando&&!document.hidden
 function sincronizarAudio(){
