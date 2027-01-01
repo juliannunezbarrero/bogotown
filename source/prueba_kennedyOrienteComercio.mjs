@@ -16,7 +16,7 @@ try{
  // --- Comercio ---
  const cuenta={},fila=[];let n=0
  for(const id of celdas){
-  if(celdasCasas.get(id)?.[1]!=='obKennedy')continue
+  if(!['obKennedy','obVillaRio'].includes(celdasCasas.get(id)?.[1]))continue
   const d=await leer(id);await casas.prepararCelda(id);const caras=[0,0,0]
   for(const nivel of [0,1,2]){const b={face(m,p){caras[nivel]++;for(const q of p)assert.ok(q.every(Number.isFinite),'punto roto en '+id)},box(){},rod(){}};for(const _ of casas.dibujar(b,{id},nivel,{0:d[0],1:d[1],3:[]},plano,T,{carpinteria:{},pielPopular:{}}));}
   assert.ok(caras[0]<caras[1]&&caras[1]<caras[2]*.6,'la versión de lejos de '+id+' pesa casi lo mismo: '+caras)

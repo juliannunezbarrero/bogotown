@@ -419,6 +419,8 @@ const conjuntos=[
  [enCeldas('-14_63 -16_63 -16_64 -17_62 -17_63 -17_64 -18_61 -18_62 -18_64 -19_60 -19_61 -19_62 -19_63 -20_60 -20_61 -20_62 -20_63 -20_64 -21_60 -21_61 -21_62 -21_63 -21_64 -21_65 -22_60 -22_61 -22_62 -22_63 -22_64 -22_65 -23_62 -23_63 -23_64 -23_66 -24_60 -24_62 -24_63 -25_59 -25_60 -25_61 -25_62 -25_63 -26_62 -26_63'),()=>import('./tunjuelitoOccidenteEscaleras.js'),'dibujar'],
  // San Andresitos de San José, de la Calle 13 y de la 38. Va después de las casas, que cargan las láminas.
  [enCeldas('0_33 0_35 0_36 1_33 1_35 1_36 -7_34 -7_35 -6_34'),()=>import('./sanAndresitos.js'),'dibujar'],
+ // FOX Pizza, en Villa del Río. También va después de las casas.
+ [enCeldas('-26_52'),()=>import('./foxPizza.js'),'dibujar'],
  // Escuela Militar José María Córdova, parque y estadio Olaya Herrera y Zona Franca de Bogotá.
  [enCeldas('-42_23 -42_24 -42_25 -41_22 -41_23 -41_24 -41_25 -40_21 -40_22 -40_23 -40_24 -40_25 -39_21 -39_22 -39_23 -38_21 -38_22 -38_23 -9_2 -9_3 -8_2 -8_3 -8_4 -7_2 -7_3 -7_4 -6_2 -6_3 -6_4 -5_2 -5_3 -3_47 -3_48 -2_47 -2_48'),()=>import('./prediosGrandes.js'),'dibujar'],
  // Batallones y cantones, sólo lo que se ve desde la calle.

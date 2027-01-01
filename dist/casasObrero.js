@@ -255,4 +255,21 @@ const obFontibon=con(obrero,{parteViva:.36,
  calzadas:{local:[['losas',6],['ob_asfalto',4]],principal:[['ob_asfalto',1]]},andenes:[['anden',6],['cemento',4],['tablon',1.6]],
  avisos:['ob_a6','a8','a1','a0','a3','a9','a10','ob_a2']},
  {bajos:[['garaje',58],['reja',6],['comun',36]],garajes:[['ob_g2',5],['ob_g3',2],['ob_g0',3],['g0',2],['g3',2],['ob_g1',2]],viseras:[['zinc',4],['eternit',5],['teja',1.5],[null,2]],ventanales:[['ob_u0',4],['ob_u1',4],['ob_u3',3],['ob_u2',1]],aguas:.4})
-export const recetas={obKennedy,obTaller,obFerias,obAntejardin,obGranada,obFontibon}
+// Villa del Río: casas de urbanizador de los ochenta y noventa, hoy todas reformadas. Portón o reja a ras de calle donde estuvo el
+// antejardín, tejadillo de barro encima, enchape de listón o piedra, colores vivos entre casas claras y calzada de placas de concreto.
+const obVillaRio=con(obrero,{parteViva:.54,viejas:'graniplast',fijas:{'Calle 55A Sur':'ob_asfalto'},
+ acabados:{...obrero.acabados,2:[['panete',34],['ob_liston',17],['graniplast',12],['ob_crema',7],['ob_prensado',9],['pintado',6],['laja',5],['tableta',4],['ob_piedra',3],['juntaBlanca',3]]},
+ vivos:['#c79a45','#b8674f','#6f9a72','#7f97ab','#a35a52','#c98f6a','#4f7358','#9b7f92','#8a9298'],
+ volado:{parte:.4,min:.3,max:.5},laminas:[['terraza',46],['eternit',44],['zinc',6]],
+ calzadas:{local:[['losas',1]],principal:[['ob_asfalto',1]]},andenes:[['cemento',6],['anden',4],['tablon',1.2],['damero',.5]],
+ franjas:{...obrero.franjas,parte:.06}},
+ {bajos:[['garaje',58],['reja',30],['comun',12]],
+  garajes:[['ob_g0',6],['ob_g1',4],['ob_g3',4],['ob_g2',2.5],['g1',2],['g0',1.5],['ob_g5',.7]],
+  viseras:[['teja',9],['eternit',2.5],['placa',1.2],[null,2]],
+  ventanales:[['ob_u4',4],['ob_u1',4],['ob_u3',3],['ob_u0',2],['ob_u2',1]],arriba:[['ancha',6],['par',3],['cinta',2],['balcon',1]],
+  marcos:{parte:.22,colores:['#ece8dc','#ece8dc','#4a4c50']},aguas:.28,
+  serie:{parte:.3,intactas:.3,modelos:[
+   {alto:['ob_liston'],placa:'blanca',ventanal:'ob_u4',arriba:'ancha'},
+   {alto:['panete','#e6e2d6'],bajo:['ob_liston'],placa:'blanca',ventanal:'ob_u1',arriba:'ancha'},
+   {alto:['ob_prensado'],placa:'blanca',ventanal:'ob_u3',arriba:'par',techo:'teja'}]}})
+export const recetas={obKennedy,obVillaRio,obTaller,obFerias,obAntejardin,obGranada,obFontibon}

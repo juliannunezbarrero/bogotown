@@ -53,7 +53,7 @@ const PASOS=[
  // Fontibón y Modelia: en sus celdas lo que sigue hasta Ciudad Bolívar no se suma.
  ['','fontibonCalles',()=>import('./fontibonCalles.js'),(m,B)=>m.conFontibon(B),true],
  // Carvajal, La Alquería, Boitá, Villa del Río y la Primera de Mayo.
- ['obKennedy','kennedyOrienteComercio',()=>import('./kennedyOrienteComercio.js'),(m,B)=>m.conComercio(B)],
+ ['obKennedy obVillaRio','kennedyOrienteComercio',()=>import('./kennedyOrienteComercio.js'),(m,B)=>m.conComercio(B)],
  // Los Mártires.
  ['mt_taller mt_industria mt_soledad','martiresComercio',()=>import('./martiresComercio.js'),(m,B)=>m.comercial(B)],
  // Engativá occidental, Unir, Santa Cecilia y Lisboa.
