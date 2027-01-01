@@ -12,8 +12,10 @@ const choques=await leer('choques.js'),control=await leer('control.js')
 function conducir({carro={},autos=[],arboles=[],dt=1/60,dura=10}){
  const auto=q=>({x:0,z:0,a:0,salud:100,obj:{visible:true,rotation:{x:0,z:0},scale:{x:1,z:1}},...q})
  const c=auto(carro),cars=[c,...autos.map(auto)],nada=()=>0
+ // Los huecos de la calle no entran aquí: sin nada enlazado la calzada es lisa (suspension.js).
  const deps={cars,traffic:[],rides:[],ubicarAuto(q,x,z,a){q.x=x;q.z=z;q.a=a},cierre:{},chocaCuerpo:nada,chocaPilar:nada,
-  bloqueo:(x,z,r)=>+arboles.some(o=>Math.hypot(x-o.x,z-o.z)<r+.25),calleCercana:()=>[0,''],poseRide:nada,devolverPiloto:nada}
+  bloqueo:(x,z,r)=>+arboles.some(o=>Math.hypot(x-o.x,z-o.z)<r+.25),calleCercana:()=>[0,''],poseRide:nada,devolverPiloto:nada,
+  sentirHuecos:nada,soltarHuecos:nada}
  const {actor:p,step}=new Function(...Object.keys(deps),`const {conducir,inercia,detenerGolpe}=(()=>{${choques};return {conducir,inercia,detenerGolpe}})()
   const blocked=bloqueo;${control};return {actor,step}`)(...Object.values(deps))
  Object.assign(p,{x:0,z:0,a:0,v:0,seat:c})

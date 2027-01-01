@@ -12,8 +12,8 @@ const RIGIDEZ=190,AMORTIGUA=17
 // 85 % del impulso en un solo paso y el mismo hueco se sentía distinto según el refresco. SIGMA es la caída y
 // OMEGAD la frecuencia con que rebota.
 const SIGMA=AMORTIGUA/2,OMEGAD=sqrt(RIGIDEZ-AMORTIGUA*AMORTIGUA/4)
-// Cuánto mete cada golpe, en velocidad: 19 deja hundir unos 4 cm el hueco de un metro a 7 m/s. El cabeceo y el
-// alabeo salen de ahí: poco más de un grado la nariz y algo menos de uno el costado.
+// Cuánto mete cada golpe, en velocidad. Medido: el hueco de un metro a 8 m/s hunde 5,3 cm y baja la nariz 1,4°;
+// el de plato a 5 m/s, 1,6 cm y 0,43°, que apenas se nota, como debe ser.
 const SALTO=19,CABECEO=8.8,ALABEO=6.6
 // Lo que cuesta el golpe, por rueda. Lo cobran el eje de adelante y el de atrás, así que un hueco malo a fondo
 // quita cosa de 1 m/s entre los dos; uno de plato, menos de 30 cm/s.
@@ -37,6 +37,7 @@ export function soltarHuecos(c){
 }
 // Devuelve la fuerza del golpe de este paso, 0 si no hubo, para que el juego le ponga el ruido.
 export function sentirHuecos(p,c,dt){
+ // El paso se acota para que al volver de una pestaña dormida la rueda no recorra media cuadra de un golpe.
  const paso=min(dt,.05)
  let fuerza=0
  // El articulado y el intermunicipal pesan demasiado para que un hueco los mueva, y su cabina va sobre el eje.
@@ -50,23 +51,27 @@ export function sentirHuecos(p,c,dt){
   const mx=p.x-u*avance*.5,mz=p.z+v*avance*.5
   for(let i=0;i<4;i++){
    const adelante=i<2,derecha=i%2===0,e=adelante?f:-r,l=derecha?via:-via
+   // La moto y la bicicleta van en fila: sus dos lados son el mismo punto y el hueco cobraría dos veces por eje.
+   if(!via&&!derecha)continue
    const q=huecoEn(mx+e*u+l*v,mz-e*v+l*u,margen)
    if(!q){ultimo[i]=null;continue}
    if(ultimo[i]===q)continue
    ultimo[i]=q
    // Despacio la rueda baja y vuelve a subir; rápido se estrella contra el canto de salida. Por eso el golpe
-   // crece con la velocidad y no sólo con lo hondo. En dos ruedas se siente más que en cuatro.
-   const golpe=hondoHueco(q.l)*limitar(abs(p.v)/7,.22,1.45)*(c.ride?1.35:1)
+   // crece con la velocidad y no sólo con lo hondo. La moto no lleva factor aparte: con 1,24 m entre ejes sus
+   // dos ruedas caen casi a la vez y los dos impulsos se suman, así que ya sacude 1,4 veces lo de un carro.
+   const golpe=hondoHueco(q.l)*limitar(abs(p.v)/7,.22,1.45)
    fuerza=max(fuerza,golpe)
    vHundido-=golpe*SALTO
    vCabeceo-=(adelante?1:-1)*golpe*CABECEO
    vAlabeo-=(derecha?1:-1)*golpe*ALABEO
+   // Lo único del hueco que no es suspensión visual: el frenazo. Va acotado para que nunca devuelva el carro.
    p.v-=sign(p.v)*min(abs(p.v),golpe*FRENO)
   }
  }
  // Los tres ejes rebotan con el mismo resorte, así que la exponencial y el seno se calculan una sola vez. Sin
  // arreglos ni objetos: esto corre en cada cuadro.
- const e=exp(-SIGMA*paso),co=e*cos(OMEGAD*paso),se=e*sin(OMEGAD*paso)/OMEGAD
+ const caida=exp(-SIGMA*paso),co=caida*cos(OMEGAD*paso),se=caida*sin(OMEGAD*paso)/OMEGAD
  const y=hundido,cy=cabeceo,az=alabeo
  hundido=limitar(y*co+(vHundido+SIGMA*y)*se,-TOPE,TOPE);vHundido=vHundido*co-(SIGMA*vHundido+RIGIDEZ*y)*se
  cabeceo=limitar(cy*co+(vCabeceo+SIGMA*cy)*se,-TOPEGIRO,TOPEGIRO);vCabeceo=vCabeceo*co-(SIGMA*vCabeceo+RIGIDEZ*cy)*se

@@ -7,8 +7,9 @@ const rides=Array.from({length:10},(_,i)=>({ride:true,id:i,modelo:'modelo '+i,ti
  obj:{visible:true,rotation:{x:0},position:{set(x,y,z){this.x=x;this.y=y;this.z=z}}}}))
 const ubicarAuto=(q,x,z,a)=>{q.x=x;q.z=z;q.a=a;q.obj.position.set(x,0,z);q.obj.rotation.x=0}
 const pose=q=>ubicarAuto(q,q.x,q.z,q.a)
-const deps=[()=>false,()=>[0,''],ubicarAuto,[],[],rides,pose,()=>0,()=>{},()=>{},()=>0,()=>0,()=>0]
-const api=new Function('blocked','calleCercana','ubicarAuto','cars','traffic','rides','poseRide','conducir','inercia','detenerGolpe','apoyoAndino','apoyoUnilago','apoyoNoroccidente',source+';return {actor,enter,step}')(...deps)
+// Los huecos de la calle no entran aquí: sin nada enlazado la calzada es lisa (suspension.js).
+const deps=[()=>false,()=>[0,''],ubicarAuto,[],[],rides,pose,()=>0,()=>{},()=>{},()=>0,()=>0,()=>0,()=>0,()=>{}]
+const api=new Function('blocked','calleCercana','ubicarAuto','cars','traffic','rides','poseRide','conducir','inercia','detenerGolpe','apoyoAndino','apoyoUnilago','apoyoNoroccidente','sentirHuecos','soltarHuecos',source+';return {actor,enter,step}')(...deps)
 const piso={offset:0,permiteAuto:()=>true}
 for(let i=0;i<rides.length;i++){
  const q=rides[i],p=api.actor

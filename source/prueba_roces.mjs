@@ -17,7 +17,8 @@ function calle(solido,ride=false,{cars=[],invade}={}){
  const ubicarAuto=(q,x,z,a)=>{q.x=x;q.z=z;q.a=a;q.obj.rotation.x=q.obj.rotation.z=0}
  const bloqueo=(x,z,r)=>solido(x,z,r)
  const golpes=new Function('cars','traffic','ubicarAuto','bloqueo','chocaPilar',abierta+choques+';return {conducir,inercia,detenerGolpe}')(cars,[],ubicarAuto,bloqueo,()=>false)
- const deps={blocked:bloqueo,calleCercana:()=>[0,''],ubicarAuto,cars,traffic:[],rides,poseRide:()=>{},...golpes}
+ // Los huecos de la calle no entran aquí: sin nada enlazado la calzada es lisa (suspension.js).
+ const deps={blocked:bloqueo,calleCercana:()=>[0,''],ubicarAuto,cars,traffic:[],rides,poseRide:()=>{},sentirHuecos:()=>0,soltarHuecos:()=>{},...golpes}
  const {actor:p,step}=new Function(...Object.keys(deps),abierta+control+';return {actor,step}')(...Object.values(deps))
  Object.assign(p,{x:0,z:0,a:0,v:0,steer:0,seat:c,impacto:0,movilidad:invade&&{invade}})
  const piso={offset:0,permiteAuto:()=>true}

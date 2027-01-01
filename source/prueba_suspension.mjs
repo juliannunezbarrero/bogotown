@@ -23,8 +23,9 @@ assert.equal(hondoHueco(.1),hondoHueco(.45),'ni uno diminuto un hoyo negativo')
 const carro=()=>({a:0,via:.78,ejeF:1.39,ejeR:1.42,obj:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0}}})
 // Un solo hueco, quieto, con el radio que usa calleViva.js.
 const soloUno=(x,z,l)=>({l,x,z})
-function recorrer({dt,v,hueco,metros=14,desdeZ=0,lado=0}){
+function recorrer({dt,v,hueco,metros=14,desdeZ=0,lado=0,ride=false}){
  const c=carro(),p={x:lado,z:desdeZ,a:0,v}
+ if(ride)c.ride=true
  enlazarHuecos((X,Z,margen)=>{
   const r=hueco.l*.5+margen,dx=X-hueco.x,dz=Z-hueco.z
   return dx*dx+dz*dz<r*r?hueco:null
@@ -128,10 +129,16 @@ for(const pesado of [{tm:true},{bus:{}}]){
  assert.equal(c.obj.position.y,0,'un hueco no puede sacudir un bus')
  assert.equal(p.v,14)
 }
-// En dos ruedas se siente más: la misma moto, el mismo hueco, más golpe que un carro.
-const enCarro={...carro()},enMoto={...carro(),ride:true}
-const uno=(c,v)=>{const p={x:0,z:0,a:0,v};soltarHuecos(c);return sentirHuecos(p,c,1/60)}
-assert.ok(uno(enMoto,10)>uno(enCarro,10),'la moto tiene que sentir el hueco más que el carro')
+// En dos ruedas se siente más, y sale de la geometría y no de un factor puesto a mano: la moto va en fila, sus
+// dos lados son el mismo punto —sin cuidado cada eje cobraba dos veces— y con 1,24 m entre ejes las dos ruedas
+// caen casi a la vez, así que los impulsos se suman.
+// El mismo hueco bajo la rueda que lo pisa: en la moto, por el eje; en el carro, bajo las de la derecha.
+const enFila=recorrer({dt:1/120,v:10,hueco:soloUno(0,-6,1),ride:true})
+const enCuatro=recorrer({dt:1/120,v:10,hueco:soloUno(.78,-6,1)})
+assert.equal(enFila.golpes,2,'la moto tiene que cobrar el hueco dos veces, una por rueda, no cuatro')
+assert.equal(enCuatro.golpes,2,'el carro lo cobra con las dos ruedas de un lado')
+const razon=enFila.hundido/enCuatro.hundido
+assert.ok(razon>1.2&&razon<1.6,'la moto se hunde '+razon.toFixed(2)+' veces lo del carro; se espera cerca de 1,35')
 
 // --------------------------------------------------------------------------
 // Lo que tiene que seguir enlazado, que es lo que se rompe al mover código de sitio.
