@@ -32,6 +32,19 @@ for(const [tag,,,x,z,a,,tablero] of paradasUrbanas){
 assert.ok(atlas.calles.length>1000)
 // Sólo llevan punto los sitios conocidos de las zonas trabajadas a detalle.
 const conPunto=Function(src+';return conPunto')()
+// Cada bloque del conjunto se busca por nombre y se llega mirando a una de sus porterías.
+for(const bloque of 'ABCDE'){
+ const {predio,porterias}=JSON.parse(await readFile(new URL(`predios/cerramientos/salitreD-lleras${bloque}.json`,import.meta.url)))
+ const destinos=atlas.lugares.filter(d=>d[0]===predio)
+ assert.equal(destinos.length,1,predio)
+ const [[,via,x,z,a]]=destinos
+ assert.ok(!conPunto.has(predio)&&interiorMapa(x,z),predio)
+ assert.equal(atlas.proyectar(x,z)?.[0],via,predio)
+ assert.ok(porterias.some(p=>{
+  const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz)
+  return d>2&&d<15&&dx*Math.sin(a)-dz*Math.cos(a)>.98*d
+ }),predio)
+}
 const juego=(await leer('juego.js')).toString()
 const nombres=new Set([...paradasUrbanas.map(d=>d[1]),...atlas.lugares.map(d=>d[0])])
 for(const n of conPunto)assert.ok(nombres.has(n)||juego.includes("'"+n+"',"),'No existe el lugar '+n)
