@@ -550,8 +550,10 @@ function delante(t){
  let mejor=null,g=Infinity
  for(const q of trenes){
   if(q===t)continue
-  // Un tren que entra al patio sigue ocupando la cola hasta que su último coche pasa s=SUR.
-  const uq=q.modo!=='patio'?q.u:q.patio.dir>0&&q.patio.q<LARGO_TREN+30?LOOP+q.patio.q:null
+  // Un tren que entra al patio sigue ocupando la cola hasta que su último coche pasa s=SUR. El que vuelve, a menos de 400 m, la
+  // reserva: los que bajan hacia Gibraltar paran antes de la cola (con la cabeza a 70 m de ella) hasta que él sale, y así la cola
+  // se vacía (colaLibre); sin la reserva, con un tren cada 90 s siempre entra otro y el del patio no sale nunca.
+  const uq=q.modo!=='patio'?q.u:q.patio.dir>0&&q.patio.q<LARGO_TREN+30?LOOP+q.patio.q:q.patio.dir<0&&q.patio.q<400?LOOP-70+MARGEN:null
   if(uq===null)continue
   const d=modU(uq-LARGO_TREN-t.u);if(d<g){g=d;mejor=q}
  }
@@ -576,7 +578,9 @@ export function marchar(t,dt,mando=null){
    t.puertas=min(1,max(0,t.puertas+(t.espera>2.6&&t.parada&&!t.parada.cola?1:-1)*dt/1.6))
    if(t.espera<=0&&t.puertas>0){t.espera=.01}
    // Regulación: si va muy cerca del de adelante, se queda hasta 40 s más con las puertas abiertas para emparejar el intervalo.
-   if(t.espera<=0&&t.parada&&!t.parada.cola&&(t.retenido||0)<40&&gap<.85*separacion()){t.espera=.5;t.retenido=(t.retenido||0)+.5}
+   // No en el último andén antes de una cola (Gibraltar y Calle 72): ahí el de adelante siempre está cerca, dando la vuelta en la
+   // cola, y retenerlo frenaba toda la línea (por la cola pasaba un tren cada 108 s en vez de cada 90).
+   if(t.espera<=0&&t.parada&&!t.parada.cola&&!siguienteParada(t.u+1)[0]?.cola&&(t.retenido||0)<40&&gap<.85*separacion()){t.espera=.5;t.retenido=(t.retenido||0)+.5}
    if(t.espera<=0){
     t.retenido=0
     if(t.parada?.cola)vuelta(t)
