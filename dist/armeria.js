@@ -1,6 +1,6 @@
 // Armería: un vendedor en la puerta del local. Con E se abre la tienda para
 // comprar las armas del catálogo y paquetes de munición con la plata de las misiones.
-import {puntoMini} from './personajes.js'
+import {iconoMini} from './cartografia.js'
 import {arsenal,ARMAS,CALIBRES,CHALECO,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
@@ -87,7 +87,7 @@ export function armeria({hud,say,gente,liberar,alComprar}){
  arsenal.alCambiar(()=>{if(!tienda.hidden)pintar()})
 
  return {
-  mini(map,p,scale){for(const q of vendedores)if(Math.hypot(q.x-p.x,q.z-p.z)<600)puntoMini(map,p,q.x,q.z,scale,'#ff6a2b')},
-  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:tr('Armería'),color:'#ff6a2b'}))
+  mini(map,p,scale){for(const q of vendedores)iconoMini(map,p,q.x,q.z,scale,'#ff6a2b','arma')},
+  puntos:()=>vendedores.map(q=>({x:q.x,z:q.z,nombre:tr('Armería'),color:'#ff6a2b',icono:'arma'}))
  }
 }

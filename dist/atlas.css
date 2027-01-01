@@ -105,3 +105,43 @@ body.mando #paradas button.actual{outline:3px solid var(--lime);outline-offset:-
 body.mando #barrio{padding-bottom:58px}
 body.mando #atlas{max-height:calc(100dvh - 72px)}
 body.mando #columna{width:min(100%,max(220px,calc(100dvh - 264px)))}
+/* Mapa de la ciudad: llena la pantalla y lo demás flota encima. La foto de Chicó conserva su ventana. */
+.leyendaAtlas,.abrirDestinos{display:none}
+#atlas[data-escala=ciudad]{--aire:max(14px,env(safe-area-inset-left));position:fixed;inset:0;display:block;width:auto;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#182b35;touch-action:none}
+#atlas[data-escala=ciudad] #columna{position:absolute;inset:0;width:auto;margin:0;padding:0}
+#atlas[data-escala=ciudad] #vistaMapa{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+#atlas[data-escala=ciudad] #vistaMapa:before{background:radial-gradient(ellipse at center,#0000 62%,#07131a8c);z-index:1}
+#atlas[data-escala=ciudad] .escalas{position:absolute;z-index:6;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);margin:0;background:#0b1920e6;box-shadow:0 3px 16px #0006}
+#atlas[data-escala=ciudad] #cerrarMapa{z-index:7;top:max(14px,env(safe-area-inset-top));right:var(--aire);background:#0b1920e6}
+#atlas[data-escala=ciudad] .barraMapa{position:absolute;z-index:5;left:var(--aire);bottom:30px;margin:0}
+#atlas[data-escala=ciudad] .barraMapa>span{display:none}
+#atlas[data-escala=ciudad] .controlesAtlas button{width:38px;height:38px;background:#0b1920e6;box-shadow:0 2px 10px #0006}
+#atlas[data-escala=ciudad] .norteAtlas{top:18px;left:var(--aire)}
+#atlas[data-escala=ciudad] .metrosAtlas{left:calc(var(--aire) + 140px);bottom:38px}
+#atlas[data-escala=ciudad] .pie{position:absolute;z-index:5;left:var(--aire);bottom:8px;margin:0;font-size:10.5px;text-shadow:0 1px 3px #000}
+#atlas[data-escala=ciudad] #itinerario{position:absolute;z-index:5;right:var(--aire);top:calc(max(14px,env(safe-area-inset-top)) + 48px);width:318px;max-height:calc(100dvh - 90px);padding:12px;background:#0d1c23f5;border:1px solid #ffffff1f;border-radius:16px;box-shadow:0 8px 30px #0007}
+#atlas[data-escala=ciudad] :is(#itinerario .micro,#itinerario h2){display:none}
+#atlas[data-escala=ciudad] .leyendaAtlas{display:grid;gap:1px;margin-top:8px}
+.leyendaAtlas button{display:flex;align-items:center;gap:10px;padding:6px 8px;min-height:38px;border-radius:9px;background:none;font-size:14px;text-align:left}
+:where(body:not(.mando)) .leyendaAtlas button:hover{background:#ffffff14}
+body.mando .leyendaAtlas button.foco-mando{outline:3px solid var(--lime);outline-offset:-3px}
+.leyendaAtlas canvas{width:26px;height:26px;flex:none}.leyendaAtlas b{font-weight:600}.leyendaAtlas small{margin-left:auto;color:#a1b7c3;font-size:12.5px;font-variant-numeric:tabular-nums}
+#atlas[data-escala=ciudad] .abrirDestinos{display:block;width:100%;margin-top:6px;padding:10px 8px;border-radius:9px;background:#ffffff10;font-size:13.5px;font-weight:650;text-align:left}
+#atlas[data-escala=ciudad]:not(.conDestinos,.buscando) #paradas{display:none}
+#atlas[data-escala=ciudad].buscando :is(.leyendaAtlas,.abrirDestinos){display:none}
+#atlas[data-escala=ciudad] #paradas{height:auto;max-height:42dvh;min-height:0;flex:0 1 auto;margin:6px 0 0}
+#atlas[data-escala=ciudad] .accionesAtlas{margin-top:10px}
+body.mando #atlas[data-escala=ciudad]{max-height:none;bottom:58px}
+body.mando #atlas[data-escala=ciudad] #columna{width:auto}
+/* En celular la columna pasa a ser una hoja abajo, y la leyenda una tira que se desliza. */
+@media(max-width:710px){
+ #atlas[data-escala=ciudad] #itinerario{top:auto;left:0;right:0;bottom:0;width:auto;max-height:62dvh;padding:10px 12px max(12px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0;border-width:1px 0 0}
+ #atlas[data-escala=ciudad] .leyendaAtlas{display:flex;flex:none;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;touch-action:pan-x}
+ .leyendaAtlas button{flex:none;background:#ffffff12;padding:5px 11px 5px 6px;gap:7px;min-height:40px}.leyendaAtlas small{margin:0}
+ #atlas[data-escala=ciudad] #paradas{max-height:34dvh;touch-action:pan-y}
+ #atlas[data-escala=ciudad]:not(.conDestinos) .accionesAtlas{display:none}
+ #atlas[data-escala=ciudad] .barraMapa{left:auto;right:12px;bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + 52px)}
+ #atlas[data-escala=ciudad] .controlesAtlas{flex-direction:column}
+ #atlas[data-escala=ciudad] .metrosAtlas{left:14px;bottom:auto;top:66px}
+ #atlas[data-escala=ciudad] .pie{bottom:auto;top:92px;max-width:120px}
+}
