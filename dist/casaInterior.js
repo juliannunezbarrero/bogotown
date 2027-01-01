@@ -7,8 +7,11 @@
 // Para sumar otro: un módulo con el plano y el mobiliario (ver interiorNiza.js)
 // y una línea en INTERIORES con la clave que lleva la casa en casas.js.
 import {materiales,Obra,atlas} from './casaObra.js'
+const salonDe=id=>()=>Promise.all([import('./interiorDiscoteca.js'),import('./discotecasSitios.js')]).then(([m,s])=>m.discoteca(id,s.salon(s.SITIOS.find(q=>q.id===id))))
 export const INTERIORES={
- niza:()=>import('./interiorNiza.js').then(m=>m.niza)
+ niza:()=>import('./interiorNiza.js').then(m=>m.niza),
+ // Discotecas (discotecas.js)
+ neblina:salonDe('neblina'),ladrillo:salonDe('ladrillo'),paramo:salonDe('paramo')
 }
 const {hypot,max,abs,exp}=Math
 const pausa=()=>new Promise(r=>setTimeout(r,0))
