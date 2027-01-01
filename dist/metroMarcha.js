@@ -13,7 +13,7 @@ const {mobile}=motor
 
 L.preparar()
 // Los de la línea y, al final, las composiciones quietas del patio taller.
-const trenes=[...L.crearTrenes(mobile?8:10),...L.crearEstacionados()]
+const trenes=[...L.crearTrenes(),...L.crearEstacionados()]
 // Con la línea en obra solo cuentan los trenes del patio: están ahí de todos modos.
 const enJuego=t=>metroActivo()||t.modo==='estacionado'
 const W=L.ANCHO/2,MEDIO=L.PASO/2,FRENTE=L.LARGO_COCHE/2-1.1,PUESTO=FRENTE+.02

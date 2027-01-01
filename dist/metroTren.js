@@ -13,7 +13,13 @@ const rojo='#d81f26',rojoOscuro='#8f1520',negro='#1d2023',vidrio='#26343a',blanc
 const L=LARGO_COCHE/2,W=ANCHO/2,ALTO_PUERTA=PISO+2
 // Perfil de la caja (z, y) del lado derecho, de abajo hacia arriba.
 const perfil=[[W,.78],[W,3.3],[W-.22,3.72],[W-.85,ALTO],[0,ALTO]]
-const f=(b,c,pts)=>b.face('solid',pts,c)
+// El salón y la cabina por dentro van en 'salonMetro': alumbrados por las luces del techo, casi sin depender del sol ni de las
+// sombras que corren por el interior con el tren en marcha (armar() crea el material). Se reconocen por el color.
+const luzTecho='#fffdf8'
+const INTERIOR=new Set([salon,pisoSalon,asientoRojo,asientoAzul,manija,forroCabina,barraColor,luzTecho,'#f2f2ef','#8c9196','#5f6364',
+ '#eeefed','#e6e7e4','#c9cbc8','#8e9398','#5c6166','#1f4f7a','#20262a','#d9342b','#3fbf5a'])
+let salonListo=false
+const f=(b,c,pts)=>b.face(salonListo&&INTERIOR.has(c)?'salonMetro':'solid',pts,c)
 function caja(b,c,x0,x1,y0,y1,z0,z1){
  const p=(x,y,z)=>[x,y,z]
  f(b,c,[p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1)]);f(b,c,[p(x0,y0,z1),p(x1,y0,z1),p(x1,y0,z0),p(x0,y0,z0)])
@@ -127,7 +133,7 @@ export function dibujarCoche(b,cabina,n=2){
      caja(b,manija,x-.012,x+.012,2.78,2.92,z-.07,z-.05);caja(b,manija,x-.012,x+.012,2.78,2.92,z+.05,z+.07);caja(b,manija,x-.012,x+.012,2.76,2.79,z-.07,z+.07)
     }
    }
-   for(let x=x0+2;x<x1-1;x+=3.2)f(b,'#ffffff',[[x,3.49,-.35],[x+1.6,3.49,-.35],[x+1.6,3.49,.35],[x,3.49,.35]])
+   for(let x=x0+2;x<x1-1;x+=3.2)f(b,luzTecho,[[x,3.49,-.35],[x+1.6,3.49,-.35],[x+1.6,3.49,.35],[x,3.49,.35]])
   }
  }
  // Fuelle de intercirculación en la punta de atrás (y adelante si no es cabina).
@@ -301,6 +307,11 @@ const VIDRIO=()=>vidrioListo?'vidrioMetro':'solid'
 export function armar(T,mats){
  if(!mats.vidrioMetro)motor.addMat?.('vidrioMetro',null,{transparent:true,opacity:.38,depthWrite:false,side:T.DoubleSide,envMap:mats.env,combine:T.MixOperation,reflectivity:.14,specular:0x5a5f63,shininess:70})
  vidrioListo=!!mats.vidrioMetro
+ // Luz propia del salón: 80 % de la luz de los paneles del techo (blanca, un poco cálida; algo más baja de noche, cuando el ojo está adaptado a lo oscuro) y 20 % de la de afuera, que conserva algo
+ // del día y de las sombras sin que titilen. También de noche el salón queda alumbrado, como en los trenes reales.
+ if(!mats.salonMetro)motor.addMat?.('salonMetro',null,{side:T.DoubleSide},'outgoingLight=mix(outgoingLight,diffuseColor.rgb*vec3(.97,.96,.92)*mix(1.,.8,timeOfDay),.8);')
+ salonListo=!!mats.salonMetro
+ if(salonListo)Batch.sinUV.add('salonMetro')
  const montar=(fn)=>{const g=new T.Group(),b=new Batch(g,false);fn(b);b.finish();for(const o of g.children){o.castShadow=true;o.receiveShadow=true;o.matrixAutoUpdate=true}return g}
  return {
   cabina:montar(b=>dibujarCoche(b,true)),medio:montar(b=>dibujarCoche(b,false)),

@@ -157,6 +157,8 @@ function sitioCaseta(e){
   obstaculosObrasMetro(id,p=>estorbos.push(p),true)
   murosInstitucionales(id,(x,z,l,w,g)=>{const c=cos(g),s=sin(g);estorbos.push([[-l/2,-w/2],[l/2,-w/2],[l/2,w/2],[-l/2,w/2]].map(([u,v])=>[x+c*u-s*v,z+s*u+c*v]))},true)
  }
+ // Caja de cada estorbo (con 1,6 m de holgura): descarta de una vez los lejanos del punto que se prueba.
+ const cajas=estorbos.map(r=>{let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity;for(const [x,z] of r){x0=min(x0,x);z0=min(z0,z);x1=max(x1,x);z1=max(z1,z)}return [x0-1.6,z0-1.6,x1+1.6,z1+1.6,r]})
  let mejor=null
  for(const r of anillos)for(let i=0,j=r.length-1;i<r.length;j=i++){
   const [x0,z0]=r[j],[x1,z1]=r[i],l=hypot(x1-x0,z1-z0)
@@ -166,7 +168,7 @@ function sitioCaseta(e){
    const mx=x0+(x1-x0)*t,mz=z0+(z1-z0)*t
    if(dentroAnillo(mx+nx*.5,mz+nz*.5,r)){nx=-nx;nz=-nz}
    const x=mx+nx*3,z=mz+nz*3,[s,ll]=e.M.sl(x,z)
-   if(anillos.some(q=>distAnillo(x,z,q)<2.4)||estorbos.some(q=>dentroAnillo(x,z,q)||distAnillo(x,z,q)<1.6))continue
+   if(anillos.some(q=>distAnillo(x,z,q)<2.4)||cajas.some(c=>x>c[0]&&x<c[2]&&z>c[1]&&z<c[3]&&(dentroAnillo(x,z,c[4])||distAnillo(x,z,c[4])<1.6)))continue
    if(abs(ll)<e.ancho+5&&abs(s)<e.medio+40)continue
    if(e.accesos.some(b=>s>b.s0-1.5&&s<b.s1+1.5&&ll>b.l0-1.5&&ll<b.l1+1.5))continue
    // Ni sobre la rampa de una puerta.
@@ -419,17 +421,21 @@ export function poseCoche(tren,k,o={}){
 
 // ---------- Trenes ----------
 export const trenes=[]
-export function crearTrenes(n=10){
+// Un tren pasa por cada andén cada INTERVALO segundos. VUELTA_S es lo que tarda uno en dar la vuelta completa (de la cola de
+// Gibraltar a la de Calle 72 y de regreso, con las paradas), medido con marchar() sin contar los viajes al patio.
+export const INTERVALO=90,VUELTA_S=3800
+export function crearTrenes(n=Math.round(VUELTA_S/INTERVALO)){
  if(trenes.length)return trenes
- // Repartidos en paradas a lo largo del circuito, con las puertas abiertas.
- const estacionales=paradas.filter(p=>!p.cola)
+ // Repartidos a lo largo del circuito a la misma distancia, ya en marcha hacia la parada siguiente (ninguno arranca encima de otro).
  for(let k=0;k<n;k++){
-  const p=estacionales[floor(k*estacionales.length/n)]
-  trenes.push({id:k,u:p.u,v:0,espera:4+k*2.3%ESPERA,puertas:1,modo:'auto',parada:p,numero:k+1,dirigido:false})
+  const u=modU(k*LOOP/n),[,d]=siguienteParada(u+.01)
+  trenes.push({id:k,u,v:min(VMAX,permitida(d)),espera:0,puertas:0,modo:'auto',parada:null,numero:k+1,dirigido:false})
  }
  return trenes
 }
 // El tren de adelante en el circuito y el espacio libre hasta su cola.
+// Distancia que tocaría entre trenes de la línea si fueran parejos (los del patio y los manuales no cuentan).
+const separacion=()=>{let n=0;for(const q of trenes)if(q.modo==='auto')n++;return LOOP/max(1,n)}
 function delante(t){
  let mejor=null,g=Infinity
  for(const q of trenes){
@@ -459,7 +465,10 @@ export function marchar(t,dt,mando=null){
    t.espera-=dt
    t.puertas=min(1,max(0,t.puertas+(t.espera>2.6&&t.parada&&!t.parada.cola?1:-1)*dt/1.6))
    if(t.espera<=0&&t.puertas>0){t.espera=.01}
+   // Regulación: si va muy cerca del de adelante, se queda hasta 40 s más con las puertas abiertas para emparejar el intervalo.
+   if(t.espera<=0&&t.parada&&!t.parada.cola&&(t.retenido||0)<40&&gap<.85*separacion()){t.espera=.5;t.retenido=(t.retenido||0)+.5}
    if(t.espera<=0){
+    t.retenido=0
     if(t.parada?.cola)vuelta(t)
     ev.push('sale')
     t.parada=null
@@ -570,8 +579,10 @@ function entrarPatio(t){
  relojPatio=0
  t.modo='patio';t.parada=null;t.espera=0;t.puertas=0;t.patio={q:0,dir:1,espera:0}
 }
-// La cola sur está libre si ningún tren de la línea viene bajando hacia Gibraltar ni acaba de dar la vuelta.
-const colaLibre=t=>trenes.every(q=>q===t||q.modo==='patio'||(()=>{const u=modU(q.u);return u<LOOP-1500&&u>LARGO_TREN+400})())
+// La cola sur está libre si ningún tren de la línea está parado en ella ni acaba de salir. El que viene bajando hacia Gibraltar
+// igual para en la cola (que queda detrás de donde entra el del patio) y el bloqueo móvil lo sigue después. Con un tren cada 90 s
+// la ventana tiene que ser más corta que la distancia entre trenes, o no se abre nunca.
+const colaLibre=t=>trenes.every(q=>q===t||q.modo!=='auto'&&q.modo!=='manual'||(()=>{const u=modU(q.u);return u<LOOP-LARGO_TREN-60&&u>LARGO_TREN+150})())
 function marcharPatio(t,dt,ev){
  const P=t.patio,meta=P.dir>0?viaPatio.largo:0,d=P.dir>0?meta-P.q:P.q
  if(t.v===0&&P.espera>0){

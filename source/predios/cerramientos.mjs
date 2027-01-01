@@ -153,7 +153,7 @@ export function compilar(predios){
   const centro=datos.dentro??[0,1].map(k=>todos.reduce((s,p)=>s+p[k],0)/todos.length)
   const lista=datos.tramos.map((t,k)=>{
    const lugar=nombre+', tramo '+(k+1),e=estiloDe(t,lugar)
-   // Las cercas de la obra del metro se quitan cuando la Línea 1 entra en operación (dist/metroEstado.js).
+   // Las cercas de la obra del metro se quitan cuando la Línea 1 entra en operación (dist/metro.js).
    if(nombre==='metro-obras')e.obraMetro=true
    if(!(t.puntos?.length>1)||t.puntos.some(p=>!p.every(Number.isFinite)))throw Error(lugar+': puntos inválidos')
    let p=t.puntos.map(q=>[q[0],q[1]])
