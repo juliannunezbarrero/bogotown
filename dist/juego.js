@@ -623,14 +623,16 @@ const ruidos=sonidos({mobile:tactil,piso,distanciaCalle:(x,z)=>calleCercana(x,z)
 // Nada suena antes del primer toque: se baja al entrar, no mientras se espera.
 let silenciado=probar
 try{silenciado||=localStorage.getItem('bogotown.sonido')==='off'}catch{}
-const jugadorSalud=salud({hud:$('#hud'),say,p,alMorir:()=>{mision.fallar(tr('Misión fallida'));camello.fallar();volver()}})
+const jugadorSalud=salud({hud:$('#hud'),say,p,alCaer:()=>{stop();mision.fallar(tr('Misión fallida'));camello.fallar()},alMorir:()=>volver(),
+ // En línea se espera lo de siempre: volver antes sería ventaja.
+ reintento:()=>p.seat?.avion?null:mision.repetible()?.titulo,alReintentar:()=>reintentar(),pronto:()=>red.activo?2500:600})
 const malos=enemigos({T,scene,p,altura,salud:jugadorSalud,despejado,objetivoY,
  alDisparar:(x,z,id)=>{ruidos.disparo(id,{x,z});alarma(x,z)},
  alGolpear:(e,muerto,primera)=>{if(e.policia)ley.crimen(muerto?'bajaPolicia':primera?'policia':'herida')}})
 p.movilidad.armados=malos.lista
 const ley=policia({T,scene,p,altura,say,hud:$('#hud'),salud:jugadorSalud,enemigos:malos,ruidos,
  despejado,accesible,alCapturar:()=>{mision.fallar(tr('Te capturaron'));camello.fallar();volver()},armado:()=>jugador.estado.arma>0})
-const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id)})
+const mision=misiones({T,scene,p,altura,say,hud:$('#hud'),gente,alCompletar:id=>uso.encargo(id),alReintentar:()=>reintentar()})
 const camello=trabajos({T,scene,p,altura,say,hud:$('#hud'),gente,paradas:paradasCiudad,ocupado:()=>mision.activa,buscado:()=>ley.estrellas})
 const red=multijugador({T,scene,p,altura,piso,say,hud:$('#hud'),salud:jugadorSalud,sonar:(id,pos)=>{ruidos.disparo(id,pos);alarma(pos.x,pos.z)},liberar:stop,
  ir:(x,z,a,nombre)=>paused||hogar.ocupado||jugadorSalud.muerto||mision.activa?say(tr('Termina lo que estás haciendo para ir')):viajar(x,z,a,.13,nombre)})
@@ -694,7 +696,7 @@ async function viajar(x,z,a,pitch,nombre,reinicio=false,tablero=0,porMapa=false)
  ofrecerAuto()
  hood=false;uiTime=-1e4;updateUI();say(tr(nombre))
  // Llegar por el mapa no cuenta: se cumplían los encargos sin hacer el recorrido.
- if(porMapa)mision.fallar(tr('Viajaste por el mapa y el encargo se canceló'))
+ if(porMapa)mision.fallar(tr('Viajaste por el mapa y el encargo se canceló'),false)
  }catch(e){
   console.warn(e);say(tr('No se pudo llegar. Prueba otra calle.'))
   await ciudad.centrar(p.x,p.z).catch(console.warn)
@@ -707,6 +709,16 @@ const volver=()=>{
  if(h)return viajar(h.x,h.z,h.a,.13,h.nombre).then(()=>{traerCupe()})
  const zona=zonaAlAzar()
  return viajar(...puntoEn(zona),0,.13,zona.nombre,zona)
+}
+// Repetir la misión sin caminar: junto a quien la da, con el carro cerca y el tiempo completo. Sin misión, lo de siempre.
+async function reintentar(){
+ const m=p.seat?.avion?null:mision.repetible()
+ if(!m)return volver()
+ if(viajando)return
+ await viajar(m.x,m.z,p.a,.13,m.nombre)
+ // Si no se pudo llegar, la misión queda como estaba.
+ if(hypot(p.x-m.x,p.z-m.z)>20)return
+ traerCupe();jugadorSalud.curar();m.empezar()
 }
 async function aCabecera(){
  if(viajando)return
@@ -895,11 +907,14 @@ horaControl.oninput=()=>{
 }
 horaControl.onchange=aplicarHora
 function pause(){
+ if(!paused&&jugadorSalud.muerto)return
  if(paused){aplicarHora();$('#sinMando').hidden=true}
  else{
   // Lo que con mando sólo vive en la interfaz, repetido en la pausa.
   $('#salaMando').hidden=!$('#abrirSala');$('#chatMando').hidden=$('#chat .abrir')?.hidden!==false
   $('#cancelarMando').hidden=!$('#mision')?.classList.contains('activa')
+  const repetible=mision.repetible();$('#reintentar').hidden=!repetible
+  if(repetible)$('#reintentar span').textContent=tr('Reintentar: {mision}',{mision:repetible.titulo})
   horaControl.value=horaLocal;$('#zoomMando').value=escalaMini
   indicarHora(horaLocal)
  }
@@ -916,6 +931,7 @@ function pause(){
 }
 $('#menu').onclick=$('#close').onclick=pause;$('#help').onclick=e=>{if(e.target===$('#help'))pause()}
 $('#reset').onclick=()=>{pause();volver()}
+$('#reintentar').onclick=()=>{pause();reintentar()}
 $('#sonidoMando').onclick=audio
 $('#zoomMando').oninput=e=>{escalaMini=Number(e.target.value)}
 $('#mapaMando').onclick=()=>{pause();$('#mini').click()}
@@ -1039,7 +1055,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyE'||e.code==='KeyF')use()
  if(e.code==='KeyC')switchCam()
  if(e.code==='KeyV')panorama()
- if(e.code==='KeyR'){volver()}
+ if(e.code==='KeyR')reintentar()
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
  if(e.code==='KeyM')audio()
  if(e.code==='KeyK')camello.alternar()

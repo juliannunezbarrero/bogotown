@@ -52,7 +52,7 @@ export const autoInvitado=()=>{const q={obj:{visible:false,userData:{}},x:0,z:0,
 export const revestirAuto=(q,real,color,num,taxi)=>{if(real==='nohay')return false;Object.assign(q,{real,color,num,taxi});vestidos.push(real);return true}
 export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  await writeFile(join(tmp,'rides.js'),`export const motos=[],monturaAjena=id=>{const q={id,obj:{visible:false,userData:{ride:true,rider:{visible:true}}},tomado:true};motos.push(q);return q},quitarMonturaAjena=q=>motos.splice(motos.indexOf(q),1),pose=()=>{}`)
- await writeFile(join(tmp,'telefono.js'),'export const telefono=false')
+ await writeFile(join(tmp,'telefono.js'),'export const telefono=false,tactil=false')
  await writeFile(join(tmp,'BufferGeometryUtils.js'),'export const mergeGeometries=l=>l[0]')
  // personajes.js pone a cada uno sobre el andén o la calzada (sueloDePie) y lo
  // orienta a la calle: sin calles ni sedes cargadas queda sobre el terreno.

@@ -3,10 +3,16 @@
 // pierde el 10 % de la plata (la cuenta del hospital) y se vuelve al inicio.
 import {arsenal,ARMAS,pesos} from './arsenal.js'
 import {tr} from './idioma.js'
+import {glifo} from './leyendas.js'
 
 const ESPERA=7,RECUPERA=3 // segundos sin daño antes de curar, puntos por segundo
+// Al caer: lo que tarda en aceptar teclas (para no saltarse la pantalla con la que se venía oprimiendo), lo que dura si no se toca
+// nada y lo que dura cuando además hay una misión para repetir.
+const PRONTO=600,SOLO=2600,CONMISION=9000
 
-export function salud({hud,say,p,alMorir}){
+// alCaer: al perder la vida. alMorir: al seguir. reintento(): la misión que se puede repetir, o nada; alReintentar: cuando se escoge eso.
+// pronto(): milisegundos antes de poder seguir.
+export function salud({hud,say,p,alMorir,alCaer,reintento,alReintentar,pronto=()=>PRONTO}){
  let vida=100,ultimo=-1e9,muerto=false,reloj=0
  const estilo=document.createElement('style')
  estilo.textContent=`#vida{left:var(--mx);bottom:calc(var(--bot) + clamp(148px,15vw,216px) + 11px);width:clamp(148px,15vw,216px);
@@ -18,19 +24,25 @@ export function salud({hud,say,p,alMorir}){
   #golpeRojo{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .45s;
   background:radial-gradient(circle at 50% 50%,#0000 45%,#c0000099 100%)}
   #caida{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:#000d;color:#fff;font:900 34px system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .6s}
-  #caida small{font:500 15px system-ui;letter-spacing:0;text-transform:none;opacity:.85}
+  padding:16px;text-align:center;background:#000d;color:#fff;font:900 clamp(24px,5vw,38px)/1.15 system-ui;letter-spacing:.06em;text-transform:uppercase;animation:caer .3s}
+  @keyframes caer{from{opacity:0}}
+  #caida small{font:500 16px/1.4 system-ui;letter-spacing:0;text-transform:none}
+  #caida .botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+  #caida button{min-height:52px;padding:12px 24px;border-radius:28px;background:#33403e;color:#fff;font:700 17px system-ui;letter-spacing:0;text-transform:none}
+  #caida button:first-child{background:var(--lime);color:#172322}#caida button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #caida button kbd{margin-left:8px;border-color:currentColor}@media(pointer:coarse){#caida button kbd.solo-teclas{display:none}}
   #plata{right:max(22px,env(safe-area-inset-right));top:calc(var(--top) + 54px);font:800 24px system-ui;color:#7dff9b;
   text-shadow:0 2px 0 #0b3a1a,0 0 8px #000c;letter-spacing:.02em;transition:transform .2s}
   #plata.sube{transform:scale(1.18)}#plata.baja{color:#ff8a7a}
   @media(pointer:coarse),(max-width:730px){#plata{font-size:18px;right:calc(max(14px,env(safe-area-inset-right)) + 74px);top:calc(var(--top) + 58px)}#vida{bottom:auto;top:calc(var(--top) + 168px);width:112px}}
-  @media(max-width:360px),(max-height:480px){#vida{top:calc(var(--top) + 140px);width:96px}}`
+  @media(max-width:360px),(max-height:480px){#vida{top:calc(var(--top) + 140px);width:96px}}
+  @media(prefers-reduced-motion:reduce){#caida{animation:none}}`
  document.head.appendChild(estilo)
  const caja=document.createElement('div')
  caja.id='vida';caja.innerHTML='<span>♥</span><div class="barra"><i></i><u></u></div><span class="n">100</span>'
  hud.appendChild(caja)
  const rojo=document.createElement('div');rojo.id='golpeRojo';document.body.appendChild(rojo)
- const caida=document.createElement('div');caida.id='caida';document.body.appendChild(caida)
+ const caida=document.createElement('div');caida.id='caida';caida.hidden=true;caida.setAttribute('role','alertdialog');caida.setAttribute('aria-label',tr('Quedaste fuera de combate'));document.body.appendChild(caida)
  const plata=document.createElement('div');plata.id='plata';hud.appendChild(plata)
  let antes=arsenal.plata
  function pintarPlata(){
@@ -69,12 +81,41 @@ export function salud({hud,say,p,alMorir}){
   const razon=document.createElement('small')
   razon.textContent=(causa||'')+(cuenta?' · '+tr('El hospital te cobró {plata}',{plata:pesos(cuenta)}):'')
   caida.appendChild(razon)
-  caida.style.opacity=1
-  setTimeout(()=>{
-   alMorir?.()
+  alCaer?.()
+  const mision=reintento?.(),desde=performance.now(),dura=mision?CONMISION:SOLO
+  const botones=document.createElement('div');botones.className='botones'
+  const boton=(clase,texto,tecla,mando,repetir)=>{
+   const b=document.createElement('button');b.type='button';b.className=clase
+   b.innerHTML='<span></span><kbd class="solo-teclas"></kbd>'+glifo(mando)
+   b.querySelector('span').textContent=texto;b.querySelector('kbd').textContent=tecla
+   b.onclick=()=>seguir(repetir);botones.appendChild(b)
+   return b
+  }
+  const principal=mision&&boton('reintentar',tr('Reintentar: {mision}',{mision}),'R','A',true)
+  const otro=boton('seguir',tr('Seguir'),mision?'Esc':tr('Espacio'),mision?'B':'A',false)
+  caida.appendChild(botones);caida.hidden=false
+  ;(principal||otro).focus?.({preventScroll:true})
+  const reloj2=setTimeout(()=>seguir(false,true),dura)
+  let listo=false
+  function seguir(repetir,solo){
+   if(listo||!solo&&performance.now()-desde<pronto())return
+   listo=true;clearTimeout(reloj2);removeEventListener('keydown',tecla,true)
+   // La pantalla de viaje entra en el mismo cuadro en que ésta sale.
+   if(repetir)alReintentar?.();else alMorir?.()
    vida=100;muerto=false;pintar()
-   caida.style.opacity=0
-  },2600)
+   caida.hidden=true
+  }
+  // Antes que el juego: caído no se camina ni se abre la pausa.
+  function tecla(e){
+   if(e.metaKey||e.ctrlKey||e.altKey||e.code==='Tab')return
+   e.stopImmediatePropagation()
+   if(/^(Space|Enter|Arrow\w+|Escape)$/.test(e.code))e.preventDefault()
+   if(e.repeat)return
+   if(e.code==='KeyR'&&mision)seguir(true)
+   else if(e.code==='Space'||e.code==='Enter')seguir(!!mision&&document.activeElement!==otro)
+   else if(e.code==='Escape'||e.code==='KeyE'&&!mision)seguir(false)
+  }
+  addEventListener('keydown',tecla,true)
  }
  pintar()
  return {
