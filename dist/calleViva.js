@@ -268,7 +268,9 @@ export function sitios(d){
   // No se pregunta por las losas de un conjunto (pisoVia) porque eso se responde con el nombre de la calle y aquí
   // sólo hay un punto: preguntarlo sin nombre contestaría que no siempre, que es peor que no preguntar.
   if(piedra||nueva?.(q.x,q.z))continue
-  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t})
+  // La semilla sale del sitio, como en todo lo demás de este archivo: piezas() la pide antes de mirar qué es esto,
+  // y así además el día que la pintura se desgaste distinta en cada uno, se desgastará siempre igual en el mismo.
+  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t,semilla:hash(q.x,q.z,11)})
  }
  for(const q of lista)q.estado=0
  return lista
@@ -358,6 +360,18 @@ export function evaluar(q,entorno){
   if(q.que==='parche'){q.l=1.4+1.8*s();q.a=1.1+1.1*s()}
   else q.l=q.a=.45+(q.mala?1.15:.85)*s()**(q.mala?1:1.7)
   return enCalzada(q,q.l+(q.mala?3.2:1.6),q.a+(q.mala?1.5:1))&&lejosDeCruce(q,entorno,6)?1:2
+ }
+ if(q.que==='resalto'){
+  // Viene del sitio real y ya pegado al eje de la calle, así que no hay nada que sortear: lo único que se confirma
+  // es que ahí siga habiendo calzada en el juego. Una calle que aquí se trazó distinta, o que quedó bajo un
+  // conjunto, dejaría el resalto sobre el andén. No se mira si algo lo tapa: un carro parqueado encima no le
+  // quita a la calle el policía acostado.
+  const l=FORMAS[q.forma].largo*.5,ancho=q.w*.3
+  for(const t of [-1,0,1])for(const e of [-1,1]){
+   const X=q.x+t*l*q.u-e*ancho*q.v,Z=q.z+t*l*q.v+e*ancho*q.u
+   if(calleCercana(X,Z)[0]>-.12)return 2
+  }
+  return 1
  }
  if(q.que==='zanja'){
   // De sardinel a sardinel: se mide el ancho libre de verdad.

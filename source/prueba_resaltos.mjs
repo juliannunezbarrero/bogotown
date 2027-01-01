@@ -139,6 +139,28 @@ assert.ok((L+1)*(A+1)<=36,'el lomo no cabe en los 36 vértices de un bloque: usa
 assert.ok(L*A*2<=48,'el lomo se pasa de los 48 triángulos de un bloque: usa '+L*A*2)
 assert.ok(L>=4,'con menos de cuatro tramos el perfil del pompeyano se pierde')
 
+// --- evaluar() lo deja colocarse -------------------------------------------
+// Esto es lo que faltaba la primera vez: el dato cargaba y el lomo se dibujaba bien, pero evaluar() no tenía rama
+// para el resalto y caía al final, en enAnden(), que es para cosas del andén. Un resalto va en mitad de la calzada,
+// así que siempre contestaba «aquí no cabe» y no se colocaba ni uno en toda la ciudad. Sin esta prueba, el agujero
+// sólo se veía abriendo el juego.
+const rama=fuente.slice(fuente.indexOf("if(q.que==='resalto'){"),fuente.indexOf("if(q.que==='zanja'){"))
+assert.ok(rama.length>80,'evaluar() ya no tiene rama para el resalto')
+assert.ok(rama.includes('return 1'),'la rama del resalto nunca llega a decir que sí')
+assert.ok(fuente.indexOf("if(q.que==='resalto'){")<fuente.indexOf('return enAnden(q,q.x,q.z,entorno)'),
+ 'la rama del resalto quedó después del enAnden que lo rechazaba')
+// Y se ejecuta: sobre calzada dice 1, sobre andén dice 2.
+const evaluarResalto=new Function('calleCercana','FORMAS',
+ 'return function(q){'+rama+' return "no contestó"}')
+const enMitadDeLaCalle=evaluarResalto(()=>[-3.1],FORMAS)
+const sobreElAnden=evaluarResalto(()=>[0.4],FORMAS)
+const muestra={que:'resalto',x:0,z:0,u:0,v:-1,w:8,forma:3}
+assert.equal(enMitadDeLaCalle(muestra),1,'en mitad de la calzada el resalto debería colocarse')
+assert.equal(sobreElAnden(muestra),2,'sobre el andén el resalto no debería colocarse')
+// Mide a lo ancho del resalto, no sólo en su centro: media calzada fuera y ya no va.
+const medioFuera=evaluarResalto(p=>[p>0?0.4:-3.1],FORMAS)
+assert.equal(medioFuera({...muestra,u:1,v:0}),2,'no comprueba los extremos del resalto')
+
 // --- El dibujo está enganchado --------------------------------------------
 assert.match(fuente,/que:'resalto'/,'calleViva.js ya no crea los resaltos')
 assert.match(fuente,/lomoResalto/,'calleViva.js ya no dibuja el lomo')
