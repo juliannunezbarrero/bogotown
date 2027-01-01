@@ -5,6 +5,7 @@ import {rides,pose as poseRide,devolverPiloto} from './rides.js'
 import {conducir,inercia,detenerGolpe} from './choques.js'
 import {cierre,chocaCuerpo} from './calzadaCerrada.js'
 import {apoyoMonumento,apoyoRosa,apoyoAndino,apoyoUnilago,apoyoNoroccidente,apoyoSantaAna,pisoMuelle} from './sedes.js'
+import {sentirHuecos,soltarHuecos} from './suspension.js'
 export {blocked}
 const {cos,sin,abs,hypot,min,max}=Math,clip=(x,a,b)=>min(b,max(a,x))
 export const actor={x:5.45,z:-140.90,a:-1.45,pitch:.13,v:0,steer:0,seat:null,bob:0,height:1.955,aim:0}
@@ -21,6 +22,7 @@ let places
 export function reset(){
  if(!places)places=cars.map(q=>[q.x,q.z,q.a,!!q.bahia])
  if(actor.seat?.tm)actor.seat.devolver(actor.seat)
+ soltarHuecos(actor.seat);actor.bache=0
  actor.seat=null;actor.impacto=0;actor.vehiculoPrevio=null;soltar(actor)
  cars.forEach((q,i)=>{
   detenerGolpe(q)
@@ -235,7 +237,7 @@ export function step(dt,f,s,brake,run,piso,marcha){
  if(c){
   if(c.ride)c.nivel=piso?.offset||0
   if(c.salud===0){f=0;brake=true}
-  if(p.vehiculoPrevio!==c){soltar(p);p.vehiculoPrevio=c}
+  if(p.vehiculoPrevio!==c){soltar(p);soltarHuecos(c);p.vehiculoPrevio=c}
   const giro=dinamica(p,c,dt,f,s,brake)
   let a=p.a+giro,x=p.x+sin(a-giro*.5)*p.v*dt,z=p.z-cos(a-giro*.5)*p.v*dt
   // Entre dos monturas se conserva la separación. Un automóvil transmite
@@ -259,6 +261,8 @@ export function step(dt,f,s,brake,run,piso,marcha){
    if(c.inclinacionVial==null)c.inclinacionVial=c.obj.rotation.x
    c.obj.rotation.x+=p.empuje*(c.ride?.0021:c.sport?.0016:.0027)
    c.obj.rotation.z+=(c.ride?-Math.atan(p.balance/9.81)*.76:p.balance*(c.sport?.002:c.suv?.005:.0037))
+   // El hueco va después de la inclinación vial, que ya quedó guardada: sacude la carrocería, no la rasante.
+   p.bache=Math.max(p.bache||0,sentirHuecos(p,c,dt))
    if(c.wheels)for(let w of c.wheels)w.rotation.x-=dt*p.v/.357
   }
  }else{

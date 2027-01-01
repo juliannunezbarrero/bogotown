@@ -79,7 +79,8 @@ import {plan} from './planificador.js'
 import {calentarFuentes} from './fuentes.js'
 import {bebes} from './bebes.js'
 import {vendedores} from './vendedores.js'
-import {calleViva} from './calleViva.js'
+import {calleViva,huecoEn} from './calleViva.js'
+import {enlazarHuecos} from './suspension.js'
 const opciones=new URLSearchParams(location.search)
 const larga=opciones.get('prueba')==='fluidez',probar=larga||opciones.get('prueba')==='15'
 const ruta=opciones.get('prueba'),paseo=['costado','giro','angulo'].includes(ruta)
@@ -459,7 +460,7 @@ let raton
 // Hasta que aparezca un mando (leyendas.js), uno que no pide nada.
 let joy={f:0,side:0,correr:false,freno:false,vuelo:null,leer(){},soltar(){}}
 const {sin,cos,hypot,abs,min,max}=Math
-let lastMsg=0,timeout,ultimoChoque=-1000
+let lastMsg=0,timeout,ultimoChoque=-1000,ultimoBache=-1000
 function say(str){
  clearTimeout(timeout);let t=$('#toast');t.textContent=str;t.style.opacity=1;timeout=setTimeout(()=>t.style.opacity=0,2310)
 }
@@ -605,6 +606,8 @@ addEventListener('juego-listo',()=>{
  import('./malabarista.js').then(m=>{malabares=m.malabarista({altura,compilar:g=>renderer.compileAsync(g,camera,scene),contexto:()=>puedeSonar()?ac:null})}).catch(e=>console.warn('Sin malabarista.',e))
 },{once:true})
 const usada=calleViva({altura})
+// Al volante se sienten los huecos que la calle ya tiene dibujados.
+enlazarHuecos(huecoEn)
 const jauria=perros()
 const deporte=deportistas()
 // Domingos y festivos de 7 a 2, hora de Bogotá (ciclovia.js). ?ciclovia=1 la abre siempre y ?ciclovia=0 la quita.
@@ -1331,6 +1334,9 @@ function tick(now){
    if(golpe.caida)p.movilidad.susto={x:golpe.x,z:golpe.z,hasta:p.movilidad.reloj+1.32}
    p.golpeUrbano=null
   }
+  // El golpe del hueco suena aparte del choque: es seco y corto, y no cobra salud ni misión.
+  if(p.bache>.012&&now-ultimoBache>150){ultimoBache=now;ruidos.bache(p.bache)}
+  p.bache=0
   p.impacto=0;p.puntoGolpe=null
   restos.mover(dt,p)
   p.nivel=piso.offset

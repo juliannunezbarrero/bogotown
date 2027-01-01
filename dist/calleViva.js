@@ -428,6 +428,19 @@ function piezas(q){
 }
 
 // ---------------------------------------------------------------------------
+// Dónde hay un hueco, para quien lo siente al volante (suspension.js). Sólo los que están dibujados: los de menos de
+// ALCANCE metros, que son los únicos por donde el jugador puede ir pasando. La lista se rehace cuando cambia lo
+// dibujado, no en cada cuadro, y los hijos de un hueco malo no cuentan: el golpe lo da el roto del medio.
+const huecos=[]
+export function huecoEn(x,z,margen=0){
+ for(const q of huecos){
+  const r=q.l*.5+margen,dx=x-q.x,dz=z-q.z
+  if(dx*dx+dz*dz<r*r)return q
+ }
+ return null
+}
+
+// ---------------------------------------------------------------------------
 export function calleViva({altura:a}){
  altura=a;armar()
  const puestos=new Map(),libres=[],cola=[],sucios=new Set(),sinCerco=new Set()
@@ -465,6 +478,9 @@ export function calleViva({altura:a}){
    puestos.set(q,e);cola.push(e)
    if(q.que==='obra')sinCerco.add(e)
   }
+  // Lo que se siente al manejar sale de lo que quedó dibujado.
+  huecos.length=0
+  for(const q of quedan)if(q.que==='hueco')huecos.push(q)
  }
  function subir(){
   if(!sucios.size)return
