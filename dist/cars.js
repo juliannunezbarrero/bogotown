@@ -1579,6 +1579,8 @@ export function ubicarAuto(c,x,z,a){
  const r=(c.sport?1.4963:c.dimensiones?.w??(c.taxi?1.465:1.369))*escala.z
  const xf=x+f*u,zf=z-f*v,xr=x-r*u,zr=z+r*v
  const dx=via*v,dz=via*u
+ // Dónde pisa cada rueda, para quien siente los huecos (suspension.js). Tres números sueltos, sin objeto nuevo.
+ c.via=via;c.ejeF=f;c.ejeR=r
  const fd=altura(xf+dx,zf+dz),fi=altura(xf-dx,zf-dz)
  const rd=altura(xr+dx,zr+dz),ri=altura(xr-dx,zr-dz)
  const frente=(fd+fi)/2,cola=(rd+ri)/2
