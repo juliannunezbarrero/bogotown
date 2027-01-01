@@ -58,7 +58,7 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  // orienta a la calle: sin calles ni sedes cargadas queda sobre el terreno.
  await writeFile(join(tmp,'espacio.js'),'export const calleCercana=()=>[Infinity],enSala=[],tocaAuto=()=>false,ubicarAuto=(c,x,z,a)=>Object.assign(c,{x,z,a})')
  await writeFile(join(tmp,'sedes.js'),'export const apoyoAndino=()=>0,apoyoRosa=()=>0,apoyoUnilago=()=>0,apoyoNoroccidente=()=>0,apoyoSantaAna=()=>0')
- for(const n of ['idioma','salto','cartografia','arsenal','personajes','misiones','salud','multijugador','enemigos','figurasSala']){
+ for(const n of ['idioma','salto','cartografia','partida','arsenal','personajes','misiones','salud','multijugador','enemigos','figurasSala']){
   await copyFile(new URL(n+'.js',raiz),join(tmp,n+'.js'))
  }
  const [{arsenal},{personajes},{misiones},{salud},{multijugador}]=await Promise.all(

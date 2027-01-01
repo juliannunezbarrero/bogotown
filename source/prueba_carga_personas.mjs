@@ -18,7 +18,7 @@ const archivos=new Set()
 let lecturas=0,comprimidos=0,descompresiones=0,decodificaciones=0,imagenes=0
 const {createImageBitmap:pintar,fetch:fetchReal,DecompressionStream:descomprimir,self}=globalThis
 try{
- const fijas=['inflar','cartografia','three.module.min','three.core.min','GLTFLoader','SkeletonUtils','BufferGeometryUtils','arsenal','idioma','carrera']
+ const fijas=['inflar','cartografia','three.module.min','three.core.min','GLTFLoader','SkeletonUtils','BufferGeometryUtils','arsenal','partida','idioma','carrera']
  const stubs={
   desniveles:`export {excavado} from '${new URL('desniveles.js',dist).href}'`,
   render:"import * as T from './three.module.min.js';export {T};export const scene=new T.Scene(),mobile=false,hour=0",
