@@ -35,7 +35,7 @@ for(const e of L.estaciones){
    assert.notEqual(pisoEn(x,z,q.y0,.05),null,e.nombre+': la pasarela no toca el andén')
   }
   assert.ok(a.tramos.length>=(a.mezz?3:2),e.nombre)
-  for(const t of a.tramos)for(const y of [t.y0,t.y1]){const s=Math.abs(L.cotaLosa({...t,eje:'s',l0:t.l-.8,l1:t.l+.8,s0:Math.min(t.s0,t.s1),s1:Math.max(t.s0,t.s1),y0:t.s0<t.s1?t.y0:t.y1,y1:t.s0<t.s1?t.y1:t.y0},y===t.y0?t.s0:t.s1,t.l)-y);assert.ok(s<.01,e.nombre+': tramo de escalera mal armado')}
+  for(const t of a.tramos)for(const y of [t.y0,t.y1]){const s=Math.abs(L.cotaLosa({...t,eje:'s',l0:t.l-(t.w??.8),l1:t.l+(t.w??.8),s0:Math.min(t.s0,t.s1),s1:Math.max(t.s0,t.s1),y0:t.s0<t.s1?t.y0:t.y1,y1:t.s0<t.s1?t.y1:t.y0},y===t.y0?t.s0:t.s1,t.l)-y);assert.ok(s<.01,e.nombre+': tramo de escalera mal armado')}
   for(const p of a.paradas){const [x,z]=e.M.xz(p.s,p.l);assert.notEqual(pisoEn(x,z,p.y),null,`${e.nombre} · ${p.nombre}`)}
   // Las salas de la ficha no tapan la entrada de ninguna puerta ni las paradas del ascensor.
   for(const p of a.puertas)for(let d=.6;d<=3.5;d+=.5){
@@ -44,9 +44,23 @@ for(const e of L.estaciones){
   }
   for(const q of a.paradas)if(q.anden==null){const [x,z]=e.M.xz(q.s,q.l);assert.ok(!L.chocaMuro(x,z,.3,q.y+.05),e.nombre+': sala sobre el ascensor')}
   // Cada puerta de la ficha oficial tiene su rampa, y la punta baja de la rampa queda a un escalón de la acera.
-  const rampas=e.losas.filter(q=>q.acceso===a&&q.entrada)
+  const rampas=e.losas.filter(q=>q.acceso===a&&q.entrada&&!q.puenteCalle)
   assert.equal(rampas.length,a.puertas.length,e.nombre)
-  for(const q of rampas){
+  // Puentes de la calle al segundo piso (Puente Aranda): la escalera baja a la acera y se sube a pie, sin muro, hasta el mezzanine.
+  const subidas=e.losas.filter(q=>q.acceso===a&&q.entrada&&q.puenteCalle)
+  assert.equal(subidas.length,a.salidas.length,e.nombre)
+  for(const q of a.salidas){
+   let y=q.g,antes=null
+   for(let t=.003;t<=1.001;t+=.01){
+    const l=q.le+(q.lf-q.m*2-q.le)*t,[x,z]=e.M.xz(q.s,l),h=pisoEn(x,z,y,.45)
+    assert.ok(h!==null,e.nombre+': puente de la calle sin piso en l='+l.toFixed(1))
+    assert.ok(!L.chocaMuro(x,z,.3,h+.05),e.nombre+': muro en el puente de la calle en l='+l.toFixed(1))
+    y=h
+   }
+   assert.ok(Math.abs(y-a.yV)<.05,e.nombre+': el puente de la calle no llega al segundo piso')
+  }
+  if(e.i===7)assert.equal(a.salidas.length,2)
+  for(const q of [...rampas,...subidas]){
    const puntas=q.eje==='l'?[[(q.s0+q.s1)/2,q.l0],[(q.s0+q.s1)/2,q.l1]]:[[q.s0,(q.l0+q.l1)/2],[q.s1,(q.l0+q.l1)/2]]
    const baja=Math.min(...puntas.map(([s,l])=>L.cotaLosa(q,s,l)-altura(...e.M.xz(s,l))))
    assert.ok(baja<.45,e.nombre+': rampa de entrada sin llegar a la acera '+baja.toFixed(2))

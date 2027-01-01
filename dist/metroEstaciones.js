@@ -1,7 +1,7 @@
 // Línea 1 terminada, como se dibuja en las celdas cuando el metro está activado: estaciones con andenes laterales, puertas de
 // andén, cubierta, pasarelas, escaleras, ascensores y edificios de acceso por pisos. El patio taller de El Corzo es de patioTaller.js.
 // La planta y las cotas son de metroLinea.js; las primitivas, de metro.js. Cotas absolutas: metro.js descuenta el relieve.
-import {asegurar,cotaLosa,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO} from './metroLinea.js'
+import {asegurar,cotaLosa,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO,franjaTramo,MECANICA} from './metroLinea.js'
 import {bloque,barra,texto} from './metro.js'
 import {fachadasMetro} from './metroFachadas.js'
 import {altura as altura0} from './relieve.js'
@@ -152,29 +152,39 @@ export function* dibujarAccesos(b,i,n){
   const {s0,s1,l0,l1}=a,arriba=a.mezz?a.yV:a.yA,top=arriba+ALTO_PISO
   // Losas de cada piso con su cielo raso, con los huecos de las escaleras.
   for(const [,yy] of a.niveles){
-   // Hueco de cada tramo que llega a este piso: escalera fija (l±.8) y eléctrica al lado.
-   const huecos=a.tramos.filter(t=>abs(max(t.y0,t.y1)-yy)<.05).map(t=>[min(t.s0,t.s1),max(t.s0,t.s1),min(t.l-.8,t.l+t.lado*1.95),max(t.l+.8,t.l+t.lado*1.95)])
+   // Hueco de cada tramo que llega a este piso: escalera fija y eléctrica al lado (franjaTramo).
+   const huecos=a.tramos.filter(t=>abs(max(t.y0,t.y1)-yy)<.05).map(t=>[min(t.s0,t.s1),max(t.s0,t.s1),...franjaTramo(t)])
    const ls=[...new Set([l0,l1,...huecos.flatMap(([,,p,q])=>[p,q]).map(v=>max(l0,min(l1,v)))])].sort((x,z)=>x-z)
    for(let k=0;k+1<ls.length;k++){
     const c=(ls[k]+ls[k+1])/2
-    for(const [u,v] of libres(s0,s1,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,yy===a.y1?'#b4ada0':piso,u,v,ls[k],ls[k+1],yy-.3,yy)
+    const [u0,v0]=yy===a.y1||yy===a.sotano?[a.b0,a.b1]:[s0,s1]
+    for(const [u,v] of libres(u0,v0,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,yy===a.y1?'#b4ada0':piso,u,v,ls[k],ls[k+1],yy-.3,yy)
    }
    yield
   }
-  caja(b,M,techoArriba,s0-.3,s1+.3,l0-.3,l1+.3,top,top+.45)
+  // Cubierta, con hueco donde la atraviesa una escalera (en el mezzanine, las que suben a los andenes).
+  {const huecos=a.tramos.filter(t=>min(t.y0,t.y1)<top&&max(t.y0,t.y1)>top).map(t=>{const [p,q]=franjaTramo(t);return [min(t.s0,t.s1),max(t.s0,t.s1),p-.1,q+.1]})
+   const ls=[...new Set([l0-.3,l1+.3,...huecos.flatMap(([,,p,q])=>[p,q]).map(v=>max(l0-.3,min(l1+.3,v)))])].sort((x,z)=>x-z)
+   for(let k=0;k+1<ls.length;k++){const c=(ls[k]+ls[k+1])/2
+    for(const [u,v] of libres(s0-.3,s1+.3,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,techoArriba,u,v,ls[k],ls[k+1],top,top+.45)}}
   const pisos=[a.y1,...a.niveles.slice(1).map(([,y])=>y),top],H=top-a.y1,franjas=F.franjas.map(([f0,f1,m])=>[a.y1+f0*H,a.y1+f1*H,m])
   const [horizontal,paso,anchoLama]=F.lamas,color=m=>F.paleta[MATERIAL[m]]
-  for(const [eje,v,lim0,lim1,adentro] of [['s',s0,l0,l1,1],['s',s1,l0,l1,-1],['l',l0,s0,s1,1],['l',l1,s0,s1,-1]]){
+  // Si la planta baja es más corta que el edificio (mezzanine sobre la calle), sus muros van aparte de los de los pisos altos.
+  const partido=a.b0>s0+.01||a.b1<s1-.01
+  for(const baja of partido?[true,false]:[null])
+  for(const [eje,v,lim0,lim1,adentro] of baja?[['s',a.b0,l0,l1,1],['s',a.b1,l0,l1,-1],['l',l0,a.b0,a.b1,1],['l',l1,a.b0,a.b1,-1]]:[['s',s0,l0,l1,1],['s',s1,l0,l1,-1],['l',l0,s0,s1,1],['l',l1,s0,s1,-1]]){
    const pt=(t,h)=>eje==='s'?P(M,v,t,h):P(M,t,v,h),pi=(t,h)=>eje==='s'?P(M,v+adentro*.12,t,h):P(M,t,v+adentro*.12,h)
    const po=(t,h,d)=>eje==='s'?P(M,v-adentro*d,t,h):P(M,t,v-adentro*d,h)
    // Zócalo hasta el terreno: en pendiente el piso del edificio queda arriba del suelo en alguna punta.
-   {const [x0,,z0]=pt(lim0,0),[x1,,z1]=pt(lim1,0),suelo=min(altura0(x0,z0),altura0(x1,z1))-.3;if(suelo<a.y1-.05)cara(b,hormigon,[pt(lim0,suelo),pt(lim1,suelo),pt(lim1,a.y1),pt(lim0,a.y1)])}
+   if(baja!==false){const [x0,,z0]=pt(lim0,0),[x1,,z1]=pt(lim1,0),suelo=min(altura0(x0,z0),altura0(x1,z1))-.3;if(suelo<a.y1-.05)cara(b,hormigon,[pt(lim0,suelo),pt(lim1,suelo),pt(lim1,a.y1),pt(lim0,a.y1)])}
    const calle=eje==='l'&&abs(v-(a.m>0?l0:l1))<.01||a.mezz
    for(let k=0;k+1<pisos.length;k++){
+    if(baja===true&&k>0||baja===false&&k===0)continue
     const y0=pisos[k],y1=pisos[k+1]
     let huecos=[]
     for(const p of a.puertas)if(k===0&&p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01){const c=eje==='s'?p.l:p.s;huecos.push([c-1.8,c+1.8,y0+2.6])}
     if(!a.mezz&&abs(y0-a.yA)<.01&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01)huecos.push([a.sb-1.8,a.sb+1.8,y0+3])
+    if(abs(y0-a.yV)<.01&&eje==='l')for(const q of a.salidas)if(abs(v-q.lf)<.01)huecos.push([q.s-1.6,q.s+1.6,y0+2.7])
     if(!a.mezz&&abs(y0-a.yV)<.01&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01)for(const c of a.cruces)huecos.push([c.s-c.ancho/2+.2,c.s+c.ancho/2-.2,y0+2.7])
     huecos.sort((x,z)=>x[0]-z[0])
     let t=lim0
@@ -202,7 +212,7 @@ export function* dibujarAccesos(b,i,n){
     panel(t,lim1)
    }
    // En la cara de la calle, el mural de paisaje (verde y azul, como los de los renders) y el logo del metro.
-   if(calle&&n){
+   if(calle&&n&&baja!==true){
     const Lf=lim1-lim0,ubicar=(lado,w)=>lado==='izquierda'?lim0+Lf*.05:lado==='derecha'?lim1-Lf*.05-w:lim0+(Lf-w)/2
     if(F.mural){
      const w=F.mural[1]*Lf,h=F.mural[2]*H,u=ubicar(F.mural[0],w),yt=top-.08*H,yb=max(franjas[0][1]+.3,yt-h),q=(x,y)=>po(u+x*w,yb+y*(yt-yb),.12)
@@ -220,11 +230,30 @@ export function* dibujarAccesos(b,i,n){
     for(let k=0;k+1<M_FUERA.length;k++){const [p0,p1,p2,p3]=[Q(M_FUERA[k]),Q(M_FUERA[k+1]),Q(M_DENTRO[k+1]),Q(M_DENTRO[k])];cara(b,'#e41b0b',[L(...p0,.15),L(...p1,.15),L(...p2,.15),L(...p3,.15)])}
    }
   }
+  // Anexos del lote: volúmenes cerrados con las mismas franjas de fachada, zócalo hasta el terreno y cubierta.
+  for(const [u0,u1,w0,w1] of a.anexos){
+   for(const [eje,v,lim0,lim1] of [['s',u0,w1,w0],['s',u1,w0,w1],['l',w0,u0,u1],['l',w1,u1,u0]]){
+    const pt=(t,h)=>eje==='s'?P(M,v,t,h):P(M,t,v,h)
+    {const [x0,,z0]=pt(lim0,0),[x1,,z1]=pt(lim1,0),suelo=min(altura0(x0,z0),altura0(x1,z1))-.3;if(suelo<a.y1-.05)cara(b,hormigon,[pt(lim0,suelo),pt(lim1,suelo),pt(lim1,a.y1),pt(lim0,a.y1)])}
+    for(const [f0,f1,m] of franjas)cara(b,m==='louver'?F.paleta[0]:color(m),[pt(lim0,f0),pt(lim1,f0),pt(lim1,f1),pt(lim0,f1)])
+    if(n)for(const [,f1,m] of franjas)if(m==='marco'){const d=eje==='s'?(v===u0?-1:1):(v===w0?-1:1),po=(t,h)=>eje==='s'?P(M,v+d*.35,t,h):P(M,t,v+d*.35,h);cara(b,color(m),[po(lim0,f1),po(lim1,f1),pt(lim1,f1),pt(lim0,f1)])}
+   }
+   caja(b,M,techoArriba,u0-.3,u1+.3,w0-.3,w1+.3,top,top+.45)
+  }
   yield
   // Calle: letrero de la entrada, taquilla y punto de información.
   for(const p of a.puertas)p.eje==='l'?signo(b,M,'METRO  '+rotulo(e.nombre),p.s,p.l+p.o*.4,a.y1+3.3,M.a+(p.o>0?0:PI),n):signo(b,M,'METRO  '+rotulo(e.nombre),p.s+p.o*.4,p.l,a.y1+3.3,M.a+(p.o>0?-PI/2:PI/2),n)
   // Rampas de la acera a las puertas: losa de concreto con sus costados hasta el terreno.
-  for(const q of e.losas)if(q.entrada&&q.acceso===a){
+  // Puentes de la calle al segundo piso: tablero con cubierta sobre la calzada, columnas en la punta y escalera hasta la acera
+  // (a lo largo de l: se dibuja en el marco girado 90°, que conserva el sentido de las caras).
+  for(const q of a.salidas){
+   const Mt={xz:(u,w)=>M.xz(-w,u)}
+   pasarela(b,e,{s0:q.s-1.6,s1:q.s+1.6,l0:min(q.lf,q.lh),l1:max(q.lf,q.lh),y0:a.yV},n)
+   escalera(b,Mt,q.lh,q.le,-(q.s+1.3),-(q.s-1.3),a.yV,q.g,n)
+   for(const d of [-1.3,1.3])caja(b,M,hormigon,q.s+d-.25,q.s+d+.25,q.lh-.25,q.lh+.25,q.g-1,a.yV-.4)
+   yield
+  }
+  for(const q of e.losas)if(q.entrada&&q.acceso===a&&!q.puenteCalle){
    const Y=(s,l)=>cotaLosa(q,s,l),T=(s,l,d=0)=>P(M,s,l,Y(s,l)+d)
    cara(b,'#b9b5ab',[T(q.s0,q.l0),T(q.s1,q.l0),T(q.s1,q.l1),T(q.s0,q.l1)])
    if(q.eje==='l')for(const s of [q.s0,q.s1])cara(b,hormigon,[T(s,q.l0,-.8),T(s,q.l1,-.8),T(s,q.l1),T(s,q.l0)])
@@ -287,7 +316,8 @@ export function* dibujarAccesos(b,i,n){
    }
   }
   // Escaleras fijas y eléctricas entre los pisos.
-  for(const t of a.tramos){escalera(b,M,t.s0,t.s1,t.l-.8,t.l+.8,t.y0,t.y1,n);electrica(b,M,t.s0,t.s1,t.l+t.lado*.85,t.l+t.lado*1.95,t.y0,t.y1,n)}
+  for(const q of a.descansos??[])caja(b,M,granito,q.s0,q.s1,q.l0,q.l1,q.y0-.3,q.y0)
+  for(const t of a.tramos){const w=t.w??.8;escalera(b,M,t.s0,t.s1,t.l-w,t.l+w,t.y0,t.y1,n);electrica(b,M,t.s0,t.s1,t.l+t.lado*(w+.05),t.l+t.lado*(w+.05+MECANICA),t.y0,t.y1,n)}
   // Sótano: losa, cielo raso bajo la losa de la calle, muros y luces.
   if(a.sotano!=null){
    const yS=a.sotano,t=.15

@@ -89,7 +89,7 @@ function abrir(d,id){
   if(via[2]==='Calle 90'&&via[0]===518&&via[3].every(([x,z])=>Math.abs(x)<=128&&Math.abs(z-289)<1))via[0]=368
  }
  for(const predio of d[1])metros(predio[3])
- if(d[1].some(p=>sustituyePredioMetro(p[0])))d[1]=d[1].filter(p=>!sustituyePredioMetro(p[0]))
+ if(d[1].some(p=>sustituyePredioMetro(p[0],p[3])))d[1]=d[1].filter(p=>!sustituyePredioMetro(p[0],p[3]))
  for(const zona of d[2])metros(zona[1])
  for(const p of d[3]){p[0]/=10;p[1]/=10}
  const retirarTM=troncosTM[id]

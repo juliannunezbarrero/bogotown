@@ -1072,6 +1072,7 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyV')panorama()
  if(e.code==='KeyR'){volver()}
  if(e.code==='KeyB'&&p.seat&&!p.seat.avion&&!(e.repeat&&p.seat.real==='ambulancia'))pitar()
+ if(e.code==='KeyB'&&!e.repeat&&piso.metro?.manejando)piso.metro.pitar()
  if(e.code==='KeyM')audio()
  if(e.code==='KeyK')camello.alternar()
  if(!pruebas)return

@@ -290,7 +290,15 @@ export function arbolesFueraDeObra(id,arboles){
 // El catastro del mapa conserva tres huellas antiguas dentro de los edificios
 // de acceso que sustituyen las parcelas en el inventario IDECA/EMB.
 const prediosSustituidos=new Set([1351651672,1784807027,1560059946,...prediosPlanoMetro])
-export const sustituyePredioMetro=(id)=>prediosSustituidos.has(id)
+// Con el anillo del predio también sale lo que quede bajo un edificio de acceso (predioBajoAcceso).
+export const sustituyePredioMetro=(id,anillo)=>prediosSustituidos.has(id)||!!anillo&&predioBajoAcceso(anillo)
+// Los edificios de acceso ocupan casi todo su lote: también sale cualquier otra construcción cuyo centro caiga dentro de uno.
+const lotesAcceso=[...lotesPlanoMetro.map(([n,oid,r])=>n===16?accesosMetro[oid===2?0:1]:r)].map(r=>{const xs=r.map(p=>p[0]),zs=r.map(p=>p[1]);return {r,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}})
+const enAnillo=(r,x,z)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,b]=r[i],[u,v]=r[j];if((b>z)!==(v>z)&&x<a+(u-a)*(z-b)/(v-b))c=!c}return c}
+export function predioBajoAcceso(ring){
+ let x=0,z=0;for(const p of ring){x+=p[0];z+=p[1]}x/=ring.length;z/=ring.length
+ return lotesAcceso.some(l=>x>l.x0&&x<l.x1&&z>l.z0&&z<l.z1&&enAnillo(l.r,x,z))
+}
 
 const hormigon=['#9d9990','#a39e94','#a49e93','#aaa397','#9d978c','#a7a298']
 const acero='#5b6264',opaco='#515854',oxido='#765445',malla='#42614e',zocalo='#989084'

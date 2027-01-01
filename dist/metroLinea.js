@@ -51,6 +51,44 @@ function indexar(o,x0,z0,x1,z1){
  }
 }
 const cerca=(x,z)=>rejilla.get(llave(floor(x/CELDA),floor(z/CELDA)))
+// Rectángulo de mayor área, alineado con s y l, dentro de un polígono [[s,l]…]: celdas de 50 cm y el método del histograma.
+function rectanguloEn(pol,retiro=0,paso=.5,fuera=[]){
+ const S=pol.map(p=>p[0]),L=pol.map(p=>p[1]),s0=min(...S),l0=min(...L),ns=ceil((max(...S)-s0)/paso),nl=ceil((max(...L)-l0)/paso)
+ const dentro=(s,l)=>{if(fuera.some(([u,v,p,q])=>s>u&&s<v&&l>p&&l<q))return false;let c=false;for(let i=0,j=pol.length-1;i<pol.length;j=i++){const [X,Z]=pol[i],[a,b]=pol[j];if((Z>l)!==(b>l)&&s<X+(a-X)*(l-Z)/(b-Z))c=!c}return c}
+ const alto=new Int32Array(nl);let mejor=[0,0,0,0,0]
+ for(let i=0;i<ns;i++){
+  const s=s0+(i+.5)*paso
+  for(let j=0;j<nl;j++)alto[j]=dentro(s,l0+(j+.5)*paso)?alto[j]+1:0
+  // Mayor rectángulo bajo el histograma de esta columna (alto en celdas a lo largo de s, hacia atrás).
+  const pila=[]
+  for(let j=0;j<=nl;j++){
+   const h=j<nl?alto[j]:0
+   while(pila.length&&alto[pila.at(-1)]>=h){const k=pila.pop(),hh=alto[k],izq=pila.length?pila.at(-1)+1:0,area=hh*(j-izq);if(area>mejor[0])mejor=[area,i-hh+1,i+1,izq,j]}
+   pila.push(j)
+  }
+ }
+ const [,a,b,c,d]=mejor
+ return [s0+a*paso+retiro,s0+b*paso-retiro,l0+c*paso+retiro,l0+d*paso-retiro]
+}
+// Anexos: si el edificio ocupa menos del 80 % de su lote (lotes en L o en trapecio), se completa con volúmenes cerrados de la misma
+// altura y fachada en lo que sobra del lote, sin tapar puertas con sus rampas, la pasarela al andén ni las del segundo piso.
+function anexosDe(e,a){
+ a.anexos=[]
+ if(!a.lote)return
+ let area=0;for(let i=0,j=a.lote.length-1;i<a.lote.length;j=i++)area+=(a.lote[j][0]+a.lote[i][0])*(a.lote[j][1]-a.lote[i][1]);area=abs(area)/2
+ const libres=[...a.puertas.map(p=>p.eje==='l'?[p.s-3,p.s+3,p.l-7*(p.o<0?1:0)-.5,p.l+7*(p.o>0?1:0)+.5]:[p.s-7*(p.o<0?1:0)-.5,p.s+7*(p.o>0?1:0)+.5,p.l-3,p.l+3])]
+ const adentro=a.m>0?a.l0:a.l1,hacia=(s0,s1)=>[s0,s1,adentro-(a.m>0?40:0),adentro+(a.m>0?0:40)]
+ // Frente al eje quedan libres la pasarela al andén (en sb, como la pone armarAcceso) y las del segundo piso.
+ const sc=(a.s0+a.s1)/2,sb=max(-e.medio+6,min(e.medio-6,max(a.s0+2.5,min(a.s1-2.5,sc))))
+ libres.push(hacia(sb-4,sb+4),...(a.cruces??[]).map(c=>hacia(c.s-c.ancho/2-2,c.s+c.ancho/2+2)))
+ let ocupado=(a.s1-a.s0)*(a.l1-a.l0)
+ const fuera=[[a.s0-.5,a.s1+.5,a.l0-.5,a.l1+.5],...libres]
+ for(let k=0;k<4&&ocupado<.8*area;k++){
+  const r=rectanguloEn(a.lote,.5,.5,fuera),ds=r[1]-r[0],dl=r[3]-r[2]
+  if(ds<4||dl<4||ds*dl<.03*area)break
+  a.anexos.push(r);fuera.push([r[0]-.5,r[1]+.5,r[2]-.5,r[3]+.5]);ocupado+=ds*dl
+ }
+}
 function marco(sc){
  const O=puntoMetro(sc),Dx=O.v,Dz=-O.u
  return {x:O.x,z:O.z,Dx,Dz,u:O.u,v:O.v,a:atan2(Dz,Dx),
@@ -85,26 +123,28 @@ export function preparar(){
   const clave=num+':'+round2(s0)+':'+round2(l0);if(vistos.has(clave))continue;vistos.add(clave)
   const mezz=l0<-4&&l1>4
   if(mezz){l0=max(l0,-e.ancho-3);l1=min(l1,e.ancho+3);s0=max(s0,-e.medio+6);s1=min(s1,e.medio-6)}
-  else{
-   // Se acorta lo que se aleja más de 22 m de la cara del lado del eje y lo que pasa de las puntas del andén.
-   if(l0>0)l1=min(l1,l0+22);else l0=max(l0,l1-22)
-   s0=max(s0,-e.medio-10);s1=min(s1,e.medio+10)
-   if(s1-s0>46){const c=max(-e.medio+20,min(e.medio-20,(s0+s1)/2));s0=c-23;s1=c+23}
-  }
+  // Edificio lateral: el rectángulo más grande (en el marco de la estación) que cabe en el lote, con medio metro de retiro. En los
+  // lotes casi rectangulares ocupa más del 80 % del lote, como en los planos.
+  // Si el rectángulo queda de menos de 20 m de largo (lotes angostos), no caben las escaleras a lo largo: se usa la caja del lote,
+  // acortada a 22 m de fondo.
+  // En los angostos (de menos de unos 20 m de largo) las escaleras van en ida y vuelta con descanso (armarAcceso).
+  else [s0,s1,l0,l1]=rectanguloEn(ring.map(([x,z])=>e.M.sl(x,z)),.5)
   if(s1-s0<10||l1-l0<8)continue
   e.mezz||=mezz
-  e.accesos.push({e,s0,s1,l0,l1,mezz,m:mezz?0:l0>0?1:-1})
+  e.accesos.push({e,s0,s1,l0,l1,mezz,m:mezz?0:l0>0?1:-1,lote:mezz?null:ring.map(([x,z])=>e.M.sl(x,z)),anexos:[]})
  }
  for(const e of estaciones){
   // Edificio mínimo si una estación quedó sin lote útil: a la derecha, frente al centro.
   if(!e.accesos.length)e.accesos.push({e,s0:-14,s1:14,l0:e.ancho+6,l1:e.ancho+22,mezz:false,m:1})
   e.tipo=e.mezz?'mezzanine':e.i===6?'especial':'lateral'
-  const pts=[[-e.medio-4,-e.ancho-4],[e.medio+4,e.ancho+4],...e.accesos.flatMap(a=>[[a.s0-2,a.l0-3],[a.s1+2,a.l1+3]])]
+  const pts=[[-e.medio-4,-e.ancho-4],[e.medio+4,e.ancho+4],...e.accesos.flatMap(a=>[[a.s0-2,a.l0-3],[a.s1+2,a.l1+3],...(a.lote??[])]),
+   ...(PUENTES_CALLE[e.i]?[[0,-PUENTES_CALLE[e.i].hasta-16],[0,PUENTES_CALLE[e.i].hasta+16]]:[])]
   const S=pts.map(p=>p[0]),L=pts.map(p=>p[1]),esq=[[min(...S),min(...L)],[max(...S),min(...L)],[max(...S),max(...L)],[min(...S),max(...L)]].map(([s,l])=>e.M.xz(s,l))
   e.caja={x0:min(...esq.map(p=>p[0]))-2,x1:max(...esq.map(p=>p[0]))+2,z0:min(...esq.map(p=>p[1]))-2,z1:max(...esq.map(p=>p[1]))+2}
   indexar(e,e.caja.x0,e.caja.z0,e.caja.x1,e.caja.z1)
   for(const a of e.accesos)a.puertas=puertasDe(e,a)
   cruces(e)
+  for(const a of e.accesos)anexosDe(e,a)
   casetas.push({...sitioCaseta(e),nombre:e.nombre,e})
  }
  armarPatio()
@@ -241,21 +281,29 @@ function cruces(e){
  }
 }
 const SOTANO=3.6
+// Puentes peatonales de la calle al segundo piso. Puente Aranda está dentro de la glorieta de la carrera 50 y se llega por puentes
+// sobre la calzada: salen del área sin pago del piso 2 (posición en la ficha, 0 Gibraltar … 1 Calle 72), a los dos costados, con el
+// tablero hasta `hasta` metros del eje (pasada la calzada de la glorieta) y de ahí una escalera hasta la acera.
+const PUENTES_CALLE={7:{pos:.9,lados:[-1,1],hasta:44}}
+// Ancho de un tramo de escalera: la fija va de l-w a l+w y la eléctrica al lado, de w+.05 a w+1.15 hacia `lado`.
+export const MECANICA=1.1,ESCALERA=1.3,ESCALERA_ANDEN=.95
+export const franjaTramo=t=>{const w=t.w??.8,a=t.l+t.lado*(w+.05+MECANICA);return [min(t.l-w,t.l+w,a),max(t.l-w,t.l+w,a)]}
 function armarSotano(e,a,L,tramo){
  a.sotano=null
  if(!a.ficha?.sotano)return
  const yS=a.y1-SOTANO,largo=SOTANO/.58,ocupado=(s0,s1,l0,l1)=>[
-  ...a.tramos.map(t=>[min(t.s0,t.s1)-2,max(t.s0,t.s1)+2,min(t.l-.8,t.l+t.lado*1.95)-.3,max(t.l+.8,t.l+t.lado*1.95)+.3]),
+  ...a.tramos.map(t=>[min(t.s0,t.s1)-2,max(t.s0,t.s1)+2,franjaTramo(t)[0]-.3,franjaTramo(t)[1]+.3]),
   [a.asc.s-2.2,a.asc.s+2.2,a.asc.l-2.2,a.asc.l+2.2],
   ...a.puertas.map(p=>p.eje==='l'?[p.s-2.6,p.s+2.6,p.l-4,p.l+4]:[p.s-4,p.s+4,p.l-2.6,p.l+2.6]),
   ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]]),
-  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1])].some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
- for(let ds=0;ds<a.s1-a.s0-largo-4;ds+=1)for(const l of [a.l0+2.2,a.l1-2.2,(a.l0+a.l1)/2]){
-  const s0=a.s1-2-largo-ds,lado=l>(a.l0+a.l1)/2?-1:1,la=min(l-.8,l+lado*1.95),lb=max(l+.8,l+lado*1.95)
+  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1]),
+  ...a.descansos.map(q=>[q.s0-1,q.s1+1,q.l0-.4,q.l1+.4])].some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+ for(let ds=0;ds<a.b1-a.b0-largo-4;ds+=1)for(const l of [a.l0+ESCALERA+.4,a.l1-ESCALERA-.4,(a.l0+a.l1)/2]){
+  const s0=a.b1-2-largo-ds,lado=l>(a.l0+a.l1)/2?-1:1,[la,lb]=franjaTramo({l,lado,w:ESCALERA})
   if(la<a.l0+.2||lb>a.l1-.2||ocupado(s0-2,s0+largo+2,la,lb))continue
   a.sotano=yS
-  L(a.s0,a.s1,a.l0,a.l1,yS,yS,'s',0,{sotano:true})
-  tramo(s0,s0+largo,l,yS,a.y1,lado,1,{sotano:true})
+  L(a.b0,a.b1,a.l0,a.l1,yS,yS,'s',0,{sotano:true})
+  tramo(s0,s0+largo,l,yS,a.y1,lado,1,{sotano:true},ESCALERA)
   return
  }
 }
@@ -266,17 +314,19 @@ function armarZonas(e,a){
  const alturas={0:a.sotano,1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
  const calle=a.mezz?1:a.m,franjaDe=lado=>lado>0?[a.l1-fondo,a.l1]:[a.l0,a.l0+fondo]
  const estorbos=[
-  ...a.tramos.map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,min(t.l-.8,t.l+t.lado*1.95)-.4,max(t.l+.8,t.l+t.lado*1.95)+.4]),
+  ...a.tramos.map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,franjaTramo(t)[0]-.4,franjaTramo(t)[1]+.4]),
   [a.asc.s-2.4,a.asc.s+2.4,a.asc.l-2.4,a.asc.l+2.4],
   ...a.puertas.map(p=>p.eje==='l'?[p.s-2.8,p.s+2.8,p.l-4.5,p.l+4.5]:[p.s-4.5,p.s+4.5,p.l-2.8,p.l+2.8]),
   ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]]),
-  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1])
+  ...(a.cruces??[]).map(c=>[c.s-c.ancho/2-1,c.s+c.ancho/2+1,a.l0-1,a.l1+1]),
+  ...a.salidas.map(q=>[q.s-2.5,q.s+2.5,a.l0-1,a.l1+1]),
+  ...a.descansos.map(q=>[q.s0-1,q.s1+1,q.l0-.4,q.l1+.4])
  ]
  const libre=(s0,s1,l0,l1)=>!estorbos.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
  for(const [nivel,lista] of Object.entries(z)){
   const y=alturas[nivel];if(y==null)continue
   for(const [tipo,d,h,franja] of lista){
-   const s0=max(a.s0+.3,S(d)),s1=min(a.s1-.3,S(h));if(s1-s0<2.5)continue
+   const baja=nivel==='1'||nivel==='0',s0=max((baja?a.b0:a.s0)+.3,S(d)),s1=min((baja?a.b1:a.s1)-.3,S(h));if(s1-s0<2.5)continue
    if(tipo==='tecnica'||tipo==='banos'||tipo==='comercial'){
     if((nivel==='3'||nivel==='0')&&tipo==='comercial')continue
     const lados=franja==='lado_via'?[-calle,calle]:[calle,-calle]
@@ -301,13 +351,20 @@ function armarZonas(e,a){
 function armarAcceso(e,a){
  const sc=(a.s0+a.s1)/2,lc=(a.l0+a.l1)/2,[cx,cz]=e.M.xz(sc,lc)
  const adentro=a.mezz?null:a.m>0?a.l0:a.l1,afuera=a.mezz?null:a.m>0?a.l1:a.l0
- a.puerta=a.puertas[0]
+ a.puerta=a.puertas[0];a.salidas=[];a.descansos=[]
+ // Planta baja: en el mezzanine, solo el tramo del primer piso de su ficha (en Puente Aranda, la isleta de la glorieta: la calzada
+ // pasa por debajo de las puntas); el resto del edificio va en alto. Siempre con las puertas adentro.
+ {a.b0=a.s0;a.b1=a.s1
+  const z1=a.mezz?a.ficha?.zonas?.[1]:null
+  if(z1?.length){const Lg=a.s1-a.s0,ps=a.puertas.map(p=>p.s)
+   const b0=min(a.s0+max(0,min(...z1.map(z=>z[1])))*Lg,...ps.map(v=>v-4)),b1=max(a.s0+min(1,max(...z1.map(z=>z[2])))*Lg,...ps.map(v=>v+4))
+   if(b1-b0>24){a.b0=max(a.s0,b0);a.b1=min(a.s1,b1)}}}
  // Suelo del edificio: el más alto de las esquinas, para que no quede enterrado. El mezzanine es largo (138 m) y en pendiente:
  // se toma de las puertas y del centro, para entrar a nivel de la acera (si no, en Gibraltar quedaba 3 m arriba).
  const g=max(...(a.mezz?[...a.puertas.map(p=>[p.s,p.l]),[sc,lc]]:[[a.s0,a.l0],[a.s1,a.l0],[a.s1,a.l1],[a.s0,a.l1],[sc,lc]]).map(([s,l])=>altura(...e.M.xz(s,l))))
  a.g=g;a.y1=g+.2;a.cx=cx;a.cz=cz
  const L=(s0,s1,l0,l1,y0,y1,eje,nivel,extra)=>{const q=losa(e,s0,s1,l0,l1,y0,y1,eje,nivel,{acceso:a,...extra});e.losas.push(q);return q}
- L(a.s0,a.s1,a.l0,a.l1,a.y1,a.y1,'s',1)
+ L(a.b0,a.b1,a.l0,a.l1,a.y1,a.y1,'s',1)
  // Rampa de la acera a cada puerta: más larga cuanto más alto quede el piso sobre la acera (hasta 4 m).
  for(const p of a.puertas){
   const fuera=(d)=>p.eje==='l'?e.M.xz(p.s,p.l+p.o*d):e.M.xz(p.s+p.o*d,p.l)
@@ -317,11 +374,12 @@ function armarAcceso(e,a){
  }
  a.tramos=[]
  // Tramo de escalera fija con su escalera eléctrica al lado, a lo largo de s: [s0,s1] de abajo hacia arriba, carril en l.
- const tramo=(s0,s1,l,y0,y1,lado,nivel,extra={})=>{
-  const fija=L(s0,s1,l-.8,l+.8,y0,y1,'s',nivel,{escalera:true,...extra}),mec=L(s0,s1,l+lado*.85,l+lado*1.95,y0,y1,'s',nivel,{electrica:true,...extra})
-  a.tramos.push({s0,s1,l,lado,y0,y1})
+ // `w`: medio ancho de la escalera fija (ESCALERA en los edificios; menos en los andenes, que son angostos).
+ const tramo=(s0,s1,l,y0,y1,lado,nivel,extra={},w=ESCALERA)=>{
+  const fija=L(s0,s1,l-w,l+w,y0,y1,'s',nivel,{escalera:true,...extra}),mec=L(s0,s1,l+lado*(w+.05),l+lado*(w+.05+MECANICA),y0,y1,'s',nivel,{electrica:true,...extra})
+  const t={s0,s1,l,lado,y0,y1,w};a.tramos.push(t)
   // Se corta el piso de abajo bajo la escalera y el de arriba sobre su hueco; queda medio metro en cada punta para empalmar.
-  const sa=min(s0,s1),sb=max(s0,s1),abajo=y0<y1?s0:s1,arriba=y0<y1?s1:s0,la=min(l-.8,l+lado*1.95)-.05,lb=max(l+.8,l+lado*1.95)+.05
+  const [fa,fb]=franjaTramo(t),sa=min(s0,s1),sb=max(s0,s1),abajo=y0<y1?s0:s1,arriba=y0<y1?s1:s0,la=fa-.05,lb=fb+.05
   for(const q of e.losas){
    if(q===fija||q===mec||q.escalera||q.electrica||!enLosa(q,(sa+sb)/2,(la+lb)/2))continue
    const y=cotaLosa(q,(sa+sb)/2,(la+lb)/2)
@@ -334,12 +392,20 @@ function armarAcceso(e,a){
   // Mezzanine bajo el tablero: de la calle sube un tramo, y del mezzanine sube un tramo a cada andén por un hueco en la losa.
   a.yV=min(g+5.6,e.techo-PISO-3.4-ALTO_PISO+.2)
   L(a.s0,a.s1,a.l0,a.l1,a.yV,a.yV,'s',2)
+  const pc=PUENTES_CALLE[e.i]
+  if(pc)for(const m of pc.lados){
+   const s=a.s0+pc.pos*(a.s1-a.s0),lf=m>0?a.l1:a.l0,lh=m*pc.hasta
+   const run=(a.yV-altura(...e.M.xz(s,lh+m*9))-.05)/.58,le=lh+m*run,g2=altura(...e.M.xz(s,le))+.05
+   L(s-1.6,s+1.6,lf,lh,a.yV,a.yV,'l',2,{puenteCalle:true})
+   L(s-1.3,s+1.3,lh,le,a.yV,g2,'l',2,{escalera:true,entrada:true,puenteCalle:true})
+   a.salidas.push({s,lf,lh,le,m,g:g2})
+  }
   const r1=(a.yV-a.y1)/.58
-  tramo(a.s0+4,a.s0+4+r1,lc-4,a.y1,a.yV,-1,2)
+  tramo(a.b0+4,a.b0+4+r1,lc-4,a.y1,a.yV,-1,2)
   const largo=(e.anden0-a.yV)/.58
   for(const m of [-1,1]){
    const lm=m*(BORDE+e.ancho)/2,s0=max(a.s0+2,-largo/2)
-   e.escaleras.push(...tramo(s0,s0+largo,lm-m*.5,a.yV,e.yA(s0+largo),m,3,{anden:null,lado:m}))
+   e.escaleras.push(...tramo(s0,s0+largo,lm-m*.6,a.yV,e.yA(s0+largo),m,3,{anden:null,lado:m},ESCALERA_ANDEN))
   }
   a.niveles=[['Calle',a.y1],['Mezzanine',a.yV]]
  }else{
@@ -349,15 +415,30 @@ function armarAcceso(e,a){
   a.sb=sb;a.yA=yA;a.yV=a.y1+(yA-a.y1)*.5
   L(a.s0,a.s1,a.l0,a.l1,a.yV,a.yV,'s',2)
   L(a.s0,a.s1,a.l0,a.l1,yA,yA,'s',3,{superior:true})
-  const largo=min(a.s1-a.s0-7,(a.yV-a.y1)/.58),l1=afuera-m*1.6,l2=afuera-m*5.2
-  tramo(a.s0+3.2,a.s0+3.2+largo,l1,a.y1,a.yV,-m,2)
-  tramo(a.s0+3.2+largo,a.s0+3.2,l2,a.yV,yA,-m,3)
+  // Dos tramos en zigzag lado a lado, tan anchos como deje el fondo del edificio (hasta ESCALERA). Si el edificio es corto para
+  // un tramo entero de pendiente .58, cada piso sube en dos tramos de ida y vuelta con un descanso a media altura.
+  const completo=a.s1-a.s0-7>=(a.yV-a.y1)/.58
+  if(completo){
+   const w=max(.8,min(ESCALERA,(a.l1-a.l0-3.35)/4)),largo=(a.yV-a.y1)/.58,l1=afuera-m*(w+.35),l2=afuera-m*(3*w+1.8)
+   tramo(a.s0+3.2,a.s0+3.2+largo,l1,a.y1,a.yV,-m,2,{},w)
+   tramo(a.s0+3.2+largo,a.s0+3.2,l2,a.yV,yA,-m,3,{},w)
+  }else{
+   const w=max(.8,min(ESCALERA,(a.l1-a.l0-6)/8)),carril=k=>afuera-m*(w+.35+k*(2*w+1.45)),sA=a.s0+2.5
+   for(const [k,ya,yb,nivel] of [[0,a.y1,a.yV,2],[2,a.yV,yA,3]]){
+    const ym=(ya+yb)/2,largo=(ym-ya)/.58,sD=sA+largo
+    tramo(sA,sD,carril(k),ya,ym,-m,nivel,{},w)
+    const [p0,p1]=franjaTramo({l:carril(k),lado:-m,w}),[q0,q1]=franjaTramo({l:carril(k+1),lado:-m,w})
+    const d=L(sD,min(a.s1-.4,sD+2.4),min(p0,q0),max(p1,q1),ym,ym,'s',nivel,{descanso:true})
+    a.descansos.push(d)
+    tramo(sD,sA,carril(k+1),ym,yb,-m,nivel,{},w)
+   }
+  }
   // Pasarela liviana al andén de este lado, a nivel: del edificio a la fachada de la nave.
   e.puentes.push(L(sb-1.8,sb+1.8,adentro,m*(e.ancho-.4),yA,yA,'s',3,{puente:true}))
   a.niveles=[['Calle',a.y1],['Vestíbulo',a.yV],['Andén',yA]]
  }
  // Ascensor: junto a la pared del lado del eje (o en la punta del mezzanine).
- const asc=a.mezz?{s:a.s0+3,l:lc+3}:{s:min(a.s1-2.2,sc+6),l:adentro+a.m*1.8}
+ const asc=a.mezz?{s:a.b0+3,l:lc+3}:{s:min(a.s1-2.2,sc+6),l:adentro+a.m*1.8}
  a.asc=asc
  armarSotano(e,a,L,tramo)
  const paradas=[...(a.sotano!=null?[['Sótano',a.sotano]]:[]),...a.niveles].map(([n,y])=>({nombre:n,s:asc.s,l:asc.l,y}))
@@ -493,7 +574,8 @@ export function marchar(t,dt,mando=null){
  if(t.puertas>0){
   t.v=0
   if(f>0)t.cerrando=true
-  if(t.cerrando)t.puertas=max(0,t.puertas-dt/1.6)
+  // Se abren del todo (las abre el jugador con la acción) y se cierran al acelerar.
+  t.puertas=t.cerrando?max(0,t.puertas-dt/1.6):min(1,t.puertas+dt/1.6)
   if(t.puertas===0){t.cerrando=false;ev.push('sale');t.parada=null}
   return ev
  }
@@ -508,12 +590,11 @@ export function marchar(t,dt,mando=null){
  t.u=modU(t.u+(p?.cola?min(paso,max(0,d)):paso))
  if(t.v===0&&!t.quieto){
   t.quieto=true
-  // Detenido frente a un andén, con el tren dentro: se abren las puertas.
+  // Detenido frente a un andén, con el tren dentro: llega a la estación; las puertas las abre el jugador (puedeAbrir).
   const q=paradaEnAnden(t.u)
-  if(q){t.parada=q;t.puertas=.001;ev.push('llega')}
+  if(q){t.parada=q;ev.push('llega')}
   else if(p?.cola&&d<1){ev.push('fin')}
  }else if(t.v>0)t.quieto=false
- if(t.puertas>0&&t.puertas<1)t.puertas=min(1,t.puertas+dt/1.6)
  return ev
 }
 // Parada de estación a menos de 9 m de la cabeza.
@@ -521,7 +602,8 @@ function paradaEnAnden(u){
  for(const p of paradas)if(!p.cola&&abs(modU(u-p.u+LOOP/2)-LOOP/2)<9)return p
  return null
 }
-export function abrirPuertasManual(t){if(t.v===0&&t.puertas<1&&paradaEnAnden(t.u))t.puertas=max(t.puertas,.001)}
+export const puedeAbrir=t=>t.modo==='manual'&&t.v===0&&t.puertas===0&&!!paradaEnAnden(t.u)
+export function abrirPuertasManual(t){if(puedeAbrir(t)){t.puertas=.001;t.cerrando=false}}
 // Cambio de sentido en la cola: la cabeza pasa a la otra punta del tren.
 function vuelta(t){
  t.u=modU(t.u+LARGO_TREN);t.vueltas=(t.vueltas||0)+1
@@ -644,18 +726,21 @@ export function chocaMuro(x,z,r,y){
   asegurar(e)
   const [s,ll]=e.M.sl(x,z)
   for(const a of e.accesos){
+   // Anexos: volúmenes cerrados de toda la altura del edificio.
+   if(y>a.y1-1&&y<(a.mezz?a.yV:a.yA)+3.4&&a.anexos?.some(([u,v,p,q])=>s>u-r&&s<v+r&&ll>p-r&&ll<q+r))return true
    if(s<a.s0-r-.2||s>a.s1+r+.2||ll<a.l0-r-.2||ll>a.l1+r+.2)continue
    const nivel=a.sotano!=null&&y<a.y1-1.2?4:y<a.y1+2.6?1:y<a.yV+2.6?2:!a.mezz&&abs(y-a.yA)<2.6?3:0
    if(!nivel)continue
-   const t=.18
-   // Distancia a cada cara y si cae en una abertura.
-   const caras=[['s',a.s0],['s',a.s1],['l',a.l0],['l',a.l1]]
+   const t=.18,baja=nivel===1||nivel===4,S0=baja?a.b0:a.s0,S1=baja?a.b1:a.s1
+   // Distancia a cada cara y si cae en una abertura (en la planta baja, las puntas son las de su tramo).
+   const caras=[['s',S0],['s',S1],['l',a.l0],['l',a.l1]]
    for(const [eje,v] of caras){
-    const d=eje==='s'?abs(s-v):abs(ll-v),dentro=eje==='s'?ll>a.l0-r&&ll<a.l1+r:s>a.s0-r&&s<a.s1+r
+    const d=eje==='s'?abs(s-v):abs(ll-v),dentro=eje==='s'?ll>a.l0-r&&ll<a.l1+r:s>S0-r&&s<S1+r
     if(!dentro||d>r+t)continue
     if(nivel===1&&a.puertas.some(p=>p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01&&abs((eje==='s'?ll-p.l:s-p.s))<1.9))continue
     if(nivel===3&&!a.mezz&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&abs(s-a.sb)<1.6)continue
     if(nivel===2&&eje==='l'&&abs(v-(a.m>0?a.l0:a.l1))<.01&&a.cruces?.some(c=>abs(s-c.s)<c.ancho/2-.3))continue
+    if(nivel===2&&eje==='l'&&a.salidas.some(q=>abs(v-q.lf)<.01&&abs(s-q.s)<1.3))continue
     return true
    }
    // Salas técnicas, baños y locales: recintos cerrados en su piso.

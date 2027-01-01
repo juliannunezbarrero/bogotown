@@ -53,7 +53,7 @@ const cercaTren=(i,x,z)=>hypot(centros[i].x-x,centros[i].z-z)<L.LARGO_TREN/2+8
 const SUELTO={f:0,freno:false}
 // La tapa gira sobre la bisagra de adelante y queda colgando frente al pupitre, bajo el parabrisas: no tapa la vía.
 const TAPA_ABIERTA=2.2
-let subida=null,palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null
+let subida=null,palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null,pitos=0,festejos=0
 const pie={q:null,tren:null}
 function apoyo(x,z,y,tope=.45){
  let m=tope+1e-6,h=null;pie.q=null;pie.tren=null
@@ -385,6 +385,11 @@ export function metro(T,scene,altura,{estatica=false}={}){
   // Las casetas cercanas en el minimapa.
   mini(map,p,scale,punto){for(const c of L.casetas)if(hypot(c.x-p.x,c.z-p.z)<900)punto(map,p,c.x,c.z,scale,'#e0303d')},
   get abordo(){return !!bordo},
+  // Sonidos que pide el jugador: el pito del tren (tecla B, manejando) y la felicitación al terminar la obra. sonidosMetro.js
+  // los cuenta y suena uno por cada aumento.
+  get pitos(){return pitos},
+  get festejos(){return festejos},
+  pitar(){if(manejando)pitos++},
   get bordo(){return bordo},
   // Tracción del jugador mientras maneja: f de -1 (freno) a 1, y el freno de emergencia.
   mando(f,freno){mando.f=f;mando.freno=!!freno},
@@ -396,7 +401,7 @@ export function metro(T,scene,altura,{estatica=false}={}){
    if(c&&!bordo){
     const activo=metroActivo()
     return {texto:activo?tr('Metro · dejar la Línea 1 en obra'):tr('Metro · activar la Línea 1'),
-     usar(){soltar();activarMetro(!activo);return activo?tr('La Línea 1 vuelve a estar en obra'):tr('Línea 1 en operación · los trenes ya corren entre Gibraltar y Calle 72')}}
+     usar(){soltar();activarMetro(!activo);if(!activo)festejos++;return activo?tr('La Línea 1 vuelve a estar en obra'):tr('Línea 1 en operación · los trenes ya corren entre Gibraltar y Calle 72')}}
    }
    // En el patio, junto a un coche de un tren quieto (estacionado, o el que vino a parquearse), se sube o se baja por la puerta.
    if(bordo&&!manejando&&quietoEnPatio(bordo.t)){
@@ -417,12 +422,13 @@ export function metro(T,scene,altura,{estatica=false}={}){
    }
    if(!metroActivo())return null
    if(bordo){
+    if(manejando&&L.puedeAbrir(bordo.t))return {texto:tr('Abrir las puertas'),usar(){L.abrirPuertasManual(bordo.t);return tr('Puertas abiertas · W las cierra y arranca')}}
     if(manejando)return {texto:tr('Dejar el mando del tren'),usar(){soltar();return tr('El tren vuelve a la conducción automática')}}
     if(bordo.k===0&&bordo.x>FRENTE-2.2&&abs(bordo.z)<1)return {texto:tr('Tomar el mando manual'),usar(){
      const t=bordo.t;for(const q of trenes)if(q.dirigido&&q!==t)L.soltarMando(q)
      L.tomarMando(t);manejando=true;vista='cabina'
      const o=poses[bordo.i][0];p.a=atan2(o.fx,-o.fz);p.aim=0
-     return tr('Retirando la tapa del pupitre · W acelera, S frena, espacio freno de emergencia')}}
+     return tr('Retirando la tapa del pupitre · W acelera, S frena, espacio freno de emergencia, B pita, E abre las puertas')}}
     return null
    }
    if(cota==null)return null
