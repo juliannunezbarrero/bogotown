@@ -22,16 +22,16 @@ const {sin,cos,hypot,abs,min,max,floor,round,sqrt,PI}=Math
 
 // ---------------------------------------------------------------------------
 // Cuánto hay de cada cosa. huecos: parte de los tramos de vía, cada `paso` metros en las calles locales y cada 14 en las
-// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. resaltos: de cada 120 m de calle local. No depende
+// avenidas. zanjas: de cada 60 m. bolsas: de cada 16 m de andén. obras: de cada 90. monton: bolsas por montón. resaltos: de cada 45 m de calle local. No depende
 // de qué tan pobre es el barrio sino del uso: comercio y carga dan basura; bus, camión y ladera rompen el pavimento.
 const usos={
- comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10],resaltos:.18},
- carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10],resaltos:.08},
- barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9],resaltos:.62},
- ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8],resaltos:.58},
- media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5],resaltos:.40},
- alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5],resaltos:.34},
- comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5],resaltos:.26}
+ comercio:{huecos:.42,paso:8,zanjas:.45,bolsas:.86,obras:.16,monton:[5,10],resaltos:.068},
+ carga:{huecos:.64,paso:7,zanjas:.45,bolsas:.76,obras:.12,monton:[5,10],resaltos:.030},
+ barrio:{huecos:.54,paso:7,zanjas:.45,bolsas:.64,obras:.16,monton:[5,9],resaltos:.233},
+ ladera:{huecos:.58,paso:7,zanjas:.35,bolsas:.32,obras:.12,monton:[4,8],resaltos:.218},
+ media:{huecos:.24,paso:14,zanjas:.30,bolsas:.07,obras:.12,monton:[3,5],resaltos:.150},
+ alto:{huecos:.055,paso:14,zanjas:.10,bolsas:.0125,obras:.08,monton:[2,5],resaltos:.128},
+ comun:{huecos:.15,paso:14,zanjas:.20,bolsas:.043,obras:.10,monton:[3,5],resaltos:.098}
 }
 const deReceta=[['planaMercado','carga'],['norteIndustria','carga'],['an_talleres','carga'],['obTaller','carga'],['an_centro','comercio'],['an_cruces','comercio'],['an_santos','comercio'],['an_','media'],
  ['mediaAlta','alto'],['mediaChico','alto'],['mediaCabrera','alto'],['mediaSanta','alto'],['mediaNiza','alto'],['conjuntosBavaria','alto'],['norteNiza','alto'],
@@ -272,7 +272,11 @@ export function sitios(d){
   // barrio de Bogotá hay uno cada cuadra o dos. Se siembran como los huecos, por regla y según el uso de la celda,
   // y sólo en la calle local, que es donde los ponen: en la vía de paso no, y menos aún donde ya hay uno de
   // verdad. La mezcla de formas es la misma que salió del mapa, para que lo sembrado se parezca a lo contado.
-  if(!clase&&w>=3.5)andar(r,120,13,(x,z,u,v)=>{
+  // El paso es corto a propósito. La calle local viene partida en tramos de 80 m de media, y andar() arranca con
+  // un desfase de hasta tres cuartos del paso: con uno largo, el tramo corto no llega a sortearse nunca. A 120 m
+  // se quedaban fuera 802 km de calle —el 18 %—, y eran justo las cuadras de barrio, que es donde más los hay.
+  // A 45 m se cae al 2,7 %. La tasa va dividida en la misma proporción, así que la dosis total no cambia.
+  if(!clase&&w>=3.5)andar(r,45,13,(x,z,u,v)=>{
    if(!sale(x,z,13,uso.resaltos)||nueva?.(x,z)||losas?.(nombre,x,z))return
    for(const q of reales)if(hypot(q.x-x,q.z-z)<60)return
    // Vienen en serie de verdad, pero a media cuadra de distancia, no pegados: dos a quince metros se leerían

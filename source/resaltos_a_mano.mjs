@@ -14,4 +14,14 @@
 // sirve a todo el mundo, no sólo a Bogotown.
 export const aMano=[
  // [latitud, longitud, tipo, 'dónde es'],
+
+ // San Francisco (Ciudad Bolívar). Los cuatro de la Carrera 19D van repartidos a lo largo de sus 393 m: se sabe
+ // que son cuatro y que están en esa vía, pero no en qué punto exacto, así que quedan a distancia pareja. Si
+ // alguien pasa por ahí y los mira, que corrija la latitud y la longitud: para eso son números y no una regla.
+ [4.548590,-74.153626,'mini_bumps','Carrera 19D, San Francisco · 1 de 4, repartido'],
+ [4.547525,-74.153075,'mini_bumps','Carrera 19D, San Francisco · 2 de 4, repartido'],
+ [4.546945,-74.152610,'mini_bumps','Carrera 19D, San Francisco · 3 de 4, repartido'],
+ [4.544296,-74.151799,'mini_bumps','Carrera 19D, San Francisco · 4 de 4, repartido'],
+ // Este sí está situado: el cruce sale de la cartografía, y el resalto va a 14 m de él.
+ [4.532669,-74.149889,'mini_bumps','Carrera 19 junto a la Calle 82A Bis Sur, San Francisco'],
 ]
