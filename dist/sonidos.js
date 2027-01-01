@@ -410,10 +410,18 @@ export function sonidos({contexto,oyente,mobile=false,distanciaCalle,piso}){
  }
  // El golpe de un hueco: la llanta contra el canto y la suspensión que toca el tope. Sale de pulso, sin muestra
  // nueva en el banco. fuerza viene en metros de hundimiento (suspension.js): de 3 a 19 cm.
- function bache(fuerza){
+ function bache(fuerza,resalto){
   const c=contexto();if(!c)return
   preparar(c)
   const t=c.currentTime,g=limitar(fuerza/.12)
+  if(resalto){
+   // El policía acostado es sordo: la llanta no pega contra ningún canto, se monta y se deja caer. Son dos golpes,
+   // el de subir y el de bajar, más juntos cuanto más duro se cruza.
+   pulso(exterior,t,.16,.42*g,74,30,'sine')
+   pulso(exterior,t+.06,.13,.26*g,62,26,'sine')
+   if(g>.5)pulso(exterior,t+.02,.10,.09*g,430,190,'triangle',.01)
+   return
+  }
   pulso(exterior,t,.13,.46*g,96,38,'sine')
   pulso(exterior,t+.008,.09,.3*g,1700,420)
   if(g>.55)pulso(exterior,t+.04,.17,.14*g,320,120,'triangle',.008)

@@ -145,7 +145,7 @@ assert.ok(razon>1.2&&razon<1.6,'la moto se hunde '+razon.toFixed(2)+' veces lo d
 const [calle,autos,control,pisos,juego,sonidos]=await Promise.all(
  ['calleViva.js','cars.js','control.js','pisos.js','juego.js','sonidos.js'].map(leer))
 assert.match(calle,/export function huecoEn\(x,z,margen=0\)/,'calleViva.js ya no publica dónde hay un hueco')
-assert.match(calle,/for\(const q of quedan\)if\(q\.que==='hueco'\)huecos\.push\(q\)/,'la lista de huecos no se rehace con lo dibujado')
+assert.match(calle,/huecos\.length=0[\s\S]{0,200}for\(const q of quedan\)[\s\S]{0,160}q\.que==='hueco'\)huecos\.push\(q\)/,'la lista de huecos no se rehace con lo dibujado')
 
 // --------------------------------------------------------------------------
 // El propio huecoEn de calleViva.js, sacado del archivo: es el que decide si la rueda le pega o pasa por el lado.
@@ -170,8 +170,8 @@ assert.ok(control.indexOf('c.inclinacionVial=c.obj.rotation.x')<control.indexOf(
  'el golpe del hueco quedó antes de guardar la inclinación vial y se le mete a la gravedad')
 assert.match(pisos,/get apoyoAuto\(\)\{return \(p\.seat\?\.apoyo\|\|0\)\+\(p\.seat\?\.golpe\|\|0\)\}/,'la cámara ya no baja con la carrocería')
 assert.match(juego,/enlazarHuecos\(huecoEn\)/,'juego.js ya no enlaza los huecos')
-assert.match(juego,/ruidos\.bache\(p\.bache\)/,'el golpe ya no suena')
-assert.match(sonidos,/function bache\(fuerza\)\{/,'falta el sonido del golpe')
+assert.match(juego,/ruidos\.bache\(p\.bache\b/,'el golpe ya no suena')
+assert.match(sonidos,/function bache\(fuerza\b/,'falta el sonido del golpe')
 assert.match(sonidos,/,choque,bache,pito,/,'el sonido del golpe no está publicado')
 // control.js no puede importar nada con pantalla: ladera_carro.mjs y auditar_gradas.mjs lo corren en Node pelado.
 const suspension=await leer('suspension.js')

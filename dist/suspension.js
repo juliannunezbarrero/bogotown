@@ -24,15 +24,23 @@ const TOPE=.135,TOPEGIRO=.058
 // Profundidad en metros a partir del ancho que guarda calleViva.js: del plato de 45 cm, 3 cm hondo, a la llanta
 // entera de 1,6 m, 11 cm. Sale del ancho y no del azar para que el mismo hueco golpee siempre igual.
 export const hondoHueco=l=>.03+.08*limitar((l-.45)/1.15,0,1)
-let huecoEn=null
+let huecoEn=null,resaltoEn=null
 export function enlazarHuecos(fn){huecoEn=fn}
+export function enlazarResaltos(fn){resaltoEn=fn}
+// Los policías acostados, al revés que un hueco: el golpe va hacia arriba y la nariz sube con la rueda de adelante.
+// [impulso, freno]. El impulso no es lo que mide el resalto sino lo brusco que es: lo que sacude no es cuánto
+// levanta sino en cuántos metros lo hace. El pompeyano levanta 10 cm igual que el resalto corto, pero repartidos
+// en 4,2 m, así que se cruza casi sin enterarse; el corto los levanta en 90 cm y por eso duele.
+// Los dos ejes cobran por separado y el de atrás llega con la carrocería todavía arriba, así que el pico es casi
+// el doble de un impulso suelto: por eso los números son la mitad de lo que uno pondría a ojo.
+const RESALTOS=[[.023,1.3],[.018,1.1],[.028,1.8],[.05,3]]
 // Sólo hay un jugador al volante: el golpe vive aquí y no en cada carro.
 let hundido=0,vHundido=0,cabeceo=0,vCabeceo=0,alabeo=0,vAlabeo=0
 // El hueco que ya le cobró a cada rueda, para no cobrarlo otra vez mientras sigue encima.
-const ultimo=[null,null,null,null]
+const ultimo=[null,null,null,null],ultimoR=[null,null,null,null]
 export function soltarHuecos(c){
  hundido=vHundido=cabeceo=vCabeceo=alabeo=vAlabeo=0
- for(let i=0;i<4;i++)ultimo[i]=null
+ for(let i=0;i<4;i++)ultimo[i]=ultimoR[i]=null
  if(c)c.golpe=0
 }
 // Devuelve la fuerza del golpe de este paso, 0 si no hubo, para que el juego le ponga el ruido.
@@ -41,7 +49,7 @@ export function sentirHuecos(p,c,dt){
  const paso=min(dt,.05)
  let fuerza=0
  // El articulado y el intermunicipal pesan demasiado para que un hueco los mueva, y su cabina va sobre el eje.
- if(huecoEn&&paso>0&&!c.tm&&!c.bus){
+ if((huecoEn||resaltoEn)&&paso>0&&!c.tm&&!c.bus){
   const a=c.a??p.a,u=sin(a),v=cos(a)
   // Vía y voladizos: los deja ubicarAuto en el carro. Una moto o una bicicleta van en fila por el eje.
   const via=c.ride?0:c.via??.78,f=c.ride?.62:c.ejeF??1.39,r=c.ride?.62:c.ejeR??1.42
@@ -53,7 +61,30 @@ export function sentirHuecos(p,c,dt){
    const adelante=i<2,derecha=i%2===0,e=adelante?f:-r,l=derecha?via:-via
    // La moto y la bicicleta van en fila: sus dos lados son el mismo punto y el hueco cobraría dos veces por eje.
    if(!via&&!derecha)continue
-   const q=huecoEn(mx+e*u+l*v,mz-e*v+l*u,margen)
+   const rx=mx+e*u+l*v,rz=mz-e*v+l*u
+   // El policía acostado va primero: si hay uno, la rueda está subida y un hueco ahí mismo no tiene sentido.
+   if(resaltoEn){
+    const rs=resaltoEn(rx,rz,margen)
+    if(rs){
+     if(ultimoR[i]!==rs){
+      ultimoR[i]=rs
+      const [alto,freno]=RESALTOS[rs.forma]
+      // Cruzarlo despacio es montarse y bajar; rápido la rueda despega y cae del otro lado. Por eso crece con la
+      // velocidad más que un hueco: pasar un resalto a fondo es justo lo que no hay que hacer.
+      const golpe=alto*limitar(abs(p.v)/11,.15,1.45)
+      fuerza=max(fuerza,golpe)
+      p.resalto=1
+      vHundido+=golpe*SALTO
+      vCabeceo+=(adelante?1:-1)*golpe*CABECEO
+      // A lo ancho el resalto es parejo: no ladea, salvo lo poco que una rueda llega antes que la otra.
+      p.v-=sign(p.v)*min(abs(p.v),golpe*freno)
+     }
+     ultimo[i]=null
+     continue
+    }
+    ultimoR[i]=null
+   }
+   const q=huecoEn?.(rx,rz,margen)
    if(!q){ultimo[i]=null;continue}
    if(ultimo[i]===q)continue
    ultimo[i]=q

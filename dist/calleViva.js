@@ -17,6 +17,7 @@ import {excavado} from './desniveles.js'
 import {offsetPuente} from './viaductos.js'
 import {estacionados} from './parqueados.js'
 import {ALCANCE,frenteAcceso,enJardin,cercaDePuesto} from './vendedores.js'
+import {FORMAS,resaltosDe,cargarResaltos,alLlegarResaltos} from './resaltos.js'
 const {sin,cos,hypot,abs,min,max,floor,round,sqrt,PI}=Math
 
 // ---------------------------------------------------------------------------
@@ -121,6 +122,34 @@ function calca(recuadro,x,z,u,w,largo,ancho,m,n,alto,luz=1){
  }
  red(p,n,m)
 }
+// Cuánto levanta el resalto a lo largo de la marcha, de 0 a 1. El pompeyano sube, hace meseta y baja, que es lo que
+// lo hace cómodo de cruzar; el resalto corto aplana la cresta y por eso pega seco. Perfiles de la norma del IDU 1040-18.
+function perfilResalto(forma,t){
+ if(forma===1){const r=.22;return t<r?t/r:t>1-r?(1-t)/r:1}
+ return sin(PI*t)**(forma===3?.72:1)
+}
+// El lomo, cruzado a la calzada. Una sola rejilla de 5 tramos a lo largo de la marcha por 4 a lo ancho: 30 vértices
+// y 40 triángulos, que es lo que cabe en un bloque (36 y 48). A lo ancho el resalto es plano y con 4 sobra; a lo
+// largo son los que dibujan el perfil. Va aquí y no dentro de piezas() porque allí «v» es la dirección de la calle
+// y taparía el contador de vértices del módulo.
+const LARGO_R=5,ANCHO_R=4
+function lomoResalto(q){
+ const f=FORMAS[q.forma],u=q.u,w=q.v,nx=-w,nz=u,ancho=q.w+.5
+ caja=RECUADROS.liso
+ // Amarillo gastado de pintura de tránsito; el pompeyano va en gris claro, que es como se hacen los pasos elevados.
+ tinte(q.forma===1?0xd9d3c4:0xd8b43a)
+ const p=v
+ for(let i=0;i<=ANCHO_R;i++)for(let j=0;j<=LARGO_R;j++){
+  const t=j/LARGO_R,b=(i/ANCHO_R-.5)*ancho,a=(t-.5)*f.largo
+  const y=f.alto*perfilResalto(q.forma,t)
+  // La pendiente del lomo da la normal: sin ella el resalto sube pero la luz lo sigue viendo plano.
+  const d=(perfilResalto(q.forma,min(1,t+.02))-perfilResalto(q.forma,max(0,t-.02)))*f.alto/(.04*f.largo)
+  const X=q.x+a*u-b*nx,Z=q.z+a*w-b*nz
+  // La pintura se gasta a lo ancho por donde pisan las llantas; el mini_bumps va más sucio, que nadie los repinta.
+  punto(X,altura(X,Z)+PISO.calle+y,Z,-d*u,1,-d*w,t,i/ANCHO_R,(q.forma?1:.82)*(.92+.16*((i*5)%3)/2))
+ }
+ red(p,ANCHO_R,LARGO_R)
+}
 // Casi todas negras; alguna verde y alguna blanca, sin brillo.
 const NEGRO=0x3a3a3f,bolsas=[NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,NEGRO,0x34573f,0x34573f,0xb9b7ae]
 // Bolsa amarrada: cuatro anillos que se cierran en el nudo, con el asiento aplastado y abollada por la semilla.
@@ -185,7 +214,7 @@ function monton(x,z,u,w,l,a,h,s){
 
 // ---------------------------------------------------------------------------
 // Sitios posibles de una cuadra, sin mirar todavía si caben. Los datos de la cuadra bastan: no depende del camino.
-const porCuadra=new WeakMap()
+let porCuadra=new WeakMap()
 const andar=(r,cada,semilla,cb)=>{
  let s=cada*(.25+.5*(hash(r[0][0],r[0][1],semilla)%997)/997),recorrido=0
  for(let i=1;i<r.length;i++){
@@ -232,6 +261,14 @@ export function sitios(d){
   if(r.length<2)continue
   andar(r,16,6,(x,z,u,v)=>{if(sale(x,z,6,uso.bolsas))lista.push({que:'bolsas',x,z,u,v,semilla:hash(x,z,7),predios,monton:uso.monton})})
   andar(r,90,8,(x,z,u,v)=>{if(sale(x,z,8,uso.obras))lista.push({que:'obra',x,z,u,v,semilla:hash(x,z,9)})})
+ }
+ // Los policías acostados no se sortean: están donde están. Vienen ya pegados al eje de su calle (resaltos.js),
+ // así que sólo hay que recogerlos. Si el archivo todavía no ha llegado, esta cuadra se rehace cuando llegue.
+ for(const q of resaltosDe(id)){
+  // No se pregunta por las losas de un conjunto (pisoVia) porque eso se responde con el nombre de la calle y aquí
+  // sólo hay un punto: preguntarlo sin nombre contestaría que no siempre, que es peor que no preguntar.
+  if(piedra||nueva?.(q.x,q.z))continue
+  lista.push({que:'resalto',x:q.x,z:q.z,u:q.u,v:q.v,w:q.w,forma:q.t})
  }
  for(const q of lista)q.estado=0
  return lista
@@ -397,6 +434,7 @@ function piezas(q){
   for(let i=0;i<datos.length;i+=3){const t=datos.slice(i,i+3);g.push([t.reduce((n,d)=>n+2*d[7]*d[8],0),()=>{tinte(0xffffff);for(const d of t)calca(...d)}])}
   return g
  }
+ if(q.que==='resalto')return [[LARGO_R*ANCHO_R*2,()=>lomoResalto(q)]]
  if(q.que==='parche'){const g=(s()-.5)*.09,luz=.8+.5*s();return [[18,()=>{tinte(0xffffff);calca('parche',x,z,u*cos(g)-v*sin(g),v*cos(g)+u*sin(g),q.l,q.a,3,3,PISO.calle-.004,luz)}]]}
  if(q.que==='zanja'){const luz=.55+.4*s(),a=.62+.3*s();return [[44,()=>{tinte(0xffffff);calca('zanja',x,z,-v,u,q.l,a,11,2,PISO.calle-.006,luz)}]]}
  if(q.que==='bolsas'||q.que==='resto'){
@@ -441,11 +479,24 @@ export function huecoEn(x,z,margen=0){
 }
 
 // ---------------------------------------------------------------------------
+const resaltos=[]
+// Un resalto cruza la calle de lado a lado: no basta con la distancia al centro como en un hueco. Se mira cuánto
+// falta a lo largo de la marcha —ahí es donde golpea— y si la rueda va por dentro de la calzada.
+export function resaltoEn(x,z,margen=0){
+ for(const q of resaltos){
+  const dx=x-q.x,dz=z-q.z,a=dx*q.u+dz*q.v,b=dx*q.v-dz*q.u
+  if(abs(a)<FORMAS[q.forma].largo*.5+margen&&abs(b)<q.w*.5+.3)return q
+ }
+ return null
+}
 export function calleViva({altura:a}){
  altura=a;armar()
  const puestos=new Map(),libres=[],cola=[],sucios=new Set(),sinCerco=new Set()
  for(let i=BLOQUES-1;i>=0;i--)libres.push(i)
  let cx=Infinity,cz=Infinity,previo=null,porVer=[],nuevas=[],falta=false,espera=0,costo=0
+ // El archivo de resaltos llega después del arranque: las cuadras que se calcularon sin él se rehacen una vez.
+ alLlegarResaltos(()=>{porCuadra=new WeakMap();previo=null;cx=Infinity})
+ cargarResaltos()
  function quitar(q){
   const e=puestos.get(q)
   if(!e)return
@@ -479,8 +530,11 @@ export function calleViva({altura:a}){
    if(q.que==='obra')sinCerco.add(e)
   }
   // Lo que se siente al manejar sale de lo que quedó dibujado.
-  huecos.length=0
-  for(const q of quedan)if(q.que==='hueco')huecos.push(q)
+  huecos.length=0;resaltos.length=0
+  for(const q of quedan){
+   if(q.que==='hueco')huecos.push(q)
+   else if(q.que==='resalto')resaltos.push(q)
+  }
  }
  function subir(){
   if(!sucios.size)return
