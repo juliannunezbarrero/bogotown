@@ -210,8 +210,9 @@ function soltar(){
 }
 
 // ---------- Montaje ----------
-// Puertas de andén: vidrio de 1,7 m con marcos de acero en la orilla de cada andén. Las hojas frente a las puertas del tren se
+// Puertas de andén: vidrio hasta VIDRIO_ANDEN (un poco más alto que el tren, que sobresale 2,8 m del andén y 3,1 m con los equipos del techo), con marcos de acero en la orilla de cada andén. Las hojas frente a las puertas del tren se
 // deslizan a los lados cuando hay un tren detenido con las puertas abiertas; el resto del tiempo cierran el andén.
+const VIDRIO_ANDEN=3.2
 const VANOS_ANDEN=(()=>{const r=[];for(let k=0;k<L.COCHES;k++){const c=(k+.5)*L.PASO-L.LARGO_TREN/2;for(const d of L.PUERTAS)r.push(c+d)}return r})()
 function armarPuertasAnden(T,motor,e){
  const M=e.M,y=e.yA,P=(s,l,h)=>{const [x,z]=M.xz(s,l);return [x,y(s)+h,z]},vid=motor.mats.vidrioMetro?'vidrioMetro':'solid'
@@ -220,14 +221,14 @@ function armarPuertasAnden(T,motor,e){
  const fijo=montar(b=>{for(const m of [-1,1]){
   const l=m*(L.BORDE+.08)
   let a=-e.medio
-  const cierra=(u,v)=>{if(v-u<.05)return;panel(b,u,v,l,.05,1.7,'#6f8f99',vid);panel(b,u,v,l,1.7,1.82,'#5d6467');panel(b,u,v,l,0,.06,'#5d6467')}
-  for(const c of VANOS_ANDEN){cierra(a,c-.85);a=c+.85;for(const k of [-.85,.85]){panel(b,c+k-.06,c+k+.06,l,0,1.82,'#3c4447');panel(b,c+k-.06,c+k+.06,l+m*.12,0,1.82,'#3c4447')}}
+  const cierra=(u,v)=>{if(v-u<.05)return;const H=VIDRIO_ANDEN;panel(b,u,v,l,.05,H,'#6f8f99',vid);panel(b,u,v,l,H,H+.12,'#5d6467');panel(b,u,v,l,0,.06,'#5d6467')}
+  for(const c of VANOS_ANDEN){cierra(a,c-.85);a=c+.85;for(const k of [-.85,.85]){panel(b,c+k-.06,c+k+.06,l,0,VIDRIO_ANDEN+.12,'#3c4447');panel(b,c+k-.06,c+k+.06,l+m*.12,0,VIDRIO_ANDEN+.12,'#3c4447')}}
   cierra(a,e.medio)
  }})
  const hojas=[-1,1].map(m=>[-1,1].map(h=>montar(b=>{const l=m*(L.BORDE+.05)
   for(const c of VANOS_ANDEN){const s0=h<0?c-.8:c,s1=h<0?c:c+.8
-   panel(b,s0,s1,l,.08,1.68,'#7c9ba4',vid);panel(b,s0,s1,l,1.68,1.75,'#9aa1a3');panel(b,s0,s1,l,.02,.08,'#9aa1a3')
-   panel(b,h<0?s1-.05:s0,h<0?s1:s0+.05,l,.02,1.75,'#d8202c')}})))
+   const H=VIDRIO_ANDEN-.02;panel(b,s0,s1,l,.08,H,'#7c9ba4',vid);panel(b,s0,s1,l,H,H+.07,'#9aa1a3');panel(b,s0,s1,l,.02,.08,'#9aa1a3')
+   panel(b,h<0?s1-.05:s0,h<0?s1:s0+.05,l,.02,VIDRIO_ANDEN+.05,'#d8202c')}})))
  return {e,fijo,hojas,g:[fijo,...hojas.flat()]}
 }
 // Pasajeros: los mismos de los buses de TransMilenio (pasajerosTM.js, ocupantesBus), solo adultos. Cada coche cercano es un
