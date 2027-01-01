@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import {mkdtemp,writeFile,copyFile,rm,access} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import * as T from '../dist/three.module.min.js'
 const tmp=await mkdtemp(join(tmpdir(),'bogota-encargos-'))
+// import() quiere una URL file://, no una ruta del sistema: en Windows «C:\…» le parece el servidor «c:».
+const modulo=n=>import(pathToFileURL(join(tmp,n)).href)
 const raiz=new URL('../dist/',import.meta.url)
 class Elemento extends EventTarget{
  children=[];style={};classList={toggle(){},add(){},remove(){}}
@@ -62,10 +65,10 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
   await copyFile(new URL(n+'.js',raiz),join(tmp,n+'.js'))
  }
  const [{arsenal},{personajes},{misiones},{salud},{multijugador}]=await Promise.all(
-  ['arsenal','personajes','misiones','salud','multijugador'].map(n=>import(join(tmp,n+'.js'))))
+  ['arsenal','personajes','misiones','salud','multijugador'].map(n=>modulo(n+'.js')))
  const p={x:0,z:0,seat:null,v:0,a:0},hud=new Elemento(),avisos=[]
  const ctx={T,p,hud,altura:()=>0,scene:new T.Scene(),piso:{offset:0,apoyo:()=>0},say:t=>avisos.push(t)}
- const {traffic}=await import(join(tmp,'cars.js'))
+ const {traffic}=await modulo('cars.js')
  const gente=personajes(ctx),vida=salud(ctx),m=misiones({...ctx,gente})
  const red=multijugador({...ctx,salud:vida})
  const panel=hud.children.find(h=>h.id==='enLinea')
@@ -121,7 +124,7 @@ export const ubicarAuto=(q,x,z,a)=>Object.assign(q,{x,z,a})`)
  en('beto',x0,z0);assert.deepEqual([p.x,p.z],[x0,z0])
  // El que se sube a un carro sale en ESE carro, a la vista, y al bajarse el carro queda libre para otro. Antes se copiaba
  // uno cualquiera de la calle y, si estaba lejos, la copia salía invisible.
- const autos=await import(join(tmp,'cars.js')),{motos}=await import(join(tmp,'rides.js'))
+ const autos=await modulo('cars.js'),{motos}=await modulo('rides.js')
  mensaje({t:'f',de:'ana',ve:'c/h1/b01005/KRY 416/0',b:3});en('ana',x0+4,z0,1);red.actualizar(.02)
  assert.equal(autos.invitados.length,1)
  const suyo=autos.invitados[0]

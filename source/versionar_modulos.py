@@ -6,15 +6,15 @@ import re,sys
 
 dist=Path(__file__).resolve().parents[1]/'dist'
 p=dist/'index.html'
-html=original=p.read_text()
+html=original=p.read_text(encoding='utf-8')
 html=re.sub(r'<script type="importmap">.*?</script>\n','',html)
 # La versión también va en un módulo, para que graficos.js reconozca una página anterior.
 pv=dist/'version.js'
 version="// Lo escribe source/versionar_modulos.py con la versión de index.html.\nexport const VERSION='"+re.search(r'<html[^>]* data-version="(V[\d.]+)"',html)[1]+"'\n"
-if '--revisar' not in sys.argv:pv.write_text(version)
-elif not pv.exists() or pv.read_text()!=version:sys.exit('sin actualizar: dist/version.js')
+if '--revisar' not in sys.argv:pv.write_text(version,encoding='utf-8',newline='\n')
+elif not pv.exists() or pv.read_text(encoding='utf-8')!=version:sys.exit('sin actualizar: dist/version.js')
 imports={}
-for f in [*sorted(dist.glob('*.js')), dist/'calle/indice.js']:
+for f in [*sorted(dist.glob('*.js'),key=str), dist/'calle/indice.js']:
  if f.name.endswith('.min.js'):continue
  ruta='./'+f.relative_to(dist).as_posix()
  imports[ruta]=ruta+'?m='+sha256(f.read_bytes()).hexdigest()[:10]
@@ -42,5 +42,5 @@ for es,en,n in INGLES:
 pe=dist/'en.html'
 if '--revisar' in sys.argv:
  if nuevo!=original:sys.exit('sin actualizar: dist/index.html')
- if not pe.exists() or pe.read_text()!=ingles:sys.exit('sin actualizar: dist/en.html')
-else:p.write_text(nuevo);pe.write_text(ingles)
+ if not pe.exists() or pe.read_text(encoding='utf-8')!=ingles:sys.exit('sin actualizar: dist/en.html')
+else:p.write_text(nuevo,encoding='utf-8',newline='\n');pe.write_text(ingles,encoding='utf-8',newline='\n')

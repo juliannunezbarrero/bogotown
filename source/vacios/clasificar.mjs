@@ -4,6 +4,7 @@
 //   node clasificar.mjs <raíz del repo> <carpeta con manchas.json>
 import {readFileSync,writeFileSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
 const raiz=process.argv[2],dir=process.argv[3]
 const B='https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/'
 const capas={
@@ -14,7 +15,8 @@ const capas={
 const red=globalThis.fetch
 globalThis.fetch=async r=>{if(/^https?:/.test(String(r)))return red(r);try{return new Response(await readFile(raiz+'/dist/'+r))}catch{return new Response('',{status:404})}}
 globalThis.requestAnimationFrame=setImmediate
-const {altura,cargarRelieve,cargarPagina}=await import(raiz+'/dist/relieve.js')
+// import() quiere una URL file://, no una ruta del sistema: en Windows «C:\…» le parece el servidor «c:».
+const {altura,cargarRelieve,cargarPagina}=await import(pathToFileURL(raiz+'/dist/relieve.js').href)
 await cargarRelieve()
 const geo=(x,z)=>{const a=.889*x-.4579*z,b=-.4579*x-.889*z;return [a/110954-74.0526848,b/110585+4.6771797]}
 async function consulta(capa,campos,lon,lat){
