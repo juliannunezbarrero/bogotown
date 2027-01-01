@@ -161,7 +161,7 @@ const capa={
    return 'Metro · '+nombre+' · '+tr('Nivel 3')+' · '+tr(m>0?'Andén hacia Calle 72':'Andén hacia Gibraltar')+(eta==null?'':' · '+(eta<20?tr('Tren llegando'):tr('Próximo tren en {t}',{t:reloj(eta)})))
   }
   const nivel=q.puente||q.superior?tr('Nivel 3 · Pasarela al andén'):q.escalera||q.electrica?tr(q.lado?'Escaleras al andén':'Escaleras'):
-   q.nivel===1?tr('Nivel 1 · Calle'):q.acceso?.mezz?tr('Nivel 2 · Mezzanine'):tr('Nivel 2 · Vestíbulo')
+   q.sotano?tr('Sótano · Cicloparqueaderos'):q.nivel===1?tr('Nivel 1 · Calle'):q.acceso?.mezz?tr('Nivel 2 · Mezzanine'):tr('Nivel 2 · Vestíbulo')
   return 'Metro · '+nombre+' · '+nivel+(e.conexion&&q.nivel===1?' · '+tr('Conexión con TransMilenio {nombre}',{nombre:e.conexion}):'')
  }
 }

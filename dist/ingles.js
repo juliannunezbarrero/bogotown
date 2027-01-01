@@ -812,6 +812,7 @@ export default {
  // Metro de Bogotá · Línea 1
  "Ascensor · ir a {nivel}":"Elevator · go to {nivel}",
  "Cambio de vía":"Track switch",
+ "Sótano · Cicloparqueaderos":"Basement · Bike parking",
  "Rumbo al patio taller El Corzo":"Heading to the El Corzo depot",
  "Patio taller El Corzo":"El Corzo depot",
  "Saliendo del patio hacia Gibraltar":"Leaving the depot toward Gibraltar",

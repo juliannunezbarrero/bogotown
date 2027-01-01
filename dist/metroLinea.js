@@ -205,11 +205,31 @@ function puertasDe(e,a){
 // Zonas de cada piso según la ficha: salas técnicas, baños y locales como recintos cerrados contra una fachada larga (una franja
 // de a lo sumo 5 m, para que siempre quede el pasillo), torniquetes en el borde del área paga y cicloparqueaderos. Una sala no se
 // pone donde estorbe una escalera con su descanso, el ascensor o la entrada de una puerta; si no cabe de un lado, prueba el otro.
+// Sótano de cicloparqueaderos (donde la ficha lo tiene): 3,6 m bajo la calle, con una escalera fija y eléctrica desde el primer
+// piso en una franja libre (que no estorbe otra escalera, el ascensor ni una puerta) y parada del ascensor.
+const SOTANO=3.6
+function armarSotano(e,a,L,tramo){
+ a.sotano=null
+ if(!a.ficha?.sotano)return
+ const yS=a.y1-SOTANO,largo=SOTANO/.58,ocupado=(s0,s1,l0,l1)=>[
+  ...a.tramos.map(t=>[min(t.s0,t.s1)-2,max(t.s0,t.s1)+2,min(t.l-.8,t.l+t.lado*1.95)-.3,max(t.l+.8,t.l+t.lado*1.95)+.3]),
+  [a.asc.s-2.2,a.asc.s+2.2,a.asc.l-2.2,a.asc.l+2.2],
+  ...a.puertas.map(p=>p.eje==='l'?[p.s-2.6,p.s+2.6,p.l-4,p.l+4]:[p.s-4,p.s+4,p.l-2.6,p.l+2.6]),
+  ...(a.mezz?[]:[[a.sb-2.6,a.sb+2.6,a.l0-1,a.l1+1]])].some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+ for(let ds=0;ds<a.s1-a.s0-largo-4;ds+=1)for(const l of [a.l0+2.2,a.l1-2.2,(a.l0+a.l1)/2]){
+  const s0=a.s1-2-largo-ds,lado=l>(a.l0+a.l1)/2?-1:1,la=min(l-.8,l+lado*1.95),lb=max(l+.8,l+lado*1.95)
+  if(la<a.l0+.2||lb>a.l1-.2||ocupado(s0-2,s0+largo+2,la,lb))continue
+  a.sotano=yS
+  L(a.s0,a.s1,a.l0,a.l1,yS,yS,'s',0,{sotano:true})
+  tramo(s0,s0+largo,l,yS,a.y1,lado,1,{sotano:true})
+  return
+ }
+}
 function armarZonas(e,a){
  a.salas=[];a.torniquetes=[];a.bicis=[]
  const z=a.ficha?.zonas;if(!z)return
  const largo=a.s1-a.s0,S=t=>a.s0+t*largo,fondo=min(5,(a.l1-a.l0)*.35)
- const alturas={1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
+ const alturas={0:a.sotano,1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
  const calle=a.mezz?1:a.m,franjaDe=lado=>lado>0?[a.l1-fondo,a.l1]:[a.l0,a.l0+fondo]
  const estorbos=[
   ...a.tramos.map(t=>[min(t.s0,t.s1)-2.5,max(t.s0,t.s1)+2.5,min(t.l-.8,t.l+t.lado*1.95)-.4,max(t.l+.8,t.l+t.lado*1.95)+.4]),
@@ -223,7 +243,7 @@ function armarZonas(e,a){
   for(const [tipo,d,h,franja] of lista){
    const s0=max(a.s0+.3,S(d)),s1=min(a.s1-.3,S(h));if(s1-s0<2.5)continue
    if(tipo==='tecnica'||tipo==='banos'||tipo==='comercial'){
-    if(nivel==='3'&&tipo==='comercial')continue
+    if((nivel==='3'||nivel==='0')&&tipo==='comercial')continue
     const lados=franja==='lado_via'?[-calle,calle]:[calle,-calle]
     // Se parte en tramos de hasta 12 m que saltan lo que estorba.
     for(let u=s0;u<s1-2.4;){
@@ -231,8 +251,9 @@ function armarZonas(e,a){
      for(const lado of lados){const [l0,l1]=franjaDe(lado);if(libre(u,v,l0,l1)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});puesto=true;break}}
      u=puesto?v+.6:u+1.5
     }
-   }else if(tipo==='cicloparqueadero'&&nivel==='1'){
-    const [l0,l1]=franjaDe(calle);if(libre(s0,s1,l0,l1))a.bicis.push({s0,s1,l0,l1,y})
+   }else if(tipo==='cicloparqueadero'&&(nivel==='1'||nivel==='0')){
+    // En tramos de hasta 8 m por los dos costados, saltando escaleras y ascensor.
+    for(let u=s0;u<s1-2;u+=8.5)for(const lado of [calle,-calle]){const [l0,l1]=franjaDe(lado),v=min(s1,u+8);if(libre(u,v,l0,l1))a.bicis.push({s0:u,s1:v,l0,l1,y})}
    }else if(tipo==='paga_metro'&&nivel==='2'){
     for(const [t,b] of [[d,s0],[h,s1]])if(t>.03&&t<.97){
      const [p,q]=franjaDe(calle),l0=calle>0?a.l0+.4:q+.2,l1=calle>0?p-.2:a.l1-.4
@@ -303,7 +324,8 @@ function armarAcceso(e,a){
  // Ascensor: junto a la pared del lado del eje (o en la punta del mezzanine).
  const asc=a.mezz?{s:a.s0+3,l:lc+3}:{s:min(a.s1-2.2,sc+6),l:adentro+a.m*1.8}
  a.asc=asc
- const paradas=a.niveles.map(([n,y])=>({nombre:n,s:asc.s,l:asc.l,y}))
+ armarSotano(e,a,L,tramo)
+ const paradas=[...(a.sotano!=null?[['Sótano',a.sotano]]:[]),...a.niveles].map(([n,y])=>({nombre:n,s:asc.s,l:asc.l,y}))
  // En el mezzanine, el ascensor llega también a los dos andenes.
  if(a.mezz)for(const m of [-1,1]){
   const ss=max(-e.medio+3,min(e.medio-3,asc.s+8)),ll=m*(e.ancho-1.2)
@@ -579,7 +601,7 @@ export function chocaMuro(x,z,r,y){
   const [s,ll]=e.M.sl(x,z)
   for(const a of e.accesos){
    if(s<a.s0-r-.2||s>a.s1+r+.2||ll<a.l0-r-.2||ll>a.l1+r+.2)continue
-   const nivel=y<a.y1+2.6?1:y<a.yV+2.6?2:!a.mezz&&abs(y-a.yA)<2.6?3:0
+   const nivel=a.sotano!=null&&y<a.y1-1.2?4:y<a.y1+2.6?1:y<a.yV+2.6?2:!a.mezz&&abs(y-a.yA)<2.6?3:0
    if(!nivel)continue
    const t=.18
    // Distancia a cada cara y si cae en una abertura.

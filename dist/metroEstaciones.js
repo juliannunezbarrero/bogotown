@@ -263,7 +263,15 @@ export function* dibujarAccesos(b,i,n){
   }
   // Escaleras fijas y eléctricas entre los pisos.
   for(const t of a.tramos){escalera(b,M,t.s0,t.s1,t.l-.8,t.l+.8,t.y0,t.y1,n);electrica(b,M,t.s0,t.s1,t.l+t.lado*.85,t.l+t.lado*1.95,t.y0,t.y1,n)}
-  ascensor(b,M,a.asc,a.niveles.map(([,y])=>y),n)
+  // Sótano: losa, cielo raso bajo la losa de la calle, muros y luces.
+  if(a.sotano!=null){
+   const yS=a.sotano,t=.15
+   caja(b,M,piso,s0,s1,l0,l1,yS-.3,yS)
+   for(const [u,v,p,q] of [[s0,s1,l0,l0+t],[s0,s1,l1-t,l1],[s0,s0+t,l0,l1],[s1-t,s1,l0,l1]])caja(b,M,'#c9c6bd',u,v,p,q,yS,a.y1-.3)
+   if(n)for(let c=s0+3;c<s1-2;c+=6)caja(b,M,'#ffffff',c,c+1.6,(l0+l1)/2-.3,(l0+l1)/2+.3,a.y1-.36,a.y1-.32)
+   if(n===2)signo(b,M,'SOTANO  CICLOPARQUEADEROS',(s0+s1)/2,(l0+l1)/2,yS+2.6,M.a+PI/2,n,grisOscuro,.5)
+  }
+  ascensor(b,M,a.asc,[...(a.sotano!=null?[a.sotano]:[]),...a.niveles.map(([,y])=>y)],n)
   if(!a.mezz)pasarela(b,e,e.puentes.find(q=>q.acceso===a),n)
   yield
  }
