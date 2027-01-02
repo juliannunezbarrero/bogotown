@@ -395,7 +395,7 @@ function armarSotano(e,a,L,tramo){
  }
 }
 function armarZonas(e,a){
- a.salas=[];a.torniquetes=[];a.bicis=[];a.filasBici=[]
+ a.salas=[];a.torniquetes=[];a.bicis=[];a.filasBici=[];a.muebles=[]
  const z=a.ficha?.zonas;if(!z)return
  const largo=a.s1-a.s0,S=t=>a.s0+t*largo,fondo=min(5,(a.l1-a.l0)*.35)
  const alturas={0:a.sotano,1:a.y1,2:a.yV,3:a.mezz?null:a.yA}
@@ -409,18 +409,28 @@ function armarZonas(e,a){
   ...a.salidas.map(q=>[q.s-2.5,q.s+2.5,a.l0-1,a.l1+1]),
   ...a.descansos.map(q=>[q.s0-1,q.s1+1,q.l0-.4,q.l1+.4])
  ]
- const libre=(s0,s1,l0,l1)=>!estorbos.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)
+ const libre=(s0,s1,l0,l1,y)=>!estorbos.some(([u,v,p,q])=>s0<v&&s1>u&&l0<q&&l1>p)&&!a.salas.some(q=>q.y===y&&s0<q.s1&&s1>q.s0&&l0<q.l1&&l1>q.l0)
  for(const [nivel,lista] of Object.entries(z)){
   const y=alturas[nivel];if(y==null)continue
   for(const [tipo,d,h,franja] of lista){
    const baja=nivel==='1'||nivel==='0',s0=max((baja?a.b0:a.s0)+.3,S(d)),s1=min((baja?a.b1:a.s1)-.3,S(h));if(s1-s0<2.5)continue
-   if(tipo==='tecnica'||tipo==='banos'||tipo==='comercial'){
-    if((nivel==='3'||nivel==='0')&&tipo==='comercial')continue
+   if(tipo==='comercial'){
+    if(nivel==='0')continue
+    // Locales de unos 6 m. La franja 'todo' de la ficha los pone a los dos costados, con un pasillo de 4 m o más al medio.
+    const ancho=a.l1-a.l0,dos=franja==='todo'&&ancho>=12,f=dos?min(5,(ancho-4)/2):fondo
+    const franjaC=lado=>lado>0?[a.l1-f,a.l1]:[a.l0,a.l0+f]
+    const lados=dos?[calle,-calle]:franja==='lado_via'?[-calle,calle]:[calle,-calle],n=max(1,round((s1-s0)/6)),paso=(s1-s0)/n
+    if(paso<2.8)continue
+    for(let k=0;k<n;k++){
+     const u=s0+k*paso+.12,v=s0+(k+1)*paso-.12
+     for(const lado of lados){const [l0,l1]=franjaC(lado);if(libre(u,v,l0,l1,y)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});if(!dos)break}}
+    }
+   }else if(tipo==='tecnica'||tipo==='banos'){
     const lados=franja==='lado_via'?[-calle,calle]:[calle,-calle]
     // Se parte en tramos de hasta 12 m que saltan lo que estorba.
     for(let u=s0;u<s1-2.4;){
      const v=min(s1,u+12);let puesto=false
-     for(const lado of lados){const [l0,l1]=franjaDe(lado);if(libre(u,v,l0,l1)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});puesto=true;break}}
+     for(const lado of lados){const [l0,l1]=franjaDe(lado);if(libre(u,v,l0,l1,y)){a.salas.push({tipo,s0:u,s1:v,l0,l1,y,lado});puesto=true;break}}
      u=puesto?v+.6:u+1.5
     }
    }else if(tipo==='cicloparqueadero'&&nivel==='1'){
@@ -432,6 +442,17 @@ function armarZonas(e,a){
      if(libre(b-.5,b+.5,l0,l1))a.torniquetes.push({s:b,l0,l1,y})
     }
    }
+  }
+ }
+ // Mobiliario por el eje del salón, cada 9 m donde no estorba (escaleras, ascensor, puertas, locales ni torniquetes): bancas,
+ // pantallas de información con el mapa de la línea y canecas, como en las zonas libres de las fichas.
+ const lm=(a.l0+a.l1)/2,TIPOS_MUEBLE=['banca','pantalla','banca','caneca']
+ for(const y of [a.y1,a.yV]){
+  let k=0
+  for(let s=a.s0+6;s<a.s1-6;s+=9){
+   if(a.torniquetes.some(t=>t.y===y&&abs(t.s-s)<2.5))continue
+   if(!libre(s-1.3,s+1.3,lm-.7,lm+.7,y))continue
+   a.muebles.push({tipo:TIPOS_MUEBLE[k++%TIPOS_MUEBLE.length],s,l:lm,y})
   }
  }
  // Sótano: cicloparqueadero con los cupos oficiales de la estación (CUPOS_BICI). Filas dobles de soportes a lo largo, uno cada

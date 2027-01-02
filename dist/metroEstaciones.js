@@ -65,10 +65,82 @@ function escalera(b,M,s0,s1,l0,l1,y0,y1,n){
   cara(b,vidrioClaro,[P(M,s0,l,y0+.05),P(M,s1,l,y1+.05),P(M,s1,l,y1+.9),P(M,s0,l,y0+.9)])
  }
 }
-const signo=(b,M,txt,s,l,y,giro,n,fondo=rojo,alto=.62)=>{
- const [x,,z]=P(M,s,l,y),w=txt.length*.22+.4
+const signo=(b,M,txt,s,l,y,giro,n,fondo=rojo,alto=.62,tinta=blanco,letra=.036)=>{
+ const [x,,z]=P(M,s,l,y),w=txt.length*letra*6.1+.4
  bloque(b,'solid',fondo,x,y,z,w,alto,.07,giro)
- if(n===2){const u=sin(giro)*.05,v=cos(giro)*.05;for(const k of [1,-1])texto(b,txt,x-u*k,y,z+v*k,giro,.036,blanco)}
+ if(n===2){const u=sin(giro)*.05,v=cos(giro)*.05;for(const k of [1,-1])texto(b,txt,x-u*k,y,z+v*k,giro,letra,tinta)}
+}
+// Local comercial: tabiques, techo, vitrina con puerta y aviso con la marca; de cerca, luz, mostrador, estantes y, en los cafés,
+// mesas. `frente`: cara hacia el pasillo; `o`: sentido hacia el pasillo.
+const ALTO_LOCAL=2.9
+function local(b,M,q,frente,o,n){
+ const m=q.marca,fondoAviso=m?.fondo??'#e4e0d7',tinta=m?.tinta??'#3a3f42',nombre=m?.nombre??'LOCAL '+q.numero
+ const y=q.y,Y=y+ALTO_LOCAL,atras=q.lado>0?q.l1:q.l0,mi=interior(),sc=(q.s0+q.s1)/2,largo=q.s1-q.s0
+ const Lf=(f)=>frente+(atras-frente)*f   // de 0 (vitrina) a 1 (fondo)
+ const pl=(s,l,yy)=>P(M,s,l,yy)
+ // Tabiques a los lados y techo del local.
+ for(const s0 of [q.s0,q.s1-.1])caja(b,M,'#ece8df',s0,s0+.1,min(frente,atras),max(frente,atras),y,Y,mi,true)
+ cara(b,'#e7e3da',[pl(q.s0,frente,Y),pl(q.s1,frente,Y),pl(q.s1,atras,Y),pl(q.s0,atras,Y)],mi)
+ // Aviso sobre la vitrina, con el nombre.
+ caja(b,M,fondoAviso,q.s0,q.s1,min(frente,frente+o*.12),max(frente,frente+o*.12),Y-.55,Y,n?mi:'solid')
+ // Los locales sin marca llevan el aviso liso (el texto es lo que más caras suma).
+ if(n===2&&m){const [x,,z]=pl(sc,frente+o*.13,0),g=M.a+(o>0?0:PI);texto(b,rotulo(nombre),x,Y-.28,z,g,min(.05,(largo-.8)/(nombre.length*6.1)),tinta)}
+ if(!n){cara(b,vidrio,[pl(q.s0,frente,y),pl(q.s1,frente,y),pl(q.s1,frente,Y-.55),pl(q.s0,frente,Y-.55)]);return}
+ // Vitrina de vidrio con montantes y una puerta al centro.
+ cara(b,vidrioClaro,[pl(q.s0+.1,frente,y+.05),pl(q.s1-.1,frente,y+.05),pl(q.s1-.1,frente,Y-.55),pl(q.s0+.1,frente,Y-.55)])
+ // Montantes sólo en los bordes y en la puerta; un perfil por delante basta (sin tapas ocultas).
+ const fr0=min(frente,frente+o*.06),fr1=max(frente,frente+o*.06)
+ for(const t of [q.s0+.1,sc-.8,sc+.8,q.s1-.1])caja(b,M,acero,t-.03,t+.03,fr0,fr1,y,Y-.55,'solid',true)
+ cara(b,acero,[pl(q.s0,frente+o*.06,y),pl(q.s1,frente+o*.06,y),pl(q.s1,frente+o*.06,y+.08),pl(q.s0,frente+o*.06,y+.08)])
+ // Piso y luz del local.
+ cara(b,m?.clase==='cafe'?'#b89a78':'#e3ded3',[pl(q.s0,atras,y+.012),pl(q.s1,atras,y+.012),pl(q.s1,frente,y+.012),pl(q.s0,frente,y+.012)],mi)
+ if(n<2)return
+ for(const t of [.3,.7])cara(b,'#fff6e0',[pl(q.s0+.6,Lf(t-.08),Y-.01),pl(q.s1-.6,Lf(t-.08),Y-.01),pl(q.s1-.6,Lf(t+.08),Y-.01),pl(q.s0+.6,Lf(t+.08),Y-.01)])
+ const color=m?.fondo??'#9aa3a8',clase=m?.clase
+ // Estantes contra el fondo, con filas de producto del color de la marca.
+ const e0=min(Lf(.92),Lf(1)),e1=max(Lf(.92),Lf(1))
+ caja(b,M,'#d9d4ca',q.s0+.3,q.s1-.3,e0,e1,y,y+2.1,mi)
+ // Producto en los estantes: franjas de color en la cara que da al local.
+ if(clase!=='cafe'&&clase!=='comida')for(const h of [.55,1.05,1.55]){const l=Lf(.91);cara(b,h===1.05?'#f0ece4':color,[pl(q.s0+.4,l,y+h),pl(q.s1-.4,l,y+h),pl(q.s1-.4,l,y+h+.32),pl(q.s0+.4,l,y+h+.32)],mi)}
+ // Mostrador en L junto a un tabique.
+ const c0=min(Lf(.35),Lf(.62)),c1=max(Lf(.35),Lf(.62))
+ caja(b,M,clase==='cafe'?'#6b4f3a':clase==='comida'?color:'#cfd3d6',q.s0+.35,q.s0+.35+min(2.6,largo*.4),c0,c1,y,y+1.05,mi)
+ caja(b,M,'#f2efe8',q.s0+.3,q.s0+.4+min(2.6,largo*.4),c0-.03,c1+.03,y+1.05,y+1.1,mi)
+ // Cafés y comida: mesas pequeñas; tiendas: una góndola al medio.
+ if(clase==='cafe'||clase==='comida'){for(const t of [sc+.6,q.s1-1.1])if(t<q.s1-.6){const l=Lf(.3);caja(b,M,'#f1ede6',t-.35,t+.35,l-.35,l+.35,y+.72,y+.76,mi);caja(b,M,acero,t-.04,t+.04,l-.04,l+.04,y,y+.72)}}
+ else if(largo>4.5){const g0=min(Lf(.55),Lf(.7)),g1=max(Lf(.55),Lf(.7));caja(b,M,'#d9d4ca',sc,q.s1-.9,g0,g1,y,y+1.4,mi);caja(b,M,color,sc+.05,q.s1-.95,g0-.02,g1+.02,y+.9,y+1.2,mi)}
+}
+// Marcas de los locales comerciales: [nombre, fondo del aviso, letra, clase]. Sólo el nombre con sus colores, sin logos. Starbucks
+// sólo en el norte y la ropa sólo en las estaciones grandes (Santa Isabel, Central, Calle 72).
+const MARCAS={
+ cafe:[['JUAN VALDEZ CAFE','#3b2a1e','#f2e6c9'],["TOSTAO'",'#b5202e','#ffffff'],['CREPES & WAFFLES','#5b3a29','#f3e4c8'],['STARBUCKS','#00704a','#ffffff',e=>e.i>=14]],
+ comida:[['FRISBY','#e2231a','#ffffff'],["McDONALD'S",'#da291c','#ffc72c']],
+ tienda:[['OXXO','#e31837','#ffd100'],['D1','#d71920','#ffffff'],['ARA','#e4032e','#ffd400'],['EXITO EXPRESS','#ffd100','#1a1a1a'],['DOLLARCITY','#1e9a4a','#ffffff']],
+ drogueria:[['CRUZ VERDE','#00843d','#ffffff']],
+ ropa:[['ARTURO CALLE','#1b1b1b','#ffffff'],['CHEVIGNON','#2b2b2b','#d9c9a3'],['ESPRIT','#e2001a','#ffffff'],['FALABELLA','#a7c600','#1c2a12']].map(m=>[...m,e=>[9,12,15].includes(e.i)])
+}
+// Negocios de barrio sin marca para el resto de los locales: [aviso, fondo, letra, clase].
+const GENERICOS=[['PANADERIA','#c8842f','#fff8e8','cafe'],['DROGUERIA','#1f7a4d','#ffffff','drogueria'],['CELULARES','#1d4f91','#ffffff','tienda'],
+ ['PAPELERIA','#f0c419','#1a1a1a','tienda'],['JUGOS','#e5672b','#ffffff','comida'],['OPTICA','#2f3a44','#ffffff','tienda'],['MINIMERCADO','#b3262e','#ffffff','tienda'],
+ ['ZAPATERIA','#5a4636','#f3e4c8','tienda'],['HELADOS','#e0619a','#ffffff','comida'],['EMPANADAS','#d9a323','#2b1d0e','comida'],['FLORES','#4f8a3c','#ffffff','tienda'],
+ ['CAJEROS','#203864','#ffd100','tienda'],['LIBRERIA','#7a2f3a','#f3e4c8','tienda'],['ARREGLOS','#6c7680','#ffffff','tienda']]
+const TURNO=['cafe','tienda','drogueria','comida','cafe','tienda','ropa','comida','tienda','cafe','ropa','tienda']
+// Reparte marcas entre los locales de una estación: de 1 a 8 según cuántos tenga, sin repetir; los demás quedan como 'LOCAL n'.
+function marcarLocales(e){
+ // Se vuelve a repartir cuando asegurar() rehace las salas (llegó el relieve de detalle).
+ const locales=e.accesos.flatMap(a=>(a.salas??[]).filter(q=>q.tipo==='comercial'))
+ if(locales.every(q=>q.numero))return
+ const cuantas=min(locales.length,locales.length>=30?10:locales.length>=15?8:locales.length>=8?6:locales.length>=3?3:locales.length)
+ const usadas=new Set(),marcas=[]
+ for(let k=0;marcas.length<cuantas&&k<60;k++){
+  const clase=TURNO[k%TURNO.length],lista=MARCAS[clase].filter(m=>!m[3]||m[3](e)).filter(m=>!usadas.has(m[0]))
+  if(!lista.length)continue
+  const m=lista[(e.i*7+k)%lista.length];usadas.add(m[0]);marcas.push({nombre:m[0],fondo:m[1],tinta:m[2],clase})
+ }
+ // Las marcas se reparten a lo largo de la estación (no todas en el primer edificio).
+ const paso=locales.length/max(1,marcas.length)
+ locales.forEach((q,i)=>{const g=GENERICOS[(i*5+e.i*3)%GENERICOS.length];q.marca={nombre:g[0],fondo:g[1],tinta:g[2],clase:g[3],generico:true};q.numero=i+1})
+ marcas.forEach((m,k)=>{locales[floor(k*paso+paso/2)%locales.length].marca=m})
 }
 const rotulo=t=>t.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 // Centros de las puertas de un tren detenido en la estación (los dos sentidos paran centrados).
@@ -196,6 +268,7 @@ const MATERIAL={louver:1,panel:2,vidrio:3,marco:4,planta_baja:5}
 // Logo: aro rojo con la M de dos montañas sobre blanco (las mismas cotas que el marcador de las casetas).
 const M_FUERA=[[57,463],[268,170],[388,322],[460,230],[637,463]],M_DENTRO=[[135,578],[312,316],[412,458],[490,343],[610,515]]
 export function* dibujarAccesos(b,i,n){
+ const mi0=interior()
  const e=asegurar(i),M=e.M,F=fachadasMetro[i]
  for(const a of e.accesos){
   const {s0,s1,l0,l1}=a,arriba=a.mezz?a.yV:a.yA,top=arriba+ALTO_PISO
@@ -351,13 +424,21 @@ export function* dibujarAccesos(b,i,n){
    }
    // Salas de la ficha: técnicas (gris, puerta metálica), baños (letrero azul) y locales (vitrina y aviso).
    const COLOR={tecnica:'#c9cbc8',banos:'#e8ecef',comercial:'#e9e3d6'}
+   marcarLocales(e)
    for(const q of a.salas){
     const frente=q.lado>0?q.l0:q.l1,o=q.lado>0?-1:1
+    if(q.tipo==='comercial'){local(b,M,q,frente,o,n);continue}
     caja(b,M,COLOR[q.tipo],q.s0,q.s1,q.l0,q.l1,q.y,q.y+2.6)
     const F=(s0,s1,y0,y1,c)=>caja(b,M,c,s0,s1,frente+o*.01,frente+o*.04,q.y+y0,q.y+y1)
-    if(q.tipo==='comercial'){F(q.s0+.3,q.s1-.3,.1,2.2,vidrio);F(q.s0+.3,q.s1-.3,2.25,2.55,'#c8442c')}
-    else if(q.tipo==='banos'){const c=(q.s0+q.s1)/2;F(c-.5,c+.5,0,2.1,'#7d8a94');if(n===2)F(c-.6,c+.6,2.2,2.5,'#1f63b5')}
+    if(q.tipo==='banos'){const c=(q.s0+q.s1)/2;F(c-.5,c+.5,0,2.1,'#7d8a94');if(n===2)F(c-.6,c+.6,2.2,2.5,'#1f63b5')}
     else{const c=(q.s0+q.s1)/2;F(c-.55,c+.55,0,2.1,'#5c6166');if(n===2)F(c-.3,c+.3,2.15,2.35,'#e0a526')}
+   }
+   // Mobiliario del salón: bancas de acero y madera, pantallas con la línea (azul, puntos blancos) y canecas.
+   if(n)for(const q of a.muebles??[]){
+    const {s:c,l,y}=q
+    if(q.tipo==='banca'){if(n<2)continue;caja(b,M,madera,c-.9,c+.9,l-.22,l+.22,y+.42,y+.47,mi0);for(const t of [c-.8,c+.8])caja(b,M,acero,t-.03,t+.03,l-.2,l+.2,y,y+.42,'solid',true);caja(b,M,madera,c-.9,c+.9,l+.18,l+.22,y+.47,y+.85,mi0)}
+    else if(q.tipo==='pantalla'){caja(b,M,grisOscuro,c-.06,c+.06,l-.55,l+.55,y,y+2.1,mi0);if(n===2)for(const k of [1,-1]){const x=c+k*.065;cara(b,'#1f4fa3',k>0?[P(M,x,l-.48,y+1.1),P(M,x,l+.48,y+1.1),P(M,x,l+.48,y+2),P(M,x,l-.48,y+2)]:[P(M,x,l+.48,y+1.1),P(M,x,l-.48,y+1.1),P(M,x,l-.48,y+2),P(M,x,l+.48,y+2)]);cara(b,blanco,k>0?[P(M,x+k*.002,l-.4,y+1.5),P(M,x+k*.002,l+.4,y+1.5),P(M,x+k*.002,l+.4,y+1.53),P(M,x+k*.002,l-.4,y+1.53)]:[P(M,x+k*.002,l+.4,y+1.5),P(M,x+k*.002,l-.4,y+1.5),P(M,x+k*.002,l-.4,y+1.53),P(M,x+k*.002,l+.4,y+1.53)])}}
+    else if(n===2){caja(b,M,'#3f6d4e',c-.22,c+.22,l-.22,l+.22,y,y+.9,mi0)}
    }
    // Cicloparqueaderos: soportes en U en fila.
    if(n===2)for(const q of a.bicis)for(let c=q.s0+.6;c<q.s1-.3;c+=.9){const l0=q.l0+.4,l1=q.l1-.4;caja(b,M,acero,c-.03,c+.03,l0,l0+.06,q.y,q.y+.8);caja(b,M,acero,c-.03,c+.03,l1-.06,l1,q.y,q.y+.8);caja(b,M,acero,c-.03,c+.03,l0,l1,q.y+.75,q.y+.8)}
