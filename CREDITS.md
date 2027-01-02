@@ -27,6 +27,10 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Vehicles, weapons and other models:** the full list, with the author, license and source of each one, is in [dist/autos/creditos.html](https://bogo.town/autos/creditos). They are CC BY 4.0.
 - **Ambulance:** made in code for this project (`source/autos/ambulancia.py`), MIT.
 - **Potholes, garbage bags and construction mesh:** made in code for this project (`source/calle/lamina.py`), MIT.
+- **Socoda Santa Helenita building:** original code model (`dist/socoda72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0.
+- **Claudia Altos Estilos building:** original code model (`dist/claudia72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0.
+- **Santa Cecilia building:** original code model (`dist/santaCecilia72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0.
+- **Building next to Santa Cecilia:** original code model (`dist/vecinoSantaCecilia72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0.
 - **Ferrari 458 Italia:** [vicent091036](https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6), CC BY 4.0.
 - **Pedestrians:** Business Man, Business Woman, Casual Man and Casual Woman by [vinish.dev](https://vinish.dev/free-3d-models/people), CC BY 4.0.
 - **People:** [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), [MIT](dist/rocketbox.txt).
@@ -39,3 +43,9 @@ The terrain of Soacha is an adaptation of the IGAC cartography (triangulated, sm
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 
 Third party models were reduced, split into parts and recolored for the game.
+
+- **Serviteca and neighboring Calle 72 façades:** original code model (`dist/serviteca72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0; visual reference supplied by the user.
+
+- **Travesuras Kids kindergarten façade:** original code model (`dist/travesuras72.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0; visual reference supplied by the user.
+
+- **Notaría 67 façade:** original code model (`dist/notaria67.js`), MIT; footprint from UAECD cadastral data, CC BY 4.0; visual reference supplied by the user.

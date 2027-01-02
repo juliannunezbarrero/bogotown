@@ -530,8 +530,9 @@ function materialesSitp(){
 
 // La normal apunta hacia el andén, y la cota de la marquesina se mide
 // en la línea de los soportes traseros. El frente queda abierto.
+export const paradero72Occidente=(via,x)=>via==='Avenida Calle 72'&&x< -6200&&x> -9100
 export function paraderoSitp(b,x,z,nx,nz,{
- via='',base=.302,nivel=2,poste,cubierta,ancho=3.72,vuelo=1.3
+ via='',base=.302,nivel=2,poste,cubierta,ancho=3.72,vuelo=1.3,anuncioLateral=false
 }={}){
  materialesSitp()
  const u=nz,v=-nx,ang=Math.atan2(v,u)
@@ -588,6 +589,13 @@ export function paraderoSitp(b,x,z,nx,nz,{
   caja(metal,a,.021,-.246,.13,.031,.273)
  }
  for(let j=0;j<3;j++)caja(j===1?0x8b7560:0x806e5a,s,.469,-.378+j*.112,2*k-.37,.053,.106)
+ // Panel independiente al extremo del refugio, como los de la 72 occidental.
+ // Sus dos cajas usan el material común: no descargan imágenes ni texturas.
+ if(anuncioLateral){
+  const a=s-L-.38
+  caja(metal,a,1.17,-.26,1.05,2.18,.14)
+  caja(0x8d3038,a,1.17,-.345,.91,1.94,.035)
+ }
 }
 function viaSitp(via){
  const nombre=(via??'').replace(/^Avenida (Carrera|Calle) /,'$1 ')
@@ -1177,11 +1185,13 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
      const cabe=nivel===2&&[-4.29,-3.82,s,-1.18,-.72].every(a=>
        libre(x+a*u+fondo*nx,z+a*v+fondo*nz,.78)&&
        libre(x+a*u+(fondo+1.09)*nx,z+a*v+(fondo+1.09)*nz,.59))
+     const anuncioLateral=cabe&&paradero72Occidente(via,x)&&
+       libre(x-4.74*u+fondo*nx,z-4.74*v+fondo*nz,.6)
      if(plaza){
        paraderoSitp(b,x,z,nx,nz,{via,nivel,poste:[0,-.57]})
        if(cabe)paraderoSitp(b,x+fondo*nx,z+fondo*nz,nx,nz,{via,cubierta:s,base:.096,vuelo:1.11})
      }else paraderoSitp(b,x+fondo*nx,z+fondo*nz,nx,nz,{
-       via,nivel,poste:[0,-.87],cubierta:cabe?s:null
+       via,nivel,poste:[0,-.87],cubierta:cabe?s:null,anuncioLateral
      })
      // Dónde quedó y si tiene caseta, para la gente que espera (esperaSitp.js).
      if(nivel===2&&b.g)(b.g.userData.paraderos??=[]).push([x,z,nx,nz,fondo,cabe])
