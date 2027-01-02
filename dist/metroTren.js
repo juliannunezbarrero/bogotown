@@ -11,6 +11,16 @@ const {cos,sin,PI,max}=Math
 const rojo='#d81f26',rojoOscuro='#8f1520',negro='#1d2023',vidrio='#26343a',blanco='#eeeae0',dorado='#d4a542',gris='#6a7073',
  techoGris='#b3161d',salon='#dfe1de',pisoSalon='#7b7f80',banca='#2a5fa8',asientoRojo='#e1242a',asientoAzul='#1f63b5',forroCabina='#d4d6d4',barraColor='#c3c7cb',puertaColor='#dcc46a',faro='#fff6d8',ambar='#ffb43a'
 const L=LARGO_COCHE/2,W=ANCHO/2,ALTO_PUERTA=PISO+2
+// Pantallas: centro en x y lado (z). Son 1,2 m por 0,35 m y cuelgan de la cornisa del techo mirando hacia abajo, al pasillo:
+// el borde de abajo junto a la pared y el de arriba hacia adentro. esquinasPantalla da sus cuatro esquinas en el orden de lectura
+// desde adentro (abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda), agrandadas 'borde' y
+// corridas 'atras' detrás de la cara (hacia arriba y hacia la pared).
+export const PANTALLAS=[[-5.4,-1],[0,-1],[5.4,-1],[-5.4,1],[0,1],[5.4,1]]
+export function esquinasPantalla(x,m,borde=0,atras=0){
+ const a=.6+borde,y0=3.12-borde*.7+atras,y1=3.44+borde*.7+atras,z0=m*(W-.1+borde*.5+atras),z1=m*(W-.42-borde*.5+atras)
+ const der=-m  // mirando hacia la pared m, la derecha queda hacia -m·x
+ return [[x-der*a,y0,z0],[x+der*a,y0,z0],[x+der*a,y1,z1],[x-der*a,y1,z1]]
+}
 // Perfil de la caja (z, y) del lado derecho, de abajo hacia arriba.
 const perfil=[[W,.78],[W,3.3],[W-.22,3.72],[W-.85,ALTO],[0,ALTO]]
 // El salón y la cabina por dentro van en 'salonMetro': alumbrados por las luces del techo, casi sin depender del sol ni de las
@@ -103,6 +113,9 @@ export function dibujarCoche(b,cabina,n=2){
  for(const x of cabina?[x0]:[x0,x1]){const e=x<0?-1:1;f(b,'#5f6364',[[x,PISO+.004,-.82],[x+e*.34,PISO+.004,-.82],[x+e*.34,PISO+.004,.82],[x,PISO+.004,.82]])}
  if(cabina){f(b,pisoSalon,[[x1,PISO,-W+.1],[x1+.82,PISO,-W+.1],[x1+.82,PISO,W-.1],[x1,PISO,W-.1]]);caja(b,negro,x1+.74,x1+.79,PISO,2.0,-W+.15,W-.15)}
  f(b,salon,[[x0,3.5,W-.08],[x1,3.5,W-.08],[x1,3.5,-W+.08],[x0,3.5,-W+.08]])
+ // Pantallas de información en la cornisa del techo, inclinadas hacia el pasillo: aquí el marco negro; el contenido (próxima
+ // estación y recorrido) lo pone metroMarcha.js en el tren del jugador.
+ if(n)for(const [x,m] of PANTALLAS)f(b,negro,esquinasPantalla(x,m,.06,.012))
  if(n){
   const tramos=[[x0+.4,PUERTAS[0]-VANO-.15],[PUERTAS[0]+VANO+.15,PUERTAS[1]-VANO-.15],[PUERTAS[1]+VANO+.15,PUERTAS[2]-VANO-.15],[PUERTAS[2]+VANO+.15,PUERTAS[3]-VANO-.15],[PUERTAS[3]+VANO+.15,x1-.4]]
   // Bancas longitudinales de sillas sueltas sobre un zócalo gris: rojas, y azules las de las puntas (preferenciales), con

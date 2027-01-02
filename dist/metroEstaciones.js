@@ -214,20 +214,36 @@ export function* dibujarAccesos(b,i,n){
    // En la cara de la calle, el mural de paisaje (verde y azul, como los de los renders) y el logo del metro.
    if(calle&&n&&baja!==true){
     const Lf=lim1-lim0,ubicar=(lado,w)=>lado==='izquierda'?lim0+Lf*.05:lado==='derecha'?lim1-Lf*.05-w:lim0+(Lf-w)/2
-    if(F.mural){
-     const w=F.mural[1]*Lf,h=F.mural[2]*H,u=ubicar(F.mural[0],w),yt=top-.08*H,yb=max(franjas[0][1]+.3,yt-h),q=(x,y)=>po(u+x*w,yb+y*(yt-yb),.12)
+    // Huecos de esta cara (pasarela al andén, pasarelas del segundo piso, salidas y puertas), en [t0, t1, y0, y1]: el mural y el
+    // logo no los tapan. Se corren al tramo libre más grande a su altura y, si no caben, no van.
+    const bocas=[]
+    if(!a.mezz&&eje==='l'&&abs(v-(a.m>0?l0:l1))<.01){bocas.push([a.sb-1.8,a.sb+1.8,a.yA,a.yA+3]);for(const c of a.cruces)bocas.push([c.s-c.ancho/2,c.s+c.ancho/2,a.yV,a.yV+2.7])}
+    if(eje==='l')for(const q of a.salidas)if(abs(v-q.lf)<.01)bocas.push([q.s-1.6,q.s+1.6,a.yV,a.yV+2.7])
+    for(const p of a.puertas)if(p.eje===eje&&abs(v-(eje==='s'?p.s:p.l))<.01){const c=eje==='s'?p.l:p.s;bocas.push([c-1.8,c+1.8,a.y1,a.y1+2.6])}
+    const acomodar=(u,w,y0,y1)=>{
+     const tapa=bocas.filter(([,,h0,h1])=>h0<y1+.4&&h1>y0-.4).map(([t0,t1])=>[t0-.6,t1+.6]).sort((x,z)=>x[0]-z[0])
+     if(!tapa.some(([t0,t1])=>t0<u+w&&t1>u))return [u,w]
+     let mejor=null,t=lim0+.4
+     for(const [t0,t1] of [...tapa,[lim1-.4,lim1-.4]]){if(t0-t>(mejor?mejor[1]-mejor[0]:0))mejor=[t,t0];t=max(t,t1)}
+     if(!mejor||mejor[1]-mejor[0]<3)return null
+     const ancho=min(w,mejor[1]-mejor[0]);return [mejor[0]+(mejor[1]-mejor[0]-ancho)/2,ancho]
+    }
+    const lugarMural=F.mural?(()=>{const w0=F.mural[1]*Lf,h=F.mural[2]*H,yt=top-.08*H,yb=max(franjas[0][1]+.3,yt-h);const r=acomodar(ubicar(F.mural[0],w0)-.25,w0+.5,yb-.25,yt+.25);return r&&{u:r[0]+.25,w:r[1]-.5,yt,yb}})():null
+    if(lugarMural){
+     const {u,w,yt,yb}=lugarMural,q=(x,y)=>po(u+x*w,yb+y*(yt-yb),.12)
      cara(b,'#f1efe8',[po(u-.25,yb-.25,.11),po(u+w+.25,yb-.25,.11),po(u+w+.25,yt+.25,.11),po(u-.25,yt+.25,.11)])
      cara(b,'#8fc6e2',[q(0,.45),q(1,.45),q(1,1),q(0,1)])
      cara(b,'#2f7f4a',[q(0,0),q(1,0),q(1,.5),q(.62,.78),q(.35,.55),q(0,.7)])
      cara(b,'#6cb35a',[q(0,0),q(1,0),q(1,.32),q(.45,.4),q(0,.22)])
      if(n===2)for(let k=0;k<6;k++){const x=.1+k*.14;cara(b,k%2?'#e8e2d4':'#c9c3b5',[q(x,.32),q(x+.08,.32),q(x+.08,.4+.07*((k*7)%3)),q(x,.4+.07*((k*7)%3))])}
     }
-    const R=max(1,min(2.2,H*.07)),cu=ubicar(F.logo[0],2*R)+R,cy=min(top-R-.4,a.y1+F.logo[1]*H),L=(x,y,d)=>po(cu+x*R,cy+y*R,d)
-    for(let k=0;k<20;k++){const a0=k*PI/10,a1=(k+1)*PI/10,[c0,s0,c1,s1]=[cos(a0),sin(a0),cos(a1),sin(a1)]
+    const R=max(1,min(2.2,H*.07)),cy=min(top-R-.4,a.y1+F.logo[1]*H),lugarLogo=acomodar(ubicar(F.logo[0],2*R),2*R,cy-R,cy+R)
+    const cu=lugarLogo?lugarLogo[0]+R:0,L=(x,y,d)=>po(cu+x*R,cy+y*R,d)
+    if(lugarLogo)for(let k=0;k<20;k++){const a0=k*PI/10,a1=(k+1)*PI/10,[c0,s0,c1,s1]=[cos(a0),sin(a0),cos(a1),sin(a1)]
      cara(b,'#ffffff',[L(0,0,.13),L(c0*.87,s0*.87,.13),L(c1*.87,s1*.87,.13)])
      cara(b,'#e41b0b',[L(c0*.86,s0*.86,.14),L(c0,s0,.14),L(c1,s1,.14),L(c1*.86,s1*.86,.14)])}
     const Q=([x,y])=>[(x-347.5)/347.5,-(y-347.5)/347.5]
-    for(let k=0;k+1<M_FUERA.length;k++){const [p0,p1,p2,p3]=[Q(M_FUERA[k]),Q(M_FUERA[k+1]),Q(M_DENTRO[k+1]),Q(M_DENTRO[k])];cara(b,'#e41b0b',[L(...p0,.15),L(...p1,.15),L(...p2,.15),L(...p3,.15)])}
+    if(lugarLogo)for(let k=0;k+1<M_FUERA.length;k++){const [p0,p1,p2,p3]=[Q(M_FUERA[k]),Q(M_FUERA[k+1]),Q(M_DENTRO[k+1]),Q(M_DENTRO[k])];cara(b,'#e41b0b',[L(...p0,.15),L(...p1,.15),L(...p2,.15),L(...p3,.15)])}
    }
   }
   // Anexos del lote: volúmenes cerrados con las mismas franjas de fachada, zócalo hasta el terreno y cubierta.

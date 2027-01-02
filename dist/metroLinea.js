@@ -13,7 +13,7 @@ import {lotesPlanoMetro,accesosMetro} from './metroDatos.js'
 import {altura,revisionRelieve} from './relieve.js'
 import {obstaculosObrasMetro} from './metroObras.js'
 import {murosInstitucionales} from './cerramientos.js'
-import {ramales,mundoPatio as enPatio,composicionesPatio} from './patioTaller.js'
+import {ramales,mundoPatio as enPatio,composicionesPatio,accesoPatio} from './patioTaller.js'
 import {accesosMetro as fichas} from './metroAccesos.js'
 const {abs,atan2,ceil,cos,floor,hypot,max,min,round,sin,sqrt,PI}=Math
 
@@ -502,16 +502,17 @@ function armarLinea(){
   paradas.push({u:e.centro+LARGO_TREN/2-SUR,e,sentido:1})
   paradas.push({u:VUELTA+(NORTE-(e.centro-LARGO_TREN/2)),e,sentido:-1})
  }
- paradas.push({u:VUELTA,cola:true},{u:LOOP,cola:true})
+ // Solo hay cola en Calle 72: en Gibraltar los trenes siguen por su vía hasta el patio taller y dan la vuelta allá.
+ paradas.push({u:VUELTA,cola:true})
  paradas.sort((p,q)=>p.u-q.u)
 }
 export const modU=u=>((u%LOOP)+LOOP)%LOOP
 // s de la cabeza y sentido.
 export function enLinea(u){u=modU(u);return u<=VUELTA?{s:SUR+u,sentido:1}:{s:NORTE-(u-VUELTA),sentido:-1}}
 const suave=t=>{t=max(0,min(1,t));return t*t*(3-2*t)}
-// Lateral de la vía en s para un sentido: se junta al centro en las colas.
+// Lateral de la vía en s para un sentido: se junta al centro en la cola de Calle 72; hacia el patio las dos siguen separadas.
 export function lateralVia(s,sentido){
- const f=min(suave((s-SUR)/70),suave((NORTE-s)/70))
+ const f=suave((NORTE-s)/70)
  return sentido*VIA*f
 }
 // Pose de un coche: centro, adelante (F) y derecha (R) en planta, cota del riel y pendiente.
@@ -531,31 +532,33 @@ export function poseCoche(tren,k,o={}){
 
 // ---------- Trenes ----------
 export const trenes=[]
-// Un tren pasa por cada andén cada INTERVALO segundos. VUELTA_S es lo que tarda uno en dar la vuelta completa (de la cola de
-// Gibraltar a la de Calle 72 y de regreso, con las paradas), medido con marchar() sin contar los viajes al patio.
+// Cuántos trenes hay: VUELTA_S/INTERVALO (42). Con la vuelta por el patio taller cada vuelta es más larga y el intervalo real
+// sube un poco, pero la flota se queda igual.
 export const INTERVALO=90,VUELTA_S=3800
 export function crearTrenes(n=Math.round(VUELTA_S/INTERVALO)){
  if(trenes.length)return trenes
  // Repartidos a lo largo del circuito a la misma distancia, ya en marcha hacia la parada siguiente (ninguno arranca encima de otro).
  for(let k=0;k<n;k++){
-  const u=modU(k*LOOP/n),[,d]=siguienteParada(u+.01)
-  trenes.push({id:k,u,v:min(VMAX,permitida(d)),espera:0,puertas:0,modo:'auto',parada:null,numero:k+1,dirigido:false})
+  const G=k*circuito()/n,u=modU(min(G,LOOP-.01)),[,d]=siguienteParada(u+.01)
+  const t={id:k,u,v:min(VMAX,permitida(d)),espera:0,puertas:0,modo:'auto',parada:null,numero:k+1,dirigido:false}
+  if(G>=LOOP){const q=G-LOOP,L2=via().largo;t.modo='patio';t.v=V_PATIO;t.patio=q<L2?{q,dir:1,espera:0}:{q:2*L2-q,dir:-1,espera:0}}
+  trenes.push(t)
  }
  return trenes
 }
+// Circuito completo: la línea (u de 0 a LOOP) y el viaje por el patio (bajada hasta la cola del fondo y subida por la otra
+// vía). avance() es la posición de la cabeza en ese circuito, para el bloqueo móvil de todos los trenes a la vez.
+export const circuito=()=>LOOP+2*via().largo
+export function avance(t){if(t.modo!=='patio')return t.u;const P=t.patio;return P.dir>0?LOOP+P.q:LOOP+2*via().largo-P.q}
+// Distancia que tocaría entre trenes si fueran parejos (los manuales no cuentan).
+const separacion=()=>{let n=0;for(const q of trenes)if(q.modo==='auto'||q.modo==='patio')n++;return circuito()/max(1,n)}
 // El tren de adelante en el circuito y el espacio libre hasta su cola.
-// Distancia que tocaría entre trenes de la línea si fueran parejos (los del patio y los manuales no cuentan).
-const separacion=()=>{let n=0;for(const q of trenes)if(q.modo==='auto')n++;return LOOP/max(1,n)}
 function delante(t){
  let mejor=null,g=Infinity
+ const C=circuito(),a=avance(t)
  for(const q of trenes){
   if(q===t)continue
-  // Un tren que entra al patio sigue ocupando la cola hasta que su último coche pasa s=SUR. El que vuelve, a menos de 400 m, la
-  // reserva: los que bajan hacia Gibraltar paran antes de la cola (con la cabeza a 70 m de ella) hasta que él sale, y así la cola
-  // se vacía (colaLibre); sin la reserva, con un tren cada 90 s siempre entra otro y el del patio no sale nunca.
-  const uq=q.modo!=='patio'?q.u:q.patio.dir>0&&q.patio.q<LARGO_TREN+30?LOOP+q.patio.q:q.patio.dir<0&&q.patio.q<400?LOOP-70+MARGEN:null
-  if(uq===null)continue
-  const d=modU(uq-LARGO_TREN-t.u);if(d<g){g=d;mejor=q}
+  const d=(((avance(q)-LARGO_TREN-a)%C)+C)%C;if(d<g){g=d;mejor=q}
  }
  return [mejor,g]
 }
@@ -569,7 +572,6 @@ const permitida=d=>sqrt(2*FRENA*max(0,d))
 export function marchar(t,dt,mando=null){
  const ev=t.eventos||(t.eventos=[]);ev.length=0
  if(t.modo==='estacionado')return ev
- if(t===trenes[0])relojPatio+=dt
  if(t.modo==='patio')return marcharPatio(t,dt,ev)
  const [,gap]=delante(t),libre=gap-MARGEN
  if(t.modo==='auto'){
@@ -590,20 +592,22 @@ export function marchar(t,dt,mando=null){
    return ev
   }
   const [p,d]=siguienteParada(t.u+.01)
-  const lim=min(VMAX,permitida(d),permitida(libre))
+  // Pasado Gibraltar sigue derecho al patio: llega a la entrada (u=LOOP) a no más de 50 km/h.
+  const alPatio=t.u>VUELTA?LOOP-t.u:Infinity
+  const lim=min(VMAX,permitida(d),permitida(libre),sqrt(V_LINEA_PATIO*V_LINEA_PATIO+2*FRENA*alPatio))
   if(t.v<lim)t.v=min(lim,t.v+ACELERA*dt);else t.v=max(lim,t.v-FRENA*1.4*dt)
   if(lim<.25&&d<.6){
    t.u=modU(p.u);t.v=0;t.parada=p;t.espera=p.cola?ESPERA_COLA:ESPERA
-   // En la cola de Gibraltar, de vez en cuando un tren sigue derecho al patio taller en vez de dar la vuelta.
-   if(p.cola&&p.u===LOOP&&!t.dirigido&&relojPatio>CADA_PATIO&&!trenes.some(q=>q.modo==='patio')){entrarPatio(t);ev.push('patio');return ev}
    ev.push('llega');return ev
   }
-  t.u=modU(t.u+min(t.v*dt,max(0,d)+.001))
+  const paso=min(t.v*dt,max(0,d)+.001)
+  if(paso>=alPatio){entrarPatio(t,paso-alPatio);ev.push('patio');return ev}
+  t.u=modU(t.u+paso)
   return ev
  }
  // Manual: tracción y freno del jugador, y la protección automática que no deja pasar de 80, alcanzar a otro tren ni salirse.
  const f=mando?.f??0,frenoMano=mando?.freno
- const [p,d]=siguienteParada(t.u+.01),fin=p?.cola?d:Infinity
+ const [p,d0]=siguienteParada(t.u+.01),alFin=t.u>VUELTA?LOOP-t.u:Infinity,d=min(d0,alFin),fin=p?.cola||alFin<d0?d:Infinity
  if(t.puertas>0){
   t.v=0
   if(f>0)t.cerrando=true
@@ -620,13 +624,13 @@ export function marchar(t,dt,mando=null){
  if(t.atp)t.v=max(tope,t.v-EMERGENCIA*dt)
  t.v=min(t.v,VMAX)
  const paso=t.v*dt
- t.u=modU(t.u+(p?.cola?min(paso,max(0,d)):paso))
+ t.u=modU(t.u+(fin<Infinity?min(paso,max(0,d-.01)):paso))
  if(t.v===0&&!t.quieto){
   t.quieto=true
   // Detenido frente a un andén, con el tren dentro: llega a la estación; las puertas las abre el jugador (puedeAbrir).
   const q=paradaEnAnden(t.u)
   if(q){t.parada=q;ev.push('llega')}
-  else if(p?.cola&&d<1){ev.push('fin')}
+  else if(fin<Infinity&&d<1){ev.push('fin')}
  }else if(t.v>0)t.quieto=false
  return ev
 }
@@ -650,76 +654,61 @@ export const proximaParada=t=>{const [p]=siguienteParada(t.u+(t.v===0&&t.parada?
 export const paradaDe=(e,sentido)=>paradas.find(p=>p.e===e&&p.sentido===sentido)
 export const paradaActual=t=>t.v===0&&t.parada&&!t.parada.cola?t.parada:null
 
-// ---------- Viaje al patio taller ----------
-// Desde la cola de Gibraltar la vía única baja por el eje hasta su comienzo (s=0), que es la entrada del patio de El Corzo, y
-// sigue por el ramal de servicio hasta quedar detrás de la composición estacionada. Ahí el tren espera, cambia de cabina y
-// vuelve a la línea cuando la cola está libre. Solo un tren a la vez; `q` es la cabeza medida desde la cola (s=SUR) hacia el
-// patio y `dir` el sentido de la marcha (1 entrando, -1 saliendo).
-const RAMAL_PATIO=1146037831,V_PATIO=25/3.6,V_LINEA_PATIO=50/3.6,PARQUEO=90,CADA_PATIO=240
-let relojPatio=CADA_PATIO*.75,viaPatio=null
-function armarViaPatio(){
- const pts=[]
- for(let s=SUR;s>0;s-=5){const p=puntoMetro(s);pts.push({x:p.x,z:p.z,s})}
- const p0=puntoMetro(0);pts.push({x:p0.x,z:p0.z,s:0})
- // El ramal hasta v=340 en ejes del patio, antes del primer coche estacionado (v=353).
- const r=ramales.find(r=>r[0]===RAMAL_PATIO)[1]
- for(let i=1;i<r.length;i++){
-  const [u0,v0]=r[i-1],[u1,v1]=r[i]
-  const fin=v1>=340&&v0<340,[u,v]=fin?[u0+(u1-u0)*(340-v0)/(v1-v0),340]:[u1,v1]
-  const [x,z]=enPatio(u,v);pts.push({x,z,s:null})
-  if(fin)break
- }
- let d=0;pts[0].d=0
- for(let i=1;i<pts.length;i++){d+=hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);pts[i].d=d}
- return {pts,largo:d,linea:pts.findLast(p=>p.s!==null).d}
+// ---------- Vuelta por el patio taller ----------
+// Pasado Gibraltar, cada tren sigue por su vía (la de bajada) por el viaducto hasta su comienzo (s=0), que es la entrada del patio
+// de El Corzo, y por el acceso del patio hasta la cola del fondo, pasando el cambiavías (accesoPatio de patioTaller.js). Ahí
+// cambia de cabina y sale por la otra vía (la de subida) hasta la línea, hacia Calle 72. `q` es la distancia por la vía desde el
+// final de la línea (s=SUR) y `dir` el sentido de la marcha (1 entrando, -1 saliendo).
+const V_PATIO=25/3.6,V_LINEA_PATIO=50/3.6,ESPERA_PATIO=20
+let viaPatio=null
+function via(){
+ // Por el viaducto, de s=SUR a s=0; después, el acceso del patio (con su cambiavías en 'aguja').
+ return viaPatio??={linea:SUR,largo:SUR+accesoPatio.largo,aguja:SUR+accesoPatio.aguja}
 }
-// Punto de la vía del patio a distancia q de la cola (negativa: todavía en la línea, por la vía de bajada hacia Gibraltar).
-function puntoPatio(q){
- if(q<=0){const s=SUR-q,p=puntoMetro(s,lateralVia(s,-1));return {x:p.x,z:p.z,y:cotaMetro(s,altura)}}
- const {pts}=viaPatio
- let i=1;while(i<pts.length-1&&pts[i].d<q)i++
- const a=pts[i-1],b=pts[i],t=max(0,min(1,(q-a.d)/(b.d-a.d||1))),x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t
- const s=a.s!==null&&b.s!==null?a.s+(b.s-a.s)*t:null
- return {x,z,y:s!==null?cotaMetro(s,altura):altura(x,z)+.27}
+// Punto de una vía (lado -1 la de bajada, 1 la de subida) a distancia q del final de la línea.
+function puntoPatio(q,lado){
+ if(q<=SUR){const s=SUR-q,p=puntoMetro(s,lateralVia(s,lado));return {x:p.x,z:p.z,y:cotaMetro(s,altura)}}
+ const [u,v]=accesoPatio.punto(q-SUR,lado),[x,z]=enPatio(u,v)
+ return {x,z,y:altura(x,z)+.27}
 }
 function posePatio(t,k,o){
- const {q,dir}=t.patio,c=q-dir*(k*PASO+PASO/2),pa=puntoPatio(c-dir*9),pb=puntoPatio(c+dir*9),pc=puntoPatio(c)
+ const {q,dir}=t.patio,lado=dir>0?-1:1,c=q-dir*(k*PASO+PASO/2),pa=puntoPatio(c-dir*9,lado),pb=puntoPatio(c+dir*9,lado),pc=puntoPatio(c,lado)
  let fx=pb.x-pa.x,fz=pb.z-pa.z;const l=hypot(fx,fz)||1;fx/=l;fz/=l
  o.x=(pa.x+pb.x)/2;o.z=(pa.z+pb.z)/2;o.fx=fx;o.fz=fz;o.rx=-fz;o.rz=fx
  o.y=pc.y;o.m=(pb.y-pa.y)/18;o.s=null;o.sentido=-dir;o.giro=atan2(-fz,fx)
  return o
 }
-function entrarPatio(t){
- viaPatio??=armarViaPatio()
- relojPatio=0
- t.modo='patio';t.parada=null;t.espera=0;t.puertas=0;t.patio={q:0,dir:1,espera:0}
+function entrarPatio(t,q=0){
+ t.modo='patio';t.parada=null;t.espera=0;t.puertas=0;t.patio={q,dir:1,espera:0}
 }
-// La cola sur está libre si ningún tren de la línea está parado en ella ni acaba de salir. El que viene bajando hacia Gibraltar
-// igual para en la cola (que queda detrás de donde entra el del patio) y el bloqueo móvil lo sigue después. Con un tren cada 90 s
-// la ventana tiene que ser más corta que la distancia entre trenes, o no se abre nunca.
-const colaLibre=t=>trenes.every(q=>q===t||q.modo!=='auto'&&q.modo!=='manual'||(()=>{const u=modU(q.u);return u<LOOP-LARGO_TREN-60&&u>LARGO_TREN+150})())
+// La cola del fondo es una sola vía: un tren que baja no pasa el cambiavías mientras otro esté en la cola o saliendo de ella.
+function colaOcupada(t){
+ const a=via().aguja-5
+ return trenes.some(o=>o!==t&&o.modo==='patio'&&(o.patio.dir>0?o.patio.q>a:o.patio.q+LARGO_TREN>a))
+}
 function marcharPatio(t,dt,ev){
- const P=t.patio,meta=P.dir>0?viaPatio.largo:0,d=P.dir>0?meta-P.q:P.q
+ const V=via(),P=t.patio
  if(t.v===0&&P.espera>0){
   P.espera-=dt
-  // Parqueado abre las puertas (se puede bajar al patio) y las cierra antes de salir.
+  // En la cola abre las puertas (se puede bajar al patio) y las cierra antes de salir.
   t.puertas=min(1,max(0,t.puertas+(P.espera>3&&P.dir>0?1:-1)*dt/1.6))
   if(P.espera<=0&&t.puertas>0)P.espera=.01
-  // Cambio de cabina: la cabeza pasa a la otra punta y el tren sale de espaldas a como entró.
-  if(P.espera<=0&&P.dir>0){P.dir=-1;P.q-=LARGO_TREN;ev.push('vuelta')}
+  // Cambio de cabina: la cabeza pasa a la otra punta y el tren sale por la vía de subida.
+  if(P.espera<=0&&P.dir>0){P.dir=-1;P.q=V.largo-LARGO_TREN;ev.push('vuelta')}
   return ev
  }
- const puede=P.dir>0||colaLibre(t)
- // Por la vía de la línea hasta s=0 va a 50 km/h y frena a 25 antes de entrar al patio.
- const L0=viaPatio.linea,vq=P.q<L0?min(V_LINEA_PATIO,sqrt(V_PATIO*V_PATIO+2*FRENA*(L0-P.q))):V_PATIO
- const lim=min(P.dir>0?vq:(P.q>L0?V_PATIO:V_LINEA_PATIO),permitida(puede?d+LARGO_TREN:d))
+ const [,gap]=delante(t)
+ let d=gap-MARGEN
+ if(P.dir>0){d=min(d,V.largo-P.q);if(P.q<V.aguja-10&&colaOcupada(t))d=min(d,V.aguja-10-P.q)}
+ // Por el viaducto va a 50 km/h y frena a 25 antes de entrar al patio.
+ const vq=P.q<V.linea?(P.dir>0?min(V_LINEA_PATIO,sqrt(V_PATIO*V_PATIO+2*FRENA*(V.linea-P.q))):V_LINEA_PATIO):V_PATIO
+ const lim=min(vq,permitida(d))
  if(t.v<lim)t.v=min(lim,t.v+ACELERA*dt);else t.v=max(lim,t.v-FRENA*1.4*dt)
- const paso=min(t.v*dt,puede&&P.dir<0?Infinity:max(0,d))
+ const paso=min(t.v*dt,max(0,d))
  P.q+=P.dir*paso
- if(P.dir>0&&meta-P.q<.3){P.q=meta;t.v=0;P.espera=PARQUEO;ev.push('parqueado');return ev}
- // De vuelta en la cola: el tren entra a la línea hacia Calle 72 con la cabeza en s=SUR.
- if(P.dir<0&&P.q<=0&&puede){t.modo='auto';t.u=modU(-P.q);t.patio=null;t.espera=0;t.parada=null;ev.push('sale');return ev}
- if(P.dir<0&&P.q<=0){P.q=0;t.v=0}
+ if(P.dir>0&&V.largo-P.q<.3){P.q=V.largo;t.v=0;P.espera=ESPERA_PATIO;ev.push('parqueado');return ev}
+ // De vuelta en la línea, hacia Calle 72.
+ if(P.dir<0&&P.q<=0){t.modo='auto';t.u=modU(-P.q);t.patio=null;t.espera=0;t.parada=null;ev.push('sale')}
  return ev
 }
 export const enPatioTaller=t=>t.modo==='patio'

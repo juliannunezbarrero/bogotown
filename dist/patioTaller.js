@@ -52,8 +52,46 @@ function partir(a,b,max,fn){
  const n=Math.ceil(L/max),g=Math.atan2(dz,dx)
  for(let i=0;i<n;i++)fn(x+dx*(i+.5)/n,z+dz*(i+.5)/n,L/n,g)
 }
+// Acceso de la Línea 1: la vía de bajada y la de subida siguen separadas por el ramal de servicio hasta el cambiavías del fondo,
+// donde se juntan en una sola (la cola) en la que los trenes cambian de sentido. 'pts' es el eje del ramal en ejes del patio, con
+// la distancia d desde la entrada; desvio(q) es cuánto se aparta cada vía del eje (1 = media entrevía); punto(q,lado) da la vía
+// de bajada (lado -1) o de subida (lado 1). Lo usan metroLinea.js para la marcha y este módulo para el dibujo.
+const RAMAL_ACCESO=1146037831,LARGO_TREN_PATIO=135,MEDIA_ENTREVIA=2.0975,JUNTA=60
+export const accesoPatio=(()=>{
+ const r=ramales.find(x=>x[0]===RAMAL_ACCESO)[1],pts=[]
+ let d=0
+ for(let i=0;i<r.length;i++){
+  let [u,v]=r[i]
+  if(i){const [u0,v0]=r[i-1];if(v>=340&&v0<340){u=u0+(u-u0)*(340-v0)/(v-v0);v=340}d+=Math.hypot(u-pts.at(-1)[0],v-pts.at(-1)[1])}
+  pts.push([u,v,d]);if(v===340)break
+ }
+ const largo=d,aguja=largo-LARGO_TREN_PATIO-25
+ const desvio=q=>q>=aguja?0:q<=aguja-JUNTA?1:(t=>t*t*(3-2*t))((aguja-q)/JUNTA)
+ function punto(q,lado){
+  let i=1;while(i<pts.length-1&&pts[i][2]<q)i++
+  const [u0,v0,d0]=pts[i-1],[u1,v1,d1]=pts[i],t=Math.max(0,Math.min(1,(q-d0)/(d1-d0||1))),du=u1-u0,dv=v1-v0,l=Math.hypot(du,dv)||1
+  // La de bajada queda hacia (-dv,du) de la marcha hacia adentro, del mismo lado que en el viaducto.
+  const o=-lado*MEDIA_ENTREVIA*desvio(q)
+  return [u0+du*t-dv/l*o,v0+dv*t+du/l*o]
+ }
+ return {pts,largo,aguja,desvio,punto}
+})()
+// Las dos vías del acceso hasta el cambiavías; el ramal mismo se dibuja desde ahí (la cola y su continuación al garaje).
+{
+ const {aguja,punto}=accesoPatio
+ for(const lado of [-1,1])for(let q=0;q<aguja;){const q1=Math.min(aguja,q+(q>aguja-JUNTA-10?5:12)),[u0,v0]=punto(q,lado),[u1,v1]=punto(q1,lado)
+  registrar((u0+u1)/2,(v0+v1)/2,'via',[(u0+u1)/2,(v0+v1)/2,Math.hypot(u1-u0,v1-v0),Math.atan2(v1-v0,u1-u0),lado<0?1:2]);q=q1}
+}
+// Vías de otros ramales que caerían encima de las del acceso (a menos de 3 m, antes del cambiavías): no se dibujan.
+const muestrasAcceso=[];for(let q=0;q<accesoPatio.aguja;q+=4)for(const lado of [-1,1])muestrasAcceso.push(accesoPatio.punto(q,lado))
+const pisaAcceso=(u,v)=>muestrasAcceso.some(([a,b])=>Math.abs(a-u)<3&&Math.abs(b-v)<3&&Math.hypot(a-u,b-v)<3)
 for(const [id,r] of ramales){
- for(let j=1;j<r.length;j++)partir(r[j-1],r[j],14,(x,z,l,g)=>registrar(x,z,'via',[x,z,l,g,id]))
+ let d=0
+ for(let j=1;j<r.length;j++){const d0=d;d+=Math.hypot(r[j][0]-r[j-1][0],r[j][1]-r[j-1][1])
+  partir(r[j-1],r[j],14,(x,z,l,g)=>{
+   if(id===RAMAL_ACCESO){if(d0+Math.hypot(x-r[j-1][0],z-r[j-1][1])<accesoPatio.aguja)return}
+   else if(pisaAcceso(x,z))return
+   registrar(x,z,'via',[x,z,l,g,id])})}
 }
 for(let j=1;j<recinto.length;j++){
  if(j===7||j===12)continue // Paso de los rieles y entrada principal
@@ -67,7 +105,8 @@ export const navesPatio=[
  ['Administración',337,669,21,43,-.025,15.1],
  ['Tratamiento de agua',380,533,19.6,86,-.027,6.8],
  ['Subestación',383,667,17.4,61,-.03,7.6],
- ['Lavado',359,9.6,10,40,Math.PI/2-.022,6.6],
+ // El lavado va junto a la cerca sur, afuera del gálibo de las dos vías del acceso de la Línea 1.
+ ['Lavado',359,-8.5,10,40,Math.PI/2-.022,6.6],
  ['Control',313,777,32,11,-.03,5.5],
  ['Servicios',223,59,44,16,-.03,7.2],
  ['Portería',405,738,11.5,44,-.035,4.6]

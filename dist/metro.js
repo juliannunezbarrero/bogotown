@@ -289,7 +289,8 @@ export function arbolesFueraDeObra(id,arboles){
 }
 // El catastro del mapa conserva tres huellas antiguas dentro de los edificios
 // de acceso que sustituyen las parcelas en el inventario IDECA/EMB.
-const prediosSustituidos=new Set([1351651672,1784807027,1560059946,...prediosPlanoMetro])
+// Además de los del plano: cuatro construcciones atravesadas en las pasarelas del segundo piso (Hospital, Avenida Jiménez y Calle 63).
+const prediosSustituidos=new Set([1351651672,1784807027,1560059946,2219587076,2219873795,2219869733,2218829349,...prediosPlanoMetro])
 // Con el anillo del predio también sale lo que quede bajo un edificio de acceso (predioBajoAcceso).
 export const sustituyePredioMetro=(id,anillo)=>prediosSustituidos.has(id)||!!anillo&&predioBajoAcceso(anillo)
 // Los edificios de acceso ocupan casi todo su lote: también sale cualquier otra construcción cuyo centro caiga dentro de uno.
@@ -357,21 +358,31 @@ function tablero(b,desde,hasta,altura,n,indice,via=false,estado){
 }
 // Vía en placa de cada lado: placa oscura sobre el tablero, rieles con la cabeza brillante y el tercer riel
 // con su cubierta amarilla por el lado de adentro (el andén queda afuera). La cota del metro es la del hongo de los rieles.
+// Pasadas las terminales (150 m más allá del primer y del último andén) las dos vías se juntan en 70 m en un cambiavías y siguen
+// como una sola por el eje: ahí cambian de sentido los trenes y por ahí baja el que va al patio (lateralVia en metroLinea.js).
 const CARRIL=2.0975,TROCHA=.7175,TERCER=.66
+const suaveVia=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+// Las dos vías se juntan solo en la cola de Calle 72; hacia el patio taller siguen separadas (el cambiavías está en el patio).
+const juntaVias=s=>{const z=estacionesMetro[estacionesMetro.length-1];return suaveVia((z.fin+150-s)/70)}
 function via2(b,s0,s1,altura,n){
+ const f0=juntaVias(s0),f1=juntaVias(s1),unica=f0<.001&&f1<.001
  const P=(s,l,h)=>{const {x,z}=puntoMetro(s,l);return [x,cotaMetro(s,altura)+h,z]}
- const franja=(l0,l1,h,c)=>cara(b,'solid',c,[P(s0,l0,h),P(s0,l1,h),P(s1,l1,h),P(s1,l0,h)])
+ // Franja entre l0 y l1 alrededor del eje de una vía que en s0 está en c0 y en s1 en c1.
+ const franja=(c0,c1,l0,l1,h,c)=>cara(b,'solid',c,[P(s0,c0+l0,h),P(s0,c0+l1,h),P(s1,c1+l1,h),P(s1,c1+l0,h)])
  // Prisma a lo largo de la vía entre h0 y h1, de ancho 2·w: tapa y costados (la base no se ve).
- const liston=(l,w,h0,h1,tapa,lado)=>{
-  franja(l-w,l+w,h1,tapa)
-  for(const m of [-1,1])cara(b,'solid',lado,[P(s0,l+m*w,h0),P(s1,l+m*w,h0),P(s1,l+m*w,h1),P(s0,l+m*w,h1)])
+ const liston=(c0,c1,l,w,h0,h1,tapa,lado)=>{
+  franja(c0,c1,l-w,l+w,h1,tapa)
+  for(const m of [-1,1])cara(b,'solid',lado,[P(s0,c0+l+m*w,h0),P(s1,c1+l+m*w,h0),P(s1,c1+l+m*w,h1),P(s0,c0+l+m*w,h1)])
  }
- for(const c of [-CARRIL,CARRIL]){
-  franja(c-1.35,c+1.35,-.132,'#575550')
-  for(const m of [-1,1])liston(c+m*TROCHA,.04,-.15,0,'#c3c7ca','#5e5b57')
-  const t=c-Math.sign(c)*(TROCHA+TERCER)
-  liston(t,.09,-.03,.1,'#e6b420','#c99a12')
-  if(n===2)for(let k=ceil(s0/9)*9;k<s1;k+=9){const [x,y,z]=P(k,t,-.08);bloque(b,'solid','#3b3d3f',x,y,z,.16,.1,.16,puntoMetro(k).a)}
+ for(const c of unica?[0]:[-CARRIL,CARRIL]){
+  const c0=c*f0,c1=c*f1,lado=Math.sign(c)||1
+  franja(c0,c1,-1.35,1.35,-.132,'#575550')
+  for(const m of [-1,1])liston(c0,c1,m*TROCHA,.04,-.15,0,'#c3c7ca','#5e5b57')
+  // El tercer riel se interrumpe en el cambiavías; en la vía única va a un costado.
+  if(!unica&&Math.min(f0,f1)<.95)continue
+  const t=-lado*(TROCHA+TERCER)
+  liston(c0,c1,t,.09,-.03,.1,'#e6b420','#c99a12')
+  if(n===2)for(let k=ceil(s0/9)*9;k<s1;k+=9){const [x,y,z]=P(k,c*juntaVias(k)+t,-.08);bloque(b,'solid','#3b3d3f',x,y,z,.16,.1,.16,puntoMetro(k).a)}
  }
 }
 function barandaCaracas(b,inicio,fin,altura,n){

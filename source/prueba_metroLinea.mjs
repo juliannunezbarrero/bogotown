@@ -127,6 +127,8 @@ for(const e of L.estaciones)for(const sentido of [1,-1]){
  }
 }
 
+// Espacio libre de a hasta la cola de b en el circuito (la línea más la vuelta por el patio taller).
+const brechaEntre=(a,b)=>{const C=L.circuito();return (((L.avance(b)-L.LARGO_TREN-L.avance(a))%C)+C)%C}
 // Marcha automática: nunca pasa de 80 km/h, ningún tren alcanza al de adelante y la velocidad comercial es la publicada.
 const trenes=L.crearTrenes(10)
 let vmax=0,brecha=Infinity,recorrido=0,antes=trenes[0].u,llegadas=0
@@ -135,8 +137,8 @@ for(let i=0;i<20*60*3;i++){
   const ev=L.marchar(t,1/20);vmax=Math.max(vmax,t.v)
   if(ev.includes('llega')&&t.parada?.e){llegadas++;const {s,sentido}=L.enLinea(t.u);assert.ok(Math.abs(s-sentido*L.LARGO_TREN/2-t.parada.e.centro)<.5,'tren mal parado')}
  }
- for(const a of trenes)for(const b of trenes)if(a!==b){const g=L.modU(b.u-L.LARGO_TREN-a.u);if(g<L.LOOP/2)brecha=Math.min(brecha,g)}
- const d=L.modU(trenes[0].u-antes);if(d<L.LOOP/2)recorrido+=d;antes=trenes[0].u
+ for(const a of trenes)for(const b of trenes)if(a!==b){const g=brechaEntre(a,b);if(g<L.circuito()/2)brecha=Math.min(brecha,g)}
+ const d=L.modU(trenes[0].u-antes);if(trenes[0].modo==='auto'&&d<L.LOOP/2)recorrido+=d;antes=trenes[0].u
 }
 assert.ok(vmax<=L.VMAX+1e-9&&vmax>L.VMAX-.5,'velocidad máxima '+vmax*3.6)
 assert.ok(brecha>0,'trenes encimados')
@@ -144,20 +146,21 @@ const comercial=recorrido/(3*60)*3.6
 assert.ok(comercial>36&&comercial<50,'velocidad comercial '+comercial)
 assert.ok(llegadas>8,"llegadas "+llegadas)
 
-// Viaje al patio taller: de vez en cuando un tren sigue de Gibraltar al patio, se estaciona y vuelve a la línea, sin alcanzar a
-// nadie y con todos sus coches sobre la vía (poses finitas).
+// Vuelta por el patio taller: pasado Gibraltar cada tren sigue por su vía al patio, cambia de sentido en la cola del fondo y
+// vuelve a la línea por la otra vía, sin alcanzar a nadie y con todos sus coches sobre la vía (poses finitas).
 {
- let entradas=0,parqueos=0,vueltas=0,dentro=false,g=Infinity
+ let entradas=0,parqueos=0,vueltas=0,g=Infinity
  for(let i=0;i<20*60*30;i++){
   for(const t of trenes){
    const ev=L.marchar(t,1/20)
    if(ev.includes('patio'))entradas++
    if(ev.includes('parqueado'))parqueos++
-   if(L.enPatioTaller(t))dentro=true
-   else if(dentro&&trenes.every(q=>!L.enPatioTaller(q))){vueltas++;dentro=false}
+   // Vuelve a la línea: estaba en el patio y sale en automático.
+   if(t.patioAntes&&!L.enPatioTaller(t))vueltas++
+   t.patioAntes=L.enPatioTaller(t)
    for(let k=0;k<L.COCHES;k+=L.COCHES-1){const o=L.poseCoche(t,k);assert.ok([o.x,o.y,o.z,o.fx,o.m].every(Number.isFinite),'pose inválida en el patio')}
   }
-  for(const a of trenes)for(const b of trenes)if(a!==b&&!L.enPatioTaller(a)&&!L.enPatioTaller(b)){const d=L.modU(b.u-L.LARGO_TREN-a.u);if(d<L.LOOP/2)g=Math.min(g,d)}
+  for(const a of trenes)for(const b of trenes)if(a!==b){const d=brechaEntre(a,b);if(d<L.circuito()/2)g=Math.min(g,d)}
  }
  assert.ok(entradas>=1&&parqueos>=1&&vueltas>=1,`patio: ${entradas} entradas, ${parqueos} parqueos, ${vueltas} vueltas`)
  assert.ok(g>0,'trenes encimados con el viaje al patio')
@@ -172,7 +175,7 @@ assert.ok(llegadas>8,"llegadas "+llegadas)
   if(t.puertas>0)L.marchar(t,1/20,{f:1})
   for(const q of trenes)if(q!==t)L.marchar(q,1/20)
   const [ , ]=[0,0]
-  for(const q of trenes)if(q!==t){const g=L.modU(q.u-L.LARGO_TREN-t.u);if(g<L.LOOP/2)assert.ok(g>0,'el tren manual alcanzó a otro')}
+  for(const q of trenes)if(q!==t){const g=brechaEntre(t,q);if(g<L.circuito()/2)assert.ok(g>0,'el tren manual alcanzó a otro')}
   if(ev.includes('fin'))fin=true
  }
  assert.ok(vm<=L.VMAX+1e-9,'manual pasó de 80: '+vm*3.6)

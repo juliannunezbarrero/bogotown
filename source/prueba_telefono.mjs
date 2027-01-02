@@ -245,7 +245,7 @@ for(const f of ['edificiosFoto.js','iluminacion.js'])assert.ok(!/fetch\([^)]*Abo
  // Y quien marca su CanvasTexture para subir otra vez también se anota. La de una persona se marca al nacer, antes de subir.
  const vuelveAMarcar=s=>[...s.matchAll(/([\w$]+)\.needsUpdate/g)].some(m=>{const antes=[...s.slice(0,m.index).matchAll(/([\w$]+)=new [\w$]+\.(\w+)\(/g)].filter(x=>x[1]===m[1]).at(-1);return antes?.[2]==='CanvasTexture'})
  const otraVez=readdirSync(new URL('../dist/',import.meta.url)).filter(f=>f.endsWith('.js')&&!f.startsWith('three')&&/CanvasTexture\(/.test(leer(f))&&vuelveAMarcar(leer(f)))
- assert.deepEqual(otraVez.sort(),['calle100.js','calle116.js','calle94.js','modeloAvioneta.js','modelosPersonas.js'],'lleva userData.repinta');assert.match(leer('modeloAvioneta.js'),/CanvasTexture\(vivo\.lienzo\)[^}]*mapa\.userData\.repinta=true/)
+ assert.deepEqual(otraVez.sort(),['calle100.js','calle116.js','calle94.js','metroMarcha.js','modeloAvioneta.js','modelosPersonas.js'],'lleva userData.repinta');assert.match(leer('metroMarcha.js'),/pantalla\.tex\.userData\.repinta=true/);assert.match(leer('modeloAvioneta.js'),/CanvasTexture\(vivo\.lienzo\)[^}]*mapa\.userData\.repinta=true/)
  const {calles}=await import('../dist/calles.js');assert.deepEqual(['0_-3','0_-9','0_-1','0_4','0_9','0_1','99_99'].map(calles.repinta),[true,true,true,false,false,false,false])
 }
 console.log('Celulares aparte; el computador, como siempre.')

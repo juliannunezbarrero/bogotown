@@ -53,6 +53,9 @@ const cercaTren=(i,x,z)=>hypot(centros[i].x-x,centros[i].z-z)<L.LARGO_TREN/2+8
 const SUELTO={f:0,freno:false}
 // La tapa gira sobre la bisagra de adelante y queda colgando frente al pupitre, bajo el parabrisas: no tapa la vía.
 const TAPA_ABIERTA=2.2
+const ultimaPos={x:0,z:0}
+// Alto libre sobre un piso a cota y (hasta la losa de encima), o Infinity al aire libre.
+function techoSobre(x,z,y){let t=Infinity;L.losasEn(x,z,v=>{if(v>y+.6&&v-y<t)t=v-y});return t===Infinity?t:t-.35}
 let subida=null,palancaPos=0,vista='cabina',ultimaCota=null,bordo=null,teleporte=null,manejando=false,tapa=0,mando={f:0,freno:false},plantado=null,pitos=0,festejos=0
 const pie={q:null,tren:null}
 function apoyo(x,z,y,tope=.45){
@@ -94,20 +97,22 @@ const capa={
    return abs(altura(X,Z)+.2-en)>ESCALON
   })
  },
- camara(x,z,r){
-  if(!bordo)return false
+ // La cámara no pasa los muros de los edificios de acceso ni las losas de encima (pisos.js la acerca al personaje); a bordo, no
+ // sale del coche.
+ camara(x,z,r,ojos){
+  if(!bordo)return ojos!=null&&(L.chocaMuro(x,z,r,ojos)||techoSobre(x,z,ojos-1.64)<1.9)
   const i=trenes.indexOf(bordo.t)
   for(let k=0;k<L.COCHES;k++){const [a,b]=local(poses[i][k],x,z);if(abs(a)<MEDIO+.3&&abs(b)<W-.15-r)return false}
   return true
  },
- techo(){return bordo?2.25:Infinity},
+ techo(){return bordo?2.25:ultimaCota==null?Infinity:techoSobre(ultimaPos.x,ultimaPos.z,ultimaCota)},
  abordo(){return bordo?bordo.y:null},
  llevar(p,dt,cota){
   const activo=metroActivo()
   if(!activo&&manejando)soltar()
   dt=min(dt,.1)
   // Quién va adentro, antes de mover nada.
-  bordo=null;plantado=null;ultimaCota=cota
+  bordo=null;plantado=null;ultimaCota=cota;ultimaPos.x=p.x;ultimaPos.z=p.z
   if(cota!==null&&cota!==undefined){
    for(const [i,t] of trenes.entries()){
     if(!enJuego(t)||!cercaTren(i,p.x,p.z))continue
@@ -267,11 +272,56 @@ export function metro(T,scene,altura,{estatica=false}={}){
  // Un vehículo de pasajeros por coche de cada tren (se llenan al acercarse y se sueltan al alejarse).
  const vagones=trenes.map(()=>Array.from({length:L.COCHES},()=>({x:0,y:0,z:0,a:0,tomado:true,disponible:true,puestos:PUESTOS_COCHE,cupo:CUPO_COCHE})))
  const cercanos=[]
- let modelo=null,pedido=null,giroMarca=0
+ let modelo=null,modeloTren=null,pedido=null,giroMarca=0
  const puertasAnden=new Map()
- const coches=trenes.map(()=>null),lejanos=trenes.map(()=>null),casetas=[]
+ const coches=trenes.map(()=>null),casetas=[]
  function armarModelo(){
-  pedido??=import('./metroTren.js').then(m=>{modelo=m.armar(T,motor.mats)}).catch(e=>{pedido=null;console.warn('Trenes del metro',e)})
+  pedido??=import('./metroTren.js').then(m=>{modeloTren=m;modelo=m.armar(T,motor.mats)}).catch(e=>{pedido=null;console.warn('Trenes del metro',e)})
+ }
+// Pantallas del coche (en la cornisa del techo): un solo lienzo para el tren del jugador, fondo azul y letras blancas con la
+ // próxima estación y el recorrido en líneas y puntos. Se repinta solo cuando cambia lo que muestra.
+ const pantalla={mat:null,geo:null,ctx:null,tex:null,clave:''}
+ function armarPantalla(){
+  if(pantalla.mat)return
+  const c=document.createElement('canvas');c.width=1024;c.height=308
+  pantalla.ctx=c.getContext('2d');pantalla.tex=new T.CanvasTexture(c);pantalla.tex.colorSpace=T.SRGBColorSpace;pantalla.tex.anisotropy=4
+  // En el teléfono los lienzos se vacían al subir; este se vuelve a pintar en cada estación.
+  pantalla.tex.userData.repinta=true
+  pantalla.mat=new T.MeshBasicMaterial({map:pantalla.tex,toneMapped:false,fog:false})
+  const pos=[],uv=[],idx=[]
+  for(const [x,m] of modeloTren.PANTALLAS){const q=modeloTren.esquinasPantalla(x,m),k=pos.length/3
+   for(const p of q)pos.push(...p);uv.push(0,0,1,0,1,1,0,1);idx.push(k,k+1,k+2,k,k+2,k+3,k,k+2,k+1,k,k+3,k+2)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx)
+  pantalla.geo=g
+ }
+ function pintarPantalla(t){
+  const aqui=L.paradaActual(t),prox=L.proximaParada(t),patio=L.enPatioTaller(t)
+  const sentido=(aqui??prox)?.sentido??1,e=(aqui??prox)?.e
+  const clave=[patio?'p':'',aqui?'a':'',e?.i,sentido].join('|')
+  if(clave===pantalla.clave)return
+  pantalla.clave=clave
+  const x=pantalla.ctx,Wc=1024,Hc=308
+  x.fillStyle='#0d3f8f';x.fillRect(0,0,Wc,Hc)
+  x.fillStyle='#ffffff';x.textBaseline='alphabetic'
+  const fin=sentido>0?L.estaciones.at(-1):L.estaciones[0]
+  x.font='600 34px system-ui,sans-serif';x.globalAlpha=.8
+  x.fillText(patio?'Línea 1':aqui?'Estación':'Próxima estación',40,62)
+  x.textAlign='right';x.fillText('Hacia '+fin.nombre,Wc-40,62);x.textAlign='left';x.globalAlpha=1
+  x.font='700 76px system-ui,sans-serif'
+  x.fillText(patio?'Patio taller El Corzo':e?.nombre??'',40,150,Wc-80)
+  // Recorrido: de izquierda a derecha en el sentido de la marcha; las estaciones pasadas más tenues y la actual o la próxima
+  // con un anillo.
+  const n=L.estaciones.length,x0=60,x1=Wc-60,y=232,paso=(x1-x0)/(n-1)
+  const orden=L.estaciones.map((_,k)=>sentido>0?k:n-1-k),pos=e?orden.indexOf(e.i):-1
+  x.lineCap='round'
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=8;x.beginPath();x.moveTo(x0,y);x.lineTo(x1,y);x.stroke()
+  if(pos>0){x.strokeStyle='#ffffff';x.beginPath();x.moveTo(x0,y);x.lineTo(x0+paso*(aqui?pos:pos-.5),y);x.stroke()}
+  for(let k=0;k<n;k++){const cx=x0+paso*k
+   x.fillStyle=k<pos||(k===pos&&aqui)?'#ffffff':'rgba(255,255,255,.55)';x.beginPath();x.arc(cx,y,k===pos?0:9,0,2*PI);x.fill()
+   if(k===pos){x.fillStyle='#ffffff';x.beginPath();x.arc(cx,y,17,0,2*PI);x.fill();x.fillStyle='#0d3f8f';x.beginPath();x.arc(cx,y,8,0,2*PI);x.fill()}}
+  x.font='600 22px system-ui,sans-serif';x.fillStyle='#ffffff';x.globalAlpha=.85
+  x.fillText(L.estaciones[orden[0]].nombre,x0-20,y+52);x.textAlign='right';x.fillText(fin.nombre,x1+20,y+52);x.textAlign='left';x.globalAlpha=1
+  pantalla.tex.needsUpdate=true
  }
  function cochesDe(i){
   if(coches[i])return coches[i]
@@ -283,16 +333,21 @@ export function metro(T,scene,altura,{estatica=false}={}){
    let tapa=null
    let palanca=null
    if(k===0||k===L.COCHES-1){tapa=modelo.tapa.clone();tapa.position.set(FRENTE+.75,L.PISO+1,0);g.add(tapa);palanca=modelo.palanca.clone();palanca.position.set(FRENTE+.475,L.PISO+1,.225);g.add(palanca)}
+   armarPantalla();const pant=new T.Mesh(pantalla.geo,pantalla.mat);pant.name='Metro · pantallas';pant.visible=false;g.add(pant)
    scene.add(g)
-   return {g,hojas,tapa,palanca}
+   return {g,hojas,tapa,palanca,pant}
   })
  }
- function lejanosDe(i){
-  return lejanos[i]??=Array.from({length:L.COCHES},(_,k)=>{
-   const g=(k===0||k===L.COCHES-1?modelo.cabinaLejos:modelo.medioLejos).clone()
-   g.name='Metro · tren '+(i+1)+' · coche '+(k+1)+' (lejos)';scene.add(g)
-   return g
-  })
+ // Coches lejanos: todos van en una malla con instancias por pieza (cabina y medio), así la tarjeta gráfica los dibuja
+ // en una o dos llamadas en vez de una por coche; el procesador solo escribe la pose de cada uno.
+ let flota=null
+ const poseLejos=new T.Object3D(),matLejos=new T.Matrix4()
+ function flotaLejos(){
+  if(flota)return flota
+  flota={cabina:[],medio:[],todas:[]}
+  for(const [k,src,cap] of [['cabina',modelo.cabinaLejos,trenes.length*2],['medio',modelo.medioLejos,trenes.length*(L.COCHES-2)]])
+   for(const o of src.children){o.updateMatrix();const im=new T.InstancedMesh(o.geometry,o.material,cap);im.name='Metro · coches lejanos';im.frustumCulled=false;im.castShadow=im.receiveShadow=false;im.count=0;im.userData.base=o.matrix.clone();scene.add(im);flota[k].push(im);flota.todas.push(im)}
+  return flota
  }
  function actualizar(p,dt=0,hora=.5){
   const activo=metroActivo()
@@ -322,21 +377,24 @@ export function metro(T,scene,altura,{estatica=false}={}){
     for(const [j,h] of [-1,1].entries())q.hojas[k][j].position.set(e.M.Dx*h*.78*ab,0,e.M.Dz*h*.78*ab)
    }
   }
+  const fl=flotaLejos()
+  for(const im of fl.todas)im.count=0
   for(const [i,t] of trenes.entries()){
    const lejos=hypot(centros[i].x-p.x,centros[i].z-p.z)
    const ver=enJuego(t)&&lejos<VER
    const detalle=ver&&(lejos<DETALLE||bordo?.t===t)
    if(coches[i]&&!detalle)for(const c of coches[i])c.g.visible=false
-   if(lejanos[i]&&(detalle||!ver))for(const g of lejanos[i])g.visible=false
    if(!ver)continue
    if(!detalle){
-    const lista=lejanosDe(i)
-    for(let k=0;k<L.COCHES;k++){const o=poses[i][k],g=lista[k],atras=k===L.COCHES-1;g.visible=true;g.position.set(o.x,o.y,o.z);g.rotation.set(0,o.giro+(atras?PI:0),Math.atan(atras?-o.m:o.m),'YZX')}
+    for(let k=0;k<L.COCHES;k++){const o=poses[i][k],atras=k===L.COCHES-1
+     poseLejos.position.set(o.x,o.y,o.z);poseLejos.rotation.set(0,o.giro+(atras?PI:0),Math.atan(atras?-o.m:o.m),'YZX');poseLejos.updateMatrix()
+     for(const im of fl[k===0||atras?'cabina':'medio']){matLejos.multiplyMatrices(poseLejos.matrix,im.userData.base);im.setMatrixAt(im.count++,matLejos)}}
     continue
    }
    const lista=cochesDe(i)
    for(let k=0;k<L.COCHES;k++){
-    const o=poses[i][k],{g,hojas,tapa:t2,palanca}=lista[k],atras=k===L.COCHES-1
+    const o=poses[i][k],{g,hojas,tapa:t2,palanca,pant}=lista[k],atras=k===L.COCHES-1
+    pant.visible=bordo?.t===t&&metroActivo()
     g.visible=true;g.position.set(o.x,o.y,o.z);g.rotation.set(0,o.giro+(atras?PI:0),Math.atan(atras?-o.m:o.m),'YZX')
     // El último coche va volteado: su derecha es la izquierda del tren.
     const lado=atras?0:1,ab=t.puertas*(L.VANO-.06)
@@ -345,6 +403,8 @@ export function metro(T,scene,altura,{estatica=false}={}){
     if(palanca)palanca.rotation.z=t.dirigido&&k===0?-.55*palancaPos:0
    }
   }
+  for(const im of fl.todas)if(im.count)im.instanceMatrix.needsUpdate=true
+  if(bordo&&pantalla.mat&&metroActivo())pintarPantalla(bordo.t)
   // Coches cercanos, ya puestos en su sitio de este cuadro: pisos.js los suma a los buses de ocupantesBus (pasajerosTM.js).
   cercanos.length=0
   if(activo&&!estatica){
