@@ -1,5 +1,6 @@
 // Piezas específicas de la Calle 72 occidental. Los datos se cargan por celda.
 import {fachadas,andenes,cajasCali72,cebrasCali72} from './calle72OccidenteDatos.js'
+export {despejarCentroCali72,rayaEnCajaCali72,arbolEnSeparadorCali72,redondearAndenServiteca} from './calle72OccidenteDatos.js'
 
 // Las capas no sustituyen el edificio ni modifican sus colisiones.
 export const sustituye=()=>false

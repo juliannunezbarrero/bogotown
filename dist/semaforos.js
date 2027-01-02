@@ -4,8 +4,7 @@
 // que sigue la fase del cruce, de modo que ninguna contradice al tráfico.
 import {centroSemaforo} from './semaforosDatos.js'
 import {control63} from './glorieta63.js'
-import {fase,verdePeatonal,planSemaforo} from './movilidad.js'
-import {enZonaCali72,accesoCali72,faseCali72,peatonCali72,permiteGiroCali72} from './semaforoCali72.js'
+import {fase,verdePeatonal,planSemaforo,enZonaCali72,accesoCali72,faseCali72,peatonCali72,permiteGiroCali72} from './movilidad.js'
 const {abs,sin,cos,round,floor,atan2}=Math
 const amarillo=0xe3af32,negro=0x1b1e1f
 

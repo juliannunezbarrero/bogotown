@@ -4,7 +4,6 @@
 import {celdasCerramientos} from './cerramientosIndice.js'
 import {celdasParqueo} from './lotesParqueoIndice.js'
 import {celdasCasas} from './casasIndice.js'
-import {celdasCalle72Occidente} from './calle72OccidenteDatos.js'
 import {celdasHuellas,huellasFoto,traerHuellas} from './huellasFoto.js'
 import {registrarLote} from './cupos.js'
 export let plazasUnicentro,interior127
@@ -81,7 +80,7 @@ const conjuntos=[
  // Claudia Altos Estilos, predio contiguo a Socoda.
  [enCeldas('-24_4'),()=>import('./claudia72.js'),'dibujar'],
  // Intervenciones puntuales de la Calle 72 occidental, sólo en celdas con datos.
- [id=>celdasCalle72Occidente.has(id),()=>import('./calle72Occidente.js'),'dibujar'],
+ [enCeldas('-24_4 -23_4'),()=>import('./calle72Occidente.js'),'dibujar'],
  // Portal de la 80 de TransMilenio: rotonda, galería, cercha azul, plazoleta y patios.
  [enCeldas('-29_0 -29_-1 -28_-1 -28_0 -28_1 -29_1'),()=>import('./portal80.js'),'dibujar'],
  // Parque San Andrés y conjuntos de Bochica, al norte del Portal de la 80.

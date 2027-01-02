@@ -1,6 +1,5 @@
 import {R} from './nivelGrafico.js'
 import {numeroCarriles} from './demarcacion.js'
-import {despejarCentroCali72,rayaEnCajaCali72,arbolEnSeparadorCali72,redondearAndenServiteca} from './calle72OccidenteDatos.js'
 import {interiorAutonorte,andenesExteriores,dibujarSeparadoresNorte} from './medianaNorte.js'
 import {sectorUrbano,sectorRural,alcanceCelda} from './urbana.js'
 import {completar85} from './frentes85.js'
@@ -134,11 +133,12 @@ function abrir(d,id){
    }
  }
  for(const p of d[4])metros(p)
- if(id==='-23_4')redondearAndenServiteca(d)
+ const calle72=typeof conjuntoDe==='function'?conjuntoDe(id)?.find(g=>g.mod.despejarCentroCali72)?.mod:null
+ if(id==='-23_4')calle72?.redondearAndenServiteca(d)
  for(const p of d[0].retirados??[])metros(p)
  for(let i=6;i<=7;i++)for(const p of d[i]||[]){p[0]/=10;p[1]/=10;p[2]/=1000;p[3]/=i===6?10:100}
  for(const p of d[5]){p[1]/=10;p[2]/=10}
- if(id==='-24_4')despejarCentroCali72(d)
+ if(id==='-24_4')calle72?.despejarCentroCali72(d)
  despejarTM(id,d)
  // La antigua cuadrícula recortaba los índices al borde del mapa. Los
  // registros exteriores de las ampliaciones pertenecen a su propia celda.
@@ -161,7 +161,7 @@ function abrir(d,id){
  }
  d[3]=arbolesLibres(id,d)
  ponerPaseos(id,d)
- if(id==='-24_4')d[3]=d[3].filter(([x,z])=>!arbolEnSeparadorCali72(x,z))
+ if(id==='-24_4'&&calle72)d[3]=d[3].filter(([x,z])=>!calle72.arbolEnSeparadorCali72(x,z))
  d.ids=ids
  return d
 }
@@ -917,7 +917,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    }
    for(let k=1;k<carriles;k++)for(let s=2.7;s<l-1;s+=6.7){
     const t=s+1.55,o=(2*k/carriles-1)*w
-    if(i===-24&&j===4&&rayaEnCajaCali72(x+s*u-o*v,z+s*v+o*u,x+min(s+3.15,l)*u-o*v,z+min(s+3.15,l)*v+o*u))continue
+    if(i===-24&&j===4&&cicloPintado?.rayaEnCajaCali72(x+s*u-o*v,z+s*v+o*u,x+min(s+3.15,l)*u-o*v,z+min(s+3.15,l)*v+o*u))continue
     if(enCentro(x+t*u,z+t*v)||libres.some(h=>abs(h-t)<3.87))continue
    if(obra94?.enCebra94(x+t*u-o*v,z+t*v+o*u))continue
     if(ciclos.some(c=>{
