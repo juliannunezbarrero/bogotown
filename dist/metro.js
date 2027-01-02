@@ -28,7 +28,7 @@ export function activarMetro(si=true){
 }
 export function alCambiarMetro(f){oyentes.add(f);return ()=>oyentes.delete(f)}
 export function prepararOperacion(){
- return pedidoOp??=import('./metroEstaciones.js').then(m=>{estacionesOp=m}).catch(e=>{pedidoOp=null;console.warn('Estaciones del metro',e)})
+ return pedidoOp??=import('./metroEstaciones.js').then(m=>{estacionesOp=m;try{m.prepararHuecosTM()}catch(e){console.warn('Huecos TM',e)}}).catch(e=>{pedidoOp=null;console.warn('Estaciones del metro',e)})
 }
 export const ejeCompletoMetro=[...ejeSurMetro,...ejeMetro]
 const distancia=[0]

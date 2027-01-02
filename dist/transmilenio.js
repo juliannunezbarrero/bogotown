@@ -4,9 +4,9 @@ import {fabricaBus,puertasBus} from './articulado.js'
 import {fabricaEstacionTM,puertasEstacion} from './estacionTM.js'
 import {flotaTM,rango} from './flotaTM.js'
 import {sombrasBus} from './sombraBus.js'
-import {bloqueoTM,estacionesTM,olvidarRasante} from './pisoTM.js'
+import {bloqueoTM,estacionesTM,olvidarRasante,huecosTechoVigentes,revisionHuecosTM} from './pisoTM.js'
 
-const {cos,hypot,max,sin}=Math
+const {cos,hypot,max,min,sin}=Math
 
 export function transmilenio(T,scene,altura,offsetPuente=()=>0,mats={}){
  const capa=new T.Group();capa.name='TransMilenio';scene.add(capa)
@@ -18,12 +18,14 @@ export function transmilenio(T,scene,altura,offsetPuente=()=>0,mats={}){
  // Distancia del jugador a la huella, no al centro: hay estaciones de 280 m.
  const lejosDe=(o,x,z)=>hypot(max(o.caja[0]-x,x-o.caja[2],0),max(o.caja[1]-z,z-o.caja[3],0))
  const fabrica=fabricaEstacionTM(T,mats),estacionesActivas=[],DETALLE=130
+ let revisionHuecos=-1
  // Levantar por tandas: una estación nueva reparte su geometría en varios cuadros.
  function avanzarEstacion(o,hasta=Infinity){
   o.pasos??=fabrica.pasos(o.e)
   do{
    const r=o.pasos.next()
-   if(r.done){Object.assign(o,r.value);o.pasos=null;o.grupo.visible=false;return true}
+   // Al rehacer una estación (cambió un hueco de su cubierta), la vieja sigue a la vista hasta que la nueva está lista.
+   if(r.done){if(o.viejo){o.viejo();o.viejo=null;o.revision=undefined}Object.assign(o,r.value);o.pasos=null;o.grupo.visible=false;return true}
   }while(performance.now()<hasta)
   return false
  }
@@ -73,15 +75,26 @@ export function transmilenio(T,scene,altura,offsetPuente=()=>0,mats={}){
   flota.actualizar(p,dt,autos,propio)
   for(const o of estacionesActivas)o.grupo.visible=false
   estacionesActivas.length=0
+  // Huecos de la cubierta por donde bajan las escaleras del metro (pisoTM.js): sólo se rehacen las estaciones cuyos huecos cambiaron.
+  if(revisionHuecos!==revisionHuecosTM()){
+   revisionHuecos=revisionHuecosTM()
+   const todos=huecosTechoVigentes()
+   for(const o of estaciones){
+    const [x0,z0,x1,z1]=o.caja,firma=JSON.stringify(todos.filter(h=>max(h[0],h[2])>x0-5&&min(h[0],h[2])<x1+5&&max(h[1],h[3])>z0-5&&min(h[1],h[3])<z1+5))
+    if(firma===(o.firmaHuecos??'[]'))continue
+    o.firmaHuecos=firma
+    if(o.grupo&&!o.pasos){const liberar=o.liberar;o.viejo=()=>liberar();o.pasos=fabrica.pasos(o.e)}
+   }
+  }
   // Construir la más cercana que falte, dentro de un turno corto.
   let falta=null,cerca=rango+40
   for(const o of estaciones){
    const d=lejosDe(o,p.x,p.z)
    if(d>rango+40){
-    if(o.grupo&&d>rango*2.2){o.liberar();o.abrir=null;o.grupo=o.detalle=null;o.revision=undefined}
+    if(o.grupo&&d>rango*2.2){o.viejo?.();o.viejo=null;o.pasos=null;o.liberar();o.abrir=null;o.grupo=o.detalle=null;o.revision=undefined}
     continue
    }
-   if(!o.grupo){if(d<cerca){cerca=d;falta=o}continue}
+   if(!o.grupo||o.pasos){if(d<cerca){cerca=d;falta=o}if(!o.grupo)continue}
    if(d<rango)estacion(o,d)
   }
   if(falta)avanzarEstacion(falta,performance.now()+(cerca<60?4:1.4))

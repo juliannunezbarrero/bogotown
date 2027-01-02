@@ -1,18 +1,38 @@
 // Línea 1 terminada, como se dibuja en las celdas cuando el metro está activado: estaciones con andenes laterales, puertas de
 // andén, cubierta, pasarelas, escaleras, ascensores y edificios de acceso por pisos. El patio taller de El Corzo es de patioTaller.js.
 // La planta y las cotas son de metroLinea.js; las primitivas, de metro.js. Cotas absolutas: metro.js descuenta el relieve.
-import {asegurar,cotaLosa,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO,franjaTramo,MECANICA} from './metroLinea.js'
+import {preparar,asegurar,cotaLosa,BORDE,PUERTAS,PASO,COCHES,ALTO_PISO,franjaTramo,MECANICA} from './metroLinea.js'
 import {bloque,barra,texto} from './metro.js'
 import {fachadasMetro} from './metroFachadas.js'
 import {altura as altura0} from './relieve.js'
+import * as motor from './render.js'
 const {abs,ceil,cos,floor,max,min,sin,PI}=Math
 
 const granito='#c3beb4',borde='#d9a92c',hormigon='#a8a296',cubierta='#e3e0d8',techoArriba='#8e989b',vidrio='#5f7f88',vidrioClaro='#88a7ae'
 const acero='#5d6467',rojo='#c8202e',blanco='#ecebe5',grisOscuro='#3b4144',madera='#9b7a55',verde='#2f7b5a',piso='#b8b2a6'
 
+// Antes de rehacer las celdas en operación se prepara la línea: así las estaciones TM ya saben dónde dejar el hueco en la cubierta
+// (metroLinea.planTM lo anota en pisoTM.huecosTechoTM, sin cotas).
+export function prepararHuecosTM(){preparar()}
 // Punto del marco de una estación: [x, y, z].
 const P=(M,s,l,y)=>{const [x,z]=M.xz(s,l);return [x,y,z]}
-const cara=(b,c,pts,m='solid')=>b.face(m,pts,c)
+// Vidrio de pasarelas, barandas y ascensores: transparente (se ve a través), con el mismo material que las ventanas del tren.
+// (side 2 = DoubleSide y combine 1 = MixOperation de three, como en metroTren.js).
+let vidrioListo=false
+function vidrioEstacion(){
+ if(vidrioListo)return 'vidrioEstacion'
+ try{if(!motor.mats.vidrioEstacion)motor.addMat('vidrioEstacion',null,{transparent:true,opacity:.32,depthWrite:false,side:2,envMap:motor.mats.env,combine:1,reflectivity:.16,specular:0x5a5f63,shininess:70});vidrioListo=!!motor.mats.vidrioEstacion}catch{}
+ return vidrioListo?'vidrioEstacion':'solid'
+}
+// Luz propia de los pisos internos: 75 % de la de los paneles del techo (blanca, un poco cálida) y 25 % de la de afuera, como el
+// salón del tren; también de noche quedan alumbrados.
+let interiorListo=false
+function interior(){
+ if(interiorListo)return 'interiorMetro'
+ try{if(!motor.mats.interiorMetro)motor.addMat('interiorMetro',null,{side:2},'outgoingLight=mix(outgoingLight,diffuseColor.rgb*vec3(.97,.96,.92)*mix(1.,.85,timeOfDay),.75);');interiorListo=!!motor.mats.interiorMetro;if(interiorListo)motor.Batch.sinUV.add('interiorMetro')}catch{}
+ return interiorListo?'interiorMetro':'solid'
+}
+const cara=(b,c,pts,m=c===vidrioClaro?vidrioEstacion():'solid')=>b.face(m,pts,c)
 // Caja alineada con el marco.
 function caja(b,M,c,s0,s1,l0,l1,y0,y1,m='solid',sinTapa=false){
  const a=P(M,s0,l0,y0),bq=P(M,s1,l0,y0),cq=P(M,s1,l1,y0),d=P(M,s0,l1,y0)
@@ -129,15 +149,44 @@ function electrica(b,M,s0,s1,l0,l1,y0,y1,n){
  }
  for(const [s,yy] of [[s0,y0],[s1,y1]])caja(b,M,acero,s-.6,s+.6,a,d,yy,yy+.02)
 }
-// Ascensor: estructura de perfiles de acero y vidrio, con la cabina y sus puertas en cada piso.
+// Ascensor: hueco de vidrio con perfiles de acero y caja de máquinas arriba; en cada piso, por la cara de acceso (s-r), un frente
+// de acero con marco, puertas de dos hojas, botonera, indicador de piso encima y la señal azul de accesibilidad. La cabina
+// (paredes de acero, pasamanos y luz) queda en el primer piso y se ve a través del vidrio.
 function ascensor(b,M,q,pisos,n){
- const r=.95,y0=pisos[0],y1=pisos.at(-1)+2.6
- for(const ds of [-r,r])for(const dl of [-r,r])caja(b,M,'#3c4447',q.s+ds-.06,q.s+ds+.06,q.l+dl-.06,q.l+dl+.06,y0,y1)
- for(const yy of [...pisos.map(v=>v+2.45),y1]){caja(b,M,'#3c4447',q.s-r,q.s+r,q.l-r-.06,q.l-r+.06,yy,yy+.12);caja(b,M,'#3c4447',q.s-r,q.s+r,q.l+r-.06,q.l+r+.06,yy,yy+.12)}
- // Cabina en el primer piso: piso, techo, laterales de vidrio y puertas de acero.
- caja(b,M,'#cfd3d4',q.s-.85,q.s+.85,q.l-.85,q.l+.85,y0,y0+.06)
- caja(b,M,'#cfd3d4',q.s-.85,q.s+.85,q.l-.85,q.l+.85,y0+2.3,y0+2.4)
- if(n)for(const yy of pisos){caja(b,M,'#9aa1a3',q.s-.9,q.s-.8,q.l-.55,q.l+.55,yy,yy+2.2);caja(b,M,'#3c4447',q.s-.93,q.s-.88,q.l-.6,q.l+.6,yy+2.2,yy+2.35)}
+ const r=.95,y0=pisos[0],y1=pisos.at(-1)+2.6,perfil='#3c4447',acero='#b9bfc2',frente='#5a6164',S=q.s-r,Pp=(s,l,y)=>P(M,s,l,y)
+ // Plano del frente (un poco afuera del hueco): rectángulo de l0 a l1 y de h0 a h1, a 'd' metros delante de la cara.
+ const plano=(c,l0,l1,h0,h1,d=0)=>cara(b,c,[Pp(S-d,l0,h0),Pp(S-d,l1,h0),Pp(S-d,l1,h1),Pp(S-d,l0,h1)])
+ for(const ds of [-r,r])for(const dl of [-r,r])caja(b,M,perfil,q.s+ds-.06,q.s+ds+.06,q.l+dl-.06,q.l+dl+.06,y0,y1+.55)
+ caja(b,M,frente,q.s-r-.04,q.s+r+.04,q.l-r-.04,q.l+r+.04,y1+.1,y1+.55)
+ if(!n){plano(frente,q.l-r,q.l+r,y0,y1,.04);return}
+ // Travesaños en cada piso y vidrio en los tres lados que no son de acceso.
+ for(const yy of pisos.map(v=>v+2.45)){
+  caja(b,M,perfil,q.s-r,q.s+r,q.l-r-.05,q.l-r+.05,yy,yy+.1);caja(b,M,perfil,q.s-r,q.s+r,q.l+r-.05,q.l+r+.05,yy,yy+.1)
+  caja(b,M,perfil,q.s+r-.05,q.s+r+.05,q.l-r,q.l+r,yy,yy+.1)
+ }
+ for(const l of [q.l-r,q.l+r])cara(b,vidrioClaro,[Pp(q.s-r,l,y0),Pp(q.s+r,l,y0),Pp(q.s+r,l,y1),Pp(q.s-r,l,y1)])
+ cara(b,vidrioClaro,[Pp(q.s+r,q.l-r,y0),Pp(q.s+r,q.l+r,y0),Pp(q.s+r,q.l+r,y1),Pp(q.s+r,q.l-r,y1)])
+ // Frente de cada piso: paneles macizos, marco de acero, dos hojas con la junta al medio; de cerca, botonera, indicador y señal.
+ for(const yy of pisos){
+  const arriba=min(y1,yy+2.6)
+  plano(frente,q.l-r,q.l-.62,yy,arriba,.04);plano(frente,q.l+.62,q.l+r,yy,arriba,.04);plano(frente,q.l-.62,q.l+.62,yy+2.25,arriba,.04)
+  plano(acero,q.l-.62,q.l-.52,yy,yy+2.25,.06);plano(acero,q.l+.52,q.l+.62,yy,yy+2.25,.06);plano(acero,q.l-.52,q.l+.52,yy+2.15,yy+2.25,.06)
+  plano('#d3d7d9',q.l-.52,q.l+.52,yy+.02,yy+2.15,.03)
+  if(n===2){
+   plano('#7d8386',q.l-.012,q.l+.012,yy+.02,yy+2.15,.035)
+   plano('#2b2f31',q.l+.7,q.l+.82,yy+.95,yy+1.3,.06);for(const h of [1.2,1.06])plano('#e8f4ff',q.l+.73,q.l+.79,yy+h-.03,yy+h+.03,.065)
+   plano('#15181a',q.l-.28,q.l+.28,yy+2.3,yy+2.48,.06);plano('#ff9d2e',q.l-.08,q.l+.08,yy+2.33,yy+2.45,.065)
+   plano('#1f5fb0',q.l+.66,q.l+.86,yy+1.55,yy+1.75,.06);plano('#ffffff',q.l+.72,q.l+.8,yy+1.59,yy+1.71,.065)
+  }
+ }
+ // Cabina en el primer piso: piso, techo con luz y, de cerca, paredes de acero y pasamanos.
+ cara(b,'#8d9295',[Pp(q.s-.82,q.l-.85,y0+.06),Pp(q.s+.85,q.l-.85,y0+.06),Pp(q.s+.85,q.l+.85,y0+.06),Pp(q.s-.82,q.l+.85,y0+.06)])
+ cara(b,'#f4f6f2',[Pp(q.s-.82,q.l+.85,y0+2.3),Pp(q.s+.85,q.l+.85,y0+2.3),Pp(q.s+.85,q.l-.85,y0+2.3),Pp(q.s-.82,q.l-.85,y0+2.3)])
+ if(n===2){
+  for(const l of [q.l-.84,q.l+.84])cara(b,acero,[Pp(q.s-.82,l,y0+.06),Pp(q.s+.84,l,y0+.06),Pp(q.s+.84,l,y0+.9),Pp(q.s-.82,l,y0+.9)])
+  cara(b,acero,[Pp(q.s+.84,q.l-.84,y0+.06),Pp(q.s+.84,q.l+.84,y0+.06),Pp(q.s+.84,q.l+.84,y0+.9),Pp(q.s+.84,q.l-.84,y0+.9)])
+  for(const l of [q.l-.8,q.l+.8])barra(b,'#d9dcdd',Pp(q.s-.6,l,y0+.94),Pp(q.s+.7,l,y0+.94),.02)
+ }
 }
 
 // ---------- Edificios de acceso ----------
@@ -158,7 +207,7 @@ export function* dibujarAccesos(b,i,n){
    for(let k=0;k+1<ls.length;k++){
     const c=(ls[k]+ls[k+1])/2
     const [u0,v0]=yy===a.y1||yy===a.sotano?[a.b0,a.b1]:[s0,s1]
-    for(const [u,v] of libres(u0,v0,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,yy===a.y1?'#b4ada0':piso,u,v,ls[k],ls[k+1],yy-.3,yy)
+    for(const [u,v] of libres(u0,v0,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,yy===a.y1?'#b4ada0':piso,u,v,ls[k],ls[k+1],yy-.3,yy,interior())
    }
    yield
   }
@@ -167,6 +216,17 @@ export function* dibujarAccesos(b,i,n){
    const ls=[...new Set([l0-.3,l1+.3,...huecos.flatMap(([,,p,q])=>[p,q]).map(v=>max(l0-.3,min(l1+.3,v)))])].sort((x,z)=>x-z)
    for(let k=0;k+1<ls.length;k++){const c=(ls[k]+ls[k+1])/2
     for(const [u,v] of libres(s0-.3,s1+.3,huecos.filter(([,,p,q])=>c>p&&c<q).map(([u,v])=>[u,v])))caja(b,M,techoArriba,u,v,ls[k],ls[k+1],top,top+.45)}}
+  // Cielo raso del último piso y paneles de luz bajo cada losa: filas a lo largo, cada 4 m, fuera de los huecos de las escaleras.
+  if(n){
+   const mi=interior(),bajo=[...a.niveles.slice(1).map(([,y])=>y-.31),top-.01]
+   cara(b,'#ece9e2',[P(M,s0,l0,top-.01),P(M,s0,l1,top-.01),P(M,s1,l1,top-.01),P(M,s1,l0,top-.01)],mi)
+   const tapa=a.tramos.map(t=>{const [p,q]=franjaTramo(t);return [min(t.s0,t.s1)-.5,max(t.s0,t.s1)+.5,p-.3,q+.3]})
+   const filas=l1-l0>9?[l0+(l1-l0)*.28,l0+(l1-l0)*.72]:[(l0+l1)/2]
+   for(const y of bajo)for(const lc of filas)for(let sc=s0+2;sc<s1-1.4;sc+=4){
+    if(tapa.some(([u,w,p,q])=>sc+.7>u&&sc-.7<w&&lc+.2>p&&lc-.2<q))continue
+    cara(b,'#fffdf4',[P(M,sc-.7,lc-.18,y-.005),P(M,sc-.7,lc+.18,y-.005),P(M,sc+.7,lc+.18,y-.005),P(M,sc+.7,lc-.18,y-.005)],mi)
+   }
+  }
   const pisos=[a.y1,...a.niveles.slice(1).map(([,y])=>y),top],H=top-a.y1,franjas=F.franjas.map(([f0,f1,m])=>[a.y1+f0*H,a.y1+f1*H,m])
   const [horizontal,paso,anchoLama]=F.lamas,color=m=>F.paleta[MATERIAL[m]]
   // Si la planta baja es más corta que el edificio (mezzanine sobre la calle), sus muros van aparte de los de los pisos altos.
@@ -205,8 +265,8 @@ export function* dibujarAccesos(b,i,n){
       if(m==='marco')cara(b,color(m),[po(u,yb,.35),po(w,yb,.35),pt(w,yb),pt(u,yb)])
      }
      // Por dentro, muro claro con la franja de ventanas.
-     if(n){cara(b,'#dcd8cf',[pi(u,y0),pi(w,y0),pi(w,y0+1.1),pi(u,y0+1.1)]);cara(b,'#dcd8cf',[pi(u,y1-1),pi(w,y1-1),pi(w,y1-.3),pi(u,y1-.3)])
-      cara(b,'#dcd8cf',[pi(u,y0+1.1),pi(w,y0+1.1),pi(w,y1-1),pi(u,y1-1)])}
+     if(n){const mi=interior();cara(b,'#dcd8cf',[pi(u,y0),pi(w,y0),pi(w,y0+1.1),pi(u,y0+1.1)],mi);cara(b,'#dcd8cf',[pi(u,y1-1),pi(w,y1-1),pi(w,y1-.3),pi(u,y1-.3)],mi)
+      cara(b,'#dcd8cf',[pi(u,y0+1.1),pi(w,y0+1.1),pi(w,y1-1),pi(u,y1-1)],mi)}
     }
     for(const [u,w,h] of huecos){panel(t,u);cara(b,hormigon,[pt(u,h),pt(w,h),pt(w,y1),pt(u,y1)]);t=w}
     panel(t,lim1)
@@ -314,11 +374,34 @@ export function* dibujarAccesos(b,i,n){
    const w=c.ancho/2,Q=(s,l,y)=>P(M,s,l,y),ya=c.yA,yb=c.yB,franja=c.tipo==='paga_tm'?'#c8202e':c.tipo==='sin_pago'?'#e0a526':'#7b3f98'
    cara(b,piso,[Q(c.s-w,c.lA,ya),Q(c.s+w,c.lA,ya),Q(c.s+w,c.lB,yb),Q(c.s-w,c.lB,yb)])
    cara(b,hormigon,[Q(c.s-w,c.lA,ya-.5),Q(c.s-w,c.lB,yb-.5),Q(c.s+w,c.lB,yb-.5),Q(c.s+w,c.lA,ya-.5)])
+   // Antepechos de los dos costados; donde sale la escalera a TransMilenio (c.bajada) o el rellano del ascensor, con su abertura.
+   const yl=l=>ya+(yb-ya)*(l-c.lA)/(c.lB-c.lA||1)
    for(const d of [-w,w]){
-    cara(b,hormigon,[Q(c.s+d,c.lA,ya-.5),Q(c.s+d,c.lB,yb-.5),Q(c.s+d,c.lB,yb+1),Q(c.s+d,c.lA,ya+1)])
-    cara(b,franja,[Q(c.s+d,c.lA,ya+1),Q(c.s+d,c.lB,yb+1),Q(c.s+d,c.lB,yb+1.15),Q(c.s+d,c.lA,ya+1.15)])
-    if(n)cara(b,vidrioClaro,[Q(c.s+d,c.lA,ya+1.15),Q(c.s+d,c.lB,yb+1.15),Q(c.s+d,c.lB,yb+2.6),Q(c.s+d,c.lA,ya+2.6)])
+    const bocas=[]
+    if(c.bajada&&Math.sign(c.bajada.s0-c.s)===Math.sign(d))bocas.push([c.bajada.l-c.bajada.w-.1,c.bajada.l+c.bajada.w+.1])
+    if(c.ascTM&&Math.sign(c.ascTM.s-c.s)===Math.sign(d))bocas.push([c.ascTM.l-.95,c.ascTM.l+.95])
+    const lo=min(c.lA,c.lB),hi=max(c.lA,c.lB),tramos=[];let t=lo
+    for(const [u,v] of bocas.sort((p,q)=>p[0]-q[0])){if(u>t)tramos.push([t,u]);t=max(t,v)}
+    if(t<hi)tramos.push([t,hi])
+    for(const [u,v] of tramos){
+     const [p,q]=c.lA<c.lB?[u,v]:[v,u]
+     cara(b,hormigon,[Q(c.s+d,p,yl(p)-.5),Q(c.s+d,q,yl(q)-.5),Q(c.s+d,q,yl(q)+1),Q(c.s+d,p,yl(p)+1)])
+     cara(b,franja,[Q(c.s+d,p,yl(p)+1),Q(c.s+d,q,yl(q)+1),Q(c.s+d,q,yl(q)+1.15),Q(c.s+d,p,yl(p)+1.15)])
+     if(n)cara(b,vidrioClaro,[Q(c.s+d,p,yl(p)+1.15),Q(c.s+d,q,yl(q)+1.15),Q(c.s+d,q,yl(q)+2.6),Q(c.s+d,p,yl(p)+2.6)])
+    }
    }
+   // Bajada a la estación de TransMilenio del separador: escalera con barandas de vidrio y franja roja, y ascensor.
+   if(c.bajada){
+    const q=c.bajada,[r0,r1,ry]=q.rellano
+    for(const [u,v,ya,yb] of q.tramos)escalera(b,M,u,v,q.l-q.w,q.l+q.w,ya,yb,n)
+    caja(b,M,granito,r0,r1,q.l-q.w,q.l+q.w,ry-.3,ry)
+    // Barandas: franja roja y vidrio a los dos lados de los tramos y del descanso.
+    for(const [u,v,ya,yb] of [q.tramos[0],[r0,r1,ry,ry],q.tramos[1]])for(const l of [q.l-q.w-.04,q.l+q.w+.04]){
+     cara(b,'#c8202e',[Q(u,l,ya+1),Q(v,l,yb+1),Q(v,l,yb+1.1),Q(u,l,ya+1.1)])
+     if(n)cara(b,vidrioClaro,[Q(u,l,ya),Q(v,l,yb),Q(v,l,yb+1),Q(u,l,ya+1)])
+    }
+   }
+   if(c.ascTM)ascensor(b,M,c.ascTM,[c.ascTM.paradas[1].y,c.ascTM.paradas[0].y],n)
    const h=min(2.75,c.libre-.1)
    cara(b,techoArriba,[Q(c.s-w-.3,c.lA,ya+h),Q(c.s-w-.3,c.lB,yb+h),Q(c.s+w+.3,c.lB,yb+h),Q(c.s+w+.3,c.lA,ya+h)])
    if(c.lC!=null){

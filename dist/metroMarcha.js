@@ -5,6 +5,7 @@
 import * as motor from './render.js'
 import {tr} from './idioma.js'
 import {altura} from './relieve.js'
+import {pisoTM} from './pisoTM.js'
 import {pisosCerro,ESCALON} from './pisosCerro.js'
 import {metroActivo,activarMetro,prepararOperacion} from './metro.js'
 import * as L from './metroLinea.js'
@@ -90,11 +91,13 @@ const capa={
   if(L.chocaMuro(x,z,r,y))return true
   const en=apoyo(x,z,y)
   if(en===null)return false
-  // Sobre una losa: no se sale por donde no hay piso, salvo a la calle a un escalón (puertas y entradas).
+  // Sobre una losa: no se sale por donde no hay piso, salvo a un escalón de la calle (puertas y entradas) o del andén de una
+  // estación TM (el pie de las escaleras que bajan de las pasarelas).
   return RUEDA.some(([a,b])=>{
    const X=x+a*r*.8,Z=z+b*r*.8
    if(apoyo(X,Z,en,.62)!==null)return false
-   return abs(altura(X,Z)+.2-en)>ESCALON
+   const g=altura(X,Z),tm=pisoTM(X,Z,en-g,altura,ESCALON)
+   return abs(g+(tm||.2)-en)>ESCALON
   })
  },
  // La cámara no pasa los muros de los edificios de acceso ni las losas de encima (pisos.js la acerca al personaje); a bordo, no

@@ -268,7 +268,9 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   const previa=cotaPrevia(),h=pisoCerro(x,z,previa),capa=capaCerro.capa
   if(chocaCerro(x,z,r,h??previa))return 1
   if(h!==null)return capa.solo?0:bloqueo(x,z,r,null,true,h-altura(x,z))
-  // Al borde de una capa sólo se sale si el terreno queda a un escalón.
+  // Al borde de una capa sólo se sale si el terreno queda a un escalón, o el andén de una estación TM (el pie de las escaleras
+  // que bajan de las pasarelas del metro).
+  if(cotaCerro!==null&&pisoTM(x,z,previa-altura(x,z),altura,ESCALON)>.01)return muroTM(x,z,r)?1:0
   if(cotaCerro!==null)return abs(altura(x,z)+SUELA-previa)>ESCALON?1:bloqueo(x,z,r,null,true,0)
   return null
  }
@@ -466,10 +468,11 @@ export function infraestructura(T,scene,p,estatica,mats={}){
   pasoTerminal=enTerminal(p.x,p.z,antes??offset())
   if(pasoTerminal!==null){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoMuseo=pasoCampus=null;return}
   if(cotaCerro!==null||cercaCerro(p.x,p.z)){
-   const estaba=cotaCerro!==null
-   cotaCerro=pisoCerro(p.x,p.z,cotaPrevia())
+   const estaba=cotaCerro!==null,previa=cotaPrevia()
+   cotaCerro=pisoCerro(p.x,p.z,previa)
    if(cotaCerro!==null){viaje.soltar();pasarela=nivel=pasoVirrey=0;pasoMuseo=pasoCampus=null;return}
-   if(estaba)pasarela=nivel=0
+   // Quien sale de una capa al andén de una estación TM queda en el andén.
+   if(estaba){pasarela=pisoTM(p.x,p.z,previa-altura(p.x,p.z),altura,ESCALON)||0;nivel=0}
   }
   if(viaje.revisar(p,buses.vehiculos,pasarela,(x,z)=>pisoTM(x,z,ANDEN,altura,1.2)>0))pasarela=pisoTM(p.x,p.z,ANDEN,altura,1.2)||pasarela
   if(viaje.bus){pasarela=viaje.nivel(altura,p.x,p.z);nivel=pasoVirrey=0;pasoMuseo=pasoCampus=null;return}

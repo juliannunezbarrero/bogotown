@@ -24,6 +24,18 @@ function distancia(x,z,a,b,c,d){
 // operación (metro.js avisa) vuelven a abrir.
 let metroOperando=false
 export const metroEnOperacionTM=si=>{metroOperando=!!si}
+// Huecos en las cubiertas de las estaciones por donde bajan la escalera y el ascensor de una pasarela del metro (metroLinea.js los
+// anota al armar la estación): tramos [x0,z0,x1,z1] en el piso. Solo cuentan con la Línea 1 en operación.
+export const huecosTechoTM=new Map()
+// Cambia los huecos de una pasarela (null los quita); transmilenio.js rehace las estaciones cuya cubierta cambió.
+let versionHuecos=0
+export const revisionHuecosTM=()=>versionHuecos*2+(metroOperando?1:0)
+export function fijarHuecoTM(clave,huecos){
+ if(JSON.stringify(huecosTechoTM.get(clave)??null)===JSON.stringify(huecos))return
+ if(huecos)huecosTechoTM.set(clave,huecos);else huecosTechoTM.delete(clave)
+ versionHuecos++
+}
+export const huecosTechoVigentes=()=>metroOperando?[...huecosTechoTM.values()].flat():[]
 export const estacionesTM=plantasTM.map(ajustarPlanta).map(ajustarPortal80).map(e=>{
  const xs=e.piezas.flatMap(p=>p[1].map(q=>q[0])),zs=e.piezas.flatMap(p=>p[1].map(q=>q[1]))
  return {...e,x:e.ancla[0],z:e.ancla[1],a:e.ancla[2],get abierta(){return this.estado===0||this.estado===1&&metroOperando},

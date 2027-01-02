@@ -15,6 +15,7 @@ import {obstaculosObrasMetro} from './metroObras.js'
 import {murosInstitucionales} from './cerramientos.js'
 import {ramales,mundoPatio as enPatio,composicionesPatio,accesoPatio} from './patioTaller.js'
 import {accesosMetro as fichas} from './metroAccesos.js'
+import {estacionesTM,ANDEN as ANDEN_TM,fijarHuecoTM,pisoTM} from './pisoTM.js'
 const {abs,atan2,ceil,cos,floor,hypot,max,min,round,sin,sqrt,PI}=Math
 
 // ---------- Constantes ----------
@@ -144,6 +145,7 @@ export function preparar(){
   indexar(e,e.caja.x0,e.caja.z0,e.caja.x1,e.caja.z1)
   for(const a of e.accesos)a.puertas=puertasDe(e,a)
   cruces(e)
+  for(const c of e.cruces)if(c.tm)planTM(e,c)
   for(const a of e.accesos)anexosDe(e,a)
   casetas.push({...sitioCaseta(e),nombre:e.nombre,e})
  }
@@ -171,13 +173,94 @@ export function asegurar(e){
   c.lA=lA;c.lB=lB;c.yA=A.yV;c.yB=B.yV
   c.libre=cotaMetro(e.centro+c.s,altura)-2.1-max(c.yA,c.yB)
   // Sin alto libre bajo el tablero (un vestíbulo muy alto) no se hace; se quita también de los edificios.
-  if(c.libre<2.3){c.omitida=true;for(const X of [A,B])X.cruces=X.cruces.filter(q=>q.s!==(X===A?c.s:c.sB));continue}
+  if(c.libre<2.3){c.omitida=true;if(c.huecosTM)fijarHuecoTM(e.i+':'+c.s,null);for(const X of [A,B])X.cruces=X.cruces.filter(q=>q.s!==(X===A?c.s:c.sB));continue}
   e.losas.push(losa(e,c.s-c.ancho/2,c.s+c.ancho/2,lA,lB,c.yA,c.yB,'l',2,{cruce:true}))
   // Corredor junto a la fachada del otro edificio, del cruce a su puerta (si no se enfrentan).
   if(abs(c.sB-c.s)>.5){c.lC=lB-B.m*c.ancho;e.losas.push(losa(e,min(c.s,c.sB)-c.ancho/2,max(c.s,c.sB)+c.ancho/2,lB,c.lC,c.yB,c.yB,'s',2,{cruce:true}))}
+  if(c.tm)bajadaTM(e,c)
  }
  for(const c of casetas)if(c.e===e)c.y=altura(c.x,c.z)
  return e
+}
+// Conexión con TransMilenio: donde la ficha dice que la pasarela paga de TransMilenio baja a la estación del separador y esa
+// estación queda debajo, una escalera fija sale del costado de la pasarela a lo largo del separador hasta el andén de TransMilenio,
+// y un ascensor del otro costado hace lo mismo. Los dos van del mismo lado del andén TM (el más ancho), a más de 1,15 m del eje:
+// las columnas del viaducto están en el eje y miden 1,9 m.
+// planTM (sin cotas, en preparar) decide el sentido, el lado, el descanso y si cabe el ascensor, y deja anotado el hueco de la
+// cubierta de la estación TM; bajadaTM (con las cotas, en asegurar) arma escalera y ascensor.
+// La escalera baja en dos tramos con un descanso entre ellos, largo lo justo para que el pie quede donde no paran los buses: fuera
+// de las puertas del lado del andén por donde baja (cada grupo de puertas ocupa el articulado, de unos 7 m antes a 6,5 m después de su
+// centro; puertasBus de articulado.js), y se deja otro par de metros de margen.
+// c.planTM = {d,lado,l,sAsc,asc,descanso}; c.bajada = {s0,s1,l,w,y0,y1,tramos:[[s0,s1,y0,y1]…],rellano:[s0,s1,y]}; c.ascTM = {s,l,paradas}.
+const ANCHO_BAJADA=.8,CAIDA_TIPICA=6,PENDIENTE=.58
+function planTM(e,c){
+ const [cx,cz]=e.M.xz(c.s,0)
+ // Piezas del andén TM en el marco: [s0,s1,l0,l1] de cada una, y los tramos de s ocupados por los buses en cada lado.
+ const piezas=[],buses={'-1':[],'1':[]}
+ for(const t of estacionesTM){
+  if(hypot(t.x-cx,t.z-cz)>220)continue
+  for(const p of t.piezas){
+   const q=p.puntos.map(([x,z])=>e.M.sl(x,z)),ss=q.map(v=>v[0]),ll=q.map(v=>v[1]);piezas.push([min(...ss),max(...ss),min(...ll),max(...ll)])
+   for(const b of p.bordes??[]){
+    if(b[0]!==2)continue
+    const [s0,l0]=e.M.sl(b[1],b[2]),[s1,l1]=e.M.sl(b[3],b[4]),largo=abs(s1-s0),n=p.tipo===5?max(1,floor(largo/30)):largo>40?2:1
+    for(let i=0;i<n;i++){const sc=min(s0,s1)+largo*(i+.5)/n;buses[(l0+l1)/2>0?'1':'-1'].push([sc-9,sc+9])}
+   }
+  }
+ }
+ // ¿El andén TM cubre todo el tramo [u,v] en s con 2,75 m o más hacia `lado`? Vale una cadena de piezas seguidas (vagones y el
+ // pasillo entre ellos).
+ const ancho=(u,v,lado)=>{
+  const a=min(u,v),b=max(u,v),p=piezas.filter(([s0,s1,l0,l1])=>s1>a&&s0<b&&lado*(lado>0?l1:l0)>=2.75).sort((x,y)=>x[0]-y[0])
+  let hasta=a+.3
+  for(const [s0,s1] of p){if(s0>hasta+.5)break;hasta=max(hasta,s1)}
+  return hasta>=b-.3
+ },corrida=CAIDA_TIPICA/PENDIENTE
+ for(const d of [1,-1]){
+  const sa=c.s+d*c.ancho/2
+  for(const lado of [1,-1]){
+   // Descanso de 2 m como mínimo; se alarga de a medio metro hasta que el segundo tramo, el pie y 2,5 m más allá queden lejos de
+   // las puertas de los buses.
+   let descanso=null
+   for(let L=2;L<=30;L+=.5){
+    const pie=sa+d*(corrida+L),u=min(pie-d*(corrida/2+.5),pie+d*2.5),v=max(pie-d*(corrida/2+.5),pie+d*2.5)
+    if(!ancho(sa,pie+d*2.5,lado))break
+    if(!buses[lado].some(([p,q])=>v>p&&u<q)){descanso=L;break}
+   }
+   if(descanso==null)continue
+   const l=lado*(1.15+ANCHO_BAJADA),sAsc=c.s-d*(c.ancho/2+1.3),asc=ancho(sAsc-1.1,sAsc+1.1,lado),la=lado*2
+   c.planTM={d,lado,l,sAsc,asc,descanso}
+   // Huecos de la cubierta TM: del ancho de la escalera (y su baranda), hasta donde el último tramo ya pasa por debajo del techo con
+   // la cabeza libre; el del ascensor, del ancho de su caja. [x0,z0,x1,z1,medio ancho]
+   const huecos=[[...e.M.xz(sa,l),...e.M.xz(sa+d*(corrida+descanso-2.2),l),ANCHO_BAJADA+.2]]
+   if(asc)huecos.push([...e.M.xz(sAsc-1.1,la),...e.M.xz(sAsc+1.1,la),1.2])
+   c.huecosTM=huecos;fijarHuecoTM(e.i+':'+c.s,huecos)
+   return
+  }
+ }
+}
+function bajadaTM(e,c){
+ const P=c.planTM;if(!P)return
+ fijarHuecoTM(e.i+':'+c.s,c.huecosTM)
+ const {d,l,sAsc,descanso}=P,w=ANCHO_BAJADA,sa=c.s+d*c.ancho/2
+ // La pasarela sube o baja a lo largo de l: la escalera y el ascensor arrancan a la cota que tiene donde salen.
+ const yP=l=>c.yA+(c.yB-c.yA)*(l-c.lA)/(c.lB-c.lA||1),y0=yP(l)
+ // Cota del andén TM en un punto: la de su piso (puede ir a nivel, sin seguir el terreno); si no hay andén, la nominal.
+ const andenEn=(x,z)=>altura(x,z)+(pisoTM(x,z,ANDEN_TM,altura,5)||ANDEN_TM)
+ // Pie de la escalera: el andén TM donde llega (se itera: la corrida depende de la cota del pie).
+ let corrida=CAIDA_TIPICA/PENDIENTE
+ for(let k=0;k<2;k++){const [bx,bz]=e.M.xz(sa+d*(corrida+descanso),l);corrida=max(3,(y0-andenEn(bx,bz))/PENDIENTE)}
+ const s1=sa+d*corrida/2,s2=s1+d*descanso,s3=s2+d*corrida/2,[bx,bz]=e.M.xz(s3,l),yB=andenEn(bx,bz),ym=(y0+yB)/2
+ c.bajada={s0:sa,s1:s3,l,w,y0,y1:yB,tramos:[[sa,s1,y0,ym],[s2,s3,ym,yB]],rellano:[s1,s2,ym]}
+ e.losas.push(losa(e,sa,s1,l-w,l+w,y0,ym,'s',2,{cruce:true,escalera:true,tm:true}))
+ e.losas.push(losa(e,s1,s2,l-w,l+w,ym,ym,'s',2,{cruce:true,tm:true}))
+ e.losas.push(losa(e,s2,s3,l-w,l+w,ym,yB,'s',2,{cruce:true,escalera:true,tm:true}))
+ if(P.asc){const la=P.lado*2,[px,pz]=e.M.xz(sAsc,la)
+  c.ascTM={s:sAsc,l:la,lado:-d,paradas:[{nombre:'Pasarela',s:sAsc+d*1.3,l:la,y:yP(la)},{nombre:'TransMilenio',s:sAsc-d*1.3,l:la,y:andenEn(...e.M.xz(sAsc-d*1.3,la))}]}
+  c.ascTM.asc=c.ascTM;e.ascensores.push(c.ascTM)
+  // Rellano entre la pasarela y la puerta de arriba del ascensor.
+  e.losas.push(losa(e,c.s-d*c.ancho/2,sAsc,la-.9,la+.9,yP(la),yP(la),'s',2,{cruce:true,tm:true}))
+ }
 }
 const round2=x=>Math.round(x/2)*2
 // La caseta queda en la calle, por fuera de los lotes de la estación: en obra son macizos (obstaculosMetro) y de otro modo

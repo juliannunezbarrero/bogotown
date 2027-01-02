@@ -11,7 +11,7 @@ import {telefono} from './telefono.js'
 import {puertasBus} from './articulado.js'
 import {rutasEstacion,rutasVagon} from './rutasVagonTM.js'
 import {P as enPortal,sinMuebles} from './portalNortePlano.js'
-import {ANDEN,contiene,cotaGrupo,cotaPiso,estacionesTM,olvidarRasante,sueloDe} from './pisoTM.js'
+import {ANDEN,contiene,cotaGrupo,cotaPiso,estacionesTM,olvidarRasante,sueloDe,huecosTechoVigentes} from './pisoTM.js'
 const {abs,atan2,ceil,cos,floor,hypot,max,min,PI,round,sin}=Math
 const limitar=(v,a,b)=>v<a?a:v>b?b:v
 
@@ -400,7 +400,9 @@ const partes=(l,paso)=>max(1,ceil(l/paso-1e-6))
 function tramos(a,b,paso,f){const n=partes(b-a,paso),k=(b-a)/n;for(let i=0;i<n;i++)f(a+k*i,a+k*(i+1),i,n)}
 
 // Cubierta por secciones: sigue el ancho de la pieza y la rasante.
-function cubierta(o,p,F,s0,s1,{alto,alero,perfil,luz,techo,canto=.17,vuelo=.35},paso=6){
+// `vuelo` puede ser [inicio, fin] y `tapas` dice qué extremos se cierran (los cortes interiores no llevan tapa). `huecos`: tramos
+// [d0,d1] a lo ancho que quedan abiertos en todo el largo (donde una escalera del metro atraviesa la cubierta).
+function cubierta(o,p,F,s0,s1,{alto,alero,perfil,luz,techo,canto=.17,vuelo=.35,tapas=[true,true],huecos=null},paso=6){
  const {obra,vidrio}=o,m=F.m,c=tinta(techo),borde=tinta(tono(techo,.72)),raso=cieloRaso,[l0,l1]=largo(p,F)
  const corte=s=>{
   const u=limitar(s,l0+.06,l1-.06),w=ancho(p,F,u)??[0,0]
@@ -409,21 +411,37 @@ function cubierta(o,p,F,s0,s1,{alto,alero,perfil,luz,techo,canto=.17,vuelo=.35},
   const k=(w[0]+w[1])/2,r=(w[1]-w[0])/2+alero
   return perfil.map(([f])=>k+f*r)
  }
- const A=s0-vuelo,B=s1+vuelo,n=partes(B-A,paso),ancha=canto>.2,costura=tinta(tono(techo,.8)),otro=tinta(tono(techo,.95))
+ const [va,vb]=Array.isArray(vuelo)?vuelo:[vuelo,vuelo],A=s0-va,B=s1+vb,n=partes(B-A,paso)
+ // Partes [t0,t1] de un paño (de W0 a W1 a lo ancho) que quedan fuera de los huecos.
+ const fuera=(W0,W1)=>{
+  if(!huecos)return [[0,1]]
+  let r=[[0,1]]
+  for(const [d0,d1] of huecos){
+   const a=(d0-W0)/(W1-W0),b=(d1-W0)/(W1-W0),t0=min(a,b),t1=max(a,b)
+   r=r.flatMap(([x,y])=>t1<=x||t0>=y?[[x,y]]:[...(t0>x?[[x,t0]]:[]),...(t1<y?[[t1,y]]:[])])
+  }
+  return r.filter(([x,y])=>y-x>.01)
+ },ancha=canto>.2,costura=tinta(tono(techo,.8)),otro=tinta(tono(techo,.95))
  let u=A,U=corte(u)
  const tapa=(s,W,signo)=>{for(let i=0;i<perfil.length-1;i++){
   const a=signo>0?i:i+1,b=signo>0?i+1:i
   obra.q(X(F,s,W[b]),alto+perfil[b][1]-canto,Z(F,s,W[b]),X(F,s,W[a]),alto+perfil[a][1]-canto,Z(F,s,W[a]),
    X(F,s,W[a]),alto+perfil[a][1],Z(F,s,W[a]),X(F,s,W[b]),alto+perfil[b][1],Z(F,s,W[b]),borde,m)
  }}
- tapa(A,U,-1)
+ if(tapas[0])tapa(A,U,-1)
  for(let k=1;k<=n;k++){
   const v=A+(B-A)*k/n,V=corte(v)
   for(let i=0;i<perfil.length-1;i++){
    const h=alto+perfil[i][1],g=alto+perfil[i+1][1],claro=luz.includes(i)
-   ;(claro?vidrio:obra).q(X(F,u,U[i]),h,Z(F,u,U[i]),X(F,u,U[i+1]),g,Z(F,u,U[i+1]),X(F,v,V[i+1]),g,Z(F,v,V[i+1]),X(F,v,V[i]),h,Z(F,v,V[i]),claro?luzCenital:k&1?otro:c,m)
+   for(const [t0,t1] of fuera(U[i],U[i+1])){
+    const a=U[i]+(U[i+1]-U[i])*t0,b=U[i]+(U[i+1]-U[i])*t1,A2=V[i]+(V[i+1]-V[i])*t0,B2=V[i]+(V[i+1]-V[i])*t1,ha=h+(g-h)*t0,hb=h+(g-h)*t1
+    ;(claro?vidrio:obra).q(X(F,u,a),ha,Z(F,u,a),X(F,u,b),hb,Z(F,u,b),X(F,v,B2),hb,Z(F,v,B2),X(F,v,A2),ha,Z(F,v,A2),claro?luzCenital:k&1?otro:c,m)
+    // Canto de la lámina en el borde del hueco.
+    if(t1<1)obra.q(X(F,u,b),hb-canto,Z(F,u,b),X(F,v,B2),hb-canto,Z(F,v,B2),X(F,v,B2),hb,Z(F,v,B2),X(F,u,b),hb,Z(F,u,b),borde,m)
+    if(t0>0)obra.q(X(F,v,A2),ha-canto,Z(F,v,A2),X(F,u,a),ha-canto,Z(F,u,a),X(F,u,a),ha,Z(F,u,a),X(F,v,A2),ha,Z(F,v,A2),borde,m)
+   }
    // Juntas engatilladas de la lámina, a través de la pendiente.
-   if(!ancha)tramos(0,1,1.2/(v-u),(q,_,j)=>{
+   if(!ancha&&!huecos)tramos(0,1,1.2/(v-u),(q,_,j)=>{
     const s=u+(v-u)*q+.02,A=U[i]+(V[i]-U[i])*q,D=U[i+1]+(V[i+1]-U[i+1])*q
     o.detalle.q(X(F,s,A),h+.022,Z(F,s,A),X(F,s,D),g+.022,Z(F,s,D),X(F,s+.055,D),g+.022,Z(F,s+.055,D),X(F,s+.055,A),h+.022,Z(F,s+.055,A),claro?borde:j&1?costura:borde,m)
    })
@@ -435,11 +453,14 @@ function cubierta(o,p,F,s0,s1,{alto,alero,perfil,luz,techo,canto=.17,vuelo=.35},
   // Cielo raso: da espesor a la lámina y es la cara que proyecta la sombra.
   for(let i=0;i<perfil.length-1;i++)if(!luz.includes(i)){
    const h=alto+perfil[i][1]-canto,g=alto+perfil[i+1][1]-canto
-   o.detalle.q(X(F,v,V[i]),h,Z(F,v,V[i]),X(F,v,V[i+1]),g,Z(F,v,V[i+1]),X(F,u,U[i+1]),g,Z(F,u,U[i+1]),X(F,u,U[i]),h,Z(F,u,U[i]),raso,m)
+   for(const [t0,t1] of fuera(U[i],U[i+1])){
+    const a=U[i]+(U[i+1]-U[i])*t0,b=U[i]+(U[i+1]-U[i])*t1,A2=V[i]+(V[i+1]-V[i])*t0,B2=V[i]+(V[i+1]-V[i])*t1,ha=h+(g-h)*t0,hb=h+(g-h)*t1
+    o.detalle.q(X(F,v,A2),ha,Z(F,v,A2),X(F,v,B2),hb,Z(F,v,B2),X(F,u,b),hb,Z(F,u,b),X(F,u,a),ha,Z(F,u,a),raso,m)
+   }
   }
   u=v;U=V
  }
- tapa(B,U,1)
+ if(tapas[1])tapa(B,U,1)
 }
 // Cubierta plana para contornos irregulares, con antepecho.
 function placa(o,p,alto,c,frente=.38){
@@ -603,6 +624,30 @@ function luminarias(o,F,p,a,b,h,paso=4.8){
   }
  })
 }
+// Tramos [s0,s1] del andén p bajo los huecos de la cubierta (pisoTM.huecosTechoVigentes), ordenados.
+function huecosCubierta(e,p,F,a,b){ // F va relativo al centro de la estación (e.x, e.z); los huecos, en coordenadas del mundo
+ const r=[]
+ for(const h of huecosTechoVigentes()){const [X0,Z0,X1,Z1]=h
+  const x0=X0-e.x,z0=Z0-e.z,x1=X1-e.x,z1=Z1-e.z,sa=(x0-F.ox)*F.tx+(z0-F.oz)*F.tz,sb=(x1-F.ox)*F.tx+(z1-F.oz)*F.tz,u=max(a,min(sa,sb)-.4),v=min(b,max(sa,sb)+.4)
+  if(v-u<.5)continue
+  const d=((x0+x1)/2-F.ox)*F.nx+((z0+z1)/2-F.oz)*F.nz,w=ancho(p,F,(u+v)/2),hw=h[4]??1
+  if(w&&d>w[0]-.5&&d<w[1]+.5)r.push([u,v,d-hw,d+hw])
+ }
+ return r.sort((p,q)=>p[0]-q[0])
+}
+// La cubierta de a a b, partida donde la atraviesa una escalera o un ascensor del metro: en esos tramos sólo se abre el ancho del
+// hueco; los cortes interiores no llevan vuelo ni tapa.
+function cubiertaAbierta(o,e,p,F,a,b,st,paso){
+ const hs=huecosCubierta(e,p,F,a,b)
+ if(!hs.length)return cubierta(o,p,F,a,b,st,paso)
+ const cortes=[...new Set([a,b,...hs.flatMap(([u,v])=>[u,v])])].filter(s=>s>=a&&s<=b).sort((x,y)=>x-y),v0=st.vuelo??.35
+ for(let i=0;i+1<cortes.length;i++){
+  const s0=cortes[i],s1=cortes[i+1],m=(s0+s1)/2
+  if(s1-s0<.05)continue
+  const huecos=hs.filter(([u,v])=>u<m&&v>m).map(([,,d0,d1])=>[d0,d1])
+  cubierta(o,p,F,s0,s1,{...st,vuelo:[s0===a?v0:0,s1===b?v0:0],tapas:[s0===a,s1===b],huecos:huecos.length?huecos:null},paso)
+ }
+}
 // ---- Tipos -----------------------------------------------------------------
 function ejeDe(e,p){ // marco sobre el lado más largo, en el sentido del grupo
  let l=0,r=null
@@ -623,7 +668,8 @@ const rutasDe=(e,p,borde)=>rutasVagon(e,p,borde).map(c=>'r'+c)
 
 function vagon(o,e,p,st){
  const F=ejeDe(e,p),[a,b]=largo(p,F),marcoT=tinta(st.marco),zona=zonaTM(e),film=tinta(0xb7cccf,.2),franja=tinta(zonas[zona][0])
- cubierta(o,p,F,a,b,st,o.paso*.75+1.5)
+ // Con la Línea 1 en operación, la cubierta se abre donde baja a este andén una escalera o un ascensor del metro.
+ cubiertaAbierta(o,e,p,F,a,b,st,o.paso*.75+1.5)
  losetas(o,p,F,1.6)
  vigas(o,p,F,a,b,st.alto-.02,st.viga)
  luminarias(o,F,p,a,b,st.alto-.27)
@@ -717,7 +763,10 @@ function vagon(o,e,p,st){
 function pasillo(o,e,p,st){ // transición entre vagones y conexión entre andenes
  const F=ejeDe(e,p),[a,b]=largo(p,F),h=st.alto-.42,irregular=p.ps.length>6||p.area/((b-a)*max(...[.2,.5,.8].map(f=>{const w=ancho(p,F,a+(b-a)*f);return w?w[1]-w[0]:1})))<.86
  if(irregular)placa(o,p,h,st.techo)
- else cubierta(o,p,F,a,b,{...st,alto:h,alero:.28,vuelo:-.12,perfil:st.perfil.map(([f,y])=>[f,y*.45]),luz:st.luz,canto:.12})
+ else{
+  const lona={...st,alto:h,alero:.28,vuelo:-.12,perfil:st.perfil.map(([f,y])=>[f,y*.45]),luz:st.luz,canto:.12}
+  cubiertaAbierta(o,e,p,F,a,b,lona)
+ }
  losetas(o,p,F,1.6)
  if(!irregular)vigas(o,p,F,a+.3,b-.3,h-.02,st.viga,5.2)
  luminarias(o,F,p,a,b,h-.26,7)
