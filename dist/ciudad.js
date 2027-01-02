@@ -1,5 +1,6 @@
 import {R} from './nivelGrafico.js'
 import {numeroCarriles} from './demarcacion.js'
+import {despejarCentroCali72,rayaEnCajaCali72,arbolEnSeparadorCali72,redondearAndenServiteca} from './calle72OccidenteDatos.js'
 import {interiorAutonorte,andenesExteriores,dibujarSeparadoresNorte} from './medianaNorte.js'
 import {sectorUrbano,sectorRural,alcanceCelda} from './urbana.js'
 import {completar85} from './frentes85.js'
@@ -133,9 +134,11 @@ function abrir(d,id){
    }
  }
  for(const p of d[4])metros(p)
+ if(id==='-23_4')redondearAndenServiteca(d)
  for(const p of d[0].retirados??[])metros(p)
  for(let i=6;i<=7;i++)for(const p of d[i]||[]){p[0]/=10;p[1]/=10;p[2]/=1000;p[3]/=i===6?10:100}
  for(const p of d[5]){p[1]/=10;p[2]/=10}
+ if(id==='-24_4')despejarCentroCali72(d)
  despejarTM(id,d)
  // La antigua cuadrícula recortaba los índices al borde del mapa. Los
  // registros exteriores de las ampliaciones pertenecen a su propia celda.
@@ -158,6 +161,7 @@ function abrir(d,id){
  }
  d[3]=arbolesLibres(id,d)
  ponerPaseos(id,d)
+ if(id==='-24_4')d[3]=d[3].filter(([x,z])=>!arbolEnSeparadorCali72(x,z))
  d.ids=ids
  return d
 }
@@ -468,6 +472,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
   acabado:(...a)=>{for(const f of verdes){const q=f.acabado?.(...a);if(q)return q}},duro:(x,z)=>verdes.find(f=>f(x,z))?.duro?.(x,z)})
  // En la Séptima, solo el eje longitudinal tiene pavimento específico.
  const cicloPropio=typeof conjuntoDe==='function'?conjuntoDe(i+'_'+j)?.find(g=>g.mod.ciclorutaOriginal)?.mod:null
+ const cicloPintado=typeof conjuntoDe==='function'?conjuntoDe(i+'_'+j)?.find(g=>g.mod.ciclorutaPintada)?.mod:null
  bordes=(cicloPropio?.bordesSeptima?.(bordes)??bordes).map(rectificar)
  if(centro)bordes=centro.bordes(bordes)
  const bordillo=extremos(bordes),ciclo=extremos(zonas.filter(([t])=>t===7).map(([,r])=>r))
@@ -557,9 +562,20 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
     q=recorte(recorte(q,1,-a,0),-1,-d,l)
     q=recorte(recorte(q,0,1,1.18),0,-1,1.18)
     if(q.length<3)return
-    if(calle)emitir(q,'road',asfaltoCiclo,sobre,6.3)
+    const verde=calle&&r.pintada
+    if(verde)emitir(q,'paint',0x83a65c,sobre,1)
+    else if(calle)emitir(q,'road',asfaltoCiclo,sobre,6.3)
     else emitir(q,'old',concretoCiclo,.016,3.2)
     if(nivel<2)return
+    if(verde){
+     let s0=l,s1=0
+     for(const [s] of q){s0=min(s0,s);s1=max(s1,s)}
+     for(let s=floor(s0/1.5)*1.5;s<s1;s+=1.5)for(const signo of [-1,1]){
+      const borde=recorte(recorte(q,0,signo,-.78),0,-signo,1.18)
+      emitir(recorte(recorte(borde,1,0,-s),-1,0,s+.75),'paint',0xd9d6c6,marca,1)
+     }
+     return
+    }
     if(calle)for(const signo of [-1,1])emitir(recorte(q,0,signo,cruce?-1.07:-1.111),'paint',0xc9c5b5,marca,1)
     const linea=recorte(recorte(q,0,1,.046),0,-1,.046)
     if(linea.length<3)return
@@ -585,7 +601,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
     if(!cruces.some(([px,pz,,,w])=>(a-px)**2+(d-pz)**2<(w+3)**2))marcas.push({s,capas:[]})
    }
    if(nivel){
-    const tramo={P,x,z,u,v,l,a,d,fase,marcas,x0:min(x,X)-2.2,x1:max(x,X)+2.2,z0:min(z,Z)-2.2,z1:max(z,Z)+2.2}
+    const tramo={P,x,z,u,v,l,a,d,fase,marcas,pintada:!!cicloPintado?.ciclorutaPintada(x,z,X,Z),x0:min(x,X)-2.2,x1:max(x,X)+2.2,z0:min(z,Z)-2.2,z1:max(z,Z)+2.2}
     ciclos.push(tramo)
     for(let i=floor(tramo.x0/ladoCiclo);i<=floor(tramo.x1/ladoCiclo);i++)for(let j=floor(tramo.z0/ladoCiclo);j<=floor(tramo.z1/ladoCiclo);j++){
      const clave=claveCiclo(i,j),lista=ciclosPorCelda.get(clave)
@@ -901,6 +917,7 @@ function* fasesSuelo(b,i,j,[red,predios,zonas,arboles,bordes,,,pasos=[]],nivel,o
    }
    for(let k=1;k<carriles;k++)for(let s=2.7;s<l-1;s+=6.7){
     const t=s+1.55,o=(2*k/carriles-1)*w
+    if(i===-24&&j===4&&rayaEnCajaCali72(x+s*u-o*v,z+s*v+o*u,x+min(s+3.15,l)*u-o*v,z+min(s+3.15,l)*v+o*u))continue
     if(enCentro(x+t*u,z+t*v)||libres.some(h=>abs(h-t)<3.87))continue
    if(obra94?.enCebra94(x+t*u-o*v,z+t*v+o*u))continue
     if(ciclos.some(c=>{

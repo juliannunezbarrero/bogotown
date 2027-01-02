@@ -203,6 +203,9 @@ function marcarCiegas(){
  }
 }
 function giroLegal(s,t){
+ // La Calle 72 hacia el oriente no gira a la izquierda hacia el norte.
+ if(s.b.x>=-6194&&s.b.x<=-6176&&s.b.z>=855&&s.b.z<=871&&
+    s.v*t.u-s.u*t.v>.65&&s.u>.7)return false
  return (t.b.x!==s.a.x||t.b.z!==s.a.z)&&s.u*t.u+s.v*t.v>=-.22
 }
 function siguiente(s,r,salidas=s.b.salidas){
@@ -218,6 +221,26 @@ function siguiente(s,r,salidas=s.b.salidas){
   }
   if(t.ciega)score-=20
   if(score>puntos){mejor=t;puntos=score}
+ }
+ // La elección del giro queda fijada al extender la ruta, antes del semáforo.
+ if(r&&!r.corredor&&s.b.x>=-6194&&s.b.x<=-6176&&s.b.z>=855&&s.b.z<=871){
+  // Los cuatro nodos pertenecen a un mismo cruce: después de girar en uno,
+  // mantener el rumbo hasta salir, sin escoger otro giro en el siguiente.
+  let yaGiro=false
+  for(let i=r.pasos.length-2;i>=0&&i>=r.pasos.length-8;i--){
+   const a=r.pasos[i].s,b=r.pasos[i+1].s,p=a.b
+   if(p.x< -6194||p.x> -6176||p.z<855||p.z>871)break
+   if(abs(a.v*b.u-a.u*b.v)>.65){yaGiro=true;break}
+  }
+  if(!yaGiro){
+   const mezcla=Math.imul(r.semilla^claveNodo(s.b.x,s.b.z),0x45d9f3b)
+   const opcion=((mezcla^mezcla>>>16)>>>0)%3
+   for(const t of salidas){
+    if(!giroLegal(s,t)||t.ciega||t.nivelRuta||t.subterraneo!==undefined)continue
+    const giro=s.v*t.u-s.u*t.v
+    if(opcion===0&&giro>.65||opcion===1&&giro<-.65||opcion===2&&s.u*t.u+s.v*t.v>.88){mejor=t;break}
+   }
+  }
  }
  // En una glorieta el rumbo siempre favorece seguir por el anillo, que OSM
  // deja sin nombre. Repartir en cada boca, con otra suerte en cada vuelta.
@@ -596,7 +619,13 @@ function limite(q,r,p){
    // El que ya entró al cruce conserva el paso. Al llegar juntos cede la vía menor.
    const otro=-lateral/giro,cruce=frente+otro*cos(t.a-q.a)
    if(otro< -4-(t.bus&&t.contorno?t.contorno.largo+t.contorno.centro-2.24:0)||cruce<3.4||cruce>17+extra||otro>18)continue
-   const preferencia=urgente!==!!t.emergencia?urgente:r.tipo>b.tipo||r.tipo===b.tipo&&r.orden<b.orden
+   // En la Cali con 72 manda el acceso con verde; quien ya entró también
+   // conserva prioridad para despejar el cruce. La distancia de seguridad
+   // sigue protegiendo a un vehículo que esté inmediatamente delante.
+   const prioridadCali=!!q.prioridadCali72!==!!t.prioridadCali72&&
+    (q.x>=-6213&&q.x<=-6157&&q.z>=837&&q.z<=890)&&
+    (t.x>=-6213&&t.x<=-6157&&t.z>=837&&t.z<=890)
+   const preferencia=prioridadCali?!!q.prioridadCali72:urgente!==!!t.emergencia?urgente:r.tipo>b.tipo||r.tipo===b.tipo&&r.orden<b.orden
    if(otro<4||!preferencia&&otro<b.v*(cruce/r.vel+1.15)+4.3)
     maximo=min(maximo,max(0,(cruce-5.3-extra)*1.07))
   }

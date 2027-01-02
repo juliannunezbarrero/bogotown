@@ -2,6 +2,7 @@
 // fase por intersección, también cuando la ruta cambia de celda.
 import {cierre,esperaPaso,hallado} from './calzadaCerrada.js'
 import {haySemaforo} from './semaforosDatos.js'
+import {enCruceCali72,dentroCali72,accesoCali72,faseCali72,finAmbarCali72,giroCali72,paradasCali72,salidaOcupadaCali72} from './semaforoCali72.js'
 const {abs,sin,cos,min,max,sqrt,round}=Math
 const chico=[
  {x:95.9,z:1.9,u:0,v:-1,radio:7,desfase:0,peatonal:true},
@@ -143,32 +144,40 @@ export function crearMovilidad(trafico,estacionados){
   return false
  }
  function regular(q,r){
-  q.enFila=false;q.hastaRojo=Infinity
+  q.enFila=false;q.hastaRojo=Infinity;q.prioridadCali72=dentroCali72(q.x,q.z)
   if(abs(q.nivel||0)>.7||q.nivelRuta||q.subterraneo)return Infinity
   const u=sin(q.a),v=-cos(q.a),largo=q.ride?1:(q.contorno?.largo??2.24)-(q.contorno?.centro??0)
   let tope=servicio(q,r)
   // En el mapa cada acceso usa la normal de su línea de detención. Una vía
   // paralela, la calzada opuesta y un carro que ya entró quedan fuera.
   const lista=accesos.length?accesos:cruces
-  let proximo=null,distancia=Infinity,rojo=Infinity,principal=false
+  let proximo=null,distancia=Infinity,rojo=Infinity,principal=false,finEspecial=null,paradaCali=Infinity
   for(const a of lista){
-   const dx=a.x-q.x,dz=a.z-q.z
-   if(abs(dx)>55||abs(dz)>55)continue
    const e=a.cruce??a,dirigido=!!a.cruce
    const U=dirigido?a.u:u,V=dirigido?a.v:v
    if(dirigido&&u*U+v*V<.8)continue
-   const d=dx*U+dz*V-(dirigido?0:e.radio)-largo
+   const especial=enCruceCali72(e.x,e.z),acceso=especial?accesoCali72(U,V):0
+   if(especial&&dentroCali72(q.x,q.z))continue
+   const linea=especial?paradasCali72[acceso]:null
+   const dx=(linea?linea[0]:a.x)-q.x,dz=(linea?linea[1]:a.z)-q.z
+   if(abs(dx)>55||abs(dz)>55)continue
+   const d=dx*U+dz*V-(dirigido||especial?0:e.radio)-largo
    if(d<-.55||d>=rojo||abs(dx*V-dz*U)>(dirigido?a.ancho:e.radio-.25))continue
    const eje=dirigido?a.principal:abs(e.u*u+e.v*v)>.71
-   const color=fase(reloj,e,eje)
+   if(especial&&d>=0)paradaCali=min(paradaCali,d)
+   const giro=especial&&r?giroCali72(r.pasos,r.i):false
+   const color=especial?faseCali72(reloj,acceso,giro):fase(reloj,e,eje)
+   if(especial&&color===2)q.prioridadCali72=true
    if(color===0)rojo=d
-   else if(color===1&&d<distancia){proximo=e;distancia=d;principal=eje}
+   else if(color===1&&d<distancia){proximo=e;distancia=d;principal=eje;finEspecial=especial?finAmbarCali72(reloj,acceso,giro):null}
   }
+  const esperaCaja=paradaCali<Infinity&&salidaOcupadaCali72(trafico,q,u,v)
+  if(esperaCaja)rojo=min(rojo,paradaCali)
   if(proximo&&distancia<rojo){
    // Una decisión por amarillo, aunque se recargue la celda. El vehículo
    // debe poder franquear la línea antes del rojo para comprometerse.
    const plan=planSemaforo(proximo)
-   const fin=reloj-(reloj+proximo.desfase)%plan.ciclo+(principal?plan.verde:plan.fin)+ambar
+   const fin=finEspecial??reloj-(reloj+proximo.desfase)%plan.ciclo+(principal?plan.verde:plan.fin)+ambar
    if(q.ambarX!==proximo.x||q.ambarZ!==proximo.z||abs(q.venceAmbar-fin)>.001){
     q.ambarX=proximo.x;q.ambarZ=proximo.z;q.venceAmbar=fin
     const velocidad=max(0,r?.v??q.marcha??0)
@@ -178,7 +187,7 @@ export function crearMovilidad(trafico,estacionados){
    if(!q.pasar)rojo=distancia
   }
   // En emergencia se pasa el rojo, pero bajando la velocidad; los demás le ceden el cruce (transito.js).
-  if(rojo<Infinity&&q.emergencia)tope=min(tope,rojo<18?7:Infinity)
+  if(rojo<Infinity&&q.emergencia&&!esperaCaja)tope=min(tope,rojo<18?7:Infinity)
   else if(rojo<Infinity){
    q.hastaRojo=max(0,rojo)
    tope=min(tope,aproximacion(rojo))
