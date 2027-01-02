@@ -52,8 +52,46 @@ function partir(a,b,max,fn){
  const n=Math.ceil(L/max),g=Math.atan2(dz,dx)
  for(let i=0;i<n;i++)fn(x+dx*(i+.5)/n,z+dz*(i+.5)/n,L/n,g)
 }
+// Acceso de la Línea 1: la vía de bajada y la de subida siguen separadas por el ramal de servicio hasta el cambiavías del fondo,
+// donde se juntan en una sola (la cola) en la que los trenes cambian de sentido. 'pts' es el eje del ramal en ejes del patio, con
+// la distancia d desde la entrada; desvio(q) es cuánto se aparta cada vía del eje (1 = media entrevía); punto(q,lado) da la vía
+// de bajada (lado -1) o de subida (lado 1). Lo usan metroLinea.js para la marcha y este módulo para el dibujo.
+const RAMAL_ACCESO=1146037831,LARGO_TREN_PATIO=135,MEDIA_ENTREVIA=2.0975,JUNTA=60
+export const accesoPatio=(()=>{
+ const r=ramales.find(x=>x[0]===RAMAL_ACCESO)[1],pts=[]
+ let d=0
+ for(let i=0;i<r.length;i++){
+  let [u,v]=r[i]
+  if(i){const [u0,v0]=r[i-1];if(v>=340&&v0<340){u=u0+(u-u0)*(340-v0)/(v-v0);v=340}d+=Math.hypot(u-pts.at(-1)[0],v-pts.at(-1)[1])}
+  pts.push([u,v,d]);if(v===340)break
+ }
+ const largo=d,aguja=largo-LARGO_TREN_PATIO-25
+ const desvio=q=>q>=aguja?0:q<=aguja-JUNTA?1:(t=>t*t*(3-2*t))((aguja-q)/JUNTA)
+ function punto(q,lado){
+  let i=1;while(i<pts.length-1&&pts[i][2]<q)i++
+  const [u0,v0,d0]=pts[i-1],[u1,v1,d1]=pts[i],t=Math.max(0,Math.min(1,(q-d0)/(d1-d0||1))),du=u1-u0,dv=v1-v0,l=Math.hypot(du,dv)||1
+  // La de bajada queda hacia (-dv,du) de la marcha hacia adentro, del mismo lado que en el viaducto.
+  const o=-lado*MEDIA_ENTREVIA*desvio(q)
+  return [u0+du*t-dv/l*o,v0+dv*t+du/l*o]
+ }
+ return {pts,largo,aguja,desvio,punto}
+})()
+// Las dos vías del acceso hasta el cambiavías; el ramal mismo se dibuja desde ahí (la cola y su continuación al garaje).
+{
+ const {aguja,punto}=accesoPatio
+ for(const lado of [-1,1])for(let q=0;q<aguja;){const q1=Math.min(aguja,q+(q>aguja-JUNTA-10?5:12)),[u0,v0]=punto(q,lado),[u1,v1]=punto(q1,lado)
+  registrar((u0+u1)/2,(v0+v1)/2,'via',[(u0+u1)/2,(v0+v1)/2,Math.hypot(u1-u0,v1-v0),Math.atan2(v1-v0,u1-u0),lado<0?1:2]);q=q1}
+}
+// Vías de otros ramales que caerían encima de las del acceso (a menos de 3 m, antes del cambiavías): no se dibujan.
+const muestrasAcceso=[];for(let q=0;q<accesoPatio.aguja;q+=4)for(const lado of [-1,1])muestrasAcceso.push(accesoPatio.punto(q,lado))
+const pisaAcceso=(u,v)=>muestrasAcceso.some(([a,b])=>Math.abs(a-u)<3&&Math.abs(b-v)<3&&Math.hypot(a-u,b-v)<3)
 for(const [id,r] of ramales){
- for(let j=1;j<r.length;j++)partir(r[j-1],r[j],14,(x,z,l,g)=>registrar(x,z,'via',[x,z,l,g,id]))
+ let d=0
+ for(let j=1;j<r.length;j++){const d0=d;d+=Math.hypot(r[j][0]-r[j-1][0],r[j][1]-r[j-1][1])
+  partir(r[j-1],r[j],14,(x,z,l,g)=>{
+   if(id===RAMAL_ACCESO){if(d0+Math.hypot(x-r[j-1][0],z-r[j-1][1])<accesoPatio.aguja)return}
+   else if(pisaAcceso(x,z))return
+   registrar(x,z,'via',[x,z,l,g,id])})}
 }
 for(let j=1;j<recinto.length;j++){
  if(j===7||j===12)continue // Paso de los rieles y entrada principal
@@ -67,7 +105,8 @@ export const navesPatio=[
  ['Administración',337,669,21,43,-.025,15.1],
  ['Tratamiento de agua',380,533,19.6,86,-.027,6.8],
  ['Subestación',383,667,17.4,61,-.03,7.6],
- ['Lavado',359,9.6,10,40,Math.PI/2-.022,6.6],
+ // El lavado va junto a la cerca sur, afuera del gálibo de las dos vías del acceso de la Línea 1.
+ ['Lavado',359,-8.5,10,40,Math.PI/2-.022,6.6],
  ['Control',313,777,32,11,-.03,5.5],
  ['Servicios',223,59,44,16,-.03,7.2],
  ['Portería',405,738,11.5,44,-.035,4.6]
@@ -89,8 +128,11 @@ for(const [x,z,d,l]of [[125,592,74,431],[238,620,143,277],[348,578,34,127],[367,
 export const vasosPatio=[[170,133,20,61],[197,145,18,61],[222,158,16,57],[247,171,14,55]]
 for(const [x,z,w,l]of vasosPatio)registrar(x,z,'aux',[x,z,w,l])
 for(const [x,z]of [[51,333],[79,399],[160,372],[218,394],[290,426],[323,363],[314,547],[317,665],[382,485],[368,790],[160,790],[64,610],[315,93],[222,41]])registrar(x,z,'luz',[x,z])
-// Composiciones estacionadas. Cada coche sigue el eje de su ramal.
-for(const [id,v]of [[1146037831,311],[1530244913,326],[1146037838,360],[1530244907,444],[1146037843,453],[1146037848,457],[1530244904,480]]){
+// Composiciones estacionadas. Cada coche sigue el eje de su ramal. Las dibuja metroMarcha.js con el modelo de metroTren.js
+// (el mismo de los trenes en marcha); aquí quedan su lugar y su choque.
+export const composicionesPatio=[]
+// Metidas en las naves (Garaje v≥376,5; Mantenimiento v≥481,5; Infraestructura v≥514): solo el primer coche queda afuera.
+for(const [id,v]of [[1146037836,353.2],[1530244913,353.2],[1146037838,353.2],[1530244907,458.2],[1146037843,458.2],[1146037848,458.2],[1530244904,490.7]]){
  const path=ramales.find(r=>r[0]===id)[1]
  for(let j=0;j<6;j++){
   const z=v+11.5+23.3*j
@@ -98,7 +140,7 @@ for(const [id,v]of [[1146037831,311],[1530244913,326],[1146037838,360],[15302449
    let [x0,z0]=path[k-1],[x1,z1]=path[k]
    if((z-z0)*(z-z1)>0||z1===z0)continue
    const dx=(x1-x0)/(z1-z0),x=x0+dx*(z-z0)
-   registrar(x,z,'tren',[x,z,-Math.atan(dx),j]);break
+   registrar(x,z,'tren',[x,z,-Math.atan(dx),j]);composicionesPatio.push([x,z,-Math.atan(dx),j]);break
   }
  }
 }
@@ -221,45 +263,6 @@ function* nave(b,n,[x,z,w,l,a,h,i,j,N],altura){
   }
  }
 }
-function coche(b,n,[x,z,a,j]){
- const {box,frente}=marco(b,x,z,a)
- box(negro,0,.68,0,2.54,.64,22.9)
- for(const z of [-7.75,7.75])box(metal,0,.4,z,2.6,.49,2.4)
- box(blanco,0,2.31,0,2.96,2.9,23)
- box(rojo,0,1.19,0,3,.65,23.04)
- if(n===2)for(const v of [-6.4,.1,6.6])box(metal,0,4.13,v,1.8,.17,3.1)
- box(rojo,0,3.68,0,3.01,.33,23.06)
- box('#b0bdc1',0,3.93,0,2.58,.32,19.8)
- for(const d of [-1,1]){
-  box(cristal,d*1.486,2.72,0,.037,1.22,22.85)
-  if(n){
-   for(const v of [-8.7,-2.9,2.9,8.7]){
-    box(rojo,d*1.522,2.16,v,.036,2.42,1.61)
-    box(negro,d*1.55,2.65,v,.03,1.1,1.3)
-    box(plata,d*1.57,2.16,v,.027,2.38,.056)
-   }
-   for(const v of [-6,0,6])box(blanco,d*1.525,2.73,v,.035,1.25,.33)
-  }
- }
- if(j===0||j===5){
-  const f=j===0?-1:1
-  box(rojo,0,2.22,f*11.41,3,2.93,.36)
-  box(negro,0,1.02,f*11.57,2.56,.45,.21)
-  box(metal,0,1.03,f*11.69,.52,.14,.13)
-  box(amarillo,0,3.24,f*11.62,.83,.08,.06)
-  for(const d of [-1,1]){
-   box(blanco,1.405*d,2.3,f*11.58,.1,1.91,.18)
-   box(negro,1.49*d,2.67,f*10.49,.083,1.5,1.83)
-  }
-  frente(negro,0,1.39,2.71,1.94,f*11.605,j===5)
-  frente('#314050',0,1.97,2.4,1.03,f*11.623,j===5)
-  for(const d of [-1,1]){
-   box('#fbf2cd',d*1.05,1.52,11.625*f,.42,.15,.11)
-   box('#fbf2cd',d*1.23,1.7,11.625*f,.065,.32,.11)
-   box(negro,d*.48,2.03,11.645*f,.8,.042,.04)
-  }
- }
-}
 export function* dibujar(b,{id},n,d,altura){
  const s=sectores.get(id)
  if(!s)return
@@ -286,7 +289,6 @@ export function* dibujar(b,{id},n,d,altura){
   if(++k%12===0)yield
  }
  for(const datos of s.edificio)yield* nave(b,n,datos,altura)
- if(n)for(const datos of s.tren){coche(b,n,datos);yield}
  for(const [x,z,l,a]of s.valla){
   const {box}=marco(b,x,z,a)
   box(malla,0,1.16,0,l,2.08,.08)

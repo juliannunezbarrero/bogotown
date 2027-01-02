@@ -1,0 +1,418 @@
+{
+ "estacion": 15,
+ "nombre": "Calle 63",
+ "direccion": "Av. Caracas entre Calle 61 y Calle 63",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado oriental de la Avenida Caracas, entre Calle 61 y Calle 63",
+   "lado": "E",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 4.8,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano (cicloparqueaderos)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.2,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.13,
+       "hasta": 0.45,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.22,
+       "hasta": 0.36,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.36,
+       "hasta": 0.66,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.05,
+      0.42
+     ],
+     "ascensores": [
+      0.47
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.08,
+       "hasta": 0.18,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.22,
+       "hasta": 0.62,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.67,
+       "hasta": 0.85,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.85,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.06
+      },
+      {
+       "cara": "via",
+       "pos": 0.92
+      },
+      {
+       "cara": "extremo_72",
+       "pos": 0.7
+      }
+     ],
+     "escaleras": [
+      0.1,
+      0.41,
+      0.85
+     ],
+     "ascensores": [
+      0.37,
+      0.79
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "paga_tm",
+       "desde": 0,
+       "hasta": 0.15,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.18,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.18,
+       "hasta": 0.82,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.18,
+       "hasta": 0.85,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.33,
+       "hasta": 0.65,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.82,
+       "hasta": 0.86,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.09,
+      0.22,
+      0.56,
+      0.75
+     ],
+     "ascensores": [
+      0.76
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (plataforma de embarque)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.62,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.62,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.13,
+      0.48,
+      0.84
+     ],
+     "ascensores": [
+      0.81
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D1",
+   "ubicacion": "costado occidental de la Avenida Caracas, junto a la Calle 63",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 0.45,
+   "extremo": "hacia Calle 72",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.6
+      }
+     ],
+     "escaleras": [
+      0.6
+     ],
+     "ascensores": [
+      0.3
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.55
+     ],
+     "ascensores": [
+      0.25
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (plataforma de embarque)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": []
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D2",
+   "ubicacion": "costado occidental de la Avenida Caracas, junto a la Calle 61",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 1.25,
+   "extremo": "hacia Gibraltar",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso (acceso desde la calle)",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.6,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.6,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_72",
+       "pos": 0.3
+      },
+      {
+       "cara": "via",
+       "pos": 0.9
+      }
+     ],
+     "escaleras": [
+      0.65
+     ],
+     "ascensores": [
+      0.65
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso (ingreso área paga)",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.62,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.62,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.4,
+      0.6
+     ],
+     "ascensores": [
+      0.65
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso (plataforma de embarque)",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.7,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.7,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.4
+     ],
+     "ascensores": [
+      0.65
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "notas": "D1 y D2 no son alargados en el sentido de la línea: proporcion_largo_ancho = largo paralelo a la vía / fondo perpendicular (D1 0.45, más profundo que largo) y sus fracciones van siempre a lo largo de la línea. En caras de extremo (extremo_72) pos se mide 0 = lado calle, 1 = lado vía. En el primer piso A son tres cuerpos separados, con pasos a nivel de calle en ~0.18-0.22 y ~0.62-0.67 (arriba es continuo). El sótano de A solo ocupa desde el extremo Gibraltar hasta ~0.66. El segundo piso une A con D1 por una pasarela paga del metro y A con D2 por una pasarela paga de TransMilenio, que baja con escalera y ascensor al separador central; sus flechas son ingresos con torniquete, no de calle. En el tercer piso las pasarelas a los andenes laterales salen de D1 (1), D2 (1) y A (varias); en D2 hay un vacío en el extremo norte, lado calle (aprox. 0.7-1). Posiciones de escaleras, ascensores y límites de zonas estimadas a ojo sobre la axonometría.",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Plano p.1 (norte arriba): D1 junto a Calle 63, D2 junto a Calle 61, A al oriente. En la axonometría D1 queda arriba-derecha respecto a D2 (extremo Calle 72) y A abajo-derecha (E). Coincide con el juego: O pequeño hacia Calle 72, O hacia Gibraltar y E.",
+ "pasarelas": [
+  {
+   "une": [
+    "A",
+    "D2"
+   ],
+   "nivel": 2,
+   "pos": 0.21,
+   "tipo": "paga_tm",
+   "ancho_m": 5,
+   "baja_a_tm": true,
+   "nota": "Pasarela roja (paga TransMilenio) con ensanche hexagonal alrededor de una columna; en el separador central baja con escalera (hacia Gibraltar) y ascensor (hacia Calle 72) a la estación de TransMilenio."
+  },
+  {
+   "une": [
+    "A",
+    "D1"
+   ],
+   "nivel": 2,
+   "pos": 0.8,
+   "tipo": "paga_metro",
+   "ancho_m": 5,
+   "baja_a_tm": false,
+   "nota": "Pasarela morada (paga del metro), ondulada y ensanchada en el centro alrededor de una columna; sin bajada al separador."
+  }
+ ]
+}

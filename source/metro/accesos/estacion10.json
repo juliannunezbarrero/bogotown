@@ -1,0 +1,356 @@
+{
+ "estacion": 10,
+ "nombre": "Santa Isabel",
+ "direccion": "Calle 1 / Carrera 24 - Carrera 24C",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado sur de la Calle 1",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 5.5,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso · acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.2,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.28,
+       "hasta": 0.4,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.4,
+       "hasta": 0.66,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.72,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.32
+      },
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0.28
+      }
+     ],
+     "escaleras": [
+      0.4
+     ],
+     "ascensores": [
+      0.39
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso · ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.29,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.29,
+       "hasta": 0.48,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.38,
+       "hasta": 0.8,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.48,
+       "hasta": 0.78,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.78,
+       "hasta": 0.9,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.84,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.46,
+      0.51,
+      0.75
+     ],
+     "ascensores": [
+      0.4,
+      0.75
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso · plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.21,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.21,
+       "hasta": 0.89,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.21,
+       "hasta": 0.92,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.89,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.23,
+      0.4,
+      0.82
+     ],
+     "ascensores": [
+      0.4,
+      0.82
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado norte de la Calle 1",
+   "lado": "N",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 4.7,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano · cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.52,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.52,
+       "hasta": 0.82,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.64,
+       "hasta": 0.77,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.59,
+       "hasta": 0.64,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.82,
+       "hasta": 0.96,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.48,
+      0.69
+     ],
+     "ascensores": [
+      0.39
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso · acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.18,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.3,
+       "hasta": 0.42,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.42,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0.3
+      },
+      {
+       "cara": "via",
+       "pos": 0.32
+      }
+     ],
+     "escaleras": [
+      0.42
+     ],
+     "ascensores": [
+      0.39
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso · ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.3,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.3,
+       "hasta": 0.47,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.41,
+       "hasta": 0.82,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.48,
+       "hasta": 0.76,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.78,
+       "hasta": 0.99,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.82,
+       "hasta": 0.98,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.47,
+      0.52,
+      0.74
+     ],
+     "ascensores": [
+      0.42,
+      0.74
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso · plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.17,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.17,
+       "hasta": 0.31,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.17,
+       "hasta": 0.99,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.31,
+       "hasta": 0.98,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.2,
+      0.37,
+      0.81
+     ],
+     "ascensores": [
+      0.4,
+      0.81
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Mapa con norte arriba: D al norte y A al sur de la Calle 1. Las pasarelas oblicuas de A y D se inclinan hacia el oriente (Calle 72) al llegar al viaducto y en la axonometría están en el extremo superior derecho; extremos sin cambios.",
+ "notas": "Orientación: A al sur y D al norte de la Calle 1 (mapa); el extremo inferior izquierdo de la axonometría se tomó como Gibraltar (occidente), según las pasarelas diagonales del extremo oriental. 4 entradas desde la calle (2 por edificio): en cada uno, una en la cara del extremo hacia Gibraltar y otra en la cara larga hacia el viaducto, junto a la esquina; en las de extremo, 'pos' es la posición de esa cara a lo largo del eje. El primer piso está partido en volúmenes separados (huecos sin construir): A en tres (0-0.20, 0.28-0.66, 0.72-1), D en dos (0-0.18, 0.30-1); arriba cada edificio es continuo. Sótano solo en D; su flecha es el ingreso al cicloparqueadero (750 cupos), no una entrada de calle. Segundo piso: pasarela paga entre A y D cruzando bajo el viaducto (~0.62), torniquetes en ~0.64 (A) y ~0.63 (D). Tercer piso: andenes laterales; dos pasarelas por edificio hacia su andén (~0.22 y ~0.93-0.98, la oriental en diagonal). Fracciones, ascensores y proporciones estimados a ojo sobre la axonometría.",
+ "pasarelas": [{"une": ["A", "D"], "nivel": 2, "pos": 0.5, "tipo": "paga_metro", "ancho_m": 5, "baja_a_tm": false, "nota": "Única pasarela del segundo piso: área paga del metro, cruza bajo el viaducto con trazado ondulado que rodea una columna. pos medida sobre el andén (en fracción de los edificios sería ~0.62, porque el andén sobresale hacia la Calle 72)."}]
+}

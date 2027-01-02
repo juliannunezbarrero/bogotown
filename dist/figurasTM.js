@@ -7,6 +7,12 @@
 import {modeloPersona} from './modelosPersonas.js'
 import {prendasTM} from './prendasTM.js'
 import {ALTO_SILLON,conductorBus,timonBus} from './interiorArticulado.js'
+// Coches del metro alumbrados por dentro cerca del jugador (metroMarcha.js los llena en cada cuadro) para que los pasajeros tengan
+// la misma luz propia que el salón: sin ella quedan oscuros, con la luz de afuera, junto al forro claro.
+// Cada caja son dos vec4: centro (x, y, z) y medio largo; dirección del coche en xz, medio ancho y medio alto. `jugador`: 1 con el
+// jugador a bordo (metroMarcha.js alumbra su figura).
+export const MAX_SALONES=12
+export const salones={cajas:{value:new Float32Array(MAX_SALONES*8)},cuantas:{value:0},jugador:{value:0}}
 const {abs,acos,atan2,cos,floor,hypot,max,min,sin,sqrt,PI}=Math
 const paso=t=>t<0?0:t>1?1:t*t*(3-2*t)
 export const HUESOS=['Hips','Spine','Chest','Neck','Head','UpperArm_L','LowerArm_L','Hand_L','UpperArm_R','LowerArm_R','Hand_R',
@@ -364,8 +370,8 @@ export function figurasTM(T,scene,{movil=false,cargar=modeloPersona,indice,prepa
  const gente=new T.DataTexture(new Float32Array(ANCHO*FILAS_GENTE*4),ANCHO,FILAS_GENTE,T.RGBAFormat,T.FloatType)
  huesos.needsUpdate=gente.needsUpdate=true
  const D=gente.image.data,modelos=todas.map(()=>null),mallas=[],esfera=new T.Sphere(new T.Vector3(),1)
- const comunes={tmGente:{value:gente},tmHuesos:{value:huesos}}
- const vertice=`uniform highp sampler2D tmGente;uniform highp sampler2D tmHuesos;uniform int tmDesde;
+ const comunes={tmGente:{value:gente},tmHuesos:{value:huesos},tmSalones:salones.cajas,tmCuantos:salones.cuantas}
+ const vertice=`uniform highp sampler2D tmGente;uniform highp sampler2D tmHuesos;uniform int tmDesde;uniform vec4 tmSalones[${MAX_SALONES*2}];uniform int tmCuantos;varying float tmSalon;
 #ifndef USE_SKINNING
 attribute vec4 skinIndex;attribute vec4 skinWeight;
 #endif
@@ -404,6 +410,11 @@ mat3x4 hueso(int h,ivec2 f,float k){
  if(tmPieza>.5&&mod(floor(tmOtro.y/tmPieza),2.)<.5)tmPos=vec3(0.,.8,0.);
  tmPos=vec4(vec4(tmPos,1.)*piel,1.)*lugar;
  tmNor=vec4(vec4(tmNor,0.)*piel,0.)*lugar;
+ // Dentro de un coche del metro alumbrado (salones), por la cintura de la persona.
+ tmSalon=0.;
+ {vec3 raiz=(modelMatrix*vec4(vec4(0.,1.,0.,1.)*lugar,1.)).xyz;
+  for(int i=0;i<${MAX_SALONES};i++){if(i>=tmCuantos)break;vec4 c=tmSalones[2*i],e=tmSalones[2*i+1];vec3 d=raiz-c.xyz;
+   if(abs(dot(d.xz,e.xy))<c.w&&abs(d.x*e.y-d.z*e.x)<e.z&&abs(d.y)<e.w){tmSalon=1.;break;}}}
 `
  const colorear=`
  if(tmOtro.x<.996&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>=tmOtro.x)discard;
@@ -442,14 +453,14 @@ mat3x4 hueso(int h,ivec2 f,float k){
    Object.assign(s.uniforms,u)
    s.vertexShader=vertice+s.vertexShader.replace('#include <beginnormal_vertex>',cuerpo+'vec3 objectNormal=tmNor;')
     .replace('#include <begin_vertex>','vec3 transformed=tmPos;')
-   const cabeza='varying vec4 tmSup;varying vec4 tmInf;varying vec4 tmOtro;varying vec3 tmBolso;varying vec2 tmPrenda;varying float tmPieza;varying vec3 tmLocal;\n'
+   const cabeza='varying float tmSalon;varying vec4 tmSup;varying vec4 tmInf;varying vec4 tmOtro;varying vec3 tmBolso;varying vec2 tmPrenda;varying float tmPieza;varying vec3 tmLocal;\n'
    s.fragmentShader=(varios?'#define TM_VARIOS\n'+varios.map((t,i)=>i?`uniform sampler2D tmMapa${i};\n`:'').join(''):'')+cabeza+
     s.fragmentShader.replace('#include <map_fragment>',varios?colorear.replace('TM_MAPAS',varios.map((t,i)=>i?`else if(cual==${i})c=textureGrad(tmMapa${i},vMapUv,gx,gy);`:'').join('\n')):colorear)
    // La pantalla del celular alumbra un poco.
    s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',
-    '#include <emissivemap_fragment>\n if(tmPieza>.5&&tmPieza<1.5&&tmPrenda.x>.5)totalEmissiveRadiance+=vec3(.30,.36,.42);')
+    '#include <emissivemap_fragment>\n if(tmPieza>.5&&tmPieza<1.5&&tmPrenda.x>.5)totalEmissiveRadiance+=vec3(.30,.36,.42);\n totalEmissiveRadiance+=tmSalon*.7*diffuseColor.rgb*vec3(.97,.96,.92);')
   }
-  m.customProgramCacheKey=()=>'pasajeros-tm-1'+(varios?'v'+varios.length:'')
+  m.customProgramCacheKey=()=>'pasajeros-tm-2'+(varios?'v'+varios.length:'')
   return m
  }
  // Mancha de contacto bajo cada persona, todas en una sola llamada.

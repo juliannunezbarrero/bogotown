@@ -1,0 +1,359 @@
+{
+ "estacion": 2,
+ "nombre": "Portal Américas",
+ "direccion": "Av. Villavicencio / Carrera 86B - Carrera 86G",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "bajo el viaducto",
+   "lado": null,
+   "tipo": "mezzanine",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 6.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: cicloparqueadero bajo el viaducto",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.67,
+       "hasta": 0.76,
+       "franja": "todo"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.67,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "lado_O",
+       "pos": 0.72
+      }
+     ],
+     "escaleras": [],
+     "ascensores": []
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.87,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.42,
+       "hasta": 0.47,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.19,
+       "hasta": 0.87,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0,
+       "hasta": 0.19,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.85,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.61,
+       "hasta": 0.69,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.6,
+       "hasta": 0.67,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.22,
+      0.34,
+      0.58,
+      0.8
+     ],
+     "ascensores": [
+      0.73
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso: plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.22,
+      0.34,
+      0.58,
+      0.8
+     ],
+     "ascensores": [
+      0.73
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "B",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "hacia Calle 72",
+   "posicion_en_estacion": 0.7,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "C",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "centro",
+   "posicion_en_estacion": 0.44,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "semicircular (en D)",
+   "proporcion_largo_ancho": 1.4,
+   "extremo": "hacia Gibraltar",
+   "posicion_en_estacion": 0.18,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "calle",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: pasarela peatonal",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.5
+     ],
+     "ascensores": [
+      0.3
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  },
+  {
+   "id": "E",
+   "ubicacion": "costado suroccidental, del lado del Portal Américas",
+   "lado": "O",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.2,
+   "extremo": "hacia Calle 72",
+   "posicion_en_estacion": 1.0,
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso: acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.55,
+       "hasta": 1,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.08,
+       "hasta": 0.5,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "extremo_72",
+       "pos": 0.5
+      }
+     ],
+     "escaleras": [
+      0.6
+     ],
+     "ascensores": [
+      0.7
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso: conexión con el vestíbulo",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.6
+     ],
+     "ascensores": [
+      0.7
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  }
+ ],
+ "notas": "La axonometría no trae norte; orientación verificada contra el mapa y la geometría del juego: el extremo de arriba a la derecha es el de la Calle 72 (suroriente) y la cara visible (pasarela, pabellones B-D y edificio E) es el costado suroccidental, del lado del Portal (lado O). 'posicion_en_estacion' (campo extra) es la fracción 0-1 a lo largo de la estación (0 = Gibraltar); E sobresale cerca de 0.14 más allá del extremo de la Calle 72. En A, 'lado_calle' = costado de la pasarela (suroccidental) y 'lado_via' = costado opuesto. El segundo piso de A se une por una pasarela en T (hacia pos 0.45) con B, C y D (torres de escalera y ascensor). La flecha grande del primer piso de A es el torniquete del cicloparqueadero y no se contó como entrada de calle. Entradas de calle: 5. Las conexiones con las plataformas de TransMilenio aparecen en el mapa pero no en la axonometría (no hay zona roja). Anchos, posiciones de escaleras y ascensores son estimados.",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "El juego tiene un lateral al SO entre +51 y +85 m, que coincide con el edificio E (sobresale de un extremo, del lado de la cara visible): ese extremo es el de la Calle 72 y la cara visible es el SO. Además, los pabellones B-D quedan frente a las tres plataformas de TransMilenio que el mapa dibuja al SO."
+}

@@ -13,7 +13,9 @@ const {sin,cos,min,max,hypot,exp,atan2}=Math
 const $=id=>document.getElementById(id)
 export {movimiento}
 const CABEZA=4
-export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invalidar,sonido,habilitado,activar,tercera,estatica,alDisparar,persona}){
+export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invalidar,sonido,habilitado,activar,tercera,estatica,alDisparar,persona,ocupado=()=>false}){
+ // `ocupado`: el jugador tiene las manos en otra cosa (el mando del metro): no salta, no ataca ni cambia de arma; la cámara sí cambia.
+ const manosLibres=()=>habilitado()&&!ocupado()
  const fis=movimiento(p,altura,piso),fx=efectos(T,scene)
  let avatar=estatica?null:protagonista(T,scene,{persona,armasReales:true}),puesta=persona
  const destello=new T.Vector3()
@@ -79,11 +81,11 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   })
  }
  function salto(){
-  if(!habilitado()||p.seat)return
+  if(!manosLibres()||p.seat)return
   activar();fis.pedir()
  }
  function cambiar(i){
-  if(!habilitado()||p.seat)return
+  if(!manosLibres()||p.seat)return
   const propias=arsenal.propias()
   let nueva
   if(typeof i==='object')nueva=i
@@ -110,14 +112,14 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   say(tr(cam3?'Tercera persona':'Primera persona'))
  }
  function atacar(){
-  if(!habilitado()||p.seat||estatica)return
+  if(!manosLibres()||p.seat||estatica)return
   activar();mantener=true;recien=true
  }
  // Se llama en cada cuadro; el golpe o tiro suelto sale al apretar.
  function gatillos(dispara,apuntando){
   apunta=apuntando
   if(dispara===apretado)return
-  apretado=dispara;gatillo=dispara&&habilitado()&&!p.seat&&!estatica
+  apretado=dispara;gatillo=dispara&&manosLibres()&&!p.seat&&!estatica
   if(gatillo){activar();recien=true}
  }
  function detener(){mantener=mirando=recien=gatillo=apunta=false;golpear.classList.remove('held');saltar.classList.remove('held')}
@@ -133,12 +135,12 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  }
  const view=$('game')
  view.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='mouse'||!habilitado()||p.seat)return
+  if(e.pointerType!=='mouse'||!manosLibres()||p.seat)return
   if(e.button===0)atacar()
   if(e.button===2){mirando=true;reticula()}
  })
  view.addEventListener('wheel',e=>{
-  if(!habilitado()||p.seat||e.ctrlKey||!e.deltaY)return
+  if(!manosLibres()||p.seat||e.ctrlKey||!e.deltaY)return
   e.preventDefault()
   if(performance.now()-(view.ultimoCambio||0)>210){rotar(Math.sign(e.deltaY));view.ultimoCambio=performance.now()}
  },{passive:false})
@@ -153,7 +155,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
  for(const [i,b] of botones.entries())b.onclick=()=>{b.blur();cambiar(i)}
  $('ojos').onclick=()=>{$('ojos').blur();alternar()}
  function pulsar(b,fn,fin){
-  b.onpointerdown=e=>{if(!habilitado())return;e.preventDefault();seguirDedo(b,e.pointerId,b.onlostpointercapture);b.classList.add('held');fn()}
+  b.onpointerdown=e=>{if(!manosLibres())return;e.preventDefault();seguirDedo(b,e.pointerId,b.onlostpointercapture);b.classList.add('held');fn()}
   b.onlostpointercapture=()=>{b.classList.remove('held');fin?.()}
   b.onclick=e=>{if(e.detail===0){fn();fin?.()}}
  }
@@ -169,7 +171,7 @@ export function accion({T,scene,camera,p,altura,bloqueo,piso,say,contacto,invali
   anteriorX=p.x;anteriorZ=p.z
   vel=dt>0&&dist<2?min(6,dist/dt):0
   if(!p.seat&&!piso.perfilSalto)fis.paso(dt)
-  if((fase>=0||mantener||gatillo||recien)&&(p.seat||!habilitado())){detener();fase=-1}
+  if((fase>=0||mantener||gatillo||recien)&&(p.seat||!manosLibres())){detener();fase=-1}
   if(!p.seat&&(recien||(mantener||gatillo)&&sel.auto)&&fase<0){
    if(arsenal.usar(sel.calibre)){fase=0;combo=1-combo;disparo=false}
    else{say(tr('Sin munición de {calibre} · cómprala en la armería',{calibre:tr(CALIBRES[sel.calibre].nombre)}));mantener=gatillo=false;sonido(-1)}

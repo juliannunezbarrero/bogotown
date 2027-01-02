@@ -1,7 +1,7 @@
 import {obras} from './obrasDatos.js'
 import {arbolesSinRampas} from './accesosViales.js'
 import {arbolesFueraDeZonas} from './crucesZonas.js'
-import {bloque,barra,cerca,formarCaja} from './metro.js'
+import {bloque,barra,cerca,formarCaja,metroActivo,puntoMetro,largoMetro} from './metro.js'
 import {obstaculosObrasMetro,dibujarObrasMetro} from './metroObras.js'
 const {cos,sin,min,max,floor,ceil}=Math
 const sectores=new Map(),vecinas=new Map()
@@ -10,8 +10,13 @@ const guardar=(mapa,id,o)=>{
  if(!mapa.has(id))mapa.set(id,[])
  mapa.get(id).push(o)
 }
+// Excavaciones y obras viales sobre el trazado de la Línea 1 (a menos de 45 m del eje): son de la obra del metro y no están con la
+// línea en operación. El eje se recorre cada 20 m y se afina cerca.
+const ejeMetro=[];for(let s=0;s<=largoMetro;s+=20){const p=puntoMetro(s);ejeMetro.push([p.x,p.z])}
+const cercaDelEje=(x,z,r)=>ejeMetro.some(([X,Z])=>Math.abs(X-x)<r+20&&Math.abs(Z-z)<r+20&&Math.hypot(X-x,Z-z)<r+10)
 for(const o of obras){
  const {x,z,largo,ancho,a}=o
+ o.metro=(o.tipo==='excavacion'||o.tipo==='vial')&&cercaDelEje(x,z,45)
  o.c=cos(a);o.s=sin(a)
  o.ring=formarCaja(x,z,largo,ancho,a)
  // Un único dueño de malla y colisión. Para los árboles consultar también
@@ -21,14 +26,16 @@ for(const o of obras){
  for(let i=ix(min(...X));i<=ix(max(...X));i++)
  for(let j=iz(min(...Z));j<=iz(max(...Z));j++)guardar(vecinas,i+'_'+j,o)
 }
-export const obrasEnSector=id=>sectores.get(id)||[]
+export const obrasEnSector=id=>{const l=sectores.get(id)||[];return metroActivo()?l.filter(o=>!o.metro):l}
+// Celdas con obras del metro: se rehacen al cambiar el modo de la Línea 1 (juego.js).
+export const celdasObrasDelMetro=[...new Set(obras.filter(o=>o.metro).map(o=>ix(o.x)+'_'+iz(o.z)))]
 export function obstaculosObras(id,poligono){
  obstaculosObrasMetro(id,poligono)
  return obrasEnSector(id).map(o=>poligono(o.ring))
 }
 export function arbolesSinObras(id,arboles){
  arboles=arbolesFueraDeZonas(id,arbolesSinRampas(id,arboles))
- const ss=vecinas.get(id)
+ const ss=metroActivo()?vecinas.get(id)?.filter(o=>!o.metro):vecinas.get(id)
  return !ss?arboles:arboles.filter(([x,z])=>!ss.some(o=>
   Math.abs((x-o.x)*o.c+(z-o.z)*o.s)<=o.largo*.5&&Math.abs((z-o.z)*o.c-(x-o.x)*o.s)<=o.ancho*.5))
 }

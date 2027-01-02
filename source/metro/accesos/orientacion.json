@@ -1,0 +1,377 @@
+[
+ {
+  "estacion": 1,
+  "nombre": "Gibraltar",
+  "rumbo_hacia_calle72_grados": 152,
+  "rumbo_hacia_calle72": "SE",
+  "hacia_gibraltar": "NO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "mezzanine",
+    "costado": null,
+    "desde_m": -69,
+    "hasta_m": 69,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 2,
+  "nombre": "Portal Américas",
+  "rumbo_hacia_calle72_grados": 152,
+  "rumbo_hacia_calle72": "SE",
+  "hacia_gibraltar": "NO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "mezzanine",
+    "costado": null,
+    "desde_m": -69,
+    "hasta_m": 69,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SO",
+    "desde_m": 51,
+    "hasta_m": 85,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 3,
+  "nombre": "Ciudad Kennedy",
+  "rumbo_hacia_calle72_grados": 149,
+  "rumbo_hacia_calle72": "SE",
+  "hacia_gibraltar": "NO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "NE",
+    "desde_m": -25,
+    "hasta_m": 21,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SO",
+    "desde_m": -23,
+    "hasta_m": 23,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 4,
+  "nombre": "Timiza",
+  "rumbo_hacia_calle72_grados": 80,
+  "rumbo_hacia_calle72": "E",
+  "hacia_gibraltar": "O",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "N",
+    "desde_m": -24,
+    "hasta_m": 22,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "S",
+    "desde_m": -23,
+    "hasta_m": 23,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 5,
+  "nombre": "Hospital de Kennedy",
+  "rumbo_hacia_calle72_grados": 80,
+  "rumbo_hacia_calle72": "E",
+  "hacia_gibraltar": "O",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "N",
+    "desde_m": -24,
+    "hasta_m": 22,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "S",
+    "desde_m": -24,
+    "hasta_m": 22,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 6,
+  "nombre": "Avenida Boyacá",
+  "rumbo_hacia_calle72_grados": 112,
+  "rumbo_hacia_calle72": "E",
+  "hacia_gibraltar": "O",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "mezzanine",
+    "costado": null,
+    "desde_m": -69,
+    "hasta_m": 69,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 7,
+  "nombre": "Avenida 68",
+  "rumbo_hacia_calle72_grados": 134,
+  "rumbo_hacia_calle72": "SE",
+  "hacia_gibraltar": "NO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "SO",
+    "desde_m": 29,
+    "hasta_m": 75,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "NE",
+    "desde_m": 1,
+    "hasta_m": 47,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 8,
+  "nombre": "Puente Aranda",
+  "rumbo_hacia_calle72_grados": 123,
+  "rumbo_hacia_calle72": "SE",
+  "hacia_gibraltar": "NO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "mezzanine",
+    "costado": null,
+    "desde_m": -69,
+    "hasta_m": 69,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 9,
+  "nombre": "SENA",
+  "rumbo_hacia_calle72_grados": 64,
+  "rumbo_hacia_calle72": "NE",
+  "hacia_gibraltar": "SO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "NO",
+    "desde_m": -35,
+    "hasta_m": 11,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": -66,
+    "hasta_m": -20,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": 39,
+    "hasta_m": 85,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 10,
+  "nombre": "Santa Isabel",
+  "rumbo_hacia_calle72_grados": 107,
+  "rumbo_hacia_calle72": "E",
+  "hacia_gibraltar": "O",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "N",
+    "desde_m": -36,
+    "hasta_m": 10,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "S",
+    "desde_m": -36,
+    "hasta_m": 10,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 11,
+  "nombre": "Hospital",
+  "rumbo_hacia_calle72_grados": 39,
+  "rumbo_hacia_calle72": "NE",
+  "hacia_gibraltar": "SO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "NO",
+    "desde_m": -22,
+    "hasta_m": 24,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": -33,
+    "hasta_m": 13,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 12,
+  "nombre": "Avenida Jiménez",
+  "rumbo_hacia_calle72_grados": 36,
+  "rumbo_hacia_calle72": "NE",
+  "hacia_gibraltar": "SO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": -85,
+    "hasta_m": -49,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "NO",
+    "desde_m": -23,
+    "hasta_m": 23,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": 69,
+    "hasta_m": 85,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 13,
+  "nombre": "Central",
+  "rumbo_hacia_calle72_grados": 27,
+  "rumbo_hacia_calle72": "NE",
+  "hacia_gibraltar": "SO",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "SE",
+    "desde_m": -27,
+    "hasta_m": 19,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "NO",
+    "desde_m": -35,
+    "hasta_m": 11,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 14,
+  "nombre": "Calle 45",
+  "rumbo_hacia_calle72_grados": 10,
+  "rumbo_hacia_calle72": "N",
+  "hacia_gibraltar": "S",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "E",
+    "desde_m": -40,
+    "hasta_m": 6,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "O",
+    "desde_m": -38,
+    "hasta_m": 1,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "O",
+    "desde_m": 26,
+    "hasta_m": 72,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 15,
+  "nombre": "Calle 63",
+  "rumbo_hacia_calle72_grados": 10,
+  "rumbo_hacia_calle72": "N",
+  "hacia_gibraltar": "S",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "E",
+    "desde_m": -8,
+    "hasta_m": 38,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "O",
+    "desde_m": -65,
+    "hasta_m": -22,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "O",
+    "desde_m": 34,
+    "hasta_m": 50,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ },
+ {
+  "estacion": 16,
+  "nombre": "Calle 72",
+  "rumbo_hacia_calle72_grados": 10,
+  "rumbo_hacia_calle72": "N",
+  "hacia_gibraltar": "S",
+  "edificios_en_el_juego": [
+   {
+    "tipo": "lateral",
+    "costado": "E",
+    "desde_m": -40,
+    "hasta_m": 6,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   },
+   {
+    "tipo": "lateral",
+    "costado": "O",
+    "desde_m": -40,
+    "hasta_m": 6,
+    "nota": "metros a lo largo de la línea desde el centro del andén; negativo = hacia Gibraltar"
+   }
+  ]
+ }
+]

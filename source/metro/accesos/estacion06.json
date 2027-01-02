@@ -1,0 +1,167 @@
+{
+ "estacion": 6,
+ "nombre": "Avenida Boyacá",
+ "direccion": "Av. Primero de Mayo / Av. Boyacá - Carrera 72C",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "bajo el viaducto sobre Avenida Primero de Mayo (al occidente de la Av. Boyacá)",
+   "lado": null,
+   "tipo": "mezzanine",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 6.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.24,
+       "hasta": 0.4,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.38,
+       "hasta": 0.43,
+       "franja": "todo"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.4,
+       "hasta": 0.6,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.6,
+       "hasta": 0.76,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "lado_N",
+       "pos": 0.28
+      },
+      {
+       "cara": "lado_N",
+       "pos": 0.5
+      },
+      {
+       "cara": "lado_N",
+       "pos": 0.72
+      },
+      {
+       "cara": "lado_S",
+       "pos": 0.28
+      },
+      {
+       "cara": "lado_S",
+       "pos": 0.72
+      }
+     ],
+     "escaleras": [
+      0.38,
+      0.38,
+      0.63,
+      0.63
+     ],
+     "ascensores": [
+      0.39
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "tecnica",
+       "desde": 0.0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.22,
+       "hasta": 0.39,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.39,
+       "hasta": 0.59,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.59,
+       "hasta": 0.86,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.84,
+       "hasta": 0.87,
+       "franja": "todo"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.86,
+       "hasta": 0.92,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.86,
+       "hasta": 1.0,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.23,
+      0.36,
+      0.4,
+      0.56,
+      0.63,
+      0.79
+     ],
+     "ascensores": [
+      0.38,
+      0.71
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0.04,
+       "hasta": 0.96,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.18,
+      0.39,
+      0.6,
+      0.82
+     ],
+     "ascensores": [
+      0.71
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  }
+ ],
+ "notas": "Un solo edificio, bajo el viaducto; sin edificios de acceso laterales ni pasarelas. Fracciones sobre el largo total (pisos 2 y 3): el primer piso es más corto, centrado, y ocupa solo 0.24-0.76; fuera de ese tramo solo hay columnas. La flecha de lado_N en 0.50 entra al cicloparqueadero; las otras cuatro, al vestíbulo. La lámina de pisos no trae norte: orientación inferida con la convención de las demás fichas (abajo-izquierda = Gibraltar). El eje real va hacia ESE. Posiciones, proporción y ascensores (sobre todo en el piso 1) son aproximados. En el mapa la estación no aparece con el color naranja de edificio de acceso. Torniquetes en piso 2 en 0.39 y 0.59.",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Inferida, no directa: el mapa de la E6 solo muestra un rectángulo sobre la línea (ESE, 112°). Se usa la convención de las axonometrías de las E3, E4, E5 y E7, que sí tienen edificios distinguibles: arriba-derecha = Calle 72, abajo-izquierda = Gibraltar; cara superior izquierda = N, cara inferior derecha = S. Sin voltear."
+}

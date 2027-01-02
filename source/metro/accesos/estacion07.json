@@ -1,0 +1,357 @@
+{
+ "estacion": 7,
+ "nombre": "Avenida 68 (nombre oficial por definir)",
+ "direccion": "Av. Primero de Mayo / Av. 68 - Carrera 52C",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado sur de Av. Primero de Mayo",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "trapecio",
+   "proporcion_largo_ancho": 2.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano - cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0,
+       "hasta": 0.45,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.3,
+       "hasta": 0.7,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.45,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.72,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.3,
+      0.9
+     ],
+     "ascensores": [
+      0.23
+     ]
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.17,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.17,
+       "hasta": 0.4,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.17,
+       "hasta": 0.38,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.52,
+       "hasta": 0.92,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.08
+      },
+      {
+       "cara": "calle",
+       "pos": 0.13
+      }
+     ],
+     "escaleras": [
+      0.25,
+      0.8
+     ],
+     "ascensores": [
+      0.23
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.22,
+       "franja": "todo"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.3,
+       "hasta": 0.48,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.22,
+       "hasta": 0.78,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.48,
+       "hasta": 0.76,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.76,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.8,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.26,
+      0.56
+     ],
+     "ascensores": [
+      0.23
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - nivel plataforma",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.32,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.3,
+       "hasta": 0.75,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.32,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.75,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.48
+     ],
+     "ascensores": [
+      0.62
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado norte de Av. Primero de Mayo",
+   "lado": "N",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 2.2,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.5,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.5,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.1
+      }
+     ],
+     "escaleras": [
+      0.48
+     ],
+     "ascensores": [
+      0.45
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 0.5,
+       "franja": "todo"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.5,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.4,
+      0.55
+     ],
+     "ascensores": [
+      0.45
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso - nivel plataforma",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.35,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.35,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.45
+     ],
+     "ascensores": [
+      0.45
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "C",
+   "ubicacion": "bajo el viaducto",
+   "lado": null,
+   "tipo": "mezzanine",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 4.8,
+   "extremo": "hacia Gibraltar",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso - acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.13,
+       "franja": "todo"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.13,
+       "hasta": 0.5,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "lado_N",
+       "pos": 0.07
+      },
+      {
+       "cara": "extremo_gibraltar",
+       "pos": 0
+      }
+     ],
+     "escaleras": [
+      0.35
+     ],
+     "ascensores": [
+      0.42
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso - mezanine paga",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0.2,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.33,
+      0.65,
+      0.83,
+      1.0
+     ],
+     "ascensores": [
+      0.36
+     ]
+    }
+   ],
+   "pasarela_a_anden": false
+  }
+ ],
+ "notas": "Nombre oficial por definir (la ficha solo dice 'Estación 7'). Andenes laterales. 5 flechas de calle en primer piso: A 2 (cara a la vía y cara a la calle, junto al extremo Gibraltar), D 1 (cara a la vía), C 2 (lado norte y extremo Gibraltar). Las flechas grandes verticales son torniquetes, no entradas. lado N/S: la avenida corre en diagonal NO-SE; A queda al suroeste (S) y D al noreste (N); extremo Gibraltar = noroccidente. C: la proporción 4.8 es la del mezanine del piso 2; el primer piso solo ocupa 0-0.5 y es más angosto (en el mapa C mide ~2.4:1). El tramo 0-0.2 del piso 2 es una losa sin muros; el 0.2-0.44 aparece en blanco y se tomó como pago. A: el primer piso son dos volúmenes (0-0.43 y 0.5-1) unidos por una franja; las zonas blancas no se clasificaron. Pasarelas de A y D salen al andén desde el piso 3. Posiciones estimadas de la axonometría (±0.08).",
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "El mapa (norte hacia arriba) pone C al noroccidente, D al noreste y A al suroeste, corrido hacia la Calle 72 (SE). En la axonometría C queda abajo a la izquierda (extremo Gibraltar), A abajo a la derecha y D arriba a la izquierda; coincide con orientacion.json (SO 29..75 m, NE 1..47 m). Sin voltear extremos.",
+ "pasarelas": []
+}

@@ -89,7 +89,7 @@ function abrir(d,id){
   if(via[2]==='Calle 90'&&via[0]===518&&via[3].every(([x,z])=>Math.abs(x)<=128&&Math.abs(z-289)<1))via[0]=368
  }
  for(const predio of d[1])metros(predio[3])
- if(d[1].some(p=>sustituyePredioMetro(p[0])))d[1]=d[1].filter(p=>!sustituyePredioMetro(p[0]))
+ if(d[1].some(p=>sustituyePredioMetro(p[0],p[3])))d[1]=d[1].filter(p=>!sustituyePredioMetro(p[0],p[3]))
  for(const zona of d[2])metros(zona[1])
  for(const p of d[3]){p[0]/=10;p[1]/=10}
  const retirarTM=troncosTM[id]
@@ -1685,7 +1685,8 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  const tropiezos=new Map()
  let avance=0
  const tropezar=id=>tropiezos.set(id,(tropiezos.get(id)||0)+1)
- let objetivos=[],ultimoX=Infinity,ultimoZ=Infinity,proximo=0
+ let objetivos=[],ultimoX=Infinity,ultimoZ=Infinity,proximo=0,prisa=0
+ const TURNO_REHACER=telefono?14:24,conRehacer=()=>objetivos.some(t=>activos.get(t.id)?.rehacer)
  let pendientes=false,entorno=null,entornoVial=null,revision=0
  // Con la pantalla de carga puesta sólo se baja y se arma lo que hace falta para entrar. Lo de más allá compite por la red
  // y va adelante en la fila: la regla de abajo pone primero lo que se ve al fondo.
@@ -1867,7 +1868,8 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   do{
    const paso=pasos.next()
    if(paso.done){
-    if(q)liberar(q.g);else{registrar(t.id,d);entorno=entornoVial=null;revision++}
+    // Una celda rehecha (rehacer) vuelve a registrar sus obstáculos: pueden haber cambiado, como los de la obra del metro.
+    if(q)liberar(q.g);if(!q||q.rehacer){registrar(t.id,d);entorno=entornoVial=null;revision++}
     scene.add(g)
     medir?.('visible',t.id,t.n)
     avance=performance.now()
@@ -1893,6 +1895,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
  // recuperar el turno entero aunque no haya habido ningún intervalo libre.
  function turno(x,z,inicio,presupuesto){
   if(!(presupuesto>0))return avanzar(Infinity)
+  if(tarea.q?.rehacer&&inicio<prisa)return avanzar(inicio+max(presupuesto,TURNO_REHACER))
   if(tarea.t.destino)return avanzar(inicio+presupuesto)
   // En vuelo todo lo cargado está a la vista: el turno entero, sin guardar para la calle.
   // Quieto o despacio, lo lejano también: a esa distancia no compite con la calle que se pisa.
@@ -2057,6 +2060,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
     d=abrirPendiente(t);abierto=true
    }
    if(!d)continue
+   if(now<prisa&&!q?.rehacer&&conRehacer())continue
    // La silueta lejana cubre esta espera. Construir sin los modelos de foto
    // obligaba a rehacer la cuadra y a cambiar sus fachadas a la vista.
    if(!q&&t.d>214&&esperanModelo.has(t.id))continue
@@ -2064,7 +2068,7 @@ export function sectores(prepararProgramas,cortar,medir,calles){
    const catalogo=modelosFoto.get(t.id)
    // En celular, una cuadra que perdió su copia para los espejos se rehace al acercarse. A lo sumo una vez cada 20 s.
    const sinEspejo=telefono&&q?.g.userData.sinEspejo&&now>=(espejada.get(t.id)??0)
-   if(q?.n===t.n&&!(q.provisional&&locales)&&q.catalogo===catalogo&&!sinEspejo)continue
+   if(q?.n===t.n&&!q.rehacer&&!(q.provisional&&locales)&&q.catalogo===catalogo&&!sinEspejo)continue
    // Si falta la respuesta al primer intento, conservar el sector anterior
    // brevemente. Una red lenta no bloquea la ciudad. Al llegar los locales
    // se rehacen únicamente los sectores provisionales que sigan a la vista.
@@ -2153,7 +2157,16 @@ export function sectores(prepararProgramas,cortar,medir,calles){
   return datos
  }
  function vecinasHasta(x,z,r){const l=[];for(const q of activos.values())if(cuadro(x,z,q.i,q.j)<r)l.push(q.d);return l}
- return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,get revision(){return revision},
+ // Vuelve a armar las celdas puestas de la lista, al mismo nivel; la malla vieja se ve hasta que la nueva esté lista.
+ // Por unos segundos las celdas rehechas pasan primero y con un turno más largo: es un cambio que el jugador pidió (activar el
+ // metro en la caseta) y la calle a la vista no puede quedar como estaba.
+ function rehacer(ids){
+  let alguna=false
+  for(const id of ids){const q=activos.get(id);if(q){q.rehacer=true;alguna=true}}
+  if(alguna){pendientes=true;proximo=0;prisa=performance.now()+8000}
+  return alguna
+ }
+ return {actualizar,centrar,pintar,listo,vecinasHasta,vecinas,activos,rehacer,get revision(){return revision},
   get armando(){return !!tarea},set alcanceInicial(d){alcanceInicial=d;proximo=0},
   // Lo lejano se va bajando, pero no se arma mientras se prepara el primer cuadro.
   set soloBajar(si){soloBajar=si},

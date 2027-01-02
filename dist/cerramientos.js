@@ -10,6 +10,7 @@
 // se calcula en el fragmento, integrado sobre la huella del píxel. De cerca es nítido y de lejos
 // converge a un velo parejo, que no titila como lo harían barrotes de menos de un píxel.
 import {estilos,celdas,porterias} from './cerramientosDatos.js'
+import {metroActivo} from './metro.js'
 import {pieles} from './casasPieles.js'
 const {hypot,min,max,round,ceil,floor,atan2,abs,cos,sin,PI}=Math
 
@@ -385,6 +386,8 @@ function pintar(b,c,i,q,n){
 }
 function* corrida(b,datos,n){
  const [k,ini,fin,...xy]=datos,q=estilos[k],pts=[]
+ // La obra del metro se va cuando la Línea 1 entra en operación.
+ if(q.obraMetro&&metroActivo())return
  if(!n&&q.amplio===2&&(q.ligero||!q.seto))return // una malla de lindero no se distingue de lejos
  for(let i=0;i<xy.length;i+=2)pts.push([xy[i],xy[i+1]])
  // Un cerco ligero se dibuja a media distancia como de lejos: sin travesaños ni zócalo macizo.
@@ -523,9 +526,11 @@ export function* dibujar(b0,t,n,d,altura,T,mats){
  for(const p of porterias[t.id]??[])yield* porteria(b,p,n)
 }
 // Gancho de sedes.js: rectángulos de colisión de la celda, para peatones y vehículos.
-export function murosInstitucionales(id,rect){
+// conObra: también la cerca de la obra del metro aunque la línea ya opere (para ubicar las casetas afuera).
+export function murosInstitucionales(id,rect,conObra=false){
  for(const [k,,,...xy] of celdas[id]??[]){
   const q=estilos[k],d0=-.13,d1=q.seto?.26+q.fondoSeto:.13
+  if(q.obraMetro&&metroActivo()&&!conObra)continue
   for(let i=3;i<xy.length;i+=2){
    const x=xy[i-3],z=xy[i-2],X=xy[i-1],Z=xy[i],l=hypot(X-x,Z-z)
    if(l<.02)continue
@@ -542,3 +547,5 @@ export function murosInstitucionales(id,rect){
   for(const [s,d,w,f] of solidosPorteria(p))rect(...XZ(s,d),w,f,a,0,false)
  }
 }
+// Celdas con cercas de la obra del metro: se rehacen al cambiar el modo de la Línea 1 (juego.js).
+export const celdasObraMetro=Object.keys(celdas).filter(id=>celdas[id].some(([k])=>estilos[k].obraMetro))

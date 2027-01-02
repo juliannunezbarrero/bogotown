@@ -413,8 +413,8 @@ export function pasajerosTM(T,scene,altura,opciones={}){
   if(!b){
    b={bus,gente:[],marcos:[null,null],puestos:puestosDe(bus).map((p,i)=>({...p,i,quien:null})),visto:reloj,dibuja:false}
    buses.set(bus,b);marcos(b)
-   // Ocupación según la hora: de 10 en la noche a 28 en el pico.
-   const n=min(b.puestos.length-2,Math.round(10+18*min(1,max(0,(aforoTM({viajes:466,piezas:[]},ahora)/12-.1)/1.5))*(.8+.35*r())))
+   // Ocupación según la hora: de 10 en la noche a 28 en el pico (`bus.cupo` la escala: los coches del metro van con menos).
+   const n=min(b.puestos.length-2,Math.round((bus.cupo??1)*(10+18*min(1,max(0,(aforoTM({viajes:466,piezas:[]},ahora)/12-.1)/1.5))*(.8+.35*r()))))
    const orden=b.puestos.slice().sort((p,q)=>(q.sentado?.55:0)+r()-(p.sentado?.55:0)-r())
    for(const p of orden.slice(0,n)){const q=nacer();embarcar(q,b,p);acomodar(q)}
    b.conductor=bus.tomado?null:sentarConductor(b,figuras)

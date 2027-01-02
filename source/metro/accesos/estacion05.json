@@ -1,0 +1,310 @@
+{
+ "estacion": 5,
+ "nombre": "Hospital de Kennedy",
+ "direccion": "Av. Primero de Mayo / Calle 40 sur - Calle 39 sur",
+ "anden": "lateral",
+ "edificios": [
+  {
+   "id": "A",
+   "ubicacion": "costado sur de la Avenida Primero de Mayo",
+   "lado": "S",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.4,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 1,
+     "nombre": "Primer piso, acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.2,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.2,
+       "hasta": 0.65,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.74,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.08
+      }
+     ],
+     "escaleras": [
+      0.25
+     ],
+     "ascensores": [
+      0.22
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso, ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.36,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.22,
+       "hasta": 0.86,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.38,
+       "hasta": 0.7,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.7,
+       "hasta": 0.78,
+       "franja": "todo"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.72,
+       "hasta": 0.85,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.28,
+      0.42,
+      0.7
+     ],
+     "ascensores": [
+      0.22
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso, plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.3,
+      0.85
+     ],
+     "ascensores": [
+      0.74
+     ]
+    }
+   ],
+   "pasarela_a_anden": true
+  },
+  {
+   "id": "D",
+   "ubicacion": "costado norte de la Avenida Primero de Mayo",
+   "lado": "N",
+   "tipo": "lateral",
+   "forma": "rectangular",
+   "proporcion_largo_ancho": 3.8,
+   "extremo": "centro",
+   "pisos": [
+    {
+     "nivel": 0,
+     "nombre": "Sótano, cicloparqueaderos",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.33,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.33,
+       "hasta": 0.84,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "cicloparqueadero",
+       "desde": 0.35,
+       "hasta": 0.75,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.75,
+       "hasta": 0.86,
+       "franja": "todo"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.86,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.33,
+      0.92
+     ],
+     "ascensores": []
+    },
+    {
+     "nivel": 1,
+     "nombre": "Primer piso, acceso desde la calle",
+     "zonas": [
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0,
+       "hasta": 0.19,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.19,
+       "hasta": 0.575,
+       "franja": "todo"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.66,
+       "hasta": 1,
+       "franja": "todo"
+      }
+     ],
+     "entradas": [
+      {
+       "cara": "via",
+       "pos": 0.07
+      }
+     ],
+     "escaleras": [
+      0.25
+     ],
+     "ascensores": [
+      0.28
+     ]
+    },
+    {
+     "nivel": 2,
+     "nombre": "Segundo piso, ingreso área paga",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0,
+       "hasta": 0.37,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "acceso_sin_pago",
+       "desde": 0.22,
+       "hasta": 0.82,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0.4,
+       "hasta": 0.68,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "comercial",
+       "desde": 0.68,
+       "hasta": 0.88,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "banos",
+       "desde": 0.88,
+       "hasta": 1,
+       "franja": "lado_via"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.82,
+       "hasta": 1,
+       "franja": "lado_calle"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.33,
+      0.42,
+      0.64
+     ],
+     "ascensores": [
+      0.24
+     ]
+    },
+    {
+     "nivel": 3,
+     "nombre": "Tercer piso, plataforma de embarque",
+     "zonas": [
+      {
+       "tipo": "comercial",
+       "desde": 0.05,
+       "hasta": 0.24,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "tecnica",
+       "desde": 0.24,
+       "hasta": 1,
+       "franja": "lado_calle"
+      },
+      {
+       "tipo": "paga_metro",
+       "desde": 0,
+       "hasta": 1,
+       "franja": "lado_via"
+      }
+     ],
+     "entradas": [],
+     "escaleras": [
+      0.29,
+      0.73
+     ],
+     "ascensores": []
+    }
+   ],
+   "pasarela_a_anden": true
+  }
+ ],
+ "orientacion_verificada": true,
+ "orientacion_evidencia": "Plano pág. 1 con norte hacia arriba: línea O-E, D al norte y A al sur (como en el juego). En la axonométrica D queda arriba-izquierda y A abajo-derecha de la vía, así que el extremo arriba-derecha es el E (Calle 72) y el abajo-izquierda es Gibraltar.",
+ "notas": "Fracciones y proporciones estimadas a ojo desde la axonométrica. El primer piso de cada edificio está partido en dos volúmenes con un paso abierto (A: 0.65-0.74; D: 0.575-0.66); los pisos 2 y 3 son continuos. El primer piso tiene una sola flecha de calle por edificio, en la cara hacia el viaducto junto al extremo Gibraltar. En D hay además una rampa/escalera al sótano de bicicletas por la cara calle hacia el extremo Calle 72, sin flecha en el primer piso (no se contó como entrada); la flecha del sótano es el ingreso interior al cicloparqueadero. Los pisos 2 tienen huecos (vacíos sobre el acceso) cerca del extremo Gibraltar. Puente peatonal pagado en el piso 2 une A y D a media longitud (aprox. 0.5) sobre la avenida. Piso 3: dos pasarelas por edificio a los andenes laterales, cerca de los extremos (aprox. 0.08 y 0.97). El nombre 'Hospital de Kennedy' viene del encargo; la ficha solo dice 'Estación 5'.",
+ "pasarelas": [
+  {"une": ["A", "D"], "nivel": 2, "pos": 0.5, "tipo": "paga_metro", "ancho_m": 5, "baja_a_tm": false, "nota": "Puente morado (área paga del metro) que cruza la Avenida Primero de Mayo a media estación, bajo el viaducto; se ensancha hacia el centro para rodear una columna del viaducto. Ancho estimado a ojo."}
+ ]
+}
