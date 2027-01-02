@@ -61,6 +61,26 @@ function enCeldas(lista){
 }
 const filasDorado=[[10,11],[8,12],[6,13],[5,13],[5,13],[5,12],[5,12],[5,13],[5,13],[6,13],[6,13],[6,13],[6,13],[6,14],[6,14],[7,14],[7,14],[7,14],[7,14],[7,15],[8,15],[8,11],[8,11],[8,11],[9,9]]
 const conjuntos=[
+ // Notaría 67 sobre la Calle 72.
+ [enCeldas('-23_4'),()=>import('./notaria67.js'),'dibujar'],
+ // Morro de pasto del separador central de la Calle 72.
+ [enCeldas('-24_4 -23_4 -22_4'),()=>import('./morro72.js'),'dibujar'],
+ // Punta pintada y separador del desvío a la Transversal 83 Bis.
+ [enCeldas('-24_4'),()=>import('./desvio83Bis.js'),'dibujar'],
+ // Jardín infantil de la Transversal 83 Bis.
+ [enCeldas('-24_4'),()=>import('./travesuras72.js'),'dibujar'],
+ // Serviteca, restaurante y casa verde de la Calle 72.
+ [enCeldas('-23_4'),()=>import('./serviteca72.js'),'dibujar'],
+ // Socoda y Oralmedic de la Calle 72 con Transversal 83.
+ [enCeldas('-23_4'),()=>import('./socoda72.js'),'dibujar'],
+ // Santa Cecilia, fachada comercial de la Calle 72.
+ [enCeldas('-23_4'),()=>import('./santaCecilia72.js'),'dibujar'],
+ // Edificio acristalado vecino a Santa Cecilia.
+ [enCeldas('-23_4'),()=>import('./vecinoSantaCecilia72.js'),'dibujar'],
+ // Claudia Altos Estilos, predio contiguo a Socoda.
+ [enCeldas('-24_4'),()=>import('./claudia72.js'),'dibujar'],
+ // Intervenciones puntuales de la Calle 72 occidental, sólo en celdas con datos.
+ [enCeldas('-24_4 -23_4'),()=>import('./calle72Occidente.js'),'dibujar'],
  // Portal de la 80 de TransMilenio: rotonda, galería, cercha azul, plazoleta y patios.
  [enCeldas('-29_0 -29_-1 -28_-1 -28_0 -28_1 -29_1'),()=>import('./portal80.js'),'dibujar'],
  // Parque San Andrés y conjuntos de Bochica, al norte del Portal de la 80.

@@ -4,7 +4,7 @@
 // que sigue la fase del cruce, de modo que ninguna contradice al tráfico.
 import {centroSemaforo} from './semaforosDatos.js'
 import {control63} from './glorieta63.js'
-import {fase,verdePeatonal,planSemaforo} from './movilidad.js'
+import {fase,verdePeatonal,planSemaforo,enZonaCali72,accesoCali72,faseCali72,peatonCali72,permiteGiroCali72} from './movilidad.js'
 const {abs,sin,cos,round,floor,atan2}=Math
 const amarillo=0xe3af32,negro=0x1b1e1f
 
@@ -50,7 +50,8 @@ export function semaforo(b,x,z,nx,nz,via,pasos,nivel,caras){
  // Tres módulos con visera. Las de 30 cm llevan placa de contraste del
  // doble del ancho. Placa y viseras son láminas de dos triángulos.
  const lamina=puntos=>b.face('solid',giro<0?puntos.reverse():puntos,negro)
- const cabeza=(o,y,L)=>{
+ const especial=enZonaCali72(x,z)
+ const cabeza=(o,y,L,izquierda=false)=>{
   const w=L+.1,h=3*L+.24,paso=L+.06
   caja(negro,P(0,y,o),.22,h,w)
   if(L>.25){
@@ -61,15 +62,27 @@ export function semaforo(b,x,z,nx,nz,via,pasos,nivel,caras){
    const Y=y+k*paso+L*.5+.01,e=L*.5+.02
    lamina([P(-.11,Y,o-e),P(-.29,Y,o-e),P(-.29,Y,o+e),P(-.11,Y,o+e)])
   }
+  if(izquierda&&nivel===2){
+   // Pequeña flecha en la placa para distinguir el giro del paso de frente.
+   const Y=y-h/2-.14,Q=(a,b)=>P(-.125,Y+a,o+b)
+   caja(negro,P(0,Y,o),.22,.23,.4)
+   const cara=p=>b.face('solid',giro<0?p.reverse():p,0xe8e7dc)
+   cara([Q(-.035,-.01),Q(.035,-.01),Q(.035,.13),Q(-.035,.13)])
+   cara([Q(0,-.16),Q(-.085,-.01),Q(.085,-.01)])
+  }
   const [X,,Z]=P(-.124,0,o)
-  caras.push(X,Z,y+paso,atan2(-u,-v),L>.25?0:1,u,v)
+  caras.push(X,Z,y+paso,atan2(-u,-v),izquierda?6:L>.25?0:1,u,v)
  }
  if(R){
   // Brazo de 3" que sube 20 cm hasta la punta; altura libre de unos 5 m.
   const brazo=o=>alto+.42+.2*(-o-.42)/(R-.42)
   tubo(amarillo,P(0,alto),P(0,alto+.42,-.42),.051)
   tubo(amarillo,P(0,alto+.42,-.42),P(0,alto+.62,-R),.044)
-  for(let o=.3-R;o<-1.5;o+=3.2)cabeza(o,brazo(o)-.62,.3)
+  if(especial){
+   if(permiteGiroCali72(accesoCali72(U,V)))cabeza(.3-R,brazo(.3-R)-.62,.3,true)
+   cabeza(-1.5,brazo(-1.5)-.62,.3)
+  }
+  else for(let o=.3-R;o<-1.5;o+=3.2)cabeza(o,brazo(o)-.62,.3)
   if(nivel)cabeza(-.27,3.5,.2)
  }else cabeza(-.27,3.42,.2)
  if(!nivel){asociar();return}
@@ -196,7 +209,7 @@ export function senales(T,scene,altura,m){
  // Disposición: cada cara ocupa tres instancias fijas. Se rehace sólo al
  // moverse 30 m, al cambiar los sectores, los cruces o los postes de la 15;
  // cada segundo se escriben únicamente colores y celdas.
- const fuentes=[],dinamicas=[],cruceCara=[],principalCara=[],tipoCara=[]
+ const fuentes=[],dinamicas=[],cruceCara=[],principalCara=[],tipoCara=[],accesoCara=[]
  const cruces=[]
  let postes=-1,ox=NaN,oz=NaN,segundo=-1
  function luz(i,x,y,z,a,L){
@@ -313,13 +326,14 @@ export function senales(T,scene,altura,m){
    const peaton=tipo===2||tipo===5
    const principal=linea?.principal??abs(e.u*(peaton?ex:linea?.u??ex)+e.v*(peaton?ez:linea?.v??ez))>.71
    cruceCara[n]=e;principalCara[n]=principal;tipoCara[n]=tipo
+   accesoCara[n]=enZonaCali72(x,z)?accesoCali72(linea?.u??ex,linea?.v??ez):-1
    if(!peaton){
     if(linea&&!e.peatonal&&!registrados.has(linea)){
      registrados.add(linea)
      accesos.push({...linea,cruce:e,principal})
     }
     const virrey=tipo===3||tipo===4,escala=tipo===4?.77:1
-    const L=virrey?.216*escala:tipo?.2:.3,paso=virrey?.28*escala:L+.06
+    const L=virrey?.216*escala:tipo===6?.3:tipo?.2:.3,paso=virrey?.28*escala:L+.06
     for(let k=0;k<3;k++)luz(3*n+k,x,h-k*paso,z,a,L*.9)
    }else if(tipo===5){
     luz(3*n,x,h,z,a,.324);luz(3*n+1,x,h-.415,z,a,.324);luz(3*n+2,x,h,z,a,0)
@@ -328,7 +342,7 @@ export function senales(T,scene,altura,m){
    }
    n++
   }
-  cruceCara.length=principalCara.length=tipoCara.length=n
+  cruceCara.length=principalCara.length=tipoCara.length=accesoCara.length=n
   luces.count=3*n;luces.visible=n>0
   subir(luces.instanceMatrix,luces.count)
  }
@@ -357,10 +371,10 @@ export function senales(T,scene,altura,m){
   for(let i=0;i<tipoCara.length;i++){
    const e=cruceCara[i],principal=principalCara[i]
    if(tipoCara[i]!==2&&tipoCara[i]!==5){
-    const estado=fase(t,e,principal)
+    const estado=accesoCara[i]>=0?faseCali72(t,accesoCara[i],tipoCara[i]===6):fase(t,e,principal)
     for(let k=0;k<3;k++)pintar(3*i+k,k===estado?encendida[k]:apagada[k],k===estado?0:1)
    }else{
-    const n=verdePeatonal(t,e,principal)
+    const n=accesoCara[i]>=0?peatonCali72(t):verdePeatonal(t,e,principal)
     pintar(3*i,n?apagada[0]:encendida[0],2)
     pintar(3*i+1,n?encendida[2]:apagada[2],3)
     pintar(3*i+2,encendida[2],4+n)
